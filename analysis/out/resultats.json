@@ -1,0 +1,389 @@
+{
+ "params": {
+  "motor_steps": 400,
+  "microsteps": 64,
+  "z_motor": 20,
+  "z_wave": 70,
+  "z_brake": 16,
+  "r_harmonic": 100.0,
+  "cfg_steps_per_deg": 24888.889,
+  "cfg_pec_steps": 89600,
+  "cfg_slew": 2.0,
+  "doc_slew": 5.0,
+  "hold_torque": 0.36,
+  "i_rated": 0.9,
+  "r_phase": 6.0,
+  "l_phase": 0.012,
+  "j_rotor": 5.4e-06,
+  "detent": 0.012,
+  "i_peak": 1.0,
+  "i_track": 0.8,
+  "pullout_margin": 0.7,
+  "t_rated": 24.0,
+  "t_average": 39.0,
+  "t_repeat": 54.0,
+  "t_momentary": 108.0,
+  "k1": 10000.0,
+  "k2": 14000.0,
+  "k3": 16000.0,
+  "t1": 3.9,
+  "t2": 12.0,
+  "k_moment": 154000.0,
+  "m_allow": 124.0,
+  "j_wave": 7.9e-06,
+  "eta_harmonic": 0.65,
+  "eta_belt": 0.95,
+  "backdrive": 2.8,
+  "backdrive_high": 29.0,
+  "brake_torque": 0.06,
+  "brake_alt_torque": 0.32,
+  "ra_to_saddle": 0.0785,
+  "bearing_to_dec": 0.055,
+  "mount_moment": 0.0707,
+  "latitude": 48.0,
+  "r_ilim_k": 33.0,
+  "r_vlim_k": 240.0,
+  "r_base": 4700.0,
+  "r_pulldown": 4700.0,
+  "r_collector": 4700.0,
+  "vio": 3.3,
+  "boot_window": 0.5,
+  "pe_wave2": 6.0,
+  "pe_wave1": 2.5,
+  "pulley_ecc": 3e-05,
+  "pe_brake": 0.5,
+  "pe_mesh": 0.4,
+  "pe_micro": 0.4,
+  "exposure": 2.0,
+  "latency": 0.5,
+  "seeing": 0.45,
+  "aggressiveness": 0.7,
+  "min_move": 0.15,
+  "guide_rate": 0.5,
+  "drift": 0.0
+ },
+ "drivetrain": {
+  "belt_ratio": 3.5,
+  "total_ratio": 350.0,
+  "steps_per_deg": 24888.88888888889,
+  "arcsec_per_microstep": 0.14464285714285713,
+  "steps_per_sidereal_s": 103.70370370370371,
+  "periods_s": {
+   "generateur_ondes_1x": 861.6409050000001,
+   "generateur_ondes_2x": 430.82045250000004,
+   "pignon_moteur_20T": 246.18311571428575,
+   "galet_frein_16T": 196.9464925714286,
+   "engrenement_courroie": 12.309155785714287,
+   "micropas_4_pas_entiers": 2.4618311571428575
+  },
+  "motor_turns_per_wave_turn": 3.5,
+  "pec_turn_s": 863.9999961428572
+ },
+ "ratio_101": {
+  "relative_error": 0.00990099009900991,
+  "tracking_drift_arcsec_per_s": 0.14892147173905168,
+  "tracking_drift_arcmin_per_h": 8.9352883043431,
+  "error_on_90deg_goto_deg": 0.8910891089108919,
+  "steps_per_deg_if_101": 25137.777889999998
+ },
+ "power": {
+  "eFuse_limit_A": 3.0303030303030303,
+  "eFuse_ovp_V": 24.5,
+  "margin_at_24V_pct": 2.083333333333326,
+  "motor_copper_run_W": 3.84,
+  "motor_copper_hold_W": 0.96,
+  "i_rms_run_A": 0.565685424949238
+ },
+ "torque_vs_speed": {
+  "12 V": {
+   "0.004 deg/s": 42.8,
+   "1 deg/s": 42.8,
+   "2 deg/s": 28.9,
+   "2.5 deg/s": 23.6,
+   "4 deg/s": 15.2,
+   "5 deg/s": 12.2
+  },
+  "19 V": {
+   "0.004 deg/s": 42.8,
+   "1 deg/s": 42.8,
+   "2 deg/s": 42.8,
+   "2.5 deg/s": 39.2,
+   "4 deg/s": 25.2,
+   "5 deg/s": 20.3
+  },
+  "24 V": {
+   "0.004 deg/s": 42.8,
+   "1 deg/s": 42.8,
+   "2 deg/s": 42.8,
+   "2.5 deg/s": 42.8,
+   "4 deg/s": 32.3,
+   "5 deg/s": 26.0
+  }
+ },
+ "loads": {
+  "Lunette 80 mm + caméra": {
+   "arm_m": 0.1535,
+   "torque_eq_Nm": 6.509688627018843,
+   "tilt_Nm": 9.597474511041955,
+   "tilt_margin": 12.920065571139284,
+   "inertia_kgm2": 0.2480235,
+   "accel_torque_Nm": 0.013802391846670531,
+   "slew_torque_Nm": 6.5234910188655135,
+   "f_torsion_Hz": 31.957567562689487,
+   "windup_arcsec_per_min": 0.5874760410045587,
+   "tilt_arcsec": 12.854683249879967
+  },
+  "Newton 150/750": {
+   "arm_m": 0.1985,
+   "torque_eq_Nm": 12.190978842492079,
+   "tilt_Nm": 18.185864812313024,
+   "tilt_margin": 6.818482446655155,
+   "inertia_kgm2": 0.74285625,
+   "accel_torque_Nm": 0.02071156043402891,
+   "slew_torque_Nm": 12.211690402926108,
+   "f_torsion_Hz": 18.46578355988228,
+   "windup_arcsec_per_min": 1.1001920977651172,
+   "tilt_arcsec": 24.357817415244373
+  },
+  "Schmidt-Cassegrain 11\"": {
+   "arm_m": 0.2585,
+   "torque_eq_Nm": 25.916660922855492,
+   "tilt_Nm": 38.889729499420866,
+   "tilt_margin": 3.188502506859724,
+   "inertia_kgm2": 1.53009375,
+   "accel_torque_Nm": 0.031703469530163994,
+   "slew_torque_Nm": 25.948364392385656,
+   "f_torsion_Hz": 12.866520344646451,
+   "windup_arcsec_per_min": 2.3388856560393254,
+   "tilt_arcsec": 52.0881981831171
+  }
+ },
+ "brake_Nm": {
+  "SWB-003": 26.25,
+  "SWB-004": 140.0
+ },
+ "boot": {
+  "Lunette 80 mm + caméra": {
+   "0.3 s, réducteur 2.8 N.m": {
+    "friction_Nm": 7.0,
+    "gravity_Nm": 6.5,
+    "deg_when_brake_closes": 0.0,
+    "final_deg": 0.0
+   },
+   "0.3 s, réducteur 29 N.m": {
+    "friction_Nm": 33.2,
+    "gravity_Nm": 6.5,
+    "deg_when_brake_closes": 0.0,
+    "final_deg": 0.0
+   },
+   "0.5 s, réducteur 2.8 N.m": {
+    "friction_Nm": 7.0,
+    "gravity_Nm": 6.5,
+    "deg_when_brake_closes": 0.0,
+    "final_deg": 0.0
+   },
+   "0.5 s, réducteur 29 N.m": {
+    "friction_Nm": 33.2,
+    "gravity_Nm": 6.5,
+    "deg_when_brake_closes": 0.0,
+    "final_deg": 0.0
+   }
+  },
+  "Newton 150/750": {
+   "0.3 s, réducteur 2.8 N.m": {
+    "friction_Nm": 7.0,
+    "gravity_Nm": 12.2,
+    "deg_when_brake_closes": 9.0,
+    "final_deg": 11.2
+   },
+   "0.3 s, réducteur 29 N.m": {
+    "friction_Nm": 33.2,
+    "gravity_Nm": 12.2,
+    "deg_when_brake_closes": 0.0,
+    "final_deg": 0.0
+   },
+   "0.5 s, réducteur 2.8 N.m": {
+    "friction_Nm": 7.0,
+    "gravity_Nm": 12.2,
+    "deg_when_brake_closes": 24.7,
+    "final_deg": 30.0
+   },
+   "0.5 s, réducteur 29 N.m": {
+    "friction_Nm": 33.2,
+    "gravity_Nm": 12.2,
+    "deg_when_brake_closes": 0.0,
+    "final_deg": 0.0
+   }
+  },
+  "Schmidt-Cassegrain 11\"": {
+   "0.3 s, réducteur 2.8 N.m": {
+    "friction_Nm": 7.0,
+    "gravity_Nm": 25.9,
+    "deg_when_brake_closes": 21.4,
+    "final_deg": 52.1
+   },
+   "0.3 s, réducteur 29 N.m": {
+    "friction_Nm": 33.2,
+    "gravity_Nm": 25.9,
+    "deg_when_brake_closes": 0.0,
+    "final_deg": 0.0
+   },
+   "0.5 s, réducteur 2.8 N.m": {
+    "friction_Nm": 7.0,
+    "gravity_Nm": 25.9,
+    "deg_when_brake_closes": 57.0,
+    "final_deg": 89.6
+   },
+   "0.5 s, réducteur 29 N.m": {
+    "friction_Nm": 33.2,
+    "gravity_Nm": 25.9,
+    "deg_when_brake_closes": 0.0,
+    "final_deg": 0.0
+   }
+  }
+ },
+ "wind_arcsec_per_Nm": {
+  "moins de 3,9 N.m": 20.6,
+  "3,9 à 12 N.m": 14.7,
+  "plus de 12 N.m": 12.9
+ },
+ "enable_net": {
+  "None": {
+   "v_enable": 0.0,
+   "brake_locked": false,
+   "tmc_disabled": false,
+   "teensy_sink_mA": 0.0
+  },
+  "10000": {
+   "v_enable": 1.4972789115646257,
+   "brake_locked": true,
+   "tmc_disabled": false,
+   "teensy_sink_mA": 0.33
+  },
+  "4700": {
+   "v_enable": 1.9749999999999999,
+   "brake_locked": true,
+   "tmc_disabled": false,
+   "teensy_sink_mA": 0.7021276595744681
+  },
+  "2200": {
+   "v_enable": 2.455072463768116,
+   "brake_locked": true,
+   "tmc_disabled": true,
+   "teensy_sink_mA": 1.4999999999999998
+  },
+  "1500": {
+   "v_enable": 2.6588709677419353,
+   "brake_locked": true,
+   "tmc_disabled": true,
+   "teensy_sink_mA": 2.1999999999999997
+  }
+ },
+ "pulley_amplitude_arcsec": 2.7771428571428567,
+ "guided_rms_arcsec": {
+  "Sans PEC": {
+   "mean": 0.641,
+   "min": 0.627,
+   "max": 0.651
+  },
+  "PEC 1 tour, 1 passe": {
+   "mean": 0.893,
+   "min": 0.875,
+   "max": 0.921
+  },
+  "PEC 1 tour, 4 passes": {
+   "mean": 0.86,
+   "min": 0.838,
+   "max": 0.894
+  },
+  "PEC 2 tours, 1 passe": {
+   "mean": 0.872,
+   "min": 0.864,
+   "max": 0.889
+  },
+  "PEC 2 tours, 4 passes": {
+   "mean": 0.824,
+   "min": 0.812,
+   "max": 0.837
+  },
+  "Poulies 4:1, PEC 1 tour, 4 passes": {
+   "mean": 0.828,
+   "min": 0.8,
+   "max": 0.863
+  }
+ },
+ "guided_sensitivity": {
+  "référence": {
+   "mean": 0.641,
+   "min": 0.627,
+   "max": 0.651
+  },
+  "sans harmonique 2 du réducteur": {
+   "mean": 0.618,
+   "min": 0.602,
+   "max": 0.627
+  },
+  "pignon moteur parfait": {
+   "mean": 0.626,
+   "min": 0.615,
+   "max": 0.633
+  },
+  "sans engrènement courroie": {
+   "mean": 0.502,
+   "min": 0.492,
+   "max": 0.512
+  },
+  "sans erreur de micropas": {
+   "mean": 0.579,
+   "min": 0.563,
+   "max": 0.59
+  },
+  "seeing 0,2 arcsec": {
+   "mean": 0.561,
+   "min": 0.555,
+   "max": 0.566
+  },
+  "poses de 1 s": {
+   "mean": 0.688,
+   "min": 0.679,
+   "max": 0.7
+  },
+  "poses de 4 s": {
+   "mean": 0.717,
+   "min": 0.712,
+   "max": 0.723
+  },
+  "dérive 101:1 non corrigée": {
+   "mean": 0.773,
+   "min": 0.76,
+   "max": 0.784
+  }
+ },
+ "pec_unguided": {
+  "Sans PEC": {
+   "table_ideale_pp": 22.4
+  },
+  "PEC 1 tour (actuel)": {
+   "table_ideale_pp": 16.3,
+   "table_enregistree_pp": 16.7
+  },
+  "PEC 2 tours": {
+   "table_ideale_pp": 3.9,
+   "table_enregistree_pp": 5.9
+  },
+  "Poulies 4:1 + PEC 1 tour": {
+   "table_ideale_pp": 3.9,
+   "table_enregistree_pp": 5.8
+  }
+ },
+ "slew_options_Nm": {
+  "12 V, 1 A crête, 2.5 deg/s": 23.6,
+  "12 V, 1 A crête, 4 deg/s": 15.2,
+  "12 V, 1.25 A crête, 2.5 deg/s": 23.6,
+  "12 V, 1.25 A crête, 4 deg/s": 15.2,
+  "19 V, 1 A crête, 2.5 deg/s": 39.2,
+  "19 V, 1 A crête, 4 deg/s": 25.2,
+  "19 V, 1.25 A crête, 2.5 deg/s": 39.2,
+  "19 V, 1.25 A crête, 4 deg/s": 25.2
+ }
+}

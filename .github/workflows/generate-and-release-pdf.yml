@@ -1,77 +1,80 @@
-name: Generate Assembly PDF on every push for test
+name: Build the assembly guide PDFs
 
-# on:
-#   push:
-#     branches:
-#       - '**'      # Runs on every branch push
+# Builds docs/v2/Assembly.md (English) and docs/v2/Assembly.fr.md (French) as PDF files.
+# The result is in the "Artifacts" section of each run. Nothing is published as a release.
 
 on:
   push:
     branches:
       - main
   pull_request:
-    types: [opened, synchronize, reopened]
-    branches:
-      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Relative links of the guides are turned into links to this address in the PDFs.
+  GUIDE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/v2/
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - name: Check out the repository
+        uses: actions/checkout@v6
 
-      - name: Install translate-shell
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y translate-shell
-
-      - name: Create Outputdir
-        run: mkdir -p output htmhOutput
-      
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.x'
 
-      - name: Install Grip
-        run: pip install grip
-
-      - name: Grip Generate PDF from Markdown
-        run: grip docs/v2/Assembly.md --export htmhOutput/Assembly.html
-
-      - name: Translate then produce html
-        run: |
-          ./scripts/smart_translate_md.py --in docs/v2/Assembly.md --out output/Assembly_fr.md --dict scripts/termes.txt
-          grip output/Assembly_fr.md --export htmhOutput/Assembly_fr.html
-
-      - name: Copy Images files
-        run: cp -rv docs/v2/pictures htmhOutput
-        
-      - name: Check content htmhOutput
-        run: ls -l htmhOutput/
-
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
 
-      - name: Install Puppeteer
+      - name: Install the tools
         run: |
-          npm install puppeteer
+          pip install grip
+          npm install --no-save puppeteer http-server
 
-      - name: Convert HTML to PDF with Puppeteer
+      - name: Convert the guides to HTML
         run: |
-          node scripts/convert-to-pdf.js htmhOutput/Assembly.html output/Assembly.pdf 8082
+          mkdir -p html output
+          grip docs/v2/Assembly.md --export html/Assembly.html
+          grip docs/v2/Assembly.fr.md --export html/Assembly.fr.html
+          cp -r docs/v2/pictures html/
 
-      - name: Convert HTML to PDF with Puppeteer (fr)
+      - name: Make the relative links absolute
         run: |
-          node scripts/convert-to-pdf.js htmhOutput/Assembly_fr.html output/Assembly_fr.pdf 8083
-        
-      - name: Upload PDF as artifact
-        uses: actions/upload-artifact@v4
+          python - <<'EOF'
+          import os
+          import re
+          from pathlib import Path
+          from urllib.parse import urljoin
+
+          base = os.environ["GUIDE_URL"]
+
+          def absolute(match):
+              return match.group(1) + urljoin(base, match.group(2)) + match.group(3)
+
+          for page in Path("html").glob("*.html"):
+              html = page.read_text(encoding="utf-8")
+              # Links only (<a href>): pictures stay local, anchors and full addresses are kept.
+              html = re.sub(r'(<a\b[^>]*?\shref=")(?!#|[a-zA-Z][\w+.-]*:|//)([^"]+)(")', absolute, html)
+              page.write_text(html, encoding="utf-8")
+          EOF
+
+      - name: Convert the HTML pages to PDF
+        run: |
+          node scripts/convert-to-pdf.js html/Assembly.html output/Assembly.pdf 8082
+          node scripts/convert-to-pdf.js html/Assembly.fr.html output/Assembly.fr.pdf 8083
+
+      - name: Upload the PDFs
+        uses: actions/upload-artifact@v6
         with:
           name: Assembly-PDF
-          path: |
-            output/*
+          path: output/*.pdf
+          if-no-files-found: error
