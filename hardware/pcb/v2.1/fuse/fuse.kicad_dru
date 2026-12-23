@@ -1,0 +1,9 @@
+(version 1)
+# 12 V copper stays 0.5 mm from the board edge
+(rule "12V to edge"
+  (condition "A.NetClass == 'Power12V'")
+  (constraint edge_clearance (min 0.5mm)))
+# 12 V nets 0.5 mm from any other net
+(rule "12V to other nets"
+  (condition "A.NetClass == 'Power12V' && A.NetName != B.NetName")
+  (constraint clearance (min 0.5mm)))

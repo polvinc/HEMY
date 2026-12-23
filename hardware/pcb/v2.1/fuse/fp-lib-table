@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "fuse_parts")(type "KiCad")(uri "${KIPRJMOD}/fuse_parts.pretty")(options "")(descr "Footprints of the fuse board"))
+)

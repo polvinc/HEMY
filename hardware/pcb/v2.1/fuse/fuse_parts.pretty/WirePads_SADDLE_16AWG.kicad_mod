@@ -1,0 +1,115 @@
+(footprint "WirePads_SADDLE_16AWG"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Saddle output: two 16 AWG wires")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "5b18e869-7bd2-4dd1-81b8-1921f7404253")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WirePads_SADDLE_16AWG"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bace7e75-1ef7-460c-9c09-ec6420bced3b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "562ea8ac-06fb-4a56-8254-6f55899cd1c5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e7362f9e-ad81-486d-9d15-383c354d86e7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.65 -5)
+		(end 1.65 -5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "7ed99d89-c7b9-47fc-a43e-bdec7418c83a")
+	)
+	(fp_line
+		(start -1.65 1.4)
+		(end -1.65 -5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "1c9e3181-c24d-4816-b6d0-831278e2af03")
+	)
+	(fp_line
+		(start 1.65 -5)
+		(end 1.65 1.4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "470445de-4225-451f-bf04-436df09bdfe6")
+	)
+	(fp_line
+		(start 1.65 1.4)
+		(end -1.65 1.4)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "5866d3aa-eebe-4f66-87ec-7a9d0990aaa4")
+	)
+	(pad "1" thru_hole oval
+		(at 0 0)
+		(size 3.3 2.8)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(zone_connect 2)
+		(thermal_bridge_angle 45)
+		(uuid "fc00ea16-3343-46ba-b57f-3a7a82767e9b")
+	)
+	(pad "2" thru_hole rect
+		(at 0 -3.599999)
+		(size 3.3 2.8)
+		(drill 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(zone_connect 2)
+		(thermal_bridge_angle 45)
+		(uuid "bde2eb84-b8c8-418c-a3fd-f81d4f516e0b")
+	)
+	(embedded_fonts no)
+)

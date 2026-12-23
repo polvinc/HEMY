@@ -1,0 +1,19 @@
+PROTOTYPE: computed values, nothing measured.
+Grid model 0.1 mm, 70 um copper on both faces, copper at 70 C
+VIN_RAW   drop {'W1.1': 13.19} mV, loss 138 mW, peak density away from the holes 6.5 A/mm
+VSTAR     drop {'U1.3': 6.85, 'F2.1': 1.45} mV, loss 68 mW, peak density away from the holes 3.7 A/mm
+V_SADDLE  drop {'F1.2': 3.34} mV, loss 25 mW, peak density away from the holes 2.1 A/mm
+V_MOUNT   drop {'F2.2': 11.98} mV, loss 36 mW, peak density away from the holes 3.2 A/mm
+GND       drop {'W2.2': 0.97, 'W3.2': 4.1} mV, loss 20 mW, peak density away from the holes 3.2 A/mm
+Copper loss total 287 mW
+
+Narrowest section of each path (both faces added), found by a minimum cut; heating from IPC-2221, outer layer,
+as if the WHOLE path were that narrow and alone. Neighbouring hot parts are not included: see netlist.md.
+VIN_RAW   10.5 A  IN+ to U1 VIN                      4.2 mm   2 oz: +8.5 K   (1 oz: +27 K)
+VSTAR     10.5 A  U1 VOUT to F1 and F2 together      7.6 mm   2 oz: +3.3 K   (1 oz: +10 K)
+VSTAR      7.5 A  U1 VOUT to F1 alone                7.6 mm   2 oz: +1.5 K   (1 oz: +5 K)
+VSTAR      3.0 A  U1 VOUT to F2 alone                7.6 mm   2 oz: +0.2 K   (1 oz: +1 K)
+V_SADDLE   7.5 A  F1 to SADDLE+                     10.5 mm   2 oz: +0.9 K   (1 oz: +3 K)
+V_MOUNT    3.0 A  F2 to IN1+                         2.0 mm   2 oz: +1.7 K   (1 oz: +5 K)
+GND        7.5 A  SADDLE- to IN-                    11.0 mm   2 oz: +0.8 K   (1 oz: +3 K)
+GND        3.0 A  IN1- to IN-                        2.2 mm   2 oz: +1.5 K   (1 oz: +5 K)
