@@ -65,7 +65,8 @@ Multimeter, nothing connected:
 | Right-hand clip of F1 and right-hand clip of F2 | 0 ohm |
 | Left-hand clip of F1 and SADDLE +; left-hand clip of F2 and IN1 + | 0 ohm |
 | IN -, SADDLE -, IN1 - | 0 ohm between them |
-| Any wire and the chassis of the mount, once fitted | no continuity |
+| Any wire and the chassis of the mount, once fitted. Touch **bare metal**, a thread or a brass spacer: anodised aluminium does not conduct and gives a false pass | no continuity |
+| Once wired in the mount, F1 and F2 fitted, nothing plugged into the saddle: a contact of F1 and of F2 (red lead), and IN - (black lead) | no lasting beep. A test at the XT60 or at IN + does not see a short circuit after U1: the module hides it |
 
 ## First power-up
 
@@ -75,7 +76,7 @@ On a bench, with a supply set to 13 V and limited to 0.5 A, the saddle and the m
 2. No fuse. **Reversed** polarity on IN: no current, and the right-hand clips not more than 0.1 V below IN -. If current flows, U1 is turned round or damaged.
 3. F2 (5 A) in: 13 V on IN1 +, plus on the wire that goes to pin 2 of IN1. Pin 1, the square one, is minus.
 4. F1 in: 13 V on SADDLE +. **10 A only with the v2.2 saddle, 3 A with the v2.0 saddle.**
-5. Unplug, connect the saddle and the main board, then load the saddle step by step. After one hour at the current you will really use, the board must stay below 60 C; stop if it goes above.
+5. Unplug, connect the saddle and the main board, then load the saddle step by step. After one hour at the current you will really use, the board must stay below 60 C; stop if it goes above. By the rough estimate below, it already reaches 60 C at 10.5 A when the air around it is at 15 C: measure, and use less current if needed.
 6. In use: 12 V systems only (11 to 15 V), never 19 V, and always a 15 A fuse in the supply cable, close to the battery. **Unplug the mount before touching a fuse.**
 
 ## Heat

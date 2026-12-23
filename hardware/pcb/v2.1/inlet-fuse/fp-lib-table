@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "inlet_parts")(type "KiCad")(uri "${KIPRJMOD}/inlet_parts.pretty")(options "")(descr "Footprints of the inlet fuse board"))
+)

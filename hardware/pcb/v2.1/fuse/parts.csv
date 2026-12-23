@@ -7,7 +7,7 @@ F2,"MINI fuse 5 A 32 V, tan, mount",Littelfuse 0297005 (MINI 297),1,C151093,Plus
 U1,Ideal diode module 4-60 V 20 A,Pololu 5388,1,,Not found at LCSC; buy from Pololu or a dealer. Mind the direction: IN and OUT marks
 U1 (links),"Solid bare copper wire 1.6 to 1.8 mm diameter, 5 mm long (offcut of 14 AWG or 2.5 mm2 house wire)",generic,4,,Joins the module to the board
 D1,"TVS 18 V unidirectional 600 W, SMB (DO-214AA)","SMBJ18A (Littelfuse, Vishay or equal)",1,C168805,LCSC number is the MDD version; NOT SMBJ18CA
-W1 W2,"Silicone wire 16 AWG tinned copper, 3.0 mm outside, red and black",generic,1,,Lengths in the wiring guide
-W3,"Silicone wire 18 AWG tinned copper, red and black",generic,1,,Lengths in the wiring guide
+W1 W2,"Silicone wire 16 AWG tinned copper, 3.0 mm outside, red and black",generic,1,,Lengths in the v2.1 guide
+W3,"Silicone wire 18 AWG tinned copper, red and black",generic,1,,Lengths in the v2.1 guide
 H1 H2,M3x4 button head screw (ISO 7380) and M3 low nut (ISO 4035),generic,2,,The nuts sit in the printed cradle; nothing is drilled in the mount
-C1 (not on this board),"100 uF 35 V capacitor, soldered at IN1 on the main board",-,0,,No part of 5.8 mm or less found: its place on the board stays empty
+C1 (not on this board),"100 uF 35 V capacitor, soldered on the lead to the main board, next to the IN1 plug, with the 10 uF 50 V ceramic one",-,0,,No part of 5.8 mm or less found: its place on the board stays empty

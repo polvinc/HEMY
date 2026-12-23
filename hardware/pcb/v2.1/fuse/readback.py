@@ -33,7 +33,8 @@ Multimeter, nothing connected:
 | Right-hand clip of F1 and right-hand clip of F2 | 0 ohm |
 | Left-hand clip of F1 and SADDLE +; left-hand clip of F2 and IN1 + | 0 ohm |
 | IN -, SADDLE -, IN1 - | 0 ohm between them |
-| Any wire and the chassis of the mount, once fitted | no continuity |
+| Any wire and the chassis of the mount, once fitted. Touch **bare metal**, a thread or a brass spacer: anodised aluminium does not conduct and gives a false pass | no continuity |
+| Once wired in the mount, F1 and F2 fitted, nothing plugged into the saddle: a contact of F1 and of F2 (red lead), and IN - (black lead) | no lasting beep. A test at the XT60 or at IN + does not see a short circuit after U1: the module hides it |
 
 ## First power-up
 
@@ -43,7 +44,7 @@ On a bench, with a supply set to 13 V and limited to 0.5 A, the saddle and the m
 2. No fuse. **Reversed** polarity on IN: no current, and the right-hand clips not more than 0.1 V below IN -. If current flows, U1 is turned round or damaged.
 3. F2 (5 A) in: 13 V on IN1 +, plus on the wire that goes to pin 2 of IN1. Pin 1, the square one, is minus.
 4. F1 in: 13 V on SADDLE +. **10 A only with the v2.2 saddle, 3 A with the v2.0 saddle.**
-5. Unplug, connect the saddle and the main board, then load the saddle step by step. After one hour at the current you will really use, the board must stay below 60 C; stop if it goes above.
+5. Unplug, connect the saddle and the main board, then load the saddle step by step. After one hour at the current you will really use, the board must stay below 60 C; stop if it goes above. By the rough estimate below, it already reaches 60 C at 10.5 A when the air around it is at 15 C: measure, and use less current if needed.
 6. In use: 12 V systems only (11 to 15 V), never 19 V, and always a 15 A fuse in the supply cable, close to the battery. **Unplug the mount before touching a fuse.**
 
 ## Heat
@@ -104,10 +105,10 @@ BOM = [
  ('U1', 'Ideal diode module 4-60 V 20 A', 'Pololu 5388', 1, '', 'Not found at LCSC; buy from Pololu or a dealer. Mind the direction: IN and OUT marks'),
  ('U1 (links)', 'Solid bare copper wire 1.6 to 1.8 mm diameter, 5 mm long (offcut of 14 AWG or 2.5 mm2 house wire)', 'generic', 4, '', 'Joins the module to the board'),
  ('D1', 'TVS 18 V unidirectional 600 W, SMB (DO-214AA)', 'SMBJ18A (Littelfuse, Vishay or equal)', 1, 'C168805', 'LCSC number is the MDD version; NOT SMBJ18CA'),
- ('W1 W2', 'Silicone wire 16 AWG tinned copper, 3.0 mm outside, red and black', 'generic', 1, '', 'Lengths in the wiring guide'),
- ('W3', 'Silicone wire 18 AWG tinned copper, red and black', 'generic', 1, '', 'Lengths in the wiring guide'),
+ ('W1 W2', 'Silicone wire 16 AWG tinned copper, 3.0 mm outside, red and black', 'generic', 1, '', 'Lengths in the v2.1 guide'),
+ ('W3', 'Silicone wire 18 AWG tinned copper, red and black', 'generic', 1, '', 'Lengths in the v2.1 guide'),
  ('H1 H2', 'M3x4 button head screw (ISO 7380) and M3 low nut (ISO 4035)', 'generic', 2, '', 'The nuts sit in the printed cradle; nothing is drilled in the mount'),
- ('C1 (not on this board)', '100 uF 35 V capacitor, soldered at IN1 on the main board', '-', 0, '', 'No part of 5.8 mm or less found: its place on the board stays empty')]
+ ('C1 (not on this board)', '100 uF 35 V capacitor, soldered on the lead to the main board, next to the IN1 plug, with the 10 uF 50 V ceramic one', '-', 0, '', 'No part of 5.8 mm or less found: its place on the board stays empty')]
 refs = {f.GetReference() for f in fps}; named = {w for r in BOM for w in r[0].replace('(', ' ').replace(')', ' ').split()}
 assert refs <= named, refs - named
 with open(H + '/parts.csv', 'w', newline='') as o:

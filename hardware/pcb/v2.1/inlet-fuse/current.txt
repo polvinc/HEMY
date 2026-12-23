@@ -1,0 +1,25 @@
+PROTOTYPE: computed values, nothing measured.
+Grid model 0.05 mm, 70 um copper on both faces, copper at 70 C
+
+10.5 A
+IN   drop 2.83 mV, loss 30 mW (legs of the holder included), peak density away from the holes 1.2 A/mm
+OUT  drop 2.83 mV, loss 30 mW (legs of the holder included), peak density away from the holes 1.2 A/mm
+Copper loss total 59 mW
+
+16.5 A
+IN   drop 4.45 mV, loss 73 mW (legs of the holder included), peak density away from the holes 1.9 A/mm
+OUT  drop 4.45 mV, loss 73 mW (legs of the holder included), peak density away from the holes 1.9 A/mm
+Copper loss total 147 mW
+
+Narrowest section of each path (both faces added), found by a minimum cut; heating from IPC-2221, outer layer,
+as if the WHOLE path were that narrow and alone. The heat of the fuse is not included: see below.
+IN   10.5 A  wire IN to fuse contact     10.3 mm   2 oz: +2.0 K   (1 oz: +6 K)
+OUT  10.5 A  fuse contact to wire OUT    10.3 mm   2 oz: +2.0 K   (1 oz: +6 K)
+IN   16.5 A  wire IN to fuse contact     10.3 mm   2 oz: +5.5 K   (1 oz: +17 K)
+OUT  16.5 A  fuse contact to wire OUT    10.3 mm   2 oz: +5.5 K   (1 oz: +17 K)
+
+ROUGH estimate for the whole part in still air, good to a factor of 1.5 at best: heat of the fuse and of its contacts
+(5.5 to 9 mohm in all, contacts assumed), 10 W/m2K on 10 cm2, and two 16 AWG wires that carry the same current.
+In a closed box the air round the part is itself warmer than the air outside: add that.
+10.5 A  fuse and contacts 0.6 to 1.0 W, about +36 to +52 K above the air round the part
+16.5 A  fuse and contacts 1.5 to 2.5 W, about +89 to +130 K above the air round the part
