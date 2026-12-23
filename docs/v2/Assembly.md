@@ -66,8 +66,8 @@ ___
 **Parts:**  
 - A01 – Main Frame A (x1)  
 - C10 – Square Corner Screw M4 (x2)  
-- S19 – M4x8 Screws (x2)  
-- S06 – M3x30 Screws (x7)  
+- S20 – M4x8 Screws (x2)  
+- S14 – M3x30 Button Head Screws (x7)  
 - S02 – M3 Washers (x7)  
 - S10 – M3 Nuts (x7)
 
@@ -180,9 +180,11 @@ ___
 - C02 – Pulley GT2 20T (x1)  
 - C07 – NEMA17 Motor (x1)  
 - C11 – Spacer M3x21mm FM (x3)  
+- S12 – M3x12 Screws (x3)  
 - S15 – M3x35 Screws (x3)  
-- S06 – M3x16 Screws (x2)  
-- S10 – M3 Nuts (x4)
+- S13 – M3x16 Screws (x2)  
+- S02 – M3 Washers (x3)  
+- S10 – M3 Nuts (x3)
 
 **Instructions:**  
 This is the most delicate step — take your time!
@@ -228,10 +230,10 @@ ___
 **Parts:**
 - A02 – Main Frame B (x1)  
 - C10 – Square Corner Screw M4 (x6)  
-- S19 – M4x10 Screws (x6)
+- S18 – M4x10 Screws (x6)
 
 **Instructions:**  
-Attach all six M4 corner cubes (C10) to the Main Frame B (A02) using M4x8 screws.
+Attach all six M4 corner cubes (C10) to the Main Frame B (A02) using M4x10 screws.
 
 ___
 
@@ -243,7 +245,7 @@ ___
 </div>
 
 **Parts:**
-- S06 – M3x30 Screws (x9)  
+- S14 – M3x30 Button Head Screws (x9)  
 - S02 – M3 Washers (x9)  
 - S10 – M3 Nuts (x9)
 
@@ -274,7 +276,7 @@ ___
 - C02 – Pulley GT2 20T (x1)  
 - C03 – GT2 Belt 166mm (x1)  
 - C11 – Spacer M3x21mm FM (x3)
-- S16 - Socket button head M3x12 (x3)
+- S12 - Socket button head M3x12 (x3)
 
 **Instructions:**  
 Mount the GT2 20T pulley onto the NEMA17 motor shaft. Add the three 21mm spacers and fit the 166mm GT2 belt.
@@ -338,7 +340,7 @@ ___
 - B01 – Dovetail PCB Cover (x1)  
 - PCB07 – Dovetail passthrough board (experimental)  
 - A09 – Vixen/Losmandy Dovetail (x1)
-- S18 – M4x10 Screws (x2)
+- M3 Button Head Screws (x2) – the two cover holes in A09 are tapped M3
 
 **Instructions:**  
 Position the passthrough PCB onto the dovetail (A09) and secure the 3D-printed cover (B01) as shown.
@@ -354,10 +356,12 @@ ___
 </div>
 
 **Parts:**
-- S06 – M3x30 Screws (x2)
+- S06 – M3x30 Screws (x11)
 
 **Instructions:**  
 Route the cables through the reducer’s central cutout, then secure the dovetail (A09) to the DEC reducer using M3x30 screws.
+
+> ⚠️ This joint carries the telescope: **fit one screw in every hole of the dovetail**. The current A09 has 11 holes ([drawing](../../hardware/step/v2.0/HEMY2%20-%20Dovetail%20-%20Drawing.pdf)). The dovetail shown in the photo has 6.
 
 ___
 
@@ -390,7 +394,7 @@ ___
 
 **Parts:**
 - A04 – Lateral Plate B (x1)  
-- S19 – M4x8 Screws (as needed)
+- S19 – M4x6 Screws (x3)
 
 **Instructions:**  
 Attach the lateral plate (A04) to the RA/DEC frame to complete the squared bracket. Once aligned, tighten all previously loose screws to secure the overall structure.
@@ -477,6 +481,11 @@ ___
 - [ ] All PCBs are installed and correctly connected
 - [ ] No stray cables or obstructing elements
 - [ ] RA and DEC axes can rotate freely with appropriate torque on motors
+- [ ] A stop screw is fitted at each end of the telescope's own dovetail bar, so that it cannot slide out if both knobs loosen
+
+### ⚠️ Before every session: balance the tube in DEC
+
+The DEC axis has **no brake**, and both motors stay off after power-up until the first motion or tracking command. With the power off, let DEC turn gently by hand: if the tube swings to one side, bring it back upright, **hold it firmly**, loosen the knobs, slide it a little, tighten both knobs, and try again until it stays put in any direction. Never loosen the knobs without holding the tube. Hold it until tracking has started.
 
 ___
 
@@ -485,7 +494,7 @@ ___
 HEMY is designed to run with **OnStepX**, an open-source controller firmware for astronomical mounts. Flashing the firmware is simple, but depends on your hardware configuration (Teensy, STM32, ESP32, etc).
 
 ### Basic Steps:
-1. **Download OnStepX** from the [official GitHub repository](https://github.com/hjd1964/OnStepX)
+1. **Get the firmware from this repository**: [`software/v2.0/OnStepX`](../../software/v2.0/OnStepX). Do not use the official OnStepX repository: its current version rejects the HEMY `Config.h`
 2. **Open the firmware** in [PlatformIO](https://platformio.org/) (VSCode plugin)
 3. **Edit `Config.h` and `Board.h`** to match your HEMY configuration (stepper drivers, gear ratios, brake, etc)
 4. Connect your board via USB

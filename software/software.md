@@ -15,13 +15,13 @@ You'll next need to install libraries to support some of the devices you'll be u
 * TinyGPSPlusPlus, latest version
 + TMCStepper
 
-## Download the OnStepX Code
-Browse to https://github.com/hjd1964/OnStepX to download the OnStepX code.  As of this writing (15 Feb 25), the latest release published is 10.24c, and you must use at least version 10.24i.  If there's a release more recent than 10.24i on the Releases page, you can download and use that.  Otherwise, click the green **Code** button to download a `.zip` file of the repository.  Unzip, and rename its folder to `OnStepX` (it will likely default to `OnStepX-main`).
+## Get the HEMY firmware
+Download this repository (green **Code** button, then **Download ZIP**) and open the [`software/v2.0/OnStepX`](v2.0/OnStepX) folder.  It contains OnStepX 10.25i with the HEMY `Config.h` already in place.
 
-Also, download the [Config.h](https://github.com/polvinc/HEMY/blob/main/software/v2.0/OnStepX/Config.h) file from this repository.  Place it in the `OnStepX` folder, overwriting the copy that's already there.
+Do not download OnStepX from its official repository for HEMY: its current version rejects this `Config.h` and does not compile.  Do not flash the `.hex` files found in the `build` folder either: they are older than `Config.h`.
 
 ## Flash the Firmware
-You'll need to prepare your hardware.  Install the Teensy MicroMod onto the main board and secure it in place with an M3x6 screw.  Connect the board to 12-24V DC power.  Plug in a USB cable from your computer to the board.  Turn on the power switch on the board.  The white LED on the board should turn on, and after a moment, the blue LED on the Teensy should also turn on.  The Arduino IDE should recognize that a `Teensy MicroMod` is connected.
+You'll need to prepare your hardware.  Install the Teensy MicroMod onto the main board and secure it in place with an M3x6 screw.  Connect the board to 12V DC power (19V maximum, and never 24V: the input protection cuts off at about 24.5V).  Plug in a USB cable from your computer to the board.  Turn on the power switch on the board.  The white LED on the board should turn on, and after a moment, the blue LED on the Teensy should also turn on.  The Arduino IDE should recognize that a `Teensy MicroMod` is connected.
 
 To compile and flash the firmware, either click the Upload button in the code window (the arrow in the upper-left corner), or go to Sketch -> Upload.  Compilation and uploading will take a few moments, after which the Teensy will reset.
 

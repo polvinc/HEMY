@@ -67,8 +67,8 @@ Remarque: vous avez besoin de l'outil T01 (clé Allen).
 **Parties:**
 - A01 - Frame principale A (X1)
 - C10 - Vis d'angle carré M4 (x2)
-- S19 - Vis M4X8 (x2)
-- S06 - Vis M3X30 (X7)
+- S20 - Vis M4X8 (x2)
+- S14 - Vis M3X30 à tête bombée (X7)
 - S02 - rondelles M3 (X7)
 - S10 - M3 NUTS (X7)
 
@@ -183,9 +183,11 @@ Montez le frein (C15) sur sa plaque de support supérieure (A07) à l'aide de tr
 - C02 - Pulley GT2 20T (x1)
 - C07 - moteur NEMA17 (X1)
 - C11 - Spacer M3X21mm FM (x3)
-- S15 - Vis M3X35 (x2)
-- S06 - Vis M3X30 (x2)
-- S10 - M3 NUTS (X4)
+- S12 - Vis M3X12 (x3)
+- S15 - Vis M3X35 (x3)
+- S13 - Vis M3X16 (x2)
+- S02 - Rondelles M3 (x3)
+- S10 - Écrous M3 (x3)
 
 **Instructions:**
 C'est l'étape la plus délicate - prenez votre temps!
@@ -230,10 +232,10 @@ Comme à l'étape 1, fixez la poulie principale 70T au deuxième réducteur harm
 **Parties:**
 - A02 - Frame principale B (x1)
 - C10 - Vis d'angle carré M4 (x6)
-- C19 - M48 Screvs (HS)
+- S18 - Vis M4X10 (x6)
 
 **Instructions:**
-Fixez les six cubes d'angle M4 (C10) au cadre principal B (A02) à l'aide de vis M4X8.
+Fixez les six cubes d'angle M4 (C10) au cadre principal B (A02) à l'aide de vis M4X10.
 
 ---
 
@@ -245,7 +247,7 @@ Fixez les six cubes d'angle M4 (C10) au cadre principal B (A02) à l'aide de vis
 </div>
 
 **Parties:**
-- S06 - Vis M3X30 (X9)
+- S14 - Vis M3X30 à tête bombée (X9)
 - S02 - Laveuses M3 (X9)
 - S10 - M3 NUTS (X9)
 
@@ -276,7 +278,7 @@ Une fois aligné et fixé, retirez les deux vis à marquage bleu du réducteur (
 - C02 - Pulley GT2 20T (x1)
 - C03 - ceinture GT2 166 mm (x1)
 - C11 - Spacer M3X21mm FM (x3)
-- S16 - tête de bouton de douille M3X5 (x3)
+- S12 - Vis M3X12 à tête bombée (x3)
 
 **Instructions:**
 Montez la poulie GT2 20T sur l'arbre du moteur NEMA17. Ajouter les trois entretoises de 21 mm et installer la ceinture GT2 de 166 mm.
@@ -340,6 +342,7 @@ Positionnez les sous-assemblages RA et DEC pour former un angle droit (90 °) en
 - B01 - Couverture de PCB en queue de doute (X1)
 - PCB07 - Carte de pashrough Dovetail (expérimental)
 - A09 - Vixen / Losmandy Dovetail (X1)
+- Vis M3 à tête bombée (x2) - les deux trous du capot dans A09 sont taraudés M3
 
 **Instructions:**
 Positionnez le PCB Passthrough sur l'adaptation (A09) et fixez la couverture imprimée en 3D (B01) comme indiqué.
@@ -353,10 +356,12 @@ Positionnez le PCB Passthrough sur l'adaptation (A09) et fixez la couverture imp
 </div>
 
 **Parties:**
-- S06 - Vis M3X30 (x2)
+- S06 - Vis M3X30 (x11)
 
 **Instructions:**
 Rachetez les câbles à travers la découpe centrale du réducteur, puis fixez la queue d'aronde (A09) vers le réducteur DEC à l'aide de vis M3X30.
+
+> ⚠️ Cette liaison porte le télescope : **une vis dans chaque perçage de la queue d'aronde**. La version actuelle de A09 a 11 perçages ([plan](../../hardware/step/v2.0/HEMY2%20-%20Dovetail%20-%20Drawing.pdf)). Celle de la photo en a 6.
 
 ---
 
@@ -389,7 +394,7 @@ Insérez les deux pinces (A10) dans la queue d'aronde (A09), fixez-les à l'aide
 
 **Parties:**
 - A04 - Plaque latérale B (x1)
-- S19 - Vis M4X8 (au besoin)
+- S19 - Vis M4X6 (x3)
 
 **Instructions:**
 Fixez la plaque latérale (A04) au cadre RA / DEC pour compléter le support carré. Une fois aligné, serrez toutes les vis auparavant lâches pour fixer la structure globale.
@@ -474,6 +479,11 @@ Installez la bride de sortie (A11) sur le réducteur RA. Ensuite, montez en tout
 - [] Tous les PCB sont installés et correctement connectés
 - [] pas de câbles errants ou d'éléments obstrués
 - [] Les axes RA et DEC peuvent tourner librement avec un couple approprié sur les moteurs
+- [] Une vis d'arrêt est montée à chaque bout de la queue d'aronde du télescope, pour qu'elle ne puisse pas glisser si les deux molettes se desserrent
+
+### ⚠️ Avant chaque session : équilibrer le tube en DEC
+
+L'axe DEC **n'a pas de frein**, et les deux moteurs restent coupés après la mise sous tension jusqu'à la première commande de mouvement ou de suivi. Courant coupé, laisser tourner doucement DEC à la main : si le tube part d'un côté, le ramener à la verticale, **le tenir fermement**, desserrer les molettes, le faire glisser un peu, resserrer les deux molettes et recommencer jusqu'à ce qu'il reste en place dans toutes les positions. Ne jamais desserrer les molettes sans tenir le tube. Le tenir jusqu'au départ du suivi.
 
 ---
 
@@ -482,7 +492,7 @@ Installez la bride de sortie (A11) sur le réducteur RA. Ensuite, montez en tout
 Hemy est conçu pour fonctionner avec ** onstepx **, un firmware de contrôleur open source pour les supports astronomiques. Le clignotement du firmware est simple, mais dépend de votre configuration matérielle (Teensy, STM32, ESP32, etc.).
 
 ### Étapes de base:
-1. **Download OnStepX** from the [Référentiel officiel de GitHub](https://github.com/hjd1964/OnStepX)
+1. **Récupérer le firmware dans ce dépôt** : [`software/v2.0/OnStepX`](../../software/v2.0/OnStepX). Ne pas utiliser le dépôt officiel OnStepX : sa version actuelle refuse le `Config.h` de HEMY
 2. **Open the firmware** in [Plateforme](https://platformio.org/) (VSCode plugin)
 3. ** Modifier __code0__ et __code1 __ ** pour correspondre à votre configuration hémy (conducteurs de stepper, ratios de vitesse, frein, etc.)
 4. Connectez votre planche via USB
