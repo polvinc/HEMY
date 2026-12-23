@@ -7,7 +7,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
 ### Added
 
 - Design of three upgrade kits for existing v2.0 mounts. They can be fitted independently, and they have not been built or tested yet. See the [kits overview](docs/kits/README.md).
-  - **v2.1:** new RA base flange with a high-current power inlet, and a fuse board that clips behind the bottom plate.
+  - **v2.1:** new RA base flange with a high-current power inlet, a 15 A fuse right behind this inlet, and a fuse board that clips behind the bottom plate. The fuse of the supply cable stays mandatory. Inside the mount, the input connector has three contacts and the saddle connector has two: they are meant not to fit together.
   - **v2.2:** new dovetail saddle with better connectors, in 7075-T6 aluminium.
   - **v2.3:** quieter slews, with settings, an optional motor and damping.
   - The kits do **not** raise the payload of the mount. Kits v2.1 and v2.2 accept 15 V at most, never 19 V.

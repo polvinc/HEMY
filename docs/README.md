@@ -20,7 +20,7 @@ The kits bolt onto an existing v2.0 mount. You can fit one without the others. T
 
 | Kit | What it changes | Guide |
 |---|---|---|
-| v2.1 | New RA base flange with a high-current power inlet | [English](kits/v2.1-base-flange.md) – [français](kits/v2.1-base-flange.fr.md) |
+| v2.1 | New RA base flange with a high-current power inlet, and fuses | [English](kits/v2.1-base-flange.md) – [français](kits/v2.1-base-flange.fr.md) |
 | v2.2 | New dovetail saddle with better connectors | [English](kits/v2.2-saddle.md) – [français](kits/v2.2-saddle.fr.md) |
 | v2.3 | Quieter slews: settings, optional motor and damping | [English](kits/v2.3-quiet.md) – [français](kits/v2.3-quiet.fr.md) |
 
@@ -40,8 +40,8 @@ Prototypes: never made, never tested.
 
 | Files | Contents |
 |---|---|
-| [hardware/step/v2.1](../hardware/step/v2.1) | Kit v2.1: base flange, cable tube, connector cover, cradle of the fuse board, wire guard, insulating sheet, complete kit |
-| [hardware/pcb/v2.1](../hardware/pcb/v2.1/README.md) | Kit v2.1: fuse board |
+| [hardware/step/v2.1](../hardware/step/v2.1) | Kit v2.1: base flange, cable tube, connector cover, inlet fuse box with its roof and its cap, cradle of the fuse board, wire guard, insulating sheet, complete kit |
+| [hardware/pcb/v2.1](../hardware/pcb/v2.1/README.md) | Kit v2.1: fuse board, and small board of the inlet fuse |
 | [hardware/step/v2.2](../hardware/step/v2.2) | Kit v2.2: saddle, stop plate, cable tube, connector drawer, complete kit |
 | [hardware/pcb/v2.2](../hardware/pcb/v2.2/README.md) | Kit v2.2: 12 V board and USB board of the saddle |
 

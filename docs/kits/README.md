@@ -13,7 +13,7 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 
 | Kit | What you change | What it is meant to improve | Mount to open |
 |---|---|---|---|
-| [v2.1 – base flange](v2.1-base-flange.md) | The flange under the mount, plus a small fuse board inside | High-current power inlet (XT60) on the part that does not turn, with an arm that holds the cable; a fuse for the saddle and one for the mount | Bottom plate |
+| [v2.1 – base flange](v2.1-base-flange.md) | The flange under the mount, with a fuse in a small box on its side, plus a small fuse board inside | High-current power inlet (XT60) on the part that does not turn, with an arm that holds the cable; a fuse right behind the inlet, one for the saddle and one for the mount | Bottom plate |
 | [v2.2 – saddle](v2.2-saddle.md) | The dovetail saddle | Real 12 V outlets, USB-C for cables that lock with screws, stops for the telescope bar, saddle fixed by all its screws | Bottom and top plates |
 | [v2.3 – quiet](v2.3-quiet.md) | Settings; then, if you want, the motors and some damping sheet | No more whistle during slews, weaker motor tone | Nothing for the settings. For the RA motor: bottom plate, top plate and lateral plate A |
 
@@ -26,15 +26,16 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 ## Which fuses, which current?
 
 - **F0** is on the supply cable, less than 20 cm from the + of the battery.
-- **F1** protects the saddle. With kit v2.1, it is on the fuse board, inside the body. Without this kit, it is an in-line fuse on the + wire between the saddle and IN1, the internal 12 V connector of the main board.
+- **F1** protects the saddle. With kit v2.1, it is on the fuse board, inside the mount. Without this kit, it is an in-line fuse on the + wire between the saddle and IN1, the internal 12 V connector of the main board.
 - **F2** protects the mount. It is also on the fuse board. Without kit v2.1 there is no F2: F0 does this job.
+- **F3** exists only with kit v2.1. It is right behind the inlet, in a small box with a blue cap on the side of the flange. It protects the wires inside the mount, up to the fuse board. It does not protect the supply cable: **F3 does not replace F0.**
 
-| Your mount | Inlet | F0, supply cable | F1, saddle | F2, mount | Saddle, continuous |
-|---|---|---|---|---|---|
-| v2.0 | 5.5 × 2.1 mm jack | 5 A | 3 A, in line | – | about 2.4 A |
-| v2.1 only | XT60 | 15 A | **3 A** | 5 A | about 2.4 A |
-| v2.2 only | 5.5 × 2.1 mm jack | **5 A** | **3 A, in line** | – | about 2.4 A |
-| v2.1 + v2.2 | XT60 | 15 A | **10 A** | 5 A | **7.5 A** |
+| Your mount | Inlet | F0, supply cable | F3, inlet | F1, saddle | F2, mount | Saddle, continuous |
+|---|---|---|---|---|---|---|
+| v2.0 | 5.5 × 2.1 mm jack | 5 A | – | 3 A, in line | – | about 2.4 A |
+| v2.1 only | XT60 | 15 A | 15 A | **3 A** | 5 A | about 2.4 A |
+| v2.2 only | 5.5 × 2.1 mm jack | **5 A** | – | **3 A, in line** | – | about 2.4 A |
+| v2.1 + v2.2 | XT60 | 15 A | 15 A | **10 A** | 5 A | **7.5 A** |
 
 Kit v2.3 changes nothing in this table.
 
@@ -42,8 +43,8 @@ Why only 3 A while one old part remains: the old flange board and the old saddle
 
 > [!WARNING]
 > - **12 V systems only, 11 to 15 V.** With these kits the saddle outlets receive the supply voltage directly. A 19 V supply would send 19 V to your camera.
-> - **F0 is not optional.** Inside the mount, the wires before the fuse board are protected by F0 alone.
-> - **Never plug a battery pack straight into the mount.** Many model-aircraft packs have an XT60 that fits the inlet. Without F0, a short circuit would make the wires red hot inside the mount. LiPo and Li-ion packs of four cells or more in series also exceed 15 V: a charged four-cell pack gives 16.8 V.
+> - **F0 is not optional.** It is the only fuse that protects the supply cable, even with kit v2.1. Without this kit, it is also the only fuse in front of the main board.
+> - **Never plug a battery pack straight into the mount.** Many model-aircraft packs have an XT60 that fits the inlet. With kit v2.1, F3 limits the damage, but in a short circuit a very strong pack can give more than the 1000 A that this fuse can break. LiPo and Li-ion packs of four cells or more in series also exceed 15 V: a charged four-cell pack gives 16.8 V, and a fuse does not stop a voltage that is too high.
 > - Always unplug the supply before you open the mount. The mount switch does not cut the saddle.
 
 ## Firmware options

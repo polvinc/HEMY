@@ -13,7 +13,7 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 
 | Kit | Ce que vous changez | Ce qu'il doit améliorer | Ce qu'il faut ouvrir |
 |---|---|---|---|
-| [v2.1 – bride de base](v2.1-base-flange.fr.md) | La bride sous la monture, plus une petite carte à fusibles à l'intérieur | Une prise d'alimentation pour courant élevé (XT60) sur la partie qui ne tourne pas, avec un bras qui retient le câble ; un fusible pour la platine et un pour la monture | Plaque inférieure |
+| [v2.1 – bride de base](v2.1-base-flange.fr.md) | La bride sous la monture, avec un fusible dans un petit boîtier sur son côté, plus une petite carte à fusibles à l'intérieur | Une prise d'alimentation pour courant élevé (XT60) sur la partie qui ne tourne pas, avec un bras qui retient le câble ; un fusible juste derrière la prise, un pour la platine et un pour la monture | Plaque inférieure |
 | [v2.2 – platine](v2.2-saddle.fr.md) | La platine à queue d'aronde | De vraies sorties 12 V, une prise USB-C pour les câbles qui se verrouillent par des vis, des butées pour la queue d'aronde du télescope, une platine tenue par toutes ses vis | Plaques inférieure et supérieure |
 | [v2.3 – silence](v2.3-quiet.fr.md) | Des réglages ; puis, si vous le voulez, les moteurs et un peu de feuille amortissante | Plus de sifflement pendant les pointages, un son des moteurs plus faible | Rien pour les réglages. Pour le moteur AD : plaque inférieure, plaque supérieure et plaque latérale A |
 
@@ -26,15 +26,16 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 ## Quels fusibles, quel courant ?
 
 - **F0** est sur le câble d'alimentation, à moins de 20 cm du + de la batterie.
-- **F1** protège la platine. Avec le kit v2.1, il est sur la carte à fusibles, dans le boîtier. Sans ce kit, c'est un fusible en ligne, monté sur le fil + entre la platine et IN1, le connecteur 12 V interne de la carte principale.
+- **F1** protège la platine. Avec le kit v2.1, il est sur la carte à fusibles, dans la monture. Sans ce kit, c'est un fusible en ligne, monté sur le fil + entre la platine et IN1, le connecteur 12 V interne de la carte principale.
 - **F2** protège la monture. Il est aussi sur la carte à fusibles. Sans le kit v2.1, il n'y a pas de F2 : c'est F0 qui joue ce rôle.
+- **F3** n'existe qu'avec le kit v2.1. Il est juste derrière la prise, dans un petit boîtier à capot bleu, sur le côté de la bride. Il protège les fils dans la monture, jusqu'à la carte à fusibles. Il ne protège pas le câble d'alimentation : **F3 ne remplace pas F0.**
 
-| Votre monture | Prise d'alimentation | F0, câble d'alimentation | F1, platine | F2, monture | Platine, en continu |
-|---|---|---|---|---|---|
-| v2.0 | jack 5,5 × 2,1 mm | 5 A | 3 A, en ligne | – | environ 2,4 A |
-| v2.1 seul | XT60 | 15 A | **3 A** | 5 A | environ 2,4 A |
-| v2.2 seul | jack 5,5 × 2,1 mm | **5 A** | **3 A, en ligne** | – | environ 2,4 A |
-| v2.1 + v2.2 | XT60 | 15 A | **10 A** | 5 A | **7,5 A** |
+| Votre monture | Prise d'alimentation | F0, câble d'alimentation | F3, entrée | F1, platine | F2, monture | Platine, en continu |
+|---|---|---|---|---|---|---|
+| v2.0 | jack 5,5 × 2,1 mm | 5 A | – | 3 A, en ligne | – | environ 2,4 A |
+| v2.1 seul | XT60 | 15 A | 15 A | **3 A** | 5 A | environ 2,4 A |
+| v2.2 seul | jack 5,5 × 2,1 mm | **5 A** | – | **3 A, en ligne** | – | environ 2,4 A |
+| v2.1 + v2.2 | XT60 | 15 A | 15 A | **10 A** | 5 A | **7,5 A** |
 
 Le kit v2.3 ne change rien à ce tableau.
 
@@ -42,8 +43,8 @@ Pourquoi seulement 3 A tant qu'il reste une ancienne pièce : l'ancienne carte
 
 > [!WARNING]
 > - **Alimentation 12 V seulement, de 11 à 15 V.** Avec ces kits, les sorties de la platine reçoivent directement la tension d'alimentation. Une alimentation de 19 V enverrait 19 V à votre caméra.
-> - **F0 est obligatoire.** Dans la monture, les fils situés avant la carte à fusibles ne sont protégés que par F0.
-> - **Ne branchez jamais un pack de batterie directement sur la monture.** Beaucoup de packs de modélisme ont une XT60 qui entre dans la prise. Sans F0, un court-circuit porterait les fils au rouge à l'intérieur de la monture. Les packs LiPo et Li-ion de quatre éléments ou plus en série dépassent aussi 15 V : un pack de quatre éléments chargé donne 16,8 V.
+> - **F0 est obligatoire.** C'est le seul fusible qui protège le câble d'alimentation, même avec le kit v2.1. Sans ce kit, c'est aussi le seul fusible avant la carte principale.
+> - **Ne branchez jamais un pack de batterie directement sur la monture.** Beaucoup de packs de modélisme ont une XT60 qui entre dans la prise. Avec le kit v2.1, F3 limite les dégâts, mais en court-circuit un pack très puissant peut donner plus que les 1000 A que ce fusible sait couper. Les packs LiPo et Li-ion de quatre éléments ou plus en série dépassent aussi 15 V : un pack de quatre éléments chargé donne 16,8 V, et un fusible n'arrête pas une tension trop élevée.
 > - Débranchez toujours l'alimentation avant d'ouvrir la monture. L'interrupteur de la monture ne coupe pas la platine.
 
 ## Options du firmware

@@ -44,7 +44,7 @@ The kits bolt onto an existing v2.0 mount. You can fit one without the others.
 |---|---|---|
 | [v1.0 and v1.1](docs/v1/README.md) | First generation, 2024 | Archived |
 | **[v2.0](docs/v2/Assembly.md)** | Base mount | **Current version** |
-| [Kit v2.1](docs/kits/v2.1-base-flange.md) | New RA base flange with a high-current power inlet | Designed, not built or tested yet |
+| [Kit v2.1](docs/kits/v2.1-base-flange.md) | New RA base flange with a high-current power inlet, and fuses | Designed, not built or tested yet |
 | [Kit v2.2](docs/kits/v2.2-saddle.md) | New dovetail saddle with better connectors | Designed, not built or tested yet |
 | [Kit v2.3](docs/kits/v2.3-quiet.md) | Quieter slews: settings, optional motor and damping | Designed, not built or tested yet |
 

@@ -70,17 +70,17 @@ Les prix du BOM sont **par pièce** : le total réel est de **819 à 847 $** par
 4. **Une séance électronique :** S4, S5, S9, S10.
 5. **BOM à jour**, puis firmware (P4, commande de frein), puis une révision unique des deux cartes.
 
-## 6. Kits v2.1 et v2.2 : changements à décider
+## 6. Kits v2.1 et v2.2 : changements faits et changements à décider
 
-Un contrôle des risques des deux kits, fait par calcul le 23/12/2026, a relevé ces points. Les guides portent déjà les consignes correspondantes. Les changements de pièces ci-dessous ne sont **pas** faits.
+Un contrôle des risques des deux kits, fait par calcul le 23/12/2026, a relevé ces points. Les guides portent déjà les consignes correspondantes. **K1 est fait. K2 est fait en partie. K3, K4 et K5 restent à décider.** Comme le reste des kits, ces changements sont calculés, ni fabriqués ni essayés.
 
-| # | Risque | Consigne actuelle | Changement proposé |
+| # | Risque | Consigne actuelle | Changement |
 |---|---|---|---|
-| K1 | **Fusible de la platine contourné.** Les fiches `INPUT` et `SADDLE` sont identiques : reliées par erreur, elles laissent la platine sans F1 et sans protection contre l'inversion | Repères de couleur, avertissement | Une fiche d'un autre modèle pour `INPUT`, qui passe dans le tube de 13,2 mm |
-| K2 | **Batterie branchée sans fusible.** Une batterie de modélisme à fiche XT60 entre directement dans la prise de base | Avertissement, étiquette | Graver « fusible 15 A » sur la bride. Mieux : un fusible juste derrière la prise, avec un logement agrandi |
-| K3 | **Torsion des fils dans l'axe AD.** Sans capteur de home, les limites se décalent si l'axe est tourné à la main. De plus, les limites de ±180° se comptent en angle horaire et home est à +90° : elles laissent 270° d'un côté si quelqu'un élargit la limite de méridien (15° d'origine, arrêt vers 105°) | Repère peint « fils non tordus », limite de méridien laissée à 15° | Une butée mécanique, ou un capteur de home (P5) |
-| K4 | **Retour du courant par la masse USB** si le gros fil de masse de la platine se coupe : aucun fusible ne s'ouvre | Essai du fil de masse chaque année | Un petit fusible réarmable sur la masse USB |
-| K5 | **Module Pololu soudé à l'envers :** il ne protège plus rien | Repères sur la carte, essai avant de poser les fusibles | Un détrompeur sur la carte |
+| K1 | **Fusible de la platine contourné.** Les fiches `INPUT` et `SADDLE` étaient identiques : reliées par erreur, elles laissaient la platine sans F1 et sans protection contre l'inversion | Repères de couleur, essai sans alimentation, une seule paire de XT30 à acheter pour les deux kits | **Fait :** `INPUT` est une Amass MR30 à trois contacts, celui du milieu vide. `SADDLE` reste une XT30U à deux contacts. La MR30 passe dans le tube de 13,2 mm. Reste un risque : mettre quand même une XT30 sur `INPUT` |
+| K2 | **Batterie branchée sans fusible.** Une batterie de modélisme à fiche XT60 entre directement dans la prise de base | **Toujours interdit.** F0 reste obligatoire sur le câble. « Fusible 15 A à la batterie » à écrire à côté de la prise | **Fait en partie :** un fusible de 15 A, F3, juste derrière la prise, dans un petit boîtier sur le côté de la bride. Il limite les dégâts, mais il n'arrête pas les 16,8 V d'un pack de quatre éléments, et il ne coupe que 1000 A. Autoriser un pack branché directement demanderait un fusible qui coupe plus, ou une autre prise, et une protection contre une tension trop élevée |
+| K3 | **Torsion des fils dans l'axe AD.** Sans capteur de home, les limites se décalent si l'axe est tourné à la main. De plus, les limites de ±180° se comptent en angle horaire et home est à +90° : elles laissent 270° d'un côté si quelqu'un élargit la limite de méridien (15° d'origine, arrêt vers 105°) | Repère peint « fils non tordus », limite de méridien laissée à 15° | **À décider :** une butée mécanique, ou un capteur de home (P5) |
+| K4 | **Retour du courant par la masse USB** si le gros fil de masse de la platine se coupe : aucun fusible ne s'ouvre | Essai du fil de masse chaque année | **À décider :** un petit fusible réarmable sur la masse USB |
+| K5 | **Module Pololu soudé à l'envers :** il ne protège plus rien | Repères sur la carte, essai avant de poser les fusibles | **À décider :** un détrompeur sur la carte |
 
 ## 7. Ce qui reste incertain
 
