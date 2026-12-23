@@ -32,6 +32,15 @@
 :hC#     //Move to home
 
 */
+// HEMY v2.x kits -------------------------------------------------------------------------------------------------------------------
+// Set these three lines to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
+// Guides: docs/kits/README.md. These options compile, but they have not been tested on a mount yet.
+#define HEMY_KIT_BASE_FLANGE    OFF              // ON = kit v2.1 fitted: a cable runs in the RA axis, so the RA limits become +/-180 deg (hour angle; home is at +90). Keep the meridian limits at 15 deg too
+#define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness. Read docs/v2/Wiring.md first
+#define HEMY_KIT_QUIET          0                // Kit v2.3. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
+                                                 // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
+                                                 // NEVER use 2 or 3 with a 0.9 A motor on that axis: 1.68 A would overheat it
+
 // HEMY Config
 #define DRIVER_TMC_STEPPER
 #define DRIVER_TMC_STEPPER_HW_SPI
@@ -437,6 +446,60 @@
 #define FEATURE8_VALUE_DEFAULT        OFF //    OFF, ON, n. Where n=0..255 for ANALOG_OUT purpose.                            Adjust
 #define FEATURE8_VALUE_MEMORY         OFF //    OFF, ON remembers SWITCH, ANALOG_OUT, DEW_HEATER state across power cycles.   Adjust
 #define FEATURE8_ON_STATE            HIGH //   HIGH, LOW to invert so "ON" is 0V and "OFF" is Vcc (3.3V usually.)             Adjust
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// HEMY v2.x kits: values applied by the three HEMY_... lines at the top of this file. Nothing to change here for normal use.
+#if HEMY_KIT_BASE_FLANGE == ON
+  #undef  AXIS1_LIMIT_MIN
+  #define AXIS1_LIMIT_MIN              -180
+  #undef  AXIS1_LIMIT_MAX
+  #define AXIS1_LIMIT_MAX               180
+#endif
+
+#if HEMY_KIT_QUIET < 0 || HEMY_KIT_QUIET > 3
+  #error "Configuration (Config.h): HEMY_KIT_QUIET unknown, use 0, 1, 2 or 3."
+#endif
+#if HEMY_KIT_QUIET > 0
+  // StealthChop in slews as well as in tracking: removes the 7 to 14 kHz whistle (calculated)
+  #undef  AXIS1_DRIVER_DECAY
+  #define AXIS1_DRIVER_DECAY           STEALTHCHOP
+  #undef  AXIS1_DRIVER_DECAY_GOTO
+  #define AXIS1_DRIVER_DECAY_GOTO      STEALTHCHOP
+  #undef  AXIS1_DRIVER_MICROSTEPS_GOTO
+  #define AXIS1_DRIVER_MICROSTEPS_GOTO 16
+  #undef  AXIS2_DRIVER_DECAY
+  #define AXIS2_DRIVER_DECAY           STEALTHCHOP
+  #undef  AXIS2_DRIVER_DECAY_GOTO
+  #define AXIS2_DRIVER_DECAY_GOTO      STEALTHCHOP
+  #undef  AXIS2_DRIVER_MICROSTEPS_GOTO
+  #define AXIS2_DRIVER_MICROSTEPS_GOTO 16
+
+  // the present motors run out of voltage above about 1.5 deg/s in StealthChop under 12 V (calculated)
+  #undef  SLEW_RATE_BASE_DESIRED
+  #define SLEW_RATE_BASE_DESIRED       1.25
+  #undef  SLEW_RATE_MEMORY
+  #define SLEW_RATE_MEMORY             OFF
+
+  // same current in tracking and in slews
+  #undef  AXIS1_DRIVER_IRUN
+  #undef  AXIS1_DRIVER_IGOTO
+  #if HEMY_KIT_QUIET >= 2
+    #define AXIS1_DRIVER_IRUN          1680
+    #define AXIS1_DRIVER_IGOTO         1680
+  #else
+    #define AXIS1_DRIVER_IRUN          800
+    #define AXIS1_DRIVER_IGOTO         800
+  #endif
+  #undef  AXIS2_DRIVER_IRUN
+  #undef  AXIS2_DRIVER_IGOTO
+  #if HEMY_KIT_QUIET == 3
+    #define AXIS2_DRIVER_IRUN          1680
+    #define AXIS2_DRIVER_IGOTO         1680
+  #else
+    #define AXIS2_DRIVER_IRUN          800
+    #define AXIS2_DRIVER_IGOTO         800
+  #endif
+#endif
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 #define FileVersionConfig 6
