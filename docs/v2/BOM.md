@@ -144,7 +144,7 @@ This applies to parts C08, C15 and A13.
 | PCB05 | [zip](../../hardware/pcb/v2.0/gerbers/Gerber_HEMY_Brake_Driver_1.1_2025-04-23.zip) | [xlsx](../../hardware/pcb/v2.0/gerbers/BOM_HEMY%20Brake%20Driver%201.1_HEMY%20Brake%20Driver%201.1_2025-04-23.xlsx) | [xlsx](../../hardware/pcb/v2.0/gerbers/PickAndPlace_HEMY%20Brake%20Driver%201.1_2025-04-23.xlsx) |
 | PCB07 | [zip](../../hardware/pcb/v2.0/gerbers/Gerber_PCB5_2_2025-04-23.zip) | [xlsx](../../hardware/pcb/v2.0/gerbers/BOM_ZZ%20-%20DC%20%26%20USB%20Dovetail_PCB5_2_2025-04-23.xlsx) | [xlsx](../../hardware/pcb/v2.0/gerbers/PickAndPlace_PCB5_2_2025-04-23.xlsx) |
 | PCB08 | [zip](../../hardware/pcb/v2.0/gerbers/Gerber_PCB5_1_2025-04-23.zip) | none: solder the jack yourself | – |
-| PCB09 | [zip](../../hardware/pcb/v2.0/gerbers/Gerber_PCB2_1_2025-04-23.zip) | none: solder the pins yourself | – |
+| PCB09 | [zip](../../hardware/pcb/v2.0/gerbers/old/Gerber_PCB2_1_2025-03-09.zip). **Do not use the April 2025 file:** its ground area is missing, see the [known issues](Wiring.md#known-issues-of-the-boards) | none: solder the pins yourself | – |
 
 Before you pay:
 
