@@ -1,0 +1,14 @@
+** Drc report for saddleusb.kicad_pcb **
+** Created on 2026-12-23T20:22:03 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Aucun
+
+** End of Report **

@@ -1,0 +1,13 @@
+Ref,Quantity,Value,Maker,Maker reference,Package,LCSC,Note
+J1,1,USB-C 2.0 receptacle 16 contacts,GCT,USB4105-GF-A-060,SMD with plated slots,C3025063,"Version with 0.60 mm shell stakes, which stay inside a 1.0 mm board. USB4105-GF-A (C3020560) has the same pads but 0.95 mm stakes: file them flush under the board"
+U1,1,ESD protection for USB,STMicroelectronics,USBLC6-2SC6,SOT-23-6L,C7519,
+D1,1,Schottky diode 20 V 1 A,Nexperia,"PMEG2010AEB,115",SOD-523,C282563,Bar = cathode = K on the board. Avoid same-name parts from other makers
+"R1,R2",2,5.1 kohm 1%,UNI-ROYAL,0603WAF5101T5E,0603,C23186,
+R3,1,1 kohm 1%,UNI-ROYAL,0603WAF1001T5E,0603,C21190,
+R4,1,0 ohm link,UNI-ROYAL,0603WAF0000T5E,0603,C21189,"MUST BE FITTED. Added to the specification: carries VUSB over the D+ track to U1 pin 5"
+C1,1,1 uF X5R 50 V,Samsung Electro-Mechanics,CL10A105KB8NNNC,0603,C15849,Specification asks for 25 V or more
+C2,1,10 nF X7R 50 V,FH,0603B103K500NT,0603,C57112,
+JP1,0,Solder jumper,-,-,on the board,-,Leave OPEN
+"P1-P5",0,Wire pads,-,-,on the board,-,Shielded USB 2.0 cable marked 28AWG/1P + 28AWG/2C
+"H1,H2",0,Holes 2.3 mm for M2 screws,-,-,on the board,-,"Screws, also through the 12 V board. Head, nut or washer up to 5 mm"
+PCB,1,"Board rev A, 2 layers, 1.0 mm",-,saddleusb-gerbers.zip,24.0 x 17.6 mm,-,PROTOTYPE: never made and never tested

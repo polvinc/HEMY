@@ -1,0 +1,12 @@
+(version 1)
+(rule "12 V nets to any other net: 0.5 mm"
+  (constraint clearance (min 0.5mm))
+  (condition "A.NetClass == 'P12V' && A.Net != B.Net"))
+(rule "12 V copper to board edge: 0.5 mm"
+  (constraint edge_clearance (min 0.5mm))
+  (condition "A.NetClass == 'P12V'"))
+(rule "12 V copper to unplated holes: 0.5 mm"
+  (constraint hole_clearance (min 0.5mm))
+  (condition "A.NetClass == 'P12V' && B.Type == 'Pad' && B.Pad_Type == 'NPTH, mechanical'"))
+(rule "plated rings with 2 oz copper: at least 0.254 mm"
+  (constraint annular_width (min 0.254mm)))

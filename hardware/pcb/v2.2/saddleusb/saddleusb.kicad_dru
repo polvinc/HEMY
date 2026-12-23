@@ -1,0 +1,6 @@
+(version 1)
+# The maker's own land pattern (GCT USB4105 drawing, rev B4) leaves 0.194 mm between the GND contact
+# pads (A1/B12, A12/B1) and the plastic peg holes. Everywhere else the limit stays at 0.20 mm.
+(rule "USB4105 land pattern"
+  (condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
+  (constraint hole_clearance (min 0.19mm)))

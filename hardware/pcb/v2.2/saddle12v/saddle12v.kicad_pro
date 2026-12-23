@@ -1,0 +1,69 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.2,
+        "min_copper_edge_clearance": 0.5,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.254,
+        "min_via_diameter": 1.0,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.15,
+        "min_silk_clearance": 0.1,
+        "min_resolved_spokes": 2,
+        "solder_mask_to_copper_clearance": 0.0
+      }
+    }
+  },
+  "meta": {
+    "filename": "saddle12v.kicad_pro",
+    "version": 3
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.25,
+        "track_width": 0.5,
+        "via_diameter": 1.1,
+        "via_drill": 0.5,
+        "priority": 2147483647
+      },
+      {
+        "name": "P12V",
+        "clearance": 0.5,
+        "track_width": 3.0,
+        "via_diameter": 1.1,
+        "via_drill": 0.5,
+        "priority": 0
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "P12V",
+        "pattern": "+12V"
+      },
+      {
+        "netclass": "P12V",
+        "pattern": "J3P"
+      },
+      {
+        "netclass": "P12V",
+        "pattern": "J4P"
+      }
+    ]
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "sheets": [],
+  "text_variables": {}
+}

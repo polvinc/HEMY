@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "saddle12v")(type "KiCad")(uri "${KIPRJMOD}/saddle12v.pretty")(options "")(descr "Footprints of this board"))
+)

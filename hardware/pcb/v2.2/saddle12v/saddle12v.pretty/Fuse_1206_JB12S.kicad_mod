@@ -1,0 +1,177 @@
+(footprint "Fuse_1206_JB12S"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "1206 fuse, land pattern of the Yageo JB12S data sheet (4.56 / 1.52 / 2.03 mm)")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "329cc7a0-5823-4324-b364-5ee7f197080f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "Fuse_1206_JB12S"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "699865b9-b26c-4fb2-8e79-e654ae658ec7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5fd3fb1a-e6ef-4b1b-9b35-c0245cfa3aaa")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "93e1cc77-bf3a-4ea4-93e3-bb6fe3411271")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.5 -0.95)
+		(end 0.5 -0.95)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "63dfa58a-0a60-46cc-988c-031a682b5ac5")
+	)
+	(fp_line
+		(start -0.5 0.95)
+		(end 0.5 0.95)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "42dcc9bb-29e6-4eff-8fc8-c426e72e67f4")
+	)
+	(fp_line
+		(start -2.38 -1.1)
+		(end 2.38 -1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "5e40d3c8-21be-4310-ac4b-f20b91e198d5")
+	)
+	(fp_line
+		(start -2.38 1.1)
+		(end -2.38 -1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "42f32001-6a89-4a83-8a3e-4911464190a1")
+	)
+	(fp_line
+		(start 2.38 -1.1)
+		(end 2.38 1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "8846cdc9-9b2e-483f-b1b2-e1d1a2a32958")
+	)
+	(fp_line
+		(start 2.38 1.1)
+		(end -2.38 1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "854cf532-e26a-46e4-af49-c7f8b14af780")
+	)
+	(fp_line
+		(start -1.6 -0.8)
+		(end 1.6 -0.8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "923a3653-1a73-40c0-80b8-871b3850ce4e")
+	)
+	(fp_line
+		(start -1.6 0.8)
+		(end -1.6 -0.8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "7c8aa368-0ba9-4bde-802a-5684dc196969")
+	)
+	(fp_line
+		(start 1.6 -0.8)
+		(end 1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "51ab38f9-9fb0-4c63-abdd-fdb98c288d31")
+	)
+	(fp_line
+		(start 1.6 0.8)
+		(end -1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ceeadcf5-0aa0-404f-9ed8-831690a25346")
+	)
+	(pad "1" smd rect
+		(at -1.52 0)
+		(size 1.52 2.029999)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "496bc64c-e235-426d-8fa7-acc1be114518")
+	)
+	(pad "2" smd rect
+		(at 1.52 0)
+		(size 1.52 2.029999)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "23bf9ce0-7604-4e0f-9c6e-c6d8b5b1ecf5")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
