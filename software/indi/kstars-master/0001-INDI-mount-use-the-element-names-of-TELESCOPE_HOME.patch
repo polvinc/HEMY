@@ -1,0 +1,57 @@
+From 5522010d0e1d825444d65a34b6e70e186403bf91 Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Fri, 25 Dec 2026 00:00:47 +0100
+Subject: [PATCH 1/2] INDI mount: use the element names of TELESCOPE_HOME
+
+INDI::Telescope names the elements of TELESCOPE_HOME "FIND", "SET" and
+"GO" (SetTelescopeCapability() in inditelescope.cpp). KStars looked for
+"HOME_FIND", "HOME_SET" and "HOME_GO", so canHome() was false for every
+mount and setHomeOperation() sent nothing.
+
+Not compiled and not run: only checked against the INDI sources (2.2.6.1
+and master of 2026-12-23).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ kstars/indi/indimount.cpp | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/kstars/indi/indimount.cpp b/kstars/indi/indimount.cpp
+index 804a9eb..42788d8 100644
+--- a/kstars/indi/indimount.cpp
++++ b/kstars/indi/indimount.cpp
+@@ -186,9 +186,9 @@ void Mount::registerProperty(INDI::Property prop)
+     else if (prop.isNameMatch("TELESCOPE_HOME"))
+     {
+         auto svp = prop.getSwitch();
+-        m_canHomeFind = svp->findWidgetByName("HOME_FIND") != nullptr;
+-        m_canHomeSet  = svp->findWidgetByName("HOME_SET") != nullptr;
+-        m_canHomeGo   = svp->findWidgetByName("HOME_GO") != nullptr;
++        m_canHomeFind = svp->findWidgetByName("FIND") != nullptr;
++        m_canHomeSet  = svp->findWidgetByName("SET") != nullptr;
++        m_canHomeGo   = svp->findWidgetByName("GO") != nullptr;
+     }
+ }
+ 
+@@ -1520,17 +1520,17 @@ bool Mount::setHomeOperation(HomeAction action)
+     if (!homeSP)
+         return false;
+ 
+-    auto element = "HOME_FIND";
++    auto element = "FIND";
+     switch (action)
+     {
+         case HOME_FIND:
+-            element = "HOME_FIND";
++            element = "FIND";
+             break;
+         case HOME_SET:
+-            element = "HOME_SET";
++            element = "SET";
+             break;
+         case HOME_GO:
+-            element = "HOME_GO";
++            element = "GO";
+             break;
+     }
+ 

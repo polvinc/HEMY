@@ -1,0 +1,97 @@
+From c896fb63da6264ad948f93c283d4ce370fef3de2 Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:58:28 +0100
+Subject: [PATCH 13/14] LX200 OnStep 1.36, OAPA 3.3
+
+Version numbers for the changes before this one, in the drivers and in
+drivers.xml.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers.xml                        | 16 ++++++++--------
+ drivers/auxiliary/oapa.cpp         |  2 +-
+ drivers/telescope/lx200_OnStep.cpp |  2 +-
+ 3 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/drivers.xml b/drivers.xml
+index 8aaca39..aba4aa3 100644
+--- a/drivers.xml
++++ b/drivers.xml
+@@ -37,11 +37,11 @@
+         </device>
+         <device label="LX200 OnStep" manufacturer="OnStep">
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+-            <version>1.35</version>
++            <version>1.36</version>
+         </device>
+         <device label="WARPDRIVE" manufacturer="WarpAstron">
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+-            <version>1.35</version>
++            <version>1.36</version>
+         </device>
+         <device label="UMi" manufacturer="Proxisky">
+             <driver name="Proxisky UMi">indi_lx200_proxisky</driver>
+@@ -49,23 +49,23 @@
+         </device>
+         <device label="EM31Pro" manufacturer="Emcan Astro">
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+-            <version>1.35</version>
++            <version>1.36</version>
+         </device>
+         <device label="Juwei 14" manufacturer="Juwei">
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+-            <version>1.35</version>
++            <version>1.36</version>
+         </device>
+         <device label="Juwei 17" manufacturer="Juwei">
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+-            <version>1.35</version>
++            <version>1.36</version>
+         </device>
+         <device label="SAL-33" manufacturer="MLAstro">
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+-            <version>1.35</version>
++            <version>1.36</version>
+         </device>
+         <device label="MLAstro One" manufacturer="MLAstro">
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+-            <version>1.35</version>
++            <version>1.36</version>
+         </device>
+         <device label="LX200 OpenAstroTech" manufacturer="OpenAstroTech">
+             <driver name="LX200 OpenAstroTech">indi_lx200_OpenAstroTech</driver>
+@@ -934,7 +934,7 @@
+         </device>
+         <device label="OAPA" manufacturer="MBAstro">
+             <driver name="OAPA">indi_oapa</driver>
+-            <version>3.2</version>
++            <version>3.3</version>
+         </device>
+         <device label="MLAstro RPA" manufacturer="MLAstro">
+             <driver name="MLAstro RPA">indi_mlastro_rpa</driver>
+diff --git a/drivers/auxiliary/oapa.cpp b/drivers/auxiliary/oapa.cpp
+index 4cf104f..6860820 100755
+--- a/drivers/auxiliary/oapa.cpp
++++ b/drivers/auxiliary/oapa.cpp
+@@ -46,7 +46,7 @@ static constexpr const char *MOTOR_TAB = "Motor";
+ OAPA::OAPA()
+     : PACInterface(this)
+ {
+-    setVersion(3, 2);
++    setVersion(3, 3);
+     SetCapability(PAC_CAN_REVERSE | PAC_HAS_POSITION);
+ }
+ 
+diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
+index 7772057..40f531f 100644
+--- a/drivers/telescope/lx200_OnStep.cpp
++++ b/drivers/telescope/lx200_OnStep.cpp
+@@ -52,7 +52,7 @@ LX200_OnStep::LX200_OnStep() : LX200Generic(), WI(this), RotatorInterface(this)
+     currentCatalog    = LX200_STAR_C;
+     currentSubCatalog = 0;
+ 
+-    setVersion(1, 35);   // don't forget to update libindi/drivers.xml
++    setVersion(1, 36);   // don't forget to update libindi/drivers.xml
+ 
+     setLX200Capability(LX200_HAS_TRACKING_FREQ | LX200_HAS_SITES | LX200_HAS_ALIGNMENT_TYPE | LX200_HAS_PULSE_GUIDING |
+                        LX200_HAS_PRECISE_TRACKING_FREQ);

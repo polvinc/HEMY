@@ -1,0 +1,43 @@
+From 30bbbc44b70104618272692e3061fdecfa8c6c38 Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:58:28 +0100
+Subject: [PATCH 14/14] drivers.xml: add HEMY under the OnStep and OAPA drivers
+
+HEMY is an open source harmonic drive mount that runs OnStepX. It is
+driven by indi_lx200_OnStep. Its optional motorised polar alignment base
+speaks the OAPA protocol and is driven by indi_oapa.
+
+Only two more names for existing drivers, as for the other mounts that
+run OnStep.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers.xml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers.xml b/drivers.xml
+index aba4aa3..90f9b64 100644
+--- a/drivers.xml
++++ b/drivers.xml
+@@ -67,6 +67,10 @@
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+             <version>1.36</version>
+         </device>
++        <device label="HEMY" manufacturer="HEMY">
++            <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
++            <version>1.36</version>
++        </device>
+         <device label="LX200 OpenAstroTech" manufacturer="OpenAstroTech">
+             <driver name="LX200 OpenAstroTech">indi_lx200_OpenAstroTech</driver>
+             <version>0.11</version>
+@@ -936,6 +940,10 @@
+             <driver name="OAPA">indi_oapa</driver>
+             <version>3.3</version>
+         </device>
++        <device label="HEMY Polar Base" manufacturer="HEMY">
++            <driver name="OAPA">indi_oapa</driver>
++            <version>3.3</version>
++        </device>
+         <device label="MLAstro RPA" manufacturer="MLAstro">
+             <driver name="MLAstro RPA">indi_mlastro_rpa</driver>
+             <version>1.4</version>

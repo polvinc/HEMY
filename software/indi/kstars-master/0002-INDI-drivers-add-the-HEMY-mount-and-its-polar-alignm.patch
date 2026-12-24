@@ -1,0 +1,57 @@
+From bacb01e64568337c03c7181d36306c50b7ae9e65 Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Fri, 25 Dec 2026 00:00:47 +0100
+Subject: [PATCH 2/2] INDI drivers: add the HEMY mount and its polar alignment
+ base
+
+HEMY is an open source harmonic drive mount that runs OnStepX. It is
+driven by indi_lx200_OnStep, and its optional motorised polar alignment
+base by indi_oapa. Same labels as in drivers.xml of INDI.
+
+mount_types.json: HEMY is a strain wave (harmonic) mount on both axes.
+The name is the device label, which is what detectMountType() compares.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ kstars/data/indidrivers.xml  | 8 ++++++++
+ kstars/data/mount_types.json | 1 +
+ 2 files changed, 9 insertions(+)
+
+diff --git a/kstars/data/indidrivers.xml b/kstars/data/indidrivers.xml
+index 16d7eff..a512928 100644
+--- a/kstars/data/indidrivers.xml
++++ b/kstars/data/indidrivers.xml
+@@ -63,6 +63,10 @@
+             <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
+             <version>1.33</version>
+         </device>
++        <device label="HEMY" manufacturer="HEMY">
++            <driver name="LX200 OnStep">indi_lx200_OnStep</driver>
++            <version>1.33</version>
++        </device>
+         <device label="LX200 OpenAstroTech" manufacturer="OpenAstroTech">
+             <driver name="LX200 OpenAstroTech">indi_lx200_OpenAstroTech</driver>
+             <version>0.11</version>
+@@ -923,6 +927,10 @@
+             <driver name="OAPA">indi_oapa</driver>
+             <version>3.1</version>
+         </device>
++        <device label="HEMY Polar Base" manufacturer="HEMY">
++            <driver name="OAPA">indi_oapa</driver>
++            <version>3.1</version>
++        </device>
+         <device label="MLAstro RPA" manufacturer="MLAstro">
+             <driver name="MLAstro RPA">indi_mlastro_rpa</driver>
+             <version>1.3</version>
+diff --git a/kstars/data/mount_types.json b/kstars/data/mount_types.json
+index b7591b1..02b27f8 100644
+--- a/kstars/data/mount_types.json
++++ b/kstars/data/mount_types.json
+@@ -28,6 +28,7 @@
+         "SAL-33",
+         "Juwei 14",
+         "Juwei 17",
++        "HEMY",
+         "UMi",
+         "EM31Pro",
+         "WARPDRIVE",

@@ -1,0 +1,178 @@
+From 96e1567b73526af37d63ea7d290a411c2d81da2a Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:57:19 +0100
+Subject: [PATCH 13/14] OAPA: end the move when an abort fails, and repeat the
+ stop
+
+When the controller did not acknowledge an abort, the driver forgot the
+move but PAC_MANUAL_ADJUSTMENT stayed busy until the next command, and
+nothing stopped the motors any more: the deadline of the move was gone
+too. Any reply counted as an acknowledgement, and a move that ran into
+its deadline on a dead link was reported as "stopped".
+
+- A failed abort ends the manual adjustment with an alert.
+- A stop needs "ok". Without it the driver says that the platform may be
+  moving and sends "!" again at each poll, until it is acknowledged or a
+  new move starts from rest.
+
+No new command. Tested with an emulated controller, not with a real one.
+test_oapa: failedAbortEndsTheMoveAndIsRepeated (fails without this
+change).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/auxiliary/oapa.cpp | 39 +++++++++++++++++++++++++-------------
+ drivers/auxiliary/oapa.h   |  4 ++++
+ test/drivers/test_oapa.cpp | 26 +++++++++++++++++++++++++
+ 3 files changed, 56 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/auxiliary/oapa.cpp b/drivers/auxiliary/oapa.cpp
+index 9711cf5..1eaec95 100755
+--- a/drivers/auxiliary/oapa.cpp
++++ b/drivers/auxiliary/oapa.cpp
+@@ -181,6 +181,7 @@ bool OAPA::Handshake()
+                   status.version[0] ? status.version : "without version");
+ 
+     m_MoveActive = false;
++    m_StopPending = false;
+     updatePosition(status);
+ 
+     if (!pushDriverConfig())
+@@ -204,11 +205,9 @@ void OAPA::TimerHit()
+ 
+     // The deadline also covers a link that stopped answering mid-move.
+     if (m_MoveActive && Clock::now() > m_Deadline)
+-    {
+-        char res[DRIVER_LEN] = {0};
+-        sendCommand("!", res);
+-        finishMove(IPS_ALERT, "Move timed out and was stopped.");
+-    }
++        finishMove(IPS_ALERT, stopMotors() ? "Move timed out and was stopped." : "Move timed out.");
++    else if (m_StopPending && stopMotors())
++        LOG_INFO("The platform has now acknowledged the stop.");
+ 
+     SetTimer(getCurrentPollingPeriod());
+ }
+@@ -264,6 +263,8 @@ IPState OAPA::startMove(double azDegrees, double altDegrees)
+         LOG_ERROR("Platform is already moving. Abort it before starting a correction.");
+         return IPS_ALERT;
+     }
++    // At rest: an older stop must not end the move that starts now.
++    m_StopPending = false;
+ 
+     const int speedAz  = static_cast<int>(AxisSpeedNP[AXIS_AZ].getValue());
+     const int speedAlt = static_cast<int>(AxisSpeedNP[AXIS_ALT].getValue());
+@@ -290,9 +291,7 @@ IPState OAPA::startMove(double azDegrees, double altDegrees)
+             LOGF_ERROR("Jog command %s not acknowledged: %s", cmds[i], res);
+             // An axis that already started must not keep moving on its own. Also after the first jog: the command may
+             // have arrived although its reply was lost or came after another line.
+-            char stopRes[DRIVER_LEN] = {0};
+-            if (!sendCommand("!", stopRes) || strncmp(stopRes, "ok", 2) != 0)
+-                LOG_ERROR("The stop command was not acknowledged either: the platform may be moving.");
++            stopMotors();
+             return IPS_ALERT;
+         }
+     }
+@@ -370,9 +369,8 @@ void OAPA::checkMove(const Status &status)
+         }
+         else if (std::chrono::duration<double>(now - m_LastProgress).count() > STALL_SECONDS)
+         {
+-            char res[DRIVER_LEN] = {0};
+-            sendCommand("!", res);
+-            finishMove(IPS_ALERT, "Platform reports motion but its position is not changing. Stopped.");
++            stopMotors();
++            finishMove(IPS_ALERT, "Platform reports motion but its position is not changing.");
+         }
+         return;
+     }
+@@ -398,14 +396,29 @@ void OAPA::finishMove(IPState state, const char *message)
+         LOGF_ERROR("%s", message);
+ }
+ 
++bool OAPA::stopMotors()
++{
++    char res[DRIVER_LEN] = {0};
++    const bool stopped = sendCommand("!", res) && strncmp(res, "ok", 2) == 0;
++    if (!stopped && !m_StopPending)
++        LOG_ERROR("The stop command was not acknowledged: the platform may be moving. It is sent again at each poll.");
++    m_StopPending = !stopped;
++    return stopped;
++}
++
+ bool OAPA::AbortMotion()
+ {
+     // A stale move must not complete as OK after an abort.
++    const bool wasActive = m_MoveActive;
+     m_MoveActive = false;
+ 
+-    char res[DRIVER_LEN] = {0};
+-    if (!sendCommand("!", res))
++    if (!stopMotors())
++    {
++        // The base class only ends the manual adjustment after a successful abort.
++        if (wasActive)
++            finishMove(IPS_ALERT, "Abort failed.");
+         return false;
++    }
+ 
+     LOG_INFO("OAPA motion aborted.");
+     return true;
+diff --git a/drivers/auxiliary/oapa.h b/drivers/auxiliary/oapa.h
+index 6e11f83..1b61d5c 100755
+--- a/drivers/auxiliary/oapa.h
++++ b/drivers/auxiliary/oapa.h
+@@ -131,6 +131,9 @@ class OAPA : public INDI::DefaultDevice, public INDI::PACInterface
+         void checkMove(const Status &status);
+         void finishMove(IPState state, const char *message);
+ 
++        /** @brief Stop both axes. If the controller doesn't acknowledge it, each poll sends it again. */
++        bool stopMotors();
++
+         ///////////////////////////////////////////////////////////////////////////////
+         /// Driver properties
+         ///////////////////////////////////////////////////////////////////////////////
+@@ -159,6 +162,7 @@ class OAPA : public INDI::DefaultDevice, public INDI::PACInterface
+         using Clock = std::chrono::steady_clock;
+ 
+         bool m_MoveActive {false};
++        bool m_StopPending {false};     ///< The last stop was not acknowledged.
+         double m_TargetX {0}, m_TargetY {0};
+         double m_LastX {0}, m_LastY {0};
+         Clock::time_point m_LastProgress;
+diff --git a/test/drivers/test_oapa.cpp b/test/drivers/test_oapa.cpp
+index 2935097..d2ddf10 100644
+--- a/test/drivers/test_oapa.cpp
++++ b/test/drivers/test_oapa.cpp
+@@ -239,6 +239,32 @@ TEST_F(OapaTest, jogWithoutAcknowledgementIsStopped)
+     EXPECT_EQ(m_Driver.adjustmentState(), IPS_ALERT);
+ }
+ 
++// An abort that the controller doesn't acknowledge must not leave the manual adjustment busy for ever. The platform may
++// still move, so the stop is sent again until it is acknowledged, and then no more.
++TEST_F(OapaTest, failedAbortEndsTheMoveAndIsRepeated)
++{
++    m_Driver.requestMove(30, 0);
++    ASSERT_EQ(m_Driver.adjustmentState(), IPS_BUSY);
++    m_Board.takeCommands();
++
++    m_Board.setSilent(true);
++    m_Driver.press("PAC_ABORT_MOTION", "ABORT");
++    EXPECT_EQ(m_Driver.adjustmentState(), IPS_ALERT);
++    m_Board.setSilent(false);
++    EXPECT_EQ(m_Board.takeCommands(), (Commands {"!"}));
++
++    m_Driver.poll();
++    EXPECT_EQ(m_Board.takeCommands(), (Commands {"!"}));
++    m_Driver.poll();
++    EXPECT_EQ(m_Board.takeCommands(), Commands {});
++    EXPECT_EQ(m_Driver.adjustmentState(), IPS_ALERT);
++
++    // The next move is not touched by the old stop
++    m_Driver.requestMove(1, 0);
++    m_Driver.poll();
++    EXPECT_EQ(m_Board.takeCommands(), (Commands {"$J=G91G21X100F1000"}));
++}
++
+ int main(int argc, char **argv)
+ {
+     // Never touch the user's real ~/.indi.

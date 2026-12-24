@@ -1,0 +1,302 @@
+From 38c98e1ea9c45b655f2eaf7e77bb91443c27f6f7 Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:50:37 +0100
+Subject: [PATCH 08/14] LX200 OnStep: report a refused or failed home move,
+ show a sensor homing as motion
+
+OnStep doesn't answer :hC#. A refused Go Home (no date and time, mount
+moving, last homing failed) and a search that did not find its sensor
+kept TELESCOPE_HOME busy until the timeout of 300 seconds, without a
+reason.
+
+- After :hC# ask OnStepX for its last command error (:GE#). If it is
+  about moving the mount, Go Home ends in Alert with the reason.
+- The home move also fails when the mount is neither moving home ('h', or
+  a goto without 'N') nor at home for 10 seconds. The wait is needed:
+  OnStepX shows neither 'h' nor 'H' for about a second before the end.
+- 'H' only ends the home move when 'h' is gone. OnStepX can show both when
+  the search starts at the home position.
+- A search for the home sensors is not a goto, so :GU# keeps 'N' and the
+  driver showed a mount at rest while both axes turned. Show it as a slew.
+  It is recognized by 'h' with 'N' or 'g' (guide move): a version that
+  leaves the 'N' out during the search works too.
+- The driver aborts a slew before a goto or a park. That must not happen to
+  a search for the sensors: some OnStepX versions then believe that they
+  are at home (see Abort()). Refuse the goto and the park with a message,
+  and ignore a second Go Home.
+
+New command sent to the mount: :GE# after :hC#, only to OnStepX. Source:
+Home.command.cpp, ProcessCmds.cpp and CommandErrors.h of OnStepX.
+
+Tested with the OnStepX firmware on a simulated mount with home sensors,
+not on a real one. test_lx200_onstep: refusedHomeIsReported,
+homeThatStopsElsewhereIsReported and sensorHomingIsShownAsMotion (all fail
+without this change).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/telescope/lx200_OnStep.cpp |  59 +++++++++++++++-
+ drivers/telescope/lx200_OnStep.h   |  11 ++-
+ test/drivers/test_lx200_onstep.cpp | 104 +++++++++++++++++++++++++++++
+ 3 files changed, 171 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
+index 7319390..d795be3 100644
+--- a/drivers/telescope/lx200_OnStep.cpp
++++ b/drivers/telescope/lx200_OnStep.cpp
+@@ -2095,6 +2095,12 @@ bool LX200_OnStep::Park()
+ {
+     if (!isSimulation())
+     {
++        if (isSensorHoming())
++        {
++            LOG_ERROR("The mount is searching its home position. Wait for the end, or abort it, before parking.");
++            return false;
++        }
++
+         // If scope is moving, let's stop it first.
+         if (EqNP.getState() == IPS_BUSY)
+         {
+@@ -2320,6 +2326,12 @@ bool LX200_OnStep::ReadScopeStatus()
+                     OnstepStatTP[1].setText("Slewing");
+                     TrackState = SCOPE_SLEWING;
+                 }
++                // Moving home with sensors is not a goto: OnStepX reports it with 'h' and keeps 'N'. The mount moves.
++                if (isSensorHoming())
++                {
++                    OnstepStatTP[1].setText("Homing");
++                    TrackState = SCOPE_SLEWING;
++                }
+                 // A park we started is still running until OnStep reports 'P'. The first polls after :hP# may not
+                 // show 'I' yet, so don't let them end the park. A failed park ends it with an error.
+                 if (ParkSP.getState() == IPS_BUSY && ParkSP[PARK].getState() == ISS_ON)
+@@ -2353,13 +2365,31 @@ bool LX200_OnStep::ReadScopeStatus()
+                 {
+                     const auto homeSeconds = std::chrono::duration_cast<std::chrono::seconds>(
+                                                  std::chrono::steady_clock::now() - m_HomeStartTime).count();
+-                    if (strstr(OSStat, "H") && strstr(OSStat, "N"))
++                    // The home move runs ('h', or a goto without 'N'), or it ended: at home, or elsewhere
++                    const bool homing = strstr(OSStat, "h") || !strstr(OSStat, "N");
++                    if (homing)
++                        m_HomeMoveSeen = std::chrono::steady_clock::now();
++                    const auto stoppedSeconds = std::chrono::duration_cast<std::chrono::seconds>(
++                                                    std::chrono::steady_clock::now() - m_HomeMoveSeen).count();
++
++                    if (strstr(OSStat, "H") && !homing)
+                     {
+                         LOG_INFO("Mount is at its home position.");
+                         HomeSP.reset();
+                         HomeSP.setState(IPS_OK);
+                         HomeSP.apply();
+                     }
++                    else if (stoppedSeconds >= m_HomeStoppedSeconds)
++                    {
++                        // Not at once: OnStepX shows neither 'h' nor 'H' for a moment before the end, and longer if it
++                        // still has to move from the sensors to an offset.
++                        const char *reason = gotoStopReason(Lasterror);
++                        LOGF_ERROR("The mount stopped before its home position, homing failed: %s.",
++                                   reason != nullptr ? reason : "no reason given by OnStep");
++                        HomeSP.reset();
++                        HomeSP.setState(IPS_ALERT);
++                        HomeSP.apply();
++                    }
+                     else if (homeSeconds >= m_HomeTimeoutSeconds)
+                     {
+                         LOGF_ERROR("OnStep did not report the mount at home within %d seconds, homing failed.",
+@@ -5565,6 +5595,13 @@ bool LX200_OnStep::Goto(double ra, double dec)
+ {
+     const struct timespec timeout = {0, 100000000L};
+ 
++    // Aborting a search for the home sensors leaves some versions of OnStepX with a wrong position (see Abort())
++    if (!isSimulation() && isSensorHoming())
++    {
++        LOG_ERROR("The mount is searching its home position. Wait for the end, or abort it, before a goto.");
++        return false;
++    }
++
+     targetRA  = ra;
+     targetDEC = dec;
+     char RAStr[64] = {0}, DecStr[64] = {0};
+@@ -5755,12 +5792,30 @@ IPState LX200_OnStep::ExecuteHomeAction(TelescopeHomeAction action)
+     switch (action)
+     {
+         case HOME_GO:
++        {
++            // A second :hC# would stop a running search for the home sensors
++            if (HomeSP.getState() == IPS_BUSY)
++            {
++                LOG_WARN("The mount is already moving to its home position.");
++                return IPS_BUSY;
++            }
+             if(!sendOnStepCommandBlind(":hC#"))
+                 return IPS_ALERT;
++            // OnStep doesn't answer :hC#. OnStepX tells a refusal with :GE#. Let :hC# go out before the next command
++            // flushes the line.
++            const struct timespec timeout = {0, 100000000L};
++            nanosleep(&timeout, nullptr);
++            const char *reason = refusalReason();
++            if (reason != nullptr)
++            {
++                LOGF_ERROR("OnStep refused to move home: %s.", reason);
++                return IPS_ALERT;
++            }
+             // Ended in ReadScopeStatus() when OnStep reports the mount at home.
+-            m_HomeStartTime = std::chrono::steady_clock::now();
++            m_HomeStartTime = m_HomeMoveSeen = std::chrono::steady_clock::now();
+             LOG_INFO("Moving the mount to its home position...");
+             return IPS_BUSY;
++        }
+ 
+         case HOME_SET:
+             if(!sendOnStepCommandBlind(":hF#"))
+diff --git a/drivers/telescope/lx200_OnStep.h b/drivers/telescope/lx200_OnStep.h
+index 9573d16..31628e9 100644
+--- a/drivers/telescope/lx200_OnStep.h
++++ b/drivers/telescope/lx200_OnStep.h
+@@ -403,7 +403,7 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+ 
+         INDI::PropertyNumber GuideRateNP {2};
+ 
+-        char OSStat[RB_MAX_LEN];
++        char OSStat[RB_MAX_LEN] {0};
+         char OldOSStat[RB_MAX_LEN];
+ 
+ 
+@@ -466,6 +466,15 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+         // aborted, or if the mount isn't at home within this time.
+         int m_HomeTimeoutSeconds { 300 };
+         std::chrono::steady_clock::time_point m_HomeStartTime;
++        // It also fails when the mount doesn't move and isn't at home for this time.
++        int m_HomeStoppedSeconds { 10 };
++        std::chrono::steady_clock::time_point m_HomeMoveSeen;
++        // The last :GU# showed a search for the home sensors: 'h' (moving home) with 'g' (guide move) or 'N' (no goto).
++        // OnStepX only.
++        bool isSensorHoming() const
++        {
++            return strchr(OSStat, 'h') != nullptr && strpbrk(OSStat, "gN") != nullptr;
++        }
+ 
+     private:
+         int currentCatalog;
+diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
+index 9389c7e..656b046 100644
+--- a/test/drivers/test_lx200_onstep.cpp
++++ b/test/drivers/test_lx200_onstep.cpp
+@@ -340,6 +340,11 @@ class OnStepUnderTest : public LX200_OnStep
+             return false;
+         }
+ 
++        void setHomeStoppedSeconds(int seconds)
++        {
++            m_HomeStoppedSeconds = seconds;
++        }
++
+         void setVersion(OnStepVersion version)
+         {
+             OnStepMountVersion = version;
+@@ -1068,6 +1073,105 @@ TEST(LX200OnStepTest, trackOnThatDoesNotStartIsReported)
+     }
+ }
+ 
++// OnStep doesn't answer :hC#. OnStepX tells with :GE# that it refused the home move (17 = CE_SLEW_ERR_IN_STANDBY, e.g.
++// without date and time). Codes that are not about moving the mount don't count as a refusal.
++TEST(LX200OnStepTest, refusedHomeIsReported)
++{
++    for (const auto &code : {std::string("17#"), std::string("00#"), std::string("02#")})
++    {
++        FakeOnStep mount;
++        ASSERT_GE(mount.driverFD(), 0);
++        mount.setStatus(STATUS_X_TRACKING, "08:30:44", "+75*00:01");
++        mount.setReply(":GE#", code);
++        OnStepUnderTest driver(mount.driverFD());
++        driver.setVersion(OSV_OnStepX);
++
++        ASSERT_TRUE(driver.poll());
++        PublishedStates published;
++        ASSERT_TRUE(driver.requestHome());
++        std::vector<std::string> states = published.homeStates();
++        EXPECT_EQ(mount.homeRequests(), 1);
++        ASSERT_FALSE(states.empty());
++        EXPECT_EQ(states.back(), code == "17#" ? "Alert" : "Busy") << ":GE# answered with " << code;
++    }
++}
++
++// A home move that ends elsewhere (sensor not found, or refused by an OnStep without :GE#) is reported when the mount
++// has stopped, long before the timeout.
++TEST(LX200OnStepTest, homeThatStopsElsewhereIsReported)
++{
++    FakeOnStep mount;
++    ASSERT_GE(mount.driverFD(), 0);
++    mount.setStatus(STATUS_X_TRACKING, "08:30:44", "+75*00:01");
++    OnStepUnderTest driver(mount.driverFD());
++    driver.setHomeStoppedSeconds(1);
++
++    ASSERT_TRUE(driver.poll());
++    ASSERT_TRUE(driver.requestHome());
++    mount.setStatus(STATUS_X_HOMING, "09:10:00", "+82*00:00");
++    std::this_thread::sleep_for(std::chrono::milliseconds(1100));
++    ASSERT_TRUE(driver.poll());
++
++    PublishedStates published;
++    // 3 = ERR_LIMIT_SENSE
++    mount.setStatus("nNpaEW153", "09:20:00", "+81*00:00");
++    ASSERT_TRUE(driver.poll());
++    EXPECT_TRUE(published.homeStates().empty()) << "The home move ended while it could still be on its last second";
++
++    PublishedStates stopped;
++    std::this_thread::sleep_for(std::chrono::milliseconds(1100));
++    ASSERT_TRUE(driver.poll());
++    std::vector<std::string> states = stopped.homeStates();
++    ASSERT_FALSE(states.empty()) << "The failed home move was not reported";
++    EXPECT_EQ(states.back(), "Alert");
++}
++
++// While OnStepX searches the home sensors the mount moves, although :GU# has 'n' (not tracking) and 'N' (no goto; some
++// versions leave it out). It must be shown as moving. A goto, a park and a second Go Home would stop the search and are
++// not sent.
++TEST(LX200OnStepTest, sensorHomingIsShownAsMotion)
++{
++    const std::vector<std::vector<std::string>> searches = {{"nNphgaEo150", "nNphHaEo150"}, {"nphgaEo150", "nphgHaEo150"}};
++    for (const auto &search : searches)
++    {
++        FakeOnStep mount;
++        ASSERT_GE(mount.driverFD(), 0);
++        mount.setStatus(STATUS_X_TRACKING, "08:30:44", "+75*00:01");
++        OnStepUnderTest driver(mount.driverFD());
++
++        ASSERT_TRUE(driver.poll());
++        ASSERT_TRUE(driver.requestHome());
++
++        PublishedStates published;
++        mount.setStatus(search[0], "09:10:00", "+82*00:00");
++        ASSERT_TRUE(driver.poll());
++        std::vector<std::string> states = published.eqStates();
++        ASSERT_FALSE(states.empty());
++        EXPECT_EQ(states.back(), "Busy") << "The mount was shown at rest while it moved";
++
++        driver.requestGoto(ELTANIN_RA, ELTANIN_DEC);
++        EXPECT_EQ(mount.gotos(), 0);
++        driver.requestPark();
++        EXPECT_FALSE(driver.parked());
++        ASSERT_TRUE(driver.requestHome());
++        EXPECT_EQ(mount.homeRequests(), 1);
++
++        // 'H' (at home) while the search still runs is not its end
++        PublishedStates atStart;
++        mount.setStatus(search[1], "09:50:42", "+90*00:00");
++        ASSERT_TRUE(driver.poll());
++        EXPECT_TRUE(atStart.homeStates().empty());
++
++        PublishedStates atHome;
++        mount.setStatus(STATUS_X_AT_HOME, "09:50:42", "+90*00:00");
++        ASSERT_TRUE(driver.poll());
++        states = atHome.homeStates();
++        ASSERT_FALSE(states.empty());
++        EXPECT_EQ(states.back(), "Ok");
++        EXPECT_EQ(atHome.eqStates().back(), "Idle");
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+     // Never touch the user's real ~/.indi (park data is written to $HOME/.indi).

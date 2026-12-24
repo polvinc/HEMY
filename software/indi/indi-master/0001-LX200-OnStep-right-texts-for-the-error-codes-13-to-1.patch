@@ -1,0 +1,105 @@
+From 160cbe47fa8c30ab423de266d2486aff7f5bc13e Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:45:26 +0100
+Subject: [PATCH 01/14] LX200 OnStep: right texts for the error codes 13 to 15
+ of OnStepX
+
+The last character of the :GU# answer is a general error code. OnStepX
+gives the codes 13, 14 and 15 another meaning than OnStep: weather
+sensor, time or location, and settings memory failed at startup
+(ERR_WEATHER_INIT, ERR_SITE_INIT, ERR_NV_INIT in its Limits.cpp).
+
+The driver showed "Goto No Error", "Goto Below Horizon" and "Goto Abv
+Overhead". A mount that only waits for its date and time looked like a
+mount with a pointing problem.
+
+Nothing changes for OnStep. No command is changed.
+
+test_lx200_onstep: errorTextsOfOnStepX (fails without this change).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/telescope/lx200_OnStep.cpp |  8 ++++---
+ test/drivers/test_lx200_onstep.cpp | 38 ++++++++++++++++++++++++++++++
+ 2 files changed, 43 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
+index 455796d..328cd2f 100644
+--- a/drivers/telescope/lx200_OnStep.cpp
++++ b/drivers/telescope/lx200_OnStep.cpp
+@@ -3012,14 +3012,16 @@ bool LX200_OnStep::ReadScopeStatus()
+         case ERR_ALT_MAX:
+             OnstepStatTP[7].setText("Above Overhead Limit");
+             break;
++        // OnStepX has its own meaning for the codes 13 to 15: something failed when it started
++        // (ERR_WEATHER_INIT, ERR_SITE_INIT and ERR_NV_INIT in its Limits.cpp)
+         case ERR_GOTO_ERR_NONE:
+-            OnstepStatTP[7].setText("Goto No Error");
++            OnstepStatTP[7].setText(OnStepMountVersion == OSV_OnStepX ? "Weather Sensor Init Failed" : "Goto No Error");
+             break;
+         case ERR_GOTO_ERR_BELOW_HORIZON:
+-            OnstepStatTP[7].setText("Goto Below Horizon");
++            OnstepStatTP[7].setText(OnStepMountVersion == OSV_OnStepX ? "Time or Location Not Set" : "Goto Below Horizon");
+             break;
+         case ERR_GOTO_ERR_ABOVE_OVERHEAD:
+-            OnstepStatTP[7].setText("Goto Abv Overhead");
++            OnstepStatTP[7].setText(OnStepMountVersion == OSV_OnStepX ? "NV/EEPROM Init Failed" : "Goto Abv Overhead");
+             break;
+         case ERR_GOTO_ERR_STANDBY:
+             OnstepStatTP[7].setText("Goto Err Standby");
+diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
+index a5d7a73..6491f7a 100644
+--- a/test/drivers/test_lx200_onstep.cpp
++++ b/test/drivers/test_lx200_onstep.cpp
+@@ -304,6 +304,17 @@ class OnStepUnderTest : public LX200_OnStep
+         {
+             m_HomeTimeoutSeconds = seconds;
+         }
++
++        void setVersion(OnStepVersion version)
++        {
++            OnStepMountVersion = version;
++        }
++
++        // The error text shown in the OnStep Status tab
++        std::string errorText()
++        {
++            return OnstepStatTP[7].getText();
++        }
+ };
+ 
+ // Captures what the driver publishes on stdout and returns the states of the EQUATORIAL_EOD_COORD updates.
+@@ -875,6 +886,33 @@ TEST(LX200OnStepTest, slewRateFromStatusIsNotSaved)
+     EXPECT_TRUE(mount.rateCommands().empty());
+ }
+ 
++// The last character of :GU# is the error code plus '0'. OnStep and OnStepX give a different meaning to the codes 13 to
++// 15 ('=', '>' and '?'). For OnStepX they are ERR_WEATHER_INIT, ERR_SITE_INIT and ERR_NV_INIT (Limits.cpp).
++TEST(LX200OnStepTest, errorTextsOfOnStepX)
++{
++    FakeOnStep mount;
++    ASSERT_GE(mount.driverFD(), 0);
++    OnStepUnderTest driver(mount.driverFD());
++
++    const std::vector<std::vector<std::string>> texts =
++    {
++        {"nNpa/ET16<", "Above Overhead Limit", "Above Overhead Limit"},
++        {"nNpa/ET16=", "Goto No Error",        "Weather Sensor Init Failed"},
++        {"nNpa/ET16>", "Goto Below Horizon",   "Time or Location Not Set"},
++        {"nNpa/ET16?", "Goto Abv Overhead",    "NV/EEPROM Init Failed"},
++    };
++    for (const auto &text : texts)
++    {
++        mount.setStatus(text[0], "02:34:50", "+61*34:42");
++        driver.setVersion(OSV_OnStepV4);
++        ASSERT_TRUE(driver.poll());
++        EXPECT_EQ(driver.errorText(), text[1]);
++        driver.setVersion(OSV_OnStepX);
++        ASSERT_TRUE(driver.poll());
++        EXPECT_EQ(driver.errorText(), text[2]);
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+     // Never touch the user's real ~/.indi (park data is written to $HOME/.indi).

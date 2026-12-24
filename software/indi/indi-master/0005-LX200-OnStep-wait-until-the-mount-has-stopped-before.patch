@@ -1,0 +1,189 @@
+From 7d98f8954dbf0375549d656ffe2aefbacb33d73e Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:49:11 +0100
+Subject: [PATCH 05/14] LX200 OnStep: wait until the mount has stopped before a
+ new goto or a park
+
+A goto or a park during a slew first sends :Q#. OnStep then slows down,
+which takes one to a few seconds, and refuses :MS# ("Goto in progress")
+and :hP# until it has stopped. The driver waited 100 ms before a goto
+and not at all before a park, so both were refused. After the refused
+goto the next poll showed the mount tracking: a client could take the
+wrong place for the target.
+
+Poll :GU# every 100 ms until it shows no goto ('N') and no guide move
+('g'), for 5 seconds at most. If the mount still moves then, the command
+is sent as before and OnStep refuses it.
+
+With the OnStepX firmware on a simulated mount (2 deg/s) the stop takes
+1.6 to 1.8 s (three stops measured). Not tested on a real mount.
+
+test_lx200_onstep: gotoAndParkDuringASlewWaitForTheStop (fails without
+this change).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/telescope/lx200_OnStep.cpp | 25 ++++++++++++--
+ drivers/telescope/lx200_OnStep.h   |  4 +++
+ test/drivers/test_lx200_onstep.cpp | 55 +++++++++++++++++++++++++++++-
+ 3 files changed, 81 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
+index 803fcd3..01734af 100644
+--- a/drivers/telescope/lx200_OnStep.cpp
++++ b/drivers/telescope/lx200_OnStep.cpp
+@@ -2110,6 +2110,7 @@ bool LX200_OnStep::Park()
+             LOG_ERROR("Slew aborted.");
+             Telescope::AbortSP.apply();
+             EqNP.apply();
++            waitForStop();
+ 
+             if (MovementNSSP.getState() == IPS_BUSY || MovementWESP.getState() == IPS_BUSY)
+             {
+@@ -3628,6 +3629,24 @@ bool LX200_OnStep::sendOnStepCommand(const char *cmd)
+     return (response[0] == '0'); //OnStep uses 0 for success and non zero for failure, in *most* cases;
+ }
+ 
++bool LX200_OnStep::waitForStop()
++{
++    const struct timespec timeout = {0, 100000000L};
++    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(m_StopTimeoutSeconds);
++    do
++    {
++        nanosleep(&timeout, nullptr);
++        char status[RB_MAX_LEN] = {0};
++        // 'N' = no goto, 'g' = a manual or guide move is running
++        if (getCommandSingleCharErrorOrLongResponse(PortFD, status, ":GU#") > 1 && strstr(status, "N") && !strstr(status, "g"))
++            return true;
++    }
++    while (std::chrono::steady_clock::now() < deadline);
++
++    LOGF_WARN("The mount still moves %d seconds after the abort.", m_StopTimeoutSeconds);
++    return false;
++}
++
+ const char *LX200_OnStep::refusalReason()
+ {
+     if (OnStepMountVersion != OSV_OnStepX)
+@@ -5584,8 +5603,10 @@ bool LX200_OnStep::Goto(double ra, double dec)
+             MovementWESP.apply();
+         }
+ 
+-        // sleep for 100 mseconds
+-        nanosleep(&timeout, nullptr);
++        if (isSimulation())
++            nanosleep(&timeout, nullptr); // sleep for 100 mseconds
++        else
++            waitForStop();
+     }
+ 
+     if (!isSimulation())
+diff --git a/drivers/telescope/lx200_OnStep.h b/drivers/telescope/lx200_OnStep.h
+index 2f142ea..9573d16 100644
+--- a/drivers/telescope/lx200_OnStep.h
++++ b/drivers/telescope/lx200_OnStep.h
+@@ -294,6 +294,8 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+ 
+         bool sendOnStepCommand(const char *cmd);
+         bool sendOnStepCommandBlind(const char *cmd);
++        // After an abort (:Q#) the mount slows down first, and refuses a goto or a park until it has stopped. Wait for it.
++        bool waitForStop();
+         // Why OnStepX refused the last command (:GE#), nullptr if it gives no reason. Call it right after the refusal.
+         const char *refusalReason();
+         int flushIO(int fd);
+@@ -458,6 +460,8 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+         // A park that OnStep reports neither as parked ('P') nor as failed ('F') within this time ends with an error.
+         int m_ParkTimeoutSeconds { 300 };
+         std::chrono::steady_clock::time_point m_ParkStartTime;
++        // The longest time that waitForStop() waits
++        int m_StopTimeoutSeconds { 5 };
+         // A home move (:hC#) runs until OnStep reports the mount at home ('H') and not slewing. It fails when it is
+         // aborted, or if the mount isn't at home within this time.
+         int m_HomeTimeoutSeconds { 300 };
+diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
+index 02acf03..fc10c38 100644
+--- a/test/drivers/test_lx200_onstep.cpp
++++ b/test/drivers/test_lx200_onstep.cpp
+@@ -120,6 +120,13 @@ class FakeOnStep
+             m_Replies[command] = answer;
+         }
+ 
++        // After :Q# keep slewing for this time, then track.
++        void setStopDelay(int milliseconds)
++        {
++            std::lock_guard<std::mutex> lock(m_Mutex);
++            m_StopDelayMs = milliseconds;
++        }
++
+         // Leave the next n :GU# requests unanswered, as a real controller sometimes does right after :MS#.
+         void dropStatusReplies(int n)
+         {
+@@ -172,7 +179,23 @@ class FakeOnStep
+             std::string answer;
+             {
+                 std::lock_guard<std::mutex> lock(m_Mutex);
+-                if (m_Replies.count(command))
++                if (command == ":Q#" && m_StopDelayMs > 0)
++                {
++                    m_StopAt = std::chrono::steady_clock::now() + std::chrono::milliseconds(m_StopDelayMs);
++                    m_Stopping = true;
++                }
++                if (m_Stopping && std::chrono::steady_clock::now() >= m_StopAt)
++                {
++                    m_Stopping = false;
++                    m_Status = STATUS_TRACKING;
++                }
++
++                // While it slows down, OnStep refuses a goto (5 = goto in progress) and a park
++                if (m_Stopping && command == ":MS#")
++                    answer = "5";
++                else if (m_Stopping && command == ":hP#")
++                    answer = "0";
++                else if (m_Replies.count(command))
+                     answer = m_Replies[command];
+                 else if (command == ":GU#" && m_DropStatusReplies > 0)
+                     m_DropStatusReplies--;
+@@ -237,6 +260,9 @@ class FakeOnStep
+         std::vector<std::string> m_RateCommands;
+         int m_DropStatusReplies {0};
+         std::map<std::string, std::string> m_Replies;
++        int m_StopDelayMs {0};
++        bool m_Stopping {false};
++        std::chrono::steady_clock::time_point m_StopAt;
+ };
+ 
+ class OnStepUnderTest : public LX200_OnStep
+@@ -1093,6 +1119,33 @@ TEST(LX200OnStepTest, parkWithoutAnswerWaitsForTheStatus)
+     EXPECT_TRUE(driver.parked());
+ }
+ 
++// A new goto or a park during a slew first aborts the slew. OnStep slows down for a moment and refuses both until it has
++// stopped, so the driver must wait for the stop before it sends them.
++TEST(LX200OnStepTest, gotoAndParkDuringASlewWaitForTheStop)
++{
++    for (const bool park : {false, true})
++    {
++        FakeOnStep mount;
++        ASSERT_GE(mount.driverFD(), 0);
++        mount.setStatus(STATUS_SLEWING, "17:44:07", "+51*53:10");
++        mount.setStopDelay(700);
++        OnStepUnderTest driver(mount.driverFD());
++
++        ASSERT_TRUE(driver.poll());
++
++        PublishedStates published;
++        if (park)
++            ASSERT_TRUE(driver.requestPark());
++        else
++            ASSERT_TRUE(driver.requestGoto(ELTANIN_RA, ELTANIN_DEC)) << "The second goto was refused";
++        std::vector<std::string> states = park ? published.parkStates() : published.eqStates();
++
++        ASSERT_FALSE(states.empty());
++        EXPECT_EQ(states.back(), "Busy");
++        EXPECT_EQ(mount.gotos(), park ? 0 : 1);
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+     // Never touch the user's real ~/.indi (park data is written to $HOME/.indi).
