@@ -54,7 +54,7 @@ This view is called "the picture" in the rest of this guide: motor terminals on 
 | 13 | JP1 | U.FL socket, under the Wi-Fi module | GPS antenna |
 | 14 | CN2 | USB-C socket | Computer |
 | – | CN1 | 3.5 mm socket marked "SHC", under the Wi-Fi module, between the DC jack and the USB-C socket | Hand controller, see the [firmware guide](../../software/software.md#hand-controller) |
-| – | H1 | 8 small pads between the two motor terminals | Nothing. Encoder inputs, not used on v2.0 |
+| – | H1 | 8 small pads between the two motor terminals | Nothing on v2.0: these are the encoder inputs. Home sensors with [kit v2.5](../kits/v2.5-homing.md#2-solder-the-cables-to-the-main-board) |
 | – | B1 | Battery holder, on the back | **ML1220 rechargeable** cell |
 
 > [!WARNING]

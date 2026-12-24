@@ -2,7 +2,7 @@
 
 *[En français](wiring.fr.md) · [All kits](README.md)*
 
-This diagram shows every wire of the HEMY v2 mount, with kits v2.1 and v2.2: sizes, lengths, pins and fuses. The settings of kit v2.3 change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of kit v2.5 are not on this diagram. The step by step work is in the guides: [kit v2.1](v2.1-base-flange.md), [kit v2.2](v2.2-saddle.md) and [wiring of the v2.0 mount](../v2/Wiring.md).
+This diagram shows every wire of the HEMY v2 mount, with kits v2.1 and v2.2: sizes, lengths, pins and fuses. The settings of kit v2.3 change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of kit v2.5 have their own drawing, [below](#sensors). The step by step work is in the guides: [kit v2.1](v2.1-base-flange.md), [kit v2.2](v2.2-saddle.md) and [wiring of the v2.0 mount](../v2/Wiring.md).
 
 **To print for the workshop:** [all the drawings, the cutting list and the checks in one A3 PDF](wiring-diagram-en.pdf).
 
@@ -110,6 +110,17 @@ The third of the next four drawings is at true size in the PDF. Print that sheet
 <img src="pictures/wiring-lengths-3.svg" width="900" alt="Marks and cuts of each wire: flange 40 and 85 mm, saddle 43 and 85 mm, USB cable 130 mm, leads of the fuse board 107, 92 and 100 mm">
 
 <img src="pictures/wiring-lengths-4.svg" width="900" alt="The USB cable against the RA motor: it leaves the DEC tube, passes under the long tie, makes a loop at the bottom, passes under the tie again and goes up to the adapter">
+
+<a name="sensors"></a>
+
+## Sensors of kit v2.5 (optional)
+
+<img src="pictures/wiring-homing.svg" width="900" alt="Pads H1 of the main board and sensor board of kit v2.5, with the wires of the RA and DEC cables">
+
+These two cables are only for [kit v2.5](v2.5-homing.md). Without it, leave H1 empty: nothing else changes on this page.
+
+> [!CAUTION]
+> **These cables carry 5 V.** Never plug a 3.3 V "Qwiic" module into them. Trust the contacts, not the colours: some cables use other colours.
 
 ## Cutting list
 
@@ -222,6 +233,19 @@ With the new RA motor of kit v2.3, the colours of wires 20 to 23 can differ. Fin
 **These wires rub** on the edge of the bore of the DEC pulley, at every length (calculated). We recommend kit v2.2. If not, put a braided sleeve on wires 35 and 36 through the whole shaft, and look at them regularly.
 
 With kit v2.1, wires 35 and 36 no longer go to the IN1 plug: they end on the XT30U-M of the SADDLE pair, and F1 is on the fuse board.
+
+### Home sensors (kit v2.5, optional)
+
+| No. | Wire | From | To | Cut to | Heat-shrink | Fuse |
+|---|---|---|---|---|---|---|
+| 41 | black, size to be confirmed | RA sensor, J1, contact 1: plug already fitted | H1, main board, contact 1: solder | **0.25 m**: cable with a JST SH plug, cut to 250 mm | 1 piece of 1 mm | 5 V of the main board |
+| 42 | red, size to be confirmed | RA sensor, J1, contact 2: plug already fitted | H1, main board, contact 7: solder | **0.25 m**: cable with a JST SH plug, cut to 250 mm | 1 piece of 1 mm | 5 V of the main board |
+| 43 | yellow, size to be confirmed | RA sensor, J1, contact 4: plug already fitted | H1, main board, contact 3: solder | **0.25 m**: cable with a JST SH plug, cut to 250 mm | 1 piece of 1 mm | 5 V of the main board |
+| 44 | black, size to be confirmed | DEC sensor, J1, contact 1: plug already fitted | H1, main board, contact 2: solder | **0.20 m**: cable with a JST SH plug, cut to 200 mm | 1 piece of 1 mm | 5 V of the main board |
+| 45 | red, size to be confirmed | DEC sensor, J1, contact 2: plug already fitted | H1, main board, contact 8: solder | **0.20 m**: cable with a JST SH plug, cut to 200 mm | 1 piece of 1 mm | 5 V of the main board |
+| 46 | yellow, size to be confirmed | DEC sensor, J1, contact 4: plug already fitted | H1, main board, contact 4: solder | **0.20 m**: cable with a JST SH plug, cut to 200 mm | 1 piece of 1 mm | 5 V of the main board |
+
+Cut the plug off one end of each cable and keep 250 mm for RA, 200 mm for DEC. The fourth wire, often blue, is not used: cut it short and insulate it.
 
 **Total of the lengths to cut,** with no spare. The 14 AWG wires are for the supply cable:
 
@@ -416,6 +440,37 @@ With kit v2.1, wires 35 and 36 no longer go to the IN1 plug: they end on the XT3
 | 5, bottom left | +5 V | 40, to be confirmed |
 | 6, bottom right | D− | 39, yellow |
 
+**H1, main board**<br>8 pads to solder, between the terminals of both motors. Seen: as on the map of the board: motor terminals on the left, power switch at the bottom right.
+
+| Contact | Signal | Wire |
+|---|---|---|
+| 1, the only square one | ground | 41, black |
+| 2 | ground | 44, black |
+| 3 | signal, RA sensor | 43, yellow |
+| 4 | signal, DEC sensor | 46, yellow |
+| 5 | empty | – |
+| 6 | empty | – |
+| 7 | +5 V | 42, red |
+| 8 | +5 V | 45, red |
+
+**RA sensor board, J1**<br>JST SH, 4 contacts, 1.0 mm pitch. Seen: parts side, contact 1 next to the end of the board.
+
+| Contact | Signal | Wire |
+|---|---|---|
+| 1 | ground | 41, black |
+| 2 | +5 V | 42, red |
+| 3 | empty | – |
+| 4 | signal | 43, yellow |
+
+**DEC sensor board, J1**<br>JST SH, 4 contacts, 1.0 mm pitch. Seen: parts side, contact 1 next to the end of the board.
+
+| Contact | Signal | Wire |
+|---|---|---|
+| 1 | ground | 44, black |
+| 2 | +5 V | 45, red |
+| 3 | empty | – |
+| 4 | signal | 46, yellow |
+
 ## Multimeter check
 
 Supply unplugged, multimeter on "continuity". The expected answers are worked out from the cutting list. The guides also give the checks with the power on.
@@ -579,6 +634,37 @@ F1, F2 and F3 are in place. Everything is plugged in, except the USB adapter, wh
 | XT60E1-M inlet, − | bare metal of the mount | to be confirmed | a beep is possible: the ground of the main board may touch the metal |
 
 With the v2.0 saddle, do the same checks on its jack. Only one answer changes: the − of the inlet beeps with `GND` of the adapter.
+
+### Sensors of kit v2.5
+
+Supply unplugged. Each cable is soldered to H1 and plugged into its sensor board. Touch the tails of `J1`, on the sensor board.
+
+| Between | and | Expected | Remark |
+|---|---|---|---|
+| RA sensor, J1, contact 1 | H1, main board, contact 1 | **beep** |  |
+| RA sensor, J1, contact 2 | H1, main board, contact 7 | **beep** |  |
+| RA sensor, J1, contact 3 | H1, main board, contact 1 | no beep |  |
+| RA sensor, J1, contact 3 | H1, main board, contact 7 | no beep |  |
+| RA sensor, J1, contact 3 | H1, main board, contact 3 | no beep |  |
+| RA sensor, J1, contact 4 | H1, main board, contact 3 | **beep** |  |
+| DEC sensor, J1, contact 1 | H1, main board, contact 2 | **beep** |  |
+| DEC sensor, J1, contact 2 | H1, main board, contact 8 | **beep** |  |
+| DEC sensor, J1, contact 3 | H1, main board, contact 2 | no beep |  |
+| DEC sensor, J1, contact 3 | H1, main board, contact 8 | no beep |  |
+| DEC sensor, J1, contact 3 | H1, main board, contact 4 | no beep |  |
+| DEC sensor, J1, contact 4 | H1, main board, contact 4 | **beep** |  |
+| H1, main board, contact 1 | H1, main board, contact 2 | **beep** | normal: both are ground |
+| H1, main board, contact 7 | H1, main board, contact 8 | **beep** | normal: both are +5 V |
+| H1, main board, contact 1 | H1, main board, contact 7 | no beep |  |
+| H1, main board, contact 1 | H1, main board, contact 3 | no beep |  |
+| H1, main board, contact 3 | H1, main board, contact 4 | no beep |  |
+| H1, main board, contact 3 | H1, main board, contact 5 | no beep |  |
+| H1, main board, contact 2 | H1, main board, contact 4 | no beep |  |
+| H1, main board, contact 4 | H1, main board, contact 6 | no beep |  |
+| H1, main board, contact 5 | H1, main board, contact 7 | no beep |  |
+| H1, main board, contact 6 | H1, main board, contact 8 | no beep |  |
+
+If a contact does not beep with its pad, the colours of this cable are different: trust the contacts, not the colours.
 
 ## What is not known
 

@@ -18,6 +18,15 @@ bool Home::command(char *reply, char *command, char *parameter, bool *supressFra
       *numericReply = false;
     } else
 
+    #if HEMY_KIT_HOMING == ON
+      // :hD#       HEMY: get the state of the two home sensors, RA then DEC. 1 = flag in the sensor (LED on), 0 = no flag
+      //            Returns: n,n#
+      if (command[1] == 'D' && parameter[0] == 0) {
+        sprintf(reply, "%d,%d", (int)(digitalReadEx(AXIS1_SENSE_HOME_PIN) == HIGH), (int)(digitalReadEx(AXIS2_SENSE_HOME_PIN) == HIGH));
+        *numericReply = false;
+      } else
+    #endif
+
     // :hAn#      Set auto home state.
     //            Returns: Nothing
     if (command[1] == 'A' && parameter[1] == 0) {
@@ -46,7 +55,7 @@ bool Home::command(char *reply, char *command, char *parameter, bool *supressFra
         setReversal();
       } else {
         long l = atol(&parameter[2]);
-        if (l >= -648000 || l <= 648000) {
+        if (l >= -648000 && l <= 648000) {
           settings.axis1.senseOffset = l;
         } else *commandError = CE_PARAM_RANGE;
       }
@@ -63,7 +72,7 @@ bool Home::command(char *reply, char *command, char *parameter, bool *supressFra
         setReversal();
       } else {
         long l = atol(&parameter[2]);
-        if (l >= -648000 || l <= 648000) {
+        if (l >= -648000 && l <= 648000) {
           settings.axis2.senseOffset = l;
         } else *commandError = CE_PARAM_RANGE;
       }
@@ -76,6 +85,7 @@ bool Home::command(char *reply, char *command, char *parameter, bool *supressFra
     //            Returns: Nothing
     if (command[1] == 'F' && parameter[0] == 0) {
       *commandError = reset(true);
+      if (*commandError == CE_NONE) searchAll = true;          // HEMY
       park.reset();
       *numericReply = false;
     } else return false;

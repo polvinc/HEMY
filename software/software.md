@@ -160,9 +160,11 @@ The limits are active as soon as the date and time are known. Before that, nothi
 3. Start tracking with `:Te#`. This switches the motors on. To stop tracking, send `:Td#`. Each command answers `1`, but `:Te#` has no effect while the date and time are unknown.
 4. Move each axis slowly with the direction buttons. If RA turns the wrong way, change `AXIS1_REVERSE` to `ON` in `Config.h`. For DEC, change `AXIS2_REVERSE`. Then flash again.
 
+With [kit v2.5](../docs/kits/v2.5-homing.md), the mount finds its home position with its sensors: follow the guide of the kit instead of steps 1 and 2.
+
 Tracking never starts by itself: it starts with this command, from your application, or with a goto.
 
-After a power-up, the motors stay off until you start tracking or launch a goto. Until then, the direction buttons do nothing, and a goto is accepted only if the mount believes it is in its home position. **DEC has no brake:** hold the tube until tracking has started.
+After a power-up, the motors stay off until you start tracking or launch a goto. Until then, the direction buttons do nothing, and a goto starts from the position that the mount has in memory, **even if somebody has turned an axis by hand**. **DEC has no brake:** hold the tube until tracking has started.
 
 Then follow [First power-up](../docs/README.md#first-power-up) and [First night](../docs/README.md#first-night).
 
@@ -221,13 +223,14 @@ These are the lines of [`Config.h`](v2.0/OnStepX/Config.h) that differ from a st
 
 ### Options for the v2.x kits
 
-Three lines at the top of the file. For a plain v2.0 mount, leave them as they are.
+Four settings at the top of the file. For a plain v2.0 mount, leave them as they are.
 
 | Setting | Value | Meaning |
 |---|---|---|
 | `HEMY_KIT_BASE_FLANGE` | `OFF` | `ON` with the [v2.1 base flange](../docs/kits/v2.1-base-flange.md): the RA limits become ±180° in hour angle. Keep the meridian limits at 15° too: see the guide of the kit |
 | `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../docs/v2/Wiring.md#usb) before you try it |
 | `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [v2.3 quiet kit](../docs/kits/v2.3-quiet.md). The value depends on your motors |
+| `HEMY_KIT_HOMING` | `OFF` | `ON` with the [v2.5 homing kit](../docs/kits/v2.5-homing.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
 
 These options compile. They have not been tested on a mount.
 

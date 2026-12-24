@@ -2,7 +2,7 @@
 
 *[In English](README.md)*
 
-Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture et vous ne changez que quelques pièces. Vous pouvez monter un kit sans les autres.
+Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture et vous ne changez que quelques pièces. Vous pouvez monter un kit sans les autres, sauf le v2.5, qui demande le v2.1 et le v2.2.
 
 > [!IMPORTANT]
 > **Ces kits sont des études. Aucun n'a encore été construit ni essayé.** La résistance, les jeux, les courants, les températures et le bruit sont calculés ou lus dans le modèle 3D. Les premiers constructeurs montent donc des prototypes : faites tous les contrôles des guides, sans télescope, et [dites-nous ce que vous constatez](https://github.com/polvinc/HEMY/issues).
@@ -16,6 +16,7 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 | [v2.1 – bride de base](v2.1-base-flange.fr.md) | La bride sous la monture, avec un fusible dans un petit boîtier sur son côté, plus une petite carte à fusibles à l'intérieur | Une prise d'alimentation pour courant élevé (XT60) sur la partie qui ne tourne pas, avec un bras qui retient le câble ; un fusible juste derrière la prise, un pour la platine et un pour la monture | Plaques inférieure et supérieure, plaque latérale A |
 | [v2.2 – platine](v2.2-saddle.fr.md) | La platine à queue d'aronde | De vraies sorties 12 V, une prise USB-C pour les câbles qui se verrouillent par des vis, des butées pour la queue d'aronde du télescope, une platine tenue par toutes ses vis | Plaques inférieure et supérieure, plaque latérale A |
 | [v2.3 – silence](v2.3-quiet.fr.md) | Des réglages ; puis, si vous le voulez, le moteur AD et un peu de feuille amortissante | Plus de sifflement pendant les pointages, un son des moteurs plus faible | Rien pour les réglages. Pour le moteur AD : plaque inférieure, plaque supérieure et plaque latérale A. Pour l'amortissement : plaques latérales A et B, une à la fois |
+| [v2.5 – homing](v2.5-homing.fr.md) | Un capteur optique par axe, sur les tubes passe-câble des autres kits. **Demande le v2.1 et le v2.2** | La monture retrouve seule sa position home, à environ 0,1° (estimation) | Plaques inférieure et supérieure, plaques latérales A et B, l'une après l'autre |
 | [v2.6 – contrepoids](v2.6-counterweight.fr.md) | Une plaque vissée par l'extérieur sur la plaque inférieure, avec une barre et un contrepoids de 5 kg au plus | Environ deux fois moins de couple sur l'axe AD, donc moins de travail pour le moteur et le frein. **Il n'augmente pas la charge permise** | Plaque inférieure |
 
 **Câblage :** le [schéma de câblage](wiring.fr.md) montre chaque fil des kits v2.1 et v2.2, avec sa taille, sa longueur, ses broches et ses contrôles. Pour l'imprimer pour l'atelier : [PDF, format A3](wiring-diagram.pdf).
@@ -25,6 +26,7 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 - **D'abord les réglages du v2.3 :** ils sont gratuits, ne demandent aucune pièce, et vous pouvez revenir en arrière en deux minutes.
 - **Nouveau moteur AD (option du v2.3) :** montez-le avant le v2.1, ou en même temps. Avec le v2.1, un câble passe dans l'axe AD et à travers la boucle de la courroie. Vous devrez alors sortir la carte à fusibles, couper les colliers et dégager ce câble avant de pouvoir retirer la courroie.
 - **Ensuite le v2.1 et le v2.2, le même jour si vous pouvez.** La nouvelle platine ne donne tout son courant qu'avec la nouvelle bride. Montez la bride, puis la platine, et mettez la carte à fusibles en dernier : vous ne reliez et n'attachez les fils qu'une fois. Si vous les montez en deux jours, l'un ou l'autre peut passer en premier.
+- **Le v2.5 en dernier, ou en même temps que le v2.1 et le v2.2.** Ses capteurs sont à côté des moteurs et des courroies : montez d'abord le v2.3 et tendez les courroies. Avec le v2.3, la plaque amortissante n° 1 doit être raccourcie.
 - **Le v2.6 après les kits qui ouvrent la monture.** Il n'en demande aucun. Mais sa plaque se pose sur la plaque inférieure : chaque fois que vous ouvrez la monture, il faut d'abord retirer le télescope, le contrepoids, la barre et cette plaque.
 
 ### Quels kits vont ensemble ?
@@ -65,7 +67,7 @@ Avant de commander, faites les mesures que demande le guide du kit.
 | v2.2 seul | jack 5,5 × 2,1 mm | **5 A** | – | **3 A, en ligne** | – | environ 2,4 A |
 | v2.1 + v2.2 | XT60 | 15 A | 15 A | **10 A** | 5 A | **7,5 A** |
 
-Le kit v2.3 ne change rien à ce tableau.
+Les kits v2.3 et v2.5 ne changent rien à ce tableau.
 
 Pourquoi seulement 3 A tant qu'il reste une ancienne pièce : l'ancienne carte de la bride et l'ancienne carte de la platine ont des pistes de cuivre de 1 mm, et l'ancien faisceau de la platine se termine par un petit connecteur. Tout cela surchaufferait avant qu'un fusible de 10 A ne fonde.
 
@@ -79,21 +81,22 @@ Sans le kit v2.1, restez sous 5 A en tout : 2,4 A pour la platine et 3 A pou
 
 ## Options du firmware
 
-Les trois kits utilisent le même firmware que la v2.0. Trois lignes en haut de [`Config.h`](../../software/v2.0/OnStepX/Config.h) activent ce dont vous avez besoin. Flashez ensuite, comme l'explique le [guide du firmware](../../software/software.md) (en anglais).
+Les kits utilisent le même firmware que la v2.0. Quatre réglages en haut de [`Config.h`](../../software/v2.0/OnStepX/Config.h) activent ce dont vous avez besoin. Flashez ensuite, comme l'explique le [guide du firmware](../../software/software.md) (en anglais).
 
 | Ligne | Valeur à mettre | Quand |
 |---|---|---|
 | `HEMY_KIT_BASE_FLANGE` | `ON` | Le kit v2.1 est monté. Les limites AD passent à ±180° en angle horaire, car un câble se tord dans l'axe. Gardez aussi les limites de méridien à **15° ou moins, jamais plus** : voir le [guide v2.1](v2.1-base-flange.fr.md#firmware) |
 | `HEMY_USB_FULL_SPEED` | `ON` | Un faisceau de platine est branché sur la carte principale, ancien ou nouveau. L'USB fonctionne alors à 12 Mbit/s, et les deux prises USB devraient marcher, **un seul ordinateur à la fois**. Lisez d'abord la [section USB](../v2/Wiring.md#usb) (en anglais) |
 | `HEMY_KIT_QUIET` | `1`, `2` ou `3` | Kit v2.3. La valeur dépend de vos moteurs : voir le [guide](v2.3-quiet.fr.md) |
+| `HEMY_KIT_HOMING` | `ON` | Le kit v2.5 est monté, avec ses **deux** capteurs branchés. Jamais sans eux : après **Home (Reset)**, les deux axes pourraient tourner d'environ 160° |
 
-Avec `OFF`, `OFF` et `0`, le firmware se comporte exactement comme en v2.0. Toutes les options compilent. Elles n'ont pas été essayées sur une monture.
+Avec `OFF`, `OFF`, `0` et `OFF`, le firmware se comporte comme en v2.0, sauf que **Find Home** ne fait rien sur une monture parquée. Toutes les options compilent. Elles n'ont pas été essayées sur une monture.
 
 <a name="regles"></a>
 
 ## Règles pour tous les kits
 
-1. Retirez le télescope et le contrepoids. Pour les kits v2.1 et v2.2, amenez la monture en position home avec les moteurs : platine en haut, sa rainure parallèle à l'axe AD. Débranchez seulement ensuite l'alimentation et les câbles USB. Couchez la monture sur une surface souple.
+1. Retirez le télescope et le contrepoids. Pour les kits v2.1, v2.2 et v2.5, amenez la monture en position home avec les moteurs : platine en haut, sa rainure parallèle à l'axe AD. Pour le kit v2.5, tournez ensuite les deux axes comme l'indique son guide. Débranchez seulement ensuite l'alimentation et les câbles USB. Couchez la monture sur une surface souple.
 2. **L'axe DEC n'a pas de frein.** Il peut tourner tout seul quand les moteurs sont coupés. Le frein AD s'ouvre aussi pendant environ 1,5 s à la mise sous tension. Avec un télescope sur la monture, tenez toujours le tube quand vous allumez.
 3. **Ne touchez jamais aux 4 vis à tête cylindrique noyées dans la couronne de sortie d'un réducteur.** Elles sont à 90° l'une de l'autre et tiennent le réducteur fermé. Les nouvelles pièces sont dessinées pour les éviter.
 4. Ne mettez jamais de vis M3 de plus de 30 mm dans la couronne de sortie.

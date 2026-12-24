@@ -109,6 +109,7 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
 
   limits.enabled(true);
   mount.syncFromOnStepToEncoders = false;
+  home.searchAll = false;                                      // HEMY: after Home (Reset), the whole travel may be searched only until the next goto or park
   if (firstGoto) {
     mount.tracking(true);
     firstGoto = false;
@@ -221,6 +222,7 @@ CommandError Goto::setTarget(Coordinate *coords, PierSideSelect pierSideSelect, 
     e = validate();
   }
   if (e == CE_NONE && isGoto && limits.isAboveOverhead()) e = CE_SLEW_ERR_OUTSIDE_LIMITS;
+  if (e == CE_NONE && isGoto && home.failed) e = CE_SLEW_ERR_HARDWARE_FAULT; // HEMY: after a failed homing the position is not sure: no goto before Home (Reset)
   if (e != CE_NONE) return e;
 
   target = *coords;

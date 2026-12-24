@@ -2,7 +2,7 @@
 
 *[In English](wiring.md) · [Tous les kits](README.fr.md)*
 
-Ce schéma montre tous les fils de la monture HEMY v2, avec les kits v2.1 et v2.2 : tailles, longueurs, broches et fusibles. Les réglages du kit v2.3 ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit v2.5 ne sont pas sur ce schéma. Le montage pas à pas est dans les guides : [kit v2.1](v2.1-base-flange.fr.md), [kit v2.2](v2.2-saddle.fr.md) et [câblage de la monture v2.0](../v2/Wiring.md) (en anglais).
+Ce schéma montre tous les fils de la monture HEMY v2, avec les kits v2.1 et v2.2 : tailles, longueurs, broches et fusibles. Les réglages du kit v2.3 ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit v2.5 ont leur propre dessin, [plus bas](#capteurs). Le montage pas à pas est dans les guides : [kit v2.1](v2.1-base-flange.fr.md), [kit v2.2](v2.2-saddle.fr.md) et [câblage de la monture v2.0](../v2/Wiring.md) (en anglais).
 
 **À imprimer pour l'atelier :** [tous les dessins, la liste de coupe et les contrôles en PDF, format A3](wiring-diagram.pdf).
 
@@ -110,6 +110,17 @@ Le troisième des quatre dessins suivants est à la taille réelle dans le PDF. 
 <img src="pictures/wiring-lengths-3.fr.svg" width="900" alt="Repères et coupes de chaque fil : bride 40 et 85 mm, platine 43 et 85 mm, câble USB 130 mm, fils de la carte à fusibles 107, 92 et 100 mm">
 
 <img src="pictures/wiring-lengths-4.fr.svg" width="900" alt="Le câble USB contre le moteur AD : il sort du tube DEC, passe sous le collier long, fait une boucle en bas, repasse sous le collier et monte à l'adaptateur">
+
+<a name="capteurs"></a>
+
+## Capteurs du kit v2.5 (facultatif)
+
+<img src="pictures/wiring-homing.fr.svg" width="900" alt="Pastilles H1 de la carte principale et carte capteur du kit v2.5, avec les fils des câbles AD et DEC">
+
+Ces deux câbles ne servent qu'avec le [kit v2.5](v2.5-homing.fr.md). Sans lui, laissez H1 vide : rien d'autre ne change sur cette page.
+
+> [!CAUTION]
+> **Ces câbles portent du 5 V.** N'y branchez jamais un module « Qwiic » de 3,3 V. Fiez-vous aux contacts, pas aux couleurs : certains câbles en ont d'autres.
 
 ## Liste de coupe
 
@@ -222,6 +233,19 @@ Avec le nouveau moteur AD du kit v2.3, les couleurs des fils 20 à 23 peuvent ê
 **Ces fils frottent** sur le bord de l'alésage de la poulie DEC, à toutes les longueurs (calculé). Nous vous conseillons le kit v2.2. Sinon, mettez une gaine tressée sur les fils 35 et 36 dans tout l'arbre, et regardez-les régulièrement.
 
 Avec le kit v2.1, les fils 35 et 36 ne vont plus à la fiche de IN1 : ils se terminent sur la XT30U-M de la paire PLATINE, et F1 est sur la carte à fusibles.
+
+### Capteurs de position home (kit v2.5, facultatif)
+
+| N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
+|---|---|---|---|---|---|---|
+| 41 | noir, taille à confirmer | capteur AD, J1, contact 1 : fiche déjà montée | H1, carte principale, contact 1 : souder | **0,25 m** : câble à fiche JST SH coupé à 250 mm | 1 morceau de 1 mm | 5 V de la carte principale |
+| 42 | rouge, taille à confirmer | capteur AD, J1, contact 2 : fiche déjà montée | H1, carte principale, contact 7 : souder | **0,25 m** : câble à fiche JST SH coupé à 250 mm | 1 morceau de 1 mm | 5 V de la carte principale |
+| 43 | jaune, taille à confirmer | capteur AD, J1, contact 4 : fiche déjà montée | H1, carte principale, contact 3 : souder | **0,25 m** : câble à fiche JST SH coupé à 250 mm | 1 morceau de 1 mm | 5 V de la carte principale |
+| 44 | noir, taille à confirmer | capteur DEC, J1, contact 1 : fiche déjà montée | H1, carte principale, contact 2 : souder | **0,20 m** : câble à fiche JST SH coupé à 200 mm | 1 morceau de 1 mm | 5 V de la carte principale |
+| 45 | rouge, taille à confirmer | capteur DEC, J1, contact 2 : fiche déjà montée | H1, carte principale, contact 8 : souder | **0,20 m** : câble à fiche JST SH coupé à 200 mm | 1 morceau de 1 mm | 5 V de la carte principale |
+| 46 | jaune, taille à confirmer | capteur DEC, J1, contact 4 : fiche déjà montée | H1, carte principale, contact 4 : souder | **0,20 m** : câble à fiche JST SH coupé à 200 mm | 1 morceau de 1 mm | 5 V de la carte principale |
+
+Coupez la fiche à un bout de chaque câble et gardez 250 mm pour AD, 200 mm pour DEC. Le quatrième fil, souvent bleu, ne sert pas : coupez-le court et isolez-le.
 
 **Total des longueurs à couper,** sans réserve. Les 14 AWG sont pour le câble d'alimentation :
 
@@ -416,6 +440,37 @@ Avec le kit v2.1, les fils 35 et 36 ne vont plus à la fiche de IN1 : ils se te
 | 5, en bas à gauche | +5 V | 40, à confirmer |
 | 6, en bas à droite | D− | 39, jaune |
 
+**H1, carte principale**<br>8 pastilles à souder, entre les bornes des deux moteurs. Vu : comme sur le plan de la carte : bornes des moteurs à gauche, interrupteur en bas à droite.
+
+| Contact | Signal | Fil |
+|---|---|---|
+| 1, la seule carrée | masse | 41, noir |
+| 2 | masse | 44, noir |
+| 3 | signal, capteur AD | 43, jaune |
+| 4 | signal, capteur DEC | 46, jaune |
+| 5 | vide | – |
+| 6 | vide | – |
+| 7 | +5 V | 42, rouge |
+| 8 | +5 V | 45, rouge |
+
+**Carte capteur AD, J1**<br>JST SH, 4 contacts, pas de 1,0 mm. Vu : côté des composants, contact 1 du côté du bout de la carte.
+
+| Contact | Signal | Fil |
+|---|---|---|
+| 1 | masse | 41, noir |
+| 2 | +5 V | 42, rouge |
+| 3 | vide | – |
+| 4 | signal | 43, jaune |
+
+**Carte capteur DEC, J1**<br>JST SH, 4 contacts, pas de 1,0 mm. Vu : côté des composants, contact 1 du côté du bout de la carte.
+
+| Contact | Signal | Fil |
+|---|---|---|
+| 1 | masse | 44, noir |
+| 2 | +5 V | 45, rouge |
+| 3 | vide | – |
+| 4 | signal | 46, jaune |
+
 ## Contrôle au multimètre
 
 Alimentation débranchée, multimètre sur « continuité ». Les réponses attendues sont calculées à partir de la liste de coupe. Les guides donnent en plus les contrôles sous tension.
@@ -579,6 +634,37 @@ F1, F2 et F3 sont en place. Tout est branché, sauf l'adaptateur USB, qui reste 
 | prise XT60E1-M, − | métal nu de la monture | à confirmer | un bip est possible : la masse de la carte principale touche peut-être le métal |
 
 Avec la platine v2.0, faites les mêmes contrôles sur son jack. Une seule réponse change : le − de la prise bipe avec `GND` de l'adaptateur.
+
+### Capteurs du kit v2.5
+
+Alimentation débranchée. Chaque câble est soudé sur H1 et enfiché dans sa carte capteur. Touchez les pattes de `J1`, sur la carte capteur.
+
+| Entre | et | Attendu | Remarque |
+|---|---|---|---|
+| capteur AD, J1, contact 1 | H1, carte principale, contact 1 | **bip** |  |
+| capteur AD, J1, contact 2 | H1, carte principale, contact 7 | **bip** |  |
+| capteur AD, J1, contact 3 | H1, carte principale, contact 1 | aucun bip |  |
+| capteur AD, J1, contact 3 | H1, carte principale, contact 7 | aucun bip |  |
+| capteur AD, J1, contact 3 | H1, carte principale, contact 3 | aucun bip |  |
+| capteur AD, J1, contact 4 | H1, carte principale, contact 3 | **bip** |  |
+| capteur DEC, J1, contact 1 | H1, carte principale, contact 2 | **bip** |  |
+| capteur DEC, J1, contact 2 | H1, carte principale, contact 8 | **bip** |  |
+| capteur DEC, J1, contact 3 | H1, carte principale, contact 2 | aucun bip |  |
+| capteur DEC, J1, contact 3 | H1, carte principale, contact 8 | aucun bip |  |
+| capteur DEC, J1, contact 3 | H1, carte principale, contact 4 | aucun bip |  |
+| capteur DEC, J1, contact 4 | H1, carte principale, contact 4 | **bip** |  |
+| H1, carte principale, contact 1 | H1, carte principale, contact 2 | **bip** | normal : les deux sont la masse |
+| H1, carte principale, contact 7 | H1, carte principale, contact 8 | **bip** | normal : les deux sont le +5 V |
+| H1, carte principale, contact 1 | H1, carte principale, contact 7 | aucun bip |  |
+| H1, carte principale, contact 1 | H1, carte principale, contact 3 | aucun bip |  |
+| H1, carte principale, contact 3 | H1, carte principale, contact 4 | aucun bip |  |
+| H1, carte principale, contact 3 | H1, carte principale, contact 5 | aucun bip |  |
+| H1, carte principale, contact 2 | H1, carte principale, contact 4 | aucun bip |  |
+| H1, carte principale, contact 4 | H1, carte principale, contact 6 | aucun bip |  |
+| H1, carte principale, contact 5 | H1, carte principale, contact 7 | aucun bip |  |
+| H1, carte principale, contact 6 | H1, carte principale, contact 8 | aucun bip |  |
+
+Si un contact ne bipe pas avec la pastille prévue, les couleurs de ce câble sont différentes : fiez-vous aux contacts, pas aux couleurs.
 
 ## Ce qui n'est pas connu
 

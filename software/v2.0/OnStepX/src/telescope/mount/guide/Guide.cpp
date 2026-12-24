@@ -201,18 +201,20 @@ CommandError Guide::startHome() {
     // use guiding and switches to find home
     mountStatus.soundAlert();
     state = GU_HOME_GUIDE;
+    axis1.homeFound = false;
+    axis2.homeFound = false;
 
     #if AXIS1_SECTOR_GEAR == ON || AXIS2_TANGENT_ARM == OFF
       guideFinishTimeAxis1 = millis() + (unsigned long)(GUIDE_HOME_TIME_LIMIT * 1000.0);
       guideActionAxis1 = GA_HOME;
       axis1.setFrequencySlew(goTo.rate);
-      axis1.autoSlewHome();
+      axis1.autoSlewHome(home.timeoutAxis1);                   // HEMY
     #endif
 
     guideFinishTimeAxis2 = millis() + (unsigned long)(GUIDE_HOME_TIME_LIMIT * 1000.0);
     guideActionAxis2 = GA_HOME;
     axis2.setFrequencySlew(goTo.rate*((float)(AXIS2_SLEW_RATE_PERCENT)/100.0F));
-    axis2.autoSlewHome();
+    axis2.autoSlewHome(home.timeoutAxis2);                     // HEMY
   #endif
   return CE_NONE;
 }
@@ -451,12 +453,13 @@ void Guide::poll() {
     guideActionAxis1 = GA_NONE;
     guideActionAxis2 = GA_NONE;
     mountStatus.soundAlert();
-    if (state == GU_HOME_GUIDE) {
+    if (state == GU_HOME_GUIDE && axis1.homeFound && axis2.homeFound) {
       VLF("MSG: Guide, arrival at home detected");
       state = GU_NONE;
       home.guideDone(true);
     } else {
       VLF("MSG: Guide, aborted homing");
+      home.failed = state == GU_HOME_GUIDE;                    // HEMY: not stopped by the user, a sensor was not found
       state = GU_NONE;
       home.guideDone(false);
     }

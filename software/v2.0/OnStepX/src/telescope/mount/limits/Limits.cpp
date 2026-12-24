@@ -241,6 +241,7 @@ uint8_t Limits::errorCode() {
   if (initError.nv || initError.value) return (uint8_t)ERR_NV_INIT;
   if (initError.tls) return (uint8_t)ERR_SITE_INIT;
   if (initError.weather) return (uint8_t)ERR_WEATHER_INIT;
+  if (home.failed) return (uint8_t)ERR_LIMIT_SENSE;            // HEMY: a home sensor was not found
   return ERR_NONE;
 }
 

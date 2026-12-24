@@ -134,7 +134,7 @@
 <text x="302" y="606" font-size="13" fill="#1a1a1a">DC1 : sous tension,</text>
 <text x="302" y="622" font-size="13" fill="#1a1a1a">mettre un bouchon</text>
 <text x="585" y="658" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Carte principale HEMY Redux v2.6.5M</text>
-<text x="585" y="678" font-size="13" text-anchor="middle" fill="#1a1a1a">Elle se limite elle-même à environ 3 A (U8). H1 : vide, sauf avec le kit v2.5.</text>
+<text x="585" y="678" font-size="13" text-anchor="middle" fill="#1a1a1a">Elle se limite elle-même à environ 3 A (U8). H1 : capteurs du kit v2.5, voir leur dessin.</text>
 <rect x="134" y="616" width="106" height="48" rx="4" fill="#fff" stroke="#666" stroke-width="1.4"/>
 <text x="187" y="635" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Antenne GPS</text>
 <text x="187" y="653" font-size="13" text-anchor="middle" fill="#1a1a1a">U.FL</text>

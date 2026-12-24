@@ -98,6 +98,7 @@ CommandError Park::request() {
     if (goTo.state != GS_NONE)   return CE_SLEW_IN_MOTION;
     if (guide.state != GU_NONE)  return CE_SLEW_IN_MOTION;
     if (mount.motorFault())      return CE_SLEW_ERR_HARDWARE_FAULT;
+    if (home.failed)             return CE_SLEW_ERR_HARDWARE_FAULT; // HEMY: after a failed homing the position is not sure
 
     CommandError e = goTo.validate();
     if (e != CE_NONE) return e;

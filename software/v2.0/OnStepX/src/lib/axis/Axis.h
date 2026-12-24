@@ -273,8 +273,14 @@ class Axis {
     // check if homing is in progress
     bool isHoming() { return homingStage != HOME_NONE; }
 
+    // HEMY: true only after the last, slowest pass over the home sensor
+    bool homeFound = false;
+
     // check if a home sensor is available
     inline bool hasHomeSense() { return pins->axisSense.homeTrigger != OFF; }
+
+    // HEMY: true if the home sensor says that home is in the forward direction
+    inline bool homeIsForward() { return sense.isOn(homeSenseHandle); }
 
     // stops, with deacceleration by time
     void autoSlewStop();

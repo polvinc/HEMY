@@ -49,6 +49,7 @@ SenseInput::SenseInput(int pin, int initState, int32_t trigger) {
 
 int SenseInput::isOn() {
   int value = lastValue;
+  if (reverseState) value = !value; // HEMY
   if (isAnalog) {
     #ifdef ESP32
       int sample = round((analogReadMilliVolts(pin)/3300.0F)*(float)ANALOG_READ_RANGE);
@@ -94,6 +95,7 @@ int SenseInput::changed() {
 
 void SenseInput::poll() {
   int value = lastValue;
+  if (reverseState) value = !value; // HEMY
   if (!isAnalog) {
     int sample = digitalReadEx(pin);
     if (stableSample != sample) { stableStartMs = millis(); stableSample = sample; }

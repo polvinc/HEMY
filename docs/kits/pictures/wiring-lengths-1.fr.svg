@@ -10,6 +10,14 @@
 <rect x="136.368" y="349" width="7.952" height="48.28" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
 <rect x="-14.72" y="255.28" width="71" height="6.816" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
 <rect x="-14.72" y="168.944" width="71" height="6.816" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="45.488" y="349" width="7.952" height="18.176" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="144.32" y="349" width="7.952" height="18.176" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="25.608" y="349.568" width="19.88" height="4.544" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="152.272" y="349.568" width="19.88" height="4.544" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="38.104" y="262.096" width="18.176" height="6.816" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="38.104" y="162.128" width="18.176" height="6.816" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="51.168" y="268.912" width="4.544" height="19.88" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="51.168" y="142.248" width="4.544" height="19.88" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
 <rect x="263.316" y="300.72" width="114.168" height="57.936" rx="3" fill="#fff7d6" stroke="#a07800" stroke-width="1.6"/>
 <rect x="252.808" y="319.464" width="135.184" height="27.832" rx="3" fill="#ffe9a8" stroke="#a07800" stroke-width="1.6"/>
 <path d="M-7.9 196.2 L35.8 192.2 L79.6 190.5 L123.3 191.7 L160.2 194.5 L189.2 199 L218.7 204.7 L247.1 212.1 L282.9 222.3 L297.7 224 L320.4 222.3 L334.6 225.2 L340.8 228.6 L352.2 237.7 L367.5 254.1 L386.3 278 L394.2 291.1 L401.1 304.1 L405.6 317.8 L406.2 324 L405.6 330.8 L403.3 336.5 L398.8 341 L392.5 343.9 L377.2 343.9" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
@@ -66,7 +74,7 @@
 <text x="8" y="437.9" font-size="13" fill="#1a1a1a">serrez.</text>
 <text x="460" y="106" font-size="14" font-weight="bold" fill="#1a1a1a">2. Berceau à fond : le mou forme deux arcs près des tubes</text>
 <rect x="460" y="136" width="431.68" height="249.92" rx="0" fill="#fff"/>
-<clipPath id="w65"><rect x="460" y="136" width="431.68" height="249.92"/></clipPath><g clip-path="url(#w65)">
+<clipPath id="w73"><rect x="460" y="136" width="431.68" height="249.92"/></clipPath><g clip-path="url(#w73)">
 <path d="M772.4 391.6 L771.3 391.6 L771.3 366 L795.1 341.6 L796.8 343.3 L796.8 374.6 L798 380.2 L809.3 368.9 L809.3 334.8 L812.2 333.7 L832 333.7 L833.2 337.6 L833.2 391.6 L795.7 391.6 L795.1 383.1 L786.6 391.6 Z M596.3 292.2 L594 289.4 L594 266.6 L594 207 L596.3 204.2 L769.6 203 L770.1 204.2 L770.1 252.4 L772.4 254.1 L773 252.4 L773 172.9 L773.5 170.1 L775.2 167.2 L775.2 96.2 L788.9 96.2 L788.9 164.4 L786.6 167.2 L788.9 170.1 L789.4 201.3 L788.3 209.8 L796.3 209.8 L796.3 204.2 L798 201.3 L798 198.5 L800.8 195.6 L803.6 195.6 L804.2 209.8 L798 210.4 L796.3 212.7 L797.4 252.4 L795.1 254.7 L786.6 254.1 L784.9 255.3 L784.9 275.2 L780.9 276.3 L772.4 276.3 L770.1 278 L770.1 292.2 Z M608.2 272.3 L610.5 274 L624.7 274 L626.4 272.3 L626.4 266.6 L624.7 263.8 L610.5 263.8 L608.2 266.6 Z M642.3 272.3 L644.6 274 L658.8 274 L660.5 272.3 L660.5 266.6 L658.8 263.8 L644.6 263.8 L642.3 266.6 Z M676.4 272.3 L678.7 274 L692.9 274 L694.6 272.3 L694.6 266.6 L692.9 263.8 L678.7 263.8 L676.4 266.6 Z M710.5 272.3 L712.8 274 L727 274 L728.7 272.3 L728.7 266.6 L727 263.8 L712.8 263.8 L710.5 266.6 Z M711.1 246.8 L727 247.3 L728.7 243.9 L728.1 238.2 L727 237.1 L712.8 237.1 L711.1 238.2 L710.5 243.9 Z M608.2 218.4 L610.5 221.2 L624.7 221.2 L626.4 218.4 L626.4 212.7 L624.7 211 L610.5 211 L608.2 212.7 Z M642.3 218.4 L644.6 221.2 L658.8 221.2 L660.5 218.4 L660.5 212.7 L658.8 211 L644.6 211 L642.3 212.7 Z M676.4 218.4 L678.7 221.2 L692.9 221.2 L694.6 218.4 L694.6 212.7 L692.9 211 L678.7 211 L676.4 212.7 Z M798 151.9 L796.3 141.7 L796.8 96.2 L830.9 96.2 L830.9 147.4 L829.2 150.2 L800.8 150.2 Z" fill="#e8dff0" fill-rule="evenodd" stroke="#7b5a96" stroke-width="1" stroke-linejoin="round"/>
 <path d="M460 391.6 L460 371.7 L496.9 371.7 L497.5 391.6 Z M604.8 391.6 L604.3 391.6 L604.8 371.7 L675.8 371.7 L675.8 391.6 Z M460 345 L460 268.9 L485.6 269.5 L485.6 340.5 L482.7 340.5 L477 345 Z M460 162.1 L460 96.2 L485.6 96.2 L485.6 161.6 Z" fill="#f0b9b9" fill-rule="evenodd" stroke="#a02c2c" stroke-width="1" stroke-linejoin="round"/>
 <rect x="834.88" y="124.64" width="11.36" height="272.64" rx="0" fill="#d9dcdf" stroke="#80868c" stroke-width="1.2"/>
@@ -74,6 +82,14 @@
 <rect x="588.368" y="349" width="7.952" height="48.28" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
 <rect x="437.28" y="255.28" width="71" height="6.816" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
 <rect x="437.28" y="168.944" width="71" height="6.816" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="497.488" y="349" width="7.952" height="18.176" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="596.32" y="349" width="7.952" height="18.176" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="477.608" y="349.568" width="19.88" height="4.544" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="604.272" y="349.568" width="19.88" height="4.544" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="490.104" y="262.096" width="18.176" height="6.816" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="490.104" y="162.128" width="18.176" height="6.816" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="503.168" y="268.912" width="4.544" height="19.88" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
+<rect x="503.168" y="142.248" width="4.544" height="19.88" rx="0" fill="#333" stroke="#111" stroke-width="0.8"/>
 <rect x="658.516" y="300.72" width="114.168" height="57.936" rx="3" fill="#fff7d6" stroke="#a07800" stroke-width="1.6"/>
 <rect x="648.008" y="319.464" width="135.184" height="27.832" rx="3" fill="#ffe9a8" stroke="#a07800" stroke-width="1.6"/>
 <path d="M448.1 216.1 L461.1 211.5 L478.7 205.9 L497.5 199.6 L511.1 196.8 L521.3 195.6 L539 195.6 L559.4 195.6 L581.6 196.2 L603.1 199 L624.2 204.2 L664.5 218.9 L678.1 222.3 L692.9 224 L715.6 222.9 L729.8 225.2 L736.6 228 L748.5 236.5 L764.4 252.4 L774.1 264.4 L782.6 276.9 L790 289.9 L796.3 303.6 L800.8 317.2 L801.4 324 L800.8 330.3 L798.5 336.5 L794 341 L787.7 343.9 L772.4 343.9" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>

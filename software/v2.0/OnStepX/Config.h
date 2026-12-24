@@ -33,13 +33,14 @@
 
 */
 // HEMY v2.x kits -------------------------------------------------------------------------------------------------------------------
-// Set these three lines to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
+// Set these four settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
 // Guides: docs/kits/README.md. These options compile, but they have not been tested on a mount yet.
 #define HEMY_KIT_BASE_FLANGE    OFF              // ON = kit v2.1 fitted: a cable runs in the RA axis, so the RA limits become +/-180 deg (hour angle; home is at +90). Keep the meridian limits at 15 deg too
 #define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness. Read docs/v2/Wiring.md first
 #define HEMY_KIT_QUIET          0                // Kit v2.3. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
                                                  // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
                                                  // NEVER use 2 or 3 with a 0.9 A motor on that axis: 1.68 A would overheat it
+#define HEMY_KIT_HOMING         OFF              // ON = kit v2.5 fitted: one home sensor per axis, wired to H1. NEVER use ON without the sensors: after Home (Reset), "home" could turn both axes about 160 deg the same way
 
 // HEMY Config
 #define DRIVER_TMC_STEPPER
@@ -448,7 +449,7 @@
 #define FEATURE8_ON_STATE            HIGH //   HIGH, LOW to invert so "ON" is 0V and "OFF" is Vcc (3.3V usually.)             Adjust
 
 // ---------------------------------------------------------------------------------------------------------------------------------
-// HEMY v2.x kits: values applied by the three HEMY_... lines at the top of this file. Nothing to change here for normal use.
+// HEMY v2.x kits: values applied by the four HEMY_... settings at the top of this file. Nothing to change here for normal use.
 #if HEMY_KIT_BASE_FLANGE == ON
   #undef  AXIS1_LIMIT_MIN
   #define AXIS1_LIMIT_MIN              -180
@@ -499,6 +500,23 @@
     #define AXIS2_DRIVER_IRUN          800
     #define AXIS2_DRIVER_IGOTO         800
   #endif
+#endif
+
+#if HEMY_KIT_HOMING == ON
+  #define AXIS1_SENSE_HOME_PIN         2         // H1 pin 3, 3.3 V behind the divider of the main board
+  #define AXIS2_SENSE_HOME_PIN         33        // H1 pin 4
+  #define AXIS1_SENSE_HOME_INIT        INPUT_PULLDOWN // the board already pulls both inputs down; this also turns the hysteresis of the pin on
+  #define AXIS2_SENSE_HOME_INIT        INPUT_PULLDOWN
+  #undef  AXIS1_SENSE_HOME
+  #define AXIS1_SENSE_HOME             LOW|HYST(5)  // LOW = no flag in the sensor = RA before home, in the direction of tracking. HYST = two equal readings in a row
+  #undef  AXIS2_SENSE_HOME
+  #define AXIS2_SENSE_HOME             HIGH|HYST(5) // HIGH = flag in the sensor = front of the tube on the west side of the pole when RA is at home
+  #undef  PARK_STRICT
+  #define PARK_STRICT                  ON        // Un-Park only after a real Park: otherwise it would bring back an old position after a homing
+  #define AXIS1_SENSE_HOME_DIST_LIMIT  135       // degrees. Homing is refused further than this from home. After Home (Reset), it gives up after 1.2 times this travel
+  #define AXIS2_SENSE_HOME_DIST_LIMIT  135
+#elif HEMY_KIT_HOMING != OFF
+  #error "Configuration (Config.h): HEMY_KIT_HOMING unknown, use OFF or ON."
 #endif
 
 // ---------------------------------------------------------------------------------------------------------------------------------

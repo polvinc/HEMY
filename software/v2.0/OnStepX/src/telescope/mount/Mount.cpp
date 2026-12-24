@@ -307,8 +307,10 @@ void Mount::poll() {
     if (!goTo.absoluteEncodersPresent) {
       nv.ignoreCache(true);
       nv.write(NV_MOUNT_LAST_POSITION, transform.mountType);
-      nv.write(NV_MOUNT_LAST_POSITION + 1, (float)axis1.getInstrumentCoordinate());
-      nv.write(NV_MOUNT_LAST_POSITION + 5, (float)axis2.getInstrumentCoordinate());
+      // HEMY: a homing with sensors counts from 0, so add the place where it started: the memory stays right after a power cut
+      bool homing = home.state == HS_HOMING && home.hasSense;
+      nv.write(NV_MOUNT_LAST_POSITION + 1, (float)(axis1.getInstrumentCoordinate() + (homing ? home.startA1 : 0.0)));
+      nv.write(NV_MOUNT_LAST_POSITION + 5, (float)(axis2.getInstrumentCoordinate() + (homing ? home.startA2 : 0.0)));
       nv.ignoreCache(false);
     }
   #endif

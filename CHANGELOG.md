@@ -6,13 +6,14 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Added
 
-- Design of four upgrade kits for existing v2.0 mounts. They can be fitted independently, and they have not been built or tested yet. See the [kits overview](docs/kits/README.md).
+- Design of five upgrade kits for existing v2.0 mounts. They can be fitted independently, except v2.5, and they have not been built or tested yet. See the [kits overview](docs/kits/README.md).
   - **v2.1:** new RA base flange with a high-current power inlet, a 15 A fuse right behind this inlet, and a fuse board that clips behind the bottom plate. The fuse of the supply cable stays mandatory. Inside the mount, the input connector has three contacts and the saddle connector has two: they are meant not to fit together.
   - **v2.2:** new dovetail saddle with better connectors, in 7075-T6 aluminium.
   - **v2.3:** quieter slews, with settings, an optional motor and damping.
+  - **v2.5:** an optical home sensor on each axis, so that the mount finds its home position by itself. It needs kits v2.1 and v2.2. Tried in a simulator only.
   - **v2.6:** a counterweight of 5 kg at most, on a bar held by one machined plate that is bolted from outside over the bottom plate. It halves the torque on the RA axis, but the telescope alone must still stay below 20 N·m. It needs no other kit.
   - The kits do **not** raise the payload of the mount. Kits v2.1 and v2.2 accept 15 V at most, never 19 V.
-- Three firmware options for these kits, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED` and `HEMY_KIT_QUIET`. They are off by default and the firmware then behaves as before. They compile, but they have not been tested on a mount.
+- Four firmware options for kits v2.1 to v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default and the firmware then behaves as before. They compile, but they have not been tested on a mount.
 - Workshop plans, in English and in French: [base flange](hardware/drawings/v2.1) of kit v2.1, [saddle](hardware/drawings/v2.2) of kit v2.2 and [counterweight plate](hardware/drawings/v2.6) of kit v2.6.
 - [Wiring diagram](docs/kits/wiring.md) of kits v2.1 and v2.2, with a PDF to print, in English and in French.
 - [Documentation index](docs/README.md), with the checks for the first power-up and the first night.
@@ -22,6 +23,13 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Changed
 
+- OnStepX, search of the home position with sensors (used by kit v2.5 only). The changed lines are marked `HEMY`:
+  - a homing that is stopped, or that does not find a sensor, is no longer shown as "At Home", and the mount goes back to the position that it believed before;
+  - after a homing that failed, or that was refused because a sensor and the memory disagree, homings, gotos and parks are refused until **Home (Reset)**;
+  - the mount refuses to move if a sensor and its memory disagree more than 10° from home, and stops about 20° after the expected place;
+  - a power cut during a homing no longer spoils the position in memory;
+  - homing is refused while the mount is parked, also without the kit;
+  - new command `:hD#`: state of the two sensors.
 - **Kits v2.1 and v2.2: new files for the flange, the saddle, both cable tubes and several printed parts.** The earlier files do not go with them: the flange now has six holes for its cable tube instead of three, and the saddle has four instead of two. Order and print all the parts from the same version of the files.
 - Guides of kits v2.1, v2.2 and v2.3: new order of assembly, new wire lengths and ties, and the right screws to remove before you lift the top plate.
 - v2.0 assembly guide: a 0.8 mm washer under the six M4x10 screws of main frame A, M3x5 screws instead of M3x6 in the lateral plates, and an 11 mm spacer under the USB adapter.

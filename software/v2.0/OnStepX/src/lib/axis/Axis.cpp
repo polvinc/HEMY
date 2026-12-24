@@ -482,6 +482,7 @@ void Axis::poll() {
   errors.minLimitSensed = sense.isOn(minSenseHandle);
   errors.maxLimitSensed = sense.isOn(maxSenseHandle);
   bool commonMinMaxSensed = commonMinMaxSense && (errors.minLimitSensed || errors.maxLimitSensed);
+  sense.isOn(homeSenseHandle);                                 // HEMY: keep the filtered state of the home sensor up to date
 
   // stop homing as we pass by the switch or times out
   if (homingStage != HOME_NONE && (autoRate == AR_RATE_BY_TIME_FORWARD || autoRate == AR_RATE_BY_TIME_REVERSE)) {
@@ -556,12 +557,15 @@ void Axis::poll() {
             V(axisPrefix); VLF("autoSlewHome approach correction");
           }
         } else
-        if (homingStage == HOME_FINE) homingStage = HOME_NONE;
+        if (homingStage == HOME_FINE) { homingStage = HOME_NONE; homeFound = true; }
         if (homingStage != HOME_NONE) {
           float f = fabs(slewFreq)/6.0F;
           if (f < 0.0003F) f = 0.0003F;
           setFrequencySlew(f);
-          autoSlewHome(SLEW_HOME_REFINE_TIME_LIMIT * 1000);
+          // HEMY: the slow passes need 2.5 degrees at most. Give up after 5 % of the longest travel (6.75 degrees), not after 40 degrees
+          float t = (pins->axisSense.homeDistLimit*0.05F/slewFreq)*1000.0F;
+          if (t > SLEW_HOME_REFINE_TIME_LIMIT*1000.0F) t = SLEW_HOME_REFINE_TIME_LIMIT*1000.0F;
+          autoSlewHome((unsigned long)t);
         } else {
           V(axisPrefix); VLF("slew stopped");
         }

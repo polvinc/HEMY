@@ -48,8 +48,7 @@
 <path d="M154 187 L162 187 L162 229.2 L172 229.2" fill="none" stroke="#555" stroke-width="1.2"/>
 <text x="150" y="192" font-size="13" text-anchor="end" fill="#1a1a1a">MOT1 : moteur AD</text>
 <path d="M154 261 L162 261 L162 292.6 L196.2 292.6" fill="none" stroke="#555" stroke-width="1.2"/>
-<text x="150" y="266" font-size="13" text-anchor="end" fill="#1a1a1a">H1 : vide, sauf</text>
-<text x="150" y="283" font-size="13" text-anchor="end" fill="#1a1a1a">avec le kit v2.5</text>
+<text x="150" y="266" font-size="13" text-anchor="end" fill="#1a1a1a">H1 : kit v2.5</text>
 <path d="M154 333 L162 333 L162 340.2 L176.1 340.2" fill="none" stroke="#b3151b" stroke-width="1.2"/>
 <text x="150" y="338" font-size="13" text-anchor="end" font-weight="bold" fill="#b3151b">U13 : adaptateur USB,</text>
 <text x="150" y="355" font-size="13" text-anchor="end" font-weight="bold" fill="#b3151b">jamais la fiche de IN1</text>

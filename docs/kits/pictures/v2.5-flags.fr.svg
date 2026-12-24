@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Helvetica, Arial, sans-serif" role="img"><title>Contrôle des drapeaux. La monture est vue de derrière, du côté de son pied</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d2733"/></marker></defs><rect x="0.0" y="0.0" width="1000.0" height="640.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/><text x="24.0" y="34.0" font-size="17" text-anchor="start" fill="#1d2733" font-weight="bold">Contrôle des drapeaux. La monture est vue de derrière, du côté de son pied</text>
+<text x="24.0" y="82.0" font-size="16" text-anchor="start" fill="#1d2733" font-weight="bold">AD : tournez la monture</text>
+<line x1="230" y1="117" x2="230" y2="305" stroke="#6b7785" stroke-dasharray="5 5"/>
+<polygon points="205.0,174.4 295.0,226.4 252.5,300.0 162.5,248.0" fill="#c9d3dc" stroke="#1d2733" stroke-width="1.5"/>
+<polygon points="235.0,166.3 287.0,196.3 276.0,215.4 224.0,185.4" fill="#8b1e2d" stroke="#1d2733" stroke-width="1.5"/>
+<circle cx="230.0" cy="235.0" r="24.0" fill="#eef1f4" stroke="#1d2733" stroke-width="1.5"/>
+<text x="350.0" y="195.0" font-size="15" text-anchor="start" fill="#1d2733">vers la droite</text>
+<circle cx="364.0" cy="227.0" r="12.0" fill="#ffffff" stroke="#1d2733" stroke-width="1.5"/>
+<text x="386.0" y="232.0" font-size="15" text-anchor="start" fill="#1d2733" font-weight="bold">LED éteinte</text>
+<text x="352.0" y="265.0" font-size="15" text-anchor="start" fill="#1d2733">:hD#  →  0,–</text>
+<line x1="710" y1="117" x2="710" y2="305" stroke="#6b7785" stroke-dasharray="5 5"/>
+<polygon points="645.0,226.4 735.0,174.4 777.5,248.0 687.5,300.0" fill="#c9d3dc" stroke="#1d2733" stroke-width="1.5"/>
+<polygon points="653.0,196.3 705.0,166.3 716.0,185.4 664.0,215.4" fill="#8b1e2d" stroke="#1d2733" stroke-width="1.5"/>
+<circle cx="710.0" cy="235.0" r="24.0" fill="#eef1f4" stroke="#1d2733" stroke-width="1.5"/>
+<text x="830.0" y="195.0" font-size="15" text-anchor="start" fill="#1d2733">vers la gauche</text>
+<circle cx="844.0" cy="227.0" r="12.0" fill="#d0342c" stroke="#1d2733" stroke-width="1.5"/>
+<text x="866.0" y="232.0" font-size="15" text-anchor="start" fill="#1d2733" font-weight="bold">LED allumée</text>
+<text x="832.0" y="265.0" font-size="15" text-anchor="start" fill="#1d2733">:hD#  →  1,–</text>
+<text x="24.0" y="106.0" font-size="13" text-anchor="start" fill="#6b7785">AD est le premier chiffre</text>
+<text x="24.0" y="372.0" font-size="16" text-anchor="start" fill="#1d2733" font-weight="bold">DEC, vu de dessus : tournez l'avant de la platine</text>
+<line x1="230" y1="407" x2="230" y2="595" stroke="#6b7785" stroke-dasharray="5 5"/>
+<circle cx="230.0" cy="525.0" r="44.0" fill="#c9d3dc" stroke="#1d2733" stroke-width="1.5"/>
+<polygon points="255.3,447.2 284.7,464.2 214.7,585.5 185.3,568.5" fill="#8b1e2d" stroke="#1d2733" stroke-width="1.5"/>
+<polygon points="255.3,447.2 282.0,434.9 284.7,464.2" fill="#8b1e2d" stroke="#1d2733" stroke-width="1.5"/>
+<text x="296.0" y="424.5" font-size="13" text-anchor="start" fill="#6b7785">avant</text>
+<text x="350.0" y="485.0" font-size="15" text-anchor="start" fill="#1d2733">vers la droite</text>
+<circle cx="364.0" cy="517.0" r="12.0" fill="#ffffff" stroke="#1d2733" stroke-width="1.5"/>
+<text x="386.0" y="522.0" font-size="15" text-anchor="start" fill="#1d2733" font-weight="bold">LED éteinte</text>
+<text x="352.0" y="555.0" font-size="15" text-anchor="start" fill="#1d2733">:hD#  →  –,0</text>
+<line x1="710" y1="407" x2="710" y2="595" stroke="#6b7785" stroke-dasharray="5 5"/>
+<circle cx="710.0" cy="525.0" r="44.0" fill="#c9d3dc" stroke="#1d2733" stroke-width="1.5"/>
+<polygon points="655.3,464.2 684.7,447.2 754.7,568.5 725.3,585.5" fill="#8b1e2d" stroke="#1d2733" stroke-width="1.5"/>
+<polygon points="655.3,464.2 658.0,434.9 684.7,447.2" fill="#8b1e2d" stroke="#1d2733" stroke-width="1.5"/>
+<text x="644.0" y="424.5" font-size="13" text-anchor="end" fill="#6b7785">avant</text>
+<text x="830.0" y="485.0" font-size="15" text-anchor="start" fill="#1d2733">vers la gauche</text>
+<circle cx="844.0" cy="517.0" r="12.0" fill="#d0342c" stroke="#1d2733" stroke-width="1.5"/>
+<text x="866.0" y="522.0" font-size="15" text-anchor="start" fill="#1d2733" font-weight="bold">LED allumée</text>
+<text x="832.0" y="555.0" font-size="15" text-anchor="start" fill="#1d2733">:hD#  →  –,1</text>
+<text x="24.0" y="396.0" font-size="13" text-anchor="start" fill="#6b7785">DEC est le second chiffre</text></svg>

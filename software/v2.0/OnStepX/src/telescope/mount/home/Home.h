@@ -68,6 +68,12 @@ class Home {
 
     HomeState state;
 
+    bool failed = false;                   // HEMY: a sensor was not found, or disagrees with the memory: homing, goto and park are refused until Home (Reset)
+    bool searchAll = false;                // HEMY: set by Home (Reset): the next homing trusts the sensors only, over the whole travel
+    unsigned long timeoutAxis1 = 0;        // HEMY: longest search of each axis in ms, 0 = whole travel
+    unsigned long timeoutAxis2 = 0;
+    double startA1 = 0.0, startA2 = 0.0;   // HEMY: distance from home believed before the homing
+
   private:
     bool wasTracking = false;
     Coordinate position;

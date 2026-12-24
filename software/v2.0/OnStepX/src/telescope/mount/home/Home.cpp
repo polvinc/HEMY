@@ -8,6 +8,7 @@
 #include "../Mount.h"
 #include "../goto/Goto.h"
 #include "../guide/Guide.h"
+#include "../park/Park.h"
 #include "../../../lib/tasks/OnTask.h"
 
 // init the home position (according to settings and mount type)
@@ -46,6 +47,8 @@ void Home::init() {
 // move mount to the home position
 CommandError Home::request() {
     if (!site.dateIsReady || !site.timeIsReady) return CE_SLEW_ERR_IN_STANDBY;
+    if (park.state == PS_PARKED) return CE_SLEW_ERR_IN_PARK;   // HEMY
+    if (failed) return CE_SLEW_ERR_HARDWARE_FAULT;             // HEMY: do not turn the same way again
     if (goTo.state != GS_NONE) return CE_SLEW_IN_MOTION;
     if (guide.state != GU_NONE) {
       if (guide.state == GU_HOME_GUIDE) guide.stop();
@@ -73,14 +76,29 @@ CommandError Home::request() {
         if (abs(a1) > degToRad(AXIS1_SENSE_HOME_DIST_LIMIT) - abs(arcsecToRad(settings.axis1.senseOffset))) return CE_SLEW_ERR_OUTSIDE_LIMITS;
         if (abs(a2) > degToRad(AXIS2_SENSE_HOME_DIST_LIMIT) - abs(arcsecToRad(settings.axis2.senseOffset))) return CE_SLEW_ERR_OUTSIDE_LIMITS;
 
+        // HEMY: the sensors must agree with the position in memory, and the search stops 20 degrees after the place where home
+        // should be. Otherwise a broken sensor would turn an axis by 160 degrees. Near home, or after Home (Reset), there is nothing to compare.
+        double margin1 = degToRad(10.0) + abs(arcsecToRad(settings.axis1.senseOffset));
+        double margin2 = degToRad(10.0) + abs(arcsecToRad(settings.axis2.senseOffset));
+        if (abs(a1) > margin1 || abs(a2) > margin2) searchAll = false;
+        if (abs(a1) > margin1 && axis1.homeIsForward() != (a1 < 0.0)) failed = true;
+        if (abs(a2) > margin2 && axis2.homeIsForward() != (a2 < 0.0)) failed = true;
+        if (failed) return CE_SLEW_ERR_HARDWARE_FAULT;         // the position in memory is not sure either: no goto and no park
+        timeoutAxis1 = searchAll ? 0 : (abs(a1) + margin1 + degToRad(10.0 + SLEW_ACCELERATION_DIST))/goTo.rate*1000.0;
+        timeoutAxis2 = searchAll ? 0 : (abs(a2) + margin2 + degToRad(10.0 + SLEW_ACCELERATION_DIST))/(goTo.rate*((AXIS2_SLEW_RATE_PERCENT)/100.0))*1000.0;
+        searchAll = false;
+
         CommandError e = reset(false);
         if (e != CE_NONE) return e;
+        startA1 = a1;
+        startA2 = a2;
       #endif
 
       VLF("MSG: Mount, guiding to home");
       state = HS_HOMING;
       isRequestWithReset = false;
-      guide.startHome();
+      e = guide.startHome();
+      if (e != CE_NONE) { guideDone(false); return e; }
     } else {
       #if AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
         VLF("MSG: Mount, moving to home");
@@ -129,7 +147,13 @@ void Home::requestAborted() {
 
 // after finding home switches displace the mount axes as specified
 void Home::guideDone(bool success) {
-  if (!success) { state = HS_NONE; reset(isRequestWithReset); return; }
+  if (!success) {
+    // HEMY: home was not found. Go back to the position believed before, and do not claim to be at home
+    state = HS_NONE;
+    axis1.setInstrumentCoordinate(axis1.getInstrumentCoordinate() + startA1);
+    axis2.setInstrumentCoordinate(axis2.getInstrumentCoordinate() + startA2);
+    return;
+  }
 
   #if AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
     if (useOffset()) {
@@ -229,6 +253,7 @@ CommandError Home::reset(bool fullReset) {
 
   // make sure the motors are powered off
   if (fullReset) {
+    failed = false;                                            // HEMY
     mount.enable(MOUNT_ENABLE_IN_STANDBY == ON);
 
     #if GOTO_FEATURE == ON

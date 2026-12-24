@@ -33,7 +33,7 @@ TBC = ("à confirmer", "to be confirmed")
 # ---------------------------------------------------------------- the one switch
 # Sensor cables of kit v2.5 (home sensors): one more drawing and one more section of the page, and nothing else.
 # False: they are not drawn and the page has no link to kit v2.5. True: only once docs/kits/v2.5-homing.md is published.
-KIT_V25 = False
+KIT_V25 = True
 
 # ---------------------------------------------------------------- configurations
 # A = v2.0 alone, B = v2.1 with the v2.0 saddle, C = v2.2 without v2.1, D = v2.1 with v2.2
@@ -79,7 +79,7 @@ BENCH = {
 TUBE = {"RA": dict(long=66.5, out=16.0, bore=13.2), "DEC": dict(long=66.0, out=16.4, bore=14.0)}
 SLEEVE = 20              # the braided sleeve goes from 20 mm before to 20 mm after the end of a tube
 DOOR = 60                # top plate open like a door, hinge on the saddle side: travel of its other edge with everything connected
-LIFT = 70                # lift of the top plate in the guide of kit v2.5
+LIFT = 60                # opening of the top plate, like a door, in the guides of kits v2.1, v2.2 and v2.5
 GAP = dict(pulley=3.4, plate=0.7, disc=3.1)      # smallest calculated distances
 
 
@@ -2625,11 +2625,11 @@ def hm_rules(d):
     """900 x 330."""
     d.text(14, 18, ("Passer les deux câbles", "Where both cables go"), 17, bold=True)
     y = 46
-    for t in (("Câble AD : à poser avant de relier la paire PLATINE. Il monte le long du bout intérieur de l'écran des fils, à plat sous le moteur DEC, tenu par du ruban polyimide, puis entre les deux moteurs. Les fils de PLATINE passent dessous.",
-               "RA cable: lay it before you join the SADDLE pair. It goes up along the inner end of the wire guard, flat under the DEC motor, held by polyimide tape, then between the two motors. The SADDLE wires pass below it."),
+    for t in (("Câble AD : à poser avant de remettre le berceau. Il monte le long du bout intérieur de l'écran des fils, à plat sous le moteur DEC, tenu par du ruban polyimide, puis entre les deux moteurs. Les fils de PLATINE passent dessous.",
+               "RA cable: lay it before the cradle goes back. It goes up along the inner end of the wire guard, flat under the DEC motor, held by polyimide tape, then between the two motors. The SADDLE wires pass below it."),
               ("Entre les deux moteurs, il n'y a que 2 mm : posez les fils côte à côte. Jamais entre le moteur DEC et la plaque latérale B.", "Between the two motors there are only 2 mm: lay the wires side by side. Never between the DEC motor and lateral plate B."),
               ("Câble DEC : vers le haut, loin des courroies et des poulies.", "DEC cable: up, away from the belts and the pulleys."),
-              ("Attachez les deux câbles au câble USB, près de son adaptateur. Gardez de quoi lever la plaque supérieure de %d mm." % LIFT, "Tie both cables to the USB cable, near its adapter. Keep enough to lift the top plate by %d mm." % LIFT),
+              ("Attachez les deux câbles avec ceux des moteurs, à l'entretoise de l'adaptateur USB, la plaque supérieure ouverte de %d mm comme une porte. Pas au câble USB." % LIFT, "Tie both cables together with the motor cables, to the spacer of the USB adapter, with the top plate open by %d mm like a door. Not to the USB cable." % LIFT),
               bench("Les disques du kit tournent près des fils. Il reste %s mm entre le disque DEC et le fil de la bride (calculé), avec le ruban blanc à %%(flange.mark)s mm. La gaine tressée est obligatoire aux bouts des deux tubes." % GAP["disc"],
                     "The discs of the kit turn close to the wires. %s mm are left between the DEC disc and the flange wire (calculated), with the white tape at %%(flange.mark)s mm. The braided sleeve is compulsory at the ends of both tubes." % GAP["disc"]),
               ("Ces câbles portent du 5 V. N'y branchez jamais un module « Qwiic » de 3.3 V.", "These cables carry 5 V. Never plug a 3.3 V \"Qwiic\" module into them.")):

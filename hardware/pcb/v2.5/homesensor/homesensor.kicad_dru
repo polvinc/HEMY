@@ -1,0 +1,4 @@
+(version 1)
+# JLCPCB, 2 layers, 1 oz: these limits are wider than what the maker allows.
+(rule "track and gap" (constraint clearance (min 0.2mm)) (constraint track_width (min 0.2mm)))
+(rule "copper to edge" (constraint edge_clearance (min 0.2mm)))

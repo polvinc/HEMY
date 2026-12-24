@@ -43,7 +43,7 @@ bool Status::command(char *reply, char *command, char *parameter, bool *supressF
       if (park.state == PS_PARKED)             reply[i++]='P'; else                // [P]arked
       if (park.state == PS_PARK_FAILED)        reply[i++]='F';                     // Park [F]ailed
       if (mount.syncFromOnStepToEncoders)      reply[i++]='e';                     // Sync to [e]ncoders only
-      if (mount.isHome())                      reply[i++]='H';                     // At [H]ome
+      if (mount.isHome() && home.state != HS_HOMING) reply[i++]='H';               // At [H]ome, HEMY: not while homing runs
       if (home.state == HS_HOMING)             reply[i++]='h';                     // Slewing [h]ome
       if (home.settings.automaticAtBoot)       reply[i++]='B';                     // Auto home at [B]oot
       #if (TIME_LOCATION_PPS_SENSE) != OFF
@@ -116,7 +116,7 @@ bool Status::command(char *reply, char *command, char *parameter, bool *supressF
 
       if (mount.syncFromOnStepToEncoders)          reply[1]|=0b10000100;           // Sync to encoders only
       if (guide.active())                          reply[1]|=0b10001000;           // Guide active
-      if (mount.isHome())                          reply[2]|=0b10000001;           // At home
+      if (mount.isHome() && home.state != HS_HOMING) reply[2]|=0b10000001;         // At home, HEMY: not while homing runs
       if (home.state == HS_HOMING)                 reply[2]|=0b10100000;           // Slewing home
       if (home.settings.automaticAtBoot)           reply[2]|=0b11000000;           // Auto home at boot
       if (goTo.isHomePaused())                     reply[2]|=0b10000010;           // Waiting at home
@@ -158,7 +158,7 @@ bool Status::command(char *reply, char *command, char *parameter, bool *supressF
       if (transform.mountType == ALTALT)       reply[i++] = 'L';
       if (mount.isTracking())                  reply[i++] = 'T'; else reply[i++] = 'N';
       if (park.state == PS_PARKED)             reply[i++] = 'P'; else
-      if (mount.isHome())                      reply[i++] = 'H'; else
+      if (mount.isHome() && home.state != HS_HOMING) reply[i++] = 'H'; else        // HEMY: not while homing runs
       if (goTo.alignDone())                    reply[i++] = '1'; else reply[i++] = '0';
       reply[i++] = 0;
       *numericReply = false;
