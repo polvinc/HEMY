@@ -79,7 +79,7 @@ Sous Windows, le port est par exemple `COM5`, et l'USB demande une fois `python 
 - Un moteur à la fois. Pas de courant à la mise sous tension, ni 5 s après chaque mouvement.
 - Elle refuse de bouger quand elle ne connaît pas la position : après une coupure, ou si le 12 V est tombé pendant un mouvement.
 - Elle garde ses propres valeurs de courant et de maintien. Elle lit la chaleur des drivers si la carte le permet.
-- Elle s'arrête si le PC se tait 5 s pendant un mouvement, ou 20 s pendant un alignement calculé par la carte (N.I.N.A., « Controller aligns »). Elle s'arrête aussi quand une liaison réseau se ferme. Après un STOP, un tel alignement ne repart que lorsque N.I.N.A. se reconnecte.
+- Elle s'arrête si le PC se tait 5 s pendant un mouvement, 8 s pendant un alignement calculé par la carte (N.I.N.A., « Controller aligns »), ou 20 s pendant son étalonnage. Elle s'arrête aussi quand une liaison réseau se ferme. Après un STOP, un tel alignement ne repart que lorsque N.I.N.A. se reconnecte.
 - Elle répond `error: unknown command` à ce qu'elle ne connaît pas. Le mot `stop` arrête la base.
 - Son réseau Wi-Fi a une clé. La page et le port 2323 refusent les ordres venus d'une autre page web.
 - Enlevé : recherche d'origine avec des entrées de fin de course, étalonnage des pas, simulation, recherche de mises à jour en ligne.

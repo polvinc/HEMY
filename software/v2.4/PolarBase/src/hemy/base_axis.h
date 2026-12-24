@@ -227,6 +227,8 @@ class BaseAxis : protected AccelStepper {
         if (hasNext_) {
           Path p = planPath(rawPosition(), rawFromUnits(id_, next_), flankUp_, tuning_);
           hasNext_ = false;
+          // Looked at again: after a STOP the way is not the one that was checked when it was asked.
+          if (p.lowest < limits_.lo || p.highest > limits_.hi) { target_ = shown_; return true; }
           if (std::labs(rawFromUnits(id_, next_) - rawPosition()) < kSmallestMove * rawPerUnit(id_, next_)) { shown_ = target_ = next_; return true; }
           start(p, next_, nextFeed_);
           return true;

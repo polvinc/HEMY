@@ -26,10 +26,11 @@ struct RestRecord {  // saved in flash
   int32_t rawAz = 0, rawAlt = 0;
   uint8_t atRest = 0;
   Place place = Place::Unknown;
-  uint8_t marginAz = 0, marginAlt = 0;  // hundredths of a degree taken off the soft limits
+  uint16_t marginAz = 0, marginAlt = 0;  // hundredths of a degree taken off the soft limits
+  uint16_t unused = 0;
   uint32_t check = 0;
 };
-static_assert(sizeof(RestRecord) == 20, "the record is saved as it is in memory");
+static_assert(sizeof(RestRecord) == 24, "the record is saved as it is in memory");
 constexpr uint32_t kRecordMagic = 0x48454D33;
 
 inline uint32_t recordCheck(const RestRecord &r) {
@@ -38,12 +39,13 @@ inline uint32_t recordCheck(const RestRecord &r) {
   add(r.magic);
   add(static_cast<uint32_t>(r.rawAz));
   add(static_cast<uint32_t>(r.rawAlt));
-  add(r.atRest | static_cast<uint32_t>(r.place) << 8 | static_cast<uint32_t>(r.marginAz) << 16 | static_cast<uint32_t>(r.marginAlt) << 24);
+  add(r.atRest | static_cast<uint32_t>(r.place) << 8);
+  add(r.marginAz | static_cast<uint32_t>(r.marginAlt) << 16);
   return h;
 }
-inline uint8_t packMargin(double deg) {
-  double h = std::ceil(deg * 100 - 1e-6);
-  return h <= 0 ? 0 : h >= 255 ? 255 : static_cast<uint8_t>(h);
+inline uint16_t packMargin(double deg) {  // to the nearest: rounding up would add a little at each power-up
+  double h = std::round(deg * 100);
+  return h <= 0 ? 0 : h >= 65535 ? 65535 : static_cast<uint16_t>(h);
 }
 inline RestRecord makeRecord(long rawAz, long rawAlt, bool atRest, Place place, double marginAz = 0, double marginAlt = 0) {
   RestRecord r;
@@ -74,7 +76,8 @@ struct BootPosition {
   const char *why = "";
 };
 
-constexpr double kMarksToleranceDeg = 2.0;
+constexpr double kMarksToleranceDeg = 2.0;  // last position further than this from the marks: ask
+constexpr double kDoubtMaxDeg = 4.0;        // or when the doubts of several evenings add up to this
 constexpr double kMarksLatitudeMin = 20.0, kMarksLatitudeMax = 65.0;
 
 inline BootPosition decideBoot(const BootInputs &in) {
@@ -102,17 +105,16 @@ inline BootPosition decideBoot(const BootInputs &in) {
   if (in.startOnMarks && in.marksLatitude >= kMarksLatitudeMin && in.marksLatitude <= kMarksLatitudeMax) {
     if (valid) {
       // Two places are possible: on the marks, or where the last move ended if nobody touched it.
-      // An older doubt stays as it was. Adding them up would close the limits a little more each
-      // evening for an owner who does put the base on its marks.
-      double az = std::fmax(std::fabs(azDegrees(out.rawAz)), out.marginAz);
-      double alt = std::fmax(std::fabs(altDegrees(out.rawAlt) - in.marksLatitude), out.marginAlt);
-      if (az > kMarksToleranceDeg || alt > kMarksToleranceDeg) {
+      // The next evening the same again, so the differences add up until the owner tells the marks.
+      double az = std::fabs(azDegrees(out.rawAz)), alt = std::fabs(altDegrees(out.rawAlt) - in.marksLatitude);
+      bool far = az > kMarksToleranceDeg || alt > kMarksToleranceDeg;
+      if (far || az + out.marginAz > kDoubtMaxDeg || alt + out.marginAlt > kDoubtMaxDeg) {
         out.place = Place::ToConfirm;
-        out.why = "the last position is too far from the marks";
+        out.why = far ? "the last position is too far from the marks" : "several power-ups since the marks were told: tell them again";
         return out;
       }
-      out.marginAz = az;
-      out.marginAlt = alt;
+      out.marginAz += az;
+      out.marginAlt += alt;
     }
     out.place = Place::Known;
     out.rawAz = 0;

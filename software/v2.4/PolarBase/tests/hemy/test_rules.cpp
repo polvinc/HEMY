@@ -101,14 +101,20 @@ TEST(Boot_on_the_marks) {
   p = decideBoot(in);                                                              // either on the marks or where it was
   CHECK(p.place == Place::Known && std::fabs(p.marginAz - 0.8) < 1e-3 && std::fabs(p.marginAlt - 0.9) < 1e-3);
   in.record = makeRecord(std::lround(azRaw(0.8)), std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
-  p = decideBoot(in);                                                              // the larger doubt stays
-  CHECK(p.place == Place::Known && std::fabs(p.marginAz - 0.8) < 0.011 && std::fabs(p.marginAlt - 0.9) < 0.011);
-  for (int i = 0; i < 400; ++i) {                                                  // one correction each evening, the wheels turned back
-    in.record = makeRecord(std::lround(azRaw(i % 2 ? 0.5 : -0.8)), std::lround(altRaw(43.5 + 0.9 * (i % 3 - 1))), true, Place::Known, p.marginAz, p.marginAlt);
+  p = decideBoot(in);                                                              // the doubts add up
+  CHECK(p.place == Place::Known && std::fabs(p.marginAz - 1.6) < 0.011 && std::fabs(p.marginAlt - 0.9) < 0.011);
+  for (int i = 0; i < 400; ++i) {                                                  // power-ups without a move add nothing
+    in.record = makeRecord(0, std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
     p = decideBoot(in);
   }
-  CHECK(p.place == Place::Known && p.marginAz < 0.82 && p.marginAlt < 0.92);
-  in.record = makeRecord(0, std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
+  CHECK(p.place == Place::Known && std::fabs(p.marginAz - 1.6) < 0.011 && std::fabs(p.marginAlt - 0.9) < 0.011);
+  int evenings = 0;                                                                // until the board asks
+  for (; p.place == Place::Known && evenings < 99; ++evenings) {
+    in.record = makeRecord(std::lround(azRaw(0.5)), std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
+    p = decideBoot(in);
+  }
+  CHECK(evenings == 5 && std::strstr(p.why, "several") != nullptr);
+  in.record = makeRecord(0, std::lround(altRaw(43.5)), true, Place::Known, 1.6, 0);
   in.driversAnswer = in.powerKept = true;
   CHECK(decideBoot(in).place == Place::Known && decideBoot(in).marginAz >= 0.8);   // board restarted: the narrow limits stay
   in.powerKept = false;
@@ -117,7 +123,7 @@ TEST(Boot_on_the_marks) {
   in.marksLatitude = 0;
   in.record = RestRecord();
   CHECK(decideBoot(in).place == Place::Unknown);
-  CHECK(packMargin(0) == 0 && packMargin(0.001) == 1 && packMargin(1.5) == 150 && packMargin(9) == 255);
+  CHECK(packMargin(0) == 0 && packMargin(0.001) == 0 && packMargin(1.5) == 150 && packMargin(4) == 400 && packMargin(9999) == 65535);
 }
 TEST(Host_motor_settings_are_acknowledged_only) {
   CHECK_EQ_STR(hostDriverReply("CX600"), "ok"); CHECK_EQ_STR(hostDriverReply("HY25"), "ok"); CHECK_EQ_STR(hostDriverReply("SX8"), "ok");

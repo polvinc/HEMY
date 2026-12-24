@@ -147,6 +147,11 @@ void clearPowerFlags() {
   for (int i = 0; i < 2; ++i) writeDriver(i, hemy::kRegGstat, 0x07);
 }
 
+void driversOk() {
+  link_ = DriverLink::Ok;
+  if (!prefs.getBool("readable", false)) prefs.putBool("readable", true);
+}
+
 bool moving() { return hw.x->isRunning() || hw.y->isRunning(); }
 
 void updateBlocked() {
@@ -208,7 +213,7 @@ void declareAt(long rawAz, long rawAlt, double newMarginAz, double newMarginAlt,
   setUpDrivers();
   if (readDrivers(kept)) {
     clearPowerFlags();
-    link_ = DriverLink::Ok;
+    driversOk();
   }
   updateBlocked();
   device::logEvent("position", "azimuth %.2f, altitude %.2f: %s", hemy::azDegrees(rawAz), hemy::altDegrees(rawAlt), reason);
@@ -336,7 +341,7 @@ void watchDrivers(uint32_t nowMs) {
         // They answer again, or for the first time: were they without 12 V?
         bool kept = true;
         if (!readDrivers(kept)) return;
-        link_ = DriverLink::Ok;
+        driversOk();
         device::logEvent("drivers", kept ? "both drivers answer" : "the 12 V is back");
         setUpDrivers();
         if (!kept) locate(true, false);
@@ -524,9 +529,11 @@ void begin(const Hardware &hardware) {
   setUpDrivers();
   bool kept = false;
   bool answer = readDrivers(kept);
-  link_ = answer ? DriverLink::Ok : DriverLink::NotRead;
+  // A board that could read its drivers once can always do it: no answer means no 12 V.
+  link_ = answer ? DriverLink::Ok : prefs.getBool("readable", false) ? DriverLink::Lost : DriverLink::NotRead;
+  if (answer) driversOk();
   if (answer) setUpDrivers();
-  device::logEvent("drivers", answer ? "both drivers answer" : "the drivers cannot be read: no heat warning");
+  device::logEvent("drivers", answer ? "both drivers answer" : link_ == DriverLink::Lost ? kLost : "the drivers cannot be read: no heat warning");
   locate(answer, answer && kept);
 }
 

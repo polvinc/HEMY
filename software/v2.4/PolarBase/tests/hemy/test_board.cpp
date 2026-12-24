@@ -167,7 +167,8 @@ TEST(Soft_limits_hold_for_every_way_in) {
   CHECK(!status().moving && g_lowAz == g_az.motor);
   CHECK(usb("X90000").rfind("error", 0) == 0 && usb("Y30000").rfind("error", 0) == 0 && usb("$J=G53Y0F2000").rfind("error", 0) == 0);
   CHECK(usb("$J=G91G21X2147483647F2000").rfind("error", 0) == 0 && usb("$J=G91G21X-99999999999999999999F2000").rfind("error", 0) == 0);
-  g_queue.push_back("$J=G91G21Y30000F2000");  // the page
+  spin(11); g_events.clear();                 // the page is heard only 10 s after the last word of a PC
+  g_queue.push_back("$J=G91G21Y30000F2000");
   spin(3);
   CHECK(!status().moving && logged("refused: altitude"));
   CHECK_EQ_STR(usb("$R=30,0"), "ok");          // an order in arcminutes, carried out by the board
@@ -177,9 +178,13 @@ TEST(Soft_limits_hold_for_every_way_in) {
 }
 TEST(Random_orders_never_pass_the_limits_nor_turn_both_motors) {
   std::mt19937 g(7);
-  fresh();
   int refused = 0, asked = 0;
-  for (int i = 0; i < 700; ++i) {
+  for (int i = 0; i < 900; ++i) {
+    if (i == 0) fresh();
+    if (i == 700 || i == 800) {                   // some rounds close to the limits
+      waitIdle(300); spin(1);
+      usb(i == 700 ? "$J=G53X121000Y1148000F3000" : "$J=G53X-121000Y383000F3000"); waitIdle(300);
+    }
     long v = (long)(g() % 1600001) - 800000;
     int f = 500 + g() % 2500;
     std::string c;
@@ -229,7 +234,7 @@ TEST(Position_after_a_restart) {
   CHECK(indiMove(300, 0).find("to confirm") != std::string::npos);
   CHECK_EQ_STR(usb("$BASE=confirm"), "ok");
   CHECK_NEAR(status().x, s.x + 300, 1);
-  g_readable = false; startBoard();               // a board whose drivers cannot be read must ask, too
+  g_readable = false; g_flash.erase("hemybase/readable"); startBoard();  // a board whose drivers cannot be read must ask, too
   CHECK(usb("$BASE?").find("pos:to-confirm") != std::string::npos && usb("$BASE?").find("drivers:not-read") != std::string::npos);
   CHECK_EQ_STR(usb("$BASE=confirm"), "ok");
   CHECK(indiMove(300, 300) == "OK");
@@ -432,7 +437,7 @@ TEST(Two_wire_board_V10) {
   CHECK(usb("$BASE?").find("drivers:ok") != std::string::npos && indiMove(300, -300) == "OK");
 }
 TEST(Board_that_cannot_be_read) {
-  fresh(); g_readable = false; startBoard();
+  fresh(); g_readable = false; g_flash.erase("hemybase/readable"); startBoard();
   usb("$BASE=confirm");
   CHECK(indiMove(3000, -3000) == "OK");
   spin(30); CHECK(!logged("do not answer") && indiMove(300, 0) == "OK");
@@ -580,6 +585,91 @@ TEST(Inverting_a_motor_asks_for_the_marks_again) {
   CHECK(indiMove(-1000, 0).find("position unknown") != std::string::npos);
   g_az.place(0); usb("$BASE=middle,48"); usb("$J=G91G21X9000F2000"); waitIdle(); spin(1);
   CHECK_NEAR(g_az.degrees(), 0.5, 0.012);
+}
+TEST(No_false_position_when_the_board_started_without_12_volts) {
+  fresh(); CHECK(usb("$BASE?").find("drivers:ok") != std::string::npos); spin(1);
+  powerOff(); startBoard();                       // USB plugged in, START not pushed
+  usb("$BASE=confirm");
+  CHECK(indiMove(36000, 0).find("12 V") != std::string::npos);
+  powerOn(); spin(12); usb("$BASE=confirm");
+  CHECK_NEAR(status().x / 18000, g_az.degrees(), 0.03);
+  CHECK(indiMove(3000, 0) == "OK");
+}
+TEST(Marks_forgotten_on_several_evenings) {
+  fresh(); usb("$BASE=latitude,48"); usb("$BASE=start,marks");
+  CHECK(indiMove(28800, 0) == "OK"); spin(1);
+  for (long m : {34200L, 34200L}) { powerOff(); powerOn(); startBoard(); indiMove(m, 0); spin(1); }
+  powerOff(); powerOn(); startBoard(); g_switches = true;
+  CHECK(indiMove(60000, 0).rfind("ALERT", 0) == 0 && g_az.degrees() < 7.0);
+}
+TEST(The_limit_holds_for_an_order_that_follows_stop) {
+  long lo = hemy::softLimits(hemy::AxisId::Az, 0).lo;
+  for (double gap : {0.0, 0.2, 0.4, 0.6, 0.8}) for (double t = 0.3; t < 9; t += 0.05) {
+    fresh(-6.5, 48); usb("$J=G53X-124900F2000"); spin(t); if (!status().moving) break;
+    usb("!"); spin(gap); usb("$J=G53X-125500F2000"); waitIdle();
+    if (g_lowAz < lo) { CHECK(false); break; }
+  }
+}
+TEST(Soft_limits_count_the_hidden_legs) {
+  for (auto id : {hemy::AxisId::Az, hemy::AxisId::Alt}) {
+    bool az = id == hemy::AxisId::Az; char c = az ? 'X' : 'Y'; hemy::Limits l = hemy::softLimits(id, 0);
+    auto go = [&](long raw) { return usb(std::string("$J=G53") + c + std::to_string(hemy::unitsFromRaw(id, raw)) + "F2000"); };
+    fresh(az ? -6.8 : 0, az ? 48 : 21.4); CHECK(go(l.lo + 200).rfind("error", 0) == 0);
+    fresh(az ? 6.8 : 0, az ? 48 : 63.7);  CHECK(go(l.hi - 100).rfind("error", 0) == 0);
+    CHECK(go(l.hi - 500) == "ok"); waitIdle(); CHECK((az ? g_highAz : g_highAlt) <= l.hi);
+  }
+}
+TEST(Stop_forgets_the_order_that_waits) {
+  fresh(); usb("$J=G91G21X9000F2000"); spin(1); usb("$J=G91G21X9000F2000"); usb("$J=G91G21Y9000F2000");
+  usb("!"); spin(3); long a = steps(); spin(20);
+  CHECK(steps() == a && !status().moving);
+}
+TEST(Direct_moves_stop_too_when_the_pc_is_silent) {
+  fresh(); usb("X60000"); spin(8); long a = steps(); spin(3);
+  CHECK(steps() == a && logged("the PC is silent"));
+}
+TEST(A_page_order_refused_on_one_axis_moves_nothing) {
+  fresh(6.9, 48); spin(11); g_events.clear();
+  g_queue.push_back("$J=G91G21X-600Y900000F2000"); spin(3);
+  CHECK(!xAxis.stepper.isRunning() && g_lowAz == g_highAz && logged("refused: altitude"));
+}
+TEST(Heavy_load_gives_1400_mA) {
+  fresh(); usb("$BASE=load,heavy"); CHECK(usb("$BASE?").find("ma:1400,1400") != std::string::npos);
+  CHECK(indiMove(300, 300) == "OK" && g_driver[1].ma == 1400 && g_driver[3].ma == 1400 && g_driver[3].hold == 0.10f);
+}
+TEST(Speed_and_ramp) {
+  fresh(); usb("$J=G91G21Y60000F3000"); while (g_pin[kEnable]) one();
+  double on = g_us / 1e6; long at = g_alt.motor; while (g_alt.motor == at) one();
+  CHECK(g_us / 1e6 - on >= 0.19);                 // the driver measures its motor first
+  spin(0.5); CHECK(g_alt.motor - at < 600);
+  spin(2.5); usb("?"); at = g_alt.motor; spin(1); CHECK(g_alt.motor - at <= 3010 && g_alt.motor - at > 2900);
+  usb("!"); spin(3);
+  usb("$BASE=service,on"); usb("$BASE=motor,x,1"); double t0 = g_us / 1e6;
+  while (xAxis.stepper.isRunning()) spin(0.01);
+  CHECK(g_us / 1e6 - t0 > 6.4);
+}
+TEST(A_bench_move_cancels_the_saved_position) {
+  fresh(); CHECK(indiMove(300, 0) == "OK"); spin(1); powerOff(); powerOn(); startBoard();
+  CHECK(usb("$BASE?").find("pos:to-confirm") != std::string::npos);
+  usb("$BASE=service,on"); CHECK_EQ_STR(usb("$BASE=turn,x,0.5"), "ok"); spin(10); usb("$BASE=service,off");
+  CHECK(usb("$BASE=confirm").rfind("error", 0) == 0);
+}
+TEST(A_hot_driver_gets_30_seconds_to_cool) {
+  fresh(); g_drvStatus[1] = 0xC0000001; spin(3); g_drvStatus[1] = 0xC0000000; spin(10);
+  CHECK(indiMove(300, 0).find("too hot") != std::string::npos);
+  usb("$BASE=service,on"); CHECK(usb("$BASE=motor,x,1").find("too hot") != std::string::npos);
+  spin(25); CHECK_EQ_STR(usb("$BASE=motor,x,1"), "ok");
+}
+TEST(Each_finished_move_leaves_the_screw_wound_the_same_way) {
+  auto wound = [](const MotorModel &m, long relief) { return std::fabs(m.loaded - m.motor - (relief - m.deadZone / 2)) <= 2; };
+  fresh(); g_az.deadZone = 750; g_az.loaded = g_az.motor + 375; g_alt.loaded = g_alt.motor + 370;  // the owner came down with the wheels
+  CHECK(indiMove(90, 90) == "OK" && wound(g_az, 190) && wound(g_alt, 320));
+  usb("$J=G91G21X-9000F2000"); spin(3); usb("!"); waitIdle();
+  CHECK(indiMove(90, 0) == "OK" && wound(g_az, 190));
+}
+TEST(A_tenth_of_an_arcminute_moves_the_telescope) {
+  fresh(); CHECK(indiMove(300, 300) == "OK"); double a = g_az.degrees(), h = g_alt.degrees();
+  CHECK(indiMove(30, 30) == "OK"); CHECK_NEAR(arcmin(g_az, a), 0.1, 0.02); CHECK_NEAR(arcmin(g_alt, h), 0.1, 0.02);
 }
 TEST(Every_allowed_dead_zone_is_fast_enough_for_kstars) {
   double worst = 0;

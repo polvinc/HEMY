@@ -77,7 +77,7 @@ On Windows, the port is `COM5` for example, and USB needs `python -m pip install
 - One motor at a time. No current at power-up and 5 s after each move.
 - It refuses to move when it does not know the position: after a power cut, or when the 12 V was cut during a move.
 - It keeps its own current and hold values. It reads the heat of the drivers if the board allows it.
-- It stops when the PC is silent for 5 s during a move, or 20 s during an alignment that the board calculates (N.I.N.A., "Controller aligns"). It also stops when a network link closes. After a STOP, such an alignment starts again only when N.I.N.A. connects again.
+- It stops when the PC is silent for 5 s during a move, 8 s during an alignment that the board calculates (N.I.N.A., "Controller aligns"), or 20 s during its calibration. It also stops when a network link closes. After a STOP, such an alignment starts again only when N.I.N.A. connects again.
 - It answers `error: unknown command` to what it does not know. The word `stop` stops.
 - Its Wi-Fi network has a key. The page and port 2323 refuse orders that come from another web page.
 - Removed: homing with end-stop inputs, calibration of the steps, simulation, online update check.
