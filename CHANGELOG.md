@@ -14,7 +14,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
 - Design of **kit v2.4:** a new [alt/az base](docs/kits/v2.4-altaz-base.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
   - Latitude 20 to 65°, azimuth ± 8°, about 39 arcmin per turn of the wheel. It takes the v2.0 flange and the v2.1 flange.
   - Nine machined parts, with STEP files and drawings, printed parts, and the source of the 3D model.
-  - [Controller guide](docs/kits/v2.4-controller.md) for the two motors, and [options](docs/kits/v2.4-options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most.
+  - [Controller guide](docs/kits/v2.4-controller.md) for the two motors, and [options](docs/kits/v2.4-options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
   - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 770 EUR with motors. The firmware for its motors is not written.
   - It does **not** raise the payload of the mount.
 - Three firmware options for kits v2.1, v2.2 and v2.3, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED` and `HEMY_KIT_QUIET`. They are off by default and the firmware then behaves as before. They compile, but they have not been tested on a mount.

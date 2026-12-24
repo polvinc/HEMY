@@ -23,7 +23,7 @@ The kits bolt onto an existing v2.0 mount. You can fit one without the others. T
 | v2.1 | New RA base flange with a high-current power inlet | [English](kits/v2.1-base-flange.md) – [français](kits/v2.1-base-flange.fr.md) |
 | v2.2 | New dovetail saddle with better connectors | [English](kits/v2.2-saddle.md) – [français](kits/v2.2-saddle.fr.md) |
 | v2.3 | Quieter slews: settings, optional motor and damping | [English](kits/v2.3-quiet.md) – [français](kits/v2.3-quiet.fr.md) |
-| v2.4 | New alt/az base for polar alignment, by hand or with two motors | [English](kits/v2.4-altaz-base.md) – [français](kits/v2.4-altaz-base.fr.md)<br>Motor controller: [English](kits/v2.4-controller.md) – [français](kits/v2.4-controller.fr.md)<br>Tripod adapter and Vixen option: [English](kits/v2.4-options.md) – [français](kits/v2.4-options.fr.md) |
+| v2.4 | New alt/az base for polar alignment, by hand or with two motors | [English](kits/v2.4-altaz-base.md) – [français](kits/v2.4-altaz-base.fr.md)<br>Motor controller: [English](kits/v2.4-controller.md) – [français](kits/v2.4-controller.fr.md)<br>Tripod adapter, Vixen option, home-made nut and pin: [English](kits/v2.4-options.md) – [français](kits/v2.4-options.fr.md) |
 
 ## Hardware files, v2.0
 

@@ -16,7 +16,7 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 | [v2.1 – base flange](v2.1-base-flange.md) | The flange under the mount, plus a small fuse board inside | High-current power inlet (XT60) on the part that does not turn, with an arm that holds the cable; a fuse for the saddle and one for the mount | Bottom plate |
 | [v2.2 – saddle](v2.2-saddle.md) | The dovetail saddle | Real 12 V outlets, USB-C for cables that lock with screws, stops for the telescope bar, saddle fixed by all its screws | Bottom and top plates |
 | [v2.3 – quiet](v2.3-quiet.md) | Settings; then, if you want, the motors and some damping sheet | No more whistle during slews, weaker motor tone | Nothing for the settings. For the RA motor: bottom plate, top plate and lateral plate A |
-| [v2.4 – alt/az base](v2.4-altaz-base.md) | The base between the tripod and the mount: by hand, with a [motor kit](v2.4-controller.md) later if you want. [Options](v2.4-options.md) for Sky-Watcher tripods and for a Vixen clamp | Finer polar alignment (about 39 arcmin per turn of the wheel) that stays where you put it, for latitudes from 20 to 65° | Nothing. You only take the Vixen plate off |
+| [v2.4 – alt/az base](v2.4-altaz-base.md) | The base between the tripod and the mount: by hand, with a [motor kit](v2.4-controller.md) later if you want. [Options](v2.4-options.md) for Sky-Watcher tripods, for a Vixen clamp, and for two small parts made at home | Finer polar alignment (about 39 arcmin per turn of the wheel) that stays where you put it, for latitudes from 20 to 65° | Nothing. You only take the Vixen plate off |
 
 ## Which kit first?
 

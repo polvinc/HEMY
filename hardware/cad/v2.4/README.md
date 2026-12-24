@@ -15,6 +15,7 @@ These files make every part of the base, the STEP and STL files, and two sheets 
 | `params.py` | Every dimension, plus the calculations: angles, forces, springs, friction, belts, price. It checks itself |
 | `model.py` | The shape of all parts of the base and of the motor kit, and the assembly |
 | `adapters.py` | Side parts, with their own dimensions at the top: adapter for EQ5 / EQ6 tripods, Vixen option |
+| `home_made.py` | Option: nut B08 and pin B07 made at home from bar, and three printed guides. It has its own checks and writes its own files: `python home_made.py`. `export.py` does not run it |
 | `controller_box.py` | Printed box and lid of the motor controller, with their own dimensions at the top |
 | `latitude_scale.py` | The latitude scale on paper, 1:1, PDF and SVG |
 | `sliding_sheet.py` | The cutting pattern of the PTFE sheet H03 on paper, 1:1, PDF and SVG |
