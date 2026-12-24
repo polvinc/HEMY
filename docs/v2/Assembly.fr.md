@@ -759,7 +759,7 @@ La charge de 15 kg est un objectif de conception. D'après le calcul, elle est 
 | L'axe AD glisse entre 67 N et 87 N | Tenez-vous-en aux masses du tableau ci-dessus. |
 | L'axe AD glisse en dessous de 67 N | Ne montez pas de télescope. Ouvrez le boîtier et contrôlez le moyeu du frein, sa vis de pression, les vis sans tête des poulies et la courroie. |
 
-Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0,30. Partagez votre résultat dans les [Discussions](https://github.com/polvinc/HEMY/discussions) : il aidera tous les constructeurs. Refaites l'essai chaque fois que le frein a été ouvert.
+Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0,30. Partagez votre résultat dans les [Discussions](https://github.com/polvinc/HEMY/discussions) : il aidera tous les constructeurs. Refaites l'essai chaque fois que le frein a été ouvert, et après tout travail sur la courroie AD : c'est elle qui porte le frein.
 
 <a name="controle-final"></a>
 

@@ -713,7 +713,7 @@ The 15 kg payload is a design target. The calculation finds it marginal with a 1
 | RA slips between 67 N and 87 N | Keep to the weights in the table above. |
 | RA slips below 67 N | Do not mount a telescope. Open the housing and check the brake hub, its set screw, the pulley set screws and the belt. |
 
-To get the holding torque in N·m, multiply the force in newtons by 0.30. Please share your result in the [Discussions](https://github.com/polvinc/HEMY/discussions): it will help every builder. Repeat the test each time the brake has been opened.
+To get the holding torque in N·m, multiply the force in newtons by 0.30. Please share your result in the [Discussions](https://github.com/polvinc/HEMY/discussions): it will help every builder. Repeat the test each time the brake has been opened, and after any work on the RA belt: this belt carries the brake.
 
 ### Final checklist
 
