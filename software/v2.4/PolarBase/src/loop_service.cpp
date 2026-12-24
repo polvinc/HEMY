@@ -74,7 +74,7 @@ bool ninaReadingTaken = false;
 
 bool personStopped = false;  // HEMY: readings that go on must not start the motors again
 // TPPA asks for news several times a second while the board corrects, but only once per image while it calibrates.
-constexpr uint32_t kPcSilenceMoveMs = 5000, kPcSilenceRunMs = 8000, kPcSilenceCalibrationMs = 20000;
+constexpr uint32_t kPcSilenceMs = 5000, kPcSilenceCalibrationMs = 20000;
 
 void newRunAllowed() { personStopped = false; }
 
@@ -346,7 +346,7 @@ bool pcGone() {
   return something;
 }
 
-uint32_t pcSilenceMs() { return relative.moving() ? kPcSilenceMoveMs : ninaDriving() ? kPcSilenceRunMs : ninaCalibratingNow() ? kPcSilenceCalibrationMs : 0; }
+uint32_t pcSilenceMs() { return relative.moving() || ninaDriving() ? kPcSilenceMs : ninaCalibratingNow() ? kPcSilenceCalibrationMs : 0; }
 
 void ninaStop() {
   newRunAllowed();  // "Controller aligns" switched off: when it comes back, it is meant

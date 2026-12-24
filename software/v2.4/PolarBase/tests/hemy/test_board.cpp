@@ -595,6 +595,23 @@ TEST(No_false_position_when_the_board_started_without_12_volts) {
   CHECK_NEAR(status().x / 18000, g_az.degrees(), 0.03);
   CHECK(indiMove(3000, 0) == "OK");
 }
+TEST(No_false_position_on_the_very_first_day) {
+  fresh(0, 48, false); g_flash.clear(); powerOff(); startBoard();   // new board on the USB cable, its drivers never read yet
+  usb("$BASE=middle,48"); indiMove(36000, 0); spin(1);
+  powerOn(); spin(12);
+  CHECK(usb("$BASE?").find("pos:unknown") != std::string::npos && usb("$BASE=confirm").rfind("error", 0) == 0);
+}
+TEST(An_alignment_of_the_board_stops_when_the_usb_cable_is_pulled) {
+  fresh(); double a0 = g_az.degrees(), h0 = g_alt.degrees(); std::string l;
+  usb("$M=30"); usb("$T=1");
+  for (int i = 0; i < 40 && !(l.find("moving_x") != std::string::npos && fabs(atof(l.c_str() + l.find("plan:") + 5)) > 15); ++i) {
+    char c[60]; snprintf(c, sizeof c, "$E=%.3f,%.3f", 60 - arcmin(g_az, a0), -60 - arcmin(g_alt, h0)); usb(c);
+    for (int k = 0; k < 10 && !(l.find("moving_x") != std::string::npos && fabs(atof(l.c_str() + l.find("plan:") + 5)) > 15); ++k) { spin(0.3); l = usb("$L?"); }
+  }
+  CHECK(l.find("moving_x") != std::string::npos);
+  spin(7); long m = steps(); spin(30);
+  CHECK(steps() == m && logged("the PC is silent"));
+}
 TEST(Marks_forgotten_on_several_evenings) {
   fresh(); usb("$BASE=latitude,48"); usb("$BASE=start,marks");
   CHECK(indiMove(28800, 0) == "OK"); spin(1);
@@ -608,6 +625,11 @@ TEST(The_limit_holds_for_an_order_that_follows_stop) {
     fresh(-6.5, 48); usb("$J=G53X-124900F2000"); spin(t); if (!status().moving) break;
     usb("!"); spin(gap); usb("$J=G53X-125500F2000"); waitIdle();
     if (g_lowAz < lo) { CHECK(false); break; }
+  }
+  for (double t : {2.0, 3.0, 4.0}) {              // and "ok" means that it goes there
+    fresh(); usb("$J=G53X-30000F2000"); spin(t); usb("!"); while (status().moving && xAxis.stepper.speed() != 0) spin(0.05);
+    spin(0.1); std::string r = usb("$J=G53X9000F2000"); waitIdle(); spin(1);
+    CHECK(r != "ok" || std::fabs(status().x - 9000) < 1);
   }
 }
 TEST(Soft_limits_count_the_hidden_legs) {

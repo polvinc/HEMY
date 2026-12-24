@@ -62,6 +62,7 @@ Driver drivers[2];
 DriverLink link_ = DriverLink::NotRead;
 bool hot = false;
 uint32_t hotSinceMs = 0;
+bool blind = false;  // moves were counted while the drivers had never answered
 enum class Ask : uint8_t { Rest, Sending, Listening } ask = Ask::Rest;
 int askDriver = 0;
 uint8_t askReg = hemy::kRegDrvStatus;
@@ -237,6 +238,7 @@ const char *lossPending = nullptr;  // forget the position as soon as the motors
 
 bool beforeMotion() {
   if (link_ == DriverLink::Lost) return false;  // also for the second axis of an order
+  if (link_ == DriverLink::NotRead) blind = true;
   if (link_ == DriverLink::Ok) {
     bool kept = true;
     if (!readDrivers(kept)) {
@@ -344,7 +346,13 @@ void watchDrivers(uint32_t nowMs) {
         driversOk();
         device::logEvent("drivers", kept ? "both drivers answer" : "the 12 V is back");
         setUpDrivers();
-        if (!kept) locate(true, false);
+        if (!kept && blind) {
+          losePosition("moves were counted before the 12 V came on");
+          clearPowerFlags();
+        } else if (!kept) {
+          locate(true, false);
+        }
+        blind = false;
         updateBlocked();
         return;
       }
@@ -612,7 +620,7 @@ void hostClosed() {
 #if !defined(ESP32)
 void testReset() {
   set = Settings();
-  known = proposal = service_ = hot = restartPending = false;
+  known = proposal = service_ = hot = restartPending = blind = false;
   marginAz = marginAlt = 0;
   why = "";
   lossPending = nullptr;

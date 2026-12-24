@@ -166,7 +166,8 @@ class BaseAxis : protected AccelStepper {
     if (state_ == Stopping) { refusal() = "the motor is still slowing down: ask again"; return; }
     if (units > kFar || units < -kFar) { refuseLimit(); return; }
     bool busy = isRunning();
-    long now = busy ? rawFromUnits(id_, targetPosition()) : rawPosition();
+    bool stands = state_ == Settling && !hasNext_;  // the way starts where the axis really is, for example after a STOP
+    long now = busy && !stands ? rawFromUnits(id_, targetPosition()) : rawPosition();
     long goal = rawFromUnits(id_, units);
     if (std::labs(goal - now) < kSmallestMove * rawPerUnit(id_, units)) {
       // Less than the motor can place: only the wish is noted, the next move will include it.
@@ -175,7 +176,7 @@ class BaseAxis : protected AccelStepper {
       else queue(units);
       return;
     }
-    Path p = planPath(now, goal, busy ? true : flankUp_, tuning_);
+    Path p = planPath(now, goal, busy && !stands ? true : flankUp_, tuning_);
     if (p.lowest < limits_.lo || p.highest > limits_.hi) { refuseLimit(); return; }
     if (busy) queue(units); else start(p, units, feed_);
   }
@@ -227,7 +228,7 @@ class BaseAxis : protected AccelStepper {
         if (hasNext_) {
           Path p = planPath(rawPosition(), rawFromUnits(id_, next_), flankUp_, tuning_);
           hasNext_ = false;
-          // Looked at again: after a STOP the way is not the one that was checked when it was asked.
+          // Looked at again, in case the axis is not where it was expected when this was asked.
           if (p.lowest < limits_.lo || p.highest > limits_.hi) { target_ = shown_; return true; }
           if (std::labs(rawFromUnits(id_, next_) - rawPosition()) < kSmallestMove * rawPerUnit(id_, next_)) { shown_ = target_ = next_; return true; }
           start(p, next_, nextFeed_);
