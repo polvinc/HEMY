@@ -23,6 +23,9 @@ The kits bolt onto an existing v2.0 mount. You can fit one without the others. T
 | v2.1 | New RA base flange with a high-current power inlet, and fuses | [English](kits/v2.1-base-flange.md) – [français](kits/v2.1-base-flange.fr.md) |
 | v2.2 | New dovetail saddle with better connectors | [English](kits/v2.2-saddle.md) – [français](kits/v2.2-saddle.fr.md) |
 | v2.3 | Quieter slews: settings, optional motor and damping | [English](kits/v2.3-quiet.md) – [français](kits/v2.3-quiet.fr.md) |
+| v2.6 | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | [English](kits/v2.6-counterweight.md) – [français](kits/v2.6-counterweight.fr.md) |
+
+Every wire of kits v2.1 and v2.2, with its length and its pins, is on the wiring diagram: [English](kits/wiring.md) – [français](kits/wiring.fr.md). To print it: [PDF in English](kits/wiring-diagram-en.pdf) – [PDF en français](kits/wiring-diagram.pdf).
 
 ## Hardware files, v2.0
 
@@ -40,10 +43,15 @@ Prototypes: never made, never tested.
 
 | Files | Contents |
 |---|---|
-| [hardware/step/v2.1](../hardware/step/v2.1) | Kit v2.1: base flange, cable tube, connector cover, inlet fuse box with its roof and its cap, cradle of the fuse board, wire guard, insulating sheet, complete kit |
+| [hardware/step/v2.1](../hardware/step/v2.1) | Kit v2.1: base flange, cable tube, connector cover, inlet fuse box with its roof and its cap, two sizes of the cradle of the fuse board, wire guard, two spacers for the assembly, insulating sheet, complete kit |
+| [hardware/drawings/v2.1](../hardware/drawings/v2.1) | Kit v2.1: two-page plan of the base flange for the workshop, in English and in French |
 | [hardware/pcb/v2.1](../hardware/pcb/v2.1/README.md) | Kit v2.1: fuse board, and small board of the inlet fuse |
-| [hardware/step/v2.2](../hardware/step/v2.2) | Kit v2.2: saddle, stop plate, cable tube, connector drawer, complete kit |
+| [hardware/step/v2.2](../hardware/step/v2.2) | Kit v2.2: saddle, stop plate, cable tube, trial tube, connector drawer, complete kit |
+| [hardware/drawings/v2.2](../hardware/drawings/v2.2) | Kit v2.2: two-page plan of the saddle for the workshop, in English and in French |
 | [hardware/pcb/v2.2](../hardware/pcb/v2.2/README.md) | Kit v2.2: 12 V board and USB board of the saddle |
+| [hardware/step/v2.6](../hardware/step/v2.6) | Kit v2.6: counterweight plate, with and without its text, complete kit, and the volume to keep free around the mount |
+| [hardware/drawings/v2.6](../hardware/drawings/v2.6) | Kit v2.6: drawing of the plate for the workshop, in English and in French |
+| [hardware/wiring](../hardware/wiring/README.md) | Kits v2.1 and v2.2: source of the wiring diagram |
 
 ## Background
 
@@ -66,7 +74,7 @@ Do this **without a telescope**, once the mount is assembled, wired and flashed.
 6. Put the mount in its home position: saddle above the mount, its groove pointing at the celestial pole. In the OnStep web page, click **Home (Reset)**, or send `:hF#`.
 7. Start tracking. This switches the motors on, and you should hear the RA brake release. Before that, the direction buttons do nothing.
 8. Move RA slowly in both directions, then DEC. The right axis must move, in the right direction, and stop when you release the button.
-9. Slew each axis at full speed and watch the cables. The RA software limits are wide (±360°), so they do not protect the cables. With kit v2.1, set `HEMY_KIT_BASE_FLANGE` to `ON`: the limits become ±180°. In all cases, keep the meridian limits at their standard 15°: they are what stops RA first, about 105° from home.
+9. Slew each axis at full speed and watch the cables. The RA software limits are wide (±360°), so they do not protect the cables. With kit v2.1, set `HEMY_KIT_BASE_FLANGE` to `ON`: the limits become ±180°. In all cases, keep the meridian limits at 15° or less, never more: they are what stops RA first, about 105° from home with the standard 15°.
 10. Switch the mount off. The RA brake must hold the axis. DEC has no brake: only friction holds it.
 
 The holding torque of the RA brake has not been measured yet. The test to do is described in the [improvement notes](../analysis/PROPOSITIONS.md) (item S2, in French). Until it is done, keep to the [payload limit](../README.md#limits-and-safety).

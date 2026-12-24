@@ -47,6 +47,7 @@ The kits bolt onto an existing v2.0 mount. You can fit one without the others.
 | [Kit v2.1](docs/kits/v2.1-base-flange.md) | New RA base flange with a high-current power inlet, and fuses | Designed, not built or tested yet |
 | [Kit v2.2](docs/kits/v2.2-saddle.md) | New dovetail saddle with better connectors | Designed, not built or tested yet |
 | [Kit v2.3](docs/kits/v2.3-quiet.md) | Quieter slews: settings, optional motor and damping | Designed, not built or tested yet |
+| [Kit v2.6](docs/kits/v2.6-counterweight.md) | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | Designed, not built or tested yet |
 
 ## 🔧 Getting started
 

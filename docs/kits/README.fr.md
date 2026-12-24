@@ -13,15 +13,43 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 
 | Kit | Ce que vous changez | Ce qu'il doit améliorer | Ce qu'il faut ouvrir |
 |---|---|---|---|
-| [v2.1 – bride de base](v2.1-base-flange.fr.md) | La bride sous la monture, avec un fusible dans un petit boîtier sur son côté, plus une petite carte à fusibles à l'intérieur | Une prise d'alimentation pour courant élevé (XT60) sur la partie qui ne tourne pas, avec un bras qui retient le câble ; un fusible juste derrière la prise, un pour la platine et un pour la monture | Plaque inférieure |
-| [v2.2 – platine](v2.2-saddle.fr.md) | La platine à queue d'aronde | De vraies sorties 12 V, une prise USB-C pour les câbles qui se verrouillent par des vis, des butées pour la queue d'aronde du télescope, une platine tenue par toutes ses vis | Plaques inférieure et supérieure |
-| [v2.3 – silence](v2.3-quiet.fr.md) | Des réglages ; puis, si vous le voulez, les moteurs et un peu de feuille amortissante | Plus de sifflement pendant les pointages, un son des moteurs plus faible | Rien pour les réglages. Pour le moteur AD : plaque inférieure, plaque supérieure et plaque latérale A |
+| [v2.1 – bride de base](v2.1-base-flange.fr.md) | La bride sous la monture, avec un fusible dans un petit boîtier sur son côté, plus une petite carte à fusibles à l'intérieur | Une prise d'alimentation pour courant élevé (XT60) sur la partie qui ne tourne pas, avec un bras qui retient le câble ; un fusible juste derrière la prise, un pour la platine et un pour la monture | Plaques inférieure et supérieure, plaque latérale A |
+| [v2.2 – platine](v2.2-saddle.fr.md) | La platine à queue d'aronde | De vraies sorties 12 V, une prise USB-C pour les câbles qui se verrouillent par des vis, des butées pour la queue d'aronde du télescope, une platine tenue par toutes ses vis | Plaques inférieure et supérieure, plaque latérale A |
+| [v2.3 – silence](v2.3-quiet.fr.md) | Des réglages ; puis, si vous le voulez, le moteur AD et un peu de feuille amortissante | Plus de sifflement pendant les pointages, un son des moteurs plus faible | Rien pour les réglages. Pour le moteur AD : plaque inférieure, plaque supérieure et plaque latérale A. Pour l'amortissement : plaques latérales A et B, une à la fois |
+| [v2.6 – contrepoids](v2.6-counterweight.fr.md) | Une plaque vissée par l'extérieur sur la plaque inférieure, avec une barre et un contrepoids de 5 kg au plus | Environ deux fois moins de couple sur l'axe AD, donc moins de travail pour le moteur et le frein. **Il n'augmente pas la charge permise** | Plaque inférieure |
+
+**Câblage :** le [schéma de câblage](wiring.fr.md) montre chaque fil des kits v2.1 et v2.2, avec sa taille, sa longueur, ses broches et ses contrôles. Pour l'imprimer pour l'atelier : [PDF, format A3](wiring-diagram.pdf).
 
 ## Par quel kit commencer ?
 
 - **D'abord les réglages du v2.3 :** ils sont gratuits, ne demandent aucune pièce, et vous pouvez revenir en arrière en deux minutes.
-- **Ensuite le v2.1, puis le v2.2.** La nouvelle platine ne donne tout son courant qu'avec la nouvelle bride.
-- **Nouveau moteur AD (option du v2.3) :** montez-le avant le v2.1, ou en même temps. Avec le v2.1, un câble passe dans l'axe AD et à travers la boucle de la courroie. Vous devrez alors le débrancher et le dégager avant de pouvoir retirer la courroie.
+- **Nouveau moteur AD (option du v2.3) :** montez-le avant le v2.1, ou en même temps. Avec le v2.1, un câble passe dans l'axe AD et à travers la boucle de la courroie. Vous devrez alors sortir la carte à fusibles, couper les colliers et dégager ce câble avant de pouvoir retirer la courroie.
+- **Ensuite le v2.1 et le v2.2, le même jour si vous pouvez.** La nouvelle platine ne donne tout son courant qu'avec la nouvelle bride. Montez la bride, puis la platine, et mettez la carte à fusibles en dernier : vous ne reliez et n'attachez les fils qu'une fois. Si vous les montez en deux jours, l'un ou l'autre peut passer en premier.
+- **Le v2.6 après les kits qui ouvrent la monture.** Il n'en demande aucun. Mais sa plaque se pose sur la plaque inférieure : chaque fois que vous ouvrez la monture, il faut d'abord retirer le télescope, le contrepoids, la barre et cette plaque.
+
+### Quels kits vont ensemble ?
+
+| Ensemble | Est-ce que ça marche ? | À savoir |
+|---|---|---|
+| v2.1 et v2.2 | **Oui, la meilleure paire** | 7,5 A à la platine. Les fils 12 V passent dans deux tubes fixes, puis le long de l'écran des fils |
+| v2.1 avec la platine v2.0 | Oui, mais le v2.2 est préférable | F1 reste à 3 A. Les fils de l'ancienne platine frottent sur le bord de la poulie DEC, qui tourne 100 fois plus vite que l'axe. Aucune longueur de fil ne l'évite (calculé), et la monture v2.0 a déjà ce défaut. Mettez-les au moins dans une gaine tressée sur toute la longueur de l'arbre, et regardez-la régulièrement |
+| v2.2 avec la bride v2.0 | Oui | F1 est un fusible en ligne de 3 A et F0 reste à 5 A, donc environ 2,4 A à la platine. Les fils 12 V ont une autre longueur et un autre collier : voir le [guide v2.2](v2.2-saddle.fr.md#monter-la-platine-sur-la-monture) |
+| Réglages du v2.3 avec n'importe lequel de ces kits | Oui | Ils ne changent aucune pièce |
+| Nouveau moteur AD avec le v2.1 ou le v2.2 | Oui | Des fils de ces kits sont attachés à ce moteur : voir le [guide v2.3](v2.3-quiet.fr.md#remplacer-le-moteur-ad) |
+| Feuille amortissante avec le v2.1 | En partie | Jamais le morceau 2, et un morceau 1 plus court : voir le [guide v2.3](v2.3-quiet.fr.md#amortissement) |
+| v2.6 avec n'importe lequel de ces kits | Oui | Sa plaque se monte en dernier et se retire en premier |
+
+## Que faut-il envoyer à l'atelier ?
+
+Pour ces trois pièces usinées, envoyez toujours le fichier STEP **et** le plan. Le fichier STEP donne la forme. Seul le plan donne les filetages et les tolérances.
+
+| Kit | Pièce | STEP | Plan |
+|---|---|---|---|
+| v2.1 | Bride de base | [STEP](../../hardware/step/v2.1/HEMY2.1%20-%20Base%20flange.step) | [PDF, deux pages](../../hardware/drawings/v2.1/HEMY2.1%20-%20Base%20flange.fr.pdf), révision A |
+| v2.2 | Platine | [STEP](../../hardware/step/v2.2/HEMY2.2%20-%20Saddle.step) | [PDF, deux pages](../../hardware/drawings/v2.2/HEMY2.2%20-%20Saddle.fr.pdf), révision B |
+| v2.6 | Plaque du contrepoids | [STEP](../../hardware/step/v2.6/HEMY2.6%20-%20Counterweight%20plate.step) | [PDF, une page](../../hardware/drawings/v2.6/HEMY2.6%20-%20Counterweight%20plate.fr.pdf) |
+
+Avant de commander, faites les mesures que demande le guide du kit.
 
 ## Quels fusibles, quel courant ?
 
@@ -41,6 +69,8 @@ Le kit v2.3 ne change rien à ce tableau.
 
 Pourquoi seulement 3 A tant qu'il reste une ancienne pièce : l'ancienne carte de la bride et l'ancienne carte de la platine ont des pistes de cuivre de 1 mm, et l'ancien faisceau de la platine se termine par un petit connecteur. Tout cela surchaufferait avant qu'un fusible de 10 A ne fonde.
 
+Sans le kit v2.1, restez sous 5 A en tout : 2,4 A pour la platine et 3 A pour la monture font 5,4 A, et F0 peut fondre.
+
 > [!WARNING]
 > - **Alimentation 12 V seulement, de 11 à 15 V.** Avec ces kits, les sorties de la platine reçoivent directement la tension d'alimentation. Une alimentation de 19 V enverrait 19 V à votre caméra.
 > - **F0 est obligatoire.** C'est le seul fusible qui protège le câble d'alimentation, même avec le kit v2.1. Sans ce kit, c'est aussi le seul fusible avant la carte principale.
@@ -53,7 +83,7 @@ Les trois kits utilisent le même firmware que la v2.0. Trois lignes en haut de 
 
 | Ligne | Valeur à mettre | Quand |
 |---|---|---|
-| `HEMY_KIT_BASE_FLANGE` | `ON` | Le kit v2.1 est monté. Les limites AD passent à ±180° en angle horaire, car un câble se tord dans l'axe. Gardez aussi les limites de méridien à 15° : voir le [guide v2.1](v2.1-base-flange.fr.md#firmware) |
+| `HEMY_KIT_BASE_FLANGE` | `ON` | Le kit v2.1 est monté. Les limites AD passent à ±180° en angle horaire, car un câble se tord dans l'axe. Gardez aussi les limites de méridien à **15° ou moins, jamais plus** : voir le [guide v2.1](v2.1-base-flange.fr.md#firmware) |
 | `HEMY_USB_FULL_SPEED` | `ON` | Un faisceau de platine est branché sur la carte principale, ancien ou nouveau. L'USB fonctionne alors à 12 Mbit/s, et les deux prises USB devraient marcher, **un seul ordinateur à la fois**. Lisez d'abord la [section USB](../v2/Wiring.md#usb) (en anglais) |
 | `HEMY_KIT_QUIET` | `1`, `2` ou `3` | Kit v2.3. La valeur dépend de vos moteurs : voir le [guide](v2.3-quiet.fr.md) |
 
@@ -68,5 +98,8 @@ Avec `OFF`, `OFF` et `0`, le firmware se comporte exactement comme en v2.0. Tout
 3. **Ne touchez jamais aux 4 vis à tête cylindrique noyées dans la couronne de sortie d'un réducteur.** Elles sont à 90° l'une de l'autre et tiennent le réducteur fermé. Les nouvelles pièces sont dessinées pour les éviter.
 4. Ne mettez jamais de vis M3 de plus de 30 mm dans la couronne de sortie.
 5. Prenez des photos du câblage avant de débrancher quoi que ce soit.
+6. **Avec le kit v2.6, la plaque inférieure est sous la plaque du contrepoids.** Amenez la monture en position home avant de retirer le télescope et le contrepoids. Suivez ensuite la règle 1, puis retirez la barre et la plaque du contrepoids avant la plaque inférieure. Le [guide v2.6](v2.6-counterweight.fr.md#ouvrir) donne l'ordre complet, et dit que faire si les moteurs ne marchent plus.
+7. **Après le kit v2.1, v2.2 ou v2.6, refaites les deux derniers points de la [liste de contrôle finale](../v2/Assembly.fr.md#controle-final),** avec le télescope, la caméra et les câbles, tube tenu à la main. À chaque limite AD, il doit rester 30 mm entre la caméra et le trépied, et rien de fixe ne doit se trouver sur le passage de la platine.
+8. **Après tout travail sur la courroie AD, refaites l'[essai du frein](../v2/Assembly.fr.md#etape-18),** sans télescope. Cette courroie porte aussi le frein AD : un essai réussi avant ce travail ne compte plus.
 
-Outils pour tout travail dans la monture : clés Allen de 1,5 ; 2 ; 2,5 et 3 mm (celle de 2 mm avec un bras de 16 mm ou moins), frein-filet moyen, multimètre et feutre peinture. Les kits v2.1 et v2.2 demandent aussi un tournevis dynamométrique couvrant 1,8 N·m, un fer à souder de 60 W ou plus, et une alimentation de laboratoire dont la limite de courant se règle. Chaque guide donne le reste de la liste.
+Outils pour tout travail dans la monture : clés Allen de 1,5 ; 2 ; 2,5 et 3 mm (celle de 2 mm avec un bras de 16 mm ou moins), frein-filet moyen, multimètre et feutre peinture. Les kits v2.1 et v2.2 demandent aussi un tournevis dynamométrique couvrant 1,8 N·m, avec un embout de 2,5 mm **dont la partie fine, 6 mm de diamètre au plus, fait au moins 10 mm de long** (les têtes de vis sont au fond de logements larges de 6,2 mm), un fer à souder de 60 W ou plus, et une alimentation de laboratoire dont la limite de courant se règle. Chaque guide donne le reste de la liste.

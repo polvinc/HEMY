@@ -4,6 +4,8 @@ This guide shows how to connect the boards, the motors, the brake, the antennas 
 
 The pin tables come from the schematics and the production files in [hardware/pcb/v2.0/gerbers](../../hardware/pcb/v2.0/gerbers). They were not measured on a board. What is not known is marked "to be confirmed".
 
+**With kit v2.1 or v2.2,** follow the [wiring diagram of the kits](../kits/wiring.md) ([PDF to print](../kits/wiring-diagram-en.pdf)). In French: [schéma de câblage](../kits/wiring.fr.md) ([PDF](../kits/wiring-diagram.pdf)).
+
 > [!WARNING]
 > - Use a **12 V** supply, centre positive. **19 V is the maximum, and 15 V with a [v2.1 or v2.2 kit](../kits/README.md). Never use 24 V.**
 > - Nothing protects the input against reversed polarity. Check your supply with a multimeter first.
@@ -47,7 +49,7 @@ This view is called "the picture" in the rest of this guide: motor terminals on 
 | 8 | BRAKE | 2 x 2 pins, 2.00 mm, under the brake driver | Brake driver, PCB05 |
 | 9 | P3 (on PCB05) | 2-way screw terminal | RA brake |
 | 10 | DC1 | 5.5 mm jack, centre positive | 12 V supply |
-| 11 | IN1 | 2-way connector, 2.54 mm | Internal 12 V cable, to the saddle |
+| 11 | IN1 | Female 1 x 2 socket, 2.54 mm, no key | Internal 12 V cable, to the saddle |
 | 12 | PS1 | Power switch | – |
 | 13 | JP1 | U.FL socket, under the Wi-Fi module | GPS antenna |
 | 14 | CN2 | USB-C socket | Computer |
@@ -68,6 +70,8 @@ For the maker who wants to check a connection with a multimeter. "Position" refe
 |---|---|---|
 | 1 (square pad) | GND | Right, next to the switch |
 | 2 | + input voltage | Left |
+
+The board is marked + and − above IN1. The plug of IN1 also fits U13 and H2: never put it there, 12 V would go into the Teensy or the Wi-Fi module.
 
 IN1 and the DC jack are wired in parallel, before the switch and before the electronic fuse.
 
@@ -130,7 +134,7 @@ In the picture, pin 1 is at the **bottom** of each terminal. From bottom to top:
 
 <img src="pictures/2025-HEMY2-ASM-STEP16-01.jpg" width="500" alt="Wired main board: motor wires in the order blue, red, black, green from left to right">
 
-This photo is turned by 180°. The motor terminals are at the top, and the order is blue, red, black, green from **left to right**. The RA terminal is on the right.
+This photo is turned by 90° clockwise. The motor terminals are at the top, and the order is blue, red, black, green from **left to right**. The RA terminal is on the right.
 
 1. Check the two coils with a multimeter before you connect them. Black to green, and red to blue, must each read about 6 Ω. Any other pair must read open.
 2. Connect the RA motor to MOT1 and the DEC motor to MOT2. The RA motor is the one next to the brake.
@@ -182,7 +186,7 @@ These fuse values come from a calculation on the tracks of the present boards, w
 
 The harness joins the saddle board (PCB07) to the main board through the hollow DEC shaft. It has two separate parts: a shielded USB cable that ends on the USB adapter (PCB09), and two power wires that end on a 2-pin plug for IN1.
 
-<img src="pictures/2025-HEMY2-ASM-STEP11-01.jpg" width="500" alt="Saddle harness: black plug for the saddle board, green USB adapter and two-pin power plug">
+<img src="pictures/2025-HEMY2-ASM-STEP11-01.jpg" width="500" alt="Saddle harness: black DC jack of the saddle board, green USB adapter and two-pin power plug">
 
 | Signal | Saddle board, connector H1 | Other end |
 |---|---|---|
@@ -215,17 +219,27 @@ Build it in this order:
 3. Solder the two power wires to the 2-pin plug of IN1. Insulate each joint with heat-shrink tubing.
 4. Connect the harness to the saddle board. Check the position of pin 1.
 5. Do the multimeter test below, **before** you plug anything into the main board.
-6. Put the cables in a braided sleeve. The hollow shaft turns 100 times faster than the axis and can wear them through.
+6. Put the cables in a braided sleeve, through the whole hollow shaft. This shaft turns 100 times faster than the axis. By calculation, the cables rub on the edge of its pulley whatever their length, and it can wear them through. Look at the sleeve regularly. The [v2.2 saddle](../kits/v2.2-saddle.md) holds the cables in a fixed tube instead.
 7. Fit the saddle board, then pass the adapter and the 2-pin plug through the hollow DEC shaft, one at a time, as in step 11 of the assembly guide.
 
 | Multimeter on "continuity", harness connected to the saddle board only | Expected |
 |---|---|
 | IN1 plug + to the centre pin of the saddle jack | Beep |
 | IN1 plug GND to adapter `GND` | Beep |
+| Saddle board H1 pin 3 to adapter `D+` | Beep |
+| Saddle board H1 pin 5 to adapter `V.USB` | Beep |
+| Saddle board H1 pin 6 to adapter `D-` | Beep |
+| Adapter `GND` to its pin 3 on the other side: the round one, at the end of the board | Beep. If not, see the [known issues](#known-issues-of-the-boards) |
 | IN1 plug + to adapter `V.USB`, `D+`, `D-` and `GND` | **No beep, on all four** |
 | Adapter `V.USB`, `D+`, `D-` and `GND`, each pair | No beep |
 
-Then plug the adapter into U13. It is held by the corner screw of the main board, as in the photo of step 16. Push the 2-pin plug onto IN1 with + on the left of the picture. Nothing stops you from fitting this plug the wrong way round, which would reverse the polarity of the saddle outlet: mark its + side.
+Then connect the harness to the main board, with the supply unplugged:
+
+1. The adapter sits on an **11 mm M3 spacer** (C23), in the corner of the main board next to the DEC motor terminal. If it is not there yet, fit it in place of the M3x6 screw of this corner, as in step 15.1 of the [assembly guide](Assembly.md#step-15-fit-the-electronics-wire-them-and-test-them). Measure the gap first: 11.2 mm expected.
+2. Plug the adapter into U13. Its hole must face the spacer. If it does not, the adapter is the wrong way round: do not connect anything.
+3. Fix the adapter on the spacer with this M3x6 screw.
+4. Stick polyimide tape on the DEC motor, facing the adapter: only about 0.1 mm is left between them (calculated). If they touch, unplug the adapter and file its edge next to the screw hole, by 0.2 mm at most.
+5. Push the 2-pin plug onto IN1, with + on the left of the picture. Nothing stops you from fitting this plug the wrong way round, which would reverse the polarity of the saddle outlet: mark its + side.
 
 ## USB
 
@@ -297,5 +311,5 @@ These points were found in the schematics and production files of version 2.6.5M
 | **No protection against reversed polarity** (S9) | A reversed supply can destroy the board | Check the polarity. Mark your cable |
 | **No capacitor at the input** (S9) | A voltage peak can occur when you plug in the supply, mainly with 19 V | Stay at 12 V. Plug the supply in with the switch off. If you add capacitors near U8, use 100 µF / 35 V electrolytic **and** 10 µF ceramic, never the ceramic one alone |
 | **The saddle outlet has no fuse and ignores the switch** (S10) | A short circuit in the harness is limited only by your supply | 3 A fuse on the harness, 5 A fuse on the supply |
-| **USB adapter PCB09 without ground.** In the file `Gerber_PCB2_1_2025-04-23.zip`, the ground area is missing: the `GND` pad of the cable goes nowhere. The file of March 2025 is right (both read in the files) | With the v2.0 saddle, the USB ground returns through the 12 V wires. With the [v2.2 saddle](../kits/v2.2-saddle.md), the two grounds are separate, and USB should not work | With a multimeter, check for a beep between the `GND` pad and the pin of the adapter that goes into U13 pin 1. No beep: solder a short insulated wire between the two |
+| **USB adapter PCB09 without ground.** In the file `Gerber_PCB2_1_2025-04-23.zip`, the ground area is missing: the `GND` pad of the cable goes nowhere. The file of March 2025 is right (both read in the files) | With the v2.0 saddle, the USB ground returns through the 12 V wires. With the [v2.2 saddle](../kits/v2.2-saddle.md), the two grounds are separate, and USB should not work | With a multimeter, check for a beep between the `GND` pad and pin 3 of the adapter: the round one at the end of the board, which goes into U13 pin 1. No beep: solder a short insulated wire between the two. Never use pin 1 of the adapter, the square one: it is the +5 V of the USB. Then check that `GND` does not beep with `V.USB` |
 | **No program button** for the Teensy: that pin is not wired | A Teensy that does not answer cannot be forced into programming mode on this board | See the [troubleshooting](../../software/software.md#troubleshooting) section |
