@@ -297,6 +297,7 @@ async function pollFast() {
   setTimeout(pollFast, 400);
 }
 
+let eventsSeen = false;  // the first list tells what happened before this page was opened
 async function pollSlow() {
   try {
     const l = await api('/api/loop');
@@ -317,18 +318,18 @@ async function pollSlow() {
     if (h.samples.length) { samples = samples.concat(h.samples).slice(-300); lastSample = h.last; drawChart(); }
     const e = await api('/api/events?since=' + lastEvent);
     if (e.events.length) {
-      const old = !lastEvent;  // what happened before this page was opened
       lastEvent = e.last;
       for (const ev of e.events) {
         const li = document.createElement('li');
         li.innerHTML = `<b>${(ev.t / 1000).toFixed(0)}s ${ev.code}</b>`; li.append(ev.text);
         $('events').prepend(li);
-        if (ev.code === 'refused' && !old) say(ev.text);
+        if (ev.code === 'refused' && eventsSeen) say(ev.text);
         if (ev.code === 'move' || ev.code === 'loop') $('moves').prepend(li.cloneNode(true));
       }
       while ($('events').children.length > 100) $('events').lastChild.remove();
       while ($('moves').children.length > 20) $('moves').lastChild.remove();
     }
+    eventsSeen = true;
   } catch (e) {}
   setTimeout(pollSlow, 1500);
 }
