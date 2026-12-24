@@ -101,7 +101,9 @@ if not os.environ.get('MONDONE'):
         else:
             f,lab,L=m.HAUT[os.environ['HAUT']]; d,asm,jg=nouveau(f,lab,'Position home : télescope au pôle. Conçu dans les axes de la monture : AD = Z, DEC = X à 70 mm' if os.environ['HAUT'] in('v20','kits') else 'Réglée à 48° de latitude. X = est, Y = vers le pôle, Z = en haut'); K={}
             haut=os.environ['HAUT']; pose=m.pose24(48,0) if haut in('base','tout') else {}; Fm=mat(pose['monture']) if pose else P0
-            for k,h in L: K[k]=lien_se(asm,k,S)
+            for k,h in L:
+                K[k]=lien_se(asm,k,S)
+                if k in m.CACHE24: K[k].Visibility=False
             if pose:
                 d.recompute()
                 for k,l in K.items(): l.Placement=mat(pose[k]) if k in pose else Fm

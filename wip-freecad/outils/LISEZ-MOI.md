@@ -11,7 +11,7 @@
 
 ## Pièces des kits
 
-- `kitlib.py` : petit langage pour écrire une pièce avec esquisses et fonctions. `kit_v21.py`, `kit_v22.py`, `kit_v25.py`, `kit_v26.py` : les 24 pièces. `kit_v24.py` : les 20 pièces de la base v2.4. `PIECE=<nom>` limite à une pièce.
+- `kitlib.py` : petit langage pour écrire une pièce avec esquisses et fonctions. `kit_v21.py`, `kit_v22.py`, `kit_v25.py`, `kit_v26.py` : les 24 pièces. `kit_v24.py` : les 26 pièces de la base v2.4. `PIECE=<nom>` limite à une pièce.
 
 ## Assemblages
 
@@ -31,9 +31,9 @@ Le dossier source est `pour-freecad`, fait par la session qui conçoit la base. 
 
 1. `LIRE=1 base24.py` : coupe les 7 groupes STEP et trouve les pièces identiques (`json/positions/base24.json`). Sans `LIRE`, écrit la bibliothèque du commerce.
 2. `kit_v24.py` : les pièces avec esquisses et fonctions, comparées à leur STEP.
-3. `monter.py` : `SE=b1`, `b2`, `b3`, `b3v`, `b4` à `b7`, `bk1` à `bk3`, `pied24`, puis `HAUT=base` et `HAUT=tout`. `couleurs.py` ensuite.
+3. `monter.py` : `SE=b1`, `b2`, `b3`, `b3v`, `b4`, `b4m`, `b5` à `b7`, `bk1` à `bk6`, `pied24`, puis `HAUT=base` et `HAUT=tout`. `couleurs.py` ensuite.
 
 - Les positions et les formules de « Réglages » sont dans `monture.py` : `pose24`, `CALCUL24`, `EXPR24`. `pose24` donne les mêmes matrices que `poses.json`.
-- Version de la source : 24 décembre 2026, 16 h 40 (joue est corrigée, butées à 19,7 et 65,3°).
+- Version de la source : 24 décembre 2026, 20 h 45 (commit 74214d6 : fins de course du kit moteurs). `declenche24.py` retrouve leurs quatre angles sur les pièces FreeCAD.
 - `PIECE=` prend ici le nom de la fonction : `PIECE=b03e` pour la joue est. Après une pièce modifiée, refaire son sous-ensemble : ses liaisons visent des arêtes.
 - `positions24.py` : chaque solide contre les STEP. `reglages24.py` : la table « Réglages ». `controle24.py` : collisions à toute latitude (`LAT`, `AZ`, `AD`, `DEC` ; `FAUX=8` prouve qu'il les voit). `jeux24.py` : les plus petits jeux.

@@ -25,8 +25,8 @@ if not os.environ.get('C24DONE'):
                     for lab,x in feuilles(kk): y=x.copy(); y.Placement=mat(pl)*y.Placement; R.append((lab,y))
                 CH[k]=R
             return CH[k]
-        base=[k for k,h in m.BASE24]; mont=[k for k,h in m.HAUT['tout'][2] if k not in base]
-        GB=dict(b1=1,b2=2,b3=3,b3v=3.5,bk1=3,bk2=3.5,b4=4,b5=5,bk3=5,b6=6,b7=7)   # moving groups
+        base=[k for k,h in m.BASE24 if k not in m.CACHE24]; mont=[k for k,h in m.HAUT['tout'][2] if k not in base]
+        GB=dict(b1=1,b2=2,b3=3,b3v=3.5,bk1=3,bk2=3.5,b4=4,b5=5,bk3=5,b6=6,b7=7,bk4=3,bk5=4,bk6=1)   # moving groups
         quoi=os.environ.get('QUOI','monture'); gap=float(os.environ.get('AVANT','0')); RES={}
         SANS=[x for x in os.environ.get('SANS','').split('|') if x]   # SANS='pied24': sub-assemblies left out
         for lat,az in itertools.product(nb('LAT','48'),nb('AZ','0')):

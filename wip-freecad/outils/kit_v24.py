@@ -234,11 +234,25 @@ def p04():
     for i in(120,240): p.cut(f'passage de la vis sans tête M3, à {i}°',PL((xh-3,YA,ZA),(0,-math.sin(math.radians(i)),math.cos(math.radians(i))),(1,0,0)),rond(3.3),40,up=True)
     p.fin()
 
+# ---- end switches of the motor kit (Omron D2SW-3L2H). One switch: a along its body, from hole 1 toward the roller; h = the way of its lever
+AS=-128; PAS=9.5   # direction of the altitude roller seen from the pivot; pitch of the two holes of a switch
+def alt(a,h):
+    """(y, z) of a point of the altitude switch"""
+    c,n=math.cos(math.radians(AS)),math.sin(math.radians(AS)); R=45+14.5-.7; return (round(PV[0]+R*c+14.5*n-n*a-c*h,6),round(PV[1]+R*n-14.5*c+c*a-n*h,6))
+def altrect(a,h,la,lh): return poly([alt(a+i*la/2,h+j*lh/2) for i,j in((-1,-1),(1,-1),(1,1),(-1,1))])
+def siege_alt(p,x0,courroie):
+    """seat of the altitude switch on the belt cover P05"""
+    e=p.cote('siege',3.6,'Épaisseur du siège du fin de course'); k='Le fin de course glisse de 1 mm de chaque côté : c\'est son réglage'
+    p.pad('siège du fin de course d\'altitude',YZ(x0),somme(enveloppe(*[(*alt(a,h),1.5) for a,h in((-6.5,6.2),(15.5,6.2),(15.5,-3.6),(-6.5,-3.6))]),enveloppe((*alt(-5.5,6.5),3),(*alt(-5.5,-2),3),(-52,36,5),(-60,28,4),(-46,42,4)),enveloppe(*[(*alt(a,h),2) for a,h in((2.6,-3.6),(11.4,-3.6),(11.4,-12.6),(2.6,-12.6))]))-courroie,e,why='Siège, bras et patte pour le collier. Le passage de la courroie reste libre')
+    p.pad('nervure du siège',YZ(x0),enveloppe((*alt(-5.5,-3.5),1.2),(-58,24.5,1.2))-courroie,7.5)
+    p.cut('deux fentes des vis M2',YZ(x0),[altrect(a,0,2.4,4.4) for a in(0,PAS)],9,up=True,why=k); p.cut('rainures des écrous M2',YZ(x0+1.9),[altrect(a,0,4.3,6.8) for a in(0,PAS)],7.1,up=True,why='L\'écrou y glisse sans tourner')
+    p.cut('deux fentes du collier',YZ(x0),[altrect(a,-11,1.8,3.4) for a in(4.6,9.4)],9,up=True,why='Un collier de 2,5 mm tient les fils')
 def p05():
     p=Piece(SRC+'Azimuth belt cover (kit).step','Capot de la courroie d\'azimut','v2.4',PRT+' · kit moteurs, contre la joue ouest'); x0,x1=-67.6,-55.6; rb=48/math.pi-.254+.63+1.2; G=lambda g:enveloppe((YA,ZA,rb+g),(YM-2.1,ZM,10+g),(YM+1,ZM,10+g))
     p.pad('capot',YZ(x0),G(1.6),12); p.pad('oreille nord',YZ(x1),enveloppe((-20,52,4),(YM+6,ZM,6)),3,down=True); p.cut('intérieur',YZ(x1),G(0),10.4,why='Paroi de 1,6 mm ; 1,2 mm de jeu autour de la courroie'); p.pad('entretoise entre les brins',YZ(x0),rond(8,(-56,40.7)),12)
     p.cut('deux vis M3',YZ(x1),[rond(3.4,(-56,40.7)),rond(3.4,(-20,52))]); p.cut('tête de vis, entretoise',YZ(x0),rond(6.2,(-56,40.7)),3.1,up=True)
-    p.cut('ouverture autour de la grande poulie',YZ(x1),(rect(121.5,140,(-139.25,20))+rond(35.2,(YA,ZA))),why='Ouvert au sud : la poulie reste dans la zone libre du télescope'); p.fin()
+    p.cut('ouverture autour de la grande poulie',YZ(x1),(rect(121.5,140,(-139.25,20))+rond(35.2,(YA,ZA))),why='Ouvert au sud : la poulie reste dans la zone libre du télescope')
+    siege_alt(p,x0,G(.8)); p.avant_gravure(); p.texte('repère ALT',PL((x0,-40.5,47.5),(-1,0,0),(0,-1,0)),[('ALT',5,(0,-2.5))],.6); p.fin()
 def p06():
     p=Piece(SRC+'Altitude belt cover (kit).step','Capot de la courroie d\'altitude','v2.4',PRT+' · kit moteurs, sous la traverse du bras'); rb=90/math.pi-.254+.63+1.2; G=lambda g:enveloppe((XM+2.4,VM,10+g),(XM-1.2,VM,10+g),(25,0,rb+g)); z1,zf=-6.1,-19.5; V2=[(XM,VM-15.9),(XM-17,VM)]
     p.pad('capot',XY(zf-1.6),G(1.6),15); p.pad('oreilles des vis',XY(z1),[enveloppe((XM,VM-15.9,3.6),(XM,VM-7.95,3.6)),enveloppe((XM-17,VM,3.6),(XM-8.5,VM,3.6))],3,down=True); p.cut('intérieur',XY(z1),G(0),z1-zf,why='Paroi de 1,6 mm')
@@ -274,8 +288,74 @@ def b08():
 def p07():
     p=Piece(SRC+'Azimuth cover.step','Capot de l\'écrou d\'azimut','v2.4',PRT+' · posé sur l\'écrou, contre la poussière'); bx=lambda a,b,c,d:rect(round(b-a,4),round(d-c,4),(round((a+b)/2,4),round((c+d)/2,4)))
     p.pad('capot',XY(17),bx(-8.3,6.5,-12.1,3),17.9); p.cut('intérieur',XY(33.3),bx(-6.7,20,-10.5,20),20,why='Ouvert au nord et à l\'est'); p.pad('pied',XY(17),bx(-13,11.5,-13.5,-10.5),1.2,why='Couvre le bout du V'); p.cut('passage de la vis d\'azimut',XY(27.5),bx(-9.3,-5.7,-3.5,20),20)
-    p.pad('languette',XY(31.3),bx(-5.5,5,-.55,.55),2.1,why='Elle entre dans la fente de l\'écrou et tient le capot'); p.fin(place=NUT)
+    p.pad('languette',XY(31.7),bx(-5.5,5,-.55,.55),1.7,why='Elle entre dans la fente de l\'écrou et tient le capot'); p.fin(place=NUT)
 def p12():
     p=Piece(SRC+'Centring rings (set).step','Bagues de centrage, jeu de 11','v2.4',PRT+' · posées à plat pour l\'impression'); p.body.AllowCompound=True
     a=lambda D,d,L:[f for c in L for f in(rond(D,c),rond(d,c))]; p.pad('cinq bagues des rondelles ressort',XY(),a(8.1,6.1,[(12*i,0) for i in range(5)]),1.7); p.pad('deux bagues des rondelles M18',XY(),a(18.8,16.2,[(14+24*i,18) for i in range(2)]),2.8); p.pad('quatre bagues des collerettes de l\'anneau',XY(),a(7.9,6.1,[(12*i,-12) for i in range(4)]),2); p.fin()
-lance([b01,b02,b03e,b03w,b04,b05,b06,b07,b08,p01,p02,p03,p04,p05,p06,p07,p08,p10,p11,p12])
+# ---- azimuth end switches, frame of the cheeks. Places given by end_switches.py: the motor stops 0.75 to 1 turn of the hand wheel before the metal
+XM_=(51.291305,41.791305); XP_=68.988369; YP_=(-53.5,-63); ZM_,YB_=29.15,-70.8   # holes of the minus switch (x), of the plus switch (x, y), height of the minus switch, south face
+bte=lambda a,b,c,d,r=0:rect(round(b-a,6),round(d-c,6),(round((a+b)/2,6),round((c+d)/2,6)),r)   # rectangle given by its four sides
+def hexv(cle,c=(0,0)): r=cle/math.sqrt(3); return poly([(c[0]+r*math.cos(math.radians(60*i+30)),c[1]+r*math.sin(math.radians(60*i+30))) for i in range(6)])   # two flats left and right
+def hexh(cle,c=(0,0)): r=cle/math.sqrt(3); return poly([(c[0]+r*math.cos(math.radians(60*i)),c[1]+r*math.sin(math.radians(60*i))) for i in range(6)])   # two flats up and down
+def p15():
+    p=Piece(SRC+'Azimuth switch block (kit).step','Bloc des fins de course d\'azimut','v2.4',PRT+' · kit moteurs, serré sur le bord sud de la joue est, sans perçage'); S=XZ(-YB_)
+    p.pad('mur sud',XY(16.5),bte(29,64.5,YB_,-60.7),18.5,why='Deux cales de 1,5 mm sur la plaque de trépied donnent sa hauteur au montage')
+    p.pad('lèvre intérieure',XY(28.3),bte(32.2,40.15,YB_,-45),6.1,why='Passe derrière la joue est'); p.pad('lèvre intérieure, bord bas',XY(28.3),bte(29,32.3,YB_,-45),5.1)
+    p.pad('lèvre extérieure et âme',XY(10.1),bte(57.5,64.5,YB_,-41.95),27.9,why='Raide : elle reçoit la poussée des deux vis de serrage'); p.pad('tablette du fin de course AZ+',XY(10.1),bte(57.7,round(XP_+4.6,6),YB_,-41.95),3.6)
+    k='Le volant d\'altitude passe juste au-dessus'; p.cut('passage du volant d\'altitude',YZ(48),poly([(-71.8,32.6),(-63.9,32.6),(-62.1,34.4),(-60,34.4),(-60,60),(-71.8,60)]),20,why=k); p.cut('passage du volant, bord bas',XY(33.4),bte(28,32.2,-71.8,-60),20,up=True,why=k)
+    p.cut('deux fentes des vis M2, AZ+',XY(13.7),[fente((XP_-1.5,y),(XP_+1.5,y),2.4) for y in YP_],3.6,why='Réglage de AZ+ : 1,5 mm de chaque côté')
+    p.cut('deux fenêtres des vis M2, AZ-',S,[rect(4,4,(x,ZM_)) for x in XM_],2.7,why='Réglage de AZ- : 1 mm de chaque côté'); p.cut('logement de la barrette P16',XY(24.65),bte(round(XM_[1]-4.6,6),round(XM_[0]+4.6,6),-68.2,-64.7),30,up=True,why='Ouvert en haut : la barrette à écrous y glisse')
+    p.trous('vis de butée M2 du levier AZ-',S,[(40.590938,18.608462)],d=1.7,h=7,why='La vis M2 fait son filet. Elle retient le levier quand le galet tombe du bord de la plaque')
+    C_=[(-58.25,33),(-47.2,33)]; p.trous('deux vis de serrage M3x12',YZ(64.5),C_,d=3.4,h=7.2); p.cut('logements des écrous M3',YZ(60.1),[hexh(5.7,c) for c in C_],2.8)
+    p.cut('deux fentes du collier',XY(13.7),[bte(round(XP_+a-.9,6),round(XP_+a+.9,6),-46.75,-43.35) for a in(-3.6,1.2)],3.6,why='Un collier de 2,5 mm tient les deux câbles')
+    p.avant_gravure(); p.texte('repère AZ+',PL((64.5,-57.5,22),(1,0,0),(0,1,0)),[('AZ+',5,(0,-2.5))],.6); p.texte('repère AZ-',PL((60.4,YB_,26.5),(0,-1,0),(0,0,1)),[('AZ-',5,(0,-2.5))],.6); p.fin()
+def p16():
+    p=Piece(SRC+'Nut bar (kit).step','Barrette à écrous','v2.4',PRT+' · kit moteurs, glisse dans le bloc P15 et tient les deux écrous M2 du fin de course AZ-')
+    p.pad('barrette',XZ(68.1),bte(round(XM_[1]-3.4,6),round(XM_[0]+3.4,6),25.85,32.05),2.8,down=True); p.trous('deux vis M2',XZ(68.1),[(x,ZM_) for x in XM_],d=2.4); p.cut('logements des écrous M2',XZ(67),[hexh(4.3,(x,ZM_)) for x in XM_],3,why='Posés par l\'arrière'); p.fin()
+def p17():
+    p=Piece(SRC+'Pressure pad (kit).step','Patin de serrage','v2.4',PRT+' · kit moteurs, libre entre les deux vis de serrage et la joue est'); p.pad('patin',YZ(55.32),bte(-60.2,-42.5,28.5,38),1.98,why='Répartit la poussée des vis : la joue n\'est pas marquée'); p.fin()
+def p18():
+    """frame of the cradle, like P11: pointer at -42.5 deg from +Y"""
+    p=Piece(SRC+'Switch cam with pointer (kit).step','Came du fin de course d\'altitude, avec index','v2.4',PRT+' en rouge · kit moteurs, remplace l\'index P11 ; serrée sur la tête de la vis du pivot ouest')
+    a=math.radians(-42.5); u=(0,math.cos(a),math.sin(a)); A=lambda x:PL((x,0,0),(1,0,0),u); H,B=-62.292420,-13.828200; w=math.degrees(2.2/math.tan(math.radians(50))/45); x0,x1,xr=-73,-68.6,-61.3; e=x1-x0
+    p.pad('bague',A(x0),rond(25.2),xr-x0); p.pad('aiguille',A(x0),poly([(0,-5),(20,-3),(39,-2.2),(39,2.2),(20,3),(0,5)]),e); p.pad('rayon de la came',A(x0),rect(32,8,pol(24,(H+B)/2-4),turn=(H+B)/2-4),e)
+    p.pad('came',A(x0),came(H,B,w),e,why='Deux paliers à R45, un creux à R42,8 : le galet monte sur un palier un tour de volant avant chaque butée'); p.pad('pointe de l\'index',A(x1-.1),poly([(27,-2.4),(31.2,-2.2),(33.8,0),(31.2,2.2),(27,2.4)]),11.3,why='S\'approche à 0,5 mm de l\'échelle')
+    p.pad('deux oreilles de serrage',A(x0),bte(-6.5,6.5,-20.5,-8),xr-x0); p.cut('logement de la tête de vis M12',A(xr),rond(18.2),6.8,why='La bague se serre sur la tête de la vis du pivot'); p.cut('passage de la clé',A(xr),rond(14))
+    p.cut('fente de serrage',A(xr),bte(-1.2,1.2,-30,0)); n=lambda s,y:PL(tuple(s*y*q for q in u),tuple(s*q for q in u),(1,0,0)); xp=-65.2
+    p.trous('vis de serrage M3x12',n(1,6.5),[(xp,15.8)],d=3.4,h=13); p.cut('siège de la tête de vis',n(-1,6.5),rond(6.2,(xp,-15.8)),2.5); p.cut('logement de l\'écrou M3',n(1,6.5),hexv(5.7,(xp,15.8)),2.5)
+    p.cut('encoche du trait de peinture',A(-68),bte(-1,1,0,9.6),5,why='On y voit le bord de la tête de vis : un trait de peinture montre si la came a tourné'); p.fin(place=App.Placement(V(),App.Rotation(V(1,0,0),47.5))*App.Placement(V(0,-14,-62.5),App.Rotation()))
+class came(Forme):
+    """outline of the switch cam round the origin: land, ramp, track, ramp, land, and the inner arc"""
+    def __init__(s,h,b,w): s.q=(h,b,w)
+    def curves(s):
+        h,b,w=s.q; P=lambda r,a:V(*pol(r,a)); L=8; T=[(45,h-L,h),(42.8,h+w,b-w),(45,b,b+L)]; A=[Part.Arc(P(r,i),P(r,(i+j)/2),P(r,j)) for r,i,j in T]+[Part.Arc(P(37,b+L),P(37,(h+b)/2),P(37,h-L))]
+        l=lambda i,j:Part.LineSegment(i,j); return [A[0],l(P(45,h),P(42.8,h+w)),A[1],l(P(42.8,b-w),P(45,b)),A[2],l(P(45,b+L),P(37,b+L)),A[3],l(P(37,h-L),P(45,h-L))]
+    def face(s): return _face([c.toShape() for c in s.curves()])
+    def draw(s,k,like=None): return Contour(s.face()).draw(k)
+
+# ---- controller box of the motor kit, in its own frame: corner of the E4 board = origin, floor at z = 0
+W_,ZT_=2.4,36; XI,YI=(-78,97.3),(-3,81); PO_=[(x,y) for x in(-66.25,94.05) for y in(.25,77.75)]
+def goutte(d,c):
+    """round hole with a flat 45 deg roof: it prints without support"""
+    r=d/2; k=r*2**.5/2; t=1.12*r; h=r*2**.5-t; return rond(d,c)+poly([(c[0]+x,c[1]+y) for x,y in((-k,k),(-.5*k,0),(.5*k,0),(k,k),(h,t),(-h,t))])
+def p13():
+    p=Piece(SRC+'Controller box.step','Boîtier de commande','v2.4',PRT+' (PETG ou ASA) · kit moteurs : carte FYSETC E4, relais, prises. S\'attache à un pied du trépied avec une sangle'); m='Une bague laiton M3 s\'y pose à chaud'
+    e=p.cote('paroi',W_,'Épaisseur des parois et du fond'); h=p.cote('hauteur',ZT_,'Hauteur du boîtier, sans le couvercle')
+    p.pad('bloc',XY(),bte(XI[0]-W_,XI[1]+W_,YI[0]-W_,YI[1]+W_,5),h); p.chanfrein('tour du fond',bord(0),.6,8); p.cut('intérieur',XY(W_),bte(*XI,*YI,2.6),33.6,up=True)
+    p.pad('quatre poteaux du couvercle',XY(W_),[rect(6.5,6.5,c) for c in PO_],33.6); T_=[(x,y) for x in(3.25,86.75) for y in(3.25,63.75)]; p.pad('quatre plots de la carte',XY(W_),[rond(7,c) for c in T_],6,why='6 mm d\'air sous la carte'); p.pad('bouchon à côté de la prise USB',XY(W_),bte(87.5,96.3,-2,3),6)
+    p.trous('bagues M3 du couvercle',XY(ZT_),PO_,d=4,h=10,why=m); p.trous('bagues M3 de la carte',XY(8.4),T_,d=4,h=7,why=m)
+    p.pad('quatre oreilles de sangle',XY(),[q for x in(-10,78) for q in(bte(x-16.5,x+16.5,-17.4,-4.2,1),rect(26,4,(x,-11.9),1.5),bte(x-16.5,x+16.5,82.2,95.4,1),rect(26,4,(x,89.9),1.5))],4,why='Pour une sangle auto-agrippante de 25 mm')
+    p.cut('côté prises : AZ, ALT, interrupteur, presse-étoupe',YZ(-77),[goutte(d,(y,19.5)) for d,y in((12.3,13),(12.3,34),(6.3,51),(12.8,66))],4.4,why='Toits à 45° : imprimables sans support'); p.cut('grand côté : prise END, bouton START',XZ(-80),[goutte(12.3,(x,19.5)) for x in(-54,-36)],4.4,why='END = câble des fins de course ; START = réarme le relais')
+    p.pad('relais : butée et deux parois',XY(W_),poly([(-38.9,3.5),(-5.1,3.5),(-5.1,28.5),(-7.5,28.5),(-7.5,5.5),(-36.5,5.5),(-36.5,28.5),(-38.9,28.5)]),14,why='Relais auto 12 V couché, 28,5 mm de large au plus'); p.pad('relais : deux pattes du support',XY(W_),[bte(-41.9,-39.5,35,48),bte(-4.5,-2.1,35,48)],8); p.pad('relais : deux rails',XY(W_),[bte(x-1.5,x+1.5,4.5,49.5) for x in(-31,-13)],2,why='Un collier passe dessous')
+    p.cut('relais : passages des deux colliers',XY(W_),[rect(49,5,(-22,y)) for y in(18,41.5)],3,up=True)
+    p.cut('ouverture USB',YZ(96.3),poly([(4.79,7.5),(22.79,7.5),(22.79,22.5),(16.29,29),(11.29,29),(4.79,22.5)]),4.4,up=True)
+    f=p.cut('ouïe du fond',XY(W_),rect(2.5,26,(9.5,21),1.2),W_,why='Sous les deux pilotes de moteur'); p.repete('9 ouïes du fond',[f],'X_Axis',48,9); f=p.cut('ouïe du côté bas',XZ(2.5),rect(2.5,21,(9.5,16.5)),3.9,up=True); p.repete('9 ouïes du côté bas',[f],'X_Axis',48,9); f=p.cut('ouïe du côté haut',XZ(-80.5),rect(2.5,21,(28,16.5)),3.9); p.repete('6 ouïes du côté haut',[f],'X_Axis',30,6); p.fin()
+def p14():
+    p=Piece(SRC+'Controller lid.step','Couvercle du boîtier de commande','v2.4',PRT+' (PETG ou ASA) · kit moteurs, porte le ventilateur de 40 mm'); z=ZT_; F=(19.4,29); e=p.cote('epaisseur',2.4,'Épaisseur du couvercle')
+    p.pad('plaque',XY(z),bte(XI[0]-W_,XI[1]+W_,YI[0]-W_,YI[1]+W_,5),e); p.chanfrein('tour du dessus',bord(z+2.4),.6,8)
+    p.pad('rebord',XY(z),[bte(-77.7,97,-2.7,80.7,2.3),bte(-76.1,95.4,-1.1,79.1,.6)],2.5,down=True,why='Centre le couvercle : 0,3 mm de jeu'); p.cut('dégagement des poteaux',XY(z),[bte(x-3.65,x+3.65+(5 if x>0 else 0),y-3.65-(5 if y<20 else 0),y+3.65+(5 if y>20 else 0)) for x,y in PO_],2.6)
+    p.trous('quatre vis M3 du couvercle',XY(z+2.4),PO_,d=3.4,h=2.4); p.trous('quatre vis M3 du ventilateur',XY(z+2.4),[(F[0]+i*16,F[1]+j*16) for i in(-1,1) for j in(-1,1)],d=3.4,h=2.4,why='Ventilateur 40x40x10, trous à 32 mm')
+    p.cut('grille du ventilateur',XY(z+2.4),[rect(3.4,20,(round(F[0]+i*5.4,4),F[1]+j*11))&rond(37,F) for i in range(-3,4) for j in(-1,1)],2.4); p.avant_gravure(place=LID_)
+    P_=PL((0,0,z+2.4),(0,0,1),(0,1,0)); c=7.5*.716; g=lambda t,x,y,q=7.5:(t,q*.716,(y,-x-q*.358)); p.texte('repères des prises',P_,[g('AZ',-72.5,13),g('ALT',-72.5,34),g('ON',-72.5,51),g('12V',-72.5,66),g('END',-54,71.5),g('START',-36,66.5),g('USB',90.3,13.79)],.6); p.texte('nom et courant maximal',P_,[g('HEMY v2.4',58,40,9),g('12 V  3 A',72,40,9)],.6); p.fin(place=LID_)
+LID_=App.Placement(V(),App.Rotation(V(1,0,0),180))*App.Placement(V(0,0,-38.4),App.Rotation())   # its STEP file lies on the printer bed
+lance([b01,b02,b03e,b03w,b04,b05,b06,b07,b08,p01,p02,p03,p04,p05,p06,p07,p08,p10,p11,p12,p13,p14,p15,p16,p17,p18])

@@ -13,6 +13,7 @@ if not os.environ.get('B24DONE'):
             d=App.newDocument('g'); Import.insert(D+f,d.Name); F=[]
             for o in d.Objects:
                 if o.TypeId!='Part::Feature' or o.Shape.isNull(): continue
+                if o.InList and o.InList[0].Label.startswith('K09_'): o.Label=o.InList[0].Label+'_'+str(o.InList[0].Group.index(o))   # terminals of a switch: several solids in one group
                 s=o.Shape.copy(); s.Placement=o.getGlobalPlacement(); c=s.CenterOfMass; v=s.Volume; b=bb(s); done=False
                 for q in F:
                     if court(q['nom'])!=court(o.Label) or abs(q['v']-v)>2e-3*max(1,v): continue
@@ -23,6 +24,7 @@ if not os.environ.get('B24DONE'):
                 if not done: F.append(dict(nom=o.Label,v=v,c=c,s=s,L=[])); s.exportBrep(brep(o.Label))
             for q in F: OUT[q['nom']]=dict(groupe=int(f[0]),vol=round(q['v'],3),copies=q['L'])
             print(f,sum(1+len(q['L']) for q in F),'pièces,',len(F),'formes'); App.closeDocument(d.Name)
+        d=App.newDocument('g'); Import.insert(SRC+'groupes, a la main/4 Berceau.step',d.Name); o=next(o for o in d.Objects if o.Label=='P11_latitude_pointer'); OUT[o.Label]=dict(groupe=4,vol=round(o.Shape.Volume,3),copies=[])   # by hand only: the cam P18 replaces it in the motor kit
         json.dump(OUT,open(J,'w'),ensure_ascii=False,indent=0); print('OK',len(OUT),'formes')
     else:
         import monture as m

@@ -18,8 +18,11 @@ Les kits et la base sont calculés, mais ils n'ont jamais été fabriqués ni es
 Tout se place, et les deux volants tournent du bon nombre de tours : 1 mm de vis par tour. Un angle trop grand s'arrête à la butée.
 
 - **La souris ne tire rien dans ces deux fichiers :** le berceau, le bras et la vis forment une boucle fermée, et FreeCAD ne sait pas la déplacer à la souris. Pour tirer AD et DEC à la souris, ouvrez la monture sans la base.
-- **Base réglée à la main :** masquez « Base K1 », « Base K2 » et « Base K3 », c'est le kit moteurs.
-- **Pas dessinés :** le trépied, les câbles des moteurs de la base et les dents des courroies.
+- **Base réglée à la main :** masquez « Base K1 » à « Base K6 », c'est le kit moteurs. Affichez ensuite « Base 4b », l'index de latitude : avec les moteurs, la came le remplace.
+- **Fins de course :** ils coupent les moteurs à 20,4 et 64,7° de latitude, et à 7,8° (AZ+) et 7,6° (AZ-) d'azimut, avant les butées. Leurs leviers sont dessinés à mi-course et ne bougent pas. Tout près des bouts, un galet entre donc dans la came ou dans la plaque de trépied : en vrai, le levier s'écarte.
+- **AZ+ et AZ-, attention au sens :** AZ+ veut dire sens horaire, vu de dessus. L'angle `Azimut` de la table compte dans l'autre sens.
+- **Boîtier de commande :** sa place est indicative. En vrai, une sangle le tient sur un pied du trépied.
+- **Pas dessinés :** le trépied, les câbles des moteurs et des fins de course, ce que contient le boîtier (carte, relais, prises) et les dents des courroies.
 
 ## L'arbre
 
@@ -36,7 +39,10 @@ Tout se place, et les deux volants tournent du bon nombre de tours : 1 mm de vis
 | 7 Câblage | câbles des moteurs, du frein, USB, 12 V, GPS, Wi-Fi, et des capteurs home avec les kits |
 | Kit v2.x - ... | ce que le kit ajoute dans la monture |
 | Base 1 à Base 7 | la base v2.4, un sous-ensemble par groupe qui bouge |
-| Base K1, K2, K3 | le kit moteurs de la base |
+| Base 4b | l'index de latitude, à la main seulement ; masqué au départ |
+| Base K1 à K3 | le kit moteurs de la base |
+| Base K4 et K5 | ses fins de course, et la came qui pousse celui d'altitude |
+| Base K6 | son boîtier de commande |
 
 - Les noms commencent par la référence de la nomenclature : `A..` pièces usinées, `B..` impressions 3D, `C..` commerce, `PCB..` cartes, `S..` vis. Les pièces des kits commencent par le numéro du kit. Dans la base v2.4, les références sont celles de son propre dossier : `B..` usinage, `P..` impression 3D, `H..` commerce, `K..` kit moteurs.
 - Les vis sont dans un dossier « Visserie » par sous-ensemble, en séries : « S14 Vis bombée M3x30 - réducteur AD (×7) ».

@@ -14,12 +14,22 @@ def cadre(f,b=30):
 def vue(d,nom,dirv,haut=(0,0,1),t=(2600,2100)):
     """camera looking along dirv, with haut up"""
     v=Gui.getDocument(d.Name).activeView(); z=-App.Vector(*dirv).normalize(); x=App.Vector(*haut).cross(z).normalize(); y=z.cross(x); v.setCameraType('Orthographic'); v.setCameraOrientation(App.Rotation(App.Matrix(x.x,y.x,z.x,0,x.y,y.y,z.y,0,x.z,y.z,z.z,0,0,0,0,1)).Q); calm(5); v.fitAll(); calm(15); v.fitAll(); calm(15); v.saveImage(IMG+nom+'.png',*t,'White'); cadre(IMG+nom+'.png'); dit(nom)
+def gros(d,nom,dirv,cible,zoom=1.0,cache=()):
+    """close view: the camera is set on the objects of cible only, then the rest comes back, but for cache"""
+    A=[o for o in d.getObject('Assemblage').Group if o.TypeId=='Assembly::AssemblyLink' and o.ViewObject.Visibility]; v=Gui.getDocument(d.Name).activeView()
+    for o in A: o.ViewObject.Visibility=o.Name in cible
+    z=-App.Vector(*dirv).normalize(); x=App.Vector(0,0,1).cross(z).normalize(); y=z.cross(x); v.setCameraType('Orthographic'); v.setCameraOrientation(App.Rotation(App.Matrix(x.x,y.x,z.x,0,x.y,y.y,z.y,0,x.z,y.z,z.z,0,0,0,0,1)).Q); calm(8); v.fitAll(); calm(15); c=v.getCameraNode(); c.height.setValue(c.height.getValue()*zoom); q=App.Vector(*c.position.getValue().getValue())+z*600; c.position.setValue(q.x,q.y,q.z); c.focalDistance.setValue(c.focalDistance.getValue()+600); c.farDistance.setValue(c.farDistance.getValue()+1500)
+    for o in A: o.ViewObject.Visibility=o.Name not in cache
+    calm(20); v.saveImage(IMG+nom+'.png',2200,1600,'White'); dit(nom)
+    for o in A: o.ViewObject.Visibility=True
 def go():
     try:
         mw=Gui.getMainWindow(); mw.resize(1700,1050); calm(40)
         for w in os.environ['VUES'].split(','):
             if w in('base','tout'):   # axes of these two: X east, Y toward the pole, Z up
                 d=ouvre(m.HAUT[w][0]); vue(d,f'{w}-sud-est',(-1,1.15,-.55)); vue(d,f'{w}-sud-ouest',(1,1.15,-.55)); vue(d,f'{w}-nord-ouest',(1,-1.1,-.6))
+            elif w=='fins':   # end switches of the motor kit, close views, then the box
+                d=ouvre(m.HAUT['base'][0]); gros(d,'fins-altitude',(1,.45,-.3),('SE_bk5','SE_bk1'),.95,('SE_bk6',)); gros(d,'fins-azimut',(-.75,1,-.5),('SE_bk4',),.62,('SE_bk6',)); gros(d,'boitier',(-.6,1,-.35),('SE_bk6',),1.15)
             elif w.startswith('reglages-'):   # the table at work: latitude, azimuth, AD, DEC
                 h=w[9:]; d=ouvre(m.HAUT[h][0]); R=d.getObject('Reglages')
                 for nom,v in(('lat20',(20,0,0,0)),('lat65',(65,0,0,0)),('pointe',(48,8,-50,60)) if h=='tout' else ('azimut',(48,8))):

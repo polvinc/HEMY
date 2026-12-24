@@ -46,7 +46,7 @@ def assemblage(f):
             src=o.getLinkedObject(True); g=os.path.basename(src.Document.FileName)[:-6]
             if g in ESSAI: o.ViewObject.OverrideMaterial=True; o.ViewObject.ShapeAppearance=(mat(m.C[next(c for a,l,c in m.P20.values() if a==g)]),); n+=1
             if g in ESSAI and o.ElementCount: k=mat(m.C[next(c for a,l,c in m.P20.values() if a==g)]); o.ViewObject.OverrideMaterialList=[True]*o.ElementCount; o.ViewObject.MaterialList=[k]*o.ElementCount
-        if o.TypeId in('App::Link','App::Part','Assembly::AssemblyLink','Assembly::AssemblyObject'): o.Visibility=True; o.ViewObject.Visibility=True
+        if o.TypeId in('App::Link','App::Part','Assembly::AssemblyLink','Assembly::AssemblyObject'): o.Visibility=o.ViewObject.Visibility=o.Name not in ['SE_'+k for k in m.CACHE24]
         if o.TypeId=='App::Origin': o.ViewObject.Visibility=False
         if hasattr(o,'JointType'): JointObject.ViewProviderJoint(o.ViewObject); o.ViewObject.Visibility=False   # icon and double-click: a joint made without a window has none
         if hasattr(o,'ObjectToGround'): JointObject.ViewProviderGroundedJoint(o.ViewObject); o.ViewObject.Visibility=False
