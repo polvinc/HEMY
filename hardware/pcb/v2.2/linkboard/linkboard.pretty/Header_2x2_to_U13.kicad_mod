@@ -1,0 +1,218 @@
+(footprint "Header_2x2_to_U13"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "d20efb2e-d3ff-455c-8bd1-423e4887ba91")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "Header_2x2_to_U13"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f4f6a3f1-b3b8-4d7c-9d87-ddd6dc96a8b0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5484d7c3-dd16-4809-943e-f19ac6d8bb23")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0b8f9714-c4ef-4e56-bc79-26ad40b4941e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.62 -2.62)
+		(end 2.62 -2.62)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "4fd163fc-3442-49b1-bade-c2c6f0c2ca42")
+	)
+	(fp_line
+		(start -2.62 2.62)
+		(end -2.62 -2.62)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6bcb3e24-0bfa-4085-b9fd-79e71b355c90")
+	)
+	(fp_line
+		(start 2.62 -2.62)
+		(end 2.62 2.62)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "8a005720-7c4d-42b0-89b4-0b2f19a8e4fa")
+	)
+	(fp_line
+		(start 2.62 2.62)
+		(end -2.62 2.62)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "4717dae7-d347-4ffd-83ab-13e819bae106")
+	)
+	(fp_line
+		(start -2.75 -2.75)
+		(end 2.75 -2.75)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "2b7636dc-dcdf-4e22-9c81-3b2e252e6e6b")
+	)
+	(fp_line
+		(start -2.75 2.75)
+		(end -2.75 -2.75)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "69f49448-af7b-41ba-9165-0b90ef4201b0")
+	)
+	(fp_line
+		(start 2.75 -2.75)
+		(end 2.75 2.75)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "8596694e-a285-4a47-b358-cf31e2d0b348")
+	)
+	(fp_line
+		(start 2.75 2.75)
+		(end -2.75 2.75)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "75e3cca8-bef7-4c99-bbc2-0e3bfa2fda70")
+	)
+	(fp_line
+		(start -2.54 -2.54)
+		(end 2.54 -2.54)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "836c563c-b721-40ff-9c03-0364b554fe3a")
+	)
+	(fp_line
+		(start -2.54 2.54)
+		(end -2.54 -2.54)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "87f10575-21e5-48b0-b652-269b190cc27b")
+	)
+	(fp_line
+		(start 2.54 -2.54)
+		(end 2.54 2.54)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "fc2d0857-0d1e-49ea-83a8-7bf79009dc97")
+	)
+	(fp_line
+		(start 2.54 2.54)
+		(end -2.54 2.54)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e623d151-8955-4abe-b881-81ba8d222240")
+	)
+	(pad "1" thru_hole rect
+		(at 1.27 1.27)
+		(size 1.5 1.4)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "818a125e-6e76-4daa-b51c-b923a13527ca")
+	)
+	(pad "2" thru_hole oval
+		(at 1.27 -1.27)
+		(size 1.5 1.4)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "4f06a93a-0f91-45b4-bd67-a4f394ce90b3")
+	)
+	(pad "3" thru_hole oval
+		(at -1.27 1.27)
+		(size 1.5 1.4)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "035d3a08-b1d9-4f00-a6a3-7c0a6bc932e9")
+	)
+	(pad "4" thru_hole oval
+		(at -1.27 -1.27)
+		(size 1.5 1.4)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "87b2f891-901e-4d01-988b-3ee5bfdeb6d0")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x02_P2.54mm_Vertical.step"
+		(offset
+			(xyz -1.27 1.27 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

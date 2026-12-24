@@ -1,0 +1,27 @@
+Ref,Quantity,Value,Maker,Maker reference,Package,LCSC,Side,Note
+U1,1,TPS7A2401DBVR,Texas Instruments,TPS7A2401DBVR,SOT-23-5,C2693328,back,"Adjustable version only: the last two digits are 01"
+U2,1,TMUX1072DGSR,Texas Instruments,TMUX1072DGSR,VSSOP-10 0.5 mm,C2673257,back,"Smallest stock of the list: 939 pieces on 25 December 2026. An ordinary 5 V USB switch does not replace it: this one stands 18 V on the cable side"
+Q1,1,MMBT3904,Changjing (JSCJ),MMBT3904,SOT-23,C20526,back,
+D1,1,PMEG2010EAZ,Nexperia,"PMEG2010EA,115",SOD-323,C552824,back,"Band towards the edge of the notch (net VUSB_IN)"
+D2,1,DSK34,MDD,DSK34,SOD-123FL,C41029,back,"Band on the side of J5 (net CGND)"
+F1,1,0.5A 30V,BHFUSE,BSMD1206-050-30V,1206,C883126,back,"Resettable fuse in the ground of the cable. 30 V version, never a 6 V one"
+R1,1,24k 0.1%,Panasonic,ERA2AEB243X,0402,C543611,back,"0.1 % needed: sets the 4.51 V"
+R2,1,9.1k 0.1%,Yageo,RT0402BRD079K1L,0402,C852967,back,"0.1 % needed. Option after a bench test: 10k 0.1 % (C190095) for 4.22 V, see README"
+R3,1,330,UNI-ROYAL,0402WGF3300TCE,0402,C25104,back,
+R4,1,680,UNI-ROYAL,0402WGF6800TCE,0402,C25130,back,
+R5,1,2.2k,UNI-ROYAL,0402WGF2201TCE,0402,C25879,back,
+R6,1,4.7k,UNI-ROYAL,0603WAF4701T5E,0603,C23162,back,
+R7,1,47,UNI-ROYAL,0402WGF470JTCE,0402,C25118,back,
+R8,1,1M,UNI-ROYAL,0402WGF1004TCE,0402,C26083,back,
+"R9,R11",2,10k,UNI-ROYAL,0402WGF1002TCE,0402,C25744,back,
+R10,1,33k,UNI-ROYAL,0402WGF3302TCE,0402,C25779,back,
+C1,1,1uF 50V,Samsung,CL10A105KB8NNNC,0603,C15849,back,
+C2,1,2.2uF 16V,Samsung,CL10A225KO8NNNC,0603,C23630,back,
+C3,1,4.7nF,Fenghua,0402B472K500NT,0402,C1538,back,
+C4,1,1uF 25V,Samsung,CL05A105KA5NQNC,0402,C52923,back,
+"C5,C7",2,100nF,Samsung,CL05B104KB54PNC,0402,C307331,back,50 V
+C6,1,10nF,Samsung,CL05B103KB5NNNC,0402,C15195,back,
+J1,1,2x2 2.54mm male,XFCN,PZ254V-12-4P,2x2 through hole,C492419,back,"Plastic 2.5 mm, long pins 6 mm towards the main board, short pins soldered on the front"
+J2,1,SM05B-GHS-TB,JST,SM05B-GHS-TB(LF)(SN),JST GH 5 side entry,C189896,front,Cable of the saddle USB
+"J3,J4",2,SM04B-SRSS-TB,JST,SM04B-SRSS-TB(LF)(SN),JST SH 4 side entry,C160404,front,Home sensors RA and DEC
+J5,1,SM04B-SRSS-TB,JST,SM04B-SRSS-TB(LF)(SN),JST SH 4 side entry,C160404,back,Wires to the holes H1
