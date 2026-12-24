@@ -9,5 +9,5 @@ U1 (links),"Solid bare copper wire 1.6 to 1.8 mm diameter, 5 mm long (offcut of 
 D1,"TVS 18 V unidirectional 600 W, SMB (DO-214AA)","SMBJ18A (Littelfuse, Vishay or equal)",1,C168805,LCSC number is the MDD version; NOT SMBJ18CA
 W1 W2,"Silicone wire 16 AWG tinned copper, 3.0 mm outside, red and black",generic,1,,Lengths in the v2.1 guide
 W3,"Silicone wire 18 AWG tinned copper, red and black",generic,1,,Lengths in the v2.1 guide
-H1 H2,M3x4 button head screw (ISO 7380) and M3 low nut (ISO 4035),generic,2,,The nuts sit in the printed cradle; nothing is drilled in the mount
+H1 H2,M3x4 button head screw (ISO 7380) and thin square nut M3 (DIN 562),generic,2,,"The nuts sit in the printed cradle; nothing is drilled in the mount. With cradle 11 only: one washer per screw, 0.5 mm thick, 7 mm in diameter at most"
 C1 (not on this board),"100 uF 35 V capacitor, soldered on the lead to the main board, next to the IN1 plug, with the 10 uF 50 V ceramic one",-,0,,No part of 5.8 mm or less found: its place on the board stays empty

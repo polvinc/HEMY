@@ -328,7 +328,7 @@ def BOTTOM(t):
     t('F1 3 A', 17.55, 15.6, 1.0, B, bold=True); t('SADDLE', 17.55, 14.1, .85, B); t('10 A if', 17.55, 12.7, .8, B); t('v2.2', 17.55, 11.4, .8, B)
     t('F2 5 A', 35.9, 14.8, 1.0, B, bold=True); t('MOUNT', 35.9, 13.2, .85, B)
     t('_'*38, 27.5, 6.3, .8, B)                                                   # upper edge of the solid strip of the cradle
-    t('NO SOLDER BELOW THIS LINE', 27.5, 4.7, .8, B); t('TAILS 2.1 mm MAX', 27.5, 3.0, 1.0, B, bold=True)
+    t('NO SOLDER BELOW THIS LINE', 27.5, 4.7, .8, B); t('TAILS MAX 2.1 mm, CRADLE 11: 1.5', 27.5, 3.0, .8, B, bold=True)
     t('12 V ONLY', 6.8, 3.7, 1.0, B, bold=True)
     t('LIGHT HOLE', 25.4, 26.9, .8, B)                                            # must show light through the test hole of U1
     t('VIN', 14.0, 35.9, .9, B); t('GND', 14.4, 29.5, .9, B); t('VOUT', 28.2, 34.5, .9, B); t('GND', 27.6, 29.5, .9, B)
