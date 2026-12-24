@@ -24,6 +24,15 @@ Tout se place, et les deux volants tournent du bon nombre de tours : 1 mm de vis
 - **Boîtier de commande :** sa place est indicative. En vrai, une sangle le tient sur un pied du trépied.
 - **Pas dessinés :** le trépied, les câbles des moteurs et des fins de course, ce que contient le boîtier (carte, relais, prises) et les dents des courroies.
 
+## Les plans et le dossier PDF
+
+- **`Dossier mecanique/`** : les PDF à lire ou à imprimer. `HEMY - Dossier mecanique complet.pdf` contient tout (120 pages) ; les sept autres n'ont qu'un kit chacun. Le sommaire est cliquable, et le bas de chaque page y ramène.
+- **`Plans/`** : un fichier FreeCAD et un PDF par plan. `G` : encombrement, `E` : vues éclatées avec nomenclature, les autres : une pièce par plan.
+- **Modifier un plan :** ouvrez son fichier `.FCStd`, puis double-cliquez sur la page dans l'arbre. Pour refaire le PDF : page affichée, menu Fichier, « Exporter en PDF » (ou sa traduction).
+- **Plans de pièces :** les vues, les coupes et les cotes suivent le modèle. Après avoir changé une pièce, ouvrez son plan et recalculez (les deux flèches bleues de la barre d'outils, ou Cmd+R). Relisez les cotes : une cote peut se perdre si l'arête qu'elle mesure disparaît. Les notes et les tableaux de points sont du texte : ils ne changent pas tout seuls.
+- **Plans d'ensemble (`E` et `G`) :** les vues en couleur sont des images. Elles ne suivent pas le modèle : il faut relancer les scripts, voir `outils/LISEZ-MOI.md`.
+- **Les plans publiés** de `hardware/drawings` n'ont pas changé, et ils restent la référence pour commander une pièce usinée.
+
 ## L'arbre
 
 | Sous-ensemble | Rôle |
@@ -87,6 +96,7 @@ Les fils ont leur vraie couleur : bleu, rouge, noir et vert pour les moteurs, ja
 - `Commerce/` et `Kit v2.x/... - Pieces du commerce.FCStd` : formes seules, sans fonctions.
 - `Cables/` : tous les câbles, avec leurs trajets.
 - `Sous-ensembles/`, `Sous-ensembles kits/` et `Sous-ensembles base v2.4/` : ce que les assemblages contiennent.
+- `Plans/` et `Dossier mecanique/` : voir plus haut.
 - `images/`, `outils/` : images et scripts.
 
 Ne déplacez pas ces fichiers séparément : les assemblages les cherchent à leur place.

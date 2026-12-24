@@ -37,3 +37,15 @@ Le dossier source est `pour-freecad`, fait par la session qui conçoit la base. 
 - Version de la source : 24 décembre 2026, 20 h 45 (commit 74214d6 : fins de course du kit moteurs). `declenche24.py` retrouve leurs quatre angles sur les pièces FreeCAD.
 - `PIECE=` prend ici le nom de la fonction : `PIECE=b03e` pour la joue est. Après une pièce modifiée, refaire son sous-ensemble : ses liaisons visent des arêtes.
 - `positions24.py` : chaque solide contre les STEP. `reglages24.py` : la table « Réglages ». `controle24.py` : collisions à toute latitude (`LAT`, `AZ`, `AD`, `DEC` ; `FAUX=8` prouve qu'il les voit). `jeux24.py` : les plus petits jeux.
+
+## Plans et dossier PDF (`plans/`)
+
+1. Plans de pièces : `T=170 plans/fais.sh v20:A01,A02 kits:2.1-02 kits2:2.2-01 v24:B01 v24p:P01`. Un FreeCAD par argument, neuf au plus à la fois. Les gros plans (`kits2`, `v24p:P01`, `v24p:P14`) demandent `T=300`.
+2. Vues d'ensemble : `ICI_ENS=$PWD/plans/ensembles T=115 ./fc.sh plans/ensembles/boites.py` relit les sous-ensembles, `plans/ensembles/rendu.sh <dossier> pied,ad dec` fait les images (vraie fenêtre FreeCAD), puis `RENDUS=<dossier> plans/fais.sh ensembles:pied,ad,G-v20` fait les plans.
+3. Dossier : `python3 plans/dossier.py <dossier des images>` (il lui faut `pymupdf`). Un deuxième argument limite aux fichiers dont le nom correspond.
+
+- `mep.py` : petit langage pour écrire un plan (vues, coupes, détails, cotes, tableaux). Il mesure chaque cote sur le modèle et signale un écart. `gabarit.py` : cadres et cartouche.
+- `v20.py`, `kits.py`, `kits2.py`, `v24.py`, `v24p.py` : les plans. `auto.py` : mise en page des pièces imprimées. `releve_v24.py` et `v24.json` : cotes et notes des plans v2.4 publiés, `fr24.py` : leur traduction.
+- `ensembles/scenes.py` : ce que montre chaque vue éclatée, et dans quel sens part chaque pièce. C'est le fichier à modifier. `python3 ensembles/scenes.py` contrôle qu'aucune pièce n'est oubliée.
+- `verif.py *.pdf` : textes superposés, traits sur un texte, éléments hors du cadre. `HEMY_DATE` : date des cartouches.
+- `kit_v24_options.py` (dans `outils/`) : les cinq pièces optionnelles de la base, avec leurs fonctions.

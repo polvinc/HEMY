@@ -19,7 +19,7 @@ def p01(p,r):
 @piece('P02','Azimuth wheel')
 def p02(p,r):
     s=S(p,r,'VOLANT D\'AZIMUT',[Q+MAIN,'Il se met directement sur la vis d\'azimut. L\'écrou M6 se loge dans l\'hexagone de 10,1 sur plats, la butée à aiguilles et les rondelles ressort dans le Ø15,2.'],face=-87.5,axes=(False,False,True))
-    a=s.face; a.w(24-3.1,24+3.1,'D',0,'Ø<>'); a.w(24-7.6,24+7.6,'G',0,'Ø<>'); a.w(24-20.5,24+20.5,'G',1,'Ø<>'); a.w(24-8.4,24+8.4,'D',1,'Ø<>'); a.h(-38.3,-30.505,'B',0); a.h(-38.3,-28,'H',0); a.h(-38.3,-25.505,'H',1); s.fin(L=False,P=False,H=False)
+    a=s.face; a.w(24-3.1,24+3.1,'D',0,'Ø<>'); a.w(24-7.6,24+7.6,'G',0,'Ø<>'); s.gauche.dia(87.5,24,41,(36,-36),'Ø<>'); a.w(24-8.4,24+8.4,'D',1,'Ø<>'); a.h(-38.3,-30.505,'B',0); a.h(-38.3,-28,'H',0); a.h(-38.3,-25.505,'B',1); s.fin(L=False,P=False,H=False)
 @piece('P03','Brake flag')
 def p03(p,r):
     s=S(p,r,'DRAPEAU DU FREIN',[Q+'Version à la main. En rouge.','Se serre sur la tête de la vis du frein en arc. Quand la flèche montre le pivot, le frein est serré. Le bras touche la tête de la vis du pivot avant un tour complet.'])
