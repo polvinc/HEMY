@@ -3,6 +3,7 @@
 #include <Preferences.h>
 
 #include "../device_state.h"
+#include "../loop_service.h"
 #include "../net.h"
 
 #if defined(ESP32)
@@ -531,6 +532,7 @@ void service(uint32_t nowMs) {
   hemy::bus().service(moving());
   if (guard.mustStop(nowMs, moving())) {
     device::logEvent("link", "the PC is silent: motors stopped");
+    loopservice::pcGone();
     stopAll();
   }
   watchDrivers(nowMs);
@@ -580,17 +582,20 @@ bool command(const char *line, bool usb, String &reply) {
   } else if (std::strcmp(line, "$BASE?wifi") == 0) {
     reply = usb ? net::describe() : errorText("on the USB port only");
   } else if (line[5] == '=') {
-    reply = execute(hemy::parseBaseCommand(line + 6));
+    hemy::BaseCommand c = hemy::parseBaseCommand(line + 6);
+    bool wifi = c.verb == BaseVerb::WifiOn || c.verb == BaseVerb::WifiOff || c.verb == BaseVerb::WifiJoin;
+    reply = wifi && !usb ? errorText("on the USB port only") : execute(c);
   } else {
     reply = errorText("unknown command of the base");
   }
   return true;
 }
 
-void hostAskedMove(uint32_t nowMs) { if (moving()) guard.moveAsked(nowMs); }
+void hostAskedMove(uint32_t silenceMs) { if (moving()) guard.moveAsked(silenceMs); }
 void hostHeard(uint32_t nowMs) { guard.heard(nowMs); }
 void hostClosed() {
-  if (!guard.closed(moving())) return;
+  bool run = loopservice::pcGone();  // also between two moves of a run
+  if (!guard.closed(moving()) && !run) return;
   device::logEvent("link", "the PC closed the link: motors stopped");
   stopAll();
 }

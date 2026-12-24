@@ -20,6 +20,7 @@ static std::string usb(const std::string &l) {
   for (int i = 0; i < 100 && Serial.out.find('\n') == std::string::npos; ++i) spin(0.004);  // some orders ask the drivers first
   return Serial.out.substr(0, Serial.out.find('\r'));
 }
+static std::string tcp(const std::string &l) { g_tcp.fromBoard.clear(); g_tcp.toBoard += l + "\n"; spin(0.02); return g_tcp.fromBoard; }
 static bool logged(const char *t) { for (auto &e : g_events) if (e.find(t) != std::string::npos) return true; return false; }
 struct Status { bool moving; double x, y; };
 static Status status() {
@@ -275,7 +276,7 @@ TEST(No_restart_makes_a_doubt_disappear) {
 }
 TEST(A_cut_at_any_moment_of_a_move_is_a_lost_position) {
   int missed = 0, tries = 0;
-  for (bool alt : {false, true}) for (int n : {600, 3000}) for (double t = 0.25; t < 12; t += 0.5) {
+  for (bool alt : {false, true}) for (int n : {600, 3000}) for (double t = 0.25; t < 12; t += 0.3) {
     fresh();
     CHECK(indiMove(300, 300) == "OK"); spin(1);
     usb(std::string("$J=G91G21") + (alt ? "Y" : "X") + std::to_string(n) + "F2000");
@@ -351,7 +352,6 @@ TEST(Silent_pc) {
 }
 TEST(Network_link) {
   fresh();
-  auto tcp = [](const std::string &l) { g_tcp.fromBoard.clear(); g_tcp.toBoard += l + "\n"; spin(0.02); return g_tcp.fromBoard; };
   g_tcp.open = g_tcp.pending = true; spin(0.01);
   CHECK_EQ_STR(tcp("?"), "<Idle|MPos:0.00,864000.00,0.00|V:2.4.0|>\r\nok\r\n");
   CHECK_EQ_STR(tcp("$J=G91G21X60000F2000"), "ok\r\n");
@@ -461,6 +461,113 @@ TEST(Alignment_by_the_board_itself) {
 }
 
 // test_board <part> <parts>: the parts can run at the same time.
+// --- found by the review of the links ------------------------------------------------------------
+static void openTcp() { g_tcp.open = g_tcp.pending = true; spin(0.01); }
+static long steps() { return g_az.motor + g_alt.motor; }
+
+TEST(Words_that_are_no_order_change_nothing) {
+  for (const char *word : {"stop", "STOP", "!"}) {
+    fresh();
+    usb("$J=G91G21Y60000F2000"); spin(3);
+    CHECK_EQ_STR(usb(word), "ok");
+    spin(3);
+    CHECK(!status().moving && g_driver[3].micro == 16);
+  }
+  for (const char *word : {"S 2", "CZ2500", "HZ0", "hello"}) {
+    fresh();
+    usb("$J=G91G21Y60000F2000"); spin(1);
+    CHECK_EQ_STR(usb(word), "error: unknown command");
+    CHECK(status().moving && g_driver[3].micro == 16 && g_driver[3].ma == 1000);
+  }
+}
+TEST(A_web_page_cannot_give_orders_on_the_network_link) {
+  std::string body = "\n$BASE=service,on\n$BASE=turn,y,-3\n";
+  for (std::string first : {"POST / HTTP/1.1", "POST /" "$BASE=service,on HTTP/1.1", "\x16\x03\x01 something of TLS", "OPTIONS * HTTP/1.1"}) for (double wait : {0.0, 0.05}) {
+    fresh(); openTcp();
+    long at = steps();
+    g_tcp.toBoard += first + "\r\nHost: 192.168.1.20:2323\r\nConnection: keep-alive\r\n\r\n"; if (wait > 0) spin(wait);
+    g_tcp.toBoard += body; spin(20);
+    CHECK(steps() == at && usb("$BASE?").find("service:0") != std::string::npos && !ninaTcpClient);
+  }
+}
+TEST(No_move_outlives_the_pc) {
+  for (const char *cmd : {"$J=G91G21X60000F2000", "$R=30,30", "$R=0,30"}) for (bool link : {false, true}) {
+    fresh(); if (link) openTcp();
+    if (link) { tcp(cmd); spin(1); g_tcp.open = false; } else usb(cmd);
+    uint64_t t0 = g_us, last = g_us; long m = steps();
+    while (g_us - t0 < 40000000ull) { one(); if (steps() != m) { m = steps(); last = g_us; } }
+    CHECK((last - t0) / 1e6 < (link ? 1.0 : 6.0) && (logged("the PC is silent") || logged("closed the link")));
+    if (cmd[1] == 'R') CHECK(usb("$R?").find("state:failed") != std::string::npos);
+  }
+  fresh(); openTcp();                             // an alignment fed by the PC
+  double a0 = g_az.degrees(), h0 = g_alt.degrees();
+  tcp("$M=120"); tcp("$T=1");
+  std::string l;
+  for (int i = 0; i < 40 && !(l.find("moving_x") != std::string::npos && fabs(atof(l.c_str() + l.find("plan:") + 5)) > 20); ++i) {
+    char c[60]; snprintf(c, sizeof c, "$E=%.3f,%.3f", 100 - arcmin(g_az, a0), 90 - arcmin(g_alt, h0)); tcp(c); spin(3); l = tcp("$L?");
+  }
+  CHECK(l.find("moving_x") != std::string::npos);
+  g_tcp.open = false; spin(1); long m = steps(); spin(60);
+  CHECK(steps() == m && usb("$L?").find("the PC is gone") != std::string::npos);
+}
+TEST(Stop_lasts_until_the_pc_starts_again) {
+  for (bool page : {false, true}) {
+    fresh();
+    usb("$B=X,O,0,0"); usb("$M=30");
+    for (int i = 0; i < 3; ++i) { usb("$E=14,-11"); spin(1.2); }
+    if (page) g_stop = g_loopStop = true; else usb("!");
+    spin(3); long m = steps();
+    for (int round = 0; round < 2; ++round) { for (int i = 0; i < 6; ++i) { usb("$E=14,-11"); spin(5); } spin(31); }
+    CHECK(steps() == m && usb("$L?").find("stopped by hand") != std::string::npos);
+    usb("$M=30");                                 // TPPA connects again
+    for (int i = 0; i < 6; ++i) { usb("$E=14,-11"); spin(4); }
+    CHECK(steps() != m);
+  }
+  fresh(); long m = steps();                      // the stop comes before the run has begun
+  Serial.in += "$E=14,-11\n!\n"; spin(0.5);
+  for (int i = 0; i < 4; ++i) { usb("$E=14,-11"); spin(4); }
+  CHECK(steps() == m);
+}
+TEST(A_relative_move_says_when_it_did_not_arrive) {
+  for (const char *c : {"$R=0,10", "$R=10,0", "$R=10,10"}) for (bool back : {false, true}) {
+    fresh(); spin(1); powerOff(); if (back) powerOn();
+    usb(c); spin(4);
+    CHECK(usb("$R?").find("state:failed") != std::string::npos);
+  }
+  fresh(); usb("$R=0,20"); spin(2); g_drvStatus[3] = 0xC0000001; spin(6); g_drvStatus[3] = 0;
+  CHECK(usb("$R?").find("state:failed") != std::string::npos);
+  fresh(); usb("$R=20,0"); spin(2); powerOff(); spin(8); powerOn();
+  CHECK(usb("$R?").find("state:failed") != std::string::npos);
+  fresh(); usb("$R=6,-4"); for (int i = 0; i < 20; ++i) { spin(1); usb("$R?"); }
+  CHECK(usb("$R?").find("state:done|az:6.00|alt:-4.00") != std::string::npos);
+  usb("$R=0.02,0"); spin(1);                      // less than the motor can place
+  CHECK(usb("$R?").find("state:done") != std::string::npos);
+  usb("$BASE=set,6.9,48"); usb("$R=20,0"); spin(1);
+  CHECK(usb("$R?").find("beyond the soft limits") != std::string::npos);
+}
+TEST(Every_allowed_dead_zone_is_fast_enough_for_kstars) {
+  double worst = 0;
+  for (const char *t : {"900,190", "2000,430", "2600,500", "3000,600", "3000,1000"}) for (int f : {800, 1000, 2000, 3000}) {
+    fresh();
+    for (const char *a : {"x", "y"}) CHECK_EQ_STR(usb(std::string("$BASE=deadzone,") + a + "," + t), "ok");
+    for (long n : {-15L, -60L, -300L, 300L, -900L, -9000L}) {
+      double s = 0; std::string r = indiMove(n, n, f, &s);
+      double allowed = 2 * (labs(n) / (double)f + f / 1000.0) + 10;
+      if (allowed - s < worst || worst == 0) worst = allowed - s;
+      if (r != "OK") { CHECK(false); printf("  dead zone %s F%d %ld: %s\n", t, f, n, r.c_str()); waitIdle(); }
+    }
+  }
+  printf("  shortest time left: %.0f s\n", worst);
+  CHECK_EQ_STR(usb("$BASE=deadzone,x,3100,600").substr(0, 5), "error");
+}
+TEST(The_network_link_cannot_change_the_wifi) {
+  fresh(); openTcp();
+  for (const char *c : {"$BASE=wifi,off", "$BASE=wifi,on", "$BASE=wifi-join,Other,12345678", "$BASE?wifi"}) CHECK(tcp(c).rfind("error: on the USB port only", 0) == 0);
+  CHECK(usb("$BASE?wifi").find("SECRET") != std::string::npos);
+  Serial.out.clear(); startBoard();
+  CHECK(Serial.out.find("SECRET") == std::string::npos);  // KStars may write the first lines in its log
+}
+
 int main(int argc, char **argv) {
   int part = argc > 2 ? atoi(argv[1]) : 0, parts = argc > 2 ? atoi(argv[2]) : 1;
   std::vector<TtCase> mine;

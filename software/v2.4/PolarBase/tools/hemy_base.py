@@ -109,6 +109,8 @@ def main():
     p.add_argument("--tcp-port", type=int, default=2323)
     p.add_argument("words", nargs="+", metavar="command")
     a = p.parse_args(_keep_negative(sys.argv[1:]))
+    if a.host and a.words[0] in ("wifi", "wifi-join"):
+        sys.exit("the Wi-Fi settings are for the USB port only: use --port")
     line = command_line(a.words)
     try:
         link = Usb(a.port) if a.port else Net(a.host, a.tcp_port)

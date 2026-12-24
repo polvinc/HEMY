@@ -16,6 +16,7 @@
 #include "device_config.h"
 #include "device_state.h"
 #include "shared_state.h"
+#include "hemy/base_axis.h"
 #include "hemy/geometry.h"
 
 namespace loopservice {
@@ -70,6 +71,11 @@ long lastStepsY = 0;
 bool stepsSeen = false;
 uint32_t lastNinaReadingTakenMs = 0;
 bool ninaReadingTaken = false;
+
+bool personStopped = false;  // HEMY: readings that go on must not start the motors again
+constexpr uint32_t kPcSilenceMoveMs = 5000, kPcSilenceRunMs = 20000;  // TPPA is quiet between two images
+
+void newRunAllowed() { personStopped = false; }
 
 bool ninaDriving() { return ninaRun && alignment.running(); }
 
@@ -230,7 +236,9 @@ void logChanges() {
 }  // namespace
 
 void ninaReading(double azArcmin, double altArcmin, uint32_t nowMs) {
-  if (nina.onReading(azArcmin, altArcmin, nowMs, alignment.running() || calibration.running())) ninaStartPending = true;
+  if (!nina.onReading(azArcmin, altArcmin, nowMs, alignment.running() || calibration.running())) return;
+  if (personStopped) device::logEvent("loop", "readings not used: stopped by hand, connect again to start");
+  else ninaStartPending = true;
 }
 
 void ninaFactors(double factorX, double factorY) {
@@ -241,6 +249,7 @@ void ninaFactors(double factorX, double factorY) {
 }
 
 void ninaCalibrateStart(uint32_t nowMs, bool alignAfter) {
+  newRunAllowed();
   ninaCalibrateRequested = true;
   ninaAlignAfterCalibration = alignAfter;
   // Readings already coming and nothing running: calibrate now, then align.
@@ -301,6 +310,7 @@ void ninaBacklash(char axis, char mode, double plusArcmin, double minusArcmin) {
                             : motion::BacklashMode::Off;
   play.plusArcmin = static_cast<float>(plusArcmin);
   play.minusArcmin = static_cast<float>(minusArcmin);
+  newRunAllowed();  // TPPA sends this at each connection
   // HEMY: the base takes care of its dead zone itself (src/hemy/axis_path.h). Doing it twice would
   // overshoot, so the values of the PC are read and not used.
   (void)axis;
@@ -309,9 +319,31 @@ void ninaBacklash(char axis, char mode, double plusArcmin, double minusArcmin) {
 
 void ninaTolerance(double arcmin) { ninaToleranceArcmin = arcmin; }
 
-void ninaMoveCap(double arcmin) { ninaMoveCapArcmin = arcmin; }
+void ninaMoveCap(double arcmin) {
+  newRunAllowed();
+  ninaMoveCapArcmin = arcmin;
+}
 
-void ninaStart() { ninaStartPending = true; }
+void ninaStart() {
+  newRunAllowed();
+  ninaStartPending = true;
+}
+
+void stoppedByPerson(uint32_t nowMs) {
+  if (ninaFeeding() || ninaStartPending || ninaCalibrateRequested || nina.streaming(nowMs)) personStopped = true;
+  ninaStartPending = ninaStartAfterCalibration = ninaCalibrateRequested = false;
+}
+
+bool pcGone() {
+  bool something = relative.moving() || ninaFeeding() || ninaStartPending;
+  ninaStartPending = ninaStartAfterCalibration = ninaCalibrateRequested = false;
+  relative.stopByUser("the PC is gone");
+  if (ninaDriving()) alignment.stopBySource("the PC is gone");
+  if (ninaCalibratingNow()) calibration.stopBySource("the PC is gone");
+  return something;
+}
+
+uint32_t pcSilenceMs() { return relative.moving() ? kPcSilenceMoveMs : ninaFeeding() ? kPcSilenceRunMs : 0; }
 
 void ninaStop() {
   ninaStartPending = false;
@@ -331,7 +363,7 @@ void ninaUserMotion() {
 void motionRefused(const char *why) {
   if (alignment.running()) alignment.stopBySource(why);
   if (calibration.running()) calibration.stopBySource(why);
-  relative.stopByUser();
+  relative.stopByUser(why);
 }
 
 const char *ninaRelativeMove(double azArcmin, double altArcmin, uint32_t nowMs) {
@@ -389,7 +421,7 @@ size_t ninaStatus(char *out, size_t len) {
   s.altArcmin = latest.altArcmin;
   s.planX = alignment.lastPlan().x;
   s.planY = alignment.lastPlan().y;
-  s.reason = alignment.reason().c_str();
+  s.reason = personStopped && !alignment.running() ? "stopped by hand: connect again to start" : alignment.reason().c_str();
   return ninabridge::formatStatus(s, out, len);
 }
 
@@ -443,6 +475,7 @@ const char *tick(uint32_t nowMs, bool ninaActive, long stepsX, long stepsY, bool
     trackerReadingTaken = false;
   }
   if (shared::takeLoopStopRequest()) {
+    stoppedByPerson(nowMs);
     alignment.stopByUser();
     calibration.stopByUser();
     relative.stopByUser();  // HEMY: without it, STOP let the second axis of a $R= move start
@@ -557,12 +590,19 @@ const char *tick(uint32_t nowMs, bool ninaActive, long stepsX, long stepsY, bool
   in.axisIdle[1] = !runningY;
   // N.I.N.A. is the source of a run it feeds, not a competitor for the motors.
   in.ninaActive = ninaFeeding() ? false : ninaActive;
+  in.hasPosition = true;
+  in.position[0] = stepsX;
+  in.position[1] = stepsY;
   lastRunningX = runningX;
   lastRunningY = runningY;
+  bool wasMoving = relative.moving();
   paloop::LoopAction calibrationAction = calibration.tick(in);
   paloop::LoopAction relativeAction = relative.tick(in);
   paloop::LoopAction action = alignment.tick(in);
   if (relativeAction.kind != paloop::ActionKind::None) action = relativeAction;
+  if (wasMoving && relative.state() == paloop::RelState::Failed) {
+    device::logEvent("move", "relative move not finished: %s", hemy::blocked() ? hemy::blocked() : relative.reason());
+  }
   if (calibrationAction.kind != paloop::ActionKind::None) action = calibrationAction;
   if (ninaCalibrating && !ninaCalibrationHandled && !calibration.running()) {
     ninaCalibrationHandled = true;
@@ -616,5 +656,18 @@ const char *tick(uint32_t nowMs, bool ninaActive, long stepsX, long stepsY, bool
   if (action.kind == paloop::ActionKind::Stop) return "!";
   return nullptr;
 }
+
+#if !defined(ESP32)
+void testReset() {  // a start of the simulated board
+  alignment = paloop::AlignmentLoop();
+  calibration = paloop::Calibration();
+  relative = paloop::RelativeMove();
+  nina = ninabridge::NinaSource();
+  hasLatest = stepsSeen = ninaRun = ninaCalibrating = false;
+  ninaCalibrationHandled = ninaAlignAfterCalibration = true;
+  ninaStartPending = ninaStartAfterCalibration = ninaCalibrateRequested = personStopped = ninaReadingTaken = false;
+  ninaToleranceArcmin = ninaMoveCapArcmin = 0;
+}
+#endif
 
 }  // namespace loopservice

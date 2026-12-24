@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <initializer_list>
 
 #include "axis_path.h"
 #include "position_policy.h"
@@ -13,6 +14,7 @@ namespace hemy {
 
 constexpr int kMinRunMa = 400, kMaxRunMa = 1500, kHoldPercent = 10, kMicrosteps = 16;
 constexpr int kServiceMa = 600;
+constexpr long kMaxApproach = 3000;            // raw steps: with more, a correction of both axes takes longer than KStars allows
 constexpr double kServiceTurnMax = 3.0;       // turns of the wheel in one command
 constexpr float kServiceRawSpeed = 500;       // raw steps per second
 
@@ -22,7 +24,7 @@ inline LoadSetting loadSetting(bool heavy) {
   return heavy ? LoadSetting{1400, {900, 190}, {2000, 430}} : LoadSetting{1000, {900, 190}, {1400, 320}};
 }
 inline bool validTuning(long approach, long relief) {
-  return relief >= 0 && relief <= 1000 && approach >= 200 && approach <= 4000 && approach >= relief + 100;
+  return relief >= 0 && relief <= 1000 && approach >= 200 && approach <= kMaxApproach && approach >= relief + 100;
 }
 
 // KStars and N.I.N.A. send their own motor settings at each connection, 600 mA by default. The
@@ -39,15 +41,31 @@ inline const char *hostDriverReply(const char *line) {
   return "ok";
 }
 
+// OAPA answers "ok" to what it does not know, and takes any other word in C, H or S for a setting of
+// the altitude motor: the word "stop" did not stop, it changed the microsteps. Here only real orders pass.
+enum class LineKind { Order, Stop, Unknown };
+inline LineKind lineKind(const char *line) {
+  if (line[0] == '$' || line[0] == '?') return LineKind::Order;
+  if (line[0] == '!') return LineKind::Stop;
+  for (const char *word : {"stop", "halt", "abort"}) {
+    size_t i = 0;
+    while (word[i] != 0 && (line[i] | 0x20) == word[i]) ++i;
+    if (word[i] == 0 && line[i] == 0) return LineKind::Stop;
+  }
+  char axis = static_cast<char>(line[0] & ~0x20);
+  bool number = line[0] != 0 && (line[1] == '-' || (line[1] >= '0' && line[1] <= '9'));
+  return (axis == 'X' || axis == 'Y') && number ? LineKind::Order : LineKind::Unknown;
+}
+
 // A move that the PC asked for must not outlive the PC.
 class LinkGuard {
  public:
   static constexpr uint32_t kSilenceMs = 5000;
-  void moveAsked(uint32_t nowMs) { armed_ = true; heardMs_ = nowMs; }
+  void moveAsked(uint32_t silenceMs = kSilenceMs) { armed_ = true; silenceMs_ = silenceMs; }
   void heard(uint32_t nowMs) { heardMs_ = nowMs; }
   bool mustStop(uint32_t nowMs, bool moving) {
     if (!moving) armed_ = false;
-    if (!armed_ || static_cast<uint32_t>(nowMs - heardMs_) < kSilenceMs) return false;
+    if (!armed_ || static_cast<uint32_t>(nowMs - heardMs_) < silenceMs_) return false;
     armed_ = false;
     return true;
   }
@@ -56,7 +74,7 @@ class LinkGuard {
 
  private:
   bool armed_ = false;
-  uint32_t heardMs_ = 0;
+  uint32_t heardMs_ = 0, silenceMs_ = kSilenceMs;
 };
 
 // $BASE=... : the commands of this base, from USB, from the network link or from its page.
@@ -155,7 +173,7 @@ inline BaseCommand parseBaseCommand(const char *text) {
     return c;
   }
   if (is("deadzone", 4)) {
-    c.error = "deadzone,<axis>,<approach 200 to 4000>,<relief 0 to 1000>, approach at least 100 above relief";
+    c.error = "deadzone,<axis>,<approach 200 to 3000>,<relief 0 to 1000>, approach at least 100 above relief";
     c.axis = detail::axisOf(f[1]);
     if (!c.axis || !detail::number(f[2], c.a) || !detail::number(f[3], c.b)) return c;
     if (std::fabs(c.a) > 1e6 || std::fabs(c.b) > 1e6 || !validTuning(std::lround(c.a), std::lround(c.b))) return c;

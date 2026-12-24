@@ -35,4 +35,8 @@ bool setupKey(const uint8_t random[10], char *out, unsigned long outLen);
 // Needs 12 bytes; false when out is smaller, leaving it untouched.
 bool hostnameFromMac(const uint8_t mac[6], char *out, unsigned long outLen);
 
+// HEMY: is this the "Host" that a browser sends when it shows the page of this base? A page of
+// another site can give its own name the address of the base, but it cannot change this line.
+bool ownHost(const char *host, const char *baseName);
+
 }  // namespace netrules

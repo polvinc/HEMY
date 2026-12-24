@@ -36,7 +36,7 @@ class RelativeMove {
   LoopAction tick(const TickInput &in);
   // A stop from the host or the page: the move ends as failed, "stopped". The caller
   // sends the stop to the motors itself.
-  void stopByUser();
+  void stopByUser(const char *why = "stopped");
 
   RelState state() const { return state_; }
   bool moving() const { return state_ == RelState::Moving; }
@@ -61,6 +61,8 @@ class RelativeMove {
   int legCount_ = 0;
   int legIndex_ = 0;
   long stepsCommanded_[2] = {0, 0};
+  long position_[2] = {0, 0};  // HEMY: where the axes are, and where the leg in progress ends
+  long expected_ = 0;
   uint32_t moveStartMs_ = 0;
   uint32_t moveDeadlineMs_ = 0;
   bool sawRunning_ = false;

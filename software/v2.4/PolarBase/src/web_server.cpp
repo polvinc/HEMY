@@ -20,6 +20,7 @@
 
 #include "hemy/base_service.h"
 #include "net.h"
+#include "net_rules.h"
 #include "ota_rules.h"
 #include "shared_state.h"
 #include "status_json.h"
@@ -32,6 +33,7 @@ namespace {
 AsyncWebServer server(80);
 const char *firmwareVersion = "";
 const char *firmwareBoard = "";
+const char *firmwareMark = "";
 
 void sendPage(AsyncWebServerRequest *req, const uint8_t *gz, size_t len) {
   AsyncWebServerResponse *res = req->beginResponse(200, "text/html", gz, len);
@@ -80,6 +82,7 @@ struct OtaUpload {
   int code;
   char message[80];
   size_t bytes;
+  size_t markSeen;  // HEMY
 };
 
 void otaReject(OtaUpload *u, int code, const char *message) {
@@ -128,15 +131,20 @@ void sendSettings(AsyncWebServerRequest *req, const devset::LoopConfig &c) {
 
 }  // namespace
 
-void begin(const char *fwVersion, const char *board) {
+void begin(const char *fwVersion, const char *board, const char *imageMark) {
   firmwareVersion = fwVersion;
   firmwareBoard = board;
+  firmwareMark = imageMark;
 
   // HEMY: a page of another site, open on the same phone, could send commands here. It cannot add
   // this header, so only our own page can give orders. The firmware upload has its own password.
   server.addMiddleware([](AsyncWebServerRequest *req, ArMiddlewareNext next) {
     if (req->method() != HTTP_GET && !req->hasHeader("X-HEMY") && !req->hasHeader("X-OTA-Password")) {
       req->send(403, "text/plain", "use the page of the base");
+      return;
+    }
+    if (req->method() != HTTP_GET && !netrules::ownHost(req->host().c_str(), net::hostname())) {
+      req->send(403, "text/plain", "open the page by the address of the base or by its name with .local");
       return;
     }
     // Saving in flash stops the processor for some milliseconds: not while a motor turns.
@@ -231,6 +239,15 @@ void begin(const char *fwVersion, const char *board) {
     shared::requestStop();
     shared::requestLoopStop();
     req->send(202, "text/plain", "stopping");
+  });
+
+  // HEMY: before "/api/wifi", because the server gives a request to the first address it begins with.
+  server.on("/api/wifi/reset", HTTP_POST, [](AsyncWebServerRequest *req) {
+    net::clearCredentials();
+    device::clearOtaPassword();  // the recovery path for a forgotten update password
+    device::logEvent("wifi", "network and update password forgotten, restarting into the setup network");
+    req->send(200, "text/plain", "restarting into the setup network");
+    net::requestRestart();
   });
 
   server.on("/api/wifi", HTTP_POST, [](AsyncWebServerRequest *req) {
@@ -369,14 +386,6 @@ void begin(const char *fwVersion, const char *board) {
     req->send(200, "application/json", body);
   });
 
-  server.on("/api/wifi/reset", HTTP_POST, [](AsyncWebServerRequest *req) {
-    net::clearCredentials();
-    device::clearOtaPassword();  // the recovery path for a forgotten update password
-    device::logEvent("wifi", "network and update password forgotten, restarting into the setup network");
-    req->send(200, "text/plain", "restarting into the setup network");
-    net::requestRestart();
-  });
-
   server.on("/api/asiair", HTTP_GET, [](AsyncWebServerRequest *req) {
     AsiairSnapshot s = shared::readAsiair();
     asiairclient::Status link = asiairclient::status();
@@ -491,6 +500,15 @@ void begin(const char *fwVersion, const char *board) {
           return;
         }
         u->bytes += len;
+        ota::lookForMark(firmwareMark, data, len, u->markSeen);
+        if (final && firmwareMark[u->markSeen] != 0) {
+          char why[80];
+          std::snprintf(why, sizeof why, "not the firmware of this board (%s)", firmwareBoard);
+          otaReject(u, 400, why);
+          Update.abort();
+          otaGate.release(u->id);
+          return;
+        }
         if (final) {
           if (Update.end(true)) {
             u->result = OtaResult::Done;

@@ -25,7 +25,9 @@ try:
         if not ok: bad += 1; print("FAIL", link, words, r.returncode, text.strip()[:200])
 
     check("network", ["status"], 0, r"pos: unknown")
-    check("network", ["wifi"], 1, r"^error")            # the key of the network is given on USB only
+    check("network", ["wifi"], 1, r"USB port only")     # stopped by the tool, and by the base itself
+    check("network", ["raw", "$BASE?wifi"], 1, r"^error")
+    check("network", ["raw", "$BASE=wifi,off"], 1, r"^error")
     check("serial", ["wifi"], 0, r"^WIFI")
     check("serial", ["middle", "48.5"], 0, r"^ok")
     check("network", ["status"], 0, r"(?s)pos: known.*alt: 48\.5")

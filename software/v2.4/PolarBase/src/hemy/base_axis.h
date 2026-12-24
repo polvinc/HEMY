@@ -93,7 +93,7 @@ class BaseAxis : protected AccelStepper {
   using AccelStepper::setSpeed;
   using AccelStepper::speed;
 
-  static constexpr float kAcceleration = 2000;              // raw steps/s2: a stop from full speed takes 2250 raw steps
+  static constexpr float kAcceleration = 4000;              // raw steps/s2: a stop from full speed takes 1125 raw steps
   static constexpr float kMinRawSpeed = 1000, kMaxRawSpeed = 3000;
   static constexpr double kSmallestMove = 15;               // units: 3 arcseconds, about half a full step of the motor
 
@@ -261,7 +261,12 @@ class BaseAxis : protected AccelStepper {
     from_ = shown_;
     target_ = units;
     double raw = feed * rawPerUnit(id_, units);
-    rawSpeed_ = raw < kMinRawSpeed ? kMinRawSpeed : raw > kMaxRawSpeed ? kMaxRawSpeed : static_cast<float>(raw);
+    if (raw < kMinRawSpeed) raw = kMinRawSpeed;
+    if (raw > kMaxRawSpeed) raw = kMaxRawSpeed;
+    // The speed of the PC is for the way it asked for. The hidden part goes at full speed: KStars
+    // does not know of it and allows 10 seconds for it, both axes together.
+    double seen = std::labs(p.legs > 0 ? p.leg[p.legs - 1] - p.start : 0), hidden = p.length - seen;
+    rawSpeed_ = p.length > 0 ? static_cast<float>(p.length / (seen / raw + hidden / kMaxRawSpeed)) : static_cast<float>(raw);
     state_ = Waiting;
   }
   void startLeg() {

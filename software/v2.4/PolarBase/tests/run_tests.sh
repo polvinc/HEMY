@@ -10,7 +10,7 @@ OAPA="$S/web_bridge.cpp $S/status_json.cpp $S/net_rules.cpp $(ls $S/loop/*.cpp $
 BOARD="hemy/fakes.cpp $A/AccelStepper.cpp $S/hemy/base_service.cpp $S/loop_service.cpp $S/web_bridge.cpp $S/status_json.cpp $(ls $S/loop/*.cpp $S/asiair/*.cpp) $S/json_util.cpp $S/device_config.cpp $S/motion/backlash_planner.cpp $S/nina_bridge.cpp"
 F="-std=c++17 -g ${SANITIZE:--fsanitize=address,undefined -fno-sanitize-recover=undefined}"
 STUBS="-Ihemy/stubs -Ihemy -I$S -I$A -DARDUINO=200"
-$CXX $F -O1 -Wall -Wextra -o $B/rules hemy/test_rules.cpp & p1=$!
+$CXX $F -O1 -Wall -Wextra -o $B/rules hemy/test_rules.cpp $S/net_rules.cpp $S/ota_rules.cpp & p1=$!
 $CXX $F -O1 -o $B/oapa oapa/host_tests.cpp $OAPA & p2=$!
 $CXX $F -O2 $STUBS -o $B/board hemy/test_board.cpp $BOARD & p3=$!
 $CXX -std=c++17 -O2 $STUBS -o $B/base-sim hemy/base_sim.cpp $BOARD & p4=$!

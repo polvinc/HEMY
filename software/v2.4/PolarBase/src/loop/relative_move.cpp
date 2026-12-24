@@ -39,15 +39,17 @@ bool RelativeMove::start(const RelativeSettings &settings, double azArcmin, doub
   return true;
 }
 
-void RelativeMove::stopByUser() {
+void RelativeMove::stopByUser(const char *why) {
   if (state_ != RelState::Moving) return;
   state_ = RelState::Failed;
-  reason_ = "stopped";
+  reason_ = why;
   awaitingAxis_ = false;
 }
 
 LoopAction RelativeMove::tick(const TickInput &in) {
   if (state_ != RelState::Moving) return LoopAction();
+  position_[0] = in.position[0];
+  position_[1] = in.position[1];
   if (!awaitingAxis_) {
     // Fresh start: the first tick plans azimuth.
     awaitingAxis_ = true;
@@ -58,6 +60,8 @@ LoopAction RelativeMove::tick(const TickInput &in) {
   bool completed = in.axisIdle[index] &&
                    (sawRunning_ || static_cast<uint32_t>(in.nowMs - moveStartMs_) >= kCompletionGraceMs);
   if (completed) {
+    // HEMY: an axis that stands still has not always arrived: no 12 V, a hot driver, a stop.
+    if (in.hasPosition && std::labs(position_[index] - expected_) > 1) return fail("the motor stopped on the way");
     legIndex_++;
     return nextLeg(axis_, in.nowMs);
   }
@@ -101,6 +105,7 @@ LoopAction RelativeMove::nextLeg(AxisId axis, uint32_t nowMs) {
     moveStartMs_ = nowMs;
     moveDeadlineMs_ = nowMs + static_cast<uint32_t>(2000.0 * std::labs(steps) / settings_.feed) + settings_.moveGraceMs;
     sawRunning_ = false;
+    expected_ = position_[index] + steps;
     engaged_[index] = steps > 0 ? motion::Direction::Positive : motion::Direction::Negative;
     LoopAction move;
     move.kind = ActionKind::Move;

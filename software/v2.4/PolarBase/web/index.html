@@ -130,13 +130,38 @@ const $ = id => document.getElementById(id);
 const fmt = v => (v >= 0 ? '+' : '') + v.toFixed(2) + "'";
 let settings = {factorX: 300, factorY: 300, feed: 2000}, lastEvent = 0, lastSample = 0, samples = [];
 
-async function api(path, fields) {
+// The red line under STOP. It stays long enough to be read.
+let sayUntil = 0;
+function say(text, ms = 6000) { $('msg').textContent = text; sayUntil = Date.now() + ms; }
+
+// Every request has a time limit: when the phone has lost the network, the page must say so.
+async function api(path, fields, limit = 3000) {
+  const cut = new AbortController(), timer = setTimeout(() => cut.abort(), limit);
   const opt = fields ? {method: 'POST', headers: {'X-HEMY': '1'}, body: new URLSearchParams(fields)} : {};
-  const r = await fetch(path, opt);
-  const text = await r.text();
-  if (!r.ok) { $('msg').textContent = text; throw new Error(text); }
-  $('msg').textContent = '';
-  try { return JSON.parse(text); } catch (e) { return text; }
+  try {
+    const r = await fetch(path, {...opt, signal: cut.signal});
+    const text = await r.text();
+    if (!r.ok) { if (fields) say(text); throw new Error(text); }
+    try { return JSON.parse(text); } catch (e) { return text; }
+  } catch (e) {
+    if (fields && path !== '/api/stop' && (e.name === 'AbortError' || e.name === 'TypeError')) say('no answer from the base: order NOT sent');
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+
+// STOP is sent again and again until the base says that it has it.
+let stopRound = 0;
+function stopAll() {
+  const mine = ++stopRound, since = Date.now();
+  say('stopping...', 1e9);
+  const send = () => {
+    if (mine !== stopRound) return;
+    api('/api/stop', {}).then(() => { if (mine === stopRound) { ++stopRound; say('STOP received by the base'); } }, () => {});
+    const waited = Date.now() - since;
+    if (waited > 1400) say('STOP NOT RECEIVED BY THE BASE: USE THE MAIN SWITCH', 1e9);
+    if (waited < 60000) setTimeout(send, 500);
+  };
+  send();
 }
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
@@ -144,16 +169,16 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
 });
 
-$('stop').onclick = () => api('/api/stop', {});
-$('startLoop').onclick = () => api('/api/loop/start', {});
-$('stopLoop').onclick = () => api('/api/loop/stop', {});
+$('stop').onclick = stopAll;
+$('startLoop').onclick = () => api('/api/loop/start', {}).catch(() => {});
+$('stopLoop').onclick = stopAll;
 
 const markStep = () => document.querySelectorAll('[data-step]').forEach(x => x.classList.toggle('on', Number(x.dataset.step) === Number($('custom').value)));
 document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { $('custom').value = b.dataset.step; markStep(); });
 $('custom').oninput = markStep;
 document.querySelectorAll('[data-jog]').forEach(b => b.onclick = () =>
-  api('/api/move', {axis: b.dataset.jog, arcmin: b.dataset.dir * $('custom').value, feed: $('feed').value}));
-$('padStop').onclick = () => api('/api/stop', {});
+  api('/api/move', {axis: b.dataset.jog, arcmin: b.dataset.dir * $('custom').value, feed: $('feed').value}).catch(() => {}));
+$('padStop').onclick = stopAll;
 
 async function loadSettings() {
   settings = await api('/api/settings');
@@ -169,7 +194,7 @@ $('saveSettings').onclick = async () => {
 };
 $('saveHost').onclick = async () => { await api('/api/settings', {asiairHost: $('ahost').value.trim()}); loadSettings(); };
 const base = cmd => api('/api/base', {cmd}).then(() => setTimeout(pollBase1, 300)).catch(() => {});
-$('bMiddle').onclick = () => $('bLat').value ? base('middle,' + $('bLat').value) : ($('msg').textContent = 'type the latitude first');
+$('bMiddle').onclick = () => $('bLat').value ? base('middle,' + $('bLat').value) : say('type the latitude first');
 $('bConfirm').onclick = () => { if (confirm('The wheels were not turned by hand since the last move?')) base('confirm'); };
 $('bStart').onclick = () => base(baseNow.start === 'marks' ? 'start,ask' : 'start,marks');
 document.querySelectorAll('[data-load]').forEach(b => b.onclick = async () => { await base('load,' + b.dataset.load); $('bMaX').value = $('bMaY').value = ''; });
@@ -240,11 +265,11 @@ function uploadFirmware(image, name, button) {
 }
 $('otaUpload').onclick = () => {
   const file = $('otaFile').files[0];
-  if (!file) { $('msg').textContent = 'choose firmware.bin first'; return; }
+  if (!file) { say('choose firmware.bin first'); return; }
   uploadFirmware(file, file.name, $('otaUpload'));
 };
 
-$('wifiReset').onclick =() => { if (confirm('Forget the saved network and the update password, and restart into the setup network? You need its key: read it on the USB port.')) api('/api/wifi/reset', {}); };
+$('wifiReset').onclick =() => { if (confirm('Forget the saved network and the update password, and restart into the setup network? You need its key: read it on the USB port.')) api('/api/wifi/reset', {}).then(() => say('the base restarts into its own network', 20000), () => {}); };
 
 function drawChart() {
   const svg = $('chart');
@@ -259,14 +284,15 @@ function drawChart() {
 }
 
 async function pollFast() {
+  if (Date.now() > sayUntil) $('msg').textContent = '';
   try {
-    const s = await api('/api/status');
+    const s = await api('/api/status', null, 1500);
     $('nina').hidden = !s.ninaActive;
     $('net').textContent = `${s.network} ${s.rssi} dBm`;
     $('posX').textContent = (s.x / 18000).toFixed(3) + '°'; $('posY').textContent = (s.y / 18000).toFixed(3) + '°';
     $('steps').textContent = `units X ${s.x} · Y ${s.y} · ${s.state}`;
     document.querySelectorAll('#move button').forEach(b => b.disabled = s.ninaActive && b.id !== 'padStop');
-    $('info').textContent = `${s.host}.local · firmware ${s.fw} · boot ${s.boots} (${s.reset}) · up ${s.uptime}s`;
+    $('info').textContent = `${s.host}.local · firmware ${s.fw} for ${s.board} · boot ${s.boots} (${s.reset}) · up ${s.uptime}s`;
   } catch (e) { $('net').textContent = 'no connection to the base'; }
   setTimeout(pollFast, 400);
 }
@@ -291,11 +317,13 @@ async function pollSlow() {
     if (h.samples.length) { samples = samples.concat(h.samples).slice(-300); lastSample = h.last; drawChart(); }
     const e = await api('/api/events?since=' + lastEvent);
     if (e.events.length) {
+      const old = !lastEvent;  // what happened before this page was opened
       lastEvent = e.last;
       for (const ev of e.events) {
         const li = document.createElement('li');
         li.innerHTML = `<b>${(ev.t / 1000).toFixed(0)}s ${ev.code}</b>`; li.append(ev.text);
         $('events').prepend(li);
+        if (ev.code === 'refused' && !old) say(ev.text);
         if (ev.code === 'move' || ev.code === 'loop') $('moves').prepend(li.cloneNode(true));
       }
       while ($('events').children.length > 100) $('events').lastChild.remove();

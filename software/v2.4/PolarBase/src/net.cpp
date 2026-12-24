@@ -144,16 +144,17 @@ bool inSetupMode() { return mode == netrules::Mode::Setup; }
 bool enabled() { return enabled_; }
 void saveEnabled(bool on) { prefs.putBool("wifion", on); }
 
-String describe() {
-  char text[200];
+String describe(bool withKey) {
+  const char *key = withKey ? setupKey_ : "ask with $BASE?wifi";
+  char text[220];
   if (!enabled_) {
     std::snprintf(text, sizeof text, "<WIFI|state:off|>");
   } else if (stationConnected()) {
     std::snprintf(text, sizeof text, "<WIFI|state:joined|network:%s|address:%s|page:http://%s.local|setup-key:%s|>", ssid.c_str(),
-                  WiFi.localIP().toString().c_str(), hostname_, setupKey_);
+                  WiFi.localIP().toString().c_str(), hostname_, key);
   } else {
     std::snprintf(text, sizeof text, "<WIFI|state:%s|setup-network:%s|setup-key:%s|page:http://192.168.4.1|>",
-                  inSetupMode() ? "setup" : "joining", hostname_, setupKey_);
+                  inSetupMode() ? "setup" : "joining", hostname_, key);
   }
   return String(text);
 }

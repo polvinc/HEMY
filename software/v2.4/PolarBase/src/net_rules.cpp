@@ -1,6 +1,8 @@
 #include "net_rules.h"
 
+#include <cctype>
 #include <cstring>
+#include <initializer_list>
 
 namespace netrules {
 
@@ -59,6 +61,28 @@ bool hostnameFromMac(const uint8_t mac[6], char *out, unsigned long outLen) {
   }
   out[at] = '\0';
   return true;
+}
+
+bool ownHost(const char *host, const char *baseName) {
+  if (host == nullptr || host[0] == 0) return false;
+  size_t n = 0;
+  bool address = true;  // digits and points: no name, so nothing that another site could point here
+  while (host[n] != 0 && host[n] != ':') {
+    if ((host[n] < '0' || host[n] > '9') && host[n] != '.') address = false;
+    ++n;
+  }
+  if (host[n] == ':' && std::strcmp(host + n, ":80") != 0) return false;
+  if (n == 0) return false;
+  if (address) return true;
+  size_t name = std::strlen(baseName);
+  for (size_t i = 0; i < name; ++i) {
+    if (i >= n || std::tolower(static_cast<unsigned char>(host[i])) != std::tolower(static_cast<unsigned char>(baseName[i]))) return false;
+  }
+  if (n == name) return true;
+  for (const char *end : {".local", ".lan", ".home", ".fritz.box"}) {
+    if (n - name == std::strlen(end) && std::strncmp(host + name, end, n - name) == 0) return true;
+  }
+  return false;
 }
 
 }  // namespace netrules

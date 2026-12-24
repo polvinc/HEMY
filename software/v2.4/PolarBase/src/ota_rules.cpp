@@ -60,6 +60,13 @@ void UploadGate::release(uint32_t id) {
 
 bool looksLikeEsp32Image(const uint8_t *data, size_t len) { return data != nullptr && len > 0 && data[0] == 0xE9; }
 
+void lookForMark(const char *mark, const uint8_t *data, size_t len, size_t &seen) {
+  for (size_t i = 0; i < len && mark[seen] != 0; ++i) {
+    char c = static_cast<char>(data[i]);
+    seen = c == mark[seen] ? seen + 1 : c == mark[0] ? 1 : 0;
+  }
+}
+
 bool constantTimeEqual(const uint8_t *a, const uint8_t *b, size_t len) {
   uint8_t diff = 0;
   for (size_t i = 0; i < len; i++) diff |= a[i] ^ b[i];

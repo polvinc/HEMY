@@ -70,6 +70,8 @@ struct TickInput {
   const Observation *observation = nullptr;  // latest reading, may repeat across ticks
   bool axisIdle[2] = {true, true};
   bool ninaActive = false;
+  bool hasPosition = false;  // HEMY: position[] is filled in: steps of each axis
+  long position[2] = {0, 0};
 };
 
 const char *outcomeName(Outcome outcome);

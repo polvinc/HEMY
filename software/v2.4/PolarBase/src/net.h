@@ -14,7 +14,7 @@ bool stationConnected();
 const char *hostname();  // "hemy-base-a1b2c3", also the mDNS name with .local
 bool enabled();                 // HEMY: false = no Wi-Fi at all, read once at the start
 void saveEnabled(bool on);      // HEMY: for the next start
-String describe();              // HEMY: one line for the USB port, with the key of the setup network
+String describe(bool withKey = true);              // HEMY: one line for the USB port, with the key of the setup network
 bool inSetupMode();
 int rssi();
 uint32_t bootCount();

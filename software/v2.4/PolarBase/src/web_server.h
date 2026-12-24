@@ -4,5 +4,6 @@
 
 namespace webserver {
 // board: which build this is (fysetc_e4 / esp32_stepdir), so the page fetches the right update.
-void begin(const char *fwVersion, const char *board);
+// HEMY: imageMark is a text that every firmware file made for this board contains.
+void begin(const char *fwVersion, const char *board, const char *imageMark);
 }

@@ -46,6 +46,11 @@ class UploadGate {
 // An ESP32 application image starts with the magic byte 0xE9.
 bool looksLikeEsp32Image(const uint8_t *data, size_t len);
 
+// HEMY: each build carries a mark with the name of its board. The update looks for it in the file,
+// which comes in pieces. seen: characters of the mark found so far, all of them once it is there.
+// The first character of the mark must not come back later in the mark.
+void lookForMark(const char *mark, const uint8_t *data, size_t len, size_t &seen);
+
 bool constantTimeEqual(const uint8_t *a, const uint8_t *b, size_t len);
 
 }  // namespace ota

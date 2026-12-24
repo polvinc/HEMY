@@ -32,7 +32,7 @@ const char *endCommand();
 // password of the Wi-Fi network, and are given on the USB port only.
 bool command(const char *line, bool usb, String &reply);
 
-void hostAskedMove(uint32_t nowMs);
+void hostAskedMove(uint32_t silenceMs = hemy::LinkGuard::kSilenceMs);
 void hostHeard(uint32_t nowMs);
 void hostClosed();
 

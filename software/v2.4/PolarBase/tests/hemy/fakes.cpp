@@ -65,7 +65,7 @@ bool inSetupMode() { return false; }
 bool enabled() { return true; }
 void saveEnabled(bool) {}
 bool saveCredentials(const char *, const char *) { return true; }
-String describe() { return "<WIFI|state:simulated|>"; }
+String describe(bool withKey) { return withKey ? "<WIFI|state:simulated|setup-key:SECRET|>" : "<WIFI|state:simulated|>"; }
 }  // namespace net
-namespace webserver { void begin(const char *, const char *) {} }
+namespace webserver { void begin(const char *, const char *, const char *) {} }
 namespace asiairclient { void begin() {} bool popEvent(asiair::AsiairEvent &) { return false; } }

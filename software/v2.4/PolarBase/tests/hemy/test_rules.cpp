@@ -2,6 +2,8 @@
 #include "../../src/hemy/base_rules.h"
 #include "../../src/hemy/base_status.h"
 #include "../../src/hemy/tmc_link.h"
+#include "../../src/net_rules.h"
+#include "../../src/ota_rules.h"
 #include "../oapa/tinytest.h"
 
 using namespace hemy;
@@ -121,14 +123,39 @@ TEST(Host_motor_settings_are_acknowledged_only) {
 TEST(Link_guard) {
   LinkGuard g;
   CHECK(!g.mustStop(100000, true));  // a move nobody asked by the link
-  g.moveAsked(1000); g.heard(3000);
+  g.heard(1000); g.moveAsked(); g.heard(3000);
   CHECK(!g.mustStop(7999, true) && g.mustStop(8000, true) && !g.mustStop(9000, true));
-  g.moveAsked(1000);
+  g.heard(1000); g.moveAsked();
   CHECK(!g.mustStop(2000, false) && !g.mustStop(90000, true));  // that move has ended
-  g.moveAsked(4294967290u);
+  g.heard(4294967290u); g.moveAsked();
   CHECK(!g.mustStop(100, true) && g.mustStop(5000, true));      // the clock starts again at 0
-  g.moveAsked(1);
+  g.heard(0); g.moveAsked(20000);                               // an alignment: the PC is quiet between two images
+  CHECK(!g.mustStop(19999, true) && g.mustStop(20000, true));
+  g.moveAsked();
   CHECK(g.closed(true) && !g.closed(true));
+}
+TEST(Page_only_under_its_own_address) {
+  auto own = [](const char *h) { return netrules::ownHost(h, "hemy-base-a1b2c3"); };
+  for (const char *h : {"192.168.1.20", "192.168.4.1:80", "hemy-base-a1b2c3", "HEMY-base-a1b2c3.local", "hemy-base-a1b2c3.local:80", "hemy-base-a1b2c3.lan", "hemy-base-a1b2c3.fritz.box"}) CHECK(own(h));
+  for (const char *h : {"", ":80", "evil.example", "hemy-base-a1b2c3.evil.example", "hemy-base-a1b2c3.local.evil.example", "hemy-base-a1b2c", "192.168.1.20.evil.example", "192.168.1.20:8080", "hemy-base-a1b2c3x"}) CHECK(!own(h));
+  CHECK(!own(nullptr));
+}
+TEST(Update_file_of_this_board) {
+  const char *mark = "HEMY-IMAGE:hemy_base_e4_v13";
+  auto found = [&](const std::string &file, size_t piece) {
+    size_t seen = 0;
+    for (size_t i = 0; i < file.size(); i += piece) ota::lookForMark(mark, reinterpret_cast<const uint8_t *>(file.data()) + i, std::min(piece, file.size() - i), seen);
+    return mark[seen] == 0;
+  };
+  for (size_t piece : {1u, 7u, 1000u}) {
+    CHECK(found("\xE9 xx HHEMY-IMAGE:hemy_base_e4_v13 yy", piece) && found("HEMY-IMHEMY-IMAGE:hemy_base_e4_v13", piece));
+    CHECK(!found("\xE9 HEMY-IMAGE:hemy_base_e4_v10 ", piece) && !found("OAPA fysetc_e4", piece) && !found("HEMY-IMAGE:hemy_base_e4_v1", piece));
+  }
+}
+TEST(Only_real_orders_pass) {
+  for (const char *l : {"$J=G91G21X1F1", "$BASE?", "?", "X800", "y-60000", "$X"}) CHECK(lineKind(l) == LineKind::Order);
+  for (const char *l : {"!", "stop", "STOP", "Stop", "halt", "ABORT"}) CHECK(lineKind(l) == LineKind::Stop);
+  for (const char *l : {"", "s", "sto", "stop it", "CZ2500", "S 2", "Host: 192.168.1.20:2323", "Connection: keep-alive", "Sec-Fetch-Site: none", "POST / HTTP/1.1", "XCx", "X", "hello", "\x16\x03\x01"}) CHECK(lineKind(l) == LineKind::Unknown);
 }
 TEST(Commands) {
   auto v = [](const char *t) { return parseBaseCommand(t).verb; };

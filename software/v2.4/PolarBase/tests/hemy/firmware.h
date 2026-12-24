@@ -13,6 +13,7 @@ inline void startBoard() {
   if (!first) {
     for (hemy::BaseAxis *a : {&stepX, &stepY}) { a->stop(); a->forget(); }
     base::testReset();
+    loopservice::testReset();
     anySerialByte = false;
     lineBuffer = "";
     ninaTcpClient = WiFiClient();

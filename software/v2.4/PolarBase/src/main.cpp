@@ -159,6 +159,7 @@ void serviceWebSide() {
       base::beginCommand();
       runWebCommand(loopCommand);
       if (const char *why = base::endCommand()) loopservice::motionRefused(why);  // HEMY: soft limit or unknown position
+      else if (uint32_t silence = loopservice::pcSilenceMs()) base::hostAskedMove(silence);
     }
   }
 
@@ -182,6 +183,7 @@ void serviceWebSide() {
   }
 }
 
+bool lineRefused = false;    // HEMY: the last line was no order at all
 bool hostMoveAsked = false;  // HEMY: a PC has asked for a move: it must stay there until the end
 
 // Serial lines from N.I.N.A.: the bridge commands first (nina_bridge.h), then
@@ -189,6 +191,7 @@ bool hostMoveAsked = false;  // HEMY: a PC has asked for a move: it must stay th
 // N.I.N.A. is feeding: the user took the axes back.
 String dispatchSerialLine(String line, bool fromUsb) {
   line.trim();
+  lineRefused = false;
   // HEMY: the commands of this base, then the motor settings that a host pushes: they are not applied.
   String baseReply;
   if (base::command(line.c_str(), fromUsb, baseReply)) return baseReply;
@@ -275,6 +278,14 @@ String dispatchSerialLine(String line, bool fromUsb) {
     case ninabridge::Kind::Invalid:
       return "error";
   }
+  // HEMY: only the orders of OAPA pass.
+  hemy::LineKind kind = hemy::lineKind(line.c_str());
+  lineRefused = kind == hemy::LineKind::Unknown;
+  if (lineRefused) return "error: unknown command";
+  if (kind == hemy::LineKind::Stop) {
+    line = "!";
+    loopservice::stoppedByPerson(millis());
+  }
   bool directMove = line.length() > 1 && axisByLetter(line.charAt(0)) != nullptr &&
                     (isdigit(line.charAt(1)) || line.charAt(1) == '-');
   if (line.startsWith("$J=") || line.startsWith("!") || directMove) loopservice::ninaUserMotion();
@@ -288,7 +299,7 @@ String dispatchSerialLine(String line, bool fromUsb) {
 
 // HEMY: from now on, silence of the PC stops this move.
 void noteHostMove() {
-  if (hostMoveAsked) base::hostAskedMove(millis());
+  if (hostMoveAsked) base::hostAskedMove();
   hostMoveAsked = false;
 }
 const size_t USB_LINE_MAX = 160;  // HEMY: noise on the line must not fill the memory
@@ -368,7 +379,10 @@ void serviceNinaTcp() {
         String reply = dispatchTcpLine(ninaTcpLine);
         noteHostMove();
         ninaTcpLine = "";
-        if (reply.length() > 0 && !sendTcp(reply + "\r\n")) {
+        bool sent = reply.length() == 0 || sendTcp(reply + "\r\n");
+        // HEMY: a web page can make the browser write here, its own lines after those of HTTP.
+        // The first of them is no order: the link is closed before the next one is read.
+        if (!sent || lineRefused) {
           ninaTcpClient.stop();
           base::hostClosed();
           return;
@@ -401,6 +415,8 @@ void configureDrivers(int maX, int maY) {
   }
 }
 
+const char kImageMark[] = "HEMY-IMAGE:" FW_BOARD;  // HEMY: see ota::lookForMark()
+
 void setup() {
   base::motorsOff(ENABLE_PIN);  // HEMY: first of all, no current in the motors
   // ESP-IDF components (WiFi, NVS) log to UART0 too; the USB line belongs to
@@ -431,10 +447,10 @@ void setup() {
   base::begin({&stepX, &stepY, configureDrivers, &DRIVER_SERIAL, X_DRIVER_ADDR, Y_DRIVER_ADDR,
                HEMY_UART_RX == HEMY_UART_TX ? HEMY_UART_TX : -1});
   if (net::enabled()) {
-    webserver::begin(FW_VERSION, FW_BOARD);
+    webserver::begin(FW_VERSION, FW_BOARD, kImageMark);
     asiairclient::begin();
   }
-  Serial.println(net::describe());
+  Serial.println(net::describe(false));  // the key only when asked for: KStars may write this line in its log
   Serial.println("Waiting for commands...");
   enableLoopWDT();  // HEMY: if loop() ever hangs, the board restarts with the motors off
 }
