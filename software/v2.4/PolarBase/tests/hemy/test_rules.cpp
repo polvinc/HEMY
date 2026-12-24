@@ -101,12 +101,16 @@ TEST(Boot_on_the_marks) {
   p = decideBoot(in);                                                              // either on the marks or where it was
   CHECK(p.place == Place::Known && std::fabs(p.marginAz - 0.8) < 1e-3 && std::fabs(p.marginAlt - 0.9) < 1e-3);
   in.record = makeRecord(std::lround(azRaw(0.8)), std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
-  p = decideBoot(in);                                                              // the doubts add up
-  CHECK(p.place == Place::Known && std::fabs(p.marginAz - 1.6) < 0.011 && std::fabs(p.marginAlt - 0.9) < 0.011);
-  in.record = makeRecord(std::lround(azRaw(0.8)), std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
-  CHECK(decideBoot(in).place == Place::ToConfirm);                                 // more than 2 degrees
+  p = decideBoot(in);                                                              // the larger doubt stays
+  CHECK(p.place == Place::Known && std::fabs(p.marginAz - 0.8) < 0.011 && std::fabs(p.marginAlt - 0.9) < 0.011);
+  for (int i = 0; i < 400; ++i) {                                                  // one correction each evening, the wheels turned back
+    in.record = makeRecord(std::lround(azRaw(i % 2 ? 0.5 : -0.8)), std::lround(altRaw(43.5 + 0.9 * (i % 3 - 1))), true, Place::Known, p.marginAz, p.marginAlt);
+    p = decideBoot(in);
+  }
+  CHECK(p.place == Place::Known && p.marginAz < 0.82 && p.marginAlt < 0.92);
+  in.record = makeRecord(0, std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
   in.driversAnswer = in.powerKept = true;
-  CHECK(decideBoot(in).place == Place::Known && decideBoot(in).marginAz >= 1.6);   // board restarted: the narrow limits stay
+  CHECK(decideBoot(in).place == Place::Known && decideBoot(in).marginAz >= 0.8);   // board restarted: the narrow limits stay
   in.powerKept = false;
   in.record = makeRecord(0, std::lround(altRaw(46)), true, Place::Known);
   CHECK(decideBoot(in).place == Place::ToConfirm);                                 // 2.5 degrees apart: ask

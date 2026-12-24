@@ -545,6 +545,23 @@ TEST(A_relative_move_says_when_it_did_not_arrive) {
   usb("$BASE=set,6.9,48"); usb("$R=20,0"); spin(1);
   CHECK(usb("$R?").find("beyond the soft limits") != std::string::npos);
 }
+TEST(A_small_move_after_stop_does_not_finish_the_long_one) {
+  for (double wait : {0.02, 0.3, 0.6, 1.4}) {
+    fresh(); usb("$J=G91G21Y36000F3000"); spin(3); usb("!");
+    double at = g_alt.degrees();
+    spin(wait); usb("$J=G91G21Y-3000F3000"); waitIdle(); spin(1);
+    CHECK(g_alt.degrees() < at + 0.15 && std::fabs(status().y / 18000 - g_alt.degrees()) < 0.012);
+  }
+}
+TEST(Inverting_a_motor_asks_for_the_marks_again) {
+  fresh(); g_az.wiredBackward = true;
+  CHECK(indiMove(18000, 0) == "OK");
+  usb("$BASE=invert,x,0"); CHECK(usb("$BASE?").find("pos:known") != std::string::npos);  // nothing changed
+  CHECK_EQ_STR(usb("$BASE=invert,x,1"), "ok");
+  CHECK(indiMove(-1000, 0).find("position unknown") != std::string::npos);
+  g_az.place(0); usb("$BASE=middle,48"); usb("$J=G91G21X9000F2000"); waitIdle(); spin(1);
+  CHECK_NEAR(g_az.degrees(), 0.5, 0.012);
+}
 TEST(Every_allowed_dead_zone_is_fast_enough_for_kstars) {
   double worst = 0;
   for (const char *t : {"900,190", "2000,430", "2600,500", "3000,600", "3000,1000"}) for (int f : {800, 1000, 2000, 3000}) {

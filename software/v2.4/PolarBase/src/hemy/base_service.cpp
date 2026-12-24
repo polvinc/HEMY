@@ -429,6 +429,8 @@ String execute(const hemy::BaseCommand &c) {
       saveMotorSettings();
       return "ok";
     case BaseVerb::Invert:
+      // The steps counted until now went the other way.
+      if ((known || proposal) && c.on != device::motorInverted(c.axis)) losePosition("a motor was inverted");
       device::saveMotorInverted(c.axis, c.on);
       device::logEvent("direction", "%s motor %s", c.axis == 'X' ? "azimuth" : "altitude", c.on ? "inverted" : "normal");
       return "ok";

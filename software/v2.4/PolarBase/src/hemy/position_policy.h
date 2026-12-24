@@ -102,7 +102,10 @@ inline BootPosition decideBoot(const BootInputs &in) {
   if (in.startOnMarks && in.marksLatitude >= kMarksLatitudeMin && in.marksLatitude <= kMarksLatitudeMax) {
     if (valid) {
       // Two places are possible: on the marks, or where the last move ended if nobody touched it.
-      double az = std::fabs(azDegrees(out.rawAz)) + out.marginAz, alt = std::fabs(altDegrees(out.rawAlt) - in.marksLatitude) + out.marginAlt;
+      // An older doubt stays as it was. Adding them up would close the limits a little more each
+      // evening for an owner who does put the base on its marks.
+      double az = std::fmax(std::fabs(azDegrees(out.rawAz)), out.marginAz);
+      double alt = std::fmax(std::fabs(altDegrees(out.rawAlt) - in.marksLatitude), out.marginAlt);
       if (az > kMarksToleranceDeg || alt > kMarksToleranceDeg) {
         out.place = Place::ToConfirm;
         out.why = "the last position is too far from the marks";

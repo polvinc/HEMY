@@ -194,7 +194,10 @@ String dispatchSerialLine(String line, bool fromUsb) {
   lineRefused = false;
   // HEMY: the commands of this base, then the motor settings that a host pushes: they are not applied.
   String baseReply;
-  if (base::command(line.c_str(), fromUsb, baseReply)) return baseReply;
+  if (base::command(line.c_str(), fromUsb, baseReply)) {
+    applyMotorDirection();
+    return baseReply;
+  }
   if (const char *reply = hemy::hostDriverReply(line.c_str())) return reply;
   if (line.startsWith("$H")) return "error: use $BASE=middle";
   ninabridge::Command command = ninabridge::parse(line.c_str());

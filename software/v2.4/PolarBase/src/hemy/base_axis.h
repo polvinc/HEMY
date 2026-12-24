@@ -162,6 +162,8 @@ class BaseAxis : protected AccelStepper {
   }
   void moveTo(long units) {
     if (blocked() != nullptr) { refusal() = blocked(); return; }
+    // Otherwise a small move asked just after STOP would add up to the move that was stopped.
+    if (state_ == Stopping) { refusal() = "the motor is still slowing down: ask again"; return; }
     if (units > kFar || units < -kFar) { refuseLimit(); return; }
     bool busy = isRunning();
     long now = busy ? rawFromUnits(id_, targetPosition()) : rawPosition();
