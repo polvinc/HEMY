@@ -53,7 +53,7 @@ Recommended supplier: [jlccnc.com](https://jlccnc.com/). The STEP files are in [
 When you order:
 
 1. **Send the PDF drawing with A09 and A11.** The STEP files only show plain holes. The drawings show which ones are threaded (M3, M5 and M6).
-2. **Mind the screw holes.** Most clearance holes for M3 and M4 screws are drawn at exactly 3.0 and 4.0 mm, so a screw may not pass. Ask for 3.2 mm and 4.3 mm, or open them with a drill.
+2. **Mind the screw holes.** Most clearance holes are drawn at exactly the size of the screw, so a screw may not pass. Ask for 3.2 mm (M3), 4.3 mm (M4), 2.2 mm (the M2 holes of A07) and 5.3 mm (the M5 holes of A03), or open them with a drill.
 3. **Choose the alloy.** The files do not give one. The calculations of this project assume 6061-T6.
 
 A variant of A05 without the antenna holes is available: [Top plate without antennas](../../hardware/step/v2.0/HEMY2%20-%20Top%20plate%20without%20antennas.step).
@@ -81,7 +81,7 @@ Do not print the aluminium parts of section 1: they carry the load.
 | 19 | C04 | 1 | GT2 closed belt, 200 mm, 6 mm wide (RA) | $1 | $1 | [AliExpress](https://fr.aliexpress.com/item/1005007066821495.html) |
 | 20 | C05 | 2 | Ball bearing 625ZZ | < $1 | < $2 | [AliExpress](https://fr.aliexpress.com/item/1005006995866051.html) |
 | 21 | C06 | 2 | Harmonic reducer ZXK17-100 | $115 | $230 | [AliExpress](https://fr.aliexpress.com/item/1005006525104869.html) |
-| 22 | C07 | 2 | NEMA 17 motor 17HM15-0904S, 0.9° per step | $20 | $40 | [AliExpress](https://fr.aliexpress.com/item/33017087864.html) |
+| 22 | C07 | 2 | NEMA 17 motor 17HM15-0904S, 0.9° per step. Body 39 or 40 mm long: measure it | $20 | $40 | [AliExpress](https://fr.aliexpress.com/item/33017087864.html) |
 | 23 | C08 | 1 | Shaft with ground flat, 5 x **40 mm**: see [Brake shaft](#brake-shaft-and-coupling) | < $1 | < $1 | [AliExpress](https://fr.aliexpress.com/item/1005004016804299.html) |
 | 24 | C09 | 2 | Corner cube 10 x 10 x 6 mm, M3 threads | < $1 | < $2 | [AliExpress](https://fr.aliexpress.com/item/1005005387777809.html) |
 | 25 | C10 | 8 | Corner cube 12 x 12 x 12 mm, M4 threads | < $1 | < $8 | [AliExpress](https://fr.aliexpress.com/item/1005007257652761.html) |
@@ -97,11 +97,13 @@ Do not print the aluminium parts of section 1: they carry the load.
 | 35 | C20 | 2 | Clamping knob M6 x 40 mm, less than 28 mm in diameter | $1 | $2 | [AliExpress](https://fr.aliexpress.com/item/1005003126830447.html) |
 | 36 | C21 | 1 | Viewfinder support, Neewer LS-15 type (optional) | $16 | $16 | [AliExpress](https://fr.aliexpress.com/item/1005005998174975.html) |
 | – | C22 | 2 | Spring, 8 mm outside, 0.8 mm wire, 25 mm long, one per knob | $1 | $2 | [AliExpress](https://fr.aliexpress.com/item/1005001408406253.html) |
-| | | | **Subtotal** | | **$408, plus at most $28** for the lines marked "<" | |
+| – | C23 | 1 | Hex spacer M3, 11 mm, male-female, 6 mm male thread, 5.5 mm across flats, for the USB adapter PCB09 | to be confirmed | – | – |
+| | | | **Subtotal** | | **$408, plus at most $28** for the lines marked "<", without C23 | |
 
 Points to check:
 
 - **C11:** the 4 mm thread screws into the motor. A longer thread may touch the bottom of the hole before the spacer is tight.
+- **C23:** only needed with PCB09. Measure the gap between the adapter and the main board first, as in step 15 of the guide: 11.2 mm expected.
 - **C16 and C19: the two connectors must match.** RS 124-8672 is a *reverse-polarity* SMA antenna (RP-SMA). It screws onto a plain SMA cable, but the centre contacts do not touch. Choose both in SMA, or both in RP-SMA. One must have a pin in the centre, the other a hole.
 - **C20:** keep the diameter under 28 mm. In the CAD, a 32 mm knob passes only 1.3 mm above the screw heads of the frame.
 
@@ -161,7 +163,7 @@ JLCPCB does not mount these parts with the files above. The label is the name pr
 | E01 | 1 | PS1 | Power switch, Multicomp 4US1R102M7RN. The board does not start without it | $3.14 | $3.14 | [Farnell 1550227](https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227) |
 | E02 | 3 | DC1 | Power jack DC-005-5A-2.0, for a 5.5 x 2.1 mm plug. One each on PCB01, PCB07 and PCB08 | $0.23 | $0.68 | [C381116](https://jlcpcb.com/partdetail/C381116) |
 | E03 | 2 | MOT1, MOT2 | Screw terminal, 4 ways, 2.54 mm, DB125-2.54-4P-GN-S | $0.46 | $0.91 | [C918122](https://jlcpcb.com/partdetail/C918122) |
-| E04 | 1 | IN1 | 2-pin connector, 2.54 mm, for the internal 12 V cable | to be confirmed | – | – |
+| E04 | 1 | IN1 | **Female** socket, 1 x 2 ways, 2.54 mm, no key, for the internal 12 V cable | to be confirmed | – | – |
 | E05 | 4 | RA_TMC, DEC_TMC | Female header, 1 x 8 ways, 2.54 mm, for the two drivers | to be confirmed | – | – |
 | E06 | 1 | H2 | Female header, 2 x 4 ways, 2.54 mm, for the Wi-Fi module | $0.11 | $0.11 | [C92271](https://jlcpcb.com/partdetail/C92271) |
 | E07 | 1 | U13 | Female header, 2 x 2 ways, 2.54 mm, for PCB09 | $0.08 | $0.08 | [C2977590](https://jlcpcb.com/partdetail/C2977590) |
@@ -187,7 +189,7 @@ The [wiring guide](Wiring.md) shows every connection.
 
 ### Not included
 
-- **Power supply:** 12 V, 3 A or more, with a 5.5 x 2.1 mm plug. Add a 5 A fuse on the cable. **19 V is the maximum (15 V with a v2.1 or v2.2 kit), and never use 24 V.** The saddle outlet gives the same voltage as the supply.
+- **Power supply:** 12 V, 3 A or more, with a 5.5 x 2.1 mm plug (a right-angle one if you use PCB08). Add a 5 A fuse on the cable. **19 V is the maximum (15 V with a v2.1 or v2.2 kit), and never use 24 V.** The saddle outlet gives the same voltage as the supply.
 - **Alt/az base:** the [HEMY v1 base](../v1/BOM.md), or a commercial base with a Vixen clamp.
 
 ## 5. Screws, nuts and washers
@@ -203,7 +205,7 @@ The quantities were counted one by one in the CAD assembly, then compared with t
 | 46 | S05 | 6 | Socket head M3x10 | 2.5 mm | Step 3, brake supports |
 | 47 | S06 | 21 | Socket head **M3x30, class 12.9** | 2.5 mm | Step 12, saddle: 9. Step 17, output flange: 12 |
 | 48 | S07 | 6 | Set screw M3x3, cone point | 1.5 mm | Step 1, main pulleys: 3 per reducer |
-| 49 | S08 | 6 | Button head M5x10 | 3 mm | Step 16, viewfinder support: 2. Step 17, Vixen plate: 4 |
+| 49 | S08 | 2 | Button head M5x10 | 3 mm | Step 16, viewfinder support, upper and lower holes |
 | 50 | S09 | 3 | Thin nut M2 | – | Step 3, brake |
 | 51 | S10 | 22 | Thin nut M3 | – | Step 2: 7. Step 4: 3. Step 7: 9. Step 9: 1. Step 15, GPS cover: 2 |
 | 52 | S11 | 4 | Button head M3x10 | 2 mm | Step 11, saddle board cover: 2. Step 15, GPS cover: 2 |
@@ -211,17 +213,19 @@ The quantities were counted one by one in the CAD assembly, then compared with t
 | 54 | S13 | 4 | Button head M3x16 | 2 mm | Motor supports. Step 4: 2. Step 9: 2 |
 | 55 | S14 | 16 | Button head M3x30 | 2 mm | Reducers. Step 2: 7. Step 7: 9 |
 | 56 | S15 | 4 | Button head M3x35 | 2 mm | Step 4: 3. Step 9: 1 |
-| 57 | S16 | 4 | Button head M3x5 | 2 mm | Corner cubes C09. Step 15: 2. Step 16: 2 |
-| 58 | S17 | 9 | Button head M3x6 | 2 mm | Step 15, main board: 6, one of which holds the Teensy. Step 16, corner cubes C09: 2. Step 17, base flange DC board: 1 |
+| 57 | S16 | 7 | Button head M3x5 | 2 mm | Step 15: 3 (corner cubes C09: 2, Teensy: 1). Step 16: 4 (lateral plates: 2, bottom plate: 2) |
+| 58 | S17 | 6 | Button head M3x6 | 2 mm | Step 15, main board: 5. Step 17, base flange DC board: 1 |
 | 59 | S18 | 12 | Button head **M4x10** | 2.5 mm | Main frames. Step 2: 2. Step 6: 6. Step 10: 4 |
 | 60 | S19 | 10 | Button head M4x6 | 2.5 mm | Step 14, lateral plate B: 3. Step 16, other plates: 7 |
 | – | S21 | up to 4 | Nut M5, thin | – | Step 16, viewfinder support, if none is supplied with it: the holes in A03 are plain |
 | – | S22 | 2 | Brass washer for M6 | – | Step 13, under the knobs |
 | – | S23 | 2 | Button head M5x8 | 3 mm | Step 16, viewfinder support, side holes (from the CAD) |
+| – | S24 | 6 | Washer M4, **0.8 mm** thick | – | Under the S18 heads of main frame A only. Step 2: 2. Step 10: 4 |
+| – | S25 | 4 | Button head **M5x12, class 8.8** or higher | 3 mm | Step 17, Vixen plate |
 
 **S06: 21 screws, not 23.** The CAD shows a screw in each of the 11 holes of the saddle. On the real reducer, two of these holes always face a screw of the reducer itself and must stay empty.
 
-**S20 (M4x8) is no longer used.** With an M4x8 screw, only 3 mm of thread holds the two main frames together. Use M4x10 (S18) everywhere on both frames.
+**S20 (M4x8) is no longer used.** With an M4x8 screw, only 3 mm of thread holds the two main frames together. Use M4x10 (S18) everywhere on both frames, with a washer S24 under the six heads of frame A. Without it, the tips of the screws touch each other in the corner cubes.
 
 **The handle (C14) uses two M4 screws**, normally supplied with it. The CAD shows M5x10 screws there, but the holes of the top plate are 4 mm wide.
 
@@ -235,6 +239,8 @@ The saddle (step 12) and the output flange (step 17) are each held only by M3 sc
 4. Tighten to **1.8 N·m**, in a cross pattern. This value is calculated; it has not been tested on a mount.
 5. Draw a paint line across the head and the part, so that you can see if a screw turns.
 
+The four M5x12 screws of the Vixen plate (S25) carry the whole mount. Use class 8.8 or higher and threadlocker, and tighten them to **4 N·m** (calculated for a flange in 6061-T6, not tested). They grip 7 mm of aluminium. M5x10 screws grip only 5 mm: on an existing mount, replace them.
+
 ### Button heads or socket heads?
 
 You may use socket heads instead of button heads where there is room, because their hex socket is stronger. **Do not do it on main frame B:** the saddle knobs pass very close to these screws.
@@ -246,21 +252,23 @@ This list is not optimized yet. Ideas for using fewer sizes are welcome.
 | Ref | Tool | For |
 |---|---|---|
 | T01 | Hex key 1.5 mm, ball end | S04, S07 |
-| T02 | Hex key 2 mm | M3 button heads |
+| T02 | Hex key 2 mm, L-shaped, **short arm of 16 mm at most** | M3 button heads. Under each motor, only a short arm fits |
 | T03 | Hex key 2.5 mm | M3 socket heads, M4 button heads |
 | T04 | Hex key 3 mm | M5 button heads |
-| T05 | Torque screwdriver that covers 1.8 N·m, with a long 2.5 mm hex bit | S06 |
+| T05 | Torque screwdriver that covers 1.8 and 4 N·m, with a long 2.5 mm hex bit and a 3 mm one | S06, S25 |
 | T06 | Spanners 4, 5.5 and 8 mm | M2, M3 and M5 nuts. The antenna nut is also 8 mm |
 | T07 | Phillips screwdriver with a firm grip | Original screws of the brake, which are very tight |
 | T08 | Small flat screwdriver | Screw terminals |
-| T09 | Fine file or bench grinder | Flat of the brake shaft |
+| T09 | Fine file (a bench grinder also works for the brake shaft) | Flats of the brake shaft and of the motor shafts. Screws to shorten |
 | T10 | Caliper | Shaft flat, spacers, centring of the reducers |
-| T11 | Drill, with 3.2 and 4.3 mm bits | Screw holes that are too tight |
+| T11 | Drill, with 2.2, 3.2, 4.3 and 5.3 mm bits | Screw holes that are too tight |
 | T12 | Soldering iron, solder, heat-shrink tube, wire stripper | Boards and cables |
 | T13 | Multimeter | Checking the polarity before you switch on |
-| T14 | Medium-strength threadlocker and a paint marker | S06, set screws of the pulleys and of the brake hub |
+| T14 | Medium-strength threadlocker and a paint marker | S06, S25, set screws of the pulleys and of the brake hub |
 | T15 | Computer and USB-C **data** cable | [Flashing the firmware](../../software/software.md) |
 | T16 | Luggage scale (10 kg or more) and a stiff bar | Brake test, step 18 of the guide |
+| T17 | Small cable ties, one small adhesive tie base (12 mm at most) if you do not fit the saddle board, and polyimide tape | Motor and brake cables, step 15. DEC motor next to PCB09, step 16 |
+| T18 | Feeler gauge, 0.8 mm (or eight sheets of ordinary paper) | RA belt next to the screws of the brake, step 4 |
 
 T01, with its ball end:
 
@@ -277,7 +285,7 @@ T01, with its ball end:
 | Parts to solder on the boards | about $8 |
 | **Total for one mount** | **about $830 to $855** |
 
-- **Not counted:** shipping, tax, screws and tools, A13, the bare boards PCB07 to PCB09, E04, E05, the cables, the power supply and the base.
+- **Not counted:** shipping, tax, screws and tools, A13, C23, the bare boards PCB07 to PCB09, E04, E05, the cables, the power supply and the base.
 - **If you build only one mount,** add about $125, because assembled boards are sold in pairs at least.
 - **Spending less.** Share the machining and board orders with other builders: it saves more than most part changes. The [improvement notes](../../analysis/PROPOSITIONS.md) (section 2, in French) list other ideas.
 
@@ -287,11 +295,12 @@ Most prices date from 2025. Ask for a new quote before you decide.
 
 Your build can help to complete this list:
 
-- price of A13 and of the boards PCB07, PCB08 and PCB09;
+- price of A13, of C23 and of the boards PCB07, PCB08 and PCB09;
+- length of the motor body (C07): the maker's page gives 39 mm in one place and 40 mm in another;
 - alloy of the machined parts;
-- exact references of E04 and E05;
+- exact references of E04, E05 and C23;
 - length and wire size of the two internal cables;
-- fixing of the main board: S17 counts three screws under the 8 mm spacers, two at the corners of the board and one that holds the Teensy. The photos also show washers, hex nuts or short spacers, and a cable clip that are not in the CAD;
+- fixing of the main board: S17 counts three screws under the 8 mm spacers and two at the corners of the board. One S16 holds the Teensy, or an M3x6 if a cable clip is put under its head. The photos also show washers, hex nuts or short spacers, and a cable clip that are not in the CAD;
 - heat sinks on the drivers: the CAD shows them, the photos do not;
 - length of S11 for the saddle cover and of S17 for the base flange board: both are deduced from the CAD;
 - screws and nuts supplied with the viewfinder support and with the handle;

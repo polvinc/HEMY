@@ -65,21 +65,22 @@ Un télescope qui tombe peut blesser quelqu'un. Lisez ces points avant de commen
 | Outil | Usage |
 |---|---|
 | Clé Allen 1,5 mm à **bout sphérique** (T01) | Vis sans tête M3 dans l'arbre du réducteur ; vis M2 à tête cylindrique |
-| Clé Allen 2 mm | Vis M3 à tête bombée |
+| Clé Allen 2 mm en L, **bras court de 16 mm au plus** | Vis M3 à tête bombée. Sous chaque moteur, seul un bras court passe |
 | Clé Allen 2,5 mm | Vis M3 à tête cylindrique et vis M4 à tête bombée |
 | Clé Allen 3 mm | Vis M5 à tête bombée |
-| Tournevis dynamométrique couvrant 1,8 N·m, avec un embout six pans de 2,5 mm | Les 21 vis de la platine et de la bride de sortie |
+| Tournevis dynamométrique couvrant 1,8 et 4 N·m, avec un embout six pans **long** de 2,5 mm et un de 3 mm | Les 21 vis de la platine et de la bride de sortie ; les quatre vis de la plaque Vixen |
 | Clés plates de 4 mm, 5,5 mm et 8 mm | Écrous M2 et M3 ; écrous M5 et écrou de l'antenne |
 | Bon tournevis cruciforme | Les trois vis très serrées du frein |
-| Lime fine ou petite meuleuse | Le méplat de l'arbre du frein |
+| Lime fine (une petite meuleuse convient aussi pour l'arbre du frein) | Les méplats de l'arbre du frein et des arbres des moteurs ; vis à raccourcir |
 | Brucelles (pince fine) | Rondelles et écrous dans les endroits étroits |
 | Pied à coulisse | Jeux et longueurs de vis |
+| Cale d'épaisseur de 0,8 mm (ou huit feuilles de papier ordinaire) | Espace entre la courroie AD et les vis du frein |
 | Multimètre | Contrôle de la polarité et des tensions |
 | Pèse-bagages (10 kg ou plus) et barre rigide | Essai du frein |
-| Perceuse avec forets de 3,2 et 4,3 mm | Trous de vis trop justes |
+| Perceuse avec forets de 2,2 ; 3,2 ; 4,3 et 5,3 mm | Trous de vis trop justes |
 | Fer à souder, petit tournevis plat, pince à dénuder | Câbles et cartes, voir [Wiring.md](Wiring.md) |
 
-Il vous faut aussi du papier, de petites boîtes pour les vis, un feutre peinture pour repérer les vis serrées et du frein-filet moyen (démontable). Mettez du frein-filet sur les vis sans tête des poulies, sur le moyeu du frein et sur les vis M3x30 de la platine et de la bride de sortie. N'en mettez pas sur les pièces imprimées en 3D.
+Il vous faut aussi du papier, de petites boîtes pour les vis, de petits colliers plastiques, une petite embase adhésive pour collier (12 mm au plus) si vous ne montez pas la carte de la platine, du ruban polyimide, un feutre peinture pour repérer les vis serrées et du frein-filet moyen (démontable). Mettez du frein-filet sur les vis sans tête des poulies, sur le moyeu du frein, sur les vis M3x30 de la platine et de la bride de sortie et sur les vis M5x12 de la plaque Vixen. N'en mettez pas sur les pièces imprimées en 3D.
 
 <a name="pieces"></a>
 
@@ -95,9 +96,9 @@ Chaque pièce porte une référence, utilisée dans la [liste des pièces](BOM.m
 |---|---|
 | A01 à A13 | Pièces en aluminium usinées par CNC |
 | B01 à B03 | Pièces imprimées en 3D |
-| C01 à C22 | Pièces mécaniques du commerce, moteurs, frein, antennes |
+| C01 à C23 | Pièces mécaniques du commerce, moteurs, frein, antennes |
 | PCB01 à PCB09 | Cartes électroniques |
-| S01 à S23 | Vis, écrous et rondelles |
+| S01 à S25 | Vis, écrous et rondelles |
 | E01 à E11 | Petits composants à souder sur les cartes, et la pile |
 
 Gardez ces deux documents ouverts pendant le montage :
@@ -110,11 +111,11 @@ Gardez ces deux documents ouverts pendant le montage :
 ## Avant de commencer
 
 1. Comptez les pièces de chaque étape d'après son tableau.
-2. Essayez chaque vis dans son trou avant d'assembler quoi que ce soit. Les trous des vis M3 et M4 sont dessinés à 3 mm et 4 mm exactement : certains peuvent être trop justes. Agrandissez un trou trop juste à 3,2 mm (M3) ou à 4,3 mm (M4). Ne forcez pas la vis.
-3. N'utilisez pas de vis plus longues que celles indiquées. Dans chaque cube d'angle, des vis entrent par deux ou trois côtés, et leurs bouts se touchent presque dans la CAO. Si une vis devient dure avant que sa tête touche le métal, ne forcez pas : retirez-la et raccourcissez-la d'environ 1 mm.
+2. Essayez chaque vis dans son trou avant d'assembler quoi que ce soit. La plupart des trous lisses sont dessinés exactement au diamètre de la vis : certains peuvent être trop justes. Agrandissez un trou trop juste à 2,2 mm (M2), 3,2 mm (M3), 4,3 mm (M4) ou 5,3 mm (M5). Ne forcez pas la vis, et ne percez jamais un trou taraudé.
+3. N'utilisez pas de vis plus longues que celles indiquées. Dans chaque cube d'angle, des vis entrent par deux ou trois côtés, et leurs bouts se touchent presque dans la CAO. Si une vis devient dure avant que sa tête touche le métal, ne forcez pas : retirez-la, raccourcissez-la de 0,5 mm et réessayez.
 4. Vérifiez l'arbre du frein (C08). La liste des pièces et la CAO donnent 5 x 40 mm. Une ancienne version de ce guide indiquait 45 mm. Voir le contrôle à la fin de l'[étape 3](#etape-3).
 
-Les couples de serrage ne sont pas définis pour la v2.0, sauf pour les vis de la platine et de la bride (étapes 12 et 17). Ailleurs, serrez à la main avec le petit bras de la clé, régulièrement et en croix.
+Les couples de serrage ne sont pas définis pour la v2.0, sauf pour les vis de la platine, de la bride et de la plaque Vixen (étapes 12 et 17). Ailleurs, serrez à la main avec le petit bras de la clé, régulièrement et en croix.
 
 ---
 
@@ -162,11 +163,12 @@ Outil : clé Allen de 1,5 mm à bout sphérique.
 | C06 + A12 | Réducteur avec sa poulie, de l'étape 1 | 1 |
 | C10 | Cube d'angle 12x12x12, M4 | 2 |
 | S18 | Vis à tête bombée M4x10 | 2 |
+| S24 | Rondelle M4 de 0,8 mm | 2 |
 | S14 | Vis à tête bombée M3x30 | 7 |
 | S02 | Rondelle M3 | 7 |
 | S10 | Écrou bas M3 | 7 |
 
-1. Vissez les deux cubes d'angle (C10) sur le bord lisse du châssis A, à l'opposé du bord à encoches. Mettez une vis M4x10 par cube, depuis l'extérieur. La CAO montre des vis M4x8 (S20) sur le châssis A, mais elles n'ont que 3 mm de prise. Les vis M4x10 en ont 5 mm.
+1. Vissez les deux cubes d'angle (C10) sur le bord lisse du châssis A, à l'opposé du bord à encoches. Mettez une vis M4x10 par cube, depuis l'extérieur, avec une **rondelle M4 de 0,8 mm** (S24) sous sa tête. Sans cette rondelle, le bout de la vis touche les vis qui entrent dans le même cube aux étapes 14 et 16. Si une vis des étapes 14 ou 16 devient dure dans l'un de ces deux cubes avant que sa tête touche, retirez cette M4x10 et raccourcissez-la de 0,5 mm. La CAO montre des vis M4x8 (S20) sur le châssis A, mais elles n'ont que 3 mm de prise. Les vis M4x10 avec la rondelle en ont environ 4 mm.
 2. Placez le réducteur dans le châssis, la poulie du même côté que les cubes.
 3. Tournez le réducteur jusqu'à ce que ses quatre grosses vis noyées soient placées comme sur la photo de gauche. Elles sont à 90° l'une de l'autre : quatre positions sont donc équivalentes. Si le réducteur est décalé de 30°, le moteur ne se montera pas plus tard.
 4. Centrez le réducteur. Le jeu autour de lui n'est que d'environ 0,25 mm. Glissez la même bande de papier pliée sur quatre côtés pour le répartir.
@@ -259,9 +261,10 @@ Meulez peu à la fois et essayez souvent le moyeu. Enlevez les bavures et essuye
 1. Enfilez le moyeu sur le bout long de l'arbre, aussi près que possible du support sans le toucher (1 mm au plus).
 2. Serrez la vis de pression du moyeu sur le méplat, avec du frein-filet.
 3. Placez le frein sur l'arbre et engagez le trou carré de son disque sur le moyeu.
-4. Passez les trois vis M2x10 dans le support. Mettez sur chacune une rondelle M2 et un écrou M2, côté poulie.
-5. Vérifiez que le moyeu est bien engagé dans le disque, puis tournez la poulie à la main. Vous devez sentir une résistance nette, car le frein est fermé sans courant.
-6. Regardez l'arrière du frein. L'arbre ne doit **pas dépasser** : dans la CAO, il s'arrête juste en retrait. Le moteur DEC passe à seulement 0,5 mm environ derrière le frein (calculé avec la courroie de 166 mm). Sur la photo du bloc terminé, l'arbre dépasse d'environ 2 mm : ne copiez pas ce point. Raccourcissez l'arbre si nécessaire.
+4. Tournez le frein pour que ses deux fils sortent à côté du coin du support qui n'a **pas d'entretoise**. Sur la monture, ils sortent alors **du côté du châssis B**. Une seule des trois positions convient. Les photos en montrent une autre : ne copiez pas ce point. Sur une monture existante, cela ne compte que si vous ajoutez le kit v2.1 : sa carte de fusibles prend la place où les fils sortent sur les photos.
+5. Passez les trois vis M2x10 dans le support. Mettez sur chacune une rondelle M2 et un écrou M2, côté poulie.
+6. Vérifiez que le moyeu est bien engagé dans le disque, puis tournez la poulie à la main. Vous devez sentir une résistance nette, car le frein est fermé sans courant.
+7. Regardez l'arrière du frein. L'arbre ne doit **pas dépasser** : dans la CAO, il s'arrête juste en retrait. Le moteur DEC passe à seulement 0,5 mm environ derrière le frein (calculé avec la courroie de 166 mm). Sur la photo du bloc terminé, l'arbre dépasse d'environ 2 mm : ne copiez pas ce point. Raccourcissez l'arbre si nécessaire.
 
 <a name="etape-4"></a>
 
@@ -283,7 +286,7 @@ C'est l'étape la plus délicate. Prenez votre temps.
   <img src="pictures/2025-HEMY2-ASM-STEP04-07.jpg" width="240" alt="Vue de côté du bloc frein monté près du réducteur">
 </p>
 
-Deux différences avec les photos : la première montre le bloc frein encore ouvert, alors que le vôtre est déjà fermé avec la courroie à l'intérieur. Elles montrent aussi des vis M3x16 à tête cylindrique : les deux types de tête conviennent ici.
+Trois différences avec les photos. La première montre le bloc frein encore ouvert, alors que le vôtre est déjà fermé avec la courroie à l'intérieur. Elles montrent aussi des vis M3x16 à tête cylindrique. Prenez plutôt des têtes bombées : l'une de ces vis est sous le moteur, où seule une clé de 2 mm à bras court passe. Enfin, elles montrent les rondelles des deux vis du frein (M3x35) sous les écrous : mettez-les sous les têtes, comme au point 10.
 
 | Réf. | Pièce | Qté |
 |---|---|---|
@@ -294,14 +297,14 @@ Deux différences avec les photos : la première montre le bloc frein encore ou
 | S12 | Vis à tête bombée M3x12 | 3 |
 | S13 | Vis à tête bombée M3x16 | 2 |
 | S15 | Vis à tête bombée M3x35 | 3 |
-| S02 | Rondelle M3 | 5 (3 sous les écrous, 2 sous les têtes des M3x16) |
+| S02 | Rondelle M3 | 5 (2 sous les têtes des M3x35 du frein, 1 sous l'écrou de la troisième M3x35, 2 sous les têtes des M3x16) |
 | S10 | Écrou bas M3 | 3 |
 | | Bloc frein avec sa courroie, de l'étape 3 | 1 |
 
 **Préparer le moteur**
 
-1. Enfilez la poulie 20 dents sur l'arbre du moteur, ses vis sans tête côté moteur et ses dents au bout de l'arbre. Laissez environ 2,5 mm entre la face du moteur et la poulie. Serrez légèrement pour l'instant.
-2. Présentez le support moteur (A08) au-dessus du moteur pour voir quel coin du moteur reste libre. C'est celui du côté de la grande découpe courbe.
+1. Enfilez la poulie 20 dents sur l'arbre du moteur, ses vis sans tête côté moteur et ses dents au bout de l'arbre. Laissez environ 2,5 mm entre la face du moteur et la poulie. Retirez une vis sans tête, tournez son trou vers le méplat de l'arbre et regardez dedans : le méplat doit remplir le trou. Sinon, retirez la poulie et allongez le méplat à la lime fine, jusqu'à 4,5 mm de la face du moteur et pas plus profond qu'il ne l'est déjà. Gardez l'arbre vers le bas et le roulement protégé, pour qu'aucune limaille n'entre. Remettez ensuite la vis sans tête et serrez légèrement les vis sans tête pour l'instant.
+2. Présentez le support moteur (A08) au-dessus du moteur pour voir quel coin du moteur reste libre. C'est celui du côté de la grande découpe courbe. Le câble du moteur doit sortir du côté du trou rond et de la lumière courte, comme sur la photo du support vissé sur le moteur. Sur la monture, le câble du moteur AD sort alors **du côté du moteur DEC**, et jamais vers la plaque inférieure.
 3. Vissez les trois entretoises (C11) dans les trois autres coins. Leur filetage mâle doit mesurer environ 4 mm. Si une entretoise s'arrête avant de toucher le moteur, le filetage est trop long : raccourcissez-le, ne forcez pas.
 4. Passez la courroie du bloc frein sur la poulie du moteur. Les deux brins de la courroie doivent sortir par le coin libre. À partir de maintenant, le moteur et le bloc frein sont liés : manipulez-les ensemble.
 5. Vissez le support moteur sur les entretoises avec trois vis M3x12. Les têtes doivent rentrer entièrement dans leurs logements, car ce côté s'appuie sur le réducteur.
@@ -312,7 +315,7 @@ Deux différences avec les photos : la première montre le bloc frein encore ou
 7. Posez le moteur sur le réducteur. Passez en même temps la courroie sur la poulie 70 dents.
 8. Mettez une vis M3x16 avec une rondelle dans le **trou rond**, jusque dans le trou du réducteur entouré en bas sur la photo de gauche de l'étape 2. Serrez juste assez pour que le moteur puisse pivoter autour.
 9. Posez le bloc frein sur le réducteur, au-dessus des deux trous libres situés à droite du trou du bas au centre, sur la même photo.
-10. Depuis l'extérieur du châssis, passez deux vis M3x35 à travers le châssis, le réducteur et le support de frein inférieur. Mettez une rondelle et un écrou sur chacune, à l'intérieur du bloc frein, et serrez. Le frein ne bouge plus ensuite.
+10. Depuis l'extérieur du châssis, passez deux vis M3x35 à travers le châssis, le réducteur et le support de frein inférieur. Pour ces deux vis, mettez la rondelle **sous la tête, à l'extérieur du châssis**, et l'écrou directement sur le support, à l'intérieur du bloc frein : la courroie passe juste au-dessus de leurs bouts. Serrez-les. Le frein ne bouge plus ensuite.
 11. Passez la troisième vis M3x35 à travers le châssis, le réducteur (trou du bas au centre) et la **lumière courte** du support moteur. Mettez une rondelle et un écrou. Ne les serrez pas.
 12. Mettez la seconde vis M3x16 avec une rondelle dans la **lumière longue**, jusque dans l'autre trou entouré. Ne la serrez pas.
 
@@ -322,6 +325,7 @@ Deux différences avec les photos : la première montre le bloc frein encore ou
 14. Vérifiez que la courroie est à la même hauteur sur les trois poulies. Si nécessaire, déplacez la poulie du moteur, puis serrez ses vis sans tête, dont une sur le méplat de l'arbre. Mettez du frein-filet.
 15. Faites pivoter le moteur vers l'extérieur pour tendre la courroie. Serrez les deux fixations des lumières, puis la vis de pivot.
 16. Contrôlez la tension comme indiqué ci-dessous.
+17. Une fois la courroie tendue, tournez la poulie 70 dents à la main sur un tour complet. Il doit rester au moins **0,8 mm** entre le bord de la courroie et le bout des deux vis M3x35 du frein. Utilisez une cale d'épaisseur, ou huit feuilles de papier ordinaire (environ 0,1 mm chacune). S'il y a moins, raccourcissez ces deux vis de 0,5 mm au plus, l'une après l'autre. Cette courroie porte aussi le frein : sur une monture existante, faites ce contrôle la prochaine fois que le boîtier est ouvert.
 
 **Quelle tension donner à la courroie ?** Aucune valeur n'a encore été mesurée sur HEMY : le chiffre en newtons est à confirmer. En attendant, faites ces contrôles :
 
@@ -409,7 +413,7 @@ C'est le bon moment pour vérifier le rapport de vos réducteurs. C'est facile m
 | S12 | Vis à tête bombée M3x12 | 3 |
 | C03 | Courroie GT2, 166 mm | 1 |
 
-1. Montez la poulie 20 dents et les trois entretoises exactement comme pour le moteur AD (étape 4, points 1 à 3).
+1. Montez la poulie 20 dents et les trois entretoises exactement comme pour le moteur AD (étape 4, points 1 à 3). Contrôlez aussi le méplat de l'arbre. Le câble sort du même côté du support : sur la monture, il part alors **du côté du moteur AD**, et jamais vers la plaque inférieure.
 2. Passez la courroie de 166 mm sur la poulie du moteur. Les deux brins de la courroie doivent sortir par le coin libre du moteur.
 3. Vissez le support moteur sur les entretoises avec trois vis M3x12. Les têtes doivent rentrer entièrement dans leurs logements.
 
@@ -461,10 +465,11 @@ L'axe DEC est maintenant complet.
 | | Ensemble AD, de l'étape 4 | 1 |
 | | Ensemble DEC, de l'étape 9 | 1 |
 | S18 | Vis à tête bombée M4x10 | 4 |
+| S24 | Rondelle M4 de 0,8 mm | 4 |
 
 1. Dressez le châssis B à 90° du châssis A, ses quatre cubes sur le bord à encoches du châssis A. Les deux moteurs sont à l'intérieur de l'angle, et le moteur DEC passe au-dessus du frein.
 2. Assurez-vous qu'aucun fil n'est pincé entre les châssis.
-3. Mettez les quatre vis M4x10 depuis l'extérieur du châssis A, deux de chaque côté. N'utilisez pas de vis M4x8 ici : ces quatre vis tiennent les deux axes ensemble.
+3. Mettez les quatre vis M4x10 depuis l'extérieur du châssis A, deux de chaque côté, chacune avec une **rondelle M4 de 0,8 mm** (S24) sous sa tête. N'utilisez pas de vis M4x8 ici : ces quatre vis tiennent les deux axes ensemble. Si une vis devient dure avant que sa tête touche, raccourcissez-la de 0,5 mm. Sur une monture existante, vérifiez que les têtes des six vis M4 du châssis A sont bien à plat. Si l'une ne l'est pas, ajoutez la rondelle.
 4. Ne serrez pas complètement les quatre vis. Vous les serrerez à l'étape 14.
 5. Contrôlez l'espace entre le moteur DEC et l'arrière du frein. Il est faible : environ 0,5 mm d'après le calcul. Rien ne doit se toucher, car l'arbre du frein tourne. Si quelque chose touche, vérifiez d'abord que l'arbre du frein ne dépasse pas (étape 3.4).
 
@@ -511,7 +516,7 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 > [!WARNING]
 > Cette liaison porte le télescope. **Mettez neuf vis.** La version actuelle de A09 a 11 trous ([plan](../../hardware/step/v2.0/HEMY2%20-%20Dovetail%20-%20Drawing.pdf)), mais deux d'entre eux au moins tombent toujours en face d'une vis noyée du réducteur. Laissez ces deux trous vides. **Ne retirez jamais une vis noyée pour faire de la place :** ces quatre vis tiennent le réducteur assemblé. La platine de la photo est une version antérieure, qui a 6 trous.
 
-1. Regardez la couronne de sortie du réducteur. Elle a 20 positions sur un cercle : 16 trous taraudés libres et les quatre vis noyées. Pour tourner la couronne, tournez la poulie 70 dents à la main, depuis l'intérieur du boîtier. Cinq tours de poulie font avancer la couronne d'un trou.
+1. Regardez la couronne de sortie du réducteur. Elle a 20 positions sur un cercle : 16 trous taraudés libres et les quatre vis noyées. Pour tourner la couronne, tournez la poulie 70 dents à la main, depuis l'intérieur du boîtier. Cinq tours de poulie font avancer la couronne d'un trou. Mesurez ensuite de combien l'arbre creux dépasse de la face de cette couronne : 8,5 mm attendus. Au-dessus de 8,8 mm, ne montez pas la platine : l'arbre tournerait trop près du fond de son logement.
 2. Présentez la platine contre la couronne, la rainure du télescope parallèle à l'axe AD. C'est la position home : à partir de là, les câbles se tordent autant dans un sens que dans l'autre. La platine peut se monter dans les deux sens : la CAO et les photos montrent des sens opposés.
 3. Comptez les trous de la platine qui tombent en face d'un trou libre. Il en faut **neuf**. Si vous n'en comptez que huit, tournez la couronne d'un trou et recomptez.
 4. Tirez doucement les câbles à travers l'arbre pendant que vous approchez la platine du réducteur. Dans la CAO, l'arbre s'arrête à seulement 0,5 mm du fond du logement de la platine : les câbles doivent rester dans leur rainure.
@@ -543,6 +548,7 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 4. Recommencez avec la seconde mâchoire.
 5. Serrez et desserrez les deux molettes. Les ressorts doivent repousser les mâchoires et les ouvrir.
 6. Faites faire un tour complet à l'axe DEC, à la main. Les molettes ne doivent pas toucher les têtes de vis du châssis B. L'espace est faible, et une molette de plus de 28 mm le réduit encore.
+7. Regardez la queue d'aronde de votre télescope. Une queue d'aronde Vixen doit avoir au moins 15 mm d'épaisseur. Sinon, gardez les colliers du tube hors de la platine : à plus de 50 mm de son centre (60 mm avec la platine v2.2). Une feuille de papier doit passer entre les colliers et les mors.
 
 <a name="etape-14"></a>
 
@@ -559,7 +565,7 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 | S19 | Vis à tête bombée M4x6 | 3 |
 
 1. Placez la plaque latérale B **côté frein**. Les creux de ses coins s'emboîtent sur les cubes.
-2. Mettez les trois vis M4x6 et serrez-les légèrement. Le quatrième trou est plus petit (M3). Il sert à l'étape 16.
+2. Mettez les trois vis M4x6 et serrez-les légèrement. Si celle qui entre dans un cube du châssis A devient dure avant que sa tête touche, voir l'étape 2, point 1. Le quatrième trou est plus petit (M3). Il sert à l'étape 16.
 3. Vérifiez que les deux châssis sont d'équerre contre la plaque.
 4. Serrez les quatre vis non serrées de l'étape 10, puis les trois vis de la plaque.
 
@@ -585,7 +591,7 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 | A05 | Plaque supérieure | 1 |
 | C14 | Poignée, avec ses propres vis et rondelles | 1 |
 | C09 | Cube d'angle 10x10x6, M3 | 2 |
-| S16 | Vis à tête bombée M3x5 | 2 |
+| S16 | Vis à tête bombée M3x5 | 3 (2 pour les cubes d'angle, 1 pour le Teensy) |
 | C17 | Antenne GPS, 25x25 mm | 1 |
 | B03 | Support de l'antenne GPS, imprimé en 3D | 1 |
 | B02 | Capot GPS, imprimé en 3D | 1 |
@@ -594,7 +600,8 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 | C16 | Câble SMA vers U.FL | 1 |
 | C19 | Antenne Wi-Fi | 1 |
 | C13 | Entretoise M3x8 mm, femelle-femelle | 3 |
-| S17 | Vis à tête bombée M3x6 | 6 (3 côté plaque, 2 pour la carte, 1 pour le Teensy) |
+| C23 | Entretoise M3x11 mm, mâle-femelle, filetage mâle de 6 mm, pour l'adaptateur USB (PCB09) | 1 |
+| S17 | Vis à tête bombée M3x6 | 5 (3 côté plaque, 2 pour la carte) |
 | PCB01 | Carte principale, sans ses modules | 1 |
 | E10 | Pile rechargeable ML1220 | 1 |
 | PCB04 | Teensy MicroMod, monté en 15.2 | 1 |
@@ -607,13 +614,14 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 1. Montez d'abord la poignée, tant que ses vis sont faciles d'accès. Utilisez les vis et les rondelles livrées avec elle, depuis l'intérieur de la plaque. Les trous de la plaque font 4 mm : les vis M5 dessinées dans la CAO ne passent pas.
 2. Fixez les deux petits cubes (C09) dans les deux coins du côté des connecteurs, avec une vis M3x5 chacun, depuis l'extérieur.
 3. Placez l'antenne GPS dans l'ouverture de la plaque, la face plate en céramique vers l'extérieur. Mettez le capot (B02) à l'extérieur et le support (B03) à l'intérieur. Fixez-les ensemble avec les deux vis M3x10 depuis l'extérieur et les deux écrous à l'intérieur.
-4. Passez la prise SMA du câble (C16) dans son trou et serrez son écrou. Vissez l'antenne Wi-Fi depuis l'extérieur. Les deux connecteurs doivent être du même type, SMA ou RP-SMA (voir la [liste des pièces](BOM.md)).
+4. Passez la prise SMA du câble (C16) dans son trou et serrez son écrou. Vissez l'antenne Wi-Fi depuis l'extérieur. Les deux connecteurs doivent être du même type, SMA ou RP-SMA (voir la [liste des pièces](BOM.md)). Orientez l'antenne **le long de la poignée, vers le capot GPS**, jamais vers la platine : les molettes la toucheraient quand l'axe DEC tourne.
 5. Fixez les trois entretoises (C13) sur la plaque avec trois vis M3x6, depuis l'extérieur.
 6. Préparez maintenant la carte principale, car certains endroits ne seront plus accessibles ensuite :
    - Vérifiez que les [composants à souder](BOM.md#parts-to-solder-on-the-boards) sont en place : interrupteur, prise d'alimentation, borniers et supports.
    - Faites la petite réparation décrite dans la [liste des pièces](BOM.md#files-to-order-the-boards) : reliez par une goutte de soudure les broches 3 et 4 de la puce mémoire U11. Cette puce est sous le Teensy.
    - Mettez la pile **rechargeable ML1220** (E10) dans son support, au dos de la carte. N'utilisez jamais de CR1220.
-7. Posez la carte principale sur les entretoises, ses connecteurs vers le bord situé entre les deux cubes. Fixez ses deux coins avec deux vis M3x6. La troisième entretoise est sous le bord du Teensy : sa vis se monte en 15.2. Les photos montrent aussi des rondelles et des écrous ou de courtes entretoises sur la carte. Ils ne sont pas dans la CAO : la fixation exacte est à confirmer. L'adaptateur USB du câble de la platine (PCB09) est tenu par l'une des vis de coin, voir [Wiring.md](Wiring.md).
+7. Posez la carte principale sur les entretoises, ses connecteurs vers le bord situé entre les deux cubes. Fixez ses deux coins avec deux vis M3x6. La troisième entretoise est sous le bord du Teensy : sa vis se monte en 15.2. Les photos montrent aussi des rondelles et des écrous ou de courtes entretoises sur la carte. Ils ne sont pas dans la CAO : la fixation exacte est à confirmer.
+8. Si vous utilisez la carte de la platine, préparez la place de son adaptateur USB (PCB09). Retirez la vis M3x6 du coin situé près du bornier du moteur DEC. Branchez l'adaptateur dans sa prise U13, entre les deux borniers des moteurs (voir [Wiring.md](Wiring.md#main-board-connectors)), son trou de vis au-dessus de ce coin. Mesurez l'espace entre les deux cartes à ce coin : 11,2 mm attendus. Débranchez-le, puis montez l'**entretoise M3 de 11 mm** (C23) à la place de la vis. Si votre mesure est différente, prenez une entretoise de la bonne longueur. Gardez la vis : elle tient l'adaptateur sur l'entretoise à l'étape 16.
 
 #### 15.2 Câbler la monture
 
@@ -622,12 +630,13 @@ Faites le câblage alimentation débranchée. Le détail de chaque branchement e
 1. Branchez les deux moteurs sur la carte principale. Laissez les modules de côté pour l'instant (Teensy, drivers, carte du frein, Wi-Fi).
 2. Si vous montez la carte d'alimentation dans la bride de sortie (étape 17), passez son câble dans l'arbre creux AD maintenant.
 3. Faites les parties 1 et 2 des [contrôles avant la première mise sous tension](Wiring.md#checks-before-the-first-power-up). Elles se font sans les modules.
-4. Débranchez l'alimentation, puis [montez les modules](Wiring.md#fit-the-modules) : le Teensy avec la dernière vis M3x6, les deux drivers et la carte du frein. Un driver monté à l'envers est détruit à la mise sous tension : vérifiez son sens deux fois.
-5. Branchez les deux fils du frein sur la carte du frein.
+4. Débranchez l'alimentation, puis [montez les modules](Wiring.md#fit-the-modules) : le Teensy avec une vis **M3x5** (M3x6 si vous mettez un collier de câble sous sa tête), les deux drivers et la carte du frein. Sur une monture existante, une M3x6 peut rester si le Teensy ne bouge pas. Un driver monté à l'envers est détruit à la mise sous tension : vérifiez son sens deux fois.
+5. Branchez les deux fils du frein sur la carte du frein. Avec le frein tourné comme à l'étape 3.4, ils pointent vers la grande poulie DEC, à environ 3 cm seulement dans le modèle 3D. Dès la sortie du frein, repliez-les vers le moteur AD. Montez-les ensuite jusqu'à la carte du frein par l'espace entre les deux moteurs, côte à côte et sans les croiser : d'après le calcul, cet espace ne fait qu'un peu plus de 2 mm au plus étroit. Ne laissez aucune boucle du côté de la poulie, et maintenez-les avec un collier plastique fin. Tournez ensuite la poulie 70 dents de DEC à la main sur un tour complet : elle ne doit pas toucher les fils. Le passage exact est à confirmer sur une monture.
 6. Branchez l'antenne GPS **avant** d'enficher le module Wi-Fi (PCB02) : la prise GPS est sous ce module. Flashez d'abord le module, voir [software.md](../../software/software.md#wi-fi-module). Branchez ensuite dessus le câble de l'antenne Wi-Fi (C16).
 7. Laissez pour l'instant l'adaptateur USB de la platine (PCB09) **débranché**, pour que la prise USB de la carte principale fonctionne.
-8. Laissez assez de câble pour pouvoir rouvrir la plaque supérieure plus tard sans tirer sur un connecteur.
-9. Terminez par la partie 3 des mêmes contrôles.
+8. Laissez assez de câble pour pouvoir rouvrir la plaque supérieure plus tard sans tirer sur un connecteur. Pliez à plat la longueur en trop des câbles des moteurs, au-dessus du moteur AD. Si elle ne tient pas, raccourcissez les fils, mais la plaque supérieure ouverte doit toujours pouvoir reposer à côté de la monture.
+9. Attachez les deux câbles des moteurs à l'entretoise de l'adaptateur USB (C23), avec un collier plastique fin. Mettez la tête du collier du côté opposé au moteur DEC. Sans cette entretoise, utilisez une petite embase adhésive pour collier sur la plaque supérieure, près du même coin de la carte. Une fois la plaque en place, aucun fil ne doit pendre plus bas que les borniers des moteurs du côté de la poulie DEC : sa courroie est juste en dessous. Contrôlez-le aussi sur une monture existante.
+10. Terminez par la partie 3 des mêmes contrôles.
 
 #### 15.3 Flasher le firmware et mettre sous tension pour la première fois
 
@@ -669,19 +678,18 @@ Faites-le avant de fermer le boîtier, **sans télescope**.
 | A03 | Plaque latérale A | 1 |
 | A06 | Plaque inférieure, avec les ouvertures des connecteurs | 1 |
 | S19 | Vis à tête bombée M4x6 | 7 (2 en haut, 3 sur la plaque latérale A, 2 en bas) |
-| S17 | Vis à tête bombée M3x6 | 2 (1 par plaque latérale) |
-| S16 | Vis à tête bombée M3x5 | 2 (plaque inférieure) |
+| S16 | Vis à tête bombée M3x5 | 4 (1 par plaque latérale, 2 pour la plaque inférieure) |
 | C21 | Support de chercheur (facultatif) | 1 |
 | S08 | Vis à tête bombée M5x10, pour C21 | 2 |
 | S23 | Vis à tête bombée M5x8, pour C21 | 2 |
 | S21 | Écrou bas M5, pour C21, si nécessaire | 4 au plus |
 
-1. Si vous utilisez la carte de la platine, débranchez l'alimentation et refaites le contrôle au multimètre du [faisceau de la platine](Wiring.md#saddle-harness). Branchez ensuite son adaptateur USB, tenu par la vis de coin de la carte, et sa fiche d'alimentation à 2 broches sur la carte principale. À partir de là, la prise USB de la carte principale ne fonctionne plus.
+1. Si vous utilisez la carte de la platine, débranchez l'alimentation et refaites le contrôle au multimètre du [faisceau de la platine](Wiring.md#saddle-harness). Branchez ensuite son adaptateur USB et fixez-le sur son entretoise de 11 mm avec la vis M3x6 gardée à l'étape 15.1. Branchez sa fiche d'alimentation à 2 broches sur **IN1**, sur la carte principale, son côté + sur le repère +. Cette fiche n'a pas de détrompeur : ne la mettez jamais dans U13 ni dans H2, car le 12 V irait dans le Teensy ou dans le module Wi-Fi. À partir de là, la prise USB de la carte principale ne fonctionne plus. L'adaptateur passe à environ 0,1 mm seulement du moteur DEC (calculé avec la courroie de 166 mm) : avant de fermer, collez du ruban polyimide sur le moteur, en face de l'adaptateur. Si l'adaptateur touche le moteur quand vous posez la plaque supérieure (point 4), ne forcez pas. Débranchez l'adaptateur et limez son bord près du trou de vis, de 0,2 mm au plus : le cuivre commence à environ 0,25 mm de ce bord. Sur une monture existante qui a cet adaptateur, regardez aussi cet endroit.
 2. Si vous utilisez le support de chercheur (C21), fixez-le sur la plaque latérale A avant de fermer le boîtier. Mettez les vis M5x10 dans les trous du haut et du bas, et les vis M5x8, plus courtes, dans les trous des côtés : le moteur AD est juste derrière. Les trous de A03 sont lisses, vous aurez donc peut-être besoin d'écrous bas M5 à l'intérieur. Ce point est à confirmer : les photos ne le montrent pas clairement.
 3. Rangez les câbles. Tenez-les loin des courroies, des poulies et des arbres creux. Ne passez pas de câble entre un moteur et une plaque : dans la CAO, l'espace n'y est que de 1 à 2 mm.
 4. Posez la plaque supérieure sur le châssis B et fixez-la avec deux vis M4x6.
-5. Fixez la plaque latérale B à la plaque supérieure avec une vis M3x6, dans le petit trou laissé libre à l'étape 14.
-6. Montez la plaque latérale A avec trois vis M4x6 et une vis M3x6.
+5. Fixez la plaque latérale B à la plaque supérieure avec une vis M3x5, dans le petit trou laissé libre à l'étape 14. Une vis M3x6 touche la vis de la plaque supérieure, à l'intérieur du petit cube, avant que sa tête soit serrée.
+6. Montez la plaque latérale A avec trois vis M4x6 et une vis M3x5. Si une vis M4x6 qui entre dans un cube du châssis A devient dure avant que sa tête touche, ici ou au point 7, voir l'étape 2, point 1. Sur une monture existante qui a des vis M3x6 dans les plaques latérales, vérifiez que leurs têtes sont bien à plat. Sinon, raccourcissez-les de 1 mm ou mettez des vis M3x5.
 7. Montez la plaque inférieure en dernier. Guidez l'interrupteur, la prise d'alimentation, la prise de raquette et la prise USB-C dans leurs ouvertures. Fixez-la avec deux vis M4x6 côté châssis A et deux vis M3x5 côté plaque supérieure.
 8. Tournez lentement les deux axes à la main, ou avec les boutons de direction. Rien ne doit frotter.
 
@@ -699,16 +707,18 @@ Faites-le avant de fermer le boîtier, **sans télescope**.
 | A11 | Bride de sortie | 1 |
 | S06 | Vis à tête cylindrique M3x30 | 12 |
 | C18 | Plaque Vixen, 80 mm | 1 |
-| S08 | Vis à tête bombée M5x10 | 4 |
+| S25 | Vis à tête bombée M5x12, classe 8.8 | 4 |
 | PCB08 | Carte d'alimentation de la bride (facultative) | 1 |
 | S17 | Vis à tête bombée M3x6, pour cette carte | 1 |
 
 1. Si vous montez la carte d'alimentation, branchez d'abord son câble ([Wiring.md](Wiring.md)). Fixez ensuite la carte dans la bride avec **une vis M3x6**. Une vis plus longue ressortirait en dessous et empêcherait la plaque Vixen de s'appuyer à plat.
-2. Posez la bride sur la sortie AD. Tournez-la jusqu'à ce que ses 12 trous tombent tous en face d'un trou taraudé libre du réducteur. Seules quatre positions conviennent, à un quart de tour l'une de l'autre : dans les autres, des trous tombent en face des vis noyées du réducteur. Ne retirez jamais ces vis. Ne pincez pas le câble : dans la CAO, l'arbre creux s'arrête à seulement 0,5 mm du fond du logement de la bride.
-3. Engagez les 12 vis M3x30 à la main. Mettez ensuite du frein-filet, serrez-les et repérez-les comme à l'étape 12 (1,8 N·m, valeur calculée, vis de classe 12.9).
-4. Vérifiez que les 12 vis sont serrées. La plaque Vixen en cache la plupart.
-5. Fixez la plaque Vixen avec les quatre vis M5x10. Serrez-les régulièrement.
-6. Tirez sur la monture à la main en tenant la plaque. Il ne doit y avoir aucun jeu.
+2. Mesurez de combien l'arbre creux dépasse de la face de la couronne de sortie : 8,5 mm attendus. Au-dessus de 8,8 mm, ne montez pas la bride : l'arbre tournerait trop près du fond de son logement. Posez ensuite la bride sur la sortie AD. Tournez-la jusqu'à ce que ses 12 trous tombent tous en face d'un trou taraudé libre du réducteur. Seules quatre positions conviennent, à un quart de tour l'une de l'autre : dans les autres, des trous tombent en face des vis noyées du réducteur. Ne retirez jamais ces vis. Ne pincez pas le câble : dans la CAO, l'arbre creux s'arrête à seulement 0,5 mm du fond du logement de la bride.
+3. Si vous montez la carte d'alimentation, choisissez celle des quatre positions où la prise s'ouvre **du côté de la plaque inférieure**, à l'opposé de la platine quand l'axe AD est en position home. Dans deux des autres positions, la platine passe au-dessus de la fiche. Utilisez une fiche coudée, et attachez le câble d'alimentation à moins de 55 mm de l'axe AD. Sur une monture existante qui a cette carte, vérifiez de quel côté la prise s'ouvre.
+4. Engagez les 12 vis M3x30 à la main. Mettez ensuite du frein-filet, serrez-les et repérez-les comme à l'étape 12 (1,8 N·m, valeur calculée, vis de classe 12.9).
+5. Vérifiez que les 12 vis sont serrées. La plaque Vixen en cache la plupart.
+6. Mettez une vis M5x12 dans la plaque Vixen et mesurez : environ 7 mm de filetage doivent sortir de l'autre côté. S'il en sort nettement moins, prenez une vis plus longue. Ne dépassez jamais 9 mm : les trous traversent la bride (10 mm), et l'arbre creux tourne juste derrière.
+7. Fixez la plaque Vixen avec les quatre vis **M5x12**, classe 8.8, avec du frein-filet. Serrez-les régulièrement à **4 N·m** (calculé pour une bride en 6061-T6). Ces quatre vis portent toute la monture. Sur une monture existante, remplacez les vis M5x10 : elles n'ont que 5 mm de prise dans l'aluminium.
+8. Tirez sur la monture à la main en tenant la plaque. Il ne doit y avoir aucun jeu.
 
 L'assemblage mécanique est maintenant terminé. Félicitations !
 
@@ -762,7 +772,8 @@ Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0
 - [ ] Toutes les poulies alignées, leurs vis sans tête serrées avec du frein-filet
 - [ ] Les deux courroies tendues et centrées
 - [ ] Les mâchoires et les molettes bougent librement, et les molettes ne touchent pas le châssis sur un tour DEC complet
-- [ ] Plaque Vixen serrée, sans jeu
+- [ ] Plaque Vixen tenue par quatre vis M5x12, serrée, sans jeu
+- [ ] Antenne Wi-Fi le long de la poignée
 
 **Électricité**
 
@@ -782,6 +793,8 @@ Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0
 
 - [ ] Masse dans la limite de l'étape 18
 - [ ] Une vis d'arrêt à chaque bout de la queue d'aronde du télescope, pour qu'il ne puisse pas glisser hors de la platine si les deux molettes se desserrent
+- [ ] Avec le télescope, la caméra et les câbles, tube tenu à la main : allez lentement à chaque limite AD et tournez l'axe DEC sur toute sa course. Gardez 30 mm entre la caméra et le trépied. Sinon, réduisez la limite de méridien de 60 à 30 minutes (`:SXE9,30#` et `:SXEA,30#`, voir [software.md](../../software/software.md))
+- [ ] Tout ce qui ne tourne pas avec l'axe AD reste à moins de 55 mm de cet axe au-dessus de la plaque Vixen. Avec une queue d'aronde de 330 mm : aussi à moins de 75 mm, jusqu'à 70 mm sous la plaque. Tournez les molettes de la table équatoriale (le support incliné qui porte la monture) hors du passage
 
 <a name="equilibrage"></a>
 
@@ -807,6 +820,6 @@ L'axe DEC n'a **pas de frein**, et les deux moteurs restent coupés après la mi
 ### Et ensuite
 
 - **Firmware :** l'installation, les réglages et les commandes sont dans [software.md](../../software/software.md). N'utilisez pas les fichiers `.hex` du dossier `build` : ils sont plus anciens que les réglages actuels.
-- **Kits d'évolution :** trois kits indépendants se montent sur une monture v2.0 : une nouvelle bride de base ([v2.1](../kits/v2.1-base-flange.fr.md)), une nouvelle platine ([v2.2](../kits/v2.2-saddle.fr.md)) et des pointages plus silencieux ([v2.3](../kits/v2.3-quiet.fr.md)). Ils sont conçus et calculés, mais pas encore construits ni essayés. Voir la [page des kits](../kits/README.fr.md).
+- **Kits d'évolution :** plusieurs kits se montent sur une monture v2.0, par exemple une nouvelle bride de base ([v2.1](../kits/v2.1-base-flange.fr.md)), une nouvelle platine ([v2.2](../kits/v2.2-saddle.fr.md)) et des pointages plus silencieux ([v2.3](../kits/v2.3-quiet.fr.md)). Ils sont conçus et calculés, mais pas encore construits ni essayés. Voir la [page des kits](../kits/README.fr.md) : elle dit quels kits en demandent un autre.
 - **Notes techniques :** les calculs cités ici sont dans [analysis/README.md](../../analysis/README.md) et [analysis/PROPOSITIONS.md](../../analysis/PROPOSITIONS.md).
 - **Aide et retours :** partagez votre montage, vos questions et vos corrections dans les [Discussions](https://github.com/polvinc/HEMY/discussions).
