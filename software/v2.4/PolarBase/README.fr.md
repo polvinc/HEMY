@@ -25,7 +25,7 @@ Il faut [PlatformIO](https://platformio.org/install/cli) et un câble USB-B. **L
    pio run -e hemy_base_e4_v10 -t upload
    ```
 
-4. Ouvrez le terminal série à 115200 bauds (`pio device monitor`). Après un redémarrage, la carte écrit son nom, la version 2.4.0, et une ligne avec le nom et la clé de son réseau Wi-Fi.
+4. Ouvrez le terminal série à 115200 bauds (`pio device monitor`). Après un redémarrage, la carte écrit son nom, la version 2.4.0, et une ligne avec le nom de son réseau Wi-Fi. Tapez `$BASE?wifi` pour lire la clé.
 
 Si les petites résistances à côté des prises moteur sont marquées R220, changez `HEMY_R_SENSE=0.11f` en `0.22f` dans `platformio.ini` avant de compiler.
 
@@ -42,7 +42,9 @@ La page est en anglais :
 | **ASIAIR** | correction avec un ASIAIR, reprise d'OAPA. Nous ne l'avons pas essayée, même pas dans le simulateur |
 | **System** | plus grande correction, mise à jour par Wi-Fi, liste des événements, réseau |
 
-**STOP** est sur chaque onglet, et il marche toujours.
+**STOP** est sur chaque onglet. La page le renvoie jusqu'à ce que la base réponde. Si elle affiche « STOP NOT RECEIVED » (pas reçu), coupez l'interrupteur général.
+
+Une mise à jour par Wi-Fi n'accepte qu'un fichier fait pour votre carte : le `firmware.bin` de `hemy_base_e4_v13` ou celui de `hemy_base_e4_v10`.
 
 ## Le petit programme
 
@@ -65,7 +67,7 @@ Sous Windows, le port est par exemple `COM5`, et l'USB demande une fois `python 
 | `confirm` | « personne n'a touché aux volants » : garder la position en mémoire |
 | `start marks`, `start ask` | à chaque mise sous tension : tenir les repères pour vrais, ou demander |
 | `load light`, `load heavy` | jusqu'à 10 kg, ou de 10 à 15 kg |
-| `invert x 1` | tourner le moteur d'azimut dans l'autre sens (`y` : altitude) |
+| `invert x 1` | tourner le moteur d'azimut dans l'autre sens (`y` : altitude). Redonnez ensuite les repères |
 | `service on`, puis `motor x 1` ou `turn y -0.5` | mode atelier : tours de moteur ou de volant, **sans limites logicielles**. Il s'arrête après 10 minutes |
 | `wifi`, `wifi off`, `wifi-join "réseau"` | Wi-Fi, par USB seulement |
 
@@ -77,8 +79,9 @@ Sous Windows, le port est par exemple `COM5`, et l'USB demande une fois `python 
 - Un moteur à la fois. Pas de courant à la mise sous tension, ni 5 s après chaque mouvement.
 - Elle refuse de bouger quand elle ne connaît pas la position : après une coupure, ou si le 12 V est tombé pendant un mouvement.
 - Elle garde ses propres valeurs de courant et de maintien. Elle lit la chaleur des drivers si la carte le permet.
-- Elle s'arrête si le PC se tait 5 s pendant un mouvement.
-- Son réseau Wi-Fi a une clé. La page refuse les ordres venus d'une autre page web.
+- Elle s'arrête si le PC se tait 5 s pendant un mouvement, ou 20 s pendant un alignement calculé par la carte (N.I.N.A., « Controller aligns »). Elle s'arrête aussi quand une liaison réseau se ferme. Après un STOP, un tel alignement ne repart que lorsque N.I.N.A. se reconnecte.
+- Elle répond `error: unknown command` à ce qu'elle ne connaît pas. Le mot `stop` arrête la base.
+- Son réseau Wi-Fi a une clé. La page et le port 2323 refusent les ordres venus d'une autre page web.
 - Enlevé : recherche d'origine avec des entrées de fin de course, étalonnage des pas, simulation, recherche de mises à jour en ligne.
 
 Les commandes du protocole OAPA sont dans [PROTOCOL-OAPA.md](PROTOCOL-OAPA.md) (en anglais). Les nôtres commencent par `$BASE` : `$BASE?` pour l'état, `$BASE=middle,48.5` pour un ordre, avec des virgules à la place des espaces.

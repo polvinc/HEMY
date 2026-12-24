@@ -25,7 +25,7 @@ You need [PlatformIO](https://platformio.org/install/cli) and a USB-B cable. **R
    pio run -e hemy_base_e4_v10 -t upload
    ```
 
-4. Open the serial terminal at 115200 baud (`pio device monitor`). After a restart the board writes its name, version 2.4.0, and one line with the name and the key of its Wi-Fi network.
+4. Open the serial terminal at 115200 baud (`pio device monitor`). After a restart the board writes its name, version 2.4.0, and one line with the name of its Wi-Fi network. Type `$BASE?wifi` to read the key.
 
 If the small resistors beside the motor sockets are marked R220, change `HEMY_R_SENSE=0.11f` to `0.22f` in `platformio.ini` before you compile.
 
@@ -40,7 +40,9 @@ Join the network `hemy-base-…` with its key, then open `http://192.168.4.1/bas
 | **ASIAIR** | correction with an ASIAIR, taken from OAPA. We have not tried it, not even in the simulator |
 | **System** | largest correction, update by Wi-Fi, list of events, network |
 
-**STOP** is on every tab, and it always works.
+**STOP** is on every tab. It is sent again until the base answers. If the page says "STOP NOT RECEIVED", use the main switch.
+
+An update by Wi-Fi takes only a file made for your board: `firmware.bin` of `hemy_base_e4_v13` or of `hemy_base_e4_v10`.
 
 ## The small program
 
@@ -63,7 +65,7 @@ On Windows, the port is `COM5` for example, and USB needs `python -m pip install
 | `confirm` | "nobody touched the wheels": keep the saved position |
 | `start marks`, `start ask` | at each power-up: take the marks for granted, or ask |
 | `load light`, `load heavy` | up to 10 kg, or 10 to 15 kg |
-| `invert x 1` | turn the azimuth motor the other way (`y`: altitude) |
+| `invert x 1` | turn the azimuth motor the other way (`y`: altitude). Then tell the marks again |
 | `service on`, then `motor x 1` or `turn y -0.5` | bench mode: turns of the motor or of the hand wheel, **without soft limits**. It ends after 10 minutes |
 | `wifi`, `wifi off`, `wifi-join "network"` | Wi-Fi, by USB only |
 
@@ -75,8 +77,9 @@ On Windows, the port is `COM5` for example, and USB needs `python -m pip install
 - One motor at a time. No current at power-up and 5 s after each move.
 - It refuses to move when it does not know the position: after a power cut, or when the 12 V was cut during a move.
 - It keeps its own current and hold values. It reads the heat of the drivers if the board allows it.
-- It stops when the PC is silent for 5 s during a move.
-- Its Wi-Fi network has a key. The page refuses orders that come from another web page.
+- It stops when the PC is silent for 5 s during a move, or 20 s during an alignment that the board calculates (N.I.N.A., "Controller aligns"). It also stops when a network link closes. After a STOP, such an alignment starts again only when N.I.N.A. connects again.
+- It answers `error: unknown command` to what it does not know. The word `stop` stops.
+- Its Wi-Fi network has a key. The page and port 2323 refuse orders that come from another web page.
 - Removed: homing with end-stop inputs, calibration of the steps, simulation, online update check.
 
 The commands of the OAPA protocol are in [PROTOCOL-OAPA.md](PROTOCOL-OAPA.md). Ours begin with `$BASE`: `$BASE?` for the state, `$BASE=middle,48.5` for an order, with commas instead of spaces.
