@@ -23,6 +23,7 @@ The kits bolt onto an existing v2.0 mount. You can fit one without the others. T
 | v2.1 | New RA base flange with a high-current power inlet | [English](kits/v2.1-base-flange.md) – [français](kits/v2.1-base-flange.fr.md) |
 | v2.2 | New dovetail saddle with better connectors | [English](kits/v2.2-saddle.md) – [français](kits/v2.2-saddle.fr.md) |
 | v2.3 | Quieter slews: settings, optional motor and damping | [English](kits/v2.3-quiet.md) – [français](kits/v2.3-quiet.fr.md) |
+| v2.4 | New alt/az base for polar alignment, by hand or with two motors | [English](kits/v2.4-altaz-base.md) – [français](kits/v2.4-altaz-base.fr.md)<br>Motor controller: [English](kits/v2.4-controller.md) – [français](kits/v2.4-controller.fr.md)<br>Tripod adapter and Vixen option: [English](kits/v2.4-options.md) – [français](kits/v2.4-options.fr.md) |
 
 ## Hardware files, v2.0
 
@@ -44,6 +45,10 @@ Prototypes: never made, never tested.
 | [hardware/pcb/v2.1](../hardware/pcb/v2.1/README.md) | Kit v2.1: fuse board |
 | [hardware/step/v2.2](../hardware/step/v2.2) | Kit v2.2: saddle, stop plate, cable tube, connector drawer, complete kit |
 | [hardware/pcb/v2.2](../hardware/pcb/v2.2/README.md) | Kit v2.2: 12 V board and USB board of the saddle |
+| [hardware/step/v2.4](../hardware/step/v2.4) | Kit v2.4: all parts of the base, of the motor kit and of the options, and two assemblies |
+| [hardware/drawings/v2.4](../hardware/drawings/v2.4) | Kit v2.4: one PDF drawing for each machined part. Always send it with the STEP file |
+| [hardware/stl/v2.4](../hardware/stl/v2.4) | Kit v2.4: printed parts |
+| [hardware/cad/v2.4](../hardware/cad/v2.4/README.md) | Kit v2.4: source of the 3D model, with every dimension and calculation |
 
 ## Background
 

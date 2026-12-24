@@ -2,7 +2,7 @@
 
 *[En français](README.fr.md)*
 
-These kits improve an existing HEMY v2.0 mount. You keep your mount and change only a few parts. You can fit one kit without the others.
+These kits improve an existing HEMY v2.0 mount. You keep your mount and change only a few parts. You can fit one kit without the others. Kit v2.4 is a new base: it goes under the mount and changes nothing in it.
 
 > [!IMPORTANT]
 > **These kits are designs. None of them has been built or tested yet.** Strength, clearances, currents, temperatures and noise are calculated or read in the 3D model. The first builders are prototype builders: do every check in the guides, without a telescope, and [report what you find](https://github.com/polvinc/HEMY/issues).
@@ -16,12 +16,14 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 | [v2.1 – base flange](v2.1-base-flange.md) | The flange under the mount, plus a small fuse board inside | High-current power inlet (XT60) on the part that does not turn, with an arm that holds the cable; a fuse for the saddle and one for the mount | Bottom plate |
 | [v2.2 – saddle](v2.2-saddle.md) | The dovetail saddle | Real 12 V outlets, USB-C for cables that lock with screws, stops for the telescope bar, saddle fixed by all its screws | Bottom and top plates |
 | [v2.3 – quiet](v2.3-quiet.md) | Settings; then, if you want, the motors and some damping sheet | No more whistle during slews, weaker motor tone | Nothing for the settings. For the RA motor: bottom plate, top plate and lateral plate A |
+| [v2.4 – alt/az base](v2.4-altaz-base.md) | The base between the tripod and the mount: by hand, with a [motor kit](v2.4-controller.md) later if you want. [Options](v2.4-options.md) for Sky-Watcher tripods and for a Vixen clamp | Finer polar alignment (about 39 arcmin per turn of the wheel) that stays where you put it, for latitudes from 20 to 65° | Nothing. You only take the Vixen plate off |
 
 ## Which kit first?
 
 - **Settings of v2.3 first:** they are free, need no part, and you can go back in two minutes.
 - **Then v2.1, then v2.2.** The new saddle gives its full current only when the new flange is fitted.
 - **New RA motor (option of v2.3):** fit it before v2.1 or at the same time. With v2.1, a cable runs through the RA axis and through the belt. You must then unplug it and free it before you can take the belt off.
+- **v2.4 is independent.** Fit it before or after the others: it takes the v2.0 flange and the v2.1 flange. It costs about 630 EUR by hand and 770 EUR with motors (estimates). Nobody has built one yet: wait for the first report, or be the one who writes it. Start by hand: the firmware of the two motors does not exist yet.
 
 ## Which fuses, which current?
 
@@ -36,7 +38,9 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 | v2.2 only | 5.5 × 2.1 mm jack | **5 A** | **3 A, in line** | – | about 2.4 A |
 | v2.1 + v2.2 | XT60 | 15 A | **10 A** | 5 A | **7.5 A** |
 
-Kit v2.3 changes nothing in this table.
+Kit v2.3 changes nothing in this table. Kit v2.4 does not either: by hand it needs no power.
+
+**The motors of kit v2.4 have their own 12 V cable, with their own 3 A fuse** less than 20 cm from the + of the battery. Never take this 12 V from the saddle or from the inlet of the mount, and never feed the mount through the controller box of the base. See the [controller guide](v2.4-controller.md#wiring).
 
 Why only 3 A while one old part remains: the old flange board and the old saddle board have 1 mm tracks, and the old saddle harness ends on a small connector. They would overheat before a 10 A fuse opens.
 
@@ -48,7 +52,7 @@ Why only 3 A while one old part remains: the old flange board and the old saddle
 
 ## Firmware options
 
-The three kits use the same firmware as v2.0. Three lines at the top of [`Config.h`](../../software/v2.0/OnStepX/Config.h) switch on what you need. Then flash, as explained in the [firmware guide](../../software/software.md).
+Kits v2.1, v2.2 and v2.3 use the same firmware as v2.0. Three lines at the top of [`Config.h`](../../software/v2.0/OnStepX/Config.h) switch on what you need. Then flash, as explained in the [firmware guide](../../software/software.md).
 
 | Line | Set it to | When |
 |---|---|---|
@@ -58,6 +62,8 @@ The three kits use the same firmware as v2.0. Three lines at the top of [`Config
 
 With `OFF`, `OFF` and `0`, the firmware behaves exactly like v2.0. All the options compile. They have not been run on a mount.
 
+Kit v2.4 changes nothing in the firmware of the mount. Its two motors have their own board, and **the firmware for it is not written yet**: see [what the public firmware does not do](v2.4-controller.md#what-the-public-firmware-does-not-do).
+
 ## Rules for every kit
 
 1. Take the telescope and the counterweight off. For kits v2.1 and v2.2, bring the mount to its home position with the motors: saddle on top, its groove parallel to the RA axis. Only then unplug the supply and the USB cables. Lay the mount on something soft.
@@ -65,5 +71,6 @@ With `OFF`, `OFF` and `0`, the firmware behaves exactly like v2.0. All the optio
 3. **Never touch the 4 cap screws in the output ring of a reducer.** They are 90° apart and they hold the reducer closed. The new parts are drawn to avoid them.
 4. Never fit an M3 screw longer than 30 mm in the output ring.
 5. Take photos of the wiring before you unplug anything.
+6. **Kit v2.4:** the base carries everything. With the telescope on, never loosen a pivot, a ring screw, a cone screw or the clamp collar, and never take the arc brake screw out.
 
-Tools for any work inside the mount: hex keys 1.5, 2, 2.5 and 3 mm (the 2 mm one with an arm of 16 mm or less), medium threadlocker, a multimeter and a paint marker. Kits v2.1 and v2.2 also need a torque driver that covers 1.8 N·m, a soldering iron of 60 W or more, and a bench supply with an adjustable current limit. Each guide lists the rest.
+Tools for any work inside the mount: hex keys 1.5, 2, 2.5 and 3 mm (the 2 mm one with an arm of 16 mm or less), medium threadlocker, a multimeter and a paint marker. Kits v2.1 and v2.2 also need a torque driver that covers 1.8 N·m, a soldering iron of 60 W or more, and a bench supply with an adjustable current limit. Kit v2.4 needs other tools, up to 25 N·m. Each guide lists the rest.

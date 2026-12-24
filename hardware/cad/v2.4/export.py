@@ -1,4 +1,4 @@
-"""HEMY v2.4 alt/az base: writes every STEP and STL file and the paper scale. One command:
+"""HEMY v2.4 alt/az base: writes every STEP and STL file and the two paper sheets. One command:
 
     python export.py                 # into the repository: hardware/step/v2.4, hardware/stl/v2.4, docs/kits/pictures
     python export.py some/folder     # the same tree below another folder, to try
@@ -17,6 +17,7 @@ import adapters
 import controller_box
 import latitude_scale
 import model
+import sliding_sheet
 
 # name of the file: function that makes the part
 MACHINED = {
@@ -90,6 +91,7 @@ def main(root):
     for name, make in ASSEMBLIES.items():
         write_step(make(), step / f"HEMY2.4 - {name}.step", exact_edges=False)
     latitude_scale.write(pictures)
+    sliding_sheet.write(pictures)
     print(f"done in {time.time() - start:.0f} s")
 
 

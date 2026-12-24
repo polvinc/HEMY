@@ -739,7 +739,8 @@ QUOTE4 = {
 # the later basket, material and finish not stated: 440.94 paid for one set
 BASKET4 = dict(goods=316.83, shipping=44.91, tax=77.23, fee=1.97, five_sets=1574.95)
 # this design (revision 5), goods, one set: low, likely, high. Each likely value = the quote of revision 4 + the
-# change of stock and of work [K, H]. No new quote exists.
+# change of stock and of work [K, H]. Later the same day a basket of revision 5 gave 300.53 goods for one set, in the
+# right materials (not ordered). The values below were not changed: they give about the same total.
 # The basket quoted all nine parts in 6061. B06, B07, B08 are simpler now but must be brass: no price for that is
 # known, so nearly the old price is kept (79 of 84.52)
 GOODS5 = {

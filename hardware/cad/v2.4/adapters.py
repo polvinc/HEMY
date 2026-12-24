@@ -92,7 +92,7 @@ def bush(thread):
     s -= cyl(BUSH[thread] / 2, -50, 1)
     for a in A_M3:  # two countersunk screws M3
         x, y = pol(R_M3, a)
-        s -= cyl(1.7, -10, 1, x, y) + bd.Pos(x, y, -1.6) * bd.Cone(1.7, 3.35, 3.3)
+        s -= cyl(1.7, -10, 1, x, y) + bd.Pos(x, y, -0.775) * bd.Cone(1.7, 3.35, 1.65)
     return lab(s, f"B10_bush_{thread}", STEEL)
 
 

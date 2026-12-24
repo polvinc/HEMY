@@ -474,12 +474,12 @@ def cheek(east):
         a0, a1, dl = brake_ends()
         at = bd.Pos(0, *P)
         # arc slot of the brake: its ends are the altitude stops
-        s -= at * arc_x(p.R_BRAKE, a0 - dl, a1 + dl, p.BR_SLOT / 2, 30, 70)
-        s -= at * arc_x(p.R_BRAKE, a0 - dl, a1 + dl, p.BR_BAND / 2, x1 - bd_, 70)
+        s -= at * arc_x(p.R_BRAKE, a0 + dl, a1 - dl, p.BR_SLOT / 2, 30, 70)
+        s -= at * arc_x(p.R_BRAKE, a0 + dl, a1 - dl, p.BR_BAND / 2, x1 - bd_, 70)
         # the horn is thin: no sharp crest beside the recesses
         for y0, y1, z0 in p.BR_CUT:
             s -= pocket_x(y0, y1, z0, 120, x1 - bd_, x1 + 5)
-        s -= at * arc_x(p.R_BRAKE, a0 - dl, a1 + dl, p.BR_BAND / 2, 30, x0 + p.REC_IN[1])
+        s -= at * arc_x(p.R_BRAKE, a0 + dl, a1 - dl, p.BR_BAND / 2, 30, x0 + p.REC_IN[1])
         for y0, y1, z0 in p.BR_CUT:
             s -= pocket_x(y0, y1, z0, 120, 30, x0 + p.REC_IN[1])
     # sliding seat of the azimuth motor, cut from the start

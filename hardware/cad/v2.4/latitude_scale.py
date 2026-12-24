@@ -43,7 +43,8 @@ def arc(centre, r, a0, a1):
 class Page:
     """collects lines and text, writes them as SVG and as PDF"""
 
-    def __init__(self):
+    def __init__(self, title="HEMY v2.4 latitude scale"):
+        self.title = title
         self.svg, self.pdf = [], []
 
     def path(self, parts, width, fill=False, note=""):
@@ -79,7 +80,7 @@ class Page:
         head = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}mm" height="{h:g}mm" viewBox="0 0 {w:g} {h:g}">'
         body = [
             head,
-            "<title>HEMY v2.4 latitude scale, print at 100 %</title>",
+            f"<title>{self.title}, print at 100 %</title>",
             '<rect width="100%" height="100%" fill="white"/>',
         ]
         path.write_text("\n".join([*body, *self.svg, "</svg>", ""]), encoding="utf-8")
@@ -93,7 +94,7 @@ class Page:
             f"<< /Type /Page /Parent 2 0 R /MediaBox {box} /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>".encode(),
             f"<< /Length {len(stream)} >>\nstream\n".encode() + stream + b"\nendstream",
             b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
-            b"<< /Title (HEMY v2.4 latitude scale) >>",
+            f"<< /Title ({self.title}) >>".encode(),
         ]
         data, places = b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n", []
         for i, o in enumerate(objects, 1):
@@ -167,7 +168,7 @@ def write(folder):
     q.path([("M", *corners[0]), *(("L", *k) for k in corners[1:]), ("Z",)], 0.2)
     q.text(c[0] - 46, c[1] - 9, "pole / pôle", 3.2)
     q.text(c[0] + 20, c[1] - 9, "equator / équateur", 3.2)
-    q.text(c[0] - 45, foot + 5, "top of the azimuth plate B02 / dessus du plateau d'azimut B02", 3.2)
+    q.text(c[0] - 45, foot + 5, "top of the azimuth plate B02 / dessus de la plaque d'azimut B02", 3.2)
     x, y = 112, 104
     for words in (
         "Large circle: round recess of the west cheek, 36.6 mm.",
@@ -175,8 +176,8 @@ def write(folder):
         "The pointer is drawn at 48°.",
         "",
         "Grand cercle : lamage rond de la joue ouest, 36,6 mm.",
-        "Petit cercle : tête de la vis de pivot.",
-        "L'index est dessiné à 48°.",
+        "Petit cercle : tête de la vis du pivot.",
+        "L'aiguille est dessinée à 48°.",
     ):
         q.text(x, y, words, 3.2)
         y += 5
@@ -193,10 +194,10 @@ def write(folder):
         "",
         "1. Imprimer cette feuille à 100 %. Vérifier le trait de 100 mm avec un réglet.",
         "2. Découper une échelle. La coller sur la plaque imprimée P10 : les deux ont le même contour.",
-        "3. Fixer la plaque sur l'extérieur de la joue ouest avec du ruban double face : à 2 mm au-dessus du plateau d'azimut,",
+        "3. Fixer la plaque sur l'extérieur de la joue ouest avec du ruban double face : à 2 mm au-dessus de la plaque d'azimut,",
         "    et à 3,7 mm du lamage rond sur toute la longueur. Le milieu (42,5°) est alors juste sous le pivot, et le 20 est côté équateur.",
-        "4. Descendre avec la molette d'altitude jusqu'à la butée basse (19,7°). Tourner l'index P11 sur la tête de sa vis pour qu'il soit",
-        "    juste avant le trait 20. Il tourne ensuite avec le berceau.",
+        "4. Descendre avec le volant d'altitude jusqu'à la butée basse (19,7°). Tourner l'aiguille P11 sur la tête de sa vis pour qu'elle soit",
+        "    juste avant le trait 20. Elle tourne ensuite avec le berceau.",
         "Cette échelle sert seulement au premier réglage, à 1° près environ (estimation). La mise en station fait le reste.",
     ):
         q.text(19 if words.startswith(" ") else 15, y, words.strip(), 3.2)

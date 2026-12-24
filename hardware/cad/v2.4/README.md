@@ -6,7 +6,7 @@
 > [!WARNING]
 > **The base does not raise the payload of the mount.** The mount keeps its own limits: 10.7 kg at 48° of latitude, 9.8 kg at 43°, until your own mount has passed the brake test.
 
-These files make every part of the base, the STEP and STL files, and the paper latitude scale. You need them only if you want to change something. To build the base, take the files that are already exported.
+These files make every part of the base, the STEP and STL files, and two sheets on paper: the latitude scale and the cutting pattern of the PTFE sheet. You need them only if you want to change something. To build the base, take the files that are already exported.
 
 ## The files
 
@@ -17,13 +17,14 @@ These files make every part of the base, the STEP and STL files, and the paper l
 | `adapters.py` | Side parts, with their own dimensions at the top: adapter for EQ5 / EQ6 tripods, Vixen option |
 | `controller_box.py` | Printed box and lid of the motor controller, with their own dimensions at the top |
 | `latitude_scale.py` | The latitude scale on paper, 1:1, PDF and SVG |
-| `export.py` | One command that writes all STEP and STL files and the paper scale |
+| `sliding_sheet.py` | The cutting pattern of the PTFE sheet H03 on paper, 1:1, PDF and SVG |
+| `export.py` | One command that writes all STEP and STL files and the two paper sheets |
 | `drawings.py` | The 2D drawings (PDF) of the machined parts. `export.py` does not run it. Its first lines say what it needs |
 
 ## What you need
 
 - `params.py` and `latitude_scale.py`: Python 3 only.
-- `model.py`, `adapters.py`, `controller_box.py` and `export.py`: Python and [build123d](https://github.com/gumyr/build123d). Made and tested with **Python 3.12 and build123d 0.13.0**. Other versions were not tried.
+- `model.py`, `adapters.py`, `controller_box.py`, `sliding_sheet.py` and `export.py`: Python and [build123d](https://github.com/gumyr/build123d). Made and tested with **Python 3.12 and build123d 0.13.0**. Other versions were not tried.
 
 ```bash
 python3.12 -m venv .venv
@@ -41,7 +42,7 @@ It takes about one minute. It writes to:
 
 - `hardware/step/v2.4`: 32 STEP files
 - `hardware/stl/v2.4`: 13 STL files, one for each printed part or set
-- `docs/kits/pictures`: `v2.4-latitude-scale.pdf` and `.svg`
+- `docs/kits/pictures`: `v2.4-latitude-scale` and `v2.4-sliding-sheet`, each as `.pdf` and `.svg`
 
 A few lines start with `NOTE`. They are normal: three very short edges of B02 stay without a chamfer, and one inside corner of B04 has a radius of 3.96 mm in place of 6 mm.
 
@@ -79,7 +80,7 @@ bd.export_step(model.assembly(lat=65, az=8, kit=True), "try.step")
 - **In the two assemblies, belts and belt teeth are plain cylinders and smooth bands.** This keeps each file at 3 MB or less. The files of the single wheels (`Altitude wheel`, `Azimuth pulley (kit)`) have the real teeth. Never print a wheel taken out of an assembly.
 - Bought parts are simplified. The mount and the telescope are not drawn.
 - The side parts have no assembly file. The tripod heads and the bought saddle are known only from shop pages, so a drawing of them would look more certain than it is. Measure yours first.
-- `Sliding sheet (cutting pattern)` is not a machined part: it is the outline for cutting the PTFE sheet.
+- `Sliding sheet (cutting pattern)` is not a machined part: it is the outline for cutting the PTFE sheet. For cutting by hand, print `v2.4-sliding-sheet.pdf`.
 
 ## About the STL files
 

@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<title>HEMY v2.4 latitude scale, print at 100 %</title>
+<rect width="100%" height="100%" fill="white"/>
+<text transform="translate(15.0000 20.0000) rotate(0.0000)" font-size="5.6" font-family="Helvetica, Arial, sans-serif">HEMY v2.4 – latitude scale / échelle de latitude</text>
+<text transform="translate(15.0000 27.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Designed and calculated only, never built or tested. / Conçue et calculée seulement, jamais construite ni essayée.</text>
+<text transform="translate(15.0000 31.5000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">A qualified person must check the base before anybody makes or uses it.</text>
+<text transform="translate(15.0000 36.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Une personne qualifiée doit contrôler la base avant toute fabrication ou utilisation.</text>
+<path d="M15.0000 47.0000 L115.0000 47.0000" fill="none" stroke="black" stroke-width="0.25"/>
+<path d="M15.0000 44.0000 L15.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M25.0000 45.0000 L25.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M35.0000 45.0000 L35.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M45.0000 45.0000 L45.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M55.0000 45.0000 L55.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M65.0000 44.0000 L65.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M75.0000 45.0000 L75.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M85.0000 45.0000 L85.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M95.0000 45.0000 L95.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M105.0000 45.0000 L105.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M115.0000 44.0000 L115.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
+<text transform="translate(119.0000 45.0000) rotate(0.0000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">Print at 100 %. This line must be 100 mm long.</text>
+<text transform="translate(119.0000 50.0000) rotate(0.0000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">Imprimer à 100 %. Ce trait doit mesurer 100 mm.</text>
+<path d="M59.2425 71.1371 C55.7952 73.2496 51.9891 74.7106 48.0138 75.4474 C44.0384 76.1842 39.9616 76.1842 35.9862 75.4474 C32.0109 74.7106 28.2048 73.2496 24.7575 71.1371 C23.9344 70.6327 23.2585 69.9204 22.7978 69.0720 C22.3371 68.2235 22.1079 67.2688 22.1332 66.3036 C22.1584 65.3385 22.4373 64.3970 22.9418 63.5739 C23.4462 62.7507 24.1585 62.0748 25.0069 61.6141 C25.8554 61.1534 26.8101 60.9242 27.7753 60.9495 C28.7404 60.9748 29.6818 61.2536 30.5050 61.7581 C32.8032 63.1664 35.3406 64.1404 37.9908 64.6316 C40.6410 65.1228 43.3590 65.1228 46.0092 64.6316 C48.6594 64.1404 51.1968 63.1664 53.4950 61.7581 C54.1995 61.3264 54.9922 61.0589 55.8143 60.9756 C56.6363 60.8923 57.4666 60.9953 58.2434 61.2770 C59.0202 61.5586 59.7235 62.0116 60.3012 62.6024 C60.8789 63.1932 61.3160 63.9065 61.5801 64.6894 C61.8443 65.4723 61.9286 66.3047 61.8269 67.1247 C61.7252 67.9447 61.4400 68.7312 60.9926 69.4258 C60.5451 70.1205 59.9470 70.7054 59.2425 71.1371 Z" fill="none" stroke="black" stroke-width="0.1"/>
+<path d="M50.4190 63.3253 L52.2559 67.7600" fill="none" stroke="black" stroke-width="0.28" data-latitude="20"/>
+<text transform="translate(52.0784 72.2713) rotate(-22.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">20</text>
+<path d="M50.0630 63.4692 L50.9060 65.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="21"/>
+<path d="M49.7046 63.6068 L50.5100 65.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="22"/>
+<path d="M49.3438 63.7381 L50.1115 65.9062" fill="none" stroke="black" stroke-width="0.12" data-latitude="23"/>
+<path d="M48.9807 63.8631 L49.7105 66.0443" fill="none" stroke="black" stroke-width="0.12" data-latitude="24"/>
+<path d="M48.6155 63.9818 L49.6981 67.4152" fill="none" stroke="black" stroke-width="0.2" data-latitude="25"/>
+<path d="M48.2483 64.0940 L48.9016 66.2993" fill="none" stroke="black" stroke-width="0.12" data-latitude="26"/>
+<path d="M47.8792 64.1999 L48.4939 66.4162" fill="none" stroke="black" stroke-width="0.12" data-latitude="27"/>
+<path d="M47.5084 64.2992 L48.0842 66.5260" fill="none" stroke="black" stroke-width="0.12" data-latitude="28"/>
+<path d="M47.1358 64.3921 L47.6727 66.6286" fill="none" stroke="black" stroke-width="0.12" data-latitude="29"/>
+<path d="M46.7617 64.4785 L47.8006 69.1647" fill="none" stroke="black" stroke-width="0.28" data-latitude="30"/>
+<text transform="translate(46.8424 73.5767) rotate(-12.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">30</text>
+<path d="M46.3861 64.5583 L46.8446 66.8122" fill="none" stroke="black" stroke-width="0.12" data-latitude="31"/>
+<path d="M46.0092 64.6316 L46.4283 66.8931" fill="none" stroke="black" stroke-width="0.12" data-latitude="32"/>
+<path d="M45.6310 64.6983 L46.0107 66.9667" fill="none" stroke="black" stroke-width="0.12" data-latitude="33"/>
+<path d="M45.2518 64.7583 L45.5918 67.0331" fill="none" stroke="black" stroke-width="0.12" data-latitude="34"/>
+<path d="M44.8716 64.8118 L45.3415 68.3810" fill="none" stroke="black" stroke-width="0.2" data-latitude="35"/>
+<path d="M44.4905 64.8586 L44.7508 67.1438" fill="none" stroke="black" stroke-width="0.12" data-latitude="36"/>
+<path d="M44.1086 64.8987 L44.3291 67.1881" fill="none" stroke="black" stroke-width="0.12" data-latitude="37"/>
+<path d="M43.7261 64.9322 L43.9066 67.2251" fill="none" stroke="black" stroke-width="0.12" data-latitude="38"/>
+<path d="M43.3431 64.9590 L43.4835 67.2547" fill="none" stroke="black" stroke-width="0.12" data-latitude="39"/>
+<path d="M42.9596 64.9791 L43.1690 69.7745" fill="none" stroke="black" stroke-width="0.28" data-latitude="40"/>
+<text transform="translate(41.4592 73.9530) rotate(-2.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">40</text>
+<path d="M42.5759 64.9925 L42.6361 67.2917" fill="none" stroke="black" stroke-width="0.12" data-latitude="41"/>
+<path d="M42.1920 64.9992 L42.2121 67.2991" fill="none" stroke="black" stroke-width="0.12" data-latitude="42"/>
+<path d="M41.8080 64.9992 L41.7879 67.2991" fill="none" stroke="black" stroke-width="0.12" data-latitude="43"/>
+<path d="M41.4241 64.9925 L41.3639 67.2917" fill="none" stroke="black" stroke-width="0.12" data-latitude="44"/>
+<path d="M41.0404 64.9791 L40.8833 68.5756" fill="none" stroke="black" stroke-width="0.2" data-latitude="45"/>
+<path d="M40.6569 64.9590 L40.5165 67.2547" fill="none" stroke="black" stroke-width="0.12" data-latitude="46"/>
+<path d="M40.2739 64.9322 L40.0934 67.2251" fill="none" stroke="black" stroke-width="0.12" data-latitude="47"/>
+<path d="M39.8914 64.8987 L39.6709 67.1881" fill="none" stroke="black" stroke-width="0.12" data-latitude="48"/>
+<path d="M39.5095 64.8586 L39.2492 67.1438" fill="none" stroke="black" stroke-width="0.12" data-latitude="49"/>
+<path d="M39.1284 64.8118 L38.5019 69.5707" fill="none" stroke="black" stroke-width="0.28" data-latitude="50"/>
+<text transform="translate(36.0925 73.3889) rotate(7.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">50</text>
+<path d="M38.7482 64.7583 L38.4082 67.0331" fill="none" stroke="black" stroke-width="0.12" data-latitude="51"/>
+<path d="M38.3690 64.6983 L37.9893 66.9667" fill="none" stroke="black" stroke-width="0.12" data-latitude="52"/>
+<path d="M37.9908 64.6316 L37.5717 66.8931" fill="none" stroke="black" stroke-width="0.12" data-latitude="53"/>
+<path d="M37.6139 64.5583 L37.1554 66.8122" fill="none" stroke="black" stroke-width="0.12" data-latitude="54"/>
+<path d="M37.2383 64.4785 L36.4591 67.9932" fill="none" stroke="black" stroke-width="0.2" data-latitude="55"/>
+<path d="M36.8642 64.3921 L36.3273 66.6286" fill="none" stroke="black" stroke-width="0.12" data-latitude="56"/>
+<path d="M36.4916 64.2992 L35.9158 66.5260" fill="none" stroke="black" stroke-width="0.12" data-latitude="57"/>
+<path d="M36.1208 64.1999 L35.5061 66.4162" fill="none" stroke="black" stroke-width="0.12" data-latitude="58"/>
+<path d="M35.7517 64.0940 L35.0984 66.2993" fill="none" stroke="black" stroke-width="0.12" data-latitude="59"/>
+<path d="M35.3845 63.9818 L33.9411 68.5596" fill="none" stroke="black" stroke-width="0.28" data-latitude="60"/>
+<text transform="translate(30.9053 71.9014) rotate(17.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">60</text>
+<path d="M35.0193 63.8631 L34.2895 66.0443" fill="none" stroke="black" stroke-width="0.12" data-latitude="61"/>
+<path d="M34.6562 63.7381 L33.8885 65.9062" fill="none" stroke="black" stroke-width="0.12" data-latitude="62"/>
+<path d="M34.2954 63.6068 L33.4900 65.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="63"/>
+<path d="M33.9370 63.4692 L33.0940 65.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="64"/>
+<path d="M33.5810 63.3253 L32.2033 66.6513" fill="none" stroke="black" stroke-width="0.2" data-latitude="65"/>
+<path d="M122.2425 71.1371 C118.7952 73.2496 114.9891 74.7106 111.0138 75.4474 C107.0384 76.1842 102.9616 76.1842 98.9862 75.4474 C95.0109 74.7106 91.2048 73.2496 87.7575 71.1371 C86.9344 70.6327 86.2585 69.9204 85.7978 69.0720 C85.3371 68.2235 85.1079 67.2688 85.1332 66.3036 C85.1584 65.3385 85.4373 64.3970 85.9418 63.5739 C86.4462 62.7507 87.1585 62.0748 88.0069 61.6141 C88.8554 61.1534 89.8101 60.9242 90.7753 60.9495 C91.7404 60.9748 92.6818 61.2536 93.5050 61.7581 C95.8032 63.1664 98.3406 64.1404 100.9908 64.6316 C103.6410 65.1228 106.3590 65.1228 109.0092 64.6316 C111.6594 64.1404 114.1968 63.1664 116.4950 61.7581 C117.1995 61.3264 117.9922 61.0589 118.8143 60.9756 C119.6363 60.8923 120.4666 60.9953 121.2434 61.2770 C122.0202 61.5586 122.7235 62.0116 123.3012 62.6024 C123.8789 63.1932 124.3160 63.9065 124.5801 64.6894 C124.8443 65.4723 124.9286 66.3047 124.8269 67.1247 C124.7252 67.9447 124.4400 68.7312 123.9926 69.4258 C123.5451 70.1205 122.9470 70.7054 122.2425 71.1371 Z" fill="none" stroke="black" stroke-width="0.1"/>
+<path d="M113.4190 63.3253 L115.2559 67.7600" fill="none" stroke="black" stroke-width="0.28" data-latitude="20"/>
+<text transform="translate(115.0784 72.2713) rotate(-22.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">20</text>
+<path d="M113.0630 63.4692 L113.9060 65.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="21"/>
+<path d="M112.7046 63.6068 L113.5100 65.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="22"/>
+<path d="M112.3438 63.7381 L113.1115 65.9062" fill="none" stroke="black" stroke-width="0.12" data-latitude="23"/>
+<path d="M111.9807 63.8631 L112.7105 66.0443" fill="none" stroke="black" stroke-width="0.12" data-latitude="24"/>
+<path d="M111.6155 63.9818 L112.6981 67.4152" fill="none" stroke="black" stroke-width="0.2" data-latitude="25"/>
+<path d="M111.2483 64.0940 L111.9016 66.2993" fill="none" stroke="black" stroke-width="0.12" data-latitude="26"/>
+<path d="M110.8792 64.1999 L111.4939 66.4162" fill="none" stroke="black" stroke-width="0.12" data-latitude="27"/>
+<path d="M110.5084 64.2992 L111.0842 66.5260" fill="none" stroke="black" stroke-width="0.12" data-latitude="28"/>
+<path d="M110.1358 64.3921 L110.6727 66.6286" fill="none" stroke="black" stroke-width="0.12" data-latitude="29"/>
+<path d="M109.7617 64.4785 L110.8006 69.1647" fill="none" stroke="black" stroke-width="0.28" data-latitude="30"/>
+<text transform="translate(109.8424 73.5767) rotate(-12.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">30</text>
+<path d="M109.3861 64.5583 L109.8446 66.8122" fill="none" stroke="black" stroke-width="0.12" data-latitude="31"/>
+<path d="M109.0092 64.6316 L109.4283 66.8931" fill="none" stroke="black" stroke-width="0.12" data-latitude="32"/>
+<path d="M108.6310 64.6983 L109.0107 66.9667" fill="none" stroke="black" stroke-width="0.12" data-latitude="33"/>
+<path d="M108.2518 64.7583 L108.5918 67.0331" fill="none" stroke="black" stroke-width="0.12" data-latitude="34"/>
+<path d="M107.8716 64.8118 L108.3415 68.3810" fill="none" stroke="black" stroke-width="0.2" data-latitude="35"/>
+<path d="M107.4905 64.8586 L107.7508 67.1438" fill="none" stroke="black" stroke-width="0.12" data-latitude="36"/>
+<path d="M107.1086 64.8987 L107.3291 67.1881" fill="none" stroke="black" stroke-width="0.12" data-latitude="37"/>
+<path d="M106.7261 64.9322 L106.9066 67.2251" fill="none" stroke="black" stroke-width="0.12" data-latitude="38"/>
+<path d="M106.3431 64.9590 L106.4835 67.2547" fill="none" stroke="black" stroke-width="0.12" data-latitude="39"/>
+<path d="M105.9596 64.9791 L106.1690 69.7745" fill="none" stroke="black" stroke-width="0.28" data-latitude="40"/>
+<text transform="translate(104.4592 73.9530) rotate(-2.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">40</text>
+<path d="M105.5759 64.9925 L105.6361 67.2917" fill="none" stroke="black" stroke-width="0.12" data-latitude="41"/>
+<path d="M105.1920 64.9992 L105.2121 67.2991" fill="none" stroke="black" stroke-width="0.12" data-latitude="42"/>
+<path d="M104.8080 64.9992 L104.7879 67.2991" fill="none" stroke="black" stroke-width="0.12" data-latitude="43"/>
+<path d="M104.4241 64.9925 L104.3639 67.2917" fill="none" stroke="black" stroke-width="0.12" data-latitude="44"/>
+<path d="M104.0404 64.9791 L103.8833 68.5756" fill="none" stroke="black" stroke-width="0.2" data-latitude="45"/>
+<path d="M103.6569 64.9590 L103.5165 67.2547" fill="none" stroke="black" stroke-width="0.12" data-latitude="46"/>
+<path d="M103.2739 64.9322 L103.0934 67.2251" fill="none" stroke="black" stroke-width="0.12" data-latitude="47"/>
+<path d="M102.8914 64.8987 L102.6709 67.1881" fill="none" stroke="black" stroke-width="0.12" data-latitude="48"/>
+<path d="M102.5095 64.8586 L102.2492 67.1438" fill="none" stroke="black" stroke-width="0.12" data-latitude="49"/>
+<path d="M102.1284 64.8118 L101.5019 69.5707" fill="none" stroke="black" stroke-width="0.28" data-latitude="50"/>
+<text transform="translate(99.0925 73.3889) rotate(7.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">50</text>
+<path d="M101.7482 64.7583 L101.4082 67.0331" fill="none" stroke="black" stroke-width="0.12" data-latitude="51"/>
+<path d="M101.3690 64.6983 L100.9893 66.9667" fill="none" stroke="black" stroke-width="0.12" data-latitude="52"/>
+<path d="M100.9908 64.6316 L100.5717 66.8931" fill="none" stroke="black" stroke-width="0.12" data-latitude="53"/>
+<path d="M100.6139 64.5583 L100.1554 66.8122" fill="none" stroke="black" stroke-width="0.12" data-latitude="54"/>
+<path d="M100.2383 64.4785 L99.4591 67.9932" fill="none" stroke="black" stroke-width="0.2" data-latitude="55"/>
+<path d="M99.8642 64.3921 L99.3273 66.6286" fill="none" stroke="black" stroke-width="0.12" data-latitude="56"/>
+<path d="M99.4916 64.2992 L98.9158 66.5260" fill="none" stroke="black" stroke-width="0.12" data-latitude="57"/>
+<path d="M99.1208 64.1999 L98.5061 66.4162" fill="none" stroke="black" stroke-width="0.12" data-latitude="58"/>
+<path d="M98.7517 64.0940 L98.0984 66.2993" fill="none" stroke="black" stroke-width="0.12" data-latitude="59"/>
+<path d="M98.3845 63.9818 L96.9411 68.5596" fill="none" stroke="black" stroke-width="0.28" data-latitude="60"/>
+<text transform="translate(93.9053 71.9014) rotate(17.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">60</text>
+<path d="M98.0193 63.8631 L97.2895 66.0443" fill="none" stroke="black" stroke-width="0.12" data-latitude="61"/>
+<path d="M97.6562 63.7381 L96.8885 65.9062" fill="none" stroke="black" stroke-width="0.12" data-latitude="62"/>
+<path d="M97.2954 63.6068 L96.4900 65.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="63"/>
+<path d="M96.9370 63.4692 L96.0940 65.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="64"/>
+<path d="M96.5810 63.3253 L95.2033 66.6513" fill="none" stroke="black" stroke-width="0.2" data-latitude="65"/>
+<path d="M185.2425 71.1371 C181.7952 73.2496 177.9891 74.7106 174.0138 75.4474 C170.0384 76.1842 165.9616 76.1842 161.9862 75.4474 C158.0109 74.7106 154.2048 73.2496 150.7575 71.1371 C150.0530 70.7054 149.4549 70.1205 149.0074 69.4258 C148.5600 68.7312 148.2748 67.9447 148.1731 67.1247 C148.0714 66.3047 148.1557 65.4723 148.4199 64.6894 C148.6840 63.9065 149.1211 63.1932 149.6988 62.6024 C150.2765 62.0116 150.9798 61.5586 151.7566 61.2770 C152.5334 60.9953 153.3637 60.8923 154.1857 60.9756 C155.0078 61.0589 155.8005 61.3264 156.5050 61.7581 C158.8032 63.1664 161.3406 64.1404 163.9908 64.6316 C166.6410 65.1228 169.3590 65.1228 172.0092 64.6316 C174.6594 64.1404 177.1968 63.1664 179.4950 61.7581 C180.1995 61.3264 180.9922 61.0589 181.8143 60.9756 C182.6363 60.8923 183.4666 60.9953 184.2434 61.2770 C185.0202 61.5586 185.7235 62.0116 186.3012 62.6024 C186.8789 63.1932 187.3160 63.9065 187.5801 64.6894 C187.8443 65.4723 187.9286 66.3047 187.8269 67.1247 C187.7252 67.9447 187.4400 68.7312 186.9926 69.4258 C186.5451 70.1205 185.9470 70.7054 185.2425 71.1371 Z" fill="none" stroke="black" stroke-width="0.1"/>
+<path d="M176.4190 63.3253 L178.2559 67.7600" fill="none" stroke="black" stroke-width="0.28" data-latitude="20"/>
+<text transform="translate(178.0784 72.2713) rotate(-22.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">20</text>
+<path d="M176.0630 63.4692 L176.9060 65.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="21"/>
+<path d="M175.7046 63.6068 L176.5100 65.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="22"/>
+<path d="M175.3438 63.7381 L176.1115 65.9062" fill="none" stroke="black" stroke-width="0.12" data-latitude="23"/>
+<path d="M174.9807 63.8631 L175.7105 66.0443" fill="none" stroke="black" stroke-width="0.12" data-latitude="24"/>
+<path d="M174.6155 63.9818 L175.6981 67.4152" fill="none" stroke="black" stroke-width="0.2" data-latitude="25"/>
+<path d="M174.2483 64.0940 L174.9016 66.2993" fill="none" stroke="black" stroke-width="0.12" data-latitude="26"/>
+<path d="M173.8792 64.1999 L174.4939 66.4162" fill="none" stroke="black" stroke-width="0.12" data-latitude="27"/>
+<path d="M173.5084 64.2992 L174.0842 66.5260" fill="none" stroke="black" stroke-width="0.12" data-latitude="28"/>
+<path d="M173.1358 64.3921 L173.6727 66.6286" fill="none" stroke="black" stroke-width="0.12" data-latitude="29"/>
+<path d="M172.7617 64.4785 L173.8006 69.1647" fill="none" stroke="black" stroke-width="0.28" data-latitude="30"/>
+<text transform="translate(172.8424 73.5767) rotate(-12.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">30</text>
+<path d="M172.3861 64.5583 L172.8446 66.8122" fill="none" stroke="black" stroke-width="0.12" data-latitude="31"/>
+<path d="M172.0092 64.6316 L172.4283 66.8931" fill="none" stroke="black" stroke-width="0.12" data-latitude="32"/>
+<path d="M171.6310 64.6983 L172.0107 66.9667" fill="none" stroke="black" stroke-width="0.12" data-latitude="33"/>
+<path d="M171.2518 64.7583 L171.5918 67.0331" fill="none" stroke="black" stroke-width="0.12" data-latitude="34"/>
+<path d="M170.8716 64.8118 L171.3415 68.3810" fill="none" stroke="black" stroke-width="0.2" data-latitude="35"/>
+<path d="M170.4905 64.8586 L170.7508 67.1438" fill="none" stroke="black" stroke-width="0.12" data-latitude="36"/>
+<path d="M170.1086 64.8987 L170.3291 67.1881" fill="none" stroke="black" stroke-width="0.12" data-latitude="37"/>
+<path d="M169.7261 64.9322 L169.9066 67.2251" fill="none" stroke="black" stroke-width="0.12" data-latitude="38"/>
+<path d="M169.3431 64.9590 L169.4835 67.2547" fill="none" stroke="black" stroke-width="0.12" data-latitude="39"/>
+<path d="M168.9596 64.9791 L169.1690 69.7745" fill="none" stroke="black" stroke-width="0.28" data-latitude="40"/>
+<text transform="translate(167.4592 73.9530) rotate(-2.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">40</text>
+<path d="M168.5759 64.9925 L168.6361 67.2917" fill="none" stroke="black" stroke-width="0.12" data-latitude="41"/>
+<path d="M168.1920 64.9992 L168.2121 67.2991" fill="none" stroke="black" stroke-width="0.12" data-latitude="42"/>
+<path d="M167.8080 64.9992 L167.7879 67.2991" fill="none" stroke="black" stroke-width="0.12" data-latitude="43"/>
+<path d="M167.4241 64.9925 L167.3639 67.2917" fill="none" stroke="black" stroke-width="0.12" data-latitude="44"/>
+<path d="M167.0404 64.9791 L166.8833 68.5756" fill="none" stroke="black" stroke-width="0.2" data-latitude="45"/>
+<path d="M166.6569 64.9590 L166.5165 67.2547" fill="none" stroke="black" stroke-width="0.12" data-latitude="46"/>
+<path d="M166.2739 64.9322 L166.0934 67.2251" fill="none" stroke="black" stroke-width="0.12" data-latitude="47"/>
+<path d="M165.8914 64.8987 L165.6709 67.1881" fill="none" stroke="black" stroke-width="0.12" data-latitude="48"/>
+<path d="M165.5095 64.8586 L165.2492 67.1438" fill="none" stroke="black" stroke-width="0.12" data-latitude="49"/>
+<path d="M165.1284 64.8118 L164.5019 69.5707" fill="none" stroke="black" stroke-width="0.28" data-latitude="50"/>
+<text transform="translate(162.0925 73.3889) rotate(7.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">50</text>
+<path d="M164.7482 64.7583 L164.4082 67.0331" fill="none" stroke="black" stroke-width="0.12" data-latitude="51"/>
+<path d="M164.3690 64.6983 L163.9893 66.9667" fill="none" stroke="black" stroke-width="0.12" data-latitude="52"/>
+<path d="M163.9908 64.6316 L163.5717 66.8931" fill="none" stroke="black" stroke-width="0.12" data-latitude="53"/>
+<path d="M163.6139 64.5583 L163.1554 66.8122" fill="none" stroke="black" stroke-width="0.12" data-latitude="54"/>
+<path d="M163.2383 64.4785 L162.4591 67.9932" fill="none" stroke="black" stroke-width="0.2" data-latitude="55"/>
+<path d="M162.8642 64.3921 L162.3273 66.6286" fill="none" stroke="black" stroke-width="0.12" data-latitude="56"/>
+<path d="M162.4916 64.2992 L161.9158 66.5260" fill="none" stroke="black" stroke-width="0.12" data-latitude="57"/>
+<path d="M162.1208 64.1999 L161.5061 66.4162" fill="none" stroke="black" stroke-width="0.12" data-latitude="58"/>
+<path d="M161.7517 64.0940 L161.0984 66.2993" fill="none" stroke="black" stroke-width="0.12" data-latitude="59"/>
+<path d="M161.3845 63.9818 L159.9411 68.5596" fill="none" stroke="black" stroke-width="0.28" data-latitude="60"/>
+<text transform="translate(156.9053 71.9014) rotate(17.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">60</text>
+<path d="M161.0193 63.8631 L160.2895 66.0443" fill="none" stroke="black" stroke-width="0.12" data-latitude="61"/>
+<path d="M160.6562 63.7381 L159.8885 65.9062" fill="none" stroke="black" stroke-width="0.12" data-latitude="62"/>
+<path d="M160.2954 63.6068 L159.4900 65.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="63"/>
+<path d="M159.9370 63.4692 L159.0940 65.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="64"/>
+<path d="M159.5810 63.3253 L158.2033 66.6513" fill="none" stroke="black" stroke-width="0.2" data-latitude="65"/>
+<text transform="translate(15.0000 85.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Three equal scales. Cut one out along the outer line. / Trois échelles identiques. En découper une sur le trait extérieur.</text>
+<text transform="translate(15.0000 95.0000) rotate(0.0000)" font-size="4.2" font-family="Helvetica, Arial, sans-serif">Where it goes, 1:1, seen from the west / Sa place, 1:1, vue de l'ouest</text>
+<path d="M79.2425 150.1371 C75.7952 152.2496 71.9891 153.7106 68.0138 154.4474 C64.0384 155.1842 59.9616 155.1842 55.9862 154.4474 C52.0109 153.7106 48.2048 152.2496 44.7575 150.1371 C43.9344 149.6327 43.2585 148.9204 42.7978 148.0720 C42.3371 147.2235 42.1079 146.2688 42.1332 145.3036 C42.1584 144.3385 42.4373 143.3970 42.9418 142.5739 C43.4462 141.7507 44.1585 141.0748 45.0069 140.6141 C45.8554 140.1534 46.8101 139.9242 47.7753 139.9495 C48.7404 139.9748 49.6818 140.2536 50.5050 140.7581 C52.8032 142.1664 55.3406 143.1404 57.9908 143.6316 C60.6410 144.1228 63.3590 144.1228 66.0092 143.6316 C68.6594 143.1404 71.1968 142.1664 73.4950 140.7581 C74.3182 140.2536 75.2596 139.9748 76.2247 139.9495 C77.1899 139.9242 78.1446 140.1534 78.9931 140.6141 C79.8415 141.0748 80.5538 141.7507 81.0582 142.5739 C81.5627 143.3970 81.8416 144.3385 81.8668 145.3036 C81.8921 146.2688 81.6629 147.2235 81.2022 148.0720 C80.7415 148.9204 80.0656 149.6327 79.2425 150.1371 Z" fill="none" stroke="black" stroke-width="0.1"/>
+<path d="M70.4190 142.3253 L72.2559 146.7600" fill="none" stroke="black" stroke-width="0.28" data-latitude="20"/>
+<text transform="translate(72.0784 151.2713) rotate(-22.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">20</text>
+<path d="M70.0630 142.4692 L70.9060 144.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="21"/>
+<path d="M69.7046 142.6068 L70.5100 144.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="22"/>
+<path d="M69.3438 142.7381 L70.1115 144.9062" fill="none" stroke="black" stroke-width="0.12" data-latitude="23"/>
+<path d="M68.9807 142.8631 L69.7105 145.0443" fill="none" stroke="black" stroke-width="0.12" data-latitude="24"/>
+<path d="M68.6155 142.9818 L69.6981 146.4152" fill="none" stroke="black" stroke-width="0.2" data-latitude="25"/>
+<path d="M68.2483 143.0940 L68.9016 145.2993" fill="none" stroke="black" stroke-width="0.12" data-latitude="26"/>
+<path d="M67.8792 143.1999 L68.4939 145.4162" fill="none" stroke="black" stroke-width="0.12" data-latitude="27"/>
+<path d="M67.5084 143.2992 L68.0842 145.5260" fill="none" stroke="black" stroke-width="0.12" data-latitude="28"/>
+<path d="M67.1358 143.3921 L67.6727 145.6286" fill="none" stroke="black" stroke-width="0.12" data-latitude="29"/>
+<path d="M66.7617 143.4785 L67.8006 148.1647" fill="none" stroke="black" stroke-width="0.28" data-latitude="30"/>
+<text transform="translate(66.8424 152.5767) rotate(-12.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">30</text>
+<path d="M66.3861 143.5583 L66.8446 145.8122" fill="none" stroke="black" stroke-width="0.12" data-latitude="31"/>
+<path d="M66.0092 143.6316 L66.4283 145.8931" fill="none" stroke="black" stroke-width="0.12" data-latitude="32"/>
+<path d="M65.6310 143.6983 L66.0107 145.9667" fill="none" stroke="black" stroke-width="0.12" data-latitude="33"/>
+<path d="M65.2518 143.7583 L65.5918 146.0331" fill="none" stroke="black" stroke-width="0.12" data-latitude="34"/>
+<path d="M64.8716 143.8118 L65.3415 147.3810" fill="none" stroke="black" stroke-width="0.2" data-latitude="35"/>
+<path d="M64.4905 143.8586 L64.7508 146.1438" fill="none" stroke="black" stroke-width="0.12" data-latitude="36"/>
+<path d="M64.1086 143.8987 L64.3291 146.1881" fill="none" stroke="black" stroke-width="0.12" data-latitude="37"/>
+<path d="M63.7261 143.9322 L63.9066 146.2251" fill="none" stroke="black" stroke-width="0.12" data-latitude="38"/>
+<path d="M63.3431 143.9590 L63.4835 146.2547" fill="none" stroke="black" stroke-width="0.12" data-latitude="39"/>
+<path d="M62.9596 143.9791 L63.1690 148.7745" fill="none" stroke="black" stroke-width="0.28" data-latitude="40"/>
+<text transform="translate(61.4592 152.9530) rotate(-2.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">40</text>
+<path d="M62.5759 143.9925 L62.6361 146.2917" fill="none" stroke="black" stroke-width="0.12" data-latitude="41"/>
+<path d="M62.1920 143.9992 L62.2121 146.2991" fill="none" stroke="black" stroke-width="0.12" data-latitude="42"/>
+<path d="M61.8080 143.9992 L61.7879 146.2991" fill="none" stroke="black" stroke-width="0.12" data-latitude="43"/>
+<path d="M61.4241 143.9925 L61.3639 146.2917" fill="none" stroke="black" stroke-width="0.12" data-latitude="44"/>
+<path d="M61.0404 143.9791 L60.8833 147.5756" fill="none" stroke="black" stroke-width="0.2" data-latitude="45"/>
+<path d="M60.6569 143.9590 L60.5165 146.2547" fill="none" stroke="black" stroke-width="0.12" data-latitude="46"/>
+<path d="M60.2739 143.9322 L60.0934 146.2251" fill="none" stroke="black" stroke-width="0.12" data-latitude="47"/>
+<path d="M59.8914 143.8987 L59.6709 146.1881" fill="none" stroke="black" stroke-width="0.12" data-latitude="48"/>
+<path d="M59.5095 143.8586 L59.2492 146.1438" fill="none" stroke="black" stroke-width="0.12" data-latitude="49"/>
+<path d="M59.1284 143.8118 L58.5019 148.5707" fill="none" stroke="black" stroke-width="0.28" data-latitude="50"/>
+<text transform="translate(56.0925 152.3889) rotate(7.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">50</text>
+<path d="M58.7482 143.7583 L58.4082 146.0331" fill="none" stroke="black" stroke-width="0.12" data-latitude="51"/>
+<path d="M58.3690 143.6983 L57.9893 145.9667" fill="none" stroke="black" stroke-width="0.12" data-latitude="52"/>
+<path d="M57.9908 143.6316 L57.5717 145.8931" fill="none" stroke="black" stroke-width="0.12" data-latitude="53"/>
+<path d="M57.6139 143.5583 L57.1554 145.8122" fill="none" stroke="black" stroke-width="0.12" data-latitude="54"/>
+<path d="M57.2383 143.4785 L56.4591 146.9932" fill="none" stroke="black" stroke-width="0.2" data-latitude="55"/>
+<path d="M56.8642 143.3921 L56.3273 145.6286" fill="none" stroke="black" stroke-width="0.12" data-latitude="56"/>
+<path d="M56.4916 143.2992 L55.9158 145.5260" fill="none" stroke="black" stroke-width="0.12" data-latitude="57"/>
+<path d="M56.1208 143.1999 L55.5061 145.4162" fill="none" stroke="black" stroke-width="0.12" data-latitude="58"/>
+<path d="M55.7517 143.0940 L55.0984 145.2993" fill="none" stroke="black" stroke-width="0.12" data-latitude="59"/>
+<path d="M55.3845 142.9818 L53.9411 147.5596" fill="none" stroke="black" stroke-width="0.28" data-latitude="60"/>
+<text transform="translate(50.9053 150.9014) rotate(17.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">60</text>
+<path d="M55.0193 142.8631 L54.2895 145.0443" fill="none" stroke="black" stroke-width="0.12" data-latitude="61"/>
+<path d="M54.6562 142.7381 L53.8885 144.9062" fill="none" stroke="black" stroke-width="0.12" data-latitude="62"/>
+<path d="M54.2954 142.6068 L53.4900 144.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="63"/>
+<path d="M53.9370 142.4692 L53.0940 144.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="64"/>
+<path d="M53.5810 142.3253 L52.2033 145.6513" fill="none" stroke="black" stroke-width="0.2" data-latitude="65"/>
+<path d="M80.3000 122.0000 C80.3000 125.2123 79.4544 128.3680 77.8483 131.1500 C76.2421 133.9320 73.9320 136.2421 71.1500 137.8483 C68.3680 139.4544 65.2123 140.3000 62.0000 140.3000 C58.7877 140.3000 55.6320 139.4544 52.8500 137.8483 C50.0680 136.2421 47.7579 133.9320 46.1517 131.1500 C44.5456 128.3680 43.7000 125.2123 43.7000 122.0000 C43.7000 118.7877 44.5456 115.6320 46.1517 112.8500 C47.7579 110.0680 50.0680 107.7579 52.8500 106.1517 C55.6320 104.5456 58.7877 103.7000 62.0000 103.7000 C65.2123 103.7000 68.3680 104.5456 71.1500 106.1517 C73.9320 107.7579 76.2421 110.0680 77.8483 112.8500 C79.4544 115.6320 80.3000 118.7877 80.3000 122.0000 Z" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M71.0000 122.0000 C71.0000 123.5798 70.5841 125.1318 69.7942 126.5000 C69.0043 127.8682 67.8682 129.0043 66.5000 129.7942 C65.1318 130.5841 63.5798 131.0000 62.0000 131.0000 C60.4202 131.0000 58.8682 130.5841 57.5000 129.7942 C56.1318 129.0043 54.9957 127.8682 54.2058 126.5000 C53.4159 125.1318 53.0000 123.5798 53.0000 122.0000 C53.0000 120.4202 53.4159 118.8682 54.2058 117.5000 C54.9957 116.1318 56.1318 114.9957 57.5000 114.2058 C58.8682 113.4159 60.4202 113.0000 62.0000 113.0000 C63.5798 113.0000 65.1318 113.4159 66.5000 114.2058 C67.8682 114.9957 69.0043 116.1318 69.7942 117.5000 C70.5841 118.8682 71.0000 120.4202 71.0000 122.0000 Z" fill="none" stroke="black" stroke-width="0.2"/>
+<path d="M58.0000 122.0000 L66.0000 122.0000" fill="none" stroke="black" stroke-width="0.12"/>
+<path d="M62.0000 118.0000 L62.0000 126.0000" fill="none" stroke="black" stroke-width="0.12"/>
+<path d="M17.0000 157.0000 L107.0000 157.0000" fill="none" stroke="black" stroke-width="0.35"/>
+<path d="M59.8147 144.6950 L57.9048 141.5763 L58.1911 134.4295 L63.3672 134.9279 L62.2846 141.9980 Z" fill="none" stroke="black" stroke-width="0.2"/>
+<text transform="translate(16.0000 113.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">pole / pôle</text>
+<text transform="translate(82.0000 113.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">equator / équateur</text>
+<text transform="translate(17.0000 162.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">top of the azimuth plate B02 / dessus de la plaque d'azimut B02</text>
+<text transform="translate(112.0000 104.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Large circle: round recess of the west cheek, 36.6 mm.</text>
+<text transform="translate(112.0000 109.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Small circle: head of the pivot screw.</text>
+<text transform="translate(112.0000 114.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">The pointer is drawn at 48°.</text>
+<text transform="translate(112.0000 119.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif"></text>
+<text transform="translate(112.0000 124.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Grand cercle : lamage rond de la joue ouest, 36,6 mm.</text>
+<text transform="translate(112.0000 129.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Petit cercle : tête de la vis du pivot.</text>
+<text transform="translate(112.0000 134.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">L'aiguille est dessinée à 48°.</text>
+<text transform="translate(15.0000 178.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">1. Print this sheet at 100 %. Check the 100 mm line with a ruler.</text>
+<text transform="translate(15.0000 183.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">2. Cut out one scale. Glue it on the printed plate P10: both have the same outline.</text>
+<text transform="translate(15.0000 188.4000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">3. Stick the plate on the outside of the west cheek with double tape: 2 mm above the azimuth plate, and 3.7 mm from</text>
+<text transform="translate(19.0000 193.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">the round recess all along. The middle (42.5°) is then straight below the pivot, and 20 is on the equator side.</text>
+<text transform="translate(15.0000 198.8000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">4. Turn the altitude wheel down to the low stop (19.7°). Turn the pointer P11 on its screw head until it stands just before</text>
+<text transform="translate(19.0000 204.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">the 20 line. It turns with the cradle from now on.</text>
+<text transform="translate(15.0000 209.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">This scale is for the first setting only, to about 1° (estimate). The polar alignment does the rest.</text>
+<text transform="translate(15.0000 214.4000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif"></text>
+<text transform="translate(15.0000 219.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">1. Imprimer cette feuille à 100 %. Vérifier le trait de 100 mm avec un réglet.</text>
+<text transform="translate(15.0000 224.8000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">2. Découper une échelle. La coller sur la plaque imprimée P10 : les deux ont le même contour.</text>
+<text transform="translate(15.0000 230.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">3. Fixer la plaque sur l'extérieur de la joue ouest avec du ruban double face : à 2 mm au-dessus de la plaque d'azimut,</text>
+<text transform="translate(19.0000 235.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">et à 3,7 mm du lamage rond sur toute la longueur. Le milieu (42,5°) est alors juste sous le pivot, et le 20 est côté équateur.</text>
+<text transform="translate(15.0000 240.4000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">4. Descendre avec le volant d'altitude jusqu'à la butée basse (19,7°). Tourner l'aiguille P11 sur la tête de sa vis pour qu'elle soit</text>
+<text transform="translate(19.0000 245.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">juste avant le trait 20. Elle tourne ensuite avec le berceau.</text>
+<text transform="translate(15.0000 250.8000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Cette échelle sert seulement au premier réglage, à 1° près environ (estimation). La mise en station fait le reste.</text>
+</svg>
