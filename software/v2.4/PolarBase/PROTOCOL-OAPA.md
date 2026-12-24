@@ -5,6 +5,11 @@ corrects polar alignment. The OAPA firmware in this repository is one implementa
 any device that answers the commands below can be driven by the same host, without
 having to look like the OAPA firmware or report its version numbers.
 
+> **In the HEMY base** four things differ. An unknown command answers `error: unknown command`,
+> and over TCP it closes the link. `$H` is refused. The motor settings of the host (`CX600`,
+> `SX16`…) and its backlash and factors are acknowledged and not used. After a STOP, the board
+> starts no alignment before the host connects again (`$B=`, `$M=`) or asks for one (`$A=1`, `$C=1`).
+
 ## Transport
 
 - USB serial: 115200 baud, 8N1.

@@ -329,13 +329,15 @@ void ninaStart() {
   ninaStartPending = true;
 }
 
-void stoppedByPerson(uint32_t nowMs) {
-  if (ninaFeeding() || ninaStartPending || ninaCalibrateRequested || nina.streaming(nowMs)) personStopped = true;
+// Only when a run is there or about to start: a STOP of a hand move must not block the next alignment.
+void stoppedByPerson() {
+  if (ninaFeeding() || ninaStartPending || ninaCalibrateRequested) personStopped = true;
   ninaStartPending = ninaStartAfterCalibration = ninaCalibrateRequested = false;
 }
 
 bool pcGone() {
   bool something = relative.moving() || ninaFeeding() || ninaStartPending;
+  if (ninaFeeding() || ninaStartPending) nina = ninabridge::NinaSource();  // N.I.N.A. comes back by itself: its next reading starts again
   ninaStartPending = ninaStartAfterCalibration = ninaCalibrateRequested = false;
   relative.stopByUser("the PC is gone");
   if (ninaDriving()) alignment.stopBySource("the PC is gone");
@@ -346,6 +348,7 @@ bool pcGone() {
 uint32_t pcSilenceMs() { return relative.moving() ? kPcSilenceMoveMs : ninaFeeding() ? kPcSilenceRunMs : 0; }
 
 void ninaStop() {
+  newRunAllowed();  // "Controller aligns" switched off: when it comes back, it is meant
   ninaStartPending = false;
   ninaStartAfterCalibration = false;
   if (ninaDriving()) alignment.stopByUser();
@@ -475,7 +478,7 @@ const char *tick(uint32_t nowMs, bool ninaActive, long stepsX, long stepsY, bool
     trackerReadingTaken = false;
   }
   if (shared::takeLoopStopRequest()) {
-    stoppedByPerson(nowMs);
+    stoppedByPerson();
     alignment.stopByUser();
     calibration.stopByUser();
     relative.stopByUser();  // HEMY: without it, STOP let the second axis of a $R= move start

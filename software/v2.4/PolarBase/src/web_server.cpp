@@ -143,12 +143,14 @@ void begin(const char *fwVersion, const char *board, const char *imageMark) {
       req->send(403, "text/plain", "use the page of the base");
       return;
     }
-    if (req->method() != HTTP_GET && !netrules::ownHost(req->host().c_str(), net::hostname())) {
-      req->send(403, "text/plain", "open the page by the address of the base or by its name with .local");
-      return;
-    }
     // Saving in flash stops the processor for some milliseconds: not while a motor turns.
     bool stop = req->url() == "/api/stop" || req->url() == "/api/loop/stop";
+    if (req->method() != HTTP_GET && !stop && !netrules::ownHost(req->host().c_str(), net::hostname())) {
+      char text[120];
+      std::snprintf(text, sizeof text, "open the page at http://%s.local or by the address of the base (192.168.4.1 on its own network)", net::hostname());
+      req->send(403, "text/plain", text);
+      return;
+    }
     if (req->method() != HTTP_GET && !stop && shared::read().running) {
       req->send(409, "text/plain", "wait until the motors stand still, or press STOP");
       return;

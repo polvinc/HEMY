@@ -528,6 +528,25 @@ TEST(Stop_lasts_until_the_pc_starts_again) {
   for (int i = 0; i < 4; ++i) { usb("$E=14,-11"); spin(4); }
   CHECK(steps() == m);
 }
+TEST(A_stop_of_a_hand_move_does_not_block_the_next_alignment) {
+  fresh(); usb("$B=X,O,0,0"); usb("$M=30");
+  usb("$J=G91G21X9000F2000"); spin(1); usb("!"); spin(3);
+  long m = steps();
+  for (int i = 0; i < 6; ++i) { usb("$E=14,-11"); spin(4); }
+  CHECK(steps() != m);
+}
+TEST(An_alignment_goes_on_after_a_short_loss_of_the_network) {
+  fresh(); openTcp();
+  double a0 = g_az.degrees(), h0 = g_alt.degrees(), e = 99;
+  tcp("$M=30"); tcp("$T=1");
+  for (int i = 0; i < 70 && e > 1; ++i) {
+    double x = 25 - arcmin(g_az, a0), y = -20 - arcmin(g_alt, h0);
+    char c[60]; snprintf(c, sizeof c, "$E=%.3f,%.3f", x, y); tcp(c); spin(1);
+    if (i == 6) { g_tcp.open = false; spin(2); openTcp(); }   // TPPA opens the link again by itself
+    spin(4); e = std::hypot(25 - arcmin(g_az, a0), -20 - arcmin(g_alt, h0));
+  }
+  CHECK(e <= 1 && logged("closed the link"));
+}
 TEST(A_relative_move_says_when_it_did_not_arrive) {
   for (const char *c : {"$R=0,10", "$R=10,0", "$R=10,10"}) for (bool back : {false, true}) {
     fresh(); spin(1); powerOff(); if (back) powerOn();

@@ -287,7 +287,7 @@ String dispatchSerialLine(String line, bool fromUsb) {
   if (lineRefused) return "error: unknown command";
   if (kind == hemy::LineKind::Stop) {
     line = "!";
-    loopservice::stoppedByPerson(millis());
+    loopservice::stoppedByPerson();
   }
   bool directMove = line.length() > 1 && axisByLetter(line.charAt(0)) != nullptr &&
                     (isdigit(line.charAt(1)) || line.charAt(1) == '-');
@@ -418,7 +418,7 @@ void configureDrivers(int maX, int maY) {
   }
 }
 
-const char kImageMark[] = "HEMY-IMAGE:" FW_BOARD;  // HEMY: see ota::lookForMark()
+const char kImageMark[] = "HEMY-IMAGE:" FW_BOARD;  // HEMY: see ota::lookForMark(). Never change it: older firmware looks for it
 
 void setup() {
   base::motorsOff(ENABLE_PIN);  // HEMY: first of all, no current in the motors

@@ -27,7 +27,7 @@ void ninaStop();
 void motionRefused(const char *why);  // HEMY: a leg was refused (soft limit, unknown position): the run ends
 bool pcGone();                         // HEMY: the PC is silent or has left: nothing it feeds may go on. true = something was
 uint32_t pcSilenceMs();               // HEMY: silence allowed to the PC during the move just started, 0 = not its move
-void stoppedByPerson(uint32_t nowMs); // HEMY: "!" or STOP: no new run until the PC asks for one again
+void stoppedByPerson();               // HEMY: "!" or STOP: no new run until the PC asks for one again
 void ninaUserMotion();  // a jog or STOP from N.I.N.A. ends a run N.I.N.A. is feeding
 size_t ninaStatus(char *out, size_t len);
 // $R=: a relative move in arcminutes on both axes with the board's factors and backlash
