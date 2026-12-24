@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""tools/hemy_base.py against the simulated base (build/base-sim), by network and by serial port."""
+import os, re, socket, subprocess, sys
+here = os.path.dirname(os.path.abspath(__file__))
+
+
+def free():
+    s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
+
+
+tcp, control = free(), free()
+sim = subprocess.Popen([os.path.join(here, "build/base-sim"), str(tcp), str(control)], stdout=subprocess.PIPE, text=True)
+bad = 0
+try:
+    for line in sim.stdout:
+        m = re.match(r"base-sim ready, serial port (\S+)", line)
+        if m: break
+    links = {"network": ["--host", "127.0.0.1", "--tcp-port", str(tcp)], "serial": ["--port", m.group(1)]}
+
+    def check(link, words, code, expected):
+        global bad
+        r = subprocess.run([sys.executable, "-I", os.path.join(here, "../tools/hemy_base.py")] + links[link] + words, capture_output=True, text=True, timeout=30)
+        text = r.stdout + r.stderr
+        ok = r.returncode == code and re.search(expected, text) is not None
+        if not ok: bad += 1; print("FAIL", link, words, r.returncode, text.strip()[:200])
+
+    check("network", ["status"], 0, r"pos: unknown")
+    check("network", ["wifi"], 1, r"^error")            # the key of the network is given on USB only
+    check("serial", ["wifi"], 0, r"^WIFI")
+    check("serial", ["middle", "48.5"], 0, r"^ok")
+    check("network", ["status"], 0, r"(?s)pos: known.*alt: 48\.5")
+    check("serial", ["turn", "x", "-0.25"], 1, r"^error")  # bench mode is off
+    check("serial", ["service", "on"], 0, r"^ok")
+    check("serial", ["turn", "x", "-0.25"], 0, r"^ok")
+    check("network", ["stop"], 0, r"^ok")
+    check("serial", ["turn", "z", "1"], 1, r"^error")
+    check("serial", ["middle", "95"], 1, r"^error")
+    check("network", ["nonsense"], 1, r"unknown command")
+    print("tool: %d failed checks" % bad)
+finally:
+    sim.kill()
+sys.exit(1 if bad else 0)

@@ -1,0 +1,4 @@
+.pio/
+src/web_assets.h
+tests/build/
+__pycache__/
