@@ -295,7 +295,7 @@ def build():
         place('PJ-063AH', ref, 'PJ-063AH', x, -36.3, bottom=True, rot=180, padnets={'1': nt, '2': 'GND', 'MP1': 'GND', 'MP2': 'GND'},
               fields={'Manufacturer': 'Same Sky', 'MPN': 'PJ-063AH', 'LCSC': 'C22434582'})
     # fuses below the board, behind the jacks: pad 1 (+12 V) on the left, pad 2 next to the centre pin of the jack
-    for ref, x, y, nt in (('F1', 1.5, -33.75, 'J3P'), ('F2', 17.5, -33.7, 'J4P')):
+    for ref, x, y, nt in (('F4', 1.5, -33.75, 'J3P'), ('F5', 17.5, -33.7, 'J4P')):
         place('Fuse_1206_JB12S', ref, '5A slow 63V', x, y, bottom=True, padnets={'1': '+12V', '2': nt}, fields={'Manufacturer': 'Yageo', 'MPN': 'JB12S5001R', 'LCSC': ''})
     place('WirePad_16AWG', 'W1', '+12V 16AWG red', 0.4, -31.0, padnets={'1': '+12V'})
     place('WirePad_16AWG', 'W2', 'GND 16AWG black', 5.0, -31.0, padnets={'1': 'GND'})
@@ -321,9 +321,9 @@ def build():
     zone('GND', F, [(-5.4, -47), (24, -47), (24, -28.5), (15.4, -28.5), (15.4, -36.3), (13.9, -36.3), (13.9, -41.3), (-5.4, -41.3)], 1, 'GND top front', CLR12)
     # top face, second way out of W2 for the ground current, joined to the bottom plane by six vias
     zone('GND', F, [(3.0, -28.5), (12.0, -28.5), (12.0, -31.2), (10.0, -33.0), (9.4, -34.5), (9.4, -37.4), (5.2, -37.4), (5.2, -35.0), (3.0, -35.0)], 2, 'GND top W2', CLR12)
-    # bottom face: +12 V only behind the jacks, from W1 to F1 and from six vias to F2
-    zone('+12V', B, [(-1.1, -28.5), (1.9, -28.5), (1.9, -32.0), (0.74, -32.7), (0.74, -34.765), (-1.1, -34.765)], 3, '+12V W1-F1', CLR12)
-    zone('+12V', B, box(12.0, -34.715, 16.74, -32.3), 3, '+12V F2', CLR12)
+    # bottom face: +12 V only behind the jacks, from W1 to F4 and from four vias to F5
+    zone('+12V', B, [(-1.1, -28.5), (1.9, -28.5), (1.9, -32.0), (0.74, -32.7), (0.74, -34.765), (-1.1, -34.765)], 3, '+12V W1-F4', CLR12)
+    zone('+12V', B, box(12.0, -34.715, 16.74, -32.3), 3, '+12V F5', CLR12)
     # bottom face: fuse to centre pin, one island per jack (it stays under the plastic rear part of the jack)
     zone('J3P', B, box(1.24, -37.3, 5.0, -32.735), 4, 'J3P', CLR12)
     zone('J4P', B, box(17.24, -37.3, 19.78, -32.685), 4, 'J4P', CLR12)
@@ -341,7 +341,7 @@ def build():
         v = pcbnew.PCB_VIA(bd); v.SetPosition(P(x, y)); v.SetDrill(mm(0.5)); v.SetWidth(mm(1.1)); v.SetNet(net(nt)); bd.Add(v)
     for x in (6.2, 7.35, 8.5):
         for y in (-35.85, -36.88): via('GND', x, y)                         # ground, W2 patch to the bottom plane
-    for x, y in ((14.65, -33.05), (14.65, -34.2), (13.5, -33.05), (13.5, -34.2)): via('+12V', x, y)      # to F2, 5 A
+    for x, y in ((14.65, -33.05), (14.65, -34.2), (13.5, -33.05), (13.5, -34.2)): via('+12V', x, y)      # to F5, 5 A
     for x, y in ((-4.35, -45.45), (0.6, -45.55), (5.4, -45.55), (13.6, -45.55), (18.4, -45.55), (21.8, -45.55), (21.8, -38.4), (21.8, -36.2)): via('GND', x, y)
 
     # ------------------------------------------------ silkscreen
@@ -368,7 +368,7 @@ def build():
     text('SQUARE SIDE = +', -14.0, -36.9, 1.0, BS); text('HEMY v2.x - prototype', -14.0, -38.3, 0.85, BS); text('NOT TESTED', -14.0, -40.4, 1.0, BS)
     text('+12V', -3.6, -30.1, 1.0, BS); text('W1', -1.98, -31.45, 0.8, BS)
     text('GND', 8.6, -30.1, 1.0, BS); text('W2', 7.75, -31.45, 0.8, BS)
-    text('F1 5A', 6.05, -34.3, 0.9, BS); text('F2', 21.7, -32.95, 1.0, BS); text('5A', 21.7, -34.35, 1.0, BS)
+    text('F4 5A', 6.05, -34.3, 0.9, BS); text('F5', 21.7, -32.95, 1.0, BS); text('5A', 21.7, -34.35, 1.0, BS)
     text('J3', 3.0, -38.6, 1.0, BS); text('J4', 16.0, -38.6, 1.0, BS)
     text('CENTRE +', 3.0, -40.1, 1.0, BS); text('CENTRE +', 16.0, -40.1, 1.0, BS)
     text('5.5x2.1 4A MAX', 9.5, -40.8, 0.9, BS, rot=90)

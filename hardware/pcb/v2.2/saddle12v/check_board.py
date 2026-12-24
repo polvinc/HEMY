@@ -35,13 +35,13 @@ out['edge'] = edge
 if len(sys.argv) > 1: json.dump(out, open(sys.argv[1], 'w'))
 
 NAMES = {('J2', '+'): 'XT60 + (square side)', ('J2', '-'): 'XT60 - (round side)', ('J2', 'MP1'): 'retention leg, isolated', ('J2', 'MP2'): 'retention leg, isolated',
-         ('F1', '1'): 'fuse, 12 V side', ('F1', '2'): 'fuse, jack side', ('F2', '1'): 'fuse, 12 V side', ('F2', '2'): 'fuse, jack side', ('W1', '1'): 'red wire', ('W2', '1'): 'black wire'}
+         ('F4', '1'): 'fuse, 12 V side', ('F4', '2'): 'fuse, jack side', ('F5', '1'): 'fuse, 12 V side', ('F5', '2'): 'fuse, jack side', ('W1', '1'): 'red wire', ('W2', '1'): 'black wire'}
 for j in ('J3', 'J4'): NAMES.update({(j, '1'): 'centre pin', (j, '2'): 'sleeve', (j, 'MP1'): 'shield tab', (j, 'MP2'): 'shield tab', (j, ''): 'plastic peg'})
 for h in ('H1', 'H2'): NAMES[(h, '')] = 'M2 screw'
-with open(os.path.join(HERE, 'saddle12v-netlist.md'), 'w') as f:
+with open(os.path.join(HERE, 'saddle12v-netlist.md'), 'w', encoding='utf-8') as f:
     w = f.write
     w('# Saddle 12 V board, kit v2.2 - netlist\n\n**Prototype. Never made, never tested.** Tables written by `check_board.py`, which reads `saddle12v.kicad_pcb`.\n\n')
-    w('Coordinates: saddle axes in mm. x to the right seen from outside, y to the rear, front face of the saddle at y = -50.\n\n## By net\n\n| Net | Pads |\n|---|---|\n')
+    w('Coordinates: saddle axes in mm. x to the right seen from outside, y to the rear, front face of the saddle at y = -50.\n\nF4 and F5 are the soldered 5 A fuses of the two jacks. F1, F2 and F3 are fuses inside the mount, and F0 is on the supply cable.\n\n## By net\n\n| Net | Pads |\n|---|---|\n')
     nets = {}
     for p in pads:
         if p['pin']: nets.setdefault(p['net'], []).append('%s.%s' % (p['ref'], p['pin']))
@@ -77,7 +77,7 @@ Seen from outside, connector under the board: **+ is on the left, x = -17.60, sq
 ## Assembly by hand
 
 1. **Before ordering**, hold the real XT60PW-F **under** a 1:1 print of the top face, pins up, nose to the front. The moulded **+** and the square side of the nose must fall on the square pad marked +.
-2. Solder F1 and F2 first, on the bottom face, while it is flat. The fuse side facing +12 V sits on wide copper: preheat the board to about 100 C, or use solder paste and a hot plate.
+2. Solder F4 and F5 first, on the bottom face, while it is flat. The fuse side facing +12 V sits on wide copper: preheat the board to about 100 C, or use solder paste and a hot plate.
 3. Fit J3 and J4 from the bottom face and solder on the top face. Sleeve and shield tabs have thermal spokes and solder normally.
    **Then cut the plastic peg of each jack flush with the top face.** The peg is 1.80 +/- 0.20 mm long and the board 1.6 mm thick: it stands about 0.2 mm proud (0.4 mm at worst, more on a thin board). The drawer has a pocket 0.6 mm deep for it, so cutting it is only a precaution.
 4. Fit J2 from the bottom face, with a mating XT60 plugged in to hold the contacts straight. The two pins have **no thermal spokes**: use a 60 W iron or more, a wide chisel tip, extra flux, and preheat to about 100 C. The solder must fill the hole. Solder the two thin retention legs as well: they take the pull when a plug is removed.
@@ -87,18 +87,18 @@ Seen from outside, connector under the board: **+ is on the left, x = -17.60, sq
 8. Before the first power-up: XT60 +, W1 and the 12 V side of both fuses must be connected; + to - must read open; no contact between the two retention legs of J2 and + or -; the centre of each jack must show the fuse only (about 0.03 ohm) to W1, and its sleeve must be connected to W2.
 9. First power-up with nothing plugged in and a supply limited to 0.5 A: measure +12 V on the **square** side of the XT60 against the round side, and on the **centre** of each jack against its sleeve. A minus sign on the meter means the polarity is reversed: stop.
 
-F1 and F2 are soldered fuses. To change one, take the drawer out and work from below.
+To change F4 or F5, take the drawer out and work from below. With kit v2.1, first free the SADDLE wires inside the mount.
 """)
-E = {'J2': ('Amass XT60PW-F, right-angle, female', 'Amass'), 'J3': ('DC jack 5.5 x 2.1 mm, 2.0 mm pin, 8 A', 'Same Sky'), 'F1': ('Fuse 1206, 5 A slow-blow, 63 V', 'Yageo')}
+E = {'J2': ('Amass XT60PW-F, right-angle, female', 'Amass'), 'J3': ('DC jack 5.5 x 2.1 mm, 2.0 mm pin, 8 A', 'Same Sky'), 'F4': ('Fuse 1206, 5 A slow-blow, 63 V', 'Yageo')}
 fps = {fp.GetReference(): fp for fp in b.GetFootprints()}; groups = {}
 for r, fp in sorted(fps.items()):
     if fp.HasField('MPN'): groups.setdefault((fp.GetFieldText('MPN'), fp.GetFieldText('Manufacturer'), fp.GetFieldText('LCSC')), []).append(r)
-with open(os.path.join(HERE, 'saddle12v-bom.csv'), 'w') as f:
+with open(os.path.join(HERE, 'saddle12v-bom.csv'), 'w', encoding='utf-8') as f:
     q = lambda *a: f.write(','.join('"%s"' % str(x).replace('"', "'") for x in a) + '\n')
     q('Ref', 'Value', 'Maker', 'Maker reference', 'Quantity', 'LCSC number', 'Note')
     notes = {'XT60PW-F': 'Some parts are moulded XT60PW-F20 (2 mm solder pins): check that they come through a 1.6 mm board', 'PJ-063AH': '', 'JB12S5001R': 'Not found at LCSC on 2026-12-23. Buy 2 spares'}
     for (mpn, mk, lc), refs in sorted(groups.items(), key=lambda t: t[1]): q(' '.join(refs), E[refs[0]][0], mk, mpn, len(refs), lc, notes[mpn])
-    q('W1', 'Silicone wire 16 AWG red, 0.30 m', '', '', 1, '', 'Off board, to the + of the XT30'); q('W2', 'Silicone wire 16 AWG black, 0.30 m', '', '', 1, '', 'Off board, to the - of the XT30')
-    q('-', 'XT30 male cable plug', 'Amass', '', 1, '', 'Off board, exact reference not chosen in the specification')
+    q('W1', 'Wire 16 AWG red, 0.30 m, 0.35 m without kit v2.1, copper, silicone insulation 200 C', '', '', 1, '', 'Off board, to the + of the XT30'); q('W2', 'Wire 16 AWG black, 0.30 m, 0.35 m without kit v2.1, copper, silicone insulation 200 C', '', '', 1, '', 'Off board, to the - of the XT30')
+    q('-', 'XT30 male cable plug', 'Amass', 'XT30U-M', 1, '', 'Off board, at the end of W1 and W2. With kit v2.1 buy none: use the male one of the pair of that kit')
     q('PCB', 'Bare board saddle12v rev P1, FR4 1.6 mm, 2 oz copper', '', 'saddle12v-gerbers.zip', 1, '', 'PROTOTYPE - never made or tested')
 print('netlist and parts list written')

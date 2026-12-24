@@ -4,14 +4,16 @@
 
 Coordinates: saddle axes in mm. x to the right seen from outside, y to the rear, front face of the saddle at y = -50.
 
+F4 and F5 are the soldered 5 A fuses of the two jacks. F1, F2 and F3 are fuses inside the mount, and F0 is on the supply cable.
+
 ## By net
 
 | Net | Pads |
 |---|---|
-| +12V | F1.1, F2.1, J2.+, W1.1 |
+| +12V | F4.1, F5.1, J2.+, W1.1 |
 | GND | J2.-, J3.2, J3.MP1, J3.MP2, J4.2, J4.MP1, J4.MP2, W2.1 |
-| J3P | F1.2, J3.1 |
-| J4P | F2.2, J4.1 |
+| J3P | F4.2, J3.1 |
+| J4P | F5.2, J4.1 |
 | unconnected-(J2-MP1) | J2.MP1 |
 | unconnected-(J2-MP2) | J2.MP2 |
 
@@ -19,10 +21,10 @@ Coordinates: saddle axes in mm. x to the right seen from outside, y to the rear,
 
 | Ref | Pad | Function | Net | x | y | Hole | Pad size | Part is on |
 |---|---|---|---|---|---|---|---|---|
-| F1 | 1 | fuse, 12 V side | +12V | -0.02 | -33.75 | - | 1.52 x 2.03 | bottom |
-| F1 | 2 | fuse, jack side | J3P | 3.02 | -33.75 | - | 1.52 x 2.03 | bottom |
-| F2 | 1 | fuse, 12 V side | +12V | 15.98 | -33.70 | - | 1.52 x 2.03 | bottom |
-| F2 | 2 | fuse, jack side | J4P | 19.02 | -33.70 | - | 1.52 x 2.03 | bottom |
+| F4 | 1 | fuse, 12 V side | +12V | -0.02 | -33.75 | - | 1.52 x 2.03 | bottom |
+| F4 | 2 | fuse, jack side | J3P | 3.02 | -33.75 | - | 1.52 x 2.03 | bottom |
+| F5 | 1 | fuse, 12 V side | +12V | 15.98 | -33.70 | - | 1.52 x 2.03 | bottom |
+| F5 | 2 | fuse, jack side | J4P | 19.02 | -33.70 | - | 1.52 x 2.03 | bottom |
 | H1 | - | M2 screw | none (not plated) | -4.00 | -33.00 | dia 2.3 | - | both faces |
 | H2 | - | M2 screw | none (not plated) | 10.00 | -33.00 | dia 2.3 | - | both faces |
 | J2 | + | XT60 + (square side) | +12V | -17.60 | -34.35 | dia 2.7 | 3.70 x 3.70 | bottom |
@@ -46,14 +48,14 @@ Coordinates: saddle axes in mm. x to the right seen from outside, y to the rear,
 
 | Area | Net | Face | mm2 | Pieces |
 |---|---|---|---|---|
-| +12V top | +12V | top | 261 | 1 |
 | GND top front | GND | top | 160 | 1 |
 | GND top W2 | GND | top | 45 | 1 |
-| +12V F2 | +12V | bottom | 9 | 1 |
+| +12V top | +12V | top | 261 | 1 |
+| +12V W1-F4 | +12V | bottom | 13 | 1 |
 | GND bottom | GND | bottom | 401 | 1 |
-| +12V W1-F1 | +12V | bottom | 13 | 1 |
-| J4P | J4P | bottom | 12 | 1 |
 | J3P | J3P | bottom | 17 | 1 |
+| J4P | J4P | bottom | 12 | 1 |
+| +12V F5 | +12V | bottom | 9 | 1 |
 
 Vias, 0.5 mm: 4 on +12V, 14 on GND.
 
@@ -76,7 +78,7 @@ Seen from outside, connector under the board: **+ is on the left, x = -17.60, sq
 ## Assembly by hand
 
 1. **Before ordering**, hold the real XT60PW-F **under** a 1:1 print of the top face, pins up, nose to the front. The moulded **+** and the square side of the nose must fall on the square pad marked +.
-2. Solder F1 and F2 first, on the bottom face, while it is flat. The fuse side facing +12 V sits on wide copper: preheat the board to about 100 C, or use solder paste and a hot plate.
+2. Solder F4 and F5 first, on the bottom face, while it is flat. The fuse side facing +12 V sits on wide copper: preheat the board to about 100 C, or use solder paste and a hot plate.
 3. Fit J3 and J4 from the bottom face and solder on the top face. Sleeve and shield tabs have thermal spokes and solder normally.
    **Then cut the plastic peg of each jack flush with the top face.** The peg is 1.80 +/- 0.20 mm long and the board 1.6 mm thick: it stands about 0.2 mm proud (0.4 mm at worst, more on a thin board). The drawer has a pocket 0.6 mm deep for it, so cutting it is only a precaution.
 4. Fit J2 from the bottom face, with a mating XT60 plugged in to hold the contacts straight. The two pins have **no thermal spokes**: use a 60 W iron or more, a wide chisel tip, extra flux, and preheat to about 100 C. The solder must fill the hole. Solder the two thin retention legs as well: they take the pull when a plug is removed.
@@ -86,4 +88,4 @@ Seen from outside, connector under the board: **+ is on the left, x = -17.60, sq
 8. Before the first power-up: XT60 +, W1 and the 12 V side of both fuses must be connected; + to - must read open; no contact between the two retention legs of J2 and + or -; the centre of each jack must show the fuse only (about 0.03 ohm) to W1, and its sleeve must be connected to W2.
 9. First power-up with nothing plugged in and a supply limited to 0.5 A: measure +12 V on the **square** side of the XT60 against the round side, and on the **centre** of each jack against its sleeve. A minus sign on the meter means the polarity is reversed: stop.
 
-F1 and F2 are soldered fuses. To change one, take the drawer out and work from below.
+To change F4 or F5, take the drawer out and work from below. With kit v2.1, first free the SADDLE wires inside the mount.

@@ -30,18 +30,18 @@ def width(net, layer, a, b):
 def ipc(I, w, t): return (I/(0.048*((w/0.0254)*(t/0.0254))**0.725))**(1/0.44)
 print('NARROW PLACES (width in mm; heating in K for an endless track, IPC-2221 external)')
 print('%-52s %6s | %5s %7s %7s' % ('place', 'width', 'A', '2 oz', '1 oz'))
-N = [('+12V top: screw H1 to J3 centre pad (XT60 + F2)', '+12V', 'F', (-4, -33), (1.0, -35.3), 10),
+N = [('+12V top: screw H1 to J3 centre pad (XT60 + F5)', '+12V', 'F', (-4, -33), (1.0, -35.3), 10),
      ('+12V top: in front of the XT60 "-" pin (XT60)', '+12V', 'F', (-10.4, -34.35), (-10.4, -42), 10),
-     ('+12V top: J3 centre pad to front ground (F2)', '+12V', 'F', (3.0, -36.9), (3.0, -41.8), 5),
-     ('+12V top: W2 ground patch to front ground (F2)', '+12V', 'F', (8.6, -37.0), (8.6, -41.8), 5),
-     ('+12V top: screw H2 to J4 centre pad (F2)', '+12V', 'F', (10, -33), (14.0, -35.3), 5),
-     ('+12V bottom: W1 to F1', '+12V', 'B', (-2.0, -32.62), (2.6, -32.62), 5),
-     ('+12V bottom: vias to F2', '+12V', 'B', (15.1, -31.8), (15.1, -35.2), 5),
+     ('+12V top: J3 centre pad to front ground (F5)', '+12V', 'F', (3.0, -36.9), (3.0, -41.8), 5),
+     ('+12V top: W2 ground patch to front ground (F5)', '+12V', 'F', (8.6, -37.0), (8.6, -41.8), 5),
+     ('+12V top: screw H2 to J4 centre pad (F5)', '+12V', 'F', (10, -33), (14.0, -35.3), 5),
+     ('+12V bottom: W1 to F4', '+12V', 'B', (-2.0, -32.62), (2.6, -32.62), 5),
+     ('+12V bottom: vias to F5', '+12V', 'B', (15.1, -31.8), (15.1, -35.2), 5),
      ('GND top: J3 centre pad to screw H2', 'GND', 'F', (5.0, -35.3), (10, -33), 6),
      ('GND bottom: J3 centre pad to screw H2', 'GND', 'B', (5.0, -35.3), (10, -33), 4),
      ('GND bottom: right of the XT60 "-" pin', 'GND', 'B', (-7.25, -40.0), (-7.25, -31.9), 10),
-     ('J3P bottom: F1 to J3 pin 1', 'J3P', 'B', (0.7, -35.0), (5.6, -35.0), 5),
-     ('J4P bottom: F2 to J4 pin 1', 'J4P', 'B', (16.8, -35.0), (20.4, -35.0), 5)]
+     ('J3P bottom: F4 to J3 pin 1', 'J3P', 'B', (0.7, -35.0), (5.6, -35.0), 5),
+     ('J4P bottom: F5 to J4 pin 1', 'J4P', 'B', (16.8, -35.0), (20.4, -35.0), 5)]
 rows = []
 for name, net, L, a, b, I in N:
     w = width(net, L, a, b); rows.append((name, w)); print('%-52s %6.2f | %5.1f %7.1f %7.1f' % (name, w, I, ipc(I, w, .07), ipc(I, w, .035)))
@@ -88,9 +88,9 @@ for t in (.07, .035):
     print('--- %d um copper' % (t*1000))
     for title, net, src, sinks, nm in (
         ('10 A to the XT60, +12V', '+12V', ('W1', '1'), {('J2', '+'): 10}, 'p10'), ('10 A from the XT60, GND', 'GND', ('W2', '1'), {('J2', '-'): 10}, 'g10'),
-        ('2 A XT60 + 4 A F1 + 4 A F2, +12V', '+12V', ('W1', '1'), {('J2', '+'): 2, ('F1', '1'): 4, ('F2', '1'): 4}, 'p244'),
+        ('2 A XT60 + 4 A F4 + 4 A F5, +12V', '+12V', ('W1', '1'), {('J2', '+'): 2, ('F4', '1'): 4, ('F5', '1'): 4}, 'p244'),
         ('2 A XT60 + 4 A J3 + 4 A J4, GND', 'GND', ('W2', '1'), {('J2', '-'): 2, ('J3', '2'): 4, ('J4', '2'): 4}, 'g244'),
-        ('5 A, F1 to J3 pin 1', 'J3P', ('F1', '2'), {('J3', '1'): 5}, None), ('5 A, F2 to J4 pin 1', 'J4P', ('F2', '2'), {('J4', '1'): 5}, None)):
+        ('5 A, F4 to J3 pin 1', 'J3P', ('F4', '2'), {('J3', '1'): 5}, None), ('5 A, F5 to J4 pin 1', 'J4P', ('F5', '2'), {('J4', '1'): 5}, None)):
         res, P, m = solve(net, src, sinks, t, name=nm if t == .07 else None)
         print('%-36s drop %s mV, loss %.3f W, highest density %.1f A/mm of width' % (title, ', '.join('%s.%s %.2f' % (k+(abs(x)*1000,)) for k, x in res.items() if isinstance(k, tuple)), abs(P), max(np.percentile(m[L][m[L] > 0], 99.5) for L in 'FB' if (m[L] > 0).any())))
         if t == .07 and nm == 'g10':

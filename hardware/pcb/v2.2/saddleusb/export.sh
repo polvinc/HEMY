@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rebuild everything from build.py: board, checks, Gerbers + drill (zip), STEP, pictures.
+# Rebuild everything from build.py: board, checks, Gerbers + drill (zip), positions, STEP, pictures.
 # The parts list (saddleusb-bom.csv) is written by hand; check.py compares it with the board.
 # PROTOTYPE: this board has never been made or tested.
 set -euo pipefail
@@ -26,6 +26,8 @@ Smallest track and gap 0.20 mm, smallest hole 0.30 mm. Plated slots 0.6 x 1.4 an
 The slots end 0.58 mm from the board edge: ask the board maker to confirm. Inner corners of the outline: radius 1.0 mm.
 T
 rm -f saddleusb-gerbers.zip; (cd "$G" && zip -q -X "$OLDPWD/saddleusb-gerbers.zip" *)
+# Positions for assembly by the board maker, in mm. Same origin as the Gerbers and the drills: without --use-drill-file-origin they do not match.
+"$CLI" pcb export pos --format csv --units mm --side both --use-drill-file-origin -o saddleusb-pos.csv $B > /dev/null
 # STEP in saddle axes: x and y as in the specification, z = 0 on the underside of the board.
 # KiCad draws the board body as bare laminate, 0.91 mm; the parts sit at z = 0.995, as on a finished 1.0 mm board.
 "$CLI" pcb export step --force --subst-models --user-origin 100x50mm -o saddleusb.step $B > /dev/null
