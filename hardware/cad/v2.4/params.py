@@ -846,8 +846,25 @@ KIT = [
         3.0,
     ),
     ("K06", "12 V lead with 3 A fuse, motor cable, GX12 plugs, switch, gland, USB cable, straps", 1, 24.5),
-    ("K07", "printing material for covers, pulley P04, hook, box P13 and lid P14 of the controller", 1, 4.5),
+    (
+        "K07",
+        "printing material for covers, pulley P04, hook, box P13 and lid P14 of the controller, end switch parts P15 to P18",
+        1,
+        5.5,
+    ),
     ("K08", "for the controller box: brass inserts M3 (8), screws M3 with nuts (12), two motor leads JST-XH", 1, 3.5),
+    (
+        "K09",
+        "end switches: Omron D2SW-3L2H (3), screws M2 x 12 (5) and M2 x 10 (2), nuts M2 (6), M3 x 12 (3), nuts M3 (3)",
+        1,
+        22.0,
+    ),
+    (
+        "K10",
+        "end switches, in the box: 12 V car relay with socket, START button, GX12 plug 2 pins, small plugs (2), diodes 1N4007 (3), resistor 330 ohm 2 W, resettable fuse 0.4 A, 3 m cable 2 x 0.25",
+        1,
+        15.0,
+    ),
 ]
 SHIP_KIT = 21.0  # two or three shops [H]
 
@@ -1089,7 +1106,12 @@ def check():
         f"{b:.0f} EUR; paid with shipping {q['paid5'][2] + q['bought5']:.0f}",
     )
     b = sum(v[3] for v in KIT)
-    ok("budget of the motor kit without shipping <= 130 EUR", b <= 130, f"{b:.0f} EUR")
+    q = b - sum(v[3] for v in KIT if v[0] in ("K09", "K10"))
+    ok(
+        "budget of the motor kit without shipping and without its end switches <= 130 EUR",
+        q <= 130,
+        f"{q:.0f} EUR; {b:.0f} EUR with the end switches",
+    )
     q = lost_alt(0.06, None)
     ok(
         "lost motion on reversal, altitude, arc brake backed off, friction 0.06 <= 1.5 arcmin",

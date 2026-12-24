@@ -23,7 +23,7 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 - **D'abord les réglages du v2.3 :** ils sont gratuits, ne demandent aucune pièce, et vous pouvez revenir en arrière en deux minutes.
 - **Ensuite le v2.1, puis le v2.2.** La nouvelle platine ne donne tout son courant qu'avec la nouvelle bride.
 - **Nouveau moteur AD (option du v2.3) :** montez-le avant le v2.1, ou en même temps. Avec le v2.1, un câble passe dans l'axe AD et à travers la boucle de la courroie. Vous devrez alors le débrancher et le dégager avant de pouvoir retirer la courroie.
-- **Le v2.4 est indépendant.** Montez-le avant ou après les autres : il prend la bride v2.0 et la bride v2.1. Il coûte environ 630 EUR à la main et 770 EUR avec les moteurs (estimations). Personne n'en a encore construit un : attendez le premier retour, ou soyez celui qui l'écrit. Commencez à la main : le firmware des deux moteurs n'existe pas encore.
+- **Le v2.4 est indépendant.** Montez-le avant ou après les autres : il prend la bride v2.0 et la bride v2.1. Il coûte environ 630 EUR à la main et 810 EUR avec les moteurs et leurs fins de course (estimations). Personne n'en a encore construit un : attendez le premier retour, ou soyez celui qui l'écrit. Commencez à la main : le firmware des deux moteurs n'existe pas encore, et personne n'a essayé leurs fins de course. N'achetez pas la carte des moteurs avant de connaître [sa version](v2.4-controller.fr.md#version-carte).
 
 ## Quels fusibles, quel courant ?
 
@@ -62,7 +62,7 @@ Les kits v2.1, v2.2 et v2.3 utilisent le même firmware que la v2.0. Trois ligne
 
 Avec `OFF`, `OFF` et `0`, le firmware se comporte exactement comme en v2.0. Toutes les options compilent. Elles n'ont pas été essayées sur une monture.
 
-Le kit v2.4 ne change rien au firmware de la monture. Ses deux moteurs ont leur propre carte, et **le firmware de cette carte n'est pas encore écrit** : voir [ce que le firmware public ne fait pas](v2.4-controller.fr.md#firmware-public).
+Le kit v2.4 ne change rien au firmware de la monture. Ses deux moteurs ont leur propre carte, et **le firmware de cette carte n'est pas encore écrit**. Trois [fins de course](v2.4-controller.fr.md#fins-de-course) sont censés couper le 12 V des moteurs avant la butée en métal, quoi que fasse le firmware. Ils sont calculés, pas essayés. Voir [ce que le firmware public ne fait pas](v2.4-controller.fr.md#firmware-public).
 
 <a name="regles"></a>
 

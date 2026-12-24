@@ -15,6 +15,7 @@ import build123d as bd
 
 import adapters
 import controller_box
+import end_switches
 import latitude_scale
 import model
 import sliding_sheet
@@ -53,6 +54,10 @@ PRINTED = {
     "Latitude scale": (model.p10, bd.Rot(0, 90, 0)),
     "Latitude pointer": (model.p11, bd.Rot(0, -90, 0)),
     "Centring rings (set)": (model.p12, bd.Rot(0, 0, 0)),
+    "Azimuth switch block (kit)": (end_switches.p15, bd.Rot(90, 0, 0)),  # south face down, with AZ- on the bed
+    "Nut bar (kit)": (end_switches.p16, bd.Rot(90, 0, 0)),  # nut pockets up
+    "Pressure pad (kit)": (end_switches.p17, bd.Rot(0, 90, 0)),
+    "Switch cam with pointer (kit)": (end_switches.p18, bd.Rot(0, -90, 0)),  # outer face down
     "Controller box": (controller_box.box, bd.Rot(0, 0, 0)),
     "Controller lid": (controller_box.lid, bd.Rot(0, 0, 0)),
 }

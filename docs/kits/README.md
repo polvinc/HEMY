@@ -23,7 +23,7 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 - **Settings of v2.3 first:** they are free, need no part, and you can go back in two minutes.
 - **Then v2.1, then v2.2.** The new saddle gives its full current only when the new flange is fitted.
 - **New RA motor (option of v2.3):** fit it before v2.1 or at the same time. With v2.1, a cable runs through the RA axis and through the belt. You must then unplug it and free it before you can take the belt off.
-- **v2.4 is independent.** Fit it before or after the others: it takes the v2.0 flange and the v2.1 flange. It costs about 630 EUR by hand and 770 EUR with motors (estimates). Nobody has built one yet: wait for the first report, or be the one who writes it. Start by hand: the firmware of the two motors does not exist yet.
+- **v2.4 is independent.** Fit it before or after the others: it takes the v2.0 flange and the v2.1 flange. It costs about 630 EUR by hand and 810 EUR with motors and end switches (estimates). Nobody has built one yet: wait for the first report, or be the one who writes it. Start by hand: the firmware of the two motors does not exist yet, and nobody has tried their end switches. Do not buy the motor board before you know [its version](v2.4-controller.md#before-you-buy-which-board-version).
 
 ## Which fuses, which current?
 
@@ -62,7 +62,7 @@ Kits v2.1, v2.2 and v2.3 use the same firmware as v2.0. Three lines at the top o
 
 With `OFF`, `OFF` and `0`, the firmware behaves exactly like v2.0. All the options compile. They have not been run on a mount.
 
-Kit v2.4 changes nothing in the firmware of the mount. Its two motors have their own board, and **the firmware for it is not written yet**: see [what the public firmware does not do](v2.4-controller.md#what-the-public-firmware-does-not-do).
+Kit v2.4 changes nothing in the firmware of the mount. Its two motors have their own board, and **the firmware for it is not written yet**. Three [end switches](v2.4-controller.md#end-switches) are meant to cut the 12 V of the motors before the metal stops, whatever the firmware does. They are calculated, not tested. See [what the public firmware does not do](v2.4-controller.md#what-the-public-firmware-does-not-do).
 
 ## Rules for every kit
 
