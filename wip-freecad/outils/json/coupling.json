@@ -1,0 +1,658 @@
+[
+ {
+  "id": "FXh0i0LDzY9T4L8_0",
+  "name": "Sketch 1",
+  "type": "newSketch",
+  "suppressed": false,
+  "index": 0,
+  "matrix": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "geo": [
+   {
+    "id": "abRKlSW4fBlY",
+    "constr": false,
+    "t": "line",
+    "sid": "abRKlSW4fBlY.start",
+    "eid": "abRKlSW4fBlY.end",
+    "free": false,
+    "a": [
+     -3.0000000000042215,
+     3.9999999999949973
+    ],
+    "b": [
+     -4.00000000000421,
+     2.9999999999949996
+    ]
+   },
+   {
+    "id": "vOT8lSAXnDpJ",
+    "constr": false,
+    "t": "line",
+    "sid": "vOT8lSAXnDpJ.start",
+    "eid": "vOT8lSAXnDpJ.end",
+    "free": false,
+    "a": [
+     -4.000000000004213,
+     2.9999999999949996
+    ],
+    "b": [
+     -4.000000000004212,
+     -2.999999999995003
+    ]
+   },
+   {
+    "id": "QENWCRy5QqI4",
+    "constr": false,
+    "t": "line",
+    "sid": "QENWCRy5QqI4.start",
+    "eid": "QENWCRy5QqI4.end",
+    "free": false,
+    "a": [
+     -4.000000000004212,
+     -2.9999999999950027
+    ],
+    "b": [
+     -3.0000000000042215,
+     -4.000000000005002
+    ]
+   },
+   {
+    "id": "eXkdo0dhlA9a",
+    "constr": false,
+    "t": "line",
+    "sid": "eXkdo0dhlA9a.start",
+    "eid": "eXkdo0dhlA9a.end",
+    "free": false,
+    "a": [
+     -3.0000000000042215,
+     -4.000000000005002
+    ],
+    "b": [
+     2.999999999995782,
+     -4.000000000005001
+    ]
+   },
+   {
+    "id": "EAd8R7oR97iP",
+    "constr": false,
+    "t": "line",
+    "sid": "EAd8R7oR97iP.start",
+    "eid": "EAd8R7oR97iP.end",
+    "free": false,
+    "a": [
+     2.999999999995784,
+     -4.000000000005003
+    ],
+    "b": [
+     3.9999999999937828,
+     -2.999999999995005
+    ]
+   },
+   {
+    "id": "z9sZ5DTUYAVr",
+    "constr": false,
+    "t": "line",
+    "sid": "z9sZ5DTUYAVr.start",
+    "eid": "z9sZ5DTUYAVr.end",
+    "free": false,
+    "a": [
+     3.999999999993781,
+     -2.999999999995003
+    ],
+    "b": [
+     3.999999999993781,
+     2.999999999994998
+    ]
+   },
+   {
+    "id": "iqfonCG1yaTl",
+    "constr": false,
+    "t": "line",
+    "sid": "iqfonCG1yaTl.start",
+    "eid": "iqfonCG1yaTl.end",
+    "free": false,
+    "a": [
+     3.999999999993781,
+     2.9999999999949973
+    ],
+    "b": [
+     2.999999999995782,
+     3.9999999999950004
+    ]
+   },
+   {
+    "id": "AfPkYpa65G6A",
+    "constr": false,
+    "t": "line",
+    "sid": "AfPkYpa65G6A.start",
+    "eid": "AfPkYpa65G6A.end",
+    "free": false,
+    "a": [
+     2.9999999999957794,
+     3.9999999999949982
+    ],
+    "b": [
+     -3.0000000000042233,
+     3.9999999999949973
+    ]
+   },
+   {
+    "id": "MC1z6nYSiE77",
+    "constr": true,
+    "t": "circle",
+    "free": false,
+    "c": [
+     0.0,
+     0.0
+    ],
+    "r": 2.5
+   },
+   {
+    "id": "MC1z6nYSiE77.first.point",
+    "constr": true,
+    "t": "point",
+    "free": false,
+    "p": [
+     -2.5,
+     0.0
+    ]
+   },
+   {
+    "id": "MC1z6nYSiE77.second.point",
+    "constr": true,
+    "t": "point",
+    "free": false,
+    "p": [
+     2.5,
+     4.3368086899420177e-16
+    ]
+   },
+   {
+    "id": "MC1z6nYSiE77.third.point",
+    "constr": true,
+    "t": "point",
+    "free": false,
+    "p": [
+     2.1684043449710089e-16,
+     -2.5
+    ]
+   },
+   {
+    "id": "P2gtmgH9oebM",
+    "constr": false,
+    "t": "line",
+    "sid": "P2gtmgH9oebM.start",
+    "eid": "P2gtmgH9oebM.end",
+    "free": false,
+    "a": [
+     -1.4999999999999891,
+     2.0
+    ],
+    "b": [
+     1.4999999999999918,
+     2.0
+    ]
+   },
+   {
+    "id": "NBUWNdulmQsk",
+    "constr": false,
+    "t": "arc",
+    "sid": "NBUWNdulmQsk.start",
+    "eid": "NBUWNdulmQsk.end",
+    "free": false,
+    "c": [
+     0.0,
+     0.0
+    ],
+    "r": 2.500000000000009,
+    "cw": false,
+    "a0": 2.214297435588179,
+    "a1": 0.9272952180016146,
+    "empty": false
+   }
+  ],
+  "cons": [
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "vOT8lSAXnDpJ.start",
+     "abRKlSW4fBlY.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "QENWCRy5QqI4.start",
+     "vOT8lSAXnDpJ.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "eXkdo0dhlA9a.start",
+     "QENWCRy5QqI4.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "EAd8R7oR97iP.start",
+     "eXkdo0dhlA9a.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "z9sZ5DTUYAVr.start",
+     "EAd8R7oR97iP.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "iqfonCG1yaTl.start",
+     "z9sZ5DTUYAVr.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "AfPkYpa65G6A.start",
+     "iqfonCG1yaTl.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "AfPkYpa65G6A.end",
+     "abRKlSW4fBlY.start"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "MC1z6nYSiE77",
+     "MC1z6nYSiE77.first.point"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "MC1z6nYSiE77",
+     "MC1z6nYSiE77.second.point"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "MC1z6nYSiE77",
+     "MC1z6nYSiE77.third.point"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "P2gtmgH9oebM.start",
+     "MC1z6nYSiE77"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "P2gtmgH9oebM.end",
+     "MC1z6nYSiE77"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "HORIZONTAL",
+    "loc": [
+     "P2gtmgH9oebM"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "P2gtmgH9oebM",
+     "MC1z6nYSiE77.third.point"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "MINIMUM",
+     "halfSpace0": "RIGHT"
+    },
+    "expr": "4.5 mm",
+    "val": 4.5
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "NBUWNdulmQsk.start",
+     "P2gtmgH9oebM.start"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "NBUWNdulmQsk",
+     "MC1z6nYSiE77.third.point"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "NBUWNdulmQsk.end",
+     "P2gtmgH9oebM.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "AfPkYpa65G6A",
+     "eXkdo0dhlA9a"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "MINIMUM",
+     "halfSpace0": "LEFT",
+     "halfSpace1": "LEFT"
+    },
+    "expr": "7.999999999999998*mm",
+    "val": 7.999999999999998
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "z9sZ5DTUYAVr.end",
+     "iqfonCG1yaTl.end"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "VERTICAL",
+     "alignment": "ALIGNED"
+    },
+    "expr": "1.0000000000000009*mm",
+    "val": 1.0000000000000009
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "EAd8R7oR97iP.end",
+     "eXkdo0dhlA9a.end"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "VERTICAL",
+     "alignment": "ANTI_ALIGNED"
+    },
+    "expr": "1.000000000009999*mm",
+    "val": 1.000000000009999
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "vOT8lSAXnDpJ",
+     "z9sZ5DTUYAVr"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "MINIMUM",
+     "halfSpace0": "LEFT",
+     "halfSpace1": "LEFT"
+    },
+    "expr": "7.9999999999979945*mm",
+    "val": 7.9999999999979945
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "QENWCRy5QqI4.end",
+     "vOT8lSAXnDpJ.end"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "HORIZONTAL",
+     "alignment": "ANTI_ALIGNED"
+    },
+    "expr": "0.9999999999999905*mm",
+    "val": 0.9999999999999905
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "eXkdo0dhlA9a.end",
+     "EAd8R7oR97iP.end"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "HORIZONTAL",
+     "alignment": "ALIGNED"
+    },
+    "expr": "0.999999999997999*mm",
+    "val": 0.999999999997999
+   },
+   {
+    "t": "VERTICAL",
+    "loc": [
+     "eXkdo0dhlA9a.end",
+     "iqfonCG1yaTl.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "HORIZONTAL",
+    "loc": [
+     "z9sZ5DTUYAVr.end",
+     "abRKlSW4fBlY.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "VERTICAL",
+    "loc": [
+     "QENWCRy5QqI4.end",
+     "abRKlSW4fBlY.start"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "HORIZONTAL",
+    "loc": [
+     "vOT8lSAXnDpJ.end",
+     "EAd8R7oR97iP.end"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "MC1z6nYSiE77.center",
+     "vOT8lSAXnDpJ"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "MINIMUM",
+     "halfSpace1": "LEFT"
+    },
+    "expr": "4.000000000004213*mm",
+    "val": 4.000000000004213
+   },
+   {
+    "t": "DISTANCE",
+    "loc": [
+     "MC1z6nYSiE77.center",
+     "eXkdo0dhlA9a"
+    ],
+    "ext": [],
+    "opt": {
+     "direction": "MINIMUM",
+     "halfSpace1": "LEFT"
+    },
+    "expr": "4.000000000005002*mm",
+    "val": 4.000000000005002
+   },
+   {
+    "t": "DIAMETER",
+    "loc": [
+     "MC1z6nYSiE77"
+    ],
+    "ext": [],
+    "opt": {},
+    "expr": "5.0*mm",
+    "val": 5.0
+   },
+   {
+    "t": "VERTICAL",
+    "loc": [
+     "z9sZ5DTUYAVr"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "HORIZONTAL",
+    "loc": [
+     "AfPkYpa65G6A"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "VERTICAL",
+    "loc": [
+     "vOT8lSAXnDpJ"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "VERTICAL",
+    "loc": [
+     "MC1z6nYSiE77.center",
+     "MC1z6nYSiE77.third.point"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "HORIZONTAL",
+    "loc": [
+     "MC1z6nYSiE77.first.point",
+     "MC1z6nYSiE77.center"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "HORIZONTAL",
+    "loc": [
+     "MC1z6nYSiE77.second.point",
+     "MC1z6nYSiE77.center"
+    ],
+    "ext": [],
+    "opt": {}
+   },
+   {
+    "t": "COINCIDENT",
+    "loc": [
+     "MC1z6nYSiE77.center"
+    ],
+    "ext": [
+     {
+      "id": "IB"
+     }
+    ],
+    "opt": {}
+   }
+  ]
+ },
+ {
+  "id": "F7Hz0K84PVphBSb_0",
+  "name": "Extrude 1",
+  "type": "extrude",
+  "suppressed": false,
+  "index": 1,
+  "before": null,
+  "after": {
+   "area": 244.78944759712735,
+   "faces": 12
+  },
+  "operationType": "NEW",
+  "endBound": "BLIND",
+  "chamferType": null,
+  "oppositeDirection": false,
+  "symmetric": false,
+  "hasSecondDirection": false,
+  "secondDirectionBound": "BLIND",
+  "style": null,
+  "styleV2": null,
+  "featureName": null,
+  "endStyle": null,
+  "endStyleV2": null,
+  "hasOffset": false,
+  "startOffset": false,
+  "filletType": null,
+  "threadStandard": null,
+  "depth": "3.5 mm",
+  "depth_v": 3.5,
+  "secondDirectionDepth": "25 mm",
+  "secondDirectionDepth_v": 25.0,
+  "sketch": [
+   "FXh0i0LDzY9T4L8_0"
+  ],
+  "all_regions": true
+ }
+]
