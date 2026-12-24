@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 892" width="1280" height="892" role="img" aria-label="HEMY v2.4 motor kit: wiring" font-family="Arial, Helvetica, sans-serif" fill="#000">
+<title>HEMY v2.4 motor kit: wiring</title>
+<rect width="1280" height="892" fill="#fff"/>
+<text x="40" y="46" font-size="27" font-weight="700" text-anchor="start">HEMY v2.4 motor kit: wiring</text>
+<text x="40" y="74" font-size="16" font-weight="400" text-anchor="start">Designed on paper, never built or tested. Do all wiring with the 12 V unplugged.</text>
+<rect x="420" y="100" width="560" height="520" rx="18" fill="#fff" stroke="#000" stroke-width="3.5" />
+<text x="440" y="130" font-size="18" font-weight="700" text-anchor="start">Controller box P13, on a tripod leg</text>
+<rect x="620" y="160" width="290" height="430" rx="6" fill="#f1f1f1" stroke="#000" stroke-width="2.5" />
+<text x="634" y="186" font-size="18" font-weight="700" text-anchor="start">FYSETC E4 board</text>
+<rect x="40" y="330" width="210" height="120" rx="6" fill="#fff" stroke="#000" stroke-width="3" />
+<text x="145" y="368.0" font-size="16" font-weight="700" text-anchor="middle">12 V source</text>
+<text x="145" y="388.0" font-size="16" font-weight="400" text-anchor="middle">11 to 15 V, 3 A or more</text>
+<text x="145" y="408.0" font-size="16" font-weight="400" text-anchor="middle">battery or supply</text>
+<text x="262" y="351" font-size="26" font-weight="700" text-anchor="start">+</text>
+<text x="262" y="441" font-size="26" font-weight="700" text-anchor="start">−</text>
+<path d="M250 365 H300" stroke="#000" stroke-width="5" fill="none"/>
+<path d="M360 365 H480" stroke="#000" stroke-width="5" fill="none"/>
+<path d="M548 365 H620" stroke="#000" stroke-width="5" fill="none"/>
+<rect x="300" y="353" width="60" height="24" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
+<path d="M300 365 H360" stroke="#000" stroke-width="2"/>
+<text x="330" y="300" font-size="15" font-weight="700" text-anchor="middle">Fuse 3 A</text>
+<text x="330" y="317" font-size="15" font-weight="400" text-anchor="middle">less than 20 cm</text>
+<text x="330" y="334" font-size="15" font-weight="400" text-anchor="middle">from the +</text>
+<path d="M250 415 H620" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
+<rect x="408" y="345" width="24" height="92" rx="4" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="420" y="460" font-size="14" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">gland</text>
+<circle cx="480" cy="365" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<circle cx="548" cy="365" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M480 365 L540 338" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+<text x="514" y="300" font-size="15" font-weight="700" text-anchor="middle">Switch</text>
+<text x="514" y="317" font-size="15" font-weight="400" text-anchor="middle">ON / OFF</text>
+<rect x="620" y="345" width="88" height="92" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
+<text x="664" y="338" font-size="14" font-weight="700" text-anchor="middle">PWR IN</text>
+<text x="630" y="371" font-size="15" font-weight="400" text-anchor="start">Vin</text>
+<text x="630" y="421" font-size="15" font-weight="400" text-anchor="start">GND</text>
+<rect x="445" y="505" width="120" height="66" rx="6" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="505" y="534.0" font-size="14" font-weight="700" text-anchor="middle">Fan 12 V</text>
+<text x="505" y="551.5" font-size="14" font-weight="400" text-anchor="middle">40 x 40 x 10</text>
+<path d="M565 525 H620" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
+<path d="M565 551 H620" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
+<rect x="620" y="508" width="60" height="60" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
+<text x="627" y="531" font-size="14" font-weight="400" text-anchor="start">24V</text>
+<text x="627" y="557" font-size="14" font-weight="400" text-anchor="start">GND</text>
+<text x="690" y="531" font-size="13" font-weight="400" text-anchor="start">pins 24V / GND</text>
+<text x="690" y="548" font-size="13" font-weight="400" text-anchor="start">(carry 12 V here)</text>
+<rect x="832" y="204" width="78" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
+<text x="871" y="198" font-size="14" font-weight="700" text-anchor="middle">MOT X</text>
+<text x="822" y="252" font-size="13" font-weight="700" text-anchor="end">driver X</text>
+<text x="822" y="269" font-size="13" font-weight="400" text-anchor="end">address 1</text>
+<rect x="968" y="204" width="24" height="116" rx="4" fill="#fff" stroke="#000" stroke-width="2.5" />
+<circle cx="1180" cy="262" r="66" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="842" y="225" font-size="14" font-weight="400" text-anchor="start">X-A2</text>
+<path d="M910 220 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="980" y="225" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<path d="M992 220 H1129.1" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="842" y="253" font-size="14" font-weight="400" text-anchor="start">X-A1</text>
+<path d="M910 248 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="980" y="253" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<path d="M992 248 H1115.5" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="842" y="281" font-size="14" font-weight="400" text-anchor="start">X-B1</text>
+<path d="M910 276 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="980" y="281" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<path d="M992 276 H1115.5" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="842" y="309" font-size="14" font-weight="400" text-anchor="start">X-B2</text>
+<path d="M910 304 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="980" y="309" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<path d="M992 304 H1129.1" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="1180" y="250" font-size="15" font-weight="700" text-anchor="middle">Azimuth</text>
+<text x="1180" y="270" font-size="15" font-weight="400" text-anchor="middle">motor</text>
+<text x="1180" y="290" font-size="15" font-weight="400" text-anchor="middle">NEMA 17</text>
+<text x="1050" y="238" font-size="13" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">coil 1</text>
+<text x="1050" y="294" font-size="13" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">coil 2</text>
+<text x="1000" y="178" font-size="14" font-weight="700" text-anchor="start">Socket AZ</text>
+<text x="1000" y="195" font-size="14" font-weight="400" text-anchor="start">GX12, 4 pins</text>
+<rect x="832" y="389" width="78" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
+<text x="871" y="383" font-size="14" font-weight="700" text-anchor="middle">MOT Y</text>
+<text x="822" y="437" font-size="13" font-weight="700" text-anchor="end">driver Y</text>
+<text x="822" y="454" font-size="13" font-weight="400" text-anchor="end">address 3</text>
+<rect x="968" y="389" width="24" height="116" rx="4" fill="#fff" stroke="#000" stroke-width="2.5" />
+<circle cx="1180" cy="447" r="66" fill="#fff" stroke="#000" stroke-width="3"/>
+<text x="842" y="410" font-size="14" font-weight="400" text-anchor="start">Y-A2</text>
+<path d="M910 405 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="980" y="410" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<path d="M992 405 H1129.1" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="842" y="438" font-size="14" font-weight="400" text-anchor="start">Y-A1</text>
+<path d="M910 433 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="980" y="438" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<path d="M992 433 H1115.5" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="842" y="466" font-size="14" font-weight="400" text-anchor="start">Y-B1</text>
+<path d="M910 461 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="980" y="466" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<path d="M992 461 H1115.5" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="842" y="494" font-size="14" font-weight="400" text-anchor="start">Y-B2</text>
+<path d="M910 489 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="980" y="494" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<path d="M992 489 H1129.1" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="1180" y="435" font-size="15" font-weight="700" text-anchor="middle">Altitude</text>
+<text x="1180" y="455" font-size="15" font-weight="400" text-anchor="middle">motor</text>
+<text x="1180" y="475" font-size="15" font-weight="400" text-anchor="middle">NEMA 17</text>
+<text x="1050" y="423" font-size="13" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">coil 1</text>
+<text x="1050" y="479" font-size="13" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">coil 2</text>
+<text x="1000" y="346" font-size="14" font-weight="700" text-anchor="start">Socket ALT</text>
+<text x="1000" y="363" font-size="14" font-weight="400" text-anchor="start">GX12, 5 pins</text>
+<text x="1000" y="380" font-size="14" font-weight="400" text-anchor="start">pin 5 free</text>
+<text x="634" y="210" font-size="11.5" font-weight="400" text-anchor="start">MOT Z, MOT E, HEATER, HOTBED,</text>
+<text x="634" y="226" font-size="11.5" font-weight="400" text-anchor="start">end stops: empty</text>
+<rect x="740" y="572" width="70" height="34" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="775" y="594" font-size="14" font-weight="700" text-anchor="middle">USB</text>
+<path d="M775 606 V690" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
+<text x="790" y="645" font-size="14" font-weight="700" text-anchor="start">USB-B</text>
+<text x="790" y="662" font-size="14" font-weight="400" text-anchor="start">115200 baud</text>
+<rect x="560" y="690" width="430" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="3" />
+<text x="775" y="720" font-size="16" font-weight="700" text-anchor="middle">PC with N.I.N.A.</text>
+<text x="775" y="744" font-size="16" font-weight="400" text-anchor="middle">plug-in Three Point Polar Alignment (TPPA)</text>
+<text x="775" y="768" font-size="16" font-weight="400" text-anchor="middle">system: OAPA</text>
+<path d="M925 590 H945 V690" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
+<path d="M910 590 H925" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
+<text x="962" y="645" font-size="14" font-weight="700" text-anchor="start">or Wi-Fi (no cable)</text>
+<text x="962" y="662" font-size="14" font-weight="400" text-anchor="start">TCP port 2323</text>
+<rect x="40" y="560" width="300" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="190" y="590" font-size="15" font-weight="700" text-anchor="middle">HEMY mount and saddle</text>
+<text x="190" y="612" font-size="15" font-weight="400" text-anchor="middle">own 12 V cable, own fuse</text>
+<text x="190" y="634" font-size="15" font-weight="400" text-anchor="middle">NEVER through this box</text>
+<path d="M110 450 V560" stroke="#000" stroke-width="5" fill="none"/>
+<path d="M150 450 V560" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
+<rect x="98" y="487" width="24" height="40" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
+<path d="M110 487 V527" stroke="#000" stroke-width="2"/>
+<text x="166" y="500" font-size="13" font-weight="400" text-anchor="start">same source, second</text>
+<text x="166" y="517" font-size="13" font-weight="400" text-anchor="start">fused cable</text>
+<text x="40" y="700" font-size="15" font-weight="700" text-anchor="start">Lines</text>
+<path d="M40 722 H110" stroke="#000" stroke-width="5" fill="none"/>
+<text x="122" y="727" font-size="14" font-weight="400" text-anchor="start">+12 V</text>
+<path d="M40 743 H110" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
+<text x="122" y="748" font-size="14" font-weight="400" text-anchor="start">0 V (GND)</text>
+<path d="M40 764 H110" stroke="#000" stroke-width="1.8" fill="none"/>
+<text x="122" y="769" font-size="14" font-weight="400" text-anchor="start">motor wires, 4 per motor</text>
+<path d="M40 785 H110" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
+<text x="122" y="790" font-size="14" font-weight="400" text-anchor="start">fan wires</text>
+<path d="M40 806 H110" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
+<text x="122" y="811" font-size="14" font-weight="400" text-anchor="start">data</text>
+<text x="560" y="812" font-size="13.5" font-weight="400" text-anchor="start">Never plug or unplug a motor with the 12 V on.</text>
+<text x="560" y="832" font-size="13.5" font-weight="400" text-anchor="start">Wire colours of motors differ: find the two coils with a multimeter (about 2 to 3 ohm in a coil).</text>
+<text x="560" y="852" font-size="13.5" font-weight="400" text-anchor="start">Socket pins: 1 = A2, 2 = A1, 3 = B1, 4 = B2, the order of the E4 connector.</text>
+<text x="560" y="872" font-size="13.5" font-weight="400" text-anchor="start">The 3 A fuse is made for one motor at a time.</text>
+</svg>

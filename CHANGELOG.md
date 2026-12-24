@@ -13,7 +13,13 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - **v2.5:** an optical home sensor on each axis, so that the mount finds its home position by itself. It needs kits v2.1 and v2.2. Tried in a simulator only.
   - **v2.6:** a counterweight of 5 kg at most, on a bar held by one machined plate that is bolted from outside over the bottom plate. It halves the torque on the RA axis, but the telescope alone must still stay below 20 N·m. It needs no other kit.
   - The kits do **not** raise the payload of the mount. Kits v2.1 and v2.2 accept 15 V at most, never 19 V.
-- Four firmware options for kits v2.1 to v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default and the firmware then behaves as before. They compile, but they have not been tested on a mount.
+- Design of **kit v2.4:** a new [alt/az base](docs/kits/v2.4-altaz-base.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
+  - Latitude 20 to 65°, azimuth ± 8°, about 39 arcmin per turn of the wheel. It takes the v2.0 flange and the v2.1 flange.
+  - Nine machined parts, with STEP files and drawings, printed parts, and the source of the 3D model.
+  - [Controller guide](docs/kits/v2.4-controller.md) for the two motors, and [options](docs/kits/v2.4-options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
+  - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 770 EUR with motors. The firmware for its motors is not written.
+  - It does **not** raise the payload of the mount.
+- Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default and the firmware then behaves as before. They compile, but they have not been tested on a mount.
 - Workshop plans, in English and in French: [base flange](hardware/drawings/v2.1) of kit v2.1, [saddle](hardware/drawings/v2.2) of kit v2.2 and [counterweight plate](hardware/drawings/v2.6) of kit v2.6.
 - [Wiring diagram](docs/kits/wiring.md) of kits v2.1 and v2.2, with a PDF to print, in English and in French.
 - [Documentation index](docs/README.md), with the checks for the first power-up and the first night.

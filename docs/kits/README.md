@@ -2,7 +2,7 @@
 
 *[En français](README.fr.md)*
 
-These kits improve an existing HEMY v2.0 mount. You keep your mount and change only a few parts. You can fit one kit without the others, except v2.5, which needs v2.1 and v2.2.
+These kits improve an existing HEMY v2.0 mount. You keep your mount and change only a few parts. You can fit one kit without the others, except v2.5, which needs v2.1 and v2.2. Kit v2.4 is a new base: it goes under the mount and changes nothing in it.
 
 > [!IMPORTANT]
 > **These kits are designs. None of them has been built or tested yet.** Strength, clearances, currents, temperatures and noise are calculated or read in the 3D model. The first builders are prototype builders: do every check in the guides, without a telescope, and [report what you find](https://github.com/polvinc/HEMY/issues).
@@ -16,6 +16,7 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 | [v2.1 – base flange](v2.1-base-flange.md) | The flange under the mount, with a fuse in a small box on its side, plus a small fuse board inside | High-current power inlet (XT60) on the part that does not turn, with an arm that holds the cable; a fuse right behind the inlet, one for the saddle and one for the mount | Bottom and top plates, lateral plate A |
 | [v2.2 – saddle](v2.2-saddle.md) | The dovetail saddle | Real 12 V outlets, USB-C for cables that lock with screws, stops for the telescope bar, saddle fixed by all its screws | Bottom and top plates, lateral plate A |
 | [v2.3 – quiet](v2.3-quiet.md) | Settings; then, if you want, the RA motor and some damping sheet | No more whistle during slews, weaker motor tone | Nothing for the settings. For the RA motor: bottom plate, top plate and lateral plate A. For the damping: lateral plates A and B, one at a time |
+| [v2.4 – alt/az base](v2.4-altaz-base.md) | The base between the tripod and the mount: by hand, with a [motor kit](v2.4-controller.md) later if you want. [Options](v2.4-options.md) for Sky-Watcher tripods, for a Vixen clamp, and for two small parts made at home | Finer polar alignment (about 39 arcmin per turn of the wheel) that stays where you put it, for latitudes from 20 to 65° | Nothing. You only take the Vixen plate off |
 | [v2.5 – homing](v2.5-homing.md) | One optical sensor per axis, on the cable tubes of the other kits. **Needs v2.1 and v2.2** | The mount finds its home position by itself, to about 0.1° (estimate) | Bottom and top plates, lateral plates A and B, one at a time |
 | [v2.6 – counterweight](v2.6-counterweight.md) | A plate bolted from outside over the bottom plate, with a bar and a weight of 5 kg at most | About half the torque on the RA axis, so less work for the motor and the brake. **It does not raise the payload** | Bottom plate |
 
@@ -27,6 +28,7 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 - **New RA motor (option of v2.3):** fit it before v2.1 or at the same time. With v2.1, a cable runs through the RA axis and through the belt. You must then take the fuse board out, cut the ties and free this cable before you can take the belt off.
 - **Then v2.1 and v2.2, on the same day if you can.** The new saddle gives its full current only when the new flange is fitted. Fit the flange, then the saddle, and put the fuse board in last: this way you join and tie the wires only once. If you fit them on two days, either one can go first.
 - **v2.5 last, or together with v2.1 and v2.2.** Its sensors sit next to the motors and the belts: fit v2.3 and tension the belts first. With v2.3, damping patch 1 must be cut shorter.
+- **v2.4 is independent.** Fit it before or after the others: it takes the v2.0 flange and the v2.1 flange. It costs about 630 EUR by hand and 770 EUR with motors (estimates). Nobody has built one yet: wait for the first report, or be the one who writes it. Start by hand: the firmware of the two motors does not exist yet.
 - **v2.6 after the kits that open the mount.** It needs none of them. But its plate sits over the bottom plate: each time you open the mount, the telescope, the weight, the bar and this plate must come off first.
 
 ### Which kits work together?
@@ -67,7 +69,9 @@ Before you order, do the measurements that the guide of the kit asks for.
 | v2.2 only | 5.5 × 2.1 mm jack | **5 A** | – | **3 A, in line** | – | about 2.4 A |
 | v2.1 + v2.2 | XT60 | 15 A | 15 A | **10 A** | 5 A | **7.5 A** |
 
-Kits v2.3 and v2.5 change nothing in this table.
+Kits v2.3 and v2.5 change nothing in this table. Kit v2.4 does not either: by hand it needs no power.
+
+**The motors of kit v2.4 have their own 12 V cable, with their own 3 A fuse** less than 20 cm from the + of the battery. Never take this 12 V from the saddle or from the inlet of the mount, and never feed the mount through the controller box of the base. See the [controller guide](v2.4-controller.md#wiring).
 
 Why only 3 A while one old part remains: the old flange board and the old saddle board have 1 mm tracks, and the old saddle harness ends on a small connector. They would overheat before a 10 A fuse opens.
 
@@ -81,7 +85,7 @@ Without kit v2.1, keep the total below 5 A: 2.4 A for the saddle and 3 A for the
 
 ## Firmware options
 
-The kits use the same firmware as v2.0. Four settings at the top of [`Config.h`](../../software/v2.0/OnStepX/Config.h) switch on what you need. Then flash, as explained in the [firmware guide](../../software/software.md).
+Kits v2.1, v2.2, v2.3 and v2.5 use the same firmware as v2.0. Four settings at the top of [`Config.h`](../../software/v2.0/OnStepX/Config.h) switch on what you need. Then flash, as explained in the [firmware guide](../../software/software.md).
 
 | Line | Set it to | When |
 |---|---|---|
@@ -91,6 +95,8 @@ The kits use the same firmware as v2.0. Four settings at the top of [`Config.h`]
 | `HEMY_KIT_HOMING` | `ON` | Kit v2.5 is fitted, with **both** sensors connected. Never without them: after **Home (Reset)**, both axes could turn by about 160° |
 
 With `OFF`, `OFF`, `0` and `OFF`, the firmware behaves like v2.0, except that **Find Home** does nothing on a parked mount. All the options compile. They have not been run on a mount.
+
+Kit v2.4 changes nothing in the firmware of the mount. Its two motors have their own board, and **the firmware for it is not written yet**: see [what the public firmware does not do](v2.4-controller.md#what-the-public-firmware-does-not-do).
 
 ## Rules for every kit
 
@@ -105,8 +111,9 @@ With `OFF`, `OFF`, `0` and `OFF`, the firmware behaves like v2.0, except that **
 9. **Before you put lateral plate A back to close the mount, do the [check of the cables](#check-the-cables-before-you-close).** Do it again after the first night, then once a year.
 10. **Tie the cable of the Wi-Fi antenna if it is loose.** On a mount that is already built, it can fall onto the DEC belt. Do it when a kit makes you rest the top plate beside the mount: with the plate open by only 6 cm, there is no room. You need one adhesive tie base, 12 × 12 mm and 5 mm high at most, and one 2.5 × 100 mm zip tie. [Step 15 of the assembly guide](../v2/Assembly.md#step-15-fit-the-electronics-wire-them-and-test-them) says where to stick the base and where the cable goes: at least 8 mm from the DEC belt.
 11. **When you put a plate back, tighten its screws to the torques of the table [The 28 screws of the frame](../v2/Assembly.md#the-28-screws-of-the-frame)** in the assembly guide. Take care with the top plate: **0.7 N·m** for its two M4x6, not 1.0. Below the table, the guide also says what to do without a torque screwdriver. These torques are calculated, not tested. Check the 28 screws after the first night, then once a year.
+12. **Kit v2.4:** the base carries everything. With the telescope on, never loosen a pivot, a ring screw, a cone screw or the clamp collar, and never take the arc brake screw out.
 
-Tools for any work inside the mount: hex keys 1.5, 2, 2.5 and 3 mm (the 2 mm one with an arm of 16 mm or less), medium threadlocker, a multimeter, a paint marker, a small lamp, a small mirror, a flat wooden stick, and a torque screwdriver from 0.3 to 1.0 N·m, with a 2 mm bit and a 2.5 mm one. The thin part of the 2.5 mm bit, 8 mm in diameter at most, must stand out of the handle by at least 45 mm. Kits v2.1 and v2.2 also need a torque driver that covers 1.8 N·m, with a 2.5 mm bit **whose thin part, 6 mm in diameter at most, is at least 10 mm long** (the screw heads sit in deep wells, 6.2 mm wide), a soldering iron of 60 W or more, and a bench supply with an adjustable current limit. Each guide lists the rest.
+Tools for any work inside the mount: hex keys 1.5, 2, 2.5 and 3 mm (the 2 mm one with an arm of 16 mm or less), medium threadlocker, a multimeter, a paint marker, a small lamp, a small mirror, a flat wooden stick, and a torque screwdriver from 0.3 to 1.0 N·m, with a 2 mm bit and a 2.5 mm one. The thin part of the 2.5 mm bit, 8 mm in diameter at most, must stand out of the handle by at least 45 mm. Kits v2.1 and v2.2 also need a torque driver that covers 1.8 N·m, with a 2.5 mm bit **whose thin part, 6 mm in diameter at most, is at least 10 mm long** (the screw heads sit in deep wells, 6.2 mm wide), a soldering iron of 60 W or more, and a bench supply with an adjustable current limit. Kit v2.4 needs other tools, up to 25 N·m. Each guide lists the rest.
 
 ### Check the cables before you close
 
