@@ -7,12 +7,20 @@ Print:   FDM, PETG or ASA, no support. Box: floor on the bed. Lid: outer face on
 Frame:   x along the 90 mm edge of the board, y along the 67 mm edge, z up.
          (0, 0) = corner of the board next to MOT X. z = 0 = bed = back of the box.
          x- wall : motor sockets, switch, 12 V gland. x+ wall : USB.
+         y+ wall, in the wiring bay : socket END (end switches) and push button START.
+
+Relay:   a 12 V car relay (cube of about 26 to 28 mm, 4 blades) in its plug-in socket. It lies on two rails
+         in the bay, blades toward y+. Two cable ties hold it: one round the relay, one round its socket.
+         Relay and socket together: at most 52 mm long, or they meet the terminals of START (22 mm deep).
+         Heads of the cable ties at the side, never on top: only 1.8 mm are free under the lid.
 
 Sources of the sizes, marked on each line:
   [D] read as a figure on the maker's drawing (board marked V1.0)
       https://fysetc.github.io/E4  (picture "dimensions")
   [S] scaled by eye on the same drawing, +-0.5 mm
   [W] a shop or data page
+  [R] relay data sheets: 26.2 x 26.2 x 23.7 (Hongfa HFV4) and 26 x 22 x 25 (Panasonic CB), blades 11;
+      sockets 26 x 23 x 25 and 27.5 x 31.3 x 26.8 (Prolec 10246 and 10245)
   [H] assumption: measure the real part
 """
 
@@ -29,7 +37,7 @@ DRV_X = (12.6, 26.2)  # [S] middle of the drivers X and Y, the two that are used
 # ---------------------------------------------------------------- box
 W = 2.4  # walls and floor: 6 lines of 0.4
 STAND = 6.0  # air under the board
-BAY = 30.0  # wiring bay on the x- side
+BAY = 78.0  # wiring bay on the x- side: sockets and switch, then the relay
 XI0, XI1 = -BAY, ANT_X + 1.2  # inside
 YI0, YI1 = -3.0, BW + 14.0  # inside; 14 mm for the wires of the power terminal
 ZI1 = 36.0  # top of the walls: 10 above the bed, 16 for the drivers, fan 10
@@ -39,9 +47,10 @@ Z_PCB = W + STAND  # underside of the board
 
 INS_D, INS_BOARD, INS_LID = 4.0, 7.0, 10.0  # [H] hole for a brass insert M3 x 5.7, OD 4.6
 POST = 6.5
+X_POST = XI0 + 11.75  # free of the nut of the gland and of the socket END
 POSTS = [
-    (-17.75, YI0 + POST / 2),
-    (-17.75, YI1 - POST / 2),
+    (X_POST, YI0 + POST / 2),
+    (X_POST, YI1 - POST / 2),
     (XI1 - POST / 2, YI0 + POST / 2),
     (XI1 - POST / 2, YI1 - POST / 2),
 ]
@@ -52,6 +61,19 @@ SOCK_D = 12.3  # [W] GX12: 12 mm hole
 Y_AZ, Y_ALT, Y_SW, Y_GL = 13.0, 34.0, 51.0, 66.0
 SW_D = 6.3  # [H] miniature toggle switch, M6 neck
 GL_D = 12.8  # [W] PG7 gland: 12.5 to 12.7 mm hole
+
+# y+ wall, in the bay, same height: socket END and button START
+X_END, X_START = -54.0, -36.0
+START_D = 12.3  # [W] momentary push button, 12 mm hole, head 17.5; [H] at most 22 mm behind the wall
+
+# relay: rails on the floor, two side walls, a stop at the cap, two lugs beside the socket
+REL_X = -22.0  # middle of the relay
+REL_W = 29.0  # [R] room between the side walls: relays up to 28.5 wide
+REL_Y0, REL_L = 5.5, 25.0  # [R] cap of the relay against the stop; length of the cube
+REL_RAIL = 2.0  # [H] height of the rails: a cable tie up to 1.6 thick passes under the relay
+REL_WALL_H, REL_T = 14.0, 2.4  # height of the side walls above the floor, thickness
+TIE_W, TIE_H = 5.0, 3.0  # holes for cable ties up to 4.8 mm wide
+Y_TIE = (REL_Y0 + 12.5, REL_Y0 + REL_L + 11.0)  # middle of the relay, middle of its socket
 
 # fan 40 x 40 x 10 in the lid, over the drivers X and Y
 FAN_X, FAN_Y = (DRV_X[0] + DRV_X[1]) / 2, 29.0
@@ -92,6 +114,31 @@ def hole_x(d, y, z, x0, x1):
     return bd.extrude(pl * sk, x1 - x0)
 
 
+def hole_y(d, x, z, y0, y1):
+    """The same hole along y"""
+    return at(bd.Rot(0, 0, 90) * hole_x(d, 0, 0, y0, y1), x, 0, z)
+
+
+def relay_seat():
+    """Holds the relay flat on the floor. No overhang: rails and walls stand on the floor, the holes for
+    the ties are bridges of 5 mm"""
+    zf = W - 0.8  # sunk into the floor
+    xa, xb = REL_X - REL_W / 2, REL_X + REL_W / 2
+    y1, yt = REL_Y0 + REL_L - 2.0, Y_TIE[1]
+    s = block(xa - REL_T, xb + REL_T, REL_Y0 - 2.0, REL_Y0, zf, W + REL_WALL_H)  # stop at the cap
+    for x0, x1 in ((xa - REL_T, xa), (xb, xb + REL_T)):
+        s += block(x0, x1, REL_Y0 - 1.0, y1, zf, W + REL_WALL_H)
+    for x in (xa - 3.0 - REL_T, xb + 3.0):  # lugs: the socket may be 34 wide
+        s += block(x, x + REL_T, yt - 6.5, yt + 6.5, zf, W + 8.0)
+    for x in (REL_X - 9.0, REL_X + 9.0):  # rails
+        s += block(x - 1.5, x + 1.5, REL_Y0 - 1.0, yt + 8.0, zf, W + REL_RAIL)
+    for y in Y_TIE:
+        s -= block(xa - 10, REL_X - 12, y - TIE_W / 2, y + TIE_W / 2, W, W + TIE_H)
+        s -= block(REL_X + 12, xb + 10, y - TIE_W / 2, y + TIE_W / 2, W, W + TIE_H)
+        s -= block(REL_X - 12, REL_X + 12, y - TIE_W / 2, y + TIE_W / 2, W, W + TIE_H)  # through the rails
+    return s
+
+
 def box():
     """P13, as printed: floor on the bed"""
     b = rounded(XI0 - W, XI1 + W, YI0 - W, YI1 + W, 0, ZI1, R_OUT)
@@ -119,6 +166,10 @@ def box():
     # x- wall
     for d, y in ((SOCK_D, Y_AZ), (SOCK_D, Y_ALT), (SW_D, Y_SW), (GL_D, Y_GL)):
         b -= hole_x(d, y, Z_SOCK, XI0 - W - 1, XI0 + 1)
+    # y+ wall, in the bay
+    for d, x in ((SOCK_D, X_END), (START_D, X_START)):
+        b -= hole_y(d, x, Z_SOCK, YI1 - 1, YI1 + W + 1)
+    b += relay_seat()
     # USB opening, room for the moulded plug, roof at 45 degrees
     uy, uz0, uz1, uw, c = USB_Y, 7.5, 29.0, 18.0, 6.5
     pl = bd.Plane(origin=(XI1 - 1, uy, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
@@ -184,6 +235,8 @@ def lid_in_place():
     # all read with the motor sockets at the top, as on the tripod leg
     for txt, y in (("AZ", Y_AZ), ("ALT", Y_ALT), ("ON", Y_SW), ("12V", Y_GL)):
         b -= mark(txt, XI0 + 5.5, y, 7.5, 90)
+    for txt, x in (("END", X_END), ("START", X_START)):
+        b -= mark(txt, x, YI1 - (9.5 if txt == "END" else 14.5), 7.5, 90)
     b -= mark("USB", XI1 - 7.0, USB_Y, 7.5, 90)
     b -= mark("HEMY v2.4", 58, 40, 9.0, 90)
     b -= mark("12 V  3 A", 72, 40, 9.0, 90)

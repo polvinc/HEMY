@@ -28,7 +28,7 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 - **New RA motor (option of v2.3):** fit it before v2.1 or at the same time. With v2.1, a cable runs through the RA axis and through the belt. You must then take the fuse board out, cut the ties and free this cable before you can take the belt off.
 - **Then v2.1 and v2.2, on the same day if you can.** The new saddle gives its full current only when the new flange is fitted. Fit the flange, then the saddle, and put the fuse board in last: this way you join and tie the wires only once. If you fit them on two days, either one can go first.
 - **v2.5 last, or together with v2.1 and v2.2.** Its sensors sit next to the motors and the belts: fit v2.3 and tension the belts first. With v2.3, damping patch 1 must be cut shorter.
-- **v2.4 is independent.** Fit it before or after the others: it takes the v2.0 flange and the v2.1 flange. It costs about 630 EUR by hand and 770 EUR with motors (estimates). Nobody has built one yet: wait for the first report, or be the one who writes it. Start by hand: the firmware of the two motors does not exist yet.
+- **v2.4 is independent.** Fit it before or after the others: it takes the v2.0 flange and the v2.1 flange. It costs about 630 EUR by hand and 810 EUR with motors and end switches (estimates). Nobody has built one yet: wait for the first report, or be the one who writes it. Start by hand: the firmware of the two motors does not exist yet, and nobody has tried their end switches. Do not buy the motor board before you know [its version](v2.4-controller.md#before-you-buy-which-board-version).
 - **v2.6 after the kits that open the mount.** It needs none of them. But its plate sits over the bottom plate: each time you open the mount, the telescope, the weight, the bar and this plate must come off first.
 
 ### Which kits work together?
@@ -96,7 +96,7 @@ Kits v2.1, v2.2, v2.3 and v2.5 use the same firmware as v2.0. Four settings at t
 
 With `OFF`, `OFF`, `0` and `OFF`, the firmware behaves like v2.0, except that **Find Home** does nothing on a parked mount. All the options compile. They have not been run on a mount.
 
-Kit v2.4 changes nothing in the firmware of the mount. Its two motors have their own board, and **the firmware for it is not written yet**: see [what the public firmware does not do](v2.4-controller.md#what-the-public-firmware-does-not-do).
+Kit v2.4 changes nothing in the firmware of the mount. Its two motors have their own board, and **the firmware for it is not written yet**. Three [end switches](v2.4-controller.md#end-switches) are meant to cut the 12 V of the motors before the metal stops, whatever the firmware does. They are calculated, not tested. See [what the public firmware does not do](v2.4-controller.md#what-the-public-firmware-does-not-do).
 
 ## Rules for every kit
 

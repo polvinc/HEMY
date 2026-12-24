@@ -28,7 +28,7 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 - **Nouveau moteur AD (option du v2.3) :** montez-le avant le v2.1, ou en même temps. Avec le v2.1, un câble passe dans l'axe AD et à travers la boucle de la courroie. Vous devrez alors sortir la carte à fusibles, couper les colliers et dégager ce câble avant de pouvoir retirer la courroie.
 - **Ensuite le v2.1 et le v2.2, le même jour si vous pouvez.** La nouvelle platine ne donne tout son courant qu'avec la nouvelle bride. Montez la bride, puis la platine, et mettez la carte à fusibles en dernier : vous ne reliez et n'attachez les fils qu'une fois. Si vous les montez en deux jours, l'un ou l'autre peut passer en premier.
 - **Le v2.5 en dernier, ou en même temps que le v2.1 et le v2.2.** Ses capteurs sont à côté des moteurs et des courroies : montez d'abord le v2.3 et tendez les courroies. Avec le v2.3, la plaque amortissante n° 1 doit être raccourcie.
-- **Le v2.4 est indépendant.** Montez-le avant ou après les autres : il prend la bride v2.0 et la bride v2.1. Il coûte environ 630 EUR à la main et 770 EUR avec les moteurs (estimations). Personne n'en a encore construit un : attendez le premier retour, ou soyez celui qui l'écrit. Commencez à la main : le firmware des deux moteurs n'existe pas encore.
+- **Le v2.4 est indépendant.** Montez-le avant ou après les autres : il prend la bride v2.0 et la bride v2.1. Il coûte environ 630 EUR à la main et 810 EUR avec les moteurs et leurs fins de course (estimations). Personne n'en a encore construit un : attendez le premier retour, ou soyez celui qui l'écrit. Commencez à la main : le firmware des deux moteurs n'existe pas encore, et personne n'a essayé leurs fins de course. N'achetez pas la carte des moteurs avant de connaître [sa version](v2.4-controller.fr.md#version-carte).
 - **Le v2.6 après les kits qui ouvrent la monture.** Il n'en demande aucun. Mais sa plaque se pose sur la plaque inférieure : chaque fois que vous ouvrez la monture, il faut d'abord retirer le télescope, le contrepoids, la barre et cette plaque.
 
 ### Quels kits vont ensemble ?
@@ -96,7 +96,7 @@ Les kits v2.1, v2.2, v2.3 et v2.5 utilisent le même firmware que la v2.0. Quatr
 
 Avec `OFF`, `OFF`, `0` et `OFF`, le firmware se comporte comme en v2.0, sauf que **Find Home** ne fait rien sur une monture parquée. Toutes les options compilent. Elles n'ont pas été essayées sur une monture.
 
-Le kit v2.4 ne change rien au firmware de la monture. Ses deux moteurs ont leur propre carte, et **le firmware de cette carte n'est pas encore écrit** : voir [ce que le firmware public ne fait pas](v2.4-controller.fr.md#firmware-public).
+Le kit v2.4 ne change rien au firmware de la monture. Ses deux moteurs ont leur propre carte, et **le firmware de cette carte n'est pas encore écrit**. Trois [fins de course](v2.4-controller.fr.md#fins-de-course) sont censés couper le 12 V des moteurs avant la butée en métal, quoi que fasse le firmware. Ils sont calculés, pas essayés. Voir [ce que le firmware public ne fait pas](v2.4-controller.fr.md#firmware-public).
 
 <a name="regles"></a>
 

@@ -17,7 +17,10 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - Latitude 20 to 65°, azimuth ± 8°, about 39 arcmin per turn of the wheel. It takes the v2.0 flange and the v2.1 flange.
   - Nine machined parts, with STEP files and drawings, printed parts, and the source of the 3D model.
   - [Controller guide](docs/kits/v2.4-controller.md) for the two motors, and [options](docs/kits/v2.4-options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
-  - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 770 EUR with motors. The firmware for its motors is not written.
+  - Motor kit with three [end switches](docs/kits/v2.4-controller.md#end-switches), for both ends of both axes. They are meant to cut the 12 V of the motors before the metal stops, through a relay in the controller box, and only a START button brings it back. New printed parts P15 to P18, belt cover P05 and controller box changed (box now 180 mm long). Calculated, never built or tested.
+  - Dust cover P07: its fin is 0.4 mm shorter, because it touched the pinch screw of the nut B08 in the model.
+  - Warning before the parts list of the motor kit: the public firmware is written for a board V1.3, and the maker's page shows a V1.0. Ask for the version before you buy.
+  - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 810 EUR with motors and end switches. The firmware for its motors is not written.
   - It does **not** raise the payload of the mount.
 - Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default and the firmware then behaves as before. They compile, but they have not been tested on a mount.
 - Workshop plans, in English and in French: [base flange](hardware/drawings/v2.1) of kit v2.1, [saddle](hardware/drawings/v2.2) of kit v2.2 and [counterweight plate](hardware/drawings/v2.6) of kit v2.6.

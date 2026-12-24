@@ -10,7 +10,7 @@ Export all files: see export.py. One part in your own script:
     part = model.b04()          # a build123d solid
 
 Names: b.. = machined, p.. = printed, ..._hardware = bought parts, simplified.
-The frames (fixed, T, S) are explained in params.py.
+The frames (fixed, T, S) are explained in params.py. The end switches of the motor kit are in end_switches.py.
 """
 
 import math
@@ -1143,7 +1143,9 @@ def p04_hardware():
 
 def p05():
     """cover over the azimuth belt and the small pulley, outside the west cheek. Its south end is open: there the
-    pulley must stay inside the telescope radius"""
+    pulley must stay inside the telescope radius. It carries the altitude end switch: that seat is in end_switches.py"""
+    import end_switches  # here, because end_switches.py uses this file
+
     x0, x1 = p.X_COVER
     w = p.COVER_T
     a, b = p.SL_AZ
@@ -1167,7 +1169,7 @@ def p05():
     s -= cylx(14.8, -60.0, x1 + 1, *B) + cylx(17.6, x0 - 1, x1 + 1, YA, ZA) + box(x0 - 1, x1 + 1, -200, YA + 9, -50, 90)
     s = inside_tele(s)
     s = max(s.solids(), key=lambda q: q.volume)
-    return lab(solid(s), "P05_azimuth_belt_cover", PRINT)
+    return lab(end_switches.p05_with_seat(solid(s)), "P05_azimuth_belt_cover", PRINT)
 
 
 def p06():
@@ -1276,8 +1278,8 @@ def p07():
     s += box(x - 13, x + 11.5, p.TONGUE[1], y0 + w, zs, zs + 1.2)
     # way of the screw: open to the north
     s = s - box(x0 - 1, x0 + w + 1, y - 3.5, y + 20, zs - 1, ZA + 3.5)
-    # fin in the slit of B08
-    s += box(x - 5.5, x + 5, y - 0.55, y + 0.55, zt - 2.0, zt + 0.1)
+    # fin in the slit of B08. It ends 0.3 above the head of the pinch screw M3
+    s += box(x - 5.5, x + 5, y - 0.55, y + 0.55, zt - 1.6, zt + 0.1)
     return lab(solid(s), "P07_azimuth_cover", PRINT)
 
 
@@ -1307,7 +1309,8 @@ def p10():
 
 
 def p11(lat=(p.LAT_MIN + p.LAT_MAX) / 2):
-    """pointer: a ring pressed on the head of the west pivot screw; it points at the scale. Drawn for one latitude"""
+    """pointer: a ring pressed on the head of the west pivot screw; it points at the scale. Drawn for one latitude.
+    With the motor kit the switch cam P18 replaces it (end_switches.py)"""
     xh = -(p.X_HEAD + p.PIV_CAP[1])
     r = p.SCALE_R[0]
     rh = p.PIV_SCREW[1] / 2
@@ -1331,8 +1334,8 @@ def moved(M, parts):
 
 
 def base(lat, az=0.0, kit=True, heavy=True):
-    """list of all parts at one latitude and azimuth. kit = with the motor kit; heavy = brake shims for a heavy
-    telescope"""
+    """list of all parts at one latitude and azimuth. kit = with the motor kit and its end switches; heavy = brake
+    shims for a heavy telescope"""
     x0, y1 = p.X_NUT, p.az_nut(az)[1]
     # the nut turns with the screw and slides on its V-way
     nut = moved(bd.Pos(x0, y1, 0) * bd.Rot(0, 0, az) * bd.Pos(-x0, -YA, 0), [b08(), nut_hardware()[-1], p07()]) + moved(
@@ -1350,8 +1353,13 @@ def base(lat, az=0.0, kit=True, heavy=True):
         p02(),
         cross_pin(lat),
         p10(),
-        p11(lat),
     ]
+    if kit:
+        import end_switches  # here, because end_switches.py uses this file
+
+        turn += end_switches.parts(lat, az)
+    else:
+        turn.append(p11(lat))
     turn += moved(
         Tstrut(lat),
         [b05(), b06(), p01(teeth=False), *p01_hardware(), *strut_hardware(p.strut_length(lat))]

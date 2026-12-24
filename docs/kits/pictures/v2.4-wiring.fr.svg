@@ -1,48 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 892" width="1280" height="892" role="img" aria-label="Kit moteurs HEMY v2.4 : câblage" font-family="Arial, Helvetica, sans-serif" fill="#000">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1133" width="1280" height="1133" role="img" aria-label="Kit moteurs HEMY v2.4 : câblage" font-family="Arial, Helvetica, sans-serif" fill="#000">
 <title>Kit moteurs HEMY v2.4 : câblage</title>
-<rect width="1280" height="892" fill="#fff"/>
+<rect width="1280" height="1133" fill="#fff"/>
 <text x="40" y="46" font-size="27" font-weight="700" text-anchor="start">Kit moteurs HEMY v2.4 : câblage</text>
-<text x="40" y="74" font-size="16" font-weight="400" text-anchor="start">Conçu sur le papier, jamais construit ni essayé. Tout le câblage se fait 12 V débranché.</text>
-<rect x="420" y="100" width="560" height="520" rx="18" fill="#fff" stroke="#000" stroke-width="3.5" />
+<text x="40" y="74" font-size="16" font-weight="400" text-anchor="start">Conçu sur le papier, jamais construit ni essayé. Tout le câblage se fait 12 V et USB débranchés.</text>
+<rect x="420" y="100" width="560" height="872" rx="18" fill="#fff" stroke="#000" stroke-width="3.5" />
 <text x="440" y="130" font-size="18" font-weight="700" text-anchor="start">Boîtier P13, sur un pied du trépied</text>
 <rect x="620" y="160" width="290" height="430" rx="6" fill="#f1f1f1" stroke="#000" stroke-width="2.5" />
 <text x="634" y="186" font-size="18" font-weight="700" text-anchor="start">Carte FYSETC E4</text>
-<rect x="40" y="330" width="210" height="120" rx="6" fill="#fff" stroke="#000" stroke-width="3" />
-<text x="145" y="368.0" font-size="16" font-weight="700" text-anchor="middle">Source 12 V</text>
-<text x="145" y="388.0" font-size="16" font-weight="400" text-anchor="middle">11 à 15 V, 3 A ou plus</text>
-<text x="145" y="408.0" font-size="16" font-weight="400" text-anchor="middle">batterie ou alimentation</text>
-<text x="262" y="351" font-size="26" font-weight="700" text-anchor="start">+</text>
-<text x="262" y="441" font-size="26" font-weight="700" text-anchor="start">−</text>
-<path d="M250 365 H300" stroke="#000" stroke-width="5" fill="none"/>
-<path d="M360 365 H480" stroke="#000" stroke-width="5" fill="none"/>
-<path d="M548 365 H620" stroke="#000" stroke-width="5" fill="none"/>
-<rect x="300" y="353" width="60" height="24" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
-<path d="M300 365 H360" stroke="#000" stroke-width="2"/>
-<text x="330" y="300" font-size="15" font-weight="700" text-anchor="middle">Fusible 3 A</text>
-<text x="330" y="317" font-size="15" font-weight="400" text-anchor="middle">à moins de 20 cm</text>
-<text x="330" y="334" font-size="15" font-weight="400" text-anchor="middle">du +</text>
-<path d="M250 415 H620" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
-<rect x="408" y="345" width="24" height="92" rx="4" fill="#fff" stroke="#000" stroke-width="2.5" />
-<text x="420" y="460" font-size="14" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">presse-étoupe</text>
-<circle cx="480" cy="365" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
-<circle cx="548" cy="365" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
-<path d="M480 365 L540 338" stroke="#000" stroke-width="4" stroke-linecap="round"/>
-<text x="514" y="300" font-size="15" font-weight="700" text-anchor="middle">Interrupteur</text>
-<text x="514" y="317" font-size="15" font-weight="400" text-anchor="middle">ON / OFF</text>
-<rect x="620" y="345" width="88" height="92" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
-<text x="664" y="338" font-size="14" font-weight="700" text-anchor="middle">PWR IN</text>
-<text x="630" y="371" font-size="15" font-weight="400" text-anchor="start">Vin</text>
-<text x="630" y="421" font-size="15" font-weight="400" text-anchor="start">GND</text>
-<rect x="445" y="505" width="120" height="66" rx="6" fill="#fff" stroke="#000" stroke-width="2.5" />
-<text x="505" y="534.0" font-size="14" font-weight="700" text-anchor="middle">Ventilateur 12 V</text>
-<text x="505" y="551.5" font-size="14" font-weight="400" text-anchor="middle">40 x 40 x 10</text>
-<path d="M565 525 H620" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
-<path d="M565 551 H620" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
-<rect x="620" y="508" width="60" height="60" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
-<text x="627" y="531" font-size="14" font-weight="400" text-anchor="start">24V</text>
-<text x="627" y="557" font-size="14" font-weight="400" text-anchor="start">GND</text>
-<text x="690" y="531" font-size="13" font-weight="400" text-anchor="start">broches 24V / GND</text>
-<text x="690" y="548" font-size="13" font-weight="400" text-anchor="start">(ici : 12 V)</text>
+<rect x="40" y="190" width="340" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="3" />
+<text x="210" y="220" font-size="16" font-weight="700" text-anchor="middle">PC avec N.I.N.A.</text>
+<text x="210" y="244" font-size="16" font-weight="400" text-anchor="middle">extension Three Point Polar Alignment</text>
+<text x="210" y="268" font-size="16" font-weight="400" text-anchor="middle">(TPPA), système : OAPA</text>
+<path d="M620 216 H380" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
+<text x="512" y="206" font-size="14" font-weight="400" text-anchor="middle">ou Wi-Fi, port TCP 2323</text>
+<path d="M620 262 H380" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
+<text x="512" y="252" font-size="14" font-weight="700" text-anchor="middle">USB, 115200 bauds</text>
+<rect x="620" y="245" width="66" height="34" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="653" y="267" font-size="14" font-weight="700" text-anchor="middle">USB</text>
+<text x="634" y="299" font-size="11.5" font-weight="400" text-anchor="start">MOT Z, MOT E, HEATER, HOTBED,</text>
+<text x="634" y="314" font-size="11.5" font-weight="400" text-anchor="start">entrées de fin de course : vides</text>
+<rect x="445" y="340" width="120" height="66" rx="6" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="505" y="369.0" font-size="14" font-weight="700" text-anchor="middle">Ventilateur 12 V</text>
+<text x="505" y="386.5" font-size="14" font-weight="400" text-anchor="middle">40 x 40 x 10</text>
+<path d="M565 360 H620" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
+<path d="M565 386 H620" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
+<rect x="620" y="343" width="60" height="60" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
+<text x="627" y="366" font-size="14" font-weight="400" text-anchor="start">24V</text>
+<text x="627" y="392" font-size="14" font-weight="400" text-anchor="start">GND</text>
+<text x="690" y="366" font-size="13" font-weight="400" text-anchor="start">broches 24V / GND</text>
+<text x="690" y="383" font-size="13" font-weight="400" text-anchor="start">(ici : 12 V)</text>
 <rect x="832" y="204" width="78" height="116" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
 <text x="871" y="198" font-size="14" font-weight="700" text-anchor="middle">MOT X</text>
 <text x="822" y="252" font-size="13" font-weight="700" text-anchor="end">driver X</text>
@@ -50,21 +36,21 @@
 <rect x="968" y="204" width="24" height="116" rx="4" fill="#fff" stroke="#000" stroke-width="2.5" />
 <circle cx="1180" cy="262" r="66" fill="#fff" stroke="#000" stroke-width="3"/>
 <text x="842" y="225" font-size="14" font-weight="400" text-anchor="start">X-A2</text>
-<path d="M910 220 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M910 220 H968" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="980" y="225" font-size="13" font-weight="700" text-anchor="middle">1</text>
-<path d="M992 220 H1129.1" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M992 220 H1129.1" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="842" y="253" font-size="14" font-weight="400" text-anchor="start">X-A1</text>
-<path d="M910 248 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M910 248 H968" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="980" y="253" font-size="13" font-weight="700" text-anchor="middle">2</text>
-<path d="M992 248 H1115.5" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M992 248 H1115.5" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="842" y="281" font-size="14" font-weight="400" text-anchor="start">X-B1</text>
-<path d="M910 276 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M910 276 H968" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="980" y="281" font-size="13" font-weight="700" text-anchor="middle">3</text>
-<path d="M992 276 H1115.5" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M992 276 H1115.5" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="842" y="309" font-size="14" font-weight="400" text-anchor="start">X-B2</text>
-<path d="M910 304 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M910 304 H968" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="980" y="309" font-size="13" font-weight="700" text-anchor="middle">4</text>
-<path d="M992 304 H1129.1" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M992 304 H1129.1" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="1180" y="250" font-size="15" font-weight="700" text-anchor="middle">Moteur</text>
 <text x="1180" y="270" font-size="15" font-weight="400" text-anchor="middle">d&#x27;azimut</text>
 <text x="1180" y="290" font-size="15" font-weight="400" text-anchor="middle">NEMA 17</text>
@@ -79,21 +65,21 @@
 <rect x="968" y="389" width="24" height="116" rx="4" fill="#fff" stroke="#000" stroke-width="2.5" />
 <circle cx="1180" cy="447" r="66" fill="#fff" stroke="#000" stroke-width="3"/>
 <text x="842" y="410" font-size="14" font-weight="400" text-anchor="start">Y-A2</text>
-<path d="M910 405 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M910 405 H968" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="980" y="410" font-size="13" font-weight="700" text-anchor="middle">1</text>
-<path d="M992 405 H1129.1" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M992 405 H1129.1" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="842" y="438" font-size="14" font-weight="400" text-anchor="start">Y-A1</text>
-<path d="M910 433 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M910 433 H968" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="980" y="438" font-size="13" font-weight="700" text-anchor="middle">2</text>
-<path d="M992 433 H1115.5" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M992 433 H1115.5" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="842" y="466" font-size="14" font-weight="400" text-anchor="start">Y-B1</text>
-<path d="M910 461 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M910 461 H968" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="980" y="466" font-size="13" font-weight="700" text-anchor="middle">3</text>
-<path d="M992 461 H1115.5" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M992 461 H1115.5" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="842" y="494" font-size="14" font-weight="400" text-anchor="start">Y-B2</text>
-<path d="M910 489 H968" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M910 489 H968" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="980" y="494" font-size="13" font-weight="700" text-anchor="middle">4</text>
-<path d="M992 489 H1129.1" stroke="#000" stroke-width="1.8" fill="none"/>
+<path d="M992 489 H1129.1" stroke="#000" stroke-width="1.5" fill="none"/>
 <text x="1180" y="435" font-size="15" font-weight="700" text-anchor="middle">Moteur</text>
 <text x="1180" y="455" font-size="15" font-weight="400" text-anchor="middle">d&#x27;altitude</text>
 <text x="1180" y="475" font-size="15" font-weight="400" text-anchor="middle">NEMA 17</text>
@@ -102,44 +88,132 @@
 <text x="1000" y="346" font-size="14" font-weight="700" text-anchor="start">Prise ALT</text>
 <text x="1000" y="363" font-size="14" font-weight="400" text-anchor="start">GX12, 5 broches</text>
 <text x="1000" y="380" font-size="14" font-weight="400" text-anchor="start">broche 5 libre</text>
-<text x="634" y="210" font-size="11.5" font-weight="400" text-anchor="start">MOT Z, MOT E, HEATER, HOTBED,</text>
-<text x="634" y="226" font-size="11.5" font-weight="400" text-anchor="start">fins de course : vides</text>
-<rect x="740" y="572" width="70" height="34" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
-<text x="775" y="594" font-size="14" font-weight="700" text-anchor="middle">USB</text>
-<path d="M775 606 V690" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
-<text x="790" y="645" font-size="14" font-weight="700" text-anchor="start">USB-B</text>
-<text x="790" y="662" font-size="14" font-weight="400" text-anchor="start">115200 bauds</text>
-<rect x="560" y="690" width="430" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="3" />
-<text x="775" y="720" font-size="16" font-weight="700" text-anchor="middle">PC avec N.I.N.A.</text>
-<text x="775" y="744" font-size="16" font-weight="400" text-anchor="middle">extension Three Point Polar Alignment (TPPA)</text>
-<text x="775" y="768" font-size="16" font-weight="400" text-anchor="middle">système : OAPA</text>
-<path d="M925 590 H945 V690" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
-<path d="M910 590 H925" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
-<text x="962" y="645" font-size="14" font-weight="700" text-anchor="start">ou Wi-Fi (sans câble)</text>
-<text x="962" y="662" font-size="14" font-weight="400" text-anchor="start">port TCP 2323</text>
-<rect x="40" y="560" width="300" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="2.5" />
-<text x="190" y="590" font-size="15" font-weight="700" text-anchor="middle">Monture HEMY et platine</text>
-<text x="190" y="612" font-size="15" font-weight="400" text-anchor="middle">câble 12 V et fusible séparés</text>
-<text x="190" y="634" font-size="15" font-weight="400" text-anchor="middle">JAMAIS à travers ce boîtier</text>
-<path d="M110 450 V560" stroke="#000" stroke-width="5" fill="none"/>
-<path d="M150 450 V560" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
-<rect x="98" y="487" width="24" height="40" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
-<path d="M110 487 V527" stroke="#000" stroke-width="2"/>
-<text x="166" y="500" font-size="13" font-weight="400" text-anchor="start">même source, second</text>
-<text x="166" y="517" font-size="13" font-weight="400" text-anchor="start">câble avec fusible</text>
-<text x="40" y="700" font-size="15" font-weight="700" text-anchor="start">Traits</text>
-<path d="M40 722 H110" stroke="#000" stroke-width="5" fill="none"/>
-<text x="122" y="727" font-size="14" font-weight="400" text-anchor="start">+12 V</text>
-<path d="M40 743 H110" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
-<text x="122" y="748" font-size="14" font-weight="400" text-anchor="start">0 V (GND)</text>
-<path d="M40 764 H110" stroke="#000" stroke-width="1.8" fill="none"/>
-<text x="122" y="769" font-size="14" font-weight="400" text-anchor="start">fils moteur, 4 par moteur</text>
-<path d="M40 785 H110" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
-<text x="122" y="790" font-size="14" font-weight="400" text-anchor="start">fils du ventilateur</text>
-<path d="M40 806 H110" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
-<text x="122" y="811" font-size="14" font-weight="400" text-anchor="start">données</text>
-<text x="560" y="812" font-size="13.5" font-weight="400" text-anchor="start">Ne jamais brancher ni débrancher un moteur sous tension.</text>
-<text x="560" y="832" font-size="13.5" font-weight="400" text-anchor="start">Les couleurs changent selon le moteur : repérer les deux bobines au multimètre (2 à 3 ohms par bobine).</text>
-<text x="560" y="852" font-size="13.5" font-weight="400" text-anchor="start">Broches des prises : 1 = A2, 2 = A1, 3 = B1, 4 = B2, dans l&#x27;ordre du connecteur de l&#x27;E4.</text>
-<text x="560" y="872" font-size="13.5" font-weight="400" text-anchor="start">Le fusible de 3 A est prévu pour un seul moteur à la fois.</text>
+<rect x="40" y="620" width="210" height="200" rx="6" fill="#fff" stroke="#000" stroke-width="3" />
+<text x="145" y="705.0" font-size="16" font-weight="700" text-anchor="middle">Source 12 V</text>
+<text x="145" y="725.0" font-size="16" font-weight="400" text-anchor="middle">11 à 15 V, 3 A ou plus</text>
+<text x="145" y="745.0" font-size="16" font-weight="400" text-anchor="middle">batterie ou alimentation</text>
+<text x="262" y="638" font-size="26" font-weight="700" text-anchor="start">−</text>
+<text x="262" y="779" font-size="26" font-weight="700" text-anchor="start">+</text>
+<path d="M250 650 H690 V590" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
+<path d="M250 790 H300" stroke="#000" stroke-width="5" fill="none"/>
+<path d="M360 790 H470" stroke="#000" stroke-width="5" fill="none"/>
+<path d="M536 790 H688" stroke="#000" stroke-width="5" fill="none"/>
+<path d="M742 790 H850 V590" stroke="#000" stroke-width="5" fill="none"/>
+<rect x="300" y="778" width="60" height="24" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
+<path d="M300 790 H360" stroke="#000" stroke-width="2"/>
+<text x="330" y="728" font-size="15" font-weight="700" text-anchor="middle">Fusible 3 A</text>
+<text x="330" y="745" font-size="15" font-weight="400" text-anchor="middle">à moins de 20 cm</text>
+<text x="330" y="762" font-size="15" font-weight="400" text-anchor="middle">du +</text>
+<rect x="408" y="630" width="24" height="180" rx="4" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="420" y="832" font-size="14" font-weight="400" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">presse-étoupe</text>
+<rect x="660" y="552" width="220" height="38" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
+<text x="770" y="577" font-size="14" font-weight="700" text-anchor="middle">PWR IN</text>
+<text x="690" y="577" font-size="15" font-weight="400" text-anchor="middle">GND</text>
+<text x="850" y="577" font-size="15" font-weight="400" text-anchor="middle">Vin</text>
+<circle cx="470" cy="790" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<circle cx="536" cy="790" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M470 790 L528 763" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+<text x="505" y="722" font-size="14" font-weight="700" text-anchor="middle">Interrupteur</text>
+<text x="505" y="739" font-size="14" font-weight="400" text-anchor="middle">général ON / OFF</text>
+<rect x="640" y="712" width="150" height="112" rx="6" fill="none" stroke="#000" stroke-width="2.5" />
+<rect x="690" y="722" width="50" height="26" rx="2" fill="#fff" stroke="#000" stroke-width="2.5" />
+<path d="M702 748 L728 722" stroke="#000" stroke-width="2"/>
+<path d="M690 735 H615 V650" stroke="#000" stroke-width="3" fill="none"/>
+<circle cx="615" cy="650" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M740 735 H838 A12 12 0 0 1 862 735 H968" stroke="#000" stroke-width="3" fill="none"/>
+<text x="646" y="730" font-size="13" font-weight="700" text-anchor="start">85</text>
+<text x="785" y="730" font-size="13" font-weight="700" text-anchor="end">86</text>
+<text x="646" y="781" font-size="13" font-weight="700" text-anchor="start">30</text>
+<text x="785" y="781" font-size="13" font-weight="700" text-anchor="end">87</text>
+<circle cx="688" cy="790" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<circle cx="742" cy="790" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M688 790 L734 767" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+<path d="M715 748 V776" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="715" y="842" font-size="13" font-weight="700" text-anchor="middle">Relais 12 V, 30/40 A</text>
+<text x="715" y="858" font-size="13" font-weight="400" text-anchor="middle">bobine d&#x27;environ 85 ohms</text>
+<path d="M615 690 H815 V735" stroke="#000" stroke-width="3" fill="none"/>
+<circle cx="615" cy="690" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<circle cx="815" cy="735" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<rect x="690" y="681" width="50" height="18" rx="2" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="746" y="684" font-size="13" font-weight="700" text-anchor="start">R1</text>
+<circle cx="585" cy="790" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M585 790 V900 H625" stroke="#000" stroke-width="3" fill="none"/>
+<path d="M690 900 H968" stroke="#000" stroke-width="3" fill="none"/>
+<circle cx="625" cy="900" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<circle cx="690" cy="900" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M618 884 H697 M657 884 V870 M645 870 H669" stroke="#000" stroke-width="3" fill="none"/>
+<text x="657" y="928" font-size="14" font-weight="700" text-anchor="middle">Bouton START</text>
+<text x="657" y="945" font-size="14" font-weight="400" text-anchor="middle">appuyer, puis relâcher</text>
+<circle cx="850" cy="790" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M850 790 V900" stroke="#000" stroke-width="3" fill="none"/>
+<circle cx="850" cy="900" r="4.5" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M839 836 L861 836 L850 857 Z" fill="#000"/>
+<path d="M838 858 H862" stroke="#000" stroke-width="3" fill="none"/>
+<text x="870" y="853" font-size="13" font-weight="700" text-anchor="start">D2</text>
+<rect x="888" y="890" width="46" height="20" rx="2" fill="#fff" stroke="#000" stroke-width="2.5" />
+<path d="M880 918 H890 L934 882" stroke="#000" stroke-width="2" fill="none"/>
+<text x="911" y="936" font-size="13" font-weight="700" text-anchor="middle">F2</text>
+<rect x="968" y="716" width="24" height="202" rx="4" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="980" y="740" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<text x="980" y="905" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<text x="1000" y="950" font-size="14" font-weight="700" text-anchor="start">Prise END</text>
+<text x="1000" y="967" font-size="14" font-weight="400" text-anchor="start">GX12, 2 broches</text>
+<path d="M992 735 H1036 V625 H1110 V680 H1060 V760 H1110 V900 H992" stroke="#000" stroke-width="3" fill="none"/>
+<text x="1000" y="556" font-size="14" font-weight="700" text-anchor="start">Trois fins de course sur la base,</text>
+<text x="1000" y="574" font-size="13" font-weight="400" text-anchor="start">en série. Fermés à mi-course.</text>
+<rect x="1085" y="596" width="187" height="110" rx="8" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1094" y="611" font-size="11.5" font-weight="400" text-anchor="start">câble ouest, fiche en ligne</text>
+<rect x="1085" y="728" width="187" height="194" rx="8" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1094" y="743" font-size="11.5" font-weight="400" text-anchor="start">câble est, fiche en ligne</text>
+<rect x="1079" y="615" width="12" height="75" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
+<rect x="1079" y="750" width="12" height="160" rx="3" fill="#fff" stroke="#000" stroke-width="2" />
+<path d="M1110 638 V667" stroke="#fff" stroke-width="8"/>
+<circle cx="1110" cy="638" r="4" fill="#000" stroke="#000" stroke-width="2"/>
+<circle cx="1110" cy="667" r="4" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M1110 667 L1115 635" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1126" y="638" font-size="13" font-weight="700" text-anchor="start">Altitude</text>
+<text x="1126" y="654" font-size="13" font-weight="400" text-anchor="start">les deux butées</text>
+<text x="1126" y="670" font-size="13" font-weight="400" text-anchor="start">COM-NC</text>
+<path d="M1110 772 V801" stroke="#fff" stroke-width="8"/>
+<circle cx="1110" cy="772" r="4" fill="#000" stroke="#000" stroke-width="2"/>
+<circle cx="1110" cy="801" r="4" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M1110 801 L1115 769" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1126" y="781" font-size="13" font-weight="700" text-anchor="start">Azimut, côté plus</text>
+<text x="1126" y="797" font-size="13" font-weight="400" text-anchor="start">COM-NC</text>
+<path d="M1110 846 V875" stroke="#fff" stroke-width="8"/>
+<circle cx="1110" cy="846" r="4" fill="#000" stroke="#000" stroke-width="2"/>
+<circle cx="1110" cy="875" r="4" fill="#000" stroke="#000" stroke-width="2"/>
+<path d="M1110 875 L1115 843" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1126" y="850" font-size="13" font-weight="700" text-anchor="start">Azimut, côté moins</text>
+<text x="1126" y="866" font-size="13" font-weight="400" text-anchor="start">COM-NO, tenu fermé</text>
+<text x="1126" y="882" font-size="13" font-weight="400" text-anchor="start">par la plaque B01</text>
+<rect x="40" y="890" width="300" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="2.5" />
+<text x="190" y="920" font-size="15" font-weight="700" text-anchor="middle">Monture HEMY et platine</text>
+<text x="190" y="942" font-size="15" font-weight="400" text-anchor="middle">câble 12 V et fusible séparés</text>
+<text x="190" y="964" font-size="15" font-weight="400" text-anchor="middle">JAMAIS à travers ce boîtier</text>
+<path d="M150 820 V890" stroke="#000" stroke-width="5" fill="none"/>
+<path d="M110 820 V890" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
+<rect x="138" y="836" width="24" height="36" rx="3" fill="#fff" stroke="#000" stroke-width="2.5" />
+<path d="M150 836 V872" stroke="#000" stroke-width="2"/>
+<text x="176" y="850" font-size="13" font-weight="400" text-anchor="start">même source, second</text>
+<text x="176" y="867" font-size="13" font-weight="400" text-anchor="start">câble avec fusible</text>
+<text x="40" y="340" font-size="15" font-weight="700" text-anchor="start">Traits</text>
+<path d="M40 362 H110" stroke="#000" stroke-width="5" fill="none"/>
+<text x="122" y="367" font-size="14" font-weight="400" text-anchor="start">+12 V</text>
+<path d="M40 384 H110" stroke="#000" stroke-width="5" fill="none" stroke-dasharray="14 7"/>
+<text x="122" y="389" font-size="14" font-weight="400" text-anchor="start">0 V (GND)</text>
+<path d="M40 406 H110" stroke="#000" stroke-width="3" fill="none"/>
+<text x="122" y="411" font-size="14" font-weight="400" text-anchor="start">bobine du relais et fins de course, 0,17 A</text>
+<path d="M40 428 H110" stroke="#000" stroke-width="1.5" fill="none"/>
+<text x="122" y="433" font-size="14" font-weight="400" text-anchor="start">fils moteur, 4 par moteur</text>
+<path d="M40 450 H110" stroke="#000" stroke-width="2.4" fill="none" stroke-dasharray="3 4"/>
+<text x="122" y="455" font-size="14" font-weight="400" text-anchor="start">fils du ventilateur</text>
+<path d="M40 472 H110" stroke="#000" stroke-width="3" fill="none" stroke-dasharray="16 5 3 5"/>
+<text x="122" y="477" font-size="14" font-weight="400" text-anchor="start">données</text>
+<text x="40" y="1014" font-size="14" font-weight="700" text-anchor="start">Un fin de course, une fiche END débranchée ou un fil de fin de course coupé est censé couper le 12 V des deux moteurs. Avec une D2 en bon état, START ne les contourne pas.</text>
+<text x="40" y="1035" font-size="14" font-weight="400" text-anchor="start">D2 est une 1N4007, son anneau est du côté de START et de END. R1 est une résistance de 330 ohms, 2 W, entre les bornes 85 et 86 du relais. F2 : fusible réarmable (PTC), 0,4 A.</text>
+<text x="40" y="1056" font-size="14" font-weight="400" text-anchor="start">Une borne 87a reste vide et isolée : elle porte 12 V quand le relais est au repos. Interrupteur général sur ON, le ventilateur doit rester arrêté jusqu&#x27;à l&#x27;appui sur START.</text>
+<text x="40" y="1077" font-size="14" font-weight="400" text-anchor="start">L&#x27;interrupteur général reste l&#x27;arrêt d&#x27;urgence. Jamais de contact dans un fil de moteur. Ne jamais brancher ni débrancher un moteur sous tension.</text>
+<text x="40" y="1098" font-size="14" font-weight="400" text-anchor="start">Les couleurs changent selon le moteur : repérer les deux bobines au multimètre (2 à 3 ohms par bobine).</text>
+<text x="40" y="1119" font-size="14" font-weight="400" text-anchor="start">Broches des prises moteur : 1 = A2, 2 = A1, 3 = B1, 4 = B2, dans l&#x27;ordre du connecteur de l&#x27;E4. Le fusible de 3 A est prévu pour un seul moteur à la fois.</text>
 </svg>
