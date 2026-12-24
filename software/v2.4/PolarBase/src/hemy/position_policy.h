@@ -4,6 +4,9 @@
 // "moving" mark before each start. The count is still good after a restart of the board alone
 // (opening the USB port does that). It proves nothing after a power cut, because the wheels may
 // have been turned by hand meanwhile.
+//
+// The answer to that question is written in memory too. The drivers report a power cut only once,
+// so without it a second restart would take an unanswered question for a known position.
 #pragma once
 #include <cmath>
 #include <cstdint>
@@ -12,15 +15,22 @@
 
 namespace hemy {
 
+enum class Place : uint8_t {
+  Unknown = 0,    // only the owner can say it
+  Known = 1,
+  ToConfirm = 2,  // a power-up came after it, and the owner has not answered yet
+};
+
 struct RestRecord {  // saved in flash
   uint32_t magic = 0;
   int32_t rawAz = 0, rawAlt = 0;
-  uint8_t atRest = 0, known = 0;
-  uint8_t lost = 0;    // lost during a move: the marks setting is not enough, the owner must look
-  uint8_t unused = 0;
+  uint8_t atRest = 0;
+  Place place = Place::Unknown;
+  uint8_t marginAz = 0, marginAlt = 0;  // hundredths of a degree taken off the soft limits
   uint32_t check = 0;
 };
-constexpr uint32_t kRecordMagic = 0x48454D32;
+static_assert(sizeof(RestRecord) == 20, "the record is saved as it is in memory");
+constexpr uint32_t kRecordMagic = 0x48454D33;
 
 inline uint32_t recordCheck(const RestRecord &r) {
   uint32_t h = 2166136261u;
@@ -28,17 +38,22 @@ inline uint32_t recordCheck(const RestRecord &r) {
   add(r.magic);
   add(static_cast<uint32_t>(r.rawAz));
   add(static_cast<uint32_t>(r.rawAlt));
-  add(static_cast<uint32_t>(r.atRest | r.known << 8 | r.lost << 16));
+  add(r.atRest | static_cast<uint32_t>(r.place) << 8 | static_cast<uint32_t>(r.marginAz) << 16 | static_cast<uint32_t>(r.marginAlt) << 24);
   return h;
 }
-inline RestRecord makeRecord(long rawAz, long rawAlt, bool atRest, bool known, bool lost = false) {
+inline uint8_t packMargin(double deg) {
+  double h = std::ceil(deg * 100 - 1e-6);
+  return h <= 0 ? 0 : h >= 255 ? 255 : static_cast<uint8_t>(h);
+}
+inline RestRecord makeRecord(long rawAz, long rawAlt, bool atRest, Place place, double marginAz = 0, double marginAlt = 0) {
   RestRecord r;
   r.magic = kRecordMagic;
   r.rawAz = static_cast<int32_t>(rawAz);
   r.rawAlt = static_cast<int32_t>(rawAlt);
   r.atRest = atRest;
-  r.known = known;
-  r.lost = lost;
+  r.place = place;
+  r.marginAz = packMargin(marginAz);
+  r.marginAlt = packMargin(marginAlt);
   r.check = recordCheck(r);
   return r;
 }
@@ -53,8 +68,7 @@ struct BootInputs {
 };
 
 struct BootPosition {
-  bool known = false;
-  bool proposal = false;         // not known, but the saved position may be confirmed
+  Place place = Place::Unknown;
   long rawAz = 0, rawAlt = 0;
   double marginAz = 0, marginAlt = 0;  // degrees taken off the soft limits
   const char *why = "";
@@ -66,40 +80,45 @@ constexpr double kMarksLatitudeMin = 20.0, kMarksLatitudeMax = 65.0;
 inline BootPosition decideBoot(const BootInputs &in) {
   BootPosition out;
   bool valid = recordValid(in.record);
-  bool usable = valid && in.record.known && in.record.atRest;
-  if (usable) {
-    out.rawAz = in.record.rawAz;
-    out.rawAlt = in.record.rawAlt;
-  }
-  if (usable && in.driversAnswer && in.powerKept) {
-    out.known = true;
-    out.why = "read back, the 12 V was never cut";
-    return out;
-  }
-  if (valid && (!in.record.atRest || in.record.lost)) {
+  if (valid && !in.record.atRest) {
     out.why = "lost during a move: look where the base is";
     return out;
   }
+  if (valid && in.record.place == Place::Unknown) {
+    out.why = "not known since the last use: look where the base is";
+    return out;
+  }
+  if (valid) {
+    out.rawAz = in.record.rawAz;
+    out.rawAlt = in.record.rawAlt;
+    out.marginAz = in.record.marginAz / 100.0;
+    out.marginAlt = in.record.marginAlt / 100.0;
+  }
+  if (in.driversAnswer && in.powerKept) {  // only the board has restarted: nothing new
+    out.place = valid ? in.record.place : Place::Unknown;
+    out.why = !valid ? "never told" : out.place == Place::Known ? "read back, the 12 V was never cut" : "to be confirmed after a power-up";
+    return out;
+  }
   if (in.startOnMarks && in.marksLatitude >= kMarksLatitudeMin && in.marksLatitude <= kMarksLatitudeMax) {
-    if (usable) {
+    if (valid) {
       // Two places are possible: on the marks, or where the last move ended if nobody touched it.
-      double az = std::fabs(azDegrees(out.rawAz)), alt = std::fabs(altDegrees(out.rawAlt) - in.marksLatitude);
+      double az = std::fabs(azDegrees(out.rawAz)) + out.marginAz, alt = std::fabs(altDegrees(out.rawAlt) - in.marksLatitude) + out.marginAlt;
       if (az > kMarksToleranceDeg || alt > kMarksToleranceDeg) {
-        out.proposal = true;
+        out.place = Place::ToConfirm;
         out.why = "the last position is too far from the marks";
         return out;
       }
       out.marginAz = az;
       out.marginAlt = alt;
     }
-    out.known = true;
+    out.place = Place::Known;
     out.rawAz = 0;
     out.rawAlt = std::lround(altRaw(in.marksLatitude));
     out.why = "taken as on its marks";
     return out;
   }
-  out.proposal = usable;
-  out.why = usable ? "to be confirmed after a power-up" : "never told";
+  if (valid) out.place = Place::ToConfirm;
+  out.why = valid ? "to be confirmed after a power-up" : "never told";
   return out;
 }
 

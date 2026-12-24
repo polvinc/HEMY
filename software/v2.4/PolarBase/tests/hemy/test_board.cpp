@@ -17,7 +17,7 @@ static void spin(double s, unsigned us = 20) { uint64_t e = g_us + (uint64_t)(s 
 static std::string usb(const std::string &l) {
   Serial.out.clear();
   Serial.in += l + "\n";
-  spin(0.006);
+  for (int i = 0; i < 100 && Serial.out.find('\n') == std::string::npos; ++i) spin(0.004);  // some orders ask the drivers first
   return Serial.out.substr(0, Serial.out.find('\r'));
 }
 static bool logged(const char *t) { for (auto &e : g_events) if (e.find(t) != std::string::npos) return true; return false; }
@@ -240,10 +240,12 @@ TEST(Always_on_its_marks) {
   fresh(0, 45, false);
   CHECK(usb("$BASE=start,marks").rfind("error", 0) == 0);
   CHECK_EQ_STR(usb("$BASE=latitude,45"), "ok"); CHECK_EQ_STR(usb("$BASE=start,marks"), "ok");
-  startBoard();
+  powerOff(); powerOn(); startBoard();
   CHECK(indiMove(300, 300) == "OK");              // KStars needs nothing else
   CHECK(indiMove(18000, 0) == "OK");
   spin(1); powerOff(); powerOn(); startBoard();   // power cut, nobody touched the wheels: 1 degree off
+  CHECK(usb("$BASE?").find("limits:-5.98,5.98") != std::string::npos);
+  startBoard();                                   // KStars opens the USB port: the narrow limits stay
   CHECK(usb("$BASE?").find("limits:-5.98,5.98") != std::string::npos);
   CHECK_EQ_STR(usb("$BASE=middle"), "ok");
   CHECK(usb("$BASE?").find("limits:-7.00,7.00") != std::string::npos);
@@ -252,6 +254,55 @@ TEST(Always_on_its_marks) {
   CHECK(indiMove(18000, 0).rfind("ALERT", 0) == 0);
   powerOn(); startBoard();
   CHECK(usb("$BASE?").find("pos:unknown") != std::string::npos);
+}
+TEST(No_restart_makes_a_doubt_disappear) {
+  fresh();                                        // the usual evening: last night ended elsewhere, the wheels were turned back
+  CHECK(indiMove(54000, 90000) == "OK");
+  spin(1); powerOff(); g_az.place(0); g_alt.place(48); powerOn();
+  for (int i = 0; i < 3; ++i) { startBoard(); CHECK(usb("$BASE?").find("pos:to-confirm") != std::string::npos); }
+  CHECK(indiMove(-108000, 0).find("to confirm") != std::string::npos);
+  CHECK_EQ_STR(usb("$BASE=middle,48"), "ok");
+  startBoard();
+  CHECK(usb("$BASE?").find("pos:known|az:0.0000|alt:48.0000") != std::string::npos);
+  usb("$BASE=start,marks");                       // unknown, then moved in bench mode: still unknown
+  usb("$J=G91G21X30000F2000"); spin(2); powerOff(); powerOn(); startBoard();
+  CHECK(usb("$BASE?").find("pos:unknown") != std::string::npos);
+  usb("$BASE=service,on"); usb("$BASE=turn,x,1"); spin(20); usb("$BASE=service,off");
+  startBoard(); CHECK(usb("$BASE?").find("pos:unknown") != std::string::npos);
+  powerOff(); powerOn(); startBoard(); CHECK(usb("$BASE?").find("pos:unknown") != std::string::npos);
+  usb("$BASE=middle"); usb("$BASE=forget"); startBoard();
+  CHECK(usb("$BASE?").find("pos:unknown") != std::string::npos);
+}
+TEST(A_cut_at_any_moment_of_a_move_is_a_lost_position) {
+  int missed = 0, tries = 0;
+  for (bool alt : {false, true}) for (int n : {600, 3000}) for (double t = 0.25; t < 12; t += 0.5) {
+    fresh();
+    CHECK(indiMove(300, 300) == "OK"); spin(1);
+    usb(std::string("$J=G91G21") + (alt ? "Y" : "X") + std::to_string(n) + "F2000");
+    spin(t);
+    if (!status().moving) break;
+    bool blink = tries % 2; ++tries;              // the 12 V stays away, or comes back at once
+    powerOff(); if (blink) powerOn();
+    spin(15); powerOn(); spin(8);
+    if (usb("$BASE?").find("pos:unknown") == std::string::npos || usb("$BASE=confirm") == "ok") { ++missed; printf("  cut at %.2f s of %d units, blink %d: %s\n", t, n, blink, usb("$BASE?").substr(0, 40).c_str()); }
+  }
+  printf("  %d cuts, %d not noticed\n", tries, missed);
+  CHECK(tries > 20 && missed == 0);
+}
+TEST(Second_axis_does_not_start_without_12_volts) {
+  fresh();
+  CHECK(indiMove(300, 300) == "OK"); spin(6);
+  powerOff(); spin(0.3);
+  usb("$J=G91G21X30000Y30000F2000"); spin(20);
+  CHECK(g_alt.lost == 0 && g_az.lost == 0 && !status().moving);
+}
+TEST(Marks_told_just_after_the_12_volts) {
+  fresh(0, 48, false);
+  powerOff(); startBoard(); spin(2);              // the USB cable alone
+  powerOn(); spin(1);
+  CHECK_EQ_STR(usb("$BASE=middle,48"), "ok");
+  spin(12);
+  CHECK(usb("$BASE?").find("pos:known") != std::string::npos && indiMove(300, 0) == "OK");
 }
 TEST(Drivers_without_12_volts_are_noticed) {
   fresh();

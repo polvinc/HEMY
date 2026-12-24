@@ -41,7 +41,7 @@ struct Settings {
 } set;
 
 bool known = false, proposal = false;
-double proposalAz = 0, proposalAlt = 0;  // degrees
+long proposalAz = 0, proposalAlt = 0;  // raw steps
 double marginAz = 0, marginAlt = 0;
 const char *why = "";
 bool service_ = false;
@@ -124,7 +124,7 @@ void setUpDrivers() {
   for (int i = 0; i < 2; ++i) writeDriver(i, kRegSlaveConf, 0x0F00);
 }
 
-// Both drivers answer; kept: neither has lost its 12 V since the last call.
+// Both drivers answer; kept: neither has lost its 12 V since the last clearPowerFlags().
 bool readDrivers(bool &kept) {
   kept = true;
   bool all = true;
@@ -136,12 +136,14 @@ bool readDrivers(bool &kept) {
     }
     drivers[i].answered = true;
     drivers[i].misses = 0;
-    if (hemy::gstatHasReset(gstat)) {
-      kept = false;
-      writeDriver(i, hemy::kRegGstat, 0x07);  // clears the flag
-    }
+    if (hemy::gstatHasReset(gstat)) kept = false;
   }
   return all;
+}
+
+// Only once the new state of the position is saved: the drivers report a power cut only once.
+void clearPowerFlags() {
+  for (int i = 0; i < 2; ++i) writeDriver(i, hemy::kRegGstat, 0x07);
 }
 
 bool moving() { return hw.x->isRunning() || hw.y->isRunning(); }
@@ -150,8 +152,9 @@ void updateBlocked() {
   hemy::blocked() = link_ == DriverLink::Lost ? kLost : hot ? kHot : service_ ? kService : known ? nullptr : proposal ? kToConfirm : kUnknown;
 }
 
-void saveRecord(bool atRest, bool lost = false) {
-  hemy::RestRecord r = hemy::makeRecord(hw.x->rawPosition(), hw.y->rawPosition(), atRest, known, lost);
+void saveRecord(bool atRest) {
+  hemy::RestRecord r = proposal ? hemy::makeRecord(proposalAz, proposalAlt, atRest, hemy::Place::ToConfirm, marginAz, marginAlt)
+                                : hemy::makeRecord(hw.x->rawPosition(), hw.y->rawPosition(), atRest, known ? hemy::Place::Known : hemy::Place::Unknown, marginAz, marginAlt);
   prefs.putBytes("rest", &r, sizeof r);
 }
 
@@ -169,13 +172,13 @@ void locate(bool driversAnswer, bool powerKept) {
   in.startOnMarks = set.startMarks;
   in.marksLatitude = set.marksLatitude;
   hemy::BootPosition p = hemy::decideBoot(in);
-  known = p.known;
-  proposal = p.proposal;
+  known = p.place == hemy::Place::Known;
+  proposal = p.place == hemy::Place::ToConfirm;
   marginAz = p.marginAz;
   marginAlt = p.marginAlt;
   why = p.why;
-  proposalAz = hemy::azDegrees(p.rawAz);
-  proposalAlt = hemy::altDegrees(p.rawAlt);
+  proposalAz = p.rawAz;
+  proposalAlt = p.rawAlt;
   hw.x->declare(p.rawAz);
   hw.y->declare(p.rawAlt);
   if (!known) {
@@ -183,37 +186,51 @@ void locate(bool driversAnswer, bool powerKept) {
     hw.y->forget();
   }
   applyLimits();
-  if (known) saveRecord(true);
+  if (known || proposal) saveRecord(true);
+  if (driversAnswer) clearPowerFlags();
   updateBlocked();
   device::logEvent("position", "%s: %s", known ? "known" : "NOT known", why);
 }
 
-void declareAt(double azDeg, double altDeg, const char *reason) {
+// The owner has said it, with the 12 V on: an earlier power cut does not count any more.
+void declareAt(long rawAz, long rawAlt, double newMarginAz, double newMarginAlt, const char *reason) {
   known = true;
   proposal = false;
-  marginAz = marginAlt = 0;
+  marginAz = newMarginAz;
+  marginAlt = newMarginAlt;
   why = reason;
-  hw.x->declare(std::lround(hemy::azRaw(azDeg)));
-  hw.y->declare(std::lround(hemy::altRaw(altDeg)));
+  hw.x->declare(rawAz);
+  hw.y->declare(rawAlt);
   applyLimits();
   saveRecord(true);
+  bool kept = false;
+  setUpDrivers();
+  if (readDrivers(kept)) {
+    clearPowerFlags();
+    link_ = DriverLink::Ok;
+  }
   updateBlocked();
-  device::logEvent("position", "azimuth %.2f, altitude %.2f: %s", azDeg, altDeg, reason);
+  device::logEvent("position", "azimuth %.2f, altitude %.2f: %s", hemy::azDegrees(rawAz), hemy::altDegrees(rawAlt), reason);
 }
 
-// lost: during a move, so only the owner can say where the base is now.
-void losePosition(const char *reason, bool lost) {
+// Only the owner can say where the base is now: also after the next power-ups.
+void losePosition(const char *reason) {
   known = proposal = false;
+  marginAz = marginAlt = 0;
   why = reason;
   hw.x->forget();
   hw.y->forget();
-  saveRecord(true, lost);
+  applyLimits();
+  saveRecord(true);
   updateBlocked();
   device::logEvent("position", "NOT known: %s", reason);
 }
 
 // --- called by the motor bus -------------------------------------------------------------------
+const char *lossPending = nullptr;  // forget the position as soon as the motors stand still
+
 bool beforeMotion() {
+  if (link_ == DriverLink::Lost) return false;  // also for the second axis of an order
   if (link_ == DriverLink::Ok) {
     bool kept = true;
     if (!readDrivers(kept)) {
@@ -234,15 +251,26 @@ bool beforeMotion() {
   return true;
 }
 
-void afterMotion() { saveRecord(true); }
+// The watch needs some seconds to notice a cut. So the drivers are asked once more before the
+// place is written down as good.
+void afterMotion() {
+  if (link_ == DriverLink::Ok && lossPending == nullptr) {
+    bool kept = true;
+    uint32_t status = 0;
+    if (!readDrivers(kept)) lossPending = "the drivers stopped answering during a move";
+    else if (!kept) lossPending = "the 12 V was cut during a move";
+    for (int i = 0; i < 2 && lossPending == nullptr; ++i) {
+      if (askNow(i, hemy::kRegDrvStatus, status) && hemy::decodeDrvStatus(status).offByItself) lossPending = "a driver switched its motor off during a move";
+    }
+  }
+  if (lossPending == nullptr) saveRecord(true);
+}
 
 // --- watching the drivers ----------------------------------------------------------------------
 void stopAll() {
   hw.x->stop();
   hw.y->stop();
 }
-
-const char *lossPending = nullptr;  // forget the position as soon as the motors stand still
 
 void handleStatus(uint32_t value, uint32_t nowMs) {
   hemy::DriverStatus s = hemy::decodeDrvStatus(value);
@@ -361,16 +389,16 @@ String execute(const hemy::BaseCommand &c) {
         set.marksLatitude = c.a;
         prefs.putDouble("lat", c.a);
       }
-      declareAt(0, latitude, "on its marks");
+      declareAt(0, std::lround(hemy::altRaw(latitude)), 0, 0, "on its marks");
       return "ok";
     }
-    case BaseVerb::Set: declareAt(c.a, c.b, "given by the owner"); return "ok";
+    case BaseVerb::Set: declareAt(std::lround(hemy::azRaw(c.a)), std::lround(hemy::altRaw(c.b)), 0, 0, "given by the owner"); return "ok";
     case BaseVerb::Confirm:
       if (known) return "ok";
       if (!proposal) return errorText("there is no saved position to confirm");
-      declareAt(proposalAz, proposalAlt, "saved position confirmed");
+      declareAt(proposalAz, proposalAlt, marginAz, marginAlt, "saved position confirmed");
       return "ok";
-    case BaseVerb::Forget: losePosition("asked by the owner", false); return "ok";
+    case BaseVerb::Forget: losePosition("asked by the owner"); return "ok";
     case BaseVerb::Start:
       if (c.on && set.marksLatitude < hemy::kMarksLatitudeMin) return errorText("say the latitude first: latitude,48.5");
       set.startMarks = c.on;
@@ -457,8 +485,8 @@ hemy::BaseSnapshot collect() {
     s.azDeg = hw.x->currentPosition() / hemy::kUnitsPerDegree;
     s.altDeg = hw.y->currentPosition() / hemy::kUnitsPerDegree;
   } else if (proposal) {
-    s.azDeg = proposalAz;
-    s.altDeg = proposalAlt;
+    s.azDeg = hemy::azDegrees(proposalAz);
+    s.altDeg = hemy::altDegrees(proposalAlt);
   }
   s.marksLatitude = set.marksLatitude;
   s.azLo = -hemy::kAzLimitDeg + marginAz;
@@ -511,7 +539,7 @@ void service(uint32_t nowMs) {
       const char *reason = lossPending;
       lossPending = nullptr;
       hemy::bus().cut();
-      losePosition(reason, true);
+      losePosition(reason);
     }
     if (service_ && static_cast<uint32_t>(nowMs - serviceSinceMs) >= kServiceForMs) {
       service_ = false;

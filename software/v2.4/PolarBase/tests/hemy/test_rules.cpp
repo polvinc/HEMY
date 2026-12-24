@@ -70,34 +70,48 @@ TEST(Tmc_messages) {
 }
 TEST(Boot_position) {
   BootInputs in;
-  CHECK(!decideBoot(in).known && !decideBoot(in).proposal);                       // first start ever
-  in.record = makeRecord(1000, -2000, true, true);
+  CHECK(decideBoot(in).place == Place::Unknown);                                   // first start ever
+  in.record = makeRecord(1000, -2000, true, Place::Known);
   BootPosition p = decideBoot(in);
-  CHECK(!p.known && p.proposal && p.rawAz == 1000 && p.rawAlt == -2000);          // power-up: to confirm
+  CHECK(p.place == Place::ToConfirm && p.rawAz == 1000 && p.rawAlt == -2000);      // power-up
   in.driversAnswer = in.powerKept = true;
-  CHECK(decideBoot(in).known && decideBoot(in).marginAlt == 0);                   // only the board restarted
+  CHECK(decideBoot(in).place == Place::Known && decideBoot(in).marginAlt == 0);    // only the board restarted
+  in.record = makeRecord(1000, -2000, true, Place::ToConfirm);
+  CHECK(decideBoot(in).place == Place::ToConfirm);                                 // the question is still open
   in.record.rawAz++;
-  CHECK(!decideBoot(in).known && !decideBoot(in).proposal);                       // damaged memory
-  in.record = makeRecord(1000, -2000, false, true);
+  CHECK(decideBoot(in).place == Place::Unknown);                                   // damaged memory
   in.startOnMarks = true; in.marksLatitude = 48;
-  CHECK(!decideBoot(in).known && !decideBoot(in).proposal);                       // cut during a move: never guess
-  in.record = makeRecord(1000, -2000, true, false, true);
-  CHECK(!decideBoot(in).known);                                                    // lost during a move
+  CHECK(decideBoot(in).place == Place::Unknown);                                   // no power-up: the promise is not for this
+  for (bool kept : {false, true}) {
+    in.powerKept = kept;
+    in.record = makeRecord(1000, -2000, false, Place::Known);
+    CHECK(decideBoot(in).place == Place::Unknown);                                 // cut during a move: never guess
+    in.record = makeRecord(1000, -2000, true, Place::Unknown);
+    CHECK(decideBoot(in).place == Place::Unknown);
+  }
 }
 TEST(Boot_on_the_marks) {
   BootInputs in;
   in.startOnMarks = true; in.marksLatitude = 43.5;
   BootPosition p = decideBoot(in);
-  CHECK(p.known && p.rawAz == 0 && std::fabs(altDegrees(p.rawAlt) - 43.5) < 1e-4 && p.marginAlt == 0);
-  in.record = makeRecord(std::lround(azRaw(0.8)), std::lround(altRaw(44.4)), true, true);
+  CHECK(p.place == Place::Known && p.rawAz == 0 && std::fabs(altDegrees(p.rawAlt) - 43.5) < 1e-4 && p.marginAlt == 0);
+  in.record = makeRecord(std::lround(azRaw(0.8)), std::lround(altRaw(44.4)), true, Place::Known);
   p = decideBoot(in);                                                              // either on the marks or where it was
-  CHECK(p.known && std::fabs(p.marginAz - 0.8) < 1e-3 && std::fabs(p.marginAlt - 0.9) < 1e-3);
-  in.record = makeRecord(0, std::lround(altRaw(46)), true, true);
-  p = decideBoot(in);
-  CHECK(!p.known && p.proposal);                                                   // 2.5 degrees apart: ask
+  CHECK(p.place == Place::Known && std::fabs(p.marginAz - 0.8) < 1e-3 && std::fabs(p.marginAlt - 0.9) < 1e-3);
+  in.record = makeRecord(std::lround(azRaw(0.8)), std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
+  p = decideBoot(in);                                                              // the doubts add up
+  CHECK(p.place == Place::Known && std::fabs(p.marginAz - 1.6) < 0.011 && std::fabs(p.marginAlt - 0.9) < 0.011);
+  in.record = makeRecord(std::lround(azRaw(0.8)), std::lround(altRaw(43.5)), true, Place::Known, p.marginAz, p.marginAlt);
+  CHECK(decideBoot(in).place == Place::ToConfirm);                                 // more than 2 degrees
+  in.driversAnswer = in.powerKept = true;
+  CHECK(decideBoot(in).place == Place::Known && decideBoot(in).marginAz >= 1.6);   // board restarted: the narrow limits stay
+  in.powerKept = false;
+  in.record = makeRecord(0, std::lround(altRaw(46)), true, Place::Known);
+  CHECK(decideBoot(in).place == Place::ToConfirm);                                 // 2.5 degrees apart: ask
   in.marksLatitude = 0;
   in.record = RestRecord();
-  CHECK(!decideBoot(in).known);
+  CHECK(decideBoot(in).place == Place::Unknown);
+  CHECK(packMargin(0) == 0 && packMargin(0.001) == 1 && packMargin(1.5) == 150 && packMargin(9) == 255);
 }
 TEST(Host_motor_settings_are_acknowledged_only) {
   CHECK_EQ_STR(hostDriverReply("CX600"), "ok"); CHECK_EQ_STR(hostDriverReply("HY25"), "ok"); CHECK_EQ_STR(hostDriverReply("SX8"), "ok");
