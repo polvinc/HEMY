@@ -436,7 +436,8 @@
 <text x="14" y="2732" font-size="13" font-weight="bold" fill="#1a1a1a">30 : antenne GPS → JP1</text>
 <text x="262" y="2732" font-size="13" fill="#1a1a1a">75 mm, tout reste sur la plaque supérieure.</text>
 <text x="14" y="2754" font-size="13" font-weight="bold" fill="#1a1a1a">31 : antenne Wi-Fi → module</text>
-<text x="262" y="2754" font-size="13" fill="#1a1a1a">107 mm sur 150. L'attacher haut : la courroie DEC tourne juste en dessous.</text>
+<text x="262" y="2754" font-size="13" fill="#1a1a1a">130 mm au plus, sur 150, le long du châssis principal B puis entre les bornes des deux moteurs. L'attacher</text>
+<text x="262" y="2771" font-size="13" fill="#1a1a1a">sous la plaque supérieure, à 8 mm au moins de la courroie DEC, qui tourne juste en dessous.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Passage des câbles dans la monture</text>
 <text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Coupe simplifiée du modèle 3D, position home, kits v2.1 et v2.2.</text>
 </svg>

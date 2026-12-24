@@ -56,7 +56,7 @@ At full load, about 0.8 to 0.9 V is lost between the battery and the saddle (ca
 | **Tie of this pair** | see the [v2.0 guide](../v2/Wiring.md) | B, slot 3 of the guard | at the tape, on the front brass spacer of the brake: the one nearest to the RA motor | B, slot 3 of the guard |
 | **Its connector** | IN1 plug | XT30, on its edge, under the guard | XT30, flat behind the DEC motor, with the F1 holder | XT30, on its edge, under the guard |
 | **Braided sleeve** | wires 35 and 36, through the whole DEC shaft | end of the RA tube; wires 35 and 36, through the whole DEC shaft | end of the DEC tube | ends of both tubes |
-| **USB cable of the saddle** | v2.0 harness, 37 to 40 | v2.0 harness, 37 to 40, behind the RA motor | 15 to 19, with its loop and the long tie | 15 to 19, with its loop and the long tie |
+| **USB cable of the saddle** | v2.0 harness, 37 to 40 | v2.0 harness, 37 to 40, behind the RA motor | 15 to 19, with its loop and the two long ties | 15 to 19, with its loop and the two long ties |
 | **Brake wires (28, 29)** | up, between the two motors, with a thin tie | through the window of the cradle, with a small tie | up, between the two motors, with a thin tie | through the window of the cradle, with a small tie |
 
 ## Where the cables go
@@ -74,7 +74,8 @@ Letters A to D are those of the [v2.1 guide](v2.1-base-flange.md#tie-the-wires-a
 | **C** | Slot 4 of the guard | 2.5 × 150 mm | loose (1 mm of slack), round the two pairs INPUT and SADDLE only, head up, on the RA motor side. Never below: the RA belt turns there |
 | **D** | Brass spacer of the RA motor | 2.5 × 100 mm | cradle fully in: the two flange wires (5 and 6), just before INPUT, above the belt |
 | **Brake** | Front of the cradle leg | 2.5 × 100 mm | the two brake wires (28 and 29), flat. They go through the window of the cradle |
-| **USB** | Body of the RA motor, at mid height | 3.6 × 300 mm | the long tie: both legs of the USB cable. Fit it **before** the cradle, head in the corner between the bottom plate and lateral plate A |
+| **USB** | Body of the RA motor, one below the other | 3.6 × 300 mm | **two** long ties: both legs of the USB cable. Fit them **before** the cradle, one at mid height of the motor, the other 5 to 7 mm lower, heads in the corner between the bottom plate and lateral plate A. Tighten the upper one first |
+| **Motors** | Above the RA motor, under the Teensy | 2.5 × 100 mm | the slack of the motor cables (20 to 27), folded flat, head on the side. Close it once the top plate is screwed on, cut it before you open this plate again. Another tie holds these cables to the spacer of the USB adapter |
 | **Drawer** | Under the shelf of the saddle drawer | 2.5 × 100 mm | the jacket of the USB cable alone, tight. The 12 V wires pass in a loop, at least 5 mm below the shelf; a second tie, loose, links them to the USB cable |
 | **Arm** | Arm of the flange | 4 mm at most | supply cable: the tie takes the pull, not the inlet |
 | **No v2.1** | Front brass spacer of the brake | 2.5 × 100 mm | only without kit v2.1: the 12 V pair (13 and 14), at its yellow tape, above the belt. Of the two front spacers, it is **the one nearest to the RA motor** |
@@ -91,7 +92,7 @@ For the wires that come out of a tube, two lengths count: the tape, which goes t
 | 13 and 14, v2.2 saddle with kit v2.1 | end of the DEC tube | yellow, 43 mm | **85 mm** | mark 42 to 44, cut 84 to 86 mm | B, slot 3 |
 | 13 and 14, v2.2 saddle without kit v2.1 | end of the DEC tube | yellow, 65 mm | **110 mm** | no calculated range | front spacer of the brake, the one nearest to the RA motor |
 | 35 and 36, v2.0 saddle with kit v2.1 | face of the DEC pulley | yellow, 47 mm | **90 mm** | the wires rub, at every length | B, slot 3 |
-| 15 to 19, USB cable | end of the DEC tube | 44 mm from the end of the jacket | **130 mm**, 10 mm of it stripped | from the tie to the end of the jacket: 44 to 47 mm | long tie, round the RA motor |
+| 15 to 19, USB cable | end of the DEC tube | 44 mm from the end of the jacket | **130 mm**, 10 mm of it stripped | from the upper long tie to the end of the jacket: 44 to 45 mm | two long ties, round the RA motor |
 | 7 and 8, fuse board to INPUT | pad of the board | – | **107 mm** | 104 to 110 mm | A, slot 2: 37 mm visible after it |
 | 9 and 10, fuse board to SADDLE | pad of the board | – | **92 mm** | 90 to 93 mm | A, slot 2: 29 mm visible after it |
 | 11 and 12, fuse board to IN1 | pad of the board | – | **100 mm** | shape not calculated | – |
@@ -109,7 +110,7 @@ The third of the next four drawings is at true size in the PDF. Print that sheet
 
 <img src="pictures/wiring-lengths-3.svg" width="900" alt="Marks and cuts of each wire: flange 40 and 85 mm, saddle 43 and 85 mm, USB cable 130 mm, leads of the fuse board 107, 92 and 100 mm">
 
-<img src="pictures/wiring-lengths-4.svg" width="900" alt="The USB cable against the RA motor: it leaves the DEC tube, passes under the long tie, makes a loop at the bottom, passes under the tie again and goes up to the adapter">
+<img src="pictures/wiring-lengths-4.svg" width="900" alt="The USB cable against the RA motor: it leaves the DEC tube, passes under the two long ties, makes a loop at the bottom, passes under both ties again and goes up to the adapter">
 
 <a name="sensors"></a>
 
@@ -186,7 +187,7 @@ With wires 11 and 12 plugged in, open the top plate by **60 mm** at most, like 
 
 **First check the colours of your cable with a multimeter:** some cables do not follow the standard. Pass the cable through the DEC tube before you solder its second end.
 
-Between the long tie and the adapter, the cable has no slack: cut this tie before you open the top plate.
+Between the long ties and the adapter, the cable has no slack: cut both ties before you open the top plate.
 
 At the USB board, remove about 20 mm of jacket (calculated), then trim each wire to its pad. For the shield, use the bare drain wire if there is one. If not, solder a short insulated 28 AWG wire to the braid: twisted, it is about 1 mm thick, and the hole is only 0.9 mm. At the adapter (1.1 mm holes), join it to the black wire before the hole.
 
@@ -204,8 +205,8 @@ At the USB board, remove about 20 mm of jacket (calculated), then trim each wir
 | 25 | red, size to be confirmed | DEC motor, B+: comes out of the motor | MOT2, contact 2: terminal screw; length to strip: to be confirmed | as wire 20 | none | limited by the TMC5160 driver |
 | 26 | black, size to be confirmed | DEC motor, A+: comes out of the motor | MOT2, contact 3: terminal screw; length to strip: to be confirmed | as wire 20 | none | limited by the TMC5160 driver |
 | 27 | green, size to be confirmed | DEC motor, A−: comes out of the motor | MOT2, contact 4: terminal screw; length to strip: to be confirmed | as wire 20 | none | limited by the TMC5160 driver |
-| 28 | yellow, size to be confirmed | brake, contact 1: comes out of the brake | P3, contact 1: terminal screw, either way round | wire supplied with the brake: do not shorten it. 120 mm at least to open the plate by 60 mm like a door, 135 mm to pull the cradle out by 35 mm with the plate closed (calculated) | none | limited by the brake driver |
-| 29 | yellow, size to be confirmed | brake, contact 2: comes out of the brake | P3, contact 2: terminal screw, either way round | as wire 28 | none | limited by the brake driver |
+| 28 | yellow, size to be confirmed | brake, contact 1: comes out of the brake | P3, contact 1: terminal screw, either way round | wire supplied with the brake: do not shorten it. 120 mm at least to open the plate by 60 mm like a door, 135 mm to pull the cradle out by 35 mm with the plate closed (calculated) | 1 piece of 15 mm over both wires together, where they leave the brake. In an assembled mount: soft sleeve, no heat | limited by the brake driver |
+| 29 | yellow, size to be confirmed | brake, contact 2: comes out of the brake | P3, contact 2: terminal screw, either way round | as wire 28 | the same as for wire 28 | limited by the brake driver |
 | 30 | coaxial, supplied | GPS antenna: fixed to the antenna | JP1: clip the U.FL before the Wi-Fi module | cable of the antenna: 100 mm according to the distributor | none | signal |
 | 31 | coaxial, supplied | SMA socket: SMA nut | Wi-Fi module: clip the U.FL on the module, not on JP1 | cable C16: 150 mm, ready made | none | signal |
 
@@ -686,6 +687,6 @@ If a contact does not beep with its pad, the colours of this cable are different
 | Old v2.0 flange (PCB08) | Its cable to the main board is documented nowhere. Kit v2.1 removes it. |
 | Ground and metal of the mount | The ground of the main board may touch the metal through its screws. Measure between pin 1 of IN1 and bare metal, supply unplugged. |
 | Wire 16, USB ground | No fuse protects it if wire 14 breaks: the current of the saddle can then go through this thin wire. The v2.2 guide gives the check to repeat every year. |
-| Tight bends | Calculated radii: about 4 mm for wire 6 behind the XT60 inlet (bend it before you solder it, and do not pull it afterwards), 7 mm for wire 4, 8 mm for the USB cable in its loop. At the ends of INPUT and SADDLE, the wires turn tighter than 4 times their diameter: keep the heat-shrink short, and check that the bottom plate does not press on them. |
+| Tight bends | Calculated radii: about 4 mm for wire 6 behind the XT60 inlet (bend it before you solder it, and do not pull it afterwards), 7 mm for wire 4, 6 to 8 mm for the USB cable in its loop. At the ends of INPUT and SADDLE, the wires turn tighter than 4 times their diameter: keep the heat-shrink short, and check that the bottom plate does not press on them. |
 
 The drawings and the tables of this page come from one data table: [hardware/wiring](../../hardware/wiring/README.md). To correct a value, change it there.

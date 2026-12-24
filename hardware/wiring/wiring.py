@@ -66,6 +66,7 @@ def total(cfg):
 # ---------------------------------------------------------------- lengths to keep on the bench (mm)
 # mark: middle of the tape. cut: end of the bare wire. Both are measured from the end of the tube, wires straight.
 # tie: place of a zip tie, from the pad of the board or from the end of the tube. *_ok: lowest and highest accepted value.
+# USB cable: tie, loop and up go to the upper long tie. below: from the middle of this tie down to the middle of the lower one.
 BENCH = {
     "flange": dict(wires=(5, 6), cfg="BD", mark=40, mark_ok=(39, 41), cut=85, cut_ok=(84, 86), tape="white"),
     "saddle": dict(wires=(13, 14), cfg="D", mark=43, mark_ok=(42, 44), cut=85, cut_ok=(84, 86), tape="yellow"),
@@ -74,7 +75,7 @@ BENCH = {
     "in": dict(wires=(7, 8), cfg="BD", tie=62, seen=37, cut=107, cut_ok=(104, 110)),
     "sad": dict(wires=(9, 10), cfg="BD", tie=59, seen=29, cut=92, cut_ok=(90, 93)),
     "in1": dict(wires=(11, 12), cfg="BD", cut=100),
-    "usb": dict(wires=(15, 16, 17, 18, 19), cfg="CD", tie=24, loop=52, up=44, up_ok=(44, 47), bare=10, cut=130),
+    "usb": dict(wires=(15, 16, 17, 18, 19), cfg="CD", tie=24, loop=52, up=44, up_ok=(44, 45), below=6, below_ok=(5, 7), bare=10, cut=130),
 }
 TUBE = {"RA": dict(long=66.5, out=16.0, bore=13.2), "DEC": dict(long=66.0, out=16.4, bore=14.0)}
 SLEEVE = 20              # the braided sleeve goes from 20 mm before to 20 mm after the end of a tube
@@ -322,10 +323,10 @@ _BL = ("fil fourni avec le frein : ne pas le raccourcir. %d mm au moins pour ouv
        "wire supplied with the brake: do not shorten it. %d mm at least to open the plate by %d mm like a door, %d mm to pull the cradle out by 35 mm with the plate closed (calculated)" % (_BRK[0], DOOR, _BRK[1]))
 for _i, _p in enumerate(("1", "2")):
     wire(28 + _i, "motor", ("brk", _p), ("p3", _p), "BRK" + _p, "yellow", None, "ABCD", "brake", None, None, _BL, need=79,
-         end_a=("sort du frein", "comes out of the brake"), end_b=("vis du bornier, sens indifférent", "terminal screw, either way round"), shrink=("aucun", "none"), why=("limité par la carte du frein", "limited by the brake driver"))
+         end_a=("sort du frein", "comes out of the brake"), end_b=("vis du bornier, sens indifférent", "terminal screw, either way round"), shrink=("1 morceau de 15 mm sur les deux fils ensemble, à la sortie du frein. Dans une monture assemblée : gaine souple, sans chauffer", "1 piece of 15 mm over both wires together, where they leave the brake. In an assembled mount: soft sleeve, no heat") if _i == 0 else ("le même que pour le fil 28", "the same as for wire 28"), why=("limité par la carte du frein", "limited by the brake driver"))
 wire(30, "motor", ("gps", "c"), ("jp1", "c"), "GPS", "coax", None, "ABCD", "signal", None, None, ("câble de l'antenne : 100 mm selon le distributeur", "cable of the antenna: 100 mm according to the distributor"), need=75,
      end_a=("fixé à l'antenne", "fixed to the antenna"), end_b=("clipser U.FL avant le module Wi-Fi", "clip the U.FL before the Wi-Fi module"), shrink=("aucun", "none"), why=("signal", "signal"))
-wire(31, "motor", ("sma", "c"), ("wifi", "c"), "WIFI", "coax", None, "ABCD", "signal", None, None, ("câble C16 : 150 mm, tout fait", "cable C16: 150 mm, ready made"), need=107,
+wire(31, "motor", ("sma", "c"), ("wifi", "c"), "WIFI", "coax", None, "ABCD", "signal", None, None, ("câble C16 : 150 mm, tout fait", "cable C16: 150 mm, ready made"), need=130,
      end_a=("écrou SMA", "SMA nut"), end_b=("clipser U.FL sur le module, pas sur JP1", "clip the U.FL on the module, not on JP1"), shrink=("aucun", "none"), why=("signal", "signal"))
 
 _LEAD = ("à mesurer : juste assez long pour brancher IN1, plaque supérieure ouverte à côté de la monture", "to be measured: just long enough to plug IN1 in with the top plate open beside the mount")
@@ -426,7 +427,12 @@ TIES = [
     ("C", ("Fente 4 de l'écran", "Slot 4 of the guard"), ("2.5 × 150 mm", "2.5 × 150 mm"), ("lâche (1 mm de jeu), autour des deux paires ENTRÉE et PLATINE seulement, tête en haut, côté moteur AD. Jamais dessous : la courroie AD y tourne", "loose (1 mm of slack), round the two pairs INPUT and SADDLE only, head up, on the RA motor side. Never below: the RA belt turns there")),
     ("D", ("Entretoise en laiton du moteur AD", "Brass spacer of the RA motor"), ("2.5 × 100 mm", "2.5 × 100 mm"), ("berceau à fond : les deux fils de la bride (5 et 6), juste avant ENTRÉE, au-dessus de la courroie", "cradle fully in: the two flange wires (5 and 6), just before INPUT, above the belt")),
     (("Frein", "Brake"), ("Devant la jambe du berceau", "Front of the cradle leg"), ("2.5 × 100 mm", "2.5 × 100 mm"), ("les deux fils du frein (28 et 29), à plat. Ils passent par la fenêtre du berceau", "the two brake wires (28 and 29), flat. They go through the window of the cradle")),
-    ("USB", ("Corps du moteur AD, à mi-hauteur", "Body of the RA motor, at mid height"), ("3.6 × 300 mm", "3.6 × 300 mm"), ("le collier long : les deux brins du câble USB. À poser **avant** le berceau, tête dans le coin entre la plaque inférieure et la plaque latérale A", "the long tie: both legs of the USB cable. Fit it **before** the cradle, head in the corner between the bottom plate and lateral plate A")),
+    ("USB", ("Corps du moteur AD, l'un sous l'autre", "Body of the RA motor, one below the other"), ("3.6 × 300 mm", "3.6 × 300 mm"),
+     bench("**deux** colliers longs : les deux brins du câble USB. À poser **avant** le berceau, l'un à mi-hauteur du moteur, l'autre %(usb.below_ok)s plus bas, têtes dans le coin entre la plaque inférieure et la plaque latérale A. Serrer d'abord celui du haut",
+           "**two** long ties: both legs of the USB cable. Fit them **before** the cradle, one at mid height of the motor, the other %(usb.below_ok)s lower, heads in the corner between the bottom plate and lateral plate A. Tighten the upper one first")),
+    (("Moteurs", "Motors"), ("Au-dessus du moteur AD, sous le Teensy", "Above the RA motor, under the Teensy"), ("2.5 × 100 mm", "2.5 × 100 mm"),
+     ("le mou des câbles des moteurs (20 à 27), replié à plat, tête sur le côté. À fermer une fois la plaque supérieure vissée, à couper avant de la rouvrir. Un autre collier tient ces câbles à l'entretoise de l'adaptateur USB",
+      "the slack of the motor cables (20 to 27), folded flat, head on the side. Close it once the top plate is screwed on, cut it before you open this plate again. Another tie holds these cables to the spacer of the USB adapter")),
     (("Tiroir", "Drawer"), ("Sous la tablette du tiroir de la platine", "Under the shelf of the saddle drawer"), ("2.5 × 100 mm", "2.5 × 100 mm"), ("la gaine du câble USB seule, serrée. Les fils 12 V passent en boucle, 5 mm au moins sous la tablette ; un second collier, lâche, les relie au câble USB", "the jacket of the USB cable alone, tight. The 12 V wires pass in a loop, at least 5 mm below the shelf; a second tie, loose, links them to the USB cable")),
     (("Bras", "Arm"), ("Bras de la bride", "Arm of the flange"), ("4 mm au plus", "4 mm at most"), ("câble d'alimentation : le collier retient le câble, pas la prise", "supply cable: the tie takes the pull, not the inlet")),
     (("Sans v2.1", "No v2.1"), ("Entretoise avant du frein, en laiton", "Front brass spacer of the brake"), ("2.5 × 100 mm", "2.5 × 100 mm"),
@@ -520,7 +526,7 @@ if KIT_V25:
 # Axes of the mount: x towards the bottom plate, y towards lateral plate B, z up along RA; DEC axis at z 700.
 # SHAPES: outlines of the parts cut or seen in one view, read in the 3D models of the kits. fix: v2.0 mount, pul: pulleys, cr: cradle and guard.
 # CURVES: centre lines of the wires, calculated with the lengths of BENCH (wire with stiffness, weight and contact with the parts).
-# closed: cradle 10 mm out. home: cradle fully in. usb.long: 10 mm too much between the long tie and the adapter.
+# closed: cradle 10 mm out. home: cradle fully in. usb.long: 10 mm too much between the upper long tie and the adapter. The lower long tie closes on the cable where it lies: same curves.
 # SHAPES_FOR: (mark or tie, cut) used in this calculation. --check refuses another length: the drawings would show wrong wires.
 SHAPES_FOR = {"flange": (40, 85), "saddle": (43, 85), "in": (62, 107), "sad": (59, 92), "usb": (24, 130)}
 SHAPES = {
@@ -750,7 +756,7 @@ def check():
             if w["cut"] and w["need"] and w["need"] > w["cut"]:
                 err.append("wire %s: %s mm cut, %s mm needed" % (n, w["cut"], w["need"]))
     for k, b in BENCH.items():       # the accepted ranges, and the marks before the cuts
-        for a in ("mark", "cut", "up"):
+        for a in ("mark", "cut", "up", "below"):
             if a + "_ok" in b and not b[a + "_ok"][0] <= b[a] <= b[a + "_ok"][1]:
                 err.append("lengths, %s: %s %s mm is out of its range %s" % (k, a, b[a], b[a + "_ok"]))
         if b.get("mark", 0) >= b["cut"] or b.get("mark", 99) < SLEEVE:
@@ -2206,7 +2212,8 @@ OTHERS = [
     (("28 et 29 : frein → P3", "28 and 29: brake → P3"), ("%d mm avec le kit v2.1, à travers la fenêtre du berceau. Sans ce kit : entre les deux moteurs, vers le haut. %d mm au moins pour ouvrir la plaque de %d mm, %d mm pour sortir le berceau de 35 mm." % (W[28]["need"], _BRK[0], DOOR, _BRK[1]),
      "%d mm with kit v2.1, through the window of the cradle. Without this kit: up between the two motors. At least %d mm to open the plate by %d mm, %d mm to pull the cradle out by 35 mm." % (W[28]["need"], _BRK[0], DOOR, _BRK[1]))),
     (("30 : antenne GPS → JP1", "30: GPS antenna → JP1"), ("%d mm, tout reste sur la plaque supérieure." % W[30]["need"], "%d mm, everything stays on the top plate." % W[30]["need"])),
-    (("31 : antenne Wi-Fi → module", "31: Wi-Fi antenna → module"), ("%d mm sur 150. L'attacher haut : la courroie DEC tourne juste en dessous." % W[31]["need"], "%d mm out of 150. Tie it high: the DEC belt turns just below." % W[31]["need"])),
+    (("31 : antenne Wi-Fi → module", "31: Wi-Fi antenna → module"), ("%d mm au plus, sur 150, le long du châssis principal B puis entre les bornes des deux moteurs. L'attacher sous la plaque supérieure, à 8 mm au moins de la courroie DEC, qui tourne juste en dessous." % W[31]["need"],
+     "%d mm at most, out of 150, along main frame B, then between the terminals of the two motors. Tie it under the top plate, at least 8 mm from the DEC belt, which turns just below." % W[31]["need"])),
 ]
 
 
@@ -2516,13 +2523,14 @@ def ln_usb(d):
     block3(d, Y, Z, -51, -46, 40, 102, P_FIX[0], P_FIX[1])
     d.rope([(Y(p[1]), Z(p[2])) for p in bad if p[0] > -7.5], "#c9ced3", 4.7 * k * 0.55, "8 5", "usb long")
     d.rope([(Y(p[1]), Z(p[2])) for p in ok if p[0] > -7.5], "#5b636b", 4.7 * k, None, "usb")
-    d.rect(Y(-45), Z(72.8), 44 * k, 3.6 * k, "#111", "#fff", 1.2, 2)
+    for z in (72.8, 72.8 - q["below"]):          # the two long ties, 3.6 mm wide
+        d.rect(Y(-45), Z(z), 44 * k, 3.6 * k, "#111", "#fff", 1.2, 2)
     d.close()
     d.bar(Y(12), Z(44), k)
-    d.tag(Y(-24.5), Z(71), "USB", C_COL)
-    d.label(Y(-43), Z(97), [("du collier à la fin", "from the tie to the end"), bench("de la gaine : %(usb.up)s mm", "of the jacket: %(usb.up)s mm")], "start", 13, True, to=[(Y(-28), Z(78))])
+    d.tag(Y(-24.5), Z(71 - q["below"] / 2), "USB", C_COL)
+    d.label(Y(-43), Z(97), [("du collier du haut à la fin", "from the upper tie to the end"), bench("de la gaine : %(usb.up)s mm", "of the jacket: %(usb.up)s mm")], "start", 13, True, to=[(Y(-28), Z(78))])
     d.label(Y(-43), Z(45.6), bench("boucle : environ %(usb.loop)s mm", "loop: about %(usb.loop)s mm"), "start", 13, True, to=[(Y(-33), Z(53.6))])
-    d.label(Y(-4), Z(57), bench("du tube au collier : %(usb.tie)s mm", "from tube to tie: %(usb.tie)s mm"), "start", 13, True, to=[(Y(-9), Z(74.6))])
+    d.label(Y(1.6), Z(58.6), [("du tube au collier", "from the tube to"), bench("du haut : %(usb.tie)s mm", "the upper tie: %(usb.tie)s mm")], "start", 13, True, to=[(Y(-9), Z(74.6))])
     d.label(Y(1.6), Z(87.6), ("poulie DEC, derrière", "DEC pulley, behind"), "start", 13, col=P_PUL[1])
     d.label(Y(0.4), Z(97.4), ("adaptateur sur U13", "adapter on U13"), "start", 13, to=[(Y(-6.8), Z(95.4))])
     d.label(Y(-41), Z(88), ("moteur AD", "RA motor"), "start", 13)
@@ -2546,17 +2554,17 @@ def ln_usb(d):
     y = d.para(x, 42, ("Sur l'établi", "On the bench"), w, 14, bold=True)
     y = d.para(x, y, bench("Coupez à %(usb.cut)s mm du bout du tube DEC et dénudez %(usb.bare)s mm. Soudez l'adaptateur.", "Cut %(usb.cut)s mm from the end of the DEC tube and strip %(usb.bare)s mm. Solder the adapter."), w, 13) + 10
     y = d.para(x, y, ("Dans la monture", "In the mount"), w, 14, bold=True)
-    y = d.para(x, y, ("Posez le collier long avant le berceau. Tout le mou va dans la boucle, sous le collier.", "Fit the long tie before the cradle. All the slack goes into the loop, below the tie."), w, 13) + 10
+    y = d.para(x, y, ("Posez les deux colliers longs avant le berceau. Tout le mou va dans la boucle, sous le collier du haut.", "Fit the two long ties before the cradle. All the slack goes into the loop, below the upper tie."), w, 13) + 10
     y = d.para(x, y, ("Pour retirer le tube DEC", "To take the DEC tube off"), w, 14, bold=True)
     d.para(x, y, ("Passez-le d'abord par-dessus la XT30, puis par-dessus l'adaptateur. À côté des fils 12 V, l'adaptateur ne passe que s'il a 8.2 mm de haut au plus.",
                   "Slide it past the XT30 first, then past the adapter. Beside the 12 V wires, the adapter passes only if it is 8.2 mm high at most."), w, 13)
     y0 = 30 + 58 * k + 26
     y = y0
-    for t in (bench("**Du collier à la fin de la gaine : %(usb.up_ok)s,** sans mou. Moins de %(usb.up)s mm : le câble tire sur l'adaptateur. À 54 mm (en tireté clair), il touche la poulie DEC (calculé).",
-                    "**From the tie to the end of the jacket: %(usb.up_ok)s,** with no slack. Less than %(usb.up)s mm: the cable pulls on the adapter. At 54 mm (light dashes), it touches the DEC pulley (calculated)."),
-              ("**Collier long (USB) :** un seul, 3.6 × 300 mm, autour du corps du moteur AD, à mi-hauteur. Il tient les deux brins contre le moteur, du côté de la poulie DEC. Sa tête va dans le coin entre la plaque inférieure et la plaque latérale A. Serrez sans écraser la gaine.",
-               "**Long tie (USB):** one only, 3.6 × 300 mm, round the body of the RA motor, at mid height. It holds both legs against the motor, on the side of the DEC pulley. Its head goes in the corner between the bottom plate and lateral plate A. Do not crush the jacket."),
-              ("**Pas de gaine tressée** sur ce câble. Rayon le plus serré : 8 mm (calculé). Sa durée de vie en torsion n'est pas connue.", "**No braided sleeve** on this cable. Tightest bend: 8 mm radius (calculated). How long it lasts when twisted is not known."),
+    for t in (bench("**Du collier du haut à la fin de la gaine : %(usb.up_ok)s,** sans mou. Moins de %(usb.up)s mm : le câble tire sur l'adaptateur. À 46 mm, il ne reste parfois que 1.2 mm jusqu'à la poulie DEC. À 54 mm (en tireté clair), le câble la touche (calculé).",
+                    "**From the upper tie to the end of the jacket: %(usb.up_ok)s,** with no slack. Less than %(usb.up)s mm: the cable pulls on the adapter. At 46 mm, sometimes only 1.2 mm is left to the DEC pulley. At 54 mm (light dashes), the cable touches it (calculated)."),
+              bench("**Deux colliers longs (USB),** 3.6 × 300 mm, autour du corps du moteur AD : le premier à mi-hauteur, le second %(usb.below_ok)s plus bas, têtes dans le coin entre la plaque inférieure et la plaque latérale A. Réglez et serrez celui du haut. Fermez ensuite celui du bas sur le câble là où il passe, sans le redresser ni écraser la gaine.",
+                    "**Two long ties (USB),** 3.6 × 300 mm, round the body of the RA motor: the first at mid height, the second %(usb.below_ok)s lower, heads in the corner between the bottom plate and lateral plate A. Set and tighten the upper one. Then close the lower one on the cable where it lies, without straightening it or crushing the jacket."),
+              ("**Pas de gaine tressée** sur ce câble. Rayon le plus serré : 6 à 8 mm (calculé). Sa durée de vie en torsion n'est pas connue.", "**No braided sleeve** on this cable. Tightest bend: 6 to 8 mm radius (calculated). How long it lasts when twisted is not known."),
               ("**Contrôle, alimentation débranchée :** tournez DEC de −180° à +180° à la main, 20 fois. Le câble ne doit jamais passer à moins de 2 mm de la poulie.", "**Check, supply unplugged:** turn DEC from −180° to +180° by hand, 20 times. The cable must never come closer than 2 mm to the pulley.")):
         d.circle(14, y - 5, 3, "#c26a00", "#c26a00")
         y = d.para(26, y, tuple(plain(v)[0] for v in t), 860, 14) + 7
@@ -2628,8 +2636,9 @@ def hm_rules(d):
     for t in (("Câble AD : à poser avant de remettre le berceau. Il monte le long du bout intérieur de l'écran des fils, à plat sous le moteur DEC, tenu par du ruban polyimide, puis entre les deux moteurs. Les fils de PLATINE passent dessous.",
                "RA cable: lay it before the cradle goes back. It goes up along the inner end of the wire guard, flat under the DEC motor, held by polyimide tape, then between the two motors. The SADDLE wires pass below it."),
               ("Entre les deux moteurs, il n'y a que 2 mm : posez les fils côte à côte. Jamais entre le moteur DEC et la plaque latérale B.", "Between the two motors there are only 2 mm: lay the wires side by side. Never between the DEC motor and lateral plate B."),
-              ("Câble DEC : vers le haut, loin des courroies et des poulies.", "DEC cable: up, away from the belts and the pulleys."),
-              ("Attachez les deux câbles avec ceux des moteurs, à l'entretoise de l'adaptateur USB, la plaque supérieure ouverte de %d mm comme une porte. Pas au câble USB." % LIFT, "Tie both cables together with the motor cables, to the spacer of the USB adapter, with the top plate open by %d mm like a door. Not to the USB cable." % LIFT),
+              ("Câble DEC : un tour de ruban polyimide le tient sur le bras de son support. De la fiche au ruban : 25 à 30 mm. Il va ensuite vers le haut, loin des courroies et des poulies.",
+               "DEC cable: a turn of polyimide tape holds it on the arm of its bracket. From the plug to the tape: 25 to 30 mm. Then it goes up, away from the belts and the pulleys."),
+              ("Attachez les deux câbles avec ceux des moteurs, à l'entretoise de l'adaptateur USB, la plaque supérieure ouverte de %d mm comme une porte. Pas au câble USB. Du ruban au collier : 65 à 70 mm pour AD, 40 à 45 mm pour DEC. À 75 mm, le câble AD peut toucher la poulie DEC (calculé)." % LIFT, "Tie both cables together with the motor cables, to the spacer of the USB adapter, with the top plate open by %d mm like a door. Not to the USB cable. From the tape to the tie: 65 to 70 mm for RA, 40 to 45 mm for DEC. At 75 mm, the RA cable can touch the DEC pulley (calculated)." % LIFT),
               bench("Les disques du kit tournent près des fils. Il reste %s mm entre le disque DEC et le fil de la bride (calculé), avec le ruban blanc à %%(flange.mark)s mm. La gaine tressée est obligatoire aux bouts des deux tubes." % GAP["disc"],
                     "The discs of the kit turn close to the wires. %s mm are left between the DEC disc and the flange wire (calculated), with the white tape at %%(flange.mark)s mm. The braided sleeve is compulsory at the ends of both tubes." % GAP["disc"]),
               ("Ces câbles portent du 5 V. N'y branchez jamais un module « Qwiic » de 3.3 V.", "These cables carry 5 V. Never plug a 3.3 V \"Qwiic\" module into them.")):
@@ -2687,7 +2696,7 @@ SHEETS = {
     "wiring-lengths": dict(
         title=("Longueurs et colliers : le mou, les huit fils en place, la boucle USB", "Lengths and ties: the slack, the eight wires in place, the USB loop"),
         sub=(NEVER[0] + " À l'échelle de la barre de 10 mm. Formes calculées, kits v2.1 et v2.2.", NEVER[1] + " To the scale of the 10 mm bar. Calculated shapes, kits v2.1 and v2.2."),
-        panels=[(516, ln_slack), (530, ln_usb), (FINAL_H, ln_final), (436, pt_ties)], cols=2, place=[0, 0, 1, 1], web=False),
+        panels=[(516, ln_slack), (530, ln_usb), (FINAL_H, ln_final), (552, pt_ties)], cols=2, place=[0, 0, 1, 1], web=False),
 }
 if KIT_V25:
     SHEETS["wiring-homing"] = dict(
@@ -2853,8 +2862,8 @@ UNKNOWN = [
     (("Ancienne bride v2.0 (PCB08)", "Old v2.0 flange (PCB08)"), ("Son câble vers la carte principale n'est documenté nulle part. Le kit v2.1 le supprime.", "Its cable to the main board is documented nowhere. Kit v2.1 removes it.")),
     (("Masse et métal de la monture", "Ground and metal of the mount"), ("La masse de la carte principale touche peut-être le métal par ses vis. Mesurez entre la broche 1 de IN1 et du métal nu, alimentation débranchée.", "The ground of the main board may touch the metal through its screws. Measure between pin 1 of IN1 and bare metal, supply unplugged.")),
     (("Fil 16, masse USB", "Wire 16, USB ground"), ("Aucun fusible ne le protège si le fil 14 casse : le courant de la platine peut alors passer par ce fil fin. Le guide v2.2 donne le contrôle à refaire chaque année.", "No fuse protects it if wire 14 breaks: the current of the saddle can then go through this thin wire. The v2.2 guide gives the check to repeat every year.")),
-    (("Courbes serrées", "Tight bends"), ("Rayons calculés : environ 4 mm pour le fil 6 derrière la prise XT60 (pliez-le avant de le souder, ne tirez plus dessus ensuite), 7 mm pour le fil 4, 8 mm pour le câble USB dans sa boucle. Aux bouts de ENTRÉE et de PLATINE, les fils tournent plus court que 4 fois leur diamètre : gardez les gaines courtes, et vérifiez que la plaque inférieure n'appuie pas dessus.",
-      "Calculated radii: about 4 mm for wire 6 behind the XT60 inlet (bend it before you solder it, and do not pull it afterwards), 7 mm for wire 4, 8 mm for the USB cable in its loop. At the ends of INPUT and SADDLE, the wires turn tighter than 4 times their diameter: keep the heat-shrink short, and check that the bottom plate does not press on them.")),
+    (("Courbes serrées", "Tight bends"), ("Rayons calculés : environ 4 mm pour le fil 6 derrière la prise XT60 (pliez-le avant de le souder, ne tirez plus dessus ensuite), 7 mm pour le fil 4, 6 à 8 mm pour le câble USB dans sa boucle. Aux bouts de ENTRÉE et de PLATINE, les fils tournent plus court que 4 fois leur diamètre : gardez les gaines courtes, et vérifiez que la plaque inférieure n'appuie pas dessus.",
+      "Calculated radii: about 4 mm for wire 6 behind the XT60 inlet (bend it before you solder it, and do not pull it afterwards), 7 mm for wire 4, 6 to 8 mm for the USB cable in its loop. At the ends of INPUT and SADDLE, the wires turn tighter than 4 times their diameter: keep the heat-shrink short, and check that the bottom plate does not press on them.")),
 ]
 ALT = {
     "wiring-overview": ("Schéma de câblage complet : la platine en haut, la carte principale et la carte à fusibles au milieu, la bride et le câble d'alimentation en bas, avec le numéro, la couleur, la taille et la longueur de chaque fil",
@@ -2867,7 +2876,7 @@ ALT = {
     "wiring-lengths-2": ("Les huit fils en place, vus de la plaque latérale A, de la plaque inférieure et de dessus, avec les colliers et les connecteurs", "The eight wires in place, seen from lateral plate A, from the bottom plate and from above, with the ties and the connectors"),
     "wiring-lengths-3": bench("Repères et coupes de chaque fil : bride %(flange.mark)s et %(flange.cut)s mm, platine %(saddle.mark)s et %(saddle.cut)s mm, câble USB %(usb.cut)s mm, fils de la carte à fusibles %(in.cut)s, %(sad.cut)s et %(in1.cut)s mm",
                               "Marks and cuts of each wire: flange %(flange.mark)s and %(flange.cut)s mm, saddle %(saddle.mark)s and %(saddle.cut)s mm, USB cable %(usb.cut)s mm, leads of the fuse board %(in.cut)s, %(sad.cut)s and %(in1.cut)s mm"),
-    "wiring-lengths-4": ("Le câble USB contre le moteur AD : il sort du tube DEC, passe sous le collier long, fait une boucle en bas, repasse sous le collier et monte à l'adaptateur", "The USB cable against the RA motor: it leaves the DEC tube, passes under the long tie, makes a loop at the bottom, passes under the tie again and goes up to the adapter"),
+    "wiring-lengths-4": ("Le câble USB contre le moteur AD : il sort du tube DEC, passe sous les deux colliers longs, fait une boucle en bas, repasse sous les deux colliers et monte à l'adaptateur", "The USB cable against the RA motor: it leaves the DEC tube, passes under the two long ties, makes a loop at the bottom, passes under both ties again and goes up to the adapter"),
     "wiring-homing": ("Pastilles H1 de la carte principale et carte capteur du kit v2.5, avec les fils des câbles AD et DEC", "Pads H1 of the main board and sensor board of kit v2.5, with the wires of the RA and DEC cables"),
 }
 PIN_ORDER = ["in1", "u13", "adp", "adpp", "mot1", "mot2", "p3", "xt60c", "xt60i", "f3b", "inf", "inm", "fb", "xtf", "xtm", "s12", "o60", "j3", "j4", "usbb", "h1s"] + ["h1", "sra", "sde"] * KIT_V25
@@ -2895,8 +2904,8 @@ GROUP_NOTE = {     # sentences under the tables of the cutting list
                 "**Before you pull the drawer out,** unplug the supply and free the wires: it needs 25 mm of travel, and the tied wires do not give it. See [Take the drawer out](v2.2-saddle.md#take-the-drawer-out-with-kit-v21), in the v2.2 guide.")],
     "usb": [("**Contrôlez d'abord les couleurs de votre câble au multimètre :** certains câbles ne suivent pas la norme. Passez le câble dans le tube DEC avant de souder son second bout.",
              "**First check the colours of your cable with a multimeter:** some cables do not follow the standard. Pass the cable through the DEC tube before you solder its second end."),
-            ("Entre le collier long et l'adaptateur, le câble n'a aucun mou : coupez ce collier avant d'ouvrir la plaque supérieure.",
-             "Between the long tie and the adapter, the cable has no slack: cut this tie before you open the top plate."),
+            ("Entre les colliers longs et l'adaptateur, le câble n'a aucun mou : coupez les deux colliers avant d'ouvrir la plaque supérieure.",
+             "Between the long ties and the adapter, the cable has no slack: cut both ties before you open the top plate."),
             ("À la carte USB, retirez environ 20 mm de gaine (calculé), puis coupez chaque fil à la longueur de sa pastille. Pour le blindage, prenez le fil de drain nu s'il y en a un. Sinon, soudez un petit fil 28 AWG isolé sur la tresse : tordue, elle fait environ 1 mm, et le trou n'a que 0.9 mm. À l'adaptateur (trous de 1.1 mm), joignez-le au fil noir avant le trou.",
              "At the USB board, remove about 20 mm of jacket (calculated), then trim each wire to its pad. For the shield, use the bare drain wire if there is one. If not, solder a short insulated 28 AWG wire to the braid: twisted, it is about 1 mm thick, and the hole is only 0.9 mm. At the adapter (1.1 mm holes), join it to the black wire before the hole.")],
 }
@@ -2917,7 +2926,7 @@ def changes(lang):
         (("Collier de cette paire", "Tie of this pair"), ("voir le [guide v2.0](../v2/Wiring.md) (en anglais)", "see the [v2.0 guide](../v2/Wiring.md)"), ("B, fente 3 de l'écran", "B, slot 3 of the guard"), ("au ruban, à l'entretoise avant du frein, en laiton : la plus proche du moteur AD", "at the tape, on the front brass spacer of the brake: the one nearest to the RA motor"), ("B, fente 3 de l'écran", "B, slot 3 of the guard")),
         (("Son connecteur", "Its connector"), ("fiche de IN1", "IN1 plug"), ("XT30, sur chant, sous l'écran", "XT30, on its edge, under the guard"), ("XT30, à plat derrière le moteur DEC, avec le porte-fusible F1", "XT30, flat behind the DEC motor, with the F1 holder"), ("XT30, sur chant, sous l'écran", "XT30, on its edge, under the guard")),
         (("Gaine tressée", "Braided sleeve"), ("fils 35 et 36, dans tout l'arbre DEC", "wires 35 and 36, through the whole DEC shaft"), ("bout du tube AD ; fils 35 et 36, dans tout l'arbre DEC", "end of the RA tube; wires 35 and 36, through the whole DEC shaft"), ("bout du tube DEC", "end of the DEC tube"), ("bouts des deux tubes", "ends of both tubes")),
-        (("Câble USB de la platine", "USB cable of the saddle"), ("faisceau v2.0, 37 à 40", "v2.0 harness, 37 to 40"), ("faisceau v2.0, 37 à 40, derrière le moteur AD", "v2.0 harness, 37 to 40, behind the RA motor"), ("15 à 19, avec sa boucle et le collier long", "15 to 19, with its loop and the long tie"), ("15 à 19, avec sa boucle et le collier long", "15 to 19, with its loop and the long tie")),
+        (("Câble USB de la platine", "USB cable of the saddle"), ("faisceau v2.0, 37 à 40", "v2.0 harness, 37 to 40"), ("faisceau v2.0, 37 à 40, derrière le moteur AD", "v2.0 harness, 37 to 40, behind the RA motor"), ("15 à 19, avec sa boucle et les deux colliers longs", "15 to 19, with its loop and the two long ties"), ("15 à 19, avec sa boucle et les deux colliers longs", "15 to 19, with its loop and the two long ties")),
         (("Fils du frein (28, 29)", "Brake wires (28, 29)"), ("vers le haut, entre les deux moteurs, avec un collier fin", "up, between the two motors, with a thin tie"), ("par la fenêtre du berceau, avec un petit collier", "through the window of the cradle, with a small tie"), ("vers le haut, entre les deux moteurs, avec un collier fin", "up, between the two motors, with a thin tie"), ("par la fenêtre du berceau, avec un petit collier", "through the window of the cradle, with a small tie")),
     ]
     return table([tr(("Point", "Point"), lang)] + [tr(CONFIGS[c], lang) for c in CONFIGS], [["**%s**" % tr(r[0], lang)] + [tr(x, lang) for x in r[1:]] for r in rows])
@@ -2933,7 +2942,7 @@ def lengths(lang):
         (("13 et 14, platine v2.2 avec le kit v2.1", "13 and 14, v2.2 saddle with kit v2.1"), ("bout du tube DEC", "end of the DEC tube"), ("jaune, %d mm", "yellow, %d mm"), "saddle", both(B["saddle"]), ("B, fente 3", "B, slot 3")),
         (("13 et 14, platine v2.2 sans le kit v2.1", "13 and 14, v2.2 saddle without kit v2.1"), ("bout du tube DEC", "end of the DEC tube"), ("jaune, %d mm", "yellow, %d mm"), "alone", no, ("entretoise avant du frein, la plus proche du moteur AD", "front spacer of the brake, the one nearest to the RA motor")),
         (("35 et 36, platine v2.0 avec le kit v2.1", "35 and 36, v2.0 saddle with kit v2.1"), ("face de la poulie DEC", "face of the DEC pulley"), ("jaune, %d mm", "yellow, %d mm"), "old", ("les fils frottent, à toutes les longueurs", "the wires rub, at every length"), ("B, fente 3", "B, slot 3")),
-        (("15 à 19, câble USB", "15 to 19, USB cable"), ("bout du tube DEC", "end of the DEC tube"), ("à %d mm du bout de la gaine du câble" % B["usb"]["up"], "%d mm from the end of the jacket" % B["usb"]["up"]), "usb", ("du collier à la fin de la gaine : %d à %d mm" % B["usb"]["up_ok"], "from the tie to the end of the jacket: %d to %d mm" % B["usb"]["up_ok"]), ("collier long, autour du moteur AD", "long tie, round the RA motor")),
+        (("15 à 19, câble USB", "15 to 19, USB cable"), ("bout du tube DEC", "end of the DEC tube"), ("à %d mm du bout de la gaine du câble" % B["usb"]["up"], "%d mm from the end of the jacket" % B["usb"]["up"]), "usb", ("du collier long du haut à la fin de la gaine : %d à %d mm" % B["usb"]["up_ok"], "from the upper long tie to the end of the jacket: %d to %d mm" % B["usb"]["up_ok"]), ("deux colliers longs, autour du moteur AD", "two long ties, round the RA motor")),
         (("7 et 8, carte à fusibles vers ENTRÉE", "7 and 8, fuse board to INPUT"), ("pastille de la carte", "pad of the board"), "–", "in", tuple("%s" % x for x in span(B["in"]["cut_ok"])), ("A, fente 2 : %d mm visibles ensuite" % B["in"]["seen"], "A, slot 2: %d mm visible after it" % B["in"]["seen"])),
         (("9 et 10, carte à fusibles vers PLATINE", "9 and 10, fuse board to SADDLE"), ("pastille de la carte", "pad of the board"), "–", "sad", tuple("%s" % x for x in span(B["sad"]["cut_ok"])), ("A, fente 2 : %d mm visibles ensuite" % B["sad"]["seen"], "A, slot 2: %d mm visible after it" % B["sad"]["seen"])),
         (("11 et 12, carte à fusibles vers IN1", "11 and 12, fuse board to IN1"), ("pastille de la carte", "pad of the board"), "–", "in1", ("forme non calculée", "shape not calculated"), "–"),

@@ -147,7 +147,7 @@ If an axis turns the wrong way, do not change the wires. Change `AXIS1_REVERSE` 
 The brake (C15, SWB-003, 24 V) is closed when it has no power. The brake driver powers it, and so releases it, each time the RA motor is switched on. It uses full power for about 0.1 s, then reduced power to limit heating.
 
 1. Connect the two yellow wires of the brake to terminal P3 of the brake driver. The order does not matter: it is a simple coil.
-2. Keep these wires away from the belts and pulleys.
+2. Keep these wires away from the belts and pulleys. Cover their first 15 mm with a sleeve, and bend them away from the slot where the brake disc turns: see steps 3.1 and 15.2 of the [assembly guide](Assembly.md#step-3-build-the-brake-unit).
 
 DEC has no brake. Balance the tube before each session, as explained in the [assembly guide](Assembly.md).
 
@@ -159,6 +159,8 @@ DEC has no brake. Balance the tube before each session, as explained in the [ass
 | Wi-Fi (C16 cable, C19 antenna) | Small round socket on the Wi-Fi module | Do not use the GPS socket |
 
 These sockets are fragile. Push the plug straight down, and lift it straight up with a flat tool.
+
+Tie the Wi-Fi cable under the top plate, at least 8 mm from the DEC belt. Its route and its adhesive base are described in steps 15.1 and 15.2 of the [assembly guide](Assembly.md#step-15-fit-the-electronics-wire-them-and-test-them).
 
 The Wi-Fi module also has a printed antenna. Whether it needs a change to use the external antenna is to be confirmed. The GPS receiver needs a view of the sky: do not expect a position indoors.
 

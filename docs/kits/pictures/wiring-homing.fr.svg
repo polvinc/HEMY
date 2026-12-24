@@ -121,15 +121,17 @@
 <circle cx="20" cy="829" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="32" y="834" font-size="14" fill="#1a1a1a">Entre les deux moteurs, il n'y a que 2 mm : posez les fils côte à côte. Jamais entre le moteur DEC et la plaque latérale B.</text>
 <circle cx="20" cy="855" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="32" y="860" font-size="14" fill="#1a1a1a">Câble DEC : vers le haut, loin des courroies et des poulies.</text>
-<circle cx="20" cy="881" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="32" y="886" font-size="14" fill="#1a1a1a">Attachez les deux câbles avec ceux des moteurs, à l'entretoise de l'adaptateur USB, la plaque supérieure ouverte de 60 mm comme</text>
-<text x="32" y="904" font-size="14" fill="#1a1a1a">une porte. Pas au câble USB.</text>
-<circle cx="20" cy="925" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="32" y="930" font-size="14" fill="#1a1a1a">Les disques du kit tournent près des fils. Il reste 3,1 mm entre le disque DEC et le fil de la bride (calculé), avec le ruban blanc à</text>
-<text x="32" y="948" font-size="14" fill="#1a1a1a">40 mm. La gaine tressée est obligatoire aux bouts des deux tubes.</text>
-<circle cx="20" cy="969" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="32" y="974" font-size="14" fill="#1a1a1a">Ces câbles portent du 5 V. N'y branchez jamais un module « Qwiic » de 3,3 V.</text>
+<text x="32" y="860" font-size="14" fill="#1a1a1a">Câble DEC : un tour de ruban polyimide le tient sur le bras de son support. De la fiche au ruban : 25 à 30 mm. Il va ensuite vers le</text>
+<text x="32" y="878" font-size="14" fill="#1a1a1a">haut, loin des courroies et des poulies.</text>
+<circle cx="20" cy="899" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="32" y="904" font-size="14" fill="#1a1a1a">Attachez les deux câbles avec ceux des moteurs, à l'entretoise de l'adaptateur USB, la plaque supérieure ouverte de 60 mm comme</text>
+<text x="32" y="922" font-size="14" fill="#1a1a1a">une porte. Pas au câble USB. Du ruban au collier : 65 à 70 mm pour AD, 40 à 45 mm pour DEC. À 75 mm, le câble AD peut toucher</text>
+<text x="32" y="940" font-size="14" fill="#1a1a1a">la poulie DEC (calculé).</text>
+<circle cx="20" cy="961" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="32" y="966" font-size="14" fill="#1a1a1a">Les disques du kit tournent près des fils. Il reste 3,1 mm entre le disque DEC et le fil de la bride (calculé), avec le ruban blanc à</text>
+<text x="32" y="984" font-size="14" fill="#1a1a1a">40 mm. La gaine tressée est obligatoire aux bouts des deux tubes.</text>
+<circle cx="20" cy="1005" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="32" y="1010" font-size="14" fill="#1a1a1a">Ces câbles portent du 5 V. N'y branchez jamais un module « Qwiic » de 3,3 V.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Capteurs du kit v2.5 (facultatif)</text>
 <text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Seulement avec le kit v2.5. Les dessins ne sont pas à l'échelle.</text>
 </svg>

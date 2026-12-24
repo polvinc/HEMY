@@ -13,29 +13,31 @@
 <path d="M308.4 269.9 L298.6 265.3 L286.4 262.4 L271.3 262.9 L263.2 264.7 L255.1 267 L238.8 274 L231.3 278.6 L216.8 290.2 L198.8 310.5 L172.1 347 L161.1 360.4 L140.8 378.4 L124.6 386.5 L107.2 391.1 L97.9 391.7 L89.2 390.5 L80.5 387.6 L72.4 383.6 L66 378.4 L60.2 372 L55.6 364.4 L52.7 356.3 L50.9 348.2 L52.1 330.2 L57.9 312.8 L61.9 304.7 L71.8 290.2 L77.6 283.8 L90.4 272.8 L104.9 264.1 L121.1 257.7 L146.6 250.2 L172.7 242.6 L197.7 232.2 L213.3 222.3 L226.7 210.2 L231.9 203.2 L241.2 187.5 L246.4 170.1 L248.1 160.9 L248.7 142.9" fill="none" stroke="#1a1a1a" stroke-width="29.26" stroke-linejoin="round"/>
 <path d="M308.4 269.9 L298.6 265.3 L286.4 262.4 L271.3 262.9 L263.2 264.7 L255.1 267 L238.8 274 L231.3 278.6 L216.8 290.2 L198.8 310.5 L172.1 347 L161.1 360.4 L140.8 378.4 L124.6 386.5 L107.2 391.1 L97.9 391.7 L89.2 390.5 L80.5 387.6 L72.4 383.6 L66 378.4 L60.2 372 L55.6 364.4 L52.7 356.3 L50.9 348.2 L52.1 330.2 L57.9 312.8 L61.9 304.7 L71.8 290.2 L77.6 283.8 L90.4 272.8 L104.9 264.1 L121.1 257.7 L146.6 250.2 L172.7 242.6 L197.7 232.2 L213.3 222.3 L226.7 210.2 L231.9 203.2 L241.2 187.5 L246.4 170.1 L248.1 160.9 L248.7 142.9" fill="none" stroke="#5b636b" stroke-width="27.26" stroke-linejoin="round"/>
 <rect x="37" y="279.76" width="255.2" height="20.88" rx="2" fill="#111" stroke="#fff" stroke-width="1.2"/>
+<rect x="37" y="314.56" width="255.2" height="20.88" rx="2" fill="#111" stroke="#fff" stroke-width="1.2"/>
 </g>
 <rect x="8" y="122" width="435" height="336.4" rx="0" fill="none" stroke="#555" stroke-width="1.4"/>
 <path d="M367.6 441.8 L367.6 446.8 L425.6 446.8 L425.6 441.8" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
 <rect x="373.339" y="428.62" width="46.5226" height="15.34" rx="2" fill="#fff"/>
 <text x="396.6" y="439.8" font-size="13" text-anchor="middle" fill="#1a1a1a">10 mm</text>
-<rect x="136.4" y="280.2" width="39" height="20" rx="4" fill="#b3541e"/>
-<text x="155.9" y="294.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">USB</text>
+<rect x="136.4" y="297.6" width="39" height="20" rx="4" fill="#b3541e"/>
+<text x="155.9" y="312.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">USB</text>
 <path d="M135.6 159.56 L135.6 249.6" fill="none" stroke="#fff" stroke-width="3.4"/>
 <path d="M135.6 159.56 L135.6 249.6" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
 <circle cx="135.6" cy="249.6" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
-<rect x="45.6" y="128.22" width="129.299" height="31.34" rx="2" fill="#fff"/>
-<text x="48.6" y="139.4" font-size="13" font-weight="bold" fill="#1a1a1a">du collier à la fin</text>
+<rect x="45.6" y="128.22" width="158.18" height="31.34" rx="2" fill="#fff"/>
+<text x="48.6" y="139.4" font-size="13" font-weight="bold" fill="#1a1a1a">du collier du haut à la fin</text>
 <text x="48.6" y="155.4" font-size="13" font-weight="bold" fill="#1a1a1a">de la gaine : 44 mm</text>
 <path d="M106.6 426.34 L106.6 391.12" fill="none" stroke="#fff" stroke-width="3.4"/>
 <path d="M106.6 426.34 L106.6 391.12" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
 <circle cx="106.6" cy="391.12" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
 <rect x="45.6" y="426.34" width="151.918" height="15.34" rx="2" fill="#fff"/>
 <text x="48.6" y="437.5" font-size="13" font-weight="bold" fill="#1a1a1a">boucle : environ 52 mm</text>
-<path d="M274.8 360.22 L245.8 269.32" fill="none" stroke="#fff" stroke-width="3.4"/>
-<path d="M274.8 360.22 L245.8 269.32" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<path d="M307.28 350.94 L245.8 269.32" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M307.28 350.94 L245.8 269.32" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
 <circle cx="245.8" cy="269.32" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
-<rect x="271.8" y="360.22" width="167.53" height="15.34" rx="2" fill="#fff"/>
-<text x="274.8" y="371.4" font-size="13" font-weight="bold" fill="#1a1a1a">du tube au collier : 24 mm</text>
+<rect x="304.28" y="350.94" width="112.915" height="31.34" rx="2" fill="#fff"/>
+<text x="307.3" y="362.1" font-size="13" font-weight="bold" fill="#1a1a1a">du tube au collier</text>
+<text x="307.3" y="378.1" font-size="13" font-weight="bold" fill="#1a1a1a">du haut : 24 mm</text>
 <rect x="304.28" y="182.74" width="126.109" height="15.34" rx="2" fill="#fff"/>
 <text x="307.3" y="193.9" font-size="13" fill="#a02c2c">poulie DEC, derrière</text>
 <path d="M300.32 141.24 L258.56 148.68" fill="none" stroke="#fff" stroke-width="3.4"/>
@@ -47,7 +49,7 @@
 <text x="60.2" y="191.6" font-size="13" fill="#1a1a1a">moteur AD</text>
 <text x="459" y="108" font-size="14" font-weight="bold" fill="#1a1a1a">Vu de dessus</text>
 <rect x="459" y="122" width="181.656" height="336.4" rx="0" fill="#fff"/>
-<clipPath id="w46"><rect x="459" y="122" width="181.656" height="336.4"/></clipPath><g clip-path="url(#w46)">
+<clipPath id="w48"><rect x="459" y="122" width="181.656" height="336.4"/></clipPath><g clip-path="url(#w48)">
 <path d="M459 336.4 L459 274.5 L463.5 274.5 L465.7 276.7 L468 274.5 L476.9 274.5 L479.2 276.7 L479.2 332.8 L476.9 332.8 L472.5 336.4 Z M459 193.8 L459 135.5 L479.2 135.5 L479.2 191.5 L476.9 193.8 L468 193.8 L465.7 191.5 L463.5 193.8 Z M459 130.5 L459 123.3 L472.5 122.9 L474.7 124.2 L474.7 128.7 L472.5 130.5 Z" fill="#f0b9b9" fill-rule="evenodd" stroke="#a02c2c" stroke-width="1" stroke-linejoin="round"/>
 <path d="M459 462.9 L459 453.9 L519.6 453.9 L519.6 433.7 L524 431.5 L528.5 431.5 L533 433.7 L533 453.9 L604.8 453.9 L604.8 462.9 Z M625 462.9 L625 453.9 L642.9 453.9 L642.9 462.9 Z M636.2 438.2 L566.6 427.5 L557.7 418.9 L551.4 411.3 L543.8 400.1 L537.9 388.9 L537.5 386.6 L555 270 L564.4 260.1 L575.6 251.2 L586.8 244.4 L595.8 240.4 L642.9 247.6 L642.9 439.6 Z M553.2 131 L528.5 131 L526.7 124.2 L526.3 113 L642.9 113 L642.9 131 Z" fill="#d9dcdf" fill-rule="evenodd" stroke="#80868c" stroke-width="1" stroke-linejoin="round"/>
 <rect x="441.059" y="265.531" width="56.0667" height="5.3824" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
@@ -79,25 +81,26 @@
 <text x="656.7" y="169" font-size="13" fill="#1a1a1a">et dénudez 10 mm. Soudez</text>
 <text x="656.7" y="186" font-size="13" fill="#1a1a1a">l'adaptateur.</text>
 <text x="656.7" y="213" font-size="14" font-weight="bold" fill="#1a1a1a">Dans la monture</text>
-<text x="656.7" y="231" font-size="13" fill="#1a1a1a">Posez le collier long avant le berceau.</text>
-<text x="656.7" y="248" font-size="13" fill="#1a1a1a">Tout le mou va dans la boucle, sous le</text>
-<text x="656.7" y="265" font-size="13" fill="#1a1a1a">collier.</text>
+<text x="656.7" y="231" font-size="13" fill="#1a1a1a">Posez les deux colliers longs avant le</text>
+<text x="656.7" y="248" font-size="13" fill="#1a1a1a">berceau. Tout le mou va dans la boucle,</text>
+<text x="656.7" y="265" font-size="13" fill="#1a1a1a">sous le collier du haut.</text>
 <text x="656.7" y="292" font-size="14" font-weight="bold" fill="#1a1a1a">Pour retirer le tube DEC</text>
 <text x="656.7" y="310" font-size="13" fill="#1a1a1a">Passez-le d'abord par-dessus la XT30,</text>
 <text x="656.7" y="327" font-size="13" fill="#1a1a1a">puis par-dessus l'adaptateur. À côté des</text>
 <text x="656.7" y="344" font-size="13" fill="#1a1a1a">fils 12 V, l'adaptateur ne passe que s'il a</text>
 <text x="656.7" y="361" font-size="13" fill="#1a1a1a">8,2 mm de haut au plus.</text>
 <circle cx="14" cy="479.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="26" y="484.4" font-size="14" fill="#1a1a1a">Du collier à la fin de la gaine : 44 à 47 mm, sans mou. Moins de 44 mm : le câble tire sur l'adaptateur. À 54 mm (en tireté clair), il touche</text>
-<text x="26" y="502.4" font-size="14" fill="#1a1a1a">la poulie DEC (calculé).</text>
+<text x="26" y="484.4" font-size="14" fill="#1a1a1a">Du collier du haut à la fin de la gaine : 44 à 45 mm, sans mou. Moins de 44 mm : le câble tire sur l'adaptateur. À 46 mm, il ne reste</text>
+<text x="26" y="502.4" font-size="14" fill="#1a1a1a">parfois que 1,2 mm jusqu'à la poulie DEC. À 54 mm (en tireté clair), le câble la touche (calculé).</text>
 <circle cx="14" cy="522.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="26" y="527.4" font-size="14" fill="#1a1a1a">Collier long (USB) : un seul, 3,6 × 300 mm, autour du corps du moteur AD, à mi-hauteur. Il tient les deux brins contre le moteur, du côté</text>
-<text x="26" y="545.4" font-size="14" fill="#1a1a1a">de la poulie DEC. Sa tête va dans le coin entre la plaque inférieure et la plaque latérale A. Serrez sans écraser la gaine.</text>
-<circle cx="14" cy="565.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="26" y="570.4" font-size="14" fill="#1a1a1a">Pas de gaine tressée sur ce câble. Rayon le plus serré : 8 mm (calculé). Sa durée de vie en torsion n'est pas connue.</text>
-<circle cx="14" cy="590.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="26" y="595.4" font-size="14" fill="#1a1a1a">Contrôle, alimentation débranchée : tournez DEC de −180° à +180° à la main, 20 fois. Le câble ne doit jamais passer à moins de 2 mm</text>
-<text x="26" y="613.4" font-size="14" fill="#1a1a1a">de la poulie.</text>
+<text x="26" y="527.4" font-size="14" fill="#1a1a1a">Deux colliers longs (USB), 3,6 × 300 mm, autour du corps du moteur AD : le premier à mi-hauteur, le second 5 à 7 mm plus bas, têtes</text>
+<text x="26" y="545.4" font-size="14" fill="#1a1a1a">dans le coin entre la plaque inférieure et la plaque latérale A. Réglez et serrez celui du haut. Fermez ensuite celui du bas sur le câble là</text>
+<text x="26" y="563.4" font-size="14" fill="#1a1a1a">où il passe, sans le redresser ni écraser la gaine.</text>
+<circle cx="14" cy="583.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="588.4" font-size="14" fill="#1a1a1a">Pas de gaine tressée sur ce câble. Rayon le plus serré : 6 à 8 mm (calculé). Sa durée de vie en torsion n'est pas connue.</text>
+<circle cx="14" cy="608.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="613.4" font-size="14" fill="#1a1a1a">Contrôle, alimentation débranchée : tournez DEC de −180° à +180° à la main, 20 fois. Le câble ne doit jamais passer à moins de 2 mm</text>
+<text x="26" y="631.4" font-size="14" fill="#1a1a1a">de la poulie.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Longueurs 4 : la boucle du câble USB</text>
 <text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. À l'échelle, forme calculée pour un câble de 4,7 mm.</text>
 </svg>

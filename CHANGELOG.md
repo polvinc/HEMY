@@ -33,6 +33,8 @@ This file lists the changes that matter to people who build or use HEMY. The for
 - **Kits v2.1 and v2.2: new files for the flange, the saddle, both cable tubes and several printed parts.** The earlier files do not go with them: the flange now has six holes for its cable tube instead of three, and the saddle has four instead of two. Order and print all the parts from the same version of the files.
 - Guides of kits v2.1, v2.2 and v2.3: new order of assembly, new wire lengths and ties, and the right screws to remove before you lift the top plate.
 - v2.0 assembly guide: a 0.8 mm washer under the six M4x10 screws of main frame A, M3x5 screws instead of M3x6 in the lateral plates, and an 11 mm spacer under the USB adapter.
+- v2.0 assembly guide: calculated torques for the 28 screws of the frame, a check of the cables before you close the mount, a sleeve on the wires of the brake, and ties on the Wi-Fi cable and on the spare length of the motor cables. **If your mount has M4x8 screws on main frame B, replace them with M4x10:** an M4x8 has only 2 mm of thread there.
+- Guides of the kits: a second long tie on the USB cable of the v2.2 saddle, tape on the DEC sensor cable of kit v2.5, and a check of the 28 screws of the frame with kit v2.6, not only 12.
 - The README, the parts list, the assembly guide and the firmware guide have been cleaned up.
 - The French assembly guide is now [Assembly.fr.md](docs/v2/Assembly.fr.md), maintained by hand.
 - Published values corrected in the README:

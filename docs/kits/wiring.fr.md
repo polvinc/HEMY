@@ -56,7 +56,7 @@ Sans le kit v2.1, le total des deux dépasse les 5 A de F0 et de la prise jack�
 | **Collier de cette paire** | voir le [guide v2.0](../v2/Wiring.md) (en anglais) | B, fente 3 de l'écran | au ruban, à l'entretoise avant du frein, en laiton : la plus proche du moteur AD | B, fente 3 de l'écran |
 | **Son connecteur** | fiche de IN1 | XT30, sur chant, sous l'écran | XT30, à plat derrière le moteur DEC, avec le porte-fusible F1 | XT30, sur chant, sous l'écran |
 | **Gaine tressée** | fils 35 et 36, dans tout l'arbre DEC | bout du tube AD ; fils 35 et 36, dans tout l'arbre DEC | bout du tube DEC | bouts des deux tubes |
-| **Câble USB de la platine** | faisceau v2.0, 37 à 40 | faisceau v2.0, 37 à 40, derrière le moteur AD | 15 à 19, avec sa boucle et le collier long | 15 à 19, avec sa boucle et le collier long |
+| **Câble USB de la platine** | faisceau v2.0, 37 à 40 | faisceau v2.0, 37 à 40, derrière le moteur AD | 15 à 19, avec sa boucle et les deux colliers longs | 15 à 19, avec sa boucle et les deux colliers longs |
 | **Fils du frein (28, 29)** | vers le haut, entre les deux moteurs, avec un collier fin | par la fenêtre du berceau, avec un petit collier | vers le haut, entre les deux moteurs, avec un collier fin | par la fenêtre du berceau, avec un petit collier |
 
 ## Passage des câbles
@@ -74,7 +74,8 @@ Les lettres A à D sont celles du [guide v2.1](v2.1-base-flange.fr.md#attacher-l
 | **C** | Fente 4 de l'écran | 2,5 × 150 mm | lâche (1 mm de jeu), autour des deux paires ENTRÉE et PLATINE seulement, tête en haut, côté moteur AD. Jamais dessous : la courroie AD y tourne |
 | **D** | Entretoise en laiton du moteur AD | 2,5 × 100 mm | berceau à fond : les deux fils de la bride (5 et 6), juste avant ENTRÉE, au-dessus de la courroie |
 | **Frein** | Devant la jambe du berceau | 2,5 × 100 mm | les deux fils du frein (28 et 29), à plat. Ils passent par la fenêtre du berceau |
-| **USB** | Corps du moteur AD, à mi-hauteur | 3,6 × 300 mm | le collier long : les deux brins du câble USB. À poser **avant** le berceau, tête dans le coin entre la plaque inférieure et la plaque latérale A |
+| **USB** | Corps du moteur AD, l'un sous l'autre | 3,6 × 300 mm | **deux** colliers longs : les deux brins du câble USB. À poser **avant** le berceau, l'un à mi-hauteur du moteur, l'autre 5 à 7 mm plus bas, têtes dans le coin entre la plaque inférieure et la plaque latérale A. Serrer d'abord celui du haut |
+| **Moteurs** | Au-dessus du moteur AD, sous le Teensy | 2,5 × 100 mm | le mou des câbles des moteurs (20 à 27), replié à plat, tête sur le côté. À fermer une fois la plaque supérieure vissée, à couper avant de la rouvrir. Un autre collier tient ces câbles à l'entretoise de l'adaptateur USB |
 | **Tiroir** | Sous la tablette du tiroir de la platine | 2,5 × 100 mm | la gaine du câble USB seule, serrée. Les fils 12 V passent en boucle, 5 mm au moins sous la tablette ; un second collier, lâche, les relie au câble USB |
 | **Bras** | Bras de la bride | 4 mm au plus | câble d'alimentation : le collier retient le câble, pas la prise |
 | **Sans v2.1** | Entretoise avant du frein, en laiton | 2,5 × 100 mm | seulement sans le kit v2.1 : la paire 12 V (13 et 14), à son ruban jaune, au-dessus de la courroie. Des deux entretoises avant, c'est **la plus proche du moteur AD** |
@@ -91,7 +92,7 @@ Pour les fils qui sortent d'un tube, deux longueurs comptent : le ruban, qui va
 | 13 et 14, platine v2.2 avec le kit v2.1 | bout du tube DEC | jaune, 43 mm | **85 mm** | repère 42 à 44, coupe 84 à 86 mm | B, fente 3 |
 | 13 et 14, platine v2.2 sans le kit v2.1 | bout du tube DEC | jaune, 65 mm | **110 mm** | pas de plage calculée | entretoise avant du frein, la plus proche du moteur AD |
 | 35 et 36, platine v2.0 avec le kit v2.1 | face de la poulie DEC | jaune, 47 mm | **90 mm** | les fils frottent, à toutes les longueurs | B, fente 3 |
-| 15 à 19, câble USB | bout du tube DEC | à 44 mm du bout de la gaine du câble | **130 mm**, dont 10 mm dénudés | du collier à la fin de la gaine : 44 à 47 mm | collier long, autour du moteur AD |
+| 15 à 19, câble USB | bout du tube DEC | à 44 mm du bout de la gaine du câble | **130 mm**, dont 10 mm dénudés | du collier long du haut à la fin de la gaine : 44 à 45 mm | deux colliers longs, autour du moteur AD |
 | 7 et 8, carte à fusibles vers ENTRÉE | pastille de la carte | – | **107 mm** | 104 à 110 mm | A, fente 2 : 37 mm visibles ensuite |
 | 9 et 10, carte à fusibles vers PLATINE | pastille de la carte | – | **92 mm** | 90 à 93 mm | A, fente 2 : 29 mm visibles ensuite |
 | 11 et 12, carte à fusibles vers IN1 | pastille de la carte | – | **100 mm** | forme non calculée | – |
@@ -109,7 +110,7 @@ Le troisième des quatre dessins suivants est à la taille réelle dans le PDF. 
 
 <img src="pictures/wiring-lengths-3.fr.svg" width="900" alt="Repères et coupes de chaque fil : bride 40 et 85 mm, platine 43 et 85 mm, câble USB 130 mm, fils de la carte à fusibles 107, 92 et 100 mm">
 
-<img src="pictures/wiring-lengths-4.fr.svg" width="900" alt="Le câble USB contre le moteur AD : il sort du tube DEC, passe sous le collier long, fait une boucle en bas, repasse sous le collier et monte à l'adaptateur">
+<img src="pictures/wiring-lengths-4.fr.svg" width="900" alt="Le câble USB contre le moteur AD : il sort du tube DEC, passe sous les deux colliers longs, fait une boucle en bas, repasse sous les deux colliers et monte à l'adaptateur">
 
 <a name="capteurs"></a>
 
@@ -186,7 +187,7 @@ Avec les fils 11 et 12 branchés, ouvrez la plaque supérieure de **60 mm** au 
 
 **Contrôlez d'abord les couleurs de votre câble au multimètre :** certains câbles ne suivent pas la norme. Passez le câble dans le tube DEC avant de souder son second bout.
 
-Entre le collier long et l'adaptateur, le câble n'a aucun mou : coupez ce collier avant d'ouvrir la plaque supérieure.
+Entre les colliers longs et l'adaptateur, le câble n'a aucun mou : coupez les deux colliers avant d'ouvrir la plaque supérieure.
 
 À la carte USB, retirez environ 20 mm de gaine (calculé), puis coupez chaque fil à la longueur de sa pastille. Pour le blindage, prenez le fil de drain nu s'il y en a un. Sinon, soudez un petit fil 28 AWG isolé sur la tresse : tordue, elle fait environ 1 mm, et le trou n'a que 0,9 mm. À l'adaptateur (trous de 1,1 mm), joignez-le au fil noir avant le trou.
 
@@ -204,8 +205,8 @@ Entre le collier long et l'adaptateur, le câble n'a aucun mou : coupez ce coll
 | 25 | rouge, taille à confirmer | moteur DEC, B+ : sort du moteur | MOT2, contact 2 : vis du bornier ; longueur à dénuder : à confirmer | comme le fil 20 | aucun | limité par la carte TMC5160 |
 | 26 | noir, taille à confirmer | moteur DEC, A+ : sort du moteur | MOT2, contact 3 : vis du bornier ; longueur à dénuder : à confirmer | comme le fil 20 | aucun | limité par la carte TMC5160 |
 | 27 | vert, taille à confirmer | moteur DEC, A− : sort du moteur | MOT2, contact 4 : vis du bornier ; longueur à dénuder : à confirmer | comme le fil 20 | aucun | limité par la carte TMC5160 |
-| 28 | jaune, taille à confirmer | frein, contact 1 : sort du frein | P3, contact 1 : vis du bornier, sens indifférent | fil fourni avec le frein : ne pas le raccourcir. 120 mm au moins pour ouvrir la plaque de 60 mm comme une porte, 135 mm pour sortir le berceau de 35 mm, plaque fermée (calculé) | aucun | limité par la carte du frein |
-| 29 | jaune, taille à confirmer | frein, contact 2 : sort du frein | P3, contact 2 : vis du bornier, sens indifférent | comme le fil 28 | aucun | limité par la carte du frein |
+| 28 | jaune, taille à confirmer | frein, contact 1 : sort du frein | P3, contact 1 : vis du bornier, sens indifférent | fil fourni avec le frein : ne pas le raccourcir. 120 mm au moins pour ouvrir la plaque de 60 mm comme une porte, 135 mm pour sortir le berceau de 35 mm, plaque fermée (calculé) | 1 morceau de 15 mm sur les deux fils ensemble, à la sortie du frein. Dans une monture assemblée : gaine souple, sans chauffer | limité par la carte du frein |
+| 29 | jaune, taille à confirmer | frein, contact 2 : sort du frein | P3, contact 2 : vis du bornier, sens indifférent | comme le fil 28 | le même que pour le fil 28 | limité par la carte du frein |
 | 30 | coaxial, fourni | antenne GPS : fixé à l'antenne | JP1 : clipser U.FL avant le module Wi-Fi | câble de l'antenne : 100 mm selon le distributeur | aucun | signal |
 | 31 | coaxial, fourni | prise SMA : écrou SMA | module Wi-Fi : clipser U.FL sur le module, pas sur JP1 | câble C16 : 150 mm, tout fait | aucun | signal |
 
@@ -686,6 +687,6 @@ Si un contact ne bipe pas avec la pastille prévue, les couleurs de ce câble so
 | Ancienne bride v2.0 (PCB08) | Son câble vers la carte principale n'est documenté nulle part. Le kit v2.1 le supprime. |
 | Masse et métal de la monture | La masse de la carte principale touche peut-être le métal par ses vis. Mesurez entre la broche 1 de IN1 et du métal nu, alimentation débranchée. |
 | Fil 16, masse USB | Aucun fusible ne le protège si le fil 14 casse : le courant de la platine peut alors passer par ce fil fin. Le guide v2.2 donne le contrôle à refaire chaque année. |
-| Courbes serrées | Rayons calculés : environ 4 mm pour le fil 6 derrière la prise XT60 (pliez-le avant de le souder, ne tirez plus dessus ensuite), 7 mm pour le fil 4, 8 mm pour le câble USB dans sa boucle. Aux bouts de ENTRÉE et de PLATINE, les fils tournent plus court que 4 fois leur diamètre : gardez les gaines courtes, et vérifiez que la plaque inférieure n'appuie pas dessus. |
+| Courbes serrées | Rayons calculés : environ 4 mm pour le fil 6 derrière la prise XT60 (pliez-le avant de le souder, ne tirez plus dessus ensuite), 7 mm pour le fil 4, 6 à 8 mm pour le câble USB dans sa boucle. Aux bouts de ENTRÉE et de PLATINE, les fils tournent plus court que 4 fois leur diamètre : gardez les gaines courtes, et vérifiez que la plaque inférieure n'appuie pas dessus. |
 
 Les dessins et les tableaux de cette page viennent d'une seule table de données : [hardware/wiring](../../hardware/wiring/README.md) (en anglais). Pour corriger une valeur, changez-la là.

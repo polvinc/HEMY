@@ -12,6 +12,7 @@ The steps were checked against the v2.0 CAD model and the author's photos. The w
 - [Tools and supplies](#tools-and-supplies)
 - [Parts overview](#parts-overview)
 - [Before you start](#before-you-start)
+  - [The 28 screws of the frame](#the-28-screws-of-the-frame)
 - **RA axis**
   - [Step 1: Fit the 70T pulleys on both reducers](#step-1-fit-the-70t-pulleys-on-both-reducers)
   - [Step 2: Mount the RA reducer on main frame A](#step-2-mount-the-ra-reducer-on-main-frame-a)
@@ -32,6 +33,7 @@ The steps were checked against the v2.0 CAD model and the author's photos. The w
 - **Electronics and closing**
   - [Step 15: Fit the electronics, wire them and test them](#step-15-fit-the-electronics-wire-them-and-test-them)
   - [Step 16: Close the housing](#step-16-close-the-housing)
+    - [Check the cables](#check-the-cables)
   - [Step 17: Fit the output flange and the Vixen plate](#step-17-fit-the-output-flange-and-the-vixen-plate)
 - **Before the first night**
   - [Step 18: Test the brake without a telescope](#step-18-test-the-brake-without-a-telescope)
@@ -52,7 +54,7 @@ A telescope that falls can injure someone. Read these points before you begin.
 - Disconnect the power before you touch a wire, a belt or a screw.
 - Never plug or unplug a motor while the board is powered.
 - Do all the first tests without a telescope.
-- Never load the mount without its two lateral plates (A03 and A04). Without them, the calculated force on the screws that join the two frames is about 11 times higher.
+- Never load the mount without its two lateral plates (A03 and A04), or if one of the [28 screws of the frame](#the-28-screws-of-the-frame) is missing. Without these plates, the calculated force on the screws that join the two frames is about 11 times higher.
 
 ## Tools and supplies
 
@@ -63,6 +65,7 @@ A telescope that falls can injure someone. Read these points before you begin.
 | Hex key 2.5 mm | M3 socket head screws and M4 button head screws |
 | Hex key 3 mm | M5 button head screws |
 | Torque screwdriver that covers 1.8 and 4 N·m, with a **long** 2.5 mm hex bit and a 3 mm one | The 21 screws of the saddle and the output flange; the four screws of the Vixen plate |
+| Torque screwdriver from 0.3 to 1.0 N·m or more, with a 2 mm hex bit and a 2.5 mm one. The thin part of the 2.5 mm bit, 8 mm in diameter at most, must stand out of the handle by at least 45 mm | The [28 screws of the frame](#the-28-screws-of-the-frame) |
 | Spanners 4, 5.5 and 8 mm | M2 and M3 nuts; M5 and antenna nuts |
 | Good Phillips screwdriver | The three tight screws of the brake |
 | Fine file (a small grinder also works for the brake shaft) | The flats of the brake shaft and of the motor shafts; screws to shorten |
@@ -72,9 +75,9 @@ A telescope that falls can injure someone. Read these points before you begin.
 | Multimeter | Polarity and voltage checks |
 | Luggage scale (10 kg or more) and a stiff bar | Brake test |
 | Drill with 2.2, 3.2, 4.3 and 5.3 mm bits | Screw holes that are too tight |
-| Soldering iron, small flat screwdriver, wire stripper | Cables and boards, see [Wiring.md](Wiring.md) |
+| Soldering iron, small flat screwdriver, wire stripper, small hot-air gun | Cables and boards, see [Wiring.md](Wiring.md) |
 
-You also need paper, small trays for the screws, small cable ties, one small adhesive tie base (12 mm at most) if you do not fit the saddle board, polyimide tape, a paint pen to mark tightened screws, and medium-strength threadlocker (removable type). Use threadlocker on the pulley set screws, on the brake hub, on the M3x30 screws of the saddle and the output flange, and on the M5x12 screws of the Vixen plate. Keep it off the 3D-printed parts.
+You also need paper, small trays for the screws, a paint pen to mark tightened screws, and medium-strength threadlocker (removable type). For the cables: at least four thin cable ties of 2.5 x 100 mm and a few spares, 15 mm of heat-shrink tube 4 mm in diameter, polyimide tape, and one small adhesive tie base (12 x 12 mm at most). Get a second base if you do not fit the saddle board. For the check of the cables: a flat wooden stick, a lamp and a small mirror. Use threadlocker on the pulley set screws, on the brake hub, on the M3x30 screws of the saddle and the output flange, and on the M5x12 screws of the Vixen plate. Keep it off the 3D-printed parts.
 
 ## Parts overview
 
@@ -105,7 +108,33 @@ Keep these two documents open while you work:
 3. Do not use screws longer than those listed. In each corner cube, screws come in from two or three sides, and their tips almost touch in the CAD. If a screw goes tight before its head touches the metal, do not force it: take it out, shorten it by 0.5 mm and try again.
 4. Check your brake shaft (C08). The BOM and the CAD give 5 x 40 mm. An earlier version of this guide gave 45 mm. See the check at the end of [step 3](#step-3-build-the-brake-unit).
 
-Tightening torques have not been defined for v2.0, except for the screws of the saddle, the flange and the Vixen plate (steps 12 and 17). Elsewhere, tighten by hand with the short arm of the key, evenly and in a cross pattern.
+This guide gives a tightening torque for the screws of the frame (table below) and for those of the saddle, the flange and the Vixen plate (steps 12 and 17). These torques are calculated, not tested. Elsewhere, tighten by hand with the short arm of the key, evenly and in a cross pattern.
+
+### The 28 screws of the frame
+
+These screws hold the two main frames and the four plates together, through ten corner cubes. All of them go in from the outside. If they are not tight, the joints can slip, and the polar alignment must be done again.
+
+| Screws | Where | Fitted in step | Torque |
+|---|---|---|---|
+| 2 M4x10, each with a 0.8 mm washer | under frame A, on the bottom plate side | 2 | 1.0 N·m |
+| 4 M4x10, each with a 0.8 mm washer | under frame A, on the saddle side | 10 and 14 | 1.0 N·m |
+| 6 M4x10, no washer | outside of frame B: four along frame A, two near the top plate | 6 | 1.0 N·m |
+| 6 M4x6 | lateral plates, three per plate | 14 and 16 | 1.0 N·m |
+| 2 M3x5 | lateral plates, one per plate: it is the smallest | 16 | 0.5 N·m |
+| 2 M4x6 | top plate, on the saddle side | 16 | **0.7 N·m** |
+| 2 M3x5 | top plate, on the bottom plate side | 15.1 | **0.3 N·m at most** |
+| 2 M4x6 | bottom plate, on the frame A side | 16 | 1.0 N·m |
+| 2 M3x5 | bottom plate, on the top plate side | 16 | 0.5 N·m |
+
+Never go above these torques. The screws of the top plate get less, because only 3 mm (M4) and 2 mm (M3) of their thread are in the cube. Everywhere, an M4 with only 3 mm of thread in its cube gets 0.7 N·m at most. With [kit v2.6](../kits/v2.6-counterweight.md), two M4x12 (1.0 N·m) and two M3x12 (0.5 N·m) replace the four screws of the bottom plate.
+
+- **On a mount that is already built, first look at the length of the screws.** Some mounts have M4x8 in place of these screws, or do not have the washers. With no telescope, take out one screw, measure it and put it back before you go on to the next: never two screws of the same cube at the same time.
+  - Frame B: an M4x8 has only 2 mm of thread in its cube. **Do not tighten it to 1.0 N·m: the thread would probably strip** (calculated). Replace it with an M4x10 before you put a telescope back on.
+  - Frame A: replace an M4x8 with an M4x10 and its 0.8 mm washer. Add the washer if it is missing.
+  - Plates: an M4x8 is too long, its tip can touch the other screws in the cube. Use an M4x6.
+- **To check a screw:** set the torque screwdriver to the value of the table and turn in the tightening direction. The screw must not move. If it turns, the joint may have moved: tighten it to its torque and check the other screws of the same cube. If it turns without getting tight, stop: the thread of the cube is damaged, replace the cube. Never loosen all the screws of a cube at the same time.
+- **Without a torque screwdriver:** put the short arm of an ordinary hex key in the screw and push at the end of the long arm. With a 2.5 mm key (long arm of 56 mm), push with 1.8 kg for 1.0 N·m and 1.3 kg for 0.7 N·m. With a 2 mm key (long arm of 50 mm), 1 kg for 0.5 N·m and 0.6 kg for 0.3 N·m. These forces are calculated. First press with a finger on a kitchen scale to feel them. The other way round, with the long arm in the screw, you only feel whether a screw is loose.
+- **When to check the 28 screws:** at the end of step 16, after the first night, then once a year. Switch the power off, and first take off the telescope, then the counterweight if there is one. On the tripod, you can reach 22 screws. For the six of frame B, turn DEC as in point 9 of step 16. Check the six screws under frame A when the mount comes off the tripod. With the v2.2 saddle or the v2.1 flange, other parts hide these screws: see the [v2.6 guide](../kits/v2.6-counterweight.md#check-the-six-screws-of-main-frame-b).
 
 ---
 
@@ -154,7 +183,7 @@ Tool: 1.5 mm ball-end hex key.
 | S02 | Washer M3 | 7 |
 | S10 | Thin nut M3 | 7 |
 
-1. Screw the two corner cubes (C10) onto the plain edge of frame A, opposite the edge with the notches. Use one M4x10 screw per cube, from the outside, with a **0.8 mm M4 washer** (S24) under its head. Without this washer, the tip of the screw touches the screws that enter the same cube in steps 14 and 16. If a screw of steps 14 or 16 goes tight in one of these two cubes before its head touches, take out this M4x10 and shorten it by 0.5 mm. The CAD shows M4x8 screws (S20) on frame A, but they grip only 3 mm of thread. M4x10 screws with the washer grip about 4 mm.
+1. Screw the two corner cubes (C10) onto the plain edge of frame A, opposite the edge with the notches. Use one M4x10 screw per cube, from the outside, with a **0.8 mm M4 washer** (S24) under its head. Tighten to **1.0 N·m**. Without this washer, the tip of the screw touches the screws that enter the same cube in steps 14 and 16. If a screw of steps 14 or 16 goes tight in one of these two cubes before its head touches, take out this M4x10 and shorten it by 0.5 mm. The CAD shows M4x8 screws (S20) on frame A, but they grip only 3 mm of thread. M4x10 screws with the washer grip about 4 mm.
 2. Place the reducer in the frame, with the pulley on the same side as the cubes.
 3. Turn the reducer until its four large recessed screws sit as in the left photo. They are 90° apart, so four positions are equivalent. If the reducer is 30° off, the motor will not fit later.
 4. Centre the reducer. The gap around it is only about 0.25 mm. Slip the same folded strip of paper in at four sides to even it out.
@@ -191,7 +220,7 @@ The brake closes when the power is off and stops the RA axis through the belt. T
 | S01 | Washer M2 | 3 |
 | S09 | Thin nut M2 | 3 |
 
-#### 3.1 Change the three screws of the brake
+#### 3.1 Prepare the brake
 
 The brake comes with M2 screws that are too short to go through the support. They are trapped between two plates, so the brake must be opened.
 
@@ -204,6 +233,11 @@ The brake comes with M2 screws that are too short to go through the support. The
 2. Lift the plate off slowly and keep the brake flat. There are springs inside, and they must stay in their housings.
 3. Replace the three trapped M2 screws (left photo) with the M2x10 screws (S04).
 4. Put the plate back and tighten the three Phillips screws.
+5. Slide a piece of heat-shrink tube over the two wires of the brake **together**, from their free ends, up to where they leave the brake: 15 mm long, 4 mm inside diameter before shrinking. The wires leave right next to the slot where the brake disc turns: the sleeve protects them. If the wires end in ferrules that do not pass, take them off and fit new ones afterwards.
+6. Cover the brake with cardboard and aluminium foil. Use little heat, with the hot air pointing away from the brake, and stop as soon as the sleeve grips the wires. The brake must stay barely warm. Nothing may enter the slot of the disc.
+7. Bend the wires away from this slot.
+
+**On a mount that is already assembled, no hot air inside:** it can damage the printed parts, the tapes and the wires. When the wires of the brake are disconnected, slide on a sleeve of the same length, 3 to 3.5 mm inside diameter, without heating it. Push it up to the brake, and hold its other end with one turn of polyimide tape.
 
 #### 3.2 Prepare the shaft
 
@@ -346,7 +380,7 @@ This is a good moment to check the ratio of your reducers. It is easy now, becau
 
 1. Place four cubes along one edge and two in the opposite corners, on the inside face.
 2. Fix each cube with one M4x10 screw from the outside.
-3. Line up the cubes with the edges of the frame, then tighten.
+3. Line up the cubes with the edges of the frame, then tighten to **1.0 N·m**. Later, the saddle will hide these six screws.
 
 ### Step 7: Mount the DEC reducer on main frame B
 
@@ -529,7 +563,7 @@ The saddle board brings power and USB to the telescope. It is optional and still
 1. Place lateral plate B on the **brake side** of the frame. The recesses in its corners fit over the cubes.
 2. Fit the three M4x6 screws and tighten them lightly. If the one that enters a cube of frame A goes tight before its head touches, see step 2, point 1. The fourth hole is smaller (M3). It is used in step 16.
 3. Check that the two frames are square against the plate.
-4. Tighten the four screws left loose in step 10, then the three screws of the plate.
+4. Tighten to **1.0 N·m** the four screws left loose in step 10, then the three screws of the plate.
 
 ---
 
@@ -572,9 +606,14 @@ The saddle board brings power and USB to the telescope. It is optional and still
 #### 15.1 Prepare the top plate
 
 1. Fit the handle first, while its screws are easy to reach. Use the screws and washers supplied with it, from the inside of the plate. The holes in the plate are 4 mm, so the M5 screws shown in the CAD do not pass.
-2. Fix the two small cubes (C09) in the two corners on the connector side, with one M3x5 screw each from the outside.
+2. Fix the two small cubes (C09) in the two corners on the connector side, with one M3x5 screw each from the outside. Tighten to **0.3 N·m at most**: these two screws have only 2 mm of thread in the cube.
 3. Place the GPS antenna in the opening of the plate, with the flat ceramic side facing outwards. Put the cover (B02) outside and the support (B03) inside. Fix them together with the two M3x10 screws from the outside and the two nuts inside.
 4. Pass the SMA socket of the cable (C16) through its hole and tighten its nut. Screw the Wi-Fi antenna on from the outside. The two connectors must be of the same type, SMA or RP-SMA (see the [BOM](BOM.md)). Point the antenna **along the handle, towards the GPS cover**, never towards the saddle: the knobs would hit it when DEC turns.
+
+   Then stick on the adhesive base that will hold the Wi-Fi cable, on the inside of the plate. It is easier now, while the plate is empty. On an existing mount, the main board can stay in place.
+   - Size: 12 x 12 mm at most, and 5 mm high at most with its tie.
+   - Place: the centre of the base is **12 mm** (11 to 13) from the edge of the plate on the frame B side, and about 18 mm from the axis of the SMA socket, towards the GPS antenna. The first 3 mm of the plate rest on frame B: closer to the edge, the base would keep the plate from closing.
+   - Degrease the metal, then press for 30 s.
 5. Fix the three spacers (C13) to the plate with three M3x6 screws from the outside.
 6. Prepare the main board now, because some places cannot be reached later:
    - Check that the [parts to solder](BOM.md#parts-to-solder-on-the-boards) are in place: switch, DC jack, terminals and sockets.
@@ -591,11 +630,19 @@ Do the wiring with the power disconnected. The details of each connection are in
 2. If you fit the DC board in the base flange (step 17), pass its cable through the hollow RA shaft now.
 3. Do parts 1 and 2 of the [checks before the first power-up](Wiring.md#checks-before-the-first-power-up). They are done without the modules.
 4. Disconnect the supply, then [fit the modules](Wiring.md#fit-the-modules): the Teensy with an **M3x5** screw (M3x6 if you put a cable clip under its head), the two drivers and the brake driver. On an existing mount, an M3x6 can stay if the Teensy does not move. A driver fitted the wrong way round is destroyed at power-up: check its direction twice.
-5. Connect the two wires of the brake to the brake driver. With the brake turned as in step 3.4, they point towards the large DEC pulley, only about 3 cm away in the 3D model. Right at the brake, bend them back towards the RA motor. Then lead them up to the brake driver through the gap between the two motors, side by side and not crossed: by calculation, this gap is only a little over 2 mm at its narrowest. Leave no loop on the pulley side, and hold them with a thin cable tie. Then turn the 70T pulley of DEC by hand over a full turn: it must not touch the wires. The exact route is to be confirmed on a mount.
+5. Connect the two wires of the brake to the brake driver. With the brake turned as in step 3.4, they point towards the large DEC pulley, only about 3 cm away in the 3D model. Right at the brake, bend them back towards the RA motor, away from the slot of the disc. Their sleeve (step 3.1) must stay against the brake. Then lead them up to the brake driver through the gap between the two motors, side by side and not crossed: by calculation, this gap is only a little over 2 mm at its narrowest. Leave no loop on the pulley side, and hold them with a thin cable tie. Then turn the 70T pulley of DEC by hand over a full turn: it must not touch the wires. The exact route is to be confirmed on a mount.
 6. Connect the GPS antenna **before** you plug in the Wi-Fi module (PCB02): the GPS socket is under this module. Flash the module first, see [software.md](../../software/software.md#wi-fi-module). Then connect the Wi-Fi antenna cable (C16) to it.
+
+   Tie this cable under the top plate: loose, it can fall onto the DEC belt. The photos show it loose: do not copy this point.
+   - Route: from the SMA socket to the base, then along the edge on the frame B side. Next over the GPS support (B03), in its half **on the lateral plate A side**. Then between the two motor terminals, between the two drivers without touching their heat sinks, and over the Teensy to the Wi-Fi module. The USB adapter (PCB09) must be able to go in beside the cable, without trapping it.
+   - Close a 2.5 x 100 mm tie on the base. This route needs 122 to 130 mm of cable and stays 19 mm or more from the DEC belt (calculated).
+   - Never cross the other half of the GPS support, on the DEC motor side: there is only about 2 mm, and the plate would pinch the cable.
+   - If you choose another route, keep at least **8 mm** between the cable and the DEC belt. The cable must never hang lower than the motor terminals.
+   - If the cable is longer than 150 mm, make **one** flat loop between the socket and the base, with a radius of 8 mm or more, held by the same tie.
+   - On an existing mount, do this when the top plate lies beside the mount. When it is only a few centimetres open, there is no room to stick the base on.
 7. Leave the USB adapter of the saddle (PCB09) **unplugged** for now, so that the USB socket of the main board works.
-8. Leave enough cable to open the top plate later without pulling on a connector. Fold the spare length of the motor cables flat above the RA motor. If it does not fit, shorten the wires, but the open top plate must still be able to rest beside the mount.
-9. Tie both motor cables to the spacer of the USB adapter (C23), with a thin cable tie. Put the head of the tie on the side away from the DEC motor. Without this spacer, use a small adhesive tie base on the top plate, next to the same corner of the board. Once the plate is in place, no wire may hang lower than the motor terminals on the side of the DEC pulley: its belt is just below. Check this on an existing mount too.
+8. Leave enough cable to open the top plate later without pulling on a connector. Fold the spare length of the motor cables flat above the RA motor. If it does not fit, shorten the wires, but the open top plate must still be able to rest beside the mount. Do not tie this fold yet: its tie is closed in step 16, once the plate is screwed on.
+9. Tie both motor cables to the spacer of the USB adapter (C23), with a thin cable tie. Put the head of the tie on the side away from the DEC motor. Leave no spare length between this tie and the terminals. Without this spacer, use a second small adhesive tie base on the top plate, next to the same corner of the board. Once the plate is in place, no wire may hang lower than the motor terminals on the side of the DEC pulley: its belt is just below. Check this on an existing mount too.
 10. Finish with part 3 of the same checks.
 
 #### 15.3 Flash the firmware and power up for the first time
@@ -645,11 +692,31 @@ Do this before you close the housing, **without a telescope**.
 1. If you use the saddle board, disconnect the supply and repeat the multimeter test of the [saddle harness](Wiring.md#saddle-harness). Then plug in its USB adapter and fix it on its 11 mm spacer with the M3x6 screw kept in step 15.1. Plug its 2-pin power plug into **IN1** of the main board, its + side on the + mark. This plug has no key: never put it in U13 or H2, where 12 V would go into the Teensy or the Wi-Fi module. From this moment the USB socket of the main board no longer works. The adapter passes only about 0.1 mm from the DEC motor (calculated with the 166 mm belt): before you close, stick polyimide tape on the motor, facing the adapter. If the adapter touches the motor when you fit the top plate (point 4), do not force it. Unplug the adapter and file its edge next to the screw hole by 0.2 mm at most: the copper starts about 0.25 mm from this edge. On an existing mount with this adapter, look at this place too.
 2. If you use the viewfinder support (C21), fix it to lateral plate A before you close the housing. Put the M5x10 screws in the upper and lower holes, and the shorter M5x8 screws in the side holes: the RA motor is just behind. The holes of A03 are plain, so you may need thin M5 nuts inside. This point is to be confirmed: the photos do not show it clearly.
 3. Tidy the cables. Keep them away from the belts, the pulleys and the hollow shafts. Do not lay a cable between a motor and a plate: in the CAD the gap there is only 1 to 2 mm.
-4. Place the top plate on frame B and fix it with two M4x6 screws.
-5. Fix lateral plate B to the top plate with one M3x5 screw, in the small hole left free in step 14. An M3x6 screw touches the screw of the top plate, inside the small cube, before its head is tight.
-6. Fit lateral plate A with three M4x6 screws and one M3x5 screw. If an M4x6 screw that enters a cube of frame A goes tight before its head touches, here or in point 7, see step 2, point 1. On an existing mount with M3x6 screws in the lateral plates, check that their heads sit flat. If not, shorten them by 1 mm or use M3x5 screws.
-7. Fit the bottom plate last. Guide the switch, the DC jack, the remote socket and the USB-C socket into their openings. Fix it with two M4x6 screws at the frame A side and two M3x5 screws at the top plate side.
+4. Place the top plate on frame B and fix it with two M4x6 screws, tightened to **0.7 N·m, not more**: they have only 3 mm of thread in the cubes.
+5. Fix lateral plate B to the top plate with one M3x5 screw, in the small hole left free in step 14. Tighten it to **0.5 N·m**. An M3x6 screw touches the screw of the top plate, inside the small cube, before its head is tight.
+
+   Now work through the opening of lateral plate A:
+   - Pull the fold of the motor cables a little towards you. Close a 2.5 x 100 mm tie around it, without crushing the wires, and cut off its end. Do not include the USB cable, the IN1 cable or the Wi-Fi cable.
+   - Push the bundle back flat on the RA motor, under the Teensy and the brake driver. Leave at least 14 mm between the bundle and the edge of the RA motor on the DEC motor side. Do not put it under the heat sinks of the drivers or under the Wi-Fi module.
+   - The bundle must be 15 mm wide and 7 mm high at most, with the head of the tie at the side: there are only about 12 mm above the motor. If it is larger, shorten the wires, do not force the plate.
+   - **To open the mount later:** first take off lateral plate A, then cut this tie, and only then open the top plate. This tie locks the spare length: if you forget it, the cables pull on the board.
+   - [Check the cables](#check-the-cables) before you go on.
+6. Fit lateral plate A with three M4x6 screws (**1.0 N·m**) and one M3x5 screw (**0.5 N·m**). If an M4x6 screw that enters a cube of frame A goes tight before its head touches, here or in point 7, see step 2, point 1. On an existing mount with M3x6 screws in the lateral plates, check that their heads sit flat. If not, shorten them by 1 mm or use M3x5 screws.
+7. Fit the bottom plate last. Guide the switch, the DC jack, the remote socket and the USB-C socket into their openings. Fix it with two M4x6 screws at the frame A side (**1.0 N·m**) and two M3x5 screws at the top plate side (**0.5 N·m**).
 8. Turn both axes slowly by hand, or with the direction buttons. Nothing must rub.
+9. Unplug the supply and check the [28 screws of the frame](#the-28-screws-of-the-frame) once. The six screws under frame A are still free, because the flange is not fitted. To see the six of frame B, turn DEC by 45° by hand, **with the knobs towards the handle**, then bring it back the other way. Count the heads: 28, all sitting flat.
+
+#### Check the cables
+
+Do this check before you fit lateral plate A, after the first night, then once a year. A cable caught in a belt can break, or push the belt off its pulleys. The RA belt also carries the brake.
+
+1. Unplug the supply at the battery or power supply end, then the USB cables. No telescope, no counterweight.
+2. With the lamp, look at every tie, every piece of tape and every adhesive base.
+3. With the wooden stick, push each cable lightly towards the nearest belt or pulley. None may reach it.
+4. Turn each large pulley by hand, one turn one way, then one turn the other way. Nothing may rub, and no cable may move with it. One turn is only 3.6° of the axis. RA resists, because its brake is closed: this is normal.
+5. Pick up all the pieces of cut or broken ties, and count them: as many cut-off ends as closed ties. A piece left inside can jam a belt.
+
+After the first night, then once a year, take off only the bottom plate and look with the lamp and a small mirror. Replace a broken or yellowed tie before you use the mount. With a kit, follow the check of the [kits page](../kits/README.md#check-the-cables-before-you-close) instead: the kits have other ties to look at.
 
 ### Step 17: Fit the output flange and the Vixen plate
 
@@ -720,7 +787,7 @@ To get the holding torque in N·m, multiply the force in newtons by 0.30. Please
 **Mechanics**
 
 - [ ] Nine screws in the saddle and twelve in the output flange, tightened and marked with paint
-- [ ] Both lateral plates fitted, all frame screws tight
+- [ ] Both lateral plates fitted, the [28 screws of the frame](#the-28-screws-of-the-frame) checked with the torque screwdriver
 - [ ] All pulleys lined up, set screws tight with threadlocker
 - [ ] Both belts tensioned and centred
 - [ ] Clamps and knobs move freely, and the knobs clear the frame over a full DEC turn
@@ -730,7 +797,7 @@ To get the holding torque in N·m, multiply the force in newtons by 0.30. Please
 **Electrics**
 
 - [ ] 12 V supply, polarity checked
-- [ ] Cables tied away from the belts, the pulleys and the hollow shafts
+- [ ] Cables tied away from the belts, the pulleys and the hollow shafts, and [checked](#check-the-cables) with the wooden stick
 - [ ] GPS and Wi-Fi antennas connected
 - [ ] Firmware of this repository flashed, slew speed checked
 - [ ] Only one USB socket in use
@@ -767,6 +834,7 @@ DEC has **no brake**, and both motors stay off after power-up until you start tr
 
 ### Next steps
 
+- **After the first night, then once a year:** check the [28 screws of the frame](#the-28-screws-of-the-frame) and [the cables](#check-the-cables) again.
 - **Firmware:** installation, settings and commands are in [software.md](../../software/software.md). Do not use the `.hex` files of the `build` folder: they are older than the present settings.
 - **Upgrade kits:** several kits bolt onto a v2.0 mount, for example a new base flange ([v2.1](../kits/v2.1-base-flange.md)), a new saddle ([v2.2](../kits/v2.2-saddle.md)) and quieter slews ([v2.3](../kits/v2.3-quiet.md)). They are designed and calculated, but not yet built or tested. See the [kits page](../kits/README.md): it says which kits need another one.
 - **Engineering notes:** the calculations quoted here are in [analysis/README.md](../../analysis/README.md) and [analysis/PROPOSITIONS.md](../../analysis/PROPOSITIONS.md) (in French).

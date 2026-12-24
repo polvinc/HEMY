@@ -109,7 +109,9 @@ La table déborde alors sur la zone des catalogues utilisateur en FRAM : ne pas 
 
 **Poses d'autoguidage.** 1 à 2 s se valent (0,69 et 0,64″) ; éviter 4 s (0,72″).
 
-**Châssis.** Essais simulés à 15 kg, 6061-T6 supposé : flexion de 0,035 mm (A) et 0,026 mm (B) pour un objectif de 0,02 mm, avec des marges de résistance estimées à 6 et 8. Le corps du réducteur raidit l'ensemble et n'est pas compté : la réalité est entre ~0,012 mm et ces valeurs.
+**Châssis.** Essais simulés à 15 kg, 6061-T6 supposé : flexion de 0,035 mm (A) et 0,026 mm (B) pour un objectif de 0,02 mm, avec des marges de résistance estimées à 6 et 8. Le corps du réducteur raidit l'ensemble et n'est pas compté : la réalité est entre ~0,012 mm et ces valeurs. Ces essais portaient sur chaque châssis seul.
+
+**Châssis complet (étude du 24/12/2026).** Deux modèles, en coques et en volumes, avec les plaques et les vis. Avec 10,7 kg à 20 cm et 5 kg de contrepoids, dans la pire position, le télescope s'incline de 13 à 36″ (coques) ou de 22 à 104″ (volumes), selon la façon de représenter les assemblages. Des plaques latérales de 5 mm au lieu de 3 ne réduiraient la flexion que de 3 à 16 %. Sans ces plaques, elle serait au moins 8 fois plus grande. Ce sont les vis qui comptent : une poussée d'environ 100 à 170 N au bout de la barre du contrepoids suffit à faire glisser les assemblages, à un facteur 2 près selon le frottement. Couples des 28 vis : [guide d'assemblage](../docs/v2/Assembly.fr.md#vis-du-chassis). Rien n'a été mesuré.
 
 **Codeur.** Le firmware contient `SERVO_TMC5160` et des codeurs BiSS-C, mais la boucle fermée n'est pas éprouvée ici. Il faut un émetteur-récepteur RS-422, revoir les ponts diviseurs de H1, la broche SD_MODE du module TMC, puis régler l'asservissement.
 

@@ -434,7 +434,8 @@
 <text x="14" y="2715" font-size="13" font-weight="bold" fill="#1a1a1a">30: GPS antenna → JP1</text>
 <text x="262" y="2715" font-size="13" fill="#1a1a1a">75 mm, everything stays on the top plate.</text>
 <text x="14" y="2737" font-size="13" font-weight="bold" fill="#1a1a1a">31: Wi-Fi antenna → module</text>
-<text x="262" y="2737" font-size="13" fill="#1a1a1a">107 mm out of 150. Tie it high: the DEC belt turns just below.</text>
+<text x="262" y="2737" font-size="13" fill="#1a1a1a">130 mm at most, out of 150, along main frame B, then between the terminals of the two motors. Tie it</text>
+<text x="262" y="2754" font-size="13" fill="#1a1a1a">under the top plate, at least 8 mm from the DEC belt, which turns just below.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Where the cables go in the mount</text>
 <text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Simplified section of the 3D model, home position, kits v2.1 and v2.2.</text>
 </svg>

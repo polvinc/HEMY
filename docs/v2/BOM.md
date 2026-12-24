@@ -105,6 +105,7 @@ Points to check:
 - **C11:** the 4 mm thread screws into the motor. A longer thread may touch the bottom of the hole before the spacer is tight.
 - **C23:** only needed with PCB09. Measure the gap between the adapter and the main board first, as in step 15 of the guide: 11.2 mm expected.
 - **C16 and C19: the two connectors must match.** RS 124-8672 is a *reverse-polarity* SMA antenna (RP-SMA). It screws onto a plain SMA cable, but the centre contacts do not touch. Choose both in SMA, or both in RP-SMA. One must have a pin in the centre, the other a hole.
+- **C16:** 15 cm is long enough. The route given in step 15.2 of the guide needs 122 to 130 mm (calculated).
 - **C20:** keep the diameter under 28 mm. In the CAD, a 32 mm knob passes only 1.3 mm above the screw heads of the frame.
 
 ### Brake shaft and coupling
@@ -225,7 +226,7 @@ The quantities were counted one by one in the CAD assembly, then compared with t
 
 **S06: 21 screws, not 23.** The CAD shows a screw in each of the 11 holes of the saddle. On the real reducer, two of these holes always face a screw of the reducer itself and must stay empty.
 
-**S20 (M4x8) is no longer used.** With an M4x8 screw, only 3 mm of thread holds the two main frames together. Use M4x10 (S18) everywhere on both frames, with a washer S24 under the six heads of frame A. Without it, the tips of the screws touch each other in the corner cubes.
+**S20 (M4x8) is no longer used.** With an M4x8 screw, only 3 mm of thread (frame A) or 2 mm (frame B) holds the two main frames together. Use M4x10 (S18) everywhere on both frames, with a washer S24 under the six heads of frame A. Without it, the tips of the screws touch each other in the corner cubes.
 
 **The handle (C14) uses two M4 screws**, normally supplied with it. The CAD shows M5x10 screws there, but the holes of the top plate are 4 mm wide.
 
@@ -240,6 +241,10 @@ The saddle (step 12) and the output flange (step 17) are each held only by M3 sc
 5. Draw a paint line across the head and the part, so that you can see if a screw turns.
 
 The four M5x12 screws of the Vixen plate (S25) carry the whole mount. Use class 8.8 or higher and threadlocker, and tighten them to **4 N·m** (calculated for a flange in 6061-T6, not tested). They grip 7 mm of aluminium. M5x10 screws grip only 5 mm: on an existing mount, replace them.
+
+### Screws of the frame
+
+28 screws hold the frame together: the 12 S18, the 10 S19 and 6 of the 7 S16. Their torques go from 0.3 to 1.0 N·m, and the two S19 of the top plate get less than the others. See [the 28 screws of the frame](Assembly.md#the-28-screws-of-the-frame) in the assembly guide. These values are calculated, not tested.
 
 ### Button heads or socket heads?
 
@@ -262,13 +267,15 @@ This list is not optimized yet. Ideas for using fewer sizes are welcome.
 | T09 | Fine file (a bench grinder also works for the brake shaft) | Flats of the brake shaft and of the motor shafts. Screws to shorten |
 | T10 | Caliper | Shaft flat, spacers, centring of the reducers |
 | T11 | Drill, with 2.2, 3.2, 4.3 and 5.3 mm bits | Screw holes that are too tight |
-| T12 | Soldering iron, solder, heat-shrink tube, wire stripper | Boards and cables |
+| T12 | Soldering iron, solder, heat-shrink tube, small hot-air gun, wire stripper | Boards and cables. Sleeve on the wires of the brake, step 3: 15 mm of tube, 4 mm in diameter |
 | T13 | Multimeter | Checking the polarity before you switch on |
 | T14 | Medium-strength threadlocker and a paint marker | S06, S25, set screws of the pulleys and of the brake hub |
 | T15 | Computer and USB-C **data** cable | [Flashing the firmware](../../software/software.md) |
 | T16 | Luggage scale (10 kg or more) and a stiff bar | Brake test, step 18 of the guide |
-| T17 | Small cable ties, one small adhesive tie base (12 mm at most) if you do not fit the saddle board, and polyimide tape | Motor and brake cables, step 15. DEC motor next to PCB09, step 16 |
+| T17 | At least four thin cable ties, 2.5 x 100 mm, and a few spares. One adhesive tie base, 12 x 12 mm at most, and a second one if you do not fit the saddle board. Polyimide tape | Ties: brake wires, Wi-Fi cable and motor cables, step 15; spare length of the motor cables, step 16. Base: Wi-Fi cable, step 15. Tape: DEC motor next to PCB09, step 16 |
 | T18 | Feeler gauge, 0.8 mm (or eight sheets of ordinary paper) | RA belt next to the screws of the brake, step 4 |
+| T19 | Torque screwdriver from 0.3 to 1.0 N·m or more, with a 2 mm hex bit and a 2.5 mm one. The thin part of the 2.5 mm bit, 8 mm in diameter at most, must stand out of the handle by at least 45 mm | The 28 screws of the frame: S16, S18, S19 |
+| T20 | Flat wooden stick, lamp, small mirror | Check of the cables, step 16 |
 
 T01, with its ball end:
 
