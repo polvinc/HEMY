@@ -4,7 +4,7 @@
 > **Designed and calculated only, never built or tested.** This base carries a telescope above people and equipment. A qualified person must check the load-bearing design before anybody makes it or uses it.
 
 > [!WARNING]
-> **The base does not raise the payload of the mount.** The mount keeps its own limits: 10.7 kg at 48° of latitude, 9.8 kg at 43°, until your own mount has passed the brake test.
+> **The base does not raise the payload of the mount.** The mount keeps its own limits: 10.7 kg at 48° of latitude, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°, 7.5 kg at 20°, until your own mount has passed the brake test.
 
 These files make every part of the base, the STEP and STL files, and two sheets on paper: the latitude scale and the cutting pattern of the PTFE sheet. You need them only if you want to change something. To build the base, take the files that are already exported.
 
