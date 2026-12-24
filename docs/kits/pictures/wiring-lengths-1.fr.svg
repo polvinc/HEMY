@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="616" viewBox="0 0 900 616" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
+<title>Longueurs 1 : le mou des fils et le collier B</title>
+<rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
+<text x="8" y="106" font-size="14" font-weight="bold" fill="#1a1a1a">1. Berceau sorti de 10 mm : serrez le collier B à la fente 3</text>
+<rect x="8" y="136" width="431.68" height="249.92" rx="0" fill="#fff"/>
+<clipPath id="w2"><rect x="8" y="136" width="431.68" height="249.92"/></clipPath><g clip-path="url(#w2)">
+<path d="M377.2 391.6 L376.1 391.6 L376.1 366 L399.9 341.6 L401.6 343.3 L401.6 374.6 L402.8 380.2 L414.1 368.9 L414.1 334.8 L417 333.7 L436.8 333.7 L438 337.6 L438 391.6 L400.5 391.6 L399.9 383.1 L391.4 391.6 Z M201.1 292.2 L198.8 289.4 L198.8 266.6 L198.8 207 L201.1 204.2 L374.4 203 L374.9 204.2 L374.9 252.4 L377.2 254.1 L377.8 252.4 L377.8 172.9 L378.3 170.1 L380 167.2 L380 96.2 L393.7 96.2 L393.7 164.4 L391.4 167.2 L393.7 170.1 L394.2 201.3 L393.1 209.8 L401.1 209.8 L401.1 204.2 L402.8 201.3 L402.8 198.5 L405.6 195.6 L408.4 195.6 L409 209.8 L402.8 210.4 L401.1 212.7 L402.2 252.4 L399.9 254.7 L391.4 254.1 L389.7 255.3 L389.7 275.2 L385.7 276.3 L377.2 276.3 L374.9 278 L374.9 292.2 Z M213 272.3 L215.3 274 L229.5 274 L231.2 272.3 L231.2 266.6 L229.5 263.8 L215.3 263.8 L213 266.6 Z M247.1 272.3 L249.4 274 L263.6 274 L265.3 272.3 L265.3 266.6 L263.6 263.8 L249.4 263.8 L247.1 266.6 Z M281.2 272.3 L283.5 274 L297.7 274 L299.4 272.3 L299.4 266.6 L297.7 263.8 L283.5 263.8 L281.2 266.6 Z M315.3 272.3 L317.6 274 L331.8 274 L333.5 272.3 L333.5 266.6 L331.8 263.8 L317.6 263.8 L315.3 266.6 Z M315.9 246.8 L331.8 247.3 L333.5 243.9 L332.9 238.2 L331.8 237.1 L317.6 237.1 L315.9 238.2 L315.3 243.9 Z M213 218.4 L215.3 221.2 L229.5 221.2 L231.2 218.4 L231.2 212.7 L229.5 211 L215.3 211 L213 212.7 Z M247.1 218.4 L249.4 221.2 L263.6 221.2 L265.3 218.4 L265.3 212.7 L263.6 211 L249.4 211 L247.1 212.7 Z M281.2 218.4 L283.5 221.2 L297.7 221.2 L299.4 218.4 L299.4 212.7 L297.7 211 L283.5 211 L281.2 212.7 Z M402.8 151.9 L401.1 141.7 L401.6 96.2 L435.7 96.2 L435.7 147.4 L434 150.2 L405.6 150.2 Z" fill="#e8dff0" fill-rule="evenodd" stroke="#7b5a96" stroke-width="1" stroke-linejoin="round"/>
+<path d="M8 391.6 L8 371.7 L44.9 371.7 L45.5 391.6 Z M152.8 391.6 L152.3 391.6 L152.8 371.7 L223.8 371.7 L223.8 391.6 Z M8 345 L8 268.9 L33.6 269.5 L33.6 340.5 L30.7 340.5 L25 345 Z M8 162.1 L8 96.2 L33.6 96.2 L33.6 161.6 Z" fill="#f0b9b9" fill-rule="evenodd" stroke="#a02c2c" stroke-width="1" stroke-linejoin="round"/>
+<rect x="53.44" y="349" width="7.952" height="48.28" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="136.368" y="349" width="7.952" height="48.28" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="-14.72" y="255.28" width="71" height="6.816" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="-14.72" y="168.944" width="71" height="6.816" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="263.316" y="300.72" width="114.168" height="57.936" rx="3" fill="#fff7d6" stroke="#a07800" stroke-width="1.6"/>
+<rect x="252.808" y="319.464" width="135.184" height="27.832" rx="3" fill="#ffe9a8" stroke="#a07800" stroke-width="1.6"/>
+<path d="M-7.9 196.2 L35.8 192.2 L79.6 190.5 L123.3 191.7 L160.2 194.5 L189.2 199 L218.7 204.7 L247.1 212.1 L282.9 222.3 L297.7 224 L320.4 222.3 L334.6 225.2 L340.8 228.6 L352.2 237.7 L367.5 254.1 L386.3 278 L394.2 291.1 L401.1 304.1 L405.6 317.8 L406.2 324 L405.6 330.8 L403.3 336.5 L398.8 341 L392.5 343.9 L377.2 343.9" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
+<path d="M-7.9 196.2 L35.8 192.2 L79.6 190.5 L123.3 191.7 L160.2 194.5 L189.2 199 L218.7 204.7 L247.1 212.1 L282.9 222.3 L297.7 224 L320.4 222.3 L334.6 225.2 L340.8 228.6 L352.2 237.7 L367.5 254.1 L386.3 278 L394.2 291.1 L401.1 304.1 L405.6 317.8 L406.2 324 L405.6 330.8 L403.3 336.5 L398.8 341 L392.5 343.9 L377.2 343.9" fill="none" stroke="#1d4e89" stroke-width="17.04" stroke-linejoin="round"/>
+<path d="M-7.9 199 L43.8 202.5 L88.1 206.4 L131.3 210.4 L224.4 219.5 L275.5 223.5 L297.7 223.5 L319.8 220.6 L334.6 220.6 L342 221.2 L356.8 225.2 L376.6 235.4 L393.7 249.6 L403.3 260.4 L407.3 266.1 L412.4 278.6 L414.1 291.6 L412.4 297.9 L409.6 304.1 L405 309.2 L399.4 313.2 L392.5 315.5 L377.2 315.5" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
+<path d="M-7.9 199 L43.8 202.5 L88.1 206.4 L131.3 210.4 L224.4 219.5 L275.5 223.5 L297.7 223.5 L319.8 220.6 L334.6 220.6 L342 221.2 L356.8 225.2 L376.6 235.4 L393.7 249.6 L403.3 260.4 L407.3 266.1 L412.4 278.6 L414.1 291.6 L412.4 297.9 L409.6 304.1 L405 309.2 L399.4 313.2 L392.5 315.5 L377.2 315.5" fill="none" stroke="#1d4e89" stroke-width="17.04" stroke-linejoin="round"/>
+<path d="M96 403.5 L103.4 366.6 L113.6 337.6 L120.5 324.6 L129 312.1 L144.3 295.6 L156.2 286.5 L176.1 274.6 L189.8 268.3 L224.4 253.6 L246.6 246.8 L260.8 243.4 L275.5 241.1 L290.3 239.9 L304.5 241.1 L317.6 243.9 L336.3 249.6 L355.6 255.8 L375.5 263.8 L395.4 274.6 L406.7 284.2 L411.8 290.5 L418.1 304.1 L419.2 311.5 L418.1 318.9 L415.3 325.1 L410.1 330.3 L403.3 333.7 L388 333.7" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
+<path d="M96 403.5 L103.4 366.6 L113.6 337.6 L120.5 324.6 L129 312.1 L144.3 295.6 L156.2 286.5 L176.1 274.6 L189.8 268.3 L224.4 253.6 L246.6 246.8 L260.8 243.4 L275.5 241.1 L290.3 239.9 L304.5 241.1 L317.6 243.9 L336.3 249.6 L355.6 255.8 L375.5 263.8 L395.4 274.6 L406.7 284.2 L411.8 290.5 L418.1 304.1 L419.2 311.5 L418.1 318.9 L415.3 325.1 L410.1 330.3 L403.3 333.7 L388 333.7" fill="none" stroke="#e07a2f" stroke-width="17.04" stroke-linejoin="round"/>
+<path d="M75 408.6 L81.8 387.6 L92.1 367.2 L105.7 349 L127.3 328 L145.5 314.4 L163.6 301.3 L190.3 286.5 L210.8 276.9 L232.4 268.9 L246.6 263.8 L260.8 260.4 L282.9 257 L290.3 257 L297.7 257.6 L311.3 259.8 L336.9 266.6 L357.3 272.9 L378.9 279.7 L400.5 287.7 L413 295 L418.1 300.2 L421.5 305.8 L423.8 311.5 L423.2 317.8 L420.9 323.4 L416.4 328.6 L410.1 331.4 L403.3 333.7 L388 333.7" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
+<path d="M75 408.6 L81.8 387.6 L92.1 367.2 L105.7 349 L127.3 328 L145.5 314.4 L163.6 301.3 L190.3 286.5 L210.8 276.9 L232.4 268.9 L246.6 263.8 L260.8 260.4 L282.9 257 L290.3 257 L297.7 257.6 L311.3 259.8 L336.9 266.6 L357.3 272.9 L378.9 279.7 L400.5 287.7 L413 295 L418.1 300.2 L421.5 305.8 L423.8 311.5 L423.2 317.8 L420.9 323.4 L416.4 328.6 L410.1 331.4 L403.3 333.7 L388 333.7" fill="none" stroke="#e07a2f" stroke-width="17.04" stroke-linejoin="round"/>
+<rect x="281.776" y="231.992" width="17.04" height="33.512" rx="0" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="281.776" y="214.384" width="17.04" height="17.608" rx="0" fill="#ffd400" stroke="#111" stroke-width="1.2"/>
+<rect x="277.296" y="208.704" width="26" height="63.616" rx="3" fill="none" stroke="#111" stroke-width="3"/>
+</g>
+<rect x="8" y="136" width="431.68" height="249.92" rx="0" fill="none" stroke="#555" stroke-width="1.4"/>
+<rect x="129.276" y="204.384" width="47.1281" height="20" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="152.8" y="219.4" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">13 14</text>
+<rect x="135.946" y="288.448" width="31.5156" height="20" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="151.7" y="303.4" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">5 6</text>
+<rect x="249.91" y="327.484" width="140.981" height="15.34" rx="2" fill="#fff"/>
+<text x="320.4" y="338.7" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">ENTRÉE et PLATINE</text>
+<path d="M59.1 152.6 L59.1 157.6 L115.9 157.6 L115.9 152.6" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<rect x="64.2587" y="139.404" width="46.5226" height="15.34" rx="2" fill="#fff"/>
+<text x="87.5" y="150.6" font-size="13" text-anchor="middle" fill="#1a1a1a">10 mm</text>
+<path d="M382.88 160.608 L303.296 217.792" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M382.88 160.608 L303.296 217.792" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="303.296" cy="217.792" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+<rect x="379.88" y="145.268" width="55.9262" height="15.34" rx="2" fill="#fff"/>
+<text x="382.9" y="156.4" font-size="13" font-weight="bold" fill="#1a1a1a">collier B</text>
+<path d="M247.429 160.608 L286.296 222.904" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M247.429 160.608 L286.296 222.904" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="286.296" cy="222.904" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+<rect x="124.28" y="145.268" width="126.149" height="15.34" rx="2" fill="#fff"/>
+<text x="127.3" y="156.4" font-size="13" fill="#1a1a1a">ruban jaune : platine</text>
+<path d="M245.968 309.988 L287.296 259.824" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M245.968 309.988 L287.296 259.824" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="287.296" cy="259.824" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+<rect x="166.312" y="309.988" width="82.6561" height="31.34" rx="2" fill="#fff"/>
+<text x="169.3" y="321.2" font-size="13" fill="#1a1a1a">ruban blanc :</text>
+<text x="169.3" y="337.2" font-size="13" fill="#1a1a1a">bride</text>
+<rect x="11.816" y="295.22" width="41.3777" height="31.34" rx="2" fill="#fff"/>
+<text x="14.8" y="306.4" font-size="13" fill="#a02c2c">poulie</text>
+<text x="14.8" y="322.4" font-size="13" fill="#a02c2c">DEC</text>
+<rect x="215.233" y="183.892" width="13.8062" height="15.34" rx="2" fill="#fff"/>
+<text x="222.1" y="195.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">1</text>
+<rect x="249.313" y="183.892" width="13.8062" height="15.34" rx="2" fill="#fff"/>
+<text x="256.2" y="195.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">2</text>
+<rect x="283.393" y="183.892" width="13.8062" height="15.34" rx="2" fill="#fff"/>
+<text x="290.3" y="195.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">3</text>
+<rect x="317.473" y="183.892" width="13.8062" height="15.34" rx="2" fill="#fff"/>
+<text x="324.4" y="195.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="8" y="403.9" font-size="13" fill="#1a1a1a">Le berceau s'appuie sur les deux cales : son trait « 10 mm » est au ras</text>
+<text x="8" y="420.9" font-size="13" fill="#1a1a1a">de la plaque latérale. Amenez doucement chaque ruban à la fente 3, puis</text>
+<text x="8" y="437.9" font-size="13" fill="#1a1a1a">serrez.</text>
+<text x="460" y="106" font-size="14" font-weight="bold" fill="#1a1a1a">2. Berceau à fond : le mou forme deux arcs près des tubes</text>
+<rect x="460" y="136" width="431.68" height="249.92" rx="0" fill="#fff"/>
+<clipPath id="w65"><rect x="460" y="136" width="431.68" height="249.92"/></clipPath><g clip-path="url(#w65)">
+<path d="M772.4 391.6 L771.3 391.6 L771.3 366 L795.1 341.6 L796.8 343.3 L796.8 374.6 L798 380.2 L809.3 368.9 L809.3 334.8 L812.2 333.7 L832 333.7 L833.2 337.6 L833.2 391.6 L795.7 391.6 L795.1 383.1 L786.6 391.6 Z M596.3 292.2 L594 289.4 L594 266.6 L594 207 L596.3 204.2 L769.6 203 L770.1 204.2 L770.1 252.4 L772.4 254.1 L773 252.4 L773 172.9 L773.5 170.1 L775.2 167.2 L775.2 96.2 L788.9 96.2 L788.9 164.4 L786.6 167.2 L788.9 170.1 L789.4 201.3 L788.3 209.8 L796.3 209.8 L796.3 204.2 L798 201.3 L798 198.5 L800.8 195.6 L803.6 195.6 L804.2 209.8 L798 210.4 L796.3 212.7 L797.4 252.4 L795.1 254.7 L786.6 254.1 L784.9 255.3 L784.9 275.2 L780.9 276.3 L772.4 276.3 L770.1 278 L770.1 292.2 Z M608.2 272.3 L610.5 274 L624.7 274 L626.4 272.3 L626.4 266.6 L624.7 263.8 L610.5 263.8 L608.2 266.6 Z M642.3 272.3 L644.6 274 L658.8 274 L660.5 272.3 L660.5 266.6 L658.8 263.8 L644.6 263.8 L642.3 266.6 Z M676.4 272.3 L678.7 274 L692.9 274 L694.6 272.3 L694.6 266.6 L692.9 263.8 L678.7 263.8 L676.4 266.6 Z M710.5 272.3 L712.8 274 L727 274 L728.7 272.3 L728.7 266.6 L727 263.8 L712.8 263.8 L710.5 266.6 Z M711.1 246.8 L727 247.3 L728.7 243.9 L728.1 238.2 L727 237.1 L712.8 237.1 L711.1 238.2 L710.5 243.9 Z M608.2 218.4 L610.5 221.2 L624.7 221.2 L626.4 218.4 L626.4 212.7 L624.7 211 L610.5 211 L608.2 212.7 Z M642.3 218.4 L644.6 221.2 L658.8 221.2 L660.5 218.4 L660.5 212.7 L658.8 211 L644.6 211 L642.3 212.7 Z M676.4 218.4 L678.7 221.2 L692.9 221.2 L694.6 218.4 L694.6 212.7 L692.9 211 L678.7 211 L676.4 212.7 Z M798 151.9 L796.3 141.7 L796.8 96.2 L830.9 96.2 L830.9 147.4 L829.2 150.2 L800.8 150.2 Z" fill="#e8dff0" fill-rule="evenodd" stroke="#7b5a96" stroke-width="1" stroke-linejoin="round"/>
+<path d="M460 391.6 L460 371.7 L496.9 371.7 L497.5 391.6 Z M604.8 391.6 L604.3 391.6 L604.8 371.7 L675.8 371.7 L675.8 391.6 Z M460 345 L460 268.9 L485.6 269.5 L485.6 340.5 L482.7 340.5 L477 345 Z M460 162.1 L460 96.2 L485.6 96.2 L485.6 161.6 Z" fill="#f0b9b9" fill-rule="evenodd" stroke="#a02c2c" stroke-width="1" stroke-linejoin="round"/>
+<rect x="834.88" y="124.64" width="11.36" height="272.64" rx="0" fill="#d9dcdf" stroke="#80868c" stroke-width="1.2"/>
+<rect x="505.44" y="349" width="7.952" height="48.28" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="588.368" y="349" width="7.952" height="48.28" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="437.28" y="255.28" width="71" height="6.816" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="437.28" y="168.944" width="71" height="6.816" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="658.516" y="300.72" width="114.168" height="57.936" rx="3" fill="#fff7d6" stroke="#a07800" stroke-width="1.6"/>
+<rect x="648.008" y="319.464" width="135.184" height="27.832" rx="3" fill="#ffe9a8" stroke="#a07800" stroke-width="1.6"/>
+<path d="M448.1 216.1 L461.1 211.5 L478.7 205.9 L497.5 199.6 L511.1 196.8 L521.3 195.6 L539 195.6 L559.4 195.6 L581.6 196.2 L603.1 199 L624.2 204.2 L664.5 218.9 L678.1 222.3 L692.9 224 L715.6 222.9 L729.8 225.2 L736.6 228 L748.5 236.5 L764.4 252.4 L774.1 264.4 L782.6 276.9 L790 289.9 L796.3 303.6 L800.8 317.2 L801.4 324 L800.8 330.3 L798.5 336.5 L794 341 L787.7 343.9 L772.4 343.9" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
+<path d="M448.1 216.1 L461.1 211.5 L478.7 205.9 L497.5 199.6 L511.1 196.8 L521.3 195.6 L539 195.6 L559.4 195.6 L581.6 196.2 L603.1 199 L624.2 204.2 L664.5 218.9 L678.1 222.3 L692.9 224 L715.6 222.9 L729.8 225.2 L736.6 228 L748.5 236.5 L764.4 252.4 L774.1 264.4 L782.6 276.9 L790 289.9 L796.3 303.6 L800.8 317.2 L801.4 324 L800.8 330.3 L798.5 336.5 L794 341 L787.7 343.9 L772.4 343.9" fill="none" stroke="#1d4e89" stroke-width="17.04" stroke-linejoin="round"/>
+<path d="M446.9 184.3 L460 184.8 L472.5 187.7 L484.4 193.4 L495.2 200.8 L511.1 214.4 L527 229.2 L538.4 238.2 L544.6 242.2 L557.7 248.5 L571.3 251.9 L577.6 253 L590.6 251.9 L608.2 246.8 L637.2 233.1 L650.3 228.6 L663.9 225.7 L678.1 224 L685.5 223.5 L707.6 221.8 L729.8 220.6 L744.6 222.9 L758.8 227.4 L777.5 239.4 L793.4 254.7 L801.9 266.1 L805.3 272.3 L808.8 284.8 L807.6 297.9 L804.8 303.6 L800.2 309.2 L794.6 313.2 L787.7 315.5 L772.4 315.5" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
+<path d="M446.9 184.3 L460 184.8 L472.5 187.7 L484.4 193.4 L495.2 200.8 L511.1 214.4 L527 229.2 L538.4 238.2 L544.6 242.2 L557.7 248.5 L571.3 251.9 L577.6 253 L590.6 251.9 L608.2 246.8 L637.2 233.1 L650.3 228.6 L663.9 225.7 L678.1 224 L685.5 223.5 L707.6 221.8 L729.8 220.6 L744.6 222.9 L758.8 227.4 L777.5 239.4 L793.4 254.7 L801.9 266.1 L805.3 272.3 L808.8 284.8 L807.6 297.9 L804.8 303.6 L800.2 309.2 L794.6 313.2 L787.7 315.5 L772.4 315.5" fill="none" stroke="#1d4e89" stroke-width="17.04" stroke-linejoin="round"/>
+<path d="M536.1 401.3 L528.2 372.3 L525.9 357.5 L525.3 342.2 L526.5 327.4 L529.9 313.2 L536.1 300.2 L540.7 293.9 L550.9 283.7 L556.6 279.1 L576.4 268.9 L591.2 263.8 L619.6 254.1 L634.4 250.2 L649.1 246.2 L670.7 241.6 L685.5 239.9 L700.3 240.5 L713.3 243.4 L732.6 249 L753.1 254.7 L773.5 262.1 L792.8 272.9 L803.6 283.1 L808.2 289.4 L813.9 303.6 L814.4 310.9 L813.3 318.3 L810.5 325.1 L805.3 330.3 L798.5 333.7 L783.2 333.7" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
+<path d="M536.1 401.3 L528.2 372.3 L525.9 357.5 L525.3 342.2 L526.5 327.4 L529.9 313.2 L536.1 300.2 L540.7 293.9 L550.9 283.7 L556.6 279.1 L576.4 268.9 L591.2 263.8 L619.6 254.1 L634.4 250.2 L649.1 246.2 L670.7 241.6 L685.5 239.9 L700.3 240.5 L713.3 243.4 L732.6 249 L753.1 254.7 L773.5 262.1 L792.8 272.9 L803.6 283.1 L808.2 289.4 L813.9 303.6 L814.4 310.9 L813.3 318.3 L810.5 325.1 L805.3 330.3 L798.5 333.7 L783.2 333.7" fill="none" stroke="#e07a2f" stroke-width="17.04" stroke-linejoin="round"/>
+<path d="M522.5 403.5 L521.9 375.1 L523 360.4 L525.9 346.2 L530.4 332 L533.8 325.1 L542.4 312.6 L558.8 297.9 L571.9 289.4 L585 283.1 L613.4 272.9 L642.3 264.9 L663.9 259.8 L678.1 257.6 L685.5 257 L692.9 257 L712.8 260.4 L732.1 265.5 L745.7 269.5 L766.7 276.3 L788.3 284.8 L801.9 291.1 L812.7 299.6 L816.7 305.3 L819 311.5 L818.4 317.8 L816.1 323.4 L811.6 328.6 L805.3 332 L798.5 333.7 L783.2 333.7" fill="none" stroke="#1a1a1a" stroke-width="19.04" stroke-linejoin="round"/>
+<path d="M522.5 403.5 L521.9 375.1 L523 360.4 L525.9 346.2 L530.4 332 L533.8 325.1 L542.4 312.6 L558.8 297.9 L571.9 289.4 L585 283.1 L613.4 272.9 L642.3 264.9 L663.9 259.8 L678.1 257.6 L685.5 257 L692.9 257 L712.8 260.4 L732.1 265.5 L745.7 269.5 L766.7 276.3 L788.3 284.8 L801.9 291.1 L812.7 299.6 L816.7 305.3 L819 311.5 L818.4 317.8 L816.1 323.4 L811.6 328.6 L805.3 332 L798.5 333.7 L783.2 333.7" fill="none" stroke="#e07a2f" stroke-width="17.04" stroke-linejoin="round"/>
+<rect x="676.976" y="231.992" width="17.04" height="33.512" rx="0" fill="#fff" stroke="#111" stroke-width="1.2"/>
+<rect x="676.976" y="214.384" width="17.04" height="17.608" rx="0" fill="#ffd400" stroke="#111" stroke-width="1.2"/>
+<rect x="672.496" y="208.704" width="26" height="63.616" rx="3" fill="none" stroke="#111" stroke-width="3"/>
+</g>
+<rect x="460" y="136" width="431.68" height="249.92" rx="0" fill="none" stroke="#555" stroke-width="1.4"/>
+<rect x="509.14" y="170.304" width="47.1281" height="20" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="532.7" y="185.3" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">13 14</text>
+<rect x="511.266" y="307.76" width="31.5156" height="20" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="527" y="322.8" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">5 6</text>
+<rect x="645.11" y="327.484" width="140.981" height="15.34" rx="2" fill="#fff"/>
+<text x="715.6" y="338.7" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">ENTRÉE et PLATINE</text>
+<path d="M511.1 152.6 L511.1 157.6 L567.9 157.6 L567.9 152.6" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<rect x="516.259" y="139.404" width="46.5226" height="15.34" rx="2" fill="#fff"/>
+<text x="539.5" y="150.6" font-size="13" text-anchor="middle" fill="#1a1a1a">10 mm</text>
+<rect x="603.544" y="365.652" width="53.9084" height="15.34" rx="2" fill="#fff"/>
+<text x="606.5" y="376.8" font-size="13" fill="#1a1a1a">tube AD</text>
+<rect x="463.816" y="229.332" width="63.4821" height="15.34" rx="2" fill="#fff"/>
+<text x="466.8" y="240.5" font-size="13" fill="#1a1a1a">tube DEC</text>
+<rect x="828.868" y="346.34" width="61.2677" height="31.34" rx="2" fill="#fff"/>
+<text x="887.1" y="357.5" font-size="13" text-anchor="end" fill="#1a1a1a">plaque</text>
+<text x="887.1" y="373.5" font-size="13" text-anchor="end" fill="#1a1a1a">inférieure</text>
+<rect x="695.56" y="145.268" width="105.503" height="15.34" rx="2" fill="#fff"/>
+<text x="698.6" y="156.4" font-size="13" fill="#7b5a96">berceau et écran</text>
+<rect x="610.433" y="183.892" width="13.8062" height="15.34" rx="2" fill="#fff"/>
+<text x="617.3" y="195.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">1</text>
+<rect x="644.513" y="183.892" width="13.8062" height="15.34" rx="2" fill="#fff"/>
+<text x="651.4" y="195.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">2</text>
+<rect x="678.593" y="183.892" width="13.8062" height="15.34" rx="2" fill="#fff"/>
+<text x="685.5" y="195.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">3</text>
+<rect x="712.673" y="183.892" width="13.8062" height="15.34" rx="2" fill="#fff"/>
+<text x="719.6" y="195.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="460" y="403.9" font-size="13" fill="#1a1a1a">Plus petite distance aux poulies et aux courroies : 3,4 mm, sur toute la</text>
+<text x="460" y="420.9" font-size="13" fill="#1a1a1a">course des deux axes (calculé).</text>
+<circle cx="14" cy="471" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="476" font-size="14" fill="#1a1a1a">Fils de la bride (5 et 6) : ruban blanc à 40 mm du bout du tube AD, accepté de 39 à 41 mm. Fils de la platine (13 et 14) : ruban jaune à</text>
+<text x="26" y="494" font-size="14" fill="#1a1a1a">43 mm du bout du tube DEC, accepté de 42 à 44 mm. C'est le milieu du ruban qui compte, sur les fils bien droits.</text>
+<circle cx="14" cy="514" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="519" font-size="14" fill="#1a1a1a">Deux repères, pas un : à 42 mm, le fil de la bride passerait à 2,0 mm du disque DEC du kit v2.5. À 41 mm, la paire de la platine n'atteint</text>
+<text x="26" y="537" font-size="14" fill="#1a1a1a">pas la fente 3. Sans le kit v2.5, les mêmes longueurs conviennent.</text>
+<circle cx="14" cy="557" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="562" font-size="14" fill="#1a1a1a">Comptez les fentes à partir des arbres : la fente 1 est la plus proche des arbres et reste vide. Les numéros sont gravés sur l'écran.</text>
+<circle cx="14" cy="582" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="587" font-size="14" fill="#1a1a1a">Un ruban n'arrive pas à la fente ? Ne tirez pas dessus : contrôlez les 10 mm du berceau et la place du ruban.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Longueurs 1 : le mou des fils et le collier B</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Vu de la plaque latérale A, à l'échelle. Formes calculées pour des fils de 3 mm, kits v2.1 et</text>
+<text x="14" y="76" font-size="14" fill="#4a4f55">v2.2.</text>
+</svg>

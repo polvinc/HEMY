@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1598" viewBox="0 0 900 1598" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
+<title>Carte principale et adaptateur USB</title>
+<rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
+<text x="14" y="114" font-size="17" font-weight="bold" fill="#1a1a1a">Plan de la carte principale, côté composants</text>
+<rect x="172" y="136" width="393.3" height="358.8" rx="4" fill="#eef3ee" stroke="#2e7d32" stroke-width="2.2"/>
+<rect x="172" y="192.58" width="42.78" height="73.14" rx="2" fill="#3fa66a" stroke="#555" stroke-width="1.3"/>
+<rect x="172" y="365.08" width="42.78" height="73.14" rx="2" fill="#3fa66a" stroke="#555" stroke-width="1.3"/>
+<rect x="196.15" y="273.31" width="20.7" height="38.64" rx="2" fill="#fff" stroke="#555" stroke-width="1.3"/>
+<rect x="176.14" y="322.3" width="34.5" height="35.88" rx="2" fill="#2b2b2b" stroke="#555" stroke-width="1.3"/>
+<rect x="224.44" y="142.9" width="103.5" height="133.86" rx="2" fill="#dfe3e8" stroke="#555" stroke-width="1.3"/>
+<rect x="232.72" y="315.4" width="95.22" height="133.86" rx="2" fill="#dfe3e8" stroke="#555" stroke-width="1.3"/>
+<rect x="337.6" y="152.56" width="135.24" height="168.36" rx="2" fill="#f6d5d5" stroke="#555" stroke-width="1.3"/>
+<rect x="330.7" y="336.1" width="118.68" height="151.8" rx="2" fill="#d8ecdc" stroke="#555" stroke-width="1.3"/>
+<rect x="402.46" y="333.34" width="57.96" height="41.4" rx="2" fill="#3fa66a" stroke="#555" stroke-width="1.3"/>
+<rect x="482.5" y="191.2" width="110.4" height="168.36" rx="2" fill="#e9ebf6" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<rect x="505.96" y="145.66" width="69" height="48.3" rx="2" fill="#c9ced4" stroke="#555" stroke-width="1.3"/>
+<rect x="492.16" y="371.98" width="107.64" height="63.48" rx="2" fill="#2b2b2b" stroke="#555" stroke-width="1.3"/>
+<rect x="485.26" y="445.12" width="35.88" height="23.46" rx="2" fill="#2b2b2b" stroke="#555" stroke-width="1.3"/>
+<rect x="530.8" y="445.12" width="69" height="44.16" rx="2" fill="#e5484d" stroke="#555" stroke-width="1.3"/>
+<rect x="493.54" y="325.06" width="45.54" height="24.84" rx="2" fill="#fff" stroke="#b3151b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<circle cx="517" cy="307.12" r="5" fill="#fff" stroke="#8a6f5a" stroke-width="2.4"/>
+<circle cx="192.7" cy="202.861" r="5" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<circle cx="192.7" cy="375.361" r="5" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<circle cx="192.7" cy="220.387" r="5" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<circle cx="192.7" cy="392.887" r="5" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<circle cx="192.7" cy="237.913" r="5" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<circle cx="192.7" cy="410.413" r="5" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<circle cx="192.7" cy="255.439" r="5" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<circle cx="192.7" cy="427.939" r="5" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<circle cx="183.937" cy="332.512" r="4" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<circle cx="201.463" cy="332.512" r="4" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<circle cx="183.937" cy="350.038" r="4" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<circle cx="201.463" cy="350.038" r="4" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<circle cx="494.713" cy="456.505" r="4" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<circle cx="512.239" cy="456.505" r="4" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<circle cx="192.7" cy="156.7" r="11" fill="#fff" stroke="#555" stroke-width="1.4"/>
+<circle cx="192.7" cy="474.1" r="11" fill="#fff" stroke="#555" stroke-width="1.4"/>
+<path d="M168.55 315.4 L216.85 315.4 L216.85 453.4 L227.2 453.4 L227.2 494.8 L168.55 494.8 Z" fill="none" stroke="#0b3d91" stroke-width="2.6" stroke-dasharray="8 4"/>
+<text x="276.2" y="216" font-size="13" text-anchor="middle" fill="#1a1a1a">pilote AD</text>
+<text x="280.3" y="388.5" font-size="13" text-anchor="middle" fill="#1a1a1a">pilote DEC</text>
+<text x="405.2" y="242.3" font-size="13" text-anchor="middle" fill="#1a1a1a">Teensy</text>
+<text x="537.7" y="263" font-size="13" text-anchor="middle" fill="#1a1a1a">Wi-Fi</text>
+<text x="390" y="418.9" font-size="13" text-anchor="middle" fill="#1a1a1a">carte du</text>
+<text x="390" y="435.9" font-size="13" text-anchor="middle" fill="#1a1a1a">frein</text>
+<text x="546" y="409.2" font-size="13" text-anchor="middle" font-weight="bold" fill="#fff">DC1</text>
+<text x="431.4" y="358.9" font-size="13" text-anchor="middle" font-weight="bold" fill="#fff">P3</text>
+<text x="538.4" y="174.6" font-size="13" text-anchor="middle" fill="#1a1a1a">CN2</text>
+<path d="M154 187 L162 187 L162 229.2 L172 229.2" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="150" y="192" font-size="13" text-anchor="end" fill="#1a1a1a">MOT1 : moteur AD</text>
+<path d="M154 261 L162 261 L162 292.6 L196.2 292.6" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="150" y="266" font-size="13" text-anchor="end" fill="#1a1a1a">H1 : vide, sauf</text>
+<text x="150" y="283" font-size="13" text-anchor="end" fill="#1a1a1a">avec le kit v2.5</text>
+<path d="M154 333 L162 333 L162 340.2 L176.1 340.2" fill="none" stroke="#b3151b" stroke-width="1.2"/>
+<text x="150" y="338" font-size="13" text-anchor="end" font-weight="bold" fill="#b3151b">U13 : adaptateur USB,</text>
+<text x="150" y="355" font-size="13" text-anchor="end" font-weight="bold" fill="#b3151b">jamais la fiche de IN1</text>
+<path d="M154 403 L162 403 L162 401.7 L172 401.7" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="150" y="408" font-size="13" text-anchor="end" fill="#1a1a1a">MOT2 : moteur DEC</text>
+<path d="M154 463 L162 463 L162 474.1 L172 474.1" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="150" y="468" font-size="13" text-anchor="end" fill="#1a1a1a">entretoise de 11 mm</text>
+<text x="150" y="485" font-size="13" text-anchor="end" fill="#1a1a1a">(C23), au lieu de la vis</text>
+<path d="M575 167.7 L604 167.7 L604 149 L609 149" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="612" y="154" font-size="13" fill="#1a1a1a">CN2 : prise USB-C de la carte</text>
+<path d="M592.9 232.6 L604 232.6 L604 215 L609 215" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="612" y="220" font-size="13" fill="#1a1a1a">Module Wi-Fi, enfiché par-dessus</text>
+<path d="M522.5 307.1 L604 307.1 L604 283 L609 283" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="612" y="288" font-size="13" fill="#1a1a1a">JP1 : antenne GPS, sous le module Wi-Fi</text>
+<path d="M539.1 337.5 L604 337.5 L604 323 L609 323" fill="none" stroke="#b3151b" stroke-width="1.2"/>
+<text x="612" y="328" font-size="13" font-weight="bold" fill="#b3151b">H2 : sous le module Wi-Fi,</text>
+<text x="612" y="345" font-size="13" font-weight="bold" fill="#b3151b">jamais la fiche de IN1</text>
+<path d="M599.8 403.7 L604 403.7 L604 383 L609 383" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="612" y="388" font-size="13" fill="#1a1a1a">DC1 : prise jack 12 V, en parallèle avec IN1</text>
+<path d="M599.8 467.2 L604 467.2 L604 437 L609 437" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="612" y="442" font-size="13" fill="#1a1a1a">Interrupteur (rouge)</text>
+<path d="M503.2 468.6 L503.2 504 L608 504" fill="none" stroke="#555" stroke-width="1.2"/>
+<text x="612" y="509" font-size="13" font-weight="bold" fill="#1a1a1a">IN1 : 12 V, + à gauche, masse à droite.</text>
+<text x="612" y="526" font-size="13" font-weight="bold" fill="#1a1a1a">La seule place de la fiche à deux broches</text>
+<path d="M612 544 L660 544" fill="none" stroke="#0b3d91" stroke-width="2.6" stroke-dasharray="8 4"/>
+<text x="668" y="549" font-size="13" fill="#1a1a1a">adaptateur USB PCB09 en place</text>
+<text x="14" y="532" font-size="13" font-weight="bold" fill="#b3151b">L'adaptateur se visse sur l'entretoise. Si son trou ne tombe pas en face, il est à l'envers : le</text>
+<text x="14" y="549" font-size="13" font-weight="bold" fill="#b3151b">5 V de l'USB irait sur D+. Ne branchez rien.</text>
+<text x="14" y="598" font-size="17" font-weight="bold" fill="#1a1a1a">Adaptateur USB PCB09, les deux faces</text>
+<path d="M66.6 664 L306 664 L306 657.3 L318.6 645.1 L369 645.1 L381.6 657.3 L381.6 739.2 L369 751.8 L66.6 751.8 L54 739.2 L54 676.6 Z" fill="#e3f3e6" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="343.8" cy="695.122" r="20.16" fill="#fff" stroke="#555" stroke-width="1.4"/>
+<circle cx="163.368" cy="707.596" r="20.16" fill="#fff" stroke="#555" stroke-width="1.4"/>
+<text x="217.8" y="620" font-size="13" text-anchor="middle" fill="#0b3d91">Face du câble, marquée USB2</text>
+<rect x="212.698" y="715.724" width="16" height="16" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="220.698" cy="723.724" r="2.4" fill="#333"/>
+<circle cx="220.698" cy="691.72" r="8" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="220.698" cy="691.72" r="2.4" fill="#333"/>
+<circle cx="252.702" cy="723.724" r="8" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="252.702" cy="723.724" r="2.4" fill="#333"/>
+<circle cx="252.702" cy="691.72" r="8" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="252.702" cy="691.72" r="2.4" fill="#333"/>
+<rect x="112.252" y="718.724" width="10" height="10" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="117.252" cy="723.724" r="2.4" fill="#333"/>
+<circle cx="117.252" cy="691.72" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="117.252" cy="691.72" r="2.4" fill="#333"/>
+<circle cx="85.248" cy="723.724" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="85.248" cy="723.724" r="2.4" fill="#333"/>
+<circle cx="85.248" cy="691.72" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="85.248" cy="691.72" r="2.4" fill="#333"/>
+<text x="229.7" y="655" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">D+ : vert</text>
+<text x="243.7" y="655" font-size="13" font-weight="bold" fill="#1a1a1a">D- : blanc</text>
+<text x="229.7" y="769.8" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">GND : tresse et noir</text>
+<text x="243.7" y="769.8" font-size="13" font-weight="bold" fill="#1a1a1a">V.USB : rouge</text>
+<text x="101.2" y="655" font-size="13" text-anchor="middle" fill="#4a4f55">dos des broches</text>
+<path d="M761 664 L521.6 664 L521.6 657.3 L509 645.1 L458.6 645.1 L446 657.3 L446 739.2 L458.6 751.8 L761 751.8 L773.6 739.2 L773.6 676.6 Z" fill="#e3f3e6" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="483.8" cy="695.122" r="20.16" fill="#fff" stroke="#555" stroke-width="1.4"/>
+<circle cx="664.232" cy="707.596" r="20.16" fill="#fff" stroke="#555" stroke-width="1.4"/>
+<text x="609.8" y="620" font-size="13" text-anchor="middle" fill="#0b3d91">Face des broches, marquée H1</text>
+<rect x="601.902" y="718.724" width="10" height="10" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="606.902" cy="723.724" r="2.4" fill="#333"/>
+<circle cx="606.902" cy="691.72" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="606.902" cy="691.72" r="2.4" fill="#333"/>
+<circle cx="574.898" cy="723.724" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="574.898" cy="723.724" r="2.4" fill="#333"/>
+<circle cx="574.898" cy="691.72" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="574.898" cy="691.72" r="2.4" fill="#333"/>
+<rect x="702.348" y="715.724" width="16" height="16" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="710.348" cy="723.724" r="2.4" fill="#333"/>
+<circle cx="710.348" cy="691.72" r="8" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="710.348" cy="691.72" r="2.4" fill="#333"/>
+<circle cx="742.352" cy="723.724" r="8" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="742.352" cy="723.724" r="2.4" fill="#333"/>
+<circle cx="742.352" cy="691.72" r="8" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="742.352" cy="691.72" r="2.4" fill="#333"/>
+<text x="719.3" y="655" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">2 : D−</text>
+<text x="733.4" y="655" font-size="13" font-weight="bold" fill="#1a1a1a">4 : D+</text>
+<text x="719.3" y="769.8" font-size="13" text-anchor="end" font-weight="bold" fill="#b3151b">1, carrée : +5 V</text>
+<text x="733.4" y="769.8" font-size="13" font-weight="bold" fill="#1a1a1a">3, ronde : masse USB</text>
+<text x="590.9" y="655" font-size="13" text-anchor="middle" fill="#4a4f55">dos du câble</text>
+<text x="14" y="808" font-size="13" font-weight="bold" fill="#1a1a1a">Avant de souder le câble : GND, côté câble, doit biper avec la broche 3, la ronde au bout de la carte. Aucun bip (carte faite avec le fichier du</text>
+<text x="14" y="825" font-size="13" font-weight="bold" fill="#1a1a1a">23 avril 2025) : soudez un petit fil isolé entre les deux, puis contrôlez que GND ne bipe pas avec V.USB.</text>
+<text x="14" y="844" font-size="13" font-weight="bold" fill="#b3151b">Ne soudez jamais ce fil sur la broche 1, la carrée : c'est le +5 V de l'USB. La pastille carrée n'est pas la masse sur les deux faces.</text>
+<text x="14" y="863" font-size="13" fill="#1a1a1a">Il passe à environ 0,1 mm du moteur DEC (calculé) : collez du ruban polyimide sur le moteur. S'il touche, limez le bord de la carte de 0,2 mm au</text>
+<text x="14" y="880" font-size="13" fill="#1a1a1a">plus : le cuivre est à 0,25 mm du bord.</text>
+<rect x="8" y="952" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="20" y="974" font-size="14" font-weight="bold" fill="#1a1a1a">IN1, carte principale</text>
+<text x="20" y="991" font-size="13" fill="#1a1a1a">femelle, 2 contacts, pas de 2,54 mm, sans</text>
+<text x="20" y="1008" font-size="13" fill="#1a1a1a">détrompeur</text>
+<text x="20" y="1024" font-size="13" fill="#0b3d91">Vu : comme sur le plan de la carte : bornes</text>
+<text x="20" y="1041" font-size="13" fill="#0b3d91">des moteurs à gauche, interrupteur en bas à</text>
+<text x="20" y="1058" font-size="13" fill="#0b3d91">droite</text>
+<rect x="42" y="1110" width="130" height="52" rx="3" fill="#2b2b2b" stroke="#777" stroke-width="1.4"/>
+<rect x="63" y="1125" width="22" height="22" rx="2" fill="#2b2b2b" stroke="#777" stroke-width="1"/>
+<rect x="70" y="1132" width="8" height="8" rx="1" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<text x="68" y="1182" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">2 : +12 V</text>
+<text x="74" y="1200" font-size="13" text-anchor="middle" fill="#1a1a1a">rouge</text>
+<rect x="129" y="1125" width="22" height="22" rx="2" fill="#2b2b2b" stroke="#777" stroke-width="1"/>
+<rect x="136" y="1132" width="8" height="8" rx="1" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<text x="146" y="1182" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">1 : masse</text>
+<text x="140" y="1200" font-size="13" text-anchor="middle" fill="#1a1a1a">noir</text>
+<rect x="184" y="1102" width="96" height="68" rx="3" fill="#e5484d" stroke="#7a1015" stroke-width="1.4"/>
+<text x="232" y="1132" font-size="13" text-anchor="middle" fill="#fff">interrupteur</text>
+<text x="232" y="1149" font-size="13" text-anchor="middle" fill="#fff">(rouge)</text>
+<text x="20" y="1226" font-size="13" font-weight="bold" fill="#1a1a1a">Aucun détrompeur. La carte est marquée</text>
+<text x="20" y="1243" font-size="13" font-weight="bold" fill="#1a1a1a">+ et − au-dessus de la prise.</text>
+<rect x="306" y="952" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="318" y="974" font-size="14" font-weight="bold" fill="#1a1a1a">Fiche de IN1</text>
+<text x="318" y="991" font-size="13" fill="#1a1a1a">2 broches mâles nues, pas de 2,54 mm</text>
+<text x="318" y="1007" font-size="13" fill="#0b3d91">Vu : de côté, broches vers le bas</text>
+<path d="M406 1158 L406 1184" fill="none" stroke="#a07800" stroke-width="5"/>
+<path d="M406 1070 L406 1136" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M406 1070 L406 1136" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="406" cy="1082" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="406" y="1086.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">11</text>
+<path d="M494 1158 L494 1184" fill="none" stroke="#a07800" stroke-width="5"/>
+<path d="M494 1070 L494 1136" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="494" cy="1082" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="494" y="1086.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">12</text>
+<path d="M406 1104 L494 1104" fill="none" stroke="#555" stroke-width="2"/>
+<rect x="423" y="1095" width="54" height="18" rx="3" fill="#fff" stroke="#555" stroke-width="1.4"/>
+<text x="450" y="1109" font-size="13" text-anchor="middle" fill="#1a1a1a">100 µF</text>
+<path d="M406 1124 L494 1124" fill="none" stroke="#555" stroke-width="2"/>
+<rect x="423" y="1115" width="54" height="18" rx="3" fill="#fff" stroke="#555" stroke-width="1.4"/>
+<text x="450" y="1129" font-size="13" text-anchor="middle" fill="#1a1a1a">10 µF</text>
+<rect x="386" y="1136" width="128" height="24" rx="3" fill="#2b2b2b" stroke="#777" stroke-width="1.4"/>
+<text x="450" y="1153" font-size="13" text-anchor="middle" fill="#fff">fiche</text>
+<text x="394" y="1178" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">contact 2 : +</text>
+<text x="506" y="1178" font-size="13" font-weight="bold" fill="#1a1a1a">1 : masse</text>
+<text x="512" y="1092" font-size="13" fill="#1a1a1a">100 µF :</text>
+<text x="512" y="1108" font-size="13" fill="#1a1a1a">bande du</text>
+<text x="512" y="1124" font-size="13" fill="#1a1a1a">côté −</text>
+<text x="318" y="1206" font-size="13" fill="#1a1a1a">Marquez son côté +. Broches nues, sous</text>
+<text x="318" y="1223" font-size="13" fill="#1a1a1a">tension avec le kit v2.1. Isolez les pattes des</text>
+<text x="318" y="1240" font-size="13" fill="#1a1a1a">condensateurs.</text>
+<rect x="604" y="952" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="616" y="974" font-size="14" font-weight="bold" fill="#1a1a1a">U13, carte principale</text>
+<text x="616" y="991" font-size="13" fill="#1a1a1a">femelle, 2 × 2 contacts, pas de 2,54 mm</text>
+<text x="616" y="1007" font-size="13" fill="#0b3d91">Vu : comme sur le plan de la carte : bornes</text>
+<text x="616" y="1024" font-size="13" fill="#0b3d91">des moteurs à gauche, interrupteur en bas à</text>
+<text x="616" y="1041" font-size="13" fill="#0b3d91">droite</text>
+<rect x="714" y="1097.5" width="68" height="68" rx="3" fill="#2b2b2b" stroke="#777" stroke-width="1.4"/>
+<rect x="720" y="1103.5" width="24" height="24" rx="2" fill="#2b2b2b" stroke="#777" stroke-width="1"/>
+<rect x="728" y="1111.5" width="8" height="8" rx="1" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<text x="704" y="1120.5" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">1 : masse</text>
+<rect x="752" y="1103.5" width="24" height="24" rx="2" fill="#2b2b2b" stroke="#777" stroke-width="1"/>
+<rect x="760" y="1111.5" width="8" height="8" rx="1" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<text x="792" y="1120.5" font-size="14" font-weight="bold" fill="#1a1a1a">2 : D+</text>
+<rect x="720" y="1135.5" width="24" height="24" rx="2" fill="#2b2b2b" stroke="#777" stroke-width="1"/>
+<rect x="728" y="1143.5" width="8" height="8" rx="1" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<text x="704" y="1152.5" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">3 : +5 V</text>
+<rect x="752" y="1135.5" width="24" height="24" rx="2" fill="#2b2b2b" stroke="#777" stroke-width="1"/>
+<rect x="760" y="1143.5" width="8" height="8" rx="1" fill="#000" stroke="#e0b23c" stroke-width="1.6"/>
+<text x="792" y="1152.5" font-size="14" font-weight="bold" fill="#1a1a1a">4 : D−</text>
+<text x="616" y="1193.5" font-size="13" fill="#1a1a1a">L'adaptateur PCB09 s'enfiche ici. Rien</text>
+<text x="616" y="1210.5" font-size="13" fill="#1a1a1a">d'autre : la fiche de IN1 y entrerait aussi,</text>
+<text x="616" y="1227.5" font-size="13" fill="#1a1a1a">avec du 12 V.</text>
+<rect x="8" y="1272" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="20" y="1294" font-size="14" font-weight="bold" fill="#1a1a1a">MOT1 (AD), carte principale</text>
+<text x="20" y="1311" font-size="13" fill="#1a1a1a">bornier à vis, 4 contacts, pas de 2,54 mm, fil</text>
+<text x="20" y="1328" font-size="13" fill="#1a1a1a">de 18 à 26 AWG</text>
+<text x="20" y="1344" font-size="13" fill="#0b3d91">Vu : comme sur le plan de la carte : bornes</text>
+<text x="20" y="1361" font-size="13" fill="#0b3d91">des moteurs à gauche, interrupteur en bas à</text>
+<text x="20" y="1378" font-size="13" fill="#0b3d91">droite</text>
+<rect x="74" y="1414" width="44" height="140" rx="4" fill="#3fa66a" stroke="#1d5a37" stroke-width="1.6"/>
+<path d="M20 1432 L74 1432" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M20 1432 L74 1432" fill="none" stroke="#1f9d4d" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="96" cy="1432" r="11" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M88 1432 L104 1432" fill="none" stroke="#444" stroke-width="2"/>
+<text x="130" y="1437" font-size="14" font-weight="bold" fill="#1a1a1a">4 : A− (1B)</text>
+<text x="212" y="1437" font-size="14" fill="#1a1a1a">vert</text>
+<path d="M20 1466 L74 1466" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="96" cy="1466" r="11" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M88 1466 L104 1466" fill="none" stroke="#444" stroke-width="2"/>
+<text x="130" y="1471" font-size="14" font-weight="bold" fill="#1a1a1a">3 : A+ (1A)</text>
+<text x="212" y="1471" font-size="14" fill="#1a1a1a">noir</text>
+<path d="M20 1500 L74 1500" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M20 1500 L74 1500" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="96" cy="1500" r="11" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M88 1500 L104 1500" fill="none" stroke="#444" stroke-width="2"/>
+<text x="130" y="1505" font-size="14" font-weight="bold" fill="#1a1a1a">2 : B+ (2A)</text>
+<text x="212" y="1505" font-size="14" fill="#1a1a1a">rouge</text>
+<path d="M20 1534 L74 1534" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M20 1534 L74 1534" fill="none" stroke="#1f5fd0" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="96" cy="1534" r="11" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M88 1534 L104 1534" fill="none" stroke="#444" stroke-width="2"/>
+<text x="130" y="1539" font-size="14" font-weight="bold" fill="#1a1a1a">1 : B− (2B)</text>
+<text x="212" y="1539" font-size="14" fill="#1a1a1a">bleu</text>
+<rect x="306" y="1272" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="318" y="1294" font-size="14" font-weight="bold" fill="#1a1a1a">MOT2 (DEC), carte principale</text>
+<text x="318" y="1311" font-size="13" fill="#1a1a1a">bornier à vis, 4 contacts, pas de 2,54 mm, fil</text>
+<text x="318" y="1328" font-size="13" fill="#1a1a1a">de 18 à 26 AWG</text>
+<text x="318" y="1344" font-size="13" fill="#0b3d91">Vu : comme sur le plan de la carte : bornes</text>
+<text x="318" y="1361" font-size="13" fill="#0b3d91">des moteurs à gauche, interrupteur en bas à</text>
+<text x="318" y="1378" font-size="13" fill="#0b3d91">droite</text>
+<rect x="372" y="1414" width="44" height="140" rx="4" fill="#3fa66a" stroke="#1d5a37" stroke-width="1.6"/>
+<path d="M318 1432 L372 1432" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M318 1432 L372 1432" fill="none" stroke="#1f9d4d" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="394" cy="1432" r="11" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M386 1432 L402 1432" fill="none" stroke="#444" stroke-width="2"/>
+<text x="428" y="1437" font-size="14" font-weight="bold" fill="#1a1a1a">4 : A− (1B)</text>
+<text x="510" y="1437" font-size="14" fill="#1a1a1a">vert</text>
+<path d="M318 1466 L372 1466" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="394" cy="1466" r="11" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M386 1466 L402 1466" fill="none" stroke="#444" stroke-width="2"/>
+<text x="428" y="1471" font-size="14" font-weight="bold" fill="#1a1a1a">3 : A+ (1A)</text>
+<text x="510" y="1471" font-size="14" fill="#1a1a1a">noir</text>
+<path d="M318 1500 L372 1500" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M318 1500 L372 1500" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="394" cy="1500" r="11" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M386 1500 L402 1500" fill="none" stroke="#444" stroke-width="2"/>
+<text x="428" y="1505" font-size="14" font-weight="bold" fill="#1a1a1a">2 : B+ (2A)</text>
+<text x="510" y="1505" font-size="14" fill="#1a1a1a">rouge</text>
+<path d="M318 1534 L372 1534" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M318 1534 L372 1534" fill="none" stroke="#1f5fd0" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="394" cy="1534" r="11" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M386 1534 L402 1534" fill="none" stroke="#444" stroke-width="2"/>
+<text x="428" y="1539" font-size="14" font-weight="bold" fill="#1a1a1a">1 : B− (2B)</text>
+<text x="510" y="1539" font-size="14" fill="#1a1a1a">bleu</text>
+<rect x="604" y="1272" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="616" y="1294" font-size="14" font-weight="bold" fill="#1a1a1a">P3, carte Brake Driver 1.1</text>
+<text x="616" y="1311" font-size="13" fill="#1a1a1a">bornier à vis, 2 contacts, pas de 2,54 mm, fil</text>
+<text x="616" y="1328" font-size="13" fill="#1a1a1a">de 18 à 24 AWG</text>
+<text x="616" y="1344" font-size="13" fill="#0b3d91">Vu : comme sur le plan de la carte : bornes</text>
+<text x="616" y="1361" font-size="13" fill="#0b3d91">des moteurs à gauche, interrupteur en bas à</text>
+<text x="616" y="1378" font-size="13" fill="#0b3d91">droite</text>
+<rect x="678" y="1456" width="140" height="44" rx="4" fill="#3fa66a" stroke="#1d5a37" stroke-width="1.6"/>
+<path d="M712 1418 L712 1456" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M712 1418 L712 1456" fill="none" stroke="#ffd400" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="712" cy="1478" r="12" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M703 1478 L721 1478" fill="none" stroke="#444" stroke-width="2"/>
+<text x="712" y="1518" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">2</text>
+<path d="M784 1418 L784 1456" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M784 1418 L784 1456" fill="none" stroke="#ffd400" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="784" cy="1478" r="12" fill="#dfe5e1" stroke="#444" stroke-width="1.4"/>
+<path d="M775 1478 L793 1478" fill="none" stroke="#444" stroke-width="2"/>
+<text x="784" y="1518" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="698" y="1536" font-size="13" text-anchor="middle" fill="#1a1a1a">sortie commandée</text>
+<text x="816" y="1536" font-size="13" text-anchor="middle" fill="#1a1a1a">environ 23 V</text>
+<text x="616" y="1556" font-size="13" fill="#1a1a1a">Bobine simple : sens indifférent</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Carte principale et adaptateur USB</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Places lues dans les fichiers de fabrication des cartes. Couleurs des kits v2.1 et v2.2.</text>
+</svg>

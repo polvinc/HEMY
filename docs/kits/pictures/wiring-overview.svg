@@ -1,0 +1,550 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2053" viewBox="0 0 900 2053" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
+<title>HEMY v2 wiring diagram with kits v2.1 and v2.2</title>
+<rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
+<rect x="10" y="92" width="880" height="246" rx="8" fill="#fdf0dc" stroke="#c9a15a" stroke-width="1.2"/>
+<text x="24" y="116" font-size="15" font-weight="bold" fill="#1a1a1a">v2.2 SADDLE: turns with the DEC axis</text>
+<rect x="22" y="196" width="428" height="112" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="200" y="300" font-size="14" font-weight="bold" fill="#1a1a1a">12 V board of the saddle</text>
+<rect x="130" y="144" width="90" height="52" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
+<text x="175" y="164" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">XT60 (J2)</text>
+<text x="175" y="184" font-size="13" text-anchor="middle" fill="#1a1a1a">outlet</text>
+<rect x="236" y="144" width="96" height="52" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
+<text x="284" y="164" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">jack J3</text>
+<text x="284" y="184" font-size="13" text-anchor="middle" fill="#1a1a1a">4 A at most</text>
+<rect x="346" y="144" width="96" height="52" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
+<text x="394" y="164" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">jack J4</text>
+<text x="394" y="184" font-size="13" text-anchor="middle" fill="#1a1a1a">4 A at most</text>
+<path d="M60 274 L60 262 L394 262 L394 196" fill="none" stroke="#d8232a" stroke-width="3"/>
+<path d="M175 262 L175 196" fill="none" stroke="#d8232a" stroke-width="3"/>
+<circle cx="175" cy="262" r="3.5" fill="#d8232a" stroke="#d8232a" stroke-width="1.4"/>
+<path d="M284 262 L284 196" fill="none" stroke="#d8232a" stroke-width="3"/>
+<circle cx="284" cy="262" r="3.5" fill="#d8232a" stroke="#d8232a" stroke-width="1.4"/>
+<rect x="246" y="218" width="76" height="24" rx="4" fill="#fff" stroke="#a5702a" stroke-width="2.4"/>
+<text x="284" y="235" font-size="13" text-anchor="middle" font-weight="bold" fill="#a5702a">F4  5 A</text>
+<rect x="356" y="218" width="76" height="24" rx="4" fill="#fff" stroke="#a5702a" stroke-width="2.4"/>
+<text x="394" y="235" font-size="13" text-anchor="middle" font-weight="bold" fill="#a5702a">F5  5 A</text>
+<text x="200" y="282" font-size="13" fill="#1a1a1a">F4 and F5: soldered</text>
+<rect x="486" y="196" width="392" height="112" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
+<rect x="616" y="144" width="130" height="52" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
+<text x="681" y="164" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">USB-C (J1)</text>
+<text x="681" y="184" font-size="13" text-anchor="middle" fill="#1a1a1a">one computer only</text>
+<text x="682" y="220" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">USB board of the saddle</text>
+<text x="526" y="242" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">P1</text>
+<text x="526" y="258" font-size="13" text-anchor="middle" fill="#1a1a1a">BRAID</text>
+<text x="592" y="242" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">P2</text>
+<text x="592" y="258" font-size="13" text-anchor="middle" fill="#1a1a1a">GND</text>
+<text x="658" y="242" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">P3</text>
+<text x="658" y="258" font-size="13" text-anchor="middle" fill="#1a1a1a">D+</text>
+<text x="724" y="242" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">P4</text>
+<text x="724" y="258" font-size="13" text-anchor="middle" fill="#1a1a1a">D-</text>
+<text x="790" y="242" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">P5</text>
+<text x="790" y="258" font-size="13" text-anchor="middle" fill="#1a1a1a">+5V</text>
+<rect x="26" y="354" width="848" height="62" rx="10" fill="#ffffff" stroke="#555" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="130" y="376" font-size="14" font-weight="bold" fill="#1a1a1a">DEC TUBE, in the hollow shaft</text>
+<text x="130" y="394" font-size="13" fill="#1a1a1a">Inside Ø 14.0 mm, 66 mm long.</text>
+<text x="130" y="410" font-size="13" fill="#1a1a1a">The wires twist here: DEC from −180° to +180°</text>
+<path d="M10 997 L10 440 L18 432 L882 432 L890 440 L890 997 Z" fill="#e6f0fb" stroke="#e6f0fb" stroke-width="0" stroke-linejoin="round"/>
+<path d="M10 997 L10 440 L18 432 L882 432 L890 440 L890 997" fill="none" stroke="#7fa6d6" stroke-width="1.2"/>
+<path d="M60 278 L60 997" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M60 278 L60 997" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="60" cy="324" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="60" y="328.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">13</text>
+<circle cx="60" cy="278" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="60" cy="278" r="2.4" fill="#333"/>
+<text x="50" y="278" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">W1</text>
+<text x="50" y="295" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">+</text>
+<path d="M112 278 L112 997" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="112" cy="324" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="112" y="328.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">14</text>
+<circle cx="112" cy="278" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="112" cy="278" r="2.4" fill="#333"/>
+<text x="124" y="283" font-size="13" font-weight="bold" fill="#1a1a1a">W2 −</text>
+<text x="126" y="458" font-size="13" fill="#1a1a1a">16 AWG · 0.30 m *</text>
+<text x="126" y="475" font-size="13" fill="#1a1a1a">1.31 mm², Ø 3.0 mm</text>
+<text x="126" y="492" font-size="13" fill="#1a1a1a">then cut 85 mm</text>
+<text x="126" y="509" font-size="13" fill="#1a1a1a">past the tube *</text>
+<path d="M526 278 L526 506" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M526 278 L526 506" fill="none" stroke="#b9bec4" stroke-width="5" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="526" cy="324" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="526" y="328.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">15</text>
+<circle cx="526" cy="278" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="526" cy="278" r="2.4" fill="#333"/>
+<path d="M592 278 L592 506" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="592" cy="324" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="592" y="328.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">16</text>
+<circle cx="592" cy="278" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="592" cy="278" r="2.4" fill="#333"/>
+<path d="M658 278 L658 506" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M658 278 L658 506" fill="none" stroke="#1f9d4d" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="658" cy="324" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="658" y="328.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">17</text>
+<circle cx="658" cy="278" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="658" cy="278" r="2.4" fill="#333"/>
+<path d="M724 278 L724 506" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M724 278 L724 506" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="724" cy="324" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="724" y="328.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">18</text>
+<circle cx="724" cy="278" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="724" cy="278" r="2.4" fill="#333"/>
+<path d="M790 278 L790 506" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M790 278 L790 506" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="790" cy="324" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="790" y="328.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">19</text>
+<circle cx="790" cy="278" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="790" cy="278" r="2.4" fill="#333"/>
+<text x="510" y="458" font-size="13" text-anchor="end" fill="#1a1a1a">One shielded USB cable:</text>
+<text x="510" y="475" font-size="13" text-anchor="end" fill="#1a1a1a">28 AWG · 0.30 m **</text>
+<text x="510" y="492" font-size="13" text-anchor="end" fill="#1a1a1a">then 130 mm past the tube</text>
+<rect x="490" y="496" width="384" height="60" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="480" y="516" font-size="13" text-anchor="end" fill="#1a1a1a">USB adapter PCB09</text>
+<text x="480" y="533" font-size="13" text-anchor="end" fill="#1a1a1a">follow the printed names</text>
+<path d="M526 512 L592 512" fill="none" stroke="#c9a400" stroke-width="12"/>
+<circle cx="526" cy="512" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="526" cy="512" r="2.4" fill="#333"/>
+<circle cx="592" cy="512" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="592" cy="512" r="2.4" fill="#333"/>
+<text x="603" y="534" font-size="13" font-weight="bold" fill="#1a1a1a">GND</text>
+<circle cx="658" cy="512" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="658" cy="512" r="2.4" fill="#333"/>
+<text x="669" y="517" font-size="13" font-weight="bold" fill="#1a1a1a">D+</text>
+<circle cx="724" cy="512" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="724" cy="512" r="2.4" fill="#333"/>
+<text x="735" y="517" font-size="13" font-weight="bold" fill="#1a1a1a">D-</text>
+<circle cx="790" cy="512" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="790" cy="512" r="2.4" fill="#333"/>
+<text x="801" y="517" font-size="13" font-weight="bold" fill="#1a1a1a">V.USB</text>
+<rect x="290" y="584" width="592" height="222" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="2.2"/>
+<path d="M592 548 L592 602" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="3 3"/>
+<circle cx="592" cy="602" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="592" cy="602" r="2.4" fill="#333"/>
+<text x="603" y="607" font-size="13" fill="#1a1a1a">1 GND</text>
+<path d="M658 548 L658 602" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="3 3"/>
+<circle cx="658" cy="602" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="658" cy="602" r="2.4" fill="#333"/>
+<text x="669" y="607" font-size="13" fill="#1a1a1a">2 D+</text>
+<path d="M724 548 L724 602" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="3 3"/>
+<circle cx="724" cy="602" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="724" cy="602" r="2.4" fill="#333"/>
+<text x="735" y="607" font-size="13" fill="#1a1a1a">4 D−</text>
+<path d="M790 548 L790 602" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="3 3"/>
+<circle cx="790" cy="602" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="790" cy="602" r="2.4" fill="#333"/>
+<text x="801" y="607" font-size="13" fill="#1a1a1a">3 +5 V</text>
+<text x="578" y="607" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">U13</text>
+<text x="302" y="606" font-size="13" fill="#1a1a1a">DC1: live,</text>
+<text x="302" y="622" font-size="13" fill="#1a1a1a">put a cap on it</text>
+<text x="585" y="658" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Main board HEMY Redux v2.6.5M</text>
+<text x="585" y="678" font-size="13" text-anchor="middle" fill="#1a1a1a">It limits itself to about 3 A (U8). H1: empty, except with kit v2.5.</text>
+<rect x="134" y="616" width="106" height="48" rx="4" fill="#fff" stroke="#666" stroke-width="1.4"/>
+<text x="187" y="635" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">GPS antenna</text>
+<text x="187" y="653" font-size="13" text-anchor="middle" fill="#1a1a1a">U.FL</text>
+<path d="M240 640 L302 640" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M240 640 L302 640" fill="none" stroke="#8a6f5a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="304" cy="640" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="304" cy="640" r="2.4" fill="#333"/>
+<circle cx="265" cy="640" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="265" y="644.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">30</text>
+<text x="316" y="645" font-size="13" font-weight="bold" fill="#1a1a1a">JP1</text>
+<rect x="134" y="680" width="106" height="48" rx="4" fill="#fff" stroke="#666" stroke-width="1.4"/>
+<text x="187" y="699" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Wi-Fi antenna</text>
+<text x="187" y="717" font-size="13" text-anchor="middle" fill="#1a1a1a">SMA, 150 mm</text>
+<path d="M240 704 L302 704" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M240 704 L302 704" fill="none" stroke="#8a6f5a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="304" cy="704" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="304" cy="704" r="2.4" fill="#333"/>
+<circle cx="265" cy="704" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="265" y="708.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">31</text>
+<text x="316" y="709" font-size="13" font-weight="bold" fill="#1a1a1a">Wi-Fi</text>
+<rect x="768" y="714" width="108" height="84" rx="4" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="822" y="732" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">P3</text>
+<text x="822" y="748" font-size="13" text-anchor="middle" fill="#1a1a1a">Brake Driver 1.1</text>
+<text x="344" y="740" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">IN1</text>
+<text x="496" y="740" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">MOT1 (RA)</text>
+<text x="670" y="740" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">MOT2 (DEC)</text>
+<circle cx="322" cy="764" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="322" cy="764" r="2.4" fill="#333"/>
+<text x="333" y="769" font-size="13" fill="#1a1a1a">2 +</text>
+<path d="M322 772 L322 808" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="3 3"/>
+<rect x="360" y="758" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="366" cy="764" r="2.4" fill="#333"/>
+<text x="377" y="769" font-size="13" fill="#1a1a1a">1 GND</text>
+<path d="M366 772 L366 808" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="3 3"/>
+<rect x="428" y="758" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="434" cy="764" r="2.4" fill="#333"/>
+<text x="444" y="761" font-size="13" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="444" y="776" font-size="13" fill="#1a1a1a">2B</text>
+<circle cx="475" cy="764" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="475" cy="764" r="2.4" fill="#333"/>
+<text x="485" y="761" font-size="13" font-weight="bold" fill="#1a1a1a">2</text>
+<text x="485" y="776" font-size="13" fill="#1a1a1a">2A</text>
+<circle cx="516" cy="764" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="516" cy="764" r="2.4" fill="#333"/>
+<text x="526" y="761" font-size="13" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="526" y="776" font-size="13" fill="#1a1a1a">1A</text>
+<circle cx="557" cy="764" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="557" cy="764" r="2.4" fill="#333"/>
+<text x="567" y="761" font-size="13" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="567" y="776" font-size="13" fill="#1a1a1a">1B</text>
+<rect x="602" y="758" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="608" cy="764" r="2.4" fill="#333"/>
+<text x="618" y="761" font-size="13" font-weight="bold" fill="#1a1a1a">1</text>
+<text x="618" y="776" font-size="13" fill="#1a1a1a">2B</text>
+<circle cx="649" cy="764" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="649" cy="764" r="2.4" fill="#333"/>
+<text x="659" y="761" font-size="13" font-weight="bold" fill="#1a1a1a">2</text>
+<text x="659" y="776" font-size="13" fill="#1a1a1a">2A</text>
+<circle cx="690" cy="764" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="690" cy="764" r="2.4" fill="#333"/>
+<text x="700" y="761" font-size="13" font-weight="bold" fill="#1a1a1a">3</text>
+<text x="700" y="776" font-size="13" fill="#1a1a1a">1A</text>
+<circle cx="731" cy="764" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="731" cy="764" r="2.4" fill="#333"/>
+<text x="741" y="761" font-size="13" font-weight="bold" fill="#1a1a1a">4</text>
+<text x="741" y="776" font-size="13" fill="#1a1a1a">1B</text>
+<circle cx="800" cy="768" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="800" cy="768" r="2.4" fill="#333"/>
+<text x="810" y="773" font-size="13" font-weight="bold" fill="#1a1a1a">1</text>
+<circle cx="842" cy="768" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="842" cy="768" r="2.4" fill="#333"/>
+<text x="852" y="773" font-size="13" font-weight="bold" fill="#1a1a1a">2</text>
+<path d="M434 772 L434 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M434 772 L434 892" fill="none" stroke="#1f5fd0" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="434" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="434" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">20</text>
+<circle cx="434" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="434" cy="898" r="2.4" fill="#333"/>
+<path d="M475 772 L475 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M475 772 L475 892" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="475" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="475" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">21</text>
+<circle cx="475" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="475" cy="898" r="2.4" fill="#333"/>
+<path d="M516 772 L516 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="516" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="516" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">22</text>
+<circle cx="516" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="516" cy="898" r="2.4" fill="#333"/>
+<path d="M557 772 L557 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M557 772 L557 892" fill="none" stroke="#1f9d4d" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="557" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="557" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">23</text>
+<circle cx="557" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="557" cy="898" r="2.4" fill="#333"/>
+<path d="M608 772 L608 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M608 772 L608 892" fill="none" stroke="#1f5fd0" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="608" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="608" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">24</text>
+<circle cx="608" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="608" cy="898" r="2.4" fill="#333"/>
+<path d="M649 772 L649 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M649 772 L649 892" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="649" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="649" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">25</text>
+<circle cx="649" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="649" cy="898" r="2.4" fill="#333"/>
+<path d="M690 772 L690 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="690" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="690" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">26</text>
+<circle cx="690" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="690" cy="898" r="2.4" fill="#333"/>
+<path d="M731 772 L731 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M731 772 L731 892" fill="none" stroke="#1f9d4d" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="731" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="731" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">27</text>
+<circle cx="731" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="731" cy="898" r="2.4" fill="#333"/>
+<path d="M800 776 L800 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M800 776 L800 892" fill="none" stroke="#ffd400" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="800" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="800" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">28</text>
+<circle cx="800" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="800" cy="898" r="2.4" fill="#333"/>
+<path d="M842 776 L842 892" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M842 776 L842 892" fill="none" stroke="#ffd400" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="842" cy="837" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="842" y="841.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">29</text>
+<circle cx="842" cy="898" r="5" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="842" cy="898" r="2.4" fill="#333"/>
+<rect x="412" y="884" width="168" height="104" rx="4" fill="none" stroke="#444" stroke-width="1.8"/>
+<text x="496" y="960" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">RA motor</text>
+<text x="496" y="978" font-size="13" text-anchor="middle" fill="#1a1a1a">wires ≈ 150 mm, 0.9 A</text>
+<rect x="586" y="884" width="168" height="104" rx="4" fill="none" stroke="#444" stroke-width="1.8"/>
+<text x="670" y="960" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">DEC motor</text>
+<text x="670" y="978" font-size="13" text-anchor="middle" fill="#1a1a1a">wires ≈ 150 mm, 0.9 A</text>
+<text x="434" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">blue</text>
+<text x="434" y="936" font-size="13" text-anchor="middle" fill="#1a1a1a">B−</text>
+<text x="475" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">red</text>
+<text x="475" y="936" font-size="13" text-anchor="middle" fill="#1a1a1a">B+</text>
+<text x="516" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">black</text>
+<text x="516" y="936" font-size="13" text-anchor="middle" fill="#1a1a1a">A+</text>
+<text x="557" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">green</text>
+<text x="557" y="936" font-size="13" text-anchor="middle" fill="#1a1a1a">A−</text>
+<text x="608" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">blue</text>
+<text x="608" y="936" font-size="13" text-anchor="middle" fill="#1a1a1a">B−</text>
+<text x="649" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">red</text>
+<text x="649" y="936" font-size="13" text-anchor="middle" fill="#1a1a1a">B+</text>
+<text x="690" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">black</text>
+<text x="690" y="936" font-size="13" text-anchor="middle" fill="#1a1a1a">A+</text>
+<text x="731" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">green</text>
+<text x="731" y="936" font-size="13" text-anchor="middle" fill="#1a1a1a">A−</text>
+<rect x="766" y="884" width="110" height="104" rx="4" fill="none" stroke="#444" stroke-width="1.8"/>
+<text x="821" y="920" font-size="13" text-anchor="middle" fill="#1a1a1a">yellow × 2</text>
+<text x="821" y="944" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">RA brake</text>
+<text x="821" y="962" font-size="13" text-anchor="middle" fill="#1a1a1a">SWB-003</text>
+<text x="821" y="978" font-size="13" text-anchor="middle" fill="#1a1a1a">24 V</text>
+<path d="M322 818 L322 997" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M322 818 L322 997" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M366 818 L366 997" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<rect x="300" y="808" width="88" height="28" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
+<text x="344" y="827" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">male plug</text>
+<circle cx="322" cy="942" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="322" y="946.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">11</text>
+<circle cx="366" cy="942" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="366" y="946.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">12</text>
+<text x="290" y="820" font-size="13" text-anchor="end" fill="#1a1a1a">Bare plug, 2 pins</text>
+<text x="290" y="837" font-size="13" text-anchor="end" fill="#1a1a1a">2.54 mm, no key</text>
+<text x="310" y="864" font-size="13" text-anchor="end" fill="#1a1a1a">at the plug, across it:</text>
+<text x="310" y="881" font-size="13" text-anchor="end" fill="#1a1a1a">100 µF 35 V + 10 µF 50 V</text>
+<text x="300" y="938" font-size="13" text-anchor="end" fill="#1a1a1a">18 AWG · 100 mm</text>
+<text x="300" y="955" font-size="13" text-anchor="end" fill="#1a1a1a">0.82 mm², Ø 2.3 mm</text>
+<path d="M10 997 L10 1487 L18 1495 L432 1495 L440 1487 L440 997 Z" fill="#e6f0fb" stroke="#e6f0fb" stroke-width="0" stroke-linejoin="round"/>
+<path d="M10 997 L10 1487 L18 1495 L432 1495 L440 1487 L440 997" fill="none" stroke="#7fa6d6" stroke-width="1.2"/>
+<rect x="26" y="1511" width="410" height="76" rx="10" fill="#ffffff" stroke="#555" stroke-width="2" stroke-dasharray="9 6"/>
+<rect x="10" y="1603" width="430" height="250" rx="8" fill="#e9ebee" stroke="#9aa1a9" stroke-width="1.2"/>
+<rect x="10" y="1865" width="430" height="178" rx="8" fill="#f7f7f7" stroke="#b5b5b5" stroke-width="1.2"/>
+<path d="M60 997 L60 1031" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M60 997 L60 1031" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M60 1087 L60 1147" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M60 1087 L60 1147" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="60" cy="1109" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="60" y="1113.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">9</text>
+<path d="M112 997 L112 1031" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M112 1087 L112 1147" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="112" cy="1109" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="112" y="1113.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">10</text>
+<rect x="34" y="1031" width="104" height="28" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
+<rect x="34" y="1059" width="104" height="28" rx="4" fill="#ffe9a8" stroke="#a07800" stroke-width="1.4"/>
+<text x="86" y="1050" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">+ XT30U-M −</text>
+<text x="86" y="1078" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">+ XT30U-F −</text>
+<text x="148" y="1037" font-size="14" font-weight="bold" fill="#1a1a1a">SADDLE pair</text>
+<text x="148" y="1055" font-size="13" fill="#1a1a1a">2 contacts</text>
+<text x="148" y="1079" font-size="13" fill="#1a1a1a">female = supply side</text>
+<text x="130" y="1114" font-size="13" fill="#1a1a1a">16 AWG · 92 mm · Ø 3 mm</text>
+<rect x="22" y="1131" width="406" height="212" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="2.2"/>
+<path d="M322 997 L322 1147" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M322 997 L322 1147" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M366 997 L366 1147" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M60 1153 L60 1239 L322 1239 L322 1153" fill="none" stroke="#d8232a" stroke-width="3"/>
+<path d="M200 1239 L200 1313" fill="none" stroke="#d8232a" stroke-width="3"/>
+<circle cx="200" cy="1239" r="3.5" fill="#d8232a" stroke="#d8232a" stroke-width="1.4"/>
+<circle cx="60" cy="1153" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="60" cy="1153" r="2.4" fill="#333"/>
+<text x="71" y="1158" font-size="15" font-weight="bold" fill="#1a1a1a">+</text>
+<rect x="106" y="1147" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="112" cy="1153" r="2.4" fill="#333"/>
+<text x="123" y="1158" font-size="15" font-weight="bold" fill="#1a1a1a">−</text>
+<circle cx="322" cy="1153" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="322" cy="1153" r="2.4" fill="#333"/>
+<text x="333" y="1158" font-size="15" font-weight="bold" fill="#1a1a1a">+</text>
+<rect x="360" y="1147" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="366" cy="1153" r="2.4" fill="#333"/>
+<text x="377" y="1158" font-size="15" font-weight="bold" fill="#1a1a1a">−</text>
+<text x="140" y="1158" font-size="14" font-weight="bold" fill="#1a1a1a">SADDLE</text>
+<text x="392" y="1158" font-size="14" font-weight="bold" fill="#1a1a1a">IN1</text>
+<rect x="28" y="1181" width="64" height="36" rx="4" fill="#fff" stroke="#c62828" stroke-width="3"/>
+<text x="60" y="1196" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F1</text>
+<text x="60" y="1212" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">10 A</text>
+<rect x="290" y="1181" width="64" height="36" rx="4" fill="#fff" stroke="#a5702a" stroke-width="3"/>
+<text x="322" y="1196" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F2</text>
+<text x="322" y="1212" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">5 A</text>
+<text x="191" y="1193" font-size="16" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Fuse board</text>
+<text x="191" y="1211" font-size="13" text-anchor="middle" fill="#1a1a1a">F1: 3 A with the v2.0 saddle</text>
+<rect x="134" y="1253" width="132" height="40" rx="4" fill="#dff0df" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="200" y="1270" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Pololu 5388</text>
+<text x="200" y="1286" font-size="13" text-anchor="middle" fill="#1a1a1a">one way only</text>
+<path d="M322 1239 L322 1253" fill="none" stroke="#d8232a" stroke-width="3"/>
+<rect x="284" y="1253" width="104" height="40" rx="4" fill="#eee" stroke="#444" stroke-width="1.4"/>
+<text x="336" y="1270" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">D1 SMBJ18A</text>
+<text x="336" y="1286" font-size="13" text-anchor="middle" fill="#1a1a1a">to ground</text>
+<circle cx="200" cy="1319" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="200" cy="1319" r="2.4" fill="#333"/>
+<rect x="256" y="1313" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="262" cy="1319" r="2.4" fill="#333"/>
+<text x="188" y="1324" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">IN  +</text>
+<text x="274" y="1324" font-size="15" font-weight="bold" fill="#1a1a1a">−</text>
+<text x="36" y="1267" font-size="13" fill="#1a1a1a">all the − of</text>
+<text x="36" y="1283" font-size="13" fill="#1a1a1a">the board are</text>
+<text x="36" y="1299" font-size="13" fill="#1a1a1a">joined</text>
+<path d="M200 1325 L200 1399" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M200 1325 L200 1399" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="200" cy="1367" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="200" y="1371.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">7</text>
+<path d="M200 1455 L200 1637" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M200 1455 L200 1637" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="200" cy="1479" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="200" y="1483.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">5</text>
+<path d="M262 1325 L262 1399" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="262" cy="1367" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="262" y="1371.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">8</text>
+<path d="M262 1455 L262 1797" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="262" cy="1479" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="262" y="1483.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">6</text>
+<text x="280" y="1372" font-size="13" fill="#1a1a1a">16 AWG · 107 mm</text>
+<rect x="180" y="1399" width="102" height="28" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
+<rect x="180" y="1427" width="102" height="28" rx="4" fill="#ffe9a8" stroke="#a07800" stroke-width="1.4"/>
+<text x="231" y="1418" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">1  MR30-M  3</text>
+<text x="231" y="1446" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">1  MR30-FB  3</text>
+<text x="292" y="1405" font-size="14" font-weight="bold" fill="#1a1a1a">INPUT pair</text>
+<text x="292" y="1423" font-size="13" fill="#1a1a1a">3 contacts: + on 1,</text>
+<text x="292" y="1439" font-size="13" fill="#1a1a1a">− on 3, 2 empty</text>
+<text x="292" y="1455" font-size="13" fill="#1a1a1a">female = battery</text>
+<text x="24" y="1417" font-size="13" font-weight="bold" fill="#1a1a1a">BODY of the mount:</text>
+<text x="24" y="1434" font-size="13" font-weight="bold" fill="#1a1a1a">turns with the RA axis</text>
+<text x="38" y="1537" font-size="14" font-weight="bold" fill="#1a1a1a">RA TUBE, in the</text>
+<text x="38" y="1555" font-size="14" font-weight="bold" fill="#1a1a1a">hollow shaft</text>
+<text x="38" y="1575" font-size="13" fill="#1a1a1a">inside Ø 13.2 mm</text>
+<text x="278" y="1537" font-size="13" fill="#1a1a1a">The wires twist here:</text>
+<text x="278" y="1554" font-size="13" fill="#1a1a1a">90° on one side of</text>
+<text x="278" y="1571" font-size="13" fill="#1a1a1a">home, 105° on the other</text>
+<text x="424" y="1625" font-size="15" text-anchor="end" font-weight="bold" fill="#1a1a1a">FLANGE: fixed</text>
+<rect x="104" y="1619" width="132" height="124" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="20" y="1659" font-size="14" font-weight="bold" fill="#1a1a1a">Inlet</text>
+<text x="20" y="1677" font-size="14" font-weight="bold" fill="#1a1a1a">fuse</text>
+<text x="20" y="1695" font-size="14" font-weight="bold" fill="#1a1a1a">board</text>
+<path d="M200 1641 L200 1725" fill="none" stroke="#d8232a" stroke-width="3"/>
+<circle cx="200" cy="1637" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="200" cy="1637" r="2.4" fill="#333"/>
+<circle cx="200" cy="1725" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="200" cy="1725" r="2.4" fill="#333"/>
+<text x="186" y="1642" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">OUT</text>
+<text x="186" y="1730" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">IN</text>
+<rect x="168" y="1663" width="64" height="36" rx="4" fill="#fff" stroke="#1f5fd0" stroke-width="3"/>
+<text x="200" y="1678" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F3</text>
+<text x="200" y="1694" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f5fd0">15 A</text>
+<path d="M200 1731 L200 1797" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M200 1731 L200 1797" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="200" cy="1767" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="200" y="1771.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">4</text>
+<text x="182" y="1772" font-size="13" text-anchor="end" fill="#1a1a1a">16 AWG · 42 mm</text>
+<text x="276" y="1649" font-size="13" fill="#1a1a1a">5: 16 AWG · 0.26 m</text>
+<text x="276" y="1666" font-size="13" fill="#1a1a1a">6: 16 AWG · 0.24 m</text>
+<text x="276" y="1683" font-size="13" fill="#1a1a1a">then cut both</text>
+<text x="276" y="1700" font-size="13" fill="#1a1a1a">85 mm above</text>
+<text x="276" y="1717" font-size="13" fill="#1a1a1a">the tube</text>
+<text x="276" y="1734" font-size="13" fill="#1a1a1a">1.31 mm², Ø 3.0 mm</text>
+<rect x="172" y="1793" width="118" height="28" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
+<text x="231" y="1812" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">+  XT60E1-M  −</text>
+<rect x="172" y="1821" width="118" height="28" rx="4" fill="#ffe9a8" stroke="#a07800" stroke-width="1.4"/>
+<text x="231" y="1840" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">+  XT60H-F  −</text>
+<text x="300" y="1812" font-size="13" fill="#1a1a1a">flange inlet</text>
+<text x="300" y="1840" font-size="13" fill="#1a1a1a">cable plug</text>
+<text x="24" y="1893" font-size="13" font-weight="bold" fill="#1a1a1a">SUPPLY</text>
+<text x="24" y="1910" font-size="13" font-weight="bold" fill="#1a1a1a">CABLE</text>
+<text x="24" y="1927" font-size="13" font-weight="bold" fill="#1a1a1a">14 AWG</text>
+<text x="24" y="1944" font-size="13" font-weight="bold" fill="#1a1a1a">2.08 mm², Ø 3.5 mm</text>
+<text x="24" y="1961" font-size="13" font-weight="bold" fill="#1a1a1a">1.5 m at most</text>
+<path d="M200 1849 L200 1909" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M200 1849 L200 1909" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="200" cy="1881" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="200" y="1885.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">2</text>
+<path d="M262 1849 L262 2003" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="262" cy="1881" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="262" y="1885.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">3</text>
+<path d="M200 1937 L200 2003" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M200 1937 L200 2003" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="200" cy="1973" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="200" y="1977.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">1</text>
+<rect x="168" y="1909" width="64" height="36" rx="4" fill="#fff" stroke="#1f5fd0" stroke-width="3"/>
+<text x="200" y="1924" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F0</text>
+<text x="200" y="1940" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f5fd0">15 A</text>
+<text x="280" y="1903" font-size="13" fill="#1a1a1a">Wire 1: less than 0.20 m.</text>
+<text x="280" y="1920" font-size="13" fill="#1a1a1a">Nothing protects it.</text>
+<text x="280" y="1937" font-size="13" fill="#1a1a1a">Fuse F0 is not optional.</text>
+<rect x="172" y="2003" width="118" height="34" rx="4" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="231" y="2025" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">+ Battery −</text>
+<text x="300" y="2025" font-size="13" font-weight="bold" fill="#1a1a1a">12 V (11 to 15 V)</text>
+<rect x="462" y="997" width="428" height="392" rx="8" fill="#fff" stroke="#999" stroke-width="1.2"/>
+<text x="478" y="1025" font-size="16" font-weight="bold" fill="#1a1a1a">Legend</text>
+<path d="M480 1051 L538 1051" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M480 1051 L538 1051" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<text x="550" y="1056" font-size="13" fill="#1a1a1a">+ 12 V, and + 5 V of the USB</text>
+<path d="M480 1073 L538 1073" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<text x="550" y="1078" font-size="13" fill="#1a1a1a">− (ground); A+ of a motor</text>
+<path d="M480 1095 L538 1095" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M480 1095 L538 1095" fill="none" stroke="#1f5fd0" stroke-width="5" stroke-linejoin="round"/>
+<text x="550" y="1100" font-size="13" fill="#1a1a1a">blue</text>
+<path d="M480 1117 L538 1117" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M480 1117 L538 1117" fill="none" stroke="#1f9d4d" stroke-width="5" stroke-linejoin="round"/>
+<text x="550" y="1122" font-size="13" fill="#1a1a1a">green</text>
+<path d="M480 1139 L538 1139" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M480 1139 L538 1139" fill="none" stroke="#ffd400" stroke-width="5" stroke-linejoin="round"/>
+<text x="550" y="1144" font-size="13" fill="#1a1a1a">yellow</text>
+<path d="M480 1161 L538 1161" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M480 1161 L538 1161" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<text x="550" y="1166" font-size="13" fill="#1a1a1a">white</text>
+<path d="M480 1183 L538 1183" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M480 1183 L538 1183" fill="none" stroke="#b9bec4" stroke-width="5" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="550" y="1188" font-size="13" fill="#1a1a1a">shield braid</text>
+<path d="M480 1205 L538 1205" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M480 1205 L538 1205" fill="none" stroke="#8a6f5a" stroke-width="5" stroke-linejoin="round"/>
+<text x="550" y="1210" font-size="13" fill="#1a1a1a">antenna cable</text>
+<circle cx="509" cy="1235" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="509" y="1239.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">7</text>
+<text x="550" y="1240" font-size="13" fill="#1a1a1a">number of the wire in the cutting list</text>
+<circle cx="500" cy="1259" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="500" cy="1259" r="2.4" fill="#333"/>
+<rect x="514" y="1253" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="520" cy="1259" r="2.4" fill="#333"/>
+<text x="550" y="1264" font-size="13" fill="#1a1a1a">pad or contact (square: as on the board)</text>
+<rect x="480" y="1276" width="58" height="18" rx="8" fill="#fff" stroke="#555" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="550" y="1290" font-size="13" fill="#1a1a1a">tube: the hollow shaft turns round it</text>
+<rect x="480" y="1300" width="58" height="18" rx="4" fill="#fdf0dc" stroke="#888" stroke-width="1"/>
+<text x="550" y="1314" font-size="13" fill="#1a1a1a">turns with DEC, and with RA</text>
+<rect x="480" y="1322" width="58" height="18" rx="4" fill="#e6f0fb" stroke="#888" stroke-width="1"/>
+<text x="550" y="1336" font-size="13" fill="#1a1a1a">turns with RA</text>
+<rect x="480" y="1344" width="58" height="18" rx="4" fill="#e9ebee" stroke="#888" stroke-width="1"/>
+<text x="550" y="1358" font-size="13" fill="#1a1a1a">does not turn</text>
+<rect x="462" y="1405" width="428" height="178" rx="8" fill="#fff" stroke="#999" stroke-width="1.2"/>
+<text x="478" y="1431" font-size="16" font-weight="bold" fill="#1a1a1a">Fuses (MINI blade)</text>
+<rect x="478" y="1443" width="84" height="22" rx="4" fill="#fff" stroke="#1f5fd0" stroke-width="2.6"/>
+<text x="520" y="1459" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f5fd0">F0  15 A</text>
+<text x="574" y="1459" font-size="13" fill="#1a1a1a">less than 20 cm from the + of the battery</text>
+<rect x="478" y="1470" width="84" height="22" rx="4" fill="#fff" stroke="#1f5fd0" stroke-width="2.6"/>
+<text x="520" y="1486" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f5fd0">F3  15 A</text>
+<text x="574" y="1486" font-size="13" fill="#1a1a1a">at the inlet, under the blue cap</text>
+<rect x="478" y="1497" width="84" height="22" rx="4" fill="#fff" stroke="#c62828" stroke-width="2.6"/>
+<text x="520" y="1513" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">F1  10 A</text>
+<text x="574" y="1513" font-size="13" fill="#1a1a1a">saddle; 3 A with the v2.0 saddle</text>
+<rect x="478" y="1524" width="84" height="22" rx="4" fill="#fff" stroke="#a5702a" stroke-width="2.6"/>
+<text x="520" y="1540" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">F2  5 A</text>
+<text x="574" y="1540" font-size="13" fill="#1a1a1a">mount</text>
+<rect x="478" y="1551" width="84" height="22" rx="4" fill="#fff" stroke="#a5702a" stroke-width="2.6"/>
+<text x="520" y="1567" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">F4  5 A</text>
+<text x="574" y="1567" font-size="13" fill="#1a1a1a">and F5: jacks J3 and J4, soldered in the v2.2 saddle</text>
+<rect x="462" y="1599" width="428" height="444" rx="8" fill="#fff8f0" stroke="#c26a00" stroke-width="1.6"/>
+<text x="478" y="1625" font-size="16" font-weight="bold" fill="#1a1a1a">Know this before you connect</text>
+<circle cx="482" cy="1644" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="494" y="1649" font-size="14" fill="#1a1a1a">IN1 has no key: + on the left, ground on the switch side.</text>
+<text x="494" y="1667" font-size="14" fill="#1a1a1a">Reversed, it can destroy the main board.</text>
+<circle cx="482" cy="1692" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="494" y="1697" font-size="14" fill="#1a1a1a">The IN1 plug has two bare pins. With kit v2.1 they are live:</text>
+<text x="494" y="1715" font-size="14" fill="#1a1a1a">never unplug it with the supply on. It could also enter U13 or</text>
+<text x="494" y="1733" font-size="14" fill="#1a1a1a">H2: never put it there.</text>
+<circle cx="482" cy="1758" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="494" y="1763" font-size="14" fill="#1a1a1a">PCB09: made from the file of April 2025, its GND pad is</text>
+<text x="494" y="1781" font-size="14" fill="#1a1a1a">joined to nothing. Check it with a multimeter, and add a wire</text>
+<text x="494" y="1799" font-size="14" fill="#1a1a1a">if needed (see the drawing of the adapter).</text>
+<circle cx="482" cy="1824" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="494" y="1829" font-size="14" fill="#1a1a1a">Connect the DEC motor before the USB adapter: the</text>
+<text x="494" y="1847" font-size="14" fill="#1a1a1a">adapter covers MOT2.</text>
+<circle cx="482" cy="1872" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="494" y="1877" font-size="14" fill="#1a1a1a">* Wires 13 and 14: through the tube first, then cut 85 mm</text>
+<text x="494" y="1895" font-size="14" fill="#1a1a1a">past its end, then the XT30. Without kit v2.1: start from</text>
+<text x="494" y="1913" font-size="14" fill="#1a1a1a">0.35 m and cut at 110 mm.</text>
+<circle cx="482" cy="1938" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="494" y="1943" font-size="14" fill="#1a1a1a">** And all the other lengths: see the drawings of the lengths.</text>
+<text x="494" y="1961" font-size="14" fill="#1a1a1a">Never pull a wire or a cable, above all with the motors</text>
+<text x="494" y="1979" font-size="14" fill="#1a1a1a">running.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">HEMY v2 wiring diagram with kits v2.1 and v2.2</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Principle only, not to scale. The settings of kit v2.3 change no wire.</text>
+</svg>

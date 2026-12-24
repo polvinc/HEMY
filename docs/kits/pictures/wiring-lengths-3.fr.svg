@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238.1mm" height="199mm" viewBox="0 0 900 752" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
+<title>Longueurs 3 : repères et coupes, à la taille réelle</title>
+<rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
+<path d="M284 106 L662 106" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 101 L284 111" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 106 L290 103.4 L290 108.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M662 101 L662 111" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M662 106 L656 103.4 L656 108.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="349.808" y="99.42" width="246.337" height="15.34" rx="2" fill="#fff"/>
+<text x="473" y="110.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">trait de contrôle : 100 mm sur le papier</text>
+<text x="183.3" y="161" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Tube AD</text>
+<text x="183.3" y="178" font-size="13" text-anchor="end" fill="#1a1a1a">fils 5 et 6 de la bride</text>
+<rect x="193.291" y="135.386" width="90.7087" height="61.2283" rx="0" fill="#e6f0fb" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="193.291" y="140.299" width="90.7087" height="51.4016" rx="0" fill="#fff"/>
+<rect x="193.291" y="154.283" width="411.969" height="11.3386" rx="0" fill="#d8232a" stroke="#111" stroke-width="0.8"/>
+<rect x="193.291" y="166.378" width="411.969" height="11.3386" rx="0" fill="#222" stroke="#111" stroke-width="0.8"/>
+<rect x="208.409" y="152.016" width="151.181" height="27.9685" rx="3" fill="none" stroke="#4d545b" stroke-width="1.8" stroke-dasharray="3 2"/>
+<rect x="429.512" y="150" width="11.3386" height="32" rx="0" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<path d="M284 193 L435.2 193" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 188 L284 198" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 193 L290 190.4 L290 195.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M435.2 188 L435.2 198" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M435.2 193 L429.2 190.4 L429.2 195.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="335.137" y="186.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="359.6" y="197.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">40 mm</text>
+<path d="M284 141 L605.3 141" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 136 L284 146" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 141 L290 138.4 L290 143.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M605.3 136 L605.3 146" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M605.3 141 L599.3 138.4 L599.3 143.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="420.177" y="134.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="444.6" y="145.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">85 mm</text>
+<text x="615.3" y="163" font-size="13" font-weight="bold" fill="#1a1a1a">ENTRÉE (MR30)</text>
+<text x="615.3" y="180" font-size="13" fill="#1a1a1a">repère 39 à 41, coupe 84 à 86 mm</text>
+<rect x="446.181" y="186.82" width="75.2835" height="15.34" rx="2" fill="#fff"/>
+<text x="449.2" y="198" font-size="13" fill="#1a1a1a">ruban blanc</text>
+<path d="M8 206 L892 206" fill="none" stroke="#c9ced3" stroke-width="1"/>
+<text x="183.3" y="241" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Tube DEC, avec le v2.1</text>
+<text x="183.3" y="258" font-size="13" text-anchor="end" fill="#1a1a1a">fils 13 et 14, platine</text>
+<rect x="193.291" y="215.386" width="90.7087" height="61.2283" rx="0" fill="#e6f0fb" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="193.291" y="220.299" width="90.7087" height="51.4016" rx="0" fill="#fff"/>
+<rect x="193.291" y="234.283" width="411.969" height="11.3386" rx="0" fill="#d8232a" stroke="#111" stroke-width="0.8"/>
+<rect x="193.291" y="246.378" width="411.969" height="11.3386" rx="0" fill="#222" stroke="#111" stroke-width="0.8"/>
+<rect x="208.409" y="232.016" width="151.181" height="27.9685" rx="3" fill="none" stroke="#4d545b" stroke-width="1.8" stroke-dasharray="3 2"/>
+<rect x="440.85" y="230" width="11.3386" height="32" rx="0" fill="#ffd400" stroke="#111" stroke-width="1.4"/>
+<path d="M284 273 L446.5 273" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 268 L284 278" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 273 L290 270.4 L290 275.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M446.5 268 L446.5 278" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M446.5 273 L440.5 270.4 L440.5 275.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="340.807" y="266.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="365.3" y="277.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">43 mm</text>
+<path d="M284 221 L605.3 221" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 216 L284 226" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 221 L290 218.4 L290 223.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M605.3 216 L605.3 226" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M605.3 221 L599.3 218.4 L599.3 223.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="420.177" y="214.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="444.6" y="225.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">85 mm</text>
+<text x="615.3" y="243" font-size="13" font-weight="bold" fill="#1a1a1a">PLATINE (XT30)</text>
+<text x="615.3" y="260" font-size="13" fill="#1a1a1a">repère 42 à 44, coupe 84 à 86 mm</text>
+<rect x="457.52" y="266.82" width="76.0261" height="15.34" rx="2" fill="#fff"/>
+<text x="460.5" y="278" font-size="13" fill="#1a1a1a">ruban jaune</text>
+<path d="M8 286 L892 286" fill="none" stroke="#c9ced3" stroke-width="1"/>
+<text x="183.3" y="321" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Tube DEC, sans le v2.1</text>
+<text x="183.3" y="338" font-size="13" text-anchor="end" fill="#1a1a1a">fils 13 et 14, platine</text>
+<rect x="193.291" y="295.386" width="90.7087" height="61.2283" rx="0" fill="#e6f0fb" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="193.291" y="300.299" width="90.7087" height="51.4016" rx="0" fill="#fff"/>
+<rect x="193.291" y="314.283" width="506.457" height="11.3386" rx="0" fill="#d8232a" stroke="#111" stroke-width="0.8"/>
+<rect x="193.291" y="326.378" width="506.457" height="11.3386" rx="0" fill="#222" stroke="#111" stroke-width="0.8"/>
+<rect x="208.409" y="312.016" width="151.181" height="27.9685" rx="3" fill="none" stroke="#4d545b" stroke-width="1.8" stroke-dasharray="3 2"/>
+<rect x="524" y="310" width="11.3386" height="32" rx="0" fill="#ffd400" stroke="#111" stroke-width="1.4"/>
+<path d="M284 353 L529.7 353" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 348 L284 358" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 353 L290 350.4 L290 355.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M529.7 348 L529.7 358" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M529.7 353 L523.7 350.4 L523.7 355.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="382.382" y="346.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="406.8" y="357.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">65 mm</text>
+<path d="M284 301 L699.7 301" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 296 L284 306" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 301 L290 298.4 L290 303.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M699.7 296 L699.7 306" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M699.7 301 L693.7 298.4 L693.7 303.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="463.518" y="294.42" width="56.7125" height="15.34" rx="2" fill="#fff"/>
+<text x="491.9" y="305.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">110 mm</text>
+<text x="709.7" y="310" font-size="13" font-weight="bold" fill="#1a1a1a">PLATINE (XT30)</text>
+<text x="709.7" y="327" font-size="13" fill="#1a1a1a">collier à l'entretoise avant</text>
+<text x="709.7" y="343" font-size="13" fill="#1a1a1a">du frein, la plus proche</text>
+<text x="709.7" y="359" font-size="13" fill="#1a1a1a">du moteur AD</text>
+<rect x="540.669" y="346.82" width="76.0261" height="15.34" rx="2" fill="#fff"/>
+<text x="543.7" y="358" font-size="13" fill="#1a1a1a">ruban jaune</text>
+<path d="M8 366 L892 366" fill="none" stroke="#c9ced3" stroke-width="1"/>
+<text x="183.3" y="401" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Platine v2.0, avec le v2.1</text>
+<text x="183.3" y="418" font-size="13" text-anchor="end" fill="#1a1a1a">fils 35 et 36, sans tube</text>
+<rect x="193.291" y="375.386" width="90.7087" height="61.2283" rx="0" fill="#f0b9b9" stroke="#a02c2c" stroke-width="1.4"/>
+<rect x="193.291" y="394.283" width="430.866" height="11.3386" rx="0" fill="#d8232a" stroke="#111" stroke-width="0.8"/>
+<rect x="193.291" y="406.378" width="430.866" height="11.3386" rx="0" fill="#222" stroke="#111" stroke-width="0.8"/>
+<rect x="193.291" y="392.016" width="166.299" height="27.9685" rx="3" fill="none" stroke="#4d545b" stroke-width="1.8" stroke-dasharray="3 2"/>
+<rect x="202.118" y="374.82" width="73.0558" height="15.34" rx="2" fill="#fff"/>
+<text x="238.6" y="386" font-size="13" text-anchor="middle" fill="#a02c2c">poulie DEC</text>
+<rect x="455.969" y="390" width="11.3386" height="32" rx="0" fill="#ffd400" stroke="#111" stroke-width="1.4"/>
+<path d="M284 433 L461.6 433" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 428 L284 438" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 433 L290 430.4 L290 435.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M461.6 428 L461.6 438" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M461.6 433 L455.6 430.4 L455.6 435.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="348.366" y="426.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="372.8" y="437.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">47 mm</text>
+<path d="M284 381 L624.2 381" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 376 L284 386" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 381 L290 378.4 L290 383.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M624.2 376 L624.2 386" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M624.2 381 L618.2 378.4 L618.2 383.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="429.626" y="374.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="454.1" y="385.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">90 mm</text>
+<text x="634.2" y="403" font-size="13" font-weight="bold" fill="#1a1a1a">PLATINE (XT30)</text>
+<text x="634.2" y="420" font-size="13" font-weight="bold" fill="#b3151b">les fils frottent sur la poulie,</text>
+<text x="634.2" y="437" font-size="13" font-weight="bold" fill="#b3151b">à toutes les longueurs</text>
+<rect x="472.638" y="426.82" width="76.0261" height="15.34" rx="2" fill="#fff"/>
+<text x="475.6" y="438" font-size="13" fill="#1a1a1a">ruban jaune</text>
+<path d="M8 446 L892 446" fill="none" stroke="#c9ced3" stroke-width="1"/>
+<text x="183.3" y="481" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Tube DEC</text>
+<text x="183.3" y="498" font-size="13" text-anchor="end" fill="#1a1a1a">câble USB, 15 à 19</text>
+<rect x="193.291" y="455.386" width="90.7087" height="61.2283" rx="0" fill="#e6f0fb" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="193.291" y="460.299" width="90.7087" height="51.4016" rx="0" fill="#fff"/>
+<rect x="193.291" y="477.118" width="544.252" height="17.7638" rx="0" fill="#6b727a" stroke="#111" stroke-width="0.8"/>
+<rect x="737.543" y="482.976" width="37.7953" height="6.04724" rx="0" fill="#e0b23c" stroke="#111" stroke-width="0.8"/>
+<rect x="565.575" y="470" width="11.3386" height="32" rx="0" fill="#fff" stroke="#111" stroke-width="1.4"/>
+<rect x="581.744" y="476" width="39" height="20" rx="4" fill="#b3541e"/>
+<text x="601.244" y="490.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">USB</text>
+<path d="M284 461 L775.3 461" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 456 L284 466" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 461 L290 458.4 L290 463.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M775.3 456 L775.3 466" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M775.3 461 L769.3 458.4 L769.3 463.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="501.313" y="454.42" width="56.7125" height="15.34" rx="2" fill="#fff"/>
+<text x="529.7" y="465.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">130 mm</text>
+<path d="M284 513 L571.2 513" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 508 L284 518" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 513 L290 510.4 L290 515.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M571.2 508 L571.2 518" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M571.2 513 L565.2 510.4 L565.2 515.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="403.169" y="506.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="427.6" y="517.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">76 mm</text>
+<path d="M571.2 513 L737.5 513" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M571.2 508 L571.2 518" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M571.2 513 L577.2 510.4 L577.2 515.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M737.5 508 L737.5 518" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M737.5 513 L731.5 510.4 L731.5 515.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="629.941" y="506.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="654.4" y="517.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">44 mm</text>
+<text x="785.3" y="478" font-size="13" font-weight="bold" fill="#1a1a1a">adaptateur</text>
+<text x="785.3" y="495" font-size="13" font-weight="bold" fill="#1a1a1a">PCB09</text>
+<text x="785.3" y="512" font-size="13" fill="#1a1a1a">10 mm nus</text>
+<path d="M8 528 L892 528" fill="none" stroke="#c9ced3" stroke-width="1"/>
+<text x="251.3" y="557" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Carte à fusibles, IN</text>
+<text x="251.3" y="574" font-size="13" text-anchor="end" fill="#1a1a1a">fils 7 et 8</text>
+<rect x="261.323" y="541.102" width="22.6772" height="37.7953" rx="0" fill="#2e7d32" stroke="#14532d" stroke-width="1.2"/>
+<rect x="284" y="548.283" width="404.409" height="11.3386" rx="0" fill="#d8232a" stroke="#111" stroke-width="0.8"/>
+<rect x="284" y="560.378" width="404.409" height="11.3386" rx="0" fill="#222" stroke="#111" stroke-width="0.8"/>
+<path d="M284 537 L688.4 537" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 532 L284 542" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 537 L290 534.4 L290 539.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M688.4 532 L688.4 542" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M688.4 537 L682.4 534.4 L682.4 539.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="457.848" y="530.42" width="56.7125" height="15.34" rx="2" fill="#fff"/>
+<text x="486.2" y="541.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">107 mm</text>
+<text x="698.4" y="557" font-size="13" font-weight="bold" fill="#1a1a1a">ENTRÉE (MR30)</text>
+<rect x="513.606" y="545" width="9.44882" height="30" rx="1" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="483.331" y="574" width="26" height="20" rx="4" fill="#b3541e"/>
+<text x="496.331" y="588.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">A</text>
+<path d="M518.3 584 L688.4 584" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M518.3 579 L518.3 589" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M518.3 584 L524.3 581.4 L524.3 586.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M688.4 579 L688.4 589" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M688.4 584 L682.4 581.4 L682.4 586.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="578.917" y="577.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="603.4" y="588.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">45 mm</text>
+<text x="698.4" y="574" font-size="13" fill="#1a1a1a">accepté : 104 à 110 mm</text>
+<text x="251.3" y="623" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Carte à fusibles, SADDLE</text>
+<text x="251.3" y="640" font-size="13" text-anchor="end" fill="#1a1a1a">fils 9 et 10</text>
+<rect x="261.323" y="607.102" width="22.6772" height="37.7953" rx="0" fill="#2e7d32" stroke="#14532d" stroke-width="1.2"/>
+<rect x="284" y="614.283" width="347.717" height="11.3386" rx="0" fill="#d8232a" stroke="#111" stroke-width="0.8"/>
+<rect x="284" y="626.378" width="347.717" height="11.3386" rx="0" fill="#222" stroke="#111" stroke-width="0.8"/>
+<path d="M284 603 L631.7 603" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 598 L284 608" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 603 L290 600.4 L290 605.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M631.7 598 L631.7 608" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M631.7 603 L625.7 600.4 L625.7 605.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="433.405" y="596.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="457.9" y="607.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">92 mm</text>
+<text x="641.7" y="623" font-size="13" font-weight="bold" fill="#1a1a1a">PLATINE (XT30)</text>
+<rect x="502.268" y="611" width="9.44882" height="30" rx="1" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="471.992" y="640" width="26" height="20" rx="4" fill="#b3541e"/>
+<text x="484.992" y="654.6" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">A</text>
+<path d="M507 650 L631.7 650" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M507 645 L507 655" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M507 650 L513 647.4 L513 652.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M631.7 645 L631.7 655" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M631.7 650 L625.7 647.4 L625.7 652.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="544.901" y="643.42" width="48.9062" height="15.34" rx="2" fill="#fff"/>
+<text x="569.4" y="654.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">33 mm</text>
+<text x="641.7" y="640" font-size="13" fill="#1a1a1a">accepté : 90 à 93 mm</text>
+<text x="251.3" y="689" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Carte à fusibles, IN1</text>
+<text x="251.3" y="706" font-size="13" text-anchor="end" fill="#1a1a1a">fils 11 et 12, 18 AWG</text>
+<rect x="261.323" y="673.102" width="22.6772" height="37.7953" rx="0" fill="#2e7d32" stroke="#14532d" stroke-width="1.2"/>
+<rect x="284" y="681.606" width="377.953" height="8.69291" rx="0" fill="#d8232a" stroke="#111" stroke-width="0.8"/>
+<rect x="284" y="693.701" width="377.953" height="8.69291" rx="0" fill="#222" stroke="#111" stroke-width="0.8"/>
+<path d="M284 669 L662 669" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 664 L284 674" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M284 669 L290 666.4 L290 671.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M662 664 L662 674" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+<path d="M662 669 L656 666.4 L656 671.6 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="444.62" y="662.42" width="56.7125" height="15.34" rx="2" fill="#fff"/>
+<text x="473" y="673.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">100 mm</text>
+<text x="672" y="689" font-size="13" font-weight="bold" fill="#1a1a1a">fiche de IN1</text>
+<rect x="14" y="725" width="34" height="14" rx="3" fill="none" stroke="#4d545b" stroke-width="1.8" stroke-dasharray="3 2"/>
+<text x="56" y="736" font-size="13" fill="#1a1a1a">gaine tressée, de 20 mm avant à 20 mm après le bout du tube</text>
+<text x="500" y="736" font-size="13" fill="#1a1a1a">Bouts à dénuder compris. Fils bien droits.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Longueurs 3 : repères et coupes, à la taille réelle</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Imprimez à 100 %, sans ajuster à la page. Mesurez à partir du bout du tube.</text>
+</svg>

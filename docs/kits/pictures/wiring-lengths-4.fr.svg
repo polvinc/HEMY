@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="642" viewBox="0 0 900 642" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
+<title>Longueurs 4 : la boucle du câble USB</title>
+<rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
+<text x="8" y="108" font-size="14" font-weight="bold" fill="#1a1a1a">Vu de la plaque inférieure, à travers le moteur AD</text>
+<rect x="8" y="122" width="435" height="336.4" rx="0" fill="#fff"/>
+<clipPath id="w2"><rect x="8" y="122" width="435" height="336.4"/></clipPath><g clip-path="url(#w2)">
+<circle cx="298" cy="296" r="129.92" fill="#f8dede" stroke="#a02c2c" stroke-width="1.4"/>
+<path d="M66 475.8 L65.4 397.5 L63.1 394.6 L48.6 394.6 L46.9 391.7 L46.9 171.3 L48.6 168.4 L51.5 168.4 L66 168.4 L71.8 171.9 L92.1 171.9 L95 169 L97.9 168.4 L283.5 168.4 L286.4 171.3 L286.4 226.4 L271.9 226.4 L271.3 229.3 L271.3 345.3 L271.9 348.2 L286.4 348.2 L286.4 392.3 L283.5 394.6 L100.8 394.6 L97.9 397.5 L97.9 475.8 Z M451.7 282.1 L323.5 261.2 L321.2 260.6 L318.9 258.3 L302.1 235.1 L301.5 232.2 L319.5 122 L454.6 122 L454.6 282.1 Z" fill="rgba(190,195,200,0.35)" fill-rule="evenodd" stroke="#80868c" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="298" cy="296" r="47.56" fill="#fff" stroke="#1f5fd0" stroke-width="1.8"/>
+<rect x="2.2" y="110.4" width="29" height="359.6" rx="1" fill="#d9dcdf" stroke="#80868c" stroke-width="1.2"/>
+<path d="M302.6 265.8 L291 261.8 L277.1 260 L261.5 261.8 L253.3 264.7 L237.1 272.2 L230.1 277.4 L216.8 290.2 L201.7 312.8 L180.8 353.4 L171.6 368.5 L160 381.8 L145.5 392.9 L128.6 399.2 L119.4 400.4 L110.7 400.4 L102 398.7 L93.3 395.2 L85.7 390.5 L78.8 384.2 L73 377.2 L65.4 361 L63.1 343.6 L64.3 325.6 L67.7 308.2 L71.8 290.2 L73 281.5 L75.3 263.5 L78.2 247.3 L82.8 233.4 L90.9 222.3 L102 215.4 L219.1 210.2 L226.1 205.5 L237.1 193.9 L241.2 186.4 L247 170.1 L248.1 160.9 L248.7 142.9" fill="none" stroke="#1a1a1a" stroke-width="16.993" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<path d="M302.6 265.8 L291 261.8 L277.1 260 L261.5 261.8 L253.3 264.7 L237.1 272.2 L230.1 277.4 L216.8 290.2 L201.7 312.8 L180.8 353.4 L171.6 368.5 L160 381.8 L145.5 392.9 L128.6 399.2 L119.4 400.4 L110.7 400.4 L102 398.7 L93.3 395.2 L85.7 390.5 L78.8 384.2 L73 377.2 L65.4 361 L63.1 343.6 L64.3 325.6 L67.7 308.2 L71.8 290.2 L73 281.5 L75.3 263.5 L78.2 247.3 L82.8 233.4 L90.9 222.3 L102 215.4 L219.1 210.2 L226.1 205.5 L237.1 193.9 L241.2 186.4 L247 170.1 L248.1 160.9 L248.7 142.9" fill="none" stroke="#c9ced3" stroke-width="14.993" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<path d="M308.4 269.9 L298.6 265.3 L286.4 262.4 L271.3 262.9 L263.2 264.7 L255.1 267 L238.8 274 L231.3 278.6 L216.8 290.2 L198.8 310.5 L172.1 347 L161.1 360.4 L140.8 378.4 L124.6 386.5 L107.2 391.1 L97.9 391.7 L89.2 390.5 L80.5 387.6 L72.4 383.6 L66 378.4 L60.2 372 L55.6 364.4 L52.7 356.3 L50.9 348.2 L52.1 330.2 L57.9 312.8 L61.9 304.7 L71.8 290.2 L77.6 283.8 L90.4 272.8 L104.9 264.1 L121.1 257.7 L146.6 250.2 L172.7 242.6 L197.7 232.2 L213.3 222.3 L226.7 210.2 L231.9 203.2 L241.2 187.5 L246.4 170.1 L248.1 160.9 L248.7 142.9" fill="none" stroke="#1a1a1a" stroke-width="29.26" stroke-linejoin="round"/>
+<path d="M308.4 269.9 L298.6 265.3 L286.4 262.4 L271.3 262.9 L263.2 264.7 L255.1 267 L238.8 274 L231.3 278.6 L216.8 290.2 L198.8 310.5 L172.1 347 L161.1 360.4 L140.8 378.4 L124.6 386.5 L107.2 391.1 L97.9 391.7 L89.2 390.5 L80.5 387.6 L72.4 383.6 L66 378.4 L60.2 372 L55.6 364.4 L52.7 356.3 L50.9 348.2 L52.1 330.2 L57.9 312.8 L61.9 304.7 L71.8 290.2 L77.6 283.8 L90.4 272.8 L104.9 264.1 L121.1 257.7 L146.6 250.2 L172.7 242.6 L197.7 232.2 L213.3 222.3 L226.7 210.2 L231.9 203.2 L241.2 187.5 L246.4 170.1 L248.1 160.9 L248.7 142.9" fill="none" stroke="#5b636b" stroke-width="27.26" stroke-linejoin="round"/>
+<rect x="37" y="279.76" width="255.2" height="20.88" rx="2" fill="#111" stroke="#fff" stroke-width="1.2"/>
+</g>
+<rect x="8" y="122" width="435" height="336.4" rx="0" fill="none" stroke="#555" stroke-width="1.4"/>
+<path d="M367.6 441.8 L367.6 446.8 L425.6 446.8 L425.6 441.8" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<rect x="373.339" y="428.62" width="46.5226" height="15.34" rx="2" fill="#fff"/>
+<text x="396.6" y="439.8" font-size="13" text-anchor="middle" fill="#1a1a1a">10 mm</text>
+<rect x="136.4" y="280.2" width="39" height="20" rx="4" fill="#b3541e"/>
+<text x="155.9" y="294.8" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">USB</text>
+<path d="M135.6 159.56 L135.6 249.6" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M135.6 159.56 L135.6 249.6" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="135.6" cy="249.6" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+<rect x="45.6" y="128.22" width="129.299" height="31.34" rx="2" fill="#fff"/>
+<text x="48.6" y="139.4" font-size="13" font-weight="bold" fill="#1a1a1a">du collier à la fin</text>
+<text x="48.6" y="155.4" font-size="13" font-weight="bold" fill="#1a1a1a">de la gaine : 44 mm</text>
+<path d="M106.6 426.34 L106.6 391.12" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M106.6 426.34 L106.6 391.12" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="106.6" cy="391.12" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+<rect x="45.6" y="426.34" width="151.918" height="15.34" rx="2" fill="#fff"/>
+<text x="48.6" y="437.5" font-size="13" font-weight="bold" fill="#1a1a1a">boucle : environ 52 mm</text>
+<path d="M274.8 360.22 L245.8 269.32" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M274.8 360.22 L245.8 269.32" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="245.8" cy="269.32" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+<rect x="271.8" y="360.22" width="167.53" height="15.34" rx="2" fill="#fff"/>
+<text x="274.8" y="371.4" font-size="13" font-weight="bold" fill="#1a1a1a">du tube au collier : 24 mm</text>
+<rect x="304.28" y="182.74" width="126.109" height="15.34" rx="2" fill="#fff"/>
+<text x="307.3" y="193.9" font-size="13" fill="#a02c2c">poulie DEC, derrière</text>
+<path d="M300.32 141.24 L258.56 148.68" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M300.32 141.24 L258.56 148.68" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="258.56" cy="148.68" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+<rect x="297.32" y="125.9" width="119.506" height="15.34" rx="2" fill="#fff"/>
+<text x="300.3" y="137.1" font-size="13" fill="#1a1a1a">adaptateur sur U13</text>
+<rect x="57.2" y="180.42" width="69.3695" height="15.34" rx="2" fill="#fff"/>
+<text x="60.2" y="191.6" font-size="13" fill="#1a1a1a">moteur AD</text>
+<text x="459" y="108" font-size="14" font-weight="bold" fill="#1a1a1a">Vu de dessus</text>
+<rect x="459" y="122" width="181.656" height="336.4" rx="0" fill="#fff"/>
+<clipPath id="w46"><rect x="459" y="122" width="181.656" height="336.4"/></clipPath><g clip-path="url(#w46)">
+<path d="M459 336.4 L459 274.5 L463.5 274.5 L465.7 276.7 L468 274.5 L476.9 274.5 L479.2 276.7 L479.2 332.8 L476.9 332.8 L472.5 336.4 Z M459 193.8 L459 135.5 L479.2 135.5 L479.2 191.5 L476.9 193.8 L468 193.8 L465.7 191.5 L463.5 193.8 Z M459 130.5 L459 123.3 L472.5 122.9 L474.7 124.2 L474.7 128.7 L472.5 130.5 Z" fill="#f0b9b9" fill-rule="evenodd" stroke="#a02c2c" stroke-width="1" stroke-linejoin="round"/>
+<path d="M459 462.9 L459 453.9 L519.6 453.9 L519.6 433.7 L524 431.5 L528.5 431.5 L533 433.7 L533 453.9 L604.8 453.9 L604.8 462.9 Z M625 462.9 L625 453.9 L642.9 453.9 L642.9 462.9 Z M636.2 438.2 L566.6 427.5 L557.7 418.9 L551.4 411.3 L543.8 400.1 L537.9 388.9 L537.5 386.6 L555 270 L564.4 260.1 L575.6 251.2 L586.8 244.4 L595.8 240.4 L642.9 247.6 L642.9 439.6 Z M553.2 131 L528.5 131 L526.7 124.2 L526.3 113 L642.9 113 L642.9 131 Z" fill="#d9dcdf" fill-rule="evenodd" stroke="#80868c" stroke-width="1" stroke-linejoin="round"/>
+<rect x="441.059" y="265.531" width="56.0667" height="5.3824" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<rect x="441.059" y="197.354" width="56.0667" height="5.3824" rx="1" fill="#fff" stroke="#1f5fd0" stroke-width="1.6"/>
+<path d="M451.4 213.5 L471.6 215.7 L484.1 218.9 L496.7 223.8 L507.9 230.5 L518.7 239.5 L527.2 250.3 L533.9 262.4 L536.1 268.7 L539.3 281.2 L540.2 286.6 L540.2 296.9 L538.4 308.6 L533.5 324.7 L530.8 331.9 L528.1 340.9 L525.8 352.1 L523.6 365.1 L523.1 372.3 L522.7 379 L522.7 385.7 L522.7 392.5 L523.1 398.3 L524 403.7 L524.9 408.2 L527.6 414 L530.8 415.8 L533.9 414.9 L536.1 412.2 L536.6 409.1 L536.1 408.2 L532.6 406.4 L526.7 404.1 L518.7 400.5 L509.2 394.3 L499.8 385.7 L495.8 380.4 L491.7 374.5 L486.4 361.5 L483.7 348.1 L484.1 334.2 L486.8 320.3 L491.7 307.2 L497.6 295.1 L500.7 289.8 L507 281.2 L509.7 278.1 L513.3 273.6 L514.6 272.7 L515.1 272.3" fill="none" stroke="#1a1a1a" stroke-width="13.5946" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<path d="M451.4 213.5 L471.6 215.7 L484.1 218.9 L496.7 223.8 L507.9 230.5 L518.7 239.5 L527.2 250.3 L533.9 262.4 L536.1 268.7 L539.3 281.2 L540.2 286.6 L540.2 296.9 L538.4 308.6 L533.5 324.7 L530.8 331.9 L528.1 340.9 L525.8 352.1 L523.6 365.1 L523.1 372.3 L522.7 379 L522.7 385.7 L522.7 392.5 L523.1 398.3 L524 403.7 L524.9 408.2 L527.6 414 L530.8 415.8 L533.9 414.9 L536.1 412.2 L536.6 409.1 L536.1 408.2 L532.6 406.4 L526.7 404.1 L518.7 400.5 L509.2 394.3 L499.8 385.7 L495.8 380.4 L491.7 374.5 L486.4 361.5 L483.7 348.1 L484.1 334.2 L486.8 320.3 L491.7 307.2 L497.6 295.1 L500.7 289.8 L507 281.2 L509.7 278.1 L513.3 273.6 L514.6 272.7 L515.1 272.3" fill="none" stroke="#c9ced3" stroke-width="11.5946" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<path d="M450.9 213.5 L464.4 214.4 L477.4 216.6 L490.4 220.2 L502.5 226.1 L513.7 233.7 L523.6 243.1 L531.2 254.8 L534.4 261 L537 267.3 L539.7 279.9 L540.6 285.7 L540.2 296.9 L537.9 310.8 L530.8 331.5 L527.6 340 L523.6 355.7 L522.2 368.2 L521.3 381.7 L521.8 388.9 L522.7 395.6 L523.6 402.3 L525.4 408.6 L527.2 413.5 L529.4 418 L531.7 421.6 L533.9 423.9 L535.7 425.2 L538.8 424.3 L539.7 419.8 L539.3 416.7 L536.6 409.1 L534.4 404.6 L529 394.7 L524 383.5 L520 370.9 L515.1 351.2 L511.9 331 L511 311.7 L511.5 299.6 L512.4 289.3 L512.8 285.3 L513.7 278.1 L514.6 274.1 L515.1 272.7 L515.1 272.3" fill="none" stroke="#1a1a1a" stroke-width="23.0811" stroke-linejoin="round"/>
+<path d="M450.9 213.5 L464.4 214.4 L477.4 216.6 L490.4 220.2 L502.5 226.1 L513.7 233.7 L523.6 243.1 L531.2 254.8 L534.4 261 L537 267.3 L539.7 279.9 L540.6 285.7 L540.2 296.9 L537.9 310.8 L530.8 331.5 L527.6 340 L523.6 355.7 L522.2 368.2 L521.3 381.7 L521.8 388.9 L522.7 395.6 L523.6 402.3 L525.4 408.6 L527.2 413.5 L529.4 418 L531.7 421.6 L533.9 423.9 L535.7 425.2 L538.8 424.3 L539.7 419.8 L539.3 416.7 L536.6 409.1 L534.4 404.6 L529 394.7 L524 383.5 L520 370.9 L515.1 351.2 L511.9 331 L511 311.7 L511.5 299.6 L512.4 289.3 L512.8 285.3 L513.7 278.1 L514.6 274.1 L515.1 272.7 L515.1 272.3" fill="none" stroke="#5b636b" stroke-width="21.0811" stroke-linejoin="round"/>
+</g>
+<rect x="459" y="122" width="181.656" height="336.4" rx="0" fill="none" stroke="#555" stroke-width="1.4"/>
+<path d="M584.6 148.4 L584.6 153.4 L629.4 153.4 L629.4 148.4" fill="none" stroke="#1a1a1a" stroke-width="1.8"/>
+<rect x="583.755" y="135.217" width="46.5226" height="15.34" rx="2" fill="#fff"/>
+<text x="607" y="146.4" font-size="13" text-anchor="middle" fill="#1a1a1a">10 mm</text>
+<rect x="568.133" y="330.601" width="69.3695" height="15.34" rx="2" fill="#fff"/>
+<text x="571.1" y="341.8" font-size="13" fill="#1a1a1a">moteur AD</text>
+<path d="M469.765 348.543 L469.765 323.84" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M469.765 348.543 L469.765 323.84" fill="none" stroke="#a02c2c" stroke-width="1.2"/>
+<circle cx="469.765" cy="323.84" r="2.6" fill="#a02c2c" stroke="#fff" stroke-width="0.8"/>
+<rect x="458.691" y="348.543" width="41.3777" height="31.34" rx="2" fill="#fff"/>
+<text x="461.7" y="359.7" font-size="13" fill="#a02c2c">poulie</text>
+<text x="461.7" y="375.7" font-size="13" fill="#a02c2c">DEC</text>
+<path d="M503.853 422.192 L503.853 442.253" fill="none" stroke="#fff" stroke-width="3.4"/>
+<path d="M503.853 422.192 L503.853 442.253" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+<circle cx="503.853" cy="442.253" r="2.6" fill="#1a1a1a" stroke="#fff" stroke-width="0.8"/>
+<rect x="459.588" y="406.852" width="105.503" height="15.34" rx="2" fill="#fff"/>
+<text x="462.6" y="418" font-size="13" fill="#1a1a1a">plaque latérale A</text>
+<text x="656.7" y="134" font-size="14" font-weight="bold" fill="#1a1a1a">Sur l'établi</text>
+<text x="656.7" y="152" font-size="13" fill="#1a1a1a">Coupez à 130 mm du bout du tube DEC</text>
+<text x="656.7" y="169" font-size="13" fill="#1a1a1a">et dénudez 10 mm. Soudez</text>
+<text x="656.7" y="186" font-size="13" fill="#1a1a1a">l'adaptateur.</text>
+<text x="656.7" y="213" font-size="14" font-weight="bold" fill="#1a1a1a">Dans la monture</text>
+<text x="656.7" y="231" font-size="13" fill="#1a1a1a">Posez le collier long avant le berceau.</text>
+<text x="656.7" y="248" font-size="13" fill="#1a1a1a">Tout le mou va dans la boucle, sous le</text>
+<text x="656.7" y="265" font-size="13" fill="#1a1a1a">collier.</text>
+<text x="656.7" y="292" font-size="14" font-weight="bold" fill="#1a1a1a">Pour retirer le tube DEC</text>
+<text x="656.7" y="310" font-size="13" fill="#1a1a1a">Passez-le d'abord par-dessus la XT30,</text>
+<text x="656.7" y="327" font-size="13" fill="#1a1a1a">puis par-dessus l'adaptateur. À côté des</text>
+<text x="656.7" y="344" font-size="13" fill="#1a1a1a">fils 12 V, l'adaptateur ne passe que s'il a</text>
+<text x="656.7" y="361" font-size="13" fill="#1a1a1a">8,2 mm de haut au plus.</text>
+<circle cx="14" cy="479.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="484.4" font-size="14" fill="#1a1a1a">Du collier à la fin de la gaine : 44 à 47 mm, sans mou. Moins de 44 mm : le câble tire sur l'adaptateur. À 54 mm (en tireté clair), il touche</text>
+<text x="26" y="502.4" font-size="14" fill="#1a1a1a">la poulie DEC (calculé).</text>
+<circle cx="14" cy="522.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="527.4" font-size="14" fill="#1a1a1a">Collier long (USB) : un seul, 3,6 × 300 mm, autour du corps du moteur AD, à mi-hauteur. Il tient les deux brins contre le moteur, du côté</text>
+<text x="26" y="545.4" font-size="14" fill="#1a1a1a">de la poulie DEC. Sa tête va dans le coin entre la plaque inférieure et la plaque latérale A. Serrez sans écraser la gaine.</text>
+<circle cx="14" cy="565.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="570.4" font-size="14" fill="#1a1a1a">Pas de gaine tressée sur ce câble. Rayon le plus serré : 8 mm (calculé). Sa durée de vie en torsion n'est pas connue.</text>
+<circle cx="14" cy="590.4" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
+<text x="26" y="595.4" font-size="14" fill="#1a1a1a">Contrôle, alimentation débranchée : tournez DEC de −180° à +180° à la main, 20 fois. Le câble ne doit jamais passer à moins de 2 mm</text>
+<text x="26" y="613.4" font-size="14" fill="#1a1a1a">de la poulie.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Longueurs 4 : la boucle du câble USB</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. À l'échelle, forme calculée pour un câble de 4,7 mm.</text>
+</svg>

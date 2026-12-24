@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1178" viewBox="0 0 900 1178" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
+<title>Alimentation : les quatre montages possibles</title>
+<rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
+<rect x="8" y="92" width="884" height="256" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="22" y="118" font-size="17" font-weight="bold" fill="#1a1a1a">Monture v2.0 seule</text>
+<rect x="16" y="134" width="146" height="172" rx="4" fill="#f7f7f7"/>
+<rect x="176" y="134" width="490" height="172" rx="4" fill="#e6f0fb"/>
+<rect x="758" y="182" width="126" height="76" rx="4" fill="#fdf0dc"/>
+<path d="M100 220 L772 220" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M100 220 L772 220" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="22" y="198" width="78" height="44" rx="4" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<text x="61" y="216" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">12 V</text>
+<text x="61" y="234" font-size="13" text-anchor="middle" fill="#1a1a1a">alimentation</text>
+<rect x="109" y="200" width="50" height="40" rx="4" fill="#fff" stroke="#a5702a" stroke-width="3"/>
+<text x="134" y="217" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F0</text>
+<text x="134" y="233" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">5 A</text>
+<rect x="190" y="198" width="60" height="44" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="220" y="216" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">jack</text>
+<text x="220" y="234" font-size="13" text-anchor="middle" fill="#1a1a1a">DC1</text>
+<rect x="264" y="189" width="158" height="62" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="343" y="216" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Carte principale</text>
+<text x="343" y="234" font-size="13" text-anchor="middle" fill="#1a1a1a">3 A au plus</text>
+<rect x="436" y="204" width="54" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="463" y="225" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">IN1</text>
+<rect x="502" y="200" width="56" height="40" rx="4" fill="#fff" stroke="#7b3fa0" stroke-width="3"/>
+<text x="530" y="217" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F1</text>
+<text x="530" y="233" font-size="14" text-anchor="middle" font-weight="bold" fill="#7b3fa0">3 A</text>
+<rect x="676" y="194" width="72" height="52" rx="9" fill="#fff" stroke="#555" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="712" y="186" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">arbre DEC</text>
+<text x="712" y="262" font-size="13" text-anchor="middle" fill="#1a1a1a">2 fils</text>
+<path d="M672 220 L752 220" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M672 220 L752 220" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="764" y="198" width="116" height="44" rx="4" fill="#fff" stroke="#a86a10" stroke-width="1.8"/>
+<text x="822" y="216" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Platine v2.0</text>
+<text x="822" y="234" font-size="13" text-anchor="middle" fill="#1a1a1a">2,4 A en continu</text>
+<text x="24" y="152" font-size="13" font-weight="bold" fill="#4a4f55">CÂBLE</text>
+<text x="188" y="152" font-size="13" font-weight="bold" fill="#4a4f55">CORPS, tourne avec AD</text>
+<text x="343" y="274" font-size="13" text-anchor="middle" fill="#1a1a1a">jack et IN1 reliés sur la carte</text>
+<text x="343" y="292" font-size="13" text-anchor="middle" fill="#1a1a1a">l'interrupteur ne coupe pas la platine</text>
+<text x="530" y="264" font-size="13" text-anchor="middle" fill="#1a1a1a">en ligne</text>
+<text x="89" y="264" font-size="13" text-anchor="middle" fill="#1a1a1a">fil : à confirmer</text>
+<text x="596" y="190" font-size="13" text-anchor="middle" fill="#1a1a1a">fil : à confirmer</text>
+<text x="22" y="324" font-size="13" fill="#1a1a1a">F1 est à ajouter : il n'y en a pas sur les photos. À pleine charge des deux côtés (5,4 A), F0 peut fondre : rester sous 5 A en tout.</text>
+<rect x="8" y="362" width="884" height="256" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="22" y="388" font-size="17" font-weight="bold" fill="#1a1a1a">Kit v2.1 avec la platine v2.0</text>
+<rect x="16" y="404" width="288" height="172" rx="4" fill="#e9ebee"/>
+<path d="M388 404 L694 404 L694 508 L884 508 L884 576 L388 576 Z" fill="#e6f0fb" stroke="#e6f0fb" stroke-width="0" stroke-linejoin="round"/>
+<rect x="766" y="420" width="118" height="60" rx="4" fill="#fdf0dc"/>
+<path d="M88 498 L548 498" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M88 498 L548 498" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M548 498 L548 450 L780 450" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M548 498 L548 450 L780 450" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M548 498 L548 546 L780 546" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M548 498 L548 546 L780 546" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="22" y="476" width="66" height="44" rx="4" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<text x="55" y="494" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">12 V</text>
+<text x="55" y="512" font-size="13" text-anchor="middle" fill="#1a1a1a">batterie</text>
+<rect x="102" y="478" width="56" height="40" rx="4" fill="#fff" stroke="#1f5fd0" stroke-width="3"/>
+<text x="130" y="495" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F0</text>
+<text x="130" y="511" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f5fd0">15 A</text>
+<rect x="176" y="482" width="54" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="203" y="503" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">XT60</text>
+<rect x="242" y="478" width="56" height="40" rx="4" fill="#fff" stroke="#1f5fd0" stroke-width="3"/>
+<text x="270" y="495" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F3</text>
+<text x="270" y="511" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f5fd0">15 A</text>
+<rect x="310" y="472" width="72" height="52" rx="9" fill="#fff" stroke="#555" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="346" y="464" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">tube AD</text>
+<text x="346" y="540" font-size="13" text-anchor="middle" fill="#1a1a1a">2 fils</text>
+<path d="M306 498 L386 498" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M306 498 L386 498" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="396" y="482" width="56" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="424" y="503" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">MR30</text>
+<rect x="466" y="476" width="66" height="44" rx="4" fill="#dff0df" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="499" y="494" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Pololu</text>
+<text x="499" y="512" font-size="13" text-anchor="middle" fill="#1a1a1a">5388</text>
+<rect x="564" y="430" width="56" height="40" rx="4" fill="#fff" stroke="#7b3fa0" stroke-width="3"/>
+<text x="592" y="447" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F1</text>
+<text x="592" y="463" font-size="14" text-anchor="middle" font-weight="bold" fill="#7b3fa0">3 A</text>
+<rect x="564" y="526" width="56" height="40" rx="4" fill="#fff" stroke="#a5702a" stroke-width="3"/>
+<text x="592" y="543" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F2</text>
+<text x="592" y="559" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">5 A</text>
+<rect x="632" y="434" width="54" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="659" y="455" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">XT30</text>
+<rect x="632" y="530" width="54" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="659" y="551" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">IN1</text>
+<rect x="698" y="424" width="64" height="52" rx="9" fill="#fff" stroke="#555" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="730" y="416" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">arbre DEC</text>
+<text x="730" y="492" font-size="13" text-anchor="middle" fill="#1a1a1a">2 fils</text>
+<path d="M694 450 L766 450" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M694 450 L766 450" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="770" y="428" width="112" height="44" rx="4" fill="#fff" stroke="#a86a10" stroke-width="1.8"/>
+<text x="826" y="446" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Platine v2.0</text>
+<text x="826" y="464" font-size="13" text-anchor="middle" fill="#1a1a1a">2,4 A en continu</text>
+<rect x="770" y="524" width="112" height="44" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="826" y="542" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Carte principale</text>
+<text x="826" y="560" font-size="13" text-anchor="middle" fill="#1a1a1a">3 A au plus</text>
+<text x="130" y="540" font-size="13" text-anchor="middle" fill="#1a1a1a">14 AWG</text>
+<text x="270" y="540" font-size="13" text-anchor="middle" fill="#1a1a1a">16 AWG</text>
+<text x="424" y="540" font-size="13" text-anchor="middle" fill="#1a1a1a">16 AWG</text>
+<text x="24" y="422" font-size="13" font-weight="bold" fill="#4a4f55">CÂBLE</text>
+<text x="296" y="422" font-size="13" text-anchor="end" font-weight="bold" fill="#4a4f55">BRIDE, fixe</text>
+<text x="396" y="422" font-size="13" font-weight="bold" fill="#4a4f55">CORPS</text>
+<text x="612" y="488" font-size="13" text-anchor="middle" fill="#1a1a1a">16 AWG</text>
+<text x="612" y="519" font-size="13" text-anchor="middle" fill="#1a1a1a">18 AWG</text>
+<text x="22" y="594" font-size="13" fill="#1a1a1a">F1 : 3 A, jamais plus. L'ancienne carte de la platine a des pistes de 1 mm. Total : 5,4 A en continu.</text>
+<rect x="8" y="632" width="884" height="256" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="22" y="658" font-size="17" font-weight="bold" fill="#1a1a1a">Kit v2.2 sans le kit v2.1</text>
+<rect x="16" y="674" width="146" height="172" rx="4" fill="#f7f7f7"/>
+<rect x="176" y="674" width="490" height="172" rx="4" fill="#e6f0fb"/>
+<rect x="758" y="722" width="126" height="76" rx="4" fill="#fdf0dc"/>
+<path d="M100 760 L772 760" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M100 760 L772 760" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="22" y="738" width="78" height="44" rx="4" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<text x="61" y="756" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">12 V</text>
+<text x="61" y="774" font-size="13" text-anchor="middle" fill="#1a1a1a">alimentation</text>
+<rect x="109" y="740" width="50" height="40" rx="4" fill="#fff" stroke="#a5702a" stroke-width="3"/>
+<text x="134" y="757" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F0</text>
+<text x="134" y="773" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">5 A</text>
+<rect x="190" y="738" width="60" height="44" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="220" y="756" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">jack</text>
+<text x="220" y="774" font-size="13" text-anchor="middle" fill="#1a1a1a">DC1</text>
+<rect x="264" y="729" width="158" height="62" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="343" y="756" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Carte principale</text>
+<text x="343" y="774" font-size="13" text-anchor="middle" fill="#1a1a1a">3 A au plus</text>
+<rect x="436" y="744" width="54" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="463" y="765" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">IN1</text>
+<rect x="502" y="740" width="56" height="40" rx="4" fill="#fff" stroke="#7b3fa0" stroke-width="3"/>
+<text x="530" y="757" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F1</text>
+<text x="530" y="773" font-size="14" text-anchor="middle" font-weight="bold" fill="#7b3fa0">3 A</text>
+<rect x="584" y="744" width="56" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="612" y="765" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">XT30</text>
+<rect x="676" y="734" width="72" height="52" rx="9" fill="#fff" stroke="#555" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="712" y="726" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">tube DEC</text>
+<text x="712" y="802" font-size="13" text-anchor="middle" fill="#1a1a1a">2 fils</text>
+<path d="M672 760 L752 760" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M672 760 L752 760" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="764" y="738" width="116" height="44" rx="4" fill="#fff" stroke="#a86a10" stroke-width="1.8"/>
+<text x="822" y="756" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Platine v2.2</text>
+<text x="822" y="774" font-size="13" text-anchor="middle" fill="#1a1a1a">2,4 A en continu</text>
+<text x="24" y="692" font-size="13" font-weight="bold" fill="#4a4f55">CÂBLE</text>
+<text x="188" y="692" font-size="13" font-weight="bold" fill="#4a4f55">CORPS, tourne avec AD</text>
+<text x="343" y="814" font-size="13" text-anchor="middle" fill="#1a1a1a">jack et IN1 reliés sur la carte</text>
+<text x="343" y="832" font-size="13" text-anchor="middle" fill="#1a1a1a">l'interrupteur ne coupe pas la platine</text>
+<text x="530" y="804" font-size="13" text-anchor="middle" fill="#1a1a1a">en ligne</text>
+<text x="89" y="804" font-size="13" text-anchor="middle" fill="#1a1a1a">fil : à confirmer</text>
+<text x="562" y="730" font-size="13" text-anchor="middle" fill="#1a1a1a">18 AWG</text>
+<text x="22" y="864" font-size="13" fill="#1a1a1a">F1 en ligne, près de la fiche de IN1. À pleine charge des deux côtés (5,4 A), F0 peut fondre : rester sous 5 A en tout.</text>
+<rect x="8" y="902" width="884" height="256" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="22" y="928" font-size="17" font-weight="bold" fill="#1a1a1a">Kits v2.1 et v2.2 ensemble</text>
+<rect x="16" y="944" width="288" height="172" rx="4" fill="#e9ebee"/>
+<path d="M388 944 L694 944 L694 1048 L884 1048 L884 1116 L388 1116 Z" fill="#e6f0fb" stroke="#e6f0fb" stroke-width="0" stroke-linejoin="round"/>
+<rect x="766" y="960" width="118" height="60" rx="4" fill="#fdf0dc"/>
+<path d="M88 1038 L548 1038" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M88 1038 L548 1038" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M548 1038 L548 990 L780 990" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M548 1038 L548 990 L780 990" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M548 1038 L548 1086 L780 1086" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M548 1038 L548 1086 L780 1086" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="22" y="1016" width="66" height="44" rx="4" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<text x="55" y="1034" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">12 V</text>
+<text x="55" y="1052" font-size="13" text-anchor="middle" fill="#1a1a1a">batterie</text>
+<rect x="102" y="1018" width="56" height="40" rx="4" fill="#fff" stroke="#1f5fd0" stroke-width="3"/>
+<text x="130" y="1035" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F0</text>
+<text x="130" y="1051" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f5fd0">15 A</text>
+<rect x="176" y="1022" width="54" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="203" y="1043" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">XT60</text>
+<rect x="242" y="1018" width="56" height="40" rx="4" fill="#fff" stroke="#1f5fd0" stroke-width="3"/>
+<text x="270" y="1035" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F3</text>
+<text x="270" y="1051" font-size="14" text-anchor="middle" font-weight="bold" fill="#1f5fd0">15 A</text>
+<rect x="310" y="1012" width="72" height="52" rx="9" fill="#fff" stroke="#555" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="346" y="1004" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">tube AD</text>
+<text x="346" y="1080" font-size="13" text-anchor="middle" fill="#1a1a1a">2 fils</text>
+<path d="M306 1038 L386 1038" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M306 1038 L386 1038" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="396" y="1022" width="56" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="424" y="1043" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">MR30</text>
+<rect x="466" y="1016" width="66" height="44" rx="4" fill="#dff0df" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="499" y="1034" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Pololu</text>
+<text x="499" y="1052" font-size="13" text-anchor="middle" fill="#1a1a1a">5388</text>
+<rect x="564" y="970" width="56" height="40" rx="4" fill="#fff" stroke="#c62828" stroke-width="3"/>
+<text x="592" y="987" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F1</text>
+<text x="592" y="1003" font-size="14" text-anchor="middle" font-weight="bold" fill="#c62828">10 A</text>
+<rect x="564" y="1066" width="56" height="40" rx="4" fill="#fff" stroke="#a5702a" stroke-width="3"/>
+<text x="592" y="1083" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F2</text>
+<text x="592" y="1099" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">5 A</text>
+<rect x="632" y="974" width="54" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="659" y="995" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">XT30</text>
+<rect x="632" y="1070" width="54" height="32" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.8"/>
+<text x="659" y="1091" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">IN1</text>
+<rect x="698" y="964" width="64" height="52" rx="9" fill="#fff" stroke="#555" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="730" y="956" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">tube DEC</text>
+<text x="730" y="1032" font-size="13" text-anchor="middle" fill="#1a1a1a">2 fils</text>
+<path d="M694 990 L766 990" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M694 990 L766 990" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<rect x="770" y="968" width="112" height="44" rx="4" fill="#fff" stroke="#a86a10" stroke-width="1.8"/>
+<text x="826" y="986" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Platine v2.2</text>
+<text x="826" y="1004" font-size="13" text-anchor="middle" fill="#1a1a1a">7,5 A en continu</text>
+<rect x="770" y="1064" width="112" height="44" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="826" y="1082" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Carte principale</text>
+<text x="826" y="1100" font-size="13" text-anchor="middle" fill="#1a1a1a">3 A au plus</text>
+<text x="130" y="1080" font-size="13" text-anchor="middle" fill="#1a1a1a">14 AWG</text>
+<text x="270" y="1080" font-size="13" text-anchor="middle" fill="#1a1a1a">16 AWG</text>
+<text x="424" y="1080" font-size="13" text-anchor="middle" fill="#1a1a1a">16 AWG</text>
+<text x="24" y="962" font-size="13" font-weight="bold" fill="#4a4f55">CÂBLE</text>
+<text x="296" y="962" font-size="13" text-anchor="end" font-weight="bold" fill="#4a4f55">BRIDE, fixe</text>
+<text x="396" y="962" font-size="13" font-weight="bold" fill="#4a4f55">CORPS</text>
+<text x="612" y="1028" font-size="13" text-anchor="middle" fill="#1a1a1a">16 AWG</text>
+<text x="612" y="1059" font-size="13" text-anchor="middle" fill="#1a1a1a">18 AWG</text>
+<text x="22" y="1134" font-size="13" fill="#1a1a1a">F1 : 10 A seulement avec la platine v2.2. Total : 10,5 A en continu.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Alimentation : les quatre montages possibles</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé (sauf la monture v2.0 seule). Un trait représente les deux fils, + et −.</text>
+</svg>

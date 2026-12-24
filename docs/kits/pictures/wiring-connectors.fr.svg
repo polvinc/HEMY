@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1468" viewBox="0 0 900 1468" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
+<title>Connecteurs des kits et des platines : broches, signaux et couleurs</title>
+<rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
+<rect x="8" y="92" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="20" y="114" font-size="14" font-weight="bold" fill="#1a1a1a">Fiche du câble d'alimentation</text>
+<text x="20" y="131" font-size="13" fill="#1a1a1a">XT60H-F, femelle : le côté sous tension</text>
+<text x="20" y="147" font-size="13" fill="#0b3d91">Vu : face où entre l'autre moitié</text>
+<path d="M32.5 223.6 L119.6 223.6 L135.5 239.4 L135.5 260.6 L119.6 276.4 L32.5 276.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="60.24" cy="250" r="11.55" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="60.24" cy="250" r="6.699" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="107.76" cy="250" r="11.55" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="107.76" cy="250" r="6.699" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="60.2" y="288" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="107.8" y="288" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<path d="M271.5 223.6 L184.4 223.6 L168.5 239.4 L168.5 260.6 L184.4 276.4 L271.5 276.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="243.76" cy="250" r="11.22" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="243.76" cy="250" r="6.93" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="196.24" cy="250" r="11.22" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="196.24" cy="250" r="6.93" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="243.8" y="288" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="196.2" y="288" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<text x="84" y="306" font-size="13" text-anchor="middle" fill="#0b3d91">face avant</text>
+<text x="220" y="306" font-size="13" text-anchor="middle" fill="#0b3d91">côté soudure</text>
+<text x="20" y="328" font-size="13" fill="#1a1a1a">+ : rouge, bout carré. − : noir, bout biseauté.</text>
+<rect x="306" y="92" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="318" y="114" font-size="14" font-weight="bold" fill="#1a1a1a">Prise de la bride</text>
+<text x="318" y="131" font-size="13" fill="#1a1a1a">XT60E1-M, mâle</text>
+<text x="318" y="147" font-size="13" fill="#0b3d91">Vu : de l'extérieur, monture au-dessus de la</text>
+<text x="318" y="164" font-size="13" fill="#0b3d91">bride</text>
+<path d="M330.5 230.6 L417.6 230.6 L433.5 246.4 L433.5 267.6 L417.6 283.4 L330.5 283.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="358.24" cy="257" r="8.316" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<path d="M358.2 248.7 L358.2 265.3" fill="none" stroke="#2b2b2b" stroke-width="1.2"/>
+<circle cx="405.76" cy="257" r="8.316" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<path d="M405.8 248.7 L405.8 265.3" fill="none" stroke="#2b2b2b" stroke-width="1.2"/>
+<text x="358.2" y="295" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="405.8" y="295" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<path d="M569.5 230.6 L482.4 230.6 L466.5 246.4 L466.5 267.6 L482.4 283.4 L569.5 283.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="541.76" cy="257" r="11.22" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="541.76" cy="257" r="6.93" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="494.24" cy="257" r="11.22" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="494.24" cy="257" r="6.93" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="541.8" y="295" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="494.2" y="295" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<text x="382" y="313" font-size="13" text-anchor="middle" fill="#0b3d91">face avant</text>
+<text x="518" y="313" font-size="13" text-anchor="middle" fill="#0b3d91">côté soudure</text>
+<text x="318" y="335" font-size="13" fill="#1a1a1a">+ : rouge, bout carré, à monter vers le centre</text>
+<text x="318" y="352" font-size="13" fill="#1a1a1a">de la bride. Le logement accepte aussi la</text>
+<text x="318" y="369" font-size="13" fill="#1a1a1a">prise tournée de 180°.</text>
+<rect x="604" y="92" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="616" y="114" font-size="14" font-weight="bold" fill="#1a1a1a">Carte du fusible d'entrée F3</text>
+<text x="616" y="131" font-size="13" fill="#1a1a1a">trous de 2,0 mm, fils soudés</text>
+<text x="616" y="147" font-size="13" fill="#0b3d91">Vu : côté des composants, marque IN en</text>
+<text x="616" y="164" font-size="13" fill="#0b3d91">haut à gauche</text>
+<rect x="692" y="223" width="134.4" height="113.4" rx="4" fill="#e3f3e6" stroke="#2e7d32" stroke-width="1.8"/>
+<rect x="692" y="251.56" width="134.4" height="56.28" rx="2" fill="#cfe0ff" stroke="#1f5fd0" stroke-width="1.6"/>
+<text x="759.2" y="285.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f5fd0">F3 15 A</text>
+<circle cx="717.62" cy="237.28" r="8" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="717.62" cy="237.28" r="2.4" fill="#333"/>
+<circle cx="800.78" cy="322.12" r="8" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="800.78" cy="322.12" r="2.4" fill="#333"/>
+<text x="734" y="242.3" font-size="14" font-weight="bold" fill="#1a1a1a">IN</text>
+<text x="786.1" y="327.1" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">OUT</text>
+<text x="682" y="235" font-size="13" text-anchor="end" fill="#1a1a1a">fil 4, rouge</text>
+<text x="682" y="252" font-size="13" text-anchor="end" fill="#1a1a1a">vers la XT60</text>
+<text x="834" y="307" font-size="13" fill="#1a1a1a">fil 5,</text>
+<text x="834" y="322" font-size="13" fill="#1a1a1a">rouge,</text>
+<text x="834" y="337" font-size="13" fill="#1a1a1a">au tube</text>
+<text x="616" y="357" font-size="13" fill="#1a1a1a">Les fils entrent par le dos</text>
+<rect x="8" y="412" width="288" height="372" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="20" y="434" font-size="14" font-weight="bold" fill="#1a1a1a">ENTRÉE, moitié de la bride</text>
+<text x="20" y="451" font-size="13" fill="#1a1a1a">MR30-FB, femelle : le côté sous tension</text>
+<text x="20" y="467" font-size="13" fill="#0b3d91">Vu : face où entre l'autre moitié</text>
+<rect x="26.88" y="542.48" width="114.24" height="47.04" rx="23.52" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6"/>
+<path d="M67.4721 558.32 A18.72 18.72 0 1 0 67.4721 573.68 L66.9279 573.68 A18.72 18.72 0 0 0 84 584.72 L117.6 584.72 A18.72 18.72 0 0 0 117.6 547.28 L84 547.28 A18.72 18.72 0 0 0 66.9279 558.32 Z" fill="#ffe08a" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="50.4" cy="566" r="13.92" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="50.4" cy="566" r="8.0736" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="84" cy="566" r="13.92" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="84" cy="566" r="8.0736" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="117.6" cy="566" r="13.92" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="117.6" cy="566" r="8.0736" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="50.4" y="609" font-size="13" text-anchor="middle" font-weight="bold" fill="#b3151b">1 +</text>
+<text x="84" y="609" font-size="13" text-anchor="middle" fill="#4a4f55">vide</text>
+<text x="117.6" y="609" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">3 −</text>
+<rect x="162.88" y="542.48" width="114.24" height="47.04" rx="23.52" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="253.6" cy="566" r="14.4" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="253.6" cy="566" r="9.12" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="220" cy="566" r="14.4" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="220" cy="566" r="9.12" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="186.4" cy="566" r="14.4" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="186.4" cy="566" r="9.12" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="253.6" y="609" font-size="13" text-anchor="middle" font-weight="bold" fill="#b3151b">1 +</text>
+<text x="220" y="609" font-size="13" text-anchor="middle" fill="#4a4f55">vide</text>
+<text x="186.4" y="609" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">3 −</text>
+<text x="84" y="626" font-size="13" text-anchor="middle" fill="#0b3d91">face avant</text>
+<text x="220" y="626" font-size="13" text-anchor="middle" fill="#0b3d91">côté soudure</text>
+<text x="20" y="646" font-size="13" fill="#1a1a1a">Repère : l'étranglement, visible sur la face</text>
+<text x="20" y="663" font-size="13" fill="#1a1a1a">avant seulement. Marquez le + avant de</text>
+<text x="20" y="680" font-size="13" fill="#1a1a1a">souder.</text>
+<rect x="306" y="412" width="288" height="372" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="318" y="434" font-size="14" font-weight="bold" fill="#1a1a1a">ENTRÉE, moitié de la carte à fusibles</text>
+<text x="318" y="451" font-size="13" fill="#1a1a1a">MR30-M, mâle</text>
+<text x="318" y="467" font-size="13" fill="#0b3d91">Vu : face où entre l'autre moitié</text>
+<rect x="324.88" y="542.48" width="114.24" height="47.04" rx="23.52" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6"/>
+<path d="M365.472 558.32 A18.72 18.72 0 1 0 365.472 573.68 L364.928 573.68 A18.72 18.72 0 0 0 382 584.72 L415.6 584.72 A18.72 18.72 0 0 0 415.6 547.28 L382 547.28 A18.72 18.72 0 0 0 364.928 558.32 Z" fill="#8f6a16" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="348.4" cy="566" r="10.0224" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<path d="M348.4 556 L348.4 576" fill="none" stroke="#2b2b2b" stroke-width="1.2"/>
+<circle cx="382" cy="566" r="10.0224" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<path d="M382 556 L382 576" fill="none" stroke="#2b2b2b" stroke-width="1.2"/>
+<circle cx="415.6" cy="566" r="10.0224" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<path d="M415.6 556 L415.6 576" fill="none" stroke="#2b2b2b" stroke-width="1.2"/>
+<text x="348.4" y="609" font-size="13" text-anchor="middle" font-weight="bold" fill="#b3151b">1 +</text>
+<text x="382" y="609" font-size="13" text-anchor="middle" fill="#4a4f55">vide</text>
+<text x="415.6" y="609" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">3 −</text>
+<rect x="460.88" y="542.48" width="114.24" height="47.04" rx="23.52" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="551.6" cy="566" r="14.4" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="551.6" cy="566" r="9.12" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="518" cy="566" r="14.4" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="518" cy="566" r="9.12" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="484.4" cy="566" r="14.4" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="484.4" cy="566" r="9.12" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="551.6" y="609" font-size="13" text-anchor="middle" font-weight="bold" fill="#b3151b">1 +</text>
+<text x="518" y="609" font-size="13" text-anchor="middle" fill="#4a4f55">vide</text>
+<text x="484.4" y="609" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">3 −</text>
+<text x="382" y="626" font-size="13" text-anchor="middle" fill="#0b3d91">face avant</text>
+<text x="518" y="626" font-size="13" text-anchor="middle" fill="#0b3d91">côté soudure</text>
+<text x="318" y="646" font-size="13" fill="#1a1a1a">Repère : l'étranglement, visible sur la face</text>
+<text x="318" y="663" font-size="13" fill="#1a1a1a">avant seulement. Marquez le + avant de</text>
+<text x="318" y="680" font-size="13" fill="#1a1a1a">souder.</text>
+<rect x="604" y="412" width="288" height="372" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="616" y="434" font-size="14" font-weight="bold" fill="#1a1a1a">Carte à fusibles</text>
+<text x="616" y="451" font-size="13" fill="#1a1a1a">trous de 2,0 mm (SADDLE, IN) et de 1,5 mm</text>
+<text x="616" y="468" font-size="13" fill="#1a1a1a">(IN1), fils soudés</text>
+<text x="616" y="484" font-size="13" fill="#0b3d91">Vu : composants vers vous, fusibles en bas,</text>
+<text x="616" y="501" font-size="13" fill="#0b3d91">les six pastilles sur le bord gauche</text>
+<rect x="724" y="545.5" width="158" height="142" rx="4" fill="#e3f3e6" stroke="#2e7d32" stroke-width="1.8"/>
+<path d="M696 557.5 L728 557.5" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M696 557.5 L728 557.5" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="734" cy="557.5" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="557.5" r="2.4" fill="#333"/>
+<text x="678" y="562.5" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">IN1 +</text>
+<circle cx="694" cy="557.5" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="694" y="562.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">11</text>
+<path d="M696 581.1 L728 581.1" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<rect x="728" y="575.1" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="581.1" r="2.4" fill="#333"/>
+<text x="678" y="586.1" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">IN1 −</text>
+<circle cx="694" cy="581.1" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="694" y="585.7" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">12</text>
+<path d="M696 604.7 L728 604.7" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M696 604.7 L728 604.7" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="734" cy="604.7" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="604.7" r="2.4" fill="#333"/>
+<text x="678" y="609.7" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">IN +</text>
+<circle cx="694" cy="604.7" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="694" y="609.3" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">7</text>
+<path d="M696 628.3 L728 628.3" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<rect x="728" y="622.3" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="628.3" r="2.4" fill="#333"/>
+<text x="678" y="633.3" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">IN −</text>
+<circle cx="694" cy="628.3" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="694" y="632.9" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">8</text>
+<path d="M696 651.9 L728 651.9" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<rect x="728" y="645.9" width="12" height="12" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="651.9" r="2.4" fill="#333"/>
+<text x="678" y="656.9" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">SADDLE −</text>
+<circle cx="694" cy="651.9" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="694" y="656.5" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">10</text>
+<path d="M696 675.5 L728 675.5" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M696 675.5 L728 675.5" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="734" cy="675.5" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="675.5" r="2.4" fill="#333"/>
+<text x="678" y="680.5" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">SADDLE +</text>
+<circle cx="694" cy="675.5" r="11" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/>
+<text x="694" y="680.1" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">9</text>
+<rect x="748" y="633.5" width="70" height="48" rx="3" fill="#fff" stroke="#c62828" stroke-width="2.4"/>
+<text x="783" y="653.5" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F1</text>
+<text x="783" y="671.5" font-size="13" text-anchor="middle" font-weight="bold" fill="#c62828">3 ou 10 A</text>
+<rect x="824" y="633.5" width="52" height="48" rx="3" fill="#fff" stroke="#a5702a" stroke-width="2.4"/>
+<text x="850" y="653.5" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">F2</text>
+<text x="850" y="671.5" font-size="13" text-anchor="middle" font-weight="bold" fill="#a5702a">5 A</text>
+<text x="812" y="577.5" font-size="13" text-anchor="middle" fill="#1a1a1a">arrivée du courant :</text>
+<text x="812" y="594.5" font-size="13" text-anchor="middle" fill="#1a1a1a">contact de droite</text>
+<text x="812" y="611.5" font-size="13" text-anchor="middle" fill="#1a1a1a">de chaque fusible</text>
+<text x="616" y="705.5" font-size="13" font-weight="bold" fill="#b3151b">F1 : 3 A avec la platine v2.0, 10 A</text>
+<text x="616" y="722.5" font-size="13" font-weight="bold" fill="#b3151b">seulement avec la v2.2.</text>
+<text x="616" y="740.5" font-size="13" fill="#1a1a1a">IN : paire ENTRÉE (batterie). IN1 : vers la</text>
+<text x="616" y="757.5" font-size="13" fill="#1a1a1a">carte principale. SADDLE : paire PLATINE.</text>
+<text x="616" y="774.5" font-size="13" fill="#1a1a1a">Ne confondez pas IN et IN1.</text>
+<rect x="8" y="798" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="20" y="820" font-size="14" font-weight="bold" fill="#1a1a1a">PLATINE, moitié alimentation</text>
+<text x="20" y="837" font-size="13" fill="#1a1a1a">XT30U-F, femelle : le côté sous tension</text>
+<text x="20" y="853" font-size="13" fill="#0b3d91">Vu : face où entre l'autre moitié</text>
+<path d="M36.1 931.6 L117.3 931.6 L131.9 946.2 L131.9 965.8 L117.3 980.4 L36.1 980.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="60.5" cy="956" r="16.45" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="60.5" cy="956" r="9.541" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="107.5" cy="956" r="16.45" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="107.5" cy="956" r="9.541" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="60.5" y="994" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="107.5" y="994" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<path d="M267.9 931.6 L186.7 931.6 L172.1 946.2 L172.1 965.8 L186.7 980.4 L267.9 980.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="243.5" cy="956" r="15.98" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="243.5" cy="956" r="9.87" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="196.5" cy="956" r="15.98" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="196.5" cy="956" r="9.87" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="243.5" y="994" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="196.5" y="994" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<text x="84" y="1012" font-size="13" text-anchor="middle" fill="#0b3d91">face avant</text>
+<text x="220" y="1012" font-size="13" text-anchor="middle" fill="#0b3d91">côté soudure</text>
+<text x="20" y="1034" font-size="13" fill="#1a1a1a">+ : rouge, bout carré. − : noir, bout biseauté.</text>
+<rect x="306" y="798" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="318" y="820" font-size="14" font-weight="bold" fill="#1a1a1a">PLATINE, moitié platine</text>
+<text x="318" y="837" font-size="13" fill="#1a1a1a">XT30U-M, mâle</text>
+<text x="318" y="853" font-size="13" fill="#0b3d91">Vu : face où entre l'autre moitié</text>
+<path d="M334.1 931.6 L415.3 931.6 L429.9 946.2 L429.9 965.8 L415.3 980.4 L334.1 980.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="358.5" cy="956" r="11.844" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<path d="M358.5 944.2 L358.5 967.8" fill="none" stroke="#2b2b2b" stroke-width="1.2"/>
+<circle cx="405.5" cy="956" r="11.844" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<path d="M405.5 944.2 L405.5 967.8" fill="none" stroke="#2b2b2b" stroke-width="1.2"/>
+<text x="358.5" y="994" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="405.5" y="994" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<path d="M565.9 931.6 L484.7 931.6 L470.1 946.2 L470.1 965.8 L484.7 980.4 L565.9 980.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="541.5" cy="956" r="15.98" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="541.5" cy="956" r="9.87" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="494.5" cy="956" r="15.98" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="494.5" cy="956" r="9.87" fill="#fff3cf" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="541.5" y="994" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="494.5" y="994" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<text x="382" y="1012" font-size="13" text-anchor="middle" fill="#0b3d91">face avant</text>
+<text x="518" y="1012" font-size="13" text-anchor="middle" fill="#0b3d91">côté soudure</text>
+<text x="318" y="1034" font-size="13" fill="#1a1a1a">+ : rouge, bout carré. − : noir, bout biseauté.</text>
+<rect x="604" y="798" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="616" y="820" font-size="14" font-weight="bold" fill="#1a1a1a">Carte 12 V de la platine v2.2</text>
+<text x="616" y="837" font-size="13" fill="#1a1a1a">trous de 2,0 mm, fils soudés</text>
+<text x="616" y="853" font-size="13" fill="#0b3d91">Vu : dessus, bord avant (prises) vers vous</text>
+<path d="M625 983.6 L625 931.6 L716 931.6 L716 916 L809.6 916 L809.6 931.6 L871.5 931.6 L871.5 1007.5 L719.7 1007.5 L719.7 983.6 Z" fill="#e3f3e6" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="640.64" y="976.32" width="69.68" height="48" rx="2" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.4"/>
+<rect x="740.48" y="976.32" width="46.8" height="48" rx="2" fill="#666" stroke="#2b2b2b" stroke-width="1.4"/>
+<rect x="808.08" y="976.32" width="46.8" height="48" rx="2" fill="#666" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="675.5" y="1004.3" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">XT60</text>
+<text x="763.9" y="1004.3" font-size="14" text-anchor="middle" font-weight="bold" fill="#fff">J3</text>
+<text x="831.5" y="1004.3" font-size="14" text-anchor="middle" font-weight="bold" fill="#fff">J4</text>
+<rect x="649.76" y="938.12" width="14" height="14" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="656.76" cy="945.12" r="2.4" fill="#333"/>
+<circle cx="694.2" cy="945.12" r="7" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="694.2" cy="945.12" r="2.4" fill="#333"/>
+<circle cx="750.36" cy="926.4" r="7" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="750.36" cy="926.4" r="2.4" fill="#333"/>
+<circle cx="774.28" cy="926.4" r="7" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="774.28" cy="926.4" r="2.4" fill="#333"/>
+<rect x="758.88" y="955.72" width="10" height="10" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="763.88" cy="960.72" r="2.4" fill="#333"/>
+<rect x="826.48" y="955.72" width="10" height="10" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="831.48" cy="960.72" r="2.4" fill="#333"/>
+<text x="712.9" y="919.1" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">W1 +</text>
+<text x="813.8" y="919.1" font-size="14" font-weight="bold" fill="#1a1a1a">W2 −</text>
+<path d="M715 923.3 L742 923.3" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M782.6 923.3 L810.7 923.3" fill="none" stroke="#333" stroke-width="1.2"/>
+<text x="656.8" y="965.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">+</text>
+<text x="694.2" y="965.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<text x="773.9" y="965.7" font-size="15" font-weight="bold" fill="#1a1a1a">+</text>
+<text x="841.5" y="965.7" font-size="15" font-weight="bold" fill="#1a1a1a">+</text>
+<text x="616" y="1056" font-size="13" fill="#1a1a1a">W1 : rouge, à gauche. W2 : noir, à droite.</text>
+<rect x="8" y="1118" width="288" height="330" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="20" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Sorties de la platine v2.2</text>
+<text x="20" y="1157" font-size="13" fill="#0b3d91">Vu : de l'extérieur. XT60PW-F femelle, deux</text>
+<text x="20" y="1174" font-size="13" fill="#0b3d91">jacks 5,5 × 2,1 mm</text>
+<path d="M36.32 1253.6 L101.28 1253.6 A22.4 22.4 0 0 1 101.28 1298.4 L36.32 1298.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6"/>
+<circle cx="59.84" cy="1276" r="9.8" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="59.84" cy="1276" r="5.684" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="100.16" cy="1276" r="9.8" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="100.16" cy="1276" r="5.684" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="59.8" y="1318" font-size="17" text-anchor="middle" font-weight="bold" fill="#b3151b">+</text>
+<text x="100.2" y="1318" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">−</text>
+<rect x="154" y="1250" width="52" height="52" rx="4" fill="#555" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="180" cy="1276" r="17" fill="#cfcfcf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="180" cy="1276" r="13" fill="#222" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="180" cy="1276" r="5" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="180" y="1318" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">J3</text>
+<rect x="222" y="1250" width="52" height="52" rx="4" fill="#555" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="248" cy="1276" r="17" fill="#cfcfcf" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="248" cy="1276" r="13" fill="#222" stroke="#2b2b2b" stroke-width="1.4"/>
+<circle cx="248" cy="1276" r="5" fill="#e0b23c" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="248" y="1318" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">J4</text>
+<text x="80" y="1336" font-size="14" text-anchor="middle" font-weight="bold" fill="#1a1a1a">J2</text>
+<text x="214" y="1336" font-size="13" text-anchor="middle" fill="#1a1a1a">centre +, corps −</text>
+<text x="20" y="1358" font-size="13" fill="#1a1a1a">F4 (J3) et F5 (J4) : 5 A, soudés, 4 A au plus</text>
+<text x="20" y="1375" font-size="13" fill="#1a1a1a">par jack. La XT60 n'a que F1.</text>
+<rect x="306" y="1118" width="288" height="330" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="318" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Carte USB de la platine v2.2</text>
+<text x="318" y="1157" font-size="13" fill="#1a1a1a">trous de 0,9 mm, au pas de 2,0 mm, fils</text>
+<text x="318" y="1174" font-size="13" fill="#1a1a1a">soudés</text>
+<text x="318" y="1190" font-size="13" fill="#0b3d91">Vu : composants vers vous, prise USB-C</text>
+<text x="318" y="1207" font-size="13" fill="#0b3d91">devant, rangée de pastilles à gauche</text>
+<rect x="404" y="1255.5" width="178" height="142" rx="4" fill="#e3f3e6" stroke="#2e7d32" stroke-width="1.8"/>
+<path d="M372 1268.5 L412 1268.5" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M372 1268.5 L412 1268.5" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="418" cy="1268.5" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="418" cy="1268.5" r="2.4" fill="#333"/>
+<text x="430" y="1273.5" font-size="13" font-weight="bold" fill="#1a1a1a">P5 +5V</text>
+<text x="364" y="1273.5" font-size="13" text-anchor="end" fill="#1a1a1a">rouge</text>
+<path d="M372 1291 L412 1291" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M372 1291 L412 1291" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="418" cy="1291" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="418" cy="1291" r="2.4" fill="#333"/>
+<text x="430" y="1296" font-size="13" font-weight="bold" fill="#1a1a1a">P4 D-</text>
+<text x="364" y="1296" font-size="13" text-anchor="end" fill="#1a1a1a">blanc</text>
+<path d="M372 1313.5 L412 1313.5" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M372 1313.5 L412 1313.5" fill="none" stroke="#1f9d4d" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="418" cy="1313.5" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="418" cy="1313.5" r="2.4" fill="#333"/>
+<text x="430" y="1318.5" font-size="13" font-weight="bold" fill="#1a1a1a">P3 D+</text>
+<text x="364" y="1318.5" font-size="13" text-anchor="end" fill="#1a1a1a">vert</text>
+<path d="M372 1336 L412 1336" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="418" cy="1336" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="418" cy="1336" r="2.4" fill="#333"/>
+<text x="430" y="1341" font-size="13" font-weight="bold" fill="#1a1a1a">P2 GND</text>
+<text x="364" y="1341" font-size="13" text-anchor="end" fill="#1a1a1a">noir</text>
+<path d="M372 1358.5 L412 1358.5" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+<path d="M372 1358.5 L412 1358.5" fill="none" stroke="#b9bec4" stroke-width="5" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="418" cy="1358.5" r="6" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="418" cy="1358.5" r="2.4" fill="#333"/>
+<text x="430" y="1363.5" font-size="13" font-weight="bold" fill="#1a1a1a">P1 BRAID</text>
+<text x="364" y="1363.5" font-size="13" text-anchor="end" fill="#1a1a1a">tresse</text>
+<rect x="462" y="1375.5" width="62" height="32" rx="5" fill="#d9dde1" stroke="#2b2b2b" stroke-width="1.4"/>
+<text x="493" y="1396.5" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">USB-C</text>
+<text x="318" y="1403.5" font-size="13" fill="#0b3d91">avant (prise)</text>
+<rect x="604" y="1118" width="288" height="330" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
+<text x="616" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Ancienne platine v2.0 (PCB07), H1</text>
+<text x="616" y="1157" font-size="13" fill="#1a1a1a">2 × 3 trous, pas de 2,54 mm, au dos de la</text>
+<text x="616" y="1174" font-size="13" fill="#1a1a1a">carte</text>
+<text x="616" y="1190" font-size="13" fill="#0b3d91">Vu : dos de la carte, prises vers le bas</text>
+<rect x="716" y="1253" width="68" height="98" rx="4" fill="#e3f3e6" stroke="#2e7d32" stroke-width="1.8"/>
+<rect x="727" y="1264" width="14" height="14" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="1271" r="2.4" fill="#333"/>
+<text x="708" y="1276" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">1 : masse</text>
+<circle cx="766" cy="1271" r="7" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="766" cy="1271" r="2.4" fill="#333"/>
+<text x="792" y="1276" font-size="14" font-weight="bold" fill="#1a1a1a">2 : masse</text>
+<circle cx="734" cy="1302" r="7" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="1302" r="2.4" fill="#333"/>
+<text x="708" y="1307" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">3 : D+</text>
+<circle cx="766" cy="1302" r="7" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="766" cy="1302" r="2.4" fill="#333"/>
+<text x="792" y="1307" font-size="14" font-weight="bold" fill="#b3151b">4 : +12 V</text>
+<circle cx="734" cy="1333" r="7" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="734" cy="1333" r="2.4" fill="#333"/>
+<text x="708" y="1338" font-size="14" text-anchor="end" font-weight="bold" fill="#1a1a1a">5 : +5 V</text>
+<circle cx="766" cy="1333" r="7" fill="#ffd95a" stroke="#333" stroke-width="1.4"/>
+<circle cx="766" cy="1333" r="2.4" fill="#333"/>
+<text x="792" y="1338" font-size="14" font-weight="bold" fill="#1a1a1a">6 : D−</text>
+<text x="616" y="1371" font-size="13" fill="#1a1a1a">Le +12 V (4) touche presque l'USB. Fils</text>
+<text x="616" y="1388" font-size="13" fill="#1a1a1a">blanc et noir : lequel est le +, à confirmer.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Connecteurs des kits et des platines : broches, signaux et couleurs</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Les dessins ne sont pas à l'échelle. Couleurs des kits v2.1 et v2.2.</text>
+</svg>
