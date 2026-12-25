@@ -83,7 +83,7 @@ Do this **without a telescope**, once the mount is assembled, wired and flashed.
 6. Put the mount in its home position: saddle above the mount, its groove pointing at the celestial pole. In the OnStep web page, click **Home (Reset)**, or send `:hF#`. With [kit v2.5](kits/v2.5-homing.md#6-check-the-flags), follow its guide instead.
 7. Start tracking. This switches the motors on, and you should hear the RA brake release. Before that, the direction buttons do nothing.
 8. Move RA slowly in both directions, then DEC. The right axis must move, in the right direction, and stop when you release the button.
-9. Slew each axis at full speed and watch the cables. The RA software limits are wide (±360°), so they do not protect the cables. With kit v2.1, set `HEMY_KIT_BASE_FLANGE` to `ON`: the limits become ±180°. In all cases, keep the meridian limits at 15° or less, never more: they are what stops RA first, about 105° from home with the standard 15°.
+9. Slew each axis at full speed and watch the cables. The RA software limits are ±180° in hour angle, so they still leave 270° on one side of home and do not protect the cables on that side. With kit v2.1, set `HEMY_KIT_BASE_FLANGE` to `ON`. In all cases, keep the meridian limits at 15° or less, never more: they are what stops RA first, about 105° from home with the standard 15°.
 10. Switch the mount off. The RA brake must hold the axis. DEC has no brake: only friction holds it.
 
 The holding torque of the RA brake has not been measured yet. The test to do is described in the [improvement notes](../analysis/PROPOSITIONS.md) (item S2, in French). Until it is done, keep to the [payload limit](../README.md#limits-and-safety).

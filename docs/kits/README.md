@@ -89,7 +89,7 @@ Kits v2.1, v2.2, v2.3 and v2.5 use the same firmware as v2.0. Four settings at t
 
 | Line | Set it to | When |
 |---|---|---|
-| `HEMY_KIT_BASE_FLANGE` | `ON` | Kit v2.1 is fitted. The RA limits become ±180° in hour angle, because a cable twists in the axis. Also keep the meridian limits at **15° or less, never more**: see the [v2.1 guide](v2.1-base-flange.md#firmware) |
+| `HEMY_KIT_BASE_FLANGE` | `ON` | Kit v2.1 is fitted. The RA limits are ±180° in hour angle, because a cable twists in the axis. Also keep the meridian limits at **15° or less, never more**: see the [v2.1 guide](v2.1-base-flange.md#firmware) |
 | `HEMY_USB_FULL_SPEED` | `ON` | Any saddle harness is plugged into the main board, old or new. USB then runs at 12 Mbit/s, and both USB sockets should work, **one computer at a time**. Read the [USB section](../v2/Wiring.md#usb) first |
 | `HEMY_KIT_QUIET` | `1`, `2` or `3` | Kit v2.3. The value depends on your motors: see the [guide](v2.3-quiet.md) |
 | `HEMY_KIT_HOMING` | `ON` | Kit v2.5 is fitted, with **both** sensors connected. Never without them: after **Home (Reset)**, both axes could turn by about 160° |

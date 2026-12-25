@@ -23,7 +23,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 810 EUR with motors and end switches.
   - It does **not** raise the payload of the mount.
 - [KStars and Ekos guide](software/kstars.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
-- Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default and the firmware then behaves as before. They compile, but they have not been tested on a mount.
+- Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
 - Workshop plans, in English and in French: [base flange](hardware/drawings/v2.1) of kit v2.1, [saddle](hardware/drawings/v2.2) of kit v2.2 and [counterweight plate](hardware/drawings/v2.6) of kit v2.6.
 - [Wiring diagram](docs/kits/wiring.md) of kits v2.1 and v2.2, with a PDF to print, in English and in French.
 - [Documentation index](docs/README.md), with the checks for the first power-up and the first night.
@@ -33,13 +33,14 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Changed
 
-- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 66 [tests on a simulated mount](software/tests/mount/README.md), of which 52 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
+- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 75 [tests on a simulated mount](software/tests/mount/README.md), of which 60 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
   - **a goto to a target that has passed the meridian changes side,** as Ekos expects for its meridian flip. Before, the mount stayed on its side and stopped one hour later (`MFLIP_GOTO_PAST_MERIDIAN`);
   - after a stop at the meridian limit or at the overhead limit, a goto, a park or a move to home may leave the limit. Before, they were all stopped at once. A goto also goes around the 80° limit when its way would pass above it;
+  - **RA no longer turns the wrong way round.** The RA limits are ±180° instead of ±360° on every mount. With ±360°, a sync just after the stop at the meridian limit, then a goto, could turn RA further past the meridian. The firmware now refuses such a turn even if the old limits are still in its memory;
   - a park asked for during a goto or a move is done once the axes have stopped. Before, it was refused without a word, and the mount stayed unparked. A power cut during a park no longer makes the next goto end as a park;
   - a guiding pulse that met a faster move could make an axis run on and ignore the stop: this cannot happen any more, and a late pulse no longer stops a goto;
   - a stop during a park or a move to home leaves tracking off;
-  - one bad read of the settings memory no longer wipes all the settings, and a memory that stops answering during a move no longer delays the stop command;
+  - one bad read of the settings memory no longer wipes all the settings, and a memory that stops answering during a move no longer delays the stop command. What could not be written is written later;
   - GPS: no more lost data, the right altitude, and no change of place or time while a program uses the mount;
   - `:Te#` answers `0` when tracking cannot start, four-digit years are read well, and a homing is shown as a movement;
   - moves with the direction buttons: 120 s at most instead of 30 s, but never more than 60° (`GUIDE_ANGLE_LIMIT`);
@@ -87,7 +88,7 @@ These settings compile, but they have not been tested on a mount. Flash the firm
 - The motors stay off until you start tracking or launch a goto. **DEC has no brake: balance the tube.**
 - Slew speed reduced from 2.5 to 2.0°/s, to keep enough torque under 12 V. A mount that was already flashed can keep its old speed: send `:SX93,3#`, then check with `:GX97#`.
 - Motor current: 800 mA for tracking and 1000 mA for slews, instead of 1000 mA for both.
-- Guide commands are limited to 30 s instead of 120 s (`GUIDE_TIME_LIMIT`).
+- Guide commands are limited to 30 s instead of 120 s (`GUIDE_TIME_LIMIT`). Changed again since: see above.
 
 ### Guides
 

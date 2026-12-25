@@ -64,7 +64,7 @@ Les prix du BOM sont **par pièce** : le total réel est de **819 à 847 $** par
 
 ## 5. Ordre conseillé
 
-1. **Tout de suite, gratuit :** S2 (limite de 20 N·m), limites AD à ±180° (option `HEMY_KIT_BASE_FLANGE` de `Config.h`). **Déjà fait dans le dépôt :** S3 et S8 (consignes dans les guides), S11, P2, `GUIDE_TIME_LIMIT` à 30 ; à flasher sur chaque monture.
+1. **Tout de suite, gratuit :** S2 (limite de 20 N·m), **Déjà fait dans le dépôt :** limites AD à ±180° sur toutes les montures, S3 et S8 (consignes dans les guides), S11, P2, mouvements aux boutons limités à 60° et 120 s (`GUIDE_ANGLE_LIMIT`, `GUIDE_TIME_LIMIT`) ; à flasher sur chaque monture.
 2. **Une séance d'essais sans télescope :** rapport 100 ou 101, tenue du frein, frottement frein ouvert, couple de décrochage. Elle dit s'il faut le moteur et le contrepoids.
 3. **Une seule ouverture du côté AD :** S1, S6, S7, et P1 si l'essai le justifie. Puis refaire l'essai du frein.
 4. **Une séance électronique :** S4, S5, S9, S10.

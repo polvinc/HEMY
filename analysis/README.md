@@ -59,7 +59,7 @@ Avec les anciens réglages, les limites ne s'activaient qu'au premier goto, à l
 - **Changé, les trois ensemble :** `LIMIT_STRICT ON`, `TRACK_AUTOSTART OFF`, `TIME_LOCATION_SOURCE_FALLBACK OFF`. Le firmware compile ; il n'a pas été essayé sur une monture.
 - **À l'usage :** aucun mouvement tant que la date et l'heure ne sont pas connues, par le GPS ou par l'application. Le suivi se lance à la main ou par un goto.
 - **Attention, DEC :** les moteurs restent maintenant coupés jusqu'à la première commande. L'axe AD est tenu par son frein, l'axe DEC seulement par son frottement. Équilibrer le tube en DEC, ou le tenir jusqu'au départ du suivi.
-- **Changé aussi :** `GUIDE_TIME_LIMIT` à 30 s, vitesse de pointage à 2°/s, `IRUN` à 800 mA avec `IGOTO` à 1000 mA sur les deux axes. Compilé, non essayé sur une monture.
+- **Changé aussi :** `GUIDE_TIME_LIMIT` à 30 s (depuis le 25 décembre 2026 : 120 s, mais 60° au plus, voir `GUIDE_ANGLE_LIMIT`), vitesse de pointage à 2°/s, `IRUN` à 800 mA avec `IGOTO` à 1000 mA sur les deux axes. Compilé, non essayé sur une monture.
 
 ### 4. Le frein AD s'ouvre brièvement à la mise sous tension
 

@@ -153,7 +153,7 @@ The limits are active as soon as the date and time are known. Before that, nothi
 A target that has passed the meridian is reached from the other side of the mount: this is the meridian flip. A goto goes around the overhead limit when its way would pass above it. When tracking has stopped at a limit, a goto or a park may leave it, but not go further. The direction buttons are different: a second press can still move the mount further into the zone above 80°, so look at the tube.
 
 > [!WARNING]
-> The limits only know the position that the firmware believes. They are wrong if the mount was not in its home position when you reset it. The RA axis can also turn by ±360°, so the limits do not protect the cables. Watch the cables during the first slews.
+> The limits only know the position that the firmware believes. They are wrong if the mount was not in its home position when you reset it. The RA limits (±180° in hour angle) leave 270° on one side of home, where only the meridian limit stops the axis earlier. Watch the cables during the first slews.
 
 ### Home position and direction of the axes
 
@@ -229,7 +229,7 @@ Four settings at the top of the file. For a plain v2.0 mount, leave them as they
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `HEMY_KIT_BASE_FLANGE` | `OFF` | `ON` with the [v2.1 base flange](../docs/kits/v2.1-base-flange.md): the RA limits become ±180° in hour angle. Keep the meridian limits at 15° too: see the guide of the kit |
+| `HEMY_KIT_BASE_FLANGE` | `OFF` | `ON` with the [v2.1 base flange](../docs/kits/v2.1-base-flange.md): the RA limits are ±180° in hour angle, whatever is written further down. Keep the meridian limits at 15° too: see the guide of the kit |
 | `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../docs/v2/Wiring.md#usb) before you try it |
 | `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [v2.3 quiet kit](../docs/kits/v2.3-quiet.md). The value depends on your motors |
 | `HEMY_KIT_HOMING` | `OFF` | `ON` with the [v2.5 homing kit](../docs/kits/v2.5-homing.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
@@ -266,7 +266,7 @@ The reduction of 350 assumes that the reducer is an exact 100:1. It could be 101
 | `PARK_STRICT` | `ON` | **Un-Park** works only on a parked mount. Otherwise it could bring back an old park position |
 | `MFLIP_GOTO_PAST_MERIDIAN` | `ON` | A goto to a target that has passed the meridian changes side, as Ekos expects |
 | `PIER_SIDE_SYNC_CHANGE_SIDES` | `OFF` | A sync near the meridian does not change the side that the mount believes |
-| `AXIS1_LIMIT_MIN`, `AXIS1_LIMIT_MAX` | −360, 360 | Range of RA, in degrees. The [improvement notes](../analysis/PROPOSITIONS.md) advise −180 and 180, to protect the cables: `HEMY_KIT_BASE_FLANGE` set to `ON` does it |
+| `AXIS1_LIMIT_MIN`, `AXIS1_LIMIT_MAX` | −180, 180 | Range of RA, in degrees of hour angle. Never more: with the ±360 of before, RA could turn the wrong way round, past the meridian, for example with a goto after a sync near the meridian limit |
 | `AXIS2_LIMIT_MIN`, `AXIS2_LIMIT_MAX` | −90, 90 | Range of DEC, in degrees |
 
 Keep the first three together: they were chosen as a set.

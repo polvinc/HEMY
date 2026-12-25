@@ -89,7 +89,7 @@ Les kits v2.1, v2.2, v2.3 et v2.5 utilisent le même firmware que la v2.0. Quatr
 
 | Ligne | Valeur à mettre | Quand |
 |---|---|---|
-| `HEMY_KIT_BASE_FLANGE` | `ON` | Le kit v2.1 est monté. Les limites AD passent à ±180° en angle horaire, car un câble se tord dans l'axe. Gardez aussi les limites de méridien à **15° ou moins, jamais plus** : voir le [guide v2.1](v2.1-base-flange.fr.md#firmware) |
+| `HEMY_KIT_BASE_FLANGE` | `ON` | Le kit v2.1 est monté. Les limites AD sont de ±180° en angle horaire, car un câble se tord dans l'axe. Gardez aussi les limites de méridien à **15° ou moins, jamais plus** : voir le [guide v2.1](v2.1-base-flange.fr.md#firmware) |
 | `HEMY_USB_FULL_SPEED` | `ON` | Un faisceau de platine est branché sur la carte principale, ancien ou nouveau. L'USB fonctionne alors à 12 Mbit/s, et les deux prises USB devraient marcher, **un seul ordinateur à la fois**. Lisez d'abord la [section USB](../v2/Wiring.md#usb) (en anglais) |
 | `HEMY_KIT_QUIET` | `1`, `2` ou `3` | Kit v2.3. La valeur dépend de vos moteurs : voir le [guide](v2.3-quiet.fr.md) |
 | `HEMY_KIT_HOMING` | `ON` | Le kit v2.5 est monté, avec ses **deux** capteurs branchés. Jamais sans eux : après **Home (Reset)**, les deux axes pourraient tourner d'environ 160° |
