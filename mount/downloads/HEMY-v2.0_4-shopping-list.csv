@@ -18,12 +18,12 @@ AliExpress,C12,3,3,"Hex spacer M3, female-female","19 mm, 5 mm across flats",< $
 AliExpress,C13,3,3,"Hex spacer M3, female-female",8 mm,< $1,https://fr.aliexpress.com/item/1005006049595637.html
 AliExpress,C21,1,1,Option: viewfinder support,Neewer LS-15 type,$16,https://fr.aliexpress.com/item/1005005998174975.html
 AliExpress,PCB02,1,1,Option: Wi-Fi module LilyGO,T-01 C3. Not ESP-01S,$6,https://fr.aliexpress.com/item/1005007250044931.html
-AliExpress,C16,1,1,"Option: Wi-Fi cable, U.FL to RP-SMA female","15 cm. Same family as the antenna C19, not plain SMA: see the antenna pair",$2,https://fr.aliexpress.com/item/32806195194.html
+AliExpress,C16,1,1,"Option: Wi-Fi cable, U.FL to SMA female","15 cm, plain SMA, not RP-SMA: see the antenna pair",$2,https://fr.aliexpress.com/item/32806195194.html
 Farnell,PCB06,2,2,Motor driver TMC5160 SilentStepStick,"version 1.4 or 1.5, not 1.3",$14,https://ch.farnell.com/en-CH/trinamic/tmc5160-silentstepstick/breakout-brd-stepper-motor-ctrl/dp/3019059
 Farnell,C14,1,1,"Carrying handle, steel","Mentor 3270.0883, 88 mm between holes",$15,https://ie.farnell.com/mentor/3270-0883/handle-steel-88mm-ctrs-black/dp/4216398
 Farnell,E01,1,1,"Power switch, PS1",Multicomp 4US1R102M7RN,$3.14,https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227
 RS,C17,1,1,"GPS antenna 25 x 25 mm, U.FL cable",TE 2108852-1,$17,https://uk.rs-online.com/web/p/gps-antennas/2351412
-RS,C19,1,1,"Option: Wi-Fi antenna 2.4 GHz, right angle",It is RP-SMA: see the antenna pair,$17,https://uk.rs-online.com/web/p/wifi-antennas/1248672
+RS,C19,1,1,"Option: Wi-Fi antenna 2.4 GHz, right angle","Taoglas GW.26.0112, plain SMA male, not RP-SMA: see the antenna pair",$10,https://fr.rs-online.com/web/p/antennes-wifi/0736629
 SparkFun,PCB04,1,1,Processor MicroMod Teensy,DEV-16402. Not a Teensy 4.0 or 4.1,$21,https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html
 LCSC,E02,5,1,"12 V jack, DC1","DC-005-5A-2.0, for a 5.5 x 2.1 mm plug",$0.23,https://www.lcsc.com/product-detail/C381116.html
 LCSC,E03,2,2,"Screw terminals, MOT1 and MOT2","DB125-2.54-4P-GN-S: 4 ways, 2.54 mm",$0.46,https://www.lcsc.com/product-detail/C918122.html

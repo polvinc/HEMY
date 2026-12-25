@@ -29,7 +29,7 @@ Do it twice, **without a telescope**:
 7. Start tracking: in your program, on the web page, or with `:Te#`. It does not start by itself. This switches the motors on, and you should hear the RA brake release. Before that, the direction buttons do nothing.
 8. Move RA slowly in both directions, then DEC.
    - The right axis must move, and stop when you release the button.
-   - **Is the direction right?** See it once the mount is on its base. Stand behind the mount and look at the pole. From the home position, the **West** button must turn the saddle to your **left**. Bring RA back. Then the **South** button must turn the front of the saddle, the end towards the pole, to your **left**. In the southern hemisphere, use West, then North: both must turn to your **right**. (Read in the firmware, not tried on a mount.)
+   - **Is the direction right?** See it once the mount is on its base. Stand behind the mount and look at the pole. From the home position, the **West** button must turn the saddle to your **left**. Bring RA back. Then the **South** button must turn the front of the saddle, the end towards the pole, to your **left**. In the southern hemisphere, use West, then North: both must turn to your **right**. (Read in the firmware. The author thinks, from memory, that West is right. Nobody has checked South, nor the southern hemisphere.)
    - If the direction is wrong, change `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) to `ON` in `Config.h` and flash again.
    - Watch both belts for several turns of the pulleys. They must stay centred and must not jump.
 9. Slew each axis at full speed and watch the cables.

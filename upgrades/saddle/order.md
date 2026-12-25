@@ -36,7 +36,7 @@ Do this with the **old saddle off**: follow the [rules for every kit](../rules.m
 2 models, 3 pieces. [Download the zip](downloads/HEMY-Saddle-kit_NOT-TESTED_1-machining.zip?raw=true)
 
 > [!WARNING]
-> **SD-01 holds the telescope: 7075-T6 only, never 6061.** In 6061-T6 it could start to bend: see the [margins](README.md#metal-7075-t6-only).
+> **SD-01 holds the telescope: 7075-T6 only, never 6061.** In 6061-T6 it could start to bend: see the [margins](README.md#metal-7075-t6-only). JLCCNC selects `Aluminum 6061` by default: change it to 7075 for SD-01. The text to paste below asks for the exact metal, 7075-T6: do not leave it out.
 
 <!-- zip: 1-machining -->
 | | Ref | Qty | Part | Material | Size, mm | Text for the shop | Files |

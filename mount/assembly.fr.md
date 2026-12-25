@@ -36,7 +36,7 @@ Un télescope qui tombe peut blesser quelqu'un. Lisez ces points avant de commen
 >
 > **12 V seulement, le plus au centre de la fiche, avec un fusible de 5 A sur le câble.** Jamais plus de 19 V, jamais 24 V. Une alimentation inversée peut détruire l'électronique.
 >
-> **Le frein AD n'a pas été mesuré.** Le calcul donne au plus 26 N·m, soit à peu près ce que demande un télescope de 15 kg. Ne dépassez pas le poids indiqué à l'[étape 18](#etape-18).
+> **La force du frein AD n'est pas connue.** L'auteur a essayé ce frein et il fonctionne, mais aucune force n'est publiée. Le calcul donne au plus 26 N·m, soit à peu près ce que demande un télescope de 15 kg. Ne dépassez pas le poids indiqué à l'[étape 18](#etape-18).
 
 - Coupez l'alimentation avant de toucher un fil, une courroie ou une vis.
 - Ne branchez et ne débranchez jamais un moteur quand la carte est sous tension.
@@ -679,7 +679,7 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 | B02 | Capot GPS, imprimé en 3D | 1 |
 | S11 | Vis à tête bombée M3x10 | 2 |
 | S10 | Écrou bas M3 | 2 |
-| C16 | Câble U.FL vers RP-SMA, pour le Wi-Fi (facultatif) | 1 |
+| C16 | Câble U.FL vers SMA, pour le Wi-Fi (facultatif) | 1 |
 | C19 | Antenne Wi-Fi (facultative) | 1 |
 | C13 | Entretoise M3x8 mm, femelle-femelle | 3 |
 | C23 | Entretoise M3x11 mm, mâle-femelle, filetage mâle de 6 mm, seulement pour l'adaptateur USB PCB09 (facultatif) | 1 |
@@ -708,7 +708,7 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 2. Fixez les deux petits cubes (C09) dans les deux coins du côté des connecteurs, avec une vis M3x5 chacun, depuis l'extérieur. Serrez à **0,3 N·m au plus** : ces deux vis n'ont que 2 mm de filetage dans le cube.
 3. Placez l'antenne GPS dans l'ouverture de la plaque, la face plate en céramique vers l'extérieur. Mettez le capot (B02) à l'extérieur et le support (B03) à l'intérieur. Fixez-les ensemble avec les deux vis M3x10 depuis l'extérieur et les deux écrous à l'intérieur.
 4. **Seulement avec le Wi-Fi :** montez l'antenne, puis l'embase adhésive de son câble.
-   - Passez la prise ronde du câble (C16) dans son trou et serrez son écrou. Vissez l'antenne depuis l'extérieur. Les deux connecteurs doivent être du même type, [SMA ou RP-SMA](order/4-shopping.md#the-antenna-pair).
+   - Passez la prise ronde du câble (C16) dans son trou et serrez son écrou. Vissez l'antenne depuis l'extérieur. Les deux connecteurs sont en [SMA ordinaire, pas en RP-SMA](order/4-shopping.md#the-antenna-pair).
    - Orientez l'antenne **le long de la poignée, vers le capot GPS**, jamais vers la platine : les molettes la toucheraient quand l'axe DEC tourne.
    - Prenez une embase adhésive de 12 x 12 mm au plus, et de 5 mm de haut au plus avec son collier. Collez-la à l'intérieur de la plaque, tant que la plaque est vide.
    - Le centre de l'embase est à **12 mm** (11 à 13) du bord de la plaque du côté du châssis B, et à environ 18 mm de l'axe de cette prise, vers l'antenne GPS. Les 3 premiers millimètres de la plaque reposent sur le châssis B : plus près du bord, l'embase empêcherait la plaque de se fermer.
@@ -897,7 +897,7 @@ L'assemblage mécanique est maintenant terminé. Félicitations !
 
 ### Étape 18 : Essayer le frein sans télescope
 
-Quand le courant est coupé, c'est le frein AD qui retient le tube en AD. Son couple de maintien n'a jamais été mesuré : essayez donc votre propre monture.
+Quand le courant est coupé, c'est le frein AD qui retient le tube en AD. L'auteur a essayé le frein d'une monture, autrement qu'ici, et il fonctionne. Mais aucune force n'est publiée : essayez donc votre propre monture.
 
 **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas réussi l'essai du frein. Calculé.
 

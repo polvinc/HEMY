@@ -2,9 +2,9 @@
 
 [Before you order](README.md) · [1. Machining](1-machining.md) · [2. Printing](2-printing.md) · [3. Boards](3-boards.md) · **4. Shops**
 
-**About $471 to $499 in six shops, options included, plus the screws.** One row = one thing in the cart. **[Download the list for a spreadsheet](../downloads/HEMY-v2.0_4-shopping-list.csv?raw=true)**
+**About $464 to $492 in six shops, options included, plus the screws.** One row = one thing in the cart. **[Download the list for a spreadsheet](../downloads/HEMY-v2.0_4-shopping-list.csv?raw=true)**
 
-**The links date from 2025. Nobody has checked them again yet,** except those of LCSC: read the size on the page of the shop before you pay. Prices are in US dollars, for one piece, without shipping or tax. A dash means "price not known".
+**The links date from 2025,** except the one of C19. **Nobody has checked them again yet,** except those of LCSC: read the size on the page of the shop before you pay. Prices are in US dollars, for one piece, without shipping or tax. A dash means "price not known".
 
 ## Do this
 
@@ -12,7 +12,7 @@
 2. One page often sells several sizes. Choose what the column **Select this** says.
 3. Order the quantity **Buy**: it includes a few spares. **Need** is for one mount, and the prices count only that.
 4. Buy the [screws that carry the telescope](#screws-that-carry-the-telescope) from a screw shop, never from an unknown seller.
-5. **Option** = the mount works without it. There are two, for $41 in all:
+5. **Option** = the mount works without it. There are two, for $34 in all:
    - the viewfinder support, C21;
    - the Wi-Fi: PCB02, C16 and C19 together, and an adapter to program PCB02. Without it, you control the mount over a USB cable.
 
@@ -46,7 +46,7 @@ About $365, plus at most $28 for the rows marked "<". 20 rows, 17 pages.
 | C13 | 3 | 3 | Hex spacer M3, female-female | **8 mm** | < $1 | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
 | C21 | 1 | 1 | Option: viewfinder support | Neewer **LS-15** type | $16 | [1005005998174975](https://fr.aliexpress.com/item/1005005998174975.html) |
 | PCB02 | 1 | 1 | Option: Wi-Fi module LilyGO | **T-01 C3**. Not ESP-01S | $6 | [1005007250044931](https://fr.aliexpress.com/item/1005007250044931.html) |
-| C16 | 1 | 1 | Option: Wi-Fi cable, U.FL to **RP-SMA** female | **15 cm**. Same family as the antenna C19, not plain SMA: see [the antenna pair](#the-antenna-pair) | $2 | [32806195194](https://fr.aliexpress.com/item/32806195194.html) |
+| C16 | 1 | 1 | Option: Wi-Fi cable, U.FL to **SMA** female | **15 cm**, plain **SMA**, not RP-SMA: see [the antenna pair](#the-antenna-pair) | $2 | [32806195194](https://fr.aliexpress.com/item/32806195194.html) |
 
 ## Farnell
 
@@ -61,13 +61,13 @@ About $46.
 
 ## RS
 
-About $34.
+About $27.
 
 <!-- csv: RS -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
 | C17 | 1 | 1 | GPS antenna 25 x 25 mm, U.FL cable | TE 2108852-1 | $17 | [235-1412](https://uk.rs-online.com/web/p/gps-antennas/2351412) |
-| C19 | 1 | 1 | Option: Wi-Fi antenna 2.4 GHz, right angle | It is **RP-SMA**: see [the antenna pair](#the-antenna-pair) | $17 | [124-8672](https://uk.rs-online.com/web/p/wifi-antennas/1248672) |
+| C19 | 1 | 1 | Option: Wi-Fi antenna 2.4 GHz, right angle | Taoglas **GW.26.0112**, plain **SMA** male, not RP-SMA: see [the antenna pair](#the-antenna-pair) | $10 | [736-629](https://fr.rs-online.com/web/p/antennes-wifi/0736629) |
 
 ## SparkFun
 
@@ -204,10 +204,12 @@ The motors and the brake come with their wires. The tools are in the [assembly g
 
 ### The antenna pair
 
-SMA and RP-SMA are two connectors that look alike. C16 and C19 must be both SMA, or both RP-SMA. If not, they screw together but the contacts do not touch.
+**The cable C16 and the antenna C19 are both plain SMA, not RP-SMA.** SMA and RP-SMA are two connectors that look alike. An RP-SMA antenna screws onto an SMA cable, but the contacts do not touch.
 
-- The antenna of this list, RS 124-8672, is RP-SMA: choose an RP-SMA cable. Or take an SMA cable **and** an SMA antenna.
-- **To check, look into the two connectors: one must have a pin in the centre, the other a hole.**
+- **To check, look into the two connectors:** the cable C16 has a small hole in the centre, the antenna C19 has a pin.
+- **Do not buy RS 124-8672,** the antenna of the older lists: it is RP-SMA.
+- C19 is the antenna of the 3D model, 28.5 mm long. A longer one has not been checked: it could touch the GPS cover.
+- The price of C19 is from December 2026: check it on the page of RS. [DigiKey](https://www.digikey.fr/en/products/detail/taoglas-limited/GW-26-0112/2690255) sells the same antenna.
 - A cable of 15 cm is long enough: the route needs 122 to 130 mm (calculated).
 
 ### Brake shaft and coupling

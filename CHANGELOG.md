@@ -87,6 +87,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Fixed
 
+- **Wi-Fi antenna C19:** the lists named RS 124-8672, which is RP-SMA. The cable C16 is plain SMA, so the contacts would not touch. The list now names the antenna of the 3D model, Taoglas GW.26.0112, in plain SMA. See [the antenna pair](mount/order/4-shopping.md#the-antenna-pair).
 - The 74 broken links and pictures of the [v1 page](archive/v1/README.md).
 - The motor references and a lost link in the [v1 parts list](archive/v1/BOM.md).
 

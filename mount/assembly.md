@@ -34,7 +34,7 @@ A telescope that falls can injure someone. Read these points before you begin.
 > <!-- same: supply -->
 > **12 V only, plus in the centre of the plug, with a 5 A fuse on the cable.** Never more than 19 V, never 24 V. A reversed supply can destroy the electronics.
 >
-> **The RA brake has not been measured.** The calculation gives at most 26 N·m, which is about what a 15 kg telescope needs. Carry no more than the weight given in [step 18](#step-18-test-the-brake-without-a-telescope).
+> **The force of the RA brake is not known.** The author tested the brake and it works, but no force is published. The calculation gives at most 26 N·m, which is about what a 15 kg telescope needs. Carry no more than the weight given in [step 18](#step-18-test-the-brake-without-a-telescope).
 
 - Disconnect the power before you touch a wire, a belt or a screw.
 - Never plug or unplug a motor while the board is powered.
@@ -639,7 +639,7 @@ The saddle board brings power and USB to the telescope. It is **optional and sti
 | B02 | GPS cover, 3D-printed | 1 |
 | S11 | Button head screw M3x10 | 2 |
 | S10 | Thin nut M3 | 2 |
-| C16 | U.FL to RP-SMA cable, for the Wi-Fi (optional) | 1 |
+| C16 | U.FL to SMA cable, for the Wi-Fi (optional) | 1 |
 | C19 | Wi-Fi antenna (optional) | 1 |
 | C13 | Spacer M3x8 mm, female-female | 3 |
 | C23 | Spacer M3x11 mm, male-female, 6 mm male thread, only for the USB adapter PCB09 (optional) | 1 |
@@ -668,7 +668,7 @@ The saddle board brings power and USB to the telescope. It is **optional and sti
 2. Fix the two small cubes (C09) in the two corners on the connector side, with one M3x5 screw each from the outside. Tighten to **0.3 N·m at most**: these two screws have only 2 mm of thread in the cube.
 3. Place the GPS antenna in the opening of the plate, with the flat ceramic side facing outwards. Put the cover (B02) outside and the bracket (B03) inside. Fix them together with the two M3x10 screws from the outside and the two nuts inside.
 4. **Only with the Wi-Fi:** fit the antenna, then the adhesive base for its cable.
-   - Pass the round socket of the cable (C16) through its hole and tighten its nut. Screw the antenna on from the outside. The two connectors must be of the same type, [SMA or RP-SMA](order/4-shopping.md#the-antenna-pair).
+   - Pass the round socket of the cable (C16) through its hole and tighten its nut. Screw the antenna on from the outside. Both connectors are [plain SMA, not RP-SMA](order/4-shopping.md#the-antenna-pair).
    - Point the antenna **along the handle, towards the GPS cover**, never towards the saddle: the knobs would hit it when DEC turns.
    - Take an adhesive base of 12 x 12 mm at most, and 5 mm high at most with its tie. Stick it on the inside of the plate, now that the plate is empty.
    - The centre of the base is **12 mm** (11 to 13) from the edge of the plate on the frame B side, and about 18 mm from the axis of this socket, towards the GPS antenna. The first 3 mm of the plate rest on frame B: closer to the edge, the base would keep the plate from closing.
@@ -847,7 +847,7 @@ The mechanical assembly is now finished. Congratulations!
 
 ### Step 18: Test the brake without a telescope
 
-When the power is off, the RA brake is what holds the tube in RA. Its holding torque has never been measured, so test your own mount.
+When the power is off, the RA brake is what holds the tube in RA. The author tested the brake of one mount, in another way than here, and it works. But no force is published, so test your own mount.
 
 <!-- same: payload -->
 **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.

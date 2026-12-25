@@ -9,7 +9,7 @@
 | # | Problème | Correction | Coût |
 |---|---|---|---|
 | S1 | **Accouplement de frein A13 sans blocage axial.** Il peut glisser vers le roulement : le recouvrement avec le disque passe de 2,65 à 0,15 mm et le frein ne tient plus. Possible d'après la CAO, pas constaté. | Moyeu d'origine avec sa vis de pression, sur un axe bien meulé. Sinon entretoise de 2,5 mm (jamais plus de 3) entre roulement et A13, et frein-filet. | ~10-15 $ |
-| S2 | **Tenue du frein jamais mesurée.** Le calcul donne au mieux 26 N·m, alors que 15 kg en demandent 26 à 30. | Essai courant coupé : 87 N à 0,30 m de l'axe AD. Tant qu'il n'est pas passé, se limiter à 20 N·m, soit 10,7 kg à 48° et 9,8 kg à 43° (centre de gravité à 20 cm de la platine). | 0 |
+| S2 | **Tenue du frein : aucune valeur publiée.** L'auteur a essayé le frein de sa monture, autrement que ci-contre : il fonctionne. Le calcul donne au mieux 26 N·m, alors que 15 kg en demandent 26 à 30. | Essai courant coupé : 87 N à 0,30 m de l'axe AD. Tant qu'il n'est pas passé, se limiter à 20 N·m, soit 10,7 kg à 48° et 9,8 kg à 43° (centre de gravité à 20 cm de la platine). | 0 |
 | S3 | **L'axe DEC n'a pas de frein.** Moteur coupé, seul le frottement retient le tube. | Équilibrer le tube en DEC avant chaque session, courant coupé. | 0 |
 | S4 | **La mémoire FRAM n'a pas de masse** : la broche 4 de U11 n'est reliée à rien dans les fichiers de fabrication. Une seule mauvaise lecture au démarrage peut effacer tous les réglages. | Pont de soudure entre les broches 4 et 3, plus une relecture dans le firmware. | 0 |
 | S5 | **Le frein AD s'ouvre à la mise sous tension**, moteur non alimenté (0,3-0,5 s), puis environ 1 s pendant la calibration du driver. | Rappel de 1,5 kΩ sur `M1_ENA`. Mieux : une commande de frein séparée (1 fil, 1 patte de R8 levée, firmware à écrire). | ~0 |
@@ -29,7 +29,7 @@ Les prix du BOM sont **par pièce** : le total réel est de **819 à 847 $** par
 | C1 | Commander A01 à A08 (10 pièces) avec l'[offre mensuelle JLCCNC à 2-7 $](https://jlccnc.com/events/monthly-cnc-prototyping-subsidy) | 60 à 85 $ si les pièces sont acceptées, 0 sinon ; le devis tranche |
 | C2 | Commande groupée de A09, A10, A11, A12 pour 5 montures | 35 à 75 $ net (règle générale, pas un devis) |
 | C3 | Moteurs 17HM15-1684S (9,79 € chez le fabricant) au lieu de 20 $ | environ 18 $ avant port, et plus de couple (voir P1) |
-| C4 | Antennes GPS et WiFi à moins de 3 $ au lieu de 17 $ | 10 à 25 $ net. L'antenne WiFi du BOM est en RP-SMA : vérifier la prise |
+| C4 | Antennes GPS (17 $) et WiFi (10 $) à moins de 3 $ | 3 à 18 $ net, à faire. **Prise corrigée :** l'antenne WiFi du BOM d'origine (RS 124-8672) était en RP-SMA, alors que le câble est en SMA. La liste nomme maintenant la Taoglas GW.26.0112, en SMA |
 | C5 | Frein SWB-003 commandé avec les moteurs | ~8 $ avant port |
 | C6 | Support de chercheur et poignée en option | 16 à 31 $, mais on retire une fonction |
 | C7 | Grouper les PCB par 10 jeux | ~11 $ ; à 5 jeux, le prix du BOM est déjà à peu près atteint |
@@ -92,7 +92,7 @@ Un contrôle des risques des deux kits, fait par calcul le 23/12/2026, a relevé
 ## Sources
 
 - Usinage : [offre mensuelle](https://jlccnc.com/events/monthly-cnc-prototyping-subsidy), [règles de l'offre](https://jlccnc.com/help/article/special-deal-design-guidelines), [effet des quantités](https://www.hubs.com/knowledge-base/reducing-cnc-machining-costs-13-design-tips/)
-- Antennes : [WiFi SMA mâle, 1,49 $](https://www.waveshare.com/sma-2.4g-2db-antenna.htm), [GPS 25x25, 2,23 $](https://jlcpcb.com/partdetail/C784385), [référence WiFi actuelle](https://uk.rs-online.com/web/p/wifi-antennas/1248672)
+- Antennes : [WiFi SMA mâle, 1,49 $](https://www.waveshare.com/sma-2.4g-2db-antenna.htm), [GPS 25x25, 2,23 $](https://jlcpcb.com/partdetail/C784385), [référence WiFi actuelle, en SMA](https://fr.rs-online.com/web/p/antennes-wifi/0736629), [ancienne référence, en RP-SMA](https://uk.rs-online.com/web/p/wifi-antennas/1248672)
 - Protection d'entrée : [fiche DPS1135](https://diodes.com/datasheet/download/DPS1135.pdf), [page Pololu #5381](https://www.pololu.com/product/5381), qui renvoie vers la diode idéale #5383 (4,95 $)
 - Frein : [fiche DRV103](https://www.ti.com/lit/ds/symlink/drv103.pdf)
 - Réducteur taille 17 : [catalogue Hiwin Datorker 2025](https://s3.amazonaws.com/www.motionusa.com/hiwin/2025/Datorker-Strain-Wave-Gear-Catalog_2025.pdf)

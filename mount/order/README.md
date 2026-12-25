@@ -33,8 +33,8 @@ Choose one base:
 | [1. Machining](1-machining.md) | 12 models, 16 aluminium pieces | $313 |
 | [2. Printing](2-printing.md) | 3 small plastic pieces | $3 |
 | [3. Boards](3-boards.md) | 2 circuit boards, small parts already soldered | $41 |
-| [4. Shops](4-shopping.md) | reducers, motors, brake, modules, small parts, screws | $471 to $499, plus screws |
-| **One mount** | | **about $830 to $855** |
+| [4. Shops](4-shopping.md) | reducers, motors, brake, modules, small parts, screws | $464 to $492, plus screws |
+| **One mount** | | **about $820 to $850** |
 
 **If you build only one mount, add about $125:** the board maker assembles at least two copies of each board.
 

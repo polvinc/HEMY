@@ -27,7 +27,7 @@ HEMY means *Harmonic Equatorial Mount Yourself*. Inside are two harmonic reducer
 |---|---|
 | **Carries** | **10.7 kg at most** at 48° of latitude, less if you live nearer the equator: [your latitude](mount/order/README.md#how-much-it-can-carry) |
 | **Weighs** | about 4 kg without its base (calculated) |
-| **Parts cost** | about $830 to $855, or about $1000 if you build only one. Shipping, tax, screws, tools and base are extra |
+| **Parts cost** | about $820 to $850, or about $1000 if you build only one. Shipping, tax, screws, tools and base are extra |
 | **Stands on** | a tilting base and a tripod, not included: [which base](mount/order/README.md#the-base-under-the-mount) |
 | **Holds** | the two usual bars under a telescope: Vixen and Losmandy |
 | **You control it with** | a computer over USB, with the usual drivers of astronomy programs: ASCOM on Windows, INDI on Linux and macOS. Or a web page over Wi-Fi (option). GPS inside |
@@ -70,7 +70,7 @@ Four suppliers. **One page and one file for each.** Nobody sells a ready-made ki
 | **1. Machining service** | 16 aluminium parts (12 models) | $313 | [Machining](mount/order/1-machining.md) | [zip](mount/downloads/HEMY-v2.0_1-machining.zip?raw=true) |
 | **2. 3D printer,** yours or a service | 3 small plastic parts | $3 | [Printing](mount/order/2-printing.md) | [zip](mount/downloads/HEMY-v2.0_2-printing.zip?raw=true) |
 | **3. Board maker** | 2 circuit boards, small parts already soldered | $41 | [Boards](mount/order/3-boards.md) | [zip](mount/downloads/HEMY-v2.0_3-boards.zip?raw=true) |
-| **4. Online shops** | motors, reducers, brake, belts, modules, screws | $471 to $499, plus screws | [Shopping list with links](mount/order/4-shopping.md) | [list](mount/downloads/HEMY-v2.0_4-shopping-list.csv?raw=true) |
+| **4. Online shops** | motors, reducers, brake, belts, modules, screws | $464 to $492, plus screws | [Shopping list with links](mount/order/4-shopping.md) | [list](mount/downloads/HEMY-v2.0_4-shopping-list.csv?raw=true) |
 
 **Pay nothing before you have read [Before you order](mount/order/README.md).** It says which base you need, what this price leaves out, and which chips were out of stock in December 2026.
 

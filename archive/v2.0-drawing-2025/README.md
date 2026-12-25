@@ -15,7 +15,7 @@ What is wrong on it today:
 | 18 screws S06 (M3x30) | 21 |
 | 6 screws M4x10 and 8 screws M4x8 | 12 screws M4x10, no M4x8 |
 | 8 screws S08 (M5x10) | 4 M5x12 (S25) under the Vixen plate, and 2 M5x10 with the option C21 |
-| Wi-Fi antenna C19: RS 235-1412 | RS 124-8672. The other number is the GPS antenna, C17 |
+| Wi-Fi antenna C19: RS 235-1412 | Taoglas GW.26.0112, in plain SMA: see [the antenna pair](../../mount/order/4-shopping.md#the-antenna-pair). RS 235-1412 is the GPS antenna, C17 |
 | Other screws, nuts and washers | Several quantities changed: see the [shopping page](../../mount/order/4-shopping.md) |
 
 The numbers in the balloons are not used any more. A part has one number, its Ref, for example A09.

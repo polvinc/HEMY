@@ -10,7 +10,7 @@ Any CNC machining service will do. The prices are the author's estimates for [jl
 
 1. Download the zip and unpack it.
 2. Upload the 12 STEP files. Leave the folder `OPTIONS` closed.
-3. Choose **aluminium 6061-T6**. For the finish, take what you like: the project asks for none.
+3. Choose **aluminium 6061-T6**. At JLCCNC it is the default, under the name `Aluminum 6061`. For the finish, take what you like: the project asks for none.
 4. Type the quantities. They are in the names of the files: **2 for A07, A08, A10 and A12**, 1 for the others.
 5. Attach the PDF drawing to **A09** and to **A11**. Only the drawings show the threads.
 6. Paste the [text](#text-to-paste) into the note of the order. It is also in the zip.
@@ -91,7 +91,7 @@ Then change the line of A05 in the text: "A05b: 2 holes from 3.0 to 3.2 mm, 4 ho
 ## Details
 
 - **What is what.** RA is the axis that follows the sky, DEC the one that chooses the target. A01 is the RA side, A02 the DEC side. A03 has the holes of the viewfinder, A04 is on the side of the brake. A07 holds the brake, A08 the motors. A11 goes under the mount.
-- **Alloy.** The original files do not name one. The calculations of this project assume 6061-T6.
+- **Alloy.** 6061-T6, confirmed by the author. The calculations of this project use it too.
 - **Colours of the author's mount.** Grey: main frames, pulleys. Black: lateral plates, saddle. Red: top and bottom plates, output flange, clamps. Green: brake and motor supports.
 - **Saddle.** Some photos show an older one, with 6 screw holes for the reducer in place of 11.
 - **Names on the 2025 drawing.** A09 is "Dovetail", A10 "Dovetail Fix", A11 "Output DC base".
