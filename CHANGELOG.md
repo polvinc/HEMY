@@ -33,13 +33,13 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Changed
 
-- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 56 [tests on a simulated mount](software/tests/mount/README.md), of which 42 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
+- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 66 [tests on a simulated mount](software/tests/mount/README.md), of which 52 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
   - **a goto to a target that has passed the meridian changes side,** as Ekos expects for its meridian flip. Before, the mount stayed on its side and stopped one hour later (`MFLIP_GOTO_PAST_MERIDIAN`);
   - after a stop at the meridian limit or at the overhead limit, a goto, a park or a move to home may leave the limit. Before, they were all stopped at once. A goto also goes around the 80° limit when its way would pass above it;
   - a park asked for during a goto or a move is done once the axes have stopped. Before, it was refused without a word, and the mount stayed unparked. A power cut during a park no longer makes the next goto end as a park;
   - a guiding pulse that met a faster move could make an axis run on and ignore the stop: this cannot happen any more, and a late pulse no longer stops a goto;
   - a stop during a park or a move to home leaves tracking off;
-  - one bad read of the settings memory no longer wipes all the settings;
+  - one bad read of the settings memory no longer wipes all the settings, and a memory that stops answering during a move no longer delays the stop command;
   - GPS: no more lost data, the right altitude, and no change of place or time while a program uses the mount;
   - `:Te#` answers `0` when tracking cannot start, four-digit years are read well, and a homing is shown as a movement;
   - moves with the direction buttons: 120 s at most instead of 30 s, but never more than 60° (`GUIDE_ANGLE_LIMIT`);

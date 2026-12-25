@@ -150,7 +150,7 @@ The limits are active as soon as the date and time are known. Before that, nothi
 | Past the meridian, east side | 60 minutes (15°) | `:GXE9#` | `:SXE9,30#` for 30 minutes |
 | Past the meridian, west side | 60 minutes (15°) | `:GXEA#` | `:SXEA,30#` for 30 minutes |
 
-A target that has passed the meridian is reached from the other side of the mount: this is the meridian flip. A goto goes around the overhead limit when its way would pass above it. When tracking has stopped at a limit, a goto or a park may leave it, but not go further.
+A target that has passed the meridian is reached from the other side of the mount: this is the meridian flip. A goto goes around the overhead limit when its way would pass above it. When tracking has stopped at a limit, a goto or a park may leave it, but not go further. The direction buttons are different: a second press can still move the mount further into the zone above 80°, so look at the tube.
 
 > [!WARNING]
 > The limits only know the position that the firmware believes. They are wrong if the mount was not in its home position when you reset it. The RA axis can also turn by ±360°, so the limits do not protect the cables. Watch the cables during the first slews.
@@ -317,7 +317,7 @@ At start-up, the red LED shows the most serious problem. It flashes, pauses, the
 | Red LED at start-up | Meaning |
 |---|---|
 | Steady | No error |
-| 1 flash | The settings memory (FRAM) does not answer, or could not be read well. Gotos are blocked, and nothing is written, so your settings are kept. Switch off and on again. See the [known issues of the boards](../docs/v2/Wiring.md#known-issues-of-the-boards) |
+| 1 flash | The settings memory (FRAM) does not answer, or could not be read well at power-up. Gotos are blocked, and nothing is written, so your settings are kept. Switch off and on again. If the memory fails later, during use, the mount goes on working and shows error 15 (NV): your new settings and the position are no longer saved. See the [known issues of the boards](../docs/v2/Wiring.md#known-issues-of-the-boards) |
 | 2 flashes | A stored value is out of range |
 | 4 flashes | A motor axis did not start |
 | 5 flashes | The GPS receiver does not answer, or it found nothing in 10 minutes. Enter the date and time by hand. This error does not show if a program has given them |
