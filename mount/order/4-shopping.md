@@ -18,7 +18,7 @@
 
 | Reducer C06, with A12 | Motor C07, C02, C03, C11 | Brake C15, C01, C08, C12 | Antenna C17, C16, C09 |
 |---|---|---|---|
-| <img src="../pictures/2025-HEMY2-ASM-STEP01-01.jpg" width="170" alt="Harmonic reducer, and under it the 70-tooth pulley"> | <img src="../pictures/2025-HEMY2-ASM-STEP08-01.jpg" width="170" alt="Motor with its pulley, belt and three brass spacers"> | <img src="../pictures/2025-HEMY2-ASM-STEP03-01.jpg" width="170" alt="Brake with its yellow wires, shaft, pulley and brass spacers"> | <img src="../pictures/2025-HEMY2-ASM-STEP15-01.jpg" width="170" alt="Top plate with the GPS antenna on the left, the Wi-Fi cable and a small black cube"> |
+| <img src="../pictures/2025-HEMY2-ASM-STEP01-01.jpg" width="170" alt="Harmonic reducer, and under it the 70-tooth pulley"> | <img src="../pictures/2025-HEMY2-ASM-STEP04-05.jpg" width="170" alt="Motor with its pulley, belt and three brass spacers"> | <img src="../pictures/2025-HEMY2-ASM-STEP03-01.jpg" width="170" alt="Brake with its yellow wires, shaft, pulley and brass spacers"> | <img src="../pictures/2025-HEMY2-ASM-STEP15-01.jpg" width="170" alt="Top plate with the GPS antenna on the left, the Wi-Fi cable and a small black cube"> |
 
 ## AliExpress
 

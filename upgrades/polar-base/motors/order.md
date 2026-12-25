@@ -13,7 +13,7 @@
 | 1 | [Ask which version of the board](#before-you-buy-which-board-version) the shop sells | - | - |
 | 2 | [Buy the parts](#shops): one board, motors, belts, end switches, relay, connectors, screws, filament | 177 | - |
 | 3 | [Measure](#measure-the-board-and-the-bought-parts) the board, the bought parts and one end switch | - | - |
-| 4 | [Print](#printing) 10 parts | in the 177 | [zip](../downloads/HEMY-Polar-Base_NOT-TESTED_2-printing.zip?raw=true), folder `motors` |
+| 4 | [Print](#printing) 10 parts | in the 177 | [STL](../downloads/HEMY-Polar-Base_NOT-TESTED_2-printing-motors_STL.zip?raw=true) for PETG and ASA, [STEP](../downloads/HEMY-Polar-Base_NOT-TESTED_2-printing-motors_STEP.zip?raw=true) for nylon |
 
 No metal part and no board to have made.
 
@@ -153,30 +153,48 @@ The last column is calculated with one wrong size at a time. If a size of yours 
 
 ## Printing
 
-10 models, 10 pieces, about 5.5 EUR of filament. [Download the zip](../downloads/HEMY-Polar-Base_NOT-TESTED_2-printing.zip?raw=true), and open its folder `motors`.
+10 models, 10 pieces, about 5.5 EUR of filament. Download the [STL files](../downloads/HEMY-Polar-Base_NOT-TESTED_2-printing-motors_STL.zip?raw=true), for your own printer or for a service that prints with filament. They lie the right way for the print. The [STEP files](../downloads/HEMY-Polar-Base_NOT-TESTED_2-printing-motors_STEP.zip?raw=true) do not: they are for nylon powder, which has no print direction.
 
 **Print last:** first [measure the board and the bought parts](#measure-the-board-and-the-bought-parts) and [one end switch](#measure-one-end-switch).
 
-PETG or ASA, 5 walls, except the box and its lid. No layer height and no infill are given for the others. The files lie the right way for the print.
+PETG or ASA, 5 walls, except the box and its lid. No layer height and no infill are given for the others. "As the file lies" speaks of the STL file.
 
-<!-- zip: 2-printing / motors -->
+<!-- zip: 2-printing-motors -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="../pictures/parts/PB-P04.png" width="110" alt="Azimuth pulley"> | PB-P04 | 1 | Azimuth pulley | PETG or ASA | 30.0 × 30.0 × 10.2 | 48 belt teeth. As the file lies. Try the belt first | [STL](../stl/PB-P04%20Azimuth%20pulley.stl?raw=true), [STEP](../step/PB-P04%20Azimuth%20pulley.step?raw=true) |
 | <img src="../pictures/parts/PB-P05.png" width="110" alt="Azimuth belt cover"> | PB-P05 | 1 | Azimuth belt cover | PETG or ASA | 55.3 × 62.5 × 12.0 | As the file lies. It also carries the altitude switch | [STL](../stl/PB-P05%20Azimuth%20belt%20cover.stl?raw=true), [STEP](../step/PB-P05%20Azimuth%20belt%20cover.step?raw=true) |
 | <img src="../pictures/parts/PB-P06.png" width="110" alt="Altitude belt cover"> | PB-P06 | 1 | Altitude belt cover | PETG or ASA | 42.7 × 44.6 × 15.0 | As the file lies | [STL](../stl/PB-P06%20Altitude%20belt%20cover.stl?raw=true), [STEP](../step/PB-P06%20Altitude%20belt%20cover.step?raw=true) |
 | <img src="../pictures/parts/PB-P08.png" width="110" alt="Tension hook"> | PB-P08 | 1 | Tension hook | PETG or ASA | 38.0 × 24.4 × 3.3 | A tool, for the luggage scale. As the file lies | [STL](../stl/PB-P08%20Tension%20hook.stl?raw=true), [STEP](../step/PB-P08%20Tension%20hook.step?raw=true) |
-| <img src="../pictures/parts/PB-P13.png" width="110" alt="Controller box"> | PB-P13 | 1 | Controller box | PETG, or ASA if the box stays in the sun | 180 × 113 × 36 | Floor down. 0.2 mm layers, 6 walls of 0.4 mm, **no support** | [STL](../stl/PB-P13%20Controller%20box.stl?raw=true), [STEP](../step/PB-P13%20Controller%20box.step?raw=true) |
-| <img src="../pictures/parts/PB-P14.png" width="110" alt="Controller lid"> | PB-P14 | 1 | Controller lid | PETG, or ASA if the box stays in the sun | 180 × 89 × 4.9 | **Outer face down.** 0.2 mm layers, 6 walls of 0.4 mm, **no support** | [STL](../stl/PB-P14%20Controller%20lid.stl?raw=true), [STEP](../step/PB-P14%20Controller%20lid.step?raw=true) |
+| <img src="../pictures/parts/PB-P13.png" width="110" alt="Controller box"> | PB-P13 | 1 | Controller box | PETG or ASA. In the sun: ASA | 180 × 113 × 36 | Floor down. 0.2 mm layers, 6 walls of 0.4 mm, **no support** | [STL](../stl/PB-P13%20Controller%20box.stl?raw=true), [STEP](../step/PB-P13%20Controller%20box.step?raw=true) |
+| <img src="../pictures/parts/PB-P14.png" width="110" alt="Controller lid"> | PB-P14 | 1 | Controller lid | PETG or ASA. In the sun: ASA | 180 × 89 × 4.9 | **Outer face down.** 0.2 mm layers, 6 walls of 0.4 mm, **no support** | [STL](../stl/PB-P14%20Controller%20lid.stl?raw=true), [STEP](../step/PB-P14%20Controller%20lid.step?raw=true) |
 | <img src="../pictures/parts/PB-P15.png" width="110" alt="Azimuth switch block"> | PB-P15 | 1 | Azimuth switch block | PETG or ASA | 44.6 × 27.9 × 28.9 | South face down, as in the file. No support | [STL](../stl/PB-P15%20Azimuth%20switch%20block.stl?raw=true), [STEP](../step/PB-P15%20Azimuth%20switch%20block.step?raw=true) |
 | <img src="../pictures/parts/PB-P16.png" width="110" alt="Nut bar"> | PB-P16 | 1 | Nut bar | PETG or ASA | 16.3 × 6.2 × 2.8 | For PB-P15. Nut pockets up | [STL](../stl/PB-P16%20Nut%20bar.stl?raw=true), [STEP](../step/PB-P16%20Nut%20bar.step?raw=true) |
 | <img src="../pictures/parts/PB-P17.png" width="110" alt="Pressure pad"> | PB-P17 | 1 | Pressure pad | PETG or ASA | 9.5 × 17.7 × 2.0 | For PB-P15. As the file lies | [STL](../stl/PB-P17%20Pressure%20pad.stl?raw=true), [STEP](../step/PB-P17%20Pressure%20pad.step?raw=true) |
 | <img src="../pictures/parts/PB-P18.png" width="110" alt="Switch cam with pointer"> | PB-P18 | 1 | Switch cam with pointer | PETG or ASA | 57.4 × 55.0 × 15.6 | Outer face down | [STL](../stl/PB-P18%20Switch%20cam%20with%20pointer.stl?raw=true), [STEP](../step/PB-P18%20Switch%20cam%20with%20pointer.step?raw=true) |
 
+**At JLC3DP** there is no PETG, and [small parts are refused in ASA](../../../mount/order/2-printing.md#at-jlc3dp) (read in December 2026):
+
+| Parts of the motors | At JLC3DP |
+|---|---|
+| PB-P05, PB-P06, PB-P13, PB-P18 | ASA |
+| PB-P15 | 44.6 × 27.9 × 28.9 mm, just under the rule for ASA. Try it: if the web page refuses it, print it yourself |
+| PB-P04 | print it yourself: a service gives ± 0.3 mm, and the belt teeth need better |
+| PB-P08, PB-P14, PB-P16 | refused in ASA: less than 10 mm thick. Nylon is accepted, but nobody has checked these parts in nylon. The lid PB-P14 is large and thin: it could bend |
+| PB-P17 | refused in ASA and in nylon: a little less than 2 mm thick. It is a plain rectangle: cut it from a plastic sheet of 2 mm, 9.5 × 17.7 mm |
+
+**Your own printer is the simplest:** all ten parts fit on it, in PETG or ASA.
+
 - **No carbon or metal in the filament of the box:** the Wi-Fi antenna is behind the wall.
 - The box fits an Ultimaker 2, S7 or S8.
 - PB-P04 has belt teeth like PB-P01: before you print it, do the [belt test](../order.md#motors-one-day-test-the-belt-teeth-first) with the belt of 180 mm.
 
-For a printing service, send the folder `motors` and the file `0 - ORDER TEXT.txt` of the same zip.
+Text for a printing service:
+
+<!-- text: 2-printing-motors -->
+```text
+One piece of each STL file, printed as it lies. PETG or ASA, 5 walls. No support for PB-P15.
+PB-P13 and PB-P14 (box and lid): 0.2 mm layers, 6 walls of 0.4 mm, no support, no carbon or metal in the filament.
+```
 
 **Next:** [Build the motors](build.md), starting with the [box](build.md#print-the-box).

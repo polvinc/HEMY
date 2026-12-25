@@ -85,7 +85,7 @@ Those of [all the kits](../rules.md#tools-for-any-work-inside-the-mount), and:
 
    Cut the ends flush under the board: only 0.5 mm is free there.
 
-   > [!CAUTION]
+   > **Caution.**
    > Check the colours of your cable with a multimeter: some cables do not follow the standard.
 
 10. Put the 12 V board under the shelf of the drawer and the USB board on top. Two M2x8 screws hold both, with the nuts on the USB board. **Use no washer**, and check with a multimeter that the screws touch neither +12 V nor the USB ground.

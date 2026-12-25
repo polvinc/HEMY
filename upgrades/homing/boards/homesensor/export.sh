@@ -8,7 +8,7 @@ APP=/Applications/KiCad/KiCad.app/Contents
 CLI=$APP/MacOS/kicad-cli
 PY=$APP/Frameworks/Python.framework/Versions/Current/bin/python3
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-export KICAD_CONFIG_HOME=$TMP/cfg; mkdir -p "$KICAD_CONFIG_HOME"      # leaves the user's KiCad settings alone
+export KICAD_CONFIG_HOME=$TMP/cfg LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8; mkdir -p "$KICAD_CONFIG_HOME"      # leaves the user's KiCad settings alone
 export KICAD10_FOOTPRINT_DIR=$APP/SharedSupport/footprints KICAD10_3DMODEL_DIR=$APP/SharedSupport/3dmodels PYTHONDONTWRITEBYTECODE=1
 B=homesensor.kicad_pcb
 "$PY" build.py
@@ -37,7 +37,6 @@ for x in r: w.writerow([x["Ref"], f'{float(x["PosX"]):.3f}mm', f'{float(x["PosY"
 P
 "$CLI" pcb export step --force --subst-models --drill-origin -o homesensor.step $B > /dev/null
 "$CLI" pcb render --side top    -w 1800 --height 1500 --zoom 1.0 --background opaque --quality high -o homesensor-top.png $B > /dev/null
-"$CLI" pcb render --side bottom -w 1800 --height 1500 --zoom 1.0 --background opaque --quality high -o homesensor-bottom.png $B > /dev/null
 rm -f homesensor.kicad_prl fp-info-cache
 "$PY" check.py | grep -E "FAIL|positions file"
 unzip -l homesensor-gerbers.zip | tail -n +4; cat homesensor-pos.csv

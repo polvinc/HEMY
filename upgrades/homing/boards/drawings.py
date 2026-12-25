@@ -11,12 +11,6 @@ T = {
             tail="solder tails: test here", pulley="this edge next to the pulley", led="red LED", up="the cable leaves this way", screw="screw M2", sensor="sensor: slot towards the axis",
             title="Test of the flags. The mount is seen from behind, from the side of its base", ralab="RA: turn the mount", declab="DEC, seen from above: turn the front of the saddle", right="to the right", left="to the left",
             on="LED on", off="LED off", cmd="answer to :hD#", front="front", first="RA is the first figure", second="DEC is the second figure"),
- "fr": dict(h1="Carte mère : pastilles H1, vues du côté des composants, bornes des moteurs à gauche",
-            j1="Carte capteur, vue du côté des composants (24 × 8,6 mm)", mot1="MOT1 = moteur AD", mot2="MOT2 = moteur DEC",
-            sq="broche 1 = la seule pastille carrée", u13="U13 (USB) est juste dessous : pas ici", ra="Câble AD", dec="Câble DEC", gnd="masse", out="signal", free="reste libre", cut="inutilisé : à couper",
-            tail="queues de soudure : tester ici", pulley="ce bord du côté de la poulie", led="LED rouge", up="le câble part de ce côté", screw="vis M2", sensor="capteur : fente vers l'axe",
-            title="Contrôle des drapeaux. La monture est vue de derrière, du côté de son pied", ralab="AD : tournez la monture", declab="DEC, vu de dessus : tournez l'avant de la platine", right="vers la droite", left="vers la gauche",
-            on="LED allumée", off="LED éteinte", cmd="réponse à :hD#", front="avant", first="AD est le premier chiffre", second="DEC est le second chiffre"),
 }
 
 
@@ -103,6 +97,5 @@ def flags(t, name):
     save(name, 1000, 640, b, t["title"])
 
 
-for lang, suffix in (("en", ""), ("fr", ".fr")):
-    wiring(T[lang], f"wiring{suffix}.svg"); flags(T[lang], f"flags{suffix}.svg")
-print("4 drawings written")
+wiring(T["en"], "wiring.svg"); flags(T["en"], "flags.svg")
+print("2 drawings written")

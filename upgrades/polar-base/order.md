@@ -11,7 +11,7 @@ This page is for **one base, turned by hand**. The motors have [their own order 
 | | You get | About, EUR paid | File to send |
 |---|---|---|---|
 | [1. Machining](#1-machining) | 9 metal parts: 6 in aluminium, 3 in brass | 440 | [zip](downloads/HEMY-Polar-Base_NOT-TESTED_1-machining.zip?raw=true) |
-| [2. Printing](#2-printing) | 7 printed parts, and 2 sheets on paper | filament: in the 190 | [zip](downloads/HEMY-Polar-Base_NOT-TESTED_2-printing.zip?raw=true) |
+| [2. Printing](#2-printing) | 7 printed parts, and 2 sheets on paper | filament: in the 190 | [STL](downloads/HEMY-Polar-Base_NOT-TESTED_2-printing_STL.zip?raw=true) for PETG and ASA, [STEP](downloads/HEMY-Polar-Base_NOT-TESTED_2-printing_STEP.zip?raw=true) for nylon |
 | 3. Boards | none. Only the motors need one | - | - |
 | [4. Shops](#4-shops) | screws, springs, bearings, sliding washers | 190 | - |
 
@@ -37,10 +37,10 @@ The pictures leave PB- out: `H16` in a picture is PB-H16 in the tables.
 
 ### Machined parts
 
-1. Unpack the zip. Leave its folder `OPTIONS` closed.
-2. Upload the nine STEP files, one piece of each, **each with its PDF drawing**. An order without the drawings gives parts without threads and without fits.
-3. **Change the default options of the web shop for each part:** the material of the table, and finish **as machined**.
-4. Paste the [text for the shop](#what-to-tell-the-machining-shop). Wait for its answer about the fits before it starts.
+1. Download the zip and unpack it: nine STEP files and nine PDF drawings. A part and its drawing have the same name.
+2. Upload the files, not the zip, one piece of each part, **each with its PDF drawing**. JLCCNC takes 10 files at a time: do it in two rounds. An order without the drawings gives parts without threads and without fits.
+3. **Change the default options of the web shop for each part:** the material of the table, finish **as machined**, and *Threads* on *Yes*.
+4. Paste the [text for the shop](#what-to-tell-the-machining-shop) into the remark of each part. Wait for its answer about the fits before it starts.
 
 <!-- zip: 1-machining -->
 | | Ref | Qty | Part | Material | Stock, mm | Text for the shop | Files |
@@ -51,30 +51,30 @@ The pictures leave PB- out: `H16` in a picture is PB-H16 in the tables.
 | <img src="pictures/parts/PB-B03W.png" width="110" alt="Cheek west"> | PB-B03W | 1 | Cheek west | 6061-T6 | 149 × 56 × 15 | 10 threads. Bore 18 H7 | [STEP](step/PB-B03W%20Cheek%20west.step?raw=true), [drawing](drawings/PB-B03W%20Cheek%20west.pdf) |
 | <img src="pictures/parts/PB-B04.png" width="110" alt="Cradle"> | PB-B04 | 1 | Cradle | 6061-T6 | one block, 80 × 121 × 44.6 | 5 threads. Bore 14 H7. The drawing has 2 pages | [STEP](step/PB-B04%20Cradle.step?raw=true), [drawing](drawings/PB-B04%20Cradle.pdf) |
 | <img src="pictures/parts/PB-B05.png" width="110" alt="Yoke"> | PB-B05 | 1 | Yoke | 6061-T6 | 78.6 × 42 × 12 | 2 threads. Bore 12 H7 | [STEP](step/PB-B05%20Yoke.step?raw=true), [drawing](drawings/PB-B05%20Yoke.pdf) |
-| <img src="pictures/parts/PB-B06.png" width="110" alt="Altitude hub"> | PB-B06 | 1 | Altitude hub, with saw cuts | Brass H59, or CuZn39Pb3 | 26 mm bar, 54 long | 2 threads, one of them outside: M12 × 1. Two saw cuts. Seat 12 h6 | [STEP](step/PB-B06%20Altitude%20hub,%20with%20saw%20cuts.step?raw=true), [drawing](drawings/PB-B06%20Altitude%20hub,%20with%20saw%20cuts.pdf) |
+| <img src="pictures/parts/PB-B06.png" width="110" alt="Altitude hub"> | PB-B06 | 1 | Altitude hub, with saw cuts | Brass H59, or CuZn39Pb3 | 26 mm bar, 54 long | 2 threads, one of them outside: M12 × 1. Two saw cuts. Seat 12 h6 | [STEP](step/PB-B06%20Altitude%20hub%20with%20saw%20cuts.step?raw=true), [drawing](drawings/PB-B06%20Altitude%20hub%20with%20saw%20cuts.pdf) |
 | <img src="pictures/parts/PB-B07.png" width="110" alt="Cross pin"> | PB-B07 | 1 | Cross pin | Brass H59, or CuZn39Pb3 | 14 mm bar, 27.5 long | 1 thread. Outside 14 f7 | [STEP](step/PB-B07%20Cross%20pin.step?raw=true), [drawing](drawings/PB-B07%20Cross%20pin.pdf) |
-| <img src="pictures/parts/PB-B08.png" width="110" alt="Azimuth cross nut"> | PB-B08 | 1 | Azimuth cross nut, with slit | Brass H59, or CuZn39Pb3 | 22 mm bar, 20.3 long | 3 threads. One slit, with its pinch screw | [STEP](step/PB-B08%20Azimuth%20cross%20nut,%20with%20slit.step?raw=true), [drawing](drawings/PB-B08%20Azimuth%20cross%20nut,%20with%20slit.pdf) |
+| <img src="pictures/parts/PB-B08.png" width="110" alt="Azimuth cross nut"> | PB-B08 | 1 | Azimuth cross nut, with slit | Brass H59, or CuZn39Pb3 | 22 mm bar, 20.3 long | 3 threads. One slit, with its pinch screw | [STEP](step/PB-B08%20Azimuth%20cross%20nut%20with%20slit.step?raw=true), [drawing](drawings/PB-B08%20Azimuth%20cross%20nut%20with%20slit.pdf) |
 
 The hub PB-B06 and the nut PB-B08 come **finished**, with their cuts. Nothing is then left to saw on them.
 
 **Only if the finished hub or nut costs too much,** order the plain one in its place, never both. You then [make the cuts at home](build.md#work-at-home), in steps 2 and 3.
 
-<!-- zip: 1-machining / OPTIONS - only if the finished one costs too much -->
+They are not in the zip:
+
+<!-- links: 1-machining -->
 | | Ref | Qty | Part | Material | Stock, mm | Text for the shop | Files |
 |---|---|---|---|---|---|---|---|
-| <img src="pictures/parts/PB-B06.png" width="110" alt="Altitude hub"> | PB-B06 | 1 | Altitude hub, plain | Brass H59, or CuZn39Pb3 | 26 mm bar, 54 long | 2 threads. No saw cuts: the customer makes them | [STEP](step/PB-B06%20Altitude%20hub,%20plain.step?raw=true), [drawing](drawings/PB-B06%20Altitude%20hub,%20plain.pdf) |
-| <img src="pictures/parts/PB-B08.png" width="110" alt="Azimuth cross nut"> | PB-B08 | 1 | Azimuth cross nut, plain | Brass H59, or CuZn39Pb3 | 22 mm bar, 20.3 long | 2 threads. No slit: the customer makes it | [STEP](step/PB-B08%20Azimuth%20cross%20nut,%20plain.step?raw=true), [drawing](drawings/PB-B08%20Azimuth%20cross%20nut,%20plain.pdf) |
+| <img src="pictures/parts/PB-B06.png" width="110" alt="Altitude hub"> | PB-B06 | 1 | Altitude hub, plain | Brass H59, or CuZn39Pb3 | 26 mm bar, 54 long | 2 threads. No saw cuts: the customer makes them | [STEP](step/PB-B06%20Altitude%20hub%20plain.step?raw=true), [drawing](drawings/PB-B06%20Altitude%20hub%20plain.pdf) |
+| <img src="pictures/parts/PB-B08.png" width="110" alt="Azimuth cross nut"> | PB-B08 | 1 | Azimuth cross nut, plain | Brass H59, or CuZn39Pb3 | 22 mm bar, 20.3 long | 2 threads. No slit: the customer makes it | [STEP](step/PB-B08%20Azimuth%20cross%20nut%20plain.step?raw=true), [drawing](drawings/PB-B08%20Azimuth%20cross%20nut%20plain.pdf) |
 
 ### What to tell the machining shop
 
 <!-- text: 1-machining -->
 ```text
-9 different parts, 1 piece of each. Prototype, never built before.
-One STEP file and one PDF drawing for each part. The drawing gives the threads, depths, fits, flat faces and roughness. If they differ, please ask.
-Material: PB-B01 to PB-B05 in aluminium 6061-T6. PB-B06, PB-B07 and PB-B08 in brass H59 (CuZn39Pb3 is as good).
-Finish: as machined. No bead blasting. No anodising.
-Please confirm before you start: fits H7, h6 and f7; outside thread M12 x 1 on PB-B06; thread 3/8"-16 UNC in PB-B01.
-PB-B06 and PB-B08: please give two prices, finished with the cuts, or plain (folder OPTIONS). Never make both.
+Prototype, 1 piece. Please follow the PDF drawing for the threads, depths, fits, flat faces and roughness: the STEP file shows threads as plain holes. If they differ, please ask.
+Material: PB-B01 to PB-B05 in aluminium 6061-T6. PB-B06, PB-B07 and PB-B08 in brass H59 (or CuZn39Pb3).
+Finish: as machined. No bead blasting, no anodising.
+Please confirm: fits H7, h6 and f7; outside thread M12 x 1 on PB-B06; thread 3/8"-16 UNC in PB-B01.
 ```
 
 Why this text:
@@ -92,17 +92,17 @@ Count nine parts. Then try these fits, by hand and dry: bearing in PB-B02, bushe
 
 ## 2. Printing
 
-7 models, 7 pieces, for a filament printer. [Download the zip](downloads/HEMY-Polar-Base_NOT-TESTED_2-printing.zip?raw=true)
+7 models, 7 pieces. Download the [STL files](downloads/HEMY-Polar-Base_NOT-TESTED_2-printing_STL.zip?raw=true), for your own printer or for a service that prints with filament. They lie the right way for the print. The [STEP files](downloads/HEMY-Polar-Base_NOT-TESTED_2-printing_STEP.zip?raw=true) do not: they are for nylon powder, which has no print direction.
 
 ### Printed parts
 
-PETG or ASA, 5 walls. The files lie the right way for the print. No layer height and no infill are given. In the picture, *(kit)* means: for the motors, not on this page.
+PETG or ASA, 5 walls. "As the file lies" speaks of the STL file. No layer height and no infill are given. In the picture, *(kit)* means: for the motors, not on this page.
 
 Motors one day? [Test the belt teeth](#motors-one-day-test-the-belt-teeth-first) before you print PB-P01.
 
 <img src="pictures/printed-parts.png" width="640" alt="All printed parts with their numbers, lying as they are printed">
 
-<!-- zip: 2-printing / by hand -->
+<!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/PB-P01.png" width="110" alt="Altitude wheel"> | PB-P01 | 1 | Altitude wheel | PETG or ASA | 56.8 × 56.8 × 16.5 | 90 belt teeth. **Teeth down.** Support inside only. Print it well: it is hard to change later | [STL](stl/PB-P01%20Altitude%20wheel.stl?raw=true), [STEP](step/PB-P01%20Altitude%20wheel.step?raw=true) |
@@ -113,25 +113,35 @@ Motors one day? [Test the belt teeth](#motors-one-day-test-the-belt-teeth-first)
 | <img src="pictures/parts/PB-P11.png" width="110" alt="Latitude pointer"> | PB-P11 | 1 | Latitude pointer | PETG or ASA | 34.0 × 22.4 × 9.7 | With the motors, PB-P18 replaces it. Keep it | [STL](stl/PB-P11%20Latitude%20pointer.stl?raw=true), [STEP](step/PB-P11%20Latitude%20pointer.step?raw=true) |
 | <img src="pictures/parts/PB-P12.png" width="110" alt="Centring rings"> | PB-P12 | 1 | Centring rings | PETG or ASA | 56.1 × 43.3 × 2.8, the set | One file, 11 rings: 5 small, 4 thin, 2 large | [STL](stl/PB-P12%20Centring%20rings.stl?raw=true), [STEP](step/PB-P12%20Centring%20rings.step?raw=true) |
 
-**Two sheets for a paper printer**
+### Your printer, or a service?
 
-<!-- zip: 2-printing / paper, print at 100 % -->
+**Your own printer is the simplest.** Another good way: a service that prints PETG or ASA with filament, without a smallest size.
+
+At JLC3DP there is no PETG, and [small parts are refused in ASA](../../mount/order/2-printing.md#at-jlc3dp) (read in December 2026):
+
+| Parts by hand | At JLC3DP |
+|---|---|
+| PB-P01, PB-P02 | ASA. For motors one day, print PB-P01 yourself: a service gives ± 0.3 mm, and its belt teeth need better |
+| PB-P03, PB-P07, PB-P11 | refused in ASA. Nylon is accepted, but nobody has checked these parts in nylon |
+| PB-P12 | print it yourself: one file with 11 loose rings, and a service wants one part in each file |
+| PB-P10 | refused in ASA and in nylon: 1.6 mm thick. Print it yourself, or cut it from a plastic sheet of 1.6 mm: the paper scale has the same outline |
+
+### Two sheets for a paper printer
+
+<!-- links: 2-printing -->
 | Ref | Qty | Part | Material | What to do | Files |
 |---|---|---|---|---|---|
 | PB-P10 | 1 | Latitude scale on paper | paper | Print at 100 %. Cut it out and glue it on the printed plate PB-P10 | [PDF](pictures/latitude-scale.pdf) |
 | PB-H03 | 1 | Sliding sheet, cutting pattern | paper | Print at 100 %. It is the pattern to cut the PTFE sheet PB-H03 | [PDF](pictures/sliding-sheet.pdf) |
 
-The zip also holds a folder `motors`: print it only if you order the [motors](motors/order.md#printing).
+The parts of the [motors](motors/order.md#printing) have their own page and their own zips.
 
 Text for a printing service:
 
 <!-- text: 2-printing -->
 ```text
-One piece of each file. The files already lie the right way for the print.
-Folder "by hand": 7 models. PETG or ASA, 5 walls. PB-P01: teeth down, support inside only. PB-P03: red.
-Folder "motors": 10 models, only if the customer orders them. PETG or ASA, 5 walls. No support for PB-P15.
-PB-P13 and PB-P14 (box and lid): 0.2 mm layers, 6 walls of 0.4 mm, no support, no carbon or metal in the filament.
-Folder "paper, print at 100 %": two sheets for a normal paper printer. Not for a 3D printer.
+One piece of each STL file, printed as it lies. PETG or ASA, 5 walls.
+PB-P01: teeth down, support inside only. PB-P03: red.
 ```
 
 ### Motors one day? Test the belt teeth first

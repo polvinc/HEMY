@@ -1,4 +1,4 @@
-Ref,Val,Package,PosX,PosY,Rot,Side
+Designator,Comment,Package,Mid X,Mid Y,Rotation,Layer
 "C1","1uF 25V","C_0603_1608Metric",17.600000,11.900000,0.000000,top
 "C2","10nF","C_0603_1608Metric",4.000000,6.300000,0.000000,top
 "D1","PMEG2010AEB","D_SOD-523",20.950000,8.350000,180.000000,top

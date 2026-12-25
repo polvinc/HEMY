@@ -63,12 +63,12 @@ You do steps 4 and 5 during step 3: the assembly guide tells you when.
 
 ## What to order
 
-Four suppliers. **One page and one file for each.** Nobody sells a ready-made kit of parts for now.
+Four suppliers. **One page for each, with its files.** Nobody sells a ready-made kit of parts for now.
 
 | Supplier | You get | About | How to order | File |
 |---|---|---|---|---|
 | **1. Machining service** | 16 aluminium parts (12 models) | $313 | [Machining](mount/order/1-machining.md) | [zip](mount/downloads/HEMY-v2.0_1-machining.zip?raw=true) |
-| **2. 3D printer,** yours or a service | 3 small plastic parts | $3 | [Printing](mount/order/2-printing.md) | [zip](mount/downloads/HEMY-v2.0_2-printing.zip?raw=true) |
+| **2. 3D printer,** yours or a service | 3 small plastic parts | $3 | [Printing](mount/order/2-printing.md) | [STL](mount/downloads/HEMY-v2.0_2-printing_STL.zip?raw=true) for your printer, [STEP](mount/downloads/HEMY-v2.0_2-printing_STEP.zip?raw=true) for a service |
 | **3. Board maker** | 2 circuit boards, small parts already soldered | $41 | [Boards](mount/order/3-boards.md) | [zip](mount/downloads/HEMY-v2.0_3-boards.zip?raw=true) |
 | **4. Online shops** | motors, reducers, brake, belts, modules, screws | $464 to $492, plus screws | [Shopping list with links](mount/order/4-shopping.md) | [list](mount/downloads/HEMY-v2.0_4-shopping-list.csv?raw=true) |
 
@@ -81,7 +81,7 @@ You do not need to download the whole project. Each link gives you one thing.
 | You want | Open |
 |---|---|
 | How it works, to print | [PDF](mount/how-it-works.pdf) |
-| The 3D model | [in your browser (Onshape)](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), [in FreeCAD](freecad/README.md), [as one STEP file](mount/step/HEMY%20v2.0%20mount,%20complete.step.zip?raw=true) |
+| The 3D model | [in your browser (Onshape)](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), [in FreeCAD](freecad/README.md), [as one STEP file](mount/step/HEMY%20v2.0%20mount%20complete.step.zip?raw=true) |
 | One part | [STEP](mount/step), [STL](mount/stl), [drawings](mount/drawings) |
 | Schematics and board files | [boards](mount/boards/README.md), also on [OSHWLab](https://oshwlab.com/pololamag/hemy-2-0) |
 | The firmware | [zip](mount/downloads/HEMY-v2.0_5-firmware.zip?raw=true), [guide and settings](mount/firmware/README.md) |

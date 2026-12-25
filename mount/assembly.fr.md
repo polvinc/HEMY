@@ -92,7 +92,7 @@ Chaque pièce porte une **référence**. C'est la même sur les [pages de comman
 
 Gardez ces documents ouverts pendant le montage :
 
-- La **vue éclatée,** avec la référence et le nom de chaque pièce : page 6 de [How it works (PDF)](how-it-works.pdf), en anglais.
+- La **vue éclatée,** avec la référence et le nom des pièces principales : page 6 de [How it works (PDF)](how-it-works.pdf), en anglais.
 - Pour voir où vont les vis : le [plan de 2025](../archive/v2.0-drawing-2025/HEMY2-MainDrawing_03.jpeg), aussi en [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf). Cherchez le numéro de la bulle dans sa liste : la référence est à côté. **Ses quantités, ses longueurs de vis et ses chiffres (15 kg, 5°/s) ne sont plus à jour :** suivez ce guide, et la limite de poids de l'[étape 18](#etape-18).
 - Le [modèle 3D Onshape](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), que vous pouvez tourner et démonter à l'écran.
 
@@ -483,8 +483,8 @@ Aucune pièce nouvelle ici, seulement un feutre pour les repères.
 **Outils :** T02, T09, T10.
 
 <p>
-  <img src="pictures/2025-HEMY2-ASM-STEP08-01.jpg" width="320" alt="Moteur, poulie, courroie, entretoises et support moteur">
-  <img src="pictures/2025-HEMY2-ASM-STEP08-02.jpg" width="320" alt="Support moteur vissé sur le moteur, avec la courroie autour de la poulie">
+  <img src="pictures/2025-HEMY2-ASM-STEP04-05.jpg" width="320" alt="Moteur, poulie, courroie, entretoises et support moteur">
+  <img src="pictures/2025-HEMY2-ASM-STEP04-06.jpg" width="320" alt="Support moteur vissé sur le moteur, avec la courroie autour de la poulie">
 </p>
 
 1. Montez la poulie 20 dents et les trois entretoises exactement comme pour le moteur AD (étape 4, points 1 à 3). Contrôlez aussi le méplat de l'arbre. Le câble sort du même côté du support : sur la monture, il part alors **du côté du moteur AD**, et jamais vers la plaque inférieure.

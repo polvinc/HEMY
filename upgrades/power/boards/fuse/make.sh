@@ -18,8 +18,6 @@ mkdir "$WORK/g"
 rm -f fuse-gerbers.zip; (cd "$WORK/g" && zip -q -X "$OLDPWD/fuse-gerbers.zip" *)
 "$CLI" pcb export step --force --subst-models --drill-origin -o fuse.step fuse.kicad_pcb >/dev/null
 "$CLI" pcb render --side top    --quality high --background opaque -w 1800 --height 1700 -o render-top.png fuse.kicad_pcb >/dev/null
-"$CLI" pcb render --side bottom --quality high --background opaque -w 1800 --height 1700 -o render-bottom.png fuse.kicad_pcb >/dev/null
-"$CLI" pcb render --side top --rotate "-55,0,25" --quality high --background opaque -w 1800 --height 1300 -o render-3d.png fuse.kicad_pcb >/dev/null
 "$CLI" pcb render --side front --background opaque -w 1800 --height 500 --zoom 1.0 -o "$WORK/side.png" fuse.kicad_pcb >/dev/null
 rm -rf fuse.kicad_prl "~fuse.kicad_pro.lck" __pycache__;   # the lock file would hold the name of the computer and of its user
 echo "work folder: $WORK"

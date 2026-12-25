@@ -9,10 +9,10 @@
 ## Do this
 
 1. **Check the stock of four chips:** [DPS1135](https://jlcpcb.com/partdetail/C2150216) and [AP63203](https://jlcpcb.com/partdetail/C780769) for PCB01, [SDB628](https://jlcpcb.com/partdetail/C77805) and [DRV103H](https://jlcpcb.com/partdetail/C544418) for PCB05. All four seemed to be out of stock on 23 December 2026.
-2. Download the zip and unpack it. There is one folder per board: do steps 3 to 7 for each one. Leave the folder `OPTIONS` closed.
-3. Upload `1 Gerber.zip`, the drawing of the bare board.
+2. Download the zip and unpack it: three files for PCB01, three for PCB05. Do steps 3 to 7 for each board.
+3. Upload `PCB01_Gerber.zip`, the drawing of the bare board. Do not unpack this one.
 4. Type the settings of the table. The usual thickness of a form is 1.6 mm: **PCB05 needs 0.8 mm, in green, with the finish HASL.** Another colour loses the cheaper assembly. For PCB01, take the colour and the finish that you like. For the quantity, take the smallest number that the form accepts, and 2 assembled boards.
-5. Turn assembly on, for the top side. Upload `2 Parts.xlsx`, then `3 Positions.xlsx`.
+5. Turn assembly on, for the top side. Upload `PCB01_Parts.xlsx`, then `PCB01_Positions.xlsx`.
 6. The form leaves some parts out. They must be exactly those of [this list](#parts-to-solder-on-the-boards). Another part is missing? Stop, and [ask](https://discord.gg/SYYkTSaXZt).
 7. Paste the [text](#text-to-paste) into the note of the order.
 
@@ -21,8 +21,8 @@
 <!-- zip: 3-boards -->
 | | Ref | Qty | Board | Settings | Size, mm | Each | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| <img src="../pictures/2025-HEMY2-WIRING-01.jpg" width="110" alt="Main board with its modules"> | PCB01 | 1 | Main board | 4 layers - 1.6 mm, 1 oz | 52 x 57 | $25 | [gerber](../boards/PCB01-main-board/Gerber_HEMY_Redux_v2.6.5M_2025-06-23.zip?raw=true), [parts](../boards/PCB01-main-board/BOM_HEMY%20TeenAstro%20Redux%20v2.6.5M_HEMY%20Redux%20v2.6.5M_2025-06-23.xlsx?raw=true), [positions](../boards/PCB01-main-board/PickAndPlace_HEMY%20Redux%20v2.6.5M_2025-06-23.xlsx?raw=true) |
-| <img src="../pictures/parts/PCB05.png" width="110" alt="Brake driver: a small green board with a green screw terminal and a black 2 x 2 socket"> | PCB05 | 1 | Brake driver | 2 layers - 0.8 mm, 1 oz | 23 x 17.5 | $16 | [gerber](../boards/PCB05-brake-driver/Gerber_HEMY_Brake_Driver_1.1_2025-04-23.zip?raw=true), [parts](../boards/PCB05-brake-driver/BOM_HEMY%20Brake%20Driver%201.1_HEMY%20Brake%20Driver%201.1_2025-04-23.xlsx?raw=true), [positions](../boards/PCB05-brake-driver/PickAndPlace_HEMY%20Brake%20Driver%201.1_2025-04-23.xlsx?raw=true) |
+| <img src="../pictures/2025-HEMY2-WIRING-01.jpg" width="110" alt="Main board with its modules"> | PCB01 | 1 | Main board | 4 layers - 1.6 mm, 1 oz | 52 x 57 | $25 | [gerber](../boards/PCB01-main-board/Gerber_HEMY_Redux_v2.6.5M_2025-06-23.zip?raw=true), [parts](../boards/PCB01-main-board/BOM_HEMY_Redux_v2.6.5M_2025-06-23.xlsx?raw=true), [positions](../boards/PCB01-main-board/PickAndPlace_HEMY_Redux_v2.6.5M_2025-06-23.xlsx?raw=true) |
+| <img src="../pictures/parts/PCB05.png" width="110" alt="Brake driver: a small green board with a green screw terminal and a black 2 x 2 socket"> | PCB05 | 1 | Brake driver | 2 layers - 0.8 mm, 1 oz | 23 x 17.5 | $16 | [gerber](../boards/PCB05-brake-driver/Gerber_HEMY_Brake_Driver_1.1_2025-04-23.zip?raw=true), [parts](../boards/PCB05-brake-driver/BOM_HEMY_Brake_Driver_1.1_2025-04-23.xlsx?raw=true), [positions](../boards/PCB05-brake-driver/PickAndPlace_HEMY_Brake_Driver_2025-04-23.xlsx?raw=true) |
 
 <img src="../pictures/2025-HEMY2-WIRING-01.jpg" width="420" alt="The black main board. On it, the small green brake driver, number 8, and the bought modules">
 
@@ -76,12 +76,12 @@ PCB05: P1. FAULT is only a test point.
 
 ## Options
 
-You do not need these three boards. Their prices are not known.
+You do not need these three boards, and they are not in the zip. Their prices are not known.
 
-<!-- zip: 3-boards / OPTIONS - only if the page tells you -->
+<!-- links: 3-boards -->
 | | Ref | Qty | Board | Settings | Size, mm | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| <img src="../pictures/2025-HEMY2-ASM-STEP11-01.jpg" width="110" alt="Saddle, saddle board and its cables"> | PCB07 | 1 | Saddle board 12 V and USB-C | 2 layers - 1.6 mm, 1 oz | 23 x 25.5 | [gerber](../boards/PCB07-saddle-board-option/Gerber_PCB5_2_2025-04-23.zip?raw=true), [parts](../boards/PCB07-saddle-board-option/BOM_ZZ%20-%20DC%20&%20USB%20Dovetail_PCB5_2_2025-04-23.xlsx?raw=true), [positions](../boards/PCB07-saddle-board-option/PickAndPlace_PCB5_2_2025-04-23.xlsx?raw=true) |
+| <img src="../pictures/2025-HEMY2-ASM-STEP11-01.jpg" width="110" alt="Saddle, saddle board and its cables"> | PCB07 | 1 | Saddle board 12 V and USB-C | 2 layers - 1.6 mm, 1 oz | 23 x 25.5 | [gerber](../boards/PCB07-saddle-board-option/Gerber_PCB5_2_2025-04-23.zip?raw=true), [parts](../boards/PCB07-saddle-board-option/BOM_PCB5_2_2025-04-23.xlsx?raw=true), [positions](../boards/PCB07-saddle-board-option/PickAndPlace_PCB5_2_2025-04-23.xlsx?raw=true) |
 | <img src="../pictures/parts/PCB09.png" width="110" alt="USB adapter: a small bare board, four pads named D+, D-, GND and V.USB"> | PCB09 | 1 | USB adapter | 2 layers - 1.6 mm, 1 oz | 26 x 8.5 | [gerber](../boards/PCB09-usb-adapter-option/Gerber_PCB2_1_2025-03-09.zip?raw=true) |
 | <img src="../pictures/2025-HEMY2-ASM-STEP17-01.jpg" width="110" alt="12 V board in the output flange"> | PCB08 | 1 | Flange 12 V inlet | 2 layers - 1.6 mm, 1 oz | 12 x 37.5 | [gerber](../boards/PCB08-flange-inlet-option/Gerber_PCB5_1_2025-04-23.zip?raw=true) |
 

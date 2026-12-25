@@ -28,18 +28,18 @@ MACHINED = {
     "PB-B03W Cheek west": lambda: model.cheek(False),
     "PB-B04 Cradle": model.b04,
     "PB-B05 Yoke": model.b05,
-    "PB-B06 Altitude hub, plain": lambda: model.b06(slits=False),
-    "PB-B06 Altitude hub, with saw cuts": model.b06,
+    "PB-B06 Altitude hub plain": lambda: model.b06(slits=False),
+    "PB-B06 Altitude hub with saw cuts": model.b06,
     "PB-B07 Cross pin": model.b07,
-    "PB-B08 Azimuth cross nut, plain": lambda: model.b08(slit=False),
-    "PB-B08 Azimuth cross nut, with slit": model.b08,
+    "PB-B08 Azimuth cross nut plain": lambda: model.b08(slit=False),
+    "PB-B08 Azimuth cross nut with slit": model.b08,
     "PB-B10 Tripod adapter EQ5-EQ6": adapters.b10,
     "PB-B10A Adapter bush M10 (EQ5)": lambda: adapters.bush("M10"),
     "PB-B10B Adapter bush M12 (EQ6)": lambda: adapters.bush("M12"),
     "PB-B11 Saddle plate (Vixen option)": adapters.b11,
     "PB-B12 Dovetail bar (Vixen option)": adapters.b12,
 }
-SHEET = {"PB-H03 Sliding sheet, cutting pattern": model.film}  # bought PTFE sheet, cut to this outline
+SHEET = {"PB-H03 Sliding sheet cutting pattern": model.film}  # bought PTFE sheet, cut to this outline
 
 # printed parts: function, turn that lays the part on the print bed
 PRINTED = {
@@ -62,8 +62,8 @@ PRINTED = {
     "PB-P14 Controller lid": (controller_box.lid, bd.Rot(0, 0, 0)),
 }
 ASSEMBLIES = {
-    "Polar Base at 48 deg, by hand, complete": lambda: model.assembly(48, kit=False),
-    "Polar Base at 48 deg, with motor kit, complete": lambda: model.assembly(48, kit=True),
+    "Polar Base at 48 deg by hand complete": lambda: model.assembly(48, kit=False),
+    "Polar Base at 48 deg with motor kit complete": lambda: model.assembly(48, kit=True),
 }
 
 

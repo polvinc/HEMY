@@ -31,14 +31,16 @@ In one place only. Other pages link to it.
 
 ## Change a part
 
-1. Put the new files in `step/`, `stl/` or `drawings/`. The name is the number, then the name: `A09 Saddle.step`. For a STEP file, run `python3 tools/step_names.py`: it writes this name inside the file too, because a workshop sees the name inside.
+1. Put the new files in `step/`, `stl/` or `drawings/`. The name is the number, then the name: `A09 Saddle.step`. **49 characters at most, and only letters, digits, spaces and `( ) _ - .`:** web shops refuse other names, a comma too. For a STEP file, run `python3 tools/step_names.py`: it writes this name inside the file too, because a workshop sees the name inside.
 2. Change its row in the table of the order page.
 3. Run `python3 tools/make_downloads.py`. It makes the zips and the shopping list again. It also checks the links, the files, the numbers and prices in the text, the quantities of the assembly guide, and the safety sentences. It needs Python 3 only.
 4. Commit the page and the zips together.
 
 `python3 tools/make_downloads.py --check` checks and writes nothing. GitHub runs it on each pull request, and on each push to `main` and `dev`.
 
-**The tables of the order pages are read by this script.** Keep the names of the columns. One row is one Ref. `Qty` is a whole number and nothing else. In `Files`, the label says what the file is: `STEP`, `STL`, `drawing`, `gerber`, `parts` or `positions`. The hidden line above a table, for example `<!-- zip: 1-machining -->`, says in which zip it goes. The top of the script explains all the marks.
+**The tables of the order pages are read by this script.** Keep the names of the columns. One row is one Ref. `Qty` is a whole number and nothing else. In `Files`, the label says what the file is: `STEP`, `STL`, `drawing`, `gerber`, `parts` or `positions`. The hidden line above a table, for example `<!-- zip: 1-machining -->`, says in which zip it goes. With `links:` in place of `zip:`, the table is in no zip: options, trial parts, "choose one". The top of the script explains all the marks.
+
+**A zip for a supplier holds only files to upload,** without folders, and the script writes their names. A text for the shop has 500 characters at most: this is the size of the box on the web page.
 
 ## Add an upgrade
 
@@ -50,6 +52,6 @@ In one place only. Other pages link to it.
 
 1. Run the script with `--check`. It must find no problem.
 2. Merge `dev` into `main`, and complete the [changelog](CHANGELOG.md).
-3. Create the release "HEMY v2.0 files" with the five files of `mount/downloads/`, and the PDF of the assembly guide. GitHub makes this PDF: tab Actions, "Build the assembly guide PDF", last run, section Artifacts.
+3. Create the release "HEMY v2.0 files" with all the files of `mount/downloads/`, and the PDF of the assembly guide. GitHub makes this PDF: tab Actions, "Build the assembly guide PDF", last run, section Artifacts.
 
 No release for an upgrade before somebody has built it.

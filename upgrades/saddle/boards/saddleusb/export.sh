@@ -8,7 +8,7 @@ APP=/Applications/KiCad/KiCad.app/Contents
 CLI=$APP/MacOS/kicad-cli
 PY=$APP/Frameworks/Python.framework/Versions/Current/bin/python3
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-export KICAD_CONFIG_HOME=$TMP/cfg; mkdir -p "$KICAD_CONFIG_HOME"      # leaves the user's KiCad settings alone
+export KICAD_CONFIG_HOME=$TMP/cfg LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8; mkdir -p "$KICAD_CONFIG_HOME"      # leaves the user's KiCad settings alone
 export KICAD10_FOOTPRINT_DIR=$APP/SharedSupport/footprints KICAD10_3DMODEL_DIR=$APP/SharedSupport/3dmodels
 B=saddleusb.kicad_pcb
 "$PY" build.py
@@ -28,10 +28,10 @@ T
 rm -f saddleusb-gerbers.zip; (cd "$G" && zip -q -X "$OLDPWD/saddleusb-gerbers.zip" *)
 # Positions for assembly by the board maker, in mm. Same origin as the Gerbers and the drills: without --use-drill-file-origin they do not match.
 "$CLI" pcb export pos --format csv --units mm --side both --use-drill-file-origin -o saddleusb-pos.csv $B > /dev/null
+perl -pi -e 's/^Ref,Val,Package,PosX,PosY,Rot,Side/Designator,Comment,Package,Mid X,Mid Y,Rotation,Layer/' saddleusb-pos.csv      # the titles that JLCPCB asks for
 # STEP in saddle axes: x and y as in the specification, z = 0 on the underside of the board.
 # KiCad draws the board body as bare laminate, 0.91 mm; the parts sit at z = 0.995, as on a finished 1.0 mm board.
 "$CLI" pcb export step --force --subst-models --user-origin 100x50mm -o saddleusb.step $B > /dev/null
 "$CLI" pcb render --side top    -w 2400 --height 1600 --zoom 1.25 --background opaque --quality high -o saddleusb-top.png $B > /dev/null
-"$CLI" pcb render --side bottom -w 2400 --height 1600 --zoom 1.25 --background opaque --quality high -o saddleusb-bottom.png $B > /dev/null
 rm -f saddleusb.kicad_prl
 unzip -l saddleusb-gerbers.zip

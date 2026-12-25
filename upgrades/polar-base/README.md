@@ -117,4 +117,4 @@ Not in the price: tools that you do not have, the 12 V source, the tripod, a spa
 
 ## Files
 
-The parts are on the [order page](order.md), one by one: STEP, STL and drawings. The whole base in STEP: [by hand](step/Polar%20Base%20at%2048%20deg,%20by%20hand,%20complete.step?raw=true), [with the motors](step/Polar%20Base%20at%2048%20deg,%20with%20motor%20kit,%20complete.step?raw=true). Every dimension and all the calculations: [source of the model](cad/README.md).
+The parts are on the [order page](order.md), one by one: STEP, STL and drawings. The whole base in STEP: [by hand](step/Polar%20Base%20at%2048%20deg%20by%20hand%20complete.step?raw=true), [with the motors](step/Polar%20Base%20at%2048%20deg%20with%20motor%20kit%20complete.step?raw=true). Every dimension and all the calculations: [source of the model](cad/README.md).

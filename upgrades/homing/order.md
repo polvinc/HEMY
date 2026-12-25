@@ -11,7 +11,7 @@
 | | You get | File to send |
 |---|---|---|
 | 1. Machining | nothing to machine | - |
-| [2. Printing](#2-printing) | 6 models, 8 pieces | [zip](downloads/HEMY-Homing-kit_NOT-TESTED_2-printing.zip?raw=true) |
+| [2. Printing](#2-printing) | 6 models, 8 pieces | [STEP](downloads/HEMY-Homing-kit_NOT-TESTED_2-printing_STEP.zip?raw=true) for a service, [STL](downloads/HEMY-Homing-kit_NOT-TESTED_2-printing_STL.zip?raw=true) only for the gauges HM-06, if you print them yourself |
 | [3. Boards](#3-boards) | 1 small panel: the two sensor boards | [zip](downloads/HEMY-Homing-kit_NOT-TESTED_3-boards.zip?raw=true) |
 | [4. Shops](#4-shops) | screws, cables, ties, glue | - |
 
@@ -24,11 +24,11 @@ No quote yet. Rough budget: 60 to 90 EUR, mostly printing, board assembly and sh
 
 ## 2. Printing
 
-6 models, 8 pieces. [Download the zip](downloads/HEMY-Homing-kit_NOT-TESTED_2-printing.zip?raw=true)
+6 models, 8 pieces. Download the [STEP files](downloads/HEMY-Homing-kit_NOT-TESTED_2-printing_STEP.zip?raw=true): they are for a printing service. The [STL files](downloads/HEMY-Homing-kit_NOT-TESTED_2-printing_STL.zip?raw=true) are only for the gauges HM-06: **never print the flags HM-01 and HM-02 with filament.**
 
 **One process for all of them: MJF (Multi Jet Fusion) in PA12, a nylon, black or grey,** from a printing service. There is no print direction to choose.
 
-<!-- zip: 2-printing / MJF PA12 black or grey -->
+<!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/HM-01.png" width="110" alt="RA flag"> | HM-01 | 1 | RA flag | MJF PA12, black or grey | 25.8 x 22.3 x 3.4 | **MJF only.** The one with the **smaller hole** | [STL](stl/HM-01%20RA%20flag.stl?raw=true), [STEP](step/HM-01%20RA%20flag.step?raw=true) |
@@ -43,13 +43,15 @@ No quote yet. Rough budget: 60 to 90 EUR, mostly printing, board assembly and sh
 
 <!-- text: 2-printing -->
 ```text
-6 models, 8 pieces. The quantity is in the name of each file: 2 for HM-05 and HM-06.
+The quantity is in the name of each file: 2 for HM-05 and HM-06.
 All in PA12 by MJF (Multi Jet Fusion), black or grey.
 HM-01 and HM-02 must stop infrared light: no other process, no white plastic, no plastic that is only dyed black.
 HM-03 to HM-06: ask me before you use another process.
 ```
 
-The [complete kit](step/Homing%20kit,%20complete.step?raw=true) is also there, with every part in place, and so is the [script](cad/homing_kit.py) that draws the parts.
+**At JLC3DP** ([its rules](../../mount/order/2-printing.md#at-jlc3dp), read in December 2026): the MJF nylon is `PA12-HP`, grey, or black after dyeing: take the grey. **It refuses the gauge HM-06:** in nylon, a part must be at least 2 mm thick, and the gauge has 1.6 mm. Do not upload it: 5 files, 6 pieces. Take HM-06 out of the text above. Print the two gauges on your own printer, in any plastic.
+
+The [complete kit](step/Homing%20kit%20complete.step?raw=true) is also there, with every part in place, and so is the [script](cad/homing_kit.py) that draws the parts.
 
 ## 3. Boards
 

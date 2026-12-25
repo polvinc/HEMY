@@ -39,7 +39,7 @@ This small board replaces the USB adapter `PCB09`. It is for the [Saddle kit](RE
 
 ## Parts
 
-**The board, 1 piece:** its files are in the [boards zip of the kit](order.md#3-boards), folder OPTIONS. Read [how to order it](boards/linkboard/README.md#order): the maker solders the back, you solder the front.
+**The board, 1 piece:** its files are in the [table of the order page](order.md#option-link-board). Read [how to order it](boards/linkboard/README.md#order): the maker solders the back, you solder the front.
 
 "Buy" is for one mount. No price is known. The links go to the shop LCSC. They were opened on 25 December 2026. The stock was not checked.
 
@@ -77,7 +77,7 @@ These steps replace steps 20 to 24 of the bench part of [Build the Saddle kit](b
    | 4 | ground | black |
    | 5 | shield | drain wire or braid, with a short insulated wire |
 
-   > [!CAUTION]
+   > **Caution.**
    > - **Never join the shield (5) and the ground (4):** the fuse of the board would be useless.
    > - Trust the contacts, not the colours of the wires that you bought.
 
@@ -127,7 +127,7 @@ Supply and USB cables unplugged. Follow the build page of your kit. The steps ci
 5. Plug the board fully into `U13`, then tighten its M3x6 screw gently. If the hole does not face the spacer, the board is in the wrong place: take it out. Never use the board without its screw.
 6. Homing kit: plug the **RA sensor into J3** and the **DEC sensor into J4**. Put a dot of a different colour on each plug and beside its socket.
 
-   > [!CAUTION]
+   > **Caution.**
    > The DEC pulley and belt turn just below these two plugs: 2.6 mm are left (calculated).
    > - Right where the wires leave the plugs, bend them **up**, away from the pulley, and hold them on the edge of the board with polyimide tape.
    > - Lead them towards the spacer **between the two boards**, beside the terminals of the DEC motor, never over them. The slack goes above the RA motor, with the other wires.

@@ -1,4 +1,4 @@
-Ref,Val,Package,PosX,PosY,Rot,Side
+Designator,Comment,Package,Mid X,Mid Y,Rotation,Layer
 "F4","5A slow 63V","Fuse_1206_JB12S",1.500000,-33.750000,0.000000,bottom
 "F5","5A slow 63V","Fuse_1206_JB12S",17.500000,-33.700000,0.000000,bottom
 "J2","XT60PW-F","XT60PW-F",-10.400000,-34.350000,0.000000,bottom

@@ -11,7 +11,7 @@
 | | You get | File to send |
 |---|---|---|
 | [1. Machining](#1-machining) | 2 models, 3 aluminium parts | [zip](downloads/HEMY-Saddle-kit_NOT-TESTED_1-machining.zip?raw=true) |
-| [2. Printing](#2-printing) | 2 models, 3 pieces, and 2 trial parts | [zip](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing.zip?raw=true) |
+| [2. Printing](#2-printing) | 2 models, 3 pieces, and 2 trial parts | [STEP](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STEP.zip?raw=true) for a service, [STL](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STL.zip?raw=true) for your printer |
 | [3. Boards](#3-boards) | 2 boards, and their parts | [zip](downloads/HEMY-Saddle-kit_NOT-TESTED_3-boards.zip?raw=true) |
 | [4. Shops](#4-shops) | screws, wire, connectors, fuses, ties | - |
 
@@ -28,7 +28,7 @@ Do this with the **old saddle off**: follow the [rules for every kit](../rules.m
 3. Measure how far the hollow shaft stands out of the ring: 8.5 mm expected, **8.7 mm at most**. If the count of step 1 is different, if the shaft is smaller inside or if it stands out more, do not order: [write to us](https://github.com/polvinc/HEMY/issues).
 4. Measure the boss of the DEC reducer, the round part that stands out: 45.0 mm expected. Measure the round body of both clamps: 23.0 mm expected. If a part is larger, ask the workshop for this bore: your measure + 0.10 mm.
 5. Compare your two clamps with note 9 of the [drawing](drawings/SD-01%20Saddle.pdf). In the 3D model, their flat is 1.35 mm below the axis of the round body, and their hole 6.45 mm below it.
-6. Print the saddle in plastic: SD-01 of the folder TRIALS, in [section 2](#2-printing). Fit it with its 12 screws, tightened by hand, then with its clamps and its knobs. In this part, the knob holes are plain (6.3 mm): hold each knob with a little tape. Turn DEC by hand through a full turn with the knobs in their tight position, then again with the knobs open by 8 mm. Nothing must touch.
+6. Print the saddle in plastic: SD-01 of the [two trial parts](#two-trial-parts). Fit it with its 12 screws, tightened by hand, then with its clamps and its knobs. In this part, the knob holes are plain (6.3 mm): hold each knob with a little tape. Turn DEC by hand through a full turn with the knobs in their tight position, then again with the knobs open by 8 mm. Nothing must touch.
 7. **To use the mount while you wait for the metal,** put the old saddle back as in steps 4 to 9 of [Go back to v2.0](use.md#go-back-to-v20). Never put a telescope on the plastic saddle.
 
 ## 1. Machining
@@ -46,33 +46,43 @@ Do this with the **old saddle off**: follow the [rules for every kit](../rules.m
 
 **For the saddle, send the STEP file and the two-page drawing together.** The STEP file gives the shape. The drawing gives the threads, the depths and the tolerances, which the STEP file does not hold. Ask the workshop to confirm that it has read the drawing.
 
-If a measure of [section 0](#0-measure-first) asks for a larger bore, change the size in this text first, and tell the workshop that it replaces the one of the drawing.
+If a measure of [section 0](#0-measure-first) asks for a larger bore, change the size in the text of SD-01 first, and tell the workshop that it replaces the one of the drawing.
+
+At JLCCNC, set this on the web page, because its choices count more than the drawing and the text:
+
+| Part | Material | Threads | Finish | Quantity |
+|---|---|---|---|---|
+| SD-01 | **7075** | **Yes,** with the PDF drawing | black anodising | 1 |
+| SD-02 | 6061 | No | as machined, or black anodising | **2** |
+
+Then paste each text into the box `CNC Remark` of its part:
 
 <!-- text: 1-machining -->
 ```text
-2 models, 3 pieces, never built before.
-
-SD-01 Saddle, 1 piece: aluminium 7075-T6 ONLY. Not 6061, not 6082.
-The STEP file gives the shape. It shows the threads as plain holes.
-Please follow the two-page drawing, revision B, for the 20 threads (H4 to H8), the depths and the tolerances.
-H4: STI tap for M6 x 1 thread inserts, not an ordinary M6 tap. The inserts are supplied separately.
-H8: flat bottom, never deeper than 5.0 mm, tool point included.
-Tight sizes, measured after anodising: bore 45.1 mm +0.05/0, and two bores 23.1 mm +0.05/0.
-Finish: black anodising, 10 to 20 micrometres. Plug the 20 threads.
-Please confirm that you have read the drawing.
-
-SD-02 Stop plate, 2 pieces: aluminium 6061-T6, 4 mm thick. No thread, no drawing. As machined, or black anodised.
+SD-01 Saddle, 1 piece, never built before. Aluminium 7075-T6 ONLY. Not 6061, not 6082.
+Please follow the two-page drawing, revision B, for the 20 threads (H4 to H8), depths and tolerances: the STEP file shows threads as plain holes.
+H4: STI tap for M6 x 1 inserts, not an ordinary M6 tap. H8: flat bottom, 5.0 mm deep at most, tool point included.
+After anodising: bores 45.1 mm and 23.1 mm (two), +0.05/0.
+Black anodising, 10 to 20 micrometres. Plug the threads.
+Please confirm the drawing.
 ```
 
-The [complete kit](step/Saddle%20kit,%20complete.step?raw=true) is also there, with every part in place. The 12 M3x30 screws, the clamps and the knobs are not in it.
+<!-- text: 1-machining -->
+```text
+SD-02 Stop plate, 2 pieces: aluminium 6061-T6, 4 mm thick. Two plain holes of 5.5 mm, no thread, no drawing. As machined, or black anodised.
+```
+
+The [complete kit](step/Saddle%20kit%20complete.step?raw=true) is also there, with every part in place. The 12 M3x30 screws, the clamps and the knobs are not in it.
 
 ## 2. Printing
 
-2 models, 3 pieces: one is a spare. And 2 trial parts: print them first. The zip has one folder for each way to print. [Download the zip](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing.zip?raw=true)
+2 models, 3 pieces: one is a spare. Download the [STEP files](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STEP.zip?raw=true) for a printing service, or the [STL files](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STL.zip?raw=true) for your own printer. **SD-03 is in both zips, but never print it with filament.**
+
+**And 2 trial parts: print them first.** They are not in the zips: take their files in [their table](#two-trial-parts).
 
 **From an SLS printing service** (SLS: a laser melts nylon powder)
 
-<!-- zip: 2-printing / SLS PA12 -->
+<!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/SD-03.png" width="110" alt="Cable tube"> | SD-03 | **2** | Cable tube | SLS PA12, never filament | 39.8 x 39.8 x 70.5 | One to fit, one spare. No support and no print direction to choose: by calculation, standing and lying both suit | [STL](stl/SD-03%20Cable%20tube.stl?raw=true), [STEP](step/SD-03%20Cable%20tube.step?raw=true) |
@@ -81,14 +91,16 @@ Order two, because the usual tolerance of SLS, about ±0.3 mm, is wider than wha
 
 **On your printer, or from a service**
 
-<!-- zip: 2-printing / PETG or PA12 -->
+<!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/SD-05.png" width="110" alt="Connector drawer"> | SD-05 | 1 | Drawer | PETG or PA12 | 66.4 x 24.8 x 23.7 | Front face on the bed, 4 walls, 60 % infill or more, no support | [STL](stl/SD-05%20Drawer.stl?raw=true), [STEP](step/SD-05%20Drawer.step?raw=true) |
 
-**Two trial parts: to check the fit, never with a telescope**
+#### Two trial parts
 
-<!-- zip: 2-printing / TRIALS - never with a telescope -->
+They check the fit. **Never use them with a telescope.**
+
+<!-- links: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/SD-04.png" width="110" alt="Trial tube"> | SD-04 | 1 | Trial tube | PETG or PLA | 39.8 x 39.8 x 66.0 | Standing, collar on the bed, no support. It is marked `TRIAL` | [STL](stl/SD-04%20Trial%20tube.stl?raw=true), [STEP](step/SD-04%20Trial%20tube.step?raw=true) |
@@ -96,13 +108,20 @@ Order two, because the usual tolerance of SLS, about ±0.3 mm, is wider than wha
 
 <!-- text: 2-printing -->
 ```text
-The quantity is in the name of each file: 2 for SD-03.
-Folder "SLS PA12": SLS in PA12 only, never filament. Please remove all the powder, also from the two notches at the free end.
-Folder "PETG or PA12": with filament, front face on the bed, 4 walls, 60 % infill or more, no support.
-Folder "TRIALS": 2 more parts, 1 piece of each, to check the fit only. Any plastic for SD-01, PETG or PLA for SD-04.
+The quantity is in the name of each file: 2 pieces of SD-03.
+SD-03: nylon PA12, by SLS only, never filament. Please remove all the powder, also from the two notches at the free end.
+SD-05: nylon PA12, by SLS. Or PETG with filament: front face on the bed, 4 walls, 60 % infill or more, no support.
 ```
 
-The STL files already lie on the bed in the right direction.
+**At JLC3DP** ([its rules](../../mount/order/2-printing.md#at-jlc3dp), read in December 2026):
+
+| Parts | What to choose |
+|---|---|
+| SD-03 | SLS nylon. Its pages do not say which of its SLS nylons is PA12: ask before you order, because the tube is calculated for PA12 |
+| SD-05 | the same nylon. There is no PETG, and ASA is refused: too small |
+| SD-01 and SD-04, the trial parts | PLA |
+
+**With filament, use the STL files:** they already lie on the bed in the right direction, and the STEP files do not. Only the plastic SD-01 has no STL: use its STEP file.
 
 ## 3. Boards
 
@@ -132,7 +151,7 @@ Please accept: plated slots 0.6 mm wide that end 0.58 mm from the edge.
 2. **Polarity of the XT60: check it before you order.** Hold the real XT60PW-F **under** the 1:1 print of the 12 V board, pins up, nose to the front. The moulded + and the square side must fall on the square pad marked +, on the left.
 3. Do not accept 1 oz copper for the 12 V board: it would heat about three times more at 10 A.
 4. For the USB connector, prefer **USB4105-GF-A-060**. Its legs stay inside a 1.0 mm board. Those of USB4105-GF-A must be filed flush.
-5. The contacts of the USB connector are 0.5 mm apart. After the trial with bare boards, order this board assembled (change the first line of the text), or use solder paste and hot air. The parts list decides the exact parts, not the position file: J1 is USB4105-GF-A-060. Check the direction of U1, D1 and J1 in the preview.
+5. The contacts of the USB connector are 0.5 mm apart. After the trial with bare boards, order this board assembled (change the first line of the text), or use solder paste and hot air. Leave out the rows of the parts list that have no LCSC number. The parts list decides the exact parts, not the position file: J1 is USB4105-GF-A-060. Check the direction of U1, D1 and J1 in the preview.
 6. If the 12 V board is assembled by the maker, check F4, F5, J2, J3 and J4 in the preview too: they are on the back, and the position file gives the angles of KiCad, which the maker may read turned.
 
 ### Parts to solder on the 12 V board
@@ -147,7 +166,7 @@ The links go to the shop LCSC. They were opened on 25 December 2026. The stock w
 
 ### USB adapter PCB09
 
-1 piece. It joins the USB cable of the saddle to the main board. Reuse yours, or order a bare one with the **March 2025** file: it is in the [boards zip of the mount](../../mount/order/3-boards.md), folder OPTIONS. A new one also needs a 2 × 2 pin header, 2.54 mm pitch: [C492419](https://www.lcsc.com/product-detail/C492419.html).
+1 piece. It joins the USB cable of the saddle to the main board. Reuse yours, or order a bare one with the **March 2025** file: it is with the [options of the mount](../../mount/order/3-boards.md#options), PCB09. A new one also needs a 2 × 2 pin header, 2.54 mm pitch: [C492419](https://www.lcsc.com/product-detail/C492419.html).
 
 An adapter made from the April 2025 file has **no ground**: check it with the multimeter, and repair it as in the [known issues](../../mount/wiring.md#known-issues-of-the-boards).
 
@@ -155,7 +174,7 @@ An adapter made from the April 2025 file has **no ground**: check it with the mu
 
 **Option, prototype:** the [link board](link-board.md) replaces the USB adapter PCB09. Both USB sockets then stay usable, and the USB cable has a plug. It changes the steps marked "PCB09" of the [build page](build.md). Its page lists [its parts](link-board.md#parts). Read [how to order it](boards/linkboard/README.md#order) first.
 
-<!-- zip: 3-boards / OPTIONS - only if the page tells you -->
+<!-- links: 3-boards -->
 | | Ref | Qty | Board | Settings | Size, mm | Text for the shop | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="boards/linkboard/linkboard-front.png" width="110" alt="Link board"> | SD-link | 1 | Link board | 4 layers - 1.6 mm - 1 oz | 31.6 x 11.9 | Smallest hole 0.3 mm, smallest gap 0.15 mm. At JLCPCB, stack-up JLC04161H-7628. Assembly of the back only | [gerber](boards/linkboard/linkboard-gerbers.zip?raw=true), [parts](boards/linkboard/linkboard-bom.csv), [positions](boards/linkboard/linkboard-pos-back.csv) |

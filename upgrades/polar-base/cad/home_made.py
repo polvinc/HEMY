@@ -228,12 +228,12 @@ def checks():
     return res
 
 
-METAL = {"PB-B08 Azimuth cross nut, home-made": nut, "PB-B07 Cross pin, home-made": pin}
+METAL = {"PB-B08 Azimuth cross nut home-made": nut, "PB-B07 Cross pin home-made": pin}
 # printed guides: function, turn that lays the part on the print bed. No support needed
 GUIDES = {
-    "PB-B08 Drill guide, home-made": (guide_nut, bd.Rot(90, 0, 0)),
-    "PB-B07 Drill guide, home-made": (guide_pin, bd.Rot(0, 0, 0)),
-    "PB-H04 File plate, home-made": (file_plate, bd.Rot(0, 0, 0)),
+    "PB-B08 Drill guide home-made": (guide_nut, bd.Rot(90, 0, 0)),
+    "PB-B07 Drill guide home-made": (guide_pin, bd.Rot(0, 0, 0)),
+    "PB-H04 File plate home-made": (file_plate, bd.Rot(0, 0, 0)),
 }
 
 

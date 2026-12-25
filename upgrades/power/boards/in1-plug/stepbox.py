@@ -1,3 +1,4 @@
+# The same file is in upgrades/power/boards/fuse, in1-plug and inlet-fuse: change all three.
 """Tiny STEP (AP214) writer: solids made of flat prisms, one colour each. No CAD library needed."""
 import math
 

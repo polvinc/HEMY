@@ -14,6 +14,7 @@ KITS = {"power": "PW", "saddle": "SD", "homing": "HM", "counterweight": "CW", "p
 OTHER = {"Cable tube, fixed": "PW-02 Cable tube, fixed", "Fuse board cradle": "PW-07 Fuse board cradle",
          "INLET pair, MR30": "INPUT pair, MR30", "Flange wires, from the RA tube to INLET": "Flange wires, from the RA tube to INPUT",
          "HEMY_Polar_Base_by_hand": "HEMY Polar Base, by hand", "HEMY_Polar_Base_with_motor_kit": "HEMY Polar Base, with motor kit"}
+HEADER = re.compile(r"(FILE_NAME\s*\(\s*')((?:[^']|'')*)(')")      # the name of the file is also in its header
 STEP = re.compile(r"=\s*PRODUCT\s*\(\s*'((?:[^']|'')*)'")
 
 def decode(s):
@@ -47,16 +48,19 @@ def main():
             path = os.path.join(ROOT, top, f); text = open(path, "rb").read().decode("latin1")
             names = list(dict.fromkeys(decode(m[1].replace("\n", "").replace("\r", "")) for m in STEP.finditer(text)))
             change = {a: b for a, b in wanted(path, names).items() if a != b}
-            if not change: continue
+            head = HEADER.search(text); same = not head or decode(head[2]) == f
+            if same and not change: continue
             wrong += 1
-            print(f"{top}/{f}: " + ", ".join(f"{a} -> {b}" for a, b in list(change.items())[:4]) + (f" ... {len(change)} names" if len(change) > 4 else ""))
+            print(f"{top}/{f}: " + ("" if same else f"header {decode(head[2])} -> {f}; ") + ", ".join(f"{a} -> {b}" for a, b in list(change.items())[:4]) + (f" ... {len(change)} names" if len(change) > 4 else ""))
             if check: continue
             pieces = text.split("'")      # the texts of a STEP file are between quotes: every second piece
             for i in range(1, len(pieces), 2):
                 if 0 < len(pieces[i]) < 200:
                     new = change.get(decode(pieces[i].replace("\n", "").replace("\r", "")))
                     if new: pieces[i] = encode(new)
-            open(path, "wb").write("'".join(pieces).encode("latin1"))
+            text = "'".join(pieces)
+            if not same: text = HEADER.sub(lambda m: m[1] + encode(f) + m[3], text, count=1)
+            open(path, "wb").write(text.encode("latin1"))
     print(f"{wrong} files " + ("with a wrong name" if check else "corrected"))
     return 1 if check and wrong else 0
 if __name__ == "__main__": sys.exit(main())

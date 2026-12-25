@@ -29,7 +29,8 @@ This file lists the changes that matter to people who build or use HEMY. The for
 - Four firmware options for the Power, Saddle, Quiet and Homing kits, at the top of `Config.h`: `HEMY_KIT_POWER`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
 - The mount, the kits and the Polar Base [in FreeCAD](freecad/README.md): parts and assemblies whose axes turn. In the tree, one line belongs to one product only: the mount v2.0 and an upgrade never share a line. The three complete files that show an upgrade have NOT BUILT in their name.
 - [How HEMY works](mount/how-it-works.md), in pictures, and as a [PDF](mount/how-it-works.pdf). The upgrades have [their own PDF](upgrades/upgrades-in-pictures.pdf).
-- **One page for each supplier, with one file to send:** [machining, printing, boards, shops](mount/order/README.md). `tools/make_downloads.py` makes these files from the tables of the pages. GitHub checks them, the links and the safety sentences on each pull request.
+- **One page for each supplier, with its files to send:** [machining, printing, boards, shops](mount/order/README.md). `tools/make_downloads.py` makes these files from the tables of the pages. GitHub checks them, the links and the safety sentences on each pull request.
+  - The zips hold only files to upload, with names of less than 50 characters that JLC3DP, JLCCNC and JLCPCB accept. Printed parts have two zips: STEP for a service, STL for your own printer.
 - STL files of every printed part, already lying the right way for the printer.
 - New pages: [first night](mount/first-night.md), [check an older mount](mount/older-mounts.md), [what nobody has measured yet](mount/open-points.md), [how to contribute](CONTRIBUTING.md).
 - [Video](media/README.md) of the kits and of the Polar Base.

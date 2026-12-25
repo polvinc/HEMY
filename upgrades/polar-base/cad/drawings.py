@@ -1864,9 +1864,9 @@ def b12():
 
 
 ALL = dict(B01=(b01, "PB-B01 Tripod plate"), B02=(b02, "PB-B02 Azimuth plate"), B03E=(lambda: cheek(True), "PB-B03E Cheek east"),
-    B03W=(lambda: cheek(False), "PB-B03W Cheek west"), B04=(b04, "PB-B04 Cradle"), B05=(b05, "PB-B05 Yoke"), B06=(b06, "PB-B06 Altitude hub, plain"),
-    B06S=(lambda: b06(True), "PB-B06 Altitude hub, with saw cuts"), B07=(b07, "PB-B07 Cross pin"), B08=(b08, "PB-B08 Azimuth cross nut, plain"),
-    B08S=(lambda: b08(True), "PB-B08 Azimuth cross nut, with slit"), B10=(b10, "PB-B10 Tripod adapter EQ5-EQ6"),
+    B03W=(lambda: cheek(False), "PB-B03W Cheek west"), B04=(b04, "PB-B04 Cradle"), B05=(b05, "PB-B05 Yoke"), B06=(b06, "PB-B06 Altitude hub plain"),
+    B06S=(lambda: b06(True), "PB-B06 Altitude hub with saw cuts"), B07=(b07, "PB-B07 Cross pin"), B08=(b08, "PB-B08 Azimuth cross nut plain"),
+    B08S=(lambda: b08(True), "PB-B08 Azimuth cross nut with slit"), B10=(b10, "PB-B10 Tripod adapter EQ5-EQ6"),
     B10A=(lambda: bush("M10"), "PB-B10A Adapter bush M10 (EQ5)"), B10B=(lambda: bush("M12"), "PB-B10B Adapter bush M12 (EQ6)"),
     B11=(b11, "PB-B11 Saddle plate (Vixen option)"), B12=(b12, "PB-B12 Dovetail bar (Vixen option)"))
 

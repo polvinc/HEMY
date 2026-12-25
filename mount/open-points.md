@@ -46,8 +46,8 @@ Until then, the guides say what to do.
 
 | What | Problem | Today |
 |---|---|---|
-| STEP files of the machined parts | The screw holes have the exact size of the screw | A [text for the shop](order/1-machining.md#text-to-paste), or a drill. The best next step: draw them at 2.2, 3.2, 4.3, 5.3 and 6.4 mm |
-| STEP files and drawings of A09 and A11 | The STEP files do not show the threads. The drawings show the screw holes at the size of the screw | Send both, with the text for the shop |
+| STEP files of the machined parts | The screw holes have the exact size of the screw | A [remark for the shop](order/1-machining.md#remark-for-each-part), or a drill. The best next step: draw them at 2.2, 3.2, 4.3, 5.3 and 6.4 mm |
+| STEP files and drawings of A09 and A11 | The STEP files do not show the threads. The drawings show the screw holes at the size of the screw | Send both, with the remark for the shop |
 | 3D model of 2025 (Onshape and complete STEP) | M4x8 on the main frames, M5x10 under the Vixen plate and on the handle, 11 screws in the saddle | Follow the [shopping page](order/4-shopping.md#screws-nuts-and-washers) and the assembly guide |
 | Main board PCB01 | Pin 4 of the memory U11 is not connected to ground | Bridge pins 3 and 4 with solder |
 | Main board PCB01 | No protection against a reversed supply, no capacitor at the input | 12 V only. Check the polarity |

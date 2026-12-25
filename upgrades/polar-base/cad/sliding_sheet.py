@@ -3,7 +3,7 @@
     python sliding_sheet.py [folder]      # writes sliding-sheet.pdf and .svg
 
 The outline is read from model.film(), the same shape as the STEP file
-"PB-H03 Sliding sheet, cutting pattern". The text is in English only.
+"PB-H03 Sliding sheet cutting pattern". The text is in English only.
 """
 
 import math

@@ -84,7 +84,7 @@ Do steps 1 to 5 above, then fit A06 again as in this box, at the torques of the 
 
 ## Volume to keep free
 
-The bar and the weight turn with RA. Keep this ring free around the RA axis, over the whole turn. It is also there as a [STEP file](step/Counterweight%20kit,%20swept%20volume.step?raw=true).
+The bar and the weight turn with RA. Keep this ring free around the RA axis, over the whole turn. It is also there as a [STEP file](step/Counterweight%20kit%20swept%20volume.step?raw=true).
 
 | | From | To |
 |---|---|---|

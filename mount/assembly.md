@@ -86,7 +86,7 @@ Each part has a **Ref**. It is the same on the [order pages](order/README.md), i
 
 Keep these documents open while you work:
 
-- The **exploded view,** with the Ref and the name of each part: page 6 of [How it works (PDF)](how-it-works.pdf).
+- The **exploded view,** with the Ref and the name of the main parts: page 6 of [How it works (PDF)](how-it-works.pdf).
 - To see where the screws go: the [drawing of 2025](../archive/v2.0-drawing-2025/HEMY2-MainDrawing_03.jpeg), also in [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf). Find the number of the balloon in its list: the Ref is beside it. **Its quantities, its screw lengths and its figures (15 kg, 5°/s) are out of date:** follow this guide, and the weight limit of [step 18](#step-18-test-the-brake-without-a-telescope).
 - The [Onshape 3D model](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), which you can turn and take apart on screen.
 
@@ -457,8 +457,8 @@ No new part here, only a pen for the marks.
 **Tools:** T02, T09, T10.
 
 <p>
-  <img src="pictures/2025-HEMY2-ASM-STEP08-01.jpg" width="320" alt="Motor, pulley, belt, spacers and motor support">
-  <img src="pictures/2025-HEMY2-ASM-STEP08-02.jpg" width="320" alt="Motor support screwed to the motor, with the belt around the pulley">
+  <img src="pictures/2025-HEMY2-ASM-STEP04-05.jpg" width="320" alt="Motor, pulley, belt, spacers and motor support">
+  <img src="pictures/2025-HEMY2-ASM-STEP04-06.jpg" width="320" alt="Motor support screwed to the motor, with the belt around the pulley">
 </p>
 
 1. Fit the 20T pulley and the three spacers, exactly as for the RA motor (step 4, points 1 to 3). Check the flat of the shaft too. The cable leaves on the same side of the support: on the mount, it then goes **towards the RA motor**, and never towards the bottom plate.

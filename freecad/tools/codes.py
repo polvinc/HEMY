@@ -24,7 +24,7 @@ def simple(t): return unicodedata.normalize('NFD',t.replace('’',"'").replace('
 def dossier(code): return KITS[code[:2]][1] if code[:2] in KITS else 'mount'
 def label(code): return f'{code} {PIECES[code]}'                                           # name in the tree of FreeCAD, and name of the published files
 def fichier(code): return f'parts/{dossier(code)}/{simple(label(code))}'                   # its file, without .FCStd
-FINI={'PB-B06':', with saw cuts','PB-B08':', with slit'}      # two brass parts are also published plain, to be sawn at home
+FINI={'PB-B06':' with saw cuts','PB-B08':' with slit'}      # two brass parts are also published plain, to be sawn at home
 def publie(code,plus=''): return f'{STEP[dossier(code)]}/{simple(label(code))}{plus or FINI.get(code,"")}.step'    # its published STEP file, from the root of the repository
 def onshape(nom): return next(c for c,n in ONSHAPE.items() if n==nom)                     # name in Onshape -> number
 def commerce(kit): return f'parts/{KITS[kit][1]}/{kit} Bought parts'                       # bought parts of a kit

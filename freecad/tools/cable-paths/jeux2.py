@@ -1,6 +1,6 @@
 """final clearances: every exported wire against the parts, the moving parts and all the other wires"""
 import json,sys,io,contextlib; from cab import *; from scipy.interpolate import CubicSpline
-h=sys.argv[1]; D=json.load(open(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/json/cables.json'))['parts/cables/Cables '+('v2.0' if h=='v20' else 'kits')]
+h=sys.argv[1]; D=json.load(open(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/json/cables.json'))['parts/cables/Cables '+('v2.0' if h=='v20' else 'with the kits')]
 if h=='v20':
     with contextlib.redirect_stdout(io.StringIO()): from v20 import scene; s=scene('v20',('C17 Antenne',))
 else: s=Scene(h,sans=('C17 Antenne','rake wires'))

@@ -9,6 +9,6 @@
 ** Found 0 Footprint errors **
 
 ** Ignored checks **
-    - Aucun
+    - None
 
 ** End of Report **

@@ -1,4 +1,4 @@
-Ref,Quantity,Value,Maker,Maker reference,Package,LCSC,Note
+Designator,Quantity,Comment,Maker,Maker reference,Footprint,LCSC Part #,Note
 J1,1,USB-C 2.0 receptacle 16 contacts,GCT,USB4105-GF-A-060,SMD with plated slots,C3025063,"Version with 0.60 mm shell stakes, which stay inside a 1.0 mm board. USB4105-GF-A (C3020560) has the same pads but 0.95 mm stakes: file them flush under the board"
 U1,1,ESD protection for USB,STMicroelectronics,USBLC6-2SC6,SOT-23-6L,C7519,
 D1,1,Schottky diode 20 V 1 A,Nexperia,"PMEG2010AEB,115",SOD-523,C282563,Bar = cathode = K on the board. Avoid same-name parts from other makers

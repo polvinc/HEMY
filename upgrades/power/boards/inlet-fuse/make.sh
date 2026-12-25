@@ -19,8 +19,6 @@ mkdir "$WORK/g"
 rm -f inlet-gerbers.zip; (cd "$WORK/g" && zip -q -X "$OLDPWD/inlet-gerbers.zip" *)
 "$CLI" pcb export step --force --subst-models --drill-origin -o inlet.step inlet.kicad_pcb >/dev/null
 "$CLI" pcb render --side top    --quality high --background opaque -w 1800 --height 1560 -o render-top.png inlet.kicad_pcb >/dev/null
-"$CLI" pcb render --side bottom --quality high --background opaque -w 1800 --height 1560 -o render-bottom.png inlet.kicad_pcb >/dev/null
-"$CLI" pcb render --side top --rotate "-55,0,25" --zoom 0.55 --pan "0,-2.2,0" --quality high --background opaque -w 1800 --height 1500 -o render-3d.png inlet.kicad_pcb >/dev/null
 "$CLI" pcb render --side front --background opaque -w 1800 --height 1300 --zoom 0.8 -o "$WORK/side.png" inlet.kicad_pcb >/dev/null
 rm -rf inlet.kicad_prl "~inlet.kicad_pro.lck" __pycache__   # the lock file would hold the name of the computer and of its user
 echo "work folder: $WORK"

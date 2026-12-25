@@ -118,9 +118,9 @@ for h in ("H1", "H2"):
 import csv
 bom = {}
 for row in csv.DictReader(open(os.path.join(HERE, "saddleusb-bom.csv"))):
-    if row["Quantity"] != "0" and row["Ref"] != "PCB":
-        refs = row["Ref"].split(","); bom.update({r: row["Value"] for r in refs})
-        ok(len(refs) == int(row["Quantity"]), f"Parts list: quantity of {row['Ref']} is {row['Quantity']}")
+    if row["Quantity"] != "0" and row["Designator"] != "PCB":
+        refs = row["Designator"].split(","); bom.update({r: row["Comment"] for r in refs})
+        ok(len(refs) == int(row["Quantity"]), f"Parts list: quantity of {row['Designator']} is {row['Quantity']}")
 fitted = {f.GetReference() for f in b.GetFootprints() if not f.GetAttributes() & pcbnew.FP_EXCLUDE_FROM_BOM}
 ok(set(bom) == fitted, "Parts list: same parts as the board (" + ", ".join(sorted(fitted)) + ")")
 

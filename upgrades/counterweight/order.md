@@ -54,20 +54,19 @@ No quote yet for any of them. First guess for the whole kit: 150 EUR, with the w
 
 <!-- text: 1-machining -->
 ```text
-CW-01 Counterweight plate: aluminium 6061-T6. Quantity 1. As machined, or anodised with the M12 thread plugged.
-The STEP file does not say which hole is threaded: follow the drawing. Both describe the same part.
-Please confirm these five points:
-1. Only ONE hole is threaded, the one in the middle: M12 x 1.75, milled after the entry chamfer, with at least 13.5 mm of full thread.
-2. The bottom of this hole is FLAT, 15.2 mm below the boss face (+0/-0.2 mm). An ordinary pointed drill would go too deep: at least 1.8 mm of metal must remain.
-3. The other four holes are plain. Their screw heads rest at 6.4 mm (M4) and 7.0 mm (M3) from the face of the pads, +/-0.1 mm.
-4. The four pads on the back lie in one plane, within 0.05 mm, with a fillet of 0.7 mm at their foot. Not smaller.
-5. The text is engraved 0.4 mm deep, or marked with a laser. For laser marking, ask me for the STEP file without text.
+Aluminium 6061-T6, 1 piece, as machined, or anodised with the thread plugged. Follow the drawing. Please confirm:
+1. ONE thread only, middle hole: M12 x 1.75, 13.5 mm of full thread or more.
+2. Its bottom is FLAT, 15.2 mm below the boss face (+0/-0.2). A pointed drill goes too deep.
+3. Other four holes: plain. Screw heads rest 6.4 mm (M4) and 7.0 mm (M3) from the pads, +/-0.1.
+4. Four pads in one plane within 0.05 mm, fillet 0.7 mm at their foot, not smaller.
+5. Text 0.4 mm deep, or by laser.
 ```
 
 - **Always send the drawing with the STEP file:** only the drawing says which hole is threaded.
+- **At JLCCNC,** set *Threads* to *Yes* and choose the finish on the web page, because its choices count more than the drawing. Then paste the text into the box `CNC Remark`.
 - **Ask the workshop to confirm the five points of the text.** The two depths of point 3 set how far the screws go into the mount. Do not accept a smaller fillet than the one of point 4.
-- For laser marking, send the [STEP file without text](step/CW-01%20Counterweight%20plate,%20without%20text.step?raw=true).
-- The [complete kit](step/Counterweight%20kit,%20complete.step?raw=true) is also there, with every part in place. Do not send it to the workshop.
+- For laser marking, send the [STEP file without text](step/CW-01%20Counterweight%20plate%20without%20text.step?raw=true).
+- The [complete kit](step/Counterweight%20kit%20complete.step?raw=true) is also there, with every part in place. Do not send it to the workshop.
 
 **What is engraved on the plate,** in English for builders of all countries:
 

@@ -8,12 +8,12 @@ Any CNC machining service will do. The prices are the author's estimates for [jl
 
 ## Do this
 
-1. Download the zip and unpack it.
-2. Upload the 12 STEP files. Leave the folder `OPTIONS` closed.
+1. Download the zip and unpack it: 12 STEP files and 2 PDF drawings.
+2. Upload the files, not the zip. JLCCNC takes 10 files at a time: first A01 to A08, then A09 to A12 with the two drawings.
 3. Choose **aluminium 6061-T6**. At JLCCNC it is the default, under the name `Aluminum 6061`. For the finish, take what you like: the project asks for none.
-4. Type the quantities. They are in the names of the files: **2 for A07, A08, A10 and A12**, 1 for the others.
-5. Attach the PDF drawing to **A09** and to **A11**. Only the drawings show the threads.
-6. Paste the [text](#text-to-paste) into the note of the order. It is also in the zip.
+4. Type the quantities. `QTY2` in the name of a file means 2 pieces: **2 for A07, A08, A10 and A12**, 1 for the others.
+5. For **A09** and **A11**, set *Threads* to *Yes* and check that the PDF drawing is attached. Only the drawings show the threads, and the choices on the web page count more than the drawing.
+6. Copy the [remark](#remark-for-each-part) of each part into its box `CNC Remark`.
 7. Before you pay, check: 12 lines, 16 pieces.
 
 ## Parts to order
@@ -37,36 +37,27 @@ Any CNC machining service will do. The prices are the author's estimates for [jl
 > [!WARNING]
 > **Never print these parts in plastic.** They carry the load. A09 holds the telescope, and A11 holds the whole mount.
 
-## Text to paste
+## Remark for each part
 
-<!-- text: 1-machining -->
-```text
-HEMY v2.0 telescope mount: 12 models, 16 pieces, aluminium 6061-T6.
+The screw holes of the STEP files have the exact size of the screw. These remarks ask for larger holes, so that the screws go in. Each one is short enough for the box `CNC Remark` of JLCCNC, which takes 500 characters.
 
-QUANTITY: 2 pieces of A07, A08, A10 and A12. 1 piece of each other part.
+<!-- remarks: 1-machining -->
+| Ref | Copy this into the remark of the part |
+|---|---|
+| A01 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. Break sharp edges, no burrs. |
+| A02 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. Break sharp edges, no burrs. |
+| A03 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 5.0 to 5.3 mm (no thread), 3 holes from 4.0 to 4.3 mm, 1 hole from 3.0 to 3.2 mm. Break sharp edges, no burrs. |
+| A04 | Please open these plain holes, the file shows them at the size of the screw: 3 holes from 4.0 to 4.3 mm, 1 hole from 3.0 to 3.2 mm. Break sharp edges, no burrs. |
+| A05 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm, 4 holes from 4.0 to 4.3 mm. Break sharp edges, no burrs. |
+| A06 | Please open these plain holes, the file shows them at the size of the screw: 2 holes from 3.0 to 3.2 mm, 2 holes from 4.0 to 4.3 mm. Break sharp edges, no burrs. |
+| A07 | Please open these plain holes, the file shows them at the size of the screw: 3 holes from 2.0 to 2.2 mm, 5 holes from 3.0 to 3.2 mm. Another part must go by hand into the 16 mm seat. Break sharp edges, no burrs. |
+| A08 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm. Break sharp edges, no burrs. |
+| A09 | 13 threads: follow the PDF drawing, the STEP file shows them as plain holes. Please open 11 plain holes from 3.0 to 3.2 mm: this remark replaces the drawing here. Do not touch the holes of 2.5, 4.2 and 5.0 mm. Another part must go by hand into the two 23.1 mm bores. Break sharp edges, no burrs. |
+| A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. Break sharp edges, no burrs. |
+| A11 | 10 threads: follow the PDF drawing, the STEP file shows them as plain holes. Please open 12 plain holes from 3.0 to 3.2 mm: this remark replaces the drawing here. Do not touch the holes of 2.5 and 4.2 mm. Break sharp edges, no burrs. |
+| A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Break sharp edges, no burrs. |
 
-THREADS: A09 has 13 threads, A11 has 10. The STEP files show them as plain holes. For the threads, follow the PDF drawings.
-
-SCREW HOLES: the STEP files, and the drawings of A09 and A11, show them at the size of the screw.
-For these holes, follow this text, not the files. Please open them:
-A01 and A02: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm.
-A03: 4 holes from 5.0 to 5.3 mm (no thread), 3 holes from 4.0 to 4.3 mm, 1 hole from 3.0 to 3.2 mm.
-A04: 3 holes from 4.0 to 4.3 mm, 1 hole from 3.0 to 3.2 mm.
-A05: 4 holes from 3.0 to 3.2 mm, 4 holes from 4.0 to 4.3 mm.
-A06: 2 holes from 3.0 to 3.2 mm, 2 holes from 4.0 to 4.3 mm.
-A07: 3 holes from 2.0 to 2.2 mm, 5 holes from 3.0 to 3.2 mm.
-A08: 4 holes from 3.0 to 3.2 mm.
-A09: 11 holes from 3.0 to 3.2 mm. Do not touch the holes of 2.5, 4.2 and 5.0 mm.
-A10: 1 hole from 6.0 to 6.4 mm (no thread).
-A11: 12 holes from 3.0 to 3.2 mm. Do not touch the holes of 2.5 and 4.2 mm.
-A12: no change.
-
-FITS: another part must go in by hand here:
-80.5 mm seat of A01 and A02, 16 mm seat of A07, 23.1 mm bores of A09, 25.1 mm bore of A12.
-
-A12 has GT2 belt teeth, 2 mm pitch. Please confirm that you can cut them.
-Break sharp edges, no burrs.
-```
+**Another workshop, by e-mail?** Send the 14 files, and copy the whole table into your message. Begin it with: "Aluminium 6061-T6. 2 pieces of A07, A08, A10 and A12. 1 piece of each other part."
 
 ## When it arrives
 
@@ -79,12 +70,12 @@ Break sharp edges, no burrs.
 
 **A top plate without antenna openings,** in place of A05. Never both. Price not known.
 
-<!-- zip: 1-machining / OPTIONS - only if the page tells you -->
+<!-- links: 1-machining -->
 | | Ref | Qty | Part | Material | Size, mm | Files |
 |---|---|---|---|---|---|---|
-| <img src="../pictures/parts/A05b.png" width="110" alt="Top plate without antennas"> | A05b | 1 | Top plate without antennas INSTEAD OF A05 | 6061-T6 | 100 x 100 x 3 | [STEP](../step/A05b%20Top%20plate%20without%20antennas.step?raw=true) |
+| <img src="../pictures/parts/A05b.png" width="110" alt="Top plate without antennas"> | A05b | 1 | Top plate without antennas | 6061-T6 | 100 x 100 x 3 | [STEP](../step/A05b%20Top%20plate%20without%20antennas.step?raw=true) |
 
-Then change the line of A05 in the text: "A05b: 2 holes from 3.0 to 3.2 mm, 4 holes from 4.0 to 4.3 mm."
+It is not in the zip. Its remark is the one of A05, with **2** holes from 3.0 to 3.2 mm in place of 4.
 
 **A coupling for the brake shaft, A13.** You do not need it, and it has not been tested: see [Brake shaft and coupling](4-shopping.md#brake-shaft-and-coupling). Not in the zip: [STEP](../step/A13%20Brake%20shaft%20coupling.step?raw=true). Price not known.
 
@@ -95,6 +86,6 @@ Then change the line of A05 in the text: "A05b: 2 holes from 3.0 to 3.2 mm, 4 ho
 - **Colours of the author's mount.** Grey: main frames, pulleys. Black: lateral plates, saddle. Red: top and bottom plates, output flange, clamps. Green: brake and motor supports.
 - **Saddle.** Some photos show an older one, with 6 screw holes for the reducer in place of 11.
 - **Names on the 2025 drawing.** A09 is "Dovetail", A10 "Dovetail Fix", A11 "Output DC base".
-- **The whole mount in one file:** [STEP, zipped](../step/HEMY%20v2.0%20mount,%20complete.step.zip?raw=true).
+- **The whole mount in one file:** [STEP, zipped](../step/HEMY%20v2.0%20mount%20complete.step.zip?raw=true).
 
 Next: [Order 2 of 4: printed parts](2-printing.md)

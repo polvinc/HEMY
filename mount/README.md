@@ -24,7 +24,7 @@ Later: [control it from a computer, with KStars and Ekos](kstars.md) · [check a
 | Folder | What is in it |
 |---|---|
 | [`order/`](order/README.md) | What to order, how many, in which material |
-| [`downloads/`](downloads) | The files to send, ready: one for each supplier, and the firmware |
+| [`downloads/`](downloads) | The files to send, ready, for each supplier, and the firmware |
 | [`step/`](step) | 3D files, one for each part, and the complete mount |
 | [`stl/`](stl) | The 3 parts to print |
 | [`drawings/`](drawings) | Drawings of the 2 parts with threads: A09 and A11 |

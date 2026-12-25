@@ -10,10 +10,17 @@ sums written in the text; the quantities of the assembly guide; the safety sente
 Python 3 only, nothing to install. The tables of the order pages are the only source: to change a quantity,
 a material or a file, change the page, run this script, then commit the page and the zips together.
 
+A zip for a supplier holds only the files to upload, all together, without folders and without a text file. Their
+names follow the rules of the web shops (JLC3DP, JLCCNC and JLCPCB, read in December 2026): letters, digits and "_",
+less than 50 characters, and the same name for a STEP file and its drawing. For a part, the quantity is in the name, and the
+material if the table gives one only. A board has <Ref>_Gerber, <Ref>_Parts and <Ref>_Positions.
+For printed parts there are two zips: STEP for a printing service, STL for your own printer.
+
 Marks in the pages (invisible for the reader):
     <!-- zip: 1-machining -->              the table below goes into the zip "1-machining"
-    <!-- zip: 2-printing / SLS PA12 -->    the same, in a folder of the zip
-    <!-- text: 1-machining -->             the block of text below is written at the top of "0 - ORDER TEXT.txt"
+    <!-- links: 1-machining -->            the same table, but in no zip: options, trials, "choose one". The reader takes the link
+    <!-- text: 1-machining -->             the text for the supplier, checked against the table. 500 characters at most
+    <!-- remarks: 1-machining -->          the same, as a table with one row for each part: Ref, then the text to copy
     <!-- csv: AliExpress -->               the table below goes into the shopping list, shop "AliExpress"
     <!-- same: dec -->                     the sentence that follows must be the same on every page
 """
@@ -25,19 +32,20 @@ import subprocess
 import sys
 import urllib.parse
 import zipfile
+import zlib
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATE = (2026, 1, 1, 0, 0, 0)  # the same date in every zip: a second run gives the same files
 
-# folder of the product: name of its files, first line of the order text
+# folder of the product: name of its files
 PRODUCTS = {
-    "mount": ("HEMY-v2.0", "HEMY v2.0, telescope mount."),
-    "upgrades/power": ("HEMY-Power-kit_NOT-TESTED", "HEMY Power kit. Prototype, never built or tested."),
-    "upgrades/saddle": ("HEMY-Saddle-kit_NOT-TESTED", "HEMY Saddle kit. Prototype, never built or tested."),
-    "upgrades/homing": ("HEMY-Homing-kit_NOT-TESTED", "HEMY Homing kit. Prototype, never built or tested."),
-    "upgrades/counterweight": ("HEMY-Counterweight-kit_NOT-TESTED", "HEMY Counterweight kit. Prototype, never built or tested."),
-    "upgrades/polar-base": ("HEMY-Polar-Base_NOT-TESTED", "HEMY Polar Base. Prototype, never built or tested."),
+    "mount": "HEMY-v2.0",
+    "upgrades/power": "HEMY-Power-kit_NOT-TESTED",
+    "upgrades/saddle": "HEMY-Saddle-kit_NOT-TESTED",
+    "upgrades/homing": "HEMY-Homing-kit_NOT-TESTED",
+    "upgrades/counterweight": "HEMY-Counterweight-kit_NOT-TESTED",
+    "upgrades/polar-base": "HEMY-Polar-Base_NOT-TESTED",
 }
 FIRMWARE = ("mount/firmware/OnStepX", "mount/firmware/SmartWebServer")
 # label of a file in the column Files: end of its name, words of which one must be in its name
@@ -45,14 +53,13 @@ KINDS = {
     "STEP": (".step",), "STL": (".stl",), "drawing": (".pdf",), "PDF": (".pdf",), "gerber": (".zip", "gerber"),
     "parts": ((".xlsx", ".csv"), "bom", "parts"), "positions": ((".xlsx", ".csv"), "pickandplace", "pos"),
 }
-BOARD_FILES = {"gerber": "1 Gerber", "parts": "2 Parts", "positions": "3 Positions"}
-
-# folders of a zip that are left out when its models and pieces are counted: options, trials, and orders of their own.
-# In a folder "CHOOSE ONE", only the first model counts.
-NOT_COUNTED = re.compile(r"OPTION|TRIAL|motors|paper")
+BOARD_FILES = {"gerber": "Gerber", "parts": "Parts", "positions": "Positions"}
+BOARD_FOLDERS = {"PW-fuse": "fuse", "PW-inlet": "inlet-fuse", "PW-IN1": "in1-plug", "SD-12V": "saddle12v", "SD-USB": "saddleusb", "SD-link": "linkboard", "HM-sensor": "homesensor"}
+LONGEST = 49   # characters in the name of a file, its end included. JLC3DP: "less than 50"
+REMARK = 500   # characters in the box for a remark, one box for each part, at JLC3DP and JLCCNC
 
 # part files that are on no order page, on purpose
-NOT_ORDERED = re.compile(r"complete|swept volume|without text|home-made|cutting pattern|main drawing|A13 |PW-12 ")
+NOT_ORDERED = re.compile(r"complete|swept volume|without text|home-made|cutting pattern|A13 |PW-12 ")
 FRENCH_PAGES = {
     "README.fr.md", "mount/how-it-works.fr.md", "mount/assembly.fr.md", "engineering/notes.fr.md",
     "engineering/improvements.fr.md", "engineering/electronics-audit.fr.md", "media/teaser-2026-12/README.fr.md",
@@ -91,10 +98,17 @@ def plain(cell):
     return re.sub(r"\s+", " ", cell).strip()
 
 
-def file_name(text):
-    """a name that every computer accepts"""
-    text = text.replace("Ø", "").replace("×", "x").replace("/", "-").replace(":", "")
-    return re.sub(r'\s+', " ", re.sub(r'[<>"\\|?*]', "", text)).strip(" .")
+def file_name(ref, name, qty, stuff):
+    """a name that every web shop accepts. Too long: without the words after a comma or in brackets.
+    The material: the first choice, up to the comma. "PETG or ASA" is not a choice yet: no material in the name"""
+    stuff = stuff.split(",")[0]
+    if " or " in stuff:
+        stuff = ""
+    for part in (name, re.split(r",| \(", name)[0]):
+        text = re.sub(r"[^A-Za-z0-9]+", "_", f"{ref} {part} QTY{qty} {stuff}").strip("_")
+        if len(text) + len(".step") <= LONGEST:
+            break
+    return text
 
 
 def link_target(page, link):
@@ -106,7 +120,7 @@ def tables(page):
     """every marked table of a page: (kind, name, [(line, row)])"""
     mark, head, rows, out = None, None, [], []
     for n, line in enumerate(read(page).split("\n") + [""], 1):
-        m = re.match(r"\s*<!--\s*(zip|csv):\s*(.*?)\s*-->\s*$", line)
+        m = re.match(r"\s*<!--\s*(zip|links|remarks|csv):\s*(.*?)\s*-->\s*$", line)
         if m:
             mark, head, rows = (m[1], m[2]), None, []
         elif line.lstrip().startswith("|") and mark:
@@ -128,9 +142,9 @@ def tables(page):
     return out
 
 
-def supplier_text(page, name):
-    m = re.search(r"<!--\s*text:\s*" + re.escape(name) + r"\s*-->\s*```\w*\n(.*?)\n```", read(page), re.S)
-    return m[1].strip() if m else ""
+def supplier_texts(page):
+    """(table, text) for each block of text to paste"""
+    return re.findall(r"<!--\s*text:\s*(\S+)\s*-->\s*```\w*\n(.*?)\n```", read(page), re.S)
 
 
 def to_number(text):
@@ -140,33 +154,44 @@ def to_number(text):
 
 class Product:
     def __init__(self, folder):
-        self.folder, (self.name, self.title) = folder, PRODUCTS[folder]
-        self.zips = defaultdict(dict)     # zip -> {name in the zip: bytes}
-        self.lines = defaultdict(list)    # zip -> [(folder in the zip, text line)]
+        self.folder, self.name = folder, PRODUCTS[folder]
+        self.zips = defaultdict(dict)     # end of the name of a zip -> {name in the zip: bytes}
         self.texts = defaultdict(list)
-        self.count = defaultdict(lambda: [0, 0, 0.0])   # zip -> models, pieces, dollars (see NOT_COUNTED)
-        self.in_folder = defaultdict(lambda: [0, 0, 0.0])   # (zip, folder in the zip) -> the same, everything counted
-        self.quantity = defaultdict(dict)               # zip -> {Ref: quantity}, the same models as in the count
+        self.count = defaultdict(lambda: [0, 0, 0.0])   # table -> models, pieces, dollars. Tables "links" are not counted
+        self.quantity = defaultdict(dict)               # table -> {Ref: quantity}, the same models as in the count
         self.need = {}                                  # Ref -> quantity for one mount, zips and shops, options too
         self.shopping = []
         self.used = set()
-        seen = defaultdict(set)
+        seen, remarks = defaultdict(set), defaultdict(list)
         for page in [f for f in FILES if f.startswith(folder + "/") and f.endswith(".md") and not f.startswith(SKIP)]:
             for kind, where, rows in tables(page):
                 if kind == "csv":
                     self.shop(page, where, rows)
-                    continue
-                z, _, sub = (x.strip() for x in where.partition("/"))
-                for n, row in rows:
-                    self.part(page, n, z, sub, row, seen[z])
-                text = supplier_text(page, z)
-                if text and text not in self.texts[z]:
-                    self.texts[z].append(text)
-        for z in self.zips:
+                elif kind == "remarks":
+                    for n, row in rows:
+                        ref, *text = row.values()
+                        if not plain(" ".join(text)):
+                            problem(page, n, f"{plain(ref)}: the remark is empty")
+                        remarks[where].append(plain(ref))
+                        self.text(page, n, where, plain(" ".join(text)))
+                else:
+                    for n, row in rows:
+                        self.part(page, n, where, kind == "zip", row, seen[where, kind])
+            for where, text in supplier_texts(page):
+                self.text(page, 0, where, text)
+        for z, refs in remarks.items():
+            if sorted(refs) != sorted(self.quantity[z]):
+                problem(folder, 0, f"the remarks {z} must have one row for each part of the table, and no other: {', '.join(sorted(set(refs) ^ set(self.quantity[z])))}")
+        for z in list(self.count):
             if not self.texts[z]:
                 problem(folder, 0, f"no text for the shop: '<!-- text: {z} -->', then a block of text, is on no page")
 
-    def part(self, page, n, z, sub, row, seen):
+    def text(self, page, n, z, text):
+        self.texts[z].append(text)
+        if len(text) > REMARK:
+            problem(page, n, f"this text for {z} has {len(text)} characters. The box of the web shop takes {REMARK}: {text[:50]}...")
+
+    def part(self, page, n, z, zipped, row, seen):
         ref, qty, name = plain(row.get("Ref", "")), plain(row.get("Qty", "")), plain(row.get("Part", row.get("Board", "")))
         board = "Settings" in row
         stuff = plain(row.get("Settings" if board else "Material", ""))
@@ -174,15 +199,15 @@ class Product:
             return problem(page, n, "a row for a zip needs Ref, Qty, Part (or Board), Material (or Settings) and Files")
         if not re.fullmatch(r"[1-9]\d*", qty):
             return problem(page, n, f"{ref}: the quantity '{qty}' is not a whole number")
-        if (sub, ref) in seen:
+        if zipped and ref in seen:
             problem(page, n, f"{ref} is twice in {z}")
-        seen.add((sub, ref))
+        seen.add(ref)
         self.rules(page, n, ref)
         links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", row["Files"])
+        if board:
+            self.whole_board(page, n, ref, links, "bare board" in " ".join(row.values()).lower())
         if not links:
             problem(page, n, f"{ref}: no file")
-        base = f"{ref} {name}" if board else f"{ref} {name} - QTY {qty}" + (f" - {stuff.split(',')[0]}" if stuff else "")
-        inside = (file_name(sub) + "/" if sub else "")
         for label, link in links:
             label, source = plain(label), link_target(page, link)
             if label not in KINDS:
@@ -193,34 +218,47 @@ class Product:
                 continue
             self.right_file(page, n, ref, label, source)
             self.used.add(source)
-            end = os.path.splitext(source)[1]
-            if board and label in BOARD_FILES:
-                target = f"{inside}{file_name(base + ' - ' + stuff)}/{BOARD_FILES[label]}{end}"
-            else:
-                target = f"{inside}{file_name(base)}{' - DRAWING' if label == 'drawing' else ''}{end}"
+            if len(os.path.basename(source)) > LONGEST or not re.fullmatch(r"[A-Za-z0-9 ()_.-]+", os.path.basename(source)):
+                problem(page, n, f"web shops refuse the name of this file: {LONGEST} characters at most, and only letters, digits, spaces and ( ) _ - . : {os.path.basename(source)}")
+            if not zipped:
+                continue
+            base = re.sub(r"[^A-Za-z0-9]+", "_", ref) + "_" + BOARD_FILES[label] if label in BOARD_FILES else file_name(ref, name, qty, stuff)
+            target = base + os.path.splitext(source)[1].lower()
+            if len(target) > LONGEST:
+                problem(page, n, f"{target} has more than {LONGEST} characters: shorten the name of the part or its material")
             with open(path(source), "rb") as f:
                 data = f.read()
-            if self.zips[z].get(target, data) != data:
+            content = self.zips[f"{z}_{label}" if "printing" in z else z]
+            if content.get(target, data) != data:
                 problem(page, n, f"two files would have the name {target}")
-            self.zips[z][target] = data
-        more = [f"{k}: {plain(v)}" for k, v in row.items() if k not in ("", "Ref", "Qty", "Part", "Board", "Material", "Settings", "Files", "Each") and plain(v) not in ("", "-")]
-        self.lines[z].append((sub, f"{ref}  x {qty}  {name}. {stuff}." + ("\n        " + "\n        ".join(more) if more else "")))
+            content[target] = data
         self.need.setdefault(ref, int(qty))
-        counts = [self.in_folder[z, sub]]
-        if not NOT_COUNTED.match(sub) and not (sub.startswith("CHOOSE ONE") and counts[0][0]):
-            counts.append(self.count[z])
+        if zipped:
             self.quantity[z][ref] = int(qty)
-        for c in counts:
+            c = self.count[z]
             c[0] += 1
             c[1] += int(qty)
             c[2] += int(qty) * (to_number(row.get("Each", "")) or 0)
+
+    def whole_board(self, page, n, ref, links, bare):
+        """a gerber, and the parts and position files if the folder of the board holds them. Not for a bare board"""
+        labels = {plain(label): link_target(page, link) for label, link in links}
+        if "gerber" not in labels:
+            return problem(page, n, f"{ref}: no gerber")
+        folder = os.path.dirname(labels["gerber"])
+        for label in () if bare else ("parts", "positions"):
+            end, *words = KINDS[label]
+            there = [f for f in FILES if os.path.dirname(f) == folder and f.lower().endswith(end) and any(w in os.path.basename(f).lower() for w in words)]
+            if there and label not in labels:
+                problem(page, n, f"{ref}: the file {there[0]} is not in this row")
 
     def right_file(self, page, n, ref, label, source):
         """the file is the one of this Ref, and it is what the label says"""
         name, (end, *words) = os.path.basename(source), KINDS[label]
         if not name.lower().endswith(end) or words and not any(w in name.lower() for w in words):
             problem(page, n, f"{ref}: the label says '{label}', the file is {name}")
-        if label in ("STEP", "STL", "drawing") and not name.startswith(ref + " ") or ref.startswith("PCB") and f"/{ref}-" not in source:
+        folder = os.path.basename(os.path.dirname(source))
+        if label in ("STEP", "STL", "drawing") and not name.startswith(ref + " ") or label in BOARD_FILES and not (folder.startswith(ref + "-") or folder == BOARD_FOLDERS.get(ref)):
             problem(page, n, f"{ref}: this file is of another part: {source}")
 
     def rules(self, page, n, ref):
@@ -243,20 +281,7 @@ class Product:
 
     def files(self):
         """name of each download: its content (bytes, or a table of files for a zip)"""
-        out = {}
-        for z, content in sorted(self.zips.items()):
-            models, pieces, _ = self.count[z]
-            count = f"{models} model{'s' * (models != 1)}, {pieces} piece{'s' * (pieces != 1)}, options not counted."
-            text = [self.title, "This file holds only options. Make only what the customer names." if z.endswith("options") else count, ""]
-            for t in self.texts[z]:
-                text += [t, ""]
-            group = None
-            for sub, line in self.lines[z]:
-                if sub != group:
-                    text += ["", f"--- {sub} ---"] if sub else []
-                    group = sub
-                text.append(line)
-            out[f"{self.name}_{z}.zip"] = {**content, "0 - ORDER TEXT.txt": ("\r\n".join("\n".join(text).split("\n")) + "\r\n").encode("utf-8-sig")}
+        out = {f"{self.name}_{z}.zip": content for z, content in sorted(self.zips.items())}
         if self.shopping:
             f = io.StringIO(newline="")
             csv.writer(f).writerows([["Shop", "Ref", "Buy", "Need", "What", "Select this", "Price each", "Link"], *self.shopping])
@@ -281,8 +306,11 @@ def same_as_disk(target, content):
     if isinstance(content, bytes):
         with open(target, "rb") as f:
             return f.read() == content
-    with zipfile.ZipFile(target) as z:
-        return sorted(z.namelist()) == sorted(content) and all(z.read(n) == content[n] for n in content)
+    try:
+        with zipfile.ZipFile(target) as z:
+            return sorted(z.namelist()) == sorted(content) and all(z.read(n) == content[n] for n in content)
+    except (zipfile.BadZipFile, zlib.error, EOFError, NotImplementedError):  # a damaged zip
+        return False
 
 
 def downloads(check):
@@ -328,21 +356,17 @@ def totals(folder, p):
         pages = [f for f in FILES if re.fullmatch(r"mount/order/[^/]+\.md", f)] + ["README.md"]
     for page in pages:
         for n, line in enumerate(read(page).split("\n"), 1):
-            z = re.search(r"(\d-[a-z]+)\.(?:zip|md)", line)
+            z = re.search(r"(\d-[a-z-]+)(?:_STEP|_STL)?\.(?:zip|md)", line) or re.search(r"/(\d-[a-z-]+)\.md$", page)
             if z and z[1] in p.count:
-                sub = re.search(r"folder `([^`]+)`", line)
-                numbers(page, n, line, p, z[1], sub and sub[1])
+                numbers(page, n, line, p, z[1])
     for z, texts in p.texts.items():
         for text in texts:
             numbers(f"{folder}, text for the shop {z}", 0, text, p, z)
-            for m in re.finditer(r'[Ff]older "([^"]+)": (\d+) models', text):
-                if int(m[2]) != p.in_folder[z, m[1]][0]:
-                    problem(folder, 0, f"'{m[0]}' is in the text {z}, the table has {p.in_folder[z, m[1]][0]}")
 
 
-def numbers(page, n, text, p, z, sub=None):
+def numbers(page, n, text, p, z):
     """'12 models, 16 pieces' and '2 for A07 and A08' in a text about the zip z"""
-    models, pieces, _ = p.in_folder[z, sub] if sub else p.count[z]
+    models, pieces, _ = p.count[z]
     found = [(m[0], m[1], m[2]) for m in re.finditer(r"(\d+) (?:models?|designs?), (\d+) (?:aluminium )?(?:pieces?|parts?)\b(?! of each)", text)]
     found += [(m[0], m[2], m[1]) for m in re.finditer(r"(\d+) aluminium parts \((\d+) models\)", text)]
     for words, a, b in found:

@@ -38,6 +38,7 @@ Last, with every FreeCAD window closed, `python3 properties.py` writes the licen
 | `check.py` | Changes each main dimension, then puts it back |
 | `stl.py` | STL files of the printed parts of the mount and the kits, laid on the bed |
 | `thumbnails.py` | In a window: the small pictures of the order pages |
+| `api.py`, `dump.py`, `trees.py`, `notes.py` | Helpers: read Onshape, sum up a part, list its features, sum up the build logs |
 
 Each part of a kit is compared with its published STEP file when it is made.
 

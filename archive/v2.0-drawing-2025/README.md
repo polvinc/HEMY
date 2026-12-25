@@ -18,4 +18,6 @@ What is wrong on it today:
 | Wi-Fi antenna C19: RS 235-1412 | Taoglas GW.26.0112, in plain SMA: see [the antenna pair](../../mount/order/4-shopping.md#the-antenna-pair). RS 235-1412 is the GPS antenna, C17 |
 | Other screws, nuts and washers | Several quantities changed: see the [shopping page](../../mount/order/4-shopping.md) |
 
+Three pictures of 2025 that no guide uses any more are here too: one 3D view of the mount on its old base, and two photos of the assembly.
+
 The numbers in the balloons are not used any more. A part has one number, its Ref, for example A09.

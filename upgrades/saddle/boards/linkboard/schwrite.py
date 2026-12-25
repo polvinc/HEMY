@@ -1,3 +1,4 @@
+# The same file is in upgrades/power/boards/in1-plug and upgrades/saddle/boards/linkboard: change both.
 """Small writer of KiCad 10 schematics (.kicad_sch), without KiCad running.
 Symbols come from the libraries of KiCad or from boxes described here; every net is drawn with wires and labels.
 The result is proved by KiCad itself (ERC and netlist), never by this file."""

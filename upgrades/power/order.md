@@ -11,7 +11,7 @@
 | | You get | File to send |
 |---|---|---|
 | [1. Machining](#1-machining) | 1 aluminium part | [zip](downloads/HEMY-Power-kit_NOT-TESTED_1-machining.zip?raw=true) |
-| [2. Printing](#2-printing) | 9 models, 11 pieces | [zip](downloads/HEMY-Power-kit_NOT-TESTED_2-printing.zip?raw=true) |
+| [2. Printing](#2-printing) | 8 models, 10 pieces, and one cradle that you choose | [STEP](downloads/HEMY-Power-kit_NOT-TESTED_2-printing_STEP.zip?raw=true) for nylon, [STL](downloads/HEMY-Power-kit_NOT-TESTED_2-printing_STL.zip?raw=true) for ASA and PETG |
 | [3. Boards](#3-boards) | 2 bare boards, and their parts | [zip](downloads/HEMY-Power-kit_NOT-TESTED_3-boards.zip?raw=true) |
 | [4. Shops](#4-shops) | connectors, fuses, wire, screws, ties | - |
 
@@ -71,21 +71,26 @@ The list is in [section 4](#connectors).
 
 The drawing also allows 7075-T6. Order 6061-T6: the margins are calculated for it.
 
+**At JLCCNC,** set this on the web page, because its choices count more than the drawing and the text: `Aluminum 6061`, *Threads* on *Yes* with the PDF drawing, finish black anodising. Then paste this text into the box `CNC Remark`:
+
 <!-- text: 1-machining -->
 ```text
-1 piece, never built before.
-Aluminium 6061-T6 only. The drawing also allows 7075-T6: do not use it.
-The STEP file gives the shape. It shows the threads as plain holes.
-Please follow the two-page drawing, revision B, for the 21 threads, the depths and the tolerances.
-Tight size, measured after anodising: centre bore 45.1 mm +0.05/0, depth 11.5 +/-0.05 mm.
-Finish: black anodising, 10 to 20 micrometres. Plug the 21 threads (H2 to H6). Mask the centre bore if needed.
-Check of the file: 6 holes at the bottom of the round recess, volume 46 688 mm3, engraved DOWN.
-Please confirm that you have read the drawing.
+1 piece, never built before. Aluminium 6061-T6 only, not 7075.
+Please follow the two-page drawing, revision B, for the 21 threads, the depths and the tolerances: the STEP file shows threads as plain holes.
+After anodising: centre bore 45.1 mm +0.05/0, depth 11.5 +/-0.05 mm.
+Black anodising, 10 to 20 micrometres. Plug the 21 threads (H2 to H6). Mask the centre bore if needed.
+Right file: 6 holes at the bottom of the round recess, engraved DOWN.
+Please confirm the drawing.
 ```
 
 ## 2. Printing
 
-9 models, 11 pieces: two are spares, two are tools. The zip holds 10 models, because you print only one of the two cradles. [Download the zip](downloads/HEMY-Power-kit_NOT-TESTED_2-printing.zip?raw=true)
+8 models, 10 pieces: two are spares, two are tools. Download both zips, and take from each one the files of your material:
+
+- **Nylon, from an SLS service:** the [STEP files](downloads/HEMY-Power-kit_NOT-TESTED_2-printing_STEP.zip?raw=true).
+- **ASA or PETG, on your printer or from a service:** the [STL files](downloads/HEMY-Power-kit_NOT-TESTED_2-printing_STL.zip?raw=true). They lie the right way for the print, and the STEP files do not. PW-02 is there too, but **never print it with filament.**
+
+**Add one cradle, PW-07 or PW-08.** It is not in the zips, because your measure decides: take its file in [its table](#one-of-these-two-cradles).
 
 - SLS needs no supports and no print direction. The usual tolerance of SLS is about ±0.3 mm: this is why you order two tubes.
 - **In ASA, print the parts solid, in the direction of these tables:** the margins are calculated for it. The STL files already lie on the bed in this direction.
@@ -93,7 +98,7 @@ Please confirm that you have read the drawing.
 
 **From an SLS printing service**
 
-<!-- zip: 2-printing / SLS PA12 -->
+<!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/PW-02.png" width="110" alt="PW-02"> | PW-02 | **2** | Cable tube | SLS PA12 | 44.4 x 44.4 x 66.5 | One to fit, one spare. Or turned in POM. **Never printed with filament** | [STL](stl/PW-02%20Cable%20tube.stl?raw=true), [STEP](step/PW-02%20Cable%20tube.step?raw=true) |
@@ -104,14 +109,16 @@ Please confirm that you have read the drawing.
 
 **In ASA, solid**
 
-<!-- zip: 2-printing / ASA solid -->
+<!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/PW-09.png" width="110" alt="PW-09"> | PW-09 | 1 | Wire guard | ASA solid | 8.0 x 31.0 x 15.7 | Standing on its long edge. No supports | [STL](stl/PW-09%20Wire%20guard.stl?raw=true), [STEP](step/PW-09%20Wire%20guard.step?raw=true) |
 
-**In ASA, solid: ONE of these two cradles,** the one of [your measure](#behind-the-dec-motor-choose-the-cradle)
+#### One of these two cradles
 
-<!-- zip: 2-printing / CHOOSE ONE - measure first -->
+In ASA, solid. Print the one of [your measure](#behind-the-dec-motor-choose-the-cradle), never both.
+
+<!-- links: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/PW-07.png" width="110" alt="PW-07"> | PW-07 | 1 | Fuse board cradle 12 mm | ASA solid | 45.2 x 11.9 x 80.1 | **Depth of 11.6 mm or more.** Standing on its top edge, forks up, with a brim of 5 mm. Supports everywhere, also under the two small lips that hold the board | [STL](stl/PW-07%20Fuse%20board%20cradle%2012%20mm.stl?raw=true), [STEP](step/PW-07%20Fuse%20board%20cradle%2012%20mm.step?raw=true) |
@@ -119,22 +126,30 @@ Please confirm that you have read the drawing.
 
 **Two tools: they do not stay in the mount**
 
-<!-- zip: 2-printing / PETG or ASA, tools -->
+<!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/PW-10.png" width="110" alt="PW-10"> | PW-10 | 1 | Upper spacer 10 mm | PETG or ASA | 38.7 x 6.9 x 28.0 | On its side, 3 walls, 40 %. No supports | [STL](stl/PW-10%20Upper%20spacer%2010%20mm.stl?raw=true), [STEP](step/PW-10%20Upper%20spacer%2010%20mm.step?raw=true) |
 | <img src="pictures/parts/PW-11.png" width="110" alt="PW-11"> | PW-11 | 1 | Lower spacer 10 mm | PETG or ASA | 17.0 x 42.0 x 7.4 | Flat, 3 walls, 40 %. No supports | [STL](stl/PW-11%20Lower%20spacer%2010%20mm.stl?raw=true), [STEP](step/PW-11%20Lower%20spacer%2010%20mm.step?raw=true) |
 
-The [complete kit](step/Power%20kit%20-%20base%20flange,%20complete.step?raw=true) is also there, with every part in place, except the two spacers. It shows the wires and the ties too.
+**At JLC3DP** ([its rules](../../mount/order/2-printing.md#at-jlc3dp), read in December 2026):
+
+| Parts | What to choose |
+|---|---|
+| PW-02 to PW-06 | SLS nylon. Its pages do not say which of its SLS nylons is PA12: ask before you order, because the margins are calculated for PA12 |
+| PW-07 or PW-08 | ASA, with the STL file. Ask for 100 % infill, printed as the file lies |
+| PW-09, PW-10, PW-11 | **refused in ASA: too small.** Print them on your own printer, and take their lines out of the text below |
+
+The [complete kit](step/Power%20kit%20-%20base%20flange%20complete.step?raw=true) is also there, with every part in place, except the two spacers. It shows the wires and the ties too.
 
 <!-- text: 2-printing -->
 ```text
-The quantity is in the name of each file: 2 for PW-02 and PW-06.
-Folder "SLS PA12": SLS in PA12. PW-02 must be SLS. PW-06 in blue if you can.
-Folder "ASA solid" and folder "CHOOSE ONE": filament, ASA, 100 % solid, printed in the direction of the STL file. No PETG.
-Folder "CHOOSE ONE": print PW-07 or PW-08, never both. The customer says which one. Total with it: 9 models, 11 pieces.
+The quantity is in the name of each file: 2 pieces of PW-02 and PW-06.
+PW-02 to PW-06, STEP files: nylon PA12, by SLS. PW-02: no other process. PW-06 in blue if you can.
+PW-07 or PW-08, STL file: ASA, 100 % solid, printed as the file lies. No PETG.
 PW-08: no supports inside the pockets behind the board.
-Folder "PETG or ASA, tools": 3 walls, 40 % infill.
+PW-09, STL file: ASA, 100 % solid, printed as the file lies. No PETG.
+PW-10 and PW-11, STL files: PETG or ASA, 3 walls, 40 % infill, as the file lies.
 ```
 
 ## 3. Boards
@@ -172,9 +187,9 @@ The links go to the shops LCSC and Pololu. They were opened on 25 December 2026.
 
 ### Option: IN1 plug board
 
-**Option, prototype:** the [IN1 plug board](in1-plug.md) gives the lead to the main board a plug that cannot go in the wrong way. It carries the two capacitors. It changes steps 32 and 34 of the bench, and steps 42 and 43 on the mount. **[Measure your mount](in1-plug.md#measure-first) before you order it.** Its [page](in1-plug.md#parts) lists its parts.
+**Option, prototype:** the [IN1 plug board](in1-plug.md) gives the lead to the main board a plug that cannot go in the wrong way. It carries the two capacitors. It changes steps 32, 34 and 46 of the bench, and steps 42 and 43 on the mount. **[Measure your mount](in1-plug.md#measure-first) before you order it.** Its [page](in1-plug.md#parts) lists its parts.
 
-<!-- zip: 3-boards / OPTIONS - only if the page tells you -->
+<!-- links: 3-boards -->
 | | Ref | Qty | Board | Settings | Size, mm | Text for the shop | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="boards/in1-plug/in1plug-front.png" width="110" alt="IN1 plug board"> | PW-IN1 | 1 | IN1 plug board | 2 layers - 1.6 mm - 1 oz | 14.6 x 15.2 | Bare board, no assembly. Smallest hole 0.3 mm | [gerber](boards/in1-plug/in1plug-gerbers.zip?raw=true), [parts](boards/in1-plug/in1plug-bom.csv) |

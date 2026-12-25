@@ -95,10 +95,10 @@ for r, fp in sorted(fps.items()):
     if fp.HasField('MPN'): groups.setdefault((fp.GetFieldText('MPN'), fp.GetFieldText('Manufacturer'), fp.GetFieldText('LCSC')), []).append(r)
 with open(os.path.join(HERE, 'saddle12v-bom.csv'), 'w', encoding='utf-8') as f:
     q = lambda *a: f.write(','.join('"%s"' % str(x).replace('"', "'") for x in a) + '\n')
-    q('Ref', 'Value', 'Maker', 'Maker reference', 'Quantity', 'LCSC number', 'Note')
+    q('Designator', 'Comment', 'Footprint', 'Maker', 'Maker reference', 'Quantity', 'LCSC Part #', 'Note')      # the titles that JLCPCB asks for
     notes = {'XT60PW-F': 'Some parts are moulded XT60PW-F20 (2 mm solder pins): check that they come through a 1.6 mm board', 'PJ-063AH': '', 'JB12S5001R': 'Not found at LCSC on 2026-12-23. Buy 2 spares'}
-    for (mpn, mk, lc), refs in sorted(groups.items(), key=lambda t: t[1]): q(' '.join(refs), E[refs[0]][0], mk, mpn, len(refs), lc, notes[mpn])
-    q('W1', 'Wire 16 AWG red, 0.30 m, 0.35 m without the Power kit, copper, silicone insulation 200 C', '', '', 1, '', 'Off board, to the + of the XT30'); q('W2', 'Wire 16 AWG black, 0.30 m, 0.35 m without the Power kit, copper, silicone insulation 200 C', '', '', 1, '', 'Off board, to the - of the XT30')
-    q('-', 'XT30 male cable plug', 'Amass', 'XT30U-M', 1, '', 'Off board, at the end of W1 and W2. With the Power kit buy none: use the male one of the pair of that kit')
-    q('PCB', 'Bare board saddle12v rev P1, FR4 1.6 mm, 2 oz copper', '', 'saddle12v-gerbers.zip', 1, '', 'PROTOTYPE - never made or tested')
+    for (mpn, mk, lc), refs in sorted(groups.items(), key=lambda t: t[1]): q(','.join(refs), E[refs[0]][0], fps[refs[0]].GetFPID().GetLibItemName(), mk, mpn, len(refs), lc, notes[mpn])
+    q('W1', 'Wire 16 AWG red, 0.30 m, 0.35 m without the Power kit, copper, silicone insulation 200 C', '', '', '', 1, '', 'Off board, to the + of the XT30'); q('W2', 'Wire 16 AWG black, 0.30 m, 0.35 m without the Power kit, copper, silicone insulation 200 C', '', '', '', 1, '', 'Off board, to the - of the XT30')
+    q('-', 'XT30 male cable plug', '', 'Amass', 'XT30U-M', 1, '', 'Off board, at the end of W1 and W2. With the Power kit buy none: use the male one of the pair of that kit')
+    q('PCB', 'Bare board saddle12v rev P1, FR4 1.6 mm, 2 oz copper', '', '', 'saddle12v-gerbers.zip', 1, '', 'PROTOTYPE - never made or tested')
 print('netlist and parts list written')

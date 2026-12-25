@@ -21,7 +21,7 @@ def plaque():
     p.cut('window for the connectors',XY(),rect(66.5,18,(-17.25,33),3),why='Lets all the connectors and the switch through')
     p.cut('clearance for the round connector',XY(),rond(12.6,(-31,36.9)))
     p.chanfrein('edge of the window',entre(plan('z',14),mur,lambda m:-51<m.x<16.5 and 23<m.y<44),.3)
-    p.compare(codes.publie('CW-01',', without text'),'before engraving'); p.grave=True
+    p.compare(codes.publie('CW-01',' without text'),'before engraving'); p.grave=True
     T=[('MAX 5 kg',6,-31),('CENTRE 180 mm FROM BOSS',3.5,-37.7),('BAR M12 x 1.75, STUD 10-14 mm',3.5,-43.4),('OUTER COLLAR ALWAYS',3.5,-49.1),('DO NOT LIFT OR LEAN',3.5,-54.8),('TELESCOPE LAST ON, FIRST OFF',3.5,-60.5)]
     p.texte('instructions',XY(e),[(t,h,(0,y)) for t,h,y in T],.4,why='In English, for builders in all countries. 180 mm from the boss = 250 mm from the RA axis')
     p.fin()

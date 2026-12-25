@@ -16,7 +16,7 @@ You need none of these three options if your tripod has a 3/8" screw and three M
 | [Vixen option](#vixen-option) | Take the mount off without reaching for the six screws under it. **10 kg of equipment at most** | about 116 EUR |
 | [Nut PB-B08 and pin PB-B07 from bar](#nut-pb-b08-and-pin-pb-b07-from-bar-without-a-lathe) | Make two small parts at home with a pillar drill, without a lathe | saves about 30 EUR |
 
-**[Download the zip](downloads/HEMY-Polar-Base_NOT-TESTED_4-options.zip?raw=true)** with the files of the three options, one folder for each.
+Take the files in the tables of your option. There is no zip: you never need all of them.
 
 > [!WARNING]
 > <!-- same: payload -->
@@ -24,15 +24,14 @@ You need none of these three options if your tripod has a 3/8" screw and three M
 >
 > **These parts do not raise the payload of the mount.** Nearer the equator it is less: see [the table of weights](../../mount/order/README.md#how-much-it-can-carry). Above this weight the telescope can swing down when the power is cut.
 
-The prices of the first two options are **estimates**, ± 30 %, with tax, in the same parcel as the base. A parcel of its own costs about 56 EUR more. Send the STEP file **and** the drawing of each part: the STEP files show every thread as a plain hole.
+The prices of the first two options are **estimates**, ± 30 %, with tax, in the same parcel as the base. A parcel of its own costs about 56 EUR more. Send the STEP file **and** the drawing of each part: the STEP files show every thread as a plain hole. On the web page of the shop, choose the material of the table, the finish **as machined,** and *Threads* on *Yes*.
 
 Text to send with the metal parts:
 
 <!-- text: 4-options -->
 ```text
-One STEP file and one PDF drawing for each part. The STEP files show every thread as a plain hole: the drawing gives the threads. If they differ, please ask.
-Bush of the Sky-Watcher adapter: PB-B10A or PB-B10B, never both.
-The drill guides and the file plate are for a 3D printer, not for the machining shop.
+Please follow the PDF drawing for the threads: the STEP file shows every thread as a plain hole. If they differ, please ask.
+As machined. PB-B10, PB-B11 and PB-B12 in aluminium 6061-T6. PB-B10A or PB-B10B in steel S235 or better.
 ```
 
 The pictures leave PB- out: `B10` in a picture is PB-B10 on this page. They show the base before a small change of the red brake flag: its stop arm is missing here. The parts of the three options are not concerned.
@@ -61,14 +60,14 @@ No drawing from Sky-Watcher was found. These sizes come from shops and forums. *
 
 The plate, for all these tripods:
 
-<!-- zip: 4-options / Sky-Watcher adapter -->
+<!-- links: 4-options -->
 | | Ref | Qty | Part | Material | Size | Files |
 |---|---|---|---|---|---|---|
 | <img src="pictures/parts/PB-B10.png" width="110" alt="Tripod adapter EQ5-EQ6"> | PB-B10 | 1 | Tripod adapter EQ5-EQ6 | 6061-T6, as machined, both faces flat | 120 mm wide, 15 mm thick, 0.38 kg | [STEP](step/PB-B10%20Tripod%20adapter%20EQ5-EQ6.step?raw=true), [drawing](drawings/PB-B10%20Tripod%20adapter%20EQ5-EQ6.pdf) |
 
 **One of these two bushes,** the one of your centre screw:
 
-<!-- zip: 4-options / CHOOSE ONE bush for the Sky-Watcher adapter - measure first -->
+<!-- links: 4-options -->
 | | Ref | Qty | Part | Material | Size | Files |
 |---|---|---|---|---|---|---|
 | <img src="pictures/parts/PB-B10A.png" width="110" alt="Adapter bush M10 (EQ5)"> | PB-B10A | 1 | Adapter bush M10 (EQ5) | Steel S235 or better, turned, as machined | M10 × 1.5, for EQ5 and HEQ5, 0.19 kg | [STEP](step/PB-B10A%20Adapter%20bush%20M10%20%28EQ5%29.step?raw=true), [drawing](drawings/PB-B10A%20Adapter%20bush%20M10%20%28EQ5%29.pdf) |
@@ -121,7 +120,7 @@ The bar lies **east-west**. The fixed jaw of the saddle is on the **low side** a
 
 ### Parts of the Vixen option
 
-<!-- zip: 4-options / Vixen clamp - buy and measure the saddle first -->
+<!-- links: 4-options -->
 | | Ref | Qty | Part | Material | Size | Files |
 |---|---|---|---|---|---|---|
 | <img src="pictures/parts/PB-B11.png" width="110" alt="Saddle plate (Vixen option)"> | PB-B11 | 1 | Saddle plate (Vixen option) | 6061-T6, as machined | 79 × 64 × 10 mm, 0.11 kg | [STEP](step/PB-B11%20Saddle%20plate%20%28Vixen%20option%29.step?raw=true), [drawing](drawings/PB-B11%20Saddle%20plate%20%28Vixen%20option%29.pdf) |
@@ -211,20 +210,20 @@ The prices of the bars are estimates between the shortest and the longest piece 
 
 ### Print the guides
 
-PETG or PLA, 5 walls, no support. The files lie the right way for the print.
+PETG or PLA, 5 walls, no support. The STL files lie the right way for the print.
 
-<!-- zip: 4-options / home-made nut and pin -->
+<!-- links: 4-options -->
 | Ref | Qty | Part | Material | What it does | Files |
 |---|---|---|---|---|---|
-| PB-B08 | 1 | Drill guide, home-made | PETG or PLA | For the nut. Goes on the end of the hexagon bar. Shows the place of both M6 holes | [STL](stl/PB-B08%20Drill%20guide,%20home-made.stl?raw=true), [STEP](step/PB-B08%20Drill%20guide,%20home-made.step?raw=true) |
-| PB-B07 | 1 | Drill guide, home-made | PETG or PLA | For the pin. Holds the round bar for the file and for the drill | [STL](stl/PB-B07%20Drill%20guide,%20home-made.stl?raw=true), [STEP](step/PB-B07%20Drill%20guide,%20home-made.step?raw=true) |
+| PB-B08 | 1 | Drill guide, home-made | PETG or PLA | For the nut. Goes on the end of the hexagon bar. Shows the place of both M6 holes | [STL](stl/PB-B08%20Drill%20guide%20home-made.stl?raw=true), [STEP](step/PB-B08%20Drill%20guide%20home-made.step?raw=true) |
+| PB-B07 | 1 | Drill guide, home-made | PETG or PLA | For the pin. Holds the round bar for the file and for the drill | [STL](stl/PB-B07%20Drill%20guide%20home-made.stl?raw=true), [STEP](step/PB-B07%20Drill%20guide%20home-made.step?raw=true) |
 
 **Useful for everybody,** for step 1 of [Work at home](build.md#work-at-home):
 
-<!-- zip: 4-options / file plate for the ring washers -->
+<!-- links: 4-options -->
 | Ref | Qty | Part | Material | What it does | Files |
 |---|---|---|---|---|---|
-| PB-H04 | 1 | File plate, home-made | PETG or PLA | Holds the four sawn flanges PB-H04, grey side down, while you file | [STL](stl/PB-H04%20File%20plate,%20home-made.stl?raw=true), [STEP](step/PB-H04%20File%20plate,%20home-made.step?raw=true) |
+| PB-H04 | 1 | File plate, home-made | PETG or PLA | Holds the four sawn flanges PB-H04, grey side down, while you file | [STL](stl/PB-H04%20File%20plate%20home-made.stl?raw=true), [STEP](step/PB-H04%20File%20plate%20home-made.step?raw=true) |
 
 - **Printed holes come out small.** The drill holes are printed at 4.6 mm on purpose. Open them once with the 5.0 mm drill that will make the part. Open the M4 holes with 3.3 mm and cut the thread. A set screw M4x6 (PB-H21) holds the bar.
 - If a bar does not go in, file the print. Do not use force.
@@ -245,7 +244,7 @@ PETG or PLA, 5 walls, no support. The files lie the right way for the print.
 
 ### Make the nut PB-B08
 
-All heights are measured from the flat bottom. They are the same as on the drawing of PB-B08. The finished shape: [STEP](step/PB-B08%20Azimuth%20cross%20nut,%20home-made.step?raw=true).
+All heights are measured from the flat bottom. They are the same as on the drawing of PB-B08. The finished shape: [STEP](step/PB-B08%20Azimuth%20cross%20nut%20home-made.step?raw=true).
 
 1. **Flat and marks.** File one end of the bar square. Saw and file one corner down to a flat **13.7 mm wide** (13.5 to 13.9), about 25 mm long. Then mark the cross hole on a side face: **11.3 mm above the flat, 6.5 mm from the end**. The hole is 0.2 mm too high on purpose. The emery paper takes this off again in step 7.
 2. **Cross hole M6.** Lay the bar with a **side face directly on the drill table**, over a hole of the table. No burr and no chip under it: 0.05 mm there tilt the hole by 0.2°. Push the guide on the end up to its stop and tighten its M4 screw lightly. Bring the drill into the guide, then clamp the bar. Start the hole, 1 mm deep, and compare it with your mark. Take the guide off. Drill 5.0 mm right through. Leave the bar clamped, put the M6 tap in the chuck, pull the plug and cut the thread by hand, at least 12 mm deep. A short hand tap does not reach through all 22 mm: the rest comes in step 4.
@@ -275,7 +274,7 @@ All heights are measured from the flat bottom. They are the same as on the drawi
 
 ### Make the pin PB-B07
 
-The finished shape: [STEP](step/PB-B07%20Cross%20pin,%20home-made.step?raw=true). The drawing of PB-B07 forbids drawn bar. This bar is an exception, **only if you measure 13.96 to 14.00 mm** all round and along its length. A thinner bar has too much play in the cradle.
+The finished shape: [STEP](step/PB-B07%20Cross%20pin%20home-made.step?raw=true). The drawing of PB-B07 forbids drawn bar. This bar is an exception, **only if you measure 13.96 to 14.00 mm** all round and along its length. A thinner bar has too much play in the cradle.
 
 1. File one end square and break its edge, 0.5 mm. No burr.
 2. **Flat.** Push the bar into the guide up to its stop. Hold it with a set screw M4x6 on 3 mm of copper wire. If the bar still has play in the print, wrap one layer of thin tape round it: it must not move under the drill. Put the guide in the vice, window on top. File in the window, right across the bar, until **12.5 mm** are left (± 0.1). The floor of the window stops the file, but the caliper decides.
