@@ -152,6 +152,19 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
     double highest = fmax(limits.settings.altitude.max, current.a + degToRad(0.1));
     if (highestOnWay(&current, &destination, highest) > highest && !waypointOverhead(&current) &&
         current.a > limits.settings.altitude.max) return undoRequest(CE_SLEW_ERR_OUTSIDE_LIMITS, trackingStarted);
+
+    // the same for the way from home to the target: if it passes above the limit, take the other side of the pier
+    Coordinate homePosition = home.getPosition(CR_MOUNT);
+    transform.equToAlt(&homePosition);
+    highest = limits.settings.altitude.max + degToRad(0.05);
+    if (stage != GG_NEAR_DESTINATION_START && homePosition.a < limits.settings.altitude.max &&
+        highestOnWay(&homePosition, &target, highest) > highest) {
+      PierSideSelect otherSide = target.pierSide == PIER_SIDE_EAST ? PSS_WEST_ONLY : PSS_EAST_ONLY;
+      undoRequest(CE_NONE, trackingStarted);
+      if (pierSideSelect == PSS_EAST_ONLY || pierSideSelect == PSS_WEST_ONLY || pierSideSelect == PSS_SAME_ONLY ||
+          request(coords, otherSide, false) != CE_NONE) return CE_SLEW_ERR_OUTSIDE_LIMITS;
+      return CE_NONE;
+    }
   }
 
   // start the goto monitor
@@ -564,8 +577,8 @@ void Goto::poll() {
     } else
 
     if (stage == GG_WAYPOINT_HOME) {
-      // HEMY: no pause for a move to home, nor when home is only a way around the overhead limit
-      bool flip = start.pierSide != target.pierSide && home.state != HS_HOMING;
+      // HEMY: no pause for a move to home, for a goto from home, nor when home is only a way around the overhead limit
+      bool flip = start.pierSide != target.pierSide && start.pierSide != PIER_SIDE_NONE && home.state != HS_HOMING;
       if (settings.meridianFlipPause && flip && !meridianFlipHome.resume) { meridianFlipHome.paused = true; goto skip; }
       meridianFlipHome.paused = false;
       meridianFlipHome.resume = false;

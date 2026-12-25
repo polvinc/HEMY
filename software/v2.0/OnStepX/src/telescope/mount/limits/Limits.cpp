@@ -95,8 +95,15 @@ CommandError Limits::validateTarget(Coordinate *coords, bool *eastReachable, boo
   }
 
   if (transform.mountType == GEM) {
+    // HEMY: with RA limits of +/-360 degrees, the corrections of 360 degrees below made RA turn the wrong way round, past the meridian
+    if (eastLimitMax > Deg180) eastLimitMax = Deg180;
+    if (westLimitMin < -Deg180) westLimitMin = -Deg180;
+
     if (-limits.settings.pastMeridianE > eastLimitMin) eastLimitMin = -limits.settings.pastMeridianE;
     if (limits.settings.pastMeridianW < westLimitMax) westLimitMax = limits.settings.pastMeridianW;
+
+    // HEMY: a sync moves nothing. After the stop at the meridian limit, a plate solve may give a place a little past it
+    if (!isGoto) { eastLimitMin -= degToRadF(2.0F); westLimitMax += degToRadF(2.0F); }
     westLimitMin += Deg180;
     westLimitMax += Deg180;
   }

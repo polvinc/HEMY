@@ -131,20 +131,22 @@ int sim_sprintf(char *out, const char *fmt, ...) {
 
 // ---- FRAM ---------------------------------------------------------------------------------------------------------------
 static bool i2cHung = false;                                                                 // control command i2c: each transfer fails after 17 ms, as on a Teensy when the bus is stuck
+static double downFrom = -1, downTo = -1, downCost = 200; static long corrupt = 0;             // --i2c-down, --corrupt
+static bool i2cDown() { double t = (double)simNow/24000.0; return downFrom >= 0 && t >= downFrom && t < downTo; }
 static uint8_t fram[8192]; static bool framDirty = false; static long framWrites = 0;
 TwoWire Wire, Wire1, Wire2; SPIClass SPI, SPI1;
 static void i2cBusy(int bytes) { if (opt.i2cTime) delayMicroseconds(bytes*90); }          // 100 kHz bus
 uint8_t TwoWire::endTransmission(bool) {
-  if (i2cHung) { delayMicroseconds(17000); n = 0; return 4; }
+  if (i2cHung || i2cDown()) { delayMicroseconds(i2cHung ? 17000 : (uint32_t)downCost); n = 0; return 4; }
   i2cBusy(n + 1); if (this != &Wire || addr != 0x50) return 2;
   if (n >= 2) { ptr = (tx[0] << 8 | tx[1]) & 8191; for (size_t i = 2; i < n; i++) { fram[ptr] = tx[i]; ptr = (ptr + 1) & 8191; framDirty = true; framWrites++; } }
   n = 0; return 0;
 }
 uint8_t TwoWire::requestFrom(uint8_t a, uint8_t c, bool) {
-  ri = rn = 0; if (i2cHung) { delayMicroseconds(17000); return 0; }
+  ri = rn = 0; if (i2cHung || i2cDown()) { delayMicroseconds(i2cHung ? 17000 : (uint32_t)downCost); return 0; }
   i2cBusy(c + 1); if (this != &Wire || a != 0x50) return 0;
   if (opt.faultCount && ptr >= opt.faultFrom && ptr <= opt.faultTo) { if (opt.faultCount > 0) opt.faultCount--; return 0; }   // --nv-fault: a glitch on the bus
-  while (rn < c) { rx[rn++] = fram[ptr]; ptr = (ptr + 1) & 8191; } return c;
+  while (rn < c) { rx[rn++] = fram[ptr]; ptr = (ptr + 1) & 8191; } if (corrupt && rn) { corrupt--; rx[0] ^= 0x10; } return c;
 }
 
 // ---- serial ports -------------------------------------------------------------------------------------------------------
@@ -270,11 +272,13 @@ int main(int argc, char **argv) {
     else if (a == "--real-boot") opt.realBoot = true; else if (a == "--baud") opt.baud = true; else if (a == "--no-i2c-time") opt.i2cTime = false;
     else if (a == "--home-sensors") opt.homeSensors = true; else if (a == "--mech") { mech = sscanf(val(), "%lf,%lf", &m1, &m2) == 2; }
     else if (a == "--gps-nofix") opt.gpsFix = false; else if (a == "--gps-buffer") opt.gpsBuffer = atoi(val()); else if (a == "--nv-fault") sscanf(val(), "%d,%d,%d", &opt.faultFrom, &opt.faultTo, &opt.faultCount);
+    else if (a == "--i2c-down") sscanf(val(), "%lf,%lf,%lf", &downFrom, &downTo, &downCost); else if (a == "--corrupt") corrupt = atol(val());
     else if (a == "--utc") opt.utc = atof(val());
     else if (a == "--gps") { opt.gps = true; sscanf(val(), "%lf,%lf,%lf", &opt.lat, &opt.lon, &opt.elev); }
     else { fprintf(stderr, "options: --usb PORT(9999) --usb-pty LINK --wifi PORT(9998) --remote PORT --ctl PORT(9990) --nv FILE --log FILE|- --speed N --gps LAT,LON[,ELEV] --utc UNIXTIME\n"
                            "         --baud (UART speed on --wifi/--remote) --real-boot --home-sensors --mech DEG1,DEG2 --no-i2c-time --gps-nofix --gps-buffer BYTES\n"
-                           "         --nv-fault FROM,TO,COUNT (the next COUNT reads of these FRAM bytes fail, -1 = all)      port 0 = off, -1 = any free port\n"); return 2; }
+                           "         --nv-fault FROM,TO,COUNT (the next COUNT reads of these FRAM bytes fail, -1 = all)\n"
+                           "         --i2c-down FROM,TO,US (ms after the start; each transfer fails after US microseconds) --corrupt N (one wrong bit in each of the next N good reads)      port 0 = off, -1 = any free port\n"); return 2; }
   }
   if (opt.log) { logf_ = !strcmp(opt.log, "-") ? stdout : fopen(opt.log, "a"); if (logf_) setvbuf(logf_, nullptr, _IOLBF, 0); }
   if (opt.nv) { FILE *f = fopen(opt.nv, "rb"); if (f) { if (fread(fram, 1, sizeof fram, f)) {} fclose(f); } f = fopen((std::string(opt.nv) + ".mech").c_str(), "r"); if (f) { if (fscanf(f, "%lf %lf", &ax[0].pos, &ax[1].pos)) {} fclose(f); } }

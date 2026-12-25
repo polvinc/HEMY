@@ -116,12 +116,18 @@ void Telescope::init(const char *fwName, int fwMajor, int fwMinor, const char *f
 
   // HEMY: wipe the memory only if the key was read well and is wrong five times. After a doubtful read, start with the
   // default settings, report the error and write nothing: the settings are still there at the next power-up
-  for (int i = 0; i < 5; i++) {
+  int wrongKey = 0;
+  for (int i = 0; i < 20 && wrongKey < 5; i++) {
     if (i > 0) delay(20);
-    nv.readFault = false;                                      // only the last try counts
+    nv.readFault = false;
     if (nv.isKeyValid(INIT_NV_KEY)) break;
+    if (nv.readFault) wrongKey = 0; else wrongKey++;           // five times in a row
   }
-  if (!nv.hasValidKey() && nv.readFault) nv.initError = true;
+  if (nv.hasValidKey()) {
+    nv.initError = false;                                      // the very first contact may have failed, all is well now
+    nv.readFault = false;
+  } else
+  if (wrongKey < 5) nv.initError = true;
   if (!nv.hasValidKey() && nv.initError) nv.setReadOnly(true);
 
   if (!nv.hasValidKey()) {

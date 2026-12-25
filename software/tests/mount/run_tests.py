@@ -16,7 +16,8 @@ VARIANTS = {
     "default": [],                                             # as in the repository
     "homing": ["HEMY_KIT_HOMING=ON"],                          # kit v2.5
     "flange": ["HEMY_KIT_BASE_FLANGE=ON"],                     # kit v2.1
-    "switch": ["AXIS2_SENSE_LIMIT_MAX=HIGH", "+AXIS2_SENSE_LIMIT_MAX_PIN=6"],   # a limit switch, that HEMY does not have: a way to make a goto fail
+    # a limit switch, that HEMY does not have: a way to make a goto fail. And the RA limits of 360 degrees that HEMY had before
+    "switch": ["AXIS2_SENSE_LIMIT_MAX=HIGH", "+AXIS2_SENSE_LIMIT_MAX_PIN=6", "AXIS1_LIMIT_MIN=-360", "AXIS1_LIMIT_MAX=360"],
 }
 UTC = 1798146000          # 2026-12-24 21:00:00 UTC, the simulated time at power-up
 LAT, LON = 48.8333, 2.3333
@@ -432,6 +433,68 @@ def bus_stuck(m, move, rate):
 def bus_stuck_move(m): bus_stuck(m, lambda: m.send(":R9#:Mw#"), 3000)
 @case(4, "memory bus stuck during a goto: the same")
 def bus_stuck_goto(m): bus_stuck(m, lambda: m.goto(-10, 0), 3000)
+@case(4, "power cut some seconds after a short fault of the memory bus: the position in memory is right", guard=True)
+def short_fault_power_cut(m):
+    m.client()
+    m.place(75, 0)
+    m.wait(30)
+    m.goto(-60, 0)
+    m.wait(12)
+    m.set_speed(1)
+    m.control("i2c 0")
+    m.wait(1.05)
+    m.control("i2c 1")
+    m.wait(6)
+    a = float(m.ask(":GX42#")), float(m.ask(":GX43#"))
+    m.power_cut()
+    m.power_on(60)
+    m.client()
+    b = float(m.ask(":GX42#")), float(m.ask(":GX43#"))
+    d = max(abs(b[0] - a[0]), abs(b[1] - a[1]))
+    check(d < 3, "the position in memory is wrong by %.1f degrees" % d)
+@case(4, "a setting that changes while the memory does not answer is written later (unpark, then power cut)")
+def lost_write(m):
+    park_here(m)
+    check(m.num(":hP#") == "1" and m.until(lambda: parked(m)), "test setup: not parked")
+    m.saved()
+    m.power_cut()
+    m.power_on(3600)
+    m.client()
+    m.wait(60)
+    m.set_speed(2)
+    m.control("i2c 0")
+    check(m.num(":hR#") == "1", "test setup: no unpark")
+    m.wait(20)
+    m.control("i2c 1")
+    m.wait(20)
+    m.set_speed(60)
+    check(m.goto(-40, 20) == "0" and m.settled(), "goto")
+    m.wait(20)
+    n = m.control("nvget 237")
+    check(n != "2", "the memory still says parked")
+    a = m.ha(), m.dec()
+    m.power_cut()
+    m.power_on(3700)
+    m.client()
+    m.wait(3)
+    check("P" not in m.status() and abs(m.dec() - a[1]) < 0.5, "after the power cut: status %s, dec %.1f instead of %.1f" % (m.status(), m.dec(), a[1]))
+@case(4, "the first contact with the memory fails, then all is well: gotos work")
+def first_contact(m):
+    saved_site(m)
+    m.power_on(3600, "--i2c-down", "0,100,200")
+    m.client()
+    e, r = m.error(), m.goto(40, 20)
+    check(m.ask(":GM#") == "MyPlace" and e != 15 and r == "0", "site %s, error %d, goto %s" % (m.ask(":GM#"), e, r))
+@case(4, "a bus that fails, then gives one wrong bit of the key, does not wipe the settings")
+def wrong_bit(m):
+    for t in 2118, 2126, 2134:
+        before = saved_site(m)
+        m.power_on(3600, "--i2c-down", "1,%d,200" % t, "--corrupt", "1")
+        n = m.pos()["nv_writes"]
+        s = m.ask(":GM#")
+        m.power_cut()
+        check(n < 100 and s == "MyPlace", "%d bytes written at the start, site %s" % (n, s))
+        m.power_on(3700)
 @case(4, "an empty memory gets the default settings", guard=True)
 def fram_empty(m):
     m.power_cut()
@@ -862,6 +925,63 @@ def overhead_protects(m):
     a = altitude(m)
     check(a < 85, "stopped only at %.1f degrees" % a)
     check(m.goto(-3, 49) != "0", "goto into the zone")
+
+def ra_way(m, go):
+    """true way of RA during a goto, in degrees from the place where it starts"""
+    x = m.axes()[0]
+    way = [0.0]
+    go()
+    m.wait(0.5)
+    check(m.until(lambda: way.append(m.axes()[0] - x) or not m.slewing(), 400, 0.5), "without end")
+    m.wait(1)
+    way.append(m.axes()[0] - x)
+    return min(way), max(way), way[-1]
+def sync_past_limit(m):
+    """what Ekos does after the stop at the meridian limit: plate solve, sync, goto"""
+    at_meridian_limit(m)
+    m.num(":SX96,B#")
+    r = m.sync(m.ha() + 0.1, 20)
+    m.wait(1)
+    check("E" not in r[:1], "sync refused, %s" % r)
+    check(m.side() == "west" and m.error() == 7, "after the sync: %s side, error %d" % (m.side(), m.error()))
+    a, b, end = ra_way(m, lambda: check(m.goto(20, 20) == "0", "goto refused"))
+    check(b < 2 and -185 < end < -170, "RA turned between %.0f and %.0f degrees, and ended at %.0f" % (a, b, end))
+    check(m.side() == "east" and m.tracking() and m.error() == 0, "%s side, status %s" % (m.side(), m.status()))
+@case(12, "a sync a little past the meridian limit, then a goto: RA does not turn the wrong way round")
+def sync_past_limit_goto(m): sync_past_limit(m)
+@case(12, "the same with the RA limits of 360 degrees that a mount may still have in its memory", "switch")
+def sync_past_limit_360(m):
+    m.control("pin 6 0")
+    sync_past_limit(m)
+@case(12, "RA limits of 360 degrees: no turn of more than 180 degrees with a preferred side", "switch")
+def preferred_side_360(m):
+    m.control("pin 6 0")
+    m.client()
+    m.num(":Te#")
+    check(m.goto(30, 60) == "0" and m.settled(), "goto")
+    m.wait(2)
+    m.num(":SX96,E#")
+    a, b, end = ra_way(m, lambda: check(m.goto(-40, 60) == "0", "goto refused"))
+    check(b - a < 185, "RA turned between %.0f and %.0f degrees" % (a, b))
+@case(12, "the way from home to the target passes above the limit: the mount takes the other side")
+def overhead_last_leg(m):
+    m.client()
+    m.sync(40, 62)
+    m.wait(0.3)
+    m.sync(2, 62)
+    m.wait(1)
+    check(m.side() == "east" and m.error() == 0, "test setup: %s side, status %s" % (m.side(), m.status()))
+    r = m.goto(-14.5, 41)
+    check(r == "0" and m.settled(), "goto %s" % r)
+    m.wait(2)
+    check(abs(m.ha() + 14.5) < 1 and abs(m.dec() - 41) < 0.5 and m.tracking() and m.error() == 0, "hour angle %.1f, dec %.1f, status %s" % (m.ha(), m.dec(), m.status()))
+@case(12, "pause at home: the first goto of the night, from home, does not wait")
+def first_goto_no_pause(m):
+    m.client()
+    m.num(":SX98,1#")
+    m.wait(1)
+    check(m.goto(40, 20) == "0", "goto refused")
+    check(m.until(lambda: not m.slewing(), 200) and abs(m.ha() - 40) < 1, "not at the target, status %s" % m.status())
 
 # ---- 13. settings of Config.h --------------------------------------------------------------------------------------------
 @case(13, "a move by hand may last more than 30 s")
