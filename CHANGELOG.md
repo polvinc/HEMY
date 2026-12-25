@@ -23,6 +23,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 810 EUR with motors and end switches.
   - It does **not** raise the payload of the mount.
 - [KStars and Ekos guide](software/kstars.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
+- [Patches for INDI and KStars](software/indi/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
 - Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
 - Workshop plans, in English and in French: [base flange](hardware/drawings/v2.1) of kit v2.1, [saddle](hardware/drawings/v2.2) of kit v2.2 and [counterweight plate](hardware/drawings/v2.6) of kit v2.6.
 - [Wiring diagram](docs/kits/wiring.md) of kits v2.1 and v2.2, with a PDF to print, in English and in French.
