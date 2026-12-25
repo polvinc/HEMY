@@ -1,4 +1,4 @@
-From 1a3146621f987b3bfe0213f841822e398a61e0b2 Mon Sep 17 00:00:00 2001
+From a905a67cb0704999c09fddf7aa48b0d42f5c7e14 Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:49:56 +0100
 Subject: [PATCH 07/14] LX200 OnStep: answer a Track On that does not start
@@ -12,22 +12,24 @@ OnStepX with LIMIT_STRICT also answers '1' while it has no date and time,
 but does not track (Mount::enable() returns early). The switch went back
 to Off without a word, and the next goto said "Turn tracking on".
 
-Publish the alert in each case, with the reason. After an accepted :Te#
-read :GU# once (OnStepX only): an 'n' means that the mount does not
-track.
+Publish the alert in each case, with the reason. After a '0' it comes
+from :GE#, which OnStep since 3.8 and OnStepX have (before 4.17 it gives
+no useful reason for :Te#). After an accepted :Te# read :GU# once
+(OnStepX only): an 'n' means that the mount does not track.
 
 Tested with the OnStepX firmware on a simulated mount, not on a real one.
+Not tested with the firmware of the older OnStep.
 test_lx200_onstep: trackOnThatDoesNotStartIsReported (fails without this
 change).
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- drivers/telescope/lx200_OnStep.cpp | 16 ++++++++++-
- test/drivers/test_lx200_onstep.cpp | 43 ++++++++++++++++++++++++++++++
- 2 files changed, 58 insertions(+), 1 deletion(-)
+ drivers/telescope/lx200_OnStep.cpp | 16 +++++++-
+ test/drivers/test_lx200_onstep.cpp | 61 ++++++++++++++++++++++++++++++
+ 2 files changed, 76 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
-index 10de2ab..7319390 100644
+index ff17e7d..b1d315e 100644
 --- a/drivers/telescope/lx200_OnStep.cpp
 +++ b/drivers/telescope/lx200_OnStep.cpp
 @@ -1247,6 +1247,9 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
@@ -48,7 +50,7 @@ index 10de2ab..7319390 100644
                  return false;
              }
  
-@@ -3536,7 +3540,17 @@ bool LX200_OnStep::SetTrackEnabled(bool enabled) //track On/Off events handled b
+@@ -3533,7 +3537,17 @@ bool LX200_OnStep::SetTrackEnabled(bool enabled) //track On/Off events handled b
          int res = getCommandSingleCharResponse(PortFD, response, ":Te#"); //0 = failure, 1 = success, no # on reply
          if(res < 0 || response[0] == '0')
          {
@@ -68,10 +70,10 @@ index 10de2ab..7319390 100644
          }
  
 diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
-index 14ab22d..9389c7e 100644
+index cbd4c0b..9cf622c 100644
 --- a/test/drivers/test_lx200_onstep.cpp
 +++ b/test/drivers/test_lx200_onstep.cpp
-@@ -389,6 +389,11 @@ class PublishedStates
+@@ -404,6 +404,11 @@ class PublishedStates
              return states("setSwitchVector", "TELESCOPE_HOME");
          }
  
@@ -80,15 +82,16 @@ index 14ab22d..9389c7e 100644
 +            return states("setSwitchVector", "TELESCOPE_TRACK_STATE");
 +        }
 +
-         std::vector<std::string> states(const std::string &vector, const std::string &property)
+         // Everything the driver published, messages included
+         std::string text()
          {
-             restore();
-@@ -1025,6 +1030,44 @@ TEST(LX200OnStepTest, gotoAndParkDuringASlewWaitForTheStop)
+@@ -1076,6 +1081,62 @@ TEST(LX200OnStepTest, gotoAndParkDuringASlewWaitForTheStop)
      }
  }
  
 +// Track On that doesn't start must be answered with an alert: '0' to :Te#, a parked mount, and OnStepX in LIMIT_STRICT
-+// mode without date and time, which answers '1' but stays 'n' (not tracking).
++// mode without date and time, which answers '1' but stays 'n' (not tracking). After a '0' the reason comes from :GE#, if
++// the version has it (22 = CE_MOUNT_IN_MOTION, CE_SLEW_IN_MOTION in OnStepX).
 +TEST(LX200OnStepTest, trackOnThatDoesNotStartIsReported)
 +{
 +    struct Case
@@ -122,6 +125,23 @@ index 14ab22d..9389c7e 100644
 +        std::vector<std::string> states = published.trackStates();
 +        ASSERT_FALSE(states.empty()) << "Track On was never answered, status " << c.status;
 +        EXPECT_EQ(states.back(), c.expected) << "status " << c.status << ", :Te# answered with " << c.reply;
++    }
++    for (const auto &version : VERSIONS)
++    {
++        FakeOnStep mount;
++        ASSERT_GE(mount.driverFD(), 0);
++        mount.setStatus(STATUS_IDLE, "02:34:50", "+61*34:42");
++        mount.setReply(":Te#", "0");
++        mount.setReply(":GE#", "22#");
++        OnStepUnderTest driver(mount.driverFD());
++        driver.setVersion(version.version, version.number);
++        ASSERT_TRUE(driver.poll());
++
++        PublishedStates published;
++        driver.requestSwitch("TELESCOPE_TRACK_STATE", "TRACK_ON");
++        const std::string reason = version.tellsWhy ? "Track On failed: the mount is moving" : "Track On failed: refused by OnStep";
++        EXPECT_NE(published.text().find(reason), std::string::npos) << "version " << version.number;
++        EXPECT_EQ(mount.received(":GE#"), version.tellsWhy ? 1 : 0) << "version " << version.number;
 +    }
 +}
 +

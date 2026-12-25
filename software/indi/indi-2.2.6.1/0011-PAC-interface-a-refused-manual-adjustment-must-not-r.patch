@@ -1,4 +1,4 @@
-From 344c99f349c503cd0475e27db7eba931362b31df Mon Sep 17 00:00:00 2001
+From 643f775c47de35f50ff5b785f62d8b895a2b1bc5 Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:57:01 +0100
 Subject: [PATCH 11/14] PAC interface: a refused manual adjustment must not

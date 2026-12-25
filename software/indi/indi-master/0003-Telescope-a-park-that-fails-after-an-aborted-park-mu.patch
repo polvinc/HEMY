@@ -1,4 +1,4 @@
-From 92f6188079d2738cdfca2bdd30b76c946d0b9ab7 Mon Sep 17 00:00:00 2001
+From 12b33663b90107a21f40f8a066b951951fb0bf4e Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:48:51 +0100
 Subject: [PATCH 03/14] Telescope: a park that fails after an aborted park must
@@ -35,7 +35,7 @@ index a890094..d964866 100644
              }
  
 diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
-index a346d45..cc04dbe 100644
+index e05686d..c6d2c75 100644
 --- a/test/drivers/test_lx200_onstep.cpp
 +++ b/test/drivers/test_lx200_onstep.cpp
 @@ -333,6 +333,24 @@ class OnStepUnderTest : public LX200_OnStep
@@ -60,10 +60,10 @@ index a346d45..cc04dbe 100644
 +            return false;
 +        }
 +
-         void setVersion(OnStepVersion version)
+         // The version as getBasicData() finds it. The number is the answer to :GVN#, for example "3.16q".
+         void setVersion(OnStepVersion version, const char *number = "")
          {
-             OnStepMountVersion = version;
-@@ -343,6 +361,9 @@ class OnStepUnderTest : public LX200_OnStep
+@@ -345,6 +363,9 @@ class OnStepUnderTest : public LX200_OnStep
          {
              return OnstepStatTP[7].getText();
          }
@@ -73,7 +73,7 @@ index a346d45..cc04dbe 100644
  };
  
  // Captures what the driver publishes on stdout and returns the states of the EQUATORIAL_EOD_COORD updates.
-@@ -992,6 +1013,32 @@ TEST(LX200OnStepTest, refusedMeridianLimitStaysAnError)
+@@ -1007,6 +1028,32 @@ TEST(LX200OnStepTest, refusedMeridianLimitStaysAnError)
      }
  }
  

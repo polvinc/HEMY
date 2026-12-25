@@ -1,4 +1,4 @@
-From 090f3aa7968d063d0b95745892299c7e8c32faea Mon Sep 17 00:00:00 2001
+From 1bb5897c5b7a10264cac6ec4fe9c118bfebee012 Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:48:51 +0100
 Subject: [PATCH 05/14] LX200 OnStep: report a park that OnStep refuses
@@ -8,30 +8,34 @@ when it refuses: in standby, while the mount still moves, outside its
 limits, after a failed park. The driver then showed "parking" for
 300 seconds although the mount never moved, and gave no reason.
 
-Read the answer. '0' ends the park at once with an alert. OnStepX also
+Read the answer. '0' ends the park at once with an alert. OnStep also
 tells why, with :GE# ("Get last command error"), and the driver logs it.
 Without any answer the driver waits for the status, as before.
 
-New command sent to the mount: :GE#, only to OnStepX and only after a
-refusal. Source: Park.command.cpp, ProcessCmds.cpp and CommandErrors.h
-of OnStepX.
+New command sent to the mount: :GE#, only after a refusal, and only to
+the versions that have it: OnStep since 3.8 (October 2019) and OnStepX.
+It is not sent when the version is unknown. The numbers of the errors
+are the same from OnStep 3.8 to 4.24 and in OnStepX. Source: Command.ino,
+Park.ino and Globals.h of OnStep, Park.command.cpp, ProcessCmds.cpp and
+CommandErrors.h of OnStepX.
 
 Tested with the OnStepX firmware on a simulated mount, not on a real one.
+Not tested with the firmware of the older OnStep.
 test_lx200_onstep: refusedParkIsReported (fails without this change),
 parkWithoutAnswerWaitsForTheStatus.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- drivers/telescope/lx200_OnStep.cpp | 50 +++++++++++++++++++++++++--
- drivers/telescope/lx200_OnStep.h   |  2 ++
- test/drivers/test_lx200_onstep.cpp | 54 ++++++++++++++++++++++++++++++
- 3 files changed, 104 insertions(+), 2 deletions(-)
+ drivers/telescope/lx200_OnStep.cpp | 55 ++++++++++++++++-
+ drivers/telescope/lx200_OnStep.h   |  3 +
+ test/drivers/test_lx200_onstep.cpp | 96 +++++++++++++++++++++++++++++-
+ 3 files changed, 149 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
-index 35102ca..4e52510 100644
+index 68867a5..2215696 100644
 --- a/drivers/telescope/lx200_OnStep.cpp
 +++ b/drivers/telescope/lx200_OnStep.cpp
-@@ -2119,10 +2119,17 @@ bool LX200_OnStep::Park()
+@@ -2116,10 +2116,17 @@ bool LX200_OnStep::Park()
                  MovementWESP.apply();
              }
          }
@@ -51,21 +55,22 @@ index 35102ca..4e52510 100644
              ParkSP.apply();
              return false;
          }
-@@ -3617,6 +3624,45 @@ bool LX200_OnStep::sendOnStepCommand(const char *cmd)
+@@ -3647,6 +3654,50 @@ bool LX200_OnStep::sendOnStepCommand(const char *cmd)
      return (response[0] == '0'); //OnStep uses 0 for success and non zero for failure, in *most* cases;
  }
  
 +const char *LX200_OnStep::refusalReason()
 +{
-+    if (OnStepMountVersion != OSV_OnStepX)
++    if (!hasCommandErrors())
 +        return nullptr;
 +
 +    char response[RB_MAX_LEN] = {0};
 +    if (getCommandSingleCharErrorOrLongResponse(PortFD, response, ":GE#") < 1)
 +        return nullptr;
 +
-+    // CommandError in CommandErrors.h of OnStepX. The other codes are not about moving the mount. They may come from
-+    // another program that shares the connection, such as the web server of OnStepX.
++    // CommandErrors in Globals.h of OnStep, CommandErrors.h of OnStepX: the same numbers. The codes that are not here are
++    // about a parameter, the alignment or the library, not about moving the mount: they are no refusal. They may come from
++    // another program that shares the connection, such as the web server of OnStep.
 +    switch (atoi(response))
 +    {
 +        case 9:
@@ -75,6 +80,10 @@ index 35102ca..4e52510 100644
 +            return "a park is in progress or has failed";
 +        case 12:
 +            return "no park position is set";
++        case 13:
++        case 23:
++            // CE_GOTO_FAIL and CE_SLEW_ERR_UNSPECIFIED: a refusal, but OnStep doesn't tell more
++            return "no detail given by OnStep";
 +        case 15:
 +            return "below the horizon limit";
 +        case 16:
@@ -98,23 +107,54 @@ index 35102ca..4e52510 100644
  {
      char *term;
 diff --git a/drivers/telescope/lx200_OnStep.h b/drivers/telescope/lx200_OnStep.h
-index 70da8d1..2f142ea 100644
+index 003ceea..5ea767c 100644
 --- a/drivers/telescope/lx200_OnStep.h
 +++ b/drivers/telescope/lx200_OnStep.h
-@@ -294,6 +294,8 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
- 
+@@ -299,6 +299,9 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+         bool hasCommandErrors() const;
          bool sendOnStepCommand(const char *cmd);
          bool sendOnStepCommandBlind(const char *cmd);
-+        // Why OnStepX refused the last command (:GE#), nullptr if it gives no reason. Call it right after the refusal.
++        // Why OnStep refused the last command (:GE#), nullptr if it gives no reason or is too old to have this command. Call it
++        // right after the refusal.
 +        const char *refusalReason();
          int flushIO(int fd);
          int getCommandSingleCharResponse(int fd, char *data, const char *cmd); //Reimplemented from getCommandString
          int getCommandSingleCharErrorOrLongResponse(int fd, char *data, const char *cmd); //Reimplemented from getCommandString
 diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
-index 25e15fe..0794655 100644
+index 54818f6..ef47c63 100644
 --- a/test/drivers/test_lx200_onstep.cpp
 +++ b/test/drivers/test_lx200_onstep.cpp
-@@ -171,6 +171,11 @@ class FakeOnStep
+@@ -86,6 +86,13 @@ class FakeOnStep
+             return m_Gotos;
+         }
+ 
++        // How many times the driver sent this command
++        int received(const std::string &command)
++        {
++            std::lock_guard<std::mutex> lock(m_Mutex);
++            return m_Received[command];
++        }
++
+         int homeRequests()
+         {
+             std::lock_guard<std::mutex> lock(m_Mutex);
+@@ -140,8 +147,13 @@ class FakeOnStep
+                     size_t start = buffer.find(':');
+                     std::string command = (start != std::string::npos && start < end) ? buffer.substr(start, end - start + 1) : "";
+                     buffer.erase(0, end + 1);
+-                    if (!command.empty())
+-                        reply(command);
++                    if (command.empty())
++                        continue;
++                    {
++                        std::lock_guard<std::mutex> lock(m_Mutex);
++                        m_Received[command]++;
++                    }
++                    reply(command);
+                 }
+             }
+         }
+@@ -171,6 +183,11 @@ class FakeOnStep
                  }
                  else if (command == ":Q#")
                      answer = "";
@@ -126,15 +166,67 @@ index 25e15fe..0794655 100644
                  else if (command == ":hC#")
                  {
                      // Move to home: OnStep sends no reply
-@@ -918,6 +923,55 @@ TEST(LX200OnStepTest, failedParkAfterAnAbortedPark)
+@@ -201,6 +218,7 @@ class FakeOnStep
+         std::string m_Status {STATUS_TRACKING};
+         std::string m_RA {"17:57:13"};
+         std::string m_DEC {"+51*29:19"};
++        std::map<std::string, int> m_Received;
+         int m_Gotos {0};
+         int m_HomeRequests {0};
+         int m_DropStatusReplies {0};
+@@ -360,7 +378,8 @@ class PublishedStates
+             return states("setSwitchVector", "TELESCOPE_HOME");
+         }
+ 
+-        std::vector<std::string> states(const std::string &vector, const std::string &property)
++        // Everything the driver published, messages included
++        std::string text()
+         {
+             restore();
+             std::string text;
+@@ -369,7 +388,12 @@ class PublishedStates
+             size_t n;
+             while ((n = fread(chunk, 1, sizeof(chunk), m_File)) > 0)
+                 text.append(chunk, n);
++            return text;
++        }
+ 
++        std::vector<std::string> states(const std::string &vector, const std::string &property)
++        {
++            const std::string text = this->text();
+             std::vector<std::string> states;
+             std::regex update("<" + vector + "[^>]*name=['\"]" + property + "['\"][^>]*state=['\"](\\w+)['\"]");
+             for (auto it = std::sregex_iterator(text.begin(), text.end(), update); it != std::sregex_iterator(); ++it)
+@@ -392,6 +416,20 @@ class PublishedStates
+         int m_SavedStdout {-1};
+ };
+ 
++// Which versions have :GE# ("Get last command error"): OnStep since 3.8, and OnStepX. The others must never get it.
++struct VersionCase
++{
++    OnStepVersion version;
++    const char *number;
++    bool tellsWhy;
++};
++const std::vector<VersionCase> VERSIONS =
++{
++    {OSV_UNKNOWN,     "",       false}, {OSV_OnStepV1or2, "2.24b",  false}, {OSV_OnStepV3,    "3.7c",   false},
++    {OSV_OnStepV3,    "3.8a",   true},  {OSV_OnStepV3,    "3.16q",  true},  {OSV_OnStepV4,    "4.24s",  true},
++    {OSV_OnStepV5,    "5.1v",   true},  {OSV_OnStepX,     "10.27p", true},
++};
++
+ const double ELTANIN_RA  = 17.0 + 57.0 / 60 + 13.0 / 3600;
+ const double ELTANIN_DEC = 51.0 + 29.0 / 60 + 19.0 / 3600;
+ 
+@@ -933,6 +971,58 @@ TEST(LX200OnStepTest, failedParkAfterAnAbortedPark)
      EXPECT_EQ(driver.parkSwitchIndex(), -1);
  }
  
 +// OnStep answers '0' to :hP# when it refuses to park (e.g. in standby, or outside its limits). The mount never moves, so
-+// the park must fail at once, not after the timeout. OnStepX gives the reason with :GE# (17 = CE_SLEW_ERR_IN_STANDBY).
++// the park must fail at once, not after the timeout. :GE# gives the reason (17 = CE_SLEW_ERR_IN_STANDBY).
 +TEST(LX200OnStepTest, refusedParkIsReported)
 +{
-+    for (const auto &version : {OSV_OnStepV4, OSV_OnStepX})
++    for (const auto &version : VERSIONS)
 +    {
 +        FakeOnStep mount;
 +        ASSERT_GE(mount.driverFD(), 0);
@@ -142,7 +234,7 @@ index 25e15fe..0794655 100644
 +        mount.setReply(":hP#", "0");
 +        mount.setReply(":GE#", "17#");
 +        OnStepUnderTest driver(mount.driverFD());
-+        driver.setVersion(version);
++        driver.setVersion(version.version, version.number);
 +
 +        ASSERT_TRUE(driver.poll());
 +
@@ -154,6 +246,9 @@ index 25e15fe..0794655 100644
 +        ASSERT_FALSE(states.empty());
 +        EXPECT_EQ(states.back(), "Alert") << "The refused park was not reported";
 +        EXPECT_FALSE(driver.parked());
++        EXPECT_EQ(mount.received(":GE#"), version.tellsWhy ? 1 : 0) << "version " << version.number;
++        const std::string reason = version.tellsWhy ? "Parking Failed: the mount is in standby" : "Parking Failed: refused by OnStep";
++        EXPECT_NE(published.text().find(reason), std::string::npos) << "version " << version.number;
 +    }
 +}
 +

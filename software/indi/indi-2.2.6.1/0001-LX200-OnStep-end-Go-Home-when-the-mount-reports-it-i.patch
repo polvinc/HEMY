@@ -1,4 +1,4 @@
-From 2fb121c2828510a0557990644c1251add6ec4f0a Mon Sep 17 00:00:00 2001
+From a41fde89634c2e1ff4118e25f1f0616053fddfbc Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:44:59 +0100
 Subject: [PATCH 01/14] LX200 OnStep: end Go Home when the mount reports it is
@@ -8,6 +8,8 @@ Backport to 2.2.6.1 of upstream commit
 a38a6217857f7e44d44a1f25b1241e396a6c2a96, which is already in the master
 branch of INDI. The code and its tests come from that commit. Do not
 propose this patch: it is only here to build a fixed 2.2.6.1.
+
+Author of the original commit: Jasem Mutlaq (INDI).
 
 Go Home sent :hC# and left TELESCOPE_HOME busy forever. The status poll
 now ends it when OnStep reports the mount at home, after 300 seconds

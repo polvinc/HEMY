@@ -1,4 +1,4 @@
-From c20b40b40051c608203caa2279bcbabd9958a277 Mon Sep 17 00:00:00 2001
+From d563888637db9cf19d9f0bcd26ad9b72dd117411 Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:55:14 +0100
 Subject: [PATCH 09/14] LX200: keep the sign of a site between -1 and 0 degrees
@@ -30,10 +30,10 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  5 files changed, 147 insertions(+), 55 deletions(-)
 
 diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
-index cfae21b..7772057 100644
+index f974731..6793ae8 100644
 --- a/drivers/telescope/lx200_OnStep.cpp
 +++ b/drivers/telescope/lx200_OnStep.cpp
-@@ -5478,6 +5478,7 @@ bool LX200_OnStep::sendScopeLocation()
+@@ -5581,6 +5581,7 @@ bool LX200_OnStep::sendScopeLocation()
  {
      int lat_dd = 0, lat_mm = 0, long_dd = 0, long_mm = 0;
      double lat_ssf = 0.0, long_ssf = 0.0;
@@ -41,7 +41,7 @@ index cfae21b..7772057 100644
      char lat_sexagesimal[MAXINDIFORMAT];
      char lng_sexagesimal[MAXINDIFORMAT];
  
-@@ -5492,92 +5493,79 @@ bool LX200_OnStep::sendScopeLocation()
+@@ -5595,92 +5596,79 @@ bool LX200_OnStep::sendScopeLocation()
      }
      if (OSHighPrecision)
      {

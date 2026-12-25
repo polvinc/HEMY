@@ -1,4 +1,4 @@
-From c896fb63da6264ad948f93c283d4ce370fef3de2 Mon Sep 17 00:00:00 2001
+From 1d7ea0168d44a12d20926458d5f9553c9e574c66 Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:58:28 +0100
 Subject: [PATCH 13/14] LX200 OnStep 1.36, OAPA 3.3
@@ -83,7 +83,7 @@ index 4cf104f..6860820 100755
  }
  
 diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
-index 7772057..40f531f 100644
+index 6793ae8..2de0f8e 100644
 --- a/drivers/telescope/lx200_OnStep.cpp
 +++ b/drivers/telescope/lx200_OnStep.cpp
 @@ -52,7 +52,7 @@ LX200_OnStep::LX200_OnStep() : LX200Generic(), WI(this), RotatorInterface(this)

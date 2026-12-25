@@ -1,64 +1,110 @@
-From fb65d778ff3dfac01a44e79e03634a6bde2d1654 Mon Sep 17 00:00:00 2001
+From c9d35697c5d62aff9a7e5ab43bef35f3b4276d00 Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:45:26 +0100
 Subject: [PATCH 02/14] LX200 OnStep: right texts for the error codes 13 to 15
- of OnStepX
 
-The last character of the :GU# answer is a general error code. OnStepX
-gives the codes 13, 14 and 15 another meaning than OnStep: weather
-sensor, time or location, and settings memory failed at startup
-(ERR_WEATHER_INIT, ERR_SITE_INIT, ERR_NV_INIT in its Limits.cpp).
+The last character of the :GU# answer is a general error code. The
+driver showed "Goto No Error", "Goto Below Horizon" and "Goto Abv
+Overhead" for the codes 13, 14 and 15. A mount that only waits for its
+date and time looked like a mount with a pointing problem.
 
-The driver showed "Goto No Error", "Goto Below Horizon" and "Goto Abv
-Overhead". A mount that only waits for its date and time looked like a
-mount with a pointing problem.
+These texts are right for OnStep 2.22 to 3.7. OnStep 3.8 (October 2019)
+took the errors of a refused goto out of this list. The codes were then
+used for what failed at startup: weather sensor (13) and clock or place
+(14) since 3.9, settings memory (15) since 4.15. OnStepX has kept them.
+Source: Globals.h of OnStep 3.7 to 4.24, Limits.cpp of OnStepX.
 
-Nothing changes for OnStep. No command is changed.
+Show the text that belongs to the version. Nothing changes for OnStep
+3.7 and older, nor when the version is unknown. No command is changed.
 
-test_lx200_onstep: errorTextsOfOnStepX (fails without this change).
+test_lx200_onstep: errorTextsFollowTheVersion (fails without this
+change).
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- drivers/telescope/lx200_OnStep.cpp |  8 ++++---
- test/drivers/test_lx200_onstep.cpp | 38 ++++++++++++++++++++++++++++++
- 2 files changed, 43 insertions(+), 3 deletions(-)
+ drivers/telescope/lx200_OnStep.cpp | 27 ++++++++++++++--
+ drivers/telescope/lx200_OnStep.h   |  3 ++
+ test/drivers/test_lx200_onstep.cpp | 52 ++++++++++++++++++++++++++++++
+ 3 files changed, 79 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
-index 37d09ff..ba20620 100644
+index 37d09ff..ba5fece 100644
 --- a/drivers/telescope/lx200_OnStep.cpp
 +++ b/drivers/telescope/lx200_OnStep.cpp
 @@ -3008,14 +3008,16 @@ bool LX200_OnStep::ReadScopeStatus()
          case ERR_ALT_MAX:
              OnstepStatTP[7].setText("Above Overhead Limit");
              break;
-+        // OnStepX has its own meaning for the codes 13 to 15: something failed when it started
-+        // (ERR_WEATHER_INIT, ERR_SITE_INIT and ERR_NV_INIT in its Limits.cpp)
++        // OnStep up to 3.7 used the codes from 13 on for a goto that it refused. In the newer versions and in OnStepX 13 to 15
++        // tell what failed when the mount started: ERR_WEATHER_INIT, ERR_SITE_INIT and ERR_NV_INIT (Globals.h, Limits.cpp)
          case ERR_GOTO_ERR_NONE:
 -            OnstepStatTP[7].setText("Goto No Error");
-+            OnstepStatTP[7].setText(OnStepMountVersion == OSV_OnStepX ? "Weather Sensor Init Failed" : "Goto No Error");
++            OnstepStatTP[7].setText(hasCommandErrors() ? "Weather Sensor Init Failed" : "Goto No Error");
              break;
          case ERR_GOTO_ERR_BELOW_HORIZON:
 -            OnstepStatTP[7].setText("Goto Below Horizon");
-+            OnstepStatTP[7].setText(OnStepMountVersion == OSV_OnStepX ? "Time or Location Not Set" : "Goto Below Horizon");
++            OnstepStatTP[7].setText(hasCommandErrors() ? "Time or Location Not Set" : "Goto Below Horizon");
              break;
          case ERR_GOTO_ERR_ABOVE_OVERHEAD:
 -            OnstepStatTP[7].setText("Goto Abv Overhead");
-+            OnstepStatTP[7].setText(OnStepMountVersion == OSV_OnStepX ? "NV/EEPROM Init Failed" : "Goto Abv Overhead");
++            OnstepStatTP[7].setText(hasCommandErrors() ? "NV/EEPROM Init Failed" : "Goto Abv Overhead");
              break;
          case ERR_GOTO_ERR_STANDBY:
              OnstepStatTP[7].setText("Goto Err Standby");
+@@ -3582,6 +3584,25 @@ bool LX200_OnStep::sendOnStepCommandBlind(const char *cmd)
+     return 1;
+ }
+ 
++bool LX200_OnStep::hasCommandErrors() const
++{
++    switch (OnStepMountVersion)
++    {
++        case OSV_OnStepV3:
++        {
++            // The answer to :GVN# is for example "3.16q"
++            int minor = 0;
++            return sscanf(VersionTP[2].getText(), "3.%d", &minor) == 1 && minor >= 8;
++        }
++        case OSV_OnStepV4:
++        case OSV_OnStepV5:
++        case OSV_OnStepX:
++            return true;
++        default:
++            return false;
++    }
++}
++
+ bool LX200_OnStep::sendOnStepCommand(const char *cmd)
+ {
+     char response[1] = {0};
+diff --git a/drivers/telescope/lx200_OnStep.h b/drivers/telescope/lx200_OnStep.h
+index 70da8d1..56fd993 100644
+--- a/drivers/telescope/lx200_OnStep.h
++++ b/drivers/telescope/lx200_OnStep.h
+@@ -292,6 +292,9 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+         // Reset slew rate labels
+         void initSlewRates();
+ 
++        // From version 3.8 on (October 2019) and in OnStepX, OnStep keeps the errors of a command apart, for example of a goto
++        // that it refused. They have their own command, :GE#, and no code in :GU# any more. False if the version is unknown.
++        bool hasCommandErrors() const;
+         bool sendOnStepCommand(const char *cmd);
+         bool sendOnStepCommandBlind(const char *cmd);
+         int flushIO(int fd);
 diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
-index 4c28d82..93b22e1 100644
+index 4c28d82..0429bf5 100644
 --- a/test/drivers/test_lx200_onstep.cpp
 +++ b/test/drivers/test_lx200_onstep.cpp
-@@ -262,6 +262,17 @@ class OnStepUnderTest : public LX200_OnStep
+@@ -262,6 +262,19 @@ class OnStepUnderTest : public LX200_OnStep
          {
              m_HomeTimeoutSeconds = seconds;
          }
 +
-+        void setVersion(OnStepVersion version)
++        // The version as getBasicData() finds it. The number is the answer to :GVN#, for example "3.16q".
++        void setVersion(OnStepVersion version, const char *number = "")
 +        {
 +            OnStepMountVersion = version;
++            VersionTP[2].setText(number);
 +        }
 +
 +        // The error text shown in the OnStep Status tab
@@ -69,14 +115,26 @@ index 4c28d82..93b22e1 100644
  };
  
  // Captures what the driver publishes on stdout and returns the states of the EQUATORIAL_EOD_COORD updates.
-@@ -754,6 +765,33 @@ TEST(LX200OnStepTest, homeWithoutAtHomeStatusTimesOut)
+@@ -754,6 +767,45 @@ TEST(LX200OnStepTest, homeWithoutAtHomeStatusTimesOut)
      EXPECT_EQ(states.back(), "Alert");
  }
  
-+// The last character of :GU# is the error code plus '0'. OnStep and OnStepX give a different meaning to the codes 13 to
-+// 15 ('=', '>' and '?'). For OnStepX they are ERR_WEATHER_INIT, ERR_SITE_INIT and ERR_NV_INIT (Limits.cpp).
-+TEST(LX200OnStepTest, errorTextsOfOnStepX)
++// The last character of :GU# is the error code plus '0'. The codes 13 to 15 ('=', '>' and '?') belonged to a refused goto up to
++// OnStep 3.7. Since 3.8 and in OnStepX they are ERR_WEATHER_INIT, ERR_SITE_INIT and ERR_NV_INIT.
++TEST(LX200OnStepTest, errorTextsFollowTheVersion)
 +{
++    struct Version
++    {
++        OnStepVersion version;
++        const char *number;
++        int column;
++    };
++    const std::vector<Version> versions =
++    {
++        {OSV_UNKNOWN,     "",       1}, {OSV_OnStepV1or2, "2.24b",  1}, {OSV_OnStepV3,    "3.7c",   1},
++        {OSV_OnStepV3,    "3.8a",   2}, {OSV_OnStepV3,    "3.16q",  2}, {OSV_OnStepV4,    "4.24s",  2},
++        {OSV_OnStepV5,    "5.1v",   2}, {OSV_OnStepX,     "10.27p", 2},
++    };
 +    FakeOnStep mount;
 +    ASSERT_GE(mount.driverFD(), 0);
 +    OnStepUnderTest driver(mount.driverFD());
@@ -91,12 +149,12 @@ index 4c28d82..93b22e1 100644
 +    for (const auto &text : texts)
 +    {
 +        mount.setStatus(text[0], "02:34:50", "+61*34:42");
-+        driver.setVersion(OSV_OnStepV4);
-+        ASSERT_TRUE(driver.poll());
-+        EXPECT_EQ(driver.errorText(), text[1]);
-+        driver.setVersion(OSV_OnStepX);
-+        ASSERT_TRUE(driver.poll());
-+        EXPECT_EQ(driver.errorText(), text[2]);
++        for (const auto &version : versions)
++        {
++            driver.setVersion(version.version, version.number);
++            ASSERT_TRUE(driver.poll());
++            EXPECT_EQ(driver.errorText(), text[version.column]) << "version " << version.number;
++        }
 +    }
 +}
 +

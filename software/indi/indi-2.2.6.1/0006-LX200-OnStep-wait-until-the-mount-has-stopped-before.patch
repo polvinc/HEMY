@@ -1,4 +1,4 @@
-From c7f9f7cd4ee6cb84ff541895c208583e3a47aace Mon Sep 17 00:00:00 2001
+From 7f7c345dda782260a87d7990f3eae6e3ea63ebae Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:49:11 +0100
 Subject: [PATCH 06/14] LX200 OnStep: wait until the mount has stopped before a
@@ -29,10 +29,10 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  3 files changed, 81 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
-index 4e52510..10de2ab 100644
+index 2215696..ff17e7d 100644
 --- a/drivers/telescope/lx200_OnStep.cpp
 +++ b/drivers/telescope/lx200_OnStep.cpp
-@@ -2106,6 +2106,7 @@ bool LX200_OnStep::Park()
+@@ -2103,6 +2103,7 @@ bool LX200_OnStep::Park()
              LOG_ERROR("Slew aborted.");
              Telescope::AbortSP.apply();
              EqNP.apply();
@@ -40,7 +40,7 @@ index 4e52510..10de2ab 100644
  
              if (MovementNSSP.getState() == IPS_BUSY || MovementWESP.getState() == IPS_BUSY)
              {
-@@ -3624,6 +3625,24 @@ bool LX200_OnStep::sendOnStepCommand(const char *cmd)
+@@ -3654,6 +3655,24 @@ bool LX200_OnStep::sendOnStepCommand(const char *cmd)
      return (response[0] == '0'); //OnStep uses 0 for success and non zero for failure, in *most* cases;
  }
  
@@ -64,8 +64,8 @@ index 4e52510..10de2ab 100644
 +
  const char *LX200_OnStep::refusalReason()
  {
-     if (OnStepMountVersion != OSV_OnStepX)
-@@ -5580,8 +5599,10 @@ bool LX200_OnStep::Goto(double ra, double dec)
+     if (!hasCommandErrors())
+@@ -5615,8 +5634,10 @@ bool LX200_OnStep::Goto(double ra, double dec)
              MovementWESP.apply();
          }
  
@@ -79,19 +79,19 @@ index 4e52510..10de2ab 100644
  
      if (!isSimulation())
 diff --git a/drivers/telescope/lx200_OnStep.h b/drivers/telescope/lx200_OnStep.h
-index 2f142ea..9573d16 100644
+index 5ea767c..1e74cc3 100644
 --- a/drivers/telescope/lx200_OnStep.h
 +++ b/drivers/telescope/lx200_OnStep.h
-@@ -294,6 +294,8 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
- 
+@@ -299,6 +299,8 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+         bool hasCommandErrors() const;
          bool sendOnStepCommand(const char *cmd);
          bool sendOnStepCommandBlind(const char *cmd);
 +        // After an abort (:Q#) the mount slows down first, and refuses a goto or a park until it has stopped. Wait for it.
 +        bool waitForStop();
-         // Why OnStepX refused the last command (:GE#), nullptr if it gives no reason. Call it right after the refusal.
+         // Why OnStep refused the last command (:GE#), nullptr if it gives no reason or is too old to have this command. Call it
+         // right after the refusal.
          const char *refusalReason();
-         int flushIO(int fd);
-@@ -458,6 +460,8 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+@@ -464,6 +466,8 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
          // A park that OnStep reports neither as parked ('P') nor as failed ('F') within this time ends with an error.
          int m_ParkTimeoutSeconds { 300 };
          std::chrono::steady_clock::time_point m_ParkStartTime;
@@ -101,10 +101,10 @@ index 2f142ea..9573d16 100644
          // aborted, or if the mount isn't at home within this time.
          int m_HomeTimeoutSeconds { 300 };
 diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
-index 0794655..14ab22d 100644
+index ef47c63..cbd4c0b 100644
 --- a/test/drivers/test_lx200_onstep.cpp
 +++ b/test/drivers/test_lx200_onstep.cpp
-@@ -99,6 +99,13 @@ class FakeOnStep
+@@ -106,6 +106,13 @@ class FakeOnStep
              m_Replies[command] = answer;
          }
  
@@ -118,7 +118,7 @@ index 0794655..14ab22d 100644
          // Leave the next n :GU# requests unanswered, as a real controller sometimes does right after :MS#.
          void dropStatusReplies(int n)
          {
-@@ -151,7 +158,23 @@ class FakeOnStep
+@@ -163,7 +170,23 @@ class FakeOnStep
              std::string answer;
              {
                  std::lock_guard<std::mutex> lock(m_Mutex);
@@ -143,7 +143,7 @@ index 0794655..14ab22d 100644
                      answer = m_Replies[command];
                  else if (command == ":GU#" && m_DropStatusReplies > 0)
                      m_DropStatusReplies--;
-@@ -210,6 +233,9 @@ class FakeOnStep
+@@ -223,6 +246,9 @@ class FakeOnStep
          int m_HomeRequests {0};
          int m_DropStatusReplies {0};
          std::map<std::string, std::string> m_Replies;
@@ -153,7 +153,7 @@ index 0794655..14ab22d 100644
  };
  
  class OnStepUnderTest : public LX200_OnStep
-@@ -972,6 +998,33 @@ TEST(LX200OnStepTest, parkWithoutAnswerWaitsForTheStatus)
+@@ -1023,6 +1049,33 @@ TEST(LX200OnStepTest, parkWithoutAnswerWaitsForTheStatus)
      EXPECT_TRUE(driver.parked());
  }
  

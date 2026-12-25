@@ -1,4 +1,4 @@
-From cfb28df541a5baa3384c893a2b08683c0f942362 Mon Sep 17 00:00:00 2001
+From 2a04e948dcbe79889a56f83eb75d10c6a99f38f7 Mon Sep 17 00:00:00 2001
 From: HEMY project <noreply@example.com>
 Date: Thu, 24 Dec 2026 23:57:20 +0100
 Subject: [PATCH 14/14] drivers.xml: add HEMY under the OnStep and OAPA drivers
