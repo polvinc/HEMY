@@ -127,6 +127,10 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
       slewDestinationDistHA = degToRad(GOTO_OFFSET);
       slewDestinationDistDec = degToRad(GOTO_OFFSET);
       if (target.pierSide == PIER_SIDE_WEST) slewDestinationDistDec = -slewDestinationDistDec;
+
+      // HEMY: the last approach starts at a smaller hour angle: not beyond a limit, which would stop the goto
+      if (transform.mountType == GEM && target.h - slewDestinationDistHA <
+          (target.pierSide == PIER_SIDE_WEST ? axis1.settings.limits.min : -limits.settings.pastMeridianE)) slewDestinationDistHA = 0.0;
     }
   }
 

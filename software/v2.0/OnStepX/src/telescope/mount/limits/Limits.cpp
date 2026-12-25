@@ -102,8 +102,11 @@ CommandError Limits::validateTarget(Coordinate *coords, bool *eastReachable, boo
     if (-limits.settings.pastMeridianE > eastLimitMin) eastLimitMin = -limits.settings.pastMeridianE;
     if (limits.settings.pastMeridianW < westLimitMax) westLimitMax = limits.settings.pastMeridianW;
 
-    // HEMY: a sync moves nothing. After the stop at the meridian limit, a plate solve may give a place a little past it
-    if (!isGoto) { eastLimitMin -= degToRadF(2.0F); westLimitMax += degToRadF(2.0F); }
+    // HEMY: a sync moves nothing. After the stop at a limit, a plate solve may give a place a little past it
+    if (!isGoto) {
+      eastLimitMin -= degToRadF(2.0F); eastLimitMax += degToRadF(2.0F);
+      westLimitMin -= degToRadF(2.0F); westLimitMax += degToRadF(2.0F);
+    }
     westLimitMin += Deg180;
     westLimitMax += Deg180;
   }
@@ -297,9 +300,6 @@ void Limits::stopAxis2(GuideAction stopDirection) {
 }
 
 void Limits::poll() {
-  static int autoFlipDelayCycles = 0;
-  if (autoFlipDelayCycles > 0) autoFlipDelayCycles--;
-
   LimitsError lastError = error;
 
   // HEMY: a goto that leaves a limit is over, or the limit is behind it: from now on the limits stop everything again
@@ -337,17 +337,17 @@ void Limits::poll() {
     } else error.meridian.east = false;
 
     if (transform.mountType == GEM && current.pierSide == PIER_SIDE_WEST) {
-      if (current.h > settings.pastMeridianW && autoFlipDelayCycles == 0) {
+      if (current.h > settings.pastMeridianW) {
         #if GOTO_FEATURE == ON && AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
-          if (goTo.isAutoFlipEnabled() && mount.isTracking()) {
-            // disable this limit for a second to allow goto to exit the out of limits region
-            autoFlipDelayCycles = 10;
+          if (goTo.isAutoFlipEnabled() && mount.isTracking() && goTo.state == GS_NONE) { // HEMY: a flip must not stop a goto that runs
+            // HEMY: the flip starts beyond the limit, so it may leave it like any other goto, see isLeaving()
+            error.meridian.west = true;
+            lastError.meridian.west = true;
             VLF("MSG: Mount, start automatic meridian flip");
             Coordinate target = mount.getMountPosition();
             CommandError e = goTo.request(target, PSS_EAST_ONLY, false);
             if (e != CE_NONE) {
               stopAxis1(GA_FORWARD);
-              error.meridian.west = true;
               DF("WRN: Limits::limitPoll(), goto for automatic meridian flip failed ("); D(e); DL(")");
             }
           } else
@@ -383,17 +383,16 @@ void Limits::poll() {
       // ---------------------------------------------------------
     } else error.limit.axis1.min = false;
 
-    if (fgt(current.a1, axis1.settings.limits.max) && autoFlipDelayCycles == 0) {
+    if (fgt(current.a1, axis1.settings.limits.max)) {
       #if GOTO_FEATURE == ON && AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
-        if (current.pierSide == PIER_SIDE_EAST && goTo.isAutoFlipEnabled() && mount.isTracking()) {
-          // disable this limit for a second to allow goto to exit the out of limits region
-          autoFlipDelayCycles = 10;
+        if (current.pierSide == PIER_SIDE_EAST && goTo.isAutoFlipEnabled() && mount.isTracking() && goTo.state == GS_NONE) { // HEMY
+          error.limit.axis1.max = true;
+          lastError.limit.axis1.max = true;
           VLF("MSG: Mount, start automatic meridian flip");
           Coordinate target = mount.getMountPosition();
           CommandError e = goTo.request(target, PSS_WEST_ONLY, false);
           if (e != CE_NONE) {
             stopAxis1(GA_FORWARD);
-            error.limit.axis1.max = true;
             DF("WRN: Limits::limitPoll(), goto for automatic meridian flip failed ("); D(e); DL(")");
           }
         } else
