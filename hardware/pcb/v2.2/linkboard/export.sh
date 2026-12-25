@@ -36,9 +36,9 @@ rm -f $N-gerbers.zip; (cd "$G" && zip -q -X "$OLDPWD/$N-gerbers.zip" *)
 "$PY" - "$TMP/pos.csv" <<'P'
 import csv, sys
 # Angles for JLCPCB. Back side: 180 - angle of KiCad, as in files exported by EasyEDA. OFF: parts that the library of
-# JLCPCB draws turned (public table of JLCKicadTools; not known for the JST SH). The rule was changed more than once
+# JLCPCB draws turned (measured on the EasyEDA drawing of each exact LCSC part). The rule was changed more than once
 # by JLCPCB: the preview of the order decides, see README.md.
-OFF = {"Q1": 180, "U1": -90, "U2": -90, "J2": 180}
+OFF = {"Q1": 180, "U1": 180, "U2": -90}
 r = [x for x in csv.DictReader(open(sys.argv[1])) if x["Ref"][0] not in "HT"]
 for name, keep in (("linkboard-pos.csv", lambda x: True), ("linkboard-pos-back.csv", lambda x: x["Side"] == "bottom" and x["Ref"] != "J1")):
     w = csv.writer(open(name, "w", newline="")); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])

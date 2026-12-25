@@ -32,7 +32,7 @@ The **front** looks at the motors. The **back** looks at the main board.
 > Reason: with a USB-C to USB-C cable, a computer gives no 5 V if it finds 5 V already there. No circuit on this board can see it. Both computers would then lose the mount, without damage. If that happens, unplug both, and plug the main board side first.
 
 - When you have finished, unplug the cable **at the main board**, not at the computer. A cable left there with a free end spoils the signal of the saddle. A computer that is switched off can draw current from the other one.
-- Plug the main board socket straight into a computer, or into a hub with its own supply. A hub without a supply can give too little voltage to be recognised: both computers then lose the mount.
+- Plug both sockets straight into a computer, or into a hub with its own supply. On the main board, a hub without a supply can give too little voltage to be recognised: both computers then lose the mount. On the saddle, it gives the Teensy too little voltage.
 
 ## Connectors
 
@@ -44,6 +44,7 @@ The **front** looks at the motors. The **back** looks at the main board.
 | **J4**, DEC sensor, JST SH | ground | 5 V | – | signal | |
 | **J5**, wires to `H1`, JST SH | ground, to H1 pin 1 | 5 V, to H1 pin 7 | RA signal, to H1 pin 3 | DEC signal, to H1 pin 4 | |
 
+- **J1, seen from the front, screw hole on the right:** pin 1 is the square pad, pin 2 is above it, pin 3 is to the right of pin 1, pin 4 is above pin 3.
 - **Never join the braid (5) and the ground (4) of J2.** The fuse F1 would be bypassed.
 - **Never plug a sensor in without the J5 wires.** It would have no supply, and the saddle USB might not start.
 - J3, J4 and J5 are the same connector. A plug in the wrong socket breaks nothing, but the sensors do not work, or each axis reads the sensor of the other one.
@@ -71,10 +72,11 @@ To check, nothing plugged in, multimeter on beep: **red** probe on P5, **black**
    - D1: band towards the notch of the board, away from U1;
    - D2: band towards J5;
    - dot of U2, U1 and Q1 beside the white triangle;
+   - U1: three legs on the side of C1, two legs on the side of C2;
    - J5: opening towards the edge.
 3. Solder J2, J3 and J4 on the front yourself, then J1 last, with the iron from the upper edge. Then look for a bridge between J1 and J3: only 0.37 mm separate them.
 
-For both sides assembled, JLCPCB asks for a panel of at least 70 × 70 mm with rails. This folder has no panel. [linkboard-pos.csv](linkboard-pos.csv) holds the parts of both sides.
+For both sides assembled, JLCPCB asks for a panel of at least 70 × 70 mm with rails. This folder has no panel. [linkboard-pos.csv](linkboard-pos.csv) holds the parts of both sides. In the preview of the front, J2 must open towards the left edge, J3 and J4 towards the lower edge.
 
 The order can stop on **U2** (TMUX1072DGSR): 939 pieces in stock on 25 December 2026. Do not replace it by an ordinary USB switch: this one stands 18 V on the cable side.
 
@@ -84,20 +86,27 @@ The order can stop on **U2** (TMUX1072DGSR): 939 pieces in stock on 25 December 
 
 | Between | Expected |
 |---|---|
-| J2 contact 4 and J1 pin 1 | less than 1 Ω |
+| J2 contact 4 and J1 pin 1 | less than 1.5 Ω, probes included |
 | J1 pin 3 and J1 pin 1 | about 2.1 kΩ |
 | J2 contact 1 and J1 pin 1 | about 10 kΩ |
 | J3 contact 2 and J3 contact 1 | no short circuit |
 
 **2. Feed.** 5.0 V limited to 100 mA on J2: + on contact 1, − on contact 4. J1 pin 3 must give 4.4 to 4.65 V. Join the OFF pads: it falls to zero.
 
-**3. Priority.** Keep the 5.0 V on J2. Add a second supply, 5.0 V limited to 100 mA, on J1 pins 3 (+) and 1 (−). R4, the end nearest U2, must fall from about 3.2 V to less than 0.2 V. Remove the second supply: it rises again.
+**3. Priority.** Keep the 5.0 V on J2. Add a second supply, 5.0 V limited to 100 mA, on J1 pins 3 (+) and 1 (−). On the picture of the back, three small parts lie one above the other between U2 and the word HEMY: R4 is the top one. Black probe on J1 pin 1, red probe on the end of R4 nearest U2: it must fall from about 3.2 V to less than 0.2 V. Remove the second supply: it rises again.
 
-**4. On the main board, on the table, with 12 V.** A computer on the saddle side alone, then on the main board alone, then both. Copy a file, flash the Teensy from each socket. The bootloader was not checked with this switch.
+**4. On the main board, on the table, with 12 V.** A computer on the saddle side alone, then on the main board alone, then both. Each time, let your software talk to the mount for ten minutes without an error. Then flash the Teensy from each socket. The bootloader was not checked with this switch.
 
-**5. Optional: lower feed.** Without the link board, put 4.4, 4.3, 4.2 then 4.1 V on `U13` pin 3 with a computer on the main board socket through a cable **without its 5 V wire**. If everything works, flashing included, R2 can become 10 kΩ 0.1 % (C190095): feed 4.22 V. Hubs without a supply are then recognised. This is below the 4.40 V that the maker of the processor asks for.
+**5. Optional: lower feed.** Main board on its 12 V, link board removed. Second supply limited to 200 mA: + on `U13` pin 3, − on `U13` pin 1 (ground). Check the polarity with the multimeter before you connect it: reversed, it can destroy the Teensy. Set 4.4, 4.3, 4.2 then 4.1 V, with a computer on the main board socket through a cable **without its 5 V wire**. If everything works, flashing included, R2 can become 10 kΩ 0.1 % (C190095): feed 4.22 V. Hubs without a supply are then recognised. This is below the 4.40 V that the maker of the processor asks for.
 
-**6. Broken ground.** 12 V supply limited to 3 A. Open the thick ground wire of the saddle: the saddle USB must stop, the main board socket must keep working.
+**6. Broken ground.** This test copies a broken ground wire of the saddle. No computer connected, saddle cable out of J2, link board on the main board.
+
+- First supply: 12 V limited to 4 A, never more than 12 V, on the main board.
+- Second supply: 5.0 V limited to 100 mA on J2, + on contact 1, − on contact 4. Its outputs must not be joined to earth.
+- A 12 V lamp of about 30 W between + of the first supply and contact 4 of J2.
+- A thick wire from contact 4 to − of the first supply: it stands for the ground wire of the saddle.
+
+The lamp is on, and J1 pin 3 gives about 4.5 V. Open the thick wire. Within 10 seconds the lamp must go out and J1 pin 3 must fall to 0 V. Switch both supplies off within one minute. F1 is very hot, and the second supply is at +12 V during the test: it must touch nothing. With a smaller load, nothing shows.
 
 ## How it works
 
@@ -113,6 +122,8 @@ The order can stop on **U2** (TMUX1072DGSR): 939 pieces in stock on 25 December 
 | Computer on the main board, after 2 m of cable | 4.69 V | | | above the feed |
 | Switch closed, at SEL | 3.0 V | 3.2 V | 3.4 V | 1.45 V at least |
 | Switch open, at SEL | | 0.01 V | 0.20 V | 0.5 V at most |
+
+The feed needs at least 4.8 V on J2. A computer port at its lowest legal voltage (4.75 V) gives only about 4.2 to 4.45 V on the Teensy.
 
 ## What it does not do
 
