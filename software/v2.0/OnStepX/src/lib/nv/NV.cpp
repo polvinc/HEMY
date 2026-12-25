@@ -162,7 +162,7 @@ void NonVolatileStorage::poll(bool disableInterrupts) {
     }
 
     // write the page and update the cache write state
-    writePageToStorage(cacheIndex, &cache[cacheIndex], p);
+    if (!readOnlyMode) writePageToStorage(cacheIndex, &cache[cacheIndex], p); // HEMY: read only means that changes stay in the cache
     for (uint16_t k = 0; k < p; k++) {
       bitWrite(cacheStateWrite[(cacheIndex + k)/8], (cacheIndex + k)%8, 0);
     }

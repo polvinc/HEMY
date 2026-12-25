@@ -395,6 +395,10 @@
   #error "Configuration (Config.h): Setting GUIDE_TIME_LIMIT unknown, use the value 0 to disable or 1 to 120 (seconds.)"
 #endif
 
+#if GUIDE_ANGLE_LIMIT < 0 || GUIDE_ANGLE_LIMIT > 180
+  #error "Configuration (Config.h): Setting GUIDE_ANGLE_LIMIT unknown, use the value 0 to disable or 1 to 180 (degrees.)"
+#endif
+
 #if GUIDE_DISABLE_BACKLASH != ON && GUIDE_DISABLE_BACKLASH != OFF
   #error "Configuration (Config.h): Setting GUIDE_DISABLE_BACKLASH unknown, use OFF or ON."
 #endif
@@ -479,6 +483,10 @@
 
 #if MFLIP_AUTOMATIC_MEMORY != ON && MFLIP_AUTOMATIC_MEMORY != OFF
   #error "Configuration (Config.h): Setting MFLIP_AUTOMATIC_MEMORY unknown, use OFF or ON."
+#endif
+
+#if MFLIP_GOTO_PAST_MERIDIAN != ON && MFLIP_GOTO_PAST_MERIDIAN != OFF
+  #error "Configuration (Config.h): Setting MFLIP_GOTO_PAST_MERIDIAN unknown, use OFF or ON."
 #endif
 
 #if PIER_SIDE_SYNC_CHANGE_SIDES != ON && PIER_SIDE_SYNC_CHANGE_SIDES != OFF

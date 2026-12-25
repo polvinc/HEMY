@@ -48,11 +48,19 @@ CommandError Guide::startAxis1(GuideAction guideAction, GuideRateSelect rateSele
   if (guideAction == GA_NONE) return CE_NONE;
   if (state == GU_HOME_GUIDE || state == GU_HOME_GUIDE_ABORT) return CE_NONE;
 
+  float rate = rateSelectToRate(rateSelect, 1);
+
+  // HEMY: a pulse and a faster move must not overlap, the axis could then run away and ignore stop and limits:
+  // no pulse during a move, and a move ends the pulse
+  const bool pulse = rate <= 2 && rateSelect != GR_CUSTOM;
+  if (pulse && goTo.state == GS_NONE && (state >= GU_GUIDE || mount.isSlewing())) return CE_SLEW_IN_MOTION;
+
   CommandError e = validate(1, guideAction);
   if (e != CE_NONE) return e;
 
+  if (!pulse) stopPulseGuides();                               // HEMY
   guideActionAxis1 = guideAction;
-  float rate = rateSelectToRate(rateSelect, 1);
+  if (!pulse) guideTimeLimit = angleTimeLimit(rate, guideTimeLimit); // HEMY
 
   // unlimited 0 means the maximum period, about 49 days
   if (guideTimeLimit == 0) guideTimeLimit = 0x1FFFFFFF;
@@ -71,6 +79,7 @@ CommandError Guide::startAxis1(GuideAction guideAction, GuideRateSelect rateSele
   } else {
     state = GU_GUIDE;
     backlashEnableControl(true);
+    rateAxis1 = 0.0F;                                          // HEMY
     if (rateSelect != GR_CUSTOM) {
       if (guideAction == GA_REVERSE) rate -= mount.trackingRateAxis1; else rate += mount.trackingRateAxis1;
     }
@@ -86,9 +95,11 @@ CommandError Guide::startAxis1(GuideAction guideAction, GuideRateSelect rateSele
 void Guide::stopAxis1(GuideAction stopDirection, bool abort) {
   if (state == GU_HOME_GUIDE && !abort) { this->abort(); return; }
 
-  if (guideActionAxis1 > GA_BREAK) {
-    if (stopDirection != GA_BREAK && guideActionAxis1 != stopDirection && guideActionAxis1 != GA_HOME) return;
-    if (rateAxis1 == 0.0F) {
+  // HEMY: stop what the axis really does, also a slew that has no owner. The slew of a goto is stopped by the goto itself
+  if (guideActionAxis1 > GA_BREAK || (axis1.isSlewing() && goTo.state == GS_NONE)) {
+    if (stopDirection != GA_BREAK && guideActionAxis1 > GA_BREAK && guideActionAxis1 != stopDirection && guideActionAxis1 != GA_HOME) return;
+    if (axis1.isSlewing()) {
+      rateAxis1 = 0.0F;
       guideActionAxis1 = GA_BREAK;
       if (abort) axis1.autoSlewAbort(); else axis1.autoSlewStop();
     } else {
@@ -105,13 +116,21 @@ CommandError Guide::startAxis2(GuideAction guideAction, GuideRateSelect rateSele
   if (guideAction == GA_NONE) return CE_NONE;
   if (state == GU_HOME_GUIDE || state == GU_HOME_GUIDE_ABORT) return CE_NONE;
 
+  float rate = rateSelectToRate(rateSelect, 2);
+
+  // HEMY: a pulse and a faster move must not overlap, the axis could then run away and ignore stop and limits:
+  // no pulse during a move, and a move ends the pulse
+  const bool pulse = rate <= 2 && rateSelect != GR_CUSTOM;
+  if (pulse && goTo.state == GS_NONE && (state >= GU_GUIDE || mount.isSlewing())) return CE_SLEW_IN_MOTION;
+
   CommandError e = validate(2, guideAction); // if successful always sets pierSide
   if (e != CE_NONE) return e;
 
+  if (!pulse) stopPulseGuides();                               // HEMY
   guideActionAxis2 = guideAction;
-  float rate = rateSelectToRate(rateSelect, 2);
   float fastestRate = rateSelectToRate(GR_MAX, 2)*((float)(AXIS2_SLEW_RATE_PERCENT)/100.0F);
   if (rate > fastestRate) rate = fastestRate;
+  if (!pulse) guideTimeLimit = angleTimeLimit(rate, guideTimeLimit); // HEMY
 
   // unlimited 0 means the maximum period, about 49 days
   if (guideTimeLimit == 0) guideTimeLimit = 0x1FFFFFFF;
@@ -131,6 +150,7 @@ CommandError Guide::startAxis2(GuideAction guideAction, GuideRateSelect rateSele
   } else {
     state = GU_GUIDE;
     backlashEnableControl(true);
+    rateAxis2 = 0.0F;                                          // HEMY
     if (rateSelect != GR_CUSTOM) {
       if (guideAction == GA_REVERSE) rate -= mount.trackingRateAxis2; else rate += mount.trackingRateAxis2;
     }
@@ -146,9 +166,11 @@ CommandError Guide::startAxis2(GuideAction guideAction, GuideRateSelect rateSele
 void Guide::stopAxis2(GuideAction stopDirection, bool abort) {
   if (state == GU_HOME_GUIDE && !abort) { this->abort(); return; }
 
-  if (guideActionAxis2 > GA_BREAK) {
-    if (stopDirection != GA_BREAK && guideActionAxis2 != stopDirection && guideActionAxis2 != GA_HOME) return;
-    if (rateAxis2 == 0.0F) {
+  // HEMY: stop what the axis really does, also a slew that has no owner. The slew of a goto is stopped by the goto itself
+  if (guideActionAxis2 > GA_BREAK || (axis2.isSlewing() && goTo.state == GS_NONE)) {
+    if (stopDirection != GA_BREAK && guideActionAxis2 > GA_BREAK && guideActionAxis2 != stopDirection && guideActionAxis2 != GA_HOME) return;
+    if (axis2.isSlewing()) {
+      rateAxis2 = 0.0F;
       guideActionAxis2 = GA_BREAK;
       if (abort) axis2.autoSlewAbort(); else axis2.autoSlewStop();
     } else {
@@ -223,6 +245,27 @@ CommandError Guide::startHome() {
 void Guide::stop() {
   stopAxis1();
   stopAxis2();
+}
+
+// HEMY: a button that stays pressed, or a link that is lost, must not turn an axis by more than GUIDE_ANGLE_LIMIT
+unsigned long Guide::angleTimeLimit(float rate, unsigned long timeLimit) {
+  #if GUIDE_ANGLE_LIMIT > 0
+    // rate is in x sidereal, 1x is 1/240 degree per second
+    if (rate >= 1.0F) {
+      unsigned long timeOfAngle = lroundf(GUIDE_ANGLE_LIMIT*240000.0F/rate);
+      if (timeLimit == 0 || timeLimit > timeOfAngle) return timeOfAngle;
+    }
+  #else
+    UNUSED(rate);
+  #endif
+  return timeLimit;
+}
+
+// HEMY: end a pulse now, so that a goto, a park or a faster move can start
+void Guide::stopPulseGuides() {
+  if (state != GU_PULSE_GUIDE) return;
+  stop();
+  poll();
 }
 
 // abort both axes of guide
@@ -332,6 +375,9 @@ bool Guide::validAxis2(GuideAction guideAction) {
 
 // general validation of guide request
 CommandError Guide::validate(int axis, GuideAction guideAction) {
+  #if GOTO_FEATURE == ON
+    park.requestPending = false;                               // HEMY: somebody moves the mount by hand, forget a park that waits
+  #endif
   if (!mount.isEnabled()) return CE_SLEW_ERR_IN_STANDBY;
   if ((guideAction == GA_SPIRAL || guideAction == GA_HOME) && mount.isSlewing()) return CE_SLEW_IN_MOTION;
 
@@ -424,7 +470,7 @@ void Guide::spiralPoll() {
 
 void Guide::poll() {
   // just return if no guide is active
-  if (state == GU_NONE) return;
+  if (state == GU_NONE && guideActionAxis1 == GA_NONE && guideActionAxis2 == GA_NONE) return; // HEMY: the stop of a slew without owner must end too
 
   // check fast guide completion axis1
   if (guideActionAxis1 == GA_BREAK && rateAxis1 == 0.0F && !axis1.isSlewing()) {
@@ -466,7 +512,12 @@ void Guide::poll() {
   }
 
   // watch for finished guides
-  if (guideActionAxis1 == GA_NONE && guideActionAxis2 == GA_NONE) state = GU_NONE;
+  if (guideActionAxis1 == GA_NONE && guideActionAxis2 == GA_NONE) {
+    state = GU_NONE;
+    #if GOTO_FEATURE == ON
+      park.startPending();                                     // HEMY
+    #endif
+  }
 }
 
 // enables or disables backlash for the GUIDE_DISABLE_BACKLASH option

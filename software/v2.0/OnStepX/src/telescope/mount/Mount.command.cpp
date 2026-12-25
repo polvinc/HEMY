@@ -438,6 +438,7 @@ bool Mount::command(char *reply, char *command, char *parameter, bool *supressFr
         if (park.state != PS_PARKED) {
       #endif
       tracking(true);
+      if (!isTracking()) *commandError = CE_SLEW_ERR_IN_STANDBY; // HEMY: say it, date and time are missing (LIMIT_STRICT)
       #if GOTO_FEATURE == ON
         } else *commandError = CE_PARKED;
       #endif

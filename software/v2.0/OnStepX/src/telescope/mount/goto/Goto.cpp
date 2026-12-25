@@ -82,7 +82,7 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
   }
 
   CommandError e = setTarget(&coords, pierSideSelect);
-  if (e == CE_SLEW_IN_SLEW) { abort(); return e; }
+  if (e == CE_SLEW_IN_SLEW) { park.requestPending = false; abort(); return e; } // HEMY: a new goto replaces a park that waits
   if (e != CE_NONE) return e;
 
   lastAlignTarget = target;
@@ -136,11 +136,18 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
   start = current;
   destination = target;
 
+  // HEMY: let a goto, a park or a home that starts beyond a limit leave it
+  limits.leave(current.h);
+
   // add waypoint if needed
   if (transform.isEquatorial() && MFLIP_SKIP_HOME == OFF && start.pierSide != destination.pierSide) {
     VLF("MSG: Mount, goto changes pier side, setting waypoint at home");
     waypoint(&current);
   }
+
+  // HEMY: do not pass above the overhead limit, nor go higher when the goto starts there
+  if (transform.mountType == GEM && limits.settings.altitude.max < Deg90 - OneArcSec &&
+      highestOnWay(&current, &destination) > fmax(limits.settings.altitude.max, current.a + degToRad(0.1))) waypointOverhead(&current);
 
   // start the goto monitor
   if (taskHandle != 0) tasks.remove(taskHandle);
@@ -152,6 +159,13 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
     e = startAutoSlew();
     if (e != CE_NONE) {
       VF("MSG: Mount, goto failed with error "); VL(e);
+      // HEMY: undo the goto, else it looks like a slew without end and every later goto and park is refused
+      axis1.autoSlewAbort();
+      axis2.autoSlewAbort();
+      tasks.remove(taskHandle);
+      taskHandle = 0;
+      stage = GG_NONE;
+      state = GS_NONE;
       return e;
     }
 
@@ -160,7 +174,12 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
 
     mountStatus.soundAlert();
 
-  } else { DLF("WRN: Mount, start goto monitor task... FAILED!"); }
+  } else {
+    DLF("WRN: Mount, start goto monitor task... FAILED!");
+    stage = GG_NONE;                                           // HEMY
+    state = GS_NONE;
+    return CE_SLEW_ERR_UNSPECIFIED;
+  }
 
   return CE_NONE;
 }
@@ -221,7 +240,7 @@ CommandError Goto::setTarget(Coordinate *coords, PierSideSelect pierSideSelect, 
     mount.enable(true);
     e = validate();
   }
-  if (e == CE_NONE && isGoto && limits.isAboveOverhead()) e = CE_SLEW_ERR_OUTSIDE_LIMITS;
+  if (e == CE_NONE && isGoto && limits.isAboveOverhead() && transform.mountType != GEM) e = CE_SLEW_ERR_OUTSIDE_LIMITS; // HEMY: a GEM may leave the zone, see request()
   if (e == CE_NONE && isGoto && home.failed) e = CE_SLEW_ERR_HARDWARE_FAULT; // HEMY: after a failed homing the position is not sure: no goto before Home (Reset)
   if (e != CE_NONE) return e;
 
@@ -239,6 +258,10 @@ CommandError Goto::setTarget(Coordinate *coords, PierSideSelect pierSideSelect, 
   if (!transform.meridianFlips) pierSideSelect = PSS_EAST_ONLY;
 
   bool pierSideBest = false;
+  #if MFLIP_GOTO_PAST_MERIDIAN == ON
+    // HEMY: Ekos flips the mount with a goto to the same target, so do not stay on the west side past the meridian
+    if (pierSideSelect == PSS_BEST && isGoto && transform.mountType == GEM && target.h >= 0.0) pierSideSelect = PSS_EAST;
+  #endif
   if (pierSideSelect == PSS_BEST) {
     if (current.pierSide == PIER_SIDE_WEST) pierSideSelect = PSS_WEST; else pierSideSelect = PSS_EAST;
     pierSideBest = true;
@@ -357,6 +380,7 @@ CommandError Goto::validate() {
   if (!axis2.isEnabled())      return CE_SLEW_ERR_IN_STANDBY;
   if (park.state == PS_PARKED) return CE_SLEW_ERR_IN_PARK;
   if (state != GS_NONE)        return CE_SLEW_IN_SLEW;
+  guide.stopPulseGuides();                                     // HEMY: a goto or a sync ends a pulse, it was refused before
   if (guide.state != GU_NONE)  return CE_SLEW_IN_MOTION;
   if (mount.isSlewing())       return CE_SLEW_IN_MOTION;
   if (limits.isGotoError())    return CE_SLEW_ERR_OUTSIDE_LIMITS;
@@ -442,6 +466,46 @@ void Goto::waypoint(Coordinate *current) {
       if (current->d <= Deg90 - site.location.latitude) { destination.h = d45; stage = GG_WAYPOINT_AVOID; }
     } else {
       if (current->d >= -Deg90 - site.location.latitude) { destination.h = d45; stage = GG_WAYPOINT_AVOID; }
+    }
+  }
+}
+
+// HEMY: highest altitude on the way between two places, both axes start together at the same speed
+double Goto::highestOnWay(Coordinate *from, Coordinate *to) {
+  double a1, a2, b1, b2;
+  transform.mountToInstrument(from, &a1, &a2);
+  transform.mountToInstrument(to, &b1, &b2);
+  b1 += to->a1Correction;
+
+  double highest = -Deg90;
+  double distance = fmax(dist(a1, b1), dist(a2, b2));
+  for (double s = 0.0; s < distance + degToRad(1.0); s += degToRad(1.0)) {
+    Coordinate way = transform.instrumentToMount(a1 + constrain(b1 - a1, -s, s), a2 + constrain(b2 - a2, -s, s));
+    transform.equToAlt(&way);
+    if (way.a > highest) highest = way.a;
+  }
+  return highest;
+}
+
+// HEMY: go around the overhead limit: first to a place on the same side, away from the meridian (and from the zenith in Dec
+// if necessary), then by way of home. Otherwise a flip, a park or a goto near the zenith would stop at the limit
+void Goto::waypointOverhead(Coordinate *current) {
+  Coordinate homePosition = home.getPosition(CR_MOUNT);
+  double altitudeMax = limits.settings.altitude.max;
+
+  for (int d = 0; d <= 6; d++) {
+    for (int h = 1; h <= 18; h++) {
+      Coordinate place = *current;
+      place.h += degToRad(current->pierSide == PIER_SIDE_WEST ? -5.0*h : 5.0*h);
+      place.d += degToRad(d % 2 ? -3.0*(d + 1) : 3.0*d);       // 0, -6, 6, -12, 12, -18, 18
+      if (fabs(place.d) > Deg90) continue;
+      if (highestOnWay(&place, &homePosition) < altitudeMax - degToRad(2.0) &&
+          highestOnWay(current, &place) < fmax(altitudeMax - degToRad(0.5), current->a + degToRad(0.1))) {
+        VLF("MSG: Mount, goto would pass above the overhead limit, going around it");
+        stage = GG_WAYPOINT_AVOID;
+        destination = place;
+        return;
+      }
     }
   }
 }
@@ -553,6 +617,8 @@ void Goto::poll() {
       stage = GG_NONE;
 
       mountStatus.soundAlert();
+
+      park.startPending();                                     // HEMY
 
       return;
     }

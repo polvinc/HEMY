@@ -124,6 +124,9 @@ class NonVolatileStorage {
 
     bool initError = false;
 
+    // HEMY: true when a byte could not be read, 0 was given instead
+    bool readFault = false;
+
   protected:
     // returns false if ready to read or write immediately
     virtual bool busy();

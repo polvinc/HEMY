@@ -69,6 +69,12 @@ void gpsPoll() {
 bool TlsGPS::init() {
   tlsGps = this;
 
+  // HEMY: the 64 bytes of the core last 5.5 ms at 115200 baud, and the port is read every 10 ms: parts of the date were lost
+  #ifdef __IMXRT1062__
+    static uint8_t rxBuffer[1024];
+    SERIAL_GPS.addMemoryForRead(rxBuffer, sizeof(rxBuffer));
+  #endif
+
   #if defined(SERIAL_GPS_RX) && defined(SERIAL_GPS_TX) && !defined(SERIAL_GPS_RXTX_SET)
     SERIAL_GPS.begin(SERIAL_GPS_BAUD, SERIAL_8N1, SERIAL_GPS_RX, SERIAL_GPS_TX);
   #else

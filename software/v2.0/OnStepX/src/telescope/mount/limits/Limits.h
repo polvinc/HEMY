@@ -66,6 +66,9 @@ class Limits {
     // true if an above overhead limit
     bool isAboveOverhead() { return error.altitude.max; }
 
+    // HEMY: called when a goto starts at hour angle h, beyond a limit it may move as long as it does not go further
+    void leave(double h);
+
     // return general error code
     uint8_t errorCode();
 
@@ -85,6 +88,15 @@ class Limits {
     void stopAxis2(GuideAction stopDirection = GA_BREAK);
     // get least distance between coordinates
     inline double dist(double a, double b) { if (a > b) return a - b; else return b - a; }
+
+    // HEMY: true if a goto that started beyond a RA limit may still move at hour angle h
+    bool isLeaving(double h, GuideAction direction);
+
+    // HEMY: stop tracking, the next goto starts it again
+    void stopTracking();
+
+    bool leaving = false;                  // HEMY
+    double leavingH = 0.0;
 
     bool limitsEnabled = false;
     LimitsError error;

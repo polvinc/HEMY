@@ -239,10 +239,28 @@ uint8_t Limits::errorCode() {
   }
   if (error.meridian.east || error.meridian.west) return (uint8_t)ERR_MERIDIAN;
   if (initError.nv || initError.value) return (uint8_t)ERR_NV_INIT;
+  if (home.failed) return (uint8_t)ERR_LIMIT_SENSE;            // HEMY: a home sensor was not found. Before the GPS error, which would hide it
   if (initError.tls) return (uint8_t)ERR_SITE_INIT;
   if (initError.weather) return (uint8_t)ERR_WEATHER_INIT;
-  if (home.failed) return (uint8_t)ERR_LIMIT_SENSE;            // HEMY: a home sensor was not found
   return ERR_NONE;
+}
+
+// HEMY: called when a goto starts at hour angle h, beyond a limit it may move as long as it does not go further
+void Limits::leave(double h) {
+  leaving = true;
+  leavingH = h;
+}
+
+// HEMY: true if a goto that started beyond a RA limit may still move at hour angle h
+bool Limits::isLeaving(double h, GuideAction direction) {
+  if (!leaving) return false;
+  return direction == GA_FORWARD ? h < leavingH + degToRad(0.5) : h > leavingH - degToRad(0.5);
+}
+
+// HEMY: stop tracking, the next goto starts it again
+void Limits::stopTracking() {
+  if (mount.isTracking()) goTo.firstGoto = true;
+  mount.tracking(false);
 }
 
 void Limits::stop() {
@@ -251,7 +269,7 @@ void Limits::stop() {
   #endif
   guide.stopAxis1(GA_BREAK, true);
   guide.stopAxis2(GA_BREAK, true);
-  mount.tracking(false);
+  stopTracking();
 }
 
 void Limits::stopAxis1(GuideAction stopDirection) {
@@ -259,7 +277,7 @@ void Limits::stopAxis1(GuideAction stopDirection) {
     goTo.abort();
   #endif
   guide.stopAxis1(stopDirection, true);
-  if (stopDirection == GA_FORWARD || !transform.isEquatorial()) mount.tracking(false);
+  if (stopDirection == GA_FORWARD || !transform.isEquatorial()) stopTracking();
 }
 
 void Limits::stopAxis2(GuideAction stopDirection) {
@@ -267,7 +285,7 @@ void Limits::stopAxis2(GuideAction stopDirection) {
     goTo.abort();
   #endif
   guide.stopAxis2(stopDirection, true);
-  if (!transform.isEquatorial()) mount.tracking(false);
+  if (!transform.isEquatorial()) stopTracking();
 }
 
 void Limits::poll() {
@@ -275,6 +293,16 @@ void Limits::poll() {
   if (autoFlipDelayCycles > 0) autoFlipDelayCycles--;
 
   LimitsError lastError = error;
+
+  // HEMY: a goto that leaves a limit is over, or the limit is behind it: from now on the limits stop everything again
+  if (leaving) {
+    if (goTo.state == GS_NONE) {
+      leaving = false;
+      if (error.altitude.min || error.altitude.max) stopTracking();
+    } else
+    if (!error.altitude.min && !error.altitude.max && !error.meridian.east && !error.meridian.west &&
+        !error.limit.axis1.min && !error.limit.axis1.max) leaving = false;
+  }
 
   Coordinate current = mount.getMountPosition(CR_MOUNT_ALT);
 
@@ -295,7 +323,7 @@ void Limits::poll() {
     // meridian limits
     if (transform.mountType == GEM && current.pierSide == PIER_SIDE_EAST) {
       if (current.h < -settings.pastMeridianE) {
-        stopAxis1(GA_REVERSE);
+        if (!isLeaving(current.h, GA_REVERSE)) stopAxis1(GA_REVERSE); // HEMY
         error.meridian.east = true;
       } else error.meridian.east = false;
     } else error.meridian.east = false;
@@ -317,7 +345,7 @@ void Limits::poll() {
           } else
         #endif
         {
-          stopAxis1(GA_FORWARD);
+          if (!isLeaving(current.h, GA_FORWARD)) stopAxis1(GA_FORWARD); // HEMY
           error.meridian.west = true;
         }
       } else error.meridian.west = false;
@@ -335,7 +363,7 @@ void Limits::poll() {
 
     // min and max limits
     if (flt(current.a1, axis1.settings.limits.min)) {
-      stopAxis1(GA_REVERSE);
+      if (!isLeaving(current.h, GA_REVERSE)) stopAxis1(GA_REVERSE); // HEMY
       error.limit.axis1.min = true;
       // ---------------------------------------------------------
       if (lastError.limit.axis1.min != error.limit.axis1.min) {
@@ -363,7 +391,7 @@ void Limits::poll() {
         } else
       #endif
       {
-        stopAxis1(GA_FORWARD);
+        if (!isLeaving(current.h, GA_FORWARD)) stopAxis1(GA_FORWARD); // HEMY
         error.limit.axis1.max = true;
         // -------------------------------------------------------------
         if (lastError.limit.axis1.max != error.limit.axis1.max) {

@@ -114,7 +114,13 @@ void Telescope::init(const char *fwName, int fwMajor, int fwMinor, const char *f
   strcpy(firmware.date, __DATE__);
   strcpy(firmware.time, __TIME__);
 
-  if (!nv.isKeyValid(INIT_NV_KEY)) {
+  // HEMY: wipe the memory only if the key was read well and is wrong five times. After a doubtful read, start with the
+  // default settings, report the error and write nothing: the settings are still there at the next power-up
+  for (int i = 0; i < 5 && !nv.isKeyValid(INIT_NV_KEY); i++) delay(20);
+  if (!nv.hasValidKey() && nv.readFault) nv.initError = true;
+  if (!nv.hasValidKey() && nv.initError) nv.setReadOnly(true);
+
+  if (!nv.hasValidKey()) {
     if (!nv.initError) {
       VF("MSG: NV, invalid key wipe "); V(nv.size); VLF(" bytes");
       if (nv.verify()) { VLF("MSG: NV, ready for reset to defaults"); }
@@ -210,11 +216,14 @@ void Telescope::init(const char *fwName, int fwMajor, int fwMinor, const char *f
   }
 
   // init is done, write the NV key if necessary
-  if (!nv.hasValidKey()) {
+  if (!nv.hasValidKey() && !nv.isReadOnly()) {                 // HEMY
     nv.writeKey((uint32_t)INIT_NV_KEY);
     nv.wait();
     if (!nv.isKeyValid(INIT_NV_KEY)) { DLF("ERR: NV, failed to read back key!"); } else { VLF("MSG: NV, reset complete"); }
   }
+
+  // HEMY: some settings could not be read, so do not trust them (no goto) and do not write them back
+  if (nv.readFault) { nv.initError = true; nv.setReadOnly(true); }
 
   initError.nv = nv.initError;
 
