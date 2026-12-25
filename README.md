@@ -25,7 +25,7 @@ HEMY means *Harmonic Equatorial Mount Yourself*. Inside are two harmonic reducer
 
 | | HEMY v2.0 |
 |---|---|
-| **Carries** | **10.7 kg at most** at 48° of latitude, less if you live nearer the equator: [your latitude](mount/order/README.md#how-much-it-can-carry) |
+| **Carries** | **10.7 kg at most** at 48° of latitude, less if you live nearer the equator. After a passed brake test, up to 13 kg if the centre of gravity of the telescope is close to the saddle: [the table](mount/order/README.md#how-much-it-can-carry) |
 | **Weighs** | about 4 kg without its base (calculated) |
 | **Parts cost** | about $820 to $850, or about $1000 if you build only one. Shipping, tax, screws, tools and base are extra |
 | **Stands on** | a tilting base and a tripod, not included: [which base](mount/order/README.md#the-base-under-the-mount) |

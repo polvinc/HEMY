@@ -205,4 +205,4 @@ Do it without a telescope, with the weight on. Stay next to the mount the whole 
 - [ ] Weight between two collars, distances measured from the boss
 - [ ] First turn done: the bar, the weight and the cables pass everywhere
 - [ ] Label stuck on the top plate (A05)
-- [ ] Telescope alone below 20 N·m, and weight limit or [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) respected
+- [ ] Telescope alone below 20 N·m and never above 13 kg, and weight limit or [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) respected

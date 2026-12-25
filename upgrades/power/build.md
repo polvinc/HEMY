@@ -463,7 +463,7 @@ USB does not power the board, so you need the 12 V supply to flash. Do the first
   - then let it cool, supply unplugged, and check with two fingers that the two M3x4 screws of the fuse board are still tight. Close the bottom plate again
 - [ ] The saddle, knobs open by 8 mm, passes over the flange, the inlet fuse box and the cable in every position
 - [ ] All 12 flange screws and the 4 screws of the Vixen plate marked with paint, and the untwisted mark drawn
-- [ ] [Brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) passed, or telescope within the limit given at the top of the [Power kit page](README.md)
+- [ ] [Brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) done, RA holds at least 67 N in both directions, and telescope within [the table of weights](../../mount/order/README.md#how-much-it-can-carry)
 
 **With the telescope:**
 

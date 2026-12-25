@@ -852,7 +852,7 @@ When the power is off, the RA brake is what holds the tube in RA. The author tes
 <!-- same: payload -->
 **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 
-These weights are for 20 N·m, with the centre of gravity of the tube 20 cm from the saddle. Further south they are lower: see [how much it can carry](order/README.md#how-much-it-can-carry). The 15 kg payload is a design target. The calculation finds it marginal with a 12 V supply.
+These weights are for 20 N·m, with the centre of gravity of the tube 20 cm from the saddle. Nearer the equator they are lower: see [how much it can carry](order/README.md#how-much-it-can-carry). The 15 kg payload is a design target. The calculation finds it marginal with a 12 V supply.
 
 **Tools:** T16.
 
@@ -870,7 +870,7 @@ These weights are for 20 N·m, with the centre of gravity of the tube 20 cm from
 
 | Result | What to do |
 |---|---|
-| RA holds at 87 N in both directions | Good: the brake reaches the best value of the calculation. **Keep to the weights above all the same:** this guide gives no higher limit. There is no margin for 15 kg, which needs 26 to 30 N·m depending on the tube and the latitude. |
+| RA holds at 87 N in both directions | Good: the brake reaches the best value of the calculation. **Keep to the weights above, except** if the centre of gravity of your telescope is 15 cm or less from the saddle. It may then be heavier: see the lines "after a passed test" of [this table](order/README.md#how-much-it-can-carry), 13 kg at most. There is no margin for 15 kg, which needs 26 to 30 N·m depending on the tube and the latitude. |
 | RA slips between 67 N and 87 N | Keep to the weights above. |
 | RA slips below 67 N | Do not mount a telescope. Open the housing and check the brake hub, its set screw, the pulley set screws and the belt. |
 
@@ -902,11 +902,11 @@ To get the holding torque in N·m, multiply the force in newtons by 0.30. Please
 
 - [ ] Both axes move smoothly in the [right direction](first-night.md#first-power-up)
 - [ ] The brake releases before RA moves and closes when the power is cut
-- [ ] Brake test done, result written down
+- [ ] Brake test done, result written down: RA holds at least 67 N in both directions
 
 **Telescope**
 
-- [ ] Weight within the limit of step 18
+- [ ] Weight and distance from the saddle within [the table](order/README.md#how-much-it-can-carry)
 - [ ] A stop screw at each end of the telescope's own dovetail bar, so that it cannot slide out if both knobs loosen
 - [ ] With the telescope, the camera and the cables, tube held by hand: move slowly to each RA limit and turn DEC through its whole range. Keep 30 mm between the camera and the tripod. If not, reduce the meridian limit from 60 to 30 minutes (`:SXE9,30#` and `:SXEA,30#`, see the [firmware guide](firmware/README.md#limits))
 - [ ] Everything that does not turn with RA stays within 55 mm of the RA axis above the Vixen plate. With a 330 mm bar: also within 75 mm, down to 70 mm below the plate. Turn the knobs of the base out of the way

@@ -46,7 +46,7 @@ Do [step 18](assembly.md#step-18-test-the-brake-without-a-telescope) of the asse
 <!-- same: payload -->
 **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 
-Further south it is less: see [your latitude](order/README.md#how-much-it-can-carry).
+Nearer the equator it is less. After a passed test, a telescope whose centre of gravity is close to the saddle may be heavier, up to 13 kg: see [the table](order/README.md#how-much-it-can-carry).
 
 ## First night
 

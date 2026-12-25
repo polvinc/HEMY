@@ -28,7 +28,7 @@ You bolt one machined plate from outside over the bottom plate (A06), which stay
 | **Fits with** | All the others. Fit it after those that open the mount: its plate goes on last and comes off first. With the [Polar Base](../polar-base/README.md): not checked |
 | **Work** | Medium, then a fixed order every night. Only the bottom plate comes off, but you check the 28 screws of the frame, and you choose four screws by measuring |
 | **Price** | No quote yet. First guess: about 150 EUR, with the weight, shipping and tax |
-| **Limits** | Weight on the bar: 5 kg at most. Telescope: the box below, never more than 15 kg, and a torque below 20 N·m that you calculate |
+| **Limits** | Weight on the bar: 5 kg at most. Telescope: the box below, never more than 13 kg, and a torque below 20 N·m that you calculate |
 
 **Next:** [check that your telescope is allowed](#is-it-for-my-telescope). Then [order the parts](order.md), [build it](build.md) and [use it](use.md).
 
@@ -57,8 +57,8 @@ The telescope must meet all three **without** the counterweight.
 1. **The weight limit of the box above,** until your mount has passed the brake test.
    - Between 43 and 48°, use 9.8 kg. Above 48°, keep 10.7 kg. Closer to the equator, use less: the same calculation gives 9.3 kg at 40° and 8.2 kg at 30°.
    - Passed means that RA holds at 87 N in both directions. Do this test **without the counterweight and without the bar**: they would give a false result. Do it again after any work on the RA belt: this belt also carries the brake.
-2. **The telescope alone stays below 20 N·m.** You calculate it below. A passed brake test removes condition 1. **It never removes this one.**
-3. **Never more than 15 kg,** whatever the calculation says. This figure is itself only a design target.
+2. **The telescope alone stays below 20 N·m.** You calculate it below. A passed brake test removes condition 1. **It never removes this one.** The [table of the mount](../../mount/order/README.md#how-much-it-can-carry) uses the same 20 N·m, in round steps.
+3. **Never more than 13 kg,** whatever the calculation says. It is the [limit of the mount](../../mount/order/README.md#how-much-it-can-carry).
 
 ### The rule
 
@@ -66,7 +66,7 @@ Weights in kg, distances in cm.
 
 1. [Balance the tube in DEC](../../mount/first-night.md#before-every-session-balance-the-tube-in-dec).
 2. Weigh the telescope as you use it: camera, finder, rings and dovetail bar included.
-3. Measure the height of its centre of gravity above the face of the saddle on which the dovetail bar rests. On a refractor, it is about the centre line of the tube, a little higher with equipment on top. If you are not sure, use the larger figure: 1 cm changes the result.
+3. Measure the height of its centre of gravity above the face of the saddle on which the dovetail bar rests. On a refractor, it is about the centre line of the tube, a little higher with equipment on top. **Then add 1 cm, for safety.** The example and the table below already include it.
 4. Calculate **T = weight of the telescope × (height + 7.85) + 7**. With the new saddle (Saddle kit), use 8.05 instead of 7.85.
 5. Multiply T by the factor of your latitude: this is the torque of the telescope alone, in N·m. It must stay below 20, so T must not go above the last column. If your latitude is between two lines, use the line closer to the equator.
 
@@ -127,7 +127,7 @@ Calculated for the v2.0 saddle and a weight 40 mm wide, rounded to 0.5 cm. The h
 > [!WARNING]
 > **Do not be misled by the torque with the weight.** For the last three lines, 5 kg at 18 cm would bring it down to between 11 and 18 N·m at 45°. This is still **not allowed**: the telescope alone is too much for the brake.
 >
-> - 13 kg at 15 cm, at 48°: right at the limit of 20 N·m. An error of 1 cm on the height is enough to go over it, so count it as not allowed.
+> - 13 kg at 15 cm, at 48°: right at the limit of 20 N·m, with no room left. Count it as not allowed: here, this kit is stricter than the table of the mount.
 > - 13 kg at 12 cm, at 30°: 22.5 N·m, not allowed. Closer to the equator, the torque is higher.
 
 ## Calculated margins

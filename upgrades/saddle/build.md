@@ -295,7 +295,7 @@ USB does not power the board, so you need the 12 V supply to flash. Do the 12 V 
 - [ ] Full DEC turn, knobs tight, then open by 8 mm: nothing touches
 - [ ] All 12 screws marked, clamps move freely, screw fitted under each end of the telescope bar
 - [ ] DEC balanced: the seat is 2 mm further out than before
-- [ ] [Brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) passed, or telescope within the [limit of weight](README.md#is-it-for-me)
+- [ ] [Brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) done, RA holds at least 67 N in both directions, and telescope within [the table of weights](../../mount/order/README.md#how-much-it-can-carry)
 - [ ] First time with the telescope: tube held by hand at power-up. The RA brake opens for about 1.5 s, and DEC has no brake
 - [ ] With the telescope, the camera and the cables, tube held by hand: move slowly to each RA limit and turn DEC through its whole range. Keep 30 mm between the camera and the tripod. If there is less, reduce the meridian limits from 60 to 30 minutes (`:SXE9,30#` and `:SXEA,30#`). Never set them above 60 minutes (15°). Also do the last line of the [final checklist](../../mount/assembly.md#final-checklist), about the room around the RA axis
 

@@ -149,7 +149,7 @@ def base_apart():
     p.rect(MARGIN,37,48,46,WHITE,LINE,.35); p.image('polar-base-mount',MARGIN+2,38.5,44,37); p.text(MARGIN+24,80.2,'the base under the mount',9.8,GREY,al='c')
     p.text(MARGIN,200.4,'The base weighs about 3 kg and raises the mount by about 11 cm (calculated). You can build it without motors. The control box of the motors is not shown.',10.5,GREY)
 # ------------------------------------------------------------------ last page, one for each document
-WEIGHT='**The weight** of the telescope and its accessories%s: **10.7 kg at most at 48° of latitude, 9.8 kg at 43°, 8.2 kg at 30°, 7.5 kg at 20°.** It is a calculation, for a centre of gravity 20 cm from the saddle at most. Test the brake first, without a telescope: see step 18 of the assembly guide.%s'
+WEIGHT='**The weight** of the telescope and its accessories%s: **10.7 kg at most at 48° of latitude, 9.8 kg at 43°, 8.2 kg at 30°, 7.5 kg at 20°.** It is a calculation, for a centre of gravity 20 cm from the saddle at most. Keep to it until your own mount has passed the brake test, without a telescope: step 18 of the assembly guide. After that, see the table in "Before you order".%s'
 HAND='**A hand on the telescope** when you switch off, and from switch-on until the mount tracks. DEC has no brake, and the RA brake opens for a moment at switch-on.'
 FIXED='**The telescope well fixed:** tighten both knobs of the saddle, and put a stop screw at each end of the bar of the telescope.'
 TRIPOD='**A wide and heavy tripod.** The telescope hangs on one side: a light tripod can tip over.'

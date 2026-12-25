@@ -10,7 +10,7 @@ HEMY porte un télescope, le dirige vers une étoile, puis le tourne lentement p
 - **Les améliorations** (`upgrades/`) n'ont jamais été fabriquées ni essayées. Vous n'en avez pas besoin.
 
 > [!WARNING]
-> - **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas réussi l'essai du frein. Calculé.
+> - **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas réussi l'essai du frein. Calculé. Ensuite, le poids permis dépend du télescope : [étape 18 du guide](mount/assembly.fr.md#etape-18).
 > - **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de l'allumage jusqu'au départ du suivi, et quand vous éteignez.
 > - **Bloquez le télescope.** Serrez les deux molettes de la platine, et mettez une vis d'arrêt à chaque bout de la barre du télescope.
 > - **12 V seulement, le plus au centre de la fiche, avec un fusible de 5 A sur le câble.** Jamais plus de 19 V, jamais 24 V. Une alimentation inversée peut détruire l'électronique.

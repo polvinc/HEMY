@@ -22,7 +22,7 @@ You need none of these three options if your tripod has a 3/8" screw and three M
 > <!-- same: payload -->
 > **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 >
-> **These parts do not raise the payload of the mount.** Further south it is less: see [the figures](README.md#is-it-for-me). Above this weight the telescope can swing down when the power is cut.
+> **These parts do not raise the payload of the mount.** Nearer the equator it is less: see [the table of weights](../../mount/order/README.md#how-much-it-can-carry). Above this weight the telescope can swing down when the power is cut.
 
 The prices of the first two options are **estimates**, ± 30 %, with tax, in the same parcel as the base. A parcel of its own costs about 56 EUR more. Send the STEP file **and** the drawing of each part: the STEP files show every thread as a plain hole.
 

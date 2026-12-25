@@ -6,7 +6,7 @@
 
 | Result (calculated) | Where you use it |
 |---|---|
-| The RA brake holds 26 N·m at best, and a telescope of 15 kg needs 26 to 30 N·m. So the limit is set at 20 N·m: 10.7 kg at 48° of latitude | [How much it can carry](../mount/order/README.md#how-much-it-can-carry), [brake test](../mount/assembly.md#step-18-test-the-brake-without-a-telescope) |
+| The RA brake holds 26 N·m at best, and a telescope of 15 kg needs 26 to 30 N·m. So the limit is set at 20 N·m: 10.7 kg at 48° of latitude, or up to 13 kg for a telescope close to the saddle, after a passed brake test | [How much it can carry](../mount/order/README.md#how-much-it-can-carry), [brake test](../mount/assembly.md#step-18-test-the-brake-without-a-telescope) |
 | The saddle has 11 holes, but only 9 can take a screw. Never remove a screw of the reducer to make room | [Step 12](../mount/assembly.md#step-12-bolt-the-saddle-to-the-dec-reducer) |
 | The ratio of the reducers is very probably 101, not 100. With the wrong value, the stars drift by 8.9 arcmin per hour. Each builder counts the turns | [Step 5](../mount/assembly.md#step-5-check-the-dec-reducer) |
 | The RA brake opens for about 1.5 s at switch-on. For a part of this time, the motor has no power | [First night](../mount/first-night.md) |

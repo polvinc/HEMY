@@ -107,7 +107,7 @@ Une seconde d'arc est 1/3600 de degré.
 
 | Quoi | Valeur | D'où vient ce chiffre |
 |---|---|---|
-| Poids porté | 10,7 kg au plus à 48° de latitude, 9,8 kg à 43° | calculé. 15 kg n'est que l'objectif de conception |
+| Poids porté | 10,7 kg au plus à 48° de latitude, 9,8 kg à 43° | calculé. Après un essai du frein réussi, jusqu'à 13 kg si le centre de gravité est près de la platine : [le tableau](order/README.md#how-much-it-can-carry), en anglais. 15 kg n'est que l'objectif de conception |
 | Guidage | 13 kg à moins de 1 seconde d'arc | rapporté par l'auteur sur HEMY **v1**. Rien n'est encore publié pour la v2.0 |
 | Poids de la monture | 3,99 kg sans sa base | calculé, pas pesé |
 | Plus petit pas | 0,145 seconde d'arc | calculé |

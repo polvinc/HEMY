@@ -901,7 +901,7 @@ Quand le courant est coupé, c'est le frein AD qui retient le tube en AD. L'aute
 
 **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas réussi l'essai du frein. Calculé.
 
-Ces poids sont donnés pour 20 N·m, avec le centre de gravité du tube à 20 cm de la platine. Plus au sud, ils sont plus faibles : voir [ce que la monture peut porter](order/README.md#how-much-it-can-carry). La charge de 15 kg est un objectif de conception. D'après le calcul, elle est à la limite de ce que permet une alimentation de 12 V.
+Ces poids sont donnés pour 20 N·m, avec le centre de gravité du tube à 20 cm de la platine. Plus près de l'équateur, ils sont plus faibles : voir [ce que la monture peut porter](order/README.md#how-much-it-can-carry). La charge de 15 kg est un objectif de conception. D'après le calcul, elle est à la limite de ce que permet une alimentation de 12 V.
 
 **Outils :** T16.
 
@@ -919,9 +919,16 @@ Ces poids sont donnés pour 20 N·m, avec le centre de gravité du tube à 20 
 
 | Résultat | Que faire |
 |---|---|
-| L'axe AD tient à 87 N dans les deux sens | Bien : le frein atteint la meilleure valeur du calcul. **Tenez-vous-en quand même aux poids ci-dessus :** ce guide ne donne pas de limite plus haute. Il n'y a aucune marge pour 15 kg, qui demandent 26 à 30 N·m selon le tube et la latitude. |
+| L'axe AD tient à 87 N dans les deux sens | Bien : le frein atteint la meilleure valeur du calcul. **Gardez les poids ci-dessus, sauf** si le centre de gravité de votre télescope est à 15 cm ou moins de la platine. Il peut alors être plus lourd : voir [ce tableau](order/README.md#how-much-it-can-carry), en anglais, et la façon de le lire juste en dessous. 13 kg au plus. Il n'y a aucune marge pour 15 kg, qui demandent 26 à 30 N·m selon le tube et la latitude. |
 | L'axe AD glisse entre 67 N et 87 N | Tenez-vous-en aux poids ci-dessus. |
 | L'axe AD glisse en dessous de 67 N | Ne montez pas de télescope. Ouvrez le boîtier et contrôlez le moyeu du frein, sa vis de pression, les vis sans tête des poulies et la courroie. |
+
+**Pour lire [le tableau](order/README.md#how-much-it-can-carry) des poids :**
+
+- Prenez les lignes « After a passed test » (après un essai réussi) et la colonne de votre latitude.
+- Mesurez la distance avec la caméra, le chercheur, les colliers et la barre montés. Partez de la face de la platine où pose la barre, à angle droit, jusqu'au centre de gravité : à peu près l'axe du tube, un peu plus loin avec du matériel au-dessus. **Ajoutez ensuite 1 cm, par sécurité.**
+- Entre deux lignes ou deux colonnes, prenez le poids le plus faible.
+- À plus de 20 cm, ne montez pas ce télescope : le tableau ne le couvre pas.
 
 Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0,30. Partagez votre résultat dans les [Discussions](https://github.com/polvinc/HEMY/discussions) : il aidera tous les constructeurs.
 
@@ -953,11 +960,11 @@ Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0
 
 - [ ] Les deux axes tournent sans à-coups et dans le [bon sens](first-night.md#first-power-up)
 - [ ] Le frein se libère avant que l'axe AD bouge et se ferme quand le courant est coupé
-- [ ] Essai du frein fait, résultat noté
+- [ ] Essai du frein fait, résultat noté : l'axe AD tient au moins 67 N dans les deux sens
 
 **Télescope**
 
-- [ ] Poids dans la limite de l'étape 18
+- [ ] Poids et distance à la platine dans les limites du [tableau](order/README.md#how-much-it-can-carry)
 - [ ] Une vis d'arrêt à chaque bout de la queue d'aronde du télescope, pour qu'il ne puisse pas glisser hors de la platine si les deux molettes se desserrent
 - [ ] Avec le télescope, la caméra et les câbles, tube tenu à la main : allez lentement à chaque limite AD et tournez l'axe DEC sur toute sa course. Gardez 30 mm entre la caméra et le trépied. Sinon, réduisez la limite de méridien de 60 à 30 minutes (`:SXE9,30#` et `:SXEA,30#`, voir le [guide du firmware](firmware/README.md#limits))
 - [ ] Tout ce qui ne tourne pas avec l'axe AD reste à moins de 55 mm de cet axe au-dessus de la plaque Vixen. Avec une queue d'aronde de 330 mm : aussi à moins de 75 mm, jusqu'à 70 mm sous la plaque. Tournez les molettes de la base hors du passage

@@ -58,7 +58,7 @@ The motors do not raise the payload of the mount:
 > **The stops are screws that also hold the base together:** the four ring screws in azimuth, the arc brake screw in altitude. One stall should not break them, but the margin is small and nothing is calculated for several stalls. After a stall, take the telescope off and put new screws in before you go on.
 
 - **Up to 10 kg, light setting:** 1.0 A rms. **10 to 15 kg, heavy setting:** 1.4 A rms **and the fan**. The margins, and when to use 1.4 A for the azimuth or 1.1 A for both: [table of currents](build.md#set-the-motor-current).
-- HEMY itself stops at about 10.7 kg, so you should not need the heavy setting: at 1.0 A a stall loads the stops about a third less.
+- HEMY itself [never carries more than 13 kg](../../../mount/order/README.md#how-much-it-can-carry). Up to 10 kg, stay with the light setting: at 1.0 A a stall loads the stops about a third less.
 - Drive the altitude with the arc brake open where you can: the belt pull is then 21 N in place of 28.
 - The belt can be slack at one place of each turn, because a printed wheel is never perfectly round. This does not hurt the aim.
 - **At 65°, the altitude belt is only 0.09 mm away from the space of the telescope.** **With the telescope on, never go beyond 65°.** Only the setting and the tests of the end switches go further, telescope off.

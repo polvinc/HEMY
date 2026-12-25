@@ -84,6 +84,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - slew speed: 2°/s;
   - Bluetooth removed: the firmware does not use it;
   - "sensorless homing" replaced by what it really is: the last position is saved in memory.
+- **Weight that the mount can carry:** after a passed brake test, a telescope close to the saddle may weigh up to 13 kg. The [table](mount/order/README.md#how-much-it-can-carry) gives the weight for each latitude and each distance, always for 20 N·m on the RA axis. Before the test, nothing changes: 10.7 kg at 48°. The Counterweight kit now stops at 13 kg too, instead of 15 kg.
 
 ### Fixed
 

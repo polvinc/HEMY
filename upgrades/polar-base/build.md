@@ -130,7 +130,7 @@ All calculated. What to do:
 | 0.07 to 0.10 | The base holds better. The lost motion is larger | 15 kg is then possible over the whole range, by calculation. Always come to the target from the same side |
 | **Above 0.10** (over 8.6 kg light, over 11.7 kg heavy) | Something rubs, or the springs press too hard | Loosen the bush clamps a little and measure again. Look for a washer the wrong way round, a burr, dirt, too many shims. Do not go on until you have found it: the wheels and the motors would be too weak |
 
-The limits of the mount itself stay, whatever you measure: 10.7 kg at 48°, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°, 7.5 kg at 20°.
+The limits of the mount itself stay, whatever you measure here: see [how much it can carry](../../mount/order/README.md#how-much-it-can-carry).
 
 Write the value down. It is the most useful thing that you can [report](use.md#what-to-report-after-you-have-built-one).
 

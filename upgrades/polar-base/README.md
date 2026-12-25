@@ -32,7 +32,7 @@ The pictures leave PB- out: `B04` in a picture is PB-B04 on these pages. (B01 to
 > <!-- same: payload -->
 > **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 >
-> **This base does not raise the payload of the mount.** Further south it is less: **8.7 kg at 35°, 8.2 kg at 30°, 7.5 kg at 20°**, because the brake of the RA axis has to hold more. Above this weight the telescope can swing down when the power is cut: see the [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope). The figures up to 15 kg on these pages are for the base alone.
+> **This base does not raise the payload of the mount.** Nearer the equator it is less, because the brake of the RA axis has to hold more: see [the table of weights](../../mount/order/README.md#how-much-it-can-carry). Above these weights the telescope can swing down when the power is cut: see the [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope). The figures up to 15 kg on these pages are for the base alone.
 
 > [!CAUTION]
 > **A light tripod can tip over with the telescope on.** This mount has no counterweight, so the telescope hangs to one side. Do the [tipping check](build.md#tipping-check) before the first night, and after each change of tripod or telescope.
