@@ -1,5 +1,5 @@
 """Read ASM_HEMY2.step with names and colours; one BREP per different component + index.json (path, placement, colour, volume, box)."""
-import sys,json,os,time,hashlib
+import sys,json,os,re,time,hashlib
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.TDocStd import TDocStd_Document
 from OCP.TCollection import TCollection_ExtendedString
@@ -20,7 +20,7 @@ print('read',r.ReadFile(src),round(time.time()-t0)); r.Transfer(doc); print('tra
 st=XCAFDoc_DocumentTool.ShapeTool_s(doc.Main()); ct=XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
 def name(l):
     a=TDataStd_Name()
-    return a.Get().ToExtString() if l.FindAttribute(TDataStd_Name.GetID_s(),a) else ''
+    return re.sub(r'^(?:PW|SD|HM|CW)-\d+ ','',a.Get().ToExtString()) if l.FindAttribute(TDataStd_Name.GetID_s(),a) else ''      # monture.py looks for the names without the number
 def colour(l):
     c=Quantity_Color()
     for t in (XCAFDoc_ColorSurf,XCAFDoc_ColorGen):

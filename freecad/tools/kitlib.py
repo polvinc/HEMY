@@ -8,7 +8,7 @@ RACINE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 STEPS=os.path.dirname(RACINE.rstrip('/'))+'/'
 ARIAL='/System/Library/Fonts/Supplemental/Arial.ttf'; GRAS='/System/Library/Fonts/Supplemental/Arial Bold.ttf'
 
-# ---- dimensions with a formula: D(22,'Cotes.epaisseur')-12.8 keeps the link
+# ---- dimensions with a formula: D(22,'Dimensions.epaisseur')-12.8 keeps the link
 class D(float):
     def __new__(c,v,e=None): x=float.__new__(c,v); x.e=e; return x
     def _t(x,mm=True): return x.e if getattr(x,'e',None) else (f'({float(x):.9g} mm)' if mm else f'({float(x):.9g})')
@@ -180,7 +180,7 @@ def decale(forme,d): return Contour(forme.face().Faces[0].makeOffset2D(float(d))
 
 class Esquisse:
     def __init__(k,P,label,plane,shapes,why=''):
-        role,off,pl=plane; o=P.body.newObject('Sketcher::SketchObject','Esquisse'); k.o=o; o.Label=label; o.Label2=why; k.n=0; k.base=0; k.pending=0
+        role,off,pl=plane; o=P.body.newObject('Sketcher::SketchObject','Sketch'); k.o=o; o.Label=label; o.Label2=why; k.n=0; k.base=0; k.pending=0
         o.AttachmentSupport=[(next(f for f in P.body.Origin.OriginFeatures if f.Role==role),'')]; o.MapMode='FlatFace'; P.doc.recompute([o])
         q=o.Placement.inverse()*pl; o.AttachmentOffset=App.Placement(V(*(round(x,9) for x in q.Base)),q.Rotation)
         if expr(off): o.setExpression('AttachmentOffset.Base.z',expr(off))
@@ -242,17 +242,17 @@ def pres(*pts,tol=1e-3):
         for p in pts:
             v=Part.Vertex(V(*p)); d=[(e.distToShape(v)[0],n) for n,e in enumerate(sh.Edges,1)]; m=min(d)
             if m[0]<tol: out.append(f'Edge{m[1]}')
-            else: print('   ! aucune arête à',p,'plus proche',m)
+            else: print('   ! no edge at',p,'plus proche',m)
         return out
     return f
 def union(*s): return lambda sh:list(dict.fromkeys(n for q in s for n in q(sh)))
 
 class Piece:
-    def __init__(p,step,titre,kit,ref=''):
-        p.step,p.kit=step,kit; c=next(c for c,(e,_) in codes.PIECES.items() if codes.dossier(c)==kit and e==re.sub('^HEMY [^-]+ - ','',os.path.basename(step)[:-5])); p.name=codes.label(c)   # titre = what the step says; the name comes from codes.py
+    def __init__(p,code,ref='',plus=''):
+        c=code; p.step,p.kit=codes.publie(c,plus),codes.dossier(c); p.name=codes.label(c)
         p.doc=App.newDocument('Piece'); p.doc.Label=p.name; p.n=0; p.log=[]; p.bad=[]; p.feats={}
-        p.var=p.doc.addObject('App::VarSet','Cotes'); p.var.Label='Cotes'; p.body=p.doc.addObject('PartDesign::Body','Corps'); p.body.Label=p.name; p.body.Label2=ref; p.out=RACINE+codes.fichier(c)+'.FCStd'
-    def cote(p,n,v,desc): p.var.addProperty('App::PropertyLength',n,'Cotes principales',desc); setattr(p.var,n,float(v)); return D(v,'Cotes.'+n)
+        p.var=p.doc.addObject('App::VarSet','Dimensions'); p.var.Label='Dimensions'; p.body=p.doc.addObject('PartDesign::Body','Body'); p.body.Label=p.name; p.body.Label2=ref; p.out=RACINE+codes.fichier(c)+'.FCStd'
+    def cote(p,n,v,desc): p.var.addProperty('App::PropertyLength',n,'Main dimensions',desc); setattr(p.var,n,float(v)); return D(v,'Dimensions.'+n)
     def report(p,label,k):
         if k.o.DoF or k.o.solve(): p.bad.append(f'{label}: DoF {k.o.DoF}, solve {k.o.solve()}')
     def _shapes(p,s): return [x for y in (s if isinstance(s,(list,tuple)) else [s]) for x in (y if isinstance(y,(list,tuple)) else [y])]
@@ -260,14 +260,14 @@ class Piece:
     def _check(p,f,before=None):
         p.doc.recompute(); sh=p.body.Shape
         if 'Invalid' in f.State or 'Error' in f.State or sh.isNull() or not sh.isValid() or (len(sh.Solids)!=1 and not getattr(p.body,'AllowCompound',False)): p.bad.append(f'{f.Label}: {f.State} {f.getStatusString()} solides {0 if sh.isNull() else len(sh.Solids)}')
-        if before is not None and abs(sh.Volume-before)<1e-6: p.bad.append(f'{f.Label}: sans effet')
+        if before is not None and abs(sh.Volume-before)<1e-6: p.bad.append(f'{f.Label}: no effect')
         p.feats[f.Label]=f; return f
     def _vol(p): return p.body.Shape.Volume if p.body.Tip and not p.body.Shape.isNull() else 0
     def _solid(p,t,name,label,plane,shapes,why,num=True):
-        v=p._vol(); p.n+=1; k=p.esquisse(f'Esquisse {p.n} - {label}',plane,shapes,why); f=p.body.newObject('PartDesign::'+t,name); f.Label=f'{"Extrusion" if t=="Pad" else "Enlèvement" if t=="Pocket" else "Révolution"} {p.n} - {label}'; f.Label2=why; f.Profile=k.o; return f,k,v
+        v=p._vol(); p.n+=1; k=p.esquisse(f'Sketch {p.n} - {label}',plane,shapes,why); f=p.body.newObject('PartDesign::'+t,name); f.Label=f'{"Pad" if t=="Pad" else "Pocket" if t=="Pocket" else "Revolution"} {p.n} - {label}'; f.Label2=why; f.Profile=k.o; return f,k,v
     def pad(p,label,plane,shapes,h,down=False,both=False,why=''):
         """material on the side of the normal of the plane; down = the other side; both = half on each side"""
-        f,k,v=p._solid('Pad','Extrusion',label,plane,shapes,why); f.Length=float(h); f.Reversed=down
+        f,k,v=p._solid('Pad','Pad',label,plane,shapes,why); f.Length=float(h); f.Reversed=down
         if both: f.SideType='Symmetric'
         if expr(h): f.setExpression('Length',expr(h))
         return p._check(f,v)
@@ -284,11 +284,11 @@ class Piece:
         f,k,v=p._solid('Groove' if cut else 'Revolution','Revolution',label,plane,shapes,why); f.ReferenceAxis=(k.o,[axe]); f.Angle=360; return p._check(f,v)
     def trous(p,label,plane,pts,d=None,filet=None,h=None,tete=None,fraise=None,lamage=None,prof_lamage=None,fond='Flat',why='',up=False,filet_h=None,avant=None):
         """holes: d or thread, depth h (None = through), countersink diameter or counterbore diameter and depth"""
-        v=p._vol(); p.n+=1; name=filet or f'Ø{float(d):g}'; k=p.esquisse(f'Esquisse {p.n} - {label}',plane,rep(rond(d or avant or 3),pts),why)
-        f=p.body.newObject('PartDesign::Hole','Percage'); f.Label=f'{"Taraudages" if filet else "Perçages"} {p.n} {name} - {label}'; f.Label2=why; f.Profile=k.o
+        v=p._vol(); p.n+=1; name=filet or f'Ø{float(d):g}'; k=p.esquisse(f'Sketch {p.n} - {label}',plane,rep(rond(d or avant or 3),pts),why)
+        f=p.body.newObject('PartDesign::Hole','Percage'); f.Label=f'{"Threads" if filet else "Holes"} {p.n} {name} - {label}'; f.Label2=why; f.Profile=k.o
         if filet:
             f.ThreadType='ISOMetricProfile'; S=f.getEnumerationsOfProperty('ThreadSize'); f.Threaded=True; f.ThreadSize=next(s for s in S if s==filet or s.startswith(filet+'x')); p.doc.recompute()
-            p.log.append(f'{f.Label}: avant-trou {f.Diameter.Value}')
+            p.log.append(f'{f.Label}: pilot hole {f.Diameter.Value}')
         else: f.ThreadType='None'; f.Diameter=float(d); (f.setExpression('Diameter',expr(d)) if expr(d) else None)
         f.DepthType='ThroughAll' if h is None else 'Dimension'
         if h is not None: f.Depth=float(h); (f.setExpression('Depth',expr(h)) if expr(h) else None)
@@ -301,14 +301,14 @@ class Piece:
         return p._check(f,v)
     def _dress(p,t,label,sel,size,n,why):
         v=p._vol(); names=sel(p.body.Tip.Shape); base=p.body.Tip
-        if n and len(names)!=n: p.bad.append(f'{label}: {len(names)} arêtes au lieu de {n}')
-        f=p.body.newObject('PartDesign::'+t,'Conge' if t=='Fillet' else 'Chanfrein'); f.Label=label; f.Label2=why; f.Base=(base,names); setattr(f,'Radius' if t=='Fillet' else 'Size',float(size))
+        if n and len(names)!=n: p.bad.append(f'{label}: {len(names)} edges instead of {n}')
+        f=p.body.newObject('PartDesign::'+t,'Conge' if t=='Fillet' else 'Chamfer'); f.Label=label; f.Label2=why; f.Base=(base,names); setattr(f,'Radius' if t=='Fillet' else 'Size',float(size))
         return p._check(f,v)
-    def conge(p,label,sel,r,n=None,why=''): return p._dress('Fillet',f'Congé R{float(r):g} - {label}',sel,r,n,why)
-    def chanfrein(p,label,sel,c,n=None,why=''): return p._dress('Chamfer',f'Chanfrein {float(c):g} - {label}',sel,c,n,why)
+    def conge(p,label,sel,r,n=None,why=''): return p._dress('Fillet',f'Fillet R{float(r):g} - {label}',sel,r,n,why)
+    def chanfrein(p,label,sel,c,n=None,why=''): return p._dress('Chamfer',f'Chamfer {float(c):g} - {label}',sel,c,n,why)
     def avant_gravure(p,place=None):
         """compare before the engravings: what is too much must be the letters only"""
-        if not os.environ.get('RAPIDE'): p.compare(p.step,'avant gravure',place)
+        if not os.environ.get('RAPIDE'): p.compare(p.step,'before engraving',place)
         p.grave=True
     def repete(p,label,feats,axe,longueur,nb,why=''):
         v=p._vol(); f=p.body.newObject('PartDesign::LinearPattern','Repetition'); f.Label=label; f.Label2=why; f.Originals=feats; f.Direction=(next(x for x in p.body.Origin.OriginFeatures if x.Role==axe),['']); f.Length=float(longueur); f.Occurrences=nb; p.body.Tip=f; return p._check(f,v)
@@ -317,21 +317,21 @@ class Piece:
         v=p._vol(); f=p.body.newObject('PartDesign::PolarPattern','Repetition'); f.Label=label; f.Label2=why; f.Originals=[feat]; f.Axis=(feat.Profile[0],['N_Axis']); f.Angle=360; f.Occurrences=nb; p.body.Tip=f; return p._check(f,v)
     def texte(p,label,plane,lignes,h,police=GRAS,why='',up=False,pad=False):
         """engraving: real sketch text, it can be edited. lignes = (text, height, (x,y) of the middle of the base line)"""
-        v=p._vol(); p.n+=1; o=Esquisse(p,f'Esquisse {p.n} - {label}',plane,[],why or 'Texte modifiable : double-clic sur l\'esquisse, puis sur le texte').o
+        v=p._vol(); p.n+=1; o=Esquisse(p,f'Sketch {p.n} - {label}',plane,[],why or 'Editable text: double-click on the sketch, then on the text').o
         for t,H,(x,y) in lignes:
             i=o.addGeometry(Part.LineSegment(V(x,y,0),V(x,y+H,0)),True); g0=o.GeometryCount; c=o.addConstraint(C('Text',[i,0],t,police,True)); o.setTextAndFont(c,t,police,True,False); o.solve()
             X=[q for g in o.Geometry[g0:] if not isinstance(g,Part.Point) for q in(lambda b:(b.XMin,b.XMax))(g.toShape().BoundBox)]; w=(max(X)+min(X))/2-x
             for con in(C('Vertical',i),C('DistanceY',i,1,i,2,float(H))): o.addConstraint(con)
             for ax,val in(('X',x-w),('Y',y)): o.addConstraint(C('PointOnObject',i,1,-2 if ax=='X' else -1) if abs(val)<EPS else (C('Distance'+ax,-1,1,i,1,val) if val>0 else C('Distance'+ax,i,1,-1,1,-val)))
             r=o.solve(); p.bad+= [f'texte {t}: solve {r}'] if r else []
-        f=p.body.newObject('PartDesign::'+('Pad' if pad else 'Pocket'),'Gravure'); f.Label=f'{"Extrusion" if pad else "Gravure"} {p.n} - {label}'; f.Label2=why; f.Profile=o; f.Length=float(h); f.Reversed=up or pad
+        f=p.body.newObject('PartDesign::'+('Pad' if pad else 'Pocket'),'Gravure'); f.Label=f'{"Pad" if pad else "Engraving"} {p.n} - {label}'; f.Label2=why; f.Profile=o; f.Length=float(h); f.Reversed=up or pad
         return p._check(f,v)
     def gravure_ronde(p,label,r,h,groupes,why=''):
         """letters that follow a cylinder: a second body (the tool) holds the letters, cut to the radius of the bottom, then it is removed from the part"""
-        v=p._vol(); main=p.body; t=p.doc.addObject('PartDesign::Body','Outil'); t.Label='Outil de gravure (lettres du tour)'; t.Label2='Corps auxiliaire : ses lettres, au fond arrondi, sont retirées de la pièce par la fonction « Gravure »'; t.AllowCompound=True; p.body=t; z=[]
+        v=p._vol(); main=p.body; t=p.doc.addObject('PartDesign::Body','Outil'); t.Label='Engraving tool (letters along the outline)'; t.Label2='Helper body: its letters, with a rounded bottom, are removed from the part by the "Engraving" feature'; t.AllowCompound=True; p.body=t; z=[]
         for nom,a,H,T in groupes:
             u=(math.cos(math.radians(a)),math.sin(math.radians(a)),0); n0=p.n; p.texte(nom,PL((u[0]*(r+1),u[1]*(r+1),H),u,(-u[1],u[0],0)),T,3,pad=True); z.append(H)
-        p.cut(f'fond des lettres, Ø{2*(r-h):g}',XY(0),rond(2*(r-h))); p.body=main; b=main.newObject('PartDesign::Boolean','Gravure'); p.n+=1; b.Label=f'Gravure {p.n} - {label}'; b.Label2=why; b.Type='Cut'; b.addObjects([t]); main.Tip=b; t.Visibility=False; return p._check(b,v)
+        p.cut(f'bottom of the letters, Ø{2*(r-h):g}',XY(0),rond(2*(r-h))); p.body=main; b=main.newObject('PartDesign::Boolean','Gravure'); p.n+=1; b.Label=f'Engraving {p.n} - {label}'; b.Label2=why; b.Type='Cut'; b.addObjects([t]); main.Tip=b; t.Visibility=False; return p._check(b,v)
     def miroir(p,label,feats,plan): m=p.body.newObject('PartDesign::Mirrored','Symetrie'); m.Label=label; m.Originals=feats; m.MirrorPlane=(next(x for x in p.body.Origin.OriginFeatures if x.Role==plan),['']); p.body.Tip=m; return p._check(m)
     def compare(p,step,quand,place=None):
         try:
@@ -339,11 +339,11 @@ class Piece:
             if place: r.transformShape(place.toMatrix(),True)
             ex,ma=sh.cut(r),r.cut(sh); a,b=sh.optimalBoundingBox(False,False),r.optimalBoundingBox(False,False); gap=max(abs(getattr(a,q)-getattr(b,q)) for q in('XMin','XMax','YMin','YMax','ZMin','ZMax'))
             if ex.Volume>.5*sh.Volume or ex.Volume<-1e-3: co=sh.common(r,1e-5).Volume; ex,ma=(type('E',(),{'Volume':v-co,'Solids':[]})() for v in(sh.Volume,r.Volume))
-            msg=f'vol {sh.Volume:.3f} / {r.Volume:.3f}  excès {ex.Volume:.4f}  manque {ma.Volume:.4f}  encombrement {gap:.5f}  faces {len(sh.Faces)}/{len(r.Faces)}'
+            msg=f'vol {sh.Volume:.3f} / {r.Volume:.3f}  excess {ex.Volume:.4f}  manque {ma.Volume:.4f}  encombrement {gap:.5f}  faces {len(sh.Faces)}/{len(r.Faces)}'
             if os.environ.get('DIAG'):
                 for n,q in(('EXCES',ex),('MANQUE',ma)):
                     for s in sorted(q.Solids,key=lambda s:-s.Volume)[:int(os.environ['DIAG'])]: B=s.BoundBox; print(f'    {n} {s.Volume:.4f} x {B.XMin:.2f}..{B.XMax:.2f} y {B.YMin:.2f}..{B.YMax:.2f} z {B.ZMin:.2f}..{B.ZMax:.2f}')
-        except Exception as e: msg=f'comparaison impossible: {e}'
+        except Exception as e: msg=f'comparison not possible: {e}'
         if quand: print(f'    {p.name} {quand}: {msg}')
         return msg
     def fin(p,place=None,save=True,sans=()):
@@ -351,8 +351,8 @@ class Piece:
         for o in p.doc.Objects:
             if o.TypeId.startswith(('Sketcher','PartDesign')) and o not in(p.body,p.body.Tip) or o.TypeId=='App::Origin': o.Visibility=False
         p.doc.recompute(); p.body.Visibility=True
-        msg=p.compare(p.step,'',place) if not getattr(p,'grave',False) else f'gravures ajoutées après la comparaison, volume {p.body.Shape.Volume:.2f}'
-        print(f'{"OK " if not p.bad else "A VOIR"} {p.name} | {len([o for o in p.doc.Objects if o.TypeId.startswith("PartDesign") ])-1} fonctions | {msg}',flush=True)
+        msg=p.compare(p.step,'',place) if not getattr(p,'grave',False) else f'engravings added after the comparison, volume {p.body.Shape.Volume:.2f}'
+        print(f'{"OK " if not p.bad else "A VOIR"} {p.name} | {len([o for o in p.doc.Objects if o.TypeId.startswith("PartDesign") ])-1} features | {msg}',flush=True)
         for b in p.bad: print('    !',b)
         if os.environ.get('LOGS'): print('   ',p.log)
         if save: os.makedirs(os.path.dirname(p.out),exist_ok=True); p.doc.saveAs(p.out)

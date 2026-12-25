@@ -29,8 +29,8 @@ if not os.environ.get('J24DONE'):
             for kk,pl in S[k]['sub']: R+=[(lab,T(pl,v)) for lab,v in leaves(kk)]
             return R
         if os.environ.get('PREP'):   # PREP=i/n: only prepares the points of one share of the parts, for several runs in parallel
-            a,b=map(int,os.environ['PREP'].split('/')); K=sorted({kk for k in [k for k,h in m.HAUT['tout'][2]] for x in [k]+[q for q,_ in S[k]['sub']] for kk,_,_ in S[x]['parts']+S[x]['vis']}); [points(k) for k in K[a::b]]; print('# prêt',a,len(K[a::b]),'sur',len(K),round(time.time()-t0,1),'s'); sys.stdout.flush(); os._exit(0)
-        base=[k for k,h in m.BASE24]; mont=[k for k,h in m.HAUT['tout'][2] if k not in base]; B={k:leaves(k) for k in base}; M={k:leaves(k) for k in mont}; R={}; n=0; t1=time.time()-t0
+            a,b=map(int,os.environ['PREP'].split('/')); K=sorted({kk for k in m.ROLE for x in [k]+[q for q,_ in S[k]['sub']] for kk,_,_ in S[x]['parts']+S[x]['vis']}); [points(k) for k in K[a::b]]; print('# ready',a,len(K[a::b]),'sur',len(K),round(time.time()-t0,1),'s'); sys.stdout.flush(); os._exit(0)
+        base=m.BASE24; mont=[k for k in m.ROLE if k not in base]; H=m.ROLE; B={k:leaves(k) for k in base}; M={k:leaves(k) for k in mont}; R={}; n=0; t1=time.time()-t0
         for lat,az in itertools.product(nb('LAT','48'),nb('AZ','0')):
             P=m.pose24(lat,az); F=m.inv(P['monture']); nom=[]; Q=[]   # the base, seen from the mount
             for k in base:
@@ -39,15 +39,15 @@ if not os.environ.get('J24DONE'):
             for ad,dec in itertools.product(nb('AD','0'),nb('DEC','0')):
                 RA=m.autour((0,0,0),(0,0,1),ad); RD=m.mul(RA,m.autour((0,0,70),(1,0,0),dec))
                 for k in mont:
-                    if k=='pied24' and (ad!=nb('AD','0')[0] or dec!=nb('DEC','0')[0]) or k not in('pied24','plat22') and dec!=nb('DEC','0')[0]: continue
+                    if H[k]=='ground' and (ad!=nb('AD','0')[0] or dec!=nb('DEC','0')[0]) or H[k]=='RA' and dec!=nb('DEC','0')[0]: continue
                     for l,v in M[k]:
-                        n+=1; v=T(m.UN if k=='pied24' else RD if k=='plat22' else RA,v); v=v[((v>BX[0][0])&(v<BX[0][1])).all(1)]
+                        n+=1; v=T(m.UN if H[k]=='ground' else RD if H[k]=='DEC' else RA,v); v=v[((v>BX[0][0])&(v<BX[0][1])).all(1)]
                         if not len(v): continue
                         w=v[::7]; d,i=A.query(w,distance_upper_bound=GRAND+8,workers=1)   # first one point in seven, then all the points near the best place
                         if not np.isfinite(d).any(): continue
                         v=v[((v-w[np.argmin(d)])**2).sum(1)<(12+d.min())**2] if d.min()<GRAND else w; d,i=A.query(v,distance_upper_bound=GRAND+8); j=int(np.argmin(d))
                         if l not in R or d[j]<R[l][0]: R[l]=(float(d[j]),nom[i[j]],(lat,az,ad,dec))
         for l,(d,l2,q) in sorted(R.items(),key=lambda t:t[1][0]):
-            if d<float(os.environ.get('MAX','15')): print(f'JEU {d:6.2f} | {l} | {l2} | lat {q[0]:g} az {q[1]:g} AD {q[2]:g} DEC {q[3]:g}')
+            if d<float(os.environ.get('MAX','15')): print(f'CLEARANCE {d:6.2f} | {l} | {l2} | lat {q[0]:g} az {q[1]:g} AD {q[2]:g} DEC {q[3]:g}')
         print('# fin',n,'mesures',len(A.data),'points',round(t1,1),'+',round(time.time()-t0-t1,1),'s')
     except Exception: traceback.print_exc(file=sys.stdout)

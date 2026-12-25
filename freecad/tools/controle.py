@@ -44,16 +44,16 @@ if not os.environ.get('CTLDONE'):
             if h=='v20': step('comp',[c for c in m.comp() if not(c['top']=='3D_PCB_Module_2' and c['defn']['vol']<1.5)])
             else:
                 for k in('power','saddle','homing','counterweight'): step('kit_'+k,m.kcomp('kit_'+k),m.PLAT if k=='saddle' else None)
-            print(h,'solides du STEP retrouvés',n,'écart max',f'{pire:.4f} mm','| non retrouvés',len(loin)); [print('   ',x) for x in loin]
+            print(h,'solids of the STEP found',n,'max difference',f'{pire:.4f} mm','| not found',len(loin)); [print('   ',x) for x in loin]
             reste={}
             for i,x in enumerate(mine):
                 if i not in pris: reste[x[2]]=reste.get(x[2],0)+1
-            if h=='v20': print('  en plus dans FreeCAD',reste)
+            if h=='v20': print('  extra in FreeCAD',reste)
         if q=='collisions':
             a,b=map(int,os.environ.get('PART','0/1').split('/')); S=[]
             for se,l,sh in feuilles(asm):
                 for s in sh.Solids: S.append((se,l,s,s.BoundBox))
-            ig=lambda l:l.startswith(('Visserie','S0','S1','S2','C11','C12','C13','C23','Vis ','Écrou','Filet'))
+            ig=lambda l:l.startswith(('Screws','S0','S1','S2','C11','C12','C13','C23','Screw ','Nut','Filet'))
             P=[]; ptc={}
             def points(i):
                 """points well inside a screw, a nut or a spacer: on its axis, at 0.6 of its thread and near its outside"""
@@ -89,19 +89,19 @@ if not os.environ.get('CTLDONE'):
                 if v>.05 or v<0: R.setdefault((A[1],B[1]),[]).append(round(v,2))
                 if time.time()-t0>float(os.environ.get('MAX','75')): break
             for (x,y),v in sorted(R.items(),key=lambda t:-sum(t[1])): print(f'{h}|{x}|{y}|{len(v)}|{sum(v):.2f}|{max(v):.2f}')
-            print('#',h,a,'paires faites',n,'sur',len(P[a::b]),'temps',round(time.time()-t0,1),'lentes',lent[:6])
+            print('#',h,a,'pairs done',n,'sur',len(P[a::b]),'temps',round(time.time()-t0,1),'lentes',lent[:6])
         if q=='axes':
-            J={o.Label.split(' ')[0]:o for o in d.Objects if o.Label.startswith(('AD - pivot','DEC - pivot'))}; nom={o.Name:App.Placement(o.Placement) for o in asm.Group if o.TypeId=='Assembly::AssemblyLink' or o.Name.startswith('Bloc')}   # the body (block) turns as one
+            J={o.Label.split(' ')[0]:o for o in d.Objects if o.Label.startswith(('RA - pivot','DEC - pivot'))}; T0=m.tete(asm); role=dict(zip([o.Name for o in T0],[q[3] for q in m.HAUT[h][1]])); nom={o.Name:App.Placement(o.Placement) for o in T0}
+            f0,b0,s0=(next(n for n in nom if role[n]==k) for k in('ground','RA','DEC'))      # the first line of each moving body
             def tourne(p,ax,deg): return App.Placement(V(),App.Rotation()) if not deg else App.Placement(V(),App.Rotation(V(*ax),deg),V(*p))
-            print('butées',[(k,j.AngleMin,j.AngleMax,j.EnableAngleMin,j.EnableAngleMax,round(j.Angle,3)) for k,j in J.items()])
-            for ad,dec in((0,0),(45,0),(-105,60),(90,-120),(0,180)):
-                for n,p in nom.items():
-                    fixe=n.startswith('SE_pied'); plat=n.startswith('SE_plat'); T=tourne((0,0,0),(0,0,1),0 if fixe else ad)*(tourne((0,0,70),(1,0,0),dec) if plat else App.Placement()); d.getObject(n).Placement=T*p
-                cible={n:App.Placement(d.getObject(n).Placement) for n in nom}; jj=[n for n in nom if n.startswith('Bloc')]
-                for n in jj: d.getObject(n).Placement=App.Placement(V(0,0,4),App.Rotation())*cible[n]   # the body pushed along its axis: the joints must bring it back
+            print('stops',[(k,j.AngleMin,j.AngleMax,j.EnableAngleMin,j.EnableAngleMax,round(j.Angle,3)) for k,j in J.items()])
+            for ra,dec in((0,0),(45,0),(-105,60),(90,-120),(0,180)):
+                for n,p in nom.items(): d.getObject(n).Placement=tourne((0,0,0),(0,0,1),0 if role[n]=='ground' else ra)*(tourne((0,0,70),(1,0,0),dec) if role[n]=='DEC' else App.Placement())*p
+                cible={n:App.Placement(d.getObject(n).Placement) for n in nom}
+                for n in nom:
+                    if role[n]=='RA': d.getObject(n).Placement=App.Placement(V(0,0,4),App.Rotation())*cible[n]   # the body pushed along its axis: the joints must bring it back
                 r=asm.solve(); P=lambda n:d.getObject(n).Placement; ang=lambda R:min(math.degrees(R.Angle),360-math.degrees(R.Angle)); ec=lambda A,B:(A.Base-B.Base).Length+ang((A.inverse()*B).Rotation)
-                ch=P('Bloc')*nom['Bloc'].inverse(); pl=next(n for n in nom if n.startswith('SE_plat')); rel=ch.inverse()*P(pl)*nom[pl].inverse(); pi=next(n for n in nom if n.startswith('SE_pied'))
-                e=max(ec(P(n),ch*nom[n]) for n in jj); za=ch.multVec(V())-V(); zb=(ch.multVec(V(0,0,50))-V(0,0,50)).Length; da=(rel.multVec(V(0,0,70))-V(0,0,70)).Length+(rel.multVec(V(50,0,70))-V(50,0,70)).Length
-                sg=lambda R,u:round(math.degrees(R.Angle)*(1 if R.Axis.dot(V(*u))>0 else -1),1)
-                print(f'demandé AD {ad} DEC {dec} | solve {r} | pied bougé {ec(P(pi),nom[pi]):.1e} | pièces fixées au châssis {e:.1e} | axe AD {za.Length+zb:.1e} | axe DEC {da:.1e} | obtenu AD {sg(ch.Rotation,(0,0,1))} DEC {sg(rel.Rotation,(1,0,0))}')
+                ch=P(b0)*nom[b0].inverse(); sa=P(s0)*nom[s0].inverse(); rel=ch.inverse()*sa; e=max(ec(P(n),(App.Placement() if role[n]=='ground' else ch if role[n]=='RA' else sa)*nom[n]) for n in nom)
+                za=ch.multVec(V())-V(); zb=(ch.multVec(V(0,0,50))-V(0,0,50)).Length; da=(rel.multVec(V(0,0,70))-V(0,0,70)).Length+(rel.multVec(V(50,0,70))-V(50,0,70)).Length; sg=lambda R,u:round(math.degrees(R.Angle)*(1 if R.Axis.dot(V(*u))>0 else -1),1)
+                print(f'asked RA {ra} DEC {dec} | solve {r} | every line with its body {e:.1e} | RA axis {za.Length+zb:.1e} | DEC axis {da:.1e} | got RA {sg(ch.Rotation,(0,0,1))} DEC {sg(rel.Rotation,(1,0,0))}')
     except Exception: traceback.print_exc(file=sys.stdout)

@@ -14,7 +14,7 @@ class SketchBuilder:
     def __init__(s,body,data,label,prev,report,keep=None,solid=None,to_root=(),matrix=None,note=None,texts=None):
         s.body,s.d,s.prev,s.fixed_to_root=body,data,prev,to_root
         s.solid=body.Tip if body.Tip and hasattr(body.Tip,'Shape') and not body.Tip.Shape.isNull() else None
-        s.o=o=body.newObject('Sketcher::SketchObject','Esquisse'); o.Label=label; o.Label2=note or 'Onshape: '+data['name']
+        s.o=o=body.newObject('Sketcher::SketchObject','Sketch'); o.Label=label; o.Label2=note or 'Onshape: '+data['name']
         s.report={'name':label,'dropped':[],'ref_dims':[],'failed':[],'pinned':[]}; report.append(s.report)
         s.m=m=matrix or data['matrix']; s.pl=App.Placement(App.Matrix(*m)); s.inv=s.pl.inverse(); s.n=V(m[2],m[6],m[10])
         role=max(('YZ_Plane','XZ_Plane','XY_Plane'),key=lambda r:abs({'YZ_Plane':s.n.x,'XZ_Plane':s.n.y,'XY_Plane':s.n.z}[r]))
@@ -132,7 +132,7 @@ class SketchBuilder:
             if best:
                 x=s.bring(src,best[0])
                 if x is None: s.report['failed'].append(f'external {src.Label}.{best[0]}'); continue
-                s.ext[key]=(best[1],x,best[2]); s.report.setdefault('refs',[]).append(('esquisse' if flat else 'solide')); return s.ext[key]
+                s.ext[key]=(best[1],x,best[2]); s.report.setdefault('refs',[]).append(('sketch' if flat else 'solide')); return s.ext[key]
         return None
     # ---- constraints
     def constrain(s,has_text):
@@ -206,7 +206,7 @@ class SketchBuilder:
         for b,n,pos in pts[:1]+cur[:3]:
             x=s.bring(b.o,n)
             if x is None: continue
-            yield (C('Coincident',i,k,x,3) if pos else C('PointOnObject',i,k,x)),f'sur {b.o.Label}'
+            yield (C('Coincident',i,k,x,3) if pos else C('PointOnObject',i,k,x)),f'on {b.o.Label}'
     def guess(s,t,r,v,opt):
         """outside reference that Onshape does not give back: the earlier sketch line or centre that fits the constraint"""
         if r[0]!='pt': return None
@@ -255,7 +255,7 @@ class SketchBuilder:
             g=s.target(e,at); x=s.lookup(g) if g else None
             if x is None and 'kind' not in e and e['id']!='IB' and t in('DISTANCE','ANGLE','PARALLEL','PERPENDICULAR') and R: x=s.axis(t,R[0],v)   # default plane seen as a line
             if x is None and 'kind' not in e and e['id']!='IB' and R and t in('VERTICAL','HORIZONTAL','DISTANCE'):
-                x=s.guess(t,R[0],v,c['opt']); s.report.setdefault('linked',[]).append(tag+' (référence retrouvée)') if x and not c.get('seen') else None; c['seen']=True
+                x=s.guess(t,R[0],v,c['opt']); s.report.setdefault('linked',[]).append(tag+' (reference found again)') if x and not c.get('seen') else None; c['seen']=True
                 if x and t=='DISTANCE': c=c|{'opt':{}}
             if x is None: return s.report.setdefault('unmatched',[]).append(tag) if tag not in s.report.get('unmatched',[]) else False
             if g and g[0]=='circ' and x[0]=='pt' and x[2]==3 and t!='CONCENTRIC' and not(R and R[0][0]=='pt' and near(tuple(s.pt(R[0][1:]))[:2],g[1],1e-4)): x=('cv',x[1],0)
@@ -395,9 +395,9 @@ def build(src,cfg,out,log=print):
     data=json.load(open(src)); doc=App.newDocument(cfg['doc']); doc.Label=cfg.get('nom',cfg['title']); rep=[]; steps=[]
     if cfg.get('shift'): shift(data,cfg['shift'])
     for n,z in cfg.get('plane_z',{}).items(): next(r for r in data if r['name']==n)['matrix'][11]=z
-    var=doc.addObject('App::VarSet','Cotes'); var.Label='Cotes'
-    for n,(val,desc) in cfg.get('vars',{}).items(): var.addProperty('App::PropertyLength',n,'Cotes principales',desc); setattr(var,n,val)
-    body=doc.addObject('PartDesign::Body','Corps'); body.Label=cfg.get('nom',cfg['title']); sk={}; made=[]; levels={0.0:None}; bad=0
+    var=doc.addObject('App::VarSet','Dimensions'); var.Label='Dimensions'
+    for n,(val,desc) in cfg.get('vars',{}).items(): var.addProperty('App::PropertyLength',n,'Main dimensions',desc); setattr(var,n,val)
+    body=doc.addObject('PartDesign::Body','Body'); body.Label=cfg.get('nom',cfg['title']); sk={}; made=[]; levels={0.0:None}; bad=0
     D=cfg.get('labels',{}); count={}
     def label(kind,r):
         n=r['name'].split()[-1] if r['name'].split()[-1].isdigit() else ''; base=f'{kind} {n}'.strip(); d=D.get(r['name']) or D.get(r['name'].replace('Sketch','S').replace('Extrude','E')); base=base+(f' - {d}' if d else '')
@@ -428,15 +428,15 @@ def build(src,cfg,out,log=print):
         if best: best[2](); doc.recompute(); return '?'+best[1]
         raise RuntimeError(f'{f.Label}: {f.State} {f.getStatusString()}')
     def new_dress(r,names,part=''):
-        ch=r['type']=='chamfer'; base=body.Tip; f=body.newObject('PartDesign::'+r['type'].capitalize(),'Chanfrein' if ch else 'Conge')
-        f.Label=label('Chanfrein' if ch else 'Congé',r)+part; f.Label2='Onshape: '+r['name']; f.Base=(base,names)
+        ch=r['type']=='chamfer'; base=body.Tip; f=body.newObject('PartDesign::'+r['type'].capitalize(),'Chamfer' if ch else 'Conge')
+        f.Label=label('Chamfer' if ch else 'Fillet',r)+part; f.Label2='Onshape: '+r['name']; f.Base=(base,names)
         if ch: f.Size=r['width_v']
         else: f.Radius=r['radius_v']
         return f
     def readings(f,r):
         """equal distances, or distance and angle seen from either face"""
         def da(flip): f.ChamferType='Distance and Angle'; f.Angle=math.degrees(r.get('angle_v',math.pi/4)); f.FlipDirection=flip
-        return [('',lambda:None)]+([('distance et angle',lambda:da(False)),('distance et angle inversé',lambda:da(True))] if r['type']=='chamfer' else [])
+        return [('',lambda:None)]+([('distance and angle',lambda:da(False)),('distance and reversed angle',lambda:da(True))] if r['type']=='chamfer' else [])
     def by_setback(r,f,base):
         """one chamfer feature per pair of setbacks, read on the faces that Onshape made"""
         groups={}; lost=0
@@ -489,29 +489,29 @@ def build(src,cfg,out,log=print):
             tip=body.Tip; T=tip.Shape; pick=[f'Face{n}' for n,g in enumerate(T.Faces,1) for t,m in low if t==kind and type(g.Surface).__name__==t and g.BoundBox.ZLength>1e-3 and g.BoundBox.ZMax<z+1e-3 and g.distToShape(Part.Vertex(m))[0]<1e-5]
             if os.environ.get('DIAG'): log('SOL',tip.Label,tip.State,len(T.Faces),pick,[(n,round(g.Area,1),g.CenterOfMass.z) for n,g in enumerate(T.Faces,1) if g.Area>5000],[(t,tuple(m)) for t,m in low])
             flat=max((g.Area,n) for n,g in enumerate(T.Faces,1) if type(g.Surface).__name__=='Plane' and g.optimalBoundingBox(False,False).ZLength<1e-4 and abs(g.CenterOfMass.z-z)<1e-4)[1]
-            f=body.newObject('PartDesign::Draft','Depouille'); f.Label=f'{label("Chanfrein",r)} (dépouille 45°, {txt})'; f.Label2='Onshape: '+r['name']; f.Base=(tip,pick); f.NeutralPlane=(tip,[f'Face{flat}']); f.Angle=45; f.Reversed=True; doc.recompute(); made_.append(f)
+            f=body.newObject('PartDesign::Draft','Depouille'); f.Label=f'{label("Chamfer",r)} (45° draft, {txt})'; f.Label2='Onshape: '+r['name']; f.Base=(tip,pick); f.NeutralPlane=(tip,[f'Face{flat}']); f.Angle=45; f.Reversed=True; doc.recompute(); made_.append(f)
             if 'Invalid' in f.State: f.touch(); doc.recompute()     # refused once right after its creation, accepted afterwards
             if 'Invalid' in f.State: raise RuntimeError(f'{f.Label}: {f.getStatusString()}')
         for rv in itertools.product((True,False),repeat=2):
             for f,v in zip(made_,rv): f.Reversed=v
             doc.recompute()
             if body.Shape.isValid() and check(r)[0]: break
-        return made_[-1],'2 dépouilles'
+        return made_[-1],'2 drafts'
     def by_half(r):
         """FreeCAD refuses the fillet on one side of a symmetric part: fillet on one side, half part, mirror"""
         n,miss=find_edges(body.Tip.Shape,[e for e in r['edges'] if e['m'][0]<0]); f=new_dress(r,n); doc.recompute(); bb=body.Shape.BoundBox; h=math.ceil(max(abs(bb.YMin),abs(bb.YMax)))+5.
-        q=body.newObject('Sketcher::SketchObject','Esquisse'); q.Label='Esquisse - demi-pièce'; q.AttachmentSupport=[(next(x for x in body.Origin.OriginFeatures if x.Role=='XY_Plane'),'')]; q.MapMode='FlatFace'
+        q=body.newObject('Sketcher::SketchObject','Sketch'); q.Label='Sketch - half part'; q.AttachmentSupport=[(next(x for x in body.Origin.OriginFeatures if x.Role=='XY_Plane'),'')]; q.MapMode='FlatFace'
         P=[V(0,-h),V(2*h,-h),V(2*h,h),V(0,h)]
         for i in range(4): q.addGeometry(Part.LineSegment(P[i],P[(i+1)%4]),False)
         for c in [C('Coincident',i,2,(i+1)%4,1) for i in range(4)]+[C('Horizontal',0),C('Vertical',1),C('Horizontal',2),C('PointOnObject',0,1,-2),C('Symmetric',0,1,2,2,-1,1),C('DistanceY',1,1,1,2,2*h),C('DistanceX',0,1,0,2,2*h)]: q.addConstraint(c)
-        k=body.newObject('PartDesign::Pocket','Enlevement'); k.Label='Enlèvement - demi-pièce'; k.Profile=q; k.Type='ThroughAll'; k.SideType='Symmetric'; doc.recompute()
-        m=body.newObject('PartDesign::Mirrored','Symetrie'); m.Label='Symétrie de la pièce'
+        k=body.newObject('PartDesign::Pocket','Enlevement'); k.Label='Pocket - half part'; k.Profile=q; k.Type='ThroughAll'; k.SideType='Symmetric'; doc.recompute()
+        m=body.newObject('PartDesign::Mirrored','Symetrie'); m.Label='Mirror of the part'
         for t in m.getEnumerationsOfProperty('TransformMode') if 'TransformMode' in m.PropertiesList else (): log('MODE',t)
         m.TransformMode=[t for t in m.getEnumerationsOfProperty('TransformMode') if 'ody' in t or 'hape' in t][0]; m.MirrorPlane=(next(x for x in body.Origin.OriginFeatures if x.Role=='YZ_Plane'),['']); m.Refine=True; body.Tip=m; doc.recompute()
-        rep.append({'name':q.Label,'dof':q.solve() or q.DoF}); return m,'demi-pièce et symétrie'
+        rep.append({'name':q.Label,'dof':q.solve() or q.DoF}); return m,'half part and mirror'
     def full_round(r,t):
         """a fillet whose radius is half the width of the tab: FreeCAD refuses it, the corners are cut by a sketch"""
-        q=body.newObject('Sketcher::SketchObject','Esquisse'); q.Label='Esquisse - arrondi des pattes'; q.Label2='Onshape: '+r['name']; q.AttachmentSupport=[(next(x for x in body.Origin.OriginFeatures if x.Role=='XY_Plane'),'')]; q.MapMode='FlatFace'
+        q=body.newObject('Sketcher::SketchObject','Sketch'); q.Label='Sketch - rounding of the lugs'; q.Label2='Onshape: '+r['name']; q.AttachmentSupport=[(next(x for x in body.Origin.OriginFeatures if x.Role=='XY_Plane'),'')]; q.MapMode='FlatFace'
         R,y,a,h=t['r'],t['y'],2.,2.; first=None
         for s in(1,-1):
             n=q.GeometryCount; P=[V(R,s*y),V(R+a,s*y),V(R+a,s*(y+R+h)),V(-R-a,s*(y+R+h)),V(-R-a,s*y),V(-R,s*y)]
@@ -522,8 +522,8 @@ def build(src,cfg,out,log=print):
             for c in K:
                 i=q.addConstraint(c)
                 if q.solve()!=0 or q.RedundantConstraints: q.delConstraint(i); q.solve()
-        f=body.newObject('PartDesign::Pocket','Enlevement'); f.Label=label('Congé',r)+' (enlèvement en arrondi complet)'; f.Label2='Onshape: '+r['name']; f.Profile=q; f.Type='ThroughAll'; f.SideType='Symmetric'
-        rep.append({'name':q.Label,'dof':q.solve() or q.DoF}); return f,attempt(f,r,[('arrondi complet',lambda:None)])
+        f=body.newObject('PartDesign::Pocket','Enlevement'); f.Label=label('Fillet',r)+' (fully rounded pocket)'; f.Label2='Onshape: '+r['name']; f.Profile=q; f.Type='ThroughAll'; f.SideType='Symmetric'
+        rep.append({'name':q.Label,'dof':q.solve() or q.DoF}); return f,attempt(f,r,[('full round',lambda:None)])
     def dress(r):
         if r['name'] in cfg.get('half',()): return by_half(r)
         if r['name'] in cfg.get('round',{}): return full_round(r,cfg['round'][r['name']])
@@ -531,7 +531,7 @@ def build(src,cfg,out,log=print):
         if tr:                                                   # the chamfer eats the whole wall: same shape with a 45 degree draft
             if tr['how']=='drafts': return drafts(r,tr)
             o=next(x for x in doc.Objects if getattr(x,'Label2','')=='Onshape: '+tr['of']); S=o.Profile[0]
-            if tr['how']=='draft': f=o; f.Label+=f' et {label("chanfrein",r).lower()} (dépouille 45°)'; VR=[('dépouille',lambda:setattr(f,'TaperAngle',45)),('dépouille inversée',lambda:setattr(f,'TaperAngle',-45))]
+            if tr['how']=='draft': f=o; f.Label+=f' and {label("chamfer",r).lower()} (45° draft)'; VR=[('draft',lambda:setattr(f,'TaperAngle',45)),('reversed draft',lambda:setattr(f,'TaperAngle',-45))]
             else: return drafts(r,tr)
             return f,attempt(f,r,VR)
         names,miss=find_edges(base.Shape,r['edges'])
@@ -539,7 +539,7 @@ def build(src,cfg,out,log=print):
         f=new_dress(r,names); first=None
         try: first=attempt(f,r,readings(f,r))
         except RuntimeError as e: err=e
-        if first is not None and not first.startswith('?'): return f,f'{len(names)}/{len(r["edges"])} arêtes {first}'.strip()
+        if first is not None and not first.startswith('?'): return f,f'{len(names)}/{len(r["edges"])} edges {first}'.strip()
         def drop(x):
             body.removeObject(x); doc.removeObject(x.Name)
         if first is not None and len(r['edges'])==1: return f,first
@@ -571,11 +571,11 @@ def build(src,cfg,out,log=print):
                         g.ChamferType='Equal distance' if c is None else 'Distance and Angle'
                         if c is not None: g.Angle=45; g.FlipDirection=c
                     doc.recompute()
-                    if body.Shape.isValid() and check(r)[0]: return made_[-1],f'{len(made_)} fonctions au lieu d\'une'
-                return made_[-1],f'?{len(made_)} fonctions'
+                    if body.Shape.isValid() and check(r)[0]: return made_[-1],f'{len(made_)} features instead of one'
+                return made_[-1],f'?{len(made_)} features'
             for g in reversed(made_): drop(g)
             f=new_dress(r,names)
-        raise RuntimeError(f'{f.Label}: FreeCAD refuse {len(todo)} arêtes sur {len(r["edges"])}')
+        raise RuntimeError(f'{f.Label}: FreeCAD refuse {len(todo)} edges out of {len(r["edges"])}')
     for r in data:
         if r['name'] in cfg.get('skip',()): continue
         f=None; how=''
@@ -584,13 +584,13 @@ def build(src,cfg,out,log=print):
                 r['seam']=cfg.get('seam',{}).get(r['name']); sp=split.get(r['id']); texts=cfg['texts'](r) if any(g['t']=='text' for g in r['geo']) else None
                 contour=[g for g in r['geo'] if not g['constr']]
                 if sp and not contour: continue                 # only hole positions: built with the hole itself
-                b=SketchBuilder(body,r,label('Esquisse',r),list(made),rep,keep=(lambda g:not g['constr']) if sp else None,texts=texts,to_root=at_origin(r,lambda g:g['constr']) if sp else ()); sk[r['id']]=b; made.append(b)
+                b=SketchBuilder(body,r,label('Sketch',r),list(made),rep,keep=(lambda g:not g['constr']) if sp else None,texts=texts,to_root=at_origin(r,lambda g:g['constr']) if sp else ()); sk[r['id']]=b; made.append(b)
                 z=round(r['matrix'][11],6)
                 if abs(abs(b.n.z)-1)<1e-9 and levels.get(z): b.o.setExpression('AttachmentOffset.Base.z',levels[z])
                 doc.recompute(); continue
             if r['type']=='extrude':
-                add=r['operationType'] in('NEW','ADD'); s=sk[r['sketch'][0]]; f=body.newObject('PartDesign::'+('Pad' if add else 'Pocket'),'Extrusion' if add else 'Enlevement')
-                f.Label=label('Extrusion' if add else 'Enlèvement',r); f.Label2='Onshape: '+r['name']; f.Profile=s.o; rev=bool(r.get('oppositeDirection'))==add
+                add=r['operationType'] in('NEW','ADD'); s=sk[r['sketch'][0]]; f=body.newObject('PartDesign::'+('Pad' if add else 'Pocket'),'Pad' if add else 'Enlevement')
+                f.Label=label('Pad' if add else 'Pocket',r); f.Label2='Onshape: '+r['name']; f.Profile=s.o; rev=bool(r.get('oppositeDirection'))==add
                 if r['endBound']=='THROUGH_ALL': f.Type='ThroughAll' if not add else 'UpToLast'
                 elif r['endBound']=='UP_TO_SURFACE':
                     u=r['upto'][0]; base=f.BaseFeature; hit=[n for n,x in sorted(enumerate(base.Shape.Faces,1),key=lambda k:-k[1].Area) if u and u.get('n') and x.Surface.TypeId=='Part::GeomPlane' and abs(abs(x.normalAt(0,0).dot(V(*u['n'])))-1)<1e-6 and abs((x.CenterOfMass-V(*u['o'])).dot(V(*u['n'])))<1e-4]
@@ -603,30 +603,30 @@ def build(src,cfg,out,log=print):
                 def plain(v,f=f,s=s): f.Reversed=v; f.Profile=s.o
                 def inner(v,pick=None,f=f,s=s):
                     s.o.MakeInternals=True; doc.recompute(); n=len(s.o.InternalShape.Faces); f.Reversed=v; f.Profile=(s.o,[f'InternalFace{i+1}' for i in (pick if pick is not None else range(n))])
-                V1=[('contour',lambda:plain(rev)),('régions',lambda:inner(rev)),('contour inversé',lambda:plain(not rev)),('régions inversées',lambda:inner(not rev))]
-                if r['name'] in cfg.get('regions',{}): V1=[('régions '+str(cfg['regions'][r['name']]),lambda:inner(rev,[i-1 for i in cfg['regions'][r['name']]]))]+V1
+                V1=[('outline',lambda:plain(rev)),('regions',lambda:inner(rev)),('reversed outline',lambda:plain(not rev)),('reversed regions',lambda:inner(not rev))]
+                if r['name'] in cfg.get('regions',{}): V1=[('regions '+str(cfg['regions'][r['name']]),lambda:inner(rev,[i-1 for i in cfg['regions'][r['name']]]))]+V1
                 how=attempt(f,r,V1)
                 if how.startswith('?'):                          # only some regions of the sketch
                     s.o.MakeInternals=True; doc.recompute(); n=len(s.o.InternalShape.Faces)
-                    if 1<n<=9: how=attempt(f,r,V1+[(f'régions {[i+1 for i in q]}',lambda q=q,v=v:inner(v,q)) for k in range(1,n) for q in itertools.combinations(range(n),k) for v in(rev,not rev)])
+                    if 1<n<=9: how=attempt(f,r,V1+[(f'regions {[i+1 for i in q]}',lambda q=q,v=v:inner(v,q)) for k in range(1,n) for q in itertools.combinations(range(n),k) for v in(rev,not rev)])
                 z=round(s.m[11],6)
                 if abs(abs(s.n.z)-1)<1e-9 and f.Type=='Length' and f.SideType in('One side','Two sides') and z in levels:
                     d=s.n.z*(1 if add else -1)*(-1 if f.Reversed else 1); q=round(z+d*f.Length.Value,6); log('NIVEAU',f.Label,z,'->',q) if os.environ.get('DIAG') else None; levels.setdefault(q,f'{(levels[z] or "0 mm")} {"+" if d>0 else "-"} {f.Name}.Length')
             elif r['type']=='hole':
-                q=next((x for x in data if x['id']==r.get('src')),None); d=D.get(r['name']); lab=f'Esquisse - {d or "positions des trous"}'
+                q=next((x for x in data if x['id']==r.get('src')),None); d=D.get(r['name']); lab=f'Sketch - {d or "positions of the holes"}'
                 if q is None:
                     near_z=lambda x:abs(abs(V(x['matrix'][2],x['matrix'][6],x['matrix'][10]).dot(V(*r['axes'][0]['n'])))-1)<1e-9
                     q=next(x for x in reversed(data[:data.index(r)]) if x['type']=='newSketch' and near_z(x)); nn=V(q['matrix'][2],q['matrix'][6],q['matrix'][10]); top=max(nn.dot(V(*c)) for a in r['axes'] for c in a['box']); o0=V(q['matrix'][3],q['matrix'][7],q['matrix'][11]); o0=o0+nn*(top-nn.dot(o0))
                     q=q|{'matrix':[{3:o0.x,7:o0.y,11:o0.z}.get(k,x) for k,x in enumerate(q['matrix'])]}; iv=App.Placement(App.Matrix(*q['matrix'])).inverse(); G=[]
-                    for k,a in enumerate(r['axes']): c=iv.multVec(V(*a['o'])); G.append({'id':f'trou{k+1}','t':'circle','constr':False,'c':[c.x,c.y],'r':r['holeDiameterV2_v']/2})
-                    hs=SketchBuilder(body,{'name':q['name'],'matrix':q['matrix'],'geo':G,'cons':[{'t':'CONCENTRIC','loc':[g['id']+'.center'],'ext':[{'id':None}],'opt':{}} for g in G]+[{'t':'DIAMETER','loc':[g['id']],'ext':[],'opt':{},'val':2*g['r'],'expr':f'{2*g["r"]:g} mm'} for g in G]},lab,list(made),rep,note='Onshape: points de plusieurs esquisses')
+                    for k,a in enumerate(r['axes']): c=iv.multVec(V(*a['o'])); G.append({'id':f'hole{k+1}','t':'circle','constr':False,'c':[c.x,c.y],'r':r['holeDiameterV2_v']/2})
+                    hs=SketchBuilder(body,{'name':q['name'],'matrix':q['matrix'],'geo':G,'cons':[{'t':'CONCENTRIC','loc':[g['id']+'.center'],'ext':[{'id':None}],'opt':{}} for g in G]+[{'t':'DIAMETER','loc':[g['id']],'ext':[],'opt':{},'val':2*g['r'],'expr':f'{2*g["r"]:g} mm'} for g in G]},lab,list(made),rep,note='Onshape: points of several sketches')
                 elif r['src'] in split: hs=SketchBuilder(body,q,lab,list(made),rep,keep=lambda g:g['constr'],solid=lambda g:g['id'] in r['hit'],to_root=at_origin(q,lambda g:not g['constr']),note=f'Onshape: {q["name"]} (constructions)')
                 elif r['exact']: hs=sk[r['src']]
                 else:
                     G=[g for g in q['geo'] if g['id'] in r['hit']]; pl=App.Placement(App.Matrix(*q['matrix']))
                     hs=SketchBuilder(body,{'name':q['name'],'matrix':q['matrix'],'geo':[g|{'constr':False} for g in G],'cons':[{'t':'CONCENTRIC','loc':[g['id']+'.center'],'ext':[{'id':None}],'opt':{}} for g in G]+[{'t':'DIAMETER','loc':[g['id']],'ext':[],'opt':{},'val':2*g['r'],'expr':f'{2*g["r"]:g} mm'} for g in G]},lab,list(made),rep,note=f'Onshape: {q["name"]} (positions)')
                 if hs not in made: made.append(hs)
-                doc.recompute(); f=body.newObject('PartDesign::Hole','Percage'); f.Label='Perçages '+(r['featureName'].split()[0] if r['featureName'].startswith('M') else f'Ø{r["holeDiameterV2_v"]:g}')+(f' - {d}' if d else ''); f.Label2='Onshape: '+r['name']; f.Profile=hs.o
+                doc.recompute(); f=body.newObject('PartDesign::Hole','Percage'); f.Label='Holes '+(r['featureName'].split()[0] if r['featureName'].startswith('M') else f'Ø{r["holeDiameterV2_v"]:g}')+(f' - {d}' if d else ''); f.Label2='Onshape: '+r['name']; f.Profile=hs.o
                 m=re.match(r'M([\d.]+)x([\d.]+)',r['featureName']); f.ThreadType='None'
                 if m:
                     f.ThreadType='ISOMetricProfile'; size=f'M{m[1]}x{float(m[2]):g}'
@@ -636,12 +636,12 @@ def build(src,cfg,out,log=print):
                 thru='THROUGH' in str(r['endStyle']); f.DepthType='ThroughAll' if thru else 'Dimension'
                 if not thru: f.Depth=r['holeDepth_v']
                 def hv(v,pt,f=f): f.Reversed=v; f.DrillPoint=pt; f.DrillPointAngle=118 if pt=='Angled' else f.DrillPointAngle
-                how=attempt(f,r,[(f'{p}{" inversé" if v else ""}',lambda v=v,p=p:hv(v,p)) for p in(('Flat',) if thru else('Angled','Flat')) for v in(False,True)])
+                how=attempt(f,r,[(f'{p}{" reversed" if v else ""}',lambda v=v,p=p:hv(v,p)) for p in(('Flat',) if thru else('Angled','Flat')) for v in(False,True)])
             elif r['type'] in('chamfer','fillet'): f,how=dress(r)
             else: raise RuntimeError('feature '+r['type'])
         except Exception as e:
             if os.environ.get('DIAG'): import traceback; log(traceback.format_exc())
-            log(f'ARRET sur {r["name"]}: {type(e).__name__} {e}'); bad+=1; doc.saveAs(out.replace('.FCStd','.echec.FCStd')); break
+            log(f'STOP at {r["name"]}: {type(e).__name__} {e}'); bad+=1; doc.saveAs(out.replace('.FCStd','.echec.FCStd')); break
         if os.environ.get('VOL'):
             S=body.Shape.copy(); mm=S.tessellate(.02); mv=sum(mm[0][a].dot(mm[0][b].cross(mm[0][c])) for a,b,c in mm[1])/6; log(f'VOL {f.Label[:40]:42} {S.Volume:12.3f} maillage {mv:12.2f} valide {S.isValid()} solides {len(S.Solids)} coques {len(S.Shells)}')
         ok,a,n=check(r); bad+=not ok; steps.append((f.Label,how,'ok' if ok else f'ECART aire {a:.3f} / {r["after"]["area"]:.3f}, faces {n} / {r["after"]["faces"]}'))
@@ -652,10 +652,10 @@ def build(src,cfg,out,log=print):
         for feat,what in uses:
             o=byname.get(feat)
             if o is None: rep.append({'name':feat,'link_failed':(n,what)}); continue
-            if isinstance(what,str): o.setExpression(what,f'Cotes.{n}'); continue
+            if isinstance(what,str): o.setExpression(what,f'Dimensions.{n}'); continue
             ty,val,way,ex=(*what,None,None)[:4]; hit=0
             for i,c in enumerate(o.Constraints):
-                if c.Type==ty and abs(c.Value-val)<1e-6 and (way is None or abs((o.getPoint(c.First,2)-o.getPoint(c.First,1)).dot(V(0,1) if way=='H' else V(1,0)))<1e-6) and c.Driving and (ex or not any(p==f'Constraints[{i}]' for p,_ in o.ExpressionEngine)): o.setExpression(f'Constraints[{i}]',ex or f'Cotes.{n}'); hit+=1
+                if c.Type==ty and abs(c.Value-val)<1e-6 and (way is None or abs((o.getPoint(c.First,2)-o.getPoint(c.First,1)).dot(V(0,1) if way=='H' else V(1,0)))<1e-6) and c.Driving and (ex or not any(p==f'Constraints[{i}]' for p,_ in o.ExpressionEngine)): o.setExpression(f'Constraints[{i}]',ex or f'Dimensions.{n}'); hit+=1
             if not hit: rep.append({'name':feat,'link_failed':(n,what)})
     for o in doc.Objects:
         if o.TypeId.startswith(('Sketcher','PartDesign')) and o is not body and o is not body.Tip: o.Visibility=False

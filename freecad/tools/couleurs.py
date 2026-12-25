@@ -14,16 +14,14 @@ def cache(d):
     for o in d.Objects:
         if o.TypeId in('App::Origin',) or o.TypeId.startswith('Sketcher'): o.ViewObject.Visibility=False
 def piece(f,coul):
-    d=App.openDocument(m.RACINE+f+'.FCStd'); b=next(o for o in d.Objects if o.TypeId=='PartDesign::Body'); c=m.C[coul]; v20={a:l for a,l,_ in m.P20.values()}|{m.codes.fichier(c):m.codes.label(c) for c in('A05b','A13')}; en=m.codes.anglais(f)
+    d=App.openDocument(m.RACINE+f+'.FCStd'); b=next(o for o in d.Objects if o.TypeId=='PartDesign::Body'); c=m.C[coul]; v20={a:l for a,l,_ in m.P20.values()}|{m.codes.fichier(c):m.codes.label(c) for c in('A05b','A13')}; en=m.codes.ONSHAPE.get(m.codes.code(f),'')
     if f in v20 and b.Label!=v20[f]:
         if f not in ESSAI:
             for o,a,n in noms.renomme(b,en): o.Label=n
-        b.Label=v20[f]; b.Label2='Onshape : '+en+(' · impression 3D' if coul=='imprime' else ' · aluminium, usinage')
+        b.Label=v20[f]; b.Label2=('PETG, 3D printed' if coul=='imprime' else 'Bought part, aluminium' if v20[f].startswith('C10') else 'Aluminium 6061-T6, machined')+'. Its name in Onshape: '+en
     if not f.startswith('parts/mount/'):
         for o in d.Objects:
             if o.TypeId=='PartDesign::Body' and o is not b and o!=b: o.Visibility=False; o.ViewObject.Visibility=False   # tool bodies
-            if not o.TypeId.startswith(('PartDesign','Sketcher')): continue
-            n=re.sub(r'(\d)\.(\d)',r'\1,\2',o.Label); o.Label=n if n!=o.Label else o.Label
     for o in [b]+[o for o in d.Objects if o.TypeId.startswith('PartDesign::') and hasattr(o,'Shape')]: o.ViewObject.ShapeAppearance=(mat(c),)
     for o in d.Objects:
         if o.TypeId.startswith('PartDesign::') and o not in(b,b.Tip): o.ViewObject.Visibility=False
@@ -50,7 +48,7 @@ def assemblage(f):
         if o.TypeId=='App::Origin': o.ViewObject.Visibility=False
         if hasattr(o,'JointType'): JointObject.ViewProviderJoint(o.ViewObject); o.ViewObject.Visibility=False   # icon and double-click: a joint made without a window has none
         if hasattr(o,'ObjectToGround'): JointObject.ViewProviderGroundedJoint(o.ViewObject); o.ViewObject.Visibility=False
-    v=Gui.getDocument(d.Name).activeView(); v.viewIsometric(); Gui.SendMsgToActiveView('ViewFit'); calm(); d.save(); dit(f,'couleurs forcées',n); [App.closeDocument(x) for x in list(App.listDocuments())]
+    v=Gui.getDocument(d.Name).activeView(); v.viewIsometric(); Gui.SendMsgToActiveView('ViewFit'); calm(); d.save(); dit(f,'forced colours',n); [App.closeDocument(x) for x in list(App.listDocuments())]
 def go():
     try:
         App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('NoPartialLoading',True); L=os.environ['LOT']
@@ -66,7 +64,7 @@ def go():
             for k,s in m.se().items():
                 if FI.ok(s['file']): assemblage(s['file'])
         if L=='haut':
-            for h,(f,_,_) in m.HAUT.items():
+            for h,(f,_) in m.HAUT.items():
                 if h in os.environ.get('HAUT','v20,kits,base,tout').split(','): assemblage(f)
         dit('done')
     except Exception: dit(traceback.format_exc())

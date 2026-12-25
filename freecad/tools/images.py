@@ -15,18 +15,18 @@ def go():
         mw=Gui.getMainWindow(); mw.resize(1600,1000)
         calm(60)
         for n,c in COL.items():
-            f=codes.modele('2',n); nom=os.path.basename(f); d=App.openDocument(O+f+'.FCStd'); g=Gui.getDocument(d.Name); v=g.activeView(); b=next(o for o in d.Objects if o.TypeId=='PartDesign::Body')
+            f=codes.fichier(codes.onshape(n)); nom=os.path.basename(f); d=App.openDocument(O+f+'.FCStd'); g=Gui.getDocument(d.Name); v=g.activeView(); b=next(o for o in d.Objects if o.TypeId=='PartDesign::Body')
             for o in d.Objects:
                 if o.TypeId.startswith('PartDesign::') and hasattr(o.ViewObject,'ShapeColor'): o.ViewObject.ShapeColor=c
                 if o.TypeId=='App::Origin' or o.TypeId.startswith('Sketcher') or (o.TypeId.startswith('PartDesign::') and o not in(b,b.Tip)): o.ViewObject.Visibility=False
             b.ViewObject.Visibility=True; b.Tip.ViewObject.Visibility=True; b.ViewObject.LineWidth=1.5
-            v.viewIsometric(); calm(); q=App.Rotation(*v.getCameraOrientation().Q); v.setCameraOrientation((App.Rotation(App.Vector(1,0,0),180)*q).Q); calm(); v.fitAll(); calm(); v.saveImage(f'{O}pictures/{nom} - dessous.png',1300,1000,'White')
+            v.viewIsometric(); calm(); q=App.Rotation(*v.getCameraOrientation().Q); v.setCameraOrientation((App.Rotation(App.Vector(1,0,0),180)*q).Q); calm(); v.fitAll(); calm(); v.saveImage(f'{O}pictures/{nom} - from below.png',1300,1000,'White')
             v.viewIsometric(); calm(40); v.fitAll(); calm(40); v.saveImage(f'{O}pictures/{nom}.png',1300,1000,'White'); d.save(); log.write(n+'\n'); log.flush()
             if n=='Dovetail':
                 for t in mw.findChildren(QtWidgets.QTreeWidget):
                     if t.topLevelItemCount(): t.expandAll()
-                calm(20); mw.grab().save(O+'pictures/fenetre-queue-aronde.png')
-                s=next(o for o in d.Objects if o.Label.startswith('Esquisse 4')); g.setEdit(s.Name); calm(20); Gui.SendMsgToActiveView('ViewFit'); calm(20); mw.grab().save(O+'pictures/fenetre-queue-aronde-esquisse.png'); g.resetEdit(); calm()
+                calm(20); mw.grab().save(O+'pictures/window-A09-features.png')
+                s=next(o for o in d.Objects if o.Label.startswith('Sketch 4')); g.setEdit(s.Name); calm(20); Gui.SendMsgToActiveView('ViewFit'); calm(20); mw.grab().save(O+'pictures/window-A09-sketch.png'); g.resetEdit(); calm()
             App.closeDocument(d.Name)
         log.write('done\n')
     except Exception: log.write(traceback.format_exc())

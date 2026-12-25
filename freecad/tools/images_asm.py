@@ -2,7 +2,7 @@
 import FreeCAD as App, FreeCADGui as Gui, os, sys, math, traceback
 from PySide import QtCore, QtWidgets
 O=os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); O+='/'; sys.path.insert(0,O); import monture as m
-IMG=m.RACINE+'pictures/assemblage/'; os.makedirs(IMG,exist_ok=True); log=open(os.environ.get('IMGLOG','/tmp/img.log'),'w'); dit=lambda *a:(log.write(' '.join(map(str,a))+'\n'),log.flush())
+IMG=m.RACINE+'pictures/assemblies/'; os.makedirs(IMG,exist_ok=True); log=open(os.environ.get('IMGLOG','/tmp/img.log'),'w'); dit=lambda *a:(log.write(' '.join(map(str,a))+'\n'),log.flush())
 def calm(n=15):
     for _ in range(n): QtCore.QCoreApplication.processEvents(QtCore.QEventLoop.AllEvents,20)
 def ouvre(f):
@@ -10,7 +10,7 @@ def ouvre(f):
 def cadre(f,b=30):
     """cuts the white margins"""
     from PySide import QtGui; import numpy as np
-    q=QtGui.QImage(f).convertToFormat(QtGui.QImage.Format_RGB32); a=np.frombuffer(bytes(q.constBits()),np.uint8).reshape(q.height(),q.bytesPerLine()//4,4)[...,:3].min(2)<250; y,x=np.flatnonzero(a.any(1)),np.flatnonzero(a.any(0)); q.copy(max(0,x[0]-b),max(0,y[0]-b),min(q.width(),x[-1]+b)-max(0,x[0]-b),min(q.height(),y[-1]+b)-max(0,y[0]-b)).save(f)
+    q=QtGui.QImage(f).convertToFormat(QtGui.QImage.Format_RGB32); a=np.frombuffer(bytes(q.constBits()),np.uint8).reshape(q.height(),q.bytesPerLine()//4,4)[...,:3].min(2)<250; y,x=np.flatnonzero(a.any(1)),np.flatnonzero(a.any(0)); q.copy(max(0,x[0]-b),max(0,y[0]-b),min(q.width(),x[-1]+b)-max(0,x[0]-b),min(q.height(),y[-1]+b)-max(0,y[0]-b)).save(f); m.codes.propre(f)
 def vue(d,nom,dirv,haut=(0,0,1),t=(2600,2100)):
     """camera looking along dirv, with haut up"""
     v=Gui.getDocument(d.Name).activeView(); z=-App.Vector(*dirv).normalize(); x=App.Vector(*haut).cross(z).normalize(); y=z.cross(x); v.setCameraType('Orthographic'); v.setCameraOrientation(App.Rotation(App.Matrix(x.x,y.x,z.x,0,x.y,y.y,z.y,0,x.z,y.z,z.z,0,0,0,0,1)).Q); calm(5); v.fitAll(); calm(15); v.fitAll(); calm(15); v.saveImage(IMG+nom+'.png',*t,'White'); cadre(IMG+nom+'.png'); dit(nom)
@@ -27,54 +27,57 @@ def go():
         mw=Gui.getMainWindow(); mw.resize(1700,1050); App.ParamGet('User parameter:BaseApp/Preferences/View').SetBool('ShowNaviCube',False); calm(40)
         for w in os.environ['VUES'].split(','):
             if w in('base','tout'):   # axes of these two: X east, Y toward the pole, Z up
-                d=ouvre(m.HAUT[w][0]); vue(d,f'{w}-sud-est',(-1,1.15,-.55)); vue(d,f'{w}-sud-ouest',(1,1.15,-.55)); vue(d,f'{w}-nord-ouest',(1,-1.1,-.6))
-            elif w=='fins':   # end switches of the motor kit, close views, then the box
-                d=ouvre(m.HAUT['base'][0]); gros(d,'fins-altitude',(1,.45,-.3),('SE_bk5','SE_bk1'),.95,('SE_bk6',)); gros(d,'fins-azimut',(-.75,1,-.5),('SE_bk4',),.62,('SE_bk6',)); gros(d,'boitier',(-.6,1,-.35),('SE_bk6',),1.15)
-            elif w.startswith('reglages-'):   # the table at work: latitude, azimuth, AD, DEC
-                h=w[9:]; d=ouvre(m.HAUT[h][0]); R=d.getObject('Reglages')
-                for nom,v in(('lat20',(20,0,0,0)),('lat65',(65,0,0,0)),('pointe',(48,8,-50,60)) if h=='tout' else ('azimut',(48,8))):
-                    for k,x in zip(('Latitude','Azimut','AD','DEC'),v):
+                d=ouvre(m.HAUT[w][0]); vue(d,f'{w}-south-east',(-1,1.15,-.55)); vue(d,f'{w}-south-west',(1,1.15,-.55)); vue(d,f'{w}-north-west',(1,-1.1,-.6))
+            elif w=='switches':   # end switches of the motor kit, close views, then the box
+                d=ouvre(m.HAUT['base'][0]); gros(d,'switches-altitude',(1,.45,-.3),('SE_bk5','SE_bk1'),.95,('SE_bk6',)); gros(d,'switches-azimuth',(-.75,1,-.5),('SE_bk4',),.62,('SE_bk6',)); gros(d,'controller-box',(-.6,1,-.35),('SE_bk6',),1.15)
+            elif w.startswith('settings-'):   # the table at work: latitude, azimuth, RA, DEC
+                h=w[len('settings-'):]; d=ouvre(m.HAUT[h][0]); R=d.getObject('Settings')
+                for nom,v in(('lat20',(20,0,0,0)),('lat65',(65,0,0,0)),('pointing',(48,8,-50,60)) if h=='tout' else ('azimuth',(48,8))):
+                    for k,x in zip(('Latitude','Azimuth','RA','DEC'),v):
                         if hasattr(R,k): setattr(R,k,x)
-                    d.recompute(); vue(d,f'{h}-{nom}',(-1,1.15,-.4)); dit(nom,R.lat,R.az,round(R.tours_altitude,2))
-            elif w.startswith('fenetre24-'):
-                h=w[10:]; d=ouvre(m.HAUT[h][0]); vue(d,'tmp',(-1,1.15,-.55),t=(300,200)); a=d.getObject('Assemblage')
+                    d.recompute(); vue(d,f'{h}-{nom}',(-1,1.15,-.4)); dit(nom,R.lat,R.az,round(R.altitude_turns,2))
+            elif w.startswith('window24-'):
+                h=w[len('window24-'):]; d=ouvre(m.HAUT[h][0]); vue(d,'tmp',(-1,1.15,-.55),t=(300,200)); a=d.getObject('Assemblage')
                 for t in mw.findChildren(QtWidgets.QTreeWidget):
                     for n in(d.Label,a.Label):
                         L=t.findItems(n,QtCore.Qt.MatchExactly|QtCore.Qt.MatchRecursive)
                         if L: [q.setExpanded(True) for q in L]; calm(3)
                     if t.topLevelItemCount(): t.setColumnWidth(0,430); t.scrollToTop()
-                Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.getObject('Reglages'))
+                Gui.runCommand('Std_TreeSingleDocument'); K=[k for k in mw.findChildren(QtWidgets.QDockWidget) if any(t.topLevelItemCount() for t in k.findChildren(QtWidgets.QTreeWidget))]; mw.resizeDocks(K,[640]*len(K),QtCore.Qt.Horizontal); calm(10); [t.setColumnWidth(0,600) for k in K for t in k.findChildren(QtWidgets.QTreeWidget)]      # wide enough to read NOT BUILT
+                Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.getObject('Settings'))
                 for _ in range(30): calm(1); QtCore.QThread.msleep(40)
                 calm(40); mw.grab().save(IMG+w+'.png'); dit(w)
             elif w in m.HAUT:
-                d=ouvre(m.HAUT[w][0]); vue(d,f'{w}-avant',(1,1.1,-.7)); vue(d,f'{w}-arriere',(-1,1.0,-.6)); vue(d,f'{w}-dessous',(-.8,-1,.8))
-            if w.startswith('ouvert-'):   # without the plates: what is inside
-                h=w[7:]; d=ouvre(m.HAUT[h][0])
+                d=ouvre(m.HAUT[w][0]); vue(d,f'{w}-front',(1,1.1,-.7)); vue(d,f'{w}-back',(-1,1.0,-.6)); vue(d,f'{w}-below',(-.8,-1,.8))
+            if w.startswith('open-'):   # without the plates: what is inside
+                h=w[5:]; d=ouvre(m.HAUT[h][0])
                 for o in d.Objects:
-                    if o.Label.startswith(('A03 ','A05 ','Plaque inférieure','C14','C21','Visserie - Châssis')) : o.ViewObject.Visibility=False
-                vue(d,w+'-cote',(1,1.1,-.7)); vue(d,w+'-arriere',(-1,1.0,-.6))
-            if w.startswith('cables-'):   # wiring in place: chassis A, plates and boards hidden, then seen from the top
-                h=w[7:]; d=ouvre(m.HAUT[h][0]); n=('A03 ','A05 ','A06 ','Plaque inférieure','C14','C21','C10','C09','Visserie - Châssis','A04 ','QT Butyle','Amortissement')
+                    if o.Label.startswith(('A03 ','A05 ','Bottom plate','C14','C21','Screws - Main frame')) : o.ViewObject.Visibility=False
+                vue(d,w+'-side',(1,1.1,-.7)); vue(d,w+'-back',(-1,1.0,-.6))
+            if w.startswith('cables-'):   # wiring in place: main frame A, plates and boards hidden, then seen from the top
+                h=w[7:]; d=ouvre(m.HAUT[h][0]); n=('A03 ','A05 ','A06 ','Bottom plate','C14','C21','C10','C09','Screws - Main frame','A04 ','QT Butyl sheet','Damping')
                 for o in d.Objects:
                     if o.Label.startswith(n): o.ViewObject.Visibility=False
-                vue(d,w+'-moteurs',(.55,1.1,-.35)); vue(d,w+'-cote-frein',(.75,-1,-.35))
+                vue(d,w+'-motors',(.55,1.1,-.35)); vue(d,w+'-brake-side',(.75,-1,-.35))
                 for o in d.Objects:
-                    if o.Label.startswith(('PCB01','B02','B03','C17 Antenne','C13','A02 ','S11','S10','S17','Visserie - Électronique')): o.ViewObject.Visibility=False
-                vue(d,w+'-dessus',(.12,.35,-1)); vue(d,w+'-sans-carte',(.4,1,-.75))
-            if w.startswith('fenetre-'):
-                c=w.startswith('fenetre-cables-'); h=w[15 if c else 8:]; d=ouvre(m.HAUT[h][0])
-                for o in d.Objects if c else ():   # fenetre-cables-: without the plates, wiring opened in the tree
-                    if o.Label.startswith(('A03 ','A05 ','Plaque inférieure','C14','C21','Visserie - Châssis')): o.ViewObject.Visibility=False
+                    if o.Label.startswith(('PCB01','B02','B03','C17 ','C13','A02 ','S11','S10','S17','Screws - Electronics')): o.ViewObject.Visibility=False
+                vue(d,w+'-top',(.12,.35,-1)); vue(d,w+'-without-board',(.4,1,-.75))
+            if w.startswith('window-'):
+                c=w.startswith('window-cables-'); h=w[len('window-cables-') if c else len('window-'):]; d=ouvre(m.HAUT[h][0])
+                for o in d.Objects if c else ():   # window-cables-: without the plates, wiring opened in the tree
+                    if o.Label.startswith(('A03 ','A05 ','Bottom plate','C14','C21','Screws - Main frame')): o.ViewObject.Visibility=False
                 vue(d,'tmp',(1,1.1,-.7),t=(300,200)); a=d.getObject('Assemblage')
                 for t in mw.findChildren(QtWidgets.QTreeWidget):
                     it=QtWidgets.QTreeWidgetItemIterator(t)
                     while it.value():
                         q=it.value(); n=q.text(0)
-                        if n==a.Label or n.startswith(('Corps','Câbles') if c else ('Liaisons','Pied AD','Corps','Motorisation AD')) or q.parent() is None: q.setExpanded(True)
+                        if n==a.Label or n.startswith(('Body','Cables') if c else ('Joints','RA foot','Body','RA drive')) or q.parent() is None: q.setExpanded(True)
                         it+=1
                     if t.topLevelItemCount(): t.setColumnWidth(0,430)
                 calm(20); mw.grab().save(IMG+w+'.png'); dit(w)
-            if w=='piece-platine':   # the saddle as an example of a part: its features, then a sketch
+            if w.startswith('page-'):   # one picture of a complete file, from the front, white background
+                h=w[5:]; d=ouvre(m.HAUT[h][0]); vue(d,w,(-1,1.15,-.55) if h in('base','tout') else (1,1.1,-.7),t=(1600,1300))
+            if w=='part-saddle':   # the saddle as an example of a part: its features, then a sketch
                 d=ouvre(m.codes.fichier('SD-01')); vue(d,'tmp',(-1,1,-.9),t=(300,200))
                 for t in mw.findChildren(QtWidgets.QTreeWidget):
                     it=QtWidgets.QTreeWidgetItemIterator(t)
@@ -83,15 +86,15 @@ def go():
                         if n.startswith('SD-01'): q.setExpanded(True)
                         it+=1
                     if t.topLevelItemCount(): t.setColumnWidth(0,560)
-                calm(20); mw.grab().save(IMG+'fenetre-platine-fonctions.png'); s=next(o for o in d.Objects if o.TypeId=='Sketcher::SketchObject'); Gui.getDocument(d.Name).setEdit(s.Name); calm(20); Gui.SendMsgToActiveView('ViewFit'); calm(30); mw.grab().save(IMG+'fenetre-platine-esquisse.png'); Gui.getDocument(d.Name).resetEdit(); dit(w)
-            if w.startswith('tourne-'):
+                calm(20); mw.grab().save(IMG+'window-SD-01-features.png'); s=next(o for o in d.Objects if o.TypeId=='Sketcher::SketchObject'); Gui.getDocument(d.Name).setEdit(s.Name); calm(20); Gui.SendMsgToActiveView('ViewFit'); calm(30); mw.grab().save(IMG+'window-SD-01-sketch.png'); Gui.getDocument(d.Name).resetEdit(); dit(w)
+            if w.startswith('turned-'):
                 h=w[7:]; d=ouvre(m.HAUT[h][0]); V=App.Vector
                 for ad,dec,nom in((60,40,'a'),(-60,-70,'b')):
                     T=App.Placement(V(),App.Rotation(V(0,0,1),ad)); D=App.Placement(V(),App.Rotation(V(1,0,0),dec),V(0,0,70))
-                    K=[o for o in d.getObject('Assemblage').Group if o.TypeId=='Assembly::AssemblyLink' or o.Name.startswith('Bloc')]; P={o.Name:App.Placement(o.Placement) for o in K}
+                    K=m.tete(d.getObject('Assemblage')); H=dict(zip([o.Name for o in K],[q[3] for q in m.HAUT[h][1]])); P={o.Name:App.Placement(o.Placement) for o in K}
                     for o in K:
-                        if o.Name.startswith('SE_pied'): continue
-                        o.Placement=T*(D if o.Name.startswith('SE_plat') else App.Placement())*o.Placement
+                        if H[o.Name]=='ground': continue
+                        o.Placement=T*(D if H[o.Name]=='DEC' else App.Placement())*o.Placement
                     r=d.getObject('Assemblage').solve(); vue(d,f'{w}-{nom}',(1,1.1,-.7)); dit('solve',r)
                     for o in K: o.Placement=P[o.Name]
             if w in m.se(): d=ouvre(m.se()[w]['file']); vue(d,'se-'+w,(1,1.1,-.8))

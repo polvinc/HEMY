@@ -25,10 +25,10 @@ if not os.environ.get('C24DONE'):
                     for lab,x in feuilles(kk): y=x.copy(); y.Placement=mat(pl)*y.Placement; R.append((lab,y))
                 CH[k]=R
             return CH[k]
-        base=[k for k,h in m.BASE24 if k not in m.CACHE24]; mont=[k for k,h in m.HAUT['tout'][2] if k not in base]
+        base=[k for k in m.BASE24 if k not in m.CACHE24]; mont=[k for k in m.ROLE if k not in m.BASE24]; H=m.ROLE
         GB=dict(b1=1,b2=2,b3=3,b3v=3.5,bk1=3,bk2=3.5,b4=4,b5=5,bk3=5,b6=6,b7=7,bk4=3,bk5=4,bk6=1)   # moving groups
         quoi=os.environ.get('QUOI','monture'); gap=float(os.environ.get('AVANT','0')); RES={}
-        SANS=[x for x in os.environ.get('SANS','').split('|') if x]   # SANS='pied24': sub-assemblies left out
+        SANS=[x for x in os.environ.get('SANS','').split('|') if x]   # SANS='foot_k': sub-assemblies left out
         for lat,az in itertools.product(nb('LAT','48'),nb('AZ','0')):
             P=m.pose24(lat,az); B=[(GB[k],lab,x.copy(),mat(P[k])) for k in base for lab,x in feuilles(k)]
             for q in B: q[2].Placement=q[3]*q[2].Placement
@@ -53,9 +53,9 @@ if not os.environ.get('C24DONE'):
                 RA=App.Placement(V(),App.Rotation(V(0,0,1),ad)); RD=App.Placement(V(),App.Rotation(V(1,0,0),dec),V(0,0,70))
                 for k in mont:
                     if k in SANS: continue
-                    if k=='pied24' and (ad,dec)!=(nb('AD','0')[0],nb('DEC','0')[0]): continue
-                    if k=='plat22' or dec==nb('DEC','0')[0]:
-                        T=F if k=='pied24' else F*RA*RD if k=='plat22' else F*RA
+                    if H[k]=='ground' and (ad,dec)!=(nb('AD','0')[0],nb('DEC','0')[0]): continue
+                    if H[k]=='DEC' or dec==nb('DEC','0')[0]:
+                        T=F if H[k]=='ground' else F*RA*RD if H[k]=='DEC' else F*RA
                         for lab,x in feuilles(k):
                             if id(x) not in COIN: b=x.BoundBox; COIN[id(x)]=[V(i,j,l) for i in(b.XMin,b.XMax) for j in(b.YMin,b.YMax) for l in(b.ZMin,b.ZMax)]
                             Q=App.BoundBox()   # box of the turned box: larger than the part, never smaller
@@ -66,6 +66,6 @@ if not os.environ.get('C24DONE'):
                                 for g,l2,z,b2 in near: paire((lab,y,b),(l2,z,b2),(lat,az,ad,dec))
         for (x,y),L in sorted(RES.items(),key=lambda t:-max(q[0] for q in t[1])):
             v=max(L,key=lambda q:q[0]); ds=[q for q in L if q[1] is not None]; e=min(ds,key=lambda q:q[1]) if ds else None
-            print(f'{x} | {y} | poses {len(L)} | volume max {v[0]} à {v[2]}'+(f' | jeu min {e[1]} à {e[2]}' if e else ''))
-        print('# fin',quoi,'LAT',nb('LAT','48'),'AZ',nb('AZ','0'),'AD',nb('AD','0'),'DEC',nb('DEC','0'),round(time.time()-t0,1),'s | paires',len(T1),'| lentes',sorted(T1,reverse=True)[:4])
+            print(f'{x} | {y} | poses {len(L)} | volume max {v[0]} at {v[2]}'+(f' | min clearance {e[1]} at {e[2]}' if e else ''))
+        print('# fin',quoi,'LAT',nb('LAT','48'),'AZ',nb('AZ','0'),'AD',nb('AD','0'),'DEC',nb('DEC','0'),round(time.time()-t0,1),'s | pairs',len(T1),'| slow',sorted(T1,reverse=True)[:4])
     except Exception: traceback.print_exc(file=sys.stdout)

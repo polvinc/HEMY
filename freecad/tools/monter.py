@@ -47,9 +47,9 @@ if not os.environ.get('MONDONE'):
     def liaison(jg,typ,nom,A,B,axe=None):
         b=meilleur(A,B,axe); j=jg.newObject('App::FeaturePython','Liaison')
         if not b:  # no common axis: the first corner of each part, with the offset read from the drawing
-            p,q=A[0],B[0]; x=y=(0,0,0,None); vx=lambda P:P.sub+'Vertex1'; ra,rb=[p.comp,[vx(p)]*2],[q.comp,[vx(q)]*2]; JointObject.Joint(j,0); j.Label='Fixe - '+nom; j.Label2='Position reprise du dessin d\'origine'
+            p,q=A[0],B[0]; x=y=(0,0,0,None); vx=lambda P:P.sub+'Vertex1'; ra,rb=[p.comp,[vx(p)]*2],[q.comp,[vx(q)]*2]; JointObject.Joint(j,0); j.Label='Fixed - '+nom; j.Label2='Position taken from the original drawing'
         else:
-            n,p,x,q,y=b; JointObject.Joint(j,typ); j.Label=nom if typ else 'Fixe - '+nom; j.Label2=f'{"Axe commun" if typ else "Trou commun"} avec {p.comp.Label}'; ra,rb=[p.comp,[x[3]]*2],[q.comp,[y[3]]*2]
+            n,p,x,q,y=b; JointObject.Joint(j,typ); j.Label=nom if typ else 'Fixed - '+nom; j.Label2=f'{"Common axis" if typ else "Common hole"} with {p.comp.Label}'; ra,rb=[p.comp,[x[3]]*2],[q.comp,[y[3]]*2]
         pa,pb=UtilsAssembly.findPlacement(ra),UtilsAssembly.findPlacement(rb)
         d=(p.pl*pa).inverse()*(q.pl*pb); j.Offset1=d; j.Proxy.setJointConnectors(j,[ra,rb]); remet(); ecarts.append((nom,p.comp.Label,round(d.Base.Length,3))); return j
     def tige(asm,k,lab,L,nom):
@@ -59,8 +59,8 @@ if not os.environ.get('MONDONE'):
         return o,src
     def nouveau(f,lab,note):
         p=m.RACINE+f+'.FCStd'; os.makedirs(os.path.dirname(p),exist_ok=True); d=App.newDocument('Assemblage'); d.saveAs(p); d.Label=lab
-        if os.environ.get('HAUT') in('base','tout'): d.addObject('App::VarSet','Reglages')   # made first: it is then at the top of the tree
-        a=d.addObject('Assembly::AssemblyObject','Assemblage'); a.Type='Assembly'; a.Label=lab; a.Label2=note; jg=UtilsAssembly.getJointGroup(a); jg.Label='Liaisons'; return d,a,jg
+        if os.environ.get('HAUT') in('base','tout'): d.addObject('App::VarSet','Settings')   # made first: it is then at the top of the tree
+        a=d.addObject('Assembly::AssemblyObject','Assemblage'); a.Type='Assembly'; a.Label=lab; a.Label2=note; jg=UtilsAssembly.getJointGroup(a); jg.Label='Joints'; return d,a,jg
     def lien_se(asm,k,S):
         f=S[k]['file']; DOCS.setdefault(f,None)
         if DOCS[f] is None: DOCS[f]=App.openDocument(m.RACINE+f+'.FCStd',True)
@@ -86,64 +86,64 @@ if not os.environ.get('MONDONE'):
             k=os.environ['SE']; s=S[k]; d,asm,jg=nouveau(s['file'],s['label'],s['note']); PC=[]
             for kk,lab,L in s['parts']:
                 if len(L)>1:  # several copies: one folder with the series in it, because a joint cannot hold a series directly
-                    g=asm.newObject('App::Part','G_'+kk); g.Label=lab; o,src=tige(g,kk,lab.split(' (×')[0]+' - série',L,kk); PC.append((g,(src,L,o)))
+                    g=asm.newObject('App::Part','G_'+kk); g.Label=lab; o,src=tige(g,kk,lab.split(' (×')[0]+' - series',L,kk); PC.append((g,(src,L,o)))
                 else: o,src=tige(asm,kk,lab,L,kk); PC.append((o,(src,L)))
             for kk,pl in s['sub']: l=lien_se(asm,kk,S); d.recompute(); l.Placement=mat(pl); PC.append((l,None))
             vis=None
             if s['vis']:
-                vis=asm.newObject('App::Part','Visserie'); vis.Label='Visserie - '+s['label']; vis.Label2='Vis, écrous, rondelles et entretoises'; vis.Origin.Visibility=False if hasattr(vis,'Origin') else None; VP=[]
+                vis=asm.newObject('App::Part','Screws'); vis.Label='Screws - '+s['label']; vis.Label2='Screws, nuts, washers and spacers'; vis.Origin.Visibility=False if hasattr(vis,'Origin') else None; VP=[]
                 for i,(kk,lab,L) in enumerate(s['vis']):
                     o,src=tige(vis,kk,lab,L,f'V{i+1}_{kk}'); VP.append((o,src,L))
             d.recompute(); PC=[(o,pieces_se(o) if q is None else [Piece(o,'',q[0],mat(q[1][0])) if len(q)<3 else Piece(o,q[2].Name+'.',q[2],P0)]) for o,q in PC]; VP=[Piece(vis,o.Name+'.',q if len(L)<2 else o,mat(L[0]) if len(L)<2 else P0) for o,q,L in (VP if vis else [])]
-            nominal(); g=jg.newObject('App::FeaturePython','Base'); JointObject.GroundedJoint(g,PC[0][0]); g.Label='Base - '+PC[0][0].Label; g.Label2='Pièce de référence du sous-ensemble'; pose=list(PC[0][1])
+            nominal(); g=jg.newObject('App::FeaturePython','Base'); JointObject.GroundedJoint(g,PC[0][0]); g.Label='Ground - '+PC[0][0].Label; g.Label2='Reference part of the sub-assembly'; pose=list(PC[0][1])
             for o,q in PC[1:]: liaison(jg,0,o.Label,pose,q); pose+=q
             if vis: liaison(jg,0,vis.Label,pose,VP)
         else:
-            f,lab,L=m.HAUT[os.environ['HAUT']]; d,asm,jg=nouveau(f,lab,'Position home : télescope au pôle. Conçu dans les axes de la monture : AD = Z, DEC = X à 70 mm' if os.environ['HAUT'] in('v20','kits') else 'Réglée à 48° de latitude. X = est, Y = vers le pôle, Z = en haut'); K={}
-            haut=os.environ['HAUT']; pose=m.pose24(48,0) if haut in('base','tout') else {}; Fm=mat(pose['monture']) if pose else P0
-            BL={}; tient=dict(L); tete=[]      # BL: block of the tree that holds a sub-assembly; tete = what is directly in the assembly
-            for q in m.ARBRE:
-                P=[k for k in((q,) if isinstance(q,str) else q[1]) if k in tient]
-                if not P: continue
-                b=None if isinstance(q,str) else asm.newObject('App::Part','Bloc')
-                if b: b.Label=q[0]; b.Label2=q[2]
-                for k in P:
-                    K[k]=lien_se(b or asm,k,S)
+            haut=os.environ['HAUT']; lab,LI=m.HAUT[haut]; pose=m.pose24(48,0) if haut in('base','tout') else {}; Fm=mat(pose['monture']) if pose else P0
+            d,asm,jg=nouveau(lab,lab,'Set at 48° of latitude. X = east, Y = towards the pole, Z = up' if pose else 'Home position: telescope at the pole. Drawn in the axes of the mount: RA = Z, DEC = X at 70 mm'); K={}; BL={}; tete=[]
+            for n,ks,note,role in LI:      # one line of the tree = one product and one moving body
+                b=asm.newObject('App::Part','Block') if len(ks)>1 else None
+                if b: b.Label=n; b.Label2=note
+                for k in ks:
+                    l=K[k]=lien_se(b or asm,k,S)
                     if b: BL[k]=b
-                    if k in m.CACHE24: K[k].Visibility=False
-                tete.append((b or K[P[0]],P[0]))
+                    else: l.Label=n
+                    if k in m.CACHE24: l.Visibility=False
+                tete.append((b or K[ks[0]],ks,role))
             if pose:
                 d.recompute()
-                for k,l in K.items(): l.Placement=mat(pose[k]) if k in pose else P0 if k in BL else Fm
-                if 'chassis' in BL: BL['chassis'].Placement=Fm
-            def vu(R,F): i=F.inverse(); return [Piece(q.comp,q.sub,q.src,i*q.pl) for q in R]   # the same parts, in the axes of the mount or of a group of the base
-            nominal(); brut={k:pieces_se(l,BL.get(k)) for k,l in K.items()}; ref={k:vu(R,Fm) for k,R in brut.items() if k not in pose}; base=None
+                for o,ks,role in tete:
+                    if role=='base':
+                        for k in ks: K[k].Placement=mat(pose[k])
+                    else: o.Placement=Fm
+            nominal(); i=Fm.inverse(); ref={k:[Piece(q.comp,q.sub,q.src,i*q.pl) for q in pieces_se(l,BL.get(k))] for k,l in K.items() if k not in pose}   # the parts, in the axes of the mount
             if pose:   # the base is a closed loop (cradle, arm, screw): FreeCAD cannot drag it with the mouse. A table of angles places every sub-assembly
-                R=d.getObject('Reglages'); R.Label='Réglages - '+('latitude, azimut, AD et DEC' if haut=='tout' else 'latitude et azimut'); R.Label2='Tapez un angle : tout se place, volants compris'
-                for n,v,t in(('Latitude','48 deg','De 19,7° à 65,3° (butées du frein)'),('Azimut','0 deg','De -8,29° à +8,29° ; + = vers l\'ouest'))+((('AD','0 deg','De -105° à +90° (limites du firmware) ; 0 = position home'),('DEC','0 deg','De -180° à +180° ; 0 = position home')) if haut=='tout' else ()): R.addProperty('App::PropertyAngle',n,'1 À régler',t); setattr(R,n,v)
-                for n,ty,e,t in m.CALCUL24+(m.CALCUL24_AXES if haut=='tout' else []): R.addProperty('App::Property'+ty,n,'2 Calculé',t); R.setExpression(n,e); R.setEditorMode(n,1)
-                d.recompute(); F0=mat(m.inv(pose['b4']))*Fm
-                mont=m.EXPR24['b4']+' * '+m.place24(F0)
-                for l,e in [(l,m.EXPR24[k]) for k,l in K.items() if k in m.EXPR24]+[(l,mont+('' if k=='pied24' else m.EXPR24_AD+(m.EXPR24_DEC if tient[k]=='DEC' else ''))) for l,k in tete if k not in m.EXPR24]:
+                R=d.getObject('Settings'); R.Label='Settings - '+('latitude, azimuth, RA and DEC' if haut=='tout' else 'latitude and azimuth'); R.Label2='Type an angle: everything moves to its place, wheels included'
+                for n,v,t in(('Latitude','48 deg','From 19.7° to 65.3° (stops of the arc brake)'),('Azimuth','0 deg','From -8.29° to +8.29°; + = towards the west'))+((('RA','0 deg','From -105° to +90° (limits of the firmware); 0 = home position'),('DEC','0 deg','From -180° to +180°; 0 = home position')) if haut=='tout' else ()): R.addProperty('App::PropertyAngle',n,'1 To set',t); setattr(R,n,v)
+                for n,ty,e,t in m.CALCUL24+(m.CALCUL24_AXES if haut=='tout' else []): R.addProperty('App::Property'+ty,n,'2 Calculated',t); R.setExpression(n,e); R.setEditorMode(n,1)
+                d.recompute(); mont=m.EXPR24['b4']+' * '+m.place24(mat(m.inv(pose['b4']))*Fm)
+                for l,e in [(K[k],m.EXPR24[k]) for _,ks,role in tete if role=='base' for k in ks]+[(o,mont+('' if role=='ground' else m.EXPR24_RA+(m.EXPR24_DEC if role=='DEC' else ''))) for o,_,role in tete if role!='base']:
                     q=App.Placement(l.Placement); l.setExpression('Placement',e); d.recompute(); x=(q.inverse()*l.Placement); assert x.Base.Length<1e-6 and min(x.Rotation.Angle,2*math.pi-x.Rotation.Angle)<1e-8,(l.Label,x)
-                for l,k in tete:
-                    g=jg.newObject('App::FeaturePython','Base'); JointObject.GroundedJoint(g,l); g.Label='Placé par Réglages - '+l.Label
+                for l,_,_ in tete:
+                    g=jg.newObject('App::FeaturePython','Ground'); JointObject.GroundedJoint(g,l); g.Label='Placed by Settings - '+l.Label
                 nominal()
-            for k,h in L:
-                l=K[k]
-                if pose or (h=='fixe' and k in BL): continue      # fixed inside its block
-                if h=='sol': g=jg.newObject('App::FeaturePython','Base'); JointObject.GroundedJoint(g,l); g.Label='Base - '+l.Label; g.Label2='Fixe sur le trépied'; sol=ref[k]
-                elif h=='AD': j=liaison(jg,1,'AD - pivot (-105° à +90°)',sol,ref[k][:1],droite(V(),V(0,0,1))); j.EnableAngleMin=j.EnableAngleMax=True; j.AngleMin,j.AngleMax=-105,90; base=ref[k]
-                elif h=='DEC': j=liaison(jg,1,'DEC - pivot (-180° à +180°)',[p for p in base if 'A02' in p.sub],ref[k][:1],droite(V(0,0,70),V(1,0,0))); j.EnableAngleMin=j.EnableAngleMax=True; j.AngleMin,j.AngleMax=-180,180
-                else: liaison(jg,0,l.Label,base+[p for q in('ad','ad23','dec') if q in ref and q!=k for p in ref[q]],ref[k])
-            t=d.addObject('App::TextDocument','Legende'); t.Label='Lisez-moi - couleurs et axes'; t.Text='\n'.join(m.LISEZ[os.environ['HAUT']])
+            else:
+                C={}      # moving body -> its parts, for the joints
+                for o,ks,role in tete:
+                    Q=[p for k in ks for p in ref[k]]
+                    if role in C: liaison(jg,0,o.Label,C[role],Q); C[role]=C[role]+Q; continue
+                    if role=='ground': g=jg.newObject('App::FeaturePython','Ground'); JointObject.GroundedJoint(g,o); g.Label='Ground - '+o.Label; g.Label2='Fixed on the tripod'
+                    elif role=='RA': j=liaison(jg,1,'RA - pivot (-105° to +90°)',C['ground'],Q[:1],droite(V(),V(0,0,1))); j.EnableAngleMin=j.EnableAngleMax=True; j.AngleMin,j.AngleMax=-105,90
+                    else: j=liaison(jg,1,'DEC - pivot (-180° to +180°)',[p for p in C['RA'] if 'A02' in p.sub],Q[:1],droite(V(0,0,70),V(1,0,0))); j.EnableAngleMin=j.EnableAngleMax=True; j.AngleMin,j.AngleMax=-180,180
+                    C[role]=Q
+            t=d.addObject('App::TextDocument','ReadMe'); t.Label='Read me - colours and axes'; t.Text='\n'.join(m.LISEZ[haut])
         avant=NOM; bouge=[(d.getObject(n).Label,round((d.getObject(n).Placement.Base-q.Base).Length,3)) for n,q in NOM.items() if (d.getObject(n).Placement.Base-q.Base).Length>1e-6 or (d.getObject(n).Placement.inverse()*q).Rotation.Angle>1e-6]
-        if bouge: print('   déplacés pendant la pose:',bouge)
+        if bouge: print('   moved while placing:',bouge)
         for n,q in NOM.items(): d.getObject(n).Placement=q
         d.recompute(); r=asm.solve(); d.recompute()
         mv=max([(avant[n].Base-d.getObject(n).Placement.Base).Length+(avant[n].inverse()*d.getObject(n).Placement).Rotation.Angle*100 for n in avant] or [0])
         err=[(o.Label,o.State) for o in d.Objects if 'Invalid' in o.State or 'Error' in o.State]
-        d.save(); print('OK' if r==0 and mv<1e-4 and not err else 'PROBLEME',d.Label,'solve',r,'déplacement max',f'{mv:.1e}','erreurs',err,'liaisons',len(jg.Group),round(os.path.getsize(d.FileName)/1e6,2),'Mo')
+        d.save(); print('OK' if r==0 and mv<1e-4 and not err else 'PROBLEM',d.Label,'solve',r,'max displacement',f'{mv:.1e}','erreurs',err,'liaisons',len(jg.Group),round(os.path.getsize(d.FileName)/1e6,2),'Mo')
         for e in ecarts:
             if e[2]>.02 or os.environ.get('LOGS'): print('   ',e)
     except Exception: traceback.print_exc(file=sys.stdout)

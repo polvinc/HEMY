@@ -4,7 +4,7 @@ HEMY_BASE = folder "pour-freecad" given by the session that designs the base (re
 import os,sys,json,re
 if not os.environ.get('B24DONE'):
     os.environ['B24DONE']='1'; sys.stdout.reconfigure(encoding='utf-8'); O=os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,O); sys.dont_write_bytecode=True; import FreeCAD as App, Part
-    V=App.Vector; SRC=os.environ.get('HEMY_BASE',O+'/../../.claude/worktrees/v2.4-altaz-base/wip-v2.4/pour-freecad')+'/'; J=O+'/json/positions/base24.json'; W=os.environ.get('HEMY_STEP','/tmp/hemy-step')+'/base24/'
+    V=App.Vector; SRC=os.environ['HEMY_BASE']+'/'; J=O+'/json/positions/base24.json'; W=os.environ.get('HEMY_STEP','/tmp/hemy-step')+'/base24/'
     def brep(n): return W+re.sub(r'\W','_',n)+'.brep'
     if os.environ.get('LIRE'):
         import Import; os.makedirs(W,exist_ok=True); OUT={}; ROT=[App.Rotation()]+[App.Rotation(V(*a),t) for a in((0,0,1),(1,0,0),(0,1,0)) for t in(180,90,-90,120,-120)]; D=SRC+'groupes, avec moteurs/'
@@ -23,7 +23,7 @@ if not os.environ.get('B24DONE'):
                     if done: break
                 if not done: F.append(dict(nom=o.Label,v=v,c=c,s=s,L=[])); s.exportBrep(brep(o.Label))
             for q in F: OUT[q['nom']]=dict(groupe=int(f[0]),vol=round(q['v'],3),copies=q['L'])
-            print(f,sum(1+len(q['L']) for q in F),'pièces,',len(F),'formes'); App.closeDocument(d.Name)
+            print(f,sum(1+len(q['L']) for q in F),'parts,',len(F),'formes'); App.closeDocument(d.Name)
         d=App.newDocument('g'); Import.insert(SRC+'groupes, a la main/4 Berceau.step',d.Name); o=next(o for o in d.Objects if o.Label=='P11_latitude_pointer'); OUT[o.Label]=dict(groupe=4,vol=round(o.Shape.Volume,3),copies=[])   # by hand only: the cam P18 replaces it in the motor kit
         json.dump(OUT,open(J,'w'),ensure_ascii=False,indent=0); print('OK',len(OUT),'formes')
     else:
@@ -34,7 +34,7 @@ if not os.environ.get('B24DONE'):
             s=Part.Shape(); s.importBrep(brep(n)); q0=s.Placement; s.Placement=App.Placement(); s.transformShape(q0.toMatrix(),True); o=d.addObject('Part::Feature',k); o.Shape=s; o.Label=l; o.Label2=note; b=o.Shape.BoundBox
             if x and x+b.XLength>380: x,y,h=0,y-h-8,0
             o.Placement=App.Placement(V(x-b.XMin,y-b.YMax,-b.ZMin),App.Rotation()); x+=b.XLength+8; h=max(h,b.YLength)
-            q=n[0]; g={'B':'Pièces usinées','P':'Bagues imprimées P12','H':'Commerce','K':'Commerce - kit moteurs'}[q]
+            q=n[0]; g={'B':'Machined parts','P':'Printed rings P12','H':'Bought parts','K':'Bought parts - motor kit'}[q]
             if g not in G: G[g]=d.addObject('App::DocumentObjectGroup','G'); G[g].Label=g
             G[g].addObject(o); col[k]=list(m.C[c])
-        d.recompute(); d.saveAs(p); json.dump(col,open(O+'/json/couleurs/'+f.replace('/','__')+'.json','w')); print('OK',f,len(col),'pièces',round(os.path.getsize(p)/1e6,2),'Mo')
+        d.recompute(); d.saveAs(p); json.dump(col,open(O+'/json/couleurs/'+f.replace('/','__')+'.json','w')); print('OK',f,len(col),'parts',round(os.path.getsize(p)/1e6,2),'Mo')

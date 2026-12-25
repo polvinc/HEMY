@@ -4,7 +4,7 @@ if not os.environ.get('P24DONE'):
     os.environ['P24DONE']='1'; sys.stdout.reconfigure(encoding='utf-8'); sys.dont_write_bytecode=True
     O=os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,O); import monture as m, Part, Import, FreeCAD as App
     try:
-        SRC=os.environ.get('HEMY_BASE',O+'/../../.claude/worktrees/v2.4-altaz-base/wip-v2.4/pour-freecad')+'/'; h=os.environ['HAUT']
+        SRC=os.environ['HEMY_BASE']+'/'; h=os.environ['HAUT']
         App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('NoPartialLoading',True); d=App.openDocument(m.RACINE+m.HAUT[h][0]+'.FCStd',True); asm=d.getObject('Assemblage'); R=[]
         def va(o,ch):
             t=o.getLinkedObject(True)
@@ -13,7 +13,7 @@ if not os.environ.get('P24DONE'):
                     if hasattr(c,'Placement') and c.TypeId!='App::Origin': va(c,ch+c.Name+'.')
             else: R.extend((o.Label,x.Volume,x.CenterOfMass,x.optimalBoundingBox(False,False)) for x in Part.getShape(asm,ch,needSubElement=False).Solids)
         for ch,o in m.liens(asm):
-            if o.Name.startswith('SE_b') and o.Name!='SE_butyle': va(o,ch)
+            if o.Name[3:] in m.BASE24: va(o,ch)
         G=next(q for q in json.load(open(SRC+'poses.json'))['poses'] if q['latitude']==48 and q['azimut']==0)['matrices']; pire=0; n=0; loin=[]; pris=set()
         for f in sorted(os.listdir(SRC+'groupes, avec moteurs')):
             g=App.newDocument('g'); Import.insert(SRC+'groupes, avec moteurs/'+f,g.Name); P=App.Placement(App.Matrix(*[x for l in G[f[:-5]] for x in l],0,0,0,1))
@@ -25,5 +25,5 @@ if not os.environ.get('P24DONE'):
                 if e<.02: pris.add(k); n+=1; pire=max(pire,e)
                 else: loin.append((o.Label,round(e,3)))
             App.closeDocument(g.Name)
-        print(h,'solides de la base retrouvés',n,'écart max',f'{pire:.4f} mm | non retrouvés',loin,'| en trop',[R[i][0] for i in range(len(R)) if i not in pris])
+        print(h,'solids of the base found',n,'max difference',f'{pire:.4f} mm | not found',loin,'| en trop',[R[i][0] for i in range(len(R)) if i not in pris])
     except Exception: traceback.print_exc(file=sys.stdout)

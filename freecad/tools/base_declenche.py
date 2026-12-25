@@ -1,8 +1,8 @@
 """Angle at which each end switch of the Polar Base trips: its roller, held at the click, starts to touch the cam P18 or the plate B01. Run with freecadcmd."""
 import sys,math,os; sys.stdout.reconfigure(encoding='utf-8'); sys.dont_write_bytecode=True; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import FreeCAD as App, Part, monture as m; V=App.Vector
 def mat(r): return App.Placement(App.Matrix(*[x for l in r for x in l],0,0,0,1))
-def corps(n): d=App.openDocument(m.RACINE+m.codes.modele('PB',n)+'.FCStd',True); s=next(o for o in d.Objects if o.TypeId=='PartDesign::Body').Shape.copy(); s.Placement=App.Placement(); return s
-cam,b01=corps('Switch cam with pointer (kit)'),corps('Tripod plate'); H=(-3.3,5.95); ARM=math.hypot(14.5-H[0],14.5-2.4-H[1])
+def corps(n): d=App.openDocument(m.RACINE+m.codes.fichier(n)+'.FCStd',True); s=next(o for o in d.Objects if o.TypeId=='PartDesign::Body').Shape.copy(); s.Placement=App.Placement(); return s
+cam,b01=corps('PB-P18'),corps('PB-B01'); H=(-3.3,5.95); ARM=math.hypot(14.5-H[0],14.5-2.4-H[1])
 def centre(d):   # centre of the roller (a, h) when it is pressed d past the click
     t=math.asin((14.5-2.4-H[1]-d)/ARM); return H[0]+ARM*math.cos(t),H[1]+ARM*math.sin(t)
 AS=math.radians(-128); R=45+14.5-.7; c,n=math.cos(AS),math.sin(AS); alt=lambda a,h:(14+R*c+14.5*n-n*a-c*h,62.5+R*n-14.5*c+c*a-n*h)
@@ -19,5 +19,5 @@ def seuil(f,a,b):   # angle where the roller, held at the click, starts to touch
         if (f(c)[1]>1e-6)==s: a=c
         else: b=c
     return (a+b)/2
-print('SEUIL altitude basse',round(seuil(lambda q:jeu_alt(q,0),24,19.7),3),'(prévu 20,446)'); print('SEUIL altitude haute',round(seuil(lambda q:jeu_alt(q,0),60,65.3),3),'(prévu 64,675)')
-print('SEUIL AZ+',round(seuil(lambda q:jeu_az(q,0,True),-6,-8.29),3),'(prévu -7,810)'); print('SEUIL AZ-',round(seuil(lambda q:jeu_az(q,-.5,False),5.5,8.29),3),'(prévu 7,646)')
+print('altitude, low switch',round(seuil(lambda q:jeu_alt(q,0),24,19.7),3),'(expected 20.446)'); print('altitude, high switch',round(seuil(lambda q:jeu_alt(q,0),60,65.3),3),'(expected 64.675)')
+print('azimuth +',round(seuil(lambda q:jeu_az(q,0,True),-6,-8.29),3),'(expected -7.810)'); print('azimuth -',round(seuil(lambda q:jeu_az(q,-.5,False),5.5,8.29),3),'(expected 7.646)')
