@@ -48,7 +48,7 @@ Prototypes: never made, never tested.
 |---|---|
 | [hardware/step/v2.1](../hardware/step/v2.1) | Kit v2.1: base flange, cable tube, connector cover, inlet fuse box with its roof and its cap, two sizes of the cradle of the fuse board, wire guard, two spacers for the assembly, insulating sheet, complete kit |
 | [hardware/drawings/v2.1](../hardware/drawings/v2.1) | Kit v2.1: two-page plan of the base flange for the workshop, in English and in French |
-| [hardware/pcb/v2.1](../hardware/pcb/v2.1/README.md) | Kit v2.1: fuse board, and small board of the inlet fuse |
+| [hardware/pcb/v2.1](../hardware/pcb/v2.1/README.md) | Kit v2.1: fuse board, small board of the inlet fuse, and IN1 plug board |
 | [hardware/step/v2.2](../hardware/step/v2.2) | Kit v2.2: saddle, stop plate, cable tube, trial tube, connector drawer, complete kit |
 | [hardware/drawings/v2.2](../hardware/drawings/v2.2) | Kit v2.2: two-page plan of the saddle for the workshop, in English and in French |
 | [hardware/pcb/v2.2](../hardware/pcb/v2.2/README.md) | Kit v2.2: 12 V board and USB board of the saddle, and link board (also for v2.5) |

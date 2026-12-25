@@ -1,0 +1,5 @@
+PROTOTYPE: computed values, nothing measured.
+5 A, copper 35 um at 70 C, grid of 0.05 mm
++12V_IN  drop 8.7 mV, loss 44 mW, busiest via 0.87 A, density under 2.2 A/mm over 99 % of the copper: like a long track of 2.3 mm, + 13 K
+GND      drop 5.6 mV, loss 28 mW, busiest via 0.33 A, density under 1.9 A/mm over 99 % of the copper: like a long track of 2.7 mm, + 11 K
+Copper loss 71 mW in all at 5 A, 26 mW at 3 A

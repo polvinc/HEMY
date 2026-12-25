@@ -164,6 +164,8 @@ Wire 4 is the only + wire behind the inlet that F3 does not protect: do not make
 
 With wires 11 and 12 plugged in, open the top plate by **60 mm** at most, like a door with its hinge on the saddle side (calculated). To open it more, first unplug the supply, free the wires from their clip, under the screw of the Teensy, then unplug the IN1 plug.
 
+**With the [IN1 plug board](in1-plug.md)** (option, prototype), wires 11 and 12 are another lead: 20 AWG, 110 mm, without capacitors, because they are on the board. Follow its page.
+
 ### Saddle, 12 V (kit v2.2)
 
 | No. | Wire | From | To | Cut to | Heat-shrink | Fuse |

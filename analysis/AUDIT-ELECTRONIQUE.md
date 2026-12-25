@@ -61,14 +61,14 @@ HEMY relie cette broche au Teensy (réseaux `M1_M4` et `M2_M4`, broches 32 et 26
 | E13 | Bouton de programmation du Teensy (broche 11) non câblé | Connu |
 | E14 | Deux prises USB en parallèle, sans commutateur : la prise de la carte ne marche plus avec le faisceau de platine | Connu. Le mode 12 Mbit/s contourne le problème, jamais essayé. La [carte de liaison](../hardware/pcb/v2.2/linkboard/README.md) le supprime, par calcul : jamais fabriquée |
 | E15 | USB sans condensateur ni écrêteur sur le 5 V ; ancienne platine PCB5_2 sans aucune protection contre l'électricité statique | La carte USB v2.2 corrige la platine. **Nouveau** pour la carte principale |
-| E16 | IN1 : connecteur au pas de 2,54 mm, sans détrompeur ni verrou, jusqu'à 3 A. La même fiche entre dans U13 et H2, donc vers le Teensy | Connu |
+| E16 | IN1 : connecteur au pas de 2,54 mm, sans détrompeur ni verrou, jusqu'à 3 A. La même fiche entre dans U13 et H2, donc vers le Teensy | Connu. La [carte-fiche IN1](../hardware/pcb/v2.1/in1-plug/README.md) le supprime, par calcul : jamais fabriquée |
 | E17 | Ancienne platine et ancienne bride : pistes de 1 mm, sortie sans fusible, +12 V voisin de D+ et D− | Connu (S10), traité par v2.1 et v2.2 |
 
 ## 4. Les cartes qui manquent pour les kits
 
 | Kit | Cartes présentes | Ce qui manque |
 |---|---|---|
-| v2.1 | Carte à fusibles, fusible d'entrée | **Carte d'entrée IN1** (C) |
+| v2.1 | Carte à fusibles, fusible d'entrée, et depuis le 25/12/2026 carte-fiche IN1 (C) | Rien |
 | v2.2 | 12 V, USB-C | **Adaptateur USB** (B) : le kit reprend celui de la v2.0 |
 | v2.3 | – | Rien |
 | v2.4 | **aucune** | **Carte de commande** (A) |
@@ -117,6 +117,8 @@ Deux besoins au même endroit : U13 (USB) et H1 (capteurs) sont à **3,8 mm** l'
 Aujourd'hui, les condensateurs de 100 µF et 10 µF sont soudés en l'air sur le câble, derrière une fiche sans détrompeur qui peut détruire la carte principale si elle est inversée.
 
 **Carte proposée :** elle s'enfiche sur IN1 et porte les deux condensateurs et un connecteur à détrompeur et verrou. Le sens ne se contrôle alors qu'une fois, au montage.
+
+**Dessinée le 25/12/2026 :** la [carte-fiche IN1](../hardware/pcb/v2.1/in1-plug/README.md), 14,6 × 15,2 mm. Le connecteur est un Molex Pico-Lock de 2,6 mm de haut : les connecteurs courants, plus hauts, n'entrent pas au-dessus du moteur AD. Cinq broches de détrompage arrêtent la carte si elle est à l'envers, décalée, ou présentée sur U13 ou H2. Reste un trou : elle peut entrer dans le support vide d'un driver de moteur. Le condensateur fait 47 µF au lieu de 100 µF, faute de place. Tout est calculé, rien n'est fabriqué.
 
 ### D. Carte principale et carte frein corrigées
 

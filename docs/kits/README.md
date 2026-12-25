@@ -24,6 +24,8 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 
 **Option for v2.2 and v2.5:** the [link board](link-board.md), a prototype, keeps both USB sockets usable and gives plugs to the home sensors.
 
+**Option for v2.1:** the [IN1 plug board](in1-plug.md), a prototype, gives the 12 V lead of the main board a plug that cannot go in the wrong way.
+
 ## Which kit first?
 
 - **Settings of v2.3 first:** they are free, need no part, and you can go back in two minutes.

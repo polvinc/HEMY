@@ -1,0 +1,14 @@
+** Drc report for in1plug.kicad_pcb **
+** Created on 2026-12-25T12:25:11 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint doesn't match symbol's footprint filters
+
+** End of Report **

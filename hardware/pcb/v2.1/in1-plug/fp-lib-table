@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "in1plug")(type "KiCad")(uri "${KIPRJMOD}/in1plug.pretty")(options "")(descr "Footprints of this board"))
+  (lib (name "Capacitor_SMD")(type "KiCad")(uri "${KICAD10_FOOTPRINT_DIR}/Capacitor_SMD.pretty")(options "")(descr ""))
+)

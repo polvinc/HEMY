@@ -1,6 +1,8 @@
-# Boards of kit v2.1 – fuse board and inlet fuse board
+# Boards of kit v2.1 – fuse board, inlet fuse board and IN1 plug board
 
 Two boards for the [v2.1 base flange kit](../../../docs/kits/v2.1-base-flange.md). The fuse board sits in a printed cradle, behind the bottom plate of the mount. The inlet fuse board is very small: it sits in a printed box on the side of the base flange, right behind the power inlet.
+
+A third board, the [IN1 plug board](in1-plug/README.md), is an option. It gives the lead of the fuse board a plug that cannot go into `IN1` the wrong way round. It has its own notes: the rest of this page is about the first two boards.
 
 > [!IMPORTANT]
 > **Prototypes: never made, never tested.** The design rules, the wiring and the fit in the printed parts were checked on the files only. Both boards carry up to 10.5 A: have them reviewed by a qualified person before you use them. Order a few bare boards first, print them at 1:1 and lay the real parts on the print.
@@ -35,7 +37,7 @@ F0 and F3 have the same value: in a short circuit either one can blow, or both.
 1. Ask for 2 oz copper in words, for both boards. With 1 oz, the input track of the fuse board would heat by about 27 °C instead of 9 °C at 10.5 A.
 2. On the inlet fuse board, only 0.30 mm of copper is left around the two wire holes, on the side of the board edge. Ask the board maker to accept it.
 3. Buy one Keystone 3549-2 fuse holder, one Keystone 3568-15 fuse holder and one Pololu 5388 module first, and lay them on a 1:1 print.
-4. The two capacitors, 100 µF and 10 µF, go neither on the fuse board nor on the main board. Solder them on the lead between the two, next to the IN1 plug. The [guide of the kit](../../../docs/kits/v2.1-base-flange.md#fuse-board) says how, and gives the lengths of the wires.
+4. The two capacitors, 100 µF and 10 µF, go neither on the fuse board nor on the main board. Solder them on the lead between the two, next to the IN1 plug. The [guide of the kit](../../../docs/kits/v2.1-base-flange.md#fuse-board) says how, and gives the lengths of the wires. With the IN1 plug board, both capacitors are on that board.
 
 ## Check first
 

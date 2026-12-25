@@ -1,0 +1,8 @@
+Designator,Quantity,Comment,Maker,Maker reference,Footprint,LCSC Part #,Side,Note
+D1,1,SS54,MDD,SS54,SMA,C22452,back,"Schottky diode 40 V 5 A. Band (cathode) on the side of the white line and of K3"
+C1,1,47uF 35V,Panasonic,EEEFT1V470AR,5 mm can 5.8 mm high,C193627,back,"Electrolytic. Black mark = minus, on the side of C2. No other height: 6.1 mm at most"
+C2,1,10uF 50V,TDK,CGA5L1X7R1H106KT0Y0N,1206,C531431,back,"Ceramic X7R. Same size and value: C5449000"
+J2,1,205338-0002,Molex,2053380002,Pico-Lock 2.00 mm side entry,C17575002,front,"Soldered by hand"
+J1,1,TSW-102-07-G-S,Samtec,TSW-102-07-G-S,1x2 through hole,C7402729,back,"Gold-plated pins, 5.84 mm long. Soldered by hand"
+"K2,K3",2,PZ254V-11-02P,XFCN,PZ254V-11-02P,1x2 through hole,C492401,back,"Key pins, 6.1 mm: never shorter than the pins of J1, but the pin of K2 farthest from K3 is cut to 3 mm. Soldered by hand"
+K1,1,PZ254V-11-01P,XFCN,PZ254V-11-01P,1x1 through hole,C492400,back,"Key pin, 6 mm: never shorter than the pins of J1. Soldered by hand"

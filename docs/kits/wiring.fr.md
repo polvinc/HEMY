@@ -164,6 +164,8 @@ Le fil 4 est le seul fil + derrière la prise que F3 ne protège pas : ne le fa
 
 Avec les fils 11 et 12 branchés, ouvrez la plaque supérieure de **60 mm** au plus, comme une porte, charnière du côté platine (calculé). Pour l'ouvrir plus, débranchez d'abord l'alimentation, sortez les fils de leur attache, sous la vis du Teensy, puis débranchez la fiche de IN1.
 
+**Avec la [carte-fiche IN1](in1-plug.fr.md)** (option, prototype), les fils 11 et 12 sont un autre câble : 20 AWG, 110 mm, sans condensateurs, car ils sont sur la carte. Suivez sa page.
+
 ### Platine, 12 V (kit v2.2)
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |

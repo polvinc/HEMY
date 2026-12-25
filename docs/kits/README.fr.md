@@ -24,6 +24,8 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 
 **Option pour le v2.2 et le v2.5 :** la [carte de liaison](link-board.fr.md), un prototype, garde les deux prises USB utilisables et donne des fiches aux capteurs.
 
+**Option pour le v2.1 :** la [carte-fiche IN1](in1-plug.fr.md), un prototype, donne au câble 12 V de la carte principale une fiche qui ne peut pas entrer à l'envers.
+
 ## Par quel kit commencer ?
 
 - **D'abord les réglages du v2.3 :** ils sont gratuits, ne demandent aucune pièce, et vous pouvez revenir en arrière en deux minutes.
