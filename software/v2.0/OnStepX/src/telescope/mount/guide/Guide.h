@@ -58,6 +58,12 @@ class Guide {
     // stop both axes of guide
     void stop();
 
+    // HEMY: time limit of a move in ms, 0 for none, made shorter if the axis would turn by more than GUIDE_ANGLE_LIMIT
+    unsigned long angleTimeLimit(float rate, unsigned long timeLimit);
+
+    // HEMY: end a pulse now, so that a goto, a park or a faster move can start
+    void stopPulseGuides();
+
     // abort both axes of guide
     void abort();
 

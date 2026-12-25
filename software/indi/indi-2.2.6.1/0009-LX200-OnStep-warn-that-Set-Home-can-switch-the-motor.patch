@@ -1,0 +1,106 @@
+From 236d94b40d0707b5c144709f52ffdaecae01a2fd Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:51:36 +0100
+Subject: [PATCH 09/14] LX200 OnStep: warn that Set Home can switch the motors
+ off
+
+Home "Set" sends :hF#. OnStep then stops tracking, takes the current
+position as home, clears its alignment and switches the motors off
+(OnStepX: with MOUNT_ENABLE_IN_STANDBY OFF, the usual setting). On a
+mount without a brake, a telescope that is out of balance can then turn
+on its own. The driver said nothing about it.
+
+Log a warning. OnStep refuses :hF# while the mount moves: read its last
+command error (:GE#, OnStep since 3.8 and OnStepX) and report that
+refusal instead of a success. An older OnStep has no such command: there
+a refusal can't be seen.
+
+Source: Home.command.cpp and Home::reset() of OnStepX, setHome() in
+Home.ino of OnStep 3.16 and 4.24.
+
+test_lx200_onstep: setHomeWarnsAboutTheMotors (fails without this change).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/telescope/lx200_OnStep.cpp | 12 +++++++++
+ test/drivers/test_lx200_onstep.cpp | 41 ++++++++++++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+
+diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
+index dcd0d06..4170b1c 100644
+--- a/drivers/telescope/lx200_OnStep.cpp
++++ b/drivers/telescope/lx200_OnStep.cpp
+@@ -5931,9 +5931,21 @@ IPState LX200_OnStep::ExecuteHomeAction(TelescopeHomeAction action)
+         }
+ 
+         case HOME_SET:
++        {
+             if(!sendOnStepCommandBlind(":hF#"))
+                 return IPS_ALERT;
++            const struct timespec timeout = {0, 100000000L};
++            nanosleep(&timeout, nullptr);
++            const char *reason = refusalReason();
++            if (reason != nullptr)
++            {
++                LOGF_ERROR("OnStep refused to set the home position: %s.", reason);
++                return IPS_ALERT;
++            }
++            LOG_WARN("The current position is now the home position. OnStep stopped tracking, cleared its alignment and "
++                     "may have switched the motors off: an axis that is out of balance can now turn on its own.");
+             return IPS_OK;
++        }
+ 
+         default:
+             return IPS_ALERT;
+diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
+index 6f2d74f..a039ba4 100644
+--- a/test/drivers/test_lx200_onstep.cpp
++++ b/test/drivers/test_lx200_onstep.cpp
+@@ -1562,6 +1562,47 @@ TEST(LX200OnStepTest, sensorHomingIsShownAsMotion)
+     }
+ }
+ 
++// Set Home (:hF#) makes OnStep stop tracking and, depending on its configuration, switch the motors off. The user must be
++// told. OnStep refuses it while the mount moves (22 = CE_MOUNT_IN_MOTION, CE_SLEW_IN_MOTION in OnStepX), or without a detail
++// (13 = CE_GOTO_FAIL, 23 = CE_SLEW_ERR_UNSPECIFIED). Each version that has :GE# tells it.
++TEST(LX200OnStepTest, setHomeWarnsAboutTheMotors)
++{
++    for (const auto &code : {std::string("00#"), std::string("22#"), std::string("13#"), std::string("23#")})
++    {
++        FakeOnStep mount;
++        ASSERT_GE(mount.driverFD(), 0);
++        mount.setReply(":GE#", code);
++        mount.setReply(":hF#", "");
++        OnStepUnderTest driver(mount.driverFD());
++        driver.setVersion(OSV_OnStepX);
++
++        PublishedStates published;
++        ASSERT_TRUE(driver.requestSwitch("TELESCOPE_HOME", "SET"));
++        std::vector<std::string> states = published.homeStates();
++        ASSERT_FALSE(states.empty());
++        EXPECT_EQ(states.back(), code == "00#" ? "Ok" : "Alert") << ":GE# answered with " << code;
++        EXPECT_EQ(published.text().find("motors off") != std::string::npos, code == "00#");
++        EXPECT_EQ(published.text().find("no detail given") != std::string::npos, code == "13#" || code == "23#");
++    }
++    for (const auto &version : VERSIONS)
++    {
++        FakeOnStep mount;
++        ASSERT_GE(mount.driverFD(), 0);
++        mount.setReply(":GE#", "22#");
++        mount.setReply(":hF#", "");
++        OnStepUnderTest driver(mount.driverFD());
++        driver.setVersion(version.version, version.number);
++
++        PublishedStates published;
++        ASSERT_TRUE(driver.requestSwitch("TELESCOPE_HOME", "SET"));
++        std::vector<std::string> states = published.homeStates();
++        ASSERT_FALSE(states.empty());
++        EXPECT_EQ(states.back(), version.tellsWhy ? "Alert" : "Ok") << "version " << version.number;
++        EXPECT_EQ(published.text().find("home position: the mount is moving") != std::string::npos, version.tellsWhy);
++        EXPECT_EQ(mount.received(":GE#"), version.tellsWhy ? 1 : 0) << "version " << version.number;
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+     // Never touch the user's real ~/.indi (park data is written to $HOME/.indi).

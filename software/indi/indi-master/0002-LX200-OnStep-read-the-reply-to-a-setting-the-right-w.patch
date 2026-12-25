@@ -1,0 +1,365 @@
+From ca7f1f221fff60f6d19ccce1df582f785bb7db3a Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:45:51 +0100
+Subject: [PATCH 02/14] LX200 OnStep: read the reply to a setting the right way
+ round
+
+sendOnStepCommand() returns true when OnStep refused the command ('0').
+Meridian Auto Flip, Pause at Home and Preferred Pier Side took that for
+a success. An accepted setting came back busy with no button selected, a
+refused one came back as accepted.
+
+Backlash and Minutes Past Meridian tested the reply correctly, but set
+the property to Ok just after the alert.
+
+A refused setting now ends in Alert with a message. For the three
+switches only '1' counts as accepted, so a mount that does not answer
+gives an alert too. The next status poll shows the value OnStep really
+has, as before. The commands are the same.
+
+test_lx200_onstep: settingRepliesAreReadTheRightWay and
+refusedMeridianLimitStaysAnError (both fail without this change).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/telescope/lx200_OnStep.cpp | 54 ++++++++++++-------
+ drivers/telescope/lx200_OnStep.h   |  2 +
+ test/drivers/test_lx200_onstep.cpp | 84 +++++++++++++++++++++++++++++-
+ 3 files changed, 118 insertions(+), 22 deletions(-)
+
+diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
+index b298d6b..5c12aa2 100644
+--- a/drivers/telescope/lx200_OnStep.cpp
++++ b/drivers/telescope/lx200_OnStep.cpp
+@@ -919,11 +919,11 @@ bool LX200_OnStep::ISNewNumber(const char *dev, const char *name, double values[
+             if (nset == 2)
+             {
+                 char cmd[CMD_MAX_LEN] = {0};
++                bool refused = false;
+                 snprintf(cmd, 9, ":$BD%d#", (int)bklshdec);
+                 if (sendOnStepCommand(cmd))
+                 {
+-                    BacklashNP.setState(IPS_ALERT);
+-                    BacklashNP.apply();
++                    refused = true;
+                     LOG_ERROR("Error Backlash DEC limit.");
+                 }
+                 const struct timespec timeout = {0, 100000000L};
+@@ -931,14 +931,13 @@ bool LX200_OnStep::ISNewNumber(const char *dev, const char *name, double values[
+                 snprintf(cmd, 9, ":$BR%d#", (int)bklshra);
+                 if (sendOnStepCommand(cmd))
+                 {
+-                    BacklashNP.setState(IPS_ALERT);
+-                    BacklashNP.apply();
++                    refused = true;
+                     LOG_ERROR("Error Backlash RA limit.");
+                 }
+ 
+                 BacklashNP[0].setValue(bklshdec);
+                 BacklashNP[1].setValue(bklshra);
+-                BacklashNP.setState(IPS_OK);
++                BacklashNP.setState(refused ? IPS_ALERT : IPS_OK);
+                 BacklashNP.apply();
+                 return true;
+             }
+@@ -1025,11 +1024,11 @@ bool LX200_OnStep::ISNewNumber(const char *dev, const char *name, double values[
+         if (nset == 2)
+         {
+             char cmd[CMD_MAX_LEN] = {0};
++            bool refused = false;
+             snprintf(cmd, 20, ":SXE9,%d#", (int) minPMEast);
+             if (sendOnStepCommand(cmd))
+             {
+-                minutesPastMeridianNP.setState(IPS_ALERT);
+-                minutesPastMeridianNP.apply();
++                refused = true;
+                 LOG_ERROR("Error minutesPastMeridian East.");
+             }
+             const struct timespec timeout = {0, 100000000L};
+@@ -1037,14 +1036,13 @@ bool LX200_OnStep::ISNewNumber(const char *dev, const char *name, double values[
+             snprintf(cmd, 20, ":SXEA,%d#", (int) minPMWest);
+             if (sendOnStepCommand(cmd))
+             {
+-                minutesPastMeridianNP.setState(IPS_ALERT);
+-                minutesPastMeridianNP.apply();
++                refused = true;
+                 LOG_ERROR("Error minutesPastMeridian West.");
+             }
+ 
+             minutesPastMeridianNP[0].setValue(minPMEast);
+             minutesPastMeridianNP[1].setValue(minPMWest);
+-            minutesPastMeridianNP.setState(IPS_OK);
++            minutesPastMeridianNP.setState(refused ? IPS_ALERT : IPS_OK);
+             minutesPastMeridianNP.apply();
+             return true;
+         }
+@@ -1409,7 +1407,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+ 
+             if (AutoFlipSP[0].getState() == ISS_ON)
+             {
+-                if (sendOnStepCommand(":SX95,0#"))
++                if (sendOnStepSetting(":SX95,0#", "Meridian Auto Flip"))
+                 {
+                     AutoFlipSP.setState(IPS_OK);
+                     AutoFlipSP.apply("Auto Meridian Flip OFF");
+@@ -1418,15 +1416,16 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+             }
+             if (AutoFlipSP[1].getState() == ISS_ON)
+             {
+-                if (sendOnStepCommand(":SX95,1#"))
++                if (sendOnStepSetting(":SX95,1#", "Meridian Auto Flip"))
+                 {
+                     AutoFlipSP.setState(IPS_OK);
+                     AutoFlipSP.apply("Auto Meridian Flip ON");
+                     return true;
+                 }
+             }
++            // Not accepted. The next status poll shows the setting OnStep really has.
+             AutoFlipSP.reset();
+-            //AutoFlipSP.setState(IPS_IDLE);
++            AutoFlipSP.setState(IPS_ALERT);
+             AutoFlipSP.apply();
+             return true;
+         }
+@@ -1438,7 +1437,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+ 
+             if (HomePauseSP[0].getState() == ISS_ON)
+             {
+-                if (sendOnStepCommand(":SX98,0#"))
++                if (sendOnStepSetting(":SX98,0#", "Pause at Home"))
+                 {
+                     HomePauseSP.setState(IPS_OK);
+                     HomePauseSP.apply("Home Pause OFF");
+@@ -1447,7 +1446,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+             }
+             if (HomePauseSP[1].getState() == ISS_ON)
+             {
+-                if (sendOnStepCommand(":SX98,1#"))
++                if (sendOnStepSetting(":SX98,1#", "Pause at Home"))
+                 {
+                     HomePauseSP.setState(IPS_OK);
+                     HomePauseSP.apply("Home Pause ON");
+@@ -1456,7 +1455,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+             }
+             if (HomePauseSP[2].getState() == ISS_ON)
+             {
+-                if (sendOnStepCommand(":SX99,1#"))
++                if (sendOnStepSetting(":SX99,1#", "Pause at Home"))
+                 {
+                     HomePauseSP.reset();
+                     HomePauseSP.setState(IPS_OK);
+@@ -1465,7 +1464,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+                 }
+             }
+             HomePauseSP.reset();
+-            HomePauseSP.setState(IPS_IDLE);
++            HomePauseSP.setState(IPS_ALERT);
+             HomePauseSP.apply();
+             return true;
+         }
+@@ -1515,7 +1514,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+ 
+             if (PreferredPierSideSP[0].getState() == ISS_ON) //West
+             {
+-                if (sendOnStepCommand(":SX96,W#"))
++                if (sendOnStepSetting(":SX96,W#", "Preferred Pier Side"))
+                 {
+                     PreferredPierSideSP.setState(IPS_OK);
+                     PreferredPierSideSP.apply("Preferred Pier Side: West");
+@@ -1524,7 +1523,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+             }
+             if (PreferredPierSideSP[1].getState() == ISS_ON) //East
+             {
+-                if (sendOnStepCommand(":SX96,E#"))
++                if (sendOnStepSetting(":SX96,E#", "Preferred Pier Side"))
+                 {
+                     PreferredPierSideSP.setState(IPS_OK);
+                     PreferredPierSideSP.apply("Preferred Pier Side: East");
+@@ -1533,7 +1532,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+             }
+             if (PreferredPierSideSP[2].getState() == ISS_ON) //Best
+             {
+-                if (sendOnStepCommand(":SX96,B#"))
++                if (sendOnStepSetting(":SX96,B#", "Preferred Pier Side"))
+                 {
+                     PreferredPierSideSP.setState(IPS_OK);
+                     PreferredPierSideSP.apply("Preferred Pier Side: Best");
+@@ -1541,6 +1540,7 @@ bool LX200_OnStep::ISNewSwitch(const char *dev, const char *name, ISState *state
+                 }
+             }
+             PreferredPierSideSP.reset();
++            PreferredPierSideSP.setState(IPS_ALERT);
+             PreferredPierSideSP.apply();
+             return true;
+         }
+@@ -3588,6 +3588,20 @@ bool LX200_OnStep::sendOnStepCommandBlind(const char *cmd)
+     return 1;
+ }
+ 
++bool LX200_OnStep::sendOnStepSetting(const char *cmd, const char *setting)
++{
++    char response[RB_MAX_LEN] = {0};
++    const int res = getCommandSingleCharResponse(PortFD, response, cmd);
++    if (res > 0 && response[0] == '1')
++        return true;
++
++    if (res > 0)
++        LOGF_ERROR("OnStep refused the %s setting.", setting);
++    else
++        LOGF_ERROR("No answer from OnStep to the %s setting. Check the connection.", setting);
++    return false;
++}
++
+ bool LX200_OnStep::hasCommandErrors() const
+ {
+     switch (OnStepMountVersion)
+diff --git a/drivers/telescope/lx200_OnStep.h b/drivers/telescope/lx200_OnStep.h
+index 56fd993..003ceea 100644
+--- a/drivers/telescope/lx200_OnStep.h
++++ b/drivers/telescope/lx200_OnStep.h
+@@ -292,6 +292,8 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public
+         // Reset slew rate labels
+         void initSlewRates();
+ 
++        // Send a setting. True only if OnStep accepted it ('1'). A refusal ('0') and a missing answer are logged.
++        bool sendOnStepSetting(const char *cmd, const char *setting);
+         // From version 3.8 on (October 2019) and in OnStepX, OnStep keeps the errors of a command apart, for example of a goto
+         // that it refused. They have their own command, :GE#, and no code in :GU# any more. False if the version is unknown.
+         bool hasCommandErrors() const;
+diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
+index 3674979..e05686d 100644
+--- a/test/drivers/test_lx200_onstep.cpp
++++ b/test/drivers/test_lx200_onstep.cpp
+@@ -113,6 +113,13 @@ class FakeOnStep
+             return m_RateCommands;
+         }
+ 
++        // Answer a command, given with its ':' and '#', with this text instead of the usual one.
++        void setReply(const std::string &command, const std::string &answer)
++        {
++            std::lock_guard<std::mutex> lock(m_Mutex);
++            m_Replies[command] = answer;
++        }
++
+         // Leave the next n :GU# requests unanswered, as a real controller sometimes does right after :MS#.
+         void dropStatusReplies(int n)
+         {
+@@ -165,7 +172,9 @@ class FakeOnStep
+             std::string answer;
+             {
+                 std::lock_guard<std::mutex> lock(m_Mutex);
+-                if (command == ":GU#" && m_DropStatusReplies > 0)
++                if (m_Replies.count(command))
++                    answer = m_Replies[command];
++                else if (command == ":GU#" && m_DropStatusReplies > 0)
+                     m_DropStatusReplies--;
+                 else if (command == ":GU#")
+                     answer = m_Status + "#";
+@@ -222,6 +231,7 @@ class FakeOnStep
+         int m_HomeRequests {0};
+         std::vector<std::string> m_RateCommands;
+         int m_DropStatusReplies {0};
++        std::map<std::string, std::string> m_Replies;
+ };
+ 
+ class OnStepUnderTest : public LX200_OnStep
+@@ -305,6 +315,24 @@ class OnStepUnderTest : public LX200_OnStep
+             m_HomeTimeoutSeconds = seconds;
+         }
+ 
++        // Turn on one element of any switch property the way a client does it.
++        bool requestSwitch(const char *property, const std::string &element)
++        {
++            ISState states[1] = {ISS_ON};
++            std::vector<char> elementName(element.begin(), element.end());
++            elementName.push_back('\0');
++            char *names[1] = {elementName.data()};
++            return ISNewSwitch(getDeviceName(), property, states, names, 1);
++        }
++
++        bool requestMinutesPastMeridian(double east, double west)
++        {
++            double values[2] = {east, west};
++            char east_name[] = "East", west_name[] = "West";
++            char *names[2] = {east_name, west_name};
++            return ISNewNumber(getDeviceName(), "Minutes Past Meridian", values, names, 2);
++        }
++
+         // The version as getBasicData() finds it. The number is the answer to :GVN#, for example "3.16q".
+         void setVersion(OnStepVersion version, const char *number = "")
+         {
+@@ -353,7 +381,6 @@ class PublishedStates
+             return states("setSwitchVector", "TELESCOPE_HOME");
+         }
+ 
+-    private:
+         std::vector<std::string> states(const std::string &vector, const std::string &property)
+         {
+             restore();
+@@ -371,6 +398,7 @@ class PublishedStates
+             return states;
+         }
+ 
++    private:
+         void restore()
+         {
+             if (m_SavedStdout < 0)
+@@ -927,6 +955,58 @@ TEST(LX200OnStepTest, errorTextsFollowTheVersion)
+     }
+ }
+ 
++// OnStep answers '1' to an accepted setting and '0' to a refused one. The driver tested these replies the wrong way round.
++// Without any answer nobody knows: that must not be shown as accepted.
++TEST(LX200OnStepTest, settingRepliesAreReadTheRightWay)
++{
++    FakeOnStep mount;
++    ASSERT_GE(mount.driverFD(), 0);
++    OnStepUnderTest driver(mount.driverFD());
++
++    const std::vector<std::vector<std::string>> settings =
++    {
++        {"AutoFlip", "1", ":SX95,0#"},
++        {"AutoFlip", "2", ":SX95,1#"},
++        {"HomePause", "1", ":SX98,0#"},
++        {"HomePause", "2", ":SX98,1#"},
++        {"HomePause", "3", ":SX99,1#"},
++        {"Preferred Pier Side", "1", ":SX96,W#"},
++        {"Preferred Pier Side", "2", ":SX96,E#"},
++        {"Preferred Pier Side", "3", ":SX96,B#"},
++    };
++    for (const auto &setting : settings)
++    {
++        for (const auto &reply : {std::string("1"), std::string("0"), std::string()})
++        {
++            mount.setReply(setting[2], reply);
++            PublishedStates published;
++            driver.requestSwitch(setting[0].c_str(), setting[1]);
++            std::vector<std::string> states = published.states("setSwitchVector", setting[0]);
++            ASSERT_FALSE(states.empty()) << setting[2];
++            EXPECT_EQ(states.back(), reply == "1" ? "Ok" : "Alert") << setting[2] << " answered with '" << reply << "'";
++        }
++    }
++}
++
++// A refused meridian limit must not end as accepted, also when only the first of the two commands is refused.
++TEST(LX200OnStepTest, refusedMeridianLimitStaysAnError)
++{
++    FakeOnStep mount;
++    ASSERT_GE(mount.driverFD(), 0);
++    OnStepUnderTest driver(mount.driverFD());
++
++    for (const auto &east : {std::string("1"), std::string("0")})
++    {
++        mount.setReply(":SXE9,20#", east);
++        mount.setReply(":SXEA,30#", "1");
++        PublishedStates published;
++        driver.requestMinutesPastMeridian(20, 30);
++        std::vector<std::string> states = published.states("setNumberVector", "Minutes Past Meridian");
++        ASSERT_FALSE(states.empty());
++        EXPECT_EQ(states.back(), east == "1" ? "Ok" : "Alert");
++    }
++}
++
+ int main(int argc, char **argv)
+ {
+     // Never touch the user's real ~/.indi (park data is written to $HOME/.indi).

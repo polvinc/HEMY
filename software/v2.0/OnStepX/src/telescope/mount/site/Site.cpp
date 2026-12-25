@@ -25,13 +25,21 @@ IRAM_ATTR void clockTickWrapper() { fracLAST++; }
 #if TIME_LOCATION_SOURCE == GPS
   void gpsCheck() {
     if (site.tls->isReady()) {
+      // HEMY: Ekos gave the date and time and the mount is in use (motors on): another place and time now would move
+      // the coordinates under a running session, so keep those of Ekos
+      if (site.isDateTimeReady() && mount.isEnabled()) {
+        VLF("MSG: Mount, GPS is ready but the mount is in use, keeping date/time and site");
+        tasks.setDurationComplete(tasks.getHandleByName("gpsChk"));
+        return;
+      }
+
       VLF("MSG: Mount, getting site from GPS");
       double latitude, longitude;
       float elevation;
       site.tls->getSite(latitude, longitude, elevation);
       site.location.latitude = degToRad(latitude);
       site.location.longitude = degToRad(longitude);
-      site.location.elevation = degToRad(elevation);
+      site.location.elevation = elevation;                     // HEMY: in meters, as :Gv# and :Sv#
       strcpy(site.location.name, "GPS");
       site.updateLocation();
       if (mount.isHome()) home.init();
@@ -47,7 +55,7 @@ IRAM_ATTR void clockTickWrapper() { fracLAST++; }
         site.updateTLS();
       } else {
         VLF("MSG: Mount, GPS timed out getting date/time from GPS");
-        initError.tls = true; 
+        if (!site.isDateTimeReady()) initError.tls = true;     // HEMY
       }
 
       VLF("MSG: Mount, stopping GPS monitor task");
@@ -59,7 +67,7 @@ IRAM_ATTR void clockTickWrapper() { fracLAST++; }
       tasks.setDurationComplete(tasks.getHandleByName("gpsChk"));
       VLF("WRN: TLS, GPS timed out stopping GPS polling task");
       tasks.setDurationComplete(tasks.getHandleByName("gpsPoll"));
-      initError.tls = true; 
+      if (!site.isDateTimeReady()) initError.tls = true;       // HEMY: no error when Ekos already gave the date and time
     }
   }
 #endif
@@ -438,8 +446,9 @@ bool Site::strToDate(char *ymd, GregorianDate *date) {
   if (!convert.atoi2(d, &temp.day, false)) return false;
   if (*ymd++ != '/') return false;
 
+  bool longYear = strlen(ymd) == 4;                            // HEMY: ymd points to the year here, not to the whole date
   y[0] = *ymd++; y[1] = *ymd++; y[2] = 0;
-  if (strlen(ymd) == 10) { y[2] = *ymd++; y[3] = *ymd++;  y[4] = 0; }
+  if (longYear) { y[2] = *ymd++; y[3] = *ymd++;  y[4] = 0; }
   if (!convert.atoi2(y, &temp.year, false)) return false;
   if (temp.year < 100) { if (temp.year > 20) temp.year += 2000; else temp.year += 2100; }
 

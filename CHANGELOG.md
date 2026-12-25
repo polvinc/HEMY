@@ -19,11 +19,13 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - [Controller guide](docs/kits/v2.4-controller.md) for the two motors, and [options](docs/kits/v2.4-options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
   - Motor kit with three [end switches](docs/kits/v2.4-controller.md#end-switches), for both ends of both axes. They are meant to cut the 12 V of the motors before the metal stops, through a relay in the controller box, and only a START button brings it back. New printed parts P15 to P18, belt cover P05 and controller box changed (box now 180 mm long). Calculated, never built or tested.
   - Dust cover P07: its fin is 0.4 mm shorter, because it touched the pinch screw of the nut B08 in the model.
-  - Warning before the parts list of the motor kit: the public firmware is written for a board V1.3, and the maker's page shows a V1.0. Ask for the version before you buy.
-  - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 810 EUR with motors and end switches. The firmware for its motors is not written.
+  - [Firmware for its two motors](software/v2.4/PolarBase/README.md), a fork of OAPA 1.3.7: soft limits, moves that always end from the same side against the dead zone, no current at rest, refusal to move when the position is not known, Wi-Fi network with a key. The page of the board and a small program give it its orders. **Compiled for the boards V1.3 and V1.0, tried in a simulator with the real driver of KStars 3.8.6, never run on a real board.** Ask for the version of the board before you buy.
+  - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 810 EUR with motors and end switches.
   - It does **not** raise the payload of the mount.
 - Design of a [link board](docs/kits/link-board.md) for kits v2.2 and v2.5. It replaces the USB adapter PCB09: both USB sockets stay usable, with priority to the main board, the USB cable of the saddle and the home sensors have plugs, and a small resettable fuse protects the USB ground. Schematic, board and production files made with KiCad. Calculated, never made or tested.
-- Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default and the firmware then behaves as before. They compile, but they have not been tested on a mount.
+- [KStars and Ekos guide](software/kstars.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
+- [Patches for INDI and KStars](software/indi/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
+- Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
 - Workshop plans, in English and in French: [base flange](hardware/drawings/v2.1) of kit v2.1, [saddle](hardware/drawings/v2.2) of kit v2.2 and [counterweight plate](hardware/drawings/v2.6) of kit v2.6.
 - [Wiring diagram](docs/kits/wiring.md) of kits v2.1 and v2.2, with a PDF to print, in English and in French.
 - [Documentation index](docs/README.md), with the checks for the first power-up and the first night.
@@ -33,6 +35,20 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Changed
 
+- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](software/tests/mount/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
+  - **a goto to a target that has passed the meridian changes side,** as Ekos expects for its meridian flip. Before, the mount stayed on its side and stopped one hour later (`MFLIP_GOTO_PAST_MERIDIAN`);
+  - after a stop at the meridian limit or at the overhead limit, a goto, a park or a move to home may leave the limit. Before, they were all stopped at once. A goto also goes around the 80° limit when its way would pass above it;
+  - **RA no longer turns the wrong way round.** The RA limits are ±180° instead of ±360° on every mount. With ±360°, a sync just after the stop at the meridian limit, then a goto, could turn RA further past the meridian. The firmware now refuses such a turn even if the old limits are still in its memory. Tracking now stops 12 hours after the meridian too: send the goto again, the mount changes side;
+  - a park asked for during a goto or a move is done once the axes have stopped. Before, it was refused without a word, and the mount stayed unparked. A power cut during a park no longer makes the next goto end as a park;
+  - a guiding pulse that met a faster move could make an axis run on and ignore the stop: this cannot happen any more, and a late pulse no longer stops a goto;
+  - a stop during a park or a move to home leaves tracking off;
+  - one bad read of the settings memory no longer wipes all the settings, and a memory that stops answering during a move no longer delays the stop command. What could not be written is written later;
+  - GPS: no more lost data, the right altitude, and no change of place or time while a program uses the mount;
+  - `:Te#` answers `0` when tracking cannot start, four-digit years are read well, and a homing is shown as a movement;
+  - moves with the direction buttons: 120 s at most instead of 30 s, but never more than 60° (`GUIDE_ANGLE_LIMIT`);
+  - **Un-Park** works only on a parked mount, a sync near the meridian no longer changes the side, and the speed of the guiding pulses changes only while tracking is off;
+  - the PEC table and the object library no longer share the same place in the memory: record and upload them again.
+- Smart Web Server: two programs connected at the same time no longer mix their commands.
 - OnStepX, search of the home position with sensors (used by kit v2.5 only). The changed lines are marked `HEMY`:
   - a homing that is stopped, or that does not find a sensor, is no longer shown as "At Home", and the mount goes back to the position that it believed before;
   - after a homing that failed, or that was refused because a sensor and the memory disagree, homings, gotos and parks are refused until **Home (Reset)**;
@@ -74,7 +90,7 @@ These settings compile, but they have not been tested on a mount. Flash the firm
 - The motors stay off until you start tracking or launch a goto. **DEC has no brake: balance the tube.**
 - Slew speed reduced from 2.5 to 2.0°/s, to keep enough torque under 12 V. A mount that was already flashed can keep its old speed: send `:SX93,3#`, then check with `:GX97#`.
 - Motor current: 800 mA for tracking and 1000 mA for slews, instead of 1000 mA for both.
-- Guide commands are limited to 30 s instead of 120 s (`GUIDE_TIME_LIMIT`).
+- Guide commands are limited to 30 s instead of 120 s (`GUIDE_TIME_LIMIT`). Changed again since: see above.
 
 ### Guides
 

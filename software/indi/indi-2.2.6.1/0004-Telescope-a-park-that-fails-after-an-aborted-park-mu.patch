@@ -1,0 +1,108 @@
+From cfbae117c7491bd70d69fd1fe899030c2244b57e Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:48:51 +0100
+Subject: [PATCH 04/14] Telescope: a park that fails after an aborted park must
+ not write out of bounds
+
+After an aborted park neither PARK nor UNPARK is on, so the index saved
+before the next request is -1. If Park() or UnPark() then returned
+false, the base class wrote to ParkSP[-1]: an assertion in a debug
+build, a write before the array in a release build.
+
+test_lx200_onstep: failedParkAfterAnAbortedPark. Without this change it
+stops on the assertion in indipropertybasic.cpp when it is built without
+NDEBUG.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ libs/indibase/inditelescope.cpp    |  4 ++-
+ test/drivers/test_lx200_onstep.cpp | 47 ++++++++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+), 1 deletion(-)
+
+diff --git a/libs/indibase/inditelescope.cpp b/libs/indibase/inditelescope.cpp
+index a890094..d964866 100644
+--- a/libs/indibase/inditelescope.cpp
++++ b/libs/indibase/inditelescope.cpp
+@@ -1115,7 +1115,9 @@ bool Telescope::ISNewSwitch(const char *dev, const char *name, ISState *states,
+             }
+             else
+             {
+-                ParkSP[preIndex].setState(ISS_ON);
++                // No switch is on after an aborted park
++                if (preIndex >= 0)
++                    ParkSP[preIndex].setState(ISS_ON);
+                 ParkSP.setState(IPS_ALERT);
+             }
+ 
+diff --git a/test/drivers/test_lx200_onstep.cpp b/test/drivers/test_lx200_onstep.cpp
+index 175194e..54818f6 100644
+--- a/test/drivers/test_lx200_onstep.cpp
++++ b/test/drivers/test_lx200_onstep.cpp
+@@ -291,6 +291,24 @@ class OnStepUnderTest : public LX200_OnStep
+             return ISNewNumber(getDeviceName(), "Minutes Past Meridian", values, names, 2);
+         }
+ 
++        int parkSwitchIndex()
++        {
++            return ParkSP.findOnSwitchIndex();
++        }
++
++        void refuseNextPark()
++        {
++            m_RefusePark = true;
++        }
++
++        bool Park() override
++        {
++            if (!m_RefusePark)
++                return LX200_OnStep::Park();
++            m_RefusePark = false;
++            return false;
++        }
++
+         // The version as getBasicData() finds it. The number is the answer to :GVN#, for example "3.16q".
+         void setVersion(OnStepVersion version, const char *number = "")
+         {
+@@ -303,6 +321,9 @@ class OnStepUnderTest : public LX200_OnStep
+         {
+             return OnstepStatTP[7].getText();
+         }
++
++    private:
++        bool m_RefusePark {false};
+ };
+ 
+ // Captures what the driver publishes on stdout and returns the states of the EQUATORIAL_EOD_COORD updates.
+@@ -886,6 +907,32 @@ TEST(LX200OnStepTest, refusedMeridianLimitStaysAnError)
+     }
+ }
+ 
++// After an aborted park neither PARK nor UNPARK is on. If the next park fails, the base class must not restore the
++// switch that was on before it, because there is none: it wrote to ParkSP[-1].
++TEST(LX200OnStepTest, failedParkAfterAnAbortedPark)
++{
++    FakeOnStep mount;
++    ASSERT_GE(mount.driverFD(), 0);
++    OnStepUnderTest driver(mount.driverFD());
++
++    ASSERT_TRUE(driver.poll());
++    ASSERT_TRUE(driver.requestPark());
++    mount.setStatus(STATUS_PARKING, "03:10:12", "+75*02:44");
++    ASSERT_TRUE(driver.poll());
++    ASSERT_TRUE(driver.requestAbort());
++    mount.setStatus(STATUS_TRACKING, "03:10:14", "+75*02:44");
++    ASSERT_TRUE(driver.poll());
++    ASSERT_EQ(driver.parkSwitchIndex(), -1);
++
++    driver.refuseNextPark();
++    PublishedStates published;
++    ASSERT_TRUE(driver.requestPark());
++    std::vector<std::string> states = published.parkStates();
++    ASSERT_FALSE(states.empty());
++    EXPECT_EQ(states.back(), "Alert");
++    EXPECT_EQ(driver.parkSwitchIndex(), -1);
++}
++
+ int main(int argc, char **argv)
+ {
+     // Never touch the user's real ~/.indi (park data is written to $HOME/.indi).

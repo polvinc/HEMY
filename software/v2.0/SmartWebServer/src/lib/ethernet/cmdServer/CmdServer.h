@@ -19,6 +19,10 @@
       unsigned long clientTimeoutMs;
       unsigned long clientEndTimeMs = 0;
       bool persist;
+
+      // HEMY: one buffer per port, a shared one mixed the commands of two programs connected at the same time
+      char cmdBuffer[40] = "";
+      int cmdBufferPos = 0;
   };
 
 #endif

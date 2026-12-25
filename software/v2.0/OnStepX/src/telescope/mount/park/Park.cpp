@@ -34,6 +34,15 @@ void Park::init() {
   nv.readBytes(NV_MOUNT_PARK_BASE, &settings, sizeof(ParkSettings));
   state = settings.state;
 
+  // HEMY: the power was cut during a park. That park is over and the mount is not parked: otherwise it shows a park
+  // without end, and the next goto ends as a park with the motors off
+  if (state == PS_PARKING) {
+    VLF("MSG: Mount, park was interrupted by a power cut, now unparked");
+    state = PS_UNPARKED;
+    settings.state = state;
+    nv.updateBytes(NV_MOUNT_PARK_BASE, &settings, sizeof(ParkSettings));
+  }
+
   // configure any associated sense/signal pins
   #if (PARK_SENSE) != OFF && (PARK_SENSE_PIN) != OFF
     VLF("MSG: Mount, park adding sense");
@@ -92,13 +101,22 @@ CommandError Park::set() {
 CommandError Park::request() {
     if (!settings.saved)         return CE_NO_PARK_POSITION_SET;
     if (state == PS_PARKED)      return CE_NONE;
-    if (state == PS_PARKING)     return CE_PARK_FAILED;
+    if (state == PS_PARKING && goTo.stage != GG_READY_ABORT && goTo.stage != GG_ABORT) return CE_PARK_FAILED; // HEMY: a park that stops may be asked again
     if (state == PS_PARK_FAILED) return CE_PARK_FAILED;
     if (!mount.isEnabled())      return CE_SLEW_ERR_IN_STANDBY;
-    if (goTo.state != GS_NONE)   return CE_SLEW_IN_MOTION;
-    if (guide.state != GU_NONE)  return CE_SLEW_IN_MOTION;
     if (mount.motorFault())      return CE_SLEW_ERR_HARDWARE_FAULT;
     if (home.failed)             return CE_SLEW_ERR_HARDWARE_FAULT; // HEMY: after a failed homing the position is not sure
+    guide.stopPulseGuides();                                   // HEMY
+    if (guide.state >= GU_HOME_GUIDE) return CE_SLEW_IN_MOTION;
+
+    // HEMY: INDI sends the park right after the stop of a goto and does not see a refusal: stop everything and park after that
+    if (goTo.state != GS_NONE || guide.state != GU_NONE) {
+      VLF("MSG: Mount, park waits for the axes to stop");
+      goTo.abort();
+      guide.stop();
+      requestPending = true;
+      return CE_NONE;
+    }
 
     CommandError e = goTo.validate();
     if (e != CE_NONE) return e;
@@ -107,6 +125,7 @@ CommandError Park::request() {
     wasTracking = mount.isTracking();
     mount.tracking(false);
     mount.enable(true);
+    bool firstGoto = goTo.firstGoto;                           // HEMY
     goTo.firstGoto = false;
 
     #if AXIS1_PEC == ON
@@ -141,6 +160,9 @@ CommandError Park::request() {
 
     if (e != CE_NONE) {
       mount.tracking(wasTracking);
+      goTo.firstGoto = firstGoto;                              // HEMY: a refused park changes nothing for the next goto
+      axis1.setBacklash(mount.settings.backlash.axis1);        // HEMY
+      axis2.setBacklash(mount.settings.backlash.axis2);
 
       state = priorParkState;
       settings.state = state;
@@ -152,6 +174,14 @@ CommandError Park::request() {
   return CE_NONE;
 }
 
+// HEMY: start a park that was asked for during a goto or a move, now that the axes have stopped
+void Park::startPending() {
+  if (!requestPending || goTo.state != GS_NONE || guide.state != GU_NONE) return;
+  requestPending = false;
+  CommandError e = request();
+  if (e != CE_NONE) { VF("MSG: Mount, park error "); VL(e); }
+}
+
 // clear park state on abort
 void Park::requestAborted() {
   state = PS_UNPARKED;
@@ -161,8 +191,9 @@ void Park::requestAborted() {
   // restore backlash settings
   axis1.setBacklash(mount.settings.backlash.axis1);
   axis2.setBacklash(mount.settings.backlash.axis2);
-  
-  mount.tracking(wasTracking);
+
+  // HEMY: stop means stop: tracking does not start again by itself, only with the next goto
+  goTo.firstGoto = true;
 }
 
 // once parked save the park state

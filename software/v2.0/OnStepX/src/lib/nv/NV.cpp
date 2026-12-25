@@ -54,6 +54,8 @@ void NonVolatileStorage::wait() {
     passes++;
     if (passes % 4000 == 0) { V("."); }
 
+    if (isNotAnswering()) { DLF("ERR: NV, no answer"); initError = true; return; } // HEMY
+
     if ((long)(millis() - startTime) > 180000) {
       VF(" timed out with "); V(cacheSizeDirtyCount); VLF(" remaining");
       initError = true;
@@ -145,6 +147,7 @@ void NonVolatileStorage::poll(bool disableInterrupts) {
     if (!delayedCommitEnabled || (long)(millis() - commitReadyTimeMs) >= 0)
       dirtyW = bitRead(cacheStateWrite[cacheIndex/8], cacheIndex%8); else cacheCleanThisPass = false;
     dirtyR = bitRead(cacheStateRead[cacheIndex/8], cacheIndex%8);
+    if ((dirtyW || dirtyR) && isPaused()) { dirtyW = 0; dirtyR = 0; cacheCleanThisPass = false; } // HEMY
     if (dirtyW || dirtyR) { cacheCleanThisPass = false; break; }
   }
 
@@ -162,14 +165,18 @@ void NonVolatileStorage::poll(bool disableInterrupts) {
     }
 
     // write the page and update the cache write state
-    writePageToStorage(cacheIndex, &cache[cacheIndex], p);
+    if (!readOnlyMode) {                                       // HEMY: read only means that changes stay in the cache
+      lastFailed = false;
+      writePageToStorage(cacheIndex, &cache[cacheIndex], p);
+      if (lastFailed) return;                                      // write it again later
+    }
     for (uint16_t k = 0; k < p; k++) {
       bitWrite(cacheStateWrite[(cacheIndex + k)/8], (cacheIndex + k)%8, 0);
     }
   } else {
     if (dirtyR) {
       cache[cacheIndex] = readFromStorage(cacheIndex);
-      bitWrite(cacheStateRead[cacheIndex/8], cacheIndex%8, 0);
+      if (!failed) bitWrite(cacheStateRead[cacheIndex/8], cacheIndex%8, 0); // HEMY: read it again later
     }
   }
 
@@ -205,6 +212,16 @@ bool valid() {
   return true;
 }
 
+// HEMY
+void NonVolatileStorage::storageResult(bool success) {
+  if (!success) {
+    failedTime = millis();
+    if (!failed) firstFailedTime = failedTime;
+  }
+  failed = !success;
+  lastFailed = failed;
+}
+
 void NonVolatileStorage::ignoreCache(bool state) {
   readAndWriteThrough = state;
 }
@@ -218,7 +235,7 @@ uint8_t NonVolatileStorage::readFromCache(uint16_t i) {
     
     // store and mark as clean
     cache[i] = j;
-    bitWrite(cacheStateRead[i/8], i%8, 0);
+    if (!failed) bitWrite(cacheStateRead[i/8], i%8, 0);    // HEMY: read it again later
 
     return j;
   } else return cache[i];
@@ -242,13 +259,18 @@ void NonVolatileStorage::writeToCache(uint16_t i, uint8_t j) {
   }
 
   uint8_t k = readFromCache(i);
-  if (j != k) {
+  if (j != k || failed) {                                      // HEMY: what could not be read or written is written later
     cache[i] = j;
 
     // mark write as dirty (needs to be written)
     bitWrite(cacheStateWrite[i/8], i%8, 1);
 
     // mark read as clean (so we don't overwrite the cache)
+    bitWrite(cacheStateRead[i/8], i%8, 0);
+  } else
+  if (readAndWriteThrough) {                                   // HEMY: the storage has the new value, forget an older one that waits
+    cache[i] = j;
+    bitWrite(cacheStateWrite[i/8], i%8, 0);
     bitWrite(cacheStateRead[i/8], i%8, 0);
   }
 

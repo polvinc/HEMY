@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEMY base</title>
+<style>
+/* Mission-control look in the spirit of Rocket Lab: pure black, heavy uppercase type,
+   hairline panels with corner ticks, numbered sections, outlined buttons with an arrow.
+   System fonts only: the page is served on the ASIAIR hotspot, with no internet.
+   STOP stays solid red: the one strong colour on the page, findable in the dark. */
+:root{--bg:#000;--panel:#070707;--line:#262626;--tick:#8c8c8c;--text:#f2f2f2;--dim:#8b8b8b;--az:#f2f2f2;--alt:#8b8b8b;--bad:#e3262d;
+ --heavy:"Helvetica Neue","Arial Black",Arial,system-ui,sans-serif;--body:"Helvetica Neue",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 var(--body);background:var(--bg);color:var(--text);padding-bottom:66px;overflow-x:hidden}
+header{position:sticky;top:0;background:var(--bg);padding:12px 14px 10px;border-bottom:1px solid var(--line);z-index:2}
+#stop{width:100%;padding:15px;font:900 20px var(--heavy);letter-spacing:.34em;background:var(--bad);color:#fff;border:0;border-radius:0}
+#stop:active{background:#b01c22}
+#line{color:var(--dim);font:700 10px var(--body);margin-top:10px;display:flex;gap:6px 14px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.16em}
+#line>*{min-width:0;overflow-wrap:anywhere}
+.badge{padding:2px 0 3px;border-bottom:1px solid var(--line)}.warn{color:#fff;border-bottom-color:var(--bad)}.sim{color:#fff;border-bottom-color:#fff}
+section{display:none;padding:10px 14px;counter-reset:panel}section.on{display:block}
+/* Panels: hairline frame, corner ticks, a running number on the ones that carry a title. */
+.card{position:relative;background:var(--panel);border:1px solid var(--line);padding:16px 14px;margin:12px 0}
+.card::before,.card::after{content:"";position:absolute;width:9px;height:9px;border:0 solid var(--tick)}
+.card::before{top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
+.card::after{bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
+.card>label:first-child{counter-increment:panel;font:900 12px var(--heavy);color:var(--text);letter-spacing:.2em;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.card>label:first-child::before{content:counter(panel,decimal-leading-zero) " / ";color:var(--dim);font-weight:700}
+.big{display:flex;gap:22px;flex-wrap:wrap;font:800 34px/1.05 var(--heavy);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.big small{display:block;font:700 10px var(--body);color:var(--dim);text-transform:uppercase;letter-spacing:.24em;margin-bottom:6px}
+[hidden]{display:none!important}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1}
+button{padding:13px 10px;font:800 11px var(--body);text-transform:uppercase;letter-spacing:.2em;border-radius:0;border:1px solid #fff;background:transparent;color:#fff;transition:background .15s,color .15s}
+button:active{background:#fff;color:#000}
+@media (hover:hover){button:hover{background:#fff;color:#000}}
+button.primary{background:#fff;color:#000}button.primary::after{content:"  \2192"}button.primary:active{background:#bdbdbd}
+button:disabled,button:disabled:hover{opacity:.28;background:transparent;color:#fff}
+button.primary:disabled{background:#fff;color:#000}button.primary:disabled::after{content:""}
+input{width:100%;padding:8px 0;font:600 16px var(--body);background:transparent;color:var(--text);border:0;border-bottom:1px solid #4a4a4a;border-radius:0;outline:none;font-variant-numeric:tabular-nums}
+input:focus{border-bottom-color:#fff}input[type=file]{border:0;font-size:12px;color:var(--dim)}
+label{display:block;font:700 10px var(--body);color:var(--dim);text-transform:uppercase;letter-spacing:.22em;margin-top:8px}
+p{color:var(--dim)}ul{list-style:none;margin:0;padding:0;font-size:12px}li{padding:7px 0;border-bottom:1px solid #151515}
+li b{color:var(--dim);font-weight:700;margin-right:8px;text-transform:uppercase;letter-spacing:.14em;font-size:10px}svg{width:100%;height:160px;display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#000;border-top:1px solid var(--line)}
+nav button,nav button:hover{flex:1;border:0;background:none;padding:17px 0;font:800 10px var(--body);letter-spacing:.26em;color:var(--dim)}
+nav button.on{color:#fff;box-shadow:inset 0 2px 0 #fff}
+.note{font-size:12px;color:var(--dim);margin:0 0 6px}
+.pad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(3,58px);gap:6px;justify-content:center;margin:4px 0 14px}
+.pad button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;font-size:10px;letter-spacing:.14em}
+.pad b{font-size:20px;line-height:1;margin-bottom:4px;letter-spacing:0}
+.pad .up{grid-area:1/2}.pad .left{grid-area:2/1}.pad .stop{grid-area:2/2;border-color:var(--bad);color:var(--bad)}.pad .right{grid-area:2/3}.pad .down{grid-area:3/2}
+@media (hover:hover){.pad .stop:hover{background:var(--bad);color:#fff}}.pad .stop:active{background:var(--bad);color:#fff}
+.steps button{padding:10px 2px;letter-spacing:.06em}.steps button.on{background:#fff;color:#000}
+button.sel{background:#fff;color:#000}
+#msg{color:var(--bad);font:700 11px var(--body);letter-spacing:.06em;min-height:1em;margin-top:6px}
+</style></head><body>
+<header>
+ <button id="stop">STOP</button>
+ <div id="line"><span id="net">connecting...</span><span id="nina" class="badge warn" hidden>A PC is connected</span><span id="source" class="badge">no source</span><span id="asiair" class="badge">ASIAIR: -</span></div>
+ <div id="msg"></div>
+</header>
+
+<section id="base" class="on">
+ <div class="card"><div class="big"><div><small>Azimuth (&deg;)</small><span id="bAz">-</span></div><div><small>Latitude (&deg;)</small><span id="bAlt">-</span></div></div>
+  <p id="bPos" class="note" style="font-size:14px;margin-top:8px"></p>
+  <p id="bWarn" style="color:#fff;border-left:3px solid var(--bad);padding-left:8px" hidden></p></div>
+ <div class="card"><label>I put the base on its marks</label>
+  <p class="note">Main switch OFF, turn both wheels by hand: azimuth on the middle line, latitude on the scale. Main switch ON, START, then press here.</p>
+  <div class="row"><div><label>Latitude on the scale (&deg;)</label><input id="bLat" type="number" step="0.1" min="20" max="65"></div><button class="primary" id="bMiddle">On the marks</button></div>
+  <div class="row" style="margin-top:8px" id="bConfirmRow" hidden><button id="bConfirm">Nobody touched the wheels: keep the saved position</button></div>
+  <div class="row" style="margin-top:8px"><button id="bStart"></button></div>
+  <p class="note">"Always on its marks": at each power-up the base takes for granted that you did the step above.</p></div>
+ <div class="card"><label>Telescope</label>
+  <div class="row"><button data-load="light">up to 10 kg</button><button data-load="heavy">10 to 15 kg</button></div>
+  <div class="row"><div><label>Azimuth motor (mA)</label><input id="bMaX" type="number" min="400" max="1500" step="50"></div><div><label>Altitude motor (mA)</label><input id="bMaY" type="number" min="400" max="1500" step="50"></div><button id="bMa" style="flex:0 0 auto">Save</button></div>
+  <p class="note" id="bInfo"></p></div>
+ <div class="card"><label>Motor direction</label><p class="note">AZ + must turn the base clockwise seen from above, ALT + must raise the pole. If not, invert that motor here. Do not change the wires.</p>
+  <div class="row"><button id="invX" data-invert="x">Azimuth: normal</button><button id="invY" data-invert="y">Altitude: normal</button></div></div>
+ <div class="card"><label>Bench mode</label><p class="note">For the tests of the guide only: slow moves in turns of the hand wheel, <b>without soft limits</b>. Telescope off, one hand on the main switch.</p>
+  <div class="row"><button id="bService">Turn on</button></div>
+  <div id="bBench" hidden><div class="row" style="margin-top:8px"><div><label>Turns of the wheel (3 at most)</label><input id="bTurns" type="number" step="0.25" min="0.05" max="3" value="0.25"></div></div>
+   <div class="row" style="margin-top:8px"><button data-turn="x" data-dir="-1">AZ &minus;</button><button data-turn="x" data-dir="1">AZ +</button><button data-turn="y" data-dir="-1">ALT &minus;</button><button data-turn="y" data-dir="1">ALT +</button></div></div></div>
+</section>
+
+<section id="align">
+ <div class="card"><div class="big"><div><small>Azimuth</small><span id="az">-</span></div><div><small>Altitude</small><span id="alt">-</span></div><div><small>Total</small><span id="tot">-</span></div></div>
+  <div class="row" style="margin-top:6px;color:var(--dim);font-size:13px"><span>PA phase: <span id="phase">-</span></span><span>Loop: <span id="loopState">idle</span></span></div></div>
+ <div class="card"><svg id="chart" viewBox="0 0 300 160" preserveAspectRatio="none"></svg>
+  <div class="row" style="font-size:12px;color:var(--dim)"><span style="color:var(--az)">azimuth</span><span style="color:var(--alt)">altitude</span><span>total</span><span>● move</span></div></div>
+ <div class="card"><div class="row"><button class="primary" id="startLoop">Start automatic</button><button id="stopLoop">Stop</button></div>
+  <p id="reason" style="font-size:13px;color:var(--dim)"></p><ul id="moves"></ul></div>
+</section>
+
+<section id="move">
+ <div class="card"><div class="big"><div><small>AZ (X)</small><span id="posX">-</span></div><div><small>ALT (Y)</small><span id="posY">-</span></div></div>
+  <div style="font-size:12px;color:var(--dim)" id="steps"></div></div>
+ <div class="card"><label>Manual move</label>
+  <div class="pad">
+   <button class="up" data-jog="Y" data-dir="1"><b>&#x25B2;</b>ALT +</button>
+   <button class="left" data-jog="X" data-dir="-1"><b>&#x25C0;</b>AZ &#x2212;</button>
+   <button class="stop" id="padStop"><b>&#x25A0;</b>STOP</button>
+   <button class="right" data-jog="X" data-dir="1"><b>&#x25B6;</b>AZ +</button>
+   <button class="down" data-jog="Y" data-dir="-1"><b>&#x25BC;</b>ALT &#x2212;</button>
+  </div>
+  <label>Step (')</label>
+  <div class="row steps"><button data-step="0.1">0.1</button><button data-step="1" class="on">1</button><button data-step="5">5</button><button data-step="10">10</button><button data-step="30">30</button><input id="custom" type="number" step="0.1" min="0.1" value="1"></div>
+  <div class="row"><div><label>Speed (300 = 1 arcmin per second)</label><input id="feed" type="number" min="800" max="3000" step="100" value="2000"></div></div></div>
+</section>
+
+<section id="sys">
+ <div class="card"><label>Alignment</label><div class="row"><div><label>Tolerance (')</label><input id="tol" type="number" step="0.1"></div><div><label>Move cap (')</label><input id="cap" type="number" step="1"></div></div>
+  <div class="row"><div><label>Pause after a move (ms)</label><input id="settle" type="number" step="100"></div><div><label>Speed (units/s)</label><input id="sfeed" type="number" min="800" max="3000" step="100"></div></div>
+  <button id="saveSettings" style="width:100%;margin-top:8px">Save</button></div>
+ <div class="card"><label>ASIAIR address</label><p class="note">Empty = automatic on the ASIAIR hotspot.</p>
+  <div class="row"><input id="ahost" placeholder="automatic"><button id="saveHost" style="flex:0 0 auto">Save</button></div>
+  <div id="asiairInfo" style="font-size:12px;color:var(--dim);margin-top:6px"></div></div>
+ <div class="card"><label>Firmware update over WiFi</label>
+  <div class="row"><div id="otaCurBox"><label>Current password</label><input id="otaCur" type="password"></div><div><label>New password (8-64)</label><input id="otaNew" type="password"></div></div>
+  <button id="otaSetPw" style="width:100%;margin-top:6px">Set password</button>
+  <div class="row" style="margin-top:10px"><input id="otaFile" type="file" accept=".bin"></div>
+  <div class="row"><div><label>Update password</label><input id="otaPw" type="password"></div><button class="primary" id="otaUpload" style="flex:0 0 auto">Upload</button></div>
+  <div id="otaInfo" style="font-size:12px;color:var(--dim);margin-top:6px"></div></div>
+ <div class="card"><label>Events</label><ul id="events"></ul></div>
+ <div class="card"><div id="info" style="font-size:13px;color:var(--dim)"></div><button id="wifiReset" style="width:100%;margin-top:8px">Forget network (restart into the setup network)</button></div>
+</section>
+
+<nav><button data-tab="base" class="on">Base</button><button data-tab="move">Move</button><button data-tab="align">ASIAIR</button><button data-tab="sys">System</button></nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = v => (v >= 0 ? '+' : '') + v.toFixed(2) + "'";
+let settings = {factorX: 300, factorY: 300, feed: 2000}, lastEvent = 0, lastSample = 0, samples = [];
+
+// The red line under STOP. It stays long enough to be read.
+let sayUntil = 0;
+function say(text, ms = 6000) { $('msg').textContent = text; sayUntil = Date.now() + ms; }
+
+// Every request has a time limit: when the phone has lost the network, the page must say so.
+async function api(path, fields, limit = 3000) {
+  const cut = new AbortController(), timer = setTimeout(() => cut.abort(), limit);
+  const opt = fields ? {method: 'POST', headers: {'X-HEMY': '1'}, body: new URLSearchParams(fields)} : {};
+  try {
+    const r = await fetch(path, {...opt, signal: cut.signal});
+    const text = await r.text();
+    if (!r.ok) { if (fields) say(text); throw new Error(text); }
+    try { return JSON.parse(text); } catch (e) { return text; }
+  } catch (e) {
+    if (fields && path !== '/api/stop' && (e.name === 'AbortError' || e.name === 'TypeError')) say('no answer from the base: order NOT sent');
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+
+// STOP is sent again and again until the base says that it has it.
+let stopRound = 0;
+function stopAll() {
+  const mine = ++stopRound, since = Date.now();
+  say('stopping...', 1e9);
+  const send = () => {
+    if (mine !== stopRound) return;
+    api('/api/stop', {}).then(() => { if (mine === stopRound) { ++stopRound; say('STOP received by the base'); } }, () => {});
+    const waited = Date.now() - since;
+    if (waited > 1400) say('STOP NOT RECEIVED BY THE BASE: USE THE MAIN SWITCH', 1e9);
+    if (waited < 60000) setTimeout(send, 500);
+  };
+  send();
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+});
+
+$('stop').onclick = stopAll;
+$('startLoop').onclick = () => api('/api/loop/start', {}).catch(() => {});
+$('stopLoop').onclick = stopAll;
+
+const markStep = () => document.querySelectorAll('[data-step]').forEach(x => x.classList.toggle('on', Number(x.dataset.step) === Number($('custom').value)));
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { $('custom').value = b.dataset.step; markStep(); });
+$('custom').oninput = markStep;
+document.querySelectorAll('[data-jog]').forEach(b => b.onclick = () =>
+  api('/api/move', {axis: b.dataset.jog, arcmin: b.dataset.dir * $('custom').value, feed: $('feed').value}).catch(() => {}));
+$('padStop').onclick = stopAll;
+
+async function loadSettings() {
+  settings = await api('/api/settings');
+  $('tol').value = settings.tolerance; $('cap').value = settings.cap; $('settle').value = settings.settleMs; $('sfeed').value = settings.feed;
+  $('ahost').value = settings.asiairHost;
+}
+$('saveSettings').onclick = async () => {
+  // A correction above 120' is only safe on a platform that can travel that far.
+  const cap = Number($('cap').value);
+  // Asked only when the cap changes; declining puts back the saved cap and keeps the other fields as typed.
+  if (cap > 120 && cap !== Number(settings.cap) && !confirm('A move cap of ' + cap + "' allows very large corrections. Make sure your platform can travel that far in both directions. Save it?")) { $('cap').value = settings.cap; return; }
+  await api('/api/settings', {tolerance: $('tol').value, cap: $('cap').value, settleMs: $('settle').value, feed: $('sfeed').value}); loadSettings();
+};
+$('saveHost').onclick = async () => { await api('/api/settings', {asiairHost: $('ahost').value.trim()}); loadSettings(); };
+const base = cmd => api('/api/base', {cmd}).then(() => setTimeout(pollBase1, 300)).catch(() => {});
+$('bMiddle').onclick = () => $('bLat').value ? base('middle,' + $('bLat').value) : say('type the latitude first');
+$('bConfirm').onclick = () => { if (confirm('The wheels were not turned by hand since the last move?')) base('confirm'); };
+$('bStart').onclick = () => base(baseNow.start === 'marks' ? 'start,ask' : 'start,marks');
+document.querySelectorAll('[data-load]').forEach(b => b.onclick = async () => { await base('load,' + b.dataset.load); $('bMaX').value = $('bMaY').value = ''; });
+$('bMa').onclick = () => base(`current,${$('bMaX').value},${$('bMaY').value}`);
+$('bService').onclick = () => { if (baseNow.service || confirm('Bench mode has NO soft limits. Telescope and counterweight off?')) base(baseNow.service ? 'service,off' : 'service,on'); };
+document.querySelectorAll('[data-turn]').forEach(b => b.onclick = () => base(`turn,${b.dataset.turn},${b.dataset.dir * $('bTurns').value}`));
+let baseNow = {};
+async function pollBase1() {
+  const b = baseNow = await api('/api/base');
+  const shown = b.pos !== 'unknown';
+  $('bAz').textContent = shown ? (b.az >= 0 ? '+' : '') + b.az.toFixed(2) : '-';
+  $('bAlt').textContent = shown ? b.alt.toFixed(2) : '-';
+  $('bPos').textContent = (b.pos === 'known' ? 'Position known' : b.pos === 'to-confirm' ? 'Position to confirm' : 'Position NOT known') + (b.why ? ': ' + b.why : '') + '.';
+  $('bWarn').hidden = !b.blocked; $('bWarn').textContent = b.blocked ? 'The motors refuse to move: ' + b.blocked + '.' : '';
+  $('bConfirmRow').hidden = b.pos !== 'to-confirm';
+  if (!$('bLat').value && b.marks) $('bLat').value = b.marks;
+  $('bStart').textContent = b.start === 'marks' ? 'At power-up: always on its marks' : 'At power-up: ask me';
+  $('bStart').classList.toggle('sel', b.start === 'marks');
+  document.querySelectorAll('[data-load]').forEach(x => x.classList.toggle('sel', x.dataset.load === b.load));
+  if (!$('bMaX').value) $('bMaX').value = b.maX;
+  if (!$('bMaY').value) $('bMaY').value = b.maY;
+  $('bService').textContent = b.service ? 'Turn off' : 'Turn on'; $('bBench').hidden = !b.service;
+  $('bInfo').textContent = `Motors ${b.motors} · heat check: ${b.drivers === 'not-read' ? 'not possible on this board' : b.drivers} · soft limits: azimuth ${b.azLo.toFixed(1)} to ${b.azHi.toFixed(1)}°, latitude ${b.altLo.toFixed(1)} to ${b.altHi.toFixed(1)}°`;
+}
+async function pollBase() { try { await pollBase1(); } catch (e) {} setTimeout(pollBase, 1000); }
+
+let direction = {invertX: false, invertY: false};
+function showDirection() {
+  for (const axis of ['X', 'Y']) {
+    const inverted = direction['invert' + axis], b = $('inv' + axis);
+    b.textContent = (axis === 'X' ? 'Azimuth: ' : 'Altitude: ') + (inverted ? 'inverted' : 'normal');
+    b.classList.toggle('sel', inverted);
+  }
+}
+async function loadDirection() { direction = await api('/api/direction'); showDirection(); }
+document.querySelectorAll('[data-invert]').forEach(b => b.onclick = async () => {
+  const axis = b.dataset.invert;
+  await base(`invert,${axis},${direction['invert' + axis.toUpperCase()] ? 0 : 1}`);
+  setTimeout(loadDirection, 500);
+});
+async function loadOta() {
+  const o = await api('/api/ota');
+  $('otaCurBox').hidden = !o.passwordSet;
+  $('otaSetPw').textContent = o.passwordSet ? 'Change password' : 'Set password';
+  $('otaUpload').disabled = !o.passwordSet;
+  $('otaInfo').textContent = (o.passwordSet ? '' : 'Set a password to enable updates. ') + `running slot ${o.partition}` +
+    (o.lockedMs ? ` · locked for ${(o.lockedMs / 1000).toFixed(0)} s` : '');
+}
+$('otaSetPw').onclick = async () => {
+  await api('/api/ota/password', {current: $('otaCur').value, password: $('otaNew').value});
+  $('otaCur').value = ''; $('otaNew').value = ''; loadOta();
+};
+// Sends a firmware image to the board.
+function uploadFirmware(image, name, button) {
+  const form = new FormData(); form.append('firmware', image, name);
+  const x = new XMLHttpRequest();
+  x.open('POST', '/api/ota');
+  x.setRequestHeader('X-HEMY', '1');
+  x.setRequestHeader('X-OTA-Password', $('otaPw').value);
+  x.upload.onprogress = e => { if (e.lengthComputable) $('otaInfo').textContent = `uploading ${Math.round(100 * e.loaded / e.total)} %`; };
+  x.onload = () => {
+    $('otaInfo').textContent = `${x.status} ${x.responseText}`;
+    if (x.status === 200) setTimeout(() => location.reload(), 15000); else { button.disabled = false; loadOta(); }
+  };
+  x.onerror = () => { $('otaInfo').textContent = 'upload failed: connection lost'; button.disabled = false; };
+  button.disabled = true;  // a second tap must not start a second upload
+  x.send(form);
+}
+$('otaUpload').onclick = () => {
+  const file = $('otaFile').files[0];
+  if (!file) { say('choose firmware.bin first'); return; }
+  uploadFirmware(file, file.name, $('otaUpload'));
+};
+
+$('wifiReset').onclick =() => { if (confirm('Forget the saved network and the update password, and restart into the setup network? You need its key: read it on the USB port.')) api('/api/wifi/reset', {}).then(() => say('the base restarts into its own network', 20000), () => {}); };
+
+function drawChart() {
+  const svg = $('chart');
+  if (samples.length < 2) { svg.innerHTML = ''; return; }
+  const values = samples.flatMap(s => [s[2], s[3], Math.hypot(s[2], s[3])]);
+  const hi = Math.max(1, ...values), lo = Math.min(0, ...values), t0 = samples[0][1], t1 = samples[samples.length - 1][1];
+  const x = t => 300 * (t - t0) / Math.max(1, t1 - t0), y = v => 155 - 150 * (v - lo) / (hi - lo);
+  const line = (pick, color) => `<polyline fill="none" stroke="${color}" stroke-width="1" points="${samples.map(s => x(s[1]).toFixed(1) + ',' + y(pick(s)).toFixed(1)).join(' ')}"/>`;
+  svg.innerHTML = `<line x1="0" x2="300" y1="${y(0)}" y2="${y(0)}" stroke="#2a2a2a"/>` +
+    line(s => s[2], '#d0d0d0') + line(s => s[3], '#777') + line(s => Math.hypot(s[2], s[3]), '#ffffff') +
+    samples.filter(s => s[4]).map(s => `<circle cx="${x(s[1]).toFixed(1)}" cy="150" r="2" fill="#8a8a8a"/>`).join('');
+}
+
+async function pollFast() {
+  if (Date.now() > sayUntil) $('msg').textContent = '';
+  try {
+    const s = await api('/api/status', null, 1500);
+    $('nina').hidden = !s.ninaActive;
+    $('net').textContent = `${s.network} ${s.rssi} dBm`;
+    $('posX').textContent = (s.x / 18000).toFixed(3) + '°'; $('posY').textContent = (s.y / 18000).toFixed(3) + '°';
+    $('steps').textContent = `units X ${s.x} · Y ${s.y} · ${s.state}`;
+    document.querySelectorAll('#move button').forEach(b => b.disabled = s.ninaActive && b.id !== 'padStop');
+    $('info').textContent = `${s.host}.local · firmware ${s.fw} for ${s.board} · boot ${s.boots} (${s.reset}) · up ${s.uptime}s`;
+  } catch (e) { $('net').textContent = 'no connection to the base'; }
+  setTimeout(pollFast, 400);
+}
+
+let eventsSeen = false;  // the first list tells what happened before this page was opened
+async function pollSlow() {
+  try {
+    const l = await api('/api/loop');
+    $('source').textContent = l.source === 'sim' ? 'SIMULATION' : l.source === 'asiair' ? 'ASIAIR' : l.source === 'nina' ? 'PC' : 'no source';
+    $('source').className = 'badge' + (l.source === 'none' ? '' : ' sim');
+    const a = await api('/api/asiair');
+    const age = a.reading ? ` · last reading ${(a.ageMs / 1000).toFixed(0)} s ago` : '';
+    $('asiair').textContent = !a.connected ? 'ASIAIR: not found' + (a.host ? ` (${a.host})` : '')
+      : `ASIAIR: connected · ${a.adjusting ? 'PA adjusting' : a.ended ? a.endReason : 'no PA'}${age}`;
+    $('phase').textContent = a.phase || '-';
+    $('asiairInfo').textContent = `host ${a.host || '-'} · lines ${a.lines} · bad ${a.badLines} · rejected ${a.rejected}`;
+    $('startLoop').disabled = !l.sourceReady;
+    $('startLoop').textContent = l.sourceReady ? 'Start automatic' : 'Start the PA on ASIAIR';
+    $('loopState').textContent = l.phase + (l.outcome !== 'none' ? ' · ' + l.outcome.replace('nina', 'pc').replace(/_/g, ' ') : '');
+    $('reason').textContent = l.reason;
+    if (l.reading) { $('az').textContent = fmt(l.az); $('alt').textContent = fmt(l.alt); $('tot').textContent = l.total.toFixed(2) + "'"; }
+    const h = await api('/api/history?since=' + lastSample);
+    if (h.samples.length) { samples = samples.concat(h.samples).slice(-300); lastSample = h.last; drawChart(); }
+    const e = await api('/api/events?since=' + lastEvent);
+    if (e.events.length) {
+      lastEvent = e.last;
+      for (const ev of e.events) {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${(ev.t / 1000).toFixed(0)}s ${ev.code}</b>`; li.append(ev.text);
+        $('events').prepend(li);
+        if (ev.code === 'refused' && eventsSeen) say(ev.text);
+        if (ev.code === 'move' || ev.code === 'loop') $('moves').prepend(li.cloneNode(true));
+      }
+      while ($('events').children.length > 100) $('events').lastChild.remove();
+      while ($('moves').children.length > 20) $('moves').lastChild.remove();
+    }
+    eventsSeen = true;
+  } catch (e) {}
+  setTimeout(pollSlow, 1500);
+}
+
+loadSettings().then(loadDirection).then(loadOta).catch(() => {});
+pollBase(); pollFast(); pollSlow();
+</script>
+</body></html>

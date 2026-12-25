@@ -1,0 +1,435 @@
+From d563888637db9cf19d9f0bcd26ad9b72dd117411 Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:55:14 +0100
+Subject: [PATCH 09/14] LX200: keep the sign of a site between -1 and 0 degrees
+ read from the mount
+
+getSiteLatitude() and getSiteLongitude() return whole degrees as an int,
+so "-00*15" and "+000*34" lost their sign. A mount in London was placed
+East of Greenwich (up to 2 degrees off), one just South of the equator in
+the North. Clients can take their location from this value.
+
+Add an optional result with the signed value in degrees, and use it in
+LX200Telescope and LX200_OnStep. The other callers are not changed. What
+is sent to the mount already keeps the sign.
+
+LX200_TeenAstro calls the same functions and is left as it is: its sign
+rules could not be checked.
+
+test_lx200_coordinates: SiteKeepsTheSignBetweenMinusOneAndZero, for the
+functions and for the OnStep driver (the second fails without this
+change, the first needs the new parameter).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/telescope/lx200_OnStep.cpp      | 50 +++++--------
+ drivers/telescope/lx200driver.cpp       | 24 ++++--
+ drivers/telescope/lx200driver.h         | 12 +--
+ drivers/telescope/lx200telescope.cpp    | 17 ++---
+ test/drivers/test_lx200_coordinates.cpp | 99 ++++++++++++++++++++++++-
+ 5 files changed, 147 insertions(+), 55 deletions(-)
+
+diff --git a/drivers/telescope/lx200_OnStep.cpp b/drivers/telescope/lx200_OnStep.cpp
+index f974731..6793ae8 100644
+--- a/drivers/telescope/lx200_OnStep.cpp
++++ b/drivers/telescope/lx200_OnStep.cpp
+@@ -5581,6 +5581,7 @@ bool LX200_OnStep::sendScopeLocation()
+ {
+     int lat_dd = 0, lat_mm = 0, long_dd = 0, long_mm = 0;
+     double lat_ssf = 0.0, long_ssf = 0.0;
++    double latitude = 0, longitude = 0;
+     char lat_sexagesimal[MAXINDIFORMAT];
+     char lng_sexagesimal[MAXINDIFORMAT];
+ 
+@@ -5595,92 +5596,79 @@ bool LX200_OnStep::sendScopeLocation()
+     }
+     if (OSHighPrecision)
+     {
+-        if (getSiteLatitudeAlt(PortFD, &lat_dd, &lat_mm, &lat_ssf, ":GtH#") < 0)
++        if (getSiteLatitudeAlt(PortFD, &lat_dd, &lat_mm, &lat_ssf, ":GtH#", &latitude) < 0)
+         {
+             //NOTE: All OnStep pre-31 Aug 2020 will fail the above:
+             //      So Try the normal command, if it fails
+-            if (getSiteLatitude(PortFD, &lat_dd, &lat_mm, &lat_ssf) < 0)
++            if (getSiteLatitude(PortFD, &lat_dd, &lat_mm, &lat_ssf, &latitude) < 0)
+             {
+                 LOG_WARN("Failed to get site latitude from device.");
+                 return false;
+             }
+             else
+             {
+-                double value = 0;
+                 OSHighPrecision = false; //Don't check using :GtH again
+-                snprintf(lat_sexagesimal, MAXINDIFORMAT, "%02d:%02d:%02.1lf", lat_dd, lat_mm, lat_ssf);
+-                f_scansexa(lat_sexagesimal, &value);
+-                LocationNP[LOCATION_LATITUDE].setValue(value);
++                fs_sexa(lat_sexagesimal, latitude, 2, 36000);
++                LocationNP[LOCATION_LATITUDE].setValue(latitude);
+             }
+         }
+         else
+         {
+-            double value = 0;
+             //Got High precision coordinates
+-            snprintf(lat_sexagesimal, MAXINDIFORMAT, "%02d:%02d:%02.1lf", lat_dd, lat_mm, lat_ssf);
+-            f_scansexa(lat_sexagesimal, &value);
+-            LocationNP[LOCATION_LATITUDE].setValue(value);
++            fs_sexa(lat_sexagesimal, latitude, 2, 36000);
++            LocationNP[LOCATION_LATITUDE].setValue(latitude);
+         }
+     }
+     if (!OSHighPrecision) //Bypass check
+     {
+-        if (getSiteLatitude(PortFD, &lat_dd, &lat_mm, &lat_ssf) < 0)
++        if (getSiteLatitude(PortFD, &lat_dd, &lat_mm, &lat_ssf, &latitude) < 0)
+         {
+             LOG_WARN("Failed to get site latitude from device.");
+             return false;
+         }
+         else
+         {
+-            double value = 0;
+-            snprintf(lat_sexagesimal, MAXINDIFORMAT, "%02d:%02d:%02.1lf", lat_dd, lat_mm, lat_ssf);
+-            f_scansexa(lat_sexagesimal, &value);
+-            LocationNP[LOCATION_LATITUDE].setValue(value);
++            fs_sexa(lat_sexagesimal, latitude, 2, 36000);
++            LocationNP[LOCATION_LATITUDE].setValue(latitude);
+         }
+     }
+ 
+     if (OSHighPrecision)
+     {
+-        if (getSiteLongitudeAlt(PortFD, &long_dd, &long_mm, &long_ssf, ":GgH#") < 0)
++        if (getSiteLongitudeAlt(PortFD, &long_dd, &long_mm, &long_ssf, ":GgH#", &longitude) < 0)
+         {
+             //NOTE: All OnStep pre-31 Aug 2020 will fail the above:
+             //      So Try the normal command, if it fails
+-            if (getSiteLongitude(PortFD, &long_dd, &long_mm, &long_ssf) < 0)
++            if (getSiteLongitude(PortFD, &long_dd, &long_mm, &long_ssf, &longitude) < 0)
+             {
+                 LOG_WARN("Failed to get site longitude from device.");
+                 return false;
+             }
+             else
+             {
+-                double value = 0;
+                 OSHighPrecision = false;
+-                snprintf(lng_sexagesimal, MAXINDIFORMAT, "%02d:%02d:%02.1lf", long_dd, long_mm, long_ssf);
+-                f_scansexa(lng_sexagesimal, &value);
+-                LocationNP[LOCATION_LONGITUDE].setValue(value);
++                fs_sexa(lng_sexagesimal, longitude, 2, 36000);
++                LocationNP[LOCATION_LONGITUDE].setValue(longitude);
+             }
+         }
+         else
+         {
+-            double value = 0;
+             //Got High precision coordinates
+-            snprintf(lng_sexagesimal, MAXINDIFORMAT, "%02d:%02d:%02.1lf", long_dd, long_mm, long_ssf);
+-            f_scansexa(lng_sexagesimal, &value);
+-            LocationNP[LOCATION_LONGITUDE].setValue(value);
++            fs_sexa(lng_sexagesimal, longitude, 2, 36000);
++            LocationNP[LOCATION_LONGITUDE].setValue(longitude);
+         }
+     }
+     if(!OSHighPrecision) //Not using high precision
+     {
+-        if (getSiteLongitude(PortFD, &long_dd, &long_mm, &long_ssf) < 0)
++        if (getSiteLongitude(PortFD, &long_dd, &long_mm, &long_ssf, &longitude) < 0)
+         {
+             LOG_WARN("Failed to get site longitude from device.");
+             return false;
+         }
+         else
+         {
+-            double value = 0;
+-            snprintf(lng_sexagesimal, MAXINDIFORMAT, "%02d:%02d:%02.1lf", long_dd, long_mm, long_ssf);
+-
+-            f_scansexa(lng_sexagesimal, &value);
+-            LocationNP[LOCATION_LONGITUDE].setValue(value);
++            fs_sexa(lng_sexagesimal, longitude, 2, 36000);
++            LocationNP[LOCATION_LONGITUDE].setValue(longitude);
+         }
+     }
+ 
+diff --git a/drivers/telescope/lx200driver.cpp b/drivers/telescope/lx200driver.cpp
+index 668faf2..1453b16 100644
+--- a/drivers/telescope/lx200driver.cpp
++++ b/drivers/telescope/lx200driver.cpp
+@@ -477,7 +477,14 @@ int getSiteName(int fd, char *siteName, int siteNum)
+     return 0;
+ }
+ 
+-int getSiteLatitude(int fd, int *dd, int *mm, double *ssf)
++// Degrees with the sign of the reply: dd alone loses it for "-00*15"
++static double signedDegrees(const char *reply, int dd, int mm, double ss)
++{
++    const double value = std::abs(dd) + mm / 60.0 + ss / 3600.0;
++    return reply[strspn(reply, " ")] == '-' ? -value : value;
++}
++
++int getSiteLatitude(int fd, int *dd, int *mm, double *ssf, double *degrees)
+ {
+     // Meade Telescope Serial Command Protocol Revision 2010.10
+     // :Gt#
+@@ -495,7 +502,7 @@ int getSiteLatitude(int fd, int *dd, int *mm, double *ssf)
+     // Extended emulation, high precision   sDD*MM:SS# (sign, degrees, arcminutes, arcseconds)
+     // Any emulation, ultra precision       sDD:MM:SS.S# (sign, degrees, arcminutes, arcseconds, tenths of arcsecond)
+     // Positive implies north latitude.
+-    return getSiteLatitudeAlt( fd, dd, mm, ssf, ":Gt#");
++    return getSiteLatitudeAlt( fd, dd, mm, ssf, ":Gt#", degrees);
+ }
+ 
+ // Meade classic handset defines longitude as 0 to 360 WESTWARD. However,
+@@ -503,7 +510,7 @@ int getSiteLatitude(int fd, int *dd, int *mm, double *ssf)
+ // Source: https://www.meade.com/support/LX200CommandSet.pdf from 2002 at :Gg#
+ // (And also 10Micron has East Longitudes expressed as negative.)
+ // Also note that this is the opposite of cartography where East is positive.
+-int getSiteLongitude(int fd, int *ddd, int *mm, double *ssf)
++int getSiteLongitude(int fd, int *ddd, int *mm, double *ssf, double *degrees)
+ {
+     // Meade Telescope Serial Command Protocol Revision 2010.10
+     // :Gg#
+@@ -520,11 +527,11 @@ int getSiteLongitude(int fd, int *ddd, int *mm, double *ssf)
+     // emulation, high precision
+     // Extended emulation, high precision      sDDD*MM:SS# (sign, degrees, arcminutes, arcseconds)
+     // Any emulation, ultra precision          sDDD:MM:SS.S# (sign, degrees, arcminutes, arcseconds, tenths of arcsecond)
+-    return getSiteLongitudeAlt(fd, ddd, mm, ssf, ":Gg#");
++    return getSiteLongitudeAlt(fd, ddd, mm, ssf, ":Gg#", degrees);
+ }
+ 
+ 
+-int getSiteLatitudeAlt(int fd, int *dd, int *mm, double *ssf, const char *cmd)
++int getSiteLatitudeAlt(int fd, int *dd, int *mm, double *ssf, const char *cmd, double *degrees)
+ {
+     // :Gt# see getSiteLatitude()
+     DEBUGFDEVICE(lx200Name, DBG_SCOPE, "<%s>", __FUNCTION__);
+@@ -560,6 +567,9 @@ int getSiteLatitudeAlt(int fd, int *dd, int *mm, double *ssf, const char *cmd)
+         return -1;
+     }
+ 
++    if (degrees != nullptr)
++        *degrees = signedDegrees(read_buffer, *dd, *mm, *ssf);
++
+     DEBUGFDEVICE(lx200Name, DBG_SCOPE, "VAL [%d,%d,%.1lf]", *dd, *mm, *ssf);
+ 
+     int new_geo_format;
+@@ -586,7 +596,7 @@ int getSiteLatitudeAlt(int fd, int *dd, int *mm, double *ssf, const char *cmd)
+     return 0;
+ }
+ 
+-int getSiteLongitudeAlt(int fd, int *ddd, int *mm, double *ssf, const char *cmd)
++int getSiteLongitudeAlt(int fd, int *ddd, int *mm, double *ssf, const char *cmd, double *degrees)
+ {
+     // :Gg# see getSiteLongitude()
+     DEBUGFDEVICE(lx200Name, DBG_SCOPE, "<%s>", __FUNCTION__);
+@@ -620,6 +630,8 @@ int getSiteLongitudeAlt(int fd, int *ddd, int *mm, double *ssf, const char *cmd)
+         return -1;
+     }
+     *ddd *= -1.0; // Convert LX200Longitude to CartographicLongitude
++    if (degrees != nullptr)
++        *degrees = -signedDegrees(read_buffer, *ddd, *mm, *ssf);
+ 
+     DEBUGFDEVICE(lx200Name, DBG_SCOPE, "VAL in CartographicLongitude format [%d,%d,%.1lf]", *ddd, *mm, *ssf);
+ 
+diff --git a/drivers/telescope/lx200driver.h b/drivers/telescope/lx200driver.h
+index a227251..c072a38 100644
+--- a/drivers/telescope/lx200driver.h
++++ b/drivers/telescope/lx200driver.h
+@@ -204,14 +204,14 @@ int getCommandString(int fd, char *data, const char *cmd);
+ int getCommandInt(int fd, int *value, const char *cmd);
+ /* Get tracking frequency */
+ int getTrackFreq(int fd, double *value);
++/* Get site Latitude. The sign of a value between -1 and 0 degrees is lost in dd, mm and ssf: degrees is the signed value */
++int getSiteLatitude(int fd, int *dd, int *mm, double *ssf, double *degrees = nullptr);
++/* Get site Longitude (East positive). degrees is the signed value, as above */
++int getSiteLongitude(int fd, int *ddd, int *mm, double *ssf, double *degrees = nullptr);
+ /* Get site Latitude */
+-int getSiteLatitude(int fd, int *dd, int *mm, double *ssf);
++int getSiteLatitudeAlt(int fd, int *dd, int *mm, double *ssf, const char *cmd, double *degrees = nullptr);
+ /* Get site Longitude */
+-int getSiteLongitude(int fd, int *ddd, int *mm, double *ssf);
+-/* Get site Latitude */
+-int getSiteLatitudeAlt(int fd, int *dd, int *mm, double *ssf, const char *cmd);
+-/* Get site Longitude */
+-int getSiteLongitudeAlt(int fd, int *ddd, int *mm, double *ssf, const char *cmd);
++int getSiteLongitudeAlt(int fd, int *ddd, int *mm, double *ssf, const char *cmd, double *degrees = nullptr);
+ /* Get Calendar data */
+ int getCalendarDate(int fd, char *date);
+ /* Get site Name */
+diff --git a/drivers/telescope/lx200telescope.cpp b/drivers/telescope/lx200telescope.cpp
+index c6f0e06..dc9ac81 100644
+--- a/drivers/telescope/lx200telescope.cpp
++++ b/drivers/telescope/lx200telescope.cpp
+@@ -1365,31 +1365,26 @@ bool LX200Telescope::sendScopeLocation()
+         return true;
+     }
+ 
+-    if (getSiteLatitude(PortFD, &lat_dd, &lat_mm, &lat_ssf) < 0)
++    double latitude = 0, longitude = 0;
++    if (getSiteLatitude(PortFD, &lat_dd, &lat_mm, &lat_ssf, &latitude) < 0)
+     {
+         LOG_WARN("Failed to get site latitude from device.");
+         return false;
+     }
+     else
+     {
+-        double value = 0;
+-        snprintf(lat_sexagesimal, MAXINDIFORMAT, "%02d:%02d:%02.1lf", lat_dd, lat_mm, lat_ssf);
+-        f_scansexa(lat_sexagesimal, &value);
+-        LocationNP[LOCATION_LATITUDE].setValue(value);
++        fs_sexa(lat_sexagesimal, latitude, 2, 36000);
++        LocationNP[LOCATION_LATITUDE].setValue(latitude);
+     }
+ 
+-    if (getSiteLongitude(PortFD, &long_dd, &long_mm, &long_ssf) < 0)
++    if (getSiteLongitude(PortFD, &long_dd, &long_mm, &long_ssf, &longitude) < 0)
+     {
+         LOG_WARN("Failed to get site longitude from device.");
+         return false;
+     }
+     else
+     {
+-        double value = 0;
+-        snprintf(lng_sexagesimal, MAXINDIFORMAT, "%02d:%02d:%02.1lf", long_dd, long_mm, long_ssf);
+-        f_scansexa(lng_sexagesimal, &value);
+-        value = range360(value);
+-        LocationNP[LOCATION_LONGITUDE].setValue(value);
++        LocationNP[LOCATION_LONGITUDE].setValue(range360(longitude));
+         fs_sexa(lng_sexagesimal, LocationNP[LOCATION_LONGITUDE].getValue(), 2, 36000);
+     }
+ 
+diff --git a/test/drivers/test_lx200_coordinates.cpp b/test/drivers/test_lx200_coordinates.cpp
+index 5f2e1e1..0f9f77d 100644
+--- a/test/drivers/test_lx200_coordinates.cpp
++++ b/test/drivers/test_lx200_coordinates.cpp
+@@ -1,6 +1,7 @@
+ /*
+     Tests of the coordinates the LX200 drivers send to the mount: signs of values between -1 and 0 degrees,
+-    which getSexComponents() stores as 0 degrees, and the rounding of the seconds.
++    which getSexComponents() stores as 0 degrees, and the rounding of the seconds. Also the sign of the site
++    coordinates that they read from the mount.
+ 
+     The drivers talk to a fake mount on a pseudo terminal that records every command and accepts it ("1").
+     The expected commands follow the formats given in the comments of lx200driver.cpp, taken from the Meade
+@@ -214,6 +215,49 @@ TEST_F(LX200DriverCommands, TargetAltitudeIsUnchangedOutsideMinusOneToZero)
+     EXPECT_EQ(altitude(-5.5), ":Sa-5*30#");
+ }
+ 
++// The site that a mount reports, read back in degrees (East positive).
++TEST(LX200DriverReplies, SiteKeepsTheSignBetweenMinusOneAndZero)
++{
++    std::string reply;
++    FakeSerialDevice device([&](const std::string &)
++    {
++        return reply;
++    });
++    const int format = geo_format;
++    auto latitude = [&](const std::string &text)
++    {
++        int dd, mm;
++        double ss, degrees = 999;
++        reply = text;
++        EXPECT_EQ(getSiteLatitude(device.driverFD(), &dd, &mm, &ss, &degrees), 0);
++        return degrees;
++    };
++    auto longitude = [&](const std::string &text)
++    {
++        int ddd, mm;
++        double ss, degrees = 999;
++        reply = text;
++        EXPECT_EQ(getSiteLongitude(device.driverFD(), &ddd, &mm, &ss, &degrees), 0);
++        return degrees;
++    };
++
++    EXPECT_NEAR(latitude("-00*15#"), -0.25, 1e-9);
++    EXPECT_NEAR(latitude("+00*15#"), 0.25, 1e-9);
++    EXPECT_NEAR(latitude("-00*10:48#"), -0.18, 1e-9);
++    EXPECT_NEAR(latitude("-33*30#"), -33.5, 1e-9);
++    // Some mounts send another character than '*'
++    EXPECT_NEAR(latitude("-00\xDF""15#"), -0.25, 1e-9);
++    EXPECT_NEAR(latitude("+48 50#"), 48.0 + 50.0 / 60, 1e-9);
++    EXPECT_NEAR(latitude("+48*50:00.0#"), 48.0 + 50.0 / 60, 1e-9);
++    // The mount reports West as positive
++    EXPECT_NEAR(longitude("+000*34#"), -34.0 / 60, 1e-9);
++    EXPECT_NEAR(longitude("000*34#"), -34.0 / 60, 1e-9);
++    EXPECT_NEAR(longitude("-000*34#"), 34.0 / 60, 1e-9);
++    EXPECT_NEAR(longitude("+001*15#"), -1.25, 1e-9);
++    EXPECT_NEAR(longitude("-002*20:15.5#"), 2 + 20.0 / 60 + 15.5 / 3600, 1e-9);
++    geo_format = format;
++}
++
+ // LX200_OnStep with the functions under test made reachable.
+ class TestOnStep : public LX200_OnStep
+ {
+@@ -221,10 +265,37 @@ class TestOnStep : public LX200_OnStep
+         using LX200_OnStep::setSiteLatitude;
+         using LX200_OnStep::setSiteLongitude;
+ 
++        // Reads the site from the mount as after a connection
++        void readSite(int fd, bool highPrecision)
++        {
++            if (!m_Initialized)
++            {
++                setDeviceName("Mock OnStep");
++                initProperties();
++                m_Initialized = true;
++            }
++            PortFD = fd;
++            OSHighPrecision = highPrecision;
++            ASSERT_TRUE(sendScopeLocation());
++        }
++
++        double siteLatitude()
++        {
++            return LocationNP[LOCATION_LATITUDE].getValue();
++        }
++
++        double siteLongitude()
++        {
++            return LocationNP[LOCATION_LONGITUDE].getValue();
++        }
++
+         void setHighPrecision(bool enabled)
+         {
+             OSHighPrecision = enabled;
+         }
++
++    private:
++        bool m_Initialized {false};
+ };
+ 
+ class OnStepCommands : public ::testing::Test
+@@ -279,6 +350,32 @@ TEST_F(OnStepCommands, LatitudeIsUnchangedOutsideMinusOneToZero)
+     EXPECT_EQ(latitude(false, -45.5), ":St-45:30#");
+ }
+ 
++// London West of Greenwich, and a site just South of the equator. The answers are those of OnStepX.
++TEST(OnStepReplies, SiteKeepsTheSignBetweenMinusOneAndZero)
++{
++    FakeSerialDevice device([](const std::string & command) -> std::string
++    {
++        if (command == ":Gt#")
++            return "-00*15#";
++        if (command == ":GtH#")
++            return "-00*15:00.000#";
++        if (command == ":Gg#")
++            return "+000*34#";
++        if (command == ":GgH#")
++            return "+000*34:00.000#";
++        return "0#";
++    });
++    const int format = geo_format;
++    TestOnStep onStep;
++    for (const bool highPrecision : {true, false})
++    {
++        onStep.readSite(device.driverFD(), highPrecision);
++        EXPECT_NEAR(onStep.siteLatitude(), -0.25, 1e-6);
++        EXPECT_NEAR(onStep.siteLongitude(), -34.0 / 60, 1e-6);
++    }
++    geo_format = format;
++}
++
+ TEST_F(OnStepCommands, HighPrecisionNeverSendsSixtySeconds)
+ {
+     // 45 59' 59.9996" is 46 00' 00.00" with hundredths of arcseconds, not 45 59' 60.00"

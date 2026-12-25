@@ -777,6 +777,9 @@
 #ifndef GUIDE_TIME_LIMIT
 #define GUIDE_TIME_LIMIT              0                           // in seconds, 0 to disable
 #endif
+#ifndef GUIDE_ANGLE_LIMIT
+#define GUIDE_ANGLE_LIMIT             0                           // HEMY: in degrees, 0 to disable
+#endif
 #ifndef GUIDE_DISABLE_BACKLASH
 #define GUIDE_DISABLE_BACKLASH        OFF                         // disables backlash while pulse-guiding
 #endif
@@ -851,6 +854,9 @@
 #endif
 #ifndef MFLIP_AUTOMATIC_MEMORY
 #define MFLIP_AUTOMATIC_MEMORY        OFF
+#endif
+#ifndef MFLIP_GOTO_PAST_MERIDIAN
+#define MFLIP_GOTO_PAST_MERIDIAN      OFF                         // HEMY
 #endif
 #ifndef PIER_SIDE_SYNC_CHANGE_SIDES
 #define PIER_SIDE_SYNC_CHANGE_SIDES   OFF

@@ -19,6 +19,9 @@
 bool Status::command(char *reply, char *command, char *parameter, bool *supressFrame, bool *numericReply, CommandError *commandError) {
   UNUSED(supressFrame);
 
+  // HEMY: a homing with sensors moves both axes too. Without this INDI and Ekos show an idle mount
+  #define SLEWING_TO_HOME (guide.state >= GU_HOME_GUIDE || (guide.state == GU_NONE && mount.isSlewing()))
+
   if (command[0] == 'G') {
     // :Gm#       Gets the meridian pier-side
     //            Returns: E#, W#, N# (none/parked)
@@ -37,7 +40,8 @@ bool Status::command(char *reply, char *command, char *parameter, bool *supressF
     if (command[1] == 'U' && parameter[0] == 0)  {
       int i = 0;
       if (!mount.isTracking())                 reply[i++]='n';                     // [n]ot tracking
-      if (goTo.state == GS_NONE)               reply[i++]='N';                     // [N]o goto
+      if (goTo.state == GS_NONE && !SLEWING_TO_HOME) reply[i++]='N';               // [N]o goto
+      if (park.requestPending)                 reply[i++]='I'; else                // HEMY: a park that waits for the axes to stop is in progress
       if (park.state == PS_UNPARKED)           reply[i++]='p'; else                // Not [p]arked
       if (park.state == PS_PARKING)            reply[i++]='I'; else                // Parking [I]n-progress
       if (park.state == PS_PARKED)             reply[i++]='P'; else                // [P]arked
@@ -97,7 +101,7 @@ bool Status::command(char *reply, char *command, char *parameter, bool *supressF
     if (command[1] == 'u' && parameter[0] == 0)  {
       memset(reply, (char)0b10000000, 9);
       if (!mount.isTracking())                     reply[0]|=0b10000001;           // Not tracking
-      if (goTo.state == GS_NONE)                   reply[0]|=0b10000010;           // No goto
+      if (goTo.state == GS_NONE && !SLEWING_TO_HOME) reply[0]|=0b10000010;         // No goto
       #if (TIME_LOCATION_PPS_SENSE) != OFF
         if (pps.synced)                            reply[0]|=0b10000100;           // PPS sync
       #endif
@@ -140,7 +144,7 @@ bool Status::command(char *reply, char *command, char *parameter, bool *supressF
           reply[4] = (int)pec.settings.state|0b10000000;                           // PEC state: 0 ignore, 1 ready play, 2 playing, 3 ready record, 4 recording
         if (pec.settings.recorded)                 reply[4]|=0b11000000;           // PEC state: data has been recorded
       #endif
-      reply[5] = (int)park.state|0b10000000;                                       // Park state: 0 not parked, 1 parking in-progress, 2 parked, 3 park failed
+      reply[5] = (int)(park.requestPending ? PS_PARKING : park.state)|0b10000000;  // Park state: 0 not parked, 1 parking in-progress, 2 parked, 3 park failed
       reply[6] = (int)guide.settings.pulseRateSelect|0b10000000;                   // Pulse-guide selection
       reply[7] = (int)guide.settings.axis1RateSelect|0b10000000;                   // Guide selection
       reply[8] = limits.errorCode()|0b10000000;                                    // General error

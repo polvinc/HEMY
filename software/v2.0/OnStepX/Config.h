@@ -19,13 +19,13 @@
 :hF#:Te#:Td#:Sr00:00:00#:Sds00:00:00#:CM#:hQ#:hP#
 :hQ#:hP#    PARK here
 :hP#        PARK
-:hR#        PARK release
+:hR#        PARK release (only after a park, see PARK_STRICT)
 :R9#        SPEED x9
 :Q#         STOP
 :ERESET#    RESET
 
 :SC12/13/24#:SL22:30:00#:SGs01#  // SET date + time + UTC offset
-:hR#  // Release Park
+:hR#  // Release Park (only if the mount is parked)
 :hF#:Te#:Td#     // Reset Home
 :Sr11:05:16#:Sds61:36:41#:MS#     // Target Dubhe + Goto
 :Sr09:57:37#:Sds68:56:34#:MS#     // Target Dubhe + Goto
@@ -35,7 +35,7 @@
 // HEMY v2.x kits -------------------------------------------------------------------------------------------------------------------
 // Set these four settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
 // Guides: docs/kits/README.md. These options compile, but they have not been tested on a mount yet.
-#define HEMY_KIT_BASE_FLANGE    OFF              // ON = kit v2.1 fitted: a cable runs in the RA axis, so the RA limits become +/-180 deg (hour angle; home is at +90). Keep the meridian limits at 15 deg too
+#define HEMY_KIT_BASE_FLANGE    OFF              // ON = kit v2.1 fitted: a cable runs in the RA axis, so the RA limits are +/-180 deg, whatever is written below (hour angle; home is at +90). Keep the meridian limits at 15 deg too
 #define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness and the PCB09 adapter. Read docs/v2/Wiring.md first. Leave OFF with the link board
 #define HEMY_KIT_QUIET          0                // Kit v2.3. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
                                                  // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
@@ -137,8 +137,9 @@
 #define AXIS1_STEPS_PER_DEGREE  24888.889 // 35555.556 // 17777.778 //  12800, n. Number of steps per degree:                                          <-Req'd
                                           //         n = (stepper_steps * micro_steps * overall_gear_reduction)/360.0
 #define AXIS1_REVERSE                 OFF //    OFF, ON Reverses movement direction, or reverse wiring instead to correct.   <-Often
-#define AXIS1_LIMIT_MIN              -360 //   -180, n. Where n= -90..-360 (degrees.) Minimum "Hour Angle" or Azimuth.        Adjust
-#define AXIS1_LIMIT_MAX               360 //    180, n. Where n=  90.. 360 (degrees.) Maximum "Hour Angle" or Azimuth.        Adjust
+#define AXIS1_LIMIT_MIN              -180 //   -180, n. Where n= -90..-360 (degrees.) Minimum "Hour Angle" or Azimuth.        Adjust
+#define AXIS1_LIMIT_MAX               180 //    180, n. Where n=  90.. 360 (degrees.) Maximum "Hour Angle" or Azimuth.        Adjust
+                                          //         HEMY: not more, RA could turn the wrong way round and twist the cables
 
 #define AXIS1_DRIVER_MICROSTEPS        64 //    OFF, n. Microstep mode when tracking.                                        <-Req'd
 #define AXIS1_DRIVER_MICROSTEPS_GOTO    4 //    OFF, n. Microstep mode used during slews. OFF uses _DRIVER_MICROSTEPS.        Option
@@ -236,7 +237,10 @@
 #define ST4_HAND_CONTROL_FOCUSER       ON //     ON, ON alternate to above: Focuser move [E]f1 [W]f2 [N]-     [S]+            Option
 
 // GUIDING BEHAVIOUR ------------------------------------------ see https://onstep.groups.io/g/main/wiki/Configuration_Mount#GUIDING
-#define GUIDE_TIME_LIMIT               30 //     10, n. Time limit n=0..120 seconds. Use 0 to disable.                        Adjust
+#define GUIDE_TIME_LIMIT              120 //     10, n. Time limit n=0..120 seconds. Use 0 to disable.                        Adjust
+                                          //         HEMY: a longer limit than the 30 s of before, Ekos may hold a move that long
+#define GUIDE_ANGLE_LIMIT              60 //      0, n. HEMY: angle limit n=0..180 degrees for the same moves. 0 to disable.  Adjust
+                                          //         A button that stays pressed or a lost link stops after 60 deg: 30 s at 2 deg/s
 #define GUIDE_DISABLE_BACKLASH        OFF //    OFF, Disable backlash takeup during guiding at <= 1X.                         Option
 
 // LIMITS ------------------------------------------------------ see https://onstep.groups.io/g/main/wiki/Configuration_Mount#LIMITS
@@ -248,7 +252,8 @@
 #define PARK_SENSE                    OFF //    OFF, HIGH or LOW state indicates mount is in the park orientation.            Option
 #define PARK_SIGNAL                   OFF //    OFF, HIGH or LOW state park input signal triggers parking.                    Option
 #define PARK_STATUS                   OFF //    OFF, signals with a HIGH or LOW state when successfully parked.               Option 
-#define PARK_STRICT                   OFF //    OFF, ON Un-parking is only allowed if successfully parked.                    Option
+#define PARK_STRICT                    ON //    OFF, ON Un-parking is only allowed if successfully parked.                    Option
+                                          //         HEMY: ON, else an Un-Park at home without a Park brings back an old park position
 
 // PEC ------------------------------------------------------------ see https://onstep.groups.io/g/main/wiki/Configuration_Mount#PEC
 #define PEC_STEPS_PER_WORM_ROTATION 89600 //128000//      0, n. Steps per worm rotation (0 disables else 720 sec buffer allocated.)  <-Req'd
@@ -256,7 +261,9 @@
 
 #define PEC_SENSE                     OFF //    OFF, HIGH. Senses the PEC signal rising edge or use LOW for falling edge.     Option
                                           //         Ignored in ALTAZM mode.
-#define PEC_BUFFER_SIZE_LIMIT         720 //    720, Seconds of PEC buffer allowed.                                           Infreq
+#define PEC_BUFFER_SIZE_LIMIT         880 //    720, Seconds of PEC buffer allowed.                                           Infreq
+                                          //         HEMY: one turn lasts 864 s here. With 720, the end of the PEC table and the
+                                          //         first objects of the user library would be at the same place
 
 // TRACKING BEHAVIOUR ---------------------------------------- see https://onstep.groups.io/g/main/wiki/Configuration_Mount#TRACKING
 #define TRACK_BACKLASH_RATE            20 //     20, n. Where n=2..50 (x sidereal rate) during backlash takeup.               Option
@@ -284,7 +291,9 @@
 #define MFLIP_PAUSE_HOME_DEFAULT      OFF //    OFF, ON Start with meridian flip pause at home enabed.                        Infreq
 #define MFLIP_PAUSE_HOME_MEMORY       OFF //    OFF, ON Remember meridian flip pause at home setting across power cycles.     Infreq
 
-#define PIER_SIDE_SYNC_CHANGE_SIDES    ON //    OFF, ON Allows sync to change pier side, for GEM mounts.                      Option
+#define MFLIP_GOTO_PAST_MERIDIAN       ON //    OFF, ON HEMY: a goto to a target past the meridian flips, as Ekos expects.    Option
+#define PIER_SIDE_SYNC_CHANGE_SIDES   OFF //    OFF, ON Allows sync to change pier side, for GEM mounts.                      Option
+                                          //         HEMY: OFF, else a sync near the meridian can turn the coordinates to the other side
 #define PIER_SIDE_PREFERRED_DEFAULT  BEST //   BEST, BEST Stays on current side if possible. EAST or WEST switch if possible. Option
 #define PIER_SIDE_PREFERRED_MEMORY    OFF //    OFF, ON Remember preferred pier side setting across power cycles.             Option
 

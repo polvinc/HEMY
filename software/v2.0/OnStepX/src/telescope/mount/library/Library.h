@@ -9,7 +9,8 @@
 #include "../../../lib/convert/Convert.h"
 #include "../../../libApp/commands/ProcessCmds.h"
 
-#if AXIS1_PEC == ON
+// HEMY: AXIS1_PEC is defined in Pec.h, which is not included yet here: the library began at the place of the PEC table
+#if PEC_STEPS_PER_WORM_ROTATION != 0
   #define NV_LIBRARY_DATA_BASE NV_PEC_BUFFER_BASE + PEC_BUFFER_SIZE_LIMIT
 #else
   #define NV_LIBRARY_DATA_BASE NV_PEC_BUFFER_BASE + 0

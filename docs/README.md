@@ -13,6 +13,7 @@ Follow these guides in order.
 | 3 | [Wiring guide](v2/Wiring.md) | Boards, connectors and cables |
 | 4 | [Firmware guide](../software/software.md) | Installing the tools and flashing OnStepX |
 | 5 | [First power-up](#first-power-up) and [first night](#first-night) | Checks to do before and with the telescope |
+| 6 | [KStars and Ekos](../software/kstars.md) – [en français](../software/kstars.fr.md) | Drivers, settings, meridian flip, polar alignment |
 
 ## Upgrade a v2.0 mount
 
@@ -23,7 +24,7 @@ The kits bolt onto an existing v2.0 mount. You can fit one without the others, e
 | v2.1 | New RA base flange with a high-current power inlet, and fuses | [English](kits/v2.1-base-flange.md) – [français](kits/v2.1-base-flange.fr.md) |
 | v2.2 | New dovetail saddle with better connectors | [English](kits/v2.2-saddle.md) – [français](kits/v2.2-saddle.fr.md) |
 | v2.3 | Quieter slews: settings, optional motor and damping | [English](kits/v2.3-quiet.md) – [français](kits/v2.3-quiet.fr.md) |
-| v2.4 | New alt/az base for polar alignment, by hand or with two motors | [English](kits/v2.4-altaz-base.md) – [français](kits/v2.4-altaz-base.fr.md)<br>Motor controller: [English](kits/v2.4-controller.md) – [français](kits/v2.4-controller.fr.md)<br>Tripod adapter, Vixen option, home-made nut and pin: [English](kits/v2.4-options.md) – [français](kits/v2.4-options.fr.md) |
+| v2.4 | New alt/az base for polar alignment, by hand or with two motors | [English](kits/v2.4-altaz-base.md) – [français](kits/v2.4-altaz-base.fr.md)<br>Motor controller: [English](kits/v2.4-controller.md) – [français](kits/v2.4-controller.fr.md)<br>Its firmware: [English](../software/v2.4/PolarBase/README.md) – [français](../software/v2.4/PolarBase/README.fr.md)<br>Tripod adapter, Vixen option, home-made nut and pin: [English](kits/v2.4-options.md) – [français](kits/v2.4-options.fr.md) |
 | v2.5 | Home sensors on both axes. Needs v2.1 and v2.2 | [English](kits/v2.5-homing.md) – [français](kits/v2.5-homing.fr.md) |
 | v2.6 | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | [English](kits/v2.6-counterweight.md) – [français](kits/v2.6-counterweight.fr.md) |
 
@@ -82,7 +83,7 @@ Do this **without a telescope**, once the mount is assembled, wired and flashed.
 6. Put the mount in its home position: saddle above the mount, its groove pointing at the celestial pole. In the OnStep web page, click **Home (Reset)**, or send `:hF#`. With [kit v2.5](kits/v2.5-homing.md#6-check-the-flags), follow its guide instead.
 7. Start tracking. This switches the motors on, and you should hear the RA brake release. Before that, the direction buttons do nothing.
 8. Move RA slowly in both directions, then DEC. The right axis must move, in the right direction, and stop when you release the button.
-9. Slew each axis at full speed and watch the cables. The RA software limits are wide (±360°), so they do not protect the cables. With kit v2.1, set `HEMY_KIT_BASE_FLANGE` to `ON`: the limits become ±180°. In all cases, keep the meridian limits at 15° or less, never more: they are what stops RA first, about 105° from home with the standard 15°.
+9. Slew each axis at full speed and watch the cables. The RA software limits are ±180° in hour angle, so they still leave 270° on one side of home and do not protect the cables on that side. With kit v2.1, set `HEMY_KIT_BASE_FLANGE` to `ON`. In all cases, keep the meridian limits at 15° or less, never more: they are what stops RA first, about 105° from home with the standard 15°.
 10. Switch the mount off. The RA brake must hold the axis. DEC has no brake: only friction holds it.
 
 The holding torque of the RA brake has not been measured yet. The test to do is described in the [improvement notes](../analysis/PROPOSITIONS.md) (item S2, in French). Until it is done, keep to the [payload limit](../README.md#limits-and-safety).

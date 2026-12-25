@@ -1,0 +1,66 @@
+From fc3c5016385a0ae76f97209b717040a03655052f Mon Sep 17 00:00:00 2001
+From: HEMY project <noreply@example.com>
+Date: Thu, 24 Dec 2026 23:57:02 +0100
+Subject: [PATCH 12/14] OAPA: stop the motors after any jog that was not
+ acknowledged
+
+When the reply to a jog was lost, or came after an unexpected line, the
+driver reported the move as failed and forgot it. The motor went on to
+its target. "!" was only sent when a second jog command failed.
+
+Send "!" in each case ("!" stops both axes, PROTOCOL.md of the OAPA
+firmware), and say so when it is not acknowledged either. A jog that the
+board refuses with "error" also gets it: at rest it changes nothing.
+
+Tested with an emulated controller, not with a real one.
+test_oapa: jogWithoutAcknowledgementIsStopped (fails without this change).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/auxiliary/oapa.cpp | 11 +++++------
+ test/drivers/test_oapa.cpp | 10 ++++++++++
+ 2 files changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/auxiliary/oapa.cpp b/drivers/auxiliary/oapa.cpp
+index 9d852ea..9711cf5 100755
+--- a/drivers/auxiliary/oapa.cpp
++++ b/drivers/auxiliary/oapa.cpp
+@@ -288,12 +288,11 @@ IPState OAPA::startMove(double azDegrees, double altDegrees)
+         if (!sendCommand(cmds[i], res) || strncmp(res, "ok", 2) != 0)
+         {
+             LOGF_ERROR("Jog command %s not acknowledged: %s", cmds[i], res);
+-            // An axis that already started must not keep moving on its own.
+-            if (i > 0)
+-            {
+-                char stopRes[DRIVER_LEN] = {0};
+-                sendCommand("!", stopRes);
+-            }
++            // An axis that already started must not keep moving on its own. Also after the first jog: the command may
++            // have arrived although its reply was lost or came after another line.
++            char stopRes[DRIVER_LEN] = {0};
++            if (!sendCommand("!", stopRes) || strncmp(stopRes, "ok", 2) != 0)
++                LOG_ERROR("The stop command was not acknowledged either: the platform may be moving.");
+             return IPS_ALERT;
+         }
+     }
+diff --git a/test/drivers/test_oapa.cpp b/test/drivers/test_oapa.cpp
+index be4efd5..2935097 100644
+--- a/test/drivers/test_oapa.cpp
++++ b/test/drivers/test_oapa.cpp
+@@ -229,6 +229,16 @@ TEST_F(OapaTest, missingAxisDoesNotMove)
+     EXPECT_EQ(m_Board.takeCommands(), (Commands {"$J=G91G21X100F1000"}));
+ }
+ 
++// The reply to a jog can be lost, or hidden behind an unexpected line, although the motor started. The driver reports the
++// move as failed, so it must also stop it.
++TEST_F(OapaTest, jogWithoutAcknowledgementIsStopped)
++{
++    m_Board.setJogReply("some other line");
++    m_Driver.requestMove(3, 0);
++    EXPECT_EQ(m_Board.takeCommands(), (Commands {"$J=G91G21X300F1000", "!"}));
++    EXPECT_EQ(m_Driver.adjustmentState(), IPS_ALERT);
++}
++
+ int main(int argc, char **argv)
+ {
+     // Never touch the user's real ~/.indi.

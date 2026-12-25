@@ -75,7 +75,11 @@ class Home {
     double startA1 = 0.0, startA2 = 0.0;   // HEMY: distance from home believed before the homing
 
   private:
+    // HEMY: stop tracking and power the motors before a move to home
+    void getReady();
+
     bool wasTracking = false;
+    bool wasFirstGoto = false;             // HEMY
     Coordinate position;
 
 };

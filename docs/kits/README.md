@@ -30,7 +30,7 @@ These kits improve an existing HEMY v2.0 mount. You keep your mount and change o
 - **New RA motor (option of v2.3):** fit it before v2.1 or at the same time. With v2.1, a cable runs through the RA axis and through the belt. You must then take the fuse board out, cut the ties and free this cable before you can take the belt off.
 - **Then v2.1 and v2.2, on the same day if you can.** The new saddle gives its full current only when the new flange is fitted. Fit the flange, then the saddle, and put the fuse board in last: this way you join and tie the wires only once. If you fit them on two days, either one can go first.
 - **v2.5 last, or together with v2.1 and v2.2.** Its sensors sit next to the motors and the belts: fit v2.3 and tension the belts first. With v2.3, damping patch 1 must be cut shorter.
-- **v2.4 is independent.** Fit it before or after the others: it takes the v2.0 flange and the v2.1 flange. It costs about 630 EUR by hand and 810 EUR with motors and end switches (estimates). Nobody has built one yet: wait for the first report, or be the one who writes it. Start by hand: the firmware of the two motors does not exist yet, and nobody has tried their end switches. Do not buy the motor board before you know [its version](v2.4-controller.md#before-you-buy-which-board-version).
+- **v2.4 is independent.** Fit it before or after the others: it takes the v2.0 flange and the v2.1 flange. It costs about 630 EUR by hand and 810 EUR with motors and end switches (estimates). Nobody has built one yet: wait for the first report, or be the one who writes it. Start by hand: the firmware of the two motors has only run in a simulator, and nobody has tried their end switches. Do not buy the motor board before you know [its version](v2.4-controller.md#before-you-buy-which-board-version).
 - **v2.6 after the kits that open the mount.** It needs none of them. But its plate sits over the bottom plate: each time you open the mount, the telescope, the weight, the bar and this plate must come off first.
 
 ### Which kits work together?
@@ -91,14 +91,16 @@ Kits v2.1, v2.2, v2.3 and v2.5 use the same firmware as v2.0. Four settings at t
 
 | Line | Set it to | When |
 |---|---|---|
-| `HEMY_KIT_BASE_FLANGE` | `ON` | Kit v2.1 is fitted. The RA limits become ±180° in hour angle, because a cable twists in the axis. Also keep the meridian limits at **15° or less, never more**: see the [v2.1 guide](v2.1-base-flange.md#firmware) |
+| `HEMY_KIT_BASE_FLANGE` | `ON` | Kit v2.1 is fitted. The RA limits are ±180° in hour angle, because a cable twists in the axis. Also keep the meridian limits at **15° or less, never more**: see the [v2.1 guide](v2.1-base-flange.md#firmware) |
 | `HEMY_USB_FULL_SPEED` | `ON` | Any saddle harness is plugged into the main board, old or new. USB then runs at 12 Mbit/s, and both USB sockets should work, **one computer at a time**. Read the [USB section](../v2/Wiring.md#usb) first. With the [link board](link-board.md), leave it `OFF` |
 | `HEMY_KIT_QUIET` | `1`, `2` or `3` | Kit v2.3. The value depends on your motors: see the [guide](v2.3-quiet.md) |
 | `HEMY_KIT_HOMING` | `ON` | Kit v2.5 is fitted, with **both** sensors connected. Never without them: after **Home (Reset)**, both axes could turn by about 160° |
 
-With `OFF`, `OFF`, `0` and `OFF`, the firmware behaves like v2.0, except that **Find Home** does nothing on a parked mount. All the options compile. They have not been run on a mount.
+With `OFF`, `OFF`, `0` and `OFF`, the firmware is the one of a v2.0 mount without kits. What has changed in it since the first v2.0 is in the [changelog](../../CHANGELOG.md). All the options compile. They have not been run on a mount.
 
-Kit v2.4 changes nothing in the firmware of the mount. Its two motors have their own board, and **the firmware for it is not written yet**. Three [end switches](v2.4-controller.md#end-switches) are meant to cut the 12 V of the motors before the metal stops, whatever the firmware does. They are calculated, not tested. See [what the public firmware does not do](v2.4-controller.md#what-the-public-firmware-does-not-do).
+Kit v2.4 changes nothing in the firmware of the mount. Its two motors have their own board, with [its own firmware](../../software/v2.4/PolarBase/README.md), **compiled and simulated, never run on a real board**. Three [end switches](v2.4-controller.md#end-switches) are meant to cut the 12 V of the motors before the metal stops, whatever the firmware does. They are calculated, not tested. See [what the firmware does](v2.4-controller.md#what-the-firmware-does).
+
+**KStars and Ekos** work with the mount and with this base: see the [KStars guide](../../software/kstars.md).
 
 ## Rules for every kit
 

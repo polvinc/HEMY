@@ -118,6 +118,16 @@ class Goto {
     // set any additional destinations required for a goto
     void waypoint(Coordinate *current);
 
+    // HEMY: highest altitude on the way between two places
+    // the search ends as soon as it finds more than enough
+    double highestOnWay(Coordinate *from, Coordinate *to, double enough = Deg90);
+
+    // HEMY: set the first destination of a goto that would pass above the overhead limit, false if there is no way around
+    bool waypointOverhead(Coordinate *current);
+
+    // HEMY: undo a goto that did not start, else it looks like a slew without end and every later goto and park is refused
+    CommandError undoRequest(CommandError e, bool trackingStarted);
+
     // start slews with approach correction and parking/homing support
     CommandError startAutoSlew();
     #endif

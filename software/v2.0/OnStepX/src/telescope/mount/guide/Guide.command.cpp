@@ -7,8 +7,10 @@
 
 #include "../../../lib/tasks/OnTask.h"
 
+#include "../Mount.h"
 #include "../site/Site.h"
 #include "../goto/Goto.h"
+#include "../park/Park.h"
 
 bool Guide::command(char *reply, char *command, char *parameter, bool *supressFrame, bool *numericReply, CommandError *commandError) {
   *supressFrame = false;
@@ -30,6 +32,10 @@ bool Guide::command(char *reply, char *command, char *parameter, bool *supressFr
     //                    1 on success
     if (command[1] == 'g' || command[1] == 'G') {
       int16_t timeMs;
+      if (goTo.state != GS_NONE) {                             // HEMY: a late pulse of a guiding program must not stop a goto or a park
+        *commandError = CE_SLEW_IN_MOTION;
+        if (command[1] == 'g') *numericReply = false;
+      } else
       if (convert.atoi2(&parameter[1], &timeMs)) {
         if (timeMs >= 0) {
           if (parameter[0] == 'w') {
@@ -87,6 +93,7 @@ bool Guide::command(char *reply, char *command, char *parameter, bool *supressFr
   if (command[0] == 'Q') {
     if (command[1] == 0) {
         #if GOTO_FEATURE == ON
+          park.requestPending = false;                         // HEMY: stop also forgets a park that waits
           goTo.abort();
         #endif
         stop();
@@ -180,7 +187,8 @@ bool Guide::command(char *reply, char *command, char *parameter, bool *supressFr
         settings.axis1RateSelect = (GuideRateSelect)r;
         settings.axis2RateSelect = (GuideRateSelect)r;
         VF("MSG: Guide rate "); V(r); VLF(" selected");
-        if (GUIDE_SEPARATE_PULSE_RATE == ON && (GuideRateSelect)r <= GR_1X) {
+        // HEMY: not while tracking, else centering a star at 1x changes, for ever, the pulses that the guiding program calibrated
+        if (GUIDE_SEPARATE_PULSE_RATE == ON && (GuideRateSelect)r <= GR_1X && !mount.isTracking()) {
           settings.pulseRateSelect = (GuideRateSelect)r;
           nv.updateBytes(NV_MOUNT_GUIDE_BASE, &settings, sizeof(GuideSettings));
         }

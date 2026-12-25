@@ -95,8 +95,18 @@ CommandError Limits::validateTarget(Coordinate *coords, bool *eastReachable, boo
   }
 
   if (transform.mountType == GEM) {
+    // HEMY: with RA limits of +/-360 degrees, the corrections of 360 degrees below made RA turn the wrong way round, past the meridian
+    if (eastLimitMax > Deg180) eastLimitMax = Deg180;
+    if (westLimitMin < -Deg180) westLimitMin = -Deg180;
+
     if (-limits.settings.pastMeridianE > eastLimitMin) eastLimitMin = -limits.settings.pastMeridianE;
     if (limits.settings.pastMeridianW < westLimitMax) westLimitMax = limits.settings.pastMeridianW;
+
+    // HEMY: a sync moves nothing. After the stop at a limit, a plate solve may give a place a little past it
+    if (!isGoto) {
+      eastLimitMin -= degToRadF(2.0F); eastLimitMax += degToRadF(2.0F);
+      westLimitMin -= degToRadF(2.0F); westLimitMax += degToRadF(2.0F);
+    }
     westLimitMin += Deg180;
     westLimitMax += Deg180;
   }
@@ -238,11 +248,30 @@ uint8_t Limits::errorCode() {
     if (error.limit.axis2.max) return (uint8_t)ERR_ALT_MAX;
   }
   if (error.meridian.east || error.meridian.west) return (uint8_t)ERR_MERIDIAN;
-  if (initError.nv || initError.value) return (uint8_t)ERR_NV_INIT;
+  if (initError.nv || initError.value || nv.isNotAnswering()) return (uint8_t)ERR_NV_INIT; // HEMY: also shown when the memory fails in use, gotos still work then
+  if (home.failed) return (uint8_t)ERR_LIMIT_SENSE;            // HEMY: a home sensor was not found. Before the GPS error, which would hide it
   if (initError.tls) return (uint8_t)ERR_SITE_INIT;
   if (initError.weather) return (uint8_t)ERR_WEATHER_INIT;
-  if (home.failed) return (uint8_t)ERR_LIMIT_SENSE;            // HEMY: a home sensor was not found
   return ERR_NONE;
+}
+
+// HEMY: called when a goto starts at hour angle h and altitude a, beyond a limit it may move as long as it does not go further
+void Limits::leave(double h, double a) {
+  leaving = true;
+  leavingH = h;
+  leavingA = a;
+}
+
+// HEMY: true if a goto that started beyond a RA limit may still move at hour angle h
+bool Limits::isLeaving(double h, GuideAction direction) {
+  if (!leaving) return false;
+  return direction == GA_FORWARD ? h < leavingH + degToRad(0.5) : h > leavingH - degToRad(0.5);
+}
+
+// HEMY: stop tracking, the next goto starts it again
+void Limits::stopTracking() {
+  if (mount.isTracking()) goTo.firstGoto = true;
+  mount.tracking(false);
 }
 
 void Limits::stop() {
@@ -251,7 +280,7 @@ void Limits::stop() {
   #endif
   guide.stopAxis1(GA_BREAK, true);
   guide.stopAxis2(GA_BREAK, true);
-  mount.tracking(false);
+  stopTracking();
 }
 
 void Limits::stopAxis1(GuideAction stopDirection) {
@@ -259,7 +288,7 @@ void Limits::stopAxis1(GuideAction stopDirection) {
     goTo.abort();
   #endif
   guide.stopAxis1(stopDirection, true);
-  if (stopDirection == GA_FORWARD || !transform.isEquatorial()) mount.tracking(false);
+  if (stopDirection == GA_FORWARD || !transform.isEquatorial()) stopTracking();
 }
 
 void Limits::stopAxis2(GuideAction stopDirection) {
@@ -267,14 +296,21 @@ void Limits::stopAxis2(GuideAction stopDirection) {
     goTo.abort();
   #endif
   guide.stopAxis2(stopDirection, true);
-  if (!transform.isEquatorial()) mount.tracking(false);
+  if (!transform.isEquatorial()) stopTracking();
 }
 
 void Limits::poll() {
-  static int autoFlipDelayCycles = 0;
-  if (autoFlipDelayCycles > 0) autoFlipDelayCycles--;
-
   LimitsError lastError = error;
+
+  // HEMY: a goto that leaves a limit is over, or the limit is behind it: from now on the limits stop everything again
+  if (leaving) {
+    if (goTo.state == GS_NONE) {
+      leaving = false;
+      if (error.altitude.min || error.altitude.max) stopTracking();
+    } else
+    if (!error.altitude.min && !error.altitude.max && !error.meridian.east && !error.meridian.west &&
+        !error.limit.axis1.min && !error.limit.axis1.max) leaving = false;
+  }
 
   Coordinate current = mount.getMountPosition(CR_MOUNT_ALT);
 
@@ -295,29 +331,29 @@ void Limits::poll() {
     // meridian limits
     if (transform.mountType == GEM && current.pierSide == PIER_SIDE_EAST) {
       if (current.h < -settings.pastMeridianE) {
-        stopAxis1(GA_REVERSE);
+        if (!isLeaving(current.h, GA_REVERSE)) stopAxis1(GA_REVERSE); // HEMY
         error.meridian.east = true;
       } else error.meridian.east = false;
     } else error.meridian.east = false;
 
     if (transform.mountType == GEM && current.pierSide == PIER_SIDE_WEST) {
-      if (current.h > settings.pastMeridianW && autoFlipDelayCycles == 0) {
+      if (current.h > settings.pastMeridianW) {
         #if GOTO_FEATURE == ON && AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
-          if (goTo.isAutoFlipEnabled() && mount.isTracking()) {
-            // disable this limit for a second to allow goto to exit the out of limits region
-            autoFlipDelayCycles = 10;
+          if (goTo.isAutoFlipEnabled() && mount.isTracking() && goTo.state == GS_NONE) { // HEMY: a flip must not stop a goto that runs
+            // HEMY: the flip starts beyond the limit, so it may leave it like any other goto, see isLeaving()
+            error.meridian.west = true;
+            lastError.meridian.west = true;
             VLF("MSG: Mount, start automatic meridian flip");
             Coordinate target = mount.getMountPosition();
             CommandError e = goTo.request(target, PSS_EAST_ONLY, false);
             if (e != CE_NONE) {
               stopAxis1(GA_FORWARD);
-              error.meridian.west = true;
               DF("WRN: Limits::limitPoll(), goto for automatic meridian flip failed ("); D(e); DL(")");
             }
           } else
         #endif
         {
-          stopAxis1(GA_FORWARD);
+          if (!isLeaving(current.h, GA_FORWARD)) stopAxis1(GA_FORWARD); // HEMY
           error.meridian.west = true;
         }
       } else error.meridian.west = false;
@@ -335,7 +371,7 @@ void Limits::poll() {
 
     // min and max limits
     if (flt(current.a1, axis1.settings.limits.min)) {
-      stopAxis1(GA_REVERSE);
+      if (!isLeaving(current.h, GA_REVERSE)) stopAxis1(GA_REVERSE); // HEMY
       error.limit.axis1.min = true;
       // ---------------------------------------------------------
       if (lastError.limit.axis1.min != error.limit.axis1.min) {
@@ -347,23 +383,22 @@ void Limits::poll() {
       // ---------------------------------------------------------
     } else error.limit.axis1.min = false;
 
-    if (fgt(current.a1, axis1.settings.limits.max) && autoFlipDelayCycles == 0) {
+    if (fgt(current.a1, axis1.settings.limits.max)) {
       #if GOTO_FEATURE == ON && AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
-        if (current.pierSide == PIER_SIDE_EAST && goTo.isAutoFlipEnabled() && mount.isTracking()) {
-          // disable this limit for a second to allow goto to exit the out of limits region
-          autoFlipDelayCycles = 10;
+        if (current.pierSide == PIER_SIDE_EAST && goTo.isAutoFlipEnabled() && mount.isTracking() && goTo.state == GS_NONE) { // HEMY
+          error.limit.axis1.max = true;
+          lastError.limit.axis1.max = true;
           VLF("MSG: Mount, start automatic meridian flip");
           Coordinate target = mount.getMountPosition();
           CommandError e = goTo.request(target, PSS_WEST_ONLY, false);
           if (e != CE_NONE) {
             stopAxis1(GA_FORWARD);
-            error.limit.axis1.max = true;
             DF("WRN: Limits::limitPoll(), goto for automatic meridian flip failed ("); D(e); DL(")");
           }
         } else
       #endif
       {
-        stopAxis1(GA_FORWARD);
+        if (!isLeaving(current.h, GA_FORWARD)) stopAxis1(GA_FORWARD); // HEMY
         error.limit.axis1.max = true;
         // -------------------------------------------------------------
         if (lastError.limit.axis1.max != error.limit.axis1.max) {
@@ -460,7 +495,8 @@ void Limits::poll() {
     if (error.altitude.max) stopAxis2(GA_FORWARD);
   } else {
     if (!lastError.altitude.min && error.altitude.min) stop();
-    if (!lastError.altitude.max && error.altitude.max) stop();
+    if (!lastError.altitude.max && error.altitude.max) stop(); else
+    if (leaving && error.altitude.max && current.a > leavingA + degToRad(0.5)) stop(); // HEMY: a goto that started above the limit goes higher
   }
 
   // if first time breaking a meridian or min/max limit stop all guides

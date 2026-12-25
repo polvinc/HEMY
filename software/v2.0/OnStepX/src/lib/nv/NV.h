@@ -124,7 +124,26 @@ class NonVolatileStorage {
 
     bool initError = false;
 
+    // HEMY: true when a byte could not be read, 0 was given instead
+    bool readFault = false;
+
+    // HEMY: true when the last access to the storage failed
+    bool failed = false;
+
+    // HEMY: true for 10 s after a failed access, unless a later one is good. The cache then waits: a hung I2C bus takes about 17 ms for each try, and would block the main loop
+    // (stop command, limits) if the mount went on using it all the time
+    inline bool isPaused() { return failed && millis() - failedTime < 10000UL; }
+
+    // HEMY: true when the storage failed and failed again after a pause
+    inline bool isNotAnswering() { return failed && millis() - firstFailedTime > 15000UL; }
+
   protected:
+    // HEMY: note the result of a read or a write
+    void storageResult(bool success);
+    bool lastFailed = false;
+    unsigned long failedTime = 0;
+    unsigned long firstFailedTime = 0;
+
     // returns false if ready to read or write immediately
     virtual bool busy();
 

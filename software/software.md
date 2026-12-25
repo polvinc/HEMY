@@ -12,9 +12,9 @@ HEMY uses two programs. Both are in this repository, with the HEMY settings alre
 Both are free software written by Howard Dutton, under the GPL version 3. The [OnStep wiki](https://groups.io/g/onstep/wiki/home) gives more detail.
 
 > [!NOTE]
-> Checked in December 2026: both programs compile from clean copies of this repository, with the versions given below. The present settings have **not been tested on a mount** yet. Do the first tests without a telescope.
+> Checked in December 2026: both programs compile from clean copies of this repository, with the versions given below. The firmware also ran in a [simulator](tests/mount/README.md), with the real drivers of KStars 3.8.6. It has **not been tested on a mount** yet. Do the first tests without a telescope.
 
-**Contents:** [Before you start](#before-you-start) · [Install the tools](#1-install-the-tools) · [Get the firmware](#2-get-the-firmware) · [Connect the board](#3-connect-the-board) · [Compile and flash](#4-compile-and-flash) · [Check](#5-check) · [First settings](#6-first-settings) · [Wi-Fi module](#wi-fi-module) · [Hand controller](#hand-controller) · [Settings made for HEMY](#settings-made-for-hemy) · [Update a mount](#update-a-mount-that-already-works) · [Troubleshooting](#troubleshooting)
+**Contents:** [Before you start](#before-you-start) · [Install the tools](#1-install-the-tools) · [Get the firmware](#2-get-the-firmware) · [Connect the board](#3-connect-the-board) · [Compile and flash](#4-compile-and-flash) · [Check](#5-check) · [First settings](#6-first-settings) · [Wi-Fi module](#wi-fi-module) · [Hand controller](#hand-controller) · [KStars and Ekos](kstars.md) · [Settings made for HEMY](#settings-made-for-hemy) · [Update a mount](#update-a-mount-that-already-works) · [Troubleshooting](#troubleshooting)
 
 ## Before you start
 
@@ -124,7 +124,7 @@ You can use the web page of the Wi-Fi module, a program with an OnStep driver (A
 | Command | Example | Meaning |
 |---|---|---|
 | `:SG...#` | `:SG-01#` | Hours to **add to local time to get UTC**. France: `-01` in winter, `-02` in summer |
-| `:SC...#` | `:SC12/31/26#` | Local date, month first: MM/DD/YY. Two digits only for the year: a four-digit year gives a wrong date |
+| `:SC...#` | `:SC12/31/26#` | Local date, month first: MM/DD/YY. Two or four digits for the year |
 | `:SL...#` | `:SL22:30:00#` | Local time, 24 hours |
 | `:St...#` and `:Sg...#` | `:St+48*51#` and `:Sg-002*21#` | Latitude and longitude. **East is negative.** The example is Paris |
 
@@ -146,25 +146,27 @@ The limits are active as soon as the date and time are known. Before that, nothi
 | Limit | Value | Read | Change (example) |
 |---|---|---|---|
 | Horizon, lowest altitude | −10° | `:Gh#` | `:Sh+10#` for 10° |
-| Overhead, highest altitude | 80° | `:Go#` | `:So85#` for 85° |
+| Overhead, highest altitude | 80° | `:Go#` | `:So85#` for 85°. `:So90#` switches it off |
 | Past the meridian, east side | 60 minutes (15°) | `:GXE9#` | `:SXE9,30#` for 30 minutes |
 | Past the meridian, west side | 60 minutes (15°) | `:GXEA#` | `:SXEA,30#` for 30 minutes |
 
+A target that has passed the meridian is reached from the other side of the mount: this is the meridian flip. A goto goes around the overhead limit when its way would pass above it. Tracking also stops 12 hours after the meridian, for a target near the pole that passes under it (error 6): send the goto again and the mount changes side. When tracking has stopped at a limit, a goto or a park may leave it, but not go further. The direction buttons are different: a second press can still move the mount further into the zone above 80°, so look at the tube.
+
 > [!WARNING]
-> The limits only know the position that the firmware believes. They are wrong if the mount was not in its home position when you reset it. The RA axis can also turn by ±360°, so the limits do not protect the cables. Watch the cables during the first slews.
+> The limits only know the position that the firmware believes. They are wrong if the mount was not in its home position when you reset it. The RA limits (±180° in hour angle) leave 270° on one side of home, where only the meridian limit stops the axis earlier. Watch the cables during the first slews.
 
 ### Home position and direction of the axes
 
 1. Put the mount in its home position: the telescope above the mount, pointing at the celestial pole.
 2. If a telescope is fitted, hold it. Send `:hF#`, or click **Home (Reset)** on the web page. There is no answer. This also switches the motors off.
-3. Start tracking with `:Te#`. This switches the motors on. To stop tracking, send `:Td#`. Each command answers `1`, but `:Te#` has no effect while the date and time are unknown.
+3. Start tracking with `:Te#`. This switches the motors on. To stop tracking, send `:Td#`. Each command answers `1`. `:Te#` answers `0` while the date and time are unknown.
 4. Move each axis slowly with the direction buttons. If RA turns the wrong way, change `AXIS1_REVERSE` to `ON` in `Config.h`. For DEC, change `AXIS2_REVERSE`. Then flash again.
 
 With [kit v2.5](../docs/kits/v2.5-homing.md), the mount finds its home position with its sensors: follow the guide of the kit instead of steps 1 and 2.
 
 Tracking never starts by itself: it starts with this command, from your application, or with a goto.
 
-After a power-up, the motors stay off until you start tracking or launch a goto. Until then, the direction buttons do nothing, and a goto starts from the position that the mount has in memory, **even if somebody has turned an axis by hand**. **DEC has no brake:** hold the tube until tracking has started.
+After a power-up, the motors stay off. **In its home position,** a goto switches them on. **Anywhere else,** for example after a power cut, a goto is refused until you start tracking. Until then, the direction buttons do nothing. The mount starts from the position that it has in memory, **even if somebody has turned an axis by hand**: do a plate solve and a sync before the first target. **DEC has no brake:** hold the tube until tracking has started.
 
 Then follow [First power-up](../docs/README.md#first-power-up) and [First night](../docs/README.md#first-night).
 
@@ -227,7 +229,7 @@ Four settings at the top of the file. For a plain v2.0 mount, leave them as they
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `HEMY_KIT_BASE_FLANGE` | `OFF` | `ON` with the [v2.1 base flange](../docs/kits/v2.1-base-flange.md): the RA limits become ±180° in hour angle. Keep the meridian limits at 15° too: see the guide of the kit |
+| `HEMY_KIT_BASE_FLANGE` | `OFF` | `ON` with the [v2.1 base flange](../docs/kits/v2.1-base-flange.md): the RA limits are ±180° in hour angle, whatever is written further down. Keep the meridian limits at 15° too: see the guide of the kit |
 | `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../docs/v2/Wiring.md#usb) before you try it. Leave it `OFF` with the [link board](../docs/kits/link-board.md) |
 | `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [v2.3 quiet kit](../docs/kits/v2.3-quiet.md). The value depends on your motors |
 | `HEMY_KIT_HOMING` | `OFF` | `ON` with the [v2.5 homing kit](../docs/kits/v2.5-homing.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
@@ -248,7 +250,7 @@ These options compile. They have not been tested on a mount.
 | `..._DRIVER_IHOLD` | `OFF` | At standstill, half of the tracking current |
 | `..._DRIVER_STATUS` | `OFF` | Leave it off: with this firmware, a simple temperature warning would switch off both motors, and DEC has no brake |
 | `AXIS1_REVERSE`, `AXIS2_REVERSE` | `OFF` | Set to `ON` if the axis turns the wrong way |
-| `PEC_STEPS_PER_WORM_ROTATION` | 89600 | One turn of the input of the RA reducer, about 431 s |
+| `PEC_STEPS_PER_WORM_ROTATION` | 89600 | One turn of the input of the RA reducer, about 862 s |
 
 The reduction of 350 assumes that the reducer is an exact 100:1. It could be 101:1 with the way it is mounted. The test to do is in the [engineering notes](../analysis/README.md) (in French).
 
@@ -259,8 +261,12 @@ The reduction of 350 assumes that the reducer is an exact 100:1. It could be 101
 | `LIMIT_STRICT` | `ON` | Nothing moves until the date and time are known. The limits are active from that moment |
 | `TRACK_AUTOSTART` | `OFF` | Tracking never starts by itself |
 | `TIME_LOCATION_SOURCE_FALLBACK` | `OFF` | Without GPS, the firmware does not invent a date |
-| `GUIDE_TIME_LIMIT` | 30 | A guide movement stops after 30 s at most |
-| `AXIS1_LIMIT_MIN`, `AXIS1_LIMIT_MAX` | −360, 360 | Range of RA, in degrees. The [improvement notes](../analysis/PROPOSITIONS.md) advise −180 and 180, to protect the cables: `HEMY_KIT_BASE_FLANGE` set to `ON` does it |
+| `GUIDE_TIME_LIMIT` | 120 | A movement with the direction buttons stops after 120 s at most. The polar alignment of Ekos needs more than 30 s at some speeds |
+| `GUIDE_ANGLE_LIMIT` | 60 | Our own setting. The same movement also stops after 60°, that is 30 s at full speed. It limits what a stuck button or a lost Wi-Fi link can do |
+| `PARK_STRICT` | `ON` | **Un-Park** works only on a parked mount. Otherwise it could bring back an old park position |
+| `MFLIP_GOTO_PAST_MERIDIAN` | `ON` | A goto to a target that has passed the meridian changes side, as Ekos expects |
+| `PIER_SIDE_SYNC_CHANGE_SIDES` | `OFF` | A sync near the meridian does not change the side that the mount believes |
+| `AXIS1_LIMIT_MIN`, `AXIS1_LIMIT_MAX` | −180, 180 | Range of RA, in degrees of hour angle. Never more: with the ±360 of before, RA could turn the wrong way round, past the meridian, for example with a goto after a sync near the meridian limit |
 | `AXIS2_LIMIT_MIN`, `AXIS2_LIMIT_MAX` | −90, 90 | Range of DEC, in degrees |
 
 Keep the first three together: they were chosen as a set.
@@ -295,7 +301,12 @@ Flashing keeps the values stored in the memory of the board: place, limits, spee
 4. Send `:GXA0#`. If the answer is `1`, the motor settings come from the memory instead of `Config.h`: send `:SXAC,1#` (answer `1`), then `:ERESET#` to restart.
 5. Check the [limits](#limits).
 
-What changes in use: the mount no longer tracks at power-up, and it waits for the date and time. The list is in the [changelog](../CHANGELOG.md).
+6. If you use PEC or the object library of the mount, record the PEC again and upload the library again: their places in the memory have changed.
+7. The speed of the guiding pulses can now be changed only while tracking is off. Choose 0.5x or 1x on the web page before you start tracking, then calibrate the guiding.
+
+Before you switch the mount off, wait about 10 s after a park or a changed setting: the memory is written little by little.
+
+What changes in use: the mount no longer tracks at power-up, it waits for the date and time, and it changes side with a goto past the meridian. The list is in the [changelog](../CHANGELOG.md).
 
 ## Troubleshooting
 
@@ -306,10 +317,10 @@ At start-up, the red LED shows the most serious problem. It flashes, pauses, the
 | Red LED at start-up | Meaning |
 |---|---|
 | Steady | No error |
-| 1 flash | The settings memory (FRAM) does not answer. Gotos are blocked. See the [known issues of the boards](../docs/v2/Wiring.md#known-issues-of-the-boards) |
+| 1 flash | The settings memory (FRAM) does not answer, or could not be read well at power-up. Gotos are blocked, and nothing is written, so your settings are kept. Switch off and on again. If the memory fails later, during use, the mount goes on working and shows error 15 (NV): your new settings and the position are no longer saved. See the [known issues of the boards](../docs/v2/Wiring.md#known-issues-of-the-boards) |
 | 2 flashes | A stored value is out of range |
 | 4 flashes | A motor axis did not start |
-| 5 flashes | The GPS receiver does not answer, or it found nothing in 10 minutes. Enter the date and time by hand |
+| 5 flashes | The GPS receiver does not answer, or it found nothing in 10 minutes. Enter the date and time by hand. This error does not show if a program has given them |
 
 ### Common problems
 

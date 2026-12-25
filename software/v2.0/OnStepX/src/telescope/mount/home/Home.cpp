@@ -44,25 +44,30 @@ void Home::init() {
   position.pierSide = PIER_SIDE_NONE;
 }
 
+// HEMY: stop tracking and power the motors, called when nothing refuses the move to home any more
+void Home::getReady() {
+  wasTracking = mount.isTracking();
+  #if AXIS1_SECTOR_GEAR == ON || AXIS2_TANGENT_ARM == OFF
+    mount.tracking(false);
+  #endif
+
+  // make sure the motors are powered on
+  mount.enable(true);
+  wasFirstGoto = goTo.firstGoto;
+  goTo.firstGoto = false;
+}
+
 // move mount to the home position
 CommandError Home::request() {
     if (!site.dateIsReady || !site.timeIsReady) return CE_SLEW_ERR_IN_STANDBY;
     if (park.state == PS_PARKED) return CE_SLEW_ERR_IN_PARK;   // HEMY
     if (failed) return CE_SLEW_ERR_HARDWARE_FAULT;             // HEMY: do not turn the same way again
     if (goTo.state != GS_NONE) return CE_SLEW_IN_MOTION;
+    guide.stopPulseGuides();                                   // HEMY
     if (guide.state != GU_NONE) {
       if (guide.state == GU_HOME_GUIDE) guide.stop();
       return CE_SLEW_IN_MOTION;
     }
-
-    wasTracking = mount.isTracking();
-    #if AXIS1_SECTOR_GEAR == ON || AXIS2_TANGENT_ARM == OFF
-      mount.tracking(false);
-    #endif
-
-    // make sure the motors are powered on
-    mount.enable(true);
-    goTo.firstGoto = false;
 
     Coordinate homePosition = getPosition(CR_MOUNT_EQU);
 
@@ -84,6 +89,9 @@ CommandError Home::request() {
         if (abs(a1) > margin1 && axis1.homeIsForward() != (a1 < 0.0)) failed = true;
         if (abs(a2) > margin2 && axis2.homeIsForward() != (a2 < 0.0)) failed = true;
         if (failed) return CE_SLEW_ERR_HARDWARE_FAULT;         // the position in memory is not sure either: no goto and no park
+      #endif
+      getReady();
+      #if AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
         timeoutAxis1 = searchAll ? 0 : (abs(a1) + margin1 + degToRad(10.0 + SLEW_ACCELERATION_DIST))/goTo.rate*1000.0;
         timeoutAxis2 = searchAll ? 0 : (abs(a2) + margin2 + degToRad(10.0 + SLEW_ACCELERATION_DIST))/(goTo.rate*((AXIS2_SLEW_RATE_PERCENT)/100.0))*1000.0;
         searchAll = false;
@@ -100,6 +108,7 @@ CommandError Home::request() {
       e = guide.startHome();
       if (e != CE_NONE) { guideDone(false); return e; }
     } else {
+      getReady();
       #if AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
         VLF("MSG: Mount, moving to home");
         state = HS_HOMING;
@@ -108,6 +117,8 @@ CommandError Home::request() {
         if (result != CE_NONE) {
           VF("WRN: Mount, moving to home goto failed (code "); V(result); VLF(")");
           state = HS_NONE;
+          mount.tracking(wasTracking);                         // HEMY
+          goTo.firstGoto = wasFirstGoto;
         }
         return result;
       #else
@@ -142,7 +153,9 @@ CommandError Home::requestWithReset() {
 // clear home state on abort
 void Home::requestAborted() {
   state = HS_NONE;
-  mount.tracking(wasTracking);
+
+  // HEMY: stop means stop: tracking does not start again by itself, only with the next goto
+  goTo.firstGoto = true;
 }
 
 // after finding home switches displace the mount axes as specified
@@ -205,12 +218,14 @@ void Home::requestDone() {
 // reset mount at home
 CommandError Home::reset(bool fullReset) {
   #if GOTO_FEATURE == ON
+    park.requestPending = false;                               // HEMY
     if (goTo.state != GS_NONE) {
       axis1.autoSlewAbort();
       axis2.autoSlewAbort();
       return CE_SLEW_IN_MOTION;
     }
   #endif
+  guide.stopPulseGuides();                                     // HEMY
   if (guide.state != GU_NONE) {
     if (guide.state == GU_HOME_GUIDE) guide.stop();
     return CE_SLEW_IN_MOTION;

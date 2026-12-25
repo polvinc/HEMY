@@ -37,6 +37,9 @@ class Park {
     // move the mount to the park position
     CommandError request();
 
+    // HEMY: start a park that was asked for during a goto or a move, now that the axes have stopped
+    void startPending();
+
     // clear park state on abort
     void requestAborted();
 
@@ -47,12 +50,15 @@ class Park {
     CommandError restore(bool withTrackingOn);
 
     // resets park state, clears any errors but does not erase the park position
-    inline void reset() { state = PS_UNPARKED; nv.updateBytes(NV_MOUNT_PARK_BASE, &settings, sizeof(ParkSettings)); }
+    // HEMY: the state is saved too, else a park, a Home (Reset) and a power cut bring back the old park position
+    inline void reset() { requestPending = false; state = PS_UNPARKED; settings.state = state; nv.updateBytes(NV_MOUNT_PARK_BASE, &settings, sizeof(ParkSettings)); }
 
     // check input pin to initiate park operation
     void signal();
 
     ParkState state;
+
+    bool requestPending = false;           // HEMY: a park waits for the axes to stop
 
     ParkSettings settings = {{0, 0, PIER_SIDE_NONE}, false, PS_UNPARKED, 0};
 

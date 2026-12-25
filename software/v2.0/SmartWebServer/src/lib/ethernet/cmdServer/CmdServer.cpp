@@ -27,14 +27,13 @@
       if (cmdSvrClient) {
         // find free/disconnected spot
         clientEndTimeMs = millis() + (unsigned long)clientTimeoutMs;
+        cmdBuffer[0] = 0;                                      // HEMY: forget what the last client did not finish
+        cmdBufferPos = 0;
       }
     }
 
     // check clients for data, if found get the command, pass to OnStep and pickup the response, then return the response to client
     while (cmdSvrClient && cmdSvrClient.connected() && cmdSvrClient.available() > 0) {
-      static char cmdBuffer[40] = "";
-      static int cmdBufferPos = 0;
-
       // still active? push back disconnect
       if (persist) clientEndTimeMs = millis() + (unsigned long)clientTimeoutMs;
 

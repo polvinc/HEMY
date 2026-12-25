@@ -47,7 +47,7 @@ The kits bolt onto an existing v2.0 mount. You can fit one without the others, e
 | [Kit v2.1](docs/kits/v2.1-base-flange.md) | New RA base flange with a high-current power inlet, and fuses | Designed, not built or tested yet |
 | [Kit v2.2](docs/kits/v2.2-saddle.md) | New dovetail saddle with better connectors | Designed, not built or tested yet |
 | [Kit v2.3](docs/kits/v2.3-quiet.md) | Quieter slews: settings, optional motor and damping | Designed, not built or tested yet |
-| [Kit v2.4](docs/kits/v2.4-altaz-base.md) | New alt/az base for polar alignment, by hand or with two motors | Designed, not built or tested yet. No firmware for its motors yet |
+| [Kit v2.4](docs/kits/v2.4-altaz-base.md) | New alt/az base for polar alignment, by hand or with two motors | Designed, not built or tested yet. The firmware of its motors has only run in a simulator |
 | [Kit v2.5](docs/kits/v2.5-homing.md) | Home sensors on both axes. Needs kits v2.1 and v2.2 | Designed, not built or tested yet |
 | [Kit v2.6](docs/kits/v2.6-counterweight.md) | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | Designed, not built or tested yet |
 
