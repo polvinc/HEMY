@@ -8,7 +8,7 @@ The mount has been built. But nobody wrote down which version of each file was u
 
 | What | Known today | How you can help |
 |---|---|---|
-| **Holding torque of the RA brake** | 26 N·m at best, calculated. The author tested the brake in another way than step 18, and it works. No force is published, so the [weight limit](order/README.md#how-much-it-can-carry) stays | Do [step 18](assembly.md#step-18-test-the-brake-without-a-telescope) and send the force at which RA slips |
+| **Holding torque of the RA brake** | 26 N·m at best, calculated. The author tested the brake in another way than step 18, and it works. This mount has carried about 11 kg. No force is published, so the [weight limit](order/README.md#how-much-it-can-carry) stays | Do [step 18](assembly.md#step-18-test-the-brake-without-a-telescope) and send the force at which RA slips |
 | **Ratio of the reducers, 100 or 101** | The firmware expects 100. The notes of the author call 101 "very probable" | Count the turns in [step 5](assembly.md#step-5-check-the-dec-reducer) |
 | **Periodic error** | About ±10 arcsec, figure of the author | Send a guiding log of 30 minutes, without corrections |
 | **Guiding** | Under 1 arcsec with 13 kg, reported on v1 only | Send a guiding log, with the weight of your telescope |

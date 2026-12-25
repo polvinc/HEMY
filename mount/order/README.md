@@ -15,7 +15,11 @@
 |---|---|---|---|---|---|
 | **Weight at most** | 10.7 kg | 9.8 kg | 8.7 kg | 8.2 kg | 7.5 kg |
 
-These weights are calculated with the centre of gravity of the telescope 20 cm from the saddle. The 15 kg of older documents are only a design target. The test is [step 18](../assembly.md#step-18-test-the-brake-without-a-telescope) of the assembly guide.
+These weights are calculated with the centre of gravity of the telescope 20 cm from the saddle. The 15 kg of older documents are only a design target.
+
+**On a real mount:** the author's v2.0 has carried a 100 mm refractor of about 11 kg, equipped. Its centre of gravity is probably closer to the saddle than 20 cm, so it pulls less on the brake. This is one mount, and the force of the brake was not measured: keep to the table.
+
+The brake test is [step 18](../assembly.md#step-18-test-the-brake-without-a-telescope) of the assembly guide.
 
 ## The base under the mount
 
