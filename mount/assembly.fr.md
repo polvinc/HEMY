@@ -52,7 +52,7 @@ Un télescope qui tombe peut blesser quelqu'un. Lisez ces points avant de commen
 > [!WARNING]
 > - **L'axe DEC n'a pas de frein.** Moteur coupé, seul le frottement retient le tube. Équilibrez le tube avant chaque session.
 > - **Le frein AD n'a pas été mesuré.** Le calcul donne au plus 26 N·m, soit à peu près ce que demande un télescope de 15 kg. Ne dépassez pas la charge indiquée à l'[étape 18](#etape-18) tant que votre propre monture n'a pas réussi l'essai.
-> - **Alimentez la monture en 12 V.** Le maximum est de 19 V, ou 15 V avec un [kit Alimentation ou Platine](../kits/README.fr.md). N'utilisez jamais de 24 V.
+> - **Alimentez la monture en 12 V.** Le maximum est de 19 V, ou 15 V avec un [kit Alimentation ou Platine](../archive/french-guides-2026-12/kits/README.fr.md). N'utilisez jamais de 24 V.
 > - **La prise de la platine délivre la tension que vous fournissez à la monture.** Avec une alimentation de 19 V, une caméra 12 V branchée sur la platine reçoit 19 V.
 
 - Coupez l'alimentation avant de toucher un fil, une courroie ou une vis.
@@ -106,7 +106,7 @@ Chaque pièce porte une référence, utilisée dans la [liste des pièces](parts
 
 Gardez ces deux documents ouverts pendant le montage :
 
-- La [vue éclatée](drawings/HEMY2-MainDrawing_03.jpeg) avec les pièces numérotées, aussi en [PDF](drawings/HEMY2-MainDrawing.pdf).
+- La [vue éclatée](../archive/v2.0-drawing-2025/HEMY2-MainDrawing_03.jpeg) avec les pièces numérotées, aussi en [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf).
 - Le [modèle 3D Onshape](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), que vous pouvez tourner et démonter à l'écran.
 
 <a name="avant-de-commencer"></a>
@@ -138,7 +138,7 @@ Ces vis tiennent ensemble les deux châssis et les quatre plaques, par dix cubes
 | 2 M4x6 | plaque inférieure, du côté du châssis A | 16 | 1,0 N·m |
 | 2 M3x5 | plaque inférieure, du côté de la plaque supérieure | 16 | 0,5 N·m |
 
-Ne dépassez jamais ces couples. Les vis de la plaque supérieure se serrent moins, car elles n'ont que 3 mm (M4) et 2 mm (M3) de filetage dans leur cube. Partout, une M4 qui n'a que 3 mm de filetage dans son cube se serre à 0,7 N·m au plus. Avec le [kit Contrepoids](../kits/counterweight/README.fr.md), deux M4x12 (1,0 N·m) et deux M3x12 (0,5 N·m) remplacent les quatre vis de la plaque inférieure.
+Ne dépassez jamais ces couples. Les vis de la plaque supérieure se serrent moins, car elles n'ont que 3 mm (M4) et 2 mm (M3) de filetage dans leur cube. Partout, une M4 qui n'a que 3 mm de filetage dans son cube se serre à 0,7 N·m au plus. Avec le [kit Contrepoids](../archive/french-guides-2026-12/kits/counterweight/README.fr.md), deux M4x12 (1,0 N·m) et deux M3x12 (0,5 N·m) remplacent les quatre vis de la plaque inférieure.
 
 - **Sur une monture déjà construite, regardez d'abord la longueur des vis.** Certaines montures ont des M4x8 à la place de ces vis, ou n'ont pas les rondelles. Sans télescope, sortez une vis, mesurez-la et remettez-la avant de passer à la suivante : jamais deux vis du même cube en même temps.
   - Châssis B : une M4x8 n'a que 2 mm de filetage dans son cube. **Ne la serrez pas à 1,0 N·m : le filetage s'arracherait probablement** (calculé). Remplacez-la par une M4x10 avant de remonter un télescope.
@@ -146,7 +146,7 @@ Ne dépassez jamais ces couples. Les vis de la plaque supérieure se serrent moi
   - Plaques : une M4x8 est trop longue, son bout peut toucher les autres vis du cube. Mettez une M4x6.
 - **Contrôler une vis :** réglez le tournevis dynamométrique à la valeur du tableau et tournez dans le sens du serrage. La vis ne doit pas bouger. Si elle tourne, l'assemblage a peut-être bougé : serrez-la à son couple et contrôlez les autres vis du même cube. Si elle tourne sans se serrer, arrêtez : le filetage du cube est abîmé, remplacez le cube. Ne desserrez jamais toutes les vis d'un cube en même temps.
 - **Sans tournevis dynamométrique :** mettez le bras court d'une clé Allen ordinaire dans la vis et poussez au bout du bras long. Avec une clé de 2,5 mm (bras long de 56 mm), poussez avec 1,8 kg pour 1,0 N·m et 1,3 kg pour 0,7 N·m. Avec une clé de 2 mm (bras long de 50 mm), 1 kg pour 0,5 N·m et 0,6 kg pour 0,3 N·m. Ces forces sont calculées. Appuyez d'abord du doigt sur une balance de cuisine pour les sentir. Dans l'autre sens, le bras long dans la vis, vous sentez seulement si une vis est desserrée.
-- **Quand contrôler les 28 vis :** à la fin de l'étape 16, après la première nuit, puis une fois par an. Coupez le courant, et retirez d'abord le télescope, puis le contrepoids s'il y en a un. Sur le trépied, vous atteignez 22 vis. Pour les six du châssis B, tournez l'axe DEC comme au point 9 de l'étape 16. Contrôlez les six vis sous le châssis A quand la monture quitte le trépied. Avec la nouvelle platine ou la nouvelle bride, d'autres pièces cachent ces vis : voir le [guide du kit Contrepoids](../kits/counterweight/README.fr.md#vis-chassis-b).
+- **Quand contrôler les 28 vis :** à la fin de l'étape 16, après la première nuit, puis une fois par an. Coupez le courant, et retirez d'abord le télescope, puis le contrepoids s'il y en a un. Sur le trépied, vous atteignez 22 vis. Pour les six du châssis B, tournez l'axe DEC comme au point 9 de l'étape 16. Contrôlez les six vis sous le châssis A quand la monture quitte le trépied. Avec la nouvelle platine ou la nouvelle bride, d'autres pièces cachent ces vis : voir le [guide du kit Contrepoids](../archive/french-guides-2026-12/kits/counterweight/README.fr.md#vis-chassis-b).
 
 ---
 
@@ -385,7 +385,7 @@ C'est le bon moment pour vérifier le rapport de vos réducteurs. C'est facile m
 
 1. Faites un repère sur la poulie, un sur la couronne de sortie et un sur le corps.
 2. Tournez la poulie à la main et comptez ses tours jusqu'à ce que la sortie ait fait exactement un tour.
-3. Le firmware attend **100** tours. Si vous en comptez **101**, notez-le : il faut changer deux valeurs de `Config.h` avant d'utiliser la monture. Elles sont données au point 2 des [notes techniques](../engineering/README.md).
+3. Le firmware attend **100** tours. Si vous en comptez **101**, notez-le : il faut changer deux valeurs de `Config.h` avant d'utiliser la monture. Elles sont données au point 2 des [notes techniques](../engineering/notes.fr.md).
 
 <a name="etape-6"></a>
 
@@ -550,7 +550,7 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 | S06 | Vis à tête cylindrique M3x30 | 9 |
 
 > [!WARNING]
-> Cette liaison porte le télescope. **Mettez neuf vis.** La version actuelle de A09 a 11 trous ([plan](drawings/HEMY2%20-%20Dovetail%20-%20Drawing.pdf)), mais deux d'entre eux au moins tombent toujours en face d'une vis noyée du réducteur. Laissez ces deux trous vides. **Ne retirez jamais une vis noyée pour faire de la place :** ces quatre vis tiennent le réducteur assemblé. La platine de la photo est une version antérieure, qui a 6 trous.
+> Cette liaison porte le télescope. **Mettez neuf vis.** La version actuelle de A09 a 11 trous ([plan](drawings/A09%20Saddle.pdf)), mais deux d'entre eux au moins tombent toujours en face d'une vis noyée du réducteur. Laissez ces deux trous vides. **Ne retirez jamais une vis noyée pour faire de la place :** ces quatre vis tiennent le réducteur assemblé. La platine de la photo est une version antérieure, qui a 6 trous.
 
 1. Regardez la couronne de sortie du réducteur. Elle a 20 positions sur un cercle : 16 trous taraudés libres et les quatre vis noyées. Pour tourner la couronne, tournez la poulie 70 dents à la main, depuis l'intérieur du boîtier. Cinq tours de poulie font avancer la couronne d'un trou. Mesurez ensuite de combien l'arbre creux dépasse de la face de cette couronne : 8,5 mm attendus. Au-dessus de 8,8 mm, ne montez pas la platine : l'arbre tournerait trop près du fond de son logement.
 2. Présentez la platine contre la couronne, la rainure du télescope parallèle à l'axe AD. C'est la position home : à partir de là, les câbles se tordent autant dans un sens que dans l'autre. La platine peut se monter dans les deux sens : la CAO et les photos montrent des sens opposés.
@@ -762,7 +762,7 @@ Faites ce contrôle avant de monter la plaque latérale A, après la première n
 4. Tournez chaque grande poulie à la main, un tour dans un sens, puis un tour dans l'autre. Rien ne doit frotter, et aucun câble ne doit bouger avec elle. Un tour ne fait que 3,6° de l'axe. L'axe AD résiste, car son frein est fermé : c'est normal.
 5. Ramassez tous les morceaux de colliers coupés ou cassés, et comptez-les : autant de bouts coupés que de colliers fermés. Un morceau oublié peut bloquer une courroie.
 
-Après la première nuit, puis une fois par an, retirez seulement la plaque inférieure et regardez avec la lampe et un petit miroir. Remplacez un collier cassé ou jauni avant d'utiliser la monture. Avec un kit, suivez plutôt le contrôle de la [page des kits](../kits/README.fr.md#controle-cables) : les kits ont d'autres colliers à regarder.
+Après la première nuit, puis une fois par an, retirez seulement la plaque inférieure et regardez avec la lampe et un petit miroir. Remplacez un collier cassé ou jauni avant d'utiliser la monture. Avec un kit, suivez plutôt le contrôle de la [page des kits](../archive/french-guides-2026-12/kits/README.fr.md#controle-cables) : les kits ont d'autres colliers à regarder.
 
 <a name="etape-17"></a>
 
@@ -892,6 +892,6 @@ L'axe DEC n'a **pas de frein**, et les deux moteurs restent coupés après la mi
 
 - **Après la première nuit, puis une fois par an :** contrôlez de nouveau les [28 vis du châssis](#vis-du-chassis) et [les câbles](#controle-cables).
 - **Firmware :** l'installation, les réglages et les commandes sont dans le [guide du firmware](firmware/README.md) (en anglais).
-- **Kits d'évolution :** plusieurs kits se montent sur une monture v2.0, par exemple une nouvelle bride de base ([kit Alimentation](../kits/power/README.fr.md)), une nouvelle platine ([kit Platine](../kits/saddle/README.fr.md)) et des pointages plus silencieux ([kit Silence](../kits/quiet/README.fr.md)). Ils sont conçus et calculés, mais pas encore construits ni essayés. Voir la [page des kits](../kits/README.fr.md) : elle dit quels kits en demandent un autre.
-- **Notes techniques :** les calculs cités ici sont dans [engineering/README.md](../engineering/README.md) et [engineering/PROPOSITIONS.md](../engineering/PROPOSITIONS.md).
+- **Kits d'évolution :** plusieurs kits se montent sur une monture v2.0, par exemple une nouvelle bride de base ([kit Alimentation](../archive/french-guides-2026-12/kits/power/README.fr.md)), une nouvelle platine ([kit Platine](../archive/french-guides-2026-12/kits/saddle/README.fr.md)) et des pointages plus silencieux ([kit Silence](../archive/french-guides-2026-12/kits/quiet/README.fr.md)). Ils sont conçus et calculés, mais pas encore construits ni essayés. Voir la [page des kits](../archive/french-guides-2026-12/kits/README.fr.md) : elle dit quels kits en demandent un autre.
+- **Notes techniques :** les calculs cités ici sont dans [engineering/README.md](../engineering/notes.fr.md) et [engineering/PROPOSITIONS.md](../engineering/improvements.fr.md).
 - **Aide et retours :** partagez votre montage, vos questions et vos corrections dans les [Discussions](https://github.com/polvinc/HEMY/discussions).

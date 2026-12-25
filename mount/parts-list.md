@@ -22,32 +22,32 @@ Everything you need to build one HEMY v2.0 mount: machined parts, printed parts,
 
 ## Before you order
 
-- **No.** is the balloon number on the [v2.0 drawing](drawings/HEMY2-MainDrawing.pdf). A dash means that the part is not on the drawing.
+- **No.** is the balloon number on the [v2.0 drawing](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf). A dash means that the part is not on the drawing.
 - **Ref** is the name used in the [assembly guide](assembly.md).
 - **Prices** are in US dollars, without shipping or tax. *Unit* is for one piece, *Total* is for one mount. They are the author's estimates from March to June 2025, unless a line says otherwise.
 - **Links** to AliExpress date from 2025. Check the size and the option that you select before you pay.
 - **"To be confirmed"** marks what is not documented yet. If you know the answer, please [tell us](https://github.com/polvinc/HEMY/discussions).
-- **Upgrade kits.** The [kits](../kits/README.md) replace some of these parts, such as the output flange (A11) or the saddle (A09). They are designed but not built or tested yet. This page describes the v2.0 base mount only.
+- **Upgrade kits.** The [kits](../upgrades/README.md) replace some of these parts, such as the output flange (A11) or the saddle (A09). They are designed but not built or tested yet. This page describes the v2.0 base mount only.
 
 ## 1. Machined parts (aluminium)
 
-Recommended supplier: [jlccnc.com](https://jlccnc.com/). The STEP files are in [mount/step](step). The complete assembly is in [ASM_HEMY2.step.zip](step/ASM_HEMY2.step.zip).
+Recommended supplier: [jlccnc.com](https://jlccnc.com/). The STEP files are in [mount/step](step). The complete assembly is in [HEMY%20v2.0%20mount,%20complete.step.zip](step/HEMY%20v2.0%20mount,%20complete.step.zip).
 
 | No. | Ref | Qty | Description | Unit | Total | File |
 |---|---|---|---|---|---|---|
-| 1 | A01 | 1 | Main frame A (RA side) | $19 | $19 | [STEP](step/HEMY2%20-%20Main%20frame%20A.step) |
-| 2 | A02 | 1 | Main frame B (DEC side) | $21 | $21 | [STEP](step/HEMY2%20-%20Main%20frame%20B.step) |
-| 3 | A03 | 1 | Lateral plate A (with the viewfinder holes) | $10 | $10 | [STEP](step/HEMY2%20-%20Lateral%20A.step) |
-| 4 | A04 | 1 | Lateral plate B | $10 | $10 | [STEP](step/HEMY2%20-%20Lateral%20B.step) |
-| 5 | A05 | 1 | Top plate | $10 | $10 | [STEP](step/HEMY2%20-%20Top%20plate.step) |
-| 6 | A06 | 1 | Bottom plate | $10 | $10 | [STEP](step/HEMY2%20-%20Bottom%20plate.step) |
-| 7 | A07 | 2 | Brake support | $10 | $20 | [STEP](step/HEMY2%20-%20Brake%20support.step) |
-| 8 | A08 | 2 | Motor support | $17 | $34 | [STEP](step/HEMY2%20-%20Motor%20Support.step) |
-| 9 | A09 | 1 | Vixen/Losmandy saddle ("Dovetail") | $54 | $54 | [STEP](step/HEMY2%20-%20Dovetail.step), [drawing](drawings/HEMY2%20-%20Dovetail%20-%20Drawing.pdf) |
-| 10 | A10 | 2 | Saddle clamp ("Dovetail Fix") | $17 | $34 | [STEP](step/HEMY2%20-%20Dovetail%20Fix.step) |
-| 11 | A11 | 1 | Output flange, the RA base ("Output DC base") | $31 | $31 | [STEP](step/HEMY2%20-%20Output%20DC%20base.step), [drawing](drawings/HEMY2%20-%20Output%20DC%20Base%20-%20Drawing.pdf) |
-| 12 | A12 | 2 | Main pulley, GT2, 70 teeth | $30 | $60 | [STEP](step/HEMY2%20-%20Pulley%2070Ts%20CNC.step) |
-| – | A13 | 0 or 1 | Brake shaft coupling, optional: see [Brake shaft](#brake-shaft-and-coupling) | to be confirmed | – | [STEP](step/HEMY2%20-%20SWB-003-shaft%20coupling.step) |
+| 1 | A01 | 1 | Main frame A (RA side) | $19 | $19 | [STEP](step/A01%20Main%20frame%20A.step) |
+| 2 | A02 | 1 | Main frame B (DEC side) | $21 | $21 | [STEP](step/A02%20Main%20frame%20B.step) |
+| 3 | A03 | 1 | Lateral plate A (with the viewfinder holes) | $10 | $10 | [STEP](step/A03%20Lateral%20plate%20A.step) |
+| 4 | A04 | 1 | Lateral plate B | $10 | $10 | [STEP](step/A04%20Lateral%20plate%20B.step) |
+| 5 | A05 | 1 | Top plate | $10 | $10 | [STEP](step/A05%20Top%20plate.step) |
+| 6 | A06 | 1 | Bottom plate | $10 | $10 | [STEP](step/A06%20Bottom%20plate.step) |
+| 7 | A07 | 2 | Brake support | $10 | $20 | [STEP](step/A07%20Brake%20support.step) |
+| 8 | A08 | 2 | Motor support | $17 | $34 | [STEP](step/A08%20Motor%20support.step) |
+| 9 | A09 | 1 | Vixen/Losmandy saddle ("Dovetail") | $54 | $54 | [STEP](step/A09%20Saddle.step), [drawing](drawings/A09%20Saddle.pdf) |
+| 10 | A10 | 2 | Saddle clamp ("Dovetail Fix") | $17 | $34 | [STEP](step/A10%20Saddle%20clamp.step) |
+| 11 | A11 | 1 | Output flange, the RA base ("Output DC base") | $31 | $31 | [STEP](step/A11%20Output%20flange.step), [drawing](drawings/A11%20Output%20flange.pdf) |
+| 12 | A12 | 2 | Main pulley, GT2, 70 teeth | $30 | $60 | [STEP](step/A12%20Main%20pulley%2070%20teeth.step) |
+| – | A13 | 0 or 1 | Brake shaft coupling, optional: see [Brake shaft](#brake-shaft-and-coupling) | to be confirmed | – | [STEP](step/A13%20Brake%20shaft%20coupling.step) |
 | | | | **Subtotal without A13** | | **$313** | |
 
 When you order:
@@ -56,7 +56,7 @@ When you order:
 2. **Mind the screw holes.** Most clearance holes are drawn at exactly the size of the screw, so a screw may not pass. Ask for 3.2 mm (M3), 4.3 mm (M4), 2.2 mm (the M2 holes of A07) and 5.3 mm (the M5 holes of A03), or open them with a drill.
 3. **Choose the alloy.** The files do not give one. The calculations of this project assume 6061-T6.
 
-A variant of A05 without the antenna holes is available: [Top plate without antennas](step/HEMY2%20-%20Top%20plate%20without%20antennas.step).
+A variant of A05 without the antenna holes is available: [Top plate without antennas](step/A05b%20Top%20plate%20without%20antennas.step).
 
 ## 2. 3D-printed parts
 
@@ -64,9 +64,9 @@ Covers and a small bracket. They carry no load, so any FDM or resin printer will
 
 | No. | Ref | Qty | Description | Unit | Total | File |
 |---|---|---|---|---|---|---|
-| 13 | B01 | 1 | Saddle board cover | $1 | $1 | [STEP](step/HEMY2%20-%20I3D%20-%20Dovetail%20PCB%20cover.step) |
-| 14 | B02 | 1 | GPS cover | $1 | $1 | [STEP](step/HEMY2%20-%20I3D%20-%20GPS%20cover.step) |
-| 15 | B03 | 1 | GPS antenna bracket | $1 | $1 | [STEP](step/HEMY2%20-%20I3D%20-%20Antenna%20Support.step) |
+| 13 | B01 | 1 | Saddle board cover | $1 | $1 | [STEP](step/B01%20Saddle%20board%20cover.step) |
+| 14 | B02 | 1 | GPS cover | $1 | $1 | [STEP](step/B02%20GPS%20cover.step) |
+| 15 | B03 | 1 | GPS antenna bracket | $1 | $1 | [STEP](step/B03%20GPS%20antenna%20bracket.step) |
 | | | | **Subtotal** | | **$3** | |
 
 Do not print the aluminium parts of section 1: they carry the load.
@@ -143,17 +143,17 @@ This applies to parts C08, C15 and A13.
 
 | Ref | Gerber | Parts to mount | Positions |
 |---|---|---|---|
-| PCB01 | [zip](boards/gerbers/Gerber_HEMY_Redux_v2.6.5M_2025-06-23.zip) | [xlsx](boards/gerbers/BOM_HEMY%20TeenAstro%20Redux%20v2.6.5M_HEMY%20Redux%20v2.6.5M_2025-06-23.xlsx) | [xlsx](boards/gerbers/PickAndPlace_HEMY%20Redux%20v2.6.5M_2025-06-23.xlsx) |
-| PCB05 | [zip](boards/gerbers/Gerber_HEMY_Brake_Driver_1.1_2025-04-23.zip) | [xlsx](boards/gerbers/BOM_HEMY%20Brake%20Driver%201.1_HEMY%20Brake%20Driver%201.1_2025-04-23.xlsx) | [xlsx](boards/gerbers/PickAndPlace_HEMY%20Brake%20Driver%201.1_2025-04-23.xlsx) |
-| PCB07 | [zip](boards/gerbers/Gerber_PCB5_2_2025-04-23.zip) | [xlsx](boards/gerbers/BOM_ZZ%20-%20DC%20&%20USB%20Dovetail_PCB5_2_2025-04-23.xlsx) | [xlsx](boards/gerbers/PickAndPlace_PCB5_2_2025-04-23.xlsx) |
-| PCB08 | [zip](boards/gerbers/Gerber_PCB5_1_2025-04-23.zip) | none: solder the jack yourself | – |
-| PCB09 | [zip](boards/gerbers/Gerber_PCB2_1_2025-03-09.zip). **Do not use the April 2025 file:** its ground area is missing, see the [known issues](wiring.md#known-issues-of-the-boards) | none: solder the pins yourself | – |
+| PCB01 | [zip](boards/PCB01-main-board/Gerber_HEMY_Redux_v2.6.5M_2025-06-23.zip) | [xlsx](boards/PCB01-main-board/BOM_HEMY%20TeenAstro%20Redux%20v2.6.5M_HEMY%20Redux%20v2.6.5M_2025-06-23.xlsx) | [xlsx](boards/PCB01-main-board/PickAndPlace_HEMY%20Redux%20v2.6.5M_2025-06-23.xlsx) |
+| PCB05 | [zip](boards/PCB05-brake-driver/Gerber_HEMY_Brake_Driver_1.1_2025-04-23.zip) | [xlsx](boards/PCB05-brake-driver/BOM_HEMY%20Brake%20Driver%201.1_HEMY%20Brake%20Driver%201.1_2025-04-23.xlsx) | [xlsx](boards/PCB05-brake-driver/PickAndPlace_HEMY%20Brake%20Driver%201.1_2025-04-23.xlsx) |
+| PCB07 | [zip](boards/PCB07-saddle-board-option/Gerber_PCB5_2_2025-04-23.zip) | [xlsx](boards/PCB07-saddle-board-option/BOM_ZZ%20-%20DC%20&%20USB%20Dovetail_PCB5_2_2025-04-23.xlsx) | [xlsx](boards/PCB07-saddle-board-option/PickAndPlace_PCB5_2_2025-04-23.xlsx) |
+| PCB08 | [zip](boards/PCB08-flange-inlet-option/Gerber_PCB5_1_2025-04-23.zip) | none: solder the jack yourself | – |
+| PCB09 | [zip](boards/PCB09-usb-adapter-option/Gerber_PCB2_1_2025-03-09.zip). **Do not use the April 2025 file:** its ground area is missing, see the [known issues](wiring.md#known-issues-of-the-boards) | none: solder the pins yourself | – |
 
 Before you pay:
 
 1. **Share the order.** JLCPCB assembles at least two copies of a board. For a single mount, PCB01 and PCB05 cost about $125 more than the prices above (calculated in December 2026).
 2. **Check the stock.** On 23 December 2026, four chips seemed to be out of stock at JLCPCB: DPS1135, AP63203, SDB628 and DRV103H.
-3. **Plan one small repair.** On this version of the main board, pin 4 of the memory chip U11 is not connected to ground. Bridge pins 3 and 4 with solder before the first use. This was found in the production files, not on a board. Details: item S4 of the [improvement notes](../engineering/PROPOSITIONS.md) (in French).
+3. **Plan one small repair.** On this version of the main board, pin 4 of the memory chip U11 is not connected to ground. Bridge pins 3 and 4 with solder before the first use. This was found in the production files, not on a board. Details: item S4 of the [improvement notes](../engineering/improvements.fr.md) (in French).
 
 ### Parts to solder on the boards
 
@@ -294,7 +294,7 @@ T01, with its ball end:
 
 - **Not counted:** shipping, tax, screws and tools, A13, C23, the bare boards PCB07 to PCB09, E04, E05, the cables, the power supply and the base.
 - **If you build only one mount,** add about $125, because assembled boards are sold in pairs at least.
-- **Spending less.** Share the machining and board orders with other builders: it saves more than most part changes. The [improvement notes](../engineering/PROPOSITIONS.md) (section 2, in French) list other ideas.
+- **Spending less.** Share the machining and board orders with other builders: it saves more than most part changes. The [improvement notes](../engineering/improvements.fr.md) (section 2, in French) list other ideas.
 
 Most prices date from 2025. Ask for a new quote before you decide.
 

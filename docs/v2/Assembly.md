@@ -10,5 +10,5 @@ The repository was reorganised in December 2026. *Le dépôt a été réorganis�
 | Wiring guide | [mount/wiring.md](../../mount/wiring.md) |
 | Firmware guide | [mount/firmware](../../mount/firmware/README.md) |
 | STEP files, drawings and boards of the mount | [mount](../../mount/README.md) |
-| Upgrade kits | [kits](../../kits/README.md) |
+| Upgrade kits | [kits](../../upgrades/README.md) |
 | HEMY v1 | [archive/v1](../../archive/v1/README.md) |

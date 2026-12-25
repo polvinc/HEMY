@@ -14,7 +14,7 @@ Both are free software written by Howard Dutton, under the GPL version 3. The [O
 > [!NOTE]
 > Checked in December 2026: both programs compile from clean copies of this repository, with the versions given below. The firmware also ran in a [simulator](tests/README.md), with the real drivers of KStars 3.8.6. It has **not been tested on a mount** yet. Do the first tests without a telescope.
 
-**Contents:** [Before you start](#before-you-start) · [Install the tools](#1-install-the-tools) · [Get the firmware](#2-get-the-firmware) · [Connect the board](#3-connect-the-board) · [Compile and flash](#4-compile-and-flash) · [Check](#5-check) · [First settings](#6-first-settings) · [Wi-Fi module](#wi-fi-module) · [Hand controller](#hand-controller) · [KStars and Ekos](../../kstars/README.md) · [Settings made for HEMY](#settings-made-for-hemy) · [Update a mount](#update-a-mount-that-already-works) · [Troubleshooting](#troubleshooting)
+**Contents:** [Before you start](#before-you-start) · [Install the tools](#1-install-the-tools) · [Get the firmware](#2-get-the-firmware) · [Connect the board](#3-connect-the-board) · [Compile and flash](#4-compile-and-flash) · [Check](#5-check) · [First settings](#6-first-settings) · [Wi-Fi module](#wi-fi-module) · [Hand controller](#hand-controller) · [KStars and Ekos](../kstars.md) · [Settings made for HEMY](#settings-made-for-hemy) · [Update a mount](#update-a-mount-that-already-works) · [Troubleshooting](#troubleshooting)
 
 ## Before you start
 
@@ -23,7 +23,7 @@ You need:
 - a computer with Windows, macOS or Linux;
 - a USB-C cable that carries data, not only power;
 - the main board, wired and checked with the [wiring guide](../wiring.md);
-- a 12 V supply. 19 V is the maximum, or 15 V with a [Power or Saddle kit](../../kits/README.md). Never use 24 V.
+- a 12 V supply. 19 V is the maximum, or 15 V with a [Power or Saddle kit](../../upgrades/README.md). Never use 24 V.
 
 > [!WARNING]
 > - Remove the telescope before you flash or test.
@@ -63,7 +63,7 @@ No other library is needed. Older versions of this page also listed "Makuna RTC"
 
 ## 3. Connect the board
 
-1. If the USB adapter of the saddle is plugged into the main board, unplug it. The USB socket of the main board does not work with it. The [link board](../../kits/saddle/link-board.md) can stay in place: only unplug the USB cable of the saddle.
+1. If the USB adapter of the saddle is plugged into the main board, unplug it. The USB socket of the main board does not work with it. The [link board](../../upgrades/saddle/link-board.md) can stay in place: only unplug the USB cable of the saddle.
 2. Connect the 12 V supply and switch the board on. USB alone does not power it. The white LED must light up.
 3. Connect the USB-C socket of the main board to your computer. Never connect the saddle USB socket at the same time.
 
@@ -161,7 +161,7 @@ A target that has passed the meridian is reached from the other side of the moun
 3. Start tracking with `:Te#`. This switches the motors on. To stop tracking, send `:Td#`. Each command answers `1`. `:Te#` answers `0` while the date and time are unknown.
 4. Move each axis slowly with the direction buttons. If RA turns the wrong way, change `AXIS1_REVERSE` to `ON` in `Config.h`. For DEC, change `AXIS2_REVERSE`. Then flash again.
 
-With the [Homing kit](../../kits/homing/README.md), the mount finds its home position with its sensors: follow the guide of the kit instead of steps 1 and 2.
+With the [Homing kit](../../upgrades/homing/README.md), the mount finds its home position with its sensors: follow the guide of the kit instead of steps 1 and 2.
 
 Tracking never starts by itself: it starts with this command, from your application, or with a goto.
 
@@ -228,10 +228,10 @@ Four settings at the top of the file. For a plain v2.0 mount, leave them as they
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `HEMY_KIT_POWER` | `OFF` | `ON` with the [new base flange](../../kits/power/README.md): the RA limits are ±180° in hour angle, whatever is written further down. Keep the meridian limits at 15° too: see the guide of the kit |
-| `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../wiring.md#usb) before you try it. Leave it `OFF` with the [link board](../../kits/saddle/link-board.md) |
-| `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [Quiet kit](../../kits/quiet/README.md). The value depends on your motors |
-| `HEMY_KIT_HOMING` | `OFF` | `ON` with the [Homing kit](../../kits/homing/README.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
+| `HEMY_KIT_POWER` | `OFF` | `ON` with the [new base flange](../../upgrades/power/README.md): the RA limits are ±180° in hour angle, whatever is written further down. Keep the meridian limits at 15° too: see the guide of the kit |
+| `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../wiring.md#usb) before you try it. Leave it `OFF` with the [link board](../../upgrades/saddle/link-board.md) |
+| `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [Quiet kit](../../upgrades/quiet/README.md). The value depends on your motors |
+| `HEMY_KIT_HOMING` | `OFF` | `ON` with the [Homing kit](../../upgrades/homing/README.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
 
 These options compile. They have not been tested on a mount.
 
@@ -251,7 +251,7 @@ These options compile. They have not been tested on a mount.
 | `AXIS1_REVERSE`, `AXIS2_REVERSE` | `OFF` | Set to `ON` if the axis turns the wrong way |
 | `PEC_STEPS_PER_WORM_ROTATION` | 89600 | One turn of the input of the RA reducer, about 862 s |
 
-The reduction of 350 assumes that the reducer is an exact 100:1. It could be 101:1 with the way it is mounted. The test to do is in the [engineering notes](../../engineering/README.md) (in French).
+The reduction of 350 assumes that the reducer is an exact 100:1. It could be 101:1 with the way it is mounted. The test to do is in the [engineering notes](../../engineering/notes.fr.md) (in French).
 
 ### Safety
 

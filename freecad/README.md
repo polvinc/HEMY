@@ -1,6 +1,6 @@
 # HEMY in FreeCAD
 
-*[En français, plus complet](LISEZ-MOI.md)*
+*[En français, plus complet](../archive/french-guides-2026-12/freecad/LISEZ-MOI.md)*
 
 The whole mount, the Polar Base and the kits, as native FreeCAD models: parts with their sketches and features, and assemblies whose axes turn. **The names in the files are in French.** Made with FreeCAD 26.3.
 
@@ -19,8 +19,8 @@ The whole mount, the Polar Base and the kits, as native FreeCAD models: parts wi
 Download the whole `freecad` folder, and do not move files inside it: the assemblies look for their parts at their place.
 
 - **One file at a time in the tree:** menu View > Tree view actions > Single document. If not, FreeCAD also lists every part file that it opened.
-- **No FreeCAD?** [`pdf/HEMY - Comprendre la monture.pdf`](pdf/HEMY%20-%20Comprendre%20la%20monture.pdf) shows in 10 pages of pictures, in French, how the mount, its base and its kits work.
-- **To order a part,** take the STEP file and the published drawing from [`mount/`](../mount/README.md), [`polar-base/`](../polar-base/README.md) or the folder of the [kit](../kits/README.md).
+- **No FreeCAD?** [`pdf/HEMY - Comprendre la monture.pdf`](../archive/french-guides-2026-12/freecad/HEMY%20-%20Comprendre%20la%20monture.pdf) shows in 10 pages of pictures, in French, how the mount, its base and its kits work.
+- **To order a part,** take the STEP file and the published drawing from [`mount/`](../mount/README.md), [`polar-base/`](../upgrades/polar-base/README.md) or the folder of the [kit](../upgrades/README.md).
 
 ## The folders
 
@@ -36,12 +36,12 @@ The kits have their French names in these files:
 
 | In the files | Kit | Numbers of its parts |
 |---|---|---|
-| Alimentation | [Power kit](../kits/power/README.md) | `PW-..` |
-| Platine | [Saddle kit](../kits/saddle/README.md) | `SD-..` |
-| Silence | [Quiet kit](../kits/quiet/README.md) | `QT` |
-| Home | [Homing kit](../kits/homing/README.md) | `HM-..` |
-| Contrepoids | [Counterweight kit](../kits/counterweight/README.md) | `CW-..` |
-| Base polaire | [Polar Base](../polar-base/README.md) | `PB-..` |
+| Alimentation | [Power kit](../upgrades/power/README.md) | `PW-..` |
+| Platine | [Saddle kit](../upgrades/saddle/README.md) | `SD-..` |
+| Silence | [Quiet kit](../upgrades/quiet/README.md) | `QT` |
+| Home | [Homing kit](../upgrades/homing/README.md) | `HM-..` |
+| Contrepoids | [Counterweight kit](../upgrades/counterweight/README.md) | `CW-..` |
+| Base polaire | [Polar Base](../upgrades/polar-base/README.md) | `PB-..` |
 
 ## The names
 

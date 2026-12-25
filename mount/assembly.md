@@ -48,7 +48,7 @@ A telescope that falls can injure someone. Read these points before you begin.
 > [!WARNING]
 > - **DEC has no brake.** With the motor off, only friction holds the tube. Balance the tube before every session.
 > - **The RA brake has not been measured.** The calculation gives at most 26 N·m, which is about what a 15 kg telescope needs. Carry no more than the weight given in [step 18](#step-18-test-the-brake-without-a-telescope) until your own mount has passed the test.
-> - **Supply the mount with 12 V.** The maximum is 19 V, or 15 V with a [Power or Saddle kit](../kits/README.md). Never use 24 V.
+> - **Supply the mount with 12 V.** The maximum is 19 V, or 15 V with a [Power or Saddle kit](../upgrades/README.md). Never use 24 V.
 > - **The saddle outlet gives whatever voltage you feed in.** With a 19 V supply, a 12 V camera plugged into the saddle receives 19 V.
 
 - Disconnect the power before you touch a wire, a belt or a screw.
@@ -98,7 +98,7 @@ Each part has a reference that is used in the [bill of materials](parts-list.md)
 
 Keep these two documents open while you work:
 
-- The [exploded view](drawings/HEMY2-MainDrawing_03.jpeg) with numbered parts, also in [PDF](drawings/HEMY2-MainDrawing.pdf).
+- The [exploded view](../archive/v2.0-drawing-2025/HEMY2-MainDrawing_03.jpeg) with numbered parts, also in [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf).
 - The [Onshape 3D model](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), which you can turn and take apart on screen.
 
 ## Before you start
@@ -126,7 +126,7 @@ These screws hold the two main frames and the four plates together, through ten 
 | 2 M4x6 | bottom plate, on the frame A side | 16 | 1.0 N·m |
 | 2 M3x5 | bottom plate, on the top plate side | 16 | 0.5 N·m |
 
-Never go above these torques. The screws of the top plate get less, because only 3 mm (M4) and 2 mm (M3) of their thread are in the cube. Everywhere, an M4 with only 3 mm of thread in its cube gets 0.7 N·m at most. With the [Counterweight kit](../kits/counterweight/README.md), two M4x12 (1.0 N·m) and two M3x12 (0.5 N·m) replace the four screws of the bottom plate.
+Never go above these torques. The screws of the top plate get less, because only 3 mm (M4) and 2 mm (M3) of their thread are in the cube. Everywhere, an M4 with only 3 mm of thread in its cube gets 0.7 N·m at most. With the [Counterweight kit](../upgrades/counterweight/README.md), two M4x12 (1.0 N·m) and two M3x12 (0.5 N·m) replace the four screws of the bottom plate.
 
 - **On a mount that is already built, first look at the length of the screws.** Some mounts have M4x8 in place of these screws, or do not have the washers. With no telescope, take out one screw, measure it and put it back before you go on to the next: never two screws of the same cube at the same time.
   - Frame B: an M4x8 has only 2 mm of thread in its cube. **Do not tighten it to 1.0 N·m: the thread would probably strip** (calculated). Replace it with an M4x10 before you put a telescope back on.
@@ -134,7 +134,7 @@ Never go above these torques. The screws of the top plate get less, because only
   - Plates: an M4x8 is too long, its tip can touch the other screws in the cube. Use an M4x6.
 - **To check a screw:** set the torque screwdriver to the value of the table and turn in the tightening direction. The screw must not move. If it turns, the joint may have moved: tighten it to its torque and check the other screws of the same cube. If it turns without getting tight, stop: the thread of the cube is damaged, replace the cube. Never loosen all the screws of a cube at the same time.
 - **Without a torque screwdriver:** put the short arm of an ordinary hex key in the screw and push at the end of the long arm. With a 2.5 mm key (long arm of 56 mm), push with 1.8 kg for 1.0 N·m and 1.3 kg for 0.7 N·m. With a 2 mm key (long arm of 50 mm), 1 kg for 0.5 N·m and 0.6 kg for 0.3 N·m. These forces are calculated. First press with a finger on a kitchen scale to feel them. The other way round, with the long arm in the screw, you only feel whether a screw is loose.
-- **When to check the 28 screws:** at the end of step 16, after the first night, then once a year. Switch the power off, and first take off the telescope, then the counterweight if there is one. On the tripod, you can reach 22 screws. For the six of frame B, turn DEC as in point 9 of step 16. Check the six screws under frame A when the mount comes off the tripod. With the new saddle or the new flange, other parts hide these screws: see the [Counterweight kit guide](../kits/counterweight/README.md#check-the-six-screws-of-main-frame-b).
+- **When to check the 28 screws:** at the end of step 16, after the first night, then once a year. Switch the power off, and first take off the telescope, then the counterweight if there is one. On the tripod, you can reach 22 screws. For the six of frame B, turn DEC as in point 9 of step 16. Check the six screws under frame A when the mount comes off the tripod. With the new saddle or the new flange, other parts hide these screws: see the [Counterweight kit guide](../upgrades/counterweight/README.md#check-the-six-screws-of-main-frame-b).
 
 ---
 
@@ -363,7 +363,7 @@ This is a good moment to check the ratio of your reducers. It is easy now, becau
 
 1. Make a mark on the pulley, one on the output ring and one on the body.
 2. Turn the pulley by hand and count its turns until the output has made exactly one turn.
-3. The firmware expects **100** turns. If you count **101**, write it down: two values of `Config.h` must be changed before you use the mount. They are given in item 2 of the [engineering notes](../engineering/README.md) (in French).
+3. The firmware expects **100** turns. If you count **101**, write it down: two values of `Config.h` must be changed before you use the mount. They are given in item 2 of the [engineering notes](../engineering/notes.fr.md) (in French).
 
 ### Step 6: Fit the corner cubes on main frame B
 
@@ -514,7 +514,7 @@ The saddle board brings power and USB to the telescope. It is optional and still
 | S06 | Socket head screw M3x30 | 9 |
 
 > [!WARNING]
-> This joint carries the telescope. **Fit nine screws.** The current A09 has 11 holes ([drawing](drawings/HEMY2%20-%20Dovetail%20-%20Drawing.pdf)), but at least two of them always face a recessed screw of the reducer. Leave those two holes empty. **Never remove a recessed screw to make room:** these four screws hold the reducer together. The saddle in the photo is an earlier version with 6 holes.
+> This joint carries the telescope. **Fit nine screws.** The current A09 has 11 holes ([drawing](drawings/A09%20Saddle.pdf)), but at least two of them always face a recessed screw of the reducer. Leave those two holes empty. **Never remove a recessed screw to make room:** these four screws hold the reducer together. The saddle in the photo is an earlier version with 6 holes.
 
 1. Look at the output ring of the reducer. It has 20 positions on a circle: 16 free threaded holes and the four recessed screws. To turn the ring, turn the 70T pulley by hand from inside the housing. Five turns of the pulley move the ring by one hole. Then measure how far the hollow shaft stands out of the face of this ring: 8.5 mm expected. Above 8.8 mm, do not fit the saddle: the shaft would turn too close to the bottom of its recess.
 2. Hold the saddle against the ring, with the telescope groove parallel to the RA axis. This is the home position: from there, the cables twist equally both ways. The saddle can be fitted either way round: the CAD and the photos show opposite directions.
@@ -716,7 +716,7 @@ Do this check before you fit lateral plate A, after the first night, then once a
 4. Turn each large pulley by hand, one turn one way, then one turn the other way. Nothing may rub, and no cable may move with it. One turn is only 3.6° of the axis. RA resists, because its brake is closed: this is normal.
 5. Pick up all the pieces of cut or broken ties, and count them: as many cut-off ends as closed ties. A piece left inside can jam a belt.
 
-After the first night, then once a year, take off only the bottom plate and look with the lamp and a small mirror. Replace a broken or yellowed tie before you use the mount. With a kit, follow the check of the [kits page](../kits/README.md#check-the-cables-before-you-close) instead: the kits have other ties to look at.
+After the first night, then once a year, take off only the bottom plate and look with the lamp and a small mirror. Replace a broken or yellowed tie before you use the mount. With a kit, follow the check of the [kits page](../upgrades/README.md#check-the-cables-before-you-close) instead: the kits have other ties to look at.
 
 ### Step 17: Fit the output flange and the Vixen plate
 
@@ -836,6 +836,6 @@ DEC has **no brake**, and both motors stay off after power-up until you start tr
 
 - **After the first night, then once a year:** check the [28 screws of the frame](#the-28-screws-of-the-frame) and [the cables](#check-the-cables) again.
 - **Firmware:** installation, settings and commands are in the [firmware guide](firmware/README.md).
-- **Upgrade kits:** several kits bolt onto a v2.0 mount, for example a new base flange (the [Power kit](../kits/power/README.md)), a new saddle (the [Saddle kit](../kits/saddle/README.md)) and quieter slews (the [Quiet kit](../kits/quiet/README.md)). They are designed and calculated, but not yet built or tested. See the [kits page](../kits/README.md): it says which kits need another one.
-- **Engineering notes:** the calculations quoted here are in [engineering/README.md](../engineering/README.md) and [engineering/PROPOSITIONS.md](../engineering/PROPOSITIONS.md) (in French).
+- **Upgrade kits:** several kits bolt onto a v2.0 mount, for example a new base flange (the [Power kit](../upgrades/power/README.md)), a new saddle (the [Saddle kit](../upgrades/saddle/README.md)) and quieter slews (the [Quiet kit](../upgrades/quiet/README.md)). They are designed and calculated, but not yet built or tested. See the [kits page](../upgrades/README.md): it says which kits need another one.
+- **Engineering notes:** the calculations quoted here are in [engineering/README.md](../engineering/notes.fr.md) and [engineering/PROPOSITIONS.md](../engineering/improvements.fr.md) (in French).
 - **Help and feedback:** share your build, your questions and your corrections in the [Discussions](https://github.com/polvinc/HEMY/discussions).

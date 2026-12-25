@@ -1,6 +1,6 @@
-name: Build the assembly guide PDFs
+name: Build the assembly guide PDF
 
-# Builds mount/assembly.md (English) and mount/assembly.fr.md (French) as PDF files.
+# Builds mount/assembly.md as a PDF file. In English only, like every PDF of this project.
 # The result is in the "Artifacts" section of each run. Nothing is published as a release.
 
 on:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  # Relative links of the guides are turned into links to this address in the PDFs.
+  # Relative links of the guide are turned into links to this address in the PDF.
   GUIDE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/mount/
 
 jobs:
@@ -40,11 +40,10 @@ jobs:
           pip install grip
           npm install --no-save puppeteer http-server
 
-      - name: Convert the guides to HTML
+      - name: Convert the guide to HTML
         run: |
           mkdir -p html output
           grip mount/assembly.md --export html/assembly.html
-          grip mount/assembly.fr.md --export html/assembly.fr.html
           cp -r mount/pictures html/
 
       - name: Make the relative links absolute
@@ -67,12 +66,11 @@ jobs:
               page.write_text(html, encoding="utf-8")
           EOF
 
-      - name: Convert the HTML pages to PDF
+      - name: Convert the HTML page to PDF
         run: |
           node .github/scripts/convert-to-pdf.js html/assembly.html output/assembly.pdf 8082
-          node .github/scripts/convert-to-pdf.js html/assembly.fr.html output/assembly.fr.pdf 8083
 
-      - name: Upload the PDFs
+      - name: Upload the PDF
         uses: actions/upload-artifact@v6
         with:
           name: Assembly-PDF

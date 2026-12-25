@@ -34,7 +34,7 @@
 */
 // HEMY upgrade kits -------------------------------------------------------------------------------------------------------------------
 // Set these four settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
-// Guides: kits/README.md. These options compile, but they have not been tested on a mount yet.
+// Guides: upgrades/rules.md. These options compile, but they have not been tested on a mount yet.
 #define HEMY_KIT_POWER          OFF              // ON = Power kit fitted: a cable runs in the RA axis, so the RA limits are +/-180 deg, whatever is written below (hour angle; home is at +90). Keep the meridian limits at 15 deg too
 #define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness and the PCB09 adapter. Read mount/wiring.md first. Leave OFF with the link board
 #define HEMY_KIT_QUIET          0                // Quiet kit. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
