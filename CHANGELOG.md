@@ -27,9 +27,9 @@ This file lists the changes that matter to people who build or use HEMY. The for
 - [KStars and Ekos guide](kstars/README.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
 - [Patches for INDI and KStars](kstars/patches/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
 - Four firmware options for the Power, Saddle, Quiet and Homing kits, at the top of `Config.h`: `HEMY_KIT_POWER`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
-- The mount, the Polar Base and the kits [in FreeCAD](freecad/README.md): parts, assemblies whose axes turn, drawings, and PDF files to print. Texts in French.
+- The mount, the Polar Base and the kits [in FreeCAD](freecad/README.md): parts and assemblies whose axes turn, and a short PDF that explains how it all works. Texts in French. Each part has the same number and the same name in the tree and in its file.
 - [Video](media/README.md) of the kits and of the Polar Base.
-- Workshop plans, in English and in French: [base flange](kits/power/drawings) of the Power kit, [saddle](kits/saddle/drawings) of the Saddle kit and [counterweight plate](kits/counterweight/drawings) of the Counterweight kit.
+- Workshop plans, in English: [base flange](kits/power/drawings) of the Power kit, [saddle](kits/saddle/drawings) of the Saddle kit and [counterweight plate](kits/counterweight/drawings) of the Counterweight kit.
 - [Wiring diagram](kits/wiring/README.md) of the Power and Saddle kits, with a PDF to print, in English and in French.
 - [Documentation index](mount/README.md), with the checks for the first power-up and the first night.
 - [Wiring guide](mount/wiring.md). It replaces `pcb_assembly.md`, which the assembly guide cited but which did not exist.

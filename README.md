@@ -88,7 +88,7 @@ The mount fits on the HEMY v1 alt/az base, or on a commercial alt/az base with a
 | [`polar-base/`](polar-base/README.md) | The Polar Base: guides, STEP and STL files, drawings, firmware of its motors |
 | [`kits/`](kits/README.md) | The five upgrade kits, one folder each, and their [wiring diagram](kits/wiring/README.md) |
 | [`kstars/`](kstars/README.md) | Using the mount and the Polar Base with KStars and Ekos |
-| [`freecad/`](freecad/README.md) | The mount, the base and the kits in FreeCAD, with drawings and PDF files to print (in French) |
+| [`freecad/`](freecad/README.md) | The mount, the base and the kits in FreeCAD (names in French) |
 | [`engineering/`](engineering/README.md) | Calculations and ideas for improvements (in French) |
 | [`media/`](media/README.md) | Video of the kits |
 | [`archive/`](archive/v1/README.md) | HEMY v1.0 and v1.1 |

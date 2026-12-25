@@ -94,7 +94,7 @@ Suivez les [règles pour tous les kits](../README.fr.md#regles) : télescope re
 
 | Pièce | Quantité | Matière | Fichier |
 |---|---|---|---|
-| Bride de base | 1 | 6061-T6, anodisée, filetages et alésage central masqués | [STEP](step/HEMY%20Power%20-%20Base%20flange.step) et [plan](drawings/HEMY%20Power%20-%20Base%20flange.fr.pdf) |
+| Bride de base | 1 | 6061-T6, anodisée, filetages et alésage central masqués | [STEP](step/HEMY%20Power%20-%20Base%20flange.step) et [plan, en anglais](drawings/HEMY%20Power%20-%20Base%20flange.pdf) |
 | Tube passe-câble | **2** : un à monter, un de rechange | **PA12 par SLS**, ou tourné en POM. Jamais imprimé avec du filament | [STEP](step/HEMY%20Power%20-%20Cable%20tube.step) |
 | Couvercle de la prise | 1 | PA12 ou ASA | [STEP](step/HEMY%20Power%20-%20Connector%20cover.step) |
 | Boîtier du fusible d'entrée | 1 | **PA12 par SLS**, sinon ASA | [STEP](step/HEMY%20Power%20-%20Inlet%20fuse%20box.step) |
@@ -112,7 +112,7 @@ Pas de PETG pour les pièces proches du fusible d'entrée ou de la carte à fusi
 Le [kit complet](step/HEMY%20Power%20-%20Base%20flange%20kit.step) s'y trouve aussi, avec chaque pièce à sa place, sauf les deux cales. Il montre aussi les fils et les colliers.
 
 > [!IMPORTANT]
-> **Pour la bride, envoyez ensemble le fichier STEP et le plan de deux pages :** [plan en français](drawings/HEMY%20Power%20-%20Base%20flange.fr.pdf), [plan en anglais](drawings/HEMY%20Power%20-%20Base%20flange.pdf). Le fichier STEP ne dit pas quels trous sont taraudés. Le plan donne les filetages, les profondeurs et les tolérances. L'atelier doit trouver **6 trous** au fond du logement rond et un volume de **46 693 mm³** : cela montre qu'il a le bon fichier.
+> **Pour la bride, envoyez ensemble le fichier STEP et le plan de deux pages :** [plan, en anglais](drawings/HEMY%20Power%20-%20Base%20flange.pdf). Le fichier STEP ne dit pas quels trous sont taraudés. Le plan donne les filetages, les profondeurs et les tolérances. L'atelier doit trouver **6 trous** au fond du logement rond et un volume de **46 693 mm³** : cela montre qu'il a le bon fichier.
 
 ### Comment les imprimer
 

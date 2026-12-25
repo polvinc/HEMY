@@ -55,9 +55,9 @@ Pour ces trois pièces usinées, envoyez toujours le fichier STEP **et** le plan
 
 | Kit | Pièce | STEP | Plan |
 |---|---|---|---|
-| Kit Alimentation | Bride de base | [STEP](power/step/HEMY%20Power%20-%20Base%20flange.step) | [PDF, deux pages](power/drawings/HEMY%20Power%20-%20Base%20flange.fr.pdf), révision A |
-| Kit Platine | Platine | [STEP](saddle/step/HEMY%20Saddle%20-%20Saddle.step) | [PDF, deux pages](saddle/drawings/HEMY%20Saddle%20-%20Saddle.fr.pdf), révision B |
-| Kit Contrepoids | Plaque du contrepoids | [STEP](counterweight/step/HEMY%20Counterweight%20-%20Counterweight%20plate.step) | [PDF, une page](counterweight/drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.fr.pdf) |
+| Kit Alimentation | Bride de base | [STEP](power/step/HEMY%20Power%20-%20Base%20flange.step) | [PDF en anglais, deux pages](power/drawings/HEMY%20Power%20-%20Base%20flange.pdf), révision A |
+| Kit Platine | Platine | [STEP](saddle/step/HEMY%20Saddle%20-%20Saddle.step) | [PDF en anglais, deux pages](saddle/drawings/HEMY%20Saddle%20-%20Saddle.pdf), révision B |
+| Kit Contrepoids | Plaque du contrepoids | [STEP](counterweight/step/HEMY%20Counterweight%20-%20Counterweight%20plate.step) | [PDF en anglais, une page](counterweight/drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.pdf) |
 
 Avant de commander, faites les mesures que demande le guide du kit.
 

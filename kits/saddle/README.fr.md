@@ -46,7 +46,7 @@ Le projet vise une marge de 2. En 6061-T6, la platine pourrait commencer à se d
 
 | Pièce | Quantité | Matière | Fichier |
 |---|---|---|---|
-| Platine | 1 | 7075-T6, anodisé noir | [STEP](step/HEMY%20Saddle%20-%20Saddle.step) **et** [plan de deux pages](drawings/HEMY%20Saddle%20-%20Saddle.fr.pdf) |
+| Platine | 1 | 7075-T6, anodisé noir | [STEP](step/HEMY%20Saddle%20-%20Saddle.step) **et** [plan de deux pages, en anglais](drawings/HEMY%20Saddle%20-%20Saddle.pdf) |
 | Plaque d'arrêt | 2 | 6061-T6, 4 mm | [STEP](step/HEMY%20Saddle%20-%20Stop%20plate.step) |
 | Tube passe-câble | **2**, dont un de rechange | **PA12 imprimé par SLS**, jamais en filament | [STEP](step/HEMY%20Saddle%20-%20Cable%20tube.step) |
 | Tube d'essai, marqué `TRIAL` | 1 | PETG ou PLA. Debout, collerette sur le plateau, sans support | [STEP](step/HEMY%20Saddle%20-%20Trial%20tube.step) |

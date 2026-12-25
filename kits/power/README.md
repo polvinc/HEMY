@@ -112,7 +112,7 @@ No PETG for the parts near the inlet fuse or the fuse board. It softens at about
 The [complete kit](step/HEMY%20Power%20-%20Base%20flange%20kit.step) is also there, with every part in place, except the two spacers. It shows the wires and the ties too.
 
 > [!IMPORTANT]
-> **For the flange, send the STEP file and the two-page plan together:** [plan in English](drawings/HEMY%20Power%20-%20Base%20flange.pdf), [plan in French](drawings/HEMY%20Power%20-%20Base%20flange.fr.pdf). The STEP file does not say which holes are threaded. The plan gives the threads, the depths and the tolerances. The workshop must find **6 holes** at the bottom of the round recess and a volume of **46 693 mm³**: this shows that it has the right file.
+> **For the flange, send the STEP file and the two-page plan together:** [plan](drawings/HEMY%20Power%20-%20Base%20flange.pdf). The STEP file does not say which holes are threaded. The plan gives the threads, the depths and the tolerances. The workshop must find **6 holes** at the bottom of the round recess and a volume of **46 693 mm³**: this shows that it has the right file.
 
 ### How to print them
 

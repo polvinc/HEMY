@@ -168,7 +168,7 @@ Calculated for the v2.0 saddle and a weight 40 mm wide, rounded to 0.5 cm. The h
 
 | Part | Quantity | Material | Files |
 |---|---|---|---|
-| Counterweight plate | 1 | 6061-T6, 116 × 117 × 18 mm, about 450 g. As machined, or anodised with its M12 thread plugged | **[Drawing for the workshop](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.pdf)** ([in French](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.fr.pdf)), [STEP](step/HEMY%20Counterweight%20-%20Counterweight%20plate.step), [STEP without text](step/HEMY%20Counterweight%20-%20Counterweight%20plate%20without%20text.step) |
+| Counterweight plate | 1 | 6061-T6, 116 × 117 × 18 mm, about 450 g. As machined, or anodised with its M12 thread plugged | **[Drawing for the workshop](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.pdf)**, [STEP](step/HEMY%20Counterweight%20-%20Counterweight%20plate.step), [STEP without text](step/HEMY%20Counterweight%20-%20Counterweight%20plate%20without%20text.step) |
 
 The [complete kit](step/HEMY%20Counterweight%20-%20Counterweight%20kit.step) is also there, with every part in place.
 

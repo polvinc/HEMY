@@ -172,7 +172,7 @@ Calculées pour la platine v2.0 et un contrepoids de 40 mm de large, arrondies 
 
 | Pièce | Quantité | Matière | Fichiers |
 |---|---|---|---|
-| Plaque contrepoids | 1 | 6061-T6, 116 × 117 × 18 mm, environ 450 g. Brute d'usinage, ou anodisée avec son filetage M12 bouché | **[Plan pour l'atelier](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.fr.pdf)** ([en anglais](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.pdf)), [STEP](step/HEMY%20Counterweight%20-%20Counterweight%20plate.step), [STEP sans texte](step/HEMY%20Counterweight%20-%20Counterweight%20plate%20without%20text.step) |
+| Plaque contrepoids | 1 | 6061-T6, 116 × 117 × 18 mm, environ 450 g. Brute d'usinage, ou anodisée avec son filetage M12 bouché | **[Plan pour l'atelier, en anglais](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.pdf)**, [STEP](step/HEMY%20Counterweight%20-%20Counterweight%20plate.step), [STEP sans texte](step/HEMY%20Counterweight%20-%20Counterweight%20plate%20without%20text.step) |
 
 Le [kit complet](step/HEMY%20Counterweight%20-%20Counterweight%20kit.step) s'y trouve aussi, avec chaque pièce à sa place.
 
