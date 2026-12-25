@@ -1,6 +1,6 @@
-"""HEMY v2.4 alt/az base: the cutting pattern of the PTFE sheet H03 on paper, at 1:1, as PDF and SVG (A4).
+"""HEMY Polar Base: the cutting pattern of the PTFE sheet H03 on paper, at 1:1, as PDF and SVG (A4).
 
-    python sliding_sheet.py [folder]      # writes v2.4-sliding-sheet.pdf and .svg
+    python sliding_sheet.py [folder]      # writes sliding-sheet.pdf and .svg
 
 The outline is read from model.film(), the same shape as the STEP file "Sliding sheet (cutting pattern)".
 """
@@ -45,8 +45,8 @@ def outline(page, wire, width):
 
 
 def write(folder):
-    q = Page("HEMY v2.4 cutting pattern of the PTFE sheet")
-    q.text(15, 20, "HEMY v2.4 – PTFE sheet H03, cutting pattern / feuille de PTFE H03, gabarit de découpe", 4.6)
+    q = Page("HEMY Polar Base cutting pattern of the PTFE sheet")
+    q.text(15, 20, "HEMY Polar Base – PTFE sheet H03, cutting pattern / feuille de PTFE H03, gabarit de découpe", 4.6)
     for y, words in (
         (27, "Designed and calculated only, never built or tested. / Conçue et calculée seulement, jamais construite ni essayée."),
         (31.5, "A qualified person must check the base before anybody makes or uses it."),

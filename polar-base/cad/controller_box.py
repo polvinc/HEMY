@@ -1,4 +1,4 @@
-"""HEMY v2.4 motor kit: printed box (P13) and lid (P14) for the FYSETC E4 controller board.
+"""HEMY Polar Base, motor kit: printed box (P13) and lid (P14) for the FYSETC E4 controller board.
 
 DRAWN ONLY, NEVER PRINTED OR TESTED. MEASURE YOUR BOARD BEFORE YOU PRINT.
 
@@ -238,7 +238,7 @@ def lid_in_place():
     for txt, x in (("END", X_END), ("START", X_START)):
         b -= mark(txt, x, YI1 - (9.5 if txt == "END" else 14.5), 7.5, 90)
     b -= mark("USB", XI1 - 7.0, USB_Y, 7.5, 90)
-    b -= mark("HEMY v2.4", 58, 40, 9.0, 90)
+    b -= mark("HEMY", 58, 40, 9.0, 90)
     b -= mark("12 V  3 A", 72, 40, 9.0, 90)
     b.label, b.color = "P14 controller lid", "#dfe6ec"
     return b

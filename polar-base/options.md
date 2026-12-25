@@ -1,8 +1,8 @@
-# Kit v2.4 – options: Sky-Watcher tripods, Vixen clamp, home-made nut and pin
+# Polar Base – options: Sky-Watcher tripods, Vixen clamp, home-made nut and pin
 
-*[En français](options.fr.md) · [All kits](../kits/README.md) · [Kit v2.4](README.md)*
+*[En français](options.fr.md) · [All kits](../kits/README.md) · the [Polar Base](README.md)*
 
-Three options for the [v2.4 base](README.md). You need none of them if your tripod has a 3/8" screw and three M6 holes, if you bolt the mount straight to the base, and if you order all the machined parts.
+Three options for the [Polar Base](README.md). You need none of them if your tripod has a 3/8" screw and three M6 holes, if you bolt the mount straight to the base, and if you order all the machined parts.
 
 - **[Adapter for Sky-Watcher tripods](#adapter-for-sky-watcher-tripods):** EQ5, HEQ5 and EQ6. About 86 EUR.
 - **[Vixen option](#vixen-option):** take the mount off without reaching for the six screws under it. About 116 EUR. **10 kg of equipment at most.**
@@ -42,9 +42,9 @@ No drawing from Sky-Watcher was found. These sizes come from shops and forums. *
 
 | No. | Part | Qty | Material | Files |
 |---|---|---|---|---|
-| B10 | Adapter plate, 120 mm wide, 15 mm thick, 0.38 kg | 1 | 6061-T6, as machined, both faces flat | [STEP](step/HEMY2.4%20-%20Tripod%20adapter%20EQ5-EQ6.step) · [drawing](drawings/HEMY2.4%20-%20Tripod%20adapter%20EQ5-EQ6.pdf) |
-| B10a | Bush M10 × 1.5, for EQ5 and HEQ5 | 1 of the two | turned steel, 0.19 kg | [STEP](step/HEMY2.4%20-%20Adapter%20bush%20M10%20%28EQ5%29.step) · [drawing](drawings/HEMY2.4%20-%20Adapter%20bush%20M10%20%28EQ5%29.pdf) |
-| B10b | Bush M12 × 1.75, for EQ6 | | turned steel, 0.19 kg | [STEP](step/HEMY2.4%20-%20Adapter%20bush%20M12%20%28EQ6%29.step) · [drawing](drawings/HEMY2.4%20-%20Adapter%20bush%20M12%20%28EQ6%29.pdf) |
+| B10 | Adapter plate, 120 mm wide, 15 mm thick, 0.38 kg | 1 | 6061-T6, as machined, both faces flat | [STEP](step/HEMY%20Polar%20Base%20-%20Tripod%20adapter%20EQ5-EQ6.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Tripod%20adapter%20EQ5-EQ6.pdf) |
+| B10a | Bush M10 × 1.5, for EQ5 and HEQ5 | 1 of the two | turned steel, 0.19 kg | [STEP](step/HEMY%20Polar%20Base%20-%20Adapter%20bush%20M10%20%28EQ5%29.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Adapter%20bush%20M10%20%28EQ5%29.pdf) |
+| B10b | Bush M12 × 1.75, for EQ6 | | turned steel, 0.19 kg | [STEP](step/HEMY%20Polar%20Base%20-%20Adapter%20bush%20M12%20%28EQ6%29.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Adapter%20bush%20M12%20%28EQ6%29.pdf) |
 | | Socket screw M6x20, class 8.8 | 4 | | standard |
 | | Countersunk screw M3x10 | 2 | | standard |
 | | **Only if the EQ5 peg stays:** steel tube, 12 mm outside, 6.4 mm inside, 15 mm long | 4 | | standard |
@@ -90,11 +90,11 @@ The bar lies **east-west**. The fixed jaw of the saddle is on the **low side** a
 
 | No. | Part | Qty | Material | Files |
 |---|---|---|---|---|
-| B11 | Saddle plate, 79 × 64 × 10 mm, 0.11 kg | 1 | 6061-T6, as machined | [STEP](step/HEMY2.4%20-%20Saddle%20plate%20%28Vixen%20option%29.step) · [drawing](drawings/HEMY2.4%20-%20Saddle%20plate%20%28Vixen%20option%29.pdf) |
-| B12 | Dovetail bar, 44 × 15 × 110 mm, 0.17 kg | 1 | 6061-T6, as machined | [STEP](step/HEMY2.4%20-%20Dovetail%20bar%20%28Vixen%20option%29.step) · [drawing](drawings/HEMY2.4%20-%20Dovetail%20bar%20%28Vixen%20option%29.pdf) |
+| B11 | Saddle plate, 79 × 64 × 10 mm, 0.11 kg | 1 | 6061-T6, as machined | [STEP](step/HEMY%20Polar%20Base%20-%20Saddle%20plate%20%28Vixen%20option%29.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Saddle%20plate%20%28Vixen%20option%29.pdf) |
+| B12 | Dovetail bar, 44 × 15 × 110 mm, 0.17 kg | 1 | 6061-T6, as machined | [STEP](step/HEMY%20Polar%20Base%20-%20Dovetail%20bar%20%28Vixen%20option%29.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Dovetail%20bar%20%28Vixen%20option%29.pdf) |
 | | Saddle, **two clamp screws**, rated 15 kg or more, 90 mm long at most | 1 | bought | drawn after the TS-Optics TSPKV, 87 × 87 mm, 60.80 EUR in December 2026 |
 | | Socket screw M5x16, class 8.8 | 10 | | six for B11 (those of the base), four for B12 |
-| | Socket screw M6x16 | 1 | | B12, only with the v2.1 flange |
+| | Socket screw M6x16 | 1 | | B12, only with the new flange |
 | | Button head screw M5x10 | 2 | | stop screws, under the ends of the bar |
 | | Socket screws M6 for the saddle | – | | 6 to 10 mm of thread in B11 |
 | | Socket head screws in place of the two hand knobs of the saddle | 2 | | same thread as the knobs |
@@ -112,7 +112,7 @@ Price: B11 and B12 about 51 EUR, saddle 61 EUR, screws 4 EUR: **about 116 EUR**.
 
 1. Base at 20° of latitude, mount off. Put B11 on the cradle B04, between the three pins. Six M5x16 from below, 4 mm key, **5.5 N·m**, thread lock, 6.5 mm in B11.
 2. Screw the saddle on B11, **fixed jaw on the low side**, 8 N·m.
-3. Telescope off. Screw the bar B12 under the mount flange, wide side away from the mount: four M5x16, **5.5 N·m**, thread lock, **6.5 mm in the flange, never more**. With the v2.1 flange, add the M6x16, 8 N·m.
+3. Telescope off. Screw the bar B12 under the mount flange, wide side away from the mount: four M5x16, **5.5 N·m**, thread lock, **6.5 mm in the flange, never more**. With the new flange, add the M6x16, 8 N·m.
 4. **Mark one side of the bar "UP":** it also fits upside down. The power inlet of the mount must be on the west side.
 5. Fit a stop screw M5x10 under each end of the bar. They only stop the bar from sliding out toward the east or the west. **They do not hold the mount if the clamp loosens:** the bar can then tip out of the low jaw, and the mount falls with the telescope.
 6. Hook the bar on the low jaw, lay it down, and tighten both clamp screws in turn: **1.5 N·m each for M6, 2 N·m each for M8**. This gives about 2500 N together.
@@ -177,9 +177,9 @@ PETG or PLA, 5 walls, no support. The files lie the right way for the print.
 
 | Guide | Use | Files |
 |---|---|---|
-| Drill guide for the nut | Goes on the end of the hexagon bar. Shows the place of both M6 holes | [STL](stl/HEMY2.4%20-%20Drill%20guide%20for%20the%20nut%20%28home-made%20option%29.stl) · [STEP](step/HEMY2.4%20-%20Drill%20guide%20for%20the%20nut%20%28home-made%20option%29.step) |
-| Guide for the pin | Holds the round bar for the file and for the drill | [STL](stl/HEMY2.4%20-%20Guide%20for%20the%20pin%20%28home-made%20option%29.stl) · [STEP](step/HEMY2.4%20-%20Guide%20for%20the%20pin%20%28home-made%20option%29.step) |
-| File plate for the ring flanges | **Useful for everybody**, for step 1 of [Work at home](README.md#work-at-home): holds the four sawn flanges H04, grey side down, while you file | [STL](stl/HEMY2.4%20-%20File%20plate%20for%20the%20ring%20flanges%20%28home-made%20option%29.stl) · [STEP](step/HEMY2.4%20-%20File%20plate%20for%20the%20ring%20flanges%20%28home-made%20option%29.step) |
+| Drill guide for the nut | Goes on the end of the hexagon bar. Shows the place of both M6 holes | [STL](stl/HEMY%20Polar%20Base%20-%20Drill%20guide%20for%20the%20nut%20%28home-made%20option%29.stl) · [STEP](step/HEMY%20Polar%20Base%20-%20Drill%20guide%20for%20the%20nut%20%28home-made%20option%29.step) |
+| Guide for the pin | Holds the round bar for the file and for the drill | [STL](stl/HEMY%20Polar%20Base%20-%20Guide%20for%20the%20pin%20%28home-made%20option%29.stl) · [STEP](step/HEMY%20Polar%20Base%20-%20Guide%20for%20the%20pin%20%28home-made%20option%29.step) |
+| File plate for the ring flanges | **Useful for everybody**, for step 1 of [Work at home](README.md#work-at-home): holds the four sawn flanges H04, grey side down, while you file | [STL](stl/HEMY%20Polar%20Base%20-%20File%20plate%20for%20the%20ring%20flanges%20%28home-made%20option%29.stl) · [STEP](step/HEMY%20Polar%20Base%20-%20File%20plate%20for%20the%20ring%20flanges%20%28home-made%20option%29.step) |
 
 - **Printed holes come out small.** The drill holes are printed at 4.6 mm on purpose. Open them once with the 5.0 mm drill that will make the part. Open the M4 holes with 3.3 mm and cut the thread. A set screw M4x6 (H21) holds the bar.
 - If a bar does not go in, file the print. Do not use force.
@@ -200,7 +200,7 @@ PETG or PLA, 5 walls, no support. The files lie the right way for the print.
 
 ### Make the nut B08
 
-All heights are measured from the flat bottom. They are the same as on the drawing of B08. The finished shape: [STEP](step/HEMY2.4%20-%20Azimuth%20cross%20nut%20%28home-made%20option%29.step).
+All heights are measured from the flat bottom. They are the same as on the drawing of B08. The finished shape: [STEP](step/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut%20%28home-made%20option%29.step).
 
 1. **Flat and marks.** File one end of the bar square. Saw and file one corner down to a flat **13.7 mm wide** (13.5 to 13.9), about 25 mm long. Then mark the cross hole on a side face: **11.3 mm above the flat, 6.5 mm from the end**. The hole is 0.2 mm too high on purpose. The emery paper takes this off again in step 7.
 2. **Cross hole M6.** Lay the bar with a **side face directly on the drill table**, over a hole of the table. No burr and no chip under it: 0.05 mm there tilt the hole by 0.2°. Push the guide on the end up to its stop and tighten its M4 screw lightly. Bring the drill into the guide, then clamp the bar. Start the hole, 1 mm deep, and compare it with your mark. Take the guide off. Drill 5.0 mm right through. Leave the bar clamped, put the M6 tap in the chuck, pull the plug and cut the thread by hand, at least 12 mm deep. A short hand tap does not reach through all 22 mm: the rest comes in step 4.
@@ -230,7 +230,7 @@ All heights are measured from the flat bottom. They are the same as on the drawi
 
 ### Make the pin B07
 
-The finished shape: [STEP](step/HEMY2.4%20-%20Cross%20pin%20%28home-made%20option%29.step). The drawing of B07 forbids drawn bar. This bar is an exception, **only if you measure 13.96 to 14.00 mm** all round and along its length. A thinner bar has too much play in the cradle.
+The finished shape: [STEP](step/HEMY%20Polar%20Base%20-%20Cross%20pin%20%28home-made%20option%29.step). The drawing of B07 forbids drawn bar. This bar is an exception, **only if you measure 13.96 to 14.00 mm** all round and along its length. A thinner bar has too much play in the cradle.
 
 1. File one end square and break its edge, 0.5 mm. No burr.
 2. **Flat.** Push the bar into the guide up to its stop. Hold it with a set screw M4x6 on 3 mm of copper wire. If the bar still has play in the print, wrap one layer of thin tape round it: it must not move under the drill. Put the guide in the vice, window on top. File in the window, right across the bar, until **12.5 mm** are left (± 0.1). The floor of the window stops the file, but the caliper decides.
@@ -257,6 +257,6 @@ The finished shape: [STEP](step/HEMY2.4%20-%20Cross%20pin%20%28home-made%20optio
 
 - No real tripod head and no real saddle was measured.
 - The check for collisions used the base before its last small changes. None of them is near these parts (assumption).
-- With the Vixen option at 65°, the base was not checked against the fuse box and the power plug of the v2.1 flange, nor against the counterweight of the planned kit v2.6.
+- With the Vixen option at 65°, the base was not checked against the fuse box and the power plug of the new flange, nor against the counterweight of the planned Counterweight kit.
 - Home-made nut and pin: nobody has cut, drilled or printed anything. Not known: the real angle of the bar, how square your holes get, how long the emery work takes, and if the shop of the bars delivers to you.
 - Fatigue, tolerances, real cables, and a real test: nothing of this was done.

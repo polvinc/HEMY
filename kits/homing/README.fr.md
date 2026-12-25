@@ -1,4 +1,4 @@
-# Kit v2.5 – la monture retrouve seule sa position home
+# Kit Home – la monture retrouve seule sa position home
 
 *[In English](README.md) · [Tous les kits](../README.fr.md)*
 
@@ -6,7 +6,7 @@ Deux petits capteurs optiques, un par axe. Quand vous cliquez sur **Find Home**,
 
 <img src="pictures/homing.png" width="900" alt="Vue 3D du kit homing. À gauche l'axe AD, à droite l'axe DEC. Sur chaque axe : le bout orange du tube passe-câble avec son encoche, le drapeau noir, la carte capteur verte, le support blanc et sa contre-mâchoire sur une entretoise en laiton">
 
-*À gauche : AD. À droite : DEC. 1 : tube passe-câble du kit v2.1 ou v2.2. 2 : demi-disque, le « drapeau ». 3 : carte capteur. 4 : support. 5 : contre-mâchoire.*
+*À gauche : AD. À droite : DEC. 1 : tube passe-câble du kit Alimentation ou Platine. 2 : demi-disque, le « drapeau ». 3 : carte capteur. 4 : support. 5 : contre-mâchoire.*
 
 > [!IMPORTANT]
 > **Conçu et calculé, jamais construit ni essayé.** Les jeux sont lus dans le modèle 3D et la précision est une estimation. Le firmware a été essayé dans un simulateur sur ordinateur, pas sur une monture. Faites tous les contrôles ci-dessous sans télescope.
@@ -16,7 +16,7 @@ Deux petits capteurs optiques, un par axe. Quand vous cliquez sur **Find Home**,
 
 ## Ce que ce kit fait, et ce qu'il ne fait pas
 
-| | v2.0 | Avec le kit v2.5 |
+| | v2.0 | Avec le kit Home |
 |---|---|---|
 | Position home | vous la réglez à l'œil, puis **Home (Reset)** | la monture la trouve |
 | Après une coupure de courant en pleine séance | la monture se fie à sa mémoire | un homing, environ 1 minute, et vous êtes sûr |
@@ -47,11 +47,11 @@ Après un homing raté, ou refusé parce que les capteurs et la mémoire ne sont
 
 ## Avant de commencer
 
-- **Les kits [v2.1](../power/README.fr.md) et [v2.2](../saddle/README.fr.md) sont obligatoires.** Les drapeaux se posent sur leurs tubes passe-câble. Regardez le bout intérieur de chaque tube : **une encoche sur AD, deux sur DEC**. Un tube sans encoche vient d'un ancien fichier. La bride, la platine et les tubes doivent venir de la même version des fichiers.
+- **Les kits [Alimentation](../power/README.fr.md) et [Platine](../saddle/README.fr.md) sont obligatoires.** Les drapeaux se posent sur leurs tubes passe-câble. Regardez le bout intérieur de chaque tube : **une encoche sur AD, deux sur DEC**. Un tube sans encoche vient d'un ancien fichier. La bride, la platine et les tubes doivent venir de la même version des fichiers.
 - Vous devrez souder six fils fins sur des pastilles espacées de 1,27 mm. Si vous ne l'avez jamais fait, demandez à quelqu'un qui en a l'habitude.
 - Les moteurs et les courroies doivent déjà être en place et tendus. Pour changer plus tard un moteur ou une courroie, retirez d'abord les supports.
-- Si vous avez collé la plaque amortissante n° 1 du [kit v2.3](../quiet/README.fr.md) dans la plaque latérale B, coupez-la à **40 mm de haut** et ne gardez que le bas (de 20 à 40 mm) : le support AD passe à 0,5 mm de cette plaque latérale.
-- Avec le [kit v2.6](../counterweight/README.fr.md), retirez le télescope, puis la masse, la barre et la plaque, avant d'ouvrir la monture. Faites les premiers homings sans eux.
+- Si vous avez collé la plaque amortissante n° 1 du [kit Silence](../quiet/README.fr.md) dans la plaque latérale B, coupez-la à **40 mm de haut** et ne gardez que le bas (de 20 à 40 mm) : le support AD passe à 0,5 mm de cette plaque latérale.
+- Avec le [kit Contrepoids](../counterweight/README.fr.md), retirez le télescope, puis la masse, la barre et la plaque, avant d'ouvrir la monture. Faites les premiers homings sans eux.
 - Mesurez les entretoises hexagonales en laiton du frein et du moteur DEC, sur plats. Les pinces sont dessinées pour **5 mm**. Avec une autre taille, n'allez pas plus loin.
 
 ## Commander les pièces
@@ -60,17 +60,17 @@ Après un homing raté, ou refusé parce que les capteurs et la mémoire ne sont
 
 | Pièce | Quantité | Matière | Fichier |
 |---|---|---|---|
-| Drapeau AD, celui qui a le **plus petit trou** | 1 | **PA12 MJF, noir ou gris** | [STEP](step/HEMY2.5%20-%20RA%20flag.step) |
-| Drapeau DEC | 1 | **PA12 MJF, noir ou gris** | [STEP](step/HEMY2.5%20-%20DEC%20flag.step) |
-| Support de capteur AD | 1 | PA12 (SLS ou MJF) | [STEP](step/HEMY2.5%20-%20RA%20sensor%20bracket.step) |
-| Support de capteur DEC | 1 | PA12 (SLS ou MJF) | [STEP](step/HEMY2.5%20-%20DEC%20sensor%20bracket.step) |
-| Contre-mâchoire | 2 | PA12 (SLS ou MJF) | [STEP](step/HEMY2.5%20-%20Clamp%20bar.step) |
-| Jauge, 0,6 mm à un bout et 1,6 mm à l'autre | 2 | au choix | [STEP](step/HEMY2.5%20-%20Gauge.step) |
+| Drapeau AD, celui qui a le **plus petit trou** | 1 | **PA12 MJF, noir ou gris** | [STEP](step/HEMY%20Homing%20-%20RA%20flag.step) |
+| Drapeau DEC | 1 | **PA12 MJF, noir ou gris** | [STEP](step/HEMY%20Homing%20-%20DEC%20flag.step) |
+| Support de capteur AD | 1 | PA12 (SLS ou MJF) | [STEP](step/HEMY%20Homing%20-%20RA%20sensor%20bracket.step) |
+| Support de capteur DEC | 1 | PA12 (SLS ou MJF) | [STEP](step/HEMY%20Homing%20-%20DEC%20sensor%20bracket.step) |
+| Contre-mâchoire | 2 | PA12 (SLS ou MJF) | [STEP](step/HEMY%20Homing%20-%20Clamp%20bar.step) |
+| Jauge, 0,6 mm à un bout et 1,6 mm à l'autre | 2 | au choix | [STEP](step/HEMY%20Homing%20-%20Gauge.step) |
 
 > [!CAUTION]
 > **Les drapeaux doivent arrêter la lumière infrarouge.** Un plastique blanc, ou seulement teint en noir, peut la laisser passer. La poudre MJF contient du carbone : elle devrait l'arrêter. Avec tout autre plastique, collez du ruban aluminium sur une face du demi-disque, jusqu'aux bords.
 
-Le [kit complet](step/HEMY2.5%20-%20Homing%20kit.step) est aussi disponible, avec chaque pièce à sa place, ainsi que le [script](cad/homing_kit.py) qui dessine les pièces.
+Le [kit complet](step/HEMY%20Homing%20-%20Homing%20kit.step) est aussi disponible, avec chaque pièce à sa place, ainsi que le [script](cad/homing_kit.py) qui dessine les pièces.
 
 ### Cartes
 
@@ -99,9 +99,9 @@ Budget approximatif : 60 à 90 €, surtout pour l'impression, l'assemblage des 
 2. Placez-vous **derrière la monture**, du côté de son pied. Avec les boutons de direction, tournez **les deux axes de 45 à 55° vers la droite** : la platine penche à droite, puis l'avant de la platine pointe à droite. Dans cette position, le côté ouvert de chaque drapeau sera en face de son capteur. À moins de 45°, la jauge de l'étape 11 toucherait le drapeau. Tout près de home, le connecteur de la carte AD le toucherait aussi.
 3. Débranchez l'alimentation et les câbles USB. Suivez les [règles pour tous les kits](../README.fr.md#regles), mais **laissez les axes où ils sont** : ne les ramenez pas en position home.
 4. Couchez la monture sur le côté platine, ouverture vers le haut, et retirez la plaque inférieure A06.
-5. Ouvrez la plaque supérieure A05 comme à l'étape 15 du [guide v2.1](../power/README.fr.md#préparer-les-fils-dans-la-monture), jusqu'au moment où elle est posée à côté de la monture. La plaque latérale A se retire d'abord, et la plaque s'ouvre **comme une porte, de 6 cm au plus**, tenue par une deuxième personne. Prenez une photo avant de débrancher quoi que ce soit, et repérez le fil + de `IN1`.
+5. Ouvrez la plaque supérieure A05 comme à l'étape 15 du [guide du kit Alimentation](../power/README.fr.md#préparer-les-fils-dans-la-monture), jusqu'au moment où elle est posée à côté de la monture. La plaque latérale A se retire d'abord, et la plaque s'ouvre **comme une porte, de 6 cm au plus**, tenue par une deuxième personne. Prenez une photo avant de débrancher quoi que ce soit, et repérez le fil + de `IN1`.
 6. Repérez les fiches des deux moteurs, puis débranchez-les de la carte mère. Emportez la plaque supérieure avec sa carte. Entourez l'adaptateur USB de ruban isolant.
-7. Sortez le berceau de la carte à fusibles : étapes 3 à 5 de [Sortir le berceau](../power/README.fr.md#sortir-le-berceau), dans le guide v2.1. Ce guide demande la position home, mais l'angle de l'étape 2 ne gêne pas ici.
+7. Sortez le berceau de la carte à fusibles : étapes 3 à 5 de [Sortir le berceau](../power/README.fr.md#sortir-le-berceau), dans le guide du kit Alimentation. Ce guide demande la position home, mais l'angle de l'étape 2 ne gêne pas ici.
 8. Remettez la plaque latérale A avec ses 3 vis M4x6, puis retirez la plaque latérale B A04, celle du côté du frein. Le bâti garde ainsi toujours une de ces deux plaques.
 
 <a name="cablage"></a>
@@ -143,7 +143,7 @@ Ensuite, sur H1, ces paires ne doivent **pas** biper : 1-7, 1-3, 3-4, 3-5, 2-4, 
 
 Faites-le avec la carte mère **hors de la monture**, sur une surface qui ne conduit pas l'électricité. Seuls les capteurs sont branchés : ni moteur, ni frein, ni `IN1`.
 
-1. Débranchez les deux cartes capteurs. Alimentez la carte mère par sa prise ronde en 12 V, **limités à 1 A**. Avec le kit v2.1, c'est la seule fois où vous utilisez cette prise.
+1. Débranchez les deux cartes capteurs. Alimentez la carte mère par sa prise ronde en 12 V, **limités à 1 A**. Avec le kit Alimentation, c'est la seule fois où vous utilisez cette prise.
 2. Sur la fiche de chaque câble de capteur, mesurez 5 V entre le contact 2 (+) et le contact 1 (−). Si le signe est faux, arrêtez et corrigez les fils.
 3. Éteignez. Branchez les cartes capteurs. Allumez.
 4. La petite LED rouge de chaque carte doit être **éteinte** quand la fente du capteur est vide. Restez loin du soleil et des lampes halogènes : leur lumière infrarouge peut tromper le capteur.
@@ -169,11 +169,11 @@ Faites-le avec la carte mère **hors de la monture**, sur une surface qui ne con
     - tenez-les là avec **un tour de ruban polyimide de 10 mm de large** autour du bras, juste avant la pince. Le ruban ne couvre ni la pince ni ses vis. De la fiche au ruban : **25 à 30 mm** de câble, sans boucle vers la poulie. S'il y a du mou, décollez le ruban et mettez-en un neuf ;
     - faites un repère sur le câble à **42 mm** (40 à 45) après ce ruban : le collier de l'étape 21 ira là.
 2. Mettez deux écrous M2 dans chaque contre-mâchoire. Vissez une M2x10 à travers la pièce dans chaque écrou pour le centrer, puis mettez une petite goutte de colle sur le côté de l'écrou, pas dans le filet. Retirez les vis quand la colle est sèche. Si un écrou n'entre pas, grattez un peu son logement.
-3. Essayez chaque drapeau sur le **second tube imprimé** de son kit, celui qui a les encoches. Le tube d'essai du kit v2.2 n'en a pas. La languette du moyeu entre dans l'encoche, et trois petites nervures serrent le tube. Il doit entrer en poussant légèrement. Languette trop large : limez-la. Nervures trop serrées : grattez-les au couteau. Trop libre : la colle tiendra le drapeau plus tard. Passez légèrement un papier de verre fin sur les bords ronds, pour qu'ils n'usent pas un fil. Laissez vif le bord droit du demi-disque : c'est lui que le capteur lit.
+3. Essayez chaque drapeau sur le **second tube imprimé** de son kit, celui qui a les encoches. Le tube d'essai du kit Platine n'en a pas. La languette du moyeu entre dans l'encoche, et trois petites nervures serrent le tube. Il doit entrer en poussant légèrement. Languette trop large : limez-la. Nervures trop serrées : grattez-les au couteau. Trop libre : la colle tiendra le drapeau plus tard. Passez légèrement un papier de verre fin sur les bords ronds, pour qu'ils n'usent pas un fil. Laissez vif le bord droit du demi-disque : c'est lui que le capteur lit.
 
 ### AD, par l'ouverture de la plaque latérale B
 
-4. **Faites une dernière fois l'essai au carton sur les deux tubes,** comme à l'étape 12 du [guide v2.1](../power/README.fr.md#monter-la-bride) et à l'étape 16 du [guide v2.2](../saddle/README.fr.md#essai-au-carton) : les drapeaux cacheront cet espace. Sortez ensuite les fils `ENTRÉE` par l'ouverture de la plaque latérale B, et écartez les fils `PLATINE` du tube AD.
+4. **Faites une dernière fois l'essai au carton sur les deux tubes,** comme à l'étape 12 du [guide du kit Alimentation](../power/README.fr.md#monter-la-bride) et à l'étape 16 du [guide du kit Platine](../saddle/README.fr.md#essai-au-carton) : les drapeaux cacheront cet espace. Sortez ensuite les fils `ENTRÉE` par l'ouverture de la plaque latérale B, et écartez les fils `PLATINE` du tube AD.
 5. Enfilez le **drapeau AD** sur les fils. Amenez-le au-dessus du tube, demi-disque vers la plaque inférieure. Il n'y a là que quelques millimètres : gardez-le à plat. Tournez-le jusqu'à ce que la languette soit au-dessus de l'encoche, puis poussez le moyeu vers le bas avec le bâtonnet, d'un côté puis de l'autre.
 6. Le drapeau est bien placé quand le **bout mince** de la jauge glisse tout juste entre le drapeau et la poulie, sur tout le tour.
 7. Mettez d'abord le **câble AD** en place. Tenez la plaque supérieure à environ 5 cm de sa place. Passez la fiche libre par ce côté, entre le moteur AD et la grande poulie DEC : elle ne passe pas là où les deux moteurs se font face. Menez-la sous le moteur DEC, puis dehors par l'ouverture de la plaque latérale B. Branchez-la sur la carte AD, avec une goutte de colle sur le côté de la fiche. Posez la plaque supérieure à côté de la monture, à moins de 5 cm d'elle, sur une surface qui ne conduit pas. Ne tirez pas sur le câble.
@@ -204,20 +204,20 @@ Faites-le avec la carte mère **hors de la monture**, sur une surface qui ne con
 19. Remettez le berceau :
     - remettez la plaque latérale B avec ses 3 vis M4x6. Elle ne doit pas toucher le support AD : le calcul ne donne que 0,3 mm à cet endroit. Retirez ensuite de nouveau la plaque latérale A ;
     - rebranchez les deux moteurs sur la carte mère, qui reste à côté de la monture ;
-    - passez deux colliers longs neufs et posez le câble USB, comme aux étapes 19 et 20 du [guide v2.2](../saddle/README.fr.md#poser-le-câble-usb-sous-ses-deux-colliers). Une fois le berceau en place, vous ne pouvez plus le faire ;
-    - enfilez deux colliers neufs B et C dans l'écran des fils, puis faites les étapes 17 à 38 du [guide v2.1](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau). Son étape 23 est déjà faite ;
+    - passez deux colliers longs neufs et posez le câble USB, comme aux étapes 19 et 20 du [guide du kit Platine](../saddle/README.fr.md#poser-le-câble-usb-sous-ses-deux-colliers). Une fois le berceau en place, vous ne pouvez plus le faire ;
+    - enfilez deux colliers neufs B et C dans l'écran des fils, puis faites les étapes 17 à 38 du [guide du kit Alimentation](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau). Son étape 23 est déjà faite ;
     - **le drapeau AD tourne maintenant 4 mm au-dessus de la poulie.** Gardez environ 2 mm libres entre chaque drapeau et tous les fils, au-dessus comme à côté. Un fil sous gaine peut frôler un drapeau noir, mais pas appuyer dessus. Aucun fil ne doit passer devant un capteur ;
     - **le carton de l'étape 37 ne passe plus.** À la place, vérifiez du doigt qu'aucun fil n'est tendu entre chaque tube et son collier. Un tube ne touche la poulie que si quelque chose le tire avec environ 20 N, le poids de 2 kg (estimation). Regardez ensuite avec la lampe et le miroir, partout où vous le pouvez. Du côté sans demi-disque, le bord du moyeu doit être juste au-dessus du bord du trou de la poulie : 18,8 mm contre 19 mm. S'il est décalé d'environ 1 mm, un fil tire : coupez le collier et refaites-le sans tirer.
 20. Faites monter le câble du capteur DEC, du ruban de son bras jusqu'à l'entretoise de l'adaptateur USB, sans boucle, loin des courroies et des poulies.
-21. Refermez le haut : étapes 39 à 46 du [guide v2.1](../power/README.fr.md#refermer-le-haut), dans leur ordre, l'adaptateur USB en dernier. Pour ce kit :
+21. Refermez le haut : étapes 39 à 46 du [guide du kit Alimentation](../power/README.fr.md#refermer-le-haut), dans leur ordre, l'adaptateur USB en dernier. Pour ce kit :
     - à l'étape 40, attachez les deux câbles des capteurs avec les câbles des moteurs, **leurs deux repères sous le collier**. Plus longs, ils s'approchent de la poulie DEC : à 75 mm, le câble AD peut la toucher (calculé). La plaque supérieure est alors ouverte comme une porte : aucun câble ne doit être tendu. Si le câble AD se tend, ouvrez-la de 5 cm seulement. Ne les attachez pas au câble USB, qui doit rester libre pour former sa boucle ;
     - s'il reste du mou entre un ruban et ce collier, coupez le collier, faites glisser le mou vers la carte mère et fermez un collier neuf sur les repères. Ne tirez pas sur les rubans ;
     - à l'étape 45, pliez à plat ce qui reste des câbles des capteurs avec les autres fils en trop, au-dessus du moteur AD, sous le Teensy, loin de la courroie DEC. Le collier des câbles des moteurs repliés les tient aussi. Le support DEC ne doit toucher ni la plaque ni la carte ;
-    - à l'étape 46, vous réglez la boucle USB avec le guide v2.2. Son essai au carton n'est plus possible non plus : regardez le moyeu du drapeau DEC, comme à l'étape 19.
+    - à l'étape 46, vous réglez la boucle USB avec le guide du kit Platine. Son essai au carton n'est plus possible non plus : regardez le moyeu du drapeau DEC, comme à l'étape 19.
 
 ## 5. Firmware
 
-L'USB n'alimente pas la carte : il faut l'alimentation 12 V pour flasher. **Faites d'abord les contrôles « Avant toute mise sous tension » du [guide v2.1](../power/README.fr.md#controles) :** vous avez débranché les deux paires et `IN1`. **Avant d'allumer, lisez l'avertissement du [chapitre 6](#drapeaux) :** la monture est ouverte, la carte à fusibles est sous tension et nue, et l'alimentation doit être limitée à **1 A**.
+L'USB n'alimente pas la carte : il faut l'alimentation 12 V pour flasher. **Faites d'abord les contrôles « Avant toute mise sous tension » du [guide du kit Alimentation](../power/README.fr.md#controles) :** vous avez débranché les deux paires et `IN1`. **Avant d'allumer, lisez l'avertissement du [chapitre 6](#drapeaux) :** la monture est ouverte, la carte à fusibles est sous tension et nue, et l'alimentation doit être limitée à **1 A**.
 
 1. Dans [`Config.h`](../../mount/firmware/OnStepX/Config.h), mettez `HEMY_KIT_HOMING` à `ON`, puis flashez comme dans le [guide du firmware](../../mount/firmware/README.md) (en anglais). Utilisez le firmware de ce dépôt : OnStepX 10.25i d'origine peut afficher « At Home » sans avoir trouvé home.
 2. Envoyez `:h?#`. La réponse doit être `1,0,0#`. Si elle commence par `0`, l'option n'est pas active. Si les deux derniers nombres ne sont pas 0, envoyez `:hC1,0#`, puis `:hC2,0#`.
@@ -233,11 +233,11 @@ L'USB n'alimente pas la carte : il faut l'alimentation 12 V pour flasher. **Fait
 Sans télescope ni contrepoids, plaque inférieure toujours retirée. Les deux plaques latérales sont remises.
 
 > [!WARNING]
-> La monture est maintenant sous tension et ouverte. La carte à fusibles du kit v2.1 est sous tension et **nue** : sa feuille isolante est sur la plaque inférieure, qui est retirée. N'en approchez ni outils, ni manches, ni doigts. Gardez-les aussi loin des poulies, qui tournent vite.
+> La monture est maintenant sous tension et ouverte. La carte à fusibles du kit Alimentation est sous tension et **nue** : sa feuille isolante est sur la plaque inférieure, qui est retirée. N'en approchez ni outils, ni manches, ni doigts. Gardez-les aussi loin des poulies, qui tournent vite.
 >
 > Allumez avec l'alimentation limitée à **1 A**. Si rien ne chauffe, montez la limite à **5 A** avant de lancer le suivi : les deux moteurs ensemble peuvent demander plus de 1 A, et la carte pourrait redémarrer en plein homing.
 
-1. Alimentation débranchée, mettez la monture debout, fixez-la par sa plaque Vixen et **tenez le berceau avec du ruban adhésif**, comme dans les [contrôles du guide v2.1](../power/README.fr.md#controles), « Sous tension, plaque inférieure encore ouverte ». Sans la plaque inférieure, rien d'autre ne retient le berceau.
+1. Alimentation débranchée, mettez la monture debout, fixez-la par sa plaque Vixen et **tenez le berceau avec du ruban adhésif**, comme dans les [contrôles du guide du kit Alimentation](../power/README.fr.md#controles), « Sous tension, plaque inférieure encore ouverte ». Sans la plaque inférieure, rien d'autre ne retient le berceau.
 2. Mettez la monture en position home à l'œil, avec les poulies. Allumez et attendez la date et l'heure. Cliquez sur **Home (Reset)**, puis lancez le suivi : c'est lui qui alimente les moteurs. **Vous devez entendre le frein AD se libérer :** vous avez débranché ses fils. Sinon, ne déplacez pas l'axe AD : débranchez l'alimentation et contrôlez les deux fils sur P3.
 3. Envoyez `:hD#`. Cette commande donne l'état des deux capteurs, AD d'abord : `1` = drapeau dans le capteur, LED allumée ; `0` = pas de drapeau. Vous n'avez donc pas besoin de voir les LED.
 4. Tournez chaque axe d'environ 20° avec les boutons, puis envoyez encore `:hD#` :
@@ -261,11 +261,11 @@ Sans télescope ni contrepoids, limite de l'alimentation à 5 A, une main sur l'
 1. Cliquez sur **Home (Reset)** avec la monture réglée à l'œil, puis lancez le suivi. Prenez la plus grande vitesse des boutons : chaque appui s'arrête au bout de 30 s, appuyez de nouveau si besoin. Si un second appui ramène DEC vers home, c'est normal : une fois le pôle passé, les boutons DEC agissent en sens inverse. Prenez l'autre bouton DEC pour aller plus loin.
 2. Tournez chaque axe d'environ 20°.
 3. Sur la page web, ouvrez **Mount**. Dans le pavé *Homing and Parking*, cliquez une fois sur **Find Home**, ou envoyez `:hC#`. **Le mouvement part tout de suite, sans question.** Un second clic l'arrête. **Chaque axe doit revenir vers home.** Si l'un d'eux s'en éloigne, cliquez sur **Stop!** dans le pavé *Goto*.
-4. Chaque axe passe sur le bord, revient lentement, puis très lentement, et s'arrête. La page affiche **At Home**. Il faut environ 25 s depuis 20° et 1 minute depuis 90°, un peu plus avec le kit v2.3.
+4. Chaque axe passe sur le bord, revient lentement, puis très lentement, et s'arrête. La page affiche **At Home**. Il faut environ 25 s depuis 20° et 1 minute depuis 90°, un peu plus avec le kit Silence.
 5. Recommencez en partant de l'autre côté, puis avec AD et DEC de côtés opposés. La monture doit toujours s'arrêter au même endroit.
 6. Tournez les deux axes d'environ 90° et recommencez. Surveillez les fils pendant tout le mouvement : rien ne doit frotter.
 7. **Vérifiez que la monture refuse une mémoire fausse.** Avec les boutons, tournez AD d'environ 20° vers la droite, puis débranchez l'alimentation. Tournez AD à la main jusqu'à environ 20° du côté gauche : 11 tours de sa grande poulie. Rebranchez l'alimentation, attendez la date et l'heure, lancez le suivi et cliquez sur **Find Home**. **Rien ne doit bouger**, et la page affiche **Limit sense**. Cliquez ensuite sur **Home (Reset)**, lancez le suivi et cliquez sur **Find Home** : cette fois, la monture trouve home.
-8. Monture en position home, débranchez l'alimentation. Couchez la monture sur le côté platine, ouverture vers le haut, et retirez le ruban adhésif du berceau. Faites les étapes 52 et 53 du [guide v2.1](../power/README.fr.md#fusibles-plaque-vixen-et-plaque-inférieure), puis fermez la plaque inférieure avec ses quatre vis. Ne chargez jamais la monture sans sa plaque inférieure et ses deux plaques latérales.
+8. Monture en position home, débranchez l'alimentation. Couchez la monture sur le côté platine, ouverture vers le haut, et retirez le ruban adhésif du berceau. Faites les étapes 52 et 53 du [guide du kit Alimentation](../power/README.fr.md#fusibles-plaque-vixen-et-plaque-inférieure), puis fermez la plaque inférieure avec ses quatre vis. Ne chargez jamais la monture sans sa plaque inférieure et ses deux plaques latérales.
 
 ## Corriger le reste (facultatif)
 

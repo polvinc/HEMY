@@ -42,7 +42,7 @@ La couronne de sortie du réducteur a 20 positions, une tous les 18°, sur un ce
 - **Couple de glissement estimé :** 73 N·m avec 9 vis serrées à 1,2 N·m, 109 N·m à 1,8 N·m, contre 16 avec 2 vis (serrage et frottement supposés).
 - **Bride de base A11 :** ses 12 trous passent tous, mais seulement dans 4 orientations, tous les 90°.
 
-C'est cette liaison qui porte le télescope : à contrôler sur les montures déjà montées. La platine du kit v2.2 a un nouveau perçage, où chaque trou reçoit sa vis.
+C'est cette liaison qui porte le télescope : à contrôler sur les montures déjà montées. La platine du kit Platine a un nouveau perçage, où chaque trou reçoit sa vis.
 
 ### 2. Le rapport est très probablement 101:1
 

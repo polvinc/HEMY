@@ -52,7 +52,7 @@ Un télescope qui tombe peut blesser quelqu'un. Lisez ces points avant de commen
 > [!WARNING]
 > - **L'axe DEC n'a pas de frein.** Moteur coupé, seul le frottement retient le tube. Équilibrez le tube avant chaque session.
 > - **Le frein AD n'a pas été mesuré.** Le calcul donne au plus 26 N·m, soit à peu près ce que demande un télescope de 15 kg. Ne dépassez pas la charge indiquée à l'[étape 18](#etape-18) tant que votre propre monture n'a pas réussi l'essai.
-> - **Alimentez la monture en 12 V.** Le maximum est de 19 V, ou 15 V avec un [kit v2.1 ou v2.2](../kits/README.fr.md). N'utilisez jamais de 24 V.
+> - **Alimentez la monture en 12 V.** Le maximum est de 19 V, ou 15 V avec un [kit Alimentation ou Platine](../kits/README.fr.md). N'utilisez jamais de 24 V.
 > - **La prise de la platine délivre la tension que vous fournissez à la monture.** Avec une alimentation de 19 V, une caméra 12 V branchée sur la platine reçoit 19 V.
 
 - Coupez l'alimentation avant de toucher un fil, une courroie ou une vis.
@@ -138,7 +138,7 @@ Ces vis tiennent ensemble les deux châssis et les quatre plaques, par dix cubes
 | 2 M4x6 | plaque inférieure, du côté du châssis A | 16 | 1,0 N·m |
 | 2 M3x5 | plaque inférieure, du côté de la plaque supérieure | 16 | 0,5 N·m |
 
-Ne dépassez jamais ces couples. Les vis de la plaque supérieure se serrent moins, car elles n'ont que 3 mm (M4) et 2 mm (M3) de filetage dans leur cube. Partout, une M4 qui n'a que 3 mm de filetage dans son cube se serre à 0,7 N·m au plus. Avec le [kit v2.6](../kits/counterweight/README.fr.md), deux M4x12 (1,0 N·m) et deux M3x12 (0,5 N·m) remplacent les quatre vis de la plaque inférieure.
+Ne dépassez jamais ces couples. Les vis de la plaque supérieure se serrent moins, car elles n'ont que 3 mm (M4) et 2 mm (M3) de filetage dans leur cube. Partout, une M4 qui n'a que 3 mm de filetage dans son cube se serre à 0,7 N·m au plus. Avec le [kit Contrepoids](../kits/counterweight/README.fr.md), deux M4x12 (1,0 N·m) et deux M3x12 (0,5 N·m) remplacent les quatre vis de la plaque inférieure.
 
 - **Sur une monture déjà construite, regardez d'abord la longueur des vis.** Certaines montures ont des M4x8 à la place de ces vis, ou n'ont pas les rondelles. Sans télescope, sortez une vis, mesurez-la et remettez-la avant de passer à la suivante : jamais deux vis du même cube en même temps.
   - Châssis B : une M4x8 n'a que 2 mm de filetage dans son cube. **Ne la serrez pas à 1,0 N·m : le filetage s'arracherait probablement** (calculé). Remplacez-la par une M4x10 avant de remonter un télescope.
@@ -146,7 +146,7 @@ Ne dépassez jamais ces couples. Les vis de la plaque supérieure se serrent moi
   - Plaques : une M4x8 est trop longue, son bout peut toucher les autres vis du cube. Mettez une M4x6.
 - **Contrôler une vis :** réglez le tournevis dynamométrique à la valeur du tableau et tournez dans le sens du serrage. La vis ne doit pas bouger. Si elle tourne, l'assemblage a peut-être bougé : serrez-la à son couple et contrôlez les autres vis du même cube. Si elle tourne sans se serrer, arrêtez : le filetage du cube est abîmé, remplacez le cube. Ne desserrez jamais toutes les vis d'un cube en même temps.
 - **Sans tournevis dynamométrique :** mettez le bras court d'une clé Allen ordinaire dans la vis et poussez au bout du bras long. Avec une clé de 2,5 mm (bras long de 56 mm), poussez avec 1,8 kg pour 1,0 N·m et 1,3 kg pour 0,7 N·m. Avec une clé de 2 mm (bras long de 50 mm), 1 kg pour 0,5 N·m et 0,6 kg pour 0,3 N·m. Ces forces sont calculées. Appuyez d'abord du doigt sur une balance de cuisine pour les sentir. Dans l'autre sens, le bras long dans la vis, vous sentez seulement si une vis est desserrée.
-- **Quand contrôler les 28 vis :** à la fin de l'étape 16, après la première nuit, puis une fois par an. Coupez le courant, et retirez d'abord le télescope, puis le contrepoids s'il y en a un. Sur le trépied, vous atteignez 22 vis. Pour les six du châssis B, tournez l'axe DEC comme au point 9 de l'étape 16. Contrôlez les six vis sous le châssis A quand la monture quitte le trépied. Avec la platine v2.2 ou la bride v2.1, d'autres pièces cachent ces vis : voir le [guide v2.6](../kits/counterweight/README.fr.md#vis-chassis-b).
+- **Quand contrôler les 28 vis :** à la fin de l'étape 16, après la première nuit, puis une fois par an. Coupez le courant, et retirez d'abord le télescope, puis le contrepoids s'il y en a un. Sur le trépied, vous atteignez 22 vis. Pour les six du châssis B, tournez l'axe DEC comme au point 9 de l'étape 16. Contrôlez les six vis sous le châssis A quand la monture quitte le trépied. Avec la nouvelle platine ou la nouvelle bride, d'autres pièces cachent ces vis : voir le [guide du kit Contrepoids](../kits/counterweight/README.fr.md#vis-chassis-b).
 
 ---
 
@@ -297,7 +297,7 @@ Meulez peu à la fois et essayez souvent le moyeu. Enlevez les bavures et essuye
 1. Enfilez le moyeu sur le bout long de l'arbre, aussi près que possible du support sans le toucher (1 mm au plus).
 2. Serrez la vis de pression du moyeu sur le méplat, avec du frein-filet.
 3. Placez le frein sur l'arbre et engagez le trou carré de son disque sur le moyeu.
-4. Tournez le frein pour que ses deux fils sortent à côté du coin du support qui n'a **pas d'entretoise**. Sur la monture, ils sortent alors **du côté du châssis B**. Une seule des trois positions convient. Les photos en montrent une autre : ne copiez pas ce point. Sur une monture existante, cela ne compte que si vous ajoutez le kit v2.1 : sa carte de fusibles prend la place où les fils sortent sur les photos.
+4. Tournez le frein pour que ses deux fils sortent à côté du coin du support qui n'a **pas d'entretoise**. Sur la monture, ils sortent alors **du côté du châssis B**. Une seule des trois positions convient. Les photos en montrent une autre : ne copiez pas ce point. Sur une monture existante, cela ne compte que si vous ajoutez le kit Alimentation : sa carte de fusibles prend la place où les fils sortent sur les photos.
 5. Passez les trois vis M2x10 dans le support. Mettez sur chacune une rondelle M2 et un écrou M2, côté poulie.
 6. Vérifiez que le moyeu est bien engagé dans le disque, puis tournez la poulie à la main. Vous devez sentir une résistance nette, car le frein est fermé sans courant.
 7. Regardez l'arrière du frein. L'arbre ne doit **pas dépasser** : dans la CAO, il s'arrête juste en retrait. Le moteur DEC passe à seulement 0,5 mm environ derrière le frein (calculé avec la courroie de 166 mm). Sur la photo du bloc terminé, l'arbre dépasse d'environ 2 mm : ne copiez pas ce point. Raccourcissez l'arbre si nécessaire.
@@ -584,7 +584,7 @@ La carte de la platine amène l'alimentation et l'USB jusqu'au télescope. Elle 
 4. Recommencez avec la seconde mâchoire.
 5. Serrez et desserrez les deux molettes. Les ressorts doivent repousser les mâchoires et les ouvrir.
 6. Faites faire un tour complet à l'axe DEC, à la main. Les molettes ne doivent pas toucher les têtes de vis du châssis B. L'espace est faible, et une molette de plus de 28 mm le réduit encore.
-7. Regardez la queue d'aronde de votre télescope. Une queue d'aronde Vixen doit avoir au moins 15 mm d'épaisseur. Sinon, gardez les colliers du tube hors de la platine : à plus de 50 mm de son centre (60 mm avec la platine v2.2). Une feuille de papier doit passer entre les colliers et les mors.
+7. Regardez la queue d'aronde de votre télescope. Une queue d'aronde Vixen doit avoir au moins 15 mm d'épaisseur. Sinon, gardez les colliers du tube hors de la platine : à plus de 50 mm de son centre (60 mm avec la nouvelle platine). Une feuille de papier doit passer entre les colliers et les mors.
 
 <a name="etape-14"></a>
 
@@ -892,6 +892,6 @@ L'axe DEC n'a **pas de frein**, et les deux moteurs restent coupés après la mi
 
 - **Après la première nuit, puis une fois par an :** contrôlez de nouveau les [28 vis du châssis](#vis-du-chassis) et [les câbles](#controle-cables).
 - **Firmware :** l'installation, les réglages et les commandes sont dans le [guide du firmware](firmware/README.md) (en anglais).
-- **Kits d'évolution :** plusieurs kits se montent sur une monture v2.0, par exemple une nouvelle bride de base ([v2.1](../kits/power/README.fr.md)), une nouvelle platine ([v2.2](../kits/saddle/README.fr.md)) et des pointages plus silencieux ([v2.3](../kits/quiet/README.fr.md)). Ils sont conçus et calculés, mais pas encore construits ni essayés. Voir la [page des kits](../kits/README.fr.md) : elle dit quels kits en demandent un autre.
+- **Kits d'évolution :** plusieurs kits se montent sur une monture v2.0, par exemple une nouvelle bride de base ([kit Alimentation](../kits/power/README.fr.md)), une nouvelle platine ([kit Platine](../kits/saddle/README.fr.md)) et des pointages plus silencieux ([kit Silence](../kits/quiet/README.fr.md)). Ils sont conçus et calculés, mais pas encore construits ni essayés. Voir la [page des kits](../kits/README.fr.md) : elle dit quels kits en demandent un autre.
 - **Notes techniques :** les calculs cités ici sont dans [engineering/README.md](../engineering/README.md) et [engineering/PROPOSITIONS.md](../engineering/PROPOSITIONS.md).
 - **Aide et retours :** partagez votre montage, vos questions et vos corrections dans les [Discussions](https://github.com/polvinc/HEMY/discussions).

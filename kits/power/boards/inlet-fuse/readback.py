@@ -66,7 +66,7 @@ for cu, silk, face in FACES:
         for _, o2 in T: close['text'] = min(close['text'], *(gap(x, y) for x in o for y in o2))
         T.append((s, o))
     seen[face] = [s for s, _ in T]
-    assert {'HEMY v2.1', 'INLET FUSE', 'IN', 'OUT', 'prototype'} <= set(seen[face]) and '15 A MAX' in ' '.join(seen[face]), seen[face]
+    assert {'HEMY Power', 'INLET FUSE', 'IN', 'OUT', 'prototype'} <= set(seen[face]) and '15 A MAX' in ' '.join(seen[face]), seen[face]
 assert close['pad'] >= .15 and close['edge'] >= .2 and close['text'] >= .1, close
 
 # ---------------------------------------------------------------- netlist.md
@@ -137,7 +137,7 @@ General advice, not tried on a real board. There is no thermal relief: every joi
 The copper is not the problem: see current.txt. The fuse is. It gives off 0.5 to 0.7 W at 10.5 A and 1.2 to 1.8 W at 16.5 A (4.58 mohm cold, 98 mV at 15 A, Littelfuse 297 data sheet), and the contacts add to this. A rough estimate for this small part, cooled only by still air and by its two wires, is at the end of current.txt: about 35 to 50 K above the air round it at 10.5 A, and 90 to 130 K at 16.5 A. This is good to a factor of 1.5 at best. In a closed box the air round the part is itself warmer than the air outside. Print the box in ASA or PA12, never in PETG, which softens at about 75 to 80 C. At 16.5 A for hours the part could get too hot even for ASA: do not plan for it, and measure.
 """ % (*size, th, d_nets, d_edge, ring)
 with open(H + '/netlist.md', 'w') as o:
-    o.write("""# Inlet fuse board of kit v2.1
+    o.write("""# Inlet fuse board of the Power kit
 
 One 15 A MINI blade fuse, F3, right behind the 12 V inlet of the base flange. Two nets only, IN and OUT, joined by the fuse.
 

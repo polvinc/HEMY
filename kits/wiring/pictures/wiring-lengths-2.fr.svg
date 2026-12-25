@@ -191,13 +191,14 @@
 <text x="551" y="688.5" font-size="13" fill="#1a1a1a">aux poulies et aux courroies, axes à toutes leurs</text>
 <text x="551" y="705.5" font-size="13" fill="#1a1a1a">positions</text>
 <text x="491" y="727.5" font-size="14" font-weight="bold" fill="#1a1a1a">3,1 mm</text>
-<text x="551" y="727.5" font-size="13" fill="#1a1a1a">au disque DEC du kit v2.5 (2,5 mm si l'on pousse le fil)</text>
+<text x="551" y="727.5" font-size="13" fill="#1a1a1a">au disque DEC du kit Home (2,5 mm si l'on pousse le fil)</text>
 <text x="491" y="749.5" font-size="14" font-weight="bold" fill="#1a1a1a">0,7 mm</text>
 <text x="551" y="749.5" font-size="13" fill="#1a1a1a">à la plaque inférieure. Glissez une bande de papier avant</text>
 <text x="551" y="766.5" font-size="13" fill="#1a1a1a">de la fermer</text>
 <text x="491" y="794.5" font-size="13" fill="#4a4f55">Un calcul parmi d'autres : vos fils prendront une forme un peu</text>
 <text x="491" y="811.5" font-size="13" fill="#4a4f55">différente. Gaines tressées non dessinées. En noir : les disques du</text>
-<text x="491" y="828.5" font-size="13" fill="#4a4f55">kit v2.5.</text>
+<text x="491" y="828.5" font-size="13" fill="#4a4f55">kit Home.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Longueurs 2 : les huit fils en place</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Berceau à fond, axes en position home. À l'échelle, formes calculées, kits v2.1 et v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Berceau à fond, axes en position home. À l'échelle, formes calculées, kits Alimentation et</text>
+<text x="14" y="76" font-size="14" fill="#4a4f55">Platine.</text>
 </svg>

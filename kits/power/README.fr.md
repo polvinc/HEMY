@@ -1,10 +1,10 @@
-# Kit v2.1 – bride de base et fusibles
+# Kit Alimentation – bride de base et fusibles
 
 *[In English](README.md) · [Tous les kits](../README.fr.md)*
 
 Ce kit remplace la bride de sortie (A11), la pièce qui relie l'axe AD à la plaque Vixen. Il ajoute aussi un fusible de 15 A juste derrière la prise d'alimentation, et une petite carte à fusibles dans la monture.
 
-<img src="pictures/base-flange.png" width="760" alt="Quatre vues de la bride de base v2.1, en rouge : prise XT60 avec son câble, bras qui retient ce câble, boîtier blanc à capot bleu du fusible d'entrée, plaque Vixen en dessous, et tube fixe au centre avec une encoche à son bout">
+<img src="pictures/base-flange.png" width="760" alt="Quatre vues de la nouvelle bride de base, en rouge : prise XT60 avec son câble, bras qui retient ce câble, boîtier blanc à capot bleu du fusible d'entrée, plaque Vixen en dessous, et tube fixe au centre avec une encoche à son bout">
 
 <img src="pictures/fuse-board.png" width="640" alt="Vue 3D de la monture sans sa plaque inférieure ni son moteur AD : la carte à fusibles, verte, est posée dans un berceau blanc imprimé, avec les deux fusibles en bas. Des fils de couleur en partent, sont attachés à l'écran des fils et se terminent sur deux paires de connecteurs jaunes, ENTRÉE et PLATINE, côte à côte au-dessus de la grande poulie">
 
@@ -16,14 +16,14 @@ Ce kit remplace la bride de sortie (A11), la pièce qui relie l'axe AD à la pla
 
 ## Ce qui change
 
-| | Bride v2.0 | Kit v2.1 |
+| | Bride v2.0 | Kit Alimentation |
 |---|---|---|
 | Prise d'alimentation | jack 5,5 × 2,1 mm, 5 A, sur une petite carte | **XT60**, vissée au métal, fils soudés directement dessus |
 | Câble quand l'axe AD tourne | la prise est sur la partie fixe, mais son câblage n'a jamais été documenté | prise sur la partie fixe, avec un bras pour un collier plastique : c'est le collier qui retient le câble, pas le connecteur |
 | Fils dans l'axe AD | libres dans un arbre qui tourne 100 fois plus vite | dans un tube fixe |
 | Protection | aucune avant la carte principale | inversion de polarité, pointes de tension, **un fusible juste derrière la prise, un pour la platine et un pour la monture** |
 | Connecteurs dans la monture | une fiche à 2 broches | `ENTRÉE` a trois contacts et `PLATINE` en a deux : ils sont prévus pour ne pas entrer l'un dans l'autre |
-| Courant | 3 A pour la monture et environ 2,4 A pour la platine | 3 A pour la monture et **7,5 A pour la platine** (avec le kit v2.2) |
+| Courant | 3 A pour la monture et environ 2,4 A pour la platine | 3 A pour la monture et **7,5 A pour la platine** (avec le kit Platine) |
 | Perçage dans la monture | – | aucun : le berceau de la carte à fusibles se clipse sur deux entretoises en laiton |
 | Hauteur | 19 mm | 22 mm : la monture est 3 mm plus haute |
 
@@ -49,7 +49,7 @@ Une marge de 2 veut dire que, d'après le calcul, la pièce tient deux fois la c
 - **Une mauvaise impression change tout.** Si les couches tiennent mal, le calcul donne la casse du tube à 17 N. Il donne celle du boîtier du fusible vers 32 N quand vous tirez le fusible, à 61 N quand on tire le boîtier vers l'extérieur, et à 67 N pour un choc sur son capot. C'est pour cela que le PA12 par SLS est le premier choix pour ces pièces. Le boîtier n'est pas une poignée : **ne soulevez jamais la monture par lui.**
 - **Les 20 N du tube sont un chiffre de résistance, pas une charge à utiliser.** Avec 20 N, son bout bouge d'environ 1,2 mm. Il n'a que 1,5 mm d'air autour de lui, dans un arbre qui tourne 100 fois plus vite que l'axe. **Ne tirez jamais sur un fil ou un câble, surtout moteurs en marche, et jamais de côté au bout du tube.**
 
-Dans le modèle 3D, avec des molettes de 32 mm, la platine v2.2 passe à 4,6 mm de la pièce du kit la plus proche, et à 5,0 mm du boîtier du fusible, capot fermé. La platine v2.0, avec ses molettes ouvertes de 8 mm, ne passe qu'à 2,6 mm. Des molettes plus grandes pourraient toucher : restez en dessous de 28 mm, comme le demande le guide de montage v2.
+Dans le modèle 3D, avec des molettes de 32 mm, la nouvelle platine passe à 4,6 mm de la pièce du kit la plus proche, et à 5,0 mm du boîtier du fusible, capot fermé. La platine v2.0, avec ses molettes ouvertes de 8 mm, ne passe qu'à 2,6 mm. Des molettes plus grandes pourraient toucher : restez en dessous de 28 mm, comme le demande le guide de montage v2.
 
 ## Avant de commander : mesurez
 
@@ -68,7 +68,7 @@ Suivez les [règles pour tous les kits](../README.fr.md#regles) : télescope re
    | **de 10,9 à 11,6 mm** | Le berceau gravé **11**. Il demande une deuxième feuille isolante, des queues de soudure plus courtes et pas de mousse : chaque étape concernée le dit plus bas |
    | **moins de 10,9 mm** | Aucun des deux. **Ne montez pas la carte à fusibles à cet endroit**, et [écrivez-nous](https://github.com/polvinc/HEMY/issues) |
 
-5. Vérifiez qu'aucun fil de moteur ne passe dans cet espace. Si les deux fils jaunes du frein ou le câble 12 V de la platine v2.2 y passent, vous les déplacerez en montant le berceau.
+5. Vérifiez qu'aucun fil de moteur ne passe dans cet espace. Si les deux fils jaunes du frein ou le câble 12 V de la nouvelle platine y passent, vous les déplacerez en montant le berceau.
 6. Mesurez les entretoises en laiton du frein : **5 mm** sur plats. Si elles sont différentes, n'imprimez pas le berceau : écrivez-nous.
 7. Regardez ce qui est branché sur IN1, et prenez une photo. Notez si IN1 est une prise femelle, comme sur les photos du guide v2.0, ou s'il a des broches : la fiche à acheter en dépend.
 
@@ -94,25 +94,25 @@ Suivez les [règles pour tous les kits](../README.fr.md#regles) : télescope re
 
 | Pièce | Quantité | Matière | Fichier |
 |---|---|---|---|
-| Bride de base | 1 | 6061-T6, anodisée, filetages et alésage central masqués | [STEP](step/HEMY2.1%20-%20Base%20flange.step) et [plan](drawings/HEMY2.1%20-%20Base%20flange.fr.pdf) |
-| Tube passe-câble | **2** : un à monter, un de rechange | **PA12 par SLS**, ou tourné en POM. Jamais imprimé avec du filament | [STEP](step/HEMY2.1%20-%20Cable%20tube.step) |
-| Couvercle de la prise | 1 | PA12 ou ASA | [STEP](step/HEMY2.1%20-%20Connector%20cover.step) |
-| Boîtier du fusible d'entrée | 1 | **PA12 par SLS**, sinon ASA | [STEP](step/HEMY2.1%20-%20Inlet%20fuse%20box.step) |
-| Toit du boîtier du fusible d'entrée | 1 | comme le boîtier | [STEP](step/HEMY2.1%20-%20Inlet%20fuse%20box%20roof.step) |
-| Capot du boîtier du fusible d'entrée | **2** : un à monter, un de rechange | comme le boîtier, en bleu si possible : c'est la couleur d'un fusible de 15 A | [STEP](step/HEMY2.1%20-%20Inlet%20fuse%20box%20cap.step) |
-| Berceau de la carte à fusibles, gravé **12** | 1, pour une profondeur de 11,6 mm ou plus | ASA | [STEP](step/HEMY2.1%20-%20Fuse%20board%20cradle.step) |
-| Berceau de la carte à fusibles, gravé **11** | 1 **à la place de l'autre**, pour une profondeur de 10,9 à 11,6 mm | ASA | [STEP](step/HEMY2.1%20-%20Fuse%20board%20cradle%2011%20mm.step) |
-| Écran des fils | 1 | ASA | [STEP](step/HEMY2.1%20-%20Wire%20guard.step) |
-| Cale haute, 10 mm | 1 | PETG ou ASA. Un outil : elle ne reste pas dans la monture | [STEP](step/HEMY2.1%20-%20Upper%20spacer%2010%20mm.step) |
-| Cale basse, 10 mm | 1 | PETG ou ASA. Un outil : elle ne reste pas dans la monture | [STEP](step/HEMY2.1%20-%20Lower%20spacer%2010%20mm.step) |
-| Feuille isolante, 45 × 40,5 mm | 1, ou **2** avec le berceau de 11 mm : la deuxième est coupée à 45 × 39,5 mm | polycarbonate ou polyester, 0,25 mm | [STEP](step/HEMY2.1%20-%20Insulating%20sheet.step) |
+| Bride de base | 1 | 6061-T6, anodisée, filetages et alésage central masqués | [STEP](step/HEMY%20Power%20-%20Base%20flange.step) et [plan](drawings/HEMY%20Power%20-%20Base%20flange.fr.pdf) |
+| Tube passe-câble | **2** : un à monter, un de rechange | **PA12 par SLS**, ou tourné en POM. Jamais imprimé avec du filament | [STEP](step/HEMY%20Power%20-%20Cable%20tube.step) |
+| Couvercle de la prise | 1 | PA12 ou ASA | [STEP](step/HEMY%20Power%20-%20Connector%20cover.step) |
+| Boîtier du fusible d'entrée | 1 | **PA12 par SLS**, sinon ASA | [STEP](step/HEMY%20Power%20-%20Inlet%20fuse%20box.step) |
+| Toit du boîtier du fusible d'entrée | 1 | comme le boîtier | [STEP](step/HEMY%20Power%20-%20Inlet%20fuse%20box%20roof.step) |
+| Capot du boîtier du fusible d'entrée | **2** : un à monter, un de rechange | comme le boîtier, en bleu si possible : c'est la couleur d'un fusible de 15 A | [STEP](step/HEMY%20Power%20-%20Inlet%20fuse%20box%20cap.step) |
+| Berceau de la carte à fusibles, gravé **12** | 1, pour une profondeur de 11,6 mm ou plus | ASA | [STEP](step/HEMY%20Power%20-%20Fuse%20board%20cradle.step) |
+| Berceau de la carte à fusibles, gravé **11** | 1 **à la place de l'autre**, pour une profondeur de 10,9 à 11,6 mm | ASA | [STEP](step/HEMY%20Power%20-%20Fuse%20board%20cradle%2011%20mm.step) |
+| Écran des fils | 1 | ASA | [STEP](step/HEMY%20Power%20-%20Wire%20guard.step) |
+| Cale haute, 10 mm | 1 | PETG ou ASA. Un outil : elle ne reste pas dans la monture | [STEP](step/HEMY%20Power%20-%20Upper%20spacer%2010%20mm.step) |
+| Cale basse, 10 mm | 1 | PETG ou ASA. Un outil : elle ne reste pas dans la monture | [STEP](step/HEMY%20Power%20-%20Lower%20spacer%2010%20mm.step) |
+| Feuille isolante, 45 × 40,5 mm | 1, ou **2** avec le berceau de 11 mm : la deuxième est coupée à 45 × 39,5 mm | polycarbonate ou polyester, 0,25 mm | [STEP](step/HEMY%20Power%20-%20Insulating%20sheet.step) |
 
 Pas de PETG pour les pièces proches du fusible d'entrée ou de la carte à fusibles. Il ramollit vers 75 °C et, à plein courant, la carte à fusibles peut être environ 45 °C plus chaude que l'air qui l'entoure (estimation grossière).
 
-Le [kit complet](step/HEMY2.1%20-%20Base%20flange%20kit.step) s'y trouve aussi, avec chaque pièce à sa place, sauf les deux cales. Il montre aussi les fils et les colliers.
+Le [kit complet](step/HEMY%20Power%20-%20Base%20flange%20kit.step) s'y trouve aussi, avec chaque pièce à sa place, sauf les deux cales. Il montre aussi les fils et les colliers.
 
 > [!IMPORTANT]
-> **Pour la bride, envoyez ensemble le fichier STEP et le plan de deux pages :** [plan en français](drawings/HEMY2.1%20-%20Base%20flange.fr.pdf), [plan en anglais](drawings/HEMY2.1%20-%20Base%20flange.pdf). Le fichier STEP ne dit pas quels trous sont taraudés. Le plan donne les filetages, les profondeurs et les tolérances. L'atelier doit trouver **6 trous** au fond du logement rond et un volume de **46 693 mm³** : cela montre qu'il a le bon fichier.
+> **Pour la bride, envoyez ensemble le fichier STEP et le plan de deux pages :** [plan en français](drawings/HEMY%20Power%20-%20Base%20flange.fr.pdf), [plan en anglais](drawings/HEMY%20Power%20-%20Base%20flange.pdf). Le fichier STEP ne dit pas quels trous sont taraudés. Le plan donne les filetages, les profondeurs et les tolérances. L'atelier doit trouver **6 trous** au fond du logement rond et un volume de **46 693 mm³** : cela montre qu'il a le bon fichier.
 
 ### Comment les imprimer
 
@@ -157,7 +157,7 @@ Têtes bombées : ISO 7380-1, **sans collerette**. Têtes fraisées M3 : ISO 1
 | Fiche pour IN1 : une barrette mâle 1 × 2, au pas de 2,54 mm, si IN1 est une prise femelle. Si IN1 a des broches : une fiche femelle à 2 voies, 3 A ou plus | 1 | Câble vers la carte principale. La fiche de la platine v2.0 sert encore quand vous préparez la carte |
 | Fusibles MINI 3 A et 5 A | 2 de chaque | F1 avec une platine v2.0, et F2. Un en service, un de rechange |
 | Fusibles MINI 15 A, bleus, d'une marque connue | 4 | F0 et F3, plus deux de rechange |
-| Fusibles MINI 10 A | 2 | F1, **seulement avec la platine v2.2**. Sinon, n'en achetez pas |
+| Fusibles MINI 10 A | 2 | F1, **seulement avec la nouvelle platine**. Sinon, n'en achetez pas |
 | Porte-fusible Keystone 3568-15, bleu (ou 3568, noir) | 1 | F3 |
 | Petite carte du fusible d'entrée, 16 × 13,5 × 1,6 mm, cuivre 2 oz (70 µm) | 1 | F3 |
 | Vis à tête cylindrique M3x30, **classe 12.9** | 12 | Bride. Ne reprenez les vôtres que si chaque tête porte la marque 12.9 |
@@ -180,7 +180,7 @@ Têtes bombées : ISO 7380-1, **sans collerette**. Têtes fraisées M3 : ISO 1
 | Mousse adhésive, 1 mm | 2 pastilles de 10 mm, **seulement avec le berceau de 12 mm** | Entre le berceau et le moteur DEC |
 | Collier plastique 2,5 × 100 mm | 5, plus 3 de rechange | Colliers A et D, fils du frein, et câbles des moteurs (2) |
 | Collier plastique 2,5 × 150 mm | 2, plus 2 de rechange | Colliers B et C. Un collier de 4 mm ne passe pas dans les fentes de l'écran |
-| Collier plastique 3,6 × 300 mm | 2, plus 2 de rechange, **seulement si la platine v2.2 est déjà montée** | Câble USB, autour du moteur AD |
+| Collier plastique 3,6 × 300 mm | 2, plus 2 de rechange, **seulement si la nouvelle platine est déjà montée** | Câble USB, autour du moteur AD |
 | Embase adhésive pour collier, 12 × 12 mm et 5 mm de haut au plus | 1 **si le câble de l'antenne Wi-Fi est libre**, avec un collier de 2,5 × 100 mm de plus. 1 **sans l'entretoise de l'adaptateur USB** | Câble Wi-Fi : règle 10 des [règles pour tous les kits](../README.fr.md#regles). Câbles des moteurs : étape 40 du montage |
 | Collier plastique, 4 mm de large au plus | 1 | Câble d'alimentation, sur le bras de la bride |
 | Gaine tressée extensible, PET, 6 mm | 0,1 m, ou **0,2 m** si vous gardez la platine v2.0 : l'arbre DEC fait environ 60 mm de long, poulie comprise | Autour des deux fils de la bride, au bout du tube. Avec la platine v2.0, aussi autour de ses fils 12 V |
@@ -207,7 +207,7 @@ Outils : ceux de [tous les kits](../README.fr.md#regles), et :
 - une petite pince à fusibles MINI ou une pince plate, de 10 mm de large au plus ;
 - 0,5 m de ficelle, une petite lampe, un petit miroir et une fine baguette en bois ;
 - un thermomètre capable de mesurer une petite pièce (infrarouge ou à sonde) ;
-- pour l'essai d'une heure, une alimentation 12 V qui donne au moins 11 A (6 A avec la platine v2.0), et une charge 12 V, charge électronique réglable ou lampes : environ 30 W avec une fiche 5,5 × 2,1 mm pour la platine v2.0, environ 90 W avec une fiche XT60 mâle pour la platine v2.2.
+- pour l'essai d'une heure, une alimentation 12 V qui donne au moins 11 A (6 A avec la platine v2.0), et une charge 12 V, charge électronique réglable ou lampes : environ 30 W avec une fiche 5,5 × 2,1 mm pour la platine v2.0, environ 90 W avec une fiche XT60 mâle pour la nouvelle platine.
 
 ## Préparer les pièces sur l'établi
 
@@ -225,7 +225,7 @@ S'il en reste plus dehors, le filetage est trop court : faites-le corriger avan
 
 - Retirez toute la poudre et toutes les bavures, surtout dans l'encoche et sur les bords aux deux bouts : les fils s'y tordent.
 - Mesurez le diamètre extérieur au bout qui porte l'encoche : 15,8 à 16,1 mm. S'il est plus grand, poncez.
-- Essayez l'encoche avec la queue lisse d'un foret : le foret de **1,8 mm** y entre, celui de **2,0 mm** n'y entre pas. Mesurez ensuite sa profondeur : 3,3 à 3,5 mm. Limez une encoche trop étroite ou pas assez profonde. Si elle est trop large ou trop profonde, prenez l'autre tube. Seul le [kit v2.5](../homing/README.fr.md) se sert de cette encoche, mais un fil peut se prendre dans une encoche trop large.
+- Essayez l'encoche avec la queue lisse d'un foret : le foret de **1,8 mm** y entre, celui de **2,0 mm** n'y entre pas. Mesurez ensuite sa profondeur : 3,3 à 3,5 mm. Limez une encoche trop étroite ou pas assez profonde. Si elle est trop large ou trop profonde, prenez l'autre tube. Seul le [kit Home](../homing/README.fr.md) se sert de cette encoche, mais un fil peut se prendre dans une encoche trop large.
 
 **Les pièces imprimées :**
 
@@ -258,7 +258,7 @@ S'il en reste plus dehors, le filetage est trop court : faites-le corriger avan
 14. Mettez la vis arrière, M3x20, par le trou sur le côté du boîtier. Serrez-la comme la vis avant, sans frein-filet. Le toit ne doit plus bouger. Tirez doucement sur le fil `OUT` : la carte ne doit pas bouger. Ne tirez pas sur le fil `IN` : il est trop court, et vous tireriez sur sa soudure.
 15. Passez les deux fils dans le tube passe-câble. Posez la plaque du tube **bien à plat** au fond du logement. Les fils restent dans leur rainure : aucun ne doit être pincé sous la plaque. Les six trous ne tombent en face que dans une seule position, et l'encoche du bout du tube est alors du côté du boîtier du fusible, à l'opposé du mot `BAS`.
 16. Mettez les six vis M3x6 à tête fraisée, sans frein-filet. Laissez le même jeu tout autour de la plaque, environ 0,35 mm. Serrez en croix à **0,3 N·m**, la clé tenue entre deux doigts. Les têtes peuvent dépasser d'un demi-millimètre : elles sont en face de la couronne de sortie, qui est vissée à la bride. Mais la plaque doit être bien à plat : l'arbre tourne 1 mm au-dessus de son centre.
-17. Coupez 40 mm de gaine tressée. Enfilez-la sur les deux fils ensemble, à moitié dans le tube : **20 mm dans le tube, 20 mm dehors**. Tenez son bout du dehors sur les fils avec un tour de ruban polyimide. L'autre bout, dans le tube, reste libre. Les fils se tordent à cet endroit quand l'axe AD tourne. Cette gaine est **obligatoire avec le kit v2.5**, et conseillée sans lui.
+17. Coupez 40 mm de gaine tressée. Enfilez-la sur les deux fils ensemble, à moitié dans le tube : **20 mm dans le tube, 20 mm dehors**. Tenez son bout du dehors sur les fils avec un tour de ruban polyimide. L'autre bout, dans le tube, reste libre. Les fils se tordent à cet endroit quand l'axe AD tourne. Cette gaine est **obligatoire avec le kit Home**, et conseillée sans lui.
 18. Tirez les deux fils droits, doucement. Mettez un ruban **blanc** de 3 mm de large autour des deux. Son milieu doit être à **40 mm** du bout du tube (39 à 41 mm).
 19. Coupez les deux fils à **85 mm** du bout du tube (84 à 86 mm). Les bouts dénudés sont compris. Plus longs, ils appuient sur la plaque inférieure.
 20. Dénudez les deux bouts sur 4 mm environ : comparez avec la profondeur des fûts à souder du connecteur. Passez les fils dans le capuchon noir de la MR30 **femelle**, et enfilez un morceau de gaine thermorétractable sur chacun.
@@ -278,7 +278,7 @@ S'il en reste plus dehors, le filetage est trop court : faites-le corriger avan
 ### Carte à fusibles
 
 29. Avant toute soudure, essayez la carte nue dans le berceau. Limez le berceau là où il serre. **Avec le berceau de 11 mm,** mesurez la profondeur de chaque poche derrière la carte : 1,7 mm au moins.
-30. Si la platine v2.2 est déjà montée, faites d'abord l'étape 5 du [montage](#montage) : ses fils gênent le berceau. Essayez ensuite le berceau vide dans la monture, alimentation débranchée, plaque inférieure retirée : clipsez-le sur les deux entretoises en laiton du frein, les fourches vers la bride. Limez ce qui serre. S'il frotte sur le bord de la carte principale, limez le coin du berceau, jamais la carte. Ressortez le berceau.
+30. Si la nouvelle platine est déjà montée, faites d'abord l'étape 5 du [montage](#montage) : ses fils gênent le berceau. Essayez ensuite le berceau vide dans la monture, alimentation débranchée, plaque inférieure retirée : clipsez-le sur les deux entretoises en laiton du frein, les fourches vers la bride. Limez ce qui serre. S'il frotte sur le bord de la carte principale, limez le coin du berceau, jamais la carte. Ressortez le berceau.
 31. Assemblez la carte comme l'explique [sa page](boards/README.md) (en anglais). Faites attention au sens du module Pololu.
 32. Coupez les fils et soudez-les à la carte, rouge sur le + et noir sur le − :
 
@@ -329,7 +329,7 @@ Tenez la carte avec les composants vers vous et les porte-fusibles en bas. Le co
 
 Suivez les [règles pour tous les kits](../README.fr.md#regles). Durée : 3 heures ou plus pour cette partie seulement (estimation). Le travail sur l'établi vient en plus : faites-le un autre jour. Il faut une deuxième personne pour ouvrir et refermer la plaque supérieure, et pour les étapes avec le berceau.
 
-**Si vous montez le kit v2.2 le même jour,** suivez l'ordre donné dans le [guide v2.2](../saddle/README.fr.md#montage) : faites les étapes 1 à 14 ci-dessous, puis passez à ce guide. Il vous renvoie ici pour le berceau, puis pour la fin.
+**Si vous montez le kit Platine le même jour,** suivez l'ordre donné dans le [guide du kit Platine](../saddle/README.fr.md#montage) : faites les étapes 1 à 14 ci-dessous, puis passez à ce guide. Il vous renvoie ici pour le berceau, puis pour la fin.
 
 ### Monter la bride
 
@@ -337,7 +337,7 @@ Suivez les [règles pour tous les kits](../README.fr.md#regles). Durée : 3 heu
 2. Retirez la plaque Vixen, puis la plaque inférieure A06 (2 M4x6 et 2 M3x5).
 3. Mettez chaque vis M5x12 neuve dans son trou de la plaque Vixen, et mesurez le filetage qui sort de l'autre côté : **7 mm attendus, 7,5 mm au plus**. S'il en sort plus, n'utilisez pas ces vis avec cette plaque : elles toucheraient le fond des trous de la bride avant de la serrer. S'il en sort moins de 6,5 mm, ne continuez pas non plus : le kit est dessiné pour 7 mm.
 4. Si un câble sort de l'axe AD, débranchez-le de IN1. La fiche est juste derrière l'interrupteur. Prenez-la avec la pince à bec long et tirez **vers la bride**, pas vers vous. Son + est le contact le plus loin de l'ouverture : repérez-le avant de sortir la fiche. Si elle ne vient pas, ne tirez pas sur les fils : ouvrez la plaque supérieure comme à l'étape 15. Retirez ensuite les 12 vis M3x30 et sortez l'ancienne bride avec sa carte. Cette carte ne sert plus : **ses pistes fines ne doivent pas rester dans le circuit.** Gardez les deux pour revenir à la v2.0.
-5. **Si la platine v2.2 est déjà montée :**
+5. **Si la nouvelle platine est déjà montée :**
     - coupez le collier qui tient les deux fils 12 V à l'entretoise en laiton du frein : le berceau se clipse là ;
     - retirez le câble avec le fusible en ligne de 3 A entre IN1 et la platine : débranchez-le comme à l'étape 4. F1 le remplace. Ne gardez pas ce câble, ni aucune XT30 en trop, près de la monture : une XT30 ne doit jamais aller sur `ENTRÉE`.
 6. Glissez le tube passe-câble de rechange dans l'arbre AD, par le dessous. Tenez sa plaque à 2 mm du bout de l'arbre, et tournez la grande poulie à la main. Le frein AD résiste : c'est normal. Cet essai ne trouve qu'une chose : une vis sans tête de la poulie qui dépasse. Plus de 1,5 mm entaillerait le tube : corrigez-la d'abord. Ressortez le tube de rechange. **Tant qu'aucune bride n'est montée,** contrôlez aussi les six vis M4x10 sous le châssis principal A, chacune avec sa rondelle de 0,8 mm : **1,0 N·m**, comme l'explique le tableau [Les 28 vis du châssis](../../mount/assembly.fr.md#vis-du-chassis). Une fois la nouvelle bride montée, le boîtier du fusible d'entrée en cache une.
@@ -357,7 +357,7 @@ Suivez les [règles pour tous les kits](../README.fr.md#regles). Durée : 3 heu
 
 15. Couchez la monture sur le côté platine, ouverture vers le haut, et **ouvrez la plaque supérieure.** Les fils jaunes du frein arrivent sur la borne P3, dont les vis regardent le moteur AD, à 5 mm seulement (lu dans le modèle 3D). Aucun tournevis n'y entre tant que cette plaque est en place.
     - **retirez d'abord la plaque latérale A** (3 M4x6 et sa petite vis M3x5) : la carte principale passe à moins de 0,1 mm d'elle (calculé) et peut s'y accrocher. La plaque latérale B reste en place ;
-    - **avec la platine v2.2, coupez les deux colliers longs de son câble USB**, autour du moteur AD : au-dessus d'eux, le câble n'a pas de mou ;
+    - **avec la nouvelle platine, coupez les deux colliers longs de son câble USB**, autour du moteur AD : au-dessus d'eux, le câble n'a pas de mou ;
     - **coupez le collier qui serre les câbles des moteurs repliés, au-dessus du moteur AD**, s'il y en a un : sinon, ces câbles tirent sur leurs borniers quand la plaque s'ouvre ;
     - retirez les 2 vis M4x6 de la plaque supérieure et la petite vis M3x5 en haut de la plaque latérale B. Laissez les 2 vis M3x5 de la plaque supérieure : elles tiennent les deux petits cubes ;
     - ouvrez la plaque **comme une porte, charnière du côté platine**. Son bord de ce côté reste à environ 5 mm de sa place. Son bord du côté de l'ouverture s'écarte de **6 cm, pas plus**, moins si un fil se tend. Une deuxième personne la tient ainsi. Cette position est calculée, personne ne l'a essayée ;
@@ -368,14 +368,14 @@ Suivez les [règles pour tous les kits](../README.fr.md#regles). Durée : 3 heu
         - dévissez les deux fils jaunes de P3. Le tournevis vient de l'ouverture, au-dessus du moteur AD ;
         - coupez le collier qui tient les câbles des moteurs à l'entretoise de l'adaptateur USB et, s'il y en a un, le collier fin des fils du frein, entre les deux moteurs ;
     - posez la plaque à côté de la monture, sur une surface qui ne conduit pas, sans tirer sur les câbles des moteurs. Elle y reste jusqu'à [Refermer le haut](#refermer-le-haut). Si le câble de l'antenne Wi-Fi est libre, attachez-le maintenant : règle 10 des [règles pour tous les kits](../README.fr.md#regles) ;
-    - **avec la platine v2.2,** passez deux colliers longs neufs, de 3,6 × 300 mm, et posez le câble, comme aux étapes 19 et 20 du [guide v2.2](../saddle/README.fr.md#poser-le-câble-usb-sous-ses-deux-colliers). Une fois le berceau en place, vous ne pouvez plus le faire ;
+    - **avec la nouvelle platine,** passez deux colliers longs neufs, de 3,6 × 300 mm, et posez le câble, comme aux étapes 19 et 20 du [guide du kit Platine](../saddle/README.fr.md#poser-le-câble-usb-sous-ses-deux-colliers). Une fois le berceau en place, vous ne pouvez plus le faire ;
     - **avec la platine v2.0,** faites monter son câble USB derrière le moteur AD. L'écran des fils se place entre ce moteur et le frein.
 
 > [!WARNING]
-> **Avec la platine v2.0, ses fils 12 V frottent.** Cette platine n'a pas de tube passe-câble. À toutes les longueurs calculées, ces deux fils s'appuient sur le bord de l'alésage de la poulie DEC, qui tourne 100 fois plus vite que l'axe. C'est déjà le cas sur la monture v2.0 d'origine. Le kit v2.2 supprime ce défaut : nous vous le conseillons. Si vous gardez la platine v2.0, mettez une gaine tressée sur ces fils dans tout l'arbre, comme à l'étape 16, et regardez-les régulièrement. Remplacez-les dès que l'isolant est marqué.
+> **Avec la platine v2.0, ses fils 12 V frottent.** Cette platine n'a pas de tube passe-câble. À toutes les longueurs calculées, ces deux fils s'appuient sur le bord de l'alésage de la poulie DEC, qui tourne 100 fois plus vite que l'axe. C'est déjà le cas sur la monture v2.0 d'origine. Le kit Platine supprime ce défaut : nous vous le conseillons. Si vous gardez la platine v2.0, mettez une gaine tressée sur ces fils dans tout l'arbre, comme à l'étape 16, et regardez-les régulièrement. Remplacez-les dès que l'isolant est marqué.
 
 16. Préparez les fils 12 V de la platine :
-    - **platine v2.2 :** ils portent déjà un ruban jaune et une XT30 **mâle**. Contrôlez-les avec un réglet, depuis le bout du tube DEC : le milieu du ruban à **43 mm** (42 à 44 mm), le bout coupé des fils à **85 mm** (84 à 86 mm). Si le ruban est à 65 mm, déplacez-le à 43 mm. Si les fils sont plus longs, coupez-les et ressoudez la XT30, le + sur le bout carré, chaque soudure isolée. Refaites alors les étapes 26 et 27 du [guide v2.2](../saddle/README.fr.md#controles-multimetre) ;
+    - **nouvelle platine :** ils portent déjà un ruban jaune et une XT30 **mâle**. Contrôlez-les avec un réglet, depuis le bout du tube DEC : le milieu du ruban à **43 mm** (42 à 44 mm), le bout coupé des fils à **85 mm** (84 à 86 mm). Si le ruban est à 65 mm, déplacez-le à 43 mm. Si les fils sont plus longs, coupez-les et ressoudez la XT30, le + sur le bout carré, chaque soudure isolée. Refaites alors les étapes 26 et 27 du [guide du kit Platine](../saddle/README.fr.md#controles-multimetre) ;
     - **platine v2.0, sa fiche :** repérez au multimètre le fil + de la fiche à 2 broches : il bipe avec le centre du jack de la platine. Marquez-le. Coupez ensuite la fiche, et le fusible en ligne de 3 A s'il y en a un : F1 le remplace. Gardez-les pour revenir à la v2.0 ;
     - **platine v2.0, sa gaine et ses repères : avant de souder, glissez une gaine tressée sur ces deux fils, dans tout l'arbre DEC.** Elle doit sortir de la grande poulie DEC. Tenez le bout qui sort avec un tour de ruban polyimide. Depuis la face extérieure de la grande poulie DEC, mettez le ruban jaune à **47 mm** et coupez les deux fils à **90 mm** ;
     - **platine v2.0, son connecteur :** enfilez un morceau de gaine thermorétractable sur chaque fil, puis soudez la XT30 **mâle**, le + sur le bout carré. Isolez chaque soudure. Marquez-la `PLATINE`, sur ruban jaune. Faites ensuite tous les [contrôles au multimètre](../wiring/README.fr.md#contrôle-au-multimètre) du schéma de câblage pour cette platine et sa nouvelle XT30 ;
@@ -413,7 +413,7 @@ Dans cette partie, **en haut** veut dire vers la plaque supérieure et **en bas*
     - passez-les dans la fenêtre du berceau, au-dessus de la traverse, vers l'ouverture. Ramenez leurs bouts vers la carte du frein, sans les visser pour l'instant.
 21. Vérifiez qu'aucun fil ne reste entre le moteur DEC et le berceau.
 22. Passez les quatre fils qui sortent des tubes dans la boucle ouverte du collier B, du côté numéroté de l'écran, celui qui regarde le moteur AD. **Jamais du côté du frein.** L'ordre dans la boucle : la paire de la bride en bas, la paire de la platine au-dessus.
-23. **Seulement avec le kit v2.5 :** le câble de son capteur AD doit être en place maintenant : étape 18 de [son guide](../homing/README.fr.md#les-deux-axes). La paire `PLATINE` passe en dessous.
+23. **Seulement avec le kit Home :** le câble de son capteur AD doit être en place maintenant : étape 18 de [son guide](../homing/README.fr.md#les-deux-axes). La paire `PLATINE` passe en dessous.
 24. Lisez les marques, puis reliez `ENTRÉE` à `ENTRÉE` (trois contacts), et `PLATINE` à `PLATINE` (deux contacts). Entourez la jonction `ENTRÉE` de ruban polyimide : elle n'a pas de verrou.
 25. Posez la **cale basse** à plat contre les deux entretoises en laiton du frein, son doigt vers vous, du côté du moteur AD. Tenez-la là.
 26. Accrochez la **cale haute** sur le bord haut du berceau : son bout épais va derrière, entre le berceau et le moteur DEC, et son petit crochet va devant.
@@ -421,13 +421,13 @@ Dans cette partie, **en haut** veut dire vers la plaque supérieure et **en bas*
 28. Amenez chaque paire à la fente 3, jusqu'à ce que le milieu de son ruban soit à la fente : blanc pour la bride, jaune pour la platine. Si un ruban n'arrive pas à la fente, **ne tirez pas** : contrôlez les 10 mm et la place du ruban.
 29. **Collier B.** Tenez les connecteurs reliés à l'écart, vers le moteur AD. Avec la pince à bec long, serrez le collier autour des huit fils, tête en bas. Aucun fil ne doit y glisser. Coupez son bout.
 30. **Placez les connecteurs** côte à côte sous l'écran, leur milieu à la fente 4 : `ENTRÉE` **à plat**, du côté du moteur AD, et `PLATINE` **sur son côté étroit**, du côté du frein. Les fils de la bride et ceux de la platine dépassent les connecteurs, font demi-tour près de l'ouverture, et y entrent par ce côté. Pliez-les un par un, avec un rayon d'environ 5 mm. Les fils de la carte à fusibles entrent par le côté des arbres. **Le fil − de la platine doit rester souple.** S'il est tendu, ne tirez pas : contrôlez le ruban et la longueur de cette paire, comme à l'étape 16.
-31. **Pliez les deux fils `IN` vers le haut, d'environ 30°, juste à la sortie de leur capuchon.** Sans ce pli, il ne reste que 1,3 mm environ jusqu'au disque AD du kit v2.5, au lieu de 3 mm environ.
+31. **Pliez les deux fils `IN` vers le haut, d'environ 30°, juste à la sortie de leur capuchon.** Sans ce pli, il ne reste que 1,3 mm environ jusqu'au disque AD du kit Home, au lieu de 3 mm environ.
 32. **Collier C.** Fermez-le autour des deux paires de connecteurs seulement. Les huit fils restent au-dessus, hors de la boucle. Laissez 1 mm de mou au plus : il soutient, il ne pince pas. Sa tête va en haut, au-dessus des connecteurs, du côté du moteur AD. **Jamais dessous : la courroie AD tourne là.** Coupez son bout.
 33. Tenez le berceau, et sortez les cales. Soulevez la haute de 3,5 mm, puis tirez-la dehors. Glissez la basse vers le moteur AD, puis tirez-la dehors aussi. Les deux doivent venir avec la cordelette. Posez-les sur la table.
 34. Poussez doucement le berceau à fond, en regardant les demi-tours des fils. Rien ne doit se coincer. Si vous sentez une résistance, ressortez-le de 10 mm et cherchez le fil pris. Les deux fourches peuvent cliquer ou non sur les entretoises en laiton : la plaque inférieure les retient.
 35. **Collier D.** Attachez les deux fils de la bride, juste avant `ENTRÉE`, à l'entretoise en laiton **du moteur AD** : la plus proche de la plaque inférieure et du milieu de la monture, entre la courroie et le moteur. Pas à une entretoise du frein : le berceau les couvre. Ne tirez pas sur les fils.
 36. Vérifiez que la gaine des fils jaunes est toujours contre le frein, et que ces fils s'écartent de la fente du disque. Couchez-les ensuite **à plat contre l'avant de la jambe** du berceau, l'un au-dessus de l'autre, et tenez-les là avec un petit collier. Dans la fenêtre, ils passent juste sous F1, qui sort vers le bas : laissez-leur là quelques millimètres de mou, pour pouvoir les écarter.
-37. **Refaites l'essai au carton de l'étape 12, fils attachés,** partout où vous pouvez encore atteindre le tube : les connecteurs et le moteur AD en cachent une partie. Regardez le reste avec la lampe et le miroir : il doit rester un vide tout autour du tube. Si le carton coince, ou si le tube touche la poulie d'un côté, les fils tirent dessus : coupez le collier D, refaites-le sans tirer, et recommencez l'essai. Remettez ensuite la grande poulie où elle était, comme à l'étape 14. **Avec les drapeaux du kit v2.5,** le carton ne passe plus : faites le contrôle à l'œil de l'étape 19 de [son guide](../homing/README.fr.md#les-deux-axes).
+37. **Refaites l'essai au carton de l'étape 12, fils attachés,** partout où vous pouvez encore atteindre le tube : les connecteurs et le moteur AD en cachent une partie. Regardez le reste avec la lampe et le miroir : il doit rester un vide tout autour du tube. Si le carton coince, ou si le tube touche la poulie d'un côté, les fils tirent dessus : coupez le collier D, refaites-le sans tirer, et recommencez l'essai. Remettez ensuite la grande poulie où elle était, comme à l'étape 14. **Avec les drapeaux du kit Home,** le carton ne passe plus : faites le contrôle à l'œil de l'étape 19 de [son guide](../homing/README.fr.md#les-deux-axes).
 38. Regardez les fils avec la lampe et le miroir :
     - une bande de 1 mm d'épaisseur doit passer entre les connecteurs et la grande poulie AD ;
     - aucun fil ne doit être à moins de 3 mm environ d'une poulie ou d'une courroie (3,4 mm au moins, valeur calculée). Les fils d'une platine v2.0 sont l'exception : voir l'avertissement plus haut ;
@@ -436,7 +436,7 @@ Dans cette partie, **en haut** veut dire vers la plaque supérieure et **en bas*
 ### Refermer le haut
 
 39. Alimentation débranchée, monture toujours couchée sur le côté platine, plaque latérale A retirée. Une deuxième personne tient la plaque supérieure **ouverte de 6 cm, comme une porte**, comme à l'étape 15, jusqu'à la fin de l'étape 44. Si un fil ou un câble se tend, refermez un peu la porte. Ne tirez jamais dessus.
-40. Attachez de nouveau les câbles des moteurs à l'entretoise de l'adaptateur USB, la tête du collier du côté opposé au moteur DEC. Sans cette entretoise, prenez une petite embase adhésive pour collier, sur la plaque supérieure. **Avec le kit v2.5,** attachez-y aussi les câbles de ses deux capteurs, chacun à son repère : étape 21 de [son guide](../homing/README.fr.md#les-deux-axes).
+40. Attachez de nouveau les câbles des moteurs à l'entretoise de l'adaptateur USB, la tête du collier du côté opposé au moteur DEC. Sans cette entretoise, prenez une petite embase adhésive pour collier, sur la plaque supérieure. **Avec le kit Home,** attachez-y aussi les câbles de ses deux capteurs, chacun à son repère : étape 21 de [son guide](../homing/README.fr.md#les-deux-axes).
 41. Vissez les deux fils jaunes du frein sur P3, dans un sens ou dans l'autre. Le tournevis vient de l'ouverture, au-dessus du moteur AD.
 42. (Avec la carte-fiche IN1, suivez [sa page](in1-plug.fr.md#dans-la-monture) au lieu des étapes 42 et 43.) Retirez le ruban de la fiche de la carte à fusibles et contrôlez son + au multimètre. **Enfoncez-la ensuite sur IN1** :
     - **la broche 1, à pastille carrée, du côté de la plaque inférieure, est la masse. La broche 2 est le +12 V.** La carte est marquée + et − au-dessus de IN1 ;
@@ -451,18 +451,18 @@ Dans cette partie, **en haut** veut dire vers la plaque supérieure et **en bas*
     - poussez la plaque bien droite à sa place. Si elle penche, son bord du côté de la plaque latérale B doit arriver le premier, jamais l'autre : l'adaptateur USB toucherait le moteur DEC. Si elle s'arrête, rouvrez-la et cherchez pourquoi. Ne forcez pas ;
     - mettez ses 2 vis M4x6 et la petite vis M3x5 de la plaque latérale B. Si la vôtre est une M3x6, vérifiez que sa tête est bien à plat ;
     - **attachez ensuite le mou des câbles des moteurs,** par l'ouverture de la plaque latérale A. Sortez un peu les câbles repliés, passez autour un collier de 2,5 × 100 mm et fermez-le sans les écraser, sa tête sur le côté, jamais au-dessus. Coupez son bout, puis repoussez le paquet à plat sous le Teensy, à 14 mm au moins du bord du moteur AD qui est du côté du moteur DEC. Il doit faire 15 mm de large et 7 mm de haut au plus. S'il est plus gros, raccourcissez les câbles des moteurs, mais gardez assez de longueur pour poser la plaque à côté de la monture ;
-    - le mou des câbles des capteurs du kit v2.5 peut aller dans ce collier. Jamais le câble USB, celui de IN1, celui de l'antenne Wi-Fi, ni les fils du frein. Couchez le mou des fils du frein à plat à côté du paquet, loin de la courroie DEC : il faut tout ce mou pour sortir le berceau de 35 mm quand la plaque supérieure est fermée. **Ce collier bloque le mou : coupez-le chaque fois, avant d'ouvrir cette plaque.**
+    - le mou des câbles des capteurs du kit Home peut aller dans ce collier. Jamais le câble USB, celui de IN1, celui de l'antenne Wi-Fi, ni les fils du frein. Couchez le mou des fils du frein à plat à côté du paquet, loin de la courroie DEC : il faut tout ce mou pour sortir le berceau de 35 mm quand la plaque supérieure est fermée. **Ce collier bloque le mou : coupez-le chaque fois, avant d'ouvrir cette plaque.**
 46. Remettez la plaque latérale A :
-    - **avec la platine v2.2, d'abord,** retenez le berceau avec du ruban adhésif et couchez la monture sur la plaque latérale B, comme à l'étape 24 du [guide v2.2](../saddle/README.fr.md#fermer-le-haut). [Réglez ensuite la boucle du câble USB](../saddle/README.fr.md#boucle-usb) et faites les contrôles de cette section ;
+    - **avec la nouvelle platine, d'abord,** retenez le berceau avec du ruban adhésif et couchez la monture sur la plaque latérale B, comme à l'étape 24 du [guide du kit Platine](../saddle/README.fr.md#fermer-le-haut). [Réglez ensuite la boucle du câble USB](../saddle/README.fr.md#boucle-usb) et faites les contrôles de cette section ;
     - faites le [contrôle des câbles](../README.fr.md#controle-cables) ;
     - montez la plaque avec ses 3 vis M4x6 et sa petite vis M3x5. Vérifiez l'équerrage avant de serrer ;
-    - **avec la platine v2.2,** recouchez la monture sur le côté platine, puis retirez le ruban.
+    - **avec la nouvelle platine,** recouchez la monture sur le côté platine, puis retirez le ruban.
 
 ### Fusibles, plaque Vixen et plaque inférieure
 
 47. Mettez les fusibles. F1 et F2 entrent par le bas. Écartez d'abord les fils du frein, sous F1.
 
-    | Fusible | Platine v2.0 | Platine v2.2 |
+    | Fusible | Platine v2.0 | Nouvelle platine |
     |---|---|---|
     | F1, platine | **3 A, jamais plus** | **10 A** |
     | F2, monture | 5 A | 5 A |
@@ -472,7 +472,7 @@ Dans cette partie, **en haut** veut dire vers la plaque supérieure et **en bas*
 48. Mettez un bouchon sur la prise jack de la carte principale et écrivez à côté « Ne pas utiliser : alimentation par la base ». Cette prise est sous tension quand la base est alimentée.
 49. Montez la plaque Vixen avec les quatre vis **M5x12**, dans les quatre trous alignés que vous avez contrôlés sur l'établi, avec du frein-filet. Serrez-les régulièrement à 4 N·m (valeur calculée, pour des vis en acier de classe 8.8 ou plus). Repérez chaque tête à la peinture. Ces quatre vis portent toute la monture. **N'utilisez jamais de vis plus longues que M5x12** : elles toucheraient le fond des trous avant de serrer la plaque.
 50. Vérifiez que l'axe AD est toujours en position home et que les fils dans l'axe ne sont pas du tout tordus. **Tracez un trait en travers de la bride et du châssis principal**, à la peinture ou par une rayure. Vous aurez besoin de ce repère à chaque fois : voir [plus bas](#repere).
-51. Collez la feuille isolante à l'intérieur de la plaque inférieure avec le ruban double face fin, ses 45 mm dans la largeur de la plaque. Placez-la à environ **7 mm** du bord haut, celui des deux vis M3x5, et à **1,5 mm** du bord qui va du côté de la plaque latérale B. Elle couvre alors toute la carte à fusibles et ne passe pas sous les appuis des coins. Écrivez à côté : « Débrancher d'abord. F1 platine : 3 A avec la platine v2.0, 10 A seulement avec la platine v2.2. F2 monture : 5 A ».
+51. Collez la feuille isolante à l'intérieur de la plaque inférieure avec le ruban double face fin, ses 45 mm dans la largeur de la plaque. Placez-la à environ **7 mm** du bord haut, celui des deux vis M3x5, et à **1,5 mm** du bord qui va du côté de la plaque latérale B. Elle couvre alors toute la carte à fusibles et ne passe pas sous les appuis des coins. Écrivez à côté : « Débrancher d'abord. F1 platine : 3 A avec la platine v2.0, 10 A seulement avec la nouvelle platine. F2 monture : 5 A ».
 52. **Bande de papier.** Posez une bande de papier sur les demi-tours des fils, près de l'ouverture. Tenez la plaque inférieure à sa place. Le papier doit encore glisser. Sinon, un fil appuie sur la plaque : repliez-le et recommencez. Le calcul ne donne que 0,7 mm à cet endroit.
 53. **Regardez la table : les deux cales de 10 mm doivent y être.** L'une d'elles peut se cacher dans la monture, devant le réducteur, et la plaque inférieure se fermerait par-dessus.
 54. Posez la plaque inférieure et ses quatre vis à côté de la monture. Les premiers [contrôles](#controles) demandent de voir les fusibles : vous fermez la plaque après.
@@ -489,7 +489,7 @@ Il le faut avant de changer la platine, une courroie ou un moteur, et pour reven
 
 Pour le remettre :
 
-- enfilez deux colliers neufs B et C, comme à l'étape 41 de l'établi. Avec la platine v2.2, passez aussi deux colliers longs neufs, comme à l'étape 15 ;
+- enfilez deux colliers neufs B et C, comme à l'étape 41 de l'établi. Avec la nouvelle platine, passez aussi deux colliers longs neufs, comme à l'étape 15 ;
 - refaites les étapes 17 à 46, avec des colliers neufs pour D, pour les fils du frein et pour les câbles des moteurs (2). Laissez les rubans blanc et jaune en place ;
 - avant de fermer la plaque inférieure, refaites les étapes 52 et 53, puis les [contrôles](#controles) « Avant toute mise sous tension » ;
 - à la première mise sous tension, limitez l'alimentation à 1 A et contrôlez la tension à la sortie de la platine. Montez ensuite la limite à 5 A et lancez le suivi. **Vous devez entendre le frein AD se libérer** avant de déplacer l'axe AD.
@@ -515,7 +515,7 @@ La partie la plus basse est le bras du câble : il n'est qu'à **2,0 mm** au-d
 
 ### Le repère des fils non tordus
 
-Sans le kit v2.5, la monture n'a pas de capteur de position home. Le firmware compte les limites AD à partir de la position home. Si vous tournez l'axe AD à la main puis réinitialisez la position home, les limites se déplacent avec elle, et les fils peuvent se tordre de plus en plus. Le [kit v2.5](../homing/README.fr.md) retrouve home, mais il ne compte pas les tours : vous avez besoin de ce repère avec lui aussi.
+Sans le kit Home, la monture n'a pas de capteur de position home. Le firmware compte les limites AD à partir de la position home. Si vous tournez l'axe AD à la main puis réinitialisez la position home, les limites se déplacent avec elle, et les fils peuvent se tordre de plus en plus. Le [kit Home](../homing/README.fr.md) retrouve home, mais il ne compte pas les tours : vous avez besoin de ce repère avec lui aussi.
 
 - Avant d'allumer, et avant de réinitialiser la position home (`:hF#`), mettez l'axe AD en position home. Vérifiez que le trait de la bride et celui du châssis sont en face l'un de l'autre, **sans un tour complet entre les deux**. En cas de doute, regardez les fils.
 - Si vous avez tourné l'axe AD à la main, ramenez-le par le même chemin.
@@ -524,7 +524,7 @@ Sans le kit v2.5, la monture n'a pas de capteur de position home. Le firmware co
 
 L'USB n'alimente pas la carte : il vous faut donc l'alimentation 12 V pour flasher. Faites avant cela les cinq premiers [contrôles](#controles).
 
-Mettez `HEMY_KIT_BASE_FLANGE` sur `ON` dans [`Config.h`](../../mount/firmware/OnStepX/Config.h) et [flashez](../../mount/firmware/README.md) (guide en anglais). Les limites AD sont alors de ±180°, quoi qu'il soit écrit plus bas dans le fichier. Elles sont comptées en angle horaire, et la position home est à +90°. Elles permettent donc 90° d'un côté de la position home, mais 270° de l'autre, ce qui est trop pour les fils. De ce côté, ce sont les **limites de méridien** qui arrêtent l'axe en premier, à environ 105° de la position home avec le réglage standard de 15°. **Gardez ces limites à 15° ou moins, jamais plus** (15° font 60 minutes dans les applications qui comptent en minutes). Un télescope long peut demander une valeur plus petite. Si le faisceau de la platine est branché sur la carte principale, flashez par la prise USB de la platine : voir le [guide de câblage](../../mount/wiring.md#usb) (en anglais).
+Mettez `HEMY_KIT_POWER` sur `ON` dans [`Config.h`](../../mount/firmware/OnStepX/Config.h) et [flashez](../../mount/firmware/README.md) (guide en anglais). Les limites AD sont alors de ±180°, quoi qu'il soit écrit plus bas dans le fichier. Elles sont comptées en angle horaire, et la position home est à +90°. Elles permettent donc 90° d'un côté de la position home, mais 270° de l'autre, ce qui est trop pour les fils. De ce côté, ce sont les **limites de méridien** qui arrêtent l'axe en premier, à environ 105° de la position home avec le réglage standard de 15°. **Gardez ces limites à 15° ou moins, jamais plus** (15° font 60 minutes dans les applications qui comptent en minutes). Un télescope long peut demander une valeur plus petite. Si le faisceau de la platine est branché sur la carte principale, flashez par la prise USB de la platine : voir le [guide de câblage](../../mount/wiring.md#usb) (en anglais).
 
 Si votre monture a déjà fonctionné avec un autre firmware, envoyez `:GXA0#` : la réponse doit être `0`, pour que les limites viennent de `Config.h`. Si c'est `1`, suivez [Update a mount that already works](../../mount/firmware/README.md#update-a-mount-that-already-works) (mettre à jour une monture qui fonctionne déjà, en anglais).
 
@@ -549,7 +549,7 @@ Si votre monture a déjà fonctionné avec un autre firmware, envoyez `:GXA0#` 
 
 **Ramenez les deux axes en position home avec les moteurs, puis débranchez l'alimentation.** Couchez la monture sur le côté platine, ouverture vers le haut, et retirez le ruban adhésif. Regardez encore une fois : les deux cales de 10 mm sont sur la table. Refaites l'essai de la bande de papier, étape 52 du [montage](#montage). Fermez ensuite la plaque inférieure avec ses quatre vis.
 
-- [ ] Une heure au plein courant annoncé, **2,4 A** à la platine v2.0 ou **7,5 A** à la platine v2.2, monture couchée, plaque inférieure vers le haut. La monture peut prendre 3 A de plus : réglez la limite de l'alimentation à 6 A avec la platine v2.0, à **11 A** avec la platine v2.2, ou prenez votre batterie avec F0. Connecteurs et fils tièdes au plus. Les fusibles chauffent davantage. Débranchez, ouvrez le capot bleu et mesurez aussitôt le porte-fusible de F3. Retirez ensuite la plaque inférieure et mesurez la carte à fusibles, sans attendre. **Au-dessus de 80 °C sur le porte-fusible de F3, ou de 60 °C sur la carte à fusibles, n'utilisez pas la monture à ce courant.** À 10,5 A, l'estimation grossière donne déjà 60 °C sur la carte à fusibles quand l'air de la monture est à 15 °C : vous devrez peut-être utiliser moins de courant. Laissez ensuite refroidir, alimentation débranchée, et vérifiez avec deux doigts que les deux vis M3x4 de la carte à fusibles sont encore serrées. Refermez la plaque inférieure
+- [ ] Une heure au plein courant annoncé, **2,4 A** à la platine v2.0 ou **7,5 A** à la nouvelle platine, monture couchée, plaque inférieure vers le haut. La monture peut prendre 3 A de plus : réglez la limite de l'alimentation à 6 A avec la platine v2.0, à **11 A** avec la nouvelle platine, ou prenez votre batterie avec F0. Connecteurs et fils tièdes au plus. Les fusibles chauffent davantage. Débranchez, ouvrez le capot bleu et mesurez aussitôt le porte-fusible de F3. Retirez ensuite la plaque inférieure et mesurez la carte à fusibles, sans attendre. **Au-dessus de 80 °C sur le porte-fusible de F3, ou de 60 °C sur la carte à fusibles, n'utilisez pas la monture à ce courant.** À 10,5 A, l'estimation grossière donne déjà 60 °C sur la carte à fusibles quand l'air de la monture est à 15 °C : vous devrez peut-être utiliser moins de courant. Laissez ensuite refroidir, alimentation débranchée, et vérifiez avec deux doigts que les deux vis M3x4 de la carte à fusibles sont encore serrées. Refermez la plaque inférieure
 - [ ] La platine, molettes ouvertes de 8 mm, passe au-dessus de la bride, du boîtier du fusible d'entrée et du câble dans toutes les positions
 - [ ] Les 12 vis de la bride et les 4 vis de la plaque Vixen repérées à la peinture, et le repère des fils non tordus tracé
 - [ ] [Essai du frein](../../mount/assembly.fr.md#etape-18) réussi, ou télescope dans la limite donnée en haut de cette page
@@ -563,7 +563,7 @@ Si les moteurs marchent encore, ramenez d'abord la monture en position home : c
 
 - **F3, à l'entrée.** Pas besoin d'ouvrir la monture. Glissez le pouce le long du boîtier blanc, vers le capot bleu : il accroche la lèvre du capot et l'ouvre. N'appuyez pas sur la grande face du capot : cela le ferme. Le capot tourne vers la bride et reste attaché. Ouvrez-le jusqu'à ce qu'il touche presque la bride. Tirez le fusible tout droit avec une petite pince à fusibles MINI en plastique ou une pince plate, **de 10 mm de large au plus** : une pince plus large bute sur le boîtier, et les doigts ont trop peu de place. Mettez-en un neuf de **15 A, jamais plus**, et appuyez sur le capot jusqu'au clic.
 - **F1 et F2, dans la monture.** Le berceau en plastique est moins solide à chaud : attendez que la carte soit froide. Retirez le télescope. Descendez la monture de son support et couchez-la, **la plaque inférieure vers le haut** : cette plaque est la seule pièce qui retient le berceau, et en position home, sur la table équatoriale, elle regarde vers le bas. Retirez ensuite ses quatre vis. **Écartez d'abord les deux fils jaunes du frein : ils passent juste sous F1, du côté où il sort.** S'ils ne s'écartent pas assez, coupez leur petit collier et mettez-en un neuf à la fin. Tenez la carte d'une main et, de l'autre, tirez le fusible **vers la bride**. Il y a peu de place sous F1 : avec une petite pince, il faut peut-être s'y prendre en deux fois. Remplacez le fusible par un fusible de **la même valeur**. Refaites l'essai de la bande de papier, étape 52 du [montage](#montage), puis refermez la plaque inférieure avant de relever la monture.
-- **Avec le kit v2.6, avant d'ouvrir la monture pour F1 ou F2.** La plaque inférieure est sous la plaque du contrepoids. Suivez [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir) dans le guide v2.6, pour ouvrir et pour refermer, dans l'ordre qu'il donne : le télescope s'enlève en premier, puis le contrepoids. Si les moteurs ne marchent plus et que la monture n'est pas en position home, **n'agissez pas seul**.
+- **Avec le kit Contrepoids, avant d'ouvrir la monture pour F1 ou F2.** La plaque inférieure est sous la plaque du contrepoids. Suivez [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir) dans le guide du kit Contrepoids, pour ouvrir et pour refermer, dans l'ordre qu'il donne : le télescope s'enlève en premier, puis le contrepoids. Si les moteurs ne marchent plus et que la monture n'est pas en position home, **n'agissez pas seul**.
 
 Si un fusible fond de nouveau, arrêtez et cherchez le court-circuit.
 
@@ -571,21 +571,21 @@ Si rien ne fonctionne, regardez d'abord F0 et F3. Les deux font 15 A : l'un ou
 
 ## Revenir à la v2.0
 
-Il vous faut l'ancienne bride avec sa carte, la fiche à 2 broches de IN1, la XT30 femelle de la carte à fusibles, un porte-fusible en ligne avec un fusible de 3 A, du fil 18 AWG, du ruban polyimide, et un câble d'alimentation avec une fiche 5,5 × 2,1 mm. Il vous faut aussi quatre colliers neufs de 2,5 × 100 mm, pour la paire 12 V, les câbles des moteurs (2) et les fils du frein. Si vous gardez la platine v2.2, ajoutez-en deux de 3,6 × 300 mm.
+Il vous faut l'ancienne bride avec sa carte, la fiche à 2 broches de IN1, la XT30 femelle de la carte à fusibles, un porte-fusible en ligne avec un fusible de 3 A, du fil 18 AWG, du ruban polyimide, et un câble d'alimentation avec une fiche 5,5 × 2,1 mm. Il vous faut aussi quatre colliers neufs de 2,5 × 100 mm, pour la paire 12 V, les câbles des moteurs (2) et les fils du frein. Si vous gardez la nouvelle platine, ajoutez-en deux de 3,6 × 300 mm.
 
 1. [Sortez le berceau](#sortir-le-berceau). La plaque supérieure reste ouverte jusqu'à l'étape 7. Si vous avez la carte-fiche IN1, retirez-la aussi de IN1 : il vous faut alors une fiche à 2 broches.
 2. Retirez la plaque Vixen, les 12 vis M3x30 et la nouvelle bride. Ses fils sortent avec elle.
 3. Remontez l'ancienne bride avec ses 12 vis M3x30 de **classe 12.9**, puis la plaque Vixen, comme à l'[étape 17 du guide v2.0](../../mount/assembly.fr.md#etape-17).
-4. Faites un câble en fil 18 AWG entre IN1 et la platine : la fiche à 2 broches, un fusible en ligne de **3 A** sur le fil +, près de cette fiche, et la XT30 femelle. L'étape 22 du [guide v2.2](../saddle/README.fr.md#montage) donne sa longueur, son contrôle, son collier et sa place. Avec la platine v2.0, le ruban jaune ne sert plus de repère : attachez la paire là où elle arrive à l'entretoise, sans tirer. **IN1 ne reçoit qu'une seule fiche :** si le câble de l'ancienne bride y allait, isolez son bout et branchez l'alimentation sur la prise jack de la carte principale.
+4. Faites un câble en fil 18 AWG entre IN1 et la platine : la fiche à 2 broches, un fusible en ligne de **3 A** sur le fil +, près de cette fiche, et la XT30 femelle. L'étape 22 du [guide du kit Platine](../saddle/README.fr.md#montage) donne sa longueur, son contrôle, son collier et sa place. Avec la platine v2.0, le ruban jaune ne sert plus de repère : attachez la paire là où elle arrive à l'entretoise, sans tirer. **IN1 ne reçoit qu'une seule fiche :** si le câble de l'ancienne bride y allait, isolez son bout et branchez l'alimentation sur la prise jack de la carte principale.
 5. **F0, sur le câble d'alimentation, doit être de nouveau de 5 A.** Un fusible de 15 A ne protège pas les pistes fines des anciennes cartes.
 6. Retirez le bouchon de la prise jack de la carte principale. Effacez ce que vous avez écrit à côté de cette prise et dans la plaque inférieure.
 7. Refermez la monture, alimentation débranchée :
-    - avant de brancher quoi que ce soit sur IN1 ou U13, faites les contrôles au multimètre du [faisceau de la platine](../../mount/wiring.md#saddle-harness) du guide de câblage v2.0 (en anglais). Il ne doit pas y avoir de bip non plus entre le + et le − de la sortie de la platine. Avec la platine v2.2, faites plutôt les contrôles de son propre guide ;
+    - avant de brancher quoi que ce soit sur IN1 ou U13, faites les contrôles au multimètre du [faisceau de la platine](../../mount/wiring.md#saddle-harness) du guide de câblage v2.0 (en anglais). Il ne doit pas y avoir de bip non plus entre le + et le − de la sortie de la platine. Avec la nouvelle platine, faites plutôt les contrôles de son propre guide ;
     - faites les étapes 39 à 46 de [Refermer le haut](#refermer-le-haut), sans l'étape 43 et sans le ruban du berceau. Les fils du frein montent entre les deux moteurs, côte à côte : tenez-les là avec un collier fin, sans boucle du côté de la poulie DEC. La fiche de IN1 est celle du nouveau câble, sans condensateurs. Avant l'étape 45, repliez le mou de ce câble à plat derrière le moteur DEC et collez-le avec du ruban polyimide ;
-    - faites l'essai de la bande de papier sur la XT30 et le porte-fusible, comme à l'étape 39 du [guide v2.2](../saddle/README.fr.md#fermer-la-monture), puis fermez la plaque inférieure.
-8. Contrôlez la polarité de l'alimentation au multimètre : plus rien ne protège la monture contre une alimentation inversée. À la première mise sous tension, limitez l'alimentation à 1 A et contrôlez la polarité à la sortie de la platine. Seulement ensuite, mettez `HEMY_KIT_BASE_FLANGE` sur `OFF` et flashez.
+    - faites l'essai de la bande de papier sur la XT30 et le porte-fusible, comme à l'étape 39 du [guide du kit Platine](../saddle/README.fr.md#fermer-la-monture), puis fermez la plaque inférieure.
+8. Contrôlez la polarité de l'alimentation au multimètre : plus rien ne protège la monture contre une alimentation inversée. À la première mise sous tension, limitez l'alimentation à 1 A et contrôlez la polarité à la sortie de la platine. Seulement ensuite, mettez `HEMY_KIT_POWER` sur `OFF` et flashez.
 
-**Si vous gardez la platine v2.2 :** les fusibles de chaque combinaison sont dans le [tableau des kits](../README.fr.md#quels-fusibles-quel-courant). F1 redevient un fusible en ligne de 3 A. De plus :
+**Si vous gardez la nouvelle platine :** les fusibles de chaque combinaison sont dans le [tableau des kits](../README.fr.md#quels-fusibles-quel-courant). F1 redevient un fusible en ligne de 3 A. De plus :
 
-- **avant l'étape 4,** refaites les fils 12 V de la platine, comme dans le [guide v2.2](../saddle/README.fr.md) : sans ce kit, ils sont trop courts, 85 mm au lieu de 110 mm ;
+- **avant l'étape 4,** refaites les fils 12 V de la platine, comme dans le [guide du kit Platine](../saddle/README.fr.md) : sans ce kit, ils sont trop courts, 85 mm au lieu de 110 mm ;
 - **avant l'étape 7,** passez deux colliers longs neufs autour du moteur AD et posez le câble USB, comme aux étapes 19 et 20 du même guide : l'étape 1 a coupé les anciens colliers.

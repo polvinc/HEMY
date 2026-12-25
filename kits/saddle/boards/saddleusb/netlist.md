@@ -1,4 +1,4 @@
-# Saddle USB-C board (kit v2.2): netlist read back from saddleusb.kicad_pcb
+# Saddle USB-C board (Saddle kit): netlist read back from saddleusb.kicad_pcb
 
 **Prototype. This board has never been made or tested.** Written by check.py from the saved board file.
 

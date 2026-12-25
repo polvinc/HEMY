@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('exact boundary written by ShapeKit','CAx-IF Rec.Pracs.---Representation and Presentation of Product Manufacturing Information (PMI)---4.1---2024-06-20'),'2;1');
-FILE_NAME('HEMY v2.6 - kit contrepoids','2026-12-23T23:36:28',(''),(''),'ShapeKit 9b818382251d','ShapeKit 9b818382251d','');
+FILE_NAME('HEMY - kit Contrepoids','2026-12-23T23:36:28',(''),(''),'ShapeKit 9b818382251d','ShapeKit 9b818382251d','');
 FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
 ENDSEC;
 DATA;
@@ -66545,7 +66545,7 @@ DATA;
 #65983=DIRECTION('',(0.,0.,1.));
 #65984=DIRECTION('',(1.,0.,0.));
 #65985=AXIS2_PLACEMENT_3D('',#65982,#65983,#65984);
-#66535=PRODUCT('HEMY v2.6 - kit contrepoids','HEMY v2.6 - kit contrepoids','',(#63792));
+#66535=PRODUCT('HEMY - kit Contrepoids','HEMY - kit Contrepoids','',(#63792));
 #66536=PRODUCT_DEFINITION_FORMATION('','',#66535);
 #66537=PRODUCT_DEFINITION('design','',#66536,#63793);
 #66539=CARTESIAN_POINT('',(0.,0.,0.));

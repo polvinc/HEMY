@@ -1,4 +1,4 @@
-"""Drawings of the v2.5 guide: H1 and J1, and the test of the two flags. Run: python3 drawings.py"""
+"""Drawings of the Homing kit guide: H1 and J1, and the test of the two flags. Run: python3 drawings.py"""
 import os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../pictures/")
 INK, GREY, PCB, GOLD = "#1d2733", "#6b7785", "#2f7d4f", "#d9b44a"

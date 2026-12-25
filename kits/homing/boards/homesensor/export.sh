@@ -21,7 +21,7 @@ G=$TMP/g; mkdir "$G"
 "$CLI" pcb export drill --format excellon --drill-origin plot --excellon-separate-th --excellon-units mm -o "$G/" $B > /dev/null
 rm -f "$G"/*.gbrjob
 cat > "$G/fabrication.txt" <<T
-Home sensor boards, kit v2.5, rev B. PROTOTYPE: never made, never tested.
+Home sensor boards, Homing kit, rev B. PROTOTYPE: never made, never tested.
 Panel of 2 identical boards of 24.0 x 8.6 mm, held by 2 bridges with break-off holes. Panel size 24.0 x 19.2 mm.
 2 layers, 1.6 mm, 35 um copper, FR-4. All parts on the top side.
 Smallest track and gap 0.20 mm, smallest hole 0.30 mm.

@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "5b18e869-7bd2-4dd1-81b8-1921f7404253")
+		(uuid "c9412294-1c15-4373-bd9a-d47cc4de4285")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "bace7e75-1ef7-460c-9c09-ec6420bced3b")
+		(uuid "69a91de3-2bdf-42a2-aa5d-dcf2b09d7487")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "562ea8ac-06fb-4a56-8254-6f55899cd1c5")
+		(uuid "a35e1251-1f6f-4e10-b95f-d1e975a77c5a")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e7362f9e-ad81-486d-9d15-383c354d86e7")
+		(uuid "98047293-bcc3-433a-be04-58a7d200a595")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -59,7 +59,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "7ed99d89-c7b9-47fc-a43e-bdec7418c83a")
+		(uuid "70cd7bfc-886f-436d-acd9-e05d984a3997")
 	)
 	(fp_line
 		(start -1.65 1.4)
@@ -69,7 +69,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "1c9e3181-c24d-4816-b6d0-831278e2af03")
+		(uuid "09aee755-91ad-4b54-87c8-6c34c2b65ab9")
 	)
 	(fp_line
 		(start 1.65 -5)
@@ -79,7 +79,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "470445de-4225-451f-bf04-436df09bdfe6")
+		(uuid "71149c55-1ce7-474d-96da-7d3fbbcf9b01")
 	)
 	(fp_line
 		(start 1.65 1.4)
@@ -89,7 +89,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "5866d3aa-eebe-4f66-87ec-7a9d0990aaa4")
+		(uuid "08d78dfe-1e7b-4025-bbcc-3ae1f96ad33b")
 	)
 	(pad "1" thru_hole oval
 		(at 0 0)
@@ -99,7 +99,7 @@
 		(remove_unused_layers no)
 		(zone_connect 2)
 		(thermal_bridge_angle 45)
-		(uuid "fc00ea16-3343-46ba-b57f-3a7a82767e9b")
+		(uuid "f6ea6851-6479-4104-97b5-72934d550f81")
 	)
 	(pad "2" thru_hole rect
 		(at 0 -3.599999)
@@ -109,7 +109,7 @@
 		(remove_unused_layers no)
 		(zone_connect 2)
 		(thermal_bridge_angle 45)
-		(uuid "bde2eb84-b8c8-418c-a3fd-f81d4f516e0b")
+		(uuid "4015c387-d9f1-432a-9745-3e77a49304eb")
 	)
 	(embedded_fonts no)
 )

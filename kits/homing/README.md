@@ -1,4 +1,4 @@
-# Kit v2.5 – the mount finds its home position by itself
+# Homing kit – the mount finds its home position by itself
 
 *[En français](README.fr.md) · [All kits](../README.md)*
 
@@ -6,7 +6,7 @@ Two small optical sensors, one per axis. When you click **Find Home**, the mount
 
 <img src="pictures/homing.png" width="900" alt="3D view of the homing kit. Left: RA axis, right: DEC axis. On each axis: the orange end of the cable tube with its notch, the black flag, the green sensor board, the white bracket and its clamp bar on a brass spacer">
 
-*Left: RA. Right: DEC. 1: cable tube of kit v2.1 or v2.2. 2: half disc, the "flag". 3: sensor board. 4: bracket. 5: clamp bar.*
+*Left: RA. Right: DEC. 1: cable tube of the Power or Saddle kit. 2: half disc, the "flag". 3: sensor board. 4: bracket. 5: clamp bar.*
 
 > [!IMPORTANT]
 > **Designed and calculated, never built or tested.** The gaps are read in the 3D model and the precision is an estimate. The firmware was tried in a simulator on a computer, not on a mount. Do every check below without a telescope.
@@ -16,7 +16,7 @@ Two small optical sensors, one per axis. When you click **Find Home**, the mount
 
 ## What it does, and what it does not do
 
-| | v2.0 | With kit v2.5 |
+| | v2.0 | With the Homing kit |
 |---|---|---|
 | Home position | you set it by eye, then **Home (Reset)** | the mount finds it |
 | After a power cut in mid-session | the mount trusts its memory | one homing, about 1 minute, and you are sure |
@@ -45,11 +45,11 @@ After a homing that failed, or that was refused because the sensors and the memo
 
 ## Before you start
 
-- **Kits [v2.1](../power/README.md) and [v2.2](../saddle/README.md) are required.** The flags sit on their cable tubes. Look at the inner end of each tube: **one notch on RA, two on DEC**. A tube without a notch comes from an older file. Flange, saddle and tubes must come from the same version of the files.
+- **the [Power](../power/README.md) and [Saddle](../saddle/README.md) kits are required.** The flags sit on their cable tubes. Look at the inner end of each tube: **one notch on RA, two on DEC**. A tube without a notch comes from an older file. Flange, saddle and tubes must come from the same version of the files.
 - You solder six thin wires on pads that are 1.27 mm apart. If you have never done this, ask somebody who has.
 - The motors and the belts must already be in place and tight. To change a motor or a belt later, take the brackets off first.
-- If you stuck damping patch 1 of [kit v2.3](../quiet/README.md) inside lateral plate B, cut it at **40 mm high** and keep only the lower part (20 to 40 mm): the RA bracket comes within 0.5 mm of this lateral plate.
-- With [kit v2.6](../counterweight/README.md), take off the telescope, then the weight, the bar and the plate, before you open the mount. Run the first homings without them.
+- If you stuck damping patch 1 of the [Quiet kit](../quiet/README.md) inside lateral plate B, cut it at **40 mm high** and keep only the lower part (20 to 40 mm): the RA bracket comes within 0.5 mm of this lateral plate.
+- With the [Counterweight kit](../counterweight/README.md), take off the telescope, then the weight, the bar and the plate, before you open the mount. Run the first homings without them.
 - Measure the hexagonal brass spacers of the brake unit and of the DEC motor across their flats. The clamps are drawn for **5 mm**. With another size, do not go on.
 
 ## Order the parts
@@ -58,17 +58,17 @@ After a homing that failed, or that was refused because the sensors and the memo
 
 | Part | Quantity | Material | File |
 |---|---|---|---|
-| RA flag, the one with the **smaller hole** | 1 | **MJF PA12, black or grey** | [STEP](step/HEMY2.5%20-%20RA%20flag.step) |
-| DEC flag | 1 | **MJF PA12, black or grey** | [STEP](step/HEMY2.5%20-%20DEC%20flag.step) |
-| RA sensor bracket | 1 | PA12 (SLS or MJF) | [STEP](step/HEMY2.5%20-%20RA%20sensor%20bracket.step) |
-| DEC sensor bracket | 1 | PA12 (SLS or MJF) | [STEP](step/HEMY2.5%20-%20DEC%20sensor%20bracket.step) |
-| Clamp bar | 2 | PA12 (SLS or MJF) | [STEP](step/HEMY2.5%20-%20Clamp%20bar.step) |
-| Gauge, 0.6 mm at one end and 1.6 mm at the other | 2 | any | [STEP](step/HEMY2.5%20-%20Gauge.step) |
+| RA flag, the one with the **smaller hole** | 1 | **MJF PA12, black or grey** | [STEP](step/HEMY%20Homing%20-%20RA%20flag.step) |
+| DEC flag | 1 | **MJF PA12, black or grey** | [STEP](step/HEMY%20Homing%20-%20DEC%20flag.step) |
+| RA sensor bracket | 1 | PA12 (SLS or MJF) | [STEP](step/HEMY%20Homing%20-%20RA%20sensor%20bracket.step) |
+| DEC sensor bracket | 1 | PA12 (SLS or MJF) | [STEP](step/HEMY%20Homing%20-%20DEC%20sensor%20bracket.step) |
+| Clamp bar | 2 | PA12 (SLS or MJF) | [STEP](step/HEMY%20Homing%20-%20Clamp%20bar.step) |
+| Gauge, 0.6 mm at one end and 1.6 mm at the other | 2 | any | [STEP](step/HEMY%20Homing%20-%20Gauge.step) |
 
 > [!CAUTION]
 > **The flags must stop infrared light.** White plastic, and plastic that was only dyed black, can let it through. MJF powder contains carbon, so it should stop it. With any other plastic, stick aluminium tape on one face of the half disc, up to the edges.
 
-The [complete kit](step/HEMY2.5%20-%20Homing%20kit.step) is also there, with every part in place, and so is the [script](cad/homing_kit.py) that draws the parts.
+The [complete kit](step/HEMY%20Homing%20-%20Homing%20kit.step) is also there, with every part in place, and so is the [script](cad/homing_kit.py) that draws the parts.
 
 ### Boards
 
@@ -97,9 +97,9 @@ Rough budget: 60 to 90 €, mostly printing, board assembly and shipping. No quo
 2. Stand **behind the mount**, on the side of its base. With the direction buttons, turn **both axes by 45 to 55° to the right**: the saddle leans to the right, then the front of the saddle points to the right. In this position, the open side of each flag will face its sensor. At less than 45°, the gauge of step 11 would hit the flag. Close to home, the connector of the RA board would hit it too.
 3. Unplug the supply and the USB cables. Follow the [rules for every kit](../README.md#rules-for-every-kit), but **leave the axes where they are**: do not bring them back to home.
 4. Lay the mount on the saddle side, opening upwards, and take off the bottom plate A06.
-5. Open the top plate A05 as in step 15 of the [v2.1 guide](../power/README.md#prepare-the-wires-inside-the-mount), up to the point where the plate rests beside the mount. Lateral plate A comes off first, and the plate opens **like a door, by 6 cm at most**, while a second person holds it. Take a photo before you unplug anything, and mark the + wire of `IN1`.
+5. Open the top plate A05 as in step 15 of the [Power kit guide](../power/README.md#prepare-the-wires-inside-the-mount), up to the point where the plate rests beside the mount. Lateral plate A comes off first, and the plate opens **like a door, by 6 cm at most**, while a second person holds it. Take a photo before you unplug anything, and mark the + wire of `IN1`.
 6. Mark the plugs of both motors, then unplug them from the main board. Take the top plate away with its board. Wrap the USB adapter in insulating tape.
-7. Take the cradle of the fuse board out: steps 3 to 5 of [Take the cradle out](../power/README.md#take-the-cradle-out), in the v2.1 guide. That guide asks for the home position, but the angle of step 2 does not matter here.
+7. Take the cradle of the fuse board out: steps 3 to 5 of [Take the cradle out](../power/README.md#take-the-cradle-out), in the Power kit guide. That guide asks for the home position, but the angle of step 2 does not matter here.
 8. Put lateral plate A back with its 3 M4x6 screws, then take off lateral plate B A04, the one on the brake side. The frame always keeps one of these two plates.
 
 ## 2. Solder the cables to the main board
@@ -139,7 +139,7 @@ Then, on H1, these pairs must **not** beep: 1-7, 1-3, 3-4, 3-5, 2-4, 4-6, 5-7, 6
 
 Do this with the main board **out of the mount**, on something that does not conduct electricity. Only the sensors are connected: no motor, no brake, no `IN1`.
 
-1. Unplug both sensor boards. Feed the main board through its round jack with 12 V, **limited to 1 A**. With kit v2.1, this is the only time you use this jack.
+1. Unplug both sensor boards. Feed the main board through its round jack with 12 V, **limited to 1 A**. With the Power kit, this is the only time you use this jack.
 2. On the plug of each sensor cable, measure 5 V between contact 2 (+) and contact 1 (−). If the sign is wrong, stop and correct the wires.
 3. Switch off. Plug in the sensor boards. Switch on.
 4. The small red LED of each board must be **off** with nothing in the slot of the sensor. Keep away from the sun and from halogen lamps: their infrared light can fool the sensor.
@@ -163,11 +163,11 @@ Do this with the main board **out of the mount**, on something that does not con
     - hold them there with **one turn of polyimide tape, 10 mm wide,** round the arm, just before the clamp. The tape covers neither the clamp nor its screws. From the plug to the tape: **25 to 30 mm** of cable, with no loop towards the pulley. If there is slack, peel the tape off and use a new piece;
     - make a mark on the cable **42 mm** (40 to 45) after this tape: the tie of step 21 goes there.
 2. Put two M2 nuts into each clamp bar. Screw an M2x10 through the bar into each nut to centre it, then put a small drop of glue on the side of the nut, not on the thread. Take the screws out when the glue is dry. If a nut does not go in, scrape its pocket a little.
-3. Try each flag on the **second printed tube** of its kit, the one with the notches. The trial tube of kit v2.2 has none. The tongue inside the hub goes into the notch, and three small ribs grip the tube. It must go on with a light push. Tongue too wide: file it. Ribs too tight: scrape them with a knife. Too loose: glue will hold the flag later. Rub the round edges lightly with fine sandpaper, so that they cannot wear a wire. Leave the straight edge of the half disc sharp: the sensor reads this edge.
+3. Try each flag on the **second printed tube** of its kit, the one with the notches. The trial tube of the Saddle kit has none. The tongue inside the hub goes into the notch, and three small ribs grip the tube. It must go on with a light push. Tongue too wide: file it. Ribs too tight: scrape them with a knife. Too loose: glue will hold the flag later. Rub the round edges lightly with fine sandpaper, so that they cannot wear a wire. Leave the straight edge of the half disc sharp: the sensor reads this edge.
 
 ### RA, through the opening of lateral plate B
 
-4. **Do the card test one last time on both tubes,** as in step 12 of the [v2.1 guide](../power/README.md#fit-the-flange) and step 16 of the [v2.2 guide](../saddle/README.md#fit-the-saddle-and-do-the-card-test): the flags will hide this gap. Then pull the `INPUT` wires out through the opening of lateral plate B, and push the `SADDLE` wires away from the RA tube.
+4. **Do the card test one last time on both tubes,** as in step 12 of the [Power kit guide](../power/README.md#fit-the-flange) and step 16 of the [Saddle kit guide](../saddle/README.md#fit-the-saddle-and-do-the-card-test): the flags will hide this gap. Then pull the `INPUT` wires out through the opening of lateral plate B, and push the `SADDLE` wires away from the RA tube.
 5. Slide the **RA flag** over the wires. Bring it above the tube, half disc towards the bottom plate. There are only a few millimetres there: keep it flat. Turn it until the tongue is above the notch, then press the hub down with the wooden stick, on one side then on the other.
 6. The flag is right when the **thin end** of the gauge just slides between the flag and the pulley, all around.
 7. First bring the **RA cable** into place. Hold the top plate about 5 cm away from its place. Pass the free plug in from that side, in the space between the RA motor and the large DEC pulley: it does not pass where the two motors face each other. Lead it under the DEC motor and out through the opening of lateral plate B. Plug it into the RA board, with a drop of glue on the side of the plug. Lay the top plate beside the mount, less than 5 cm from it, on something that does not conduct. Do not pull on the cable.
@@ -198,20 +198,20 @@ Do this with the main board **out of the mount**, on something that does not con
 19. Put the cradle back:
     - put lateral plate B back with its 3 M4x6 screws. It must not touch the RA bracket: only 0.3 mm is calculated there. Then take lateral plate A off again;
     - plug both motors into the main board, which stays beside the mount;
-    - pass two new long ties and lay the USB cable, as in steps 19 and 20 of the [v2.2 guide](../saddle/README.md#lay-the-usb-cable-under-its-two-ties). With the cradle in place, you can no longer do it;
-    - thread two new ties B and C in the wire guard, then do steps 17 to 38 of the [v2.1 guide](../power/README.md#tie-the-wires-and-push-the-cradle-in). Its step 23 is already done;
+    - pass two new long ties and lay the USB cable, as in steps 19 and 20 of the [Saddle kit guide](../saddle/README.md#lay-the-usb-cable-under-its-two-ties). With the cradle in place, you can no longer do it;
+    - thread two new ties B and C in the wire guard, then do steps 17 to 38 of the [Power kit guide](../power/README.md#tie-the-wires-and-push-the-cradle-in). Its step 23 is already done;
     - **the RA flag now turns 4 mm above the pulley.** Keep about 2 mm free between each flag and every wire, above it and beside it. A sleeved wire may brush a black flag, but not press on it. No wire may stand in front of a sensor;
     - **the card of step 37 does not pass any more.** Instead, check with a finger that no wire is tight between each tube and its tie. A tube touches the pulley only if something pulls on it with about 20 N, the weight of 2 kg (estimate). Then look with the lamp and the mirror, wherever you can. On the side without the half disc, the edge of the hub must be just above the edge of the hole of the pulley: 18.8 mm against 19 mm. If it is about 1 mm off, a wire pulls: cut the tie and make it again without pulling.
 20. Lead the DEC sensor cable up, from the tape on its arm to the spacer of the USB adapter, with no loop, away from the belts and the pulleys.
-21. Close the top: steps 39 to 46 of the [v2.1 guide](../power/README.md#close-the-top), in their order, with the USB adapter last. For this kit:
+21. Close the top: steps 39 to 46 of the [Power kit guide](../power/README.md#close-the-top), in their order, with the USB adapter last. For this kit:
     - at step 40, tie both sensor cables together with the motor cables, **their two marks under the tie**. If they are longer, they come closer to the DEC pulley: at 75 mm, the RA cable can touch it (calculated). The top plate is then open like a door: no cable may be tight. If the RA cable goes tight, open the plate by 5 cm only. Do not tie them to the USB cable, which must stay free to form its loop;
     - if there is slack between a tape and this tie, cut the tie, slide the slack towards the main board and close a new tie on the marks. Do not pull on the tapes;
     - at step 45, fold what is left of the sensor cables flat with the other slack, above the RA motor, under the Teensy, away from the DEC belt. The tie of the folded motor cables holds them too. The DEC bracket must touch neither the plate nor the board;
-    - at step 46, you set the USB loop with the v2.2 guide. Its card test does not work any more either: look at the hub of the DEC flag, as in step 19.
+    - at step 46, you set the USB loop with the Saddle kit guide. Its card test does not work any more either: look at the hub of the DEC flag, as in step 19.
 
 ## 5. Firmware
 
-USB does not power the board: you need the 12 V supply to flash. **First do the checks "Before any power" of the [v2.1 guide](../power/README.md#check-before-you-put-a-telescope-on-it):** you have unplugged both pairs and `IN1`. **Before you switch on, read the warning of [chapter 6](#6-check-the-flags):** the mount is open, the fuse board is live and bare, and the supply must be limited to **1 A**.
+USB does not power the board: you need the 12 V supply to flash. **First do the checks "Before any power" of the [Power kit guide](../power/README.md#check-before-you-put-a-telescope-on-it):** you have unplugged both pairs and `IN1`. **Before you switch on, read the warning of [chapter 6](#6-check-the-flags):** the mount is open, the fuse board is live and bare, and the supply must be limited to **1 A**.
 
 1. In [`Config.h`](../../mount/firmware/OnStepX/Config.h), set `HEMY_KIT_HOMING` to `ON`, then flash as in the [firmware guide](../../mount/firmware/README.md). Use the firmware of this repository: plain OnStepX 10.25i can say "At Home" when it has not found home.
 2. Send `:h?#`. The answer must be `1,0,0#`. If it starts with `0`, the option is not active. If the last two numbers are not 0, send `:hC1,0#`, then `:hC2,0#`.
@@ -225,11 +225,11 @@ USB does not power the board: you need the 12 V supply to flash. **First do the 
 No telescope, no counterweight, bottom plate still off. Both lateral plates are back.
 
 > [!WARNING]
-> The mount is now live and open. The fuse board of kit v2.1 is live and **bare**: its insulating sheet is on the bottom plate, which is off. Keep tools, sleeves and fingers away from it, and away from the pulleys, which turn fast.
+> The mount is now live and open. The fuse board of the Power kit is live and **bare**: its insulating sheet is on the bottom plate, which is off. Keep tools, sleeves and fingers away from it, and away from the pulleys, which turn fast.
 >
 > Switch on with the supply limited to **1 A**. If nothing gets warm, raise the limit to **5 A** before you start tracking: the two motors together can ask for more than 1 A, and the board could restart in the middle of a homing.
 
-1. Supply unplugged, stand the mount up, fix it by its Vixen plate and **hold the cradle with adhesive tape**, as in the [checks of the v2.1 guide](../power/README.md#check-before-you-put-a-telescope-on-it), "With power, bottom plate still open". Without the bottom plate, nothing else holds the cradle.
+1. Supply unplugged, stand the mount up, fix it by its Vixen plate and **hold the cradle with adhesive tape**, as in the [checks of the Power kit guide](../power/README.md#check-before-you-put-a-telescope-on-it), "With power, bottom plate still open". Without the bottom plate, nothing else holds the cradle.
 2. Put the mount in its home position by eye, with the pulleys. Switch on and wait for the date and time. Click **Home (Reset)**, then start tracking: this switches the motors on. **You must hear the RA brake release:** you have disconnected its wires. If you do not, do not move RA: unplug the supply and check the two wires on P3.
 3. Send `:hD#`. It gives the state of the two sensors, RA first: `1` = flag in the sensor, LED on; `0` = no flag. This way you do not have to see the LEDs.
 4. Turn each axis by about 20° with the buttons, then send `:hD#` again:
@@ -253,11 +253,11 @@ No telescope, no counterweight, supply limit at 5 A, one hand on the power switc
 1. Click **Home (Reset)** with the mount set by eye, then start tracking. Use the highest speed of the buttons: each press stops after 30 s, press again if needed. If a second press brings DEC back towards home, this is normal: past the pole, the DEC buttons work the other way round. Use the other DEC button to go further.
 2. Move each axis by about 20°.
 3. On the web page, open **Mount**. In the tile *Homing and Parking*, click **Find Home** once, or send `:hC#`. **It starts at once, without asking.** A second click stops it. **Each axis must turn back towards home.** If one goes away from home, click **Stop!** in the tile *Goto*.
-4. Each axis crosses the edge, comes back slowly, then very slowly, and stops. The page shows **At Home**. It takes about 25 s from 20° and 1 minute from 90°, a little more with kit v2.3.
+4. Each axis crosses the edge, comes back slowly, then very slowly, and stops. The page shows **At Home**. It takes about 25 s from 20° and 1 minute from 90°, a little more with the Quiet kit.
 5. Start again from the other side, then with RA and DEC on opposite sides. The mount must always stop in the same place.
 6. Move both axes by about 90° and start again. Watch the wires during the whole move: nothing may rub.
 7. **Check that the mount refuses a wrong memory.** With the buttons, turn RA by about 20° to the right, then unplug the supply. Turn RA by hand to about 20° on the left: 11 turns of its large pulley. Plug the supply in, wait for the date and time, start tracking and click **Find Home**. **Nothing may move**, and the page shows **Limit sense**. Then click **Home (Reset)**, start tracking and click **Find Home**: this time the mount finds home.
-8. With the mount at home, unplug the supply. Lay the mount on the saddle side, opening upwards, and take the adhesive tape off the cradle. Do steps 52 and 53 of the [v2.1 guide](../power/README.md#fuses-vixen-plate-and-bottom-plate), then close the bottom plate with its four screws. Never load the mount without its bottom plate and its two lateral plates.
+8. With the mount at home, unplug the supply. Lay the mount on the saddle side, opening upwards, and take the adhesive tape off the cradle. Do steps 52 and 53 of the [Power kit guide](../power/README.md#fuses-vixen-plate-and-bottom-plate), then close the bottom plate with its four screws. Never load the mount without its bottom plate and its two lateral plates.
 
 ## Correct what is left (optional)
 

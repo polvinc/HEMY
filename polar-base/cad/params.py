@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HEMY v2.4 alt/az base: every dimension, the kinematics, forces, preloads, belts and price.
+"""HEMY Polar Base: every dimension, the kinematics, forces, preloads, belts and price.
 
 DESIGNED AND CALCULATED ONLY, NEVER BUILT OR TESTED. This base carries a telescope above people and
 equipment: a qualified person must check the design before anybody makes or uses it.

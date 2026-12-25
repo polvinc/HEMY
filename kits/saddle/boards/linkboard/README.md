@@ -1,4 +1,4 @@
-# Link board for kits v2.2 and v2.5
+# Link board for the Saddle and Homing kits
 
 > [!IMPORTANT]
 > **Prototype: never made, never tested.** Everything here was calculated or checked on the files. Make one, do the [bench tests](#bench-tests), and only then fit it in a mount.
@@ -7,7 +7,7 @@ This board replaces the USB adapter `PCB09`. It plugs into `U13` of the main boa
 
 - **The USB socket of the main board works again with the saddle connected.** A switch cuts the saddle cable off while a computer is on the main board. A USB hub would not do this: a hub shares one computer between several devices, and here two computers want the same device.
 - The 5 V of the two computers are never joined.
-- It has plugs for the two home sensors of kit v2.5. Only four wires are soldered to `H1`, once.
+- It has plugs for the two home sensors of the Homing kit. Only four wires are soldered to `H1`, once.
 - The USB cable of the saddle has a plug. You no longer unsolder it to take the saddle off.
 
 To fit it, see the [guide of the link board](../../link-board.md).

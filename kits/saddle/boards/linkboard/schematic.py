@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the schematic of the link board (kits v2.2 and v2.5): linkboard.kicad_sch and its symbol library.
+"""Write the schematic of the link board (Saddle and Homing kits): linkboard.kicad_sch and its symbol library.
 
 PROTOTYPE: this board has never been made or tested.
 The board (build.py) takes its nets, parts and LCSC numbers from this schematic: change them here only.
@@ -17,7 +17,7 @@ OWN = {
                         datasheet="https://www.ti.com/lit/ds/symlink/tmux1072.pdf", descr="Two change-over analog switches, common pins stand 18 V even without supply, VSSOP-10"),
 }
 s = Sheet(NAME, "Link board: saddle USB and home sensors", "A", "2026-12-25",
-          ["PROTOTYPE: never made, never tested. Calculated only.", "Kits v2.2 and v2.5. Plugs into U13 of the main board, in place of PCB09."], paper="A3", extra={NAME: OWN})
+          ["PROTOTYPE: never made, never tested. Calculated only.", "Saddle and Homing kits. Plugs into U13 of the main board, in place of PCB09."], paper="A3", extra={NAME: OWN})
 R, C = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric"
 C6, R6 = "Capacitor_SMD:C_0603_1608Metric", "Resistor_SMD:R_0603_1608Metric"
 
@@ -31,7 +31,7 @@ def out(net, ref, pin, dx):                       # short wire away from the pin
 
 JST = "Connector_Generic_MountingPin"
 # ---- 1. saddle cable, ground protection
-s.frame(12.7, 20.32, 124.46, 132.08, "1. Saddle USB cable (kit v2.2)")
+s.frame(12.7, 20.32, 124.46, 132.08, "1. Saddle USB cable (Saddle kit)")
 s.place(JST, "Conn_01x05_MountingPin", "J2", "SM05B-GHS-TB", 33.02, 50.8, footprint=f"{NAME}:JST_GH_SM05B-GHS-TB", fields={"LCSC": "C189896"}, mirror="y", refat=(43.18, 36.83), valat=(43.18, 39.37))
 for pin, net in ((1, "VSAD"), (2, "DM_S"), (3, "DP_S"), (4, "CGND")): out(net, "J2", pin, 7.62)
 x, y = s.pin("J2", 5); s.wire((x, y), (x + 2.54, y), (x + 2.54, y + 7.62)); s.power("GND", x + 2.54, y + 7.62); gnd("J2", "MP")
@@ -107,7 +107,7 @@ s.power("PWR_FLAG", 373.38, 208.28); s.label("VSAD", (373.38, 208.28), 270); s.p
 s.power("PWR_FLAG", 393.7, 208.28); s.power("+5V", 393.7, 208.28, 180)
 
 # ---- 5. home sensors
-s.frame(297.18, 20.32, 406.4, 132.08, "5. Home sensors (kit v2.5) and wires to H1")
+s.frame(297.18, 20.32, 406.4, 132.08, "5. Home sensors (Homing kit) and wires to H1")
 for ref, y, sig, t in (("J3", 45.72, "RA_SIG", "Right ascension sensor"), ("J4", 73.66, "DEC_SIG", "Declination sensor"), ("J5", 101.6, None, "To the holes H1 of the main board")):
     s.place(JST, "Conn_01x04_MountingPin", ref, "SM04B-SRSS-TB", 325.12, y, footprint=f"{NAME}:JST_SH_SM04B-SRSS-TB", fields={"LCSC": "C160404"}, mirror="y", refat=(318.77, y - 8.89), valat=(318.77, y - 6.35))
     s.text(t, 363.22, y - 1.27); a, b = s.pin(ref, 1), s.pin(ref, 2)

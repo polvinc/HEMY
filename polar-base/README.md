@@ -1,4 +1,4 @@
-# Kit v2.4 – alt/az base for polar alignment
+# Polar Base – alt/az base for polar alignment
 
 *[En français](README.fr.md) · [All kits](../kits/README.md)*
 
@@ -60,7 +60,7 @@ This base goes between the tripod and the mount. It tilts and turns the whole mo
 | Latitude below 20° or above 65° | No |
 | Southern hemisphere | On this page, "north" means "toward the pole". Point the base at the south pole: east and west then change places. Not studied in detail |
 | HEMY with the v2.0 flange | Yes, bolted straight on |
-| HEMY with the [v2.1 flange](../kits/power/README.md) | Yes. Its power cable cannot go straight down: lead it round the north-west side |
+| HEMY with the [new flange](../kits/power/README.md) | Yes. Its power cable cannot go straight down: lead it round the north-west side |
 | You want a Vixen dovetail, to take the mount off quickly | Possible with the [Vixen option](options.md#vixen-option), **10 kg of equipment at most**. Bolted on is stiffer, lower and free |
 
 The mount sits on the base by its flange. The Vixen plate of the v2.0 mount is not used: keep it.
@@ -96,17 +96,17 @@ Nine pieces. Order one of each. **Finish: as machined.** Send the STEP file **an
 
 | No. | Part | Material, size of the stock | Files |
 |---|---|---|---|
-| B01 | Tripod plate | 6061-T6, 132 × 155 × 15 mm | [STEP](step/HEMY2.4%20-%20Tripod%20plate.step) · [drawing](drawings/HEMY2.4%20-%20Tripod%20plate.pdf) |
-| B02 | Azimuth plate | 6061-T6, 111 × 156 × 12 mm | [STEP](step/HEMY2.4%20-%20Azimuth%20plate.step) · [drawing](drawings/HEMY2.4%20-%20Azimuth%20plate.pdf) |
-| B03E | East cheek | 6061-T6, 131.5 × 77 × 15 mm | [STEP](step/HEMY2.4%20-%20Cheek%20east.step) · [drawing](drawings/HEMY2.4%20-%20Cheek%20east.pdf) |
-| B03W | West cheek | 6061-T6, 149 × 56 × 15 mm | [STEP](step/HEMY2.4%20-%20Cheek%20west.step) · [drawing](drawings/HEMY2.4%20-%20Cheek%20west.pdf) |
-| B04 | Cradle | 6061-T6, one block of 80 × 121 × 44.6 mm | [STEP](step/HEMY2.4%20-%20Cradle.step) · [drawing](drawings/HEMY2.4%20-%20Cradle.pdf) |
-| B05 | Yoke | 6061-T6, 78.6 × 42 × 12 mm | [STEP](step/HEMY2.4%20-%20Yoke.step) · [drawing](drawings/HEMY2.4%20-%20Yoke.pdf) |
-| B06 | Altitude hub | brass H59 or CuZn39Pb3, 26 mm bar, 54 mm long | plain, saw cuts at home: [STEP](step/HEMY2.4%20-%20Altitude%20hub.step) · [drawing](drawings/HEMY2.4%20-%20Altitude%20hub.pdf)<br>finished: [STEP](step/HEMY2.4%20-%20Altitude%20hub%20%28with%20saw%20cuts%29.step) · [drawing](drawings/HEMY2.4%20-%20Altitude%20hub%20%28with%20saw%20cuts%29.pdf) |
-| B07 | Cross pin | same brass, 14 mm bar, 27.5 mm long | [STEP](step/HEMY2.4%20-%20Cross%20pin.step) · [drawing](drawings/HEMY2.4%20-%20Cross%20pin.pdf) |
-| B08 | Azimuth cross nut | same brass, 22 mm bar, 20.3 mm long | plain, slit at home: [STEP](step/HEMY2.4%20-%20Azimuth%20cross%20nut.step) · [drawing](drawings/HEMY2.4%20-%20Azimuth%20cross%20nut.pdf)<br>finished: [STEP](step/HEMY2.4%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.step) · [drawing](drawings/HEMY2.4%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.pdf) |
+| B01 | Tripod plate | 6061-T6, 132 × 155 × 15 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Tripod%20plate.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Tripod%20plate.pdf) |
+| B02 | Azimuth plate | 6061-T6, 111 × 156 × 12 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Azimuth%20plate.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Azimuth%20plate.pdf) |
+| B03E | East cheek | 6061-T6, 131.5 × 77 × 15 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Cheek%20east.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Cheek%20east.pdf) |
+| B03W | West cheek | 6061-T6, 149 × 56 × 15 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Cheek%20west.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Cheek%20west.pdf) |
+| B04 | Cradle | 6061-T6, one block of 80 × 121 × 44.6 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Cradle.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Cradle.pdf) |
+| B05 | Yoke | 6061-T6, 78.6 × 42 × 12 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Yoke.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Yoke.pdf) |
+| B06 | Altitude hub | brass H59 or CuZn39Pb3, 26 mm bar, 54 mm long | plain, saw cuts at home: [STEP](step/HEMY%20Polar%20Base%20-%20Altitude%20hub.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Altitude%20hub.pdf)<br>finished: [STEP](step/HEMY%20Polar%20Base%20-%20Altitude%20hub%20%28with%20saw%20cuts%29.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Altitude%20hub%20%28with%20saw%20cuts%29.pdf) |
+| B07 | Cross pin | same brass, 14 mm bar, 27.5 mm long | [STEP](step/HEMY%20Polar%20Base%20-%20Cross%20pin.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Cross%20pin.pdf) |
+| B08 | Azimuth cross nut | same brass, 22 mm bar, 20.3 mm long | plain, slit at home: [STEP](step/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut.pdf)<br>finished: [STEP](step/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.step) · [drawing](drawings/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.pdf) |
 
-The [whole base by hand](step/HEMY2.4%20-%20Assembly%2048%20deg,%20by%20hand.step) and [with the motor kit](step/HEMY2.4%20-%20Assembly%2048%20deg,%20with%20motor%20kit.step) are also there. The [CAD source](cad/README.md) has every dimension.
+The [whole base by hand](step/HEMY%20Polar%20Base%20-%20Assembly%2048%20deg,%20by%20hand.step) and [with the motor kit](step/HEMY%20Polar%20Base%20-%20Assembly%2048%20deg,%20with%20motor%20kit.step) are also there. The [CAD source](cad/README.md) has every dimension.
 
 ### Printed parts
 
@@ -245,9 +245,9 @@ With a pillar drill, you can also [make the nut B08 and the pin B07 from bar](op
 
 1. **Four ring washers from flanged bushes (H04).** No lathe and no drill needed. Hold the **tube** of the bush in soft jaws, with the flange just outside. Saw the tube off close to the flange. Lay the flange with its **grey sliding side down** on clean paper on a flat board. File until the file just touches the back of the flange all round: no rest of the tube may stay. Break the inner edge. Never sand, scratch or grease the grey side.
 2. **Hub B06, two crossed saw cuts.** Hold it by its 16 mm end in soft jaws, thin end up. One hacksaw blade, 1.0 mm wide. Two cuts across the end, square to each other, 8.6 mm deep. Put **nothing** in the thread. Remove the burrs, then run the M6 tap through once by hand.
-3. **Nut B08, slit and pinch screw.** Follow the drawing [with slit](drawings/HEMY2.4%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.pdf), also if you ordered the plain part: only this one gives the place of the pinch screw, 17.2 mm above the bottom face. Saw the slit with **two hacksaw blades side by side** (1.5 mm), along the cross thread, from the top down to 1.1 mm above the collar (15 mm deep). File the small flat, 1 mm deep, on the south side. In the drill stand, drill 2.5 mm right through, then 3.4 mm on the south half only. Tap M3 on the north half. Only 1.4 mm of metal is left beside the M6 thread: do not drill this by hand. Clean the M6 thread with the tap.
+3. **Nut B08, slit and pinch screw.** Follow the drawing [with slit](drawings/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.pdf), also if you ordered the plain part: only this one gives the place of the pinch screw, 17.2 mm above the bottom face. Saw the slit with **two hacksaw blades side by side** (1.5 mm), along the cross thread, from the top down to 1.1 mm above the collar (15 mm deep). File the small flat, 1 mm deep, on the south side. In the drill stand, drill 2.5 mm right through, then 3.4 mm on the south half only. Tap M3 on the north half. Only 1.4 mm of metal is left beside the M6 thread: do not drill this by hand. Clean the M6 thread with the tap.
 4. **Screws to cut:** one M6x100 to 90 mm (H16), one M6x20 to 12 mm (H22), one M5x16 to 10 mm and the M3x16 to 10 mm (H23). Screw a nut on first, cut, file the end, then unscrew the nut: it cleans the thread. **The azimuth screw must not be longer than 90 mm.**
-5. **PTFE sheet H03.** Print the [cutting pattern](pictures/sliding-sheet.pdf) at 100 % and check its 100 mm line ([STEP file](step/HEMY2.4%20-%20Sliding%20sheet%20%28cutting%20pattern%29.step) for a cutting machine). Tape the PTFE sheet on it and cut along the lines, with a new blade on a soft board. No fold, no scratch, no grease.
+5. **PTFE sheet H03.** Print the [cutting pattern](pictures/sliding-sheet.pdf) at 100 % and check its 100 mm line ([STEP file](step/HEMY%20Polar%20Base%20-%20Sliding%20sheet%20%28cutting%20pattern%29.step) for a cutting machine). Tape the PTFE sheet on it and cut along the lines, with a new blade on a soft board. No fold, no scratch, no grease.
 6. **Three pins H20.** Glue them into the top face of the cradle B04. They stand **2.3 mm** out.
 7. **Thread 3/8"-16** in B01, if the shop did not cut it: drill stand to start the tap straight, cutting oil, half a turn forward, a quarter back.
 8. Clean every thread. Remove every burr. Try all the fits by hand, dry.
@@ -399,7 +399,7 @@ If anything clicks, slips or moves by itself, stop. Take the load off before you
 
 ## Fix it on the tripod
 
-1. **One tripod leg toward the pole.** The mount leans that way. The guide of the planned counterweight kit v2.6 will ask for the same leg: with the counterweight on and the telescope off, a push of about 7 N (0.7 kg) at the end of its bar can tip a light tripod over (calculated).
+1. **One tripod leg toward the pole.** The mount leans that way. The guide of the planned Counterweight kit will ask for the same leg: with the counterweight on and the telescope off, a push of about 7 N (0.7 kg) at the end of its bar can tip a light tripod over (calculated).
 2. **Below 30° of latitude, use a pier extension,** so that the counterweight stays clear of the legs. Without a counterweight, check by hand that neither the mount nor the telescope can touch a leg.
 3. Spread the legs fully, **and pull them out: never use this mount on short, pushed-in legs**, the feet are then too close together. Level the head of the tripod roughly: if it is tilted, moving one axis also moves the other one a little.
 4. Put the base on the tripod, wide tongue of B01 to the south. Tighten the 3/8" centre screw **with a key**, about 12 N·m. Add the **three M6 screws** in the 60 mm circle whenever your tripod has the holes, 8 N·m each. Use them always above 10 kg: the centre screw alone is not enough at 15 kg.
@@ -433,10 +433,10 @@ Only after the week of rest and the load test. Telescope off, supply unplugged.
 
 1. Take the Vixen plate off the mount flange. Keep it with its screws.
 2. Turn the base **down to 20° of latitude**, by hand. By hand, 70 mm are then free under the six screws. With the motor kit on, 46 mm or more. At 48° with the kit there are only 22 mm: too little for the key.
-3. **Which way round:** bottom plate of the mount toward the ground, saddle side up. The power inlet is then on the **west** side. With the v2.1 flange, the side engraved `BAS` is down. The six holes also fit after half a turn: that is wrong.
+3. **Which way round:** bottom plate of the mount toward the ground, saddle side up. The power inlet is then on the **west** side. With the new flange, the side engraved `BAS` is down. The six holes also fit after half a turn: that is wrong.
 4. Put the flange between the three pins of the cradle. A second person holds the mount.
-5. Six M5x16 screws (H23) from below, 4 mm L-key, crosswise, **5.5 N·m**, with medium thread lock and a paint mark on each head: these six carry the whole mount. (The four M5x12 of kit v2.1 get only 4 N·m: they have button heads, which hold less.) The six screws go 6.5 mm into the flange. **Never use longer ones:** there is less than 1 mm of metal beside one of the holes.
-6. v2.1 flange: lead the XT60 cable round the north-west side, not straight down. Turn the base through its whole range and look at the cable.
+5. Six M5x16 screws (H23) from below, 4 mm L-key, crosswise, **5.5 N·m**, with medium thread lock and a paint mark on each head: these six carry the whole mount. (The four M5x12 of the Power kit get only 4 N·m: they have button heads, which hold less.) The six screws go 6.5 mm into the flange. **Never use longer ones:** there is less than 1 mm of metal beside one of the holes.
+6. new flange: lead the XT60 cable round the north-west side, not straight down. Turn the base through its whole range and look at the cable.
 7. Turn the latitude back up. From 20 to 48° this is about 40 turns of the wheel.
 
 ## Polar alignment by hand
@@ -546,7 +546,7 @@ Telescope and counterweight off, 12 V and USB unplugged. The mount may stay on. 
 ### Limits of the motors
 
 > [!WARNING]
-> **A motor that runs into a stop is strong enough to do damage.** The end switches are meant to stop it before, but they were never tried. At 1.4 A the altitude motor can push with 2540 to 3320 N, and the screw train is calculated for 3000 N. The azimuth motor can push with 1360 to 1770 N, and the nut B08 already lifts at about 550 N. Stay next to the base, one hand on the main switch.
+> **A motor that runs into a stop is strong enough to do damage.** The end switches are meant to stop it before, but they were never tried. At 1.4 A altitude motor can push with 2540 to 3320 N, and the screw train is calculated for 3000 N. The azimuth motor can push with 1360 to 1770 N, and the nut B08 already lifts at about 550 N. Stay next to the base, one hand on the main switch.
 >
 > **The stops are screws that also hold the base together:** the four ring screws in azimuth, the arc brake screw in altitude. One stall should not break them, but the margin is small and nothing is calculated for several stalls. After a stall, take the telescope off and put new screws in before you go on.
 

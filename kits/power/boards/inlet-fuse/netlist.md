@@ -1,4 +1,4 @@
-# Inlet fuse board of kit v2.1
+# Inlet fuse board of the Power kit
 
 One 15 A MINI blade fuse, F3, right behind the 12 V inlet of the base flange. Two nets only, IN and OUT, joined by the fuse.
 

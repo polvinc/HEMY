@@ -2,7 +2,7 @@
 
 *[In English](README.md) · [Tous les kits](../README.fr.md)*
 
-Ce schéma montre tous les fils de la monture HEMY v2, avec les kits v2.1 et v2.2 : tailles, longueurs, broches et fusibles. Les réglages du kit v2.3 ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit v2.5 ont leur propre dessin, [plus bas](#capteurs). Le montage pas à pas est dans les guides : [kit v2.1](../power/README.fr.md), [kit v2.2](../saddle/README.fr.md) et [câblage de la monture v2.0](../../mount/wiring.md) (en anglais).
+Ce schéma montre tous les fils de la monture HEMY v2, avec les kits Alimentation et Platine : tailles, longueurs, broches et fusibles. Les réglages du kit Silence ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit Home ont leur propre dessin, [plus bas](#capteurs). Le montage pas à pas est dans les guides : [kit Alimentation](../power/README.fr.md), [kit Platine](../saddle/README.fr.md) et [câblage de la monture v2.0](../../mount/wiring.md) (en anglais).
 
 **À imprimer pour l'atelier :** [tous les dessins, la liste de coupe et les contrôles en PDF, format A3](wiring-diagram.fr.pdf).
 
@@ -14,10 +14,10 @@ Ce schéma montre tous les fils de la monture HEMY v2, avec les kits v2.1 et v2.
 <img src="pictures/wiring-overview.fr.svg" width="900" alt="Schéma de câblage complet : la platine en haut, la carte principale et la carte à fusibles au milieu, la bride et le câble d'alimentation en bas, avec le numéro, la couleur, la taille et la longueur de chaque fil">
 
 > [!CAUTION]
-> **Piège de l'adaptateur USB PCB09.** S'il a été fabriqué avec le fichier du 23 avril 2025, sa pastille `GND` n'est reliée à rien : il manque la surface de cuivre de la masse. Le fichier de mars 2025 est bon. Contrôlez avant de souder le câble : la pastille `GND` (côté câble) doit biper avec la broche 3, au dos : la **ronde** au bout de la carte, sur la même rangée que la carrée. C'est la broche qui entre dans le contact 1 de U13. Aucun bip : soudez un fil isolé entre les deux, puis contrôlez que `GND` ne bipe pas avec `V.USB`. **Jamais sur la broche 1, la carrée : c'est le +5 V.** Cette réparation est indispensable avec la platine v2.2, dont la masse USB est séparée de la masse du 12 V. Voir le dessin suivant et les [défauts connus des cartes](../../mount/wiring.md#known-issues-of-the-boards) (en anglais).
+> **Piège de l'adaptateur USB PCB09.** S'il a été fabriqué avec le fichier du 23 avril 2025, sa pastille `GND` n'est reliée à rien : il manque la surface de cuivre de la masse. Le fichier de mars 2025 est bon. Contrôlez avant de souder le câble : la pastille `GND` (côté câble) doit biper avec la broche 3, au dos : la **ronde** au bout de la carte, sur la même rangée que la carrée. C'est la broche qui entre dans le contact 1 de U13. Aucun bip : soudez un fil isolé entre les deux, puis contrôlez que `GND` ne bipe pas avec `V.USB`. **Jamais sur la broche 1, la carrée : c'est le +5 V.** Cette réparation est indispensable avec la nouvelle platine, dont la masse USB est séparée de la masse du 12 V. Voir le dessin suivant et les [défauts connus des cartes](../../mount/wiring.md#known-issues-of-the-boards) (en anglais).
 
 > [!CAUTION]
-> **La fiche de IN1 a deux broches nues.** Avec le kit v2.1, le courant arrive par elles : c'est la seule exception à la règle « le côté sous tension est femelle ». Ne la débranchez jamais sous tension. Elle a le même pas que U13 (USB) et H2 (Wi-Fi) : n'y mettez jamais cette fiche.
+> **La fiche de IN1 a deux broches nues.** Avec le kit Alimentation, le courant arrive par elles : c'est la seule exception à la règle « le côté sous tension est femelle ». Ne la débranchez jamais sous tension. Elle a le même pas que U13 (USB) et H2 (Wi-Fi) : n'y mettez jamais cette fiche.
 
 ## Carte principale et adaptateur USB
 
@@ -29,7 +29,7 @@ L'adaptateur entre dans `U13` dans les deux sens. Dans le bon sens, ses pastille
 
 <img src="pictures/wiring-connectors.fr.svg" width="900" alt="Douze connecteurs des kits et des platines, dessinés comme on les voit en les câblant, avec leurs broches, leurs signaux et leurs couleurs">
 
-La liste complète des contacts est [plus bas](#contacts). Attention, une pastille carrée n'a pas le même sens partout : c'est le − sur la carte à fusibles et sur IN1, mais le + sur les sorties de la platine (XT60 et jacks), et le +5 V sur les broches de l'adaptateur USB. Les fusibles `F4` et `F5` sont soudés sur la carte 12 V de la platine v2.2 : 5 A chacun, `F4` pour le jack J3 et `F5` pour le jack J4.
+La liste complète des contacts est [plus bas](#contacts). Attention, une pastille carrée n'a pas le même sens partout : c'est le − sur la carte à fusibles et sur IN1, mais le + sur les sorties de la platine (XT60 et jacks), et le +5 V sur les broches de l'adaptateur USB. Les fusibles `F4` et `F5` sont soudés sur la carte 12 V de la nouvelle platine : 5 A chacun, `F4` pour le jack J3 et `F5` pour le jack J4.
 
 ## Alimentation selon les kits montés
 
@@ -38,17 +38,17 @@ La liste complète des contacts est [plus bas](#contacts). Attention, une pastil
 | Montage | F0, câble | F3, entrée | F1, platine | F2, monture | Platine, en continu | Total |
 |---|---|---|---|---|---|---|
 | Monture v2.0 seule | **5 A** | – | **3 A**, en ligne | – | 2,4 A | 5,4 A |
-| Kit v2.1 avec la platine v2.0 | **15 A** | **15 A** | **3 A** | **5 A** | 2,4 A | 5,4 A |
-| Kit v2.2 sans le kit v2.1 | **5 A** | – | **3 A**, en ligne | – | 2,4 A | 5,4 A |
-| Kits v2.1 et v2.2 ensemble | **15 A** | **15 A** | **10 A** | **5 A** | 7,5 A | 10,5 A |
+| Kit Alimentation avec la platine v2.0 | **15 A** | **15 A** | **3 A** | **5 A** | 2,4 A | 5,4 A |
+| Kit Platine sans le kit Alimentation | **5 A** | – | **3 A**, en ligne | – | 2,4 A | 5,4 A |
+| Kits Alimentation et Platine ensemble | **15 A** | **15 A** | **10 A** | **5 A** | 7,5 A | 10,5 A |
 
-Sans le kit v2.1, le total des deux dépasse les 5 A de F0 et de la prise jack : restez en dessous de 5 A en tout. Le rôle de chaque fusible est expliqué dans [la page des kits](../README.fr.md).
+Sans le kit Alimentation, le total des deux dépasse les 5 A de F0 et de la prise jack : restez en dessous de 5 A en tout. Le rôle de chaque fusible est expliqué dans [la page des kits](../README.fr.md).
 
 À pleine charge, il se perd environ 0,8 à 0,9 V entre la batterie et la platine (calculé, 10,5 A en tout, câble de 1,5 m). Avec une alimentation de 11 V, un appareil peut tirer plus de courant : les limites du tableau restent les mêmes.
 
 ### Ce qui change avec chaque kit
 
-| Point | Monture v2.0 seule | Kit v2.1 avec la platine v2.0 | Kit v2.2 sans le kit v2.1 | Kits v2.1 et v2.2 ensemble |
+| Point | Monture v2.0 seule | Kit Alimentation avec la platine v2.0 | Kit Platine sans le kit Alimentation | Kits Alimentation et Platine ensemble |
 |---|---|---|---|---|
 | **Arrivée du 12 V** | jack `DC1` de la carte principale | XT60 de la bride, puis carte à fusibles | jack `DC1` de la carte principale | XT60 de la bride, puis carte à fusibles |
 | **Fils de la bride (5, 6)** | – | ruban blanc à 40 mm du tube AD, coupe à 85 mm | – | ruban blanc à 40 mm du tube AD, coupe à 85 mm |
@@ -65,7 +65,7 @@ Sans le kit v2.1, le total des deux dépasse les 5 A de F0 et de la prise jack�
 
 ### Colliers
 
-Les lettres A à D sont celles du [guide v2.1](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau). Les guides ne donnent pas de lettre aux autres colliers. La fente 1, la plus proche des arbres, reste vide.
+Les lettres A à D sont celles du [guide du kit Alimentation](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau). Les guides ne donnent pas de lettre aux autres colliers. La fente 1, la plus proche des arbres, reste vide.
 
 | Collier | Place | Taille | Rôle |
 |---|---|---|---|
@@ -78,9 +78,9 @@ Les lettres A à D sont celles du [guide v2.1](../power/README.fr.md#attacher-le
 | **Moteurs** | Au-dessus du moteur AD, sous le Teensy | 2,5 × 100 mm | le mou des câbles des moteurs (20 à 27), replié à plat, tête sur le côté. À fermer une fois la plaque supérieure vissée, à couper avant de la rouvrir. Un autre collier tient ces câbles à l'entretoise de l'adaptateur USB |
 | **Tiroir** | Sous la tablette du tiroir de la platine | 2,5 × 100 mm | la gaine du câble USB seule, serrée. Les fils 12 V passent en boucle, 5 mm au moins sous la tablette ; un second collier, lâche, les relie au câble USB |
 | **Bras** | Bras de la bride | 4 mm au plus | câble d'alimentation : le collier retient le câble, pas la prise |
-| **Sans v2.1** | Entretoise avant du frein, en laiton | 2,5 × 100 mm | seulement sans le kit v2.1 : la paire 12 V (13 et 14), à son ruban jaune, au-dessus de la courroie. Des deux entretoises avant, c'est **la plus proche du moteur AD** |
+| **Sans le kit** | Entretoise avant du frein, en laiton | 2,5 × 100 mm | seulement sans le kit Alimentation : la paire 12 V (13 et 14), à son ruban jaune, au-dessus de la courroie. Des deux entretoises avant, c'est **la plus proche du moteur AD** |
 
-**Pour attacher les fils :** reliez les connecteurs avec le berceau à 35 mm au plus de sa place. Serrez B avec le berceau à **10 mm**, sur ses deux cales. **Pour démonter :** ouvrez d'abord la plaque supérieure, comme à l'étape 15 du [guide v2.1](../power/README.fr.md#préparer-les-fils-dans-la-monture) : sans cela, un tournevis n'atteint pas P3. Coupez ensuite D et le petit collier du frein, sortez le berceau de 10 mm, puis coupez B et C.
+**Pour attacher les fils :** reliez les connecteurs avec le berceau à 35 mm au plus de sa place. Serrez B avec le berceau à **10 mm**, sur ses deux cales. **Pour démonter :** ouvrez d'abord la plaque supérieure, comme à l'étape 15 du [guide du kit Alimentation](../power/README.fr.md#préparer-les-fils-dans-la-monture) : sans cela, un tournevis n'atteint pas P3. Coupez ensuite D et le petit collier du frein, sortez le berceau de 10 mm, puis coupez B et C.
 
 ## Longueurs, repères et gaines
 
@@ -89,18 +89,18 @@ Pour les fils qui sortent d'un tube, deux longueurs comptent : le ruban, qui va
 | Fils | Mesurer à partir de | Ruban, milieu | Couper à | Accepté | Collier |
 |---|---|---|---|---|---|
 | 5 et 6, bride | bout du tube AD | blanc, 40 mm | **85 mm** | repère 39 à 41, coupe 84 à 86 mm | B, fente 3 |
-| 13 et 14, platine v2.2 avec le kit v2.1 | bout du tube DEC | jaune, 43 mm | **85 mm** | repère 42 à 44, coupe 84 à 86 mm | B, fente 3 |
-| 13 et 14, platine v2.2 sans le kit v2.1 | bout du tube DEC | jaune, 65 mm | **110 mm** | pas de plage calculée | entretoise avant du frein, la plus proche du moteur AD |
-| 35 et 36, platine v2.0 avec le kit v2.1 | face de la poulie DEC | jaune, 47 mm | **90 mm** | les fils frottent, à toutes les longueurs | B, fente 3 |
+| 13 et 14, nouvelle platine avec le kit Alimentation | bout du tube DEC | jaune, 43 mm | **85 mm** | repère 42 à 44, coupe 84 à 86 mm | B, fente 3 |
+| 13 et 14, nouvelle platine sans le kit Alimentation | bout du tube DEC | jaune, 65 mm | **110 mm** | pas de plage calculée | entretoise avant du frein, la plus proche du moteur AD |
+| 35 et 36, platine v2.0 avec le kit Alimentation | face de la poulie DEC | jaune, 47 mm | **90 mm** | les fils frottent, à toutes les longueurs | B, fente 3 |
 | 15 à 19, câble USB | bout du tube DEC | à 44 mm du bout de la gaine du câble | **130 mm**, dont 10 mm dénudés | du collier long du haut à la fin de la gaine : 44 à 45 mm | deux colliers longs, autour du moteur AD |
 | 7 et 8, carte à fusibles vers ENTRÉE | pastille de la carte | – | **107 mm** | 104 à 110 mm | A, fente 2 : 37 mm visibles ensuite |
 | 9 et 10, carte à fusibles vers PLATINE | pastille de la carte | – | **92 mm** | 90 à 93 mm | A, fente 2 : 29 mm visibles ensuite |
 | 11 et 12, carte à fusibles vers IN1 | pastille de la carte | – | **100 mm** | forme non calculée | – |
 
-**Gaine tressée,** PET, 6 mm : une par paire 12 V, de 20 mm avant à 20 mm après le bout du tube. Elle est obligatoire avec le kit v2.5, conseillée sans lui. N'en mettez pas sur le câble USB.
+**Gaine tressée,** PET, 6 mm : une par paire 12 V, de 20 mm avant à 20 mm après le bout du tube. Elle est obligatoire avec le kit Home, conseillée sans lui. N'en mettez pas sur le câble USB.
 
 > [!WARNING]
-> **Avec la platine v2.0, les fils 35 et 36 frottent.** Cette platine n'a pas de tube. À toutes les longueurs calculées, ses fils s'appuient sur le bord de l'alésage de la poulie DEC, qui tourne 100 fois plus vite que l'axe. C'est déjà le cas sur la monture v2.0 d'origine. Nous vous conseillons le kit v2.2. Sinon, mettez une gaine tressée sur ces fils dans tout l'arbre, et regardez-les régulièrement.
+> **Avec la platine v2.0, les fils 35 et 36 frottent.** Cette platine n'a pas de tube. À toutes les longueurs calculées, ses fils s'appuient sur le bord de l'alésage de la poulie DEC, qui tourne 100 fois plus vite que l'axe. C'est déjà le cas sur la monture v2.0 d'origine. Nous vous conseillons le kit Platine. Sinon, mettez une gaine tressée sur ces fils dans tout l'arbre, et regardez-les régulièrement.
 
 Le troisième des quatre dessins suivants est à la taille réelle dans le PDF. Imprimez cette feuille à 100 %, contrôlez le trait de 100 mm avec un réglet, puis posez vos fils dessus.
 
@@ -114,11 +114,11 @@ Le troisième des quatre dessins suivants est à la taille réelle dans le PDF. 
 
 <a name="capteurs"></a>
 
-## Capteurs du kit v2.5 (facultatif)
+## Capteurs du kit Home (facultatif)
 
-<img src="pictures/wiring-homing.fr.svg" width="900" alt="Pastilles H1 de la carte principale et carte capteur du kit v2.5, avec les fils des câbles AD et DEC">
+<img src="pictures/wiring-homing.fr.svg" width="900" alt="Pastilles H1 de la carte principale et carte capteur du kit Home, avec les fils des câbles AD et DEC">
 
-Ces deux câbles ne servent qu'avec le [kit v2.5](../homing/README.fr.md). Sans lui, laissez H1 vide : rien d'autre ne change sur cette page.
+Ces deux câbles ne servent qu'avec le [kit Home](../homing/README.fr.md). Sans lui, laissez H1 vide : rien d'autre ne change sur cette page.
 
 > [!CAUTION]
 > **Ces câbles portent du 5 V.** N'y branchez jamais un module « Qwiic » de 3,3 V. Fiez-vous aux contacts, pas aux couleurs : certains câbles en ont d'autres.
@@ -129,7 +129,7 @@ Les numéros sont ceux des dessins. Dénudez, enfilez la gaine, puis soudez, dan
 
 Pourquoi 200 °C : dans la monture, huit fils passent ensemble au pied de l'écran. Un fil 16 AWG ordinaire (105 °C) n'y admet que 12,5 A, moins que F3 (15 A). En 200 °C, il admet 17,5 A ([33 CFR 183.425](https://www.law.cornell.edu/cfr/text/33/183.425), tableau 5 et note 2). F3 protège d'un court-circuit, pas d'une petite surcharge : un fusible de 15 A ne fond pas à 16,5 A. **Ne dépassez pas 10,5 A en tout** : les pièces imprimées sont prévues pour ce courant.
 
-### Câble d'alimentation (kit v2.1)
+### Câble d'alimentation (kit Alimentation)
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
 |---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ Pourquoi 200 °C : dans la monture, huit fils passent ensemble au pied de l'éc
 | 2 | rouge, 14 AWG | porte-fusible F0, contact 2 : selon le porte-fusible | fiche XT60H-F, + : fût à souder, dénuder selon sa profondeur | **1,5 m** : au plus, fil 1 compris | 1 morceau par soudure | F0 |
 | 3 | noir, 14 AWG | batterie, − : à confirmer | fiche XT60H-F, − : fût à souder, dénuder selon sa profondeur | **1,5 m** : au plus | 1 morceau par soudure | F0 |
 
-### Bride (kit v2.1)
+### Bride (kit Alimentation)
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
 |---|---|---|---|---|---|---|
@@ -149,7 +149,7 @@ Le fil 4 est le seul fil + derrière la prise que F3 ne protège pas : ne le fa
 
 **Avant de souder la MR30,** passez les fils 5 et 6 dans le tube AD. Enfilez 40 mm de gaine tressée, la moitié dans le tube. Posez le ruban blanc, coupez les fils, puis enfilez le capuchon noir et la gaine thermorétractable. Gardez l'autre moitié de la paire branchée pendant la soudure : elle tient les contacts droits.
 
-### Carte à fusibles (kit v2.1)
+### Carte à fusibles (kit Alimentation)
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
 |---|---|---|---|---|---|---|
@@ -166,18 +166,18 @@ Avec les fils 11 et 12 branchés, ouvrez la plaque supérieure de **60 mm** au 
 
 **Avec la [carte-fiche IN1](../power/in1-plug.fr.md)** (option, prototype), les fils 11 et 12 sont un autre câble : 20 AWG, 110 mm, sans condensateurs, car ils sont sur la carte. Suivez sa page.
 
-### Platine, 12 V (kit v2.2)
+### Platine, 12 V (kit Platine)
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
 |---|---|---|---|---|---|---|
-| 13 | rouge, 16 AWG | PLATINE, XT30U-M, + : fût à souder, dénuder selon sa profondeur | carte 12 V, W1 : dénuder 3 mm, entrer par-dessous, souder dessus, 1,4 mm au plus au-dessus de la carte | **0,30 m** : puis, avec le kit v2.1, ruban **jaune** à **43 mm** du bout du tube DEC (42 à 44 mm), et couper à **85 mm** (84 à 86 mm). Sans ce kit : partir de 0,35 m, ruban à 65 mm, couper à 110 mm | 1 morceau, côté connecteur | F1 |
-| 14 | noir, 16 AWG | PLATINE, XT30U-M, − : fût à souder, dénuder selon sa profondeur | carte 12 V, W2 : dénuder 3 mm, entrer par-dessous, souder dessus, 1,4 mm au plus au-dessus de la carte | **0,30 m** : puis, avec le kit v2.1, ruban **jaune** à **43 mm** du bout du tube DEC (42 à 44 mm), et couper à **85 mm** (84 à 86 mm). Sans ce kit : partir de 0,35 m, ruban à 65 mm, couper à 110 mm | 1 morceau, côté connecteur | F1 |
+| 13 | rouge, 16 AWG | PLATINE, XT30U-M, + : fût à souder, dénuder selon sa profondeur | carte 12 V, W1 : dénuder 3 mm, entrer par-dessous, souder dessus, 1,4 mm au plus au-dessus de la carte | **0,30 m** : puis, avec le kit Alimentation, ruban **jaune** à **43 mm** du bout du tube DEC (42 à 44 mm), et couper à **85 mm** (84 à 86 mm). Sans ce kit : partir de 0,35 m, ruban à 65 mm, couper à 110 mm | 1 morceau, côté connecteur | F1 |
+| 14 | noir, 16 AWG | PLATINE, XT30U-M, − : fût à souder, dénuder selon sa profondeur | carte 12 V, W2 : dénuder 3 mm, entrer par-dessous, souder dessus, 1,4 mm au plus au-dessus de la carte | **0,30 m** : puis, avec le kit Alimentation, ruban **jaune** à **43 mm** du bout du tube DEC (42 à 44 mm), et couper à **85 mm** (84 à 86 mm). Sans ce kit : partir de 0,35 m, ruban à 65 mm, couper à 110 mm | 1 morceau, côté connecteur | F1 |
 
 **Dans cet ordre :** souder les fils sur la carte 12 V, les passer dans le tube DEC, enfiler 40 mm de gaine tressée, la moitié dans le tube, poser le ruban jaune, couper les fils, enfiler la gaine thermorétractable, puis souder la XT30. Les cartes ne passent pas dans le tube.
 
-**Avant de tirer le tiroir,** débranchez l'alimentation et libérez les fils : il faut 25 mm de course, et les fils attachés ne la donnent pas. Voir [Sortir le tiroir](../saddle/README.fr.md#sortir-le-tiroir-avec-le-kit-v21), dans le guide v2.2.
+**Avant de tirer le tiroir,** débranchez l'alimentation et libérez les fils : il faut 25 mm de course, et les fils attachés ne la donnent pas. Voir [Sortir le tiroir](../saddle/README.fr.md#sortir-le-tiroir-avec-le-kit-alimentation), dans le guide du kit Platine.
 
-### Platine, USB (kit v2.2)
+### Platine, USB (kit Platine)
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
 |---|---|---|---|---|---|---|
@@ -212,9 +212,9 @@ Entre les colliers longs et l'adaptateur, le câble n'a aucun mou : coupez les 
 | 30 | coaxial, fourni | antenne GPS : fixé à l'antenne | JP1 : clipser U.FL avant le module Wi-Fi | câble de l'antenne : 100 mm selon le distributeur | aucun | signal |
 | 31 | coaxial, fourni | prise SMA : écrou SMA | module Wi-Fi : clipser U.FL sur le module, pas sur JP1 | câble C16 : 150 mm, tout fait | aucun | signal |
 
-Avec le nouveau moteur AD du kit v2.3, les couleurs des fils 20 à 23 peuvent être différentes. Repérez ses deux bobines au multimètre, comme dans [son guide](../quiet/README.fr.md#remplacer-le-moteur-ad) : l'une va sur les contacts 1 et 2 de MOT1, l'autre sur les contacts 3 et 4.
+Avec le nouveau moteur AD du kit Silence, les couleurs des fils 20 à 23 peuvent être différentes. Repérez ses deux bobines au multimètre, comme dans [son guide](../quiet/README.fr.md#remplacer-le-moteur-ad) : l'une va sur les contacts 1 et 2 de MOT1, l'autre sur les contacts 3 et 4.
 
-### Câble de IN1 vers la XT30 (kit v2.2 sans le kit v2.1)
+### Câble de IN1 vers la XT30 (kit Platine sans le kit Alimentation)
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
 |---|---|---|---|---|---|---|
@@ -226,18 +226,18 @@ Avec le nouveau moteur AD du kit v2.3, les couleurs des fils 20 à 23 peuvent ê
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
 |---|---|---|---|---|---|---|
-| 35 | couleur à confirmer, taille à confirmer | ancienne platine, H1, contact 4 | fiche de IN1, contact 2 | existant. Avec le kit v2.1 : ruban jaune à **47 mm** de la face de la poulie DEC, couper à **90 mm**. Voir l'avertissement sous le tableau | – | F1, en ligne, à ajouter |
-| 36 | couleur à confirmer, taille à confirmer | ancienne platine, H1, contact 1 | fiche de IN1, contact 1 | existant. Avec le kit v2.1 : ruban jaune à **47 mm** de la face de la poulie DEC, couper à **90 mm**. Voir l'avertissement sous le tableau | – | F1 |
+| 35 | couleur à confirmer, taille à confirmer | ancienne platine, H1, contact 4 | fiche de IN1, contact 2 | existant. Avec le kit Alimentation : ruban jaune à **47 mm** de la face de la poulie DEC, couper à **90 mm**. Voir l'avertissement sous le tableau | – | F1, en ligne, à ajouter |
+| 36 | couleur à confirmer, taille à confirmer | ancienne platine, H1, contact 1 | fiche de IN1, contact 1 | existant. Avec le kit Alimentation : ruban jaune à **47 mm** de la face de la poulie DEC, couper à **90 mm**. Voir l'avertissement sous le tableau | – | F1 |
 | 37 | couleur à confirmer, taille à confirmer | ancienne platine, H1, contact 2 | adaptateur PCB09, `GND` | existant, à mesurer | – | pas de fusible : si le fil 36 casse, le courant de la platine passe par ici |
 | 38 | bleu, taille à confirmer | ancienne platine, H1, contact 3 | adaptateur PCB09, `D+` | existant, à mesurer | – | signal |
 | 39 | jaune, taille à confirmer | ancienne platine, H1, contact 6 | adaptateur PCB09, `D-` | existant, à mesurer | – | signal |
 | 40 | couleur à confirmer, taille à confirmer | ancienne platine, H1, contact 5 | adaptateur PCB09, `V.USB` | existant, à mesurer | – | pas de fusible : seul l'ordinateur limite le courant |
 
-**Ces fils frottent** sur le bord de l'alésage de la poulie DEC, à toutes les longueurs (calculé). Nous vous conseillons le kit v2.2. Sinon, mettez une gaine tressée sur les fils 35 et 36 dans tout l'arbre, et regardez-les régulièrement.
+**Ces fils frottent** sur le bord de l'alésage de la poulie DEC, à toutes les longueurs (calculé). Nous vous conseillons le kit Platine. Sinon, mettez une gaine tressée sur les fils 35 et 36 dans tout l'arbre, et regardez-les régulièrement.
 
-Avec le kit v2.1, les fils 35 et 36 ne vont plus à la fiche de IN1 : ils se terminent sur la XT30U-M de la paire PLATINE, et F1 est sur la carte à fusibles.
+Avec le kit Alimentation, les fils 35 et 36 ne vont plus à la fiche de IN1 : ils se terminent sur la XT30U-M de la paire PLATINE, et F1 est sur la carte à fusibles.
 
-### Capteurs de position home (kit v2.5, facultatif)
+### Capteurs de position home (kit Home, facultatif)
 
 | N° | Fil | De | À | Couper à | Gaine thermo | Fusible |
 |---|---|---|---|---|---|---|
@@ -252,7 +252,7 @@ Coupez la fiche à un bout de chaque câble et gardez 250 mm pour AD, 200 mm p
 
 **Total des longueurs à couper,** sans réserve. Les 14 AWG sont pour le câble d'alimentation :
 
-| Fil | v2.1 seul | v2.2 seul, sans les fils 32 à 34 | v2.1 + v2.2 |
+| Fil | Kit Alimentation seul | Kit Platine seul, sans les fils 32 à 34 | Alimentation + Platine |
 |---|---|---|---|
 | 14 AWG, rouge | 1,5 m au plus | – | 1,5 m au plus |
 | 14 AWG, noir | 1,5 m au plus | – | 1,5 m au plus |
@@ -393,35 +393,35 @@ Coupez la fiche à un bout de chaque câble et gardez 250 mm pour AD, 200 mm p
 | bout carré | +12 V | 13, rouge |
 | bout biseauté | masse | 14, noir |
 
-**Carte 12 V de la platine v2.2**<br>trous de 2,0 mm, fils soudés. Vu : dessus, bord avant (prises) vers vous.
+**Carte 12 V de la nouvelle platine**<br>trous de 2,0 mm, fils soudés. Vu : dessus, bord avant (prises) vers vous.
 
 | Contact | Signal | Fil |
 |---|---|---|
 | W1, à gauche | +12 V | 13, rouge |
 | W2, à droite | masse | 14, noir |
 
-**Sortie XT60 de la platine v2.2 (J2)**<br>XT60PW-F, femelle. Vu : de l'extérieur.
+**Sortie XT60 de la nouvelle platine (J2)**<br>XT60PW-F, femelle. Vu : de l'extérieur.
 
 | Contact | Signal | Fil |
 |---|---|---|
 | bout carré, à gauche | +12 V | – |
 | bout arrondi, à droite | masse | – |
 
-**Jack J3 de la platine v2.2**<br>5,5 × 2,1 mm, 4 A au plus. Vu : de l'extérieur, à côté de la XT60.
+**Jack J3 de la nouvelle platine**<br>5,5 × 2,1 mm, 4 A au plus. Vu : de l'extérieur, à côté de la XT60.
 
 | Contact | Signal | Fil |
 |---|---|---|
 | centre | +12 V | – |
 | corps | masse | – |
 
-**Jack J4 de la platine v2.2**<br>5,5 × 2,1 mm, 4 A au plus. Vu : de l'extérieur, au bout à droite.
+**Jack J4 de la nouvelle platine**<br>5,5 × 2,1 mm, 4 A au plus. Vu : de l'extérieur, au bout à droite.
 
 | Contact | Signal | Fil |
 |---|---|---|
 | centre | +12 V | – |
 | corps | masse | – |
 
-**Carte USB de la platine v2.2**<br>trous de 0,9 mm, au pas de 2,0 mm, fils soudés. Vu : composants vers vous, prise USB-C devant, rangée de pastilles à gauche.
+**Carte USB de la nouvelle platine**<br>trous de 0,9 mm, au pas de 2,0 mm, fils soudés. Vu : composants vers vous, prise USB-C devant, rangée de pastilles à gauche.
 
 | Contact | Signal | Fil |
 |---|---|---|
@@ -537,7 +537,7 @@ Rien n'est branché, F1 et F2 sont retirés.
 
 Puis, multimètre sur « diode » : pointe rouge sur `IN` +, pointe noire sur le contact de droite de F1. Attendu : environ 0,4 à 0,7 V, et rien avec les pointes inversées. Cela prouve que le module Pololu est dans le bon sens.
 
-### Platine v2.2, fils USB
+### Nouvelle platine, fils USB
 
 Tiroir encore ouvert, adaptateur soudé, rien n'est branché. Ce sont les seuls contrôles qui montrent deux fils USB échangés.
 
@@ -558,7 +558,7 @@ Tiroir encore ouvert, adaptateur soudé, rien n'est branché. Ce sont les seuls 
 
 La tresse et le fil noir relient les mêmes pastilles : le multimètre ne voit pas si l'un des deux est coupé. Tirez doucement sur chacun.
 
-### Platine v2.2, 12 V
+### Nouvelle platine, 12 V
 
 Tiroir fermé, adaptateur soudé, rien n'est branché.
 
@@ -578,7 +578,7 @@ Tiroir fermé, adaptateur soudé, rien n'est branché.
 | PLATINE, XT30U-M, + | adaptateur PCB09, `GND` | aucun bip |  |
 | PLATINE, XT30U-M, − | adaptateur PCB09, `GND` | aucun bip | ici, les deux masses sont séparées |
 
-### Câble de IN1 vers la XT30 (kit v2.2 sans le kit v2.1)
+### Câble de IN1 vers la XT30 (kit Platine sans le kit Alimentation)
 
 Rien n'est branché, fusible de 3 A en place.
 
@@ -590,7 +590,7 @@ Rien n'est branché, fusible de 3 A en place.
 
 Puis branchez la XT30 et la fiche de IN1, sans l'adaptateur USB. Le centre de la prise jack `DC1` doit biper avec le + de la sortie XT60 de la platine, et son corps avec le −. Ce centre ne doit biper avec aucune pastille de l'adaptateur.
 
-### Platine v2.0 avec sa nouvelle XT30 (kit v2.1 sans le kit v2.2)
+### Platine v2.0 avec sa nouvelle XT30 (kit Alimentation sans le kit Platine)
 
 Rien n'est branché. Pour la monture v2.0 seule, voir le [guide de câblage v2.0](../../mount/wiring.md#saddle-harness) (en anglais).
 
@@ -615,9 +615,9 @@ Rien n'est branché. Pour la monture v2.0 seule, voir le [guide de câblage v2.0
 | adaptateur PCB09, `V.USB` | adaptateur PCB09, `D+` | aucun bip |  |
 | adaptateur PCB09, `V.USB` | adaptateur PCB09, `D-` | aucun bip |  |
 
-### Faisceau complet, kits v2.1 et v2.2
+### Faisceau complet, kits Alimentation et Platine
 
-F1, F2 et F3 sont en place. Tout est branché, sauf l'adaptateur USB, qui reste hors de U13. L'alimentation reste débranchée. À refaire après avoir tourné DEC de −180° à +180°, et juste avant de brancher l'adaptateur : dans le guide v2.2, entre les étapes 29 et 30.
+F1, F2 et F3 sont en place. Tout est branché, sauf l'adaptateur USB, qui reste hors de U13. L'alimentation reste débranchée. À refaire après avoir tourné DEC de −180° à +180°, et juste avant de brancher l'adaptateur : dans le guide du kit Platine, entre les étapes 29 et 30.
 
 | Entre | et | Attendu | Remarque |
 |---|---|---|---|
@@ -638,7 +638,7 @@ F1, F2 et F3 sont en place. Tout est branché, sauf l'adaptateur USB, qui reste 
 
 Avec la platine v2.0, faites les mêmes contrôles sur son jack. Une seule réponse change : le − de la prise bipe avec `GND` de l'adaptateur.
 
-### Capteurs du kit v2.5
+### Capteurs du kit Home
 
 Alimentation débranchée. Chaque câble est soudé sur H1 et enfiché dans sa carte capteur. Touchez les pattes de `J1`, sur la carte capteur.
 
@@ -674,7 +674,7 @@ Si un contact ne bipe pas avec la pastille prévue, les couleurs de ce câble so
 | Point | Ce qu'il faut mesurer ou vérifier |
 |---|---|
 | Forme des fils dans la monture | Calculée pour des fils silicone de 3 mm. Les vôtres peuvent être plus raides ou plus souples. Faites les contrôles : bande de 1 mm au-dessus de la grande poulie AD, bande de papier devant la plaque inférieure, et 3,4 mm environ entre un fil et une poulie. |
-| Fils 13 et 14 sans le kit v2.1 | Les 65 mm et 110 mm n'ont pas de plage calculée. Essayez le chemin avec une ficelle avant de couper. |
+| Fils 13 et 14 sans le kit Alimentation | Les 65 mm et 110 mm n'ont pas de plage calculée. Essayez le chemin avec une ficelle avant de couper. |
 | Câble USB, fils 15 à 19 | À lire sur la fiche du câble acheté : son diamètre (4,7 mm au plus) et la torsion de ±180° qu'il accepte. Sa durée de vie en torsion n'est pas connue : regardez-le chaque année. |
 | Fils 11 et 12 | Leur chemin est calculé, pas leur forme : 100 mm de fil sous tension, avec les condensateurs. Vérifiez qu'ils restent loin de la courroie DEC, plaque supérieure fermée. |
 | IN1 et sa fiche | Référence et courant admis. Ils portent jusqu'à 3 A derrière un fusible de 5 A. Mesurez leur température après une heure à 3 A. |
@@ -686,9 +686,9 @@ Si un contact ne bipe pas avec la pastille prévue, les couleurs de ce câble so
 | Faisceau de la platine v2.0, fils 35 à 40 | Section, longueur, et lequel des fils blanc et noir est le +. Mesurez de la fiche de IN1 au centre du jack de la platine. |
 | Câble de IN1 vers la XT30, fils 32 à 34 | Longueur : à mesurer dans la monture. La taille (18 AWG) et les couleurs sont le choix de ce schéma : deux fils 16 AWG (3,0 mm) sont trop gros pour une fiche au pas de 2,54 mm. |
 | Câble d'alimentation à fiche jack, et adaptateur vers la XT60 | Section du fil : aucun guide ne la donne. Le fil doit supporter plus que son fusible de 5 A. |
-| Ancienne bride v2.0 (PCB08) | Son câble vers la carte principale n'est documenté nulle part. Le kit v2.1 le supprime. |
+| Ancienne bride v2.0 (PCB08) | Son câble vers la carte principale n'est documenté nulle part. Le kit Alimentation le supprime. |
 | Masse et métal de la monture | La masse de la carte principale touche peut-être le métal par ses vis. Mesurez entre la broche 1 de IN1 et du métal nu, alimentation débranchée. |
-| Fil 16, masse USB | Aucun fusible ne le protège si le fil 14 casse : le courant de la platine peut alors passer par ce fil fin. Le guide v2.2 donne le contrôle à refaire chaque année. |
+| Fil 16, masse USB | Aucun fusible ne le protège si le fil 14 casse : le courant de la platine peut alors passer par ce fil fin. Le guide du kit Platine donne le contrôle à refaire chaque année. |
 | Courbes serrées | Rayons calculés : environ 4 mm pour le fil 6 derrière la prise XT60 (pliez-le avant de le souder, ne tirez plus dessus ensuite), 7 mm pour le fil 4, 6 à 8 mm pour le câble USB dans sa boucle. Aux bouts de ENTRÉE et de PLATINE, les fils tournent plus court que 4 fois leur diamètre : gardez les gaines courtes, et vérifiez que la plaque inférieure n'appuie pas dessus. |
 
 Les dessins et les tableaux de cette page viennent d'une seule table de données : [kits/wiring/source](source/README.md) (en anglais). Pour corriger une valeur, changez-la là.

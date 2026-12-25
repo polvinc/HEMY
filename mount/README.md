@@ -17,18 +17,18 @@ Follow these guides in order.
 
 ## Upgrade a v2.0 mount
 
-The kits bolt onto an existing v2.0 mount. You can fit one without the others, except v2.5. They are designed and calculated, but not built or tested yet. Start with the [overview of the kits](../kits/README.md).
+The kits bolt onto an existing v2.0 mount. You can fit one without the others, except the Homing kit. They are designed and calculated, but not built or tested yet. Start with the [overview of the kits](../kits/README.md).
 
 | Kit | What it changes | Guide |
 |---|---|---|
-| v2.1 | New RA base flange with a high-current power inlet, and fuses | [English](../kits/power/README.md) – [français](../kits/power/README.fr.md) |
-| v2.2 | New dovetail saddle with better connectors | [English](../kits/saddle/README.md) – [français](../kits/saddle/README.fr.md) |
-| v2.3 | Quieter slews: settings, optional motor and damping | [English](../kits/quiet/README.md) – [français](../kits/quiet/README.fr.md) |
-| v2.4 | New alt/az base for polar alignment, by hand or with two motors | [English](../polar-base/README.md) – [français](../polar-base/README.fr.md)<br>Motor controller: [English](../polar-base/controller.md) – [français](../polar-base/controller.fr.md)<br>Its firmware: [English](../polar-base/firmware/README.md) – [français](../polar-base/firmware/README.fr.md)<br>Tripod adapter, Vixen option, home-made nut and pin: [English](../polar-base/options.md) – [français](../polar-base/options.fr.md) |
-| v2.5 | Home sensors on both axes. Needs v2.1 and v2.2 | [English](../kits/homing/README.md) – [français](../kits/homing/README.fr.md) |
-| v2.6 | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | [English](../kits/counterweight/README.md) – [français](../kits/counterweight/README.fr.md) |
+| Power kit | New RA base flange with a high-current power inlet, and fuses | [English](../kits/power/README.md) – [français](../kits/power/README.fr.md) |
+| Saddle kit | New dovetail saddle with better connectors | [English](../kits/saddle/README.md) – [français](../kits/saddle/README.fr.md) |
+| Quiet kit | Quieter slews: settings, optional motor and damping | [English](../kits/quiet/README.md) – [français](../kits/quiet/README.fr.md) |
+| Polar Base | New alt/az base for polar alignment, by hand or with two motors | [English](../polar-base/README.md) – [français](../polar-base/README.fr.md)<br>Motor controller: [English](../polar-base/controller.md) – [français](../polar-base/controller.fr.md)<br>Its firmware: [English](../polar-base/firmware/README.md) – [français](../polar-base/firmware/README.fr.md)<br>Tripod adapter, Vixen option, home-made nut and pin: [English](../polar-base/options.md) – [français](../polar-base/options.fr.md) |
+| Homing kit | Home sensors on both axes. Needs the Power and Saddle kits | [English](../kits/homing/README.md) – [français](../kits/homing/README.fr.md) |
+| Counterweight kit | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | [English](../kits/counterweight/README.md) – [français](../kits/counterweight/README.fr.md) |
 
-Every wire of kits v2.1 and v2.2, with its length and its pins, is on the wiring diagram: [English](../kits/wiring/README.md) – [français](../kits/wiring/README.fr.md). To print it: [PDF in English](../kits/wiring/wiring-diagram.pdf) – [PDF en français](../kits/wiring/wiring-diagram.fr.pdf).
+Every wire of the Power and Saddle kits, with its length and its pins, is on the wiring diagram: [English](../kits/wiring/README.md) – [français](../kits/wiring/README.fr.md). To print it: [PDF in English](../kits/wiring/wiring-diagram.pdf) – [PDF en français](../kits/wiring/wiring-diagram.fr.pdf).
 
 ## Hardware files, v2.0
 
@@ -46,21 +46,21 @@ Prototypes: never made, never tested.
 
 | Files | Contents |
 |---|---|
-| [kits/power/step](../kits/power/step) | Kit v2.1: base flange, cable tube, connector cover, inlet fuse box with its roof and its cap, two sizes of the cradle of the fuse board, wire guard, two spacers for the assembly, insulating sheet, complete kit |
-| [kits/power/drawings](../kits/power/drawings) | Kit v2.1: two-page plan of the base flange for the workshop, in English and in French |
-| [kits/power/boards](../kits/power/boards/README.md) | Kit v2.1: fuse board, small board of the inlet fuse, and IN1 plug board |
-| [kits/saddle/step](../kits/saddle/step) | Kit v2.2: saddle, stop plate, cable tube, trial tube, connector drawer, complete kit |
-| [kits/saddle/drawings](../kits/saddle/drawings) | Kit v2.2: two-page plan of the saddle for the workshop, in English and in French |
-| [kits/saddle/boards](../kits/saddle/boards/README.md) | Kit v2.2: 12 V board and USB board of the saddle, and link board (also for v2.5) |
-| [polar-base/step](../polar-base/step) | Kit v2.4: all parts of the base, of the motor kit and of the options, and two assemblies |
-| [polar-base/drawings](../polar-base/drawings) | Kit v2.4: one PDF drawing for each machined part. Always send it with the STEP file |
-| [polar-base/stl](../polar-base/stl) | Kit v2.4: printed parts |
-| [polar-base/cad](../polar-base/cad/README.md) | Kit v2.4: source of the 3D model, with every dimension and calculation |
-| [kits/homing/step](../kits/homing/step) | Kit v2.5: flags, sensor brackets, clamp bar, gauge, complete kit |
-| [kits/homing/boards](../kits/homing/boards/README.md) | Kit v2.5: home sensor boards |
-| [kits/counterweight/step](../kits/counterweight/step) | Kit v2.6: counterweight plate, with and without its text, complete kit, and the volume to keep free around the mount |
-| [kits/counterweight/drawings](../kits/counterweight/drawings) | Kit v2.6: drawing of the plate for the workshop, in English and in French |
-| [kits/wiring/source](../kits/wiring/source/README.md) | Kits v2.1 and v2.2: source of the wiring diagram |
+| [kits/power/step](../kits/power/step) | Power kit: base flange, cable tube, connector cover, inlet fuse box with its roof and its cap, two sizes of the cradle of the fuse board, wire guard, two spacers for the assembly, insulating sheet, complete kit |
+| [kits/power/drawings](../kits/power/drawings) | Power kit: two-page plan of the base flange for the workshop, in English and in French |
+| [kits/power/boards](../kits/power/boards/README.md) | Power kit: fuse board, small board of the inlet fuse, and IN1 plug board |
+| [kits/saddle/step](../kits/saddle/step) | Saddle kit: saddle, stop plate, cable tube, trial tube, connector drawer, complete kit |
+| [kits/saddle/drawings](../kits/saddle/drawings) | Saddle kit: two-page plan of the saddle for the workshop, in English and in French |
+| [kits/saddle/boards](../kits/saddle/boards/README.md) | Saddle kit: 12 V board and USB board of the saddle, and link board (also for the Homing kit) |
+| [polar-base/step](../polar-base/step) | Polar Base: all parts of the base, of the motor kit and of the options, and two assemblies |
+| [polar-base/drawings](../polar-base/drawings) | Polar Base: one PDF drawing for each machined part. Always send it with the STEP file |
+| [polar-base/stl](../polar-base/stl) | Polar Base: printed parts |
+| [polar-base/cad](../polar-base/cad/README.md) | Polar Base: source of the 3D model, with every dimension and calculation |
+| [kits/homing/step](../kits/homing/step) | Homing kit: flags, sensor brackets, clamp bar, gauge, complete kit |
+| [kits/homing/boards](../kits/homing/boards/README.md) | Homing kit: home sensor boards |
+| [kits/counterweight/step](../kits/counterweight/step) | Counterweight kit: counterweight plate, with and without its text, complete kit, and the volume to keep free around the mount |
+| [kits/counterweight/drawings](../kits/counterweight/drawings) | Counterweight kit: drawing of the plate for the workshop, in English and in French |
+| [kits/wiring/source](../kits/wiring/source/README.md) | Power and Saddle kits: source of the wiring diagram |
 
 ## Background
 
@@ -75,15 +75,15 @@ Prototypes: never made, never tested.
 
 Do this **without a telescope**, once the mount is assembled, wired and flashed.
 
-1. Check the power supply: 12 V, correct polarity. Never use more than 19 V, or 15 V with a v2.1 or v2.2 kit.
+1. Check the power supply: 12 V, correct polarity. Never use more than 19 V, or 15 V with a Power or Saddle kit.
 2. Switch the mount on.
 3. Connect to it by Wi-Fi or by USB. Use one USB socket at a time.
 4. Wait for the date and time. They come from the GPS or from your app. Until then the mount refuses to move: this is normal.
 5. Send `:GX97#` to read the slew speed. The answer must be `2.0#` (degrees per second). If it is not, an older value is still in memory: send `:SX93,3#`, then check again.
-6. Put the mount in its home position: saddle above the mount, its groove pointing at the celestial pole. In the OnStep web page, click **Home (Reset)**, or send `:hF#`. With [kit v2.5](../kits/homing/README.md#6-check-the-flags), follow its guide instead.
+6. Put the mount in its home position: saddle above the mount, its groove pointing at the celestial pole. In the OnStep web page, click **Home (Reset)**, or send `:hF#`. With the [Homing kit](../kits/homing/README.md#6-check-the-flags), follow its guide instead.
 7. Start tracking. This switches the motors on, and you should hear the RA brake release. Before that, the direction buttons do nothing.
 8. Move RA slowly in both directions, then DEC. The right axis must move, in the right direction, and stop when you release the button.
-9. Slew each axis at full speed and watch the cables. The RA software limits are ±180° in hour angle, so they still leave 270° on one side of home and do not protect the cables on that side. With kit v2.1, set `HEMY_KIT_BASE_FLANGE` to `ON`. In all cases, keep the meridian limits at 15° or less, never more: they are what stops RA first, about 105° from home with the standard 15°.
+9. Slew each axis at full speed and watch the cables. The RA software limits are ±180° in hour angle, so they still leave 270° on one side of home and do not protect the cables on that side. With the Power kit, set `HEMY_KIT_POWER` to `ON`. In all cases, keep the meridian limits at 15° or less, never more: they are what stops RA first, about 105° from home with the standard 15°.
 10. Switch the mount off. The RA brake must hold the axis. DEC has no brake: only friction holds it.
 
 The holding torque of the RA brake has not been measured yet. The test to do is described in the [improvement notes](../engineering/PROPOSITIONS.md) (item S2, in French). Until it is done, keep to the [payload limit](../README.md#limits-and-safety).
@@ -95,7 +95,7 @@ The holding torque of the RA brake has not been measured yet. The test to do is 
 3. Put the mount in its home position: telescope above the mount, pointing at the celestial pole.
 4. Hold the tube and switch the mount on. The RA brake may release for about 1.5 s at that moment (calculated), and DEC has no brake at all.
 5. Wait for the date and time.
-6. In the OnStep web page, click **Home (Reset)**. The mount restores its last known position, and that position is wrong if you turned an axis by hand. With kit v2.5, start tracking and click **Find Home** instead: see [Every night](../kits/homing/README.md#every-night).
+6. In the OnStep web page, click **Home (Reset)**. The mount restores its last known position, and that position is wrong if you turned an axis by hand. With the Homing kit, start tracking and click **Find Home** instead: see [Every night](../kits/homing/README.md#every-night).
 7. Start tracking, or launch a first goto. Hold the tube until the motors are on: DEC has no brake.
 
 If the stars drift steadily in RA, by about 9 arcmin per hour without guiding, your reducers may have a true ratio of 101:1 instead of 100:1. The [engineering notes](../engineering/README.md) explain how to check it and which settings to change (item 2, in French).

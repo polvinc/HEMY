@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the link board (kits v2.2 and v2.5) from its schematic: linkboard.kicad_pcb.
+"""Rebuild the link board (Saddle and Homing kits) from its schematic: linkboard.kicad_pcb.
 
 PROTOTYPE: this board has never been made or tested.
 

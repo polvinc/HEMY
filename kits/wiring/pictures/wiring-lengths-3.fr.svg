@@ -35,7 +35,7 @@
 <rect x="446.181" y="186.82" width="75.2835" height="15.34" rx="2" fill="#fff"/>
 <text x="449.2" y="198" font-size="13" fill="#1a1a1a">ruban blanc</text>
 <path d="M8 206 L892 206" fill="none" stroke="#c9ced3" stroke-width="1"/>
-<text x="183.3" y="241" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Tube DEC, avec le v2.1</text>
+<text x="183.3" y="241" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Tube DEC, avec kit Alim.</text>
 <text x="183.3" y="258" font-size="13" text-anchor="end" fill="#1a1a1a">fils 13 et 14, platine</text>
 <rect x="193.291" y="215.386" width="90.7087" height="61.2283" rx="0" fill="#e6f0fb" stroke="#1f5fd0" stroke-width="1.6"/>
 <rect x="193.291" y="220.299" width="90.7087" height="51.4016" rx="0" fill="#fff"/>
@@ -62,7 +62,7 @@
 <rect x="457.52" y="266.82" width="76.0261" height="15.34" rx="2" fill="#fff"/>
 <text x="460.5" y="278" font-size="13" fill="#1a1a1a">ruban jaune</text>
 <path d="M8 286 L892 286" fill="none" stroke="#c9ced3" stroke-width="1"/>
-<text x="183.3" y="321" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Tube DEC, sans le v2.1</text>
+<text x="183.3" y="321" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Tube DEC, sans kit Alim.</text>
 <text x="183.3" y="338" font-size="13" text-anchor="end" fill="#1a1a1a">fils 13 et 14, platine</text>
 <rect x="193.291" y="295.386" width="90.7087" height="61.2283" rx="0" fill="#e6f0fb" stroke="#1f5fd0" stroke-width="1.6"/>
 <rect x="193.291" y="300.299" width="90.7087" height="51.4016" rx="0" fill="#fff"/>
@@ -91,7 +91,7 @@
 <rect x="540.669" y="346.82" width="76.0261" height="15.34" rx="2" fill="#fff"/>
 <text x="543.7" y="358" font-size="13" fill="#1a1a1a">ruban jaune</text>
 <path d="M8 366 L892 366" fill="none" stroke="#c9ced3" stroke-width="1"/>
-<text x="183.3" y="401" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Platine v2.0, avec le v2.1</text>
+<text x="183.3" y="401" font-size="13" text-anchor="end" font-weight="bold" fill="#1a1a1a">Platine v2.0, kit Alim.</text>
 <text x="183.3" y="418" font-size="13" text-anchor="end" fill="#1a1a1a">fils 35 et 36, sans tube</text>
 <rect x="193.291" y="375.386" width="90.7087" height="61.2283" rx="0" fill="#f0b9b9" stroke="#a02c2c" stroke-width="1.4"/>
 <rect x="193.291" y="394.283" width="430.866" height="11.3386" rx="0" fill="#d8232a" stroke="#111" stroke-width="0.8"/>

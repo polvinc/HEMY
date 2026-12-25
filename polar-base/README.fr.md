@@ -1,4 +1,4 @@
-# Kit v2.4 – base alt/az pour la mise en station
+# Base polaire – base alt/az pour la mise en station
 
 *[In English](README.md) · [Tous les kits](../kits/README.fr.md)*
 
@@ -64,7 +64,7 @@ Cette base se place entre le trépied et la monture. Elle incline et tourne tout
 | Latitude en dessous de 20° ou au-dessus de 65° | Non |
 | Hémisphère sud | Sur cette page, « nord » veut dire « vers le pôle ». Pointez la base vers le pôle sud : l'est et l'ouest s'échangent alors. Pas étudié en détail |
 | HEMY avec la bride v2.0 | Oui, vissée directement |
-| HEMY avec la [bride v2.1](../kits/power/README.fr.md) | Oui. Son câble d'alimentation ne peut pas descendre tout droit : faites-le passer par le côté nord-ouest |
+| HEMY avec la [nouvelle bride](../kits/power/README.fr.md) | Oui. Son câble d'alimentation ne peut pas descendre tout droit : faites-le passer par le côté nord-ouest |
 | Vous voulez une queue d'aronde Vixen, pour enlever la monture rapidement | Possible avec l'[option Vixen](options.fr.md#option-vixen), **10 kg de matériel au plus**. Vissée, la monture est plus rigide, plus basse, et cela ne coûte rien |
 
 La monture se pose sur la base par sa bride. La plaque Vixen de la monture v2.0 ne sert pas : gardez-la.
@@ -127,17 +127,17 @@ Neuf pièces. Commandez-en une de chaque. **Finition : brut d'usinage.** Envoyez
 
 | N° | Pièce | Matière, taille du brut | Fichiers |
 |---|---|---|---|
-| B01 | Plaque de trépied | 6061-T6, 132 × 155 × 15 mm | [STEP](step/HEMY2.4%20-%20Tripod%20plate.step) · [plan](drawings/HEMY2.4%20-%20Tripod%20plate.pdf) |
-| B02 | Plaque d'azimut | 6061-T6, 111 × 156 × 12 mm | [STEP](step/HEMY2.4%20-%20Azimuth%20plate.step) · [plan](drawings/HEMY2.4%20-%20Azimuth%20plate.pdf) |
-| B03E | Joue est | 6061-T6, 131,5 × 77 × 15 mm | [STEP](step/HEMY2.4%20-%20Cheek%20east.step) · [plan](drawings/HEMY2.4%20-%20Cheek%20east.pdf) |
-| B03W | Joue ouest | 6061-T6, 149 × 56 × 15 mm | [STEP](step/HEMY2.4%20-%20Cheek%20west.step) · [plan](drawings/HEMY2.4%20-%20Cheek%20west.pdf) |
-| B04 | Berceau | 6061-T6, un bloc de 80 × 121 × 44,6 mm | [STEP](step/HEMY2.4%20-%20Cradle.step) · [plan](drawings/HEMY2.4%20-%20Cradle.pdf) |
-| B05 | Traverse | 6061-T6, 78,6 × 42 × 12 mm | [STEP](step/HEMY2.4%20-%20Yoke.step) · [plan](drawings/HEMY2.4%20-%20Yoke.pdf) |
-| B06 | Moyeu d'altitude | laiton H59 ou CuZn39Pb3, barre de 26 mm, 54 mm de long | sans les traits de scie, à faire à la maison : [STEP](step/HEMY2.4%20-%20Altitude%20hub.step) · [plan](drawings/HEMY2.4%20-%20Altitude%20hub.pdf)<br>fini : [STEP](step/HEMY2.4%20-%20Altitude%20hub%20%28with%20saw%20cuts%29.step) · [plan](drawings/HEMY2.4%20-%20Altitude%20hub%20%28with%20saw%20cuts%29.pdf) |
-| B07 | Tourillon | même laiton, barre de 14 mm, 27,5 mm de long | [STEP](step/HEMY2.4%20-%20Cross%20pin.step) · [plan](drawings/HEMY2.4%20-%20Cross%20pin.pdf) |
-| B08 | Écrou d'azimut | même laiton, barre de 22 mm, 20,3 mm de long | sans la fente, à faire à la maison : [STEP](step/HEMY2.4%20-%20Azimuth%20cross%20nut.step) · [plan](drawings/HEMY2.4%20-%20Azimuth%20cross%20nut.pdf)<br>fini : [STEP](step/HEMY2.4%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.step) · [plan](drawings/HEMY2.4%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.pdf) |
+| B01 | Plaque de trépied | 6061-T6, 132 × 155 × 15 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Tripod%20plate.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Tripod%20plate.pdf) |
+| B02 | Plaque d'azimut | 6061-T6, 111 × 156 × 12 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Azimuth%20plate.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Azimuth%20plate.pdf) |
+| B03E | Joue est | 6061-T6, 131,5 × 77 × 15 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Cheek%20east.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Cheek%20east.pdf) |
+| B03W | Joue ouest | 6061-T6, 149 × 56 × 15 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Cheek%20west.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Cheek%20west.pdf) |
+| B04 | Berceau | 6061-T6, un bloc de 80 × 121 × 44,6 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Cradle.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Cradle.pdf) |
+| B05 | Traverse | 6061-T6, 78,6 × 42 × 12 mm | [STEP](step/HEMY%20Polar%20Base%20-%20Yoke.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Yoke.pdf) |
+| B06 | Moyeu d'altitude | laiton H59 ou CuZn39Pb3, barre de 26 mm, 54 mm de long | sans les traits de scie, à faire à la maison : [STEP](step/HEMY%20Polar%20Base%20-%20Altitude%20hub.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Altitude%20hub.pdf)<br>fini : [STEP](step/HEMY%20Polar%20Base%20-%20Altitude%20hub%20%28with%20saw%20cuts%29.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Altitude%20hub%20%28with%20saw%20cuts%29.pdf) |
+| B07 | Tourillon | même laiton, barre de 14 mm, 27,5 mm de long | [STEP](step/HEMY%20Polar%20Base%20-%20Cross%20pin.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Cross%20pin.pdf) |
+| B08 | Écrou d'azimut | même laiton, barre de 22 mm, 20,3 mm de long | sans la fente, à faire à la maison : [STEP](step/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut.pdf)<br>fini : [STEP](step/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.pdf) |
 
-La [base complète à la main](step/HEMY2.4%20-%20Assembly%2048%20deg,%20by%20hand.step) et [avec le kit moteurs](step/HEMY2.4%20-%20Assembly%2048%20deg,%20with%20motor%20kit.step) s'y trouvent aussi. Le [modèle CAO source](cad/README.md) (en anglais) donne toutes les cotes.
+La [base complète à la main](step/HEMY%20Polar%20Base%20-%20Assembly%2048%20deg,%20by%20hand.step) et [avec le kit moteurs](step/HEMY%20Polar%20Base%20-%20Assembly%2048%20deg,%20with%20motor%20kit.step) s'y trouvent aussi. Le [modèle CAO source](cad/README.md) (en anglais) donne toutes les cotes.
 
 <a name="pieces-imprimees"></a>
 
@@ -282,9 +282,9 @@ Avec une perceuse à colonne, vous pouvez aussi [tirer l'écrou B08 et le touril
 
 1. **Quatre rondelles de la couronne, tirées de coussinets à collerette (H04).** Pas besoin de tour ni de perceuse. Tenez le **tube** du coussinet dans les mordaches tendres, la collerette juste à l'extérieur. Sciez le tube au ras de la collerette. Posez la collerette, **face grise de glissement en bas**, sur du papier propre posé sur une planche plane. Limez jusqu'à ce que la lime touche tout juste le dos de la collerette sur tout le tour : il ne doit rien rester du tube. Cassez l'arête intérieure. Ne poncez, ne rayez et ne graissez jamais la face grise.
 2. **Moyeu B06, deux traits de scie en croix.** Tenez-le par son bout de 16 mm dans les mordaches tendres, bout fin en haut. Une lame de scie à métaux, 1,0 mm de large. Deux traits en travers du bout, à l'équerre l'un de l'autre, 8,6 mm de profondeur. Ne mettez **rien** dans le taraudage. Ébavurez, puis passez une fois le taraud M6 à la main.
-3. **Écrou B08, fente et vis de pincement.** Suivez le plan [avec la fente](drawings/HEMY2.4%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.pdf), même si vous avez commandé la pièce sans la fente : lui seul donne la place de la vis de pincement, à 17,2 mm au-dessus de la face inférieure. Sciez la fente avec **deux lames de scie à métaux côte à côte** (1,5 mm), le long du taraudage transversal, depuis le haut jusqu'à 1,1 mm au-dessus de la collerette (15 mm de profondeur). Limez le petit méplat, 1 mm de profondeur, du côté sud. Au support de perceuse, percez à 2,5 mm de part en part, puis à 3,4 mm dans la moitié sud seulement. Taraudez M3 dans la moitié nord. Il ne reste que 1,4 mm de métal à côté du taraudage M6 : ne percez pas cela à main levée. Nettoyez le taraudage M6 avec le taraud.
+3. **Écrou B08, fente et vis de pincement.** Suivez le plan [avec la fente](drawings/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut%20%28with%20slit%29.pdf), même si vous avez commandé la pièce sans la fente : lui seul donne la place de la vis de pincement, à 17,2 mm au-dessus de la face inférieure. Sciez la fente avec **deux lames de scie à métaux côte à côte** (1,5 mm), le long du taraudage transversal, depuis le haut jusqu'à 1,1 mm au-dessus de la collerette (15 mm de profondeur). Limez le petit méplat, 1 mm de profondeur, du côté sud. Au support de perceuse, percez à 2,5 mm de part en part, puis à 3,4 mm dans la moitié sud seulement. Taraudez M3 dans la moitié nord. Il ne reste que 1,4 mm de métal à côté du taraudage M6 : ne percez pas cela à main levée. Nettoyez le taraudage M6 avec le taraud.
 4. **Vis à couper :** une M6x100 à 90 mm (H16), une M6x20 à 12 mm (H22), une M5x16 à 10 mm et la M3x16 à 10 mm (H23). Vissez d'abord un écrou, coupez, limez le bout, puis dévissez l'écrou : il nettoie le filetage. **La vis d'azimut ne doit pas dépasser 90 mm de long.**
-5. **Feuille de PTFE H03.** Imprimez le [gabarit de découpe](pictures/sliding-sheet.pdf) à 100 % et contrôlez son trait de 100 mm ([fichier STEP](step/HEMY2.4%20-%20Sliding%20sheet%20%28cutting%20pattern%29.step) pour une machine de découpe). Fixez la feuille de PTFE dessus avec du ruban et coupez le long des traits, avec une lame neuve sur une planche tendre. Pas de pli, pas de rayure, pas de graisse.
+5. **Feuille de PTFE H03.** Imprimez le [gabarit de découpe](pictures/sliding-sheet.pdf) à 100 % et contrôlez son trait de 100 mm ([fichier STEP](step/HEMY%20Polar%20Base%20-%20Sliding%20sheet%20%28cutting%20pattern%29.step) pour une machine de découpe). Fixez la feuille de PTFE dessus avec du ruban et coupez le long des traits, avec une lame neuve sur une planche tendre. Pas de pli, pas de rayure, pas de graisse.
 6. **Trois goupilles H20.** Collez-les dans la face supérieure du berceau B04. Elles dépassent de **2,3 mm**.
 7. **Taraudage 3/8"-16** dans B01, si l'atelier ne l'a pas fait : support de perceuse pour engager le taraud bien droit, huile de coupe, un demi-tour en avant, un quart en arrière.
 8. Nettoyez chaque filetage. Enlevez chaque bavure. Essayez tous les ajustements à la main, à sec.
@@ -446,7 +446,7 @@ Si quelque chose claque, glisse ou bouge tout seul, arrêtez. Enlevez la charge 
 
 ## Fixer la base sur le trépied
 
-1. **Un pied du trépied vers le pôle.** La monture penche de ce côté. Le guide du futur kit contrepoids v2.6 demandera le même pied : contrepoids monté et télescope démonté, une poussée d'environ 7 N (0,7 kg) au bout de sa barre peut renverser un trépied léger (calculé).
+1. **Un pied du trépied vers le pôle.** La monture penche de ce côté. Le guide du futur kit Contrepoids demandera le même pied : contrepoids monté et télescope démonté, une poussée d'environ 7 N (0,7 kg) au bout de sa barre peut renverser un trépied léger (calculé).
 2. **En dessous de 30° de latitude, prenez une rallonge de colonne,** pour que le contrepoids reste loin des pieds. Sans contrepoids, vérifiez à la main que ni la monture ni le télescope ne peuvent toucher un pied.
 3. Écartez les pieds à fond, **et sortez-les : n'utilisez jamais cette monture sur des pieds rentrés**, ils sont alors trop près les uns des autres. Mettez la tête du trépied à peu près de niveau : si elle penche, bouger un axe bouge aussi un peu l'autre.
 4. Posez la base sur le trépied, large languette de B01 vers le sud. Serrez la vis centrale 3/8" **avec une clé**, environ 12 N·m. Ajoutez les **trois vis M6** du cercle de 60 mm chaque fois que votre trépied a les trous, 8 N·m chacune. Mettez-les toujours au-dessus de 10 kg : la vis centrale seule ne suffit pas à 15 kg.
@@ -484,10 +484,10 @@ Seulement après la semaine de repos et l'essai de charge. Télescope démonté,
 
 1. Enlevez la plaque Vixen de la bride de la monture. Gardez-la avec ses vis.
 2. Descendez la base **jusqu'à 20° de latitude**, à la main. À la main, il y a alors 70 mm libres sous les six vis. Avec le kit moteurs, 46 mm ou plus. À 48° avec le kit, il n'y a que 22 mm : trop peu pour la clé.
-3. **Dans quel sens :** plaque inférieure de la monture vers le sol, platine en haut. La prise d'alimentation est alors du côté **ouest**. Avec la bride v2.1, le côté gravé `BAS` est en bas. Les six trous vont aussi après un demi-tour : ce sens est faux.
+3. **Dans quel sens :** plaque inférieure de la monture vers le sol, platine en haut. La prise d'alimentation est alors du côté **ouest**. Avec la nouvelle bride, le côté gravé `BAS` est en bas. Les six trous vont aussi après un demi-tour : ce sens est faux.
 4. Posez la bride entre les trois goupilles du berceau. Une deuxième personne tient la monture.
-5. Six vis M5x16 (H23) par le dessous, clé Allen coudée de 4 mm, en croix, **5,5 N·m**, avec du frein-filet moyen et un repère de peinture sur chaque tête : ces six vis portent toute la monture. (Les quatre M5x12 du kit v2.1 n'ont que 4 N·m : elles ont une tête bombée, qui tient moins.) Les six vis entrent de 6,5 mm dans la bride. **N'en mettez jamais de plus longues :** il reste moins de 1 mm de métal à côté d'un des trous.
-6. Bride v2.1 : faites passer le câble XT60 par le côté nord-ouest, pas tout droit vers le bas. Parcourez toute la course de la base en regardant le câble.
+5. Six vis M5x16 (H23) par le dessous, clé Allen coudée de 4 mm, en croix, **5,5 N·m**, avec du frein-filet moyen et un repère de peinture sur chaque tête : ces six vis portent toute la monture. (Les quatre M5x12 du kit Alimentation n'ont que 4 N·m : elles ont une tête bombée, qui tient moins.) Les six vis entrent de 6,5 mm dans la bride. **N'en mettez jamais de plus longues :** il reste moins de 1 mm de métal à côté d'un des trous.
+6. Nouvelle bride : faites passer le câble XT60 par le côté nord-ouest, pas tout droit vers le bas. Parcourez toute la course de la base en regardant le câble.
 7. Remontez la latitude. De 20 à 48°, c'est environ 40 tours de volant.
 
 <a name="mise-en-station"></a>

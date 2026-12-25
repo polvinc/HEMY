@@ -1,4 +1,4 @@
-"""Workshop drawings of HEMY kit v2.4, revision 5: one PDF for each machined part, from the same volume model as the
+"""Workshop drawings of the HEMY Polar Base, revision 5: one PDF for each machined part, from the same volume model as the
 STEP files. Designed and calculated only, never built or tested. A qualified person must check the load-bearing parts
 before anybody makes or uses them.
 
@@ -34,7 +34,7 @@ from OCP.TopExp import TopExp_Explorer
 from build123d.topology import downcast
 import adapters as A, model as M, params as p
 
-DATE, REV = "2026-12-24", "kit v2.4, revision 5"
+DATE, REV = "2026-12-24", "Polar Base, revision 5"
 THICK, THIN, HEAVY = .5, .18, .7  # line widths, mm
 SIZES = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}
 rad = math.radians
@@ -225,7 +225,7 @@ class Sheet:
         s.text(x+w/2, y+41.9, "A qualified person must check this load-bearing design before anybody makes or uses the "
             "part.", 1.9, "c")
         B(x, y+24, x+112, y+40, "PART", s.name.upper(), 4.6, True)
-        B(x+112, y+24, x+w, y+40, "DRAWING NUMBER", "HEMY2.4-"+s.key, 4.2, True)
+        B(x+112, y+24, x+w, y+40, "DRAWING NUMBER", "HEMY-PB-"+s.key, 4.2, True)
         B(x, y+12, x+68, y+24, "MATERIAL", s.material, 2.5)
         B(x+68, y+12, x+112, y+24, "FINISH", s.finish, 2.2 if plain_width(s.finish, 2.2) < 41 else 1.75)
         B(x+112, y+12, x+134, y+24, "SCALE", s.scale, 3.0)
@@ -371,7 +371,7 @@ def pdf(sheets):
     font = lambda n: f"<< /Type /Font /Subtype /Type1 /BaseFont /{n} /Encoding /WinAnsiEncoding >>".encode()
     kids = " ".join(f"{5+2*i} 0 R" for i in range(len(sheets)))
     ob = [b"<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Kids [{kids}] /Count {len(sheets)} >>".encode(),
-        font("Helvetica"), f"<< /Title ({esc(f'HEMY v2.4 {s.name}, drawing HEMY2.4-{s.key}, revision 5')}) /Creator "
+        font("Helvetica"), f"<< /Title ({esc(f'HEMY Polar Base {s.name}, drawing HEMY-PB-{s.key}, revision 5')}) /Creator "
         f"(drawings.py) >>".encode("latin-1")]
     for i, q in enumerate(sheets):
         body = zlib.compress((f"1 J 1 j {k:.6f} 0 0 {k:.6f} 0 0 cm\n"+"\n".join(q.ops)).encode("latin-1"), 9)
@@ -1833,7 +1833,7 @@ def b12():
         notes=[OPTION+"Limit of the Vixen option: 10 kg of equipment.", STEPN,
         "Break all edges 0.2 to 0.4. Chamfer 0.8 × 45° along the two long edges of the wide face.",
         "All positions are measured from the middle of the bar. The counterbores are in the wide face.", POS,
-        "Hole 5 is used only with the mount flange v2.1.", f"Flanks {g(A.ANGLE)}°. Narrow face (top): flat 0.05."])
+        "Hole 5 is used only with the flange of the Power kit.", f"Flanks {g(A.ANGLE)}°. Narrow face (top): flat 0.05."])
     v = View(sh, s, "bottom", (145, 300), 2.0, "VIEW FROM BELOW (WIDE FACE)", taps=taps, label_at=(145, 228))
     a = View(sh, s, "back", (145, 185), 2.0, "SECTION A-A", cut=("Y", 0, 1), taps=taps, label_at=(145, 166), thin=.01)
     e = View(sh, s, ((0, 1, 0), (0, 0, 1)), (320, 190), 2.0, "END VIEW", taps=taps, label_at=(320, 163))
@@ -1879,7 +1879,7 @@ def run(k):
     for s in pages:
         s.place_tags()
         bad += s.check()
-    path = os.path.join(OUT, f"HEMY2.4 - {n}.pdf")
+    path = os.path.join(OUT, f"HEMY Polar Base - {n}.pdf")
     open(path, "wb").write(pdf(pages))
     print("PDF", k, "clean" if not bad else f"{len(bad)} remarks", flush=True)
     for q in bad:

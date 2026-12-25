@@ -32,15 +32,15 @@
 :hC#     //Move to home
 
 */
-// HEMY v2.x kits -------------------------------------------------------------------------------------------------------------------
+// HEMY upgrade kits -------------------------------------------------------------------------------------------------------------------
 // Set these four settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
 // Guides: kits/README.md. These options compile, but they have not been tested on a mount yet.
-#define HEMY_KIT_BASE_FLANGE    OFF              // ON = kit v2.1 fitted: a cable runs in the RA axis, so the RA limits are +/-180 deg, whatever is written below (hour angle; home is at +90). Keep the meridian limits at 15 deg too
+#define HEMY_KIT_POWER          OFF              // ON = Power kit fitted: a cable runs in the RA axis, so the RA limits are +/-180 deg, whatever is written below (hour angle; home is at +90). Keep the meridian limits at 15 deg too
 #define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness and the PCB09 adapter. Read mount/wiring.md first. Leave OFF with the link board
-#define HEMY_KIT_QUIET          0                // Kit v2.3. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
+#define HEMY_KIT_QUIET          0                // Quiet kit. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
                                                  // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
                                                  // NEVER use 2 or 3 with a 0.9 A motor on that axis: 1.68 A would overheat it
-#define HEMY_KIT_HOMING         OFF              // ON = kit v2.5 fitted: one home sensor per axis, wired to H1. NEVER use ON without the sensors: after Home (Reset), "home" could turn both axes about 160 deg the same way
+#define HEMY_KIT_HOMING         OFF              // ON = Homing kit fitted: one home sensor per axis, wired to H1. NEVER use ON without the sensors: after Home (Reset), "home" could turn both axes about 160 deg the same way
 
 // HEMY Config
 #define DRIVER_TMC_STEPPER
@@ -458,8 +458,8 @@
 #define FEATURE8_ON_STATE            HIGH //   HIGH, LOW to invert so "ON" is 0V and "OFF" is Vcc (3.3V usually.)             Adjust
 
 // ---------------------------------------------------------------------------------------------------------------------------------
-// HEMY v2.x kits: values applied by the four HEMY_... settings at the top of this file. Nothing to change here for normal use.
-#if HEMY_KIT_BASE_FLANGE == ON
+// HEMY upgrade kits: values applied by the four HEMY_... settings at the top of this file. Nothing to change here for normal use.
+#if HEMY_KIT_POWER == ON
   #undef  AXIS1_LIMIT_MIN
   #define AXIS1_LIMIT_MIN              -180
   #undef  AXIS1_LIMIT_MAX

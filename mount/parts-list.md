@@ -27,7 +27,7 @@ Everything you need to build one HEMY v2.0 mount: machined parts, printed parts,
 - **Prices** are in US dollars, without shipping or tax. *Unit* is for one piece, *Total* is for one mount. They are the author's estimates from March to June 2025, unless a line says otherwise.
 - **Links** to AliExpress date from 2025. Check the size and the option that you select before you pay.
 - **"To be confirmed"** marks what is not documented yet. If you know the answer, please [tell us](https://github.com/polvinc/HEMY/discussions).
-- **Upgrade kits.** The [v2.x kits](../kits/README.md) replace some of these parts, such as the output flange (A11) or the saddle (A09). They are designed but not built or tested yet. This page describes the v2.0 base mount only.
+- **Upgrade kits.** The [kits](../kits/README.md) replace some of these parts, such as the output flange (A11) or the saddle (A09). They are designed but not built or tested yet. This page describes the v2.0 base mount only.
 
 ## 1. Machined parts (aluminium)
 
@@ -190,7 +190,7 @@ The [wiring guide](wiring.md) shows every connection.
 
 ### Not included
 
-- **Power supply:** 12 V, 3 A or more, with a 5.5 x 2.1 mm plug (a right-angle one if you use PCB08). Add a 5 A fuse on the cable. **19 V is the maximum (15 V with a v2.1 or v2.2 kit), and never use 24 V.** The saddle outlet gives the same voltage as the supply.
+- **Power supply:** 12 V, 3 A or more, with a 5.5 x 2.1 mm plug (a right-angle one if you use PCB08). Add a 5 A fuse on the cable. **19 V is the maximum (15 V with a Power or Saddle kit), and never use 24 V.** The saddle outlet gives the same voltage as the supply.
 - **Alt/az base:** the [HEMY v1 base](../archive/v1/BOM.md), or a commercial base with a Vixen clamp.
 
 ## 5. Screws, nuts and washers

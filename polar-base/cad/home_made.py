@@ -1,4 +1,4 @@
-"""HEMY v2.4 alt/az base: azimuth nut B08 and cross pin B07 made at home from bar, without a lathe, and three printed
+"""HEMY Polar Base: azimuth nut B08 and cross pin B07 made at home from bar, without a lathe, and three printed
 guides, with their dimensions.
 
     python home_made.py                 # checks, then STEP and STL files into the repository
@@ -248,11 +248,11 @@ def main(root):
     for folder in (step, stl):
         folder.mkdir(parents=True, exist_ok=True)
     for name, make in METAL.items():
-        write_step(make(), step / f"HEMY2.4 - {name}.step")
+        write_step(make(), step / f"HEMY Polar Base - {name}.step")
     for name, (make, turn) in GUIDES.items():
         part = make()
-        write_step(part, step / f"HEMY2.4 - {name}.step", exact_edges=False)
-        write_stl(turn * part, stl / f"HEMY2.4 - {name}.stl")
+        write_step(part, step / f"HEMY Polar Base - {name}.step", exact_edges=False)
+        write_stl(turn * part, stl / f"HEMY Polar Base - {name}.stl")
     return all(r[1] for r in res)
 
 

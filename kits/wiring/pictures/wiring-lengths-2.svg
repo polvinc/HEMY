@@ -190,13 +190,15 @@
 <text x="491" y="688.5" font-size="14" font-weight="bold" fill="#1a1a1a">3.4 mm</text>
 <text x="551" y="688.5" font-size="13" fill="#1a1a1a">to the pulleys and belts, over the full travel of both axes</text>
 <text x="491" y="710.5" font-size="14" font-weight="bold" fill="#1a1a1a">3.1 mm</text>
-<text x="551" y="710.5" font-size="13" fill="#1a1a1a">to the DEC disc of kit v2.5 (2.5 mm if the wire is pushed)</text>
-<text x="491" y="732.5" font-size="14" font-weight="bold" fill="#1a1a1a">0.7 mm</text>
-<text x="551" y="732.5" font-size="13" fill="#1a1a1a">to the bottom plate. Slide a strip of paper before you</text>
-<text x="551" y="749.5" font-size="13" fill="#1a1a1a">close it</text>
-<text x="491" y="777.5" font-size="13" fill="#4a4f55">One calculation among others: your wires will take a slightly</text>
-<text x="491" y="794.5" font-size="13" fill="#4a4f55">different shape. Braided sleeves not drawn. In black: the discs of kit</text>
-<text x="491" y="811.5" font-size="13" fill="#4a4f55">v2.5.</text>
+<text x="551" y="710.5" font-size="13" fill="#1a1a1a">to the DEC disc of the Homing kit (2.5 mm if the wire is</text>
+<text x="551" y="727.5" font-size="13" fill="#1a1a1a">pushed)</text>
+<text x="491" y="749.5" font-size="14" font-weight="bold" fill="#1a1a1a">0.7 mm</text>
+<text x="551" y="749.5" font-size="13" fill="#1a1a1a">to the bottom plate. Slide a strip of paper before you</text>
+<text x="551" y="766.5" font-size="13" fill="#1a1a1a">close it</text>
+<text x="491" y="794.5" font-size="13" fill="#4a4f55">One calculation among others: your wires will take a slightly</text>
+<text x="491" y="811.5" font-size="13" fill="#4a4f55">different shape. Braided sleeves not drawn. In black: the discs of the</text>
+<text x="491" y="828.5" font-size="13" fill="#4a4f55">Homing kit.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Lengths 2: the eight wires in place</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Cradle fully in, axes in the home position. To scale, calculated shapes, kits v2.1 and v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Cradle fully in, axes in the home position. To scale, calculated shapes, the Power and</text>
+<text x="14" y="76" font-size="14" fill="#4a4f55">Saddle kits.</text>
 </svg>

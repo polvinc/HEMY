@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Saddle 12 V outlet board, kit v2.2 - PROTOTYPE, never made or tested.
+"""Saddle 12 V outlet board, Saddle kit - PROTOTYPE, never made or tested.
 
 Run with KiCad 10's Python:
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 build.py
@@ -254,7 +254,7 @@ def build():
     if os.path.exists(path): os.remove(path)
     bd = pcbnew.NewBoard(path)
     bd.SetCopperLayerCount(2); ds = bd.GetDesignSettings(); ds.SetBoardThickness(mm(1.6)); ds.m_CopperEdgeClearance = mm(EDGE); ds.SetAuxOrigin(P(0, 0)); ds.SetGridOrigin(P(0, 0))
-    tb = bd.GetTitleBlock(); tb.SetTitle('Saddle 12 V outlet board, kit v2.2'); tb.SetRevision('P1'); tb.SetDate('2026-12-23'); tb.SetComment(0, 'PROTOTYPE - never made or tested'); bd.SetTitleBlock(tb)
+    tb = bd.GetTitleBlock(); tb.SetTitle('Saddle 12 V outlet board, Saddle kit'); tb.SetRevision('P1'); tb.SetDate('2026-12-23'); tb.SetComment(0, 'PROTOTYPE - never made or tested'); bd.SetTitleBlock(tb)
     nets = {}
     def net(n):
         if n not in nets: nets[n] = pcbnew.NETINFO_ITEM(bd, n); bd.Add(nets[n])
@@ -351,7 +351,7 @@ def build():
         if layer == pcbnew.B_SilkS: t.SetMirrored(True)
         bd.Add(t); return t
     BS = pcbnew.B_SilkS
-    text('HEMY v2.x - prototype', -14.0, -37.4, 1.0)
+    text('HEMY - prototype', -14.0, -37.4, 1.0)
     text('SADDLE 12V P1', -14.0, -39.15, 1.0)
     text('NOT TESTED', -14.0, -40.7, 1.0)
     text('J2', -14.0, -33.4, 1.0)
@@ -365,7 +365,7 @@ def build():
     # bottom face
     text('+', -22.6, -35.4, 1.4, BS, w=0.28); text('-', -4.4, -36.9, 1.8, BS, w=0.3)
     text('+', -15.0, -34.6, 1.2, BS, w=0.22); text('-', -13.2, -34.6, 1.2, BS, w=0.22); text('J2', -14.0, -33.1, 0.9, BS)
-    text('SQUARE SIDE = +', -14.0, -36.9, 1.0, BS); text('HEMY v2.x - prototype', -14.0, -38.3, 0.85, BS); text('NOT TESTED', -14.0, -40.4, 1.0, BS)
+    text('SQUARE SIDE = +', -14.0, -36.9, 1.0, BS); text('HEMY - prototype', -14.0, -38.3, 0.85, BS); text('NOT TESTED', -14.0, -40.4, 1.0, BS)
     text('+12V', -3.6, -30.1, 1.0, BS); text('W1', -1.98, -31.45, 0.8, BS)
     text('GND', 8.6, -30.1, 1.0, BS); text('W2', 7.75, -31.45, 0.8, BS)
     text('F4 5A', 6.05, -34.3, 0.9, BS); text('F5', 21.7, -32.95, 1.0, BS); text('5A', 21.7, -34.35, 1.0, BS)

@@ -10,7 +10,7 @@
 		(rev "A")
 		(company "HEMY, open hardware")
 		(comment 1 "PROTOTYPE: never made, never tested. Calculated only.")
-		(comment 2 "Kits v2.2 and v2.5. Plugs into U13 of the main board, in place of PCB09.")
+		(comment 2 "Saddle and Homing kits. Plugs into U13 of the main board, in place of PCB09.")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -2088,7 +2088,7 @@
 		(fill (type none))
 		(uuid "b280a90a-fc40-5886-9254-67b512d066be")
 	)
-	(text "1. Saddle USB cable (kit v2.2)"
+	(text "1. Saddle USB cable (Saddle kit)"
 		(exclude_from_sim no)
 		(at 13.7 21.32 0)
 		(effects
@@ -5335,7 +5335,7 @@
 		(fill (type none))
 		(uuid "96bec0e8-4ec5-570e-92e2-1ae8a1208c30")
 	)
-	(text "5. Home sensors (kit v2.5) and wires to H1"
+	(text "5. Home sensors (Homing kit) and wires to H1"
 		(exclude_from_sim no)
 		(at 298.18 21.32 0)
 		(effects

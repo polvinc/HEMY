@@ -1,4 +1,4 @@
-# Kit v2.6 – counterweight
+# Counterweight kit – half the torque on RA
 
 *[En français](README.fr.md) · [All kits](../README.md)*
 
@@ -6,7 +6,7 @@ This kit puts a weight of 5 kg at most on the side opposite the telescope. One m
 
 <img src="pictures/counterweight.png" width="760" alt="3D view of the mount with the counterweight kit: a yellow plate on the bottom plate, a grey bar screwed into its centre, a black round weight with its knob, and a collar against the outer face of the weight">
 
-*Yellow: the new plate. Grey and black: bar, collars and weight, which you buy. Blue and red: kits v2.2 and v2.1. This kit does not need them.*
+*Yellow: the new plate. Grey and black: bar, collars and weight, which you buy. Blue and red: The Saddle and Power kits. This kit does not need them.*
 
 > [!IMPORTANT]
 > **Designed and calculated, never built or tested.** A plate, four small screws and a bar hold 5 kg in the air, close to your hands and your feet. Before you use this kit, have the design and your work checked by a qualified person.
@@ -16,7 +16,7 @@ This kit puts a weight of 5 kg at most on the side opposite the telescope. One m
 
 ## What it does, and what it does not do
 
-| | With kit v2.6 |
+| | With the Counterweight kit |
 |---|---|
 | RA axis | the torque of the telescope is about halved. The motor, the brake and the reducer work less |
 | Tripod | more stable when the tube is on one side, because the weight is on the other side |
@@ -27,12 +27,12 @@ This kit puts a weight of 5 kg at most on the side opposite the telescope. One m
 
 ## What changes
 
-| | v2.0 mount | With kit v2.6 |
+| | v2.0 mount | With the Counterweight kit |
 |---|---|---|
 | Bottom plate A06 | held by 2 M4x6 and 2 M3x5 screws | stays in place, under the new plate. 2 **M4x12** and 2 **M3x12** screws hold both |
 | Connectors and switch | in the openings of A06 | same place, at the bottom of a window 66.5 × 18 mm and 14 mm deep. The lever of the switch is about 13 mm below the surface |
 | Drilling in the mount | – | none. You may have to open the four holes of A06 a little |
-| Untwisted mark of kit v2.1 | – | still visible: the plate stops 5 mm above the underside of main frame A |
+| Untwisted mark of the Power kit | – | still visible: the plate stops 5 mm above the underside of main frame A |
 | Behind the mount | nothing | a bar of 230 mm and a weight that turn with RA. They sweep a circle with a radius of **33 cm** |
 
 ### Calculated margins
@@ -76,7 +76,7 @@ Weights in kg, distances in cm.
 1. [Balance the tube in DEC](../../mount/assembly.md#before-every-session-balance-the-tube-in-dec).
 2. Weigh the telescope as you use it: camera, finder, rings and dovetail bar included.
 3. Measure the height of its centre of gravity above the saddle, starting from the face on which the dovetail bar rests. On a refractor, it is about at the height of the centre line of the tube, a little higher if there is equipment on top. If you are not sure, use the larger figure: 1 cm changes the result.
-4. Calculate **T = weight of the telescope × (height + 7.85) + 7**. With the v2.2 saddle, use 8.05 instead of 7.85.
+4. Calculate **T = weight of the telescope × (height + 7.85) + 7**. With the new saddle, use 8.05 instead of 7.85.
 5. Multiply T by the factor of your latitude: this is the torque of the telescope alone, in N·m. It must stay below 20. If your latitude is between two lines, use the line closer to the equator.
 
    | Latitude, north or south | Factor | Largest T allowed |
@@ -156,7 +156,7 @@ Calculated for the v2.0 saddle and a weight 40 mm wide, rounded to 0.5 cm. The h
    | Hand controller, 3.5 mm jack | 11 mm in diameter | an 11 mm plug passes only 0.3 mm from the USB-C plug: a thinner one is better |
    | Power, 5.5 × 2.1 mm jack | 14 mm in diameter | beside a 10 mm plug, 21.4 mm are free for your finger on the switch. Beside a 14 mm plug, 19.4 mm, and this plug passes less than 1 mm from the switch |
 
-5. If you can, print the plate in plastic first, from its [STEP file](step/HEMY2.6%20-%20Counterweight%20plate.step). Hold it against the bottom plate, then try your plugs and the switch. **The printed plate must never carry a weight.**
+5. If you can, print the plate in plastic first, from its [STEP file](step/HEMY%20Counterweight%20-%20Counterweight%20plate.step). Hold it against the bottom plate, then try your plugs and the switch. **The printed plate must never carry a weight.**
 
 <img src="pictures/window.png" width="640" alt="Front view of the yellow plate without the bar. In the window, from left to right: USB-C plug in white, 3.5 mm plug in blue, power plug in green, and the switch. Below: the round boss with its threaded hole, then the engraved text">
 
@@ -168,9 +168,9 @@ Calculated for the v2.0 saddle and a weight 40 mm wide, rounded to 0.5 cm. The h
 
 | Part | Quantity | Material | Files |
 |---|---|---|---|
-| Counterweight plate | 1 | 6061-T6, 116 × 117 × 18 mm, about 450 g. As machined, or anodised with its M12 thread plugged | **[Drawing for the workshop](drawings/HEMY2.6%20-%20Counterweight%20plate.pdf)** ([in French](drawings/HEMY2.6%20-%20Counterweight%20plate.fr.pdf)), [STEP](step/HEMY2.6%20-%20Counterweight%20plate.step), [STEP without text](step/HEMY2.6%20-%20Counterweight%20plate%20without%20text.step) |
+| Counterweight plate | 1 | 6061-T6, 116 × 117 × 18 mm, about 450 g. As machined, or anodised with its M12 thread plugged | **[Drawing for the workshop](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.pdf)** ([in French](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.fr.pdf)), [STEP](step/HEMY%20Counterweight%20-%20Counterweight%20plate.step), [STEP without text](step/HEMY%20Counterweight%20-%20Counterweight%20plate%20without%20text.step) |
 
-The [complete kit](step/HEMY2.6%20-%20Counterweight%20kit.step) is also there, with every part in place.
+The [complete kit](step/HEMY%20Counterweight%20-%20Counterweight%20kit.step) is also there, with every part in place.
 
 **Always send the drawing with the STEP file:** a STEP file does not say which hole is threaded. Both describe the same part, even if the drawing gives another name for the STEP file. Ask the workshop to confirm these points:
 
@@ -242,27 +242,27 @@ Follow the [rules for every kit](../README.md#rules-for-every-kit).
 These six M4x10 are on the outside of main frame B, behind the saddle. By calculation, they are among the most loaded screws of the frame. Check them now: from step 1, the mount lies on its saddle, which hides them.
 
 - **a.** Take the telescope off: DEC has no brake. No counterweight either. Leave the mount on its tripod, in its home position.
-- **b.** With the v2.2 saddle, wrap the 2.5 mm bit in insulating tape: at 90°, it passes 5 mm from the connector drawer, where the 12 V arrives.
+- **b.** With the new saddle, wrap the 2.5 mm bit in insulating tape: at 90°, it passes 5 mm from the connector drawer, where the 12 V arrives.
 - **c.** Switch the mount on, wait until the date and the time are known, then start tracking: the motors now hold both axes.
 - **d.** Stand behind the mount, on the side of its base. With the direction buttons, turn DEC to the position of the table. The angles start from the home position. "To the right" means that the front of the saddle, on the handle side, points to the right.
 
   | Saddle | Position of DEC | Screws you can reach |
   |---|---|---|
   | v2.0 | **45°** (38 to 51°), knobs towards the handle | all six |
-  | v2.2 | **45° to the right** (32 to 57°) | the left one, on the handle side |
-  | v2.2 | **90°** (86 to 94°), knobs towards the handle | the four along main frame A |
-  | v2.2 | **45° to the left** (32 to 57°) | the right one, on the handle side |
+  | Saddle kit | **45° to the right** (32 to 57°) | the left one, on the handle side |
+  | Saddle kit | **90°** (86 to 94°), knobs towards the handle | the four along main frame A |
+  | Saddle kit | **45° to the left** (32 to 57°) | the right one, on the handle side |
 
   These angles are read in the 3D model. If a head stays behind the edge of the saddle, correct with the buttons. Never put the key in at an angle.
 - **e.** Wait until the axis stops. **The first time, take out each of these screws, one at a time, and measure it: it must be an M4x10.** There, an M4x8 has only 2 mm of thread: do not tighten it to 1.0 N·m, replace it with an M4x10. Then check the screws at **1.0 N·m**, as explained with the [table of the 28 screws](../../mount/assembly.md#the-28-screws-of-the-frame). **Nobody touches the controls while a tool or a finger is behind the saddle.** Count the heads: there must be six, all sitting flat.
 - **f.** Bring DEC back to the home position with the buttons.
-- **g. Only with kit v2.1:** one of the six screws under main frame A is hidden by the small box of fuse F3. If you did not check it when you fitted the v2.1 flange, turn RA by 60 to 90° with the buttons, so that the saddle leans **to the right**. Unplug the supply and the cables, take the mount off the tripod and check this screw at 1.0 N·m. Put the mount back on the tripod and plug it in again. Then bring RA back to the home position: steps 3 to 6 of [Switch on](#switch-on-always-in-this-order).
+- **g. Only with the Power kit:** one of the six screws under main frame A is hidden by the small box of fuse F3. If you did not check it when you fitted the new flange, turn RA by 60 to 90° with the buttons, so that the saddle leans **to the right**. Unplug the supply and the cables, take the mount off the tripod and check this screw at 1.0 N·m. Put the mount back on the tripod and plug it in again. Then bring RA back to the home position: steps 3 to 6 of [Switch on](#switch-on-always-in-this-order).
 
 ### Open the mount
 
 1. Bring the mount to its home position with the motors: saddle on top, its groove parallel to the RA axis. Take the telescope off. Unplug the supply, then the USB cables. Lay the mount on something soft, on its saddle, **with the bottom plate facing up**.
 2. Remove the four screws of the bottom plate A06: 2 M4x6 and 2 M3x5. **Keep them:** you need them again if you take the kit off.
-3. Lift A06 by the edge of one of its openings, with the plastic hook. **No metal tool:** with kit v2.1, the fuse board is just behind.
+3. Lift A06 by the edge of one of its openings, with the plastic hook. **No metal tool:** with the Power kit, the fuse board is just behind.
 
 ### Prepare the screws, with A06 off the mount
 
@@ -297,13 +297,13 @@ These six M4x10 are on the outside of main frame B, behind the saddle. By calcul
    | 4 M4x6 | lateral plates, on the saddle side | 1.0 N·m |
    | 2 M4x6 | top plate, on the saddle side | **0.7 N·m**: only 3 mm of thread hold them |
 
-   These torques are calculated, not tested. If the screwdriver does not reach a screw, use an ordinary hex key, with its short arm in the screw and the forces given below the table of the [28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame). With kit v2.1, one of the four M4x10 on the saddle side is hidden. Do not check it here, but with the mount closed, as in [point g](#check-the-six-screws-of-main-frame-b).
+   These torques are calculated, not tested. If the screwdriver does not reach a screw, use an ordinary hex key, with its short arm in the screw and the forces given below the table of the [28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame). With the Power kit, one of the four M4x10 on the saddle side is hidden. Do not check it here, but with the mount closed, as in [point g](#check-the-six-screws-of-main-frame-b).
 
    If your lateral plates have M3x6 screws, look at their heads: they must sit flat. If one does not, its tip stops on the screw of the top plate, inside the small cube, and it clamps nothing. Shorten it by 1 mm or use an M3x5.
 
 ### Fit the plate
 
-8. **With kit v2.1 or v2.2,** first lay a strip of paper on the wires, near the opening, and hold A06 in its place. The paper must still slide. If not, bend back the wire that presses. Then put A06 back. Lay the plate on it, with the window in front of the connectors. Put one drop of threadlocker on each screw, and start all four by hand, each in its own hole: the M4x12 next to main frame A, the M3x12 next to the top plate.
+8. **With the Power or Saddle kit,** first lay a strip of paper on the wires, near the opening, and hold A06 in its place. The paper must still slide. If not, bend back the wire that presses. Then put A06 back. Lay the plate on it, with the window in front of the connectors. Put one drop of threadlocker on each screw, and start all four by hand, each in its own hole: the M4x12 next to main frame A, the M3x12 next to the top plate.
 9. Tighten in a cross pattern, a little at a time: **1.0 N·m for the M4x12, 0.5 N·m for the M3x12. Not more.** If a screw turns without getting tight, stop: its thread has gone. Replace the corner cube.
 10. Measure again how deep the heads are below the front face of the plate. You must find the depth that you wrote down in step 5, within 0.1 mm: about **3.6 mm** for the M4, **4.0 mm** for the M3. A head that is higher means that the screw stops on something: take it out and measure it again.
 11. Slide the 0.4 mm feeler gauge between the plate and the edges of the mount, all around. It must pass everywhere, except at the four corners, where it stops against the pads: this is normal. The plate may touch A06 only with these four pads.
@@ -334,7 +334,7 @@ These six M4x10 are on the outside of main frame B, behind the saddle. By calcul
 6. Check the 28 screws again. To check means: set the torque screwdriver to the same torque as before and turn in the tightening direction. The screw must not move.
    - First the four screws of the plate. If one of them turns, take it out, clean it, put new threadlocker and tighten it again.
    - Then the twelve screws of the lateral plates and of the top plate. If one of them turns, tighten it to its torque and check the other screws of the same cube.
-   - Next the six of main frame B, [as before](#check-the-six-screws-of-main-frame-b). You have to plug the supply in for this check: unplug it again afterwards. With kit v2.1, first turn RA as in [point g](#check-the-six-screws-of-main-frame-b): in the home position, one of the screws of the next point is hidden.
+   - Next the six of main frame B, [as before](#check-the-six-screws-of-main-frame-b). You have to plug the supply in for this check: unplug it again afterwards. With the Power kit, first turn RA as in [point g](#check-the-six-screws-of-main-frame-b): in the home position, one of the screws of the next point is hidden.
    - Last the six under main frame A, when the mount comes off the wedge. Before that, the torque screwdriver has no room.
 7. Tighten the bar to 15 N·m again: the parts settle under the first load. Draw a new paint line if the old one has moved.
 
@@ -344,7 +344,7 @@ These six M4x10 are on the outside of main frame B, behind the saddle. By calcul
 
 - The mount must already be where the bar will turn. The [first turn](#first-turn) needs a free circle with a radius of 33 cm around the RA axis. If your bench does not leave this room, put the mount on its tripod **now**, set up as in [Use at each session](#use-at-each-session). **Never carry the mount with the weight on:** if the weight is already there, take it off first.
 - Leave the supply unplugged at the battery or power supply end. Plug the cables into the window, and set the switch of the mount to on. Once the weight is there, your hand has almost no room left.
-- Tie the cables. Those that go into the window turn with the mount: tie them to the side of the mount, with enough length for the whole turn. The supply cable of kit v2.1 does not turn: tie it along the wedge.
+- Tie the cables. Those that go into the window turn with the mount: tie them to the side of the mount, with enough length for the whole turn. The supply cable of the Power kit does not turn: tie it along the wedge.
 - Put the outer collar, its screw already loose, and the hex key within reach. It is easier with two people.
 
 In the home position, the bar slopes down. **A weight of 5 kg slides off by itself.** Never put a foot under it, and let nobody else do so.
@@ -371,7 +371,7 @@ The switch of the mount is behind the weight, and the RA brake opens for about 1
 
 1. With a telescope, **hold the tube now, and until the end of this list** (except in step 5): DEC has no brake.
 2. Leave the switch of the mount on. Switch on **at the battery or power supply**, never with a hand behind the weight. Choose a supply that has its own switch. If yours has none, plug the cable in at that end, but only with a 12 V supply: see "No capacitor at the input" in the [known issues of the boards](../../mount/wiring.md#known-issues-of-the-boards).
-3. Look at the mount. The saddle must be on top, its groove parallel to the RA axis. With kit v2.1, the two paint marks must face each other. The firmware does not see a movement made by hand or during power-up.
+3. Look at the mount. The saddle must be on top, its groove parallel to the RA axis. With the Power kit, the two paint marks must face each other. The firmware does not see a movement made by hand or during power-up.
 4. Wait for the date and the time: until then, the mount refuses to move.
 5. If an axis is not in its place, start tracking: the motors now hold both axes. **Let go of the tube and of the bar,** bring the axis back with the direction buttons, then hold the tube again.
 6. Reset the home position: **Home (Reset)** on the web page, or `:hF#`. This also switches the motors off.
@@ -411,7 +411,7 @@ Do it without a telescope, with the weight on. Stay next to the mount the whole 
 4. Plug in and tie the cables, then put on the inner collar, the weight and the outer collar, [in this order](#put-the-weight-on-always-in-this-order).
 5. Put the telescope on **last**, straight after the weight. [Balance it in DEC](../../mount/assembly.md#before-every-session-balance-the-tube-in-dec), with the power off, then come back to the home position.
 6. **Hold the tube.** Then switch on, reset the home position and start tracking, [in this order](#switch-on-always-in-this-order).
-7. Let go of the tube only when tracking runs, and before you start a goto. **Then hands off the bar, the weight and the head of the tripod while RA moves.** Nothing detects a contact, and the motor can push with about 200 N at the end of the bar (calculated). With kit v2.5, the path of the weight must also be clear before each homing.
+7. Let go of the tube only when tracking runs, and before you start a goto. **Then hands off the bar, the weight and the head of the tripod while RA moves.** Nothing detects a contact, and the motor can push with about 200 N at the end of the bar (calculated). With the Homing kit, the path of the weight must also be clear before each homing.
 
 **Take down**
 
@@ -451,7 +451,7 @@ Do it without a telescope, with the weight on. Stay next to the mount the whole 
 
 ## Open the mount later
 
-To change fuse F1 or F2 (kit v2.1), to [check the cables](../README.md#check-the-cables-before-you-close) once a year, or for any other work inside, the order is:
+To change fuse F1 or F2 (Power kit), to [check the cables](../README.md#check-the-cables-before-you-close) once a year, or for any other work inside, the order is:
 
 1. If the motors work, first bring the mount to its home position. **If they no longer work and the mount is not at home, do not act alone:** see [If the power fails or the motors stop](#if-the-power-fails-or-the-motors-stop).
 2. Hold the tube, because DEC has no brake. Switch off, then unplug the supply at the battery or power supply end.
@@ -460,14 +460,14 @@ To change fuse F1 or F2 (kit v2.1), to [check the cables](../README.md#check-the
 5. Remove the four screws of the plate, 2 M4x12 and 2 M3x12. They also held A06: keep the mount lying down. **The plate comes off alone.**
 6. Lift A06 by the edge of an opening, with the plastic hook. No metal tool.
 
-To close, do steps 5 and 7 to 16 of [Fit it on the mount](#fit-it-on-the-mount) again: measure the screws, check the others, then tighten at the same torques, with new threadlocker. Then do the whole [Pull on the bar](#pull-on-the-bar) test again, before you put the weight on. If you took out the cradle of kit v2.1, first check that its two 10 mm spacers are on the table. Do the paper-strip test and the multimeter checks of the [v2.1 guide](../power/README.md#check-before-you-put-a-telescope-on-it) again too.
+To close, do steps 5 and 7 to 16 of [Fit it on the mount](#fit-it-on-the-mount) again: measure the screws, check the others, then tighten at the same torques, with new threadlocker. Then do the whole [Pull on the bar](#pull-on-the-bar) test again, before you put the weight on. If you took out the cradle of the Power kit, first check that its two 10 mm spacers are on the table. Do the paper-strip test and the multimeter checks of the [Power kit guide](../power/README.md#check-before-you-put-a-telescope-on-it) again too.
 
 > [!CAUTION]
 > **Each set of screws has its plate.** The M4x12 and M3x12 go only through the new plate. Without this plate, fit A06 with its old M4x6 and M3x5 screws: the long ones would hit the other screws inside the cubes, or go too far into the mount.
 
 ## Volume to keep free
 
-The bar and the weight turn with RA. Keep this ring free around the RA axis, over the whole turn. It is also there as a [STEP file](step/HEMY2.6%20-%20Swept%20volume.step).
+The bar and the weight turn with RA. Keep this ring free around the RA axis, over the whole turn. It is also there as a [STEP file](step/HEMY%20Counterweight%20-%20Swept%20volume.step).
 
 | | From | To |
 |---|---|---|
@@ -475,7 +475,7 @@ The bar and the weight turn with RA. Keep this ring free around the RA axis, ove
 | Height, measured along the RA axis from the underside of main frame A | 15 mm **below** | 180 mm above |
 
 - About 1 cm of margin is included. The ring is right for a 230 mm bar, or 250 mm with its end cap, and for a weight of 150 mm in diameter at most, with its knob turned towards the side with the handle (top plate A05).
-- In practice: between 8.5 and 33 cm from the RA axis, nothing fixed may rise more than 15.5 mm above the underside of the v2.1 flange, or 12.5 mm above the underside of the v2.0 flange.
+- In practice: between 8.5 and 33 cm from the RA axis, nothing fixed may rise more than 15.5 mm above the underside of the new flange, or 12.5 mm above the underside of the v2.0 flange.
 - Look at everything that does not turn: the wedge and its knobs, a motorised base, the head and the legs of the tripod, the supply cable, a polar alignment camera.
 - **If you design or buy a motorised base,** keep this volume free from the start. The clearance with a motorised base has not been checked.
 - This ring is only for the bar and the weight. The saddle, its knobs and the telescope need their own room.

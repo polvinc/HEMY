@@ -1,4 +1,4 @@
-"""HEMY v2.4 motor kit: end switches for both axes, with their dimensions.
+"""HEMY Polar Base, motor kit: end switches for both axes, with their dimensions.
 
 DESIGNED AND CALCULATED ONLY, NEVER BUILT OR TESTED. The switches are meant to stop the motors before the metal
 stops. They do not replace the main switch, and somebody stays beside the base.

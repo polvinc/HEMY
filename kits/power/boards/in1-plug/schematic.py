@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the schematic of the IN1 plug board (kit v2.1): in1plug.kicad_sch.
+"""Write the schematic of the IN1 plug board (Power kit): in1plug.kicad_sch.
 
 PROTOTYPE: this board has never been made or tested.
 The board (build.py) takes its nets, parts and LCSC numbers from this schematic: change them here only.
@@ -9,7 +9,7 @@ from schwrite import Sheet
 
 HERE = os.path.dirname(os.path.abspath(__file__)); NAME = "in1plug"
 s = Sheet(NAME, "IN1 plug board: 12 V input of the main board", "A", "2026-12-25",
-          ["PROTOTYPE: never made, never tested. Calculated only.", "Kit v2.1. Plugs into IN1 of the main board."], paper="A4")
+          ["PROTOTYPE: never made, never tested. Calculated only.", "Power kit. Plugs into IN1 of the main board."], paper="A4")
 s.frame(12.7, 20.32, 284.48, 109.22, "12 V from the fuse board (W3, after fuse F2) to IN1 of the main board")
 s.place("Connector_Generic_MountingPin", "Conn_01x02_MountingPin", "J2", "205338-0002", 38.1, 55.88, footprint=f"{NAME}:Pico-Lock_205338-0002", fields={"LCSC": "C17575002"}, mirror="y", refat=(30.48, 46.99), valat=(30.48, 49.53))
 x, y = s.pin("J2", 1); s.wire((x, y), (50.8, y), (220.98, y)); s.label("+12V_IN", (63.5, y)); yg = 78.74

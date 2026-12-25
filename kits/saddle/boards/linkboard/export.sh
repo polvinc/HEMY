@@ -25,7 +25,7 @@ G=$TMP/g; mkdir "$G"
 "$CLI" pcb export drill --format excellon --drill-origin plot --excellon-separate-th --excellon-units mm -o "$G/" $B > /dev/null 2>&1
 rm -f "$G"/*.gbrjob
 cat > "$G/fabrication.txt" <<T
-Link board, kits v2.2 and v2.5, rev A. PROTOTYPE: never made, never tested.
+Link board, Saddle and Homing kits, rev A. PROTOTYPE: never made, never tested.
 31.6 x 11.9 mm, L-shaped. 4 layers, 1.6 mm, FR-4, 35 um copper outside. Order of the layers: F.Cu, In1.Cu, In2.Cu, B.Cu.
 Stack-up JLC04161H-7628 or the like: 0.21 mm between an outer layer and the next inner layer.
 USB pair on F.Cu: 0.26 mm tracks, 0.20 mm gap, about 93 ohm differential by calculation. No impedance test needed.

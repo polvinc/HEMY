@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the home sensor board (kit v2.5) from scratch: two identical boards, one per axis, in one break-apart panel.
+"""Rebuild the home sensor board (Homing kit) from scratch: two identical boards, one per axis, in one break-apart panel.
 
 PROTOTYPE: this board has never been made or tested.
 
@@ -173,7 +173,7 @@ for COPY in (0, 1):
 
     dot = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_CIRCLE)          # contact A of U1
     dot.SetCenter(K(7.3, 1.5)); dot.SetEnd(K(7.55, 1.5)); dot.SetLayer(F_SilkS); dot.SetFilled(True); dot.SetWidth(mm(0.05)); board.Add(dot)
-    text("HEMY v2.5 HOME  rev B", 12.0, 7.5, B_SilkS, 1.0, True)
+    text("HEMY HOMING  rev B", 12.0, 7.5, B_SilkS, 1.0, True)
     text("5V!  1 GND  2 5V  4 OUT", 12.0, 1.4, B_SilkS, 1.0, True)
 COPY = 0
 for a, b in TABS:                                                 # break-off holes, on the edge line of each board

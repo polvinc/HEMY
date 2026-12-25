@@ -43,7 +43,7 @@ On a bench, with a supply set to 13 V and limited to 0.5 A, the saddle and the m
 1. No fuse. Correct polarity on IN: about 13 V on the right-hand clip of F1 and of F2, less than 5 mA drawn, nothing on SADDLE + and IN1 +.
 2. No fuse. **Reversed** polarity on IN: no current, and the right-hand clips not more than 0.1 V below IN -. If current flows, U1 is turned round or damaged.
 3. F2 (5 A) in: 13 V on IN1 +, plus on the wire that goes to pin 2 of IN1. Pin 1, the square one, is minus.
-4. F1 in: 13 V on SADDLE +. **10 A only with the v2.2 saddle, 3 A with the v2.0 saddle.**
+4. F1 in: 13 V on SADDLE +. **10 A only with the Saddle kit, 3 A with the v2.0 saddle.**
 5. Unplug, connect the saddle and the main board, then load the saddle step by step. After one hour at the current you will really use, the board must stay below 60 C; stop if it goes above. By the rough estimate below, it already reaches 60 C at 10.5 A when the air around it is at 15 C: measure, and use less current if needed.
 6. In use: 12 V systems only (11 to 15 V), never 19 V, and always a 15 A fuse in the supply cable, close to the battery. **Unplug the mount before touching a fuse.**
 
@@ -58,7 +58,7 @@ for f in fps:
 NAME = {('F1','1'):'fuse input clip',('F1','2'):'fuse output clip',('F2','1'):'fuse input clip',('F2','2'):'fuse output clip',('U1','1'):'VIN',('U1','2'):'GND, input side',
         ('U1','3'):'VOUT',('U1','4'):'GND, output side',('D1','1'):'cathode (band)',('D1','2'):'anode',('W1','1'):'wire IN +',('W1','2'):'wire IN -',('W2','1'):'wire SADDLE +',('W2','2'):'wire SADDLE -',('W3','1'):'wire IN1 +',('W3','2'):'wire IN1 -'}
 with open(H + '/netlist.md', 'w') as o:
-    o.write("""# Fuse board of kit v2.1, version for the printed cradle
+    o.write("""# Fuse board of the Power kit, version for the printed cradle
 
 **Prototype: never made, never tested.** Everything below is computed or compared with drawings. Have it reviewed by a qualified person before use.
 
@@ -99,14 +99,14 @@ print('outline', round(mm(bb.GetWidth()) - .1, 3), 'x', round(mm(bb.GetHeight())
 BOM = [
  ('PCB1', 'Fuse board 42 x 39 x 1.6 mm, 2 layers, 2 oz (70 um) copper', 'fuse-gerbers.zip', 1, '', 'Order 2 oz copper explicitly: the board is not good for 10 A with 1 oz'),
  ('F1 F2 (holders)', 'Horizontal MINI fuse holder 20 A', 'Keystone 3549-2', 2, 'C3206081', 'Buy one first and try it on a 1:1 print of the board. LCSC stock not checked'),
- ('F1', 'MINI fuse 10 A 32 V, red, saddle (saddle v2.2 only)', 'Littelfuse 0297010 (MINI 297)', 1, 'C151094', 'Plus one spare'),
+ ('F1', 'MINI fuse 10 A 32 V, red, saddle (Saddle kit only)', 'Littelfuse 0297010 (MINI 297)', 1, 'C151094', 'Plus one spare'),
  ('F1 (v2.0 saddle)', 'MINI fuse 3 A 32 V, violet, instead of the 10 A one', 'Littelfuse 0297003 (MINI 297)', 1, 'C151092', 'Plus one spare. LCSC may sell full bags only: any shop has these fuses'),
  ('F2', 'MINI fuse 5 A 32 V, tan, mount', 'Littelfuse 0297005 (MINI 297)', 1, 'C151093', 'Plus one spare'),
  ('U1', 'Ideal diode module 4-60 V 20 A', 'Pololu 5388', 1, '', 'Not found at LCSC; buy from Pololu or a dealer. Mind the direction: IN and OUT marks'),
  ('U1 (links)', 'Solid bare copper wire 1.6 to 1.8 mm diameter, 5 mm long (offcut of 14 AWG or 2.5 mm2 house wire)', 'generic', 4, '', 'Joins the module to the board'),
  ('D1', 'TVS 18 V unidirectional 600 W, SMB (DO-214AA)', 'SMBJ18A (Littelfuse, Vishay or equal)', 1, 'C168805', 'LCSC number is the MDD version; NOT SMBJ18CA'),
- ('W1 W2', 'Silicone wire 16 AWG tinned copper, 3.0 mm outside, red and black', 'generic', 1, '', 'Lengths in the v2.1 guide'),
- ('W3', 'Silicone wire 18 AWG tinned copper, red and black', 'generic', 1, '', 'Lengths in the v2.1 guide'),
+ ('W1 W2', 'Silicone wire 16 AWG tinned copper, 3.0 mm outside, red and black', 'generic', 1, '', 'Lengths in the Power kit guide'),
+ ('W3', 'Silicone wire 18 AWG tinned copper, red and black', 'generic', 1, '', 'Lengths in the Power kit guide'),
  ('H1 H2', 'M3x4 button head screw (ISO 7380) and thin square nut M3 (DIN 562)', 'generic', 2, '', 'The nuts sit in the printed cradle; nothing is drilled in the mount. With cradle 11 only: one washer per screw, 0.5 mm thick, 7 mm in diameter at most'),
  ('C1 (not on this board)', '100 uF 35 V capacitor, soldered on the lead to the main board, next to the IN1 plug, with the 10 uF 50 V ceramic one', '-', 0, '', 'No part of 5.8 mm or less found: its place on the board stays empty')]
 refs = {f.GetReference() for f in fps}; named = {w for r in BOM for w in r[0].replace('(', ' ').replace(')', ' ').split()}

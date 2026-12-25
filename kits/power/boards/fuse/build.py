@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fuse board of kit v2.1 (HEMY v2.x), version for the printed cradle - PROTOTYPE, nothing made or tested.
+"""Fuse board of the HEMY Power kit, version for the printed cradle - PROTOTYPE, nothing made or tested.
 
 Rebuild (KiCad 10): sh make.sh, or only the board with KiCad's own Python: python3 build.py
 Writes fuse.kicad_pcb, fuse.kicad_pro, fuse.kicad_dru, fp-lib-table, fuse_parts.pretty/ and 3d/.
@@ -207,7 +207,7 @@ def build():
         return fp
     H = 'Fuseholder_Blade_Mini_Keystone_3549-2_Horizontal'
     # turned by 180 degrees: the wide pins (1.93 holes), where the fuse enters, look down (w = 8.9)
-    place('F1', H, F1, 180, 'MINI 3 A, or 10 A with saddle v2.2, in Keystone 3549-2', {'1': 'VSTAR', '2': 'V_SADDLE'})
+    place('F1', H, F1, 180, 'MINI 3 A, or 10 A with the Saddle kit, in Keystone 3549-2', {'1': 'VSTAR', '2': 'V_SADDLE'})
     place('F2', H, F2, 180, '5 A MINI in Keystone 3549-2', {'1': 'VSTAR', '2': 'V_MOUNT'})
     place('U1', 'Pololu_5388_rvp01b_flat', U1, 0, 'Pololu 5388', {'1': 'VIN_RAW', '2': 'GND', '3': 'VSTAR', '4': 'GND'})
     place('D1', 'D_SMB', D1, 0, 'SMBJ18A', {'1': 'VSTAR', '2': 'GND'}, (32.3, 36.75), .9)
@@ -302,11 +302,11 @@ def TOP(t, bar):
     # between the two fuses, always visible
     t('UNPLUG', 23.05, 6.3, 1.15, bold=True); t('FIRST', 23.05, 4.3, 1.15, bold=True)
     # above the holders
-    t('F1 SADDLE 3 A', 17.3, 22.85, 1.2, bold=True); t('10 A: v2.2 SADDLE ONLY', 17.3, 21.2, .85, bold=True)
+    t('F1 SADDLE 3 A', 17.3, 22.85, 1.2, bold=True); t('10 A: SADDLE KIT ONLY', 17.3, 21.2, .85, bold=True)
     t('F2 MOUNT 5 A', 32.8, 22.85, 1.2, bold=True)
     t('WIRES FROM BOTTOM TO TOP:', 18.6, 25.65, .8); t('SADDLE+ SADDLE- IN- IN+ IN1- IN1+', 21.4, 24.4, .8)
     # seen when the fuse is out
-    t('F1', 11.3, 6.2, 1.5, bold=True); t('3 A', 15.6, 6.2, 1.5, bold=True); t('10 A: v2.2', 14, 4.0, .9); t('saddle only', 14, 2.6, .9)
+    t('F1', 11.3, 6.2, 1.5, bold=True); t('3 A', 15.6, 6.2, 1.5, bold=True); t('10 A: Saddle', 14, 4.0, .9); t('kit only', 14, 2.6, .9)
     t('F2', 29.6, 6.2, 1.5, bold=True); t('5 A', 33.8, 6.2, 1.5, bold=True); t('mount', 32.1, 4.0, .9)
     t('12 V', 39.8, 6.0, 1.0, bold=True); t('ONLY', 39.8, 4.4, 1.0, bold=True)
     # wire holes: the sign beside each hole, the name beside each pair (the body of F1 leaves no room for more)
@@ -317,15 +317,15 @@ def TOP(t, bar):
     # module: these marks stay visible beside it
     t('IN', 10.2, 38.25, .95, bold=True); t('MATCH IN AND OUT', 17.1, 38.25, .8); t('OUT', 24.6, 38.25, .95, bold=True)
     t('BAND', 28.2, 36.75, .85)
-    t('HEMY v2.1', 37.9, 27.6, .9, bold=True); t('- prototype', 37.9, 26.2, .8)
+    t('HEMY Power', 37.9, 27.6, .8, bold=True); t('- prototype', 37.9, 26.2, .8)
 
 def BOTTOM(t):
     B = B_SilkS
     t('SADDLE +', 6.6, 5.8, .9, B, bold=True)
     t('SADDLE -', 9.0, 11.9, .9, B, bold=True); t('IN -', 7.0, 14.8, 1.0, B, bold=True); t('IN +', 7.0, 18.0, 1.0, B, bold=True)
     t('IN1 - (square pin)', 10.9, 22.8, .8, B); t('IN1 +', 7.6, 26.1, .9, B, bold=True)
-    t('HEMY v2.1 - prototype', 30.5, 24.9, 1.0, B, bold=True); t('FUSE BOARD - NOT TESTED', 30.5, 23.2, .9, B)
-    t('F1 3 A', 17.55, 15.6, 1.0, B, bold=True); t('SADDLE', 17.55, 14.1, .85, B); t('10 A if', 17.55, 12.7, .8, B); t('v2.2', 17.55, 11.4, .8, B)
+    t('HEMY Power - prototype', 30.5, 24.9, 1.0, B, bold=True); t('FUSE BOARD - NOT TESTED', 30.5, 23.2, .9, B)
+    t('F1 3 A', 17.55, 15.6, 1.0, B, bold=True); t('SADDLE', 17.55, 14.1, .85, B); t('10 A if', 17.55, 12.7, .8, B); t('Saddle kit', 17.55, 11.4, .8, B)
     t('F2 5 A', 35.9, 14.8, 1.0, B, bold=True); t('MOUNT', 35.9, 13.2, .85, B)
     t('_'*38, 27.5, 6.3, .8, B)                                                   # upper edge of the solid strip of the cradle
     t('NO SOLDER BELOW THIS LINE', 27.5, 4.7, .8, B); t('TAILS MAX 2.1 mm, CRADLE 11: 1.5', 27.5, 3.0, .8, B, bold=True)

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="2053" viewBox="0 0 900 2053" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
-<title>HEMY v2 wiring diagram with kits v2.1 and v2.2</title>
+<title>HEMY v2 wiring diagram with the Power and Saddle kits</title>
 <rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
 <rect x="10" y="92" width="880" height="246" rx="8" fill="#fdf0dc" stroke="#c9a15a" stroke-width="1.2"/>
-<text x="24" y="116" font-size="15" font-weight="bold" fill="#1a1a1a">v2.2 SADDLE: turns with the DEC axis</text>
+<text x="24" y="116" font-size="15" font-weight="bold" fill="#1a1a1a">NEW SADDLE: turns with the DEC axis</text>
 <rect x="22" y="196" width="428" height="112" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
 <text x="200" y="300" font-size="14" font-weight="bold" fill="#1a1a1a">12 V board of the saddle</text>
 <rect x="130" y="144" width="90" height="52" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
@@ -134,7 +134,7 @@
 <text x="302" y="606" font-size="13" fill="#1a1a1a">DC1: live,</text>
 <text x="302" y="622" font-size="13" fill="#1a1a1a">put a cap on it</text>
 <text x="585" y="658" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Main board HEMY Redux v2.6.5M</text>
-<text x="585" y="678" font-size="13" text-anchor="middle" fill="#1a1a1a">It limits itself to about 3 A (U8). H1: sensors of kit v2.5, see their drawing.</text>
+<text x="585" y="678" font-size="13" text-anchor="middle" fill="#1a1a1a">It limits itself to about 3 A (U8). H1: sensors of the Homing kit, see their drawing.</text>
 <rect x="134" y="616" width="106" height="48" rx="4" fill="#fff" stroke="#666" stroke-width="1.4"/>
 <text x="187" y="635" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">GPS antenna</text>
 <text x="187" y="653" font-size="13" text-anchor="middle" fill="#1a1a1a">U.FL</text>
@@ -520,16 +520,16 @@
 <text x="574" y="1540" font-size="13" fill="#1a1a1a">mount</text>
 <rect x="478" y="1551" width="84" height="22" rx="4" fill="#fff" stroke="#a5702a" stroke-width="2.6"/>
 <text x="520" y="1567" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">F4  5 A</text>
-<text x="574" y="1567" font-size="13" fill="#1a1a1a">and F5: jacks J3 and J4, soldered in the v2.2 saddle</text>
+<text x="574" y="1567" font-size="13" fill="#1a1a1a">and F5: jacks J3 and J4, soldered in the new saddle</text>
 <rect x="462" y="1599" width="428" height="444" rx="8" fill="#fff8f0" stroke="#c26a00" stroke-width="1.6"/>
 <text x="478" y="1625" font-size="16" font-weight="bold" fill="#1a1a1a">Know this before you connect</text>
 <circle cx="482" cy="1644" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="494" y="1649" font-size="14" fill="#1a1a1a">IN1 has no key: + on the left, ground on the switch side.</text>
 <text x="494" y="1667" font-size="14" fill="#1a1a1a">Reversed, it can destroy the main board.</text>
 <circle cx="482" cy="1692" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="494" y="1697" font-size="14" fill="#1a1a1a">The IN1 plug has two bare pins. With kit v2.1 they are live:</text>
-<text x="494" y="1715" font-size="14" fill="#1a1a1a">never unplug it with the supply on. It could also enter U13 or</text>
-<text x="494" y="1733" font-size="14" fill="#1a1a1a">H2: never put it there.</text>
+<text x="494" y="1697" font-size="14" fill="#1a1a1a">The IN1 plug has two bare pins. With the Power kit they are</text>
+<text x="494" y="1715" font-size="14" fill="#1a1a1a">live: never unplug it with the supply on. It could also enter</text>
+<text x="494" y="1733" font-size="14" fill="#1a1a1a">U13 or H2: never put it there.</text>
 <circle cx="482" cy="1758" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="494" y="1763" font-size="14" fill="#1a1a1a">PCB09: made from the file of April 2025, its GND pad is</text>
 <text x="494" y="1781" font-size="14" fill="#1a1a1a">joined to nothing. Check it with a multimeter, and add a wire</text>
@@ -539,12 +539,12 @@
 <text x="494" y="1847" font-size="14" fill="#1a1a1a">adapter covers MOT2.</text>
 <circle cx="482" cy="1872" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="494" y="1877" font-size="14" fill="#1a1a1a">* Wires 13 and 14: through the tube first, then cut 85 mm</text>
-<text x="494" y="1895" font-size="14" fill="#1a1a1a">past its end, then the XT30. Without kit v2.1: start from</text>
+<text x="494" y="1895" font-size="14" fill="#1a1a1a">past its end, then the XT30. Without the Power kit: start from</text>
 <text x="494" y="1913" font-size="14" fill="#1a1a1a">0.35 m and cut at 110 mm.</text>
 <circle cx="482" cy="1938" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="494" y="1943" font-size="14" fill="#1a1a1a">** And all the other lengths: see the drawings of the lengths.</text>
 <text x="494" y="1961" font-size="14" fill="#1a1a1a">Never pull a wire or a cable, above all with the motors</text>
 <text x="494" y="1979" font-size="14" fill="#1a1a1a">running.</text>
-<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">HEMY v2 wiring diagram with kits v2.1 and v2.2</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Principle only, not to scale. The settings of kit v2.3 change no wire.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">HEMY v2 wiring diagram with the Power and Saddle kits</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Principle only, not to scale. The settings of the Quiet kit change no wire.</text>
 </svg>

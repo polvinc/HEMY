@@ -1,4 +1,4 @@
-# Kit v2.3 – a quieter mount
+# Quiet kit – a quieter mount
 
 *[En français](README.fr.md) · [All kits](../README.md)*
 
@@ -50,7 +50,7 @@ If step 3 already makes the mount much quieter, part A will help you.
 
 What the option changes, on both axes:
 
-| Setting | v2.0 | Kit v2.3 |
+| Setting | v2.0 | Quiet kit |
 |---|---|---|
 | Driver mode in slews | SpreadCycle | StealthChop, as in tracking |
 | Microsteps in slews | 4 | 16 |
@@ -78,7 +78,7 @@ A motor that stalls loses its position without any warning, and **the RA brake s
 <details>
 <summary>Fallback: more torque, but the whistle is only reduced</summary>
 
-In the `HEMY v2.x kits` section at the end of `Config.h`, with `HEMY_KIT_QUIET` set to `1`:
+In the `HEMY upgrade kits` section at the end of `Config.h`, with `HEMY_KIT_QUIET` set to `1`:
 
 - set `AXIS1_DRIVER_DECAY_GOTO` and `AXIS2_DRIVER_DECAY_GOTO` to `SPREADCYCLE`;
 - set `AXIS1_DRIVER_IGOTO` and `AXIS2_DRIVER_IGOTO` to `1000`. Each one is defined twice there: change the lines that read `800`, never those that read `1680`;
@@ -112,17 +112,17 @@ The shaft is 2 mm longer: about 2 mm of space is left at its tip (3D model). The
 
 **Only the RA motor is described.** For the DEC motor, the saddle must come off too, and its cables must go back through the belt: no procedure exists yet.
 
-You need to open the bottom plate, lateral plate A, and the top plate with the main board. A second person must hold the top plate while you connect the wires. Plan for 2 to 4 hours, and more with kit v2.1 or v2.2 (estimate).
+You need to open the bottom plate, lateral plate A, and the top plate with the main board. A second person must hold the top plate while you connect the wires. Plan for 2 to 4 hours, and more with the Power or Saddle kit (estimate).
 
-Tools: those of the [rules for every kit](../README.md#rules-for-every-kit), a caliper, a fine flat file, a 5.5 mm spanner, a small flat screwdriver for the terminals (handle 20 mm thick at most), a wire stripper, ferrules with their pliers, and tape. You also need new zip ties: two of 2.5 × 100 mm for the motor cables; without kit v2.1, a small one for the brake wires; with kit v2.1, two of 2.5 × 150 mm and two of 2.5 × 100 mm, and two spare of each; with kit v2.2, two of 3.6 × 300 mm, and two spare. If the cable of the Wi-Fi antenna is loose, add one adhesive tie base, 12 × 12 mm and 5 mm high at most, and one 2.5 × 100 mm tie. For the brake wires, if they have none yet, get 15 mm of soft sleeve, 3 to 3.5 mm inside, and polyimide tape. With kit v2.1, get its two 10 mm spacers ready too. With kit v2.1 or v2.2, also get what you need to repeat their checks: 0.5 mm card, 1 mm strip, paper strip, lamp, small mirror, wooden stick, long-nose pliers and polyimide tape. For the brake test at the end, you need a luggage scale and a stiff bar.
+Tools: those of the [rules for every kit](../README.md#rules-for-every-kit), a caliper, a fine flat file, a 5.5 mm spanner, a small flat screwdriver for the terminals (handle 20 mm thick at most), a wire stripper, ferrules with their pliers, and tape. You also need new zip ties: two of 2.5 × 100 mm for the motor cables; without the Power kit, a small one for the brake wires; with the Power kit, two of 2.5 × 150 mm and two of 2.5 × 100 mm, and two spare of each; with the Saddle kit, two of 3.6 × 300 mm, and two spare. If the cable of the Wi-Fi antenna is loose, add one adhesive tie base, 12 × 12 mm and 5 mm high at most, and one 2.5 × 100 mm tie. For the brake wires, if they have none yet, get 15 mm of soft sleeve, 3 to 3.5 mm inside, and polyimide tape. With the Power kit, get its two 10 mm spacers ready too. With the Power or Saddle kit, also get what you need to repeat their checks: 0.5 mm card, 1 mm strip, paper strip, lamp, small mirror, wooden stick, long-nose pliers and polyimide tape. For the brake test at the end, you need a luggage scale and a stiff bar.
 
 **Open the mount**
 
-1. Take the telescope off and unplug the supply. With kit v2.1 or v2.2, first bring the mount to its home position with the motors, so that no wire is twisted. Lay the mount on its saddle side, on something soft, with the bottom plate facing up.
-   **With kit v2.6,** do steps 1 to 6 of [Open the mount later](../counterweight/README.md#open-the-mount-later) in the v2.6 guide instead: they take off the telescope, the weight, the bar, the counterweight plate and the bottom plate A06, in this order. Then go on here with step 3.
+1. Take the telescope off and unplug the supply. With the Power or Saddle kit, first bring the mount to its home position with the motors, so that no wire is twisted. Lay the mount on its saddle side, on something soft, with the bottom plate facing up.
+   **With the Counterweight kit,** do steps 1 to 6 of [Open the mount later](../counterweight/README.md#open-the-mount-later) in the Counterweight kit guide instead: they take off the telescope, the weight, the bar, the counterweight plate and the bottom plate A06, in this order. Then go on here with step 3.
 2. Remove the bottom plate A06 (2 M4x6 and 2 M3x5).
 3. Remove lateral plate A (A03): 3 M4x6 and the small M3 screw at its top. The main board passes less than 0.1 mm from it (calculated) and can catch on it when the top plate moves.
-4. **First cut the tie round the folded motor cables, above the RA motor,** if there is one: otherwise these cables pull on their terminals when the plate opens. Then remove the 2 M4x6 of the top plate A05, and the small M3 screw at the top of lateral plate B. **Leave the 2 M3x5 of the top plate:** they hold the two small cubes, which must come up with it. Also leave the screws of the board and of the handle. **With kit v2.2, also cut the two long ties of the USB cable,** round the body of the RA motor: between these ties and the adapter, the cable has no slack. With kit v2.2 but without kit v2.1, also unstick the slack of the lead to IN1, behind the DEC motor.
+4. **First cut the tie round the folded motor cables, above the RA motor,** if there is one: otherwise these cables pull on their terminals when the plate opens. Then remove the 2 M4x6 of the top plate A05, and the small M3 screw at the top of lateral plate B. **Leave the 2 M3x5 of the top plate:** they hold the two small cubes, which must come up with it. Also leave the screws of the board and of the handle. **With the Saddle kit, also cut the two long ties of the USB cable,** round the body of the RA motor: between these ties and the adapter, the cable has no slack. With the Saddle kit but without the Power kit, also unstick the slack of the lead to IN1, behind the DEC motor.
 5. Open the top plate **like a door with its hinge on the saddle side**. Its edge on that side stays about 5 mm from its place. Its edge on the side of the opening moves out by **6 cm, no more**, less if a wire goes tight. A second person holds it there. This position is calculated, nobody has tried it. Take a photo.
 6. In this order:
     - if there is a USB adapter, remove its corner screw and unplug it from U13. With the [link board](../saddle/link-board.md), unplug its USB plug (J2) and both sensor plugs first;
@@ -130,10 +130,10 @@ Tools: those of the [rules for every kit](../README.md#rules-for-every-kit), a c
     - if a plug is still on IN1, mark its + side and unplug it;
     - unscrew the 2 brake wires from P3. The screwdriver comes from the opening, above the RA motor;
     - cut the tie that holds the motor cables to the spacer of the adapter and, if there is one, the thin tie of the brake wires, between the two motors.
-7. Rest the top plate, open, beside the mount, on something that does not conduct. Unscrew the 8 motor wires, and note their order. **With kit v2.5,** the cables of the two sensors join this board to their brackets. Then leave the plate less than 5 cm from the mount, do step 8, and take both brackets off. You will put them back and set them with chapter 4 of [its guide](../homing/README.md#4-fit-the-parts-on-the-mount), before step 25. Take the top plate away with its board. If the cable of the Wi-Fi antenna is loose, tie it now: rule 10 of the [rules for every kit](../README.md#rules-for-every-kit).
-8. **Only with kit v2.1,** take the cradle of the fuse board out: do steps 3 to 5 of [Take the cradle out](../power/README.md#take-the-cradle-out), in its guide.
+7. Rest the top plate, open, beside the mount, on something that does not conduct. Unscrew the 8 motor wires, and note their order. **With the Homing kit,** the cables of the two sensors join this board to their brackets. Then leave the plate less than 5 cm from the mount, do step 8, and take both brackets off. You will put them back and set them with chapter 4 of [its guide](../homing/README.md#4-fit-the-parts-on-the-mount), before step 25. Take the top plate away with its board. If the cable of the Wi-Fi antenna is loose, tie it now: rule 10 of the [rules for every kit](../README.md#rules-for-every-kit).
+8. **Only with the Power kit,** take the cradle of the fuse board out: do steps 3 to 5 of [Take the cradle out](../power/README.md#take-the-cradle-out), in its guide.
 9. Cut any other tie that holds a wire or a cable to the RA motor.
-10. **Only with kit v2.1,** bring the free end of the `INPUT` cable back through the loop of the belt. The rest of the cable stays in its tube, fixed to the flange.
+10. **Only with the Power kit,** bring the free end of the `INPUT` cable back through the loop of the belt. The rest of the cable stays in its tube, fixed to the flange.
 
 **Change the motor**
 
@@ -154,28 +154,28 @@ Tools: those of the [rules for every kit](../README.md#rules-for-every-kit), a c
 
 **Close the mount**
 
-21. **Only with kit v2.1,** pass the end of the `INPUT` cable through the loop of the belt again.
+21. **Only with the Power kit,** pass the end of the `INPUT` cable through the loop of the belt again.
 22. Put the motor back with its 2 M3x16 and its M3x35, and the belt on the 70-tooth pulley, as in the same step 4, from point 7. Skip points 9 and 10: the brake has stayed in place. Tighten the belt evenly, just enough for it not to skip teeth, then do the checks at the end of that step.
-23. **Only with kit v2.2,** pass two new 3.6 × 300 mm ties round the body of the RA motor and the USB cable, as in its guide: [Lay the USB cable under its two ties](../saddle/README.md#lay-the-usb-cable-under-its-two-ties). Close them by a few teeth only: you tighten them in step 29.
-24. Leave lateral plate A off, with or without kit v2.2: it goes back after the top plate.
-25. **Only with kit v2.1,** put RA back in its home position: the two paint marks face each other, and the wires in the axis are not twisted. Then put the cradle back: thread two new ties B and C as in bench step 41 of its guide, then do steps 17 to 38 of [Tie the wires and push the cradle in](../power/README.md#tie-the-wires-and-push-the-cradle-in).
-26. Rest the top plate, open, beside the mount, as in step 7. Connect one coil of the new motor to pins 1 and 2 of the RA terminal, and the other to pins 3 and 4. The colours may differ from those of the old motor. Connect the DEC motor as on your photo. **Without kit v2.1,** also fit the sleeve of the two brake wires, if they have none yet, as in the first three points of step 20 of the [v2.1 guide](../power/README.md#tie-the-wires-and-push-the-cradle-in).
+23. **Only with the Saddle kit,** pass two new 3.6 × 300 mm ties round the body of the RA motor and the USB cable, as in its guide: [Lay the USB cable under its two ties](../saddle/README.md#lay-the-usb-cable-under-its-two-ties). Close them by a few teeth only: you tighten them in step 29.
+24. Leave lateral plate A off, with or without the Saddle kit: it goes back after the top plate.
+25. **Only with the Power kit,** put RA back in its home position: the two paint marks face each other, and the wires in the axis are not twisted. Then put the cradle back: thread two new ties B and C as in bench step 41 of its guide, then do steps 17 to 38 of [Tie the wires and push the cradle in](../power/README.md#tie-the-wires-and-push-the-cradle-in).
+26. Rest the top plate, open, beside the mount, as in step 7. Connect one coil of the new motor to pins 1 and 2 of the RA terminal, and the other to pins 3 and 4. The colours may differ from those of the old motor. Connect the DEC motor as on your photo. **Without the Power kit,** also fit the sleeve of the two brake wires, if they have none yet, as in the first three points of step 20 of the [Power kit guide](../power/README.md#tie-the-wires-and-push-the-cradle-in).
 27. A second person holds the top plate **open like a door by 6 cm**, as in step 5. If a wire or a cable goes tight, close the door a little: never pull on it. In this order:
-    - tie the motor cables to the spacer of the USB adapter again, with a new tie, its head away from the DEC motor. **With kit v2.5,** also tie the cables of its two sensors there, each at its mark: step 21 of [its guide](../homing/README.md#both-axes);
-    - screw the brake wires back to P3, either way round. **Without kit v2.1,** hold them between the two motors with a new thin tie, with no loop on the side of the DEC pulley;
-    - **check the + of IN1 with a multimeter, then push the plug in.** Put its cable back in the clip, under the screw of the Teensy, if it was there. **With kit v2.1,** do steps 42 and 43 of its [guide](../power/README.md#close-the-top) instead;
+    - tie the motor cables to the spacer of the USB adapter again, with a new tie, its head away from the DEC motor. **With the Homing kit,** also tie the cables of its two sensors there, each at its mark: step 21 of [its guide](../homing/README.md#both-axes);
+    - screw the brake wires back to P3, either way round. **Without the Power kit,** hold them between the two motors with a new thin tie, with no loop on the side of the DEC pulley;
+    - **check the + of IN1 with a multimeter, then push the plug in.** Put its cable back in the clip, under the screw of the Teensy, if it was there. **With the Power kit,** do steps 42 and 43 of its [guide](../power/README.md#close-the-top) instead;
     - if there is a USB adapter, plug it into U13 and put its corner screw back. Its hole must face its spacer. If not, the adapter is the wrong way round: take it out and turn it round.
-28. Close the top plate as in step 45 of the [v2.1 guide](../power/README.md#close-the-top), with or without that kit: it says where the slack of the wires goes, which edge must arrive first, and how to tie the motor cables. **With kit v2.2 but without kit v2.1,** first fold the slack of the lead to IN1 flat behind the DEC motor again, and stick it there with polyimide tape. The small M3 screws of the lateral plates are **M3x5**. An existing mount can have M3x6 there: if their heads do not sit flat, shorten them by 1 mm or use M3x5. **Without kit v2.2,** then do the [check of the cables](../README.md#check-the-cables-before-you-close), and put lateral plate A back with its 3 M4x6 and its small M3x5. Check that the frame is square before you tighten.
-29. **Only with kit v2.2:**
-    - **with kit v2.1, first hold the cradle with adhesive tape,** as in step 24 of the [v2.2 guide](../saddle/README.md#plug-the-usb-adapter-in-and-close-the-top): nothing else holds it now;
+28. Close the top plate as in step 45 of the [Power kit guide](../power/README.md#close-the-top), with or without that kit: it says where the slack of the wires goes, which edge must arrive first, and how to tie the motor cables. **With the Saddle kit but without the Power kit,** first fold the slack of the lead to IN1 flat behind the DEC motor again, and stick it there with polyimide tape. The small M3 screws of the lateral plates are **M3x5**. An existing mount can have M3x6 there: if their heads do not sit flat, shorten them by 1 mm or use M3x5. **Without the Saddle kit,** then do the [check of the cables](../README.md#check-the-cables-before-you-close), and put lateral plate A back with its 3 M4x6 and its small M3x5. Check that the frame is square before you tighten.
+29. **Only with the Saddle kit:**
+    - **with the Power kit, first hold the cradle with adhesive tape,** as in step 24 of the [Saddle kit guide](../saddle/README.md#plug-the-usb-adapter-in-and-close-the-top): nothing else holds it now;
     - lay the mount on lateral plate B, with the saddle past the edge of the table: it must turn freely;
     - [set the loop of the USB cable](../saddle/README.md#set-the-usb-loop): 44 mm between the upper tie and the end of the jacket, 45 mm at most (with the link board, use the lengths of [its page](../saddle/link-board.md#in-the-mount) instead). Tighten the upper tie, then the lower one, and do the checks of that section: a bad loop touches the DEC pulley;
     - do the [check of the cables](../README.md#check-the-cables-before-you-close);
     - put lateral plate A back with its 3 M4x6 and its small M3x5. Check that the frame is square before you tighten.
-30. **With kit v2.1 or v2.2,** lay the mount on its saddle side again, opening upwards. If you held the cradle with tape, take it off. Do these checks before you close, supply still unplugged:
+30. **With the Power or Saddle kit,** lay the mount on its saddle side again, opening upwards. If you held the cradle with tape, take it off. Do these checks before you close, supply still unplugged:
     - lay a strip of paper on the wires and the connectors near the opening, and hold the bottom plate in its place. The paper must still slide. If not, bend back the wire that presses;
-    - **only with kit v2.1,** check that the two 10 mm spacers are on the table. Then do the multimeter checks "Before any power" of its [guide](../power/README.md#check-before-you-put-a-telescope-on-it). Do not skip them.
-31. Put the bottom plate back (2 M4x6 and 2 M3x5). **With kit v2.6,** follow the end of [Open the mount later](../counterweight/README.md#open-the-mount-later) instead: M4x12 and M3x12, through both plates. Fit the bar only after the brake test of step 34.
+    - **only with the Power kit,** check that the two 10 mm spacers are on the table. Then do the multimeter checks "Before any power" of its [guide](../power/README.md#check-before-you-put-a-telescope-on-it). Do not skip them.
+31. Put the bottom plate back (2 M4x6 and 2 M3x5). **With the Counterweight kit,** follow the end of [Open the mount later](../counterweight/README.md#open-the-mount-later) instead: M4x12 and M3x12, through both plates. Fit the bar only after the brake test of step 34.
 32. Set `HEMY_KIT_QUIET` to `2` (or `3` if both motors are new) and flash **before** you put any load on the mount.
 33. Set the date, the time and your location, or wait for the GPS, then start tracking: before that, nothing moves. **You must hear the RA brake release.** If you do not, do not move RA: unplug the supply and check its two wires on P3. Then check the direction of rotation. If RA turns the wrong way, change `AXIS1_REVERSE` in `Config.h`.
 34. **Do the [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) again, without a telescope.** The belt that you have just tensioned also carries the RA brake: a test passed before this work no longer counts.
@@ -188,7 +188,7 @@ This also needs a new DEC motor, which this guide does not describe yet.
 Start at 1.25°/s. The real current of this motor in quiet mode is uncertain: a pessimistic calculation gives up to 3.5 A peak, for 2.4 A allowed.
 
 1. After 10 slews, read the supply current and touch the motors.
-2. If the current is steady and the motors are only warm, set `SLEW_RATE_BASE_DESIRED` to `1.5` in the `HEMY v2.x kits` section at the end of `Config.h`, flash and repeat.
+2. If the current is steady and the motors are only warm, set `SLEW_RATE_BASE_DESIRED` to `1.5` in the `HEMY upgrade kits` section at the end of `Config.h`, flash and repeat.
 3. Do the same at `2.0`. Near the payload limit, stay at 1.5.
 
 ## C. Damping (option)
@@ -202,18 +202,18 @@ If one panel clearly sings, stick foil-backed butyl sheet, **2 mm thick at most*
 
 | Order | Panel | Patch | Position |
 |---|---|---|---|
-| 1 | Lateral plate B | 68 × 50 mm. **With kit v2.1: 56 × 50 mm** | 20 to 70 mm high, 2 to 70 mm from the bottom plate. **With kit v2.1: 14 to 70 mm**, or the patch would touch the foot of the cradle |
-| 2 | Bottom plate, brake side. **Never with kit v2.1** | 44 × 64 mm | 20 to 84 mm high, 3 to 47 mm from lateral plate B |
+| 1 | Lateral plate B | 68 × 50 mm. **With the Power kit: 56 × 50 mm** | 20 to 70 mm high, 2 to 70 mm from the bottom plate. **With the Power kit: 14 to 70 mm**, or the patch would touch the foot of the cradle |
+| 2 | Bottom plate, brake side. **Never with the Power kit** | 44 × 64 mm | 20 to 84 mm high, 3 to 47 mm from lateral plate B |
 | 3 | Lateral plate A | 40 × 34 mm | 20 to 54 mm high, 3 to 43 mm from main frame B |
 
 > [!CAUTION]
-> **Keep the 35 mm next to the top plate bare on every panel.** The circuit boards are less than 1 mm from the bottom plate and from lateral plate A there, and the foil conducts electricity. Cover the cut edges with polyimide tape. If kit v2.1 is fitted or planned, leave patch 2 out: the cradle of the fuse board sits there, only 0.3 mm from the plate.
+> **Keep the 35 mm next to the top plate bare on every panel.** The circuit boards are less than 1 mm from the bottom plate and from lateral plate A there, and the foil conducts electricity. Cover the cut edges with polyimide tape. If the Power kit is fitted or planned, leave patch 2 out: the cradle of the fuse board sits there, only 0.3 mm from the plate.
 
 To stick a patch, follow the [rules for every kit](../README.md#rules-for-every-kit): no telescope, no counterweight, supply unplugged. **Take off one plate at a time, never both lateral plates together.**
 
 1. Take the plate off:
    - patch 1: lateral plate B, held by 3 M4x6 and 1 small M3 screw. It cannot be stuck with this plate in place: only 4.1 mm is free behind the brake;
-   - patch 2: bottom plate A06, held by 2 M4x6 and 2 M3x5. With kit v2.6, do steps 1 to 6 of [Open the mount later](../counterweight/README.md#open-the-mount-later) instead, and close as the end of that section says;
+   - patch 2: bottom plate A06, held by 2 M4x6 and 2 M3x5. With the Counterweight kit, do steps 1 to 6 of [Open the mount later](../counterweight/README.md#open-the-mount-later) instead, and close as the end of that section says;
    - patch 3: lateral plate A, held by 3 M4x6 and 1 small M3 screw.
 2. Stick the patch at the place given in the table, and cover its edges.
 3. Put the plate back. Check that the frame is square before you tighten. The small M3 screw of a lateral plate is an M3x5. An M3x6 can stay if its head sits flat.

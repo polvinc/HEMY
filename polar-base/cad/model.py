@@ -1,4 +1,4 @@
-"""HEMY v2.4 alt/az base: the shape of every part and of the assembly. Every number comes from params.py.
+"""HEMY Polar Base: the shape of every part and of the assembly. Every number comes from params.py.
 
 DESIGNED AND CALCULATED ONLY, NEVER BUILT OR TESTED. This base carries a telescope above people and
 equipment: a qualified person must check the design before anybody makes or uses it.
@@ -1376,4 +1376,4 @@ def mountT(lat):
 
 def assembly(lat=48.0, az=0.0, kit=False):
     """the whole base as one compound. The mount itself is not drawn. Belt teeth are plain cylinders here"""
-    return bd.Compound(children=base(lat, az, kit), label="HEMY2.4_base_" + ("with_motor_kit" if kit else "by_hand"))
+    return bd.Compound(children=base(lat, az, kit), label="HEMY_Polar_Base_" + ("with_motor_kit" if kit else "by_hand"))

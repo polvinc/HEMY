@@ -1,4 +1,4 @@
-# Kit v2.3 – une monture plus silencieuse
+# Kit Silence – une monture plus silencieuse
 
 *[In English](README.md) · [Tous les kits](../README.fr.md)*
 
@@ -52,7 +52,7 @@ Si le point 3 rend déjà la monture beaucoup plus silencieuse, la partie A vous
 
 Ce que l'option change, sur les deux axes :
 
-| Réglage | v2.0 | Kit v2.3 |
+| Réglage | v2.0 | Kit Silence |
 |---|---|---|
 | Mode du driver pendant les pointages | SpreadCycle | StealthChop, comme en suivi |
 | Micropas pendant les pointages | 4 | 16 |
@@ -82,7 +82,7 @@ Un moteur décroche quand l'effort est trop grand : il ne suit plus la commande
 <details>
 <summary>Solution de repli : plus de couple, mais le sifflement est seulement réduit</summary>
 
-Dans la partie `HEMY v2.x kits` à la fin de `Config.h`, avec `HEMY_KIT_QUIET` à `1` :
+Dans la partie `HEMY upgrade kits` à la fin de `Config.h`, avec `HEMY_KIT_QUIET` à `1` :
 
 - mettez `AXIS1_DRIVER_DECAY_GOTO` et `AXIS2_DRIVER_DECAY_GOTO` à `SPREADCYCLE` ;
 - mettez `AXIS1_DRIVER_IGOTO` et `AXIS2_DRIVER_IGOTO` à `1000`. Chacun y est défini deux fois : changez les lignes qui contiennent `800`, jamais celles qui contiennent `1680` ;
@@ -118,17 +118,17 @@ L'arbre est plus long de 2 mm : il reste environ 2 mm d'espace à son bout (m
 
 **Seul le moteur AD est décrit.** Pour le moteur DEC, il faut aussi retirer la platine et repasser ses câbles dans la courroie : aucune procédure n'existe encore.
 
-Il faut ouvrir la plaque inférieure, la plaque latérale A, et la plaque supérieure avec la carte principale. Une deuxième personne doit tenir la plaque supérieure pendant que vous branchez les fils. Comptez 2 à 4 heures, et plus avec le kit v2.1 ou v2.2 (estimation).
+Il faut ouvrir la plaque inférieure, la plaque latérale A, et la plaque supérieure avec la carte principale. Une deuxième personne doit tenir la plaque supérieure pendant que vous branchez les fils. Comptez 2 à 4 heures, et plus avec le kit Alimentation ou Platine (estimation).
 
-Outils : ceux des [règles pour tous les kits](../README.fr.md#regles), un pied à coulisse, une lime plate fine, une clé plate de 5,5 mm, un petit tournevis plat pour les borniers (manche de 20 mm d'épaisseur au plus), une pince à dénuder, des embouts de câblage avec leur pince, et du ruban adhésif. Il vous faut aussi des colliers neufs : deux de 2,5 × 100 mm pour les câbles des moteurs ; sans le kit v2.1, un petit pour les fils du frein ; avec le kit v2.1, deux de 2,5 × 150 mm et deux de 2,5 × 100 mm, plus deux de rechange de chaque ; avec le kit v2.2, deux de 3,6 × 300 mm, plus deux de rechange. Si le câble de l'antenne Wi-Fi est libre, ajoutez une embase adhésive pour collier, 12 × 12 mm et 5 mm de haut au plus, et un collier de 2,5 × 100 mm. Pour les fils du frein, s'ils n'en ont pas encore, prenez 15 mm de gaine souple, de 3 à 3,5 mm de diamètre intérieur, et du ruban polyimide. Avec le kit v2.1, préparez aussi ses deux cales de 10 mm. Avec le kit v2.1 ou v2.2, prenez aussi de quoi refaire leurs contrôles : carton de 0,5 mm, bande de 1 mm, bande de papier, lampe, petit miroir, baguette en bois, pince à bec long et ruban polyimide. Pour l'essai du frein, à la fin, il vous faut un pèse-bagages et une barre rigide.
+Outils : ceux des [règles pour tous les kits](../README.fr.md#regles), un pied à coulisse, une lime plate fine, une clé plate de 5,5 mm, un petit tournevis plat pour les borniers (manche de 20 mm d'épaisseur au plus), une pince à dénuder, des embouts de câblage avec leur pince, et du ruban adhésif. Il vous faut aussi des colliers neufs : deux de 2,5 × 100 mm pour les câbles des moteurs ; sans le kit Alimentation, un petit pour les fils du frein ; avec le kit Alimentation, deux de 2,5 × 150 mm et deux de 2,5 × 100 mm, plus deux de rechange de chaque ; avec le kit Platine, deux de 3,6 × 300 mm, plus deux de rechange. Si le câble de l'antenne Wi-Fi est libre, ajoutez une embase adhésive pour collier, 12 × 12 mm et 5 mm de haut au plus, et un collier de 2,5 × 100 mm. Pour les fils du frein, s'ils n'en ont pas encore, prenez 15 mm de gaine souple, de 3 à 3,5 mm de diamètre intérieur, et du ruban polyimide. Avec le kit Alimentation, préparez aussi ses deux cales de 10 mm. Avec le kit Alimentation ou Platine, prenez aussi de quoi refaire leurs contrôles : carton de 0,5 mm, bande de 1 mm, bande de papier, lampe, petit miroir, baguette en bois, pince à bec long et ruban polyimide. Pour l'essai du frein, à la fin, il vous faut un pèse-bagages et une barre rigide.
 
 **Ouvrir la monture**
 
-1. Retirez le télescope et débranchez l'alimentation. Avec le kit v2.1 ou v2.2, amenez d'abord la monture en position home avec les moteurs, pour qu'aucun fil ne soit tordu. Couchez la monture du côté de la platine, sur une surface souple, la plaque inférieure vers le haut.
-   **Avec le kit v2.6,** faites plutôt les étapes 1 à 6 de [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir) dans le guide v2.6 : elles retirent le télescope, le contrepoids, la barre, la plaque du contrepoids et la plaque inférieure A06, dans cet ordre. Continuez ensuite ici à l'étape 3.
+1. Retirez le télescope et débranchez l'alimentation. Avec le kit Alimentation ou Platine, amenez d'abord la monture en position home avec les moteurs, pour qu'aucun fil ne soit tordu. Couchez la monture du côté de la platine, sur une surface souple, la plaque inférieure vers le haut.
+   **Avec le kit Contrepoids,** faites plutôt les étapes 1 à 6 de [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir) dans le guide du kit Contrepoids : elles retirent le télescope, le contrepoids, la barre, la plaque du contrepoids et la plaque inférieure A06, dans cet ordre. Continuez ensuite ici à l'étape 3.
 2. Retirez la plaque inférieure A06 (2 vis M4x6 et 2 vis M3x5).
 3. Retirez la plaque latérale A (A03) : 3 vis M4x6 et la petite vis M3 en haut. La carte principale passe à moins de 0,1 mm d'elle (calculé) et peut s'y accrocher quand la plaque supérieure bouge.
-4. **Coupez d'abord le collier qui serre les câbles des moteurs repliés, au-dessus du moteur AD,** s'il y en a un : sinon, ces câbles tirent sur leurs borniers quand la plaque s'ouvre. Retirez ensuite les 2 vis M4x6 de la plaque supérieure A05, et la petite vis M3 en haut de la plaque latérale B. **Laissez les 2 vis M3x5 de la plaque supérieure :** elles tiennent les deux petits cubes, qui doivent monter avec elle. Laissez aussi les vis de la carte et de la poignée. **Avec le kit v2.2, coupez aussi les deux colliers longs du câble USB,** autour du corps du moteur AD : entre ces colliers et l'adaptateur, le câble n'a aucun mou. Avec le kit v2.2 mais sans le kit v2.1, décollez aussi le mou du câble de IN1, derrière le moteur DEC.
+4. **Coupez d'abord le collier qui serre les câbles des moteurs repliés, au-dessus du moteur AD,** s'il y en a un : sinon, ces câbles tirent sur leurs borniers quand la plaque s'ouvre. Retirez ensuite les 2 vis M4x6 de la plaque supérieure A05, et la petite vis M3 en haut de la plaque latérale B. **Laissez les 2 vis M3x5 de la plaque supérieure :** elles tiennent les deux petits cubes, qui doivent monter avec elle. Laissez aussi les vis de la carte et de la poignée. **Avec le kit Platine, coupez aussi les deux colliers longs du câble USB,** autour du corps du moteur AD : entre ces colliers et l'adaptateur, le câble n'a aucun mou. Avec le kit Platine mais sans le kit Alimentation, décollez aussi le mou du câble de IN1, derrière le moteur DEC.
 5. Ouvrez la plaque supérieure **comme une porte, charnière du côté platine**. Son bord de ce côté reste à environ 5 mm de sa place. Son bord du côté de l'ouverture s'écarte de **6 cm, pas plus**, moins si un fil se tend. Une deuxième personne la tient ainsi. Cette position est calculée, personne ne l'a essayée. Prenez une photo.
 6. Dans cet ordre :
     - s'il y a un adaptateur USB, retirez sa vis d'angle et débranchez-le de U13. Avec la [carte de liaison](../saddle/link-board.fr.md), débranchez d'abord sa fiche USB (J2) et les deux fiches des capteurs ;
@@ -136,10 +136,10 @@ Outils : ceux des [règles pour tous les kits](../README.fr.md#regles), un pied
     - s'il y a encore une fiche sur IN1, repérez son côté + et débranchez-la ;
     - dévissez les 2 fils du frein de P3. Le tournevis vient de l'ouverture, au-dessus du moteur AD ;
     - coupez le collier qui tient les câbles des moteurs à l'entretoise de l'adaptateur et, s'il y en a un, le collier fin des fils du frein, entre les deux moteurs.
-7. Posez la plaque supérieure ouverte à côté de la monture, sur une surface qui ne conduit pas. Dévissez les 8 fils des moteurs, en notant leur ordre. **Avec le kit v2.5,** les câbles des deux capteurs relient cette carte à leurs supports. Laissez alors la plaque à moins de 5 cm de la monture, faites l'étape 8, puis retirez les deux supports. Vous les remettrez et les réglerez avec le chapitre 4 de [son guide](../homing/README.fr.md#montage), avant l'étape 25. Retirez la plaque supérieure avec sa carte. Si le câble de l'antenne Wi-Fi est libre, attachez-le maintenant : règle 10 des [règles pour tous les kits](../README.fr.md#regles).
-8. **Seulement avec le kit v2.1,** sortez le berceau de la carte à fusibles : faites les étapes 3 à 5 de [Sortir le berceau](../power/README.fr.md#sortir-le-berceau), dans son guide.
+7. Posez la plaque supérieure ouverte à côté de la monture, sur une surface qui ne conduit pas. Dévissez les 8 fils des moteurs, en notant leur ordre. **Avec le kit Home,** les câbles des deux capteurs relient cette carte à leurs supports. Laissez alors la plaque à moins de 5 cm de la monture, faites l'étape 8, puis retirez les deux supports. Vous les remettrez et les réglerez avec le chapitre 4 de [son guide](../homing/README.fr.md#montage), avant l'étape 25. Retirez la plaque supérieure avec sa carte. Si le câble de l'antenne Wi-Fi est libre, attachez-le maintenant : règle 10 des [règles pour tous les kits](../README.fr.md#regles).
+8. **Seulement avec le kit Alimentation,** sortez le berceau de la carte à fusibles : faites les étapes 3 à 5 de [Sortir le berceau](../power/README.fr.md#sortir-le-berceau), dans son guide.
 9. Coupez les autres colliers qui tiennent un fil ou un câble au moteur AD, s'il y en a.
-10. **Seulement avec le kit v2.1,** ramenez le bout libre du câble `ENTRÉE` à travers la boucle de la courroie. Le reste du câble reste dans son tube, fixé à la bride.
+10. **Seulement avec le kit Alimentation,** ramenez le bout libre du câble `ENTRÉE` à travers la boucle de la courroie. Le reste du câble reste dans son tube, fixé à la bride.
 
 **Changer le moteur**
 
@@ -160,28 +160,28 @@ Outils : ceux des [règles pour tous les kits](../README.fr.md#regles), un pied
 
 **Refermer la monture**
 
-21. **Seulement avec le kit v2.1,** repassez le bout du câble `ENTRÉE` à travers la boucle de la courroie.
+21. **Seulement avec le kit Alimentation,** repassez le bout du câble `ENTRÉE` à travers la boucle de la courroie.
 22. Remettez le moteur avec ses 2 vis M3x16 et sa vis M3x35, et la courroie sur la poulie 70 dents, comme dans la même étape 4, à partir du point 7. Sautez les points 9 et 10 : le frein est resté en place. Tendez la courroie régulièrement, juste assez pour qu'elle ne saute pas de dent, puis faites les contrôles de la fin de cette étape.
-23. **Seulement avec le kit v2.2,** passez deux colliers neufs de 3,6 × 300 mm autour du corps du moteur AD et du câble USB, comme dans son guide : [Poser le câble USB sous ses deux colliers](../saddle/README.fr.md#poser-le-câble-usb-sous-ses-deux-colliers). Fermez-les de quelques crans seulement : vous les serrez à l'étape 29.
-24. Laissez la plaque latérale A de côté, avec ou sans le kit v2.2 : elle se remonte après la plaque supérieure.
-25. **Seulement avec le kit v2.1,** remettez l'axe AD en position home : les deux repères de peinture sont face à face, et les fils dans l'axe ne sont pas tordus. Remettez ensuite le berceau : enfilez deux colliers neufs B et C comme à l'étape 41 de l'établi de son guide, puis faites les étapes 17 à 38 de [Attacher les fils et pousser le berceau](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau).
-26. Posez la plaque supérieure ouverte à côté de la monture, comme à l'étape 7. Branchez une bobine du nouveau moteur sur les broches 1 et 2 du bornier AD, et l'autre sur les broches 3 et 4. Les couleurs peuvent être différentes de celles de l'ancien moteur. Branchez le moteur DEC comme sur votre photo. **Sans le kit v2.1,** mettez aussi la gaine des deux fils du frein, s'ils n'en ont pas encore, comme aux trois premiers points de l'étape 20 du [guide v2.1](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau).
+23. **Seulement avec le kit Platine,** passez deux colliers neufs de 3,6 × 300 mm autour du corps du moteur AD et du câble USB, comme dans son guide : [Poser le câble USB sous ses deux colliers](../saddle/README.fr.md#poser-le-câble-usb-sous-ses-deux-colliers). Fermez-les de quelques crans seulement : vous les serrez à l'étape 29.
+24. Laissez la plaque latérale A de côté, avec ou sans le kit Platine : elle se remonte après la plaque supérieure.
+25. **Seulement avec le kit Alimentation,** remettez l'axe AD en position home : les deux repères de peinture sont face à face, et les fils dans l'axe ne sont pas tordus. Remettez ensuite le berceau : enfilez deux colliers neufs B et C comme à l'étape 41 de l'établi de son guide, puis faites les étapes 17 à 38 de [Attacher les fils et pousser le berceau](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau).
+26. Posez la plaque supérieure ouverte à côté de la monture, comme à l'étape 7. Branchez une bobine du nouveau moteur sur les broches 1 et 2 du bornier AD, et l'autre sur les broches 3 et 4. Les couleurs peuvent être différentes de celles de l'ancien moteur. Branchez le moteur DEC comme sur votre photo. **Sans le kit Alimentation,** mettez aussi la gaine des deux fils du frein, s'ils n'en ont pas encore, comme aux trois premiers points de l'étape 20 du [guide du kit Alimentation](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau).
 27. Une deuxième personne tient la plaque supérieure **ouverte de 6 cm, comme une porte**, comme à l'étape 5. Si un fil ou un câble se tend, refermez un peu la porte : ne tirez jamais dessus. Dans cet ordre :
-    - attachez de nouveau les câbles des moteurs à l'entretoise de l'adaptateur USB, avec un collier neuf, sa tête du côté opposé au moteur DEC. **Avec le kit v2.5,** attachez-y aussi les câbles de ses deux capteurs, chacun à son repère : étape 21 de [son guide](../homing/README.fr.md#les-deux-axes) ;
-    - revissez les fils du frein sur P3, dans un sens ou dans l'autre. **Sans le kit v2.1,** tenez-les entre les deux moteurs avec un collier fin neuf, sans boucle du côté de la poulie DEC ;
-    - **contrôlez le + de IN1 au multimètre, puis enfoncez la fiche.** Remettez son câble dans l'attache, sous la vis du Teensy, s'il y était. **Avec le kit v2.1,** faites plutôt les étapes 42 et 43 de son [guide](../power/README.fr.md#refermer-le-haut) ;
+    - attachez de nouveau les câbles des moteurs à l'entretoise de l'adaptateur USB, avec un collier neuf, sa tête du côté opposé au moteur DEC. **Avec le kit Home,** attachez-y aussi les câbles de ses deux capteurs, chacun à son repère : étape 21 de [son guide](../homing/README.fr.md#les-deux-axes) ;
+    - revissez les fils du frein sur P3, dans un sens ou dans l'autre. **Sans le kit Alimentation,** tenez-les entre les deux moteurs avec un collier fin neuf, sans boucle du côté de la poulie DEC ;
+    - **contrôlez le + de IN1 au multimètre, puis enfoncez la fiche.** Remettez son câble dans l'attache, sous la vis du Teensy, s'il y était. **Avec le kit Alimentation,** faites plutôt les étapes 42 et 43 de son [guide](../power/README.fr.md#refermer-le-haut) ;
     - s'il y a un adaptateur USB, branchez-le sur U13 et remettez sa vis d'angle. Son trou doit être en face de son entretoise. Sinon, l'adaptateur est à l'envers : retirez-le et retournez-le.
-28. Fermez la plaque supérieure comme à l'étape 45 du [guide v2.1](../power/README.fr.md#refermer-le-haut), avec ou sans ce kit : elle dit où va le mou des fils, quel bord doit arriver le premier, et comment attacher les câbles des moteurs. **Avec le kit v2.2 mais sans le kit v2.1,** repliez d'abord de nouveau le mou du câble de IN1 à plat derrière le moteur DEC, et collez-le avec du ruban polyimide. Les petites vis M3 des plaques latérales sont des **M3x5**. Une monture existante peut avoir des M3x6 à cet endroit : si leurs têtes ne sont pas à plat, raccourcissez-les de 1 mm ou mettez des M3x5. **Sans le kit v2.2,** faites ensuite le [contrôle des câbles](../README.fr.md#controle-cables), puis remettez la plaque latérale A avec ses 3 vis M4x6 et sa petite vis M3x5. Vérifiez l'équerrage avant de serrer.
-29. **Seulement avec le kit v2.2 :**
-    - **avec le kit v2.1, retenez d'abord le berceau avec du ruban adhésif,** comme à l'étape 24 du [guide v2.2](../saddle/README.fr.md#fermer-le-haut) : rien d'autre ne le retient maintenant ;
+28. Fermez la plaque supérieure comme à l'étape 45 du [guide du kit Alimentation](../power/README.fr.md#refermer-le-haut), avec ou sans ce kit : elle dit où va le mou des fils, quel bord doit arriver le premier, et comment attacher les câbles des moteurs. **Avec le kit Platine mais sans le kit Alimentation,** repliez d'abord de nouveau le mou du câble de IN1 à plat derrière le moteur DEC, et collez-le avec du ruban polyimide. Les petites vis M3 des plaques latérales sont des **M3x5**. Une monture existante peut avoir des M3x6 à cet endroit : si leurs têtes ne sont pas à plat, raccourcissez-les de 1 mm ou mettez des M3x5. **Sans le kit Platine,** faites ensuite le [contrôle des câbles](../README.fr.md#controle-cables), puis remettez la plaque latérale A avec ses 3 vis M4x6 et sa petite vis M3x5. Vérifiez l'équerrage avant de serrer.
+29. **Seulement avec le kit Platine :**
+    - **avec le kit Alimentation, retenez d'abord le berceau avec du ruban adhésif,** comme à l'étape 24 du [guide du kit Platine](../saddle/README.fr.md#fermer-le-haut) : rien d'autre ne le retient maintenant ;
     - couchez la monture sur la plaque latérale B, la platine au-delà du bord de la table : elle doit tourner librement ;
     - [réglez la boucle du câble USB](../saddle/README.fr.md#boucle-usb) : 44 mm entre le collier du haut et la fin de la gaine, 45 mm au plus (avec la carte de liaison, prenez plutôt les longueurs de [sa page](../saddle/link-board.fr.md#sur-la-monture)). Serrez le collier du haut, puis celui du bas, et faites les contrôles de cette section : une boucle mal réglée touche la poulie DEC ;
     - faites le [contrôle des câbles](../README.fr.md#controle-cables) ;
     - remettez la plaque latérale A avec ses 3 vis M4x6 et sa petite vis M3x5. Vérifiez l'équerrage avant de serrer.
-30. **Avec le kit v2.1 ou v2.2,** recouchez la monture du côté de la platine, l'ouverture vers le haut. Si vous avez retenu le berceau avec du ruban, retirez ce ruban. Faites ces contrôles avant de fermer, alimentation toujours débranchée :
+30. **Avec le kit Alimentation ou Platine,** recouchez la monture du côté de la platine, l'ouverture vers le haut. Si vous avez retenu le berceau avec du ruban, retirez ce ruban. Faites ces contrôles avant de fermer, alimentation toujours débranchée :
     - posez une bande de papier sur les fils et les connecteurs près de l'ouverture, et tenez la plaque inférieure à sa place. Le papier doit encore glisser. Sinon, repliez le fil qui appuie ;
-    - **seulement avec le kit v2.1,** vérifiez que les deux cales de 10 mm sont sur la table. Faites ensuite les contrôles au multimètre « Avant toute mise sous tension » de son [guide](../power/README.fr.md#controles). Ne les sautez pas.
-31. Remettez la plaque inférieure (2 vis M4x6 et 2 vis M3x5). **Avec le kit v2.6,** suivez plutôt la fin de [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir) : vis M4x12 et M3x12, à travers les deux plaques. Ne montez la barre qu'après l'essai du frein de l'étape 34.
+    - **seulement avec le kit Alimentation,** vérifiez que les deux cales de 10 mm sont sur la table. Faites ensuite les contrôles au multimètre « Avant toute mise sous tension » de son [guide](../power/README.fr.md#controles). Ne les sautez pas.
+31. Remettez la plaque inférieure (2 vis M4x6 et 2 vis M3x5). **Avec le kit Contrepoids,** suivez plutôt la fin de [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir) : vis M4x12 et M3x12, à travers les deux plaques. Ne montez la barre qu'après l'essai du frein de l'étape 34.
 32. Mettez `HEMY_KIT_QUIET` à `2` (ou à `3` si les deux moteurs sont nouveaux) et flashez **avant** de mettre une charge sur la monture.
 33. Réglez la date, l'heure et votre position, ou attendez le GPS, puis lancez le suivi : avant cela, rien ne bouge. **Vous devez entendre le frein AD se libérer.** Sinon, ne déplacez pas l'axe AD : débranchez l'alimentation et contrôlez ses deux fils sur P3. Vérifiez ensuite le sens de rotation. Si l'axe AD tourne dans le mauvais sens, changez `AXIS1_REVERSE` dans `Config.h`.
 34. **Refaites l'[essai du frein](../../mount/assembly.fr.md#etape-18), sans télescope.** La courroie que vous venez de tendre porte aussi le frein AD : un essai réussi avant ce travail ne compte plus.
@@ -194,7 +194,7 @@ Il faut pour cela aussi un nouveau moteur DEC, que ce guide ne décrit pas encor
 Commencez à 1,25°/s. Le courant réel de ce moteur en mode silencieux est incertain : un calcul pessimiste donne jusqu'à 3,5 A crête, pour 2,4 A permis.
 
 1. Après 10 pointages, lisez le courant de l'alimentation et touchez les moteurs.
-2. Si le courant est stable et si les moteurs sont seulement tièdes, mettez `SLEW_RATE_BASE_DESIRED` à `1.5` dans la partie `HEMY v2.x kits` à la fin de `Config.h`, flashez et recommencez.
+2. Si le courant est stable et si les moteurs sont seulement tièdes, mettez `SLEW_RATE_BASE_DESIRED` à `1.5` dans la partie `HEMY upgrade kits` à la fin de `Config.h`, flashez et recommencez.
 3. Faites de même avec `2.0`. Près de la limite de charge, restez à `1.5`.
 
 <a name="amortissement"></a>
@@ -210,18 +210,18 @@ Si une plaque chante nettement, collez sur sa face intérieure une feuille de bu
 
 | Ordre | Plaque | Morceau | Position |
 |---|---|---|---|
-| 1 | Plaque latérale B | 68 × 50 mm. **Avec le kit v2.1 : 56 × 50 mm** | de 20 à 70 mm de hauteur, de 2 à 70 mm de la plaque inférieure. **Avec le kit v2.1 : de 14 à 70 mm**, sinon le morceau touche le pied du berceau |
-| 2 | Plaque inférieure, côté frein. **Jamais avec le kit v2.1** | 44 × 64 mm | de 20 à 84 mm de hauteur, de 3 à 47 mm de la plaque latérale B |
+| 1 | Plaque latérale B | 68 × 50 mm. **Avec le kit Alimentation : 56 × 50 mm** | de 20 à 70 mm de hauteur, de 2 à 70 mm de la plaque inférieure. **Avec le kit Alimentation : de 14 à 70 mm**, sinon le morceau touche le pied du berceau |
+| 2 | Plaque inférieure, côté frein. **Jamais avec le kit Alimentation** | 44 × 64 mm | de 20 à 84 mm de hauteur, de 3 à 47 mm de la plaque latérale B |
 | 3 | Plaque latérale A | 40 × 34 mm | de 20 à 54 mm de hauteur, de 3 à 43 mm du châssis B |
 
 > [!CAUTION]
-> **Sur chaque plaque, laissez nus les 35 mm les plus proches de la plaque supérieure.** À cet endroit, les cartes électroniques sont à moins de 1 mm de la plaque inférieure et de la plaque latérale A, et l'aluminium conduit l'électricité. Couvrez les bords coupés avec du ruban polyimide. Si le kit v2.1 est monté ou prévu, ne posez pas le morceau 2 : le berceau de la carte à fusibles se trouve là, à seulement 0,3 mm de la plaque.
+> **Sur chaque plaque, laissez nus les 35 mm les plus proches de la plaque supérieure.** À cet endroit, les cartes électroniques sont à moins de 1 mm de la plaque inférieure et de la plaque latérale A, et l'aluminium conduit l'électricité. Couvrez les bords coupés avec du ruban polyimide. Si le kit Alimentation est monté ou prévu, ne posez pas le morceau 2 : le berceau de la carte à fusibles se trouve là, à seulement 0,3 mm de la plaque.
 
 Pour coller un morceau, suivez les [règles pour tous les kits](../README.fr.md#regles) : sans télescope, sans contrepoids, alimentation débranchée. **Retirez une plaque à la fois, jamais les deux plaques latérales ensemble.**
 
 1. Retirez la plaque :
    - morceau 1 : plaque latérale B, tenue par 3 vis M4x6 et 1 petite vis M3. Il ne peut pas se coller avec cette plaque en place : il n'y a que 4,1 mm de libre derrière le frein ;
-   - morceau 2 : plaque inférieure A06, tenue par 2 vis M4x6 et 2 vis M3x5. Avec le kit v2.6, faites plutôt les étapes 1 à 6 de [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir), et refermez comme le dit la fin de cette section ;
+   - morceau 2 : plaque inférieure A06, tenue par 2 vis M4x6 et 2 vis M3x5. Avec le kit Contrepoids, faites plutôt les étapes 1 à 6 de [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir), et refermez comme le dit la fin de cette section ;
    - morceau 3 : plaque latérale A, tenue par 3 vis M4x6 et 1 petite vis M3.
 2. Collez le morceau à la place donnée dans le tableau, et couvrez ses bords.
 3. Remettez la plaque. Vérifiez l'équerrage avant de serrer. La petite vis M3 d'une plaque latérale est une M3x5. Une M3x6 peut rester si sa tête est bien à plat.

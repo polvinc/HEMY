@@ -18,7 +18,7 @@
 				)
 				(comment
 					(number "2")
-					(value "Kits v2.2 and v2.5. Plugs into U13 of the main board, in place of PCB09.")
+					(value "Saddle and Homing kits. Plugs into U13 of the main board, in place of PCB09.")
 				)
 				(comment
 					(number "3")

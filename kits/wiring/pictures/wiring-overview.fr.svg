@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="2053" viewBox="0 0 900 2053" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
-<title>Schéma de câblage HEMY v2 avec les kits v2.1 et v2.2</title>
+<title>Schéma de câblage HEMY v2 avec les kits Alimentation et Platine</title>
 <rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
 <rect x="10" y="92" width="880" height="246" rx="8" fill="#fdf0dc" stroke="#c9a15a" stroke-width="1.2"/>
-<text x="24" y="116" font-size="15" font-weight="bold" fill="#1a1a1a">PLATINE v2.2 : tourne avec l'axe DEC</text>
+<text x="24" y="116" font-size="15" font-weight="bold" fill="#1a1a1a">NOUVELLE PLATINE : tourne avec l'axe DEC</text>
 <rect x="22" y="196" width="428" height="112" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
 <text x="200" y="300" font-size="14" font-weight="bold" fill="#1a1a1a">Carte 12 V de la platine</text>
 <rect x="130" y="144" width="90" height="52" rx="4" fill="#fff7d6" stroke="#a07800" stroke-width="1.4"/>
@@ -134,7 +134,7 @@
 <text x="302" y="606" font-size="13" fill="#1a1a1a">DC1 : sous tension,</text>
 <text x="302" y="622" font-size="13" fill="#1a1a1a">mettre un bouchon</text>
 <text x="585" y="658" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Carte principale HEMY Redux v2.6.5M</text>
-<text x="585" y="678" font-size="13" text-anchor="middle" fill="#1a1a1a">Elle se limite elle-même à environ 3 A (U8). H1 : capteurs du kit v2.5, voir leur dessin.</text>
+<text x="585" y="678" font-size="13" text-anchor="middle" fill="#1a1a1a">Elle se limite elle-même à environ 3 A (U8). H1 : capteurs du kit Home, voir leur dessin.</text>
 <rect x="134" y="616" width="106" height="48" rx="4" fill="#fff" stroke="#666" stroke-width="1.4"/>
 <text x="187" y="635" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Antenne GPS</text>
 <text x="187" y="653" font-size="13" text-anchor="middle" fill="#1a1a1a">U.FL</text>
@@ -520,17 +520,17 @@
 <text x="574" y="1540" font-size="13" fill="#1a1a1a">monture</text>
 <rect x="478" y="1551" width="84" height="22" rx="4" fill="#fff" stroke="#a5702a" stroke-width="2.6"/>
 <text x="520" y="1567" font-size="14" text-anchor="middle" font-weight="bold" fill="#a5702a">F4  5 A</text>
-<text x="574" y="1567" font-size="13" fill="#1a1a1a">et F5 : jacks J3 et J4, soudés sur la platine v2.2</text>
+<text x="574" y="1567" font-size="13" fill="#1a1a1a">et F5 : jacks J3 et J4, soudés sur la nouvelle platine</text>
 <rect x="462" y="1599" width="428" height="444" rx="8" fill="#fff8f0" stroke="#c26a00" stroke-width="1.6"/>
 <text x="478" y="1625" font-size="16" font-weight="bold" fill="#1a1a1a">À savoir avant de brancher</text>
 <circle cx="482" cy="1644" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="494" y="1649" font-size="14" fill="#1a1a1a">IN1 n'a pas de détrompeur : + à gauche, masse côté</text>
 <text x="494" y="1667" font-size="14" fill="#1a1a1a">interrupteur. À l'envers, la carte principale peut être détruite.</text>
 <circle cx="482" cy="1692" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="494" y="1697" font-size="14" fill="#1a1a1a">La fiche de IN1 a deux broches nues. Avec le kit v2.1, elles</text>
-<text x="494" y="1715" font-size="14" fill="#1a1a1a">sont sous tension : ne jamais la débrancher sous tension.</text>
-<text x="494" y="1733" font-size="14" fill="#1a1a1a">Elle pourrait aussi entrer dans U13 ou dans H2 : ne l'y</text>
-<text x="494" y="1751" font-size="14" fill="#1a1a1a">mettez jamais.</text>
+<text x="494" y="1697" font-size="14" fill="#1a1a1a">La fiche de IN1 a deux broches nues. Avec le kit</text>
+<text x="494" y="1715" font-size="14" fill="#1a1a1a">Alimentation, elles sont sous tension : ne jamais la</text>
+<text x="494" y="1733" font-size="14" fill="#1a1a1a">débrancher sous tension. Elle pourrait aussi entrer dans</text>
+<text x="494" y="1751" font-size="14" fill="#1a1a1a">U13 ou dans H2 : ne l'y mettez jamais.</text>
 <circle cx="482" cy="1776" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="494" y="1781" font-size="14" fill="#1a1a1a">PCB09 : fabriqué avec le fichier d'avril 2025, sa pastille</text>
 <text x="494" y="1799" font-size="14" fill="#1a1a1a">GND n'est reliée à rien. Contrôlez au multimètre, et ajoutez</text>
@@ -540,12 +540,12 @@
 <text x="494" y="1865" font-size="14" fill="#1a1a1a">l'adaptateur couvre MOT2.</text>
 <circle cx="482" cy="1890" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="494" y="1895" font-size="14" fill="#1a1a1a">* Fils 13 et 14 : dans le tube d'abord, puis coupés à 85 mm</text>
-<text x="494" y="1913" font-size="14" fill="#1a1a1a">de son bout, puis la XT30. Sans le kit v2.1 : partir de 0,35 m</text>
-<text x="494" y="1931" font-size="14" fill="#1a1a1a">et couper à 110 mm.</text>
+<text x="494" y="1913" font-size="14" fill="#1a1a1a">de son bout, puis la XT30. Sans le kit Alimentation : partir</text>
+<text x="494" y="1931" font-size="14" fill="#1a1a1a">de 0,35 m et couper à 110 mm.</text>
 <circle cx="482" cy="1956" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="494" y="1961" font-size="14" fill="#1a1a1a">** Et toutes les autres longueurs : voir les dessins des</text>
 <text x="494" y="1979" font-size="14" fill="#1a1a1a">longueurs. Ne tirez jamais sur un fil ou sur un câble, surtout</text>
 <text x="494" y="1997" font-size="14" fill="#1a1a1a">moteurs en marche.</text>
-<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Schéma de câblage HEMY v2 avec les kits v2.1 et v2.2</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Schéma de principe, pas à l'échelle. Les réglages du kit v2.3 ne changent aucun fil.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Schéma de câblage HEMY v2 avec les kits Alimentation et Platine</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Schéma de principe, pas à l'échelle. Les réglages du kit Silence ne changent aucun fil.</text>
 </svg>

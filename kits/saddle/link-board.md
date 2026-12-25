@@ -5,11 +5,11 @@
 > [!IMPORTANT]
 > **Prototype: never made, never fitted.** Everything is calculated or checked on the 3D model. The cable lengths are first values, to be tried. Do the [bench tests](boards/linkboard/README.md#bench-tests) first.
 
-This small board replaces the USB adapter `PCB09`. It is for kits [v2.2](README.md) and [v2.5](../homing/README.md), together or separately.
+This small board replaces the USB adapter `PCB09`. It is for the [Saddle](README.md) and [Homing](../homing/README.md) kits, together or separately.
 
 - **The USB socket of the main board works again with the saddle connected.** Without this board, the cable of the saddle silences it.
-- The USB cable of the saddle unplugs: no USB joint to unsolder. To take the drawer right off, the XT30 must still be unsoldered, or the tube slid off, as in the v2.2 guide.
-- The two sensors of kit v2.5 have plugs. Four wires are left to solder on `H1`, instead of six.
+- The USB cable of the saddle unplugs: no USB joint to unsolder. To take the drawer right off, the XT30 must still be unsoldered, or the tube slid off, as in the Saddle kit guide.
+- The two sensors of the Homing kit have plugs. Four wires are left to solder on `H1`, instead of six.
 
 <img src="pictures/link-board-mounted.png" width="820" alt="3D view from below: the link board is plugged under the main board, between the motor drivers and the DEC motor. J3 and J4 look at the DEC pulley, J2 looks away from the DEC motor, J5 is on the other side of the board">
 
@@ -42,7 +42,7 @@ This small board replaces the USB adapter `PCB09`. It is for kits [v2.2](README.
 | JST GH housing, 5 contacts, GHR-05V-S | 1 | USB cable of the saddle |
 | 28 AWG wires already crimped for JST GH | 5 | Same use. Do not crimp them yourself without the right tool |
 | Cable with a JST SH 4-pin plug, 100 mm ("Qwiic") | 1 | Wires to `H1` |
-| Cables with **two** JST SH 4-pin plugs, 300 and 200 mm | 1 of each | RA and DEC sensors of kit v2.5. They replace the two one-plug cables of that kit |
+| Cables with **two** JST SH 4-pin plugs, 300 and 200 mm | 1 of each | RA and DEC sensors of the Homing kit. They replace the two one-plug cables of that kit |
 
 Keep the 11 mm spacer and its M3x6 screw.
 
@@ -55,7 +55,7 @@ Keep the 11 mm spacer and its M3x6 screw.
 
 ### USB cable
 
-These steps replace steps 20 to 24 of the bench part of the [v2.2 guide](README.md#usb-cable-and-adapter).
+These steps replace steps 20 to 24 of the bench part of the [Saddle kit guide](README.md#usb-cable-and-adapter).
 
 2. Measure **110 mm from the end of the DEC tube to the back of the GH plug**. This is a first value. Cut the cable **97 mm** past the end of the tube, then remove the last **15 mm** of its jacket: the jacket now ends at 82 mm.
 3. Cut the crimped wires to 20 mm. Shorten the wires so that the back of the plug comes **28 mm** after the end of the jacket. Solder them end to end to the wires of the cable, with a thin heat-shrink sleeve on each. Push them into the housing:
@@ -78,8 +78,8 @@ These steps replace steps 20 to 24 of the bench part of the [v2.2 guide](README.
 
 The main board must be on the table:
 
-- **with kit v2.5,** do steps 5, 9 and 10 in chapter 2 of [its guide](../homing/README.md), after its chapter 1;
-- **without kit v2.5,** do steps 5 and 9 when the top plate rests beside the mount: step 7 of the v2.2 guide or step 15 of the v2.1 guide, in their parts on the mount. Leave both axes in the home position. Mark the plugs of both motors, unplug them and take the plate away with its board. After step 9, rest the plate beside the mount again and plug both motors in.
+- **with the Homing kit,** do steps 5, 9 and 10 in chapter 2 of [its guide](../homing/README.md), after its chapter 1;
+- **without the Homing kit,** do steps 5 and 9 when the top plate rests beside the mount: step 7 of the Saddle kit guide or step 15 of the Power kit guide, in their parts on the mount. Leave both axes in the home position. Mark the plugs of both motors, unplug them and take the plate away with its board. After step 9, rest the plate beside the mount again and plug both motors in.
 
 5. Cut one plug off the 100 mm cable. Keep 60 to 70 mm of wire on the other plug. Solder to `H1`:
 
@@ -90,7 +90,7 @@ The main board must be on the table:
    | 3 | blue | **3**, RA sensor |
    | 4 | yellow | **4**, DEC sensor |
 
-   **Do not cut the blue wire:** here it is used. Solder these four wires even without kit v2.5. They tell the board when the mount is switched off, so that it sends no 5 V to the Teensy.
+   **Do not cut the blue wire:** here it is used. Solder these four wires even without the Homing kit. They tell the board when the mount is switched off, so that it sends no 5 V to the Teensy.
 
 ### Multimeter checks
 
@@ -98,15 +98,15 @@ Nothing is plugged in. Pull the drawer out by 25 mm to reach the pads of the USB
 
 6. **GH plug out of the board.** These must beep, one to one: P5 with contact 1, P4 with 2, P3 with 3, P2 with 4, P1 with 5. **No** other beep, above all between 4 and 5. **Do not skip this check:** a +5 V and a ground that are swapped can destroy your computer.
 7. **No** beep between + of the XT60 socket and any contact of the GH plug. No beep between − of the XT60 socket and contact 4.
-8. Do steps 26 to 28 of the bench part of the v2.2 guide. In step 28, the shell of the USB-C socket must beep with contact 4 of the GH plug.
-9. On `H1`, these pairs must **not** beep: 1-3, 1-7, 2-4, 3-4, 3-5, 4-6, 5-7. Then, plug of the `H1` wires out of the board, these must beep, one to one: contact 1 of the plug with pin 1 of `H1`, contact 2 with pin 7, contact 3 with pin 3, contact 4 with pin 4. **Do not skip this check, even without kit v2.5:** if black and red are swapped, the board shorts the 5 V of the main board.
-10. **Kit v2.5 only.** On each two-plug cable, contact 1 must beep with contact 1 of the other plug, and 4 with 4. Then connect the board for chapter 3 of the v2.5 guide, supply unplugged: `H1` wires into **J5**, board on `U13` with its screw, RA cable into **J3**, DEC cable into **J4**, nothing in J2. Do chapter 3: the 5 V is measured on the free plug of each sensor cable. With the RA cable unplugged, about 0.6 V on pin 3 of `H1` is normal. Then unplug the supply, and take the board and both cables off.
+8. Do steps 26 to 28 of the bench part of the Saddle kit guide. In step 28, the shell of the USB-C socket must beep with contact 4 of the GH plug.
+9. On `H1`, these pairs must **not** beep: 1-3, 1-7, 2-4, 3-4, 3-5, 4-6, 5-7. Then, plug of the `H1` wires out of the board, these must beep, one to one: contact 1 of the plug with pin 1 of `H1`, contact 2 with pin 7, contact 3 with pin 3, contact 4 with pin 4. **Do not skip this check, even without the Homing kit:** if black and red are swapped, the board shorts the 5 V of the main board.
+10. **Homing kit only.** On each two-plug cable, contact 1 must beep with contact 1 of the other plug, and 4 with 4. Then connect the board for chapter 3 of the Homing kit guide, supply unplugged: `H1` wires into **J5**, board on `U13` with its screw, RA cable into **J3**, DEC cable into **J4**, nothing in J2. Do chapter 3: the 5 V is measured on the free plug of each sensor cable. With the RA cable unplugged, about 0.6 V on pin 3 of `H1` is normal. Then unplug the supply, and take the board and both cables off.
 
 ## In the mount
 
 Supply and USB cables unplugged. Follow the guide of your kit. The steps cited below are those of its part on the mount, not of its bench part.
 
-**While the top plate rests beside the mount** (step 7 of the v2.2 guide, step 15 of the v2.1 guide, step 26 of the v2.3 guide, step 19 of chapter 4 of the v2.5 guide), do steps 1 to 3. With the plate open by only 6 cm, there is no room.
+**While the top plate rests beside the mount** (step 7 of the Saddle kit guide, step 15 of the Power kit guide, step 26 of the Quiet kit guide, step 19 of chapter 4 of the Homing kit guide), do steps 1 to 3. With the plate open by only 6 cm, there is no room.
 
 1. **Move the cables of the GPS and Wi-Fi antennas aside** and tie them. Today they go through the place of the board, between the two drivers.
 2. Screw in the wires of the DEC motor and tighten them: the board will hide their screws.
@@ -116,7 +116,7 @@ Supply and USB cables unplugged. Follow the guide of your kit. The steps cited b
 
 4. Plug the `H1` wires into **J5**, on the back of the board. Fold their slack flat between the two boards, on the side of J5, never on F1, and hold it with polyimide tape. No loop may come out past the edge of the board towards the DEC pulley.
 5. Plug the board fully into `U13`, then tighten its M3x6 screw gently. If the hole does not face the spacer, the board is in the wrong place: take it out. Never use the board without its screw.
-6. Kit v2.5: plug the **RA sensor into J3** and the **DEC sensor into J4**. Put a dot of a different colour on each plug and beside its socket.
+6. Homing kit: plug the **RA sensor into J3** and the **DEC sensor into J4**. Put a dot of a different colour on each plug and beside its socket.
 
    > [!CAUTION]
    > The DEC pulley and belt turn just below these two plugs: 2.6 mm are left (calculated).
@@ -124,12 +124,12 @@ Supply and USB cables unplugged. Follow the guide of your kit. The steps cited b
    > - Lead them towards the spacer **between the two boards**, beside the terminals of the DEC motor, never over them. The slack goes above the RA motor, with the other wires.
    > - Nothing may hang lower than the plugs, and no wire may go under the board.
 
-7. Close the top plate as your guide says: step 31 of the v2.2 guide, step 45 of the v2.1 guide or step 28 of the v2.3 guide. Leave lateral plate A off. If it is not done yet, hold the cradle of kit v2.1 with tape and lay the mount on lateral plate B, as in step 24 of the v2.2 guide.
-8. If you did the 12 V checks at step 23 of the v2.2 guide, go to step 9. If not, do them now (first part, "Mount still open"), GH plug **out of J2** and wrapped in tape. With kit v2.1: F1 in place, **F2 out**. IN1 can stay plugged in: without F2 it gets nothing. Without kit v2.1: switch of the mount off. Then unplug the supply, and with kit v2.1 put F2 (5 A) back.
+7. Close the top plate as your guide says: step 31 of the Saddle kit guide, step 45 of the Power kit guide or step 28 of the Quiet kit guide. Leave lateral plate A off. If it is not done yet, hold the cradle of the Power kit with tape and lay the mount on lateral plate B, as in step 24 of the Saddle kit guide.
+8. If you did the 12 V checks at step 23 of the Saddle kit guide, go to step 9. If not, do them now (first part, "Mount still open"), GH plug **out of J2** and wrapped in tape. With the Power kit: F1 in place, **F2 out**. IN1 can stay plugged in: without F2 it gets nothing. Without the Power kit: switch of the mount off. Then unplug the supply, and with the Power kit put F2 (5 A) back.
 9. Supply unplugged, take the tape off the GH plug. Check once more that none of its five contacts beeps with + of the XT60 socket. Then push it into **J2**, through the opening of lateral plate A.
-10. Set the loop as in step 32 of the v2.2 guide, but with these values: from the upper tie to the back of the plug, **32 to 36 mm**. The jacket ends about 6 mm after this tie. The slack goes into the lower loop, about 52 mm. Then tighten the upper tie, then the lower one, as in step 33.
-11. Do steps 34 and 35 of the v2.2 guide: DEC by hand from −180° to +180°, 20 times, then the card test (with kit v2.5, the check by eye). **2 mm** must be left everywhere between the DEC pulley and the USB cable, the sensor wires and the `H1` wires.
-12. Do the check of the cables and put lateral plate A back, as in step 36 of the v2.2 guide. Then go on with your guide: step 37 of the v2.2 guide, the last point of step 46 of the v2.1 guide, or step 30 of the v2.3 guide.
+10. Set the loop as in step 32 of the Saddle kit guide, but with these values: from the upper tie to the back of the plug, **32 to 36 mm**. The jacket ends about 6 mm after this tie. The slack goes into the lower loop, about 52 mm. Then tighten the upper tie, then the lower one, as in step 33.
+11. Do steps 34 and 35 of the Saddle kit guide: DEC by hand from −180° to +180°, 20 times, then the card test (with the Homing kit, the check by eye). **2 mm** must be left everywhere between the DEC pulley and the USB cable, the sensor wires and the `H1` wires.
+12. Do the check of the cables and put lateral plate A back, as in step 36 of the Saddle kit guide. Then go on with your guide: step 37 of the Saddle kit guide, the last point of step 46 of the Power kit guide, or step 30 of the Quiet kit guide.
 
 ## Tests
 
@@ -140,7 +140,7 @@ Without a telescope, 12 V supply limited to 1 A for the first power-up.
 - [ ] Saddle connected, then the main board with the [rule above](#using-both-usb-sockets): the one on the main board takes over
 - [ ] Unplug the one on the main board: the saddle takes over again
 - [ ] Flash the firmware once through each socket, 12 V on
-- [ ] Kit v2.5: check of the flags of the [v2.5 guide](../homing/README.md)
+- [ ] the Homing kit: check of the flags of the [Homing kit guide](../homing/README.md)
 
 ## If something is wrong
 
@@ -160,6 +160,6 @@ Without a telescope, 12 V supply limited to 1 A for the first power-up.
 
 ## Going back to the PCB09 adapter
 
-**Open JP1 again** on the USB board of the saddle. Then cut the GH plug off and solder the cable to the adapter, as in steps 20 to 28 of the bench part of the v2.2 guide, checks included. The cable will be too short for the lengths of that guide: plan a new one.
+**Open JP1 again** on the USB board of the saddle. Then cut the GH plug off and solder the cable to the adapter, as in steps 20 to 28 of the bench part of the Saddle kit guide, checks included. The cable will be too short for the lengths of that guide: plan a new one.
 
-Unsolder the four wires from `H1`: their plug would carry 5 V, loose in the mount. With kit v2.5, then solder two one-plug cables to `H1`, as in chapter 2 of its guide.
+Unsolder the four wires from `H1`: their plug would carry 5 V, loose in the mount. With the Homing kit, then solder two one-plug cables to `H1`, as in chapter 2 of its guide.

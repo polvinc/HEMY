@@ -40,7 +40,7 @@ for j in ('J3', 'J4'): NAMES.update({(j, '1'): 'centre pin', (j, '2'): 'sleeve',
 for h in ('H1', 'H2'): NAMES[(h, '')] = 'M2 screw'
 with open(os.path.join(HERE, 'saddle12v-netlist.md'), 'w', encoding='utf-8') as f:
     w = f.write
-    w('# Saddle 12 V board, kit v2.2 - netlist\n\n**Prototype. Never made, never tested.** Tables written by `check_board.py`, which reads `saddle12v.kicad_pcb`.\n\n')
+    w('# Saddle 12 V board, Saddle kit - netlist\n\n**Prototype. Never made, never tested.** Tables written by `check_board.py`, which reads `saddle12v.kicad_pcb`.\n\n')
     w('Coordinates: saddle axes in mm. x to the right seen from outside, y to the rear, front face of the saddle at y = -50.\n\nF4 and F5 are the soldered 5 A fuses of the two jacks. F1, F2 and F3 are fuses inside the mount, and F0 is on the supply cable.\n\n## By net\n\n| Net | Pads |\n|---|---|\n')
     nets = {}
     for p in pads:
@@ -87,7 +87,7 @@ Seen from outside, connector under the board: **+ is on the left, x = -17.60, sq
 8. Before the first power-up: XT60 +, W1 and the 12 V side of both fuses must be connected; + to - must read open; no contact between the two retention legs of J2 and + or -; the centre of each jack must show the fuse only (about 0.03 ohm) to W1, and its sleeve must be connected to W2.
 9. First power-up with nothing plugged in and a supply limited to 0.5 A: measure +12 V on the **square** side of the XT60 against the round side, and on the **centre** of each jack against its sleeve. A minus sign on the meter means the polarity is reversed: stop.
 
-To change F4 or F5, take the drawer out and work from below. With kit v2.1, first free the SADDLE wires inside the mount.
+To change F4 or F5, take the drawer out and work from below. With the Power kit, first free the SADDLE wires inside the mount.
 """)
 E = {'J2': ('Amass XT60PW-F, right-angle, female', 'Amass'), 'J3': ('DC jack 5.5 x 2.1 mm, 2.0 mm pin, 8 A', 'Same Sky'), 'F4': ('Fuse 1206, 5 A slow-blow, 63 V', 'Yageo')}
 fps = {fp.GetReference(): fp for fp in b.GetFootprints()}; groups = {}
@@ -98,7 +98,7 @@ with open(os.path.join(HERE, 'saddle12v-bom.csv'), 'w', encoding='utf-8') as f:
     q('Ref', 'Value', 'Maker', 'Maker reference', 'Quantity', 'LCSC number', 'Note')
     notes = {'XT60PW-F': 'Some parts are moulded XT60PW-F20 (2 mm solder pins): check that they come through a 1.6 mm board', 'PJ-063AH': '', 'JB12S5001R': 'Not found at LCSC on 2026-12-23. Buy 2 spares'}
     for (mpn, mk, lc), refs in sorted(groups.items(), key=lambda t: t[1]): q(' '.join(refs), E[refs[0]][0], mk, mpn, len(refs), lc, notes[mpn])
-    q('W1', 'Wire 16 AWG red, 0.30 m, 0.35 m without kit v2.1, copper, silicone insulation 200 C', '', '', 1, '', 'Off board, to the + of the XT30'); q('W2', 'Wire 16 AWG black, 0.30 m, 0.35 m without kit v2.1, copper, silicone insulation 200 C', '', '', 1, '', 'Off board, to the - of the XT30')
-    q('-', 'XT30 male cable plug', 'Amass', 'XT30U-M', 1, '', 'Off board, at the end of W1 and W2. With kit v2.1 buy none: use the male one of the pair of that kit')
+    q('W1', 'Wire 16 AWG red, 0.30 m, 0.35 m without the Power kit, copper, silicone insulation 200 C', '', '', 1, '', 'Off board, to the + of the XT30'); q('W2', 'Wire 16 AWG black, 0.30 m, 0.35 m without the Power kit, copper, silicone insulation 200 C', '', '', 1, '', 'Off board, to the - of the XT30')
+    q('-', 'XT30 male cable plug', 'Amass', 'XT30U-M', 1, '', 'Off board, at the end of W1 and W2. With the Power kit buy none: use the male one of the pair of that kit')
     q('PCB', 'Bare board saddle12v rev P1, FR4 1.6 mm, 2 oz copper', '', 'saddle12v-gerbers.zip', 1, '', 'PROTOTYPE - never made or tested')
 print('netlist and parts list written')

@@ -2,7 +2,7 @@
 
 *[En français](README.fr.md) · [Firmware of the mount](../mount/firmware/README.md) · [Firmware of the polar base](../polar-base/firmware/README.md)*
 
-KStars needs no extra program for HEMY. Its own drivers do the work: **LX200 OnStep** for the mount, **OAPA** for the motorized polar base of [kit v2.4](../polar-base/controller.md).
+KStars needs no extra program for HEMY. Its own drivers do the work: **LX200 OnStep** for the mount, **OAPA** for the [motorized Polar Base](../polar-base/controller.md).
 
 > [!IMPORTANT]
 > **Tried in a simulator only.** The two firmwares ran on a computer, with the real drivers of KStars 3.8.6. No mount and no base was used. Do the first tests by day, without a telescope.
@@ -64,7 +64,7 @@ In the INDI control panel, tab **Connection** of each device:
 | in its home position, not parked | nothing: a goto starts the motors |
 | anywhere else, for example after a power cut | **Tracking ON**, slew, then **Capture & Solve** with **Sync** |
 
-With [kit v2.5](../kits/homing/README.md): Ekos has no button for the home sensors. Use the INDI control panel, tab **Main Control**, **Home > Go**. Wait until the status says `At Home`.
+With the [Homing kit](../kits/homing/README.md): Ekos has no button for the home sensors. Use the INDI control panel, tab **Main Control**, **Home > Go**. Wait until the status says `At Home`.
 
 ### The meridian flip
 

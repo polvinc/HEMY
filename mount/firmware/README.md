@@ -23,7 +23,7 @@ You need:
 - a computer with Windows, macOS or Linux;
 - a USB-C cable that carries data, not only power;
 - the main board, wired and checked with the [wiring guide](../wiring.md);
-- a 12 V supply. 19 V is the maximum, or 15 V with a [v2.1 or v2.2 kit](../../kits/README.md). Never use 24 V.
+- a 12 V supply. 19 V is the maximum, or 15 V with a [Power or Saddle kit](../../kits/README.md). Never use 24 V.
 
 > [!WARNING]
 > - Remove the telescope before you flash or test.
@@ -161,7 +161,7 @@ A target that has passed the meridian is reached from the other side of the moun
 3. Start tracking with `:Te#`. This switches the motors on. To stop tracking, send `:Td#`. Each command answers `1`. `:Te#` answers `0` while the date and time are unknown.
 4. Move each axis slowly with the direction buttons. If RA turns the wrong way, change `AXIS1_REVERSE` to `ON` in `Config.h`. For DEC, change `AXIS2_REVERSE`. Then flash again.
 
-With [kit v2.5](../../kits/homing/README.md), the mount finds its home position with its sensors: follow the guide of the kit instead of steps 1 and 2.
+With the [Homing kit](../../kits/homing/README.md), the mount finds its home position with its sensors: follow the guide of the kit instead of steps 1 and 2.
 
 Tracking never starts by itself: it starts with this command, from your application, or with a goto.
 
@@ -222,16 +222,16 @@ This repository contains no hand controller for v2.0, neither a board nor a prog
 
 These are the lines of [`Config.h`](OnStepX/Config.h) that differ from a standard OnStepX, or that matter for safety. After any change, compile and flash again.
 
-### Options for the v2.x kits
+### Options for the kits
 
 Four settings at the top of the file. For a plain v2.0 mount, leave them as they are.
 
 | Setting | Value | Meaning |
 |---|---|---|
-| `HEMY_KIT_BASE_FLANGE` | `OFF` | `ON` with the [v2.1 base flange](../../kits/power/README.md): the RA limits are ±180° in hour angle, whatever is written further down. Keep the meridian limits at 15° too: see the guide of the kit |
+| `HEMY_KIT_POWER` | `OFF` | `ON` with the [new base flange](../../kits/power/README.md): the RA limits are ±180° in hour angle, whatever is written further down. Keep the meridian limits at 15° too: see the guide of the kit |
 | `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../wiring.md#usb) before you try it. Leave it `OFF` with the [link board](../../kits/saddle/link-board.md) |
-| `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [v2.3 quiet kit](../../kits/quiet/README.md). The value depends on your motors |
-| `HEMY_KIT_HOMING` | `OFF` | `ON` with the [v2.5 homing kit](../../kits/homing/README.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
+| `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [Quiet kit](../../kits/quiet/README.md). The value depends on your motors |
+| `HEMY_KIT_HOMING` | `OFF` | `ON` with the [Homing kit](../../kits/homing/README.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
 
 These options compile. They have not been tested on a mount.
 

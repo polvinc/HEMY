@@ -31,17 +31,17 @@ PICS = os.path.join(OUT, "pictures")
 TBC = ("à confirmer", "to be confirmed")
 
 # ---------------------------------------------------------------- the one switch
-# Sensor cables of kit v2.5 (home sensors): one more drawing and one more section of the page, and nothing else.
-# False: they are not drawn and the page has no link to kit v2.5. True: only once kits/homing/README.md is published.
-KIT_V25 = True
+# Sensor cables of the Homing kit: one more drawing and one more section of the page, and nothing else.
+# False: they are not drawn and the page has no link to the Homing kit. True: only once kits/homing/README.md is published.
+KIT_HOMING = True
 
 # ---------------------------------------------------------------- configurations
-# A = v2.0 alone, B = v2.1 with the v2.0 saddle, C = v2.2 without v2.1, D = v2.1 with v2.2
+# A = v2.0 alone, B = Power kit with the v2.0 saddle, C = Saddle kit without the Power kit, D = both kits
 CONFIGS = {
     "A": ("Monture v2.0 seule", "v2.0 mount alone"),
-    "B": ("Kit v2.1 avec la platine v2.0", "Kit v2.1 with the v2.0 saddle"),
-    "C": ("Kit v2.2 sans le kit v2.1", "Kit v2.2 without kit v2.1"),
-    "D": ("Kits v2.1 et v2.2 ensemble", "Kits v2.1 and v2.2 together"),
+    "B": ("Kit Alimentation avec la platine v2.0", "Power kit with the v2.0 saddle"),
+    "C": ("Kit Platine sans le kit Alimentation", "Saddle kit without the Power kit"),
+    "D": ("Kits Alimentation et Platine ensemble", "The Power and Saddle kits together"),
 }
 
 # Fuse ratings in A, per configuration
@@ -51,7 +51,7 @@ FUSES = {
     "F2": {"B": 5, "D": 5},
     "F3": {"B": 15, "D": 15},
 }
-JACK_FUSE = 5            # A, one soldered fuse for each jack of the v2.2 saddle: F4 for J3, F5 for J4
+JACK_FUSE = 5            # A, one soldered fuse for each jack of the new saddle: F4 for J3, F5 for J4
 # Highest continuous current, in A
 AMPS = {
     "saddle": {"A": 2.4, "B": 2.4, "C": 2.4, "D": 7.5},
@@ -80,7 +80,7 @@ BENCH = {
 TUBE = {"RA": dict(long=66.5, out=16.0, bore=13.2), "DEC": dict(long=66.0, out=16.4, bore=14.0)}
 SLEEVE = 20              # the braided sleeve goes from 20 mm before to 20 mm after the end of a tube
 DOOR = 60                # top plate open like a door, hinge on the saddle side: travel of its other edge with everything connected
-LIFT = 60                # opening of the top plate, like a door, in the guides of kits v2.1, v2.2 and v2.5
+LIFT = 60                # opening of the top plate, like a door, in the guides of the Power, Saddle and Homing kits
 GAP = dict(pulley=3.4, plate=0.7, disc=3.1)      # smallest calculated distances
 
 
@@ -169,16 +169,16 @@ con("in1", ("IN1, carte principale", "IN1, main board"), ("femelle, 2 contacts, 
     {"2": (("2, à gauche", "2, on the left"), "+12 V", "VMNT"), "1": (("1, à droite, pastille carrée, côté interrupteur", "1, on the right, square pad, switch side"), ("masse", "ground"), "GND")})
 con("dc1", ("DC1, prise jack de la carte principale", "DC1, jack of the main board"), ("5.5 × 2.1 mm, en parallèle avec IN1", "5.5 × 2.1 mm, in parallel with IN1"), None,
     {"1": (("centre", "centre"), "+12 V", "VMNT"), "2": (("corps", "sleeve"), ("masse", "ground"), "GND")}, 5)
-con("s12", ("Carte 12 V de la platine v2.2", "12 V board of the v2.2 saddle"), ("trous de 2.0 mm, fils soudés", "2.0 mm holes, soldered wires"),
+con("s12", ("Carte 12 V de la nouvelle platine", "12 V board of the new saddle"), ("trous de 2.0 mm, fils soudés", "2.0 mm holes, soldered wires"),
     ("dessus, bord avant (prises) vers vous", "top face, front edge (outlets) towards you"),
     {"W1": (("W1, à gauche", "W1, on the left"), "+12 V", "VSAD"), "W2": (("W2, à droite", "W2, on the right"), ("masse", "ground"), "GND")}, 20)
-con("o60", ("Sortie XT60 de la platine v2.2 (J2)", "XT60 outlet of the v2.2 saddle (J2)"), ("XT60PW-F, femelle", "XT60PW-F, female"), ("de l'extérieur", "from outside"),
+con("o60", ("Sortie XT60 de la nouvelle platine (J2)", "XT60 outlet of the new saddle (J2)"), ("XT60PW-F, femelle", "XT60PW-F, female"), ("de l'extérieur", "from outside"),
     {"+": (("bout carré, à gauche", "square end, on the left"), "+12 V", "VSAD"), "-": (("bout arrondi, à droite", "rounded end, on the right"), ("masse", "ground"), "GND")}, 45)
-con("j3", ("Jack J3 de la platine v2.2", "Jack J3 of the v2.2 saddle"), ("5.5 × 2.1 mm, 4 A au plus", "5.5 × 2.1 mm, 4 A at most"), ("de l'extérieur, à côté de la XT60", "from outside, next to the XT60"),
+con("j3", ("Jack J3 de la nouvelle platine", "Jack J3 of the new saddle"), ("5.5 × 2.1 mm, 4 A au plus", "5.5 × 2.1 mm, 4 A at most"), ("de l'extérieur, à côté de la XT60", "from outside, next to the XT60"),
     {"1": (("centre", "centre"), "+12 V", "J3P"), "2": (("corps", "sleeve"), ("masse", "ground"), "GND")}, 8)
-con("j4", ("Jack J4 de la platine v2.2", "Jack J4 of the v2.2 saddle"), ("5.5 × 2.1 mm, 4 A au plus", "5.5 × 2.1 mm, 4 A at most"), ("de l'extérieur, au bout à droite", "from outside, at the right end"),
+con("j4", ("Jack J4 de la nouvelle platine", "Jack J4 of the new saddle"), ("5.5 × 2.1 mm, 4 A au plus", "5.5 × 2.1 mm, 4 A at most"), ("de l'extérieur, au bout à droite", "from outside, at the right end"),
     {"1": (("centre", "centre"), "+12 V", "J4P"), "2": (("corps", "sleeve"), ("masse", "ground"), "GND")}, 8)
-con("usbb", ("Carte USB de la platine v2.2", "USB board of the v2.2 saddle"), ("trous de 0.9 mm, au pas de 2.0 mm, fils soudés", "0.9 mm holes, 2.0 mm pitch, soldered wires"),
+con("usbb", ("Carte USB de la nouvelle platine", "USB board of the new saddle"), ("trous de 0.9 mm, au pas de 2.0 mm, fils soudés", "0.9 mm holes, 2.0 mm pitch, soldered wires"),
     ("composants vers vous, prise USB-C devant, rangée de pastilles à gauche", "parts side, USB-C at the front, row of pads on the left"),
     {"P1": ("BRAID", ("blindage", "shield"), "BRAID"), "P2": ("GND", ("masse USB", "USB ground"), "UGND"), "P3": ("D+", "D+", "DP"),
      "P4": ("D-", "D−", "DM"), "P5": ("+5V", "+5 V", "5V"),
@@ -208,7 +208,7 @@ con("jp1", ("JP1, carte principale", "JP1, main board"), "U.FL", None, {"c": (("
 con("gps", ("Antenne GPS", "GPS antenna"), "TE 2108852-1", None, {"c": ("U.FL", ("antenne GPS", "GPS antenna"), "GPS")})
 con("wifi", ("Module Wi-Fi", "Wi-Fi module"), ("U.FL, sur le module", "U.FL, on the module"), None, {"c": (("centre et masse", "centre and ground"), ("antenne Wi-Fi", "Wi-Fi antenna"), "WIFI")})
 con("sma", ("Prise d'antenne Wi-Fi", "Wi-Fi antenna socket"), ("SMA, plaque supérieure", "SMA, top plate"), None, {"c": ("SMA", ("antenne Wi-Fi", "Wi-Fi antenna"), "WIFI")})
-con("f1l", ("Porte-fusible F1 en ligne", "In-line F1 fuse holder"), ("fusible MINI, sans le kit v2.1 seulement", "MINI fuse, only without kit v2.1"), None,
+con("f1l", ("Porte-fusible F1 en ligne", "In-line F1 fuse holder"), ("fusible MINI, sans le kit Alimentation seulement", "MINI fuse, only without the Power kit"), None,
     {"1": ("1", ("côté IN1", "IN1 side"), "VMNT"), "2": ("2", ("côté platine", "saddle side"), "VSAD")}, 20)
 con("h1s", ("Ancienne platine v2.0 (PCB07), H1", "Old v2.0 saddle (PCB07), H1"), ("2 × 3 trous, pas de 2.54 mm, au dos de la carte", "2 × 3 holes, 2.54 mm pitch, on the back of the board"),
     ("dos de la carte, prises vers le bas", "back of the board, sockets at the bottom"),
@@ -294,8 +294,8 @@ _SLK = ("plaque supérieure ouverte de %d mm au plus, comme une porte" % DOOR, "
 wire(11, "fuse", ("fb", "IN1+"), ("plug", "2"), "VMNT", "red", 18, "BD", "mount", ["F2"], BENCH["in1"]["cut"], _SLK, need=84, end_a=S5, end_b=_CAP, shrink=ONE)
 wire(12, "fuse", ("fb", "IN1-"), ("plug", "1"), "GND", "black", 18, "BD", "mount", ["F2"], BENCH["in1"]["cut"], _SLK, need=84, end_a=S5, end_b=_CAP, shrink=ONE)
 
-_SAD = bench("puis, avec le kit v2.1, ruban **jaune** à **%(saddle.mark)s mm** du bout du tube DEC (%(saddle.mark_ok)s), et couper à **%(saddle.cut)s mm** (%(saddle.cut_ok)s). Sans ce kit : partir de 0.35 m, ruban à %(alone.mark)s mm, couper à %(alone.cut)s mm",
-             "then, with kit v2.1, **yellow** tape **%(saddle.mark)s mm** from the end of the DEC tube (%(saddle.mark_ok)s), and cut at **%(saddle.cut)s mm** (%(saddle.cut_ok)s). Without this kit: start from 0.35 m, tape at %(alone.mark)s mm, cut at %(alone.cut)s mm")
+_SAD = bench("puis, avec le kit Alimentation, ruban **jaune** à **%(saddle.mark)s mm** du bout du tube DEC (%(saddle.mark_ok)s), et couper à **%(saddle.cut)s mm** (%(saddle.cut_ok)s). Sans ce kit : partir de 0.35 m, ruban à %(alone.mark)s mm, couper à %(alone.cut)s mm",
+             "then, with the Power kit, **yellow** tape **%(saddle.mark)s mm** from the end of the DEC tube (%(saddle.mark_ok)s), and cut at **%(saddle.cut)s mm** (%(saddle.cut_ok)s). Without this kit: start from 0.35 m, tape at %(alone.mark)s mm, cut at %(alone.cut)s mm")
 _W12 = ("dénuder 3 mm, entrer par-dessous, souder dessus, 1.4 mm au plus au-dessus de la carte", "strip 3 mm, enter from below, solder on top, 1.4 mm at most above the board")
 wire(13, "saddle", ("xtm", "+"), ("s12", "W1"), "VSAD", "red", 16, "CD", "saddle", ["F1"], 300, _SAD, need=186, end_a=CUP, end_b=_W12, shrink=ONE, alt_cut={"C": 350})
 wire(14, "saddle", ("xtm", "-"), ("s12", "W2"), "GND", "black", 16, "CD", "saddle", ["F1"], 300, _SAD, need=186, end_a=CUP, end_b=_W12, shrink=ONE, alt_cut={"C": 350})
@@ -335,8 +335,8 @@ wire(33, "lead", ("f1l", "2"), ("xtf", "+"), "VSAD", "red", 18, "C", "saddle", [
 wire(34, "lead", ("plug", "1"), ("xtf", "-"), "GND", "black", 18, "C", "saddle", ["F1"], None, _LEAD, end_a=_ST, end_b=CUP, shrink=("1 morceau par soudure", "1 piece per joint"))
 
 _OLD = ("existant, à mesurer", "existing, to be measured")
-_OLDB = bench("existant. Avec le kit v2.1 : ruban jaune à **%(old.mark)s mm** de la face de la poulie DEC, couper à **%(old.cut)s mm**. Voir l'avertissement sous le tableau",
-              "existing. With kit v2.1: yellow tape **%(old.mark)s mm** from the face of the DEC pulley, cut at **%(old.cut)s mm**. See the warning below the table")
+_OLDB = bench("existant. Avec le kit Alimentation : ruban jaune à **%(old.mark)s mm** de la face de la poulie DEC, couper à **%(old.cut)s mm**. Voir l'avertissement sous le tableau",
+              "existing. With the Power kit: yellow tape **%(old.mark)s mm** from the face of the DEC pulley, cut at **%(old.cut)s mm**. See the warning below the table")
 wire(35, "old", ("h1s", "4"), ("plug", "2"), "VSAD", "?", None, "AB", "saddle", ["F1"], None, _OLDB, alt={"B": ("xtm", "+")})
 wire(36, "old", ("h1s", "1"), ("plug", "1"), "GND", "?", None, "AB", "saddle", ["F1"], None, _OLDB, alt={"B": ("xtm", "-")})
 wire(37, "old", ("h1s", "2"), ("adp", "1"), "UGND", "?", None, "AB", "usb", None, None, _OLD, why=("pas de fusible : si le fil 36 casse, le courant de la platine passe par ici", "no fuse: if wire 36 breaks, the current of the saddle goes through here"))
@@ -344,7 +344,7 @@ wire(38, "old", ("h1s", "3"), ("adp", "2"), "DP", "blue", None, "AB", "usb", Non
 wire(39, "old", ("h1s", "6"), ("adp", "4"), "DM", "yellow", None, "AB", "usb", None, None, _OLD, why=("signal", "signal"))
 wire(40, "old", ("h1s", "5"), ("adp", "3"), "5V", "?", None, "AB", "usb", None, None, _OLD, why=_UW)
 
-if KIT_V25:              # sensor cables of kit v2.5: two ready-made cables, one plug cut off each
+if KIT_HOMING:              # sensor cables of the Homing kit: two ready-made cables, one plug cut off each
     con("h1", ("H1, carte principale", "H1, main board"), ("8 pastilles à souder, entre les bornes des deux moteurs", "8 pads to solder, between the terminals of both motors"), V_PIC,
         {"1": (("1, la seule carrée", "1, the only square one"), ("masse", "ground"), "GND"), "2": ("2", ("masse", "ground"), "GND"), "3": ("3", ("signal, capteur AD", "signal, RA sensor"), "SRA"), "4": ("4", ("signal, capteur DEC", "signal, DEC sensor"), "SDE"),
          "5": ("5", ("vide", "empty"), None), "6": ("6", ("vide", "empty"), None), "7": ("7", "+5 V", "5VB"), "8": ("8", "+5 V", "5VB")})
@@ -360,15 +360,15 @@ if KIT_V25:              # sensor cables of kit v2.5: two ready-made cables, one
                  end_b=("souder", "solder"), shrink=("1 morceau de 1 mm", "1 piece of 1 mm"), why=_W5)
 
 GROUPS = [
-    ("supply", ("Câble d'alimentation (kit v2.1)", "Supply cable (kit v2.1)")),
-    ("flange", ("Bride (kit v2.1)", "Flange (kit v2.1)")),
-    ("fuse", ("Carte à fusibles (kit v2.1)", "Fuse board (kit v2.1)")),
-    ("saddle", ("Platine, 12 V (kit v2.2)", "Saddle, 12 V (kit v2.2)")),
-    ("usb", ("Platine, USB (kit v2.2)", "Saddle, USB (kit v2.2)")),
+    ("supply", ("Câble d'alimentation (kit Alimentation)", "Supply cable (Power kit)")),
+    ("flange", ("Bride (kit Alimentation)", "Flange (Power kit)")),
+    ("fuse", ("Carte à fusibles (kit Alimentation)", "Fuse board (Power kit)")),
+    ("saddle", ("Platine, 12 V (kit Platine)", "Saddle, 12 V (Saddle kit)")),
+    ("usb", ("Platine, USB (kit Platine)", "Saddle, USB (Saddle kit)")),
     ("motor", ("Moteurs, frein et antennes (toutes les montures)", "Motors, brake and antennas (all mounts)")),
-    ("lead", ("Câble de IN1 vers la XT30 (kit v2.2 sans le kit v2.1)", "Lead from IN1 to the XT30 (kit v2.2 without kit v2.1)")),
+    ("lead", ("Câble de IN1 vers la XT30 (kit Platine sans le kit Alimentation)", "Lead from IN1 to the XT30 (Saddle kit without the Power kit)")),
     ("old", ("Faisceau de la platine v2.0", "Harness of the v2.0 saddle")),
-] + [("home", ("Capteurs de position home (kit v2.5, facultatif)", "Home sensors (kit v2.5, optional)"))] * KIT_V25
+] + [("home", ("Capteurs de position home (kit Home, facultatif)", "Home sensors (Homing kit, optional)"))] * KIT_HOMING
 # Wire 35 of the old harness: the 3 A in-line fuse sits in this wire, close to the plug.
 # In configuration B, F1 is on the fuse board instead.
 INLINE = {(35, "A")}
@@ -393,8 +393,8 @@ PATHS = [
     ((7, 8), "BD", ("ENTRÉE → carte à fusibles", "INPUT → fuse board"), [(("carte → fente 2", "board → slot 2"), 62, ""), (("fente 2 → ENTRÉE", "slot 2 → INPUT"), 45, "")]),
     ((9, 10), "BD", ("carte à fusibles → PLATINE", "fuse board → SADDLE"), [(("carte → fente 2", "board → slot 2"), 59, ""), (("→ PLATINE", "→ SADDLE"), 33, "")]),
     ((11, 12), "BD", ("carte à fusibles → IN1", "fuse board → IN1"), [(("plaque ouverte de %d mm, attache" % DOOR, "plate open by %d mm, clip" % DOOR), 84, "")]),
-    ((13, 14), "D", ("12 V, avec le kit v2.1", "12 V, with kit v2.1"), [(("platine", "saddle"), 35, ""), (("tube DEC", "DEC tube"), 66, "tube"), (("libre", "free"), 43, "free"), (("fente 3 → PLATINE", "slot 3 → SADDLE"), 42, "")]),
-    ((13, 14), "C", ("12 V, sans le kit v2.1", "12 V, without kit v2.1"), [(("platine", "saddle"), 35, ""), (("tube DEC", "DEC tube"), 66, "tube"), (("libre", "free"), 65, "free"), (("entretoise → XT30", "spacer → XT30"), 45, "")]),
+    ((13, 14), "D", ("12 V, avec le kit Alimentation", "12 V, with the Power kit"), [(("platine", "saddle"), 35, ""), (("tube DEC", "DEC tube"), 66, "tube"), (("libre", "free"), 43, "free"), (("fente 3 → PLATINE", "slot 3 → SADDLE"), 42, "")]),
+    ((13, 14), "C", ("12 V, sans le kit Alimentation", "12 V, without the Power kit"), [(("platine", "saddle"), 35, ""), (("tube DEC", "DEC tube"), 66, "tube"), (("libre", "free"), 65, "free"), (("entretoise → XT30", "spacer → XT30"), 45, "")]),
     ((15, 16, 17, 18, 19), "CD", ("câble USB", "USB cable"), [(("platine", "saddle"), 45, ""), (("tube DEC", "DEC tube"), 66, "tube"), (("→ collier", "→ tie"), 24, "free"), (("boucle", "loop"), 52, "free"), (("→ adaptateur", "→ adapter"), 54, "")]),
 ]
 for _ws, _c, _t, _segs in PATHS:
@@ -419,7 +419,7 @@ PASSAGES = [
         "13.0 mm over the first 15 mm, saddle side. 2 wires of 3.0 mm and the USB cable; pass them before you solder their second end. To take the tube off: past the XT30 first, then past the adapter")),
     ("P8", ("Arbre DEC, tourne autour du tube", "DEC shaft, turns round the tube"), ("Ø 19 mm", "Ø 19 mm"), ("l'adaptateur USB, puis la XT30, l'un après l'autre", "the USB adapter, then the XT30, one at a time")),
 ]
-# Letters A to D: the ties of the wire guard, as in the v2.1 guide. The guides give no letter to the other ones: they have a name here. Third item: size of the tie.
+# Letters A to D: the ties of the wire guard, as in the Power kit guide. The guides give no letter to the other ones: they have a name here. Third item: size of the tie.
 TIES = [
     ("A", ("Fente 2 de l'écran", "Slot 2 of the guard"), ("2.5 × 100 mm", "2.5 × 100 mm"), bench("sur l'établi, serré sur les quatre fils de la carte à fusibles (7 à 10). Il reste %(in.seen)s mm de fil visible jusqu'à ENTRÉE, %(sad.seen)s mm jusqu'à PLATINE",
         "on the bench, tight round the four leads of the fuse board (7 to 10). %(in.seen)s mm of visible wire is left to INPUT, %(sad.seen)s mm to SADDLE")),
@@ -435,9 +435,9 @@ TIES = [
       "the slack of the motor cables (20 to 27), folded flat, head on the side. Close it once the top plate is screwed on, cut it before you open this plate again. Another tie holds these cables to the spacer of the USB adapter")),
     (("Tiroir", "Drawer"), ("Sous la tablette du tiroir de la platine", "Under the shelf of the saddle drawer"), ("2.5 × 100 mm", "2.5 × 100 mm"), ("la gaine du câble USB seule, serrée. Les fils 12 V passent en boucle, 5 mm au moins sous la tablette ; un second collier, lâche, les relie au câble USB", "the jacket of the USB cable alone, tight. The 12 V wires pass in a loop, at least 5 mm below the shelf; a second tie, loose, links them to the USB cable")),
     (("Bras", "Arm"), ("Bras de la bride", "Arm of the flange"), ("4 mm au plus", "4 mm at most"), ("câble d'alimentation : le collier retient le câble, pas la prise", "supply cable: the tie takes the pull, not the inlet")),
-    (("Sans v2.1", "No v2.1"), ("Entretoise avant du frein, en laiton", "Front brass spacer of the brake"), ("2.5 × 100 mm", "2.5 × 100 mm"),
-     ("seulement sans le kit v2.1 : la paire 12 V (13 et 14), à son ruban jaune, au-dessus de la courroie. Des deux entretoises avant, c'est **la plus proche du moteur AD**",
-      "only without kit v2.1: the 12 V pair (13 and 14), at its yellow tape, above the belt. Of the two front spacers, it is **the one nearest to the RA motor**")),
+    (("Sans le kit", "No Power kit"), ("Entretoise avant du frein, en laiton", "Front brass spacer of the brake"), ("2.5 × 100 mm", "2.5 × 100 mm"),
+     ("seulement sans le kit Alimentation : la paire 12 V (13 et 14), à son ruban jaune, au-dessus de la courroie. Des deux entretoises avant, c'est **la plus proche du moteur AD**",
+      "only without the Power kit: the 12 V pair (13 and 14), at its yellow tape, above the belt. Of the two front spacers, it is **the one nearest to the RA motor**")),
 ]
 
 # ---------------------------------------------------------------- multimeter table
@@ -482,26 +482,26 @@ TESTS = [
         (("xtf", "+"), ("xtf", "-"), None), (("plug", "2"), ("plug", "1"), _CAPN)],
      ("Puis, multimètre sur « diode » : pointe rouge sur `IN` +, pointe noire sur le contact de droite de F1. Attendu : environ 0.4 à 0.7 V, et rien avec les pointes inversées. Cela prouve que le module Pololu est dans le bon sens.",
       "Then set the multimeter to \"diode\": red lead on `IN` +, black lead on the right-hand contact of F1. Expected: about 0.4 to 0.7 V, and nothing with the leads swapped. This proves that the Pololu module is the right way round.")),
-    (("Platine v2.2, fils USB", "v2.2 saddle, USB wires"), ("Tiroir encore ouvert, adaptateur soudé, rien n'est branché. Ce sont les seuls contrôles qui montrent deux fils USB échangés.", "Drawer still open, adapter soldered, nothing plugged in. These are the only checks that show two swapped USB wires."), "D", _S, [], ["F4", "F5"], [
+    (("Nouvelle platine, fils USB", "new saddle, USB wires"), ("Tiroir encore ouvert, adaptateur soudé, rien n'est branché. Ce sont les seuls contrôles qui montrent deux fils USB échangés.", "Drawer still open, adapter soldered, nothing plugged in. These are the only checks that show two swapped USB wires."), "D", _S, [], ["F4", "F5"], [
         (("usbb", "P2"), ("adp", "1"), None), (("usbb", "P3"), ("adp", "2"), None), (("usbb", "P4"), ("adp", "4"), None), (("usbb", "P5"), ("adp", "3"), None), (("usbb", "P1"), ("adp", "1"), None),
         (("adp", "1"), ("adpp", "3"), _PCB)] + _SHORTS,
      ("La tresse et le fil noir relient les mêmes pastilles : le multimètre ne voit pas si l'un des deux est coupé. Tirez doucement sur chacun.",
       "The braid and the black wire join the same pads: the multimeter does not show if one of the two is cut. Pull gently on each.")),
-    (("Platine v2.2, 12 V", "v2.2 saddle, 12 V"), ("Tiroir fermé, adaptateur soudé, rien n'est branché.", "Drawer closed, adapter soldered, nothing plugged in."), "D", _S, [], ["F4", "F5"], [
+    (("Nouvelle platine, 12 V", "new saddle, 12 V"), ("Tiroir fermé, adaptateur soudé, rien n'est branché.", "Drawer closed, adapter soldered, nothing plugged in."), "D", _S, [], ["F4", "F5"], [
         (("xtm", "+"), ("o60", "+"), None), (("xtm", "+"), ("j3", "1"), None), (("xtm", "+"), ("j4", "1"), None),
         (("xtm", "-"), ("o60", "-"), None), (("xtm", "-"), ("j3", "2"), None), (("xtm", "-"), ("j4", "2"), None), (("xtm", "+"), ("xtm", "-"), None),
         (("usbb", "SH"), ("adp", "1"), None)] + _no12(("xtm", "+")) + [(("xtm", "-"), ("adp", "1"), _USBSEP)], None),
-    (("Câble de IN1 vers la XT30 (kit v2.2 sans le kit v2.1)", "Lead from IN1 to the XT30 (kit v2.2 without kit v2.1)"), ("Rien n'est branché, fusible de 3 A en place.", "Nothing is plugged in, 3 A fuse in place."), "C", _L, [], ["F1i"], [
+    (("Câble de IN1 vers la XT30 (kit Platine sans le kit Alimentation)", "Lead from IN1 to the XT30 (Saddle kit without the Power kit)"), ("Rien n'est branché, fusible de 3 A en place.", "Nothing is plugged in, 3 A fuse in place."), "C", _L, [], ["F1i"], [
         (("plug", "2"), ("xtf", "+"), _CUTF), (("plug", "1"), ("xtf", "-"), None), (("plug", "2"), ("plug", "1"), None)],
      ("Puis branchez la XT30 et la fiche de IN1, sans l'adaptateur USB. Le centre de la prise jack `DC1` doit biper avec le + de la sortie XT60 de la platine, et son corps avec le −. Ce centre ne doit biper avec aucune pastille de l'adaptateur.",
       "Then plug in the XT30 and the IN1 plug, without the USB adapter. The centre of the `DC1` jack must beep with the + of the XT60 outlet of the saddle, and its sleeve with the −. This centre must beep with no pad of the adapter.")),
-    (("Platine v2.0 avec sa nouvelle XT30 (kit v2.1 sans le kit v2.2)", "v2.0 saddle with its new XT30 (kit v2.1 without kit v2.2)"), ("Rien n'est branché. Pour la monture v2.0 seule, voir le [guide de câblage v2.0](../../mount/wiring.md#saddle-harness) (en anglais).", "Nothing is plugged in. For the v2.0 mount alone, see the [v2.0 wiring guide](../../mount/wiring.md#saddle-harness)."), "B", _O, [], [], [
+    (("Platine v2.0 avec sa nouvelle XT30 (kit Alimentation sans le kit Platine)", "v2.0 saddle with its new XT30 (Power kit without the Saddle kit)"), ("Rien n'est branché. Pour la monture v2.0 seule, voir le [guide de câblage v2.0](../../mount/wiring.md#saddle-harness) (en anglais).", "Nothing is plugged in. For the v2.0 mount alone, see the [v2.0 wiring guide](../../mount/wiring.md#saddle-harness)."), "B", _O, [], [], [
         (("xtm", "+"), ("js", "1"), None), (("xtm", "-"), ("js", "2"), None), (("xtm", "+"), ("xtm", "-"), None)] + _no12(("xtm", "+")) + [
         (("adp", "1"), ("js", "2"), ("ici, les deux masses sont reliées", "here, the two grounds are joined")), (("h1s", "3"), ("adp", "2"), None), (("h1s", "5"), ("adp", "3"), None), (("h1s", "6"), ("adp", "4"), None),
         (("adp", "1"), ("adpp", "3"), _PCB)] + _SHORTS, None),
-    (("Faisceau complet, kits v2.1 et v2.2", "Whole harness, kits v2.1 and v2.2"),
-     ("F1, F2 et F3 sont en place. Tout est branché, sauf l'adaptateur USB, qui reste hors de U13. L'alimentation reste débranchée. À refaire après avoir tourné DEC de −180° à +180°, et juste avant de brancher l'adaptateur : dans le guide v2.2, entre les étapes 29 et 30.",
-      "F1, F2 and F3 are in place. Everything is plugged in, except the USB adapter, which stays out of U13. The supply stays unplugged. Do it again after you turn DEC from −180° to +180°, and just before you plug the adapter in: in the v2.2 guide, between steps 29 and 30."),
+    (("Faisceau complet, kits Alimentation et Platine", "Whole harness, the Power and Saddle kits"),
+     ("F1, F2 et F3 sont en place. Tout est branché, sauf l'adaptateur USB, qui reste hors de U13. L'alimentation reste débranchée. À refaire après avoir tourné DEC de −180° à +180°, et juste avant de brancher l'adaptateur : dans le guide du kit Platine, entre les étapes 29 et 30.",
+      "F1, F2 and F3 are in place. Everything is plugged in, except the USB adapter, which stays out of U13. The supply stays unplugged. Do it again after you turn DEC from −180° to +180°, and just before you plug the adapter in: in the Saddle kit guide, between steps 29 and 30."),
      "D", _F + _B + _S, ["INPUT", "SADDLE", "IN1"], ["F1", "F2", "F3", "F4", "F5"], [
         (("xt60i", "-"), ("o60", "-"), None), (("fb", "F1R"), ("o60", "+"), None), (("fb", "F2R"), ("dc1", "1"), None),
         (("xt60i", "+"), ("o60", "+"), ("normal : le module Pololu est entre les deux", "normal: the Pololu module is between them")),
@@ -511,9 +511,9 @@ TESTS = [
       "With the v2.0 saddle, do the same checks on its jack. Only one answer changes: the − of the inlet beeps with `GND` of the adapter.")),
 ]
 
-_H = [41, 42, 43, 44, 45, 46] if KIT_V25 else []
-if KIT_V25:
-    TESTS.append((("Capteurs du kit v2.5", "Sensors of kit v2.5"),
+_H = [41, 42, 43, 44, 45, 46] if KIT_HOMING else []
+if KIT_HOMING:
+    TESTS.append((("Capteurs du kit Home", "Sensors of the Homing kit"),
                   ("Alimentation débranchée. Chaque câble est soudé sur H1 et enfiché dans sa carte capteur. Touchez les pattes de `J1`, sur la carte capteur.", "Supply unplugged. Each cable is soldered to H1 and plugged into its sensor board. Touch the tails of `J1`, on the sensor board."), "D", _H, [], [],
                   [(("sra", "1"), ("h1", "1"), None), (("sra", "2"), ("h1", "7"), None), (("sra", "3"), ("h1", "1"), None), (("sra", "3"), ("h1", "7"), None), (("sra", "3"), ("h1", "3"), None), (("sra", "4"), ("h1", "3"), None),
                    (("sde", "1"), ("h1", "2"), None), (("sde", "2"), ("h1", "8"), None), (("sde", "3"), ("h1", "2"), None), (("sde", "3"), ("h1", "8"), None), (("sde", "3"), ("h1", "4"), None), (("sde", "4"), ("h1", "4"), None)]
@@ -1101,7 +1101,7 @@ PW = 900                 # width of a panel, in px: the width of a page on GitHu
 NEVER = ("Conçu et calculé, jamais construit ni essayé.", "Designed and calculated, never built or tested.")
 
 
-H1_IS = ("H1 : capteurs du kit v2.5, voir leur dessin.", "H1: sensors of kit v2.5, see their drawing.") if KIT_V25 else ("H1 : vide, sauf avec le kit v2.5.", "H1: empty, except with kit v2.5.")
+H1_IS = ("H1 : capteurs du kit Home, voir leur dessin.", "H1: sensors of the Homing kit, see their drawing.") if KIT_HOMING else ("H1 : vide, sauf avec le kit Home.", "H1: empty, except with the Homing kit.")
 
 
 def wv(d, n, x, y0, y1, bub=None, **k):
@@ -1129,7 +1129,7 @@ def ov_top(d):
     """Saddle, DEC tube, main board, motors, brake. 900 x 905."""
     # moving part 1: the saddle
     d.rect(10, 0, 880, 246, Z_SAD, "#c9a15a", 1.2, 8)
-    d.text(24, 24, ("PLATINE v2.2 : tourne avec l'axe DEC", "v2.2 SADDLE: turns with the DEC axis"), 15, bold=True)
+    d.text(24, 24, ("NOUVELLE PLATINE : tourne avec l'axe DEC", "NEW SADDLE: turns with the DEC axis"), 15, bold=True)
     d.rect(22, 104, 428, 112, "#fff", "#2e7d32", 1.8)
     d.text(200, 208, ("Carte 12 V de la platine", "12 V board of the saddle"), 14, bold=True)
     for x, w, a, b in ((130, 90, ("XT60 (J2)", "XT60 (J2)"), ("sortie", "outlet")), (236, 96, ("jack J3", "jack J3"), ("4 A au plus", "4 A at most")), (346, 96, ("jack J4", "jack J4"), ("4 A au plus", "4 A at most"))):
@@ -1387,7 +1387,7 @@ def ov_legend(d, x):
     d.rect(x, 408, r, 178, "#fff", "#999", 1.2, 8)
     d.text(x + 16, 434, ("Fusibles (MINI, à lame)", "Fuses (MINI blade)"), 16, bold=True)
     for i, (f, t) in enumerate((("F0", ("à moins de 20 cm du + de la batterie", "less than 20 cm from the + of the battery")), ("F3", ("à l'entrée, sous le capot bleu", "at the inlet, under the blue cap")),
-                                ("F1", ("platine ; 3 A avec la platine v2.0", "saddle; 3 A with the v2.0 saddle")), ("F2", ("monture", "mount")), ("F4", ("et F5 : jacks J3 et J4, soudés sur la platine v2.2", "and F5: jacks J3 and J4, soldered in the v2.2 saddle")))):
+                                ("F1", ("platine ; 3 A avec la platine v2.0", "saddle; 3 A with the v2.0 saddle")), ("F2", ("monture", "mount")), ("F4", ("et F5 : jacks J3 et J4, soudés sur la nouvelle platine", "and F5: jacks J3 and J4, soldered in the new saddle")))):
         yy = 458 + 27 * i
         a = FUSES[f]["D"] if f in FUSES else JACK_FUSE
         d.rect(x + 16, yy - 12, 84, 22, "#fff", FUSE_COL[a], 2.6)
@@ -1399,13 +1399,13 @@ def ov_legend(d, x):
     y = 652
     for t in ((("IN1 n'a pas de détrompeur : + à gauche, masse côté interrupteur. À l'envers, la carte principale peut être détruite.",
                 "IN1 has no key: + on the left, ground on the switch side. Reversed, it can destroy the main board.")),
-              (("La fiche de IN1 a deux broches nues. Avec le kit v2.1, elles sont sous tension : ne jamais la débrancher sous tension. Elle pourrait aussi entrer dans U13 ou dans H2 : ne l'y mettez jamais.",
-                "The IN1 plug has two bare pins. With kit v2.1 they are live: never unplug it with the supply on. It could also enter U13 or H2: never put it there.")),
+              (("La fiche de IN1 a deux broches nues. Avec le kit Alimentation, elles sont sous tension : ne jamais la débrancher sous tension. Elle pourrait aussi entrer dans U13 ou dans H2 : ne l'y mettez jamais.",
+                "The IN1 plug has two bare pins. With the Power kit they are live: never unplug it with the supply on. It could also enter U13 or H2: never put it there.")),
               (("PCB09 : fabriqué avec le fichier d'avril 2025, sa pastille GND n'est reliée à rien. Contrôlez au multimètre, et ajoutez un fil si besoin (voir le dessin de l'adaptateur).",
                 "PCB09: made from the file of April 2025, its GND pad is joined to nothing. Check it with a multimeter, and add a wire if needed (see the drawing of the adapter).")),
               (("Branchez le moteur DEC avant l'adaptateur USB : l'adaptateur couvre MOT2.", "Connect the DEC motor before the USB adapter: the adapter covers MOT2.")),
-              bench("* Fils 13 et 14 : dans le tube d'abord, puis coupés à %(saddle.cut)s mm de son bout, puis la XT30. Sans le kit v2.1 : partir de 0.35 m et couper à %(alone.cut)s mm.",
-                    "* Wires 13 and 14: through the tube first, then cut %(saddle.cut)s mm past its end, then the XT30. Without kit v2.1: start from 0.35 m and cut at %(alone.cut)s mm."),
+              bench("* Fils 13 et 14 : dans le tube d'abord, puis coupés à %(saddle.cut)s mm de son bout, puis la XT30. Sans le kit Alimentation : partir de 0.35 m et couper à %(alone.cut)s mm.",
+                    "* Wires 13 and 14: through the tube first, then cut %(saddle.cut)s mm past its end, then the XT30. Without the Power kit: start from 0.35 m and cut at %(alone.cut)s mm."),
               ("** Et toutes les autres longueurs : voir les dessins des longueurs. Ne tirez jamais sur un fil ou sur un câble, surtout moteurs en marche.",
                "** And all the other lengths: see the drawings of the lengths. Never pull a wire or a cable, above all with the motors running.")):
         d.circle(x + 20, y - 5, 3, "#c26a00", "#c26a00")
@@ -1550,8 +1550,8 @@ def k_plug(d):
     d.text(88, 226, tr(("contact 2 : +", "contact 2: +"), d.lang), 13, "end", True, maxw=84)
     d.text(200, 226, ("1 : masse", "1: ground"), 13, bold=True)
     d.lines(206, 140, [("100 µF :", "100 µF:"), ("bande du", "stripe on"), ("côté −", "the − side")], 13, lh=16)
-    d.para(12, 254, ("Marquez son côté +. Broches nues, sous tension avec le kit v2.1. Isolez les pattes des condensateurs.",
-                     "Mark its + side. Bare pins, live with kit v2.1. Insulate the legs of the capacitors."), CW - 24, 13)
+    d.para(12, 254, ("Marquez son côté +. Broches nues, sous tension avec le kit Alimentation. Isolez les pattes des condensateurs.",
+                     "Mark its + side. Bare pins, live with the Power kit. Insulate the legs of the capacitors."), CW - 24, 13)
 
 
 def k_mot(m):
@@ -1648,7 +1648,7 @@ def k_fb(d):
         d.text(x, 226, f, 14, "middle", True)
         d.text(x, 244, "%d A" % a if f == "F2" else tr(("%d ou %d A", "%d or %d A"), d.lang) % (FUSES[f]["B"], a), 13, "middle", True, FUSE_COL[a])
     d.lines(208, 150, [("arrivée du courant :", "power arrives on the"), ("contact de droite", "right-hand contact"), ("de chaque fusible", "of each fuse")], 13, anchor="middle")
-    y = d.para(12, 278, ("F1 : %d A avec la platine v2.0, %d A seulement avec la v2.2." % (FUSES["F1"]["B"], FUSES["F1"]["D"]), "F1: %d A with the v2.0 saddle, %d A only with the v2.2 one." % (FUSES["F1"]["B"], FUSES["F1"]["D"])), CW - 24, 13, bold=True, col="#b3151b")
+    y = d.para(12, 278, ("F1 : %d A avec la platine v2.0, %d A seulement avec la nouvelle." % (FUSES["F1"]["B"], FUSES["F1"]["D"]), "F1: %d A with the v2.0 saddle, %d A only with the new one." % (FUSES["F1"]["B"], FUSES["F1"]["D"])), CW - 24, 13, bold=True, col="#b3151b")
     d.para(12, y + 1, ("IN : paire ENTRÉE (batterie). IN1 : vers la carte principale. SADDLE : paire PLATINE. Ne confondez pas IN et IN1.", "IN: INPUT pair (battery). IN1: to the main board. SADDLE: SADDLE pair. Do not confuse IN and IN1."), CW - 24, 13)
 
 
@@ -1727,7 +1727,7 @@ CARDS = [
     [("xtf", k_xt("xtf", *XT30_, 9.4, False)), ("xtm", k_xt("xtm", *XT30_, 9.4, True)), ("s12", k_s12)],
     [("o60", k_out), ("usbb", k_usb), ("h1s", k_h1s)],
 ]
-CARD_HEAD = {"o60": (("Sorties de la platine v2.2", "Outlets of the v2.2 saddle"), ("de l'extérieur. XT60PW-F femelle, deux jacks 5.5 × 2.1 mm", "from outside. XT60PW-F female, two 5.5 × 2.1 mm jacks")),
+CARD_HEAD = {"o60": (("Sorties de la nouvelle platine", "Outlets of the new saddle"), ("de l'extérieur. XT60PW-F femelle, deux jacks 5.5 × 2.1 mm", "from outside. XT60PW-F female, two 5.5 × 2.1 mm jacks")),
              "plug": (None, ("de côté, broches vers le bas", "from the side, pins down"))}
 
 
@@ -1774,7 +1774,7 @@ def mb_map(d):
     d.text(X(37.6), Y(32.3), "P3", 13, "middle", True, "#fff")
     d.lines(X(53.1), Y(5.6), ["CN2"], 13, anchor="middle")
     # names on the left, with a line
-    for ty, y, a, t in ((100, 13.5, 0, (("MOT1 : moteur AD", "MOT1: RA motor"),)), (174, 22.7, 3.5, (("H1 : kit v2.5", "H1: kit v2.5"),) if KIT_V25 else (("H1 : vide, sauf", "H1: empty, except"), ("avec le kit v2.5", "with kit v2.5"))),
+    for ty, y, a, t in ((100, 13.5, 0, (("MOT1 : moteur AD", "MOT1: RA motor"),)), (174, 22.7, 3.5, (("H1 : kit Home", "H1: Homing kit"),) if KIT_HOMING else (("H1 : vide, sauf", "H1: empty, except"), ("avec le kit Home", "with the Homing kit"))),
                         (246, 29.6, 0.6, (("U13 : adaptateur USB,", "U13: USB adapter,"), ("jamais la fiche de IN1", "never the IN1 plug"))),
                         (316, 38.5, 0, (("MOT2 : moteur DEC", "MOT2: DEC motor"),)), (376, 49, 0, (("entretoise de 11 mm", "11 mm spacer (C23)"), ("(C23), au lieu de la vis", "instead of the screw")))):
         red = "IN1" in t[-1][1]
@@ -1869,7 +1869,7 @@ VAR_NOTE = {
           "F1 must be added: there is none on the photos. At full load on both sides (%s), F0 can blow: stay below 5 A in all."),
     "B": ("F1 : 3 A, jamais plus. L'ancienne carte de la platine a des pistes de 1 mm. Total : %s en continu.", "F1: 3 A, never more. The old saddle board has 1 mm tracks. Total: %s continuous."),
     "C": ("F1 en ligne, près de la fiche de IN1. À pleine charge des deux côtés (%s), F0 peut fondre : rester sous 5 A en tout.", "F1 in line, close to the IN1 plug. At full load on both sides (%s), F0 can blow: stay below 5 A in all."),
-    "D": ("F1 : 10 A seulement avec la platine v2.2. Total : %s en continu.", "F1: 10 A only with the v2.2 saddle. Total: %s continuous."),
+    "D": ("F1 : 10 A seulement avec la nouvelle platine. Total : %s en continu.", "F1: 10 A only with the new saddle. Total: %s continuous."),
 }
 
 
@@ -1881,7 +1881,7 @@ def var(cfg):
         d.rect(8, 0, 884, 256, "#fff", "#8b8b8b", 1.2, 8)
         d.text(22, 26, CONFIGS[cfg], 17, bold=True)
         fu = {k: v[cfg] for k, v in FUSES.items() if cfg in v}
-        sad = ("Platine v2.2", "v2.2 saddle") if kit22 else ("Platine v2.0", "v2.0 saddle")
+        sad = ("Nouvelle platine", "new saddle") if kit22 else ("Platine v2.0", "v2.0 saddle")
         cur = ("%s A en continu" % AMPS["saddle"][cfg], "%s A continuous" % AMPS["saddle"][cfg])
         mb, mc = ("Carte principale", "Main board"), ("%d A au plus" % AMPS["mount"][cfg], "%d A at most" % AMPS["mount"][cfg])
         if kit21:
@@ -2003,12 +2003,12 @@ def pt_section(d):
     box(d, X, Z, 37.4, 43.6, 107.4, 112.5, DARK)
     pair(d, [(X(41.6), Z(98)), (X(36.4), Z(98)), (X(36.4), Z(102)), (X(40.5), Z(102)), (X(40.5), Z(107.4))], "11-12")
     # names
-    d.lines(X(-93.5), Z(124), [("Platine v2.2,", "v2.2 saddle,"), ("tourne avec DEC", "turns with DEC")], 13, bold=True)
+    d.lines(X(-93.5), Z(124), [("Nouvelle platine,", "new saddle,"), ("tourne avec DEC", "turns with DEC")], 13, bold=True)
     d.lines(X(-85.5), Z(91), [("cartes 12 V", "12 V and"), ("et USB", "USB boards")], 13)
     d.lines(X(-60), Z(103), [("réducteur", "DEC"), ("DEC", "reducer")], 13)
     d.text(X(-40), Z(14), ("réducteur AD", "RA reducer"), 13)
     d.text(X(12), Z(-1), ("arbre creux", "hollow shaft"), 13)
-    d.text(X(3), Z(-26), ("bride v2.1, fixe", "v2.1 flange, fixed"), 13, maxw=112)
+    d.text(X(3), Z(-26), ("nouvelle bride, fixe", "new flange, fixed"), 13, maxw=112)
     d.text(X(0), Z(-40), ("plaque Vixen", "Vixen plate"), 13, "middle")
     d.lines(X(29), Z(51), [("ENTRÉE,", "INPUT,"), ("PLATINE", "SADDLE")], 13, anchor="middle", bold=True)
     d.text(X(24), Z(67.5), ("écran", "guard"), 13, "middle")
@@ -2209,8 +2209,8 @@ def pt_strips(d):
 OTHERS = [
     (("20 à 23 : moteur AD → MOT1", "20 to 23: RA motor → MOT1"), ("%d mm, les fils sortant vers le moteur DEC. En garder 150 mm au moins." % W[20]["need"], "%d mm, with the wires on the DEC motor side. Keep at least 150 mm." % W[20]["need"])),
     (("24 à 27 : moteur DEC → MOT2", "24 to 27: DEC motor → MOT2"), ("%d mm, les fils sortant vers le moteur AD, attachés à l'entretoise de l'adaptateur USB. En garder 150 mm au moins." % W[24]["need"], "%d mm, with the wires on the RA motor side, tied to the spacer of the USB adapter. Keep at least 150 mm." % W[24]["need"])),
-    (("28 et 29 : frein → P3", "28 and 29: brake → P3"), ("%d mm avec le kit v2.1, à travers la fenêtre du berceau. Sans ce kit : entre les deux moteurs, vers le haut. %d mm au moins pour ouvrir la plaque de %d mm, %d mm pour sortir le berceau de 35 mm." % (W[28]["need"], _BRK[0], DOOR, _BRK[1]),
-     "%d mm with kit v2.1, through the window of the cradle. Without this kit: up between the two motors. At least %d mm to open the plate by %d mm, %d mm to pull the cradle out by 35 mm." % (W[28]["need"], _BRK[0], DOOR, _BRK[1]))),
+    (("28 et 29 : frein → P3", "28 and 29: brake → P3"), ("%d mm avec le kit Alimentation, à travers la fenêtre du berceau. Sans ce kit : entre les deux moteurs, vers le haut. %d mm au moins pour ouvrir la plaque de %d mm, %d mm pour sortir le berceau de 35 mm." % (W[28]["need"], _BRK[0], DOOR, _BRK[1]),
+     "%d mm with the Power kit, through the window of the cradle. Without this kit: up between the two motors. At least %d mm to open the plate by %d mm, %d mm to pull the cradle out by 35 mm." % (W[28]["need"], _BRK[0], DOOR, _BRK[1]))),
     (("30 : antenne GPS → JP1", "30: GPS antenna → JP1"), ("%d mm, tout reste sur la plaque supérieure." % W[30]["need"], "%d mm, everything stays on the top plate." % W[30]["need"])),
     (("31 : antenne Wi-Fi → module", "31: Wi-Fi antenna → module"), ("%d mm au plus, sur 150, le long du châssis principal B puis entre les bornes des deux moteurs. L'attacher sous la plaque supérieure, à 8 mm au moins de la courroie DEC, qui tourne juste en dessous." % W[31]["need"],
      "%d mm at most, out of 150, along main frame B, then between the terminals of the two motors. Tie it under the top plate, at least 8 mm from the DEC belt, which turns just below." % W[31]["need"])),
@@ -2246,7 +2246,7 @@ def tubes_xz(d, X, Z):
     """The ends of both tubes, cut, and the pulleys, in a view with x to the right and z up."""
     for a, b, c, e in ((-8, -6.6, 38, 46.5), (6.6, 8, 38, 46.5), (-20, -7.5, 61.8, 63), (-20, -7.5, 77, 78.2)):
         block3(d, X, Z, a, b, c, e, "#fff", "#1f5fd0", 1.6)
-    if KIT_V25:
+    if KIT_HOMING:
         for a, b, c, e in ((-9.4, -8, 43.3, 46.5), (8, 9.4, 43.3, 46.5), (-12.9, -9.4, 45.6, 46.4), (9.4, 12.9, 45.6, 46.4), (-10.7, -7.5, 60.6, 61.8), (-10.7, -7.5, 78.2, 79.4), (-8.4, -7.6, 57.1, 60.6), (-8.4, -7.6, 79.4, 82.9)):
             block3(d, X, Z, a, b, c, e, "#333", "#111", 0.8, 0)
 
@@ -2303,8 +2303,8 @@ def ln_slack(d):
     y = 384
     for t in (bench("**Fils de la bride (5 et 6) :** ruban blanc à %(flange.mark)s mm du bout du tube AD, accepté de %(flange.mark_ok)s. **Fils de la platine (13 et 14) :** ruban jaune à %(saddle.mark)s mm du bout du tube DEC, accepté de %(saddle.mark_ok)s. C'est le milieu du ruban qui compte, sur les fils bien droits.",
                     "**Flange wires (5 and 6):** white tape %(flange.mark)s mm from the end of the RA tube, accepted from %(flange.mark_ok)s. **Saddle wires (13 and 14):** yellow tape %(saddle.mark)s mm from the end of the DEC tube, accepted from %(saddle.mark_ok)s. The middle of the tape counts, with the wires straight."),
-              ("**Deux repères, pas un :** à 42 mm, le fil de la bride passerait à 2.0 mm du disque DEC du kit v2.5. À 41 mm, la paire de la platine n'atteint pas la fente 3. Sans le kit v2.5, les mêmes longueurs conviennent.",
-               "**Two marks, not one:** at 42 mm, the flange wire would pass 2.0 mm from the DEC disc of kit v2.5. At 41 mm, the saddle pair does not reach slot 3. Without kit v2.5, the same lengths are good."),
+              ("**Deux repères, pas un :** à 42 mm, le fil de la bride passerait à 2.0 mm du disque DEC du kit Home. À 41 mm, la paire de la platine n'atteint pas la fente 3. Sans le kit Home, les mêmes longueurs conviennent.",
+               "**Two marks, not one:** at 42 mm, the flange wire would pass 2.0 mm from the DEC disc of the Homing kit. At 41 mm, the saddle pair does not reach slot 3. Without the Homing kit, the same lengths are good."),
               ("**Comptez les fentes à partir des arbres :** la fente 1 est la plus proche des arbres et reste vide. Les numéros sont gravés sur l'écran.",
                "**Count the slots from the shafts:** slot 1 is the nearest to the shafts and stays empty. The numbers are engraved on the guard."),
               ("**Un ruban n'arrive pas à la fente ?** Ne tirez pas dessus : contrôlez les 10 mm du berceau et la place du ruban.",
@@ -2400,15 +2400,15 @@ def ln_final(d):
     d.text(x, y, ("Plus petites distances calculées", "Smallest calculated distances"), 14, bold=True)
     rows = [("%s mm" % GAP["pulley"], ("aux poulies et aux courroies, axes à toutes leurs positions", "to the pulleys and belts, over the full travel of both axes")),
             ("%s mm" % GAP["plate"], ("à la plaque inférieure. Glissez une bande de papier avant de la fermer", "to the bottom plate. Slide a strip of paper before you close it"))]
-    if KIT_V25:
-        rows.insert(1, ("%s mm" % GAP["disc"], ("au disque DEC du kit v2.5 (2.5 mm si l'on pousse le fil)", "to the DEC disc of kit v2.5 (2.5 mm if the wire is pushed)")))
+    if KIT_HOMING:
+        rows.insert(1, ("%s mm" % GAP["disc"], ("au disque DEC du kit Home (2.5 mm si l'on pousse le fil)", "to the DEC disc of the Homing kit (2.5 mm if the wire is pushed)")))
     for a, t in rows:
         y += 22
         d.text(x, y, a, 14, bold=True)
         y = d.para(x + 60, y, t, 900 - x - 72, 13) - 17
     y += 28
-    d.para(x, y, ("Un calcul parmi d'autres : vos fils prendront une forme un peu différente. Gaines tressées non dessinées." + (" En noir : les disques du kit v2.5." if KIT_V25 else ""),
-                 "One calculation among others: your wires will take a slightly different shape. Braided sleeves not drawn." + (" In black: the discs of kit v2.5." if KIT_V25 else "")), 900 - x - 8, 13, col=GREY)
+    d.para(x, y, ("Un calcul parmi d'autres : vos fils prendront une forme un peu différente. Gaines tressées non dessinées." + (" En noir : les disques du kit Home." if KIT_HOMING else ""),
+                 "One calculation among others: your wires will take a slightly different shape. Braided sleeves not drawn." + (" In black: the discs of the Homing kit." if KIT_HOMING else "")), 900 - x - 8, 13, col=GREY)
 
 
 def ln_cut(d):
@@ -2445,9 +2445,9 @@ def ln_cut(d):
     y = 74
     sep = lambda yy: d.line([(8, yy), (892, yy)], "#c9ced3", 1)
     for key, a, b, end, tp in (("flange", ("Tube AD", "RA tube"), ("fils 5 et 6 de la bride", "wires 5 and 6, flange"), ("ENTRÉE (MR30)", "INPUT (MR30)"), ("ruban blanc", "white tape")),
-                               ("saddle", ("Tube DEC, avec le v2.1", "DEC tube, with v2.1"), ("fils 13 et 14, platine", "wires 13 and 14, saddle"), ("PLATINE (XT30)", "SADDLE (XT30)"), ("ruban jaune", "yellow tape")),
-                               ("alone", ("Tube DEC, sans le v2.1", "DEC tube, without v2.1"), ("fils 13 et 14, platine", "wires 13 and 14, saddle"), ("PLATINE (XT30)", "SADDLE (XT30)"), ("ruban jaune", "yellow tape")),
-                               ("old", ("Platine v2.0, avec le v2.1", "v2.0 saddle, with v2.1"), ("fils 35 et 36, sans tube", "wires 35 and 36, no tube"), ("PLATINE (XT30)", "SADDLE (XT30)"), ("ruban jaune", "yellow tape"))):
+                               ("saddle", ("Tube DEC, avec kit Alim.", "DEC tube, Power kit"), ("fils 13 et 14, platine", "wires 13 and 14, saddle"), ("PLATINE (XT30)", "SADDLE (XT30)"), ("ruban jaune", "yellow tape")),
+                               ("alone", ("Tube DEC, sans kit Alim.", "DEC tube, no Power kit"), ("fils 13 et 14, platine", "wires 13 and 14, saddle"), ("PLATINE (XT30)", "SADDLE (XT30)"), ("ruban jaune", "yellow tape")),
+                               ("old", ("Platine v2.0, kit Alim.", "v2.0 saddle, Power kit"), ("fils 35 et 36, sans tube", "wires 35 and 36, no tube"), ("PLATINE (XT30)", "SADDLE (XT30)"), ("ruban jaune", "yellow tape"))):
         q = BENCH[key]
         names(y, a, b)
         if key == "old":
@@ -2570,7 +2570,7 @@ def ln_usb(d):
         y = d.para(26, y, tuple(plain(v)[0] for v in t), 860, 14) + 7
 
 
-# ---------------------------------------------------------------- sensor cables of kit v2.5 (KIT_V25)
+# ---------------------------------------------------------------- sensor cables of the Homing kit (KIT_HOMING)
 def hm_pads(d):
     """H1 and the two cables. 900 x 330."""
     d.text(14, 18, ("Pastilles H1 de la carte principale, vues comme sur le plan de la carte", "Pads H1 of the main board, seen as on the map of the board"), 17, bold=True)
@@ -2649,25 +2649,25 @@ def hm_rules(d):
 def homing_text(lang):
     """Text of the section, under its drawing."""
     t = lambda fr, en: tr((fr, en), lang)
-    return [t("Ces deux câbles ne servent qu'avec le [kit v2.5](../homing/README.fr.md). Sans lui, laissez H1 vide : rien d'autre ne change sur cette page.", "These two cables are only for [kit v2.5](../homing/README.md). Without it, leave H1 empty: nothing else changes on this page."), "",
+    return [t("Ces deux câbles ne servent qu'avec le [kit Home](../homing/README.fr.md). Sans lui, laissez H1 vide : rien d'autre ne change sur cette page.", "These two cables are only for the [Homing kit](../homing/README.md). Without it, leave H1 empty: nothing else changes on this page."), "",
             "> [!CAUTION]",
             t("> **Ces câbles portent du 5 V.** N'y branchez jamais un module « Qwiic » de 3.3 V. Fiez-vous aux contacts, pas aux couleurs : certains câbles en ont d'autres.", "> **These cables carry 5 V.** Never plug a 3.3 V \"Qwiic\" module into them. Trust the contacts, not the colours: some cables use other colours."), ""]
 
 
-FINAL_H = 752 if KIT_V25 else 704        # one more distance to give with kit v2.5
+FINAL_H = 752 if KIT_HOMING else 704        # one more distance to give with the Homing kit
 SHEETS = {
     "wiring-overview": dict(
-        title=("Schéma de câblage HEMY v2 avec les kits v2.1 et v2.2", "HEMY v2 wiring diagram with kits v2.1 and v2.2"),
-        sub=(NEVER[0] + " Schéma de principe, pas à l'échelle. Les réglages du kit v2.3 ne changent aucun fil.",
-             NEVER[1] + " Principle only, not to scale. The settings of kit v2.3 change no wire."),
+        title=("Schéma de câblage HEMY v2 avec les kits Alimentation et Platine", "HEMY v2 wiring diagram with the Power and Saddle kits"),
+        sub=(NEVER[0] + " Schéma de principe, pas à l'échelle. Les réglages du kit Silence ne changent aucun fil.",
+             NEVER[1] + " Principle only, not to scale. The settings of the Quiet kit change no wire."),
         panels=[(905, ov_top), (1050, ov_bottom)], cols=2, flow=ov_join, gap=92, top=74, foot=80),
     "wiring-main-board": dict(
         title=("Carte principale et adaptateur USB", "Main board and USB adapter"),
-        sub=(NEVER[0] + " Places lues dans les fichiers de fabrication des cartes. Couleurs des kits v2.1 et v2.2.", NEVER[1] + " Places read in the production files of the boards. Colours of kits v2.1 and v2.2."),
+        sub=(NEVER[0] + " Places lues dans les fichiers de fabrication des cartes. Couleurs des kits Alimentation et Platine.", NEVER[1] + " Places read in the production files of the boards. Colours of the Power and Saddle kits."),
         panels=[(470, mb_map), (362, mb_adapter)] + [card_row(r) for r in CARDS_MAIN], cols=2, place=[0, 0, 1, 1]),
     "wiring-connectors": dict(
         title=("Connecteurs des kits et des platines : broches, signaux et couleurs", "Connectors of the kits and of the saddles: pins, signals and colours"),
-        sub=(NEVER[0] + " Les dessins ne sont pas à l'échelle. Couleurs des kits v2.1 et v2.2.", NEVER[1] + " The drawings are not to scale. Colours of kits v2.1 and v2.2."),
+        sub=(NEVER[0] + " Les dessins ne sont pas à l'échelle. Couleurs des kits Alimentation et Platine.", NEVER[1] + " The drawings are not to scale. Colours of the Power and Saddle kits."),
         panels=[card_row(CARDS[0]), card_row(CARDS[1], 372), card_row(CARDS[2]), card_row(CARDS[3], 330)], cols=2),
     "wiring-power-variants": dict(
         title=("Alimentation : les quatre montages possibles", "Power: the four possible arrangements"),
@@ -2675,15 +2675,15 @@ SHEETS = {
         panels=[(256, var(c)) for c in "ABCD"], cols=2),
     "wiring-paths": dict(
         title=("Passage des câbles dans la monture", "Where the cables go in the mount"),
-        sub=(NEVER[0] + " Coupe simplifiée du modèle 3D, position home, kits v2.1 et v2.2.", NEVER[1] + " Simplified section of the 3D model, home position, kits v2.1 and v2.2."),
+        sub=(NEVER[0] + " Coupe simplifiée du modèle 3D, position home, kits Alimentation et Platine.", NEVER[1] + " Simplified section of the 3D model, home position, the Power and Saddle kits."),
         panels=[(756, pt_section), (474, pt_detail), (440, pt_front), (300, pt_tables), (640, pt_strips)], cols=2, place=[0, 1, 1, 1, 0]),
     "wiring-lengths-1": dict(
         title=("Longueurs 1 : le mou des fils et le collier B", "Lengths 1: the slack of the wires and tie B"),
-        sub=(NEVER[0] + " Vu de la plaque latérale A, à l'échelle. Formes calculées pour des fils de 3 mm, kits v2.1 et v2.2.", NEVER[1] + " Seen from lateral plate A, to scale. Shapes calculated for 3 mm wires, kits v2.1 and v2.2."),
+        sub=(NEVER[0] + " Vu de la plaque latérale A, à l'échelle. Formes calculées pour des fils de 3 mm, kits Alimentation et Platine.", NEVER[1] + " Seen from lateral plate A, to scale. Shapes calculated for 3 mm wires, the Power and Saddle kits."),
         panels=[(504, ln_slack)], cols=1, pdf=False),
     "wiring-lengths-2": dict(
         title=("Longueurs 2 : les huit fils en place", "Lengths 2: the eight wires in place"),
-        sub=(NEVER[0] + " Berceau à fond, axes en position home. À l'échelle, formes calculées, kits v2.1 et v2.2.", NEVER[1] + " Cradle fully in, axes in the home position. To scale, calculated shapes, kits v2.1 and v2.2."),
+        sub=(NEVER[0] + " Berceau à fond, axes en position home. À l'échelle, formes calculées, kits Alimentation et Platine.", NEVER[1] + " Cradle fully in, axes in the home position. To scale, calculated shapes, the Power and Saddle kits."),
         panels=[(FINAL_H, ln_final)], cols=1, pdf=False),
     "wiring-lengths-3": dict(
         title=("Longueurs 3 : repères et coupes, à la taille réelle", "Lengths 3: marks and cuts, at true size"),
@@ -2695,13 +2695,13 @@ SHEETS = {
         panels=[(530, ln_usb)], cols=1, pdf=False),
     "wiring-lengths": dict(
         title=("Longueurs et colliers : le mou, les huit fils en place, la boucle USB", "Lengths and ties: the slack, the eight wires in place, the USB loop"),
-        sub=(NEVER[0] + " À l'échelle de la barre de 10 mm. Formes calculées, kits v2.1 et v2.2.", NEVER[1] + " To the scale of the 10 mm bar. Calculated shapes, kits v2.1 and v2.2."),
+        sub=(NEVER[0] + " À l'échelle de la barre de 10 mm. Formes calculées, kits Alimentation et Platine.", NEVER[1] + " To the scale of the 10 mm bar. Calculated shapes, the Power and Saddle kits."),
         panels=[(516, ln_slack), (530, ln_usb), (FINAL_H, ln_final), (552, pt_ties)], cols=2, place=[0, 0, 1, 1], web=False),
 }
-if KIT_V25:
+if KIT_HOMING:
     SHEETS["wiring-homing"] = dict(
-        title=("Capteurs du kit v2.5 (facultatif)", "Sensors of kit v2.5 (optional)"),
-        sub=(NEVER[0] + " Seulement avec le kit v2.5. Les dessins ne sont pas à l'échelle.", NEVER[1] + " Only with kit v2.5. The drawings are not to scale."),
+        title=("Capteurs du kit Home (facultatif)", "Sensors of the Homing kit (optional)"),
+        sub=(NEVER[0] + " Seulement avec le kit Home. Les dessins ne sont pas à l'échelle.", NEVER[1] + " Only with the Homing kit. The drawings are not to scale."),
         panels=[(334, hm_pads), (290, hm_board), (280, hm_rules)], cols=2, place=[0, 0, 1])
 
 
@@ -2839,7 +2839,7 @@ UNKNOWN = [
     (("Forme des fils dans la monture", "Shape of the wires in the mount"),
      bench("Calculée pour des fils silicone de 3 mm. Les vôtres peuvent être plus raides ou plus souples. Faites les contrôles : bande de 1 mm au-dessus de la grande poulie AD, bande de papier devant la plaque inférieure, et %s mm environ entre un fil et une poulie." % GAP["pulley"],
            "Calculated for silicone wires of 3 mm. Yours may be stiffer or softer. Do the checks: strip of 1 mm above the large RA pulley, strip of paper in front of the bottom plate, and about %s mm between a wire and a pulley." % GAP["pulley"])),
-    (("Fils 13 et 14 sans le kit v2.1", "Wires 13 and 14 without kit v2.1"),
+    (("Fils 13 et 14 sans le kit Alimentation", "Wires 13 and 14 without the Power kit"),
      bench("Les %(alone.mark)s mm et %(alone.cut)s mm n'ont pas de plage calculée. Essayez le chemin avec une ficelle avant de couper.",
            "The %(alone.mark)s mm and %(alone.cut)s mm have no calculated range. Try the path with a string before you cut.")),
     (("Câble USB, fils 15 à 19", "USB cable, wires 15 to 19"),
@@ -2859,9 +2859,9 @@ UNKNOWN = [
     (("Faisceau de la platine v2.0, fils 35 à 40", "Harness of the v2.0 saddle, wires 35 to 40"), ("Section, longueur, et lequel des fils blanc et noir est le +. Mesurez de la fiche de IN1 au centre du jack de la platine.", "Size, length, and which of the white and black wires is +. Measure from the IN1 plug to the centre of the saddle jack.")),
     (("Câble de IN1 vers la XT30, fils 32 à 34", "Lead from IN1 to the XT30, wires 32 to 34"), ("Longueur : à mesurer dans la monture. La taille (18 AWG) et les couleurs sont le choix de ce schéma : deux fils 16 AWG (3.0 mm) sont trop gros pour une fiche au pas de 2.54 mm.", "Length: to be measured in the mount. The size (18 AWG) and the colours are the choice of this diagram: two 16 AWG wires (3.0 mm) are too thick for a plug with a 2.54 mm pitch.")),
     (("Câble d'alimentation à fiche jack, et adaptateur vers la XT60", "Supply cable with a jack plug, and adapter to the XT60"), ("Section du fil : aucun guide ne la donne. Le fil doit supporter plus que son fusible de 5 A.", "Wire size: no guide gives it. The wire must bear more than its 5 A fuse.")),
-    (("Ancienne bride v2.0 (PCB08)", "Old v2.0 flange (PCB08)"), ("Son câble vers la carte principale n'est documenté nulle part. Le kit v2.1 le supprime.", "Its cable to the main board is documented nowhere. Kit v2.1 removes it.")),
+    (("Ancienne bride v2.0 (PCB08)", "Old v2.0 flange (PCB08)"), ("Son câble vers la carte principale n'est documenté nulle part. Le kit Alimentation le supprime.", "Its cable to the main board is documented nowhere. The Power kit removes it.")),
     (("Masse et métal de la monture", "Ground and metal of the mount"), ("La masse de la carte principale touche peut-être le métal par ses vis. Mesurez entre la broche 1 de IN1 et du métal nu, alimentation débranchée.", "The ground of the main board may touch the metal through its screws. Measure between pin 1 of IN1 and bare metal, supply unplugged.")),
-    (("Fil 16, masse USB", "Wire 16, USB ground"), ("Aucun fusible ne le protège si le fil 14 casse : le courant de la platine peut alors passer par ce fil fin. Le guide v2.2 donne le contrôle à refaire chaque année.", "No fuse protects it if wire 14 breaks: the current of the saddle can then go through this thin wire. The v2.2 guide gives the check to repeat every year.")),
+    (("Fil 16, masse USB", "Wire 16, USB ground"), ("Aucun fusible ne le protège si le fil 14 casse : le courant de la platine peut alors passer par ce fil fin. Le guide du kit Platine donne le contrôle à refaire chaque année.", "No fuse protects it if wire 14 breaks: the current of the saddle can then go through this thin wire. The Saddle kit guide gives the check to repeat every year.")),
     (("Courbes serrées", "Tight bends"), ("Rayons calculés : environ 4 mm pour le fil 6 derrière la prise XT60 (pliez-le avant de le souder, ne tirez plus dessus ensuite), 7 mm pour le fil 4, 6 à 8 mm pour le câble USB dans sa boucle. Aux bouts de ENTRÉE et de PLATINE, les fils tournent plus court que 4 fois leur diamètre : gardez les gaines courtes, et vérifiez que la plaque inférieure n'appuie pas dessus.",
       "Calculated radii: about 4 mm for wire 6 behind the XT60 inlet (bend it before you solder it, and do not pull it afterwards), 7 mm for wire 4, 6 to 8 mm for the USB cable in its loop. At the ends of INPUT and SADDLE, the wires turn tighter than 4 times their diameter: keep the heat-shrink short, and check that the bottom plate does not press on them.")),
 ]
@@ -2877,20 +2877,20 @@ ALT = {
     "wiring-lengths-3": bench("Repères et coupes de chaque fil : bride %(flange.mark)s et %(flange.cut)s mm, platine %(saddle.mark)s et %(saddle.cut)s mm, câble USB %(usb.cut)s mm, fils de la carte à fusibles %(in.cut)s, %(sad.cut)s et %(in1.cut)s mm",
                               "Marks and cuts of each wire: flange %(flange.mark)s and %(flange.cut)s mm, saddle %(saddle.mark)s and %(saddle.cut)s mm, USB cable %(usb.cut)s mm, leads of the fuse board %(in.cut)s, %(sad.cut)s and %(in1.cut)s mm"),
     "wiring-lengths-4": ("Le câble USB contre le moteur AD : il sort du tube DEC, passe sous les deux colliers longs, fait une boucle en bas, repasse sous les deux colliers et monte à l'adaptateur", "The USB cable against the RA motor: it leaves the DEC tube, passes under the two long ties, makes a loop at the bottom, passes under both ties again and goes up to the adapter"),
-    "wiring-homing": ("Pastilles H1 de la carte principale et carte capteur du kit v2.5, avec les fils des câbles AD et DEC", "Pads H1 of the main board and sensor board of kit v2.5, with the wires of the RA and DEC cables"),
+    "wiring-homing": ("Pastilles H1 de la carte principale et carte capteur du kit Home, avec les fils des câbles AD et DEC", "Pads H1 of the main board and sensor board of the Homing kit, with the wires of the RA and DEC cables"),
 }
-PIN_ORDER = ["in1", "u13", "adp", "adpp", "mot1", "mot2", "p3", "xt60c", "xt60i", "f3b", "inf", "inm", "fb", "xtf", "xtm", "s12", "o60", "j3", "j4", "usbb", "h1s"] + ["h1", "sra", "sde"] * KIT_V25
+PIN_ORDER = ["in1", "u13", "adp", "adpp", "mot1", "mot2", "p3", "xt60c", "xt60i", "f3b", "inf", "inm", "fb", "xtf", "xtm", "s12", "o60", "j3", "j4", "usbb", "h1s"] + ["h1", "sra", "sde"] * KIT_HOMING
 
 
 GROUP_NOTE = {     # sentences under the tables of the cutting list
-    "old": [("**Ces fils frottent** sur le bord de l'alésage de la poulie DEC, à toutes les longueurs (calculé). Nous vous conseillons le kit v2.2. Sinon, mettez une gaine tressée sur les fils 35 et 36 dans tout l'arbre, et regardez-les régulièrement.",
-             "**These wires rub** on the edge of the bore of the DEC pulley, at every length (calculated). We recommend kit v2.2. If not, put a braided sleeve on wires 35 and 36 through the whole shaft, and look at them regularly."),
-            ("Avec le kit v2.1, les fils 35 et 36 ne vont plus à la fiche de IN1 : ils se terminent sur la XT30U-M de la paire PLATINE, et F1 est sur la carte à fusibles.",
-             "With kit v2.1, wires 35 and 36 no longer go to the IN1 plug: they end on the XT30U-M of the SADDLE pair, and F1 is on the fuse board.")],
+    "old": [("**Ces fils frottent** sur le bord de l'alésage de la poulie DEC, à toutes les longueurs (calculé). Nous vous conseillons le kit Platine. Sinon, mettez une gaine tressée sur les fils 35 et 36 dans tout l'arbre, et regardez-les régulièrement.",
+             "**These wires rub** on the edge of the bore of the DEC pulley, at every length (calculated). We recommend the Saddle kit. If not, put a braided sleeve on wires 35 and 36 through the whole shaft, and look at them regularly."),
+            ("Avec le kit Alimentation, les fils 35 et 36 ne vont plus à la fiche de IN1 : ils se terminent sur la XT30U-M de la paire PLATINE, et F1 est sur la carte à fusibles.",
+             "With the Power kit, wires 35 and 36 no longer go to the IN1 plug: they end on the XT30U-M of the SADDLE pair, and F1 is on the fuse board.")],
     "home": [("Coupez la fiche à un bout de chaque câble et gardez 250 mm pour AD, 200 mm pour DEC. Le quatrième fil, souvent bleu, ne sert pas : coupez-le court et isolez-le.",
               "Cut the plug off one end of each cable and keep 250 mm for RA, 200 mm for DEC. The fourth wire, often blue, is not used: cut it short and insulate it.")],
-    "motor": [("Avec le nouveau moteur AD du kit v2.3, les couleurs des fils 20 à 23 peuvent être différentes. Repérez ses deux bobines au multimètre, comme dans [son guide](../quiet/README.fr.md#remplacer-le-moteur-ad) : l'une va sur les contacts 1 et 2 de MOT1, l'autre sur les contacts 3 et 4.",
-               "With the new RA motor of kit v2.3, the colours of wires 20 to 23 can differ. Find its two coils with a multimeter, as in [its guide](../quiet/README.md#replace-the-ra-motor): one goes to contacts 1 and 2 of MOT1, the other to contacts 3 and 4.")],
+    "motor": [("Avec le nouveau moteur AD du kit Silence, les couleurs des fils 20 à 23 peuvent être différentes. Repérez ses deux bobines au multimètre, comme dans [son guide](../quiet/README.fr.md#remplacer-le-moteur-ad) : l'une va sur les contacts 1 et 2 de MOT1, l'autre sur les contacts 3 et 4.",
+               "With the new RA motor of the Quiet kit, the colours of wires 20 to 23 can differ. Find its two coils with a multimeter, as in [its guide](../quiet/README.md#replace-the-ra-motor): one goes to contacts 1 and 2 of MOT1, the other to contacts 3 and 4.")],
     "flange": [("Le fil 4 est le seul fil + derrière la prise que F3 ne protège pas : ne le faites pas plus long que 44 mm.", "Wire 4 is the only + wire behind the inlet that F3 does not protect: do not make it longer than 44 mm."),
                ("**Avant de souder la MR30,** passez les fils 5 et 6 dans le tube AD. Enfilez 40 mm de gaine tressée, la moitié dans le tube. Posez le ruban blanc, coupez les fils, puis enfilez le capuchon noir et la gaine thermorétractable. Gardez l'autre moitié de la paire branchée pendant la soudure : elle tient les contacts droits.",
                 "**Before you solder the MR30,** pass wires 5 and 6 through the RA tube. Slide 40 mm of braided sleeve on, half of it inside the tube. Stick the white tape, cut the wires, then slide the black cap and the heat-shrink on. Keep the other half of the pair plugged in while you solder: it holds the contacts straight.")],
@@ -2902,8 +2902,8 @@ GROUP_NOTE = {     # sentences under the tables of the cutting list
               "**With the [IN1 plug board](../power/in1-plug.md)** (option, prototype), wires 11 and 12 are another lead: 20 AWG, 110 mm, without capacitors, because they are on the board. Follow its page.")],
     "saddle": [("**Dans cet ordre :** souder les fils sur la carte 12 V, les passer dans le tube DEC, enfiler 40 mm de gaine tressée, la moitié dans le tube, poser le ruban jaune, couper les fils, enfiler la gaine thermorétractable, puis souder la XT30. Les cartes ne passent pas dans le tube.",
                 "**In this order:** solder the wires to the 12 V board, pass them through the DEC tube, slide 40 mm of braided sleeve on, half of it inside the tube, stick the yellow tape, cut the wires, slide the heat-shrink on, then solder the XT30. The boards do not go through the tube."),
-               ("**Avant de tirer le tiroir,** débranchez l'alimentation et libérez les fils : il faut 25 mm de course, et les fils attachés ne la donnent pas. Voir [Sortir le tiroir](../saddle/README.fr.md#sortir-le-tiroir-avec-le-kit-v21), dans le guide v2.2.",
-                "**Before you pull the drawer out,** unplug the supply and free the wires: it needs 25 mm of travel, and the tied wires do not give it. See [Take the drawer out](../saddle/README.md#take-the-drawer-out-with-kit-v21), in the v2.2 guide.")],
+               ("**Avant de tirer le tiroir,** débranchez l'alimentation et libérez les fils : il faut 25 mm de course, et les fils attachés ne la donnent pas. Voir [Sortir le tiroir](../saddle/README.fr.md#sortir-le-tiroir-avec-le-kit-alimentation), dans le guide du kit Platine.",
+                "**Before you pull the drawer out,** unplug the supply and free the wires: it needs 25 mm of travel, and the tied wires do not give it. See [Take the drawer out](../saddle/README.md#take-the-drawer-out-with-the-power-kit), in the Saddle kit guide.")],
     "usb": [("**Contrôlez d'abord les couleurs de votre câble au multimètre :** certains câbles ne suivent pas la norme. Passez le câble dans le tube DEC avant de souder son second bout.",
              "**First check the colours of your cable with a multimeter:** some cables do not follow the standard. Pass the cable through the DEC tube before you solder its second end."),
             ("Entre les colliers longs et l'adaptateur, le câble n'a aucun mou : coupez les deux colliers avant d'ouvrir la plaque supérieure.",
@@ -2913,9 +2913,9 @@ GROUP_NOTE = {     # sentences under the tables of the cutting list
 }
 
 
-# With KIT_V25, one sentence at the head of the page changes. page() checks that it is there.
-V25_LINE = (("Les capteurs du kit v2.5 ne sont pas sur ce schéma.", "Les capteurs du kit v2.5 ont leur propre dessin, [plus bas](#capteurs)."),
-            ("The sensors of kit v2.5 are not on this diagram.", "The sensors of kit v2.5 have their own drawing, [below](#sensors)."))
+# With KIT_HOMING, one sentence at the head of the page changes. page() checks that it is there.
+V25_LINE = (("Les capteurs du kit Home ne sont pas sur ce schéma.", "Les capteurs du kit Home ont leur propre dessin, [plus bas](#capteurs)."),
+            ("The sensors of the Homing kit are not on this diagram.", "The sensors of the Homing kit have their own drawing, [below](#sensors)."))
 
 
 def changes(lang):
@@ -2941,9 +2941,9 @@ def lengths(lang):
     B, F1 = BENCH, "**%s mm**"
     rows = [
         (("5 et 6, bride", "5 and 6, flange"), ("bout du tube AD", "end of the RA tube"), ("blanc, %d mm", "white, %d mm"), "flange", both(B["flange"]), ("B, fente 3", "B, slot 3")),
-        (("13 et 14, platine v2.2 avec le kit v2.1", "13 and 14, v2.2 saddle with kit v2.1"), ("bout du tube DEC", "end of the DEC tube"), ("jaune, %d mm", "yellow, %d mm"), "saddle", both(B["saddle"]), ("B, fente 3", "B, slot 3")),
-        (("13 et 14, platine v2.2 sans le kit v2.1", "13 and 14, v2.2 saddle without kit v2.1"), ("bout du tube DEC", "end of the DEC tube"), ("jaune, %d mm", "yellow, %d mm"), "alone", no, ("entretoise avant du frein, la plus proche du moteur AD", "front spacer of the brake, the one nearest to the RA motor")),
-        (("35 et 36, platine v2.0 avec le kit v2.1", "35 and 36, v2.0 saddle with kit v2.1"), ("face de la poulie DEC", "face of the DEC pulley"), ("jaune, %d mm", "yellow, %d mm"), "old", ("les fils frottent, à toutes les longueurs", "the wires rub, at every length"), ("B, fente 3", "B, slot 3")),
+        (("13 et 14, nouvelle platine avec le kit Alimentation", "13 and 14, new saddle with the Power kit"), ("bout du tube DEC", "end of the DEC tube"), ("jaune, %d mm", "yellow, %d mm"), "saddle", both(B["saddle"]), ("B, fente 3", "B, slot 3")),
+        (("13 et 14, nouvelle platine sans le kit Alimentation", "13 and 14, new saddle without the Power kit"), ("bout du tube DEC", "end of the DEC tube"), ("jaune, %d mm", "yellow, %d mm"), "alone", no, ("entretoise avant du frein, la plus proche du moteur AD", "front spacer of the brake, the one nearest to the RA motor")),
+        (("35 et 36, platine v2.0 avec le kit Alimentation", "35 and 36, v2.0 saddle with the Power kit"), ("face de la poulie DEC", "face of the DEC pulley"), ("jaune, %d mm", "yellow, %d mm"), "old", ("les fils frottent, à toutes les longueurs", "the wires rub, at every length"), ("B, fente 3", "B, slot 3")),
         (("15 à 19, câble USB", "15 to 19, USB cable"), ("bout du tube DEC", "end of the DEC tube"), ("à %d mm du bout de la gaine du câble" % B["usb"]["up"], "%d mm from the end of the jacket" % B["usb"]["up"]), "usb", ("du collier long du haut à la fin de la gaine : %d à %d mm" % B["usb"]["up_ok"], "from the upper long tie to the end of the jacket: %d to %d mm" % B["usb"]["up_ok"]), ("deux colliers longs, autour du moteur AD", "two long ties, round the RA motor")),
         (("7 et 8, carte à fusibles vers ENTRÉE", "7 and 8, fuse board to INPUT"), ("pastille de la carte", "pad of the board"), "–", "in", tuple("%s" % x for x in span(B["in"]["cut_ok"])), ("A, fente 2 : %d mm visibles ensuite" % B["in"]["seen"], "A, slot 2: %d mm visible after it" % B["in"]["seen"])),
         (("9 et 10, carte à fusibles vers PLATINE", "9 and 10, fuse board to SADDLE"), ("pastille de la carte", "pad of the board"), "–", "sad", tuple("%s" % x for x in span(B["sad"]["cut_ok"])), ("A, fente 2 : %d mm visibles ensuite" % B["sad"]["seen"], "A, slot 2: %d mm visible after it" % B["sad"]["seen"])),
@@ -2962,12 +2962,12 @@ def page(lang):
         return tr((fr, en), lang)
     def v25(s):
         assert V25_LINE[lang][0] in s, "V25_LINE: this sentence is no longer on the page"
-        return s.replace(*V25_LINE[lang]) if KIT_V25 else s
+        return s.replace(*V25_LINE[lang]) if KIT_HOMING else s
     x = ".fr" if lang == 0 else ""
     o = [t("# Schéma de câblage", "# Wiring diagram"), "",
          t("*[In English](README.md) · [Tous les kits](../README.fr.md)*", "*[En français](README.fr.md) · [All kits](../README.md)*"), "",
-         v25(t("Ce schéma montre tous les fils de la monture HEMY v2, avec les kits v2.1 et v2.2 : tailles, longueurs, broches et fusibles. Les réglages du kit v2.3 ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit v2.5 ne sont pas sur ce schéma. Le montage pas à pas est dans les guides : [kit v2.1](../power/README.fr.md), [kit v2.2](../saddle/README.fr.md) et [câblage de la monture v2.0](../../mount/wiring.md) (en anglais).",
-           "This diagram shows every wire of the HEMY v2 mount, with kits v2.1 and v2.2: sizes, lengths, pins and fuses. The settings of kit v2.3 change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of kit v2.5 are not on this diagram. The step by step work is in the guides: [kit v2.1](../power/README.md), [kit v2.2](../saddle/README.md) and [wiring of the v2.0 mount](../../mount/wiring.md).")), "",
+         v25(t("Ce schéma montre tous les fils de la monture HEMY v2, avec les kits Alimentation et Platine : tailles, longueurs, broches et fusibles. Les réglages du kit Silence ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit Home ne sont pas sur ce schéma. Le montage pas à pas est dans les guides : [kit Alimentation](../power/README.fr.md), [kit Platine](../saddle/README.fr.md) et [câblage de la monture v2.0](../../mount/wiring.md) (en anglais).",
+           "This diagram shows every wire of the HEMY v2 mount, with the Power and Saddle kits: sizes, lengths, pins and fuses. The settings of the Quiet kit change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of the Homing kit are not on this diagram. The step by step work is in the guides: [Power kit](../power/README.md), [Saddle kit](../saddle/README.md) and [wiring of the v2.0 mount](../../mount/wiring.md).")), "",
          t("**À imprimer pour l'atelier :** [tous les dessins, la liste de coupe et les contrôles en PDF, format A3](wiring-diagram.fr.pdf).", "**To print for the workshop:** [all the drawings, the cutting list and the checks in one A3 PDF](wiring-diagram.pdf)."), "",
          "> [!IMPORTANT]",
          t("> **Conçu et calculé, jamais construit ni essayé.** Avant de brancher, faites tous les contrôles au multimètre de cette page et des guides, et faites vérifier votre travail par une personne qualifiée. Ce qui n'est pas connu est marqué « à confirmer ».",
@@ -2975,24 +2975,24 @@ def page(lang):
     heads = {"wiring-overview": t("## Vue d'ensemble", "## Overview"), "wiring-main-board": t("## Carte principale et adaptateur USB", "## Main board and USB adapter"),
              "wiring-connectors": t("## Connecteurs des kits et des platines", "## Connectors of the kits and of the saddles"),
              "wiring-power-variants": t("## Alimentation selon les kits montés", "## Power, according to the kits fitted"), "wiring-paths": t("## Passage des câbles", "## Where the cables go"),
-             "wiring-homing": '<a name="%s"></a>\n\n' % t("capteurs", "sensors") + t("## Capteurs du kit v2.5 (facultatif)", "## Sensors of kit v2.5 (optional)")}
+             "wiring-homing": '<a name="%s"></a>\n\n' % t("capteurs", "sensors") + t("## Capteurs du kit Home (facultatif)", "## Sensors of the Homing kit (optional)")}
     for n in SHEETS:
         if n.startswith("wiring-lengths"):
             continue
         o += [heads[n], "", '<img src="pictures/%s%s.svg" width="900" alt="%s">' % (n, x, tr(ALT[n], lang).replace('"', "&quot;")), ""]
         if n == "wiring-overview":
             o += ["> [!CAUTION]",
-                  t("> **Piège de l'adaptateur USB PCB09.** S'il a été fabriqué avec le fichier du 23 avril 2025, sa pastille `GND` n'est reliée à rien : il manque la surface de cuivre de la masse. Le fichier de mars 2025 est bon. Contrôlez avant de souder le câble : la pastille `GND` (côté câble) doit biper avec la broche 3, au dos : la **ronde** au bout de la carte, sur la même rangée que la carrée. C'est la broche qui entre dans le contact 1 de U13. Aucun bip : soudez un fil isolé entre les deux, puis contrôlez que `GND` ne bipe pas avec `V.USB`. **Jamais sur la broche 1, la carrée : c'est le +5 V.** Cette réparation est indispensable avec la platine v2.2, dont la masse USB est séparée de la masse du 12 V. Voir le dessin suivant et les [défauts connus des cartes](../../mount/wiring.md#known-issues-of-the-boards) (en anglais).",
-                    "> **Trap of the PCB09 USB adapter.** If it was made from the file of 23 April 2025, its `GND` pad is joined to nothing: the copper area of the ground is missing. The file of March 2025 is right. Check before you solder the cable: the `GND` pad (cable side) must beep with pin 3, on the back: the **round** one at the end of the board, in the same row as the square one. It is the pin that goes into contact 1 of U13. No beep: solder an insulated wire between the two, then check that `GND` does not beep with `V.USB`. **Never on pin 1, the square one: it is the +5 V.** This repair is essential with the v2.2 saddle, because its USB ground is separate from the 12 V ground. See the next drawing and the [known issues of the boards](../../mount/wiring.md#known-issues-of-the-boards)."), "",
+                  t("> **Piège de l'adaptateur USB PCB09.** S'il a été fabriqué avec le fichier du 23 avril 2025, sa pastille `GND` n'est reliée à rien : il manque la surface de cuivre de la masse. Le fichier de mars 2025 est bon. Contrôlez avant de souder le câble : la pastille `GND` (côté câble) doit biper avec la broche 3, au dos : la **ronde** au bout de la carte, sur la même rangée que la carrée. C'est la broche qui entre dans le contact 1 de U13. Aucun bip : soudez un fil isolé entre les deux, puis contrôlez que `GND` ne bipe pas avec `V.USB`. **Jamais sur la broche 1, la carrée : c'est le +5 V.** Cette réparation est indispensable avec la nouvelle platine, dont la masse USB est séparée de la masse du 12 V. Voir le dessin suivant et les [défauts connus des cartes](../../mount/wiring.md#known-issues-of-the-boards) (en anglais).",
+                    "> **Trap of the PCB09 USB adapter.** If it was made from the file of 23 April 2025, its `GND` pad is joined to nothing: the copper area of the ground is missing. The file of March 2025 is right. Check before you solder the cable: the `GND` pad (cable side) must beep with pin 3, on the back: the **round** one at the end of the board, in the same row as the square one. It is the pin that goes into contact 1 of U13. No beep: solder an insulated wire between the two, then check that `GND` does not beep with `V.USB`. **Never on pin 1, the square one: it is the +5 V.** This repair is essential with the new saddle, because its USB ground is separate from the 12 V ground. See the next drawing and the [known issues of the boards](../../mount/wiring.md#known-issues-of-the-boards)."), "",
                   "> [!CAUTION]",
-                  t("> **La fiche de IN1 a deux broches nues.** Avec le kit v2.1, le courant arrive par elles : c'est la seule exception à la règle « le côté sous tension est femelle ». Ne la débranchez jamais sous tension. Elle a le même pas que U13 (USB) et H2 (Wi-Fi) : n'y mettez jamais cette fiche.",
-                    "> **The IN1 plug has two bare pins.** With kit v2.1 the power arrives through them: this is the only exception to the rule \"the live side is female\". Never unplug it with the supply on. It has the same pitch as U13 (USB) and H2 (Wi-Fi): never put this plug there."), ""]
+                  t("> **La fiche de IN1 a deux broches nues.** Avec le kit Alimentation, le courant arrive par elles : c'est la seule exception à la règle « le côté sous tension est femelle ». Ne la débranchez jamais sous tension. Elle a le même pas que U13 (USB) et H2 (Wi-Fi) : n'y mettez jamais cette fiche.",
+                    "> **The IN1 plug has two bare pins.** With the Power kit the power arrives through them: this is the only exception to the rule \"the live side is female\". Never unplug it with the supply on. It has the same pitch as U13 (USB) and H2 (Wi-Fi): never put this plug there."), ""]
         if n == "wiring-main-board":
             o += [t("L'adaptateur entre dans `U13` dans les deux sens. Dans le bon sens, ses pastilles sont au-dessus de `MOT2` et son trou tombe en face de l'entretoise de 11 mm (C23), montée dans le coin de la carte à la place de la vis. Si le trou ne tombe pas en face, il est à l'envers : ne branchez rien. Le bord de l'adaptateur passe à environ 0.1 mm du moteur DEC (calculé) : collez du ruban polyimide sur le moteur. S'il touche, limez ce bord de 0.2 mm au plus.",
                     "The adapter goes into `U13` both ways round. The right way round, its pads are above `MOT2` and its hole faces the 11 mm spacer (C23), fitted in the corner of the board in place of the screw. If the hole does not face it, the adapter is the wrong way round: connect nothing. The edge of the adapter passes about 0.1 mm from the DEC motor (calculated): stick polyimide tape on the motor. If it touches, file this edge by 0.2 mm at most."), ""]
         if n == "wiring-connectors":
-            o += [t("La liste complète des contacts est [plus bas](#%s). Attention, une pastille carrée n'a pas le même sens partout : c'est le − sur la carte à fusibles et sur IN1, mais le + sur les sorties de la platine (XT60 et jacks), et le +5 V sur les broches de l'adaptateur USB. Les fusibles `F4` et `F5` sont soudés sur la carte 12 V de la platine v2.2 : %d A chacun, `F4` pour le jack J3 et `F5` pour le jack J4.",
-                    "The full list of contacts is [below](#%s). Take care, a square pad does not mean the same thing everywhere: it is − on the fuse board and on IN1, but + on the outlets of the saddle (XT60 and jacks), and +5 V on the pins of the USB adapter. Fuses `F4` and `F5` are soldered on the 12 V board of the v2.2 saddle: %d A each, `F4` for jack J3 and `F5` for jack J4.") % ("contacts", JACK_FUSE), ""]
+            o += [t("La liste complète des contacts est [plus bas](#%s). Attention, une pastille carrée n'a pas le même sens partout : c'est le − sur la carte à fusibles et sur IN1, mais le + sur les sorties de la platine (XT60 et jacks), et le +5 V sur les broches de l'adaptateur USB. Les fusibles `F4` et `F5` sont soudés sur la carte 12 V de la nouvelle platine : %d A chacun, `F4` pour le jack J3 et `F5` pour le jack J4.",
+                    "The full list of contacts is [below](#%s). Take care, a square pad does not mean the same thing everywhere: it is − on the fuse board and on IN1, but + on the outlets of the saddle (XT60 and jacks), and +5 V on the pins of the USB adapter. Fuses `F4` and `F5` are soldered on the 12 V board of the new saddle: %d A each, `F4` for jack J3 and `F5` for jack J4.") % ("contacts", JACK_FUSE), ""]
         if n == "wiring-power-variants":
             rows = []
             for c in CONFIGS:
@@ -3001,26 +3001,26 @@ def page(lang):
                     return "–" if v is None else "**%d A**" % v + (t(", en ligne", ", in line") if f == "F1" and c in "AC" else "")
                 rows.append([tr(CONFIGS[c], lang), a("F0"), a("F3"), a("F1"), a("F2"), tr("%s A" % AMPS["saddle"][c], lang), tr("%s A" % total(c), lang)])
             o += table([t("Montage", "Arrangement"), t("F0, câble", "F0, cable"), t("F3, entrée", "F3, inlet"), t("F1, platine", "F1, saddle"), t("F2, monture", "F2, mount"), t("Platine, en continu", "Saddle, continuous"), t("Total", "Total")], rows)
-            o += [t("Sans le kit v2.1, le total des deux dépasse les 5 A de F0 et de la prise jack : restez en dessous de 5 A en tout. Le rôle de chaque fusible est expliqué dans [la page des kits](../README.fr.md).",
-                    "Without kit v2.1, the total of both is above the 5 A of F0 and of the jack: stay below 5 A in all. The role of each fuse is explained on [the page of the kits](../README.md)."), "",
+            o += [t("Sans le kit Alimentation, le total des deux dépasse les 5 A de F0 et de la prise jack : restez en dessous de 5 A en tout. Le rôle de chaque fusible est expliqué dans [la page des kits](../README.fr.md).",
+                    "Without the Power kit, the total of both is above the 5 A of F0 and of the jack: stay below 5 A in all. The role of each fuse is explained on [the page of the kits](../README.md)."), "",
                   t("À pleine charge, il se perd environ 0.8 à 0.9 V entre la batterie et la platine (calculé, %s A en tout, câble de 1.5 m). Avec une alimentation de 11 V, un appareil peut tirer plus de courant : les limites du tableau restent les mêmes." % total("D"),
                     "At full load, about 0.8 to 0.9 V is lost between the battery and the saddle (calculated, %s A in all, cable of 1.5 m). With an 11 V supply, a device can draw more current: the limits of the table stay the same." % total("D")), "",
                   t("### Ce qui change avec chaque kit", "### What changes with each kit"), ""] + changes(lang)
         if n == "wiring-paths":
             o += [t("### Colliers", "### Zip ties"), "",
-                  t("Les lettres A à D sont celles du [guide v2.1](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau). Les guides ne donnent pas de lettre aux autres colliers. La fente 1, la plus proche des arbres, reste vide.",
-                    "Letters A to D are those of the [v2.1 guide](../power/README.md#tie-the-wires-and-push-the-cradle-in). The guides give no letter to the other ties. Slot 1, the nearest to the shafts, stays empty."), ""]
+                  t("Les lettres A à D sont celles du [guide du kit Alimentation](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau). Les guides ne donnent pas de lettre aux autres colliers. La fente 1, la plus proche des arbres, reste vide.",
+                    "Letters A to D are those of the [Power kit guide](../power/README.md#tie-the-wires-and-push-the-cradle-in). The guides give no letter to the other ties. Slot 1, the nearest to the shafts, stays empty."), ""]
             o += table([t("Collier", "Tie"), t("Place", "Place"), t("Taille", "Size"), t("Rôle", "Use")], [["**%s**" % tr(a, lang), tr(b, lang), tr(c, lang), tr(e, lang)] for a, b, c, e in TIES])
-            o += [t("**Pour attacher les fils :** reliez les connecteurs avec le berceau à 35 mm au plus de sa place. Serrez B avec le berceau à **10 mm**, sur ses deux cales. **Pour démonter :** ouvrez d'abord la plaque supérieure, comme à l'étape 15 du [guide v2.1](../power/README.fr.md#préparer-les-fils-dans-la-monture) : sans cela, un tournevis n'atteint pas P3. Coupez ensuite D et le petit collier du frein, sortez le berceau de 10 mm, puis coupez B et C.",
-                    "**To tie the wires:** join the connectors with the cradle 35 mm at most from its place. Tighten B with the cradle **10 mm** out, on its two spacers. **To take it apart:** first open the top plate, as in step 15 of the [v2.1 guide](../power/README.md#prepare-the-wires-inside-the-mount): without this, a screwdriver does not reach P3. Then cut D and the small tie of the brake wires, pull the cradle out by 10 mm, then cut B and C."), "",
+            o += [t("**Pour attacher les fils :** reliez les connecteurs avec le berceau à 35 mm au plus de sa place. Serrez B avec le berceau à **10 mm**, sur ses deux cales. **Pour démonter :** ouvrez d'abord la plaque supérieure, comme à l'étape 15 du [guide du kit Alimentation](../power/README.fr.md#préparer-les-fils-dans-la-monture) : sans cela, un tournevis n'atteint pas P3. Coupez ensuite D et le petit collier du frein, sortez le berceau de 10 mm, puis coupez B et C.",
+                    "**To tie the wires:** join the connectors with the cradle 35 mm at most from its place. Tighten B with the cradle **10 mm** out, on its two spacers. **To take it apart:** first open the top plate, as in step 15 of the [Power kit guide](../power/README.md#prepare-the-wires-inside-the-mount): without this, a screwdriver does not reach P3. Then cut D and the small tie of the brake wires, pull the cradle out by 10 mm, then cut B and C."), "",
                   t("## Longueurs, repères et gaines", "## Lengths, marks and sleeves"), "",
                   t("Pour les fils qui sortent d'un tube, deux longueurs comptent : le ruban, qui va à la fente 3 de l'écran, et la coupe. Mesurez sur les fils bien droits. Les bouts à dénuder sont compris.",
                     "For the wires that come out of a tube, two lengths count: the tape, which goes to slot 3 of the guard, and the cut. Measure with the wires straight. The ends to strip are included."), ""] + lengths(lang)
-            o += [t("**Gaine tressée,** PET, 6 mm : une par paire 12 V, de %d mm avant à %d mm après le bout du tube. Elle est obligatoire avec le kit v2.5, conseillée sans lui. N'en mettez pas sur le câble USB." % (SLEEVE, SLEEVE),
-                    "**Braided sleeve,** PET, 6 mm: one for each 12 V pair, from %d mm before to %d mm after the end of the tube. It is compulsory with kit v2.5, and advised without it. Do not put one on the USB cable." % (SLEEVE, SLEEVE)), "",
+            o += [t("**Gaine tressée,** PET, 6 mm : une par paire 12 V, de %d mm avant à %d mm après le bout du tube. Elle est obligatoire avec le kit Home, conseillée sans lui. N'en mettez pas sur le câble USB." % (SLEEVE, SLEEVE),
+                    "**Braided sleeve,** PET, 6 mm: one for each 12 V pair, from %d mm before to %d mm after the end of the tube. It is compulsory with the Homing kit, and advised without it. Do not put one on the USB cable." % (SLEEVE, SLEEVE)), "",
                   "> [!WARNING]",
-                  t("> **Avec la platine v2.0, les fils 35 et 36 frottent.** Cette platine n'a pas de tube. À toutes les longueurs calculées, ses fils s'appuient sur le bord de l'alésage de la poulie DEC, qui tourne 100 fois plus vite que l'axe. C'est déjà le cas sur la monture v2.0 d'origine. Nous vous conseillons le kit v2.2. Sinon, mettez une gaine tressée sur ces fils dans tout l'arbre, et regardez-les régulièrement.",
-                    "> **With the v2.0 saddle, wires 35 and 36 rub.** This saddle has no tube. At every length calculated, its wires lie on the edge of the bore of the DEC pulley, which turns 100 times faster than the axis. This is already so on the original v2.0 mount. We recommend kit v2.2. If not, put a braided sleeve on these wires through the whole shaft, and look at them regularly."), ""]
+                  t("> **Avec la platine v2.0, les fils 35 et 36 frottent.** Cette platine n'a pas de tube. À toutes les longueurs calculées, ses fils s'appuient sur le bord de l'alésage de la poulie DEC, qui tourne 100 fois plus vite que l'axe. C'est déjà le cas sur la monture v2.0 d'origine. Nous vous conseillons le kit Platine. Sinon, mettez une gaine tressée sur ces fils dans tout l'arbre, et regardez-les régulièrement.",
+                    "> **With the v2.0 saddle, wires 35 and 36 rub.** This saddle has no tube. At every length calculated, its wires lie on the edge of the bore of the DEC pulley, which turns 100 times faster than the axis. This is already so on the original v2.0 mount. We recommend the Saddle kit. If not, put a braided sleeve on these wires through the whole shaft, and look at them regularly."), ""]
             o += [t("Le troisième des quatre dessins suivants est à la taille réelle dans le PDF. Imprimez cette feuille à 100 %, contrôlez le trait de 100 mm avec un réglet, puis posez vos fils dessus.",
                     "The third of the next four drawings is at true size in the PDF. Print that sheet at 100 %, check the 100 mm line with a ruler, then lay your wires on it."), ""]
             for m in SHEETS:
@@ -3042,7 +3042,7 @@ def page(lang):
     for k in ((14, "red"), (14, "black"), (16, "red"), (16, "black"), (18, "red"), (18, "black"), "usb"):
         rows.append([t("câble USB blindé", "shielded USB cable") if k == "usb" else "%d AWG, %s" % (k[0], tr(COLOURS[k[1]][0], lang))]
                     + [(t("%s au plus", "%s at most") if k[0] == 14 else "%s") % tr(mm(v[k]), lang) if k in v else "–" for v in (bB, bC, bD)])
-    o += [t("**Total des longueurs à couper,** sans réserve. Les 14 AWG sont pour le câble d'alimentation :", "**Total of the lengths to cut,** with no spare. The 14 AWG wires are for the supply cable:"), ""] + table([t("Fil", "Wire"), t("v2.1 seul", "v2.1 alone"), t("v2.2 seul, sans les fils 32 à 34", "v2.2 alone, without wires 32 to 34"), "v2.1 + v2.2"], rows)
+    o += [t("**Total des longueurs à couper,** sans réserve. Les 14 AWG sont pour le câble d'alimentation :", "**Total of the lengths to cut,** with no spare. The 14 AWG wires are for the supply cable:"), ""] + table([t("Fil", "Wire"), t("Kit Alimentation seul", "Power kit alone"), t("Kit Platine seul, sans les fils 32 à 34", "Saddle kit alone, without wires 32 to 34"), t("Alimentation + Platine", "Power + Saddle")], rows)
     o += ['<a name="contacts"></a>', "", t("## Tous les contacts", "## All the contacts"), ""]
     for c in PIN_ORDER:
         o += pin_table(c, lang)

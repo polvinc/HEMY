@@ -21,8 +21,8 @@ W3.1     2.90  26.05      0.55     18.90      2.80  cut to 2.1 mm or less
 W3.2     2.90  22.75      0.55     15.60      6.00  cut to 2.1 mm or less
 Free depth behind the board 2.4 mm, tails 2.1 mm at most: 0.3 mm left (0.14 mm for a holder on a board 10 % too thin, 1.44 mm).
 Smallest gap between two solder pads of different nets: 0.80 mm, W1.1 to W1.2.
-H2 at (38.00, 33.40): 0.000 mm from the axis of the nut
 H1 at (4.20, 34.40): 0.000 mm from the axis of the nut
+H2 at (38.00, 33.40): 0.000 mm from the axis of the nut
 Copper to hole centres: front 4.00, back 4.00 mm (4.0 wanted). Lowest front copper at w = 1.50; the lips cover w < 1.0.
 Front: tallest part 5.8 mm, so its top is at z = 10.6, which is 0.4 mm below the top of the cradle walls (11.0).
 Screw heads of 5.6 mm: 1.61 mm to the module, 1.50 mm to the pads of D1.

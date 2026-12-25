@@ -2,7 +2,7 @@
 
 *[In English](README.md) · [Firmware de la monture](../mount/firmware/README.md) (en anglais) · [Firmware de la base polaire](../polar-base/firmware/README.fr.md)*
 
-KStars n'a besoin d'aucun programme en plus pour HEMY. Ses propres pilotes font le travail : **LX200 OnStep** pour la monture, **OAPA** pour la base polaire motorisée du [kit v2.4](../polar-base/controller.fr.md).
+KStars n'a besoin d'aucun programme en plus pour HEMY. Ses propres pilotes font le travail : **LX200 OnStep** pour la monture, **OAPA** pour la [base polaire motorisée](../polar-base/controller.fr.md).
 
 > [!IMPORTANT]
 > **Essayé dans un simulateur seulement.** Les deux firmwares ont tourné sur un ordinateur, avec les vrais pilotes de KStars 3.8.6. Ni monture ni base n'ont servi. Faites les premiers essais de jour, sans télescope.
@@ -66,7 +66,7 @@ Dans le panneau de contrôle INDI, onglet **Connection** de chaque appareil :
 | en position home, pas parquée | rien : un goto met les moteurs en marche |
 | ailleurs, par exemple après une coupure de courant | **Tracking ON**, un pointage, puis **Capture & Solve** avec **Sync** |
 
-Avec le [kit v2.5](../kits/homing/README.fr.md) : Ekos n'a pas de bouton pour les capteurs home. Passez par le panneau de contrôle INDI, onglet **Main Control**, **Home > Go**. Attendez que l'état affiche `At Home`.
+Avec le [kit Home](../kits/homing/README.fr.md) : Ekos n'a pas de bouton pour les capteurs home. Passez par le panneau de contrôle INDI, onglet **Main Control**, **Home > Go**. Attendez que l'état affiche `At Home`.
 
 ### Le retournement au méridien
 

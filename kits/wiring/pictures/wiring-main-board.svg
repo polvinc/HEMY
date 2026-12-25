@@ -48,7 +48,7 @@
 <path d="M154 187 L162 187 L162 229.2 L172 229.2" fill="none" stroke="#555" stroke-width="1.2"/>
 <text x="150" y="192" font-size="13" text-anchor="end" fill="#1a1a1a">MOT1: RA motor</text>
 <path d="M154 261 L162 261 L162 292.6 L196.2 292.6" fill="none" stroke="#555" stroke-width="1.2"/>
-<text x="150" y="266" font-size="13" text-anchor="end" fill="#1a1a1a">H1: kit v2.5</text>
+<text x="150" y="266" font-size="13" text-anchor="end" fill="#1a1a1a">H1: Homing kit</text>
 <path d="M154 333 L162 333 L162 340.2 L176.1 340.2" fill="none" stroke="#b3151b" stroke-width="1.2"/>
 <text x="150" y="338" font-size="13" text-anchor="end" font-weight="bold" fill="#b3151b">U13: USB adapter,</text>
 <text x="150" y="355" font-size="13" text-anchor="end" font-weight="bold" fill="#b3151b">never the IN1 plug</text>
@@ -179,8 +179,8 @@
 <text x="512" y="1092" font-size="13" fill="#1a1a1a">100 µF:</text>
 <text x="512" y="1108" font-size="13" fill="#1a1a1a">stripe on</text>
 <text x="512" y="1124" font-size="13" fill="#1a1a1a">the − side</text>
-<text x="318" y="1206" font-size="13" fill="#1a1a1a">Mark its + side. Bare pins, live with kit v2.1.</text>
-<text x="318" y="1223" font-size="13" fill="#1a1a1a">Insulate the legs of the capacitors.</text>
+<text x="318" y="1206" font-size="13" fill="#1a1a1a">Mark its + side. Bare pins, live with the</text>
+<text x="318" y="1223" font-size="13" fill="#1a1a1a">Power kit. Insulate the legs of the capacitors.</text>
 <rect x="604" y="952" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
 <text x="616" y="974" font-size="14" font-weight="bold" fill="#1a1a1a">U13, main board</text>
 <text x="616" y="991" font-size="13" fill="#1a1a1a">female, 2 × 2 contacts, 2.54 mm pitch</text>
@@ -287,5 +287,5 @@
 <text x="816" y="1536" font-size="13" text-anchor="middle" fill="#1a1a1a">about 23 V</text>
 <text x="616" y="1556" font-size="13" fill="#1a1a1a">Simple coil: either way round</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Main board and USB adapter</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Places read in the production files of the boards. Colours of kits v2.1 and v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Places read in the production files of the boards. Colours of the Power and Saddle kits.</text>
 </svg>

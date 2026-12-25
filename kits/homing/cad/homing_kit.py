@@ -1,4 +1,4 @@
-"""HEMY kit v2.5 - homing sensors: printed parts, in the axes of the v2.0 assembly.
+"""HEMY Homing kit: home sensors: printed parts, in the axes of the v2.0 assembly.
 
 PROTOTYPE: calculated and checked in the 3D model only, never made, never tested.
 
@@ -10,9 +10,9 @@ Axes:   the RA axis is Z. The DEC axis is parallel to X, at y = 0, z = 70.
         away from the pulley, local x points from the axis to the sensor.
         RA pulley face: z = 42.5. DEC pulley face: x = -11.5 (local z = global +X).
         "Plane" axes are the same without the turn: global (x, y) for RA, global (y, z - 70) for DEC.
-Tubes:  the flags sit on the ends of the cable tubes of kits v2.1 (RA, 66.5 mm long, one notch on the
-        -X side) and v2.2 (DEC, 66.0 mm long, two notches on the Z axis). Both tubes end 4.0 mm above the
-        pulley; their notches are 1.9 mm wide and 3.4 mm deep. Kit v2.5 has no tube of its own.
+Tubes:  the flags sit on the ends of the cable tubes of the Power kit (RA, 66.5 mm long, one notch on the
+        -X side) and of the Saddle kit (DEC, 66.0 mm long, two notches on the Z axis). Both tubes end 4.0 mm above the
+        pulley; their notches are 1.9 mm wide and 3.4 mm deep. The Homing kit has no tube of its own.
 Fixing: the brackets sit on brass spacers that do not follow the belt tension: RA on the free spacer
         of the brake unit; DEC on the motor spacer next to the pivot of the motor support, which moves
         by 0.35 mm when the motor moves by 1 mm. With the 166 mm belt the DEC motor sits 1.3 mm closer
@@ -28,7 +28,7 @@ CENTRE = SHIM + 3.2        # middle of the slot of the sensor (3.8)
 DISC_T = 0.8               # thickness of the flag
 FLAG = CENTRE - 0.3        # middle of the flag: a little low, to stay 0.8 mm below the DEC belt (3.5)
 HUB_Z0, HUB_TOP = 0.8, FLAG + DISC_T / 2 + 0.1       # hub 0.8 to 4.0
-TUBE_END, NOTCH_W, NOTCH_D = 4.0, 1.9, 3.4           # cable tubes of kits v2.1 and v2.2
+TUBE_END, NOTCH_W, NOTCH_D = 4.0, 1.9, 3.4           # cable tubes of the Power and Saddle kits
 PLATE_TOP, CLAMP_TOP = 8.0, 8.0  # under the brake support (8.5) and the boss of the DEC motor (8.5)
 # ---- radii, common to both axes -------------------------------------------------------------------
 TIP_R, HUB_R, FLAG_R, EDGE = 11.0, 9.4, 12.9, 0.3    # tips of the sensor, hub (1.6 = the gauge), flag (1.9 in the slot); edges broken on the side of the wires
@@ -209,11 +209,11 @@ def board_body():
 
 
 def tube_end_body(ax, length=20):
-    """End of the cable tube (kit v2.1 or v2.2), with its notches. Local axes."""
+    """End of the cable tube (Power or Saddle kit), with its notches. Local axes."""
     t = cyl(ax.tube_od / 2, TUBE_END - length, TUBE_END) - cyl(ax.tube_id / 2, -90, 90)
     for a in ((ax.notch,) if ax is RA else (ax.notch, ax.notch + 180)):
         t -= bd.Rot(0, 0, a - ax.a) * box(0, 20, -NOTCH_W / 2, NOTCH_W / 2, TUBE_END - NOTCH_D, TUBE_END + 1)
-    t.label, t.color = "Cable tube (kit v2.1 or v2.2)", ORANGE
+    t.label, t.color = "Cable tube (Power or Saddle kit)", ORANGE
     return t
 
 
@@ -260,9 +260,9 @@ def axis_parts(ax):
 
 @model
 def kit():
-    """Everything in place on the mount, both axes at home. The tube ends are shown, they belong to kits v2.1 and v2.2."""
+    """Everything in place on the mount, both axes at home. The tube ends are shown, they belong to the Power and Saddle kits."""
     groups = [bd.Compound(label=n, children=[f * p for p in axis_parts(ax)]) for ax, f, n in ((RA, RA_FRAME, "RA homing"), (DEC, DEC_FRAME, "DEC homing"))]
-    return bd.Compound(label="HEMY2.5 homing kit", children=groups)
+    return bd.Compound(label="HEMY Homing kit", children=groups)
 
 
 if __name__ == "__main__":

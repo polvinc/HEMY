@@ -40,7 +40,7 @@
 <path d="M703.6 236.3 L683 236.3 L683 220.6 L699.2 220.6 L699.2 199.2" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
 <path d="M703.6 236.3 L683 236.3 L683 220.6 L699.2 220.6 L699.2 199.2" fill="none" stroke="#111" stroke-width="10" stroke-linejoin="round"/>
 <path d="M703.6 236.3 L683 236.3 L683 220.6 L699.2 220.6 L699.2 199.2" fill="none" stroke="#d8232a" stroke-width="4" stroke-linejoin="round"/>
-<text x="169.9" y="133.7" font-size="13" font-weight="bold" fill="#1a1a1a">Platine v2.2,</text>
+<text x="169.9" y="133.7" font-size="13" font-weight="bold" fill="#1a1a1a">Nouvelle platine,</text>
 <text x="169.9" y="150.7" font-size="13" font-weight="bold" fill="#1a1a1a">tourne avec DEC</text>
 <text x="201.5" y="264" font-size="13" fill="#1a1a1a">cartes 12 V</text>
 <text x="201.5" y="281" font-size="13" fill="#1a1a1a">et USB</text>
@@ -48,7 +48,7 @@
 <text x="302.2" y="233.6" font-size="13" fill="#1a1a1a">DEC</text>
 <text x="381.2" y="568.2" font-size="13" fill="#1a1a1a">réducteur AD</text>
 <text x="586.7" y="627.4" font-size="13" fill="#1a1a1a">arbre creux</text>
-<text x="551.1" y="726.1" font-size="13" fill="#1a1a1a">bride v2.1, fixe</text>
+<text x="551.1" y="726.1" font-size="13" fill="#1a1a1a">nouvelle bride, fixe</text>
 <text x="539.2" y="781.5" font-size="13" text-anchor="middle" fill="#1a1a1a">plaque Vixen</text>
 <text x="653.8" y="422" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">ENTRÉE,</text>
 <text x="653.8" y="439" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">PLATINE</text>
@@ -373,7 +373,7 @@
 <text x="367" y="2401" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">84</text>
 <text x="367" y="2380" font-size="13" text-anchor="middle" fill="#1a1a1a">plaque ouverte de 60 mm, attache</text>
 <text x="480" y="2401" font-size="13" font-weight="bold" fill="#b34700">Pliez le reste à plat au-dessus du moteur AD, sous le Teensy</text>
-<text x="14" y="2430" font-size="13" font-weight="bold" fill="#1a1a1a">13 + 14 : 12 V, avec le kit v2.1</text>
+<text x="14" y="2430" font-size="13" font-weight="bold" fill="#1a1a1a">13 + 14 : 12 V, avec le kit Alimentation</text>
 <text x="14" y="2448" font-size="13" fill="#1a1a1a">chemin 186, couper d'abord 0,30 m</text>
 <rect x="262" y="2434" width="87.5" height="20" rx="2" fill="#e8ebee" stroke="#444" stroke-width="1.2"/>
 <text x="305.8" y="2449" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">35</text>
@@ -387,7 +387,7 @@
 <rect x="622" y="2434" width="105" height="20" rx="2" fill="#e8ebee" stroke="#444" stroke-width="1.2"/>
 <text x="674.5" y="2449" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">42</text>
 <text x="674.5" y="2428" font-size="13" text-anchor="middle" fill="#1a1a1a">fente 3 → PLATINE</text>
-<text x="14" y="2478" font-size="13" font-weight="bold" fill="#1a1a1a">13 + 14 : 12 V, sans le kit v2.1</text>
+<text x="14" y="2478" font-size="13" font-weight="bold" fill="#1a1a1a">13 + 14 : 12 V, sans le kit Alimentation</text>
 <text x="14" y="2496" font-size="13" fill="#1a1a1a">chemin 211, couper d'abord 0,35 m</text>
 <rect x="262" y="2482" width="87.5" height="20" rx="2" fill="#e8ebee" stroke="#444" stroke-width="1.2"/>
 <text x="305.8" y="2497" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">35</text>
@@ -431,13 +431,13 @@
 <text x="262" y="2654" font-size="13" fill="#1a1a1a">58 mm, les fils sortant vers le moteur AD, attachés à l'entretoise de l'adaptateur USB. En garder 150 mm</text>
 <text x="262" y="2671" font-size="13" fill="#1a1a1a">au moins.</text>
 <text x="14" y="2693" font-size="13" font-weight="bold" fill="#1a1a1a">28 et 29 : frein → P3</text>
-<text x="262" y="2693" font-size="13" fill="#1a1a1a">79 mm avec le kit v2.1, à travers la fenêtre du berceau. Sans ce kit : entre les deux moteurs, vers le haut.</text>
-<text x="262" y="2710" font-size="13" fill="#1a1a1a">120 mm au moins pour ouvrir la plaque de 60 mm, 135 mm pour sortir le berceau de 35 mm.</text>
+<text x="262" y="2693" font-size="13" fill="#1a1a1a">79 mm avec le kit Alimentation, à travers la fenêtre du berceau. Sans ce kit : entre les deux moteurs, vers</text>
+<text x="262" y="2710" font-size="13" fill="#1a1a1a">le haut. 120 mm au moins pour ouvrir la plaque de 60 mm, 135 mm pour sortir le berceau de 35 mm.</text>
 <text x="14" y="2732" font-size="13" font-weight="bold" fill="#1a1a1a">30 : antenne GPS → JP1</text>
 <text x="262" y="2732" font-size="13" fill="#1a1a1a">75 mm, tout reste sur la plaque supérieure.</text>
 <text x="14" y="2754" font-size="13" font-weight="bold" fill="#1a1a1a">31 : antenne Wi-Fi → module</text>
 <text x="262" y="2754" font-size="13" fill="#1a1a1a">130 mm au plus, sur 150, le long du châssis principal B puis entre les bornes des deux moteurs. L'attacher</text>
 <text x="262" y="2771" font-size="13" fill="#1a1a1a">sous la plaque supérieure, à 8 mm au moins de la courroie DEC, qui tourne juste en dessous.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Passage des câbles dans la monture</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Coupe simplifiée du modèle 3D, position home, kits v2.1 et v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Coupe simplifiée du modèle 3D, position home, kits Alimentation et Platine.</text>
 </svg>

@@ -6,15 +6,15 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Added
 
-- Design of five upgrade kits for existing v2.0 mounts. They can be fitted independently, except v2.5, and they have not been built or tested yet. See the [kits overview](kits/README.md).
-  - **v2.1:** new RA base flange with a high-current power inlet, a 15 A fuse right behind this inlet, and a fuse board that clips behind the bottom plate. The fuse of the supply cable stays mandatory. Inside the mount, the input connector has three contacts and the saddle connector has two: they are meant not to fit together.
-  - **v2.2:** new dovetail saddle with better connectors, in 7075-T6 aluminium.
-  - **v2.3:** quieter slews, with settings, an optional motor and damping.
-  - **v2.5:** an optical home sensor on each axis, so that the mount finds its home position by itself. It needs kits v2.1 and v2.2. Tried in a simulator only.
-  - **v2.6:** a counterweight of 5 kg at most, on a bar held by one machined plate that is bolted from outside over the bottom plate. It halves the torque on the RA axis, but the telescope alone must still stay below 20 N·m. It needs no other kit.
-  - The kits do **not** raise the payload of the mount. Kits v2.1 and v2.2 accept 15 V at most, never 19 V.
-- Design of **kit v2.4:** a new [alt/az base](polar-base/README.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
-  - Latitude 20 to 65°, azimuth ± 8°, about 39 arcmin per turn of the wheel. It takes the v2.0 flange and the v2.1 flange.
+- Design of five upgrade kits for existing v2.0 mounts. They can be fitted independently, except the Homing kit, and they have not been built or tested yet. See the [kits overview](kits/README.md).
+  - **Power kit:** new RA base flange with a high-current power inlet, a 15 A fuse right behind this inlet, and a fuse board that clips behind the bottom plate. The fuse of the supply cable stays mandatory. Inside the mount, the input connector has three contacts and the saddle connector has two: they are meant not to fit together.
+  - **Saddle kit:** new dovetail saddle with better connectors, in 7075-T6 aluminium.
+  - **Quiet kit:** quieter slews, with settings, an optional motor and damping.
+  - **Homing kit:** an optical home sensor on each axis, so that the mount finds its home position by itself. It needs the Power and Saddle kits. Tried in a simulator only.
+  - **Counterweight kit:** a counterweight of 5 kg at most, on a bar held by one machined plate that is bolted from outside over the bottom plate. It halves the torque on the RA axis, but the telescope alone must still stay below 20 N·m. It needs no other kit.
+  - The kits do **not** raise the payload of the mount. The Power and Saddle kits accept 15 V at most, never 19 V.
+- Design of **the Polar Base:** a new [alt/az base](polar-base/README.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
+  - Latitude 20 to 65°, azimuth ± 8°, about 39 arcmin per turn of the wheel. It takes the v2.0 flange and the new flange.
   - Nine machined parts, with STEP files and drawings, printed parts, and the source of the 3D model.
   - [Controller guide](polar-base/controller.md) for the two motors, and [options](polar-base/options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
   - Motor kit with three [end switches](polar-base/controller.md#end-switches), for both ends of both axes. They are meant to cut the 12 V of the motors before the metal stops, through a relay in the controller box, and only a START button brings it back. New printed parts P15 to P18, belt cover P05 and controller box changed (box now 180 mm long). Calculated, never built or tested.
@@ -22,13 +22,13 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - [Firmware for its two motors](polar-base/firmware/README.md), a fork of OAPA 1.3.7: soft limits, moves that always end from the same side against the dead zone, no current at rest, refusal to move when the position is not known, Wi-Fi network with a key. The page of the board and a small program give it its orders. **Compiled for the boards V1.3 and V1.0, tried in a simulator with the real driver of KStars 3.8.6, never run on a real board.** Ask for the version of the board before you buy.
   - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 810 EUR with motors and end switches.
   - It does **not** raise the payload of the mount.
-- Design of a [link board](kits/saddle/link-board.md) for kits v2.2 and v2.5. It replaces the USB adapter PCB09: both USB sockets stay usable, with priority to the main board, the USB cable of the saddle and the home sensors have plugs, and a small resettable fuse protects the USB ground. Schematic, board and production files made with KiCad. Calculated, never made or tested.
-- Design of an [IN1 plug board](kits/power/in1-plug.md) for kit v2.1. It gives the lead of the fuse board a plug that cannot go into the 12 V socket of the main board the wrong way round, nor send 12 V into the USB and Wi-Fi sockets. It carries the two input capacitors, and a diode as a last resort against a lead soldered the wrong way round. The empty sockets of the motor drivers are not protected. Calculated, never made or tested.
+- Design of a [link board](kits/saddle/link-board.md) for the Saddle and Homing kits. It replaces the USB adapter PCB09: both USB sockets stay usable, with priority to the main board, the USB cable of the saddle and the home sensors have plugs, and a small resettable fuse protects the USB ground. Schematic, board and production files made with KiCad. Calculated, never made or tested.
+- Design of an [IN1 plug board](kits/power/in1-plug.md) for the Power kit. It gives the lead of the fuse board a plug that cannot go into the 12 V socket of the main board the wrong way round, nor send 12 V into the USB and Wi-Fi sockets. It carries the two input capacitors, and a diode as a last resort against a lead soldered the wrong way round. The empty sockets of the motor drivers are not protected. Calculated, never made or tested.
 - [KStars and Ekos guide](kstars/README.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
 - [Patches for INDI and KStars](kstars/patches/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
-- Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
-- Workshop plans, in English and in French: [base flange](kits/power/drawings) of kit v2.1, [saddle](kits/saddle/drawings) of kit v2.2 and [counterweight plate](kits/counterweight/drawings) of kit v2.6.
-- [Wiring diagram](kits/wiring/README.md) of kits v2.1 and v2.2, with a PDF to print, in English and in French.
+- Four firmware options for the Power, Saddle, Quiet and Homing kits, at the top of `Config.h`: `HEMY_KIT_POWER`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
+- Workshop plans, in English and in French: [base flange](kits/power/drawings) of the Power kit, [saddle](kits/saddle/drawings) of the Saddle kit and [counterweight plate](kits/counterweight/drawings) of the Counterweight kit.
+- [Wiring diagram](kits/wiring/README.md) of the Power and Saddle kits, with a PDF to print, in English and in French.
 - [Documentation index](mount/README.md), with the checks for the first power-up and the first night.
 - [Wiring guide](mount/wiring.md). It replaces `pcb_assembly.md`, which the assembly guide cited but which did not exist.
 - [Engineering notes](engineering/README.md) and [improvement notes](engineering/PROPOSITIONS.md), in French. They are calculated, not measured.
@@ -50,18 +50,18 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - **Un-Park** works only on a parked mount, a sync near the meridian no longer changes the side, and the speed of the guiding pulses changes only while tracking is off;
   - the PEC table and the object library no longer share the same place in the memory: record and upload them again.
 - Smart Web Server: two programs connected at the same time no longer mix their commands.
-- OnStepX, search of the home position with sensors (used by kit v2.5 only). The changed lines are marked `HEMY`:
+- OnStepX, search of the home position with sensors (used by the Homing kit only). The changed lines are marked `HEMY`:
   - a homing that is stopped, or that does not find a sensor, is no longer shown as "At Home", and the mount goes back to the position that it believed before;
   - after a homing that failed, or that was refused because a sensor and the memory disagree, homings, gotos and parks are refused until **Home (Reset)**;
   - the mount refuses to move if a sensor and its memory disagree more than 10° from home, and stops about 20° after the expected place;
   - a power cut during a homing no longer spoils the position in memory;
   - homing is refused while the mount is parked, also without the kit;
   - new command `:hD#`: state of the two sensors.
-- **Kits v2.1 and v2.2: new files for the flange, the saddle, both cable tubes and several printed parts.** The earlier files do not go with them: the flange now has six holes for its cable tube instead of three, and the saddle has four instead of two. Order and print all the parts from the same version of the files.
-- Guides of kits v2.1, v2.2 and v2.3: new order of assembly, new wire lengths and ties, and the right screws to remove before you lift the top plate.
+- **Power and Saddle kits: new files for the flange, the saddle, both cable tubes and several printed parts.** The earlier files do not go with them: the flange now has six holes for its cable tube instead of three, and the saddle has four instead of two. Order and print all the parts from the same version of the files.
+- Guides of the Power, Saddle and Quiet kits: new order of assembly, new wire lengths and ties, and the right screws to remove before you lift the top plate.
 - v2.0 assembly guide: a 0.8 mm washer under the six M4x10 screws of main frame A, M3x5 screws instead of M3x6 in the lateral plates, and an 11 mm spacer under the USB adapter.
 - v2.0 assembly guide: calculated torques for the 28 screws of the frame, a check of the cables before you close the mount, a sleeve on the wires of the brake, and ties on the Wi-Fi cable and on the spare length of the motor cables. **If your mount has M4x8 screws on main frame B, replace them with M4x10:** an M4x8 has only 2 mm of thread there.
-- Guides of the kits: a second long tie on the USB cable of the v2.2 saddle, tape on the DEC sensor cable of kit v2.5, and a check of the 28 screws of the frame with kit v2.6, not only 12.
+- Guides of the kits: a second long tie on the USB cable of the new saddle, tape on the DEC sensor cable of the Homing kit, and a check of the 28 screws of the frame with the Counterweight kit, not only 12.
 - The README, the parts list, the assembly guide and the firmware guide have been cleaned up.
 - The French assembly guide is now [assembly.fr.md](mount/assembly.fr.md), maintained by hand.
 - Published values corrected in the README:

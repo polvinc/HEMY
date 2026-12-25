@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the IN1 plug board (kit v2.1) from its schematic: in1plug.kicad_pcb.
+"""Rebuild the IN1 plug board (Power kit) from its schematic: in1plug.kicad_pcb.
 
 PROTOTYPE: this board has never been made or tested.
 

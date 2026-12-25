@@ -38,18 +38,18 @@ This table replaces the older one printed on the [v2.0 drawing](mount/drawings/H
 
 ## Versions and upgrade kits
 
-The kits bolt onto an existing v2.0 mount. You can fit one without the others, except v2.5.
+The kits bolt onto an existing v2.0 mount. You can fit one without the others, except the Homing kit.
 
 | Version | What it is | Status |
 |---|---|---|
 | [v1.0 and v1.1](archive/v1/README.md) | First generation, 2024 | Archived |
 | **[v2.0](mount/assembly.md)** | Base mount | **Current version** |
-| [Kit v2.1](kits/power/README.md) | New RA base flange with a high-current power inlet, and fuses | Designed, not built or tested yet |
-| [Kit v2.2](kits/saddle/README.md) | New dovetail saddle with better connectors | Designed, not built or tested yet |
-| [Kit v2.3](kits/quiet/README.md) | Quieter slews: settings, optional motor and damping | Designed, not built or tested yet |
-| [Kit v2.4](polar-base/README.md) | New alt/az base for polar alignment, by hand or with two motors | Designed, not built or tested yet. The firmware of its motors has only run in a simulator |
-| [Kit v2.5](kits/homing/README.md) | Home sensors on both axes. Needs kits v2.1 and v2.2 | Designed, not built or tested yet |
-| [Kit v2.6](kits/counterweight/README.md) | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | Designed, not built or tested yet |
+| [Power kit](kits/power/README.md) | New RA base flange with a high-current power inlet, and fuses | Designed, not built or tested yet |
+| [Saddle kit](kits/saddle/README.md) | New dovetail saddle with better connectors | Designed, not built or tested yet |
+| [Quiet kit](kits/quiet/README.md) | Quieter slews: settings, optional motor and damping | Designed, not built or tested yet |
+| [Polar Base](polar-base/README.md) | New alt/az base for polar alignment, by hand or with two motors | Designed, not built or tested yet. The firmware of its motors has only run in a simulator |
+| [Homing kit](kits/homing/README.md) | Home sensors on both axes. Needs the Power and Saddle kits | Designed, not built or tested yet |
+| [Counterweight kit](kits/counterweight/README.md) | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | Designed, not built or tested yet |
 
 ## 🔧 Getting started
 
@@ -68,8 +68,8 @@ The mount fits on the HEMY v1 alt/az base, or on a commercial alt/az base with a
 - **Payload: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** with the centre of gravity of the telescope 20 cm from the saddle. This limit is calculated: at 15 kg under 12 V, the motors have almost no margin left and the RA brake may not hold. It applies until the brake is tested (item S2 of the [improvement notes](engineering/PROPOSITIONS.md), in French).
 - **DEC has no brake.** Balance the tube before each session, and hold it until the motors are on.
 - **Secure the telescope:** tighten both saddle knobs, and fit a stop screw at each end of its dovetail bar.
-- **Power: 12 V. Never more than 19 V (15 V with a v2.1 or v2.2 kit), and never 24 V.** Check the polarity first: the input is not protected against a reversed supply. The saddle outlet passes the input voltage straight through.
-- **Use one USB socket at a time.** When the saddle harness is fitted, the main socket stops working. A [link board](kits/saddle/link-board.md) that removes this limit is designed for kit v2.2. It has never been made or tested.
+- **Power: 12 V. Never more than 19 V (15 V with a Power or Saddle kit), and never 24 V.** Check the polarity first: the input is not protected against a reversed supply. The saddle outlet passes the input voltage straight through.
+- **Use one USB socket at a time.** When the saddle harness is fitted, the main socket stops working. A [link board](kits/saddle/link-board.md) that removes this limit is designed for the Saddle kit. It has never been made or tested.
 
 ## Documentation
 

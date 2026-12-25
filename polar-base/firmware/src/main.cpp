@@ -1,5 +1,5 @@
 /**
- * HEMY v2.4 polar base. Fork of the OAPA reference firmware 1.3.7 by Michele Bergo (MIT, see
+ * HEMY Polar Base. Fork of the OAPA reference firmware 1.3.7 by Michele Bergo (MIT, see
  * LICENSE-OAPA). Places changed for HEMY are marked "HEMY:"; the new parts are in src/hemy.
  * The text below is the original one.
  *

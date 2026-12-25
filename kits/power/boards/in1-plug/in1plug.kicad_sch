@@ -10,7 +10,7 @@
 		(rev "A")
 		(company "HEMY, open hardware")
 		(comment 1 "PROTOTYPE: never made, never tested. Calculated only.")
-		(comment 2 "Kit v2.1. Plugs into IN1 of the main board.")
+		(comment 2 "Power kit. Plugs into IN1 of the main board.")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x01"

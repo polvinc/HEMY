@@ -1,4 +1,4 @@
-# Kit v2.6 – contrepoids
+# Kit Contrepoids – deux fois moins de couple en AD
 
 *[In English](README.md) · [Tous les kits](../README.fr.md)*
 
@@ -6,7 +6,7 @@ Ce kit met un contrepoids de 5 kg au plus du côté opposé au télescope. Une 
 
 <img src="pictures/counterweight.png" width="760" alt="Vue 3D de la monture avec le kit contrepoids : une plaque jaune sur la plaque inférieure, une barre grise vissée en son centre, un contrepoids rond et noir avec sa molette, et un collier contre la face extérieure du contrepoids">
 
-*En jaune : la nouvelle plaque. En gris et en noir : la barre, les colliers et le contrepoids, à acheter. En bleu et en rouge : les kits v2.2 et v2.1. Ce kit n'en a pas besoin.*
+*En jaune : la nouvelle plaque. En gris et en noir : la barre, les colliers et le contrepoids, à acheter. En bleu et en rouge : les kits Platine et Alimentation. Ce kit n'en a pas besoin.*
 
 > [!IMPORTANT]
 > **Conçu et calculé, jamais construit ni essayé.** Une plaque, quatre petites vis et une barre tiennent 5 kg en l'air, près de vos mains et de vos pieds. Avant d'utiliser ce kit, faites vérifier la conception et votre travail par une personne qualifiée.
@@ -16,7 +16,7 @@ Ce kit met un contrepoids de 5 kg au plus du côté opposé au télescope. Une 
 
 ## Ce qu'il fait, et ce qu'il ne fait pas
 
-| | Avec le kit v2.6 |
+| | Avec le kit Contrepoids |
 |---|---|
 | Axe AD | le couple du télescope est à peu près divisé par deux. Le moteur, le frein et le réducteur travaillent moins |
 | Trépied | plus stable quand le tube est sur le côté, car le contrepoids est de l'autre côté |
@@ -27,12 +27,12 @@ Ce kit met un contrepoids de 5 kg au plus du côté opposé au télescope. Une 
 
 ## Ce qui change
 
-| | Monture v2.0 | Avec le kit v2.6 |
+| | Monture v2.0 | Avec le kit Contrepoids |
 |---|---|---|
 | Plaque inférieure A06 | tenue par 2 vis M4x6 et 2 vis M3x5 | reste en place, sous la nouvelle plaque. 2 vis **M4x12** et 2 vis **M3x12** tiennent les deux |
 | Prises et interrupteur | dans les ouvertures de A06 | à la même place, au fond d'une fenêtre de 66,5 × 18 mm, profonde de 14 mm. Le levier de l'interrupteur est à environ 13 mm sous la surface |
 | Perçage dans la monture | – | aucun. Il faut peut-être agrandir un peu les quatre trous de A06 |
-| Repère des fils non tordus du kit v2.1 | – | toujours visible : la plaque s'arrête à 5 mm au-dessus du dessous du châssis principal A |
+| Repère des fils non tordus du kit Alimentation | – | toujours visible : la plaque s'arrête à 5 mm au-dessus du dessous du châssis principal A |
 | Derrière la monture | rien | une barre de 230 mm et un contrepoids qui tournent avec l'axe AD. Ils balaient un cercle de **33 cm** de rayon |
 
 ### Marges calculées
@@ -80,7 +80,7 @@ Masses en kg, distances en cm.
 1. [Équilibrez le tube en DEC](../../mount/assembly.fr.md#equilibrage).
 2. Pesez le télescope tel que vous l'utilisez : caméra, chercheur, anneaux et queue d'aronde compris.
 3. Mesurez la hauteur de son centre de gravité au-dessus de la platine, à partir de la face où repose la queue d'aronde. Sur une lunette, il est à peu près à la hauteur de l'axe du tube, un peu plus haut s'il y a du matériel dessus. En cas de doute, prenez le plus grand chiffre : 1 cm change le résultat.
-4. Calculez **T = masse du télescope × (hauteur + 7,85) + 7**. Avec la platine v2.2, prenez 8,05 au lieu de 7,85.
+4. Calculez **T = masse du télescope × (hauteur + 7,85) + 7**. Avec la nouvelle platine, prenez 8,05 au lieu de 7,85.
 5. Multipliez T par le facteur de votre latitude : c'est le couple du télescope seul, en N·m. Il doit rester en dessous de 20. Si votre latitude est entre deux lignes, prenez la ligne la plus proche de l'équateur.
 
    | Latitude, nord ou sud | Facteur | T le plus grand permis |
@@ -160,7 +160,7 @@ Calculées pour la platine v2.0 et un contrepoids de 40 mm de large, arrondies 
    | Raquette, jack de 3,5 mm | 11 mm de diamètre | une fiche de 11 mm ne passe qu'à 0,3 mm de la fiche USB-C : une plus fine est préférable |
    | Alimentation, jack 5,5 × 2,1 mm | 14 mm de diamètre | à côté d'une fiche de 10 mm, il reste 21,4 mm pour votre doigt sur l'interrupteur. À côté d'une fiche de 14 mm, 19,4 mm, et cette fiche passe à moins de 1 mm de l'interrupteur |
 
-5. Si vous le pouvez, imprimez d'abord la plaque en plastique, à partir de son [fichier STEP](step/HEMY2.6%20-%20Counterweight%20plate.step). Tenez-la contre la plaque inférieure, puis essayez vos fiches et l'interrupteur. **La plaque imprimée ne doit jamais porter un contrepoids.**
+5. Si vous le pouvez, imprimez d'abord la plaque en plastique, à partir de son [fichier STEP](step/HEMY%20Counterweight%20-%20Counterweight%20plate.step). Tenez-la contre la plaque inférieure, puis essayez vos fiches et l'interrupteur. **La plaque imprimée ne doit jamais porter un contrepoids.**
 
 <img src="pictures/window.png" width="640" alt="Vue de face de la plaque jaune sans la barre. Dans la fenêtre, de gauche à droite : fiche USB-C en blanc, fiche de 3,5 mm en bleu, fiche d'alimentation en vert, puis l'interrupteur. En dessous : le bossage rond avec son trou taraudé, puis le texte gravé">
 
@@ -172,9 +172,9 @@ Calculées pour la platine v2.0 et un contrepoids de 40 mm de large, arrondies 
 
 | Pièce | Quantité | Matière | Fichiers |
 |---|---|---|---|
-| Plaque contrepoids | 1 | 6061-T6, 116 × 117 × 18 mm, environ 450 g. Brute d'usinage, ou anodisée avec son filetage M12 bouché | **[Plan pour l'atelier](drawings/HEMY2.6%20-%20Counterweight%20plate.fr.pdf)** ([en anglais](drawings/HEMY2.6%20-%20Counterweight%20plate.pdf)), [STEP](step/HEMY2.6%20-%20Counterweight%20plate.step), [STEP sans texte](step/HEMY2.6%20-%20Counterweight%20plate%20without%20text.step) |
+| Plaque contrepoids | 1 | 6061-T6, 116 × 117 × 18 mm, environ 450 g. Brute d'usinage, ou anodisée avec son filetage M12 bouché | **[Plan pour l'atelier](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.fr.pdf)** ([en anglais](drawings/HEMY%20Counterweight%20-%20Counterweight%20plate.pdf)), [STEP](step/HEMY%20Counterweight%20-%20Counterweight%20plate.step), [STEP sans texte](step/HEMY%20Counterweight%20-%20Counterweight%20plate%20without%20text.step) |
 
-Le [kit complet](step/HEMY2.6%20-%20Counterweight%20kit.step) s'y trouve aussi, avec chaque pièce à sa place.
+Le [kit complet](step/HEMY%20Counterweight%20-%20Counterweight%20kit.step) s'y trouve aussi, avec chaque pièce à sa place.
 
 **Envoyez toujours le plan avec le fichier STEP :** un fichier STEP ne dit pas quel trou est taraudé. Les deux décrivent la même pièce, même si le plan donne un autre nom au fichier STEP. Demandez à l'atelier de confirmer ces points :
 
@@ -252,27 +252,27 @@ Suivez les [règles pour tous les kits](../README.fr.md#regles).
 Ces six M4x10 sont à l'extérieur du châssis principal B, derrière la platine. D'après le calcul, elles sont parmi les vis les plus chargées du châssis. Contrôlez-les maintenant : à partir de l'étape 1, la monture est couchée sur sa platine, qui les cache.
 
 - **a.** Retirez le télescope : l'axe DEC n'a pas de frein. Pas de contrepoids non plus. Laissez la monture sur son trépied, en position home.
-- **b.** Avec la platine v2.2, entourez l'embout de 2,5 mm de ruban isolant : à 90°, il passe à 5 mm du tiroir des connecteurs, où arrive le 12 V.
+- **b.** Avec la nouvelle platine, entourez l'embout de 2,5 mm de ruban isolant : à 90°, il passe à 5 mm du tiroir des connecteurs, où arrive le 12 V.
 - **c.** Allumez la monture, attendez que la date et l'heure soient connues, puis lancez le suivi : les moteurs tiennent alors les deux axes.
 - **d.** Placez-vous derrière la monture, du côté de son pied. Avec les boutons de direction, tournez l'axe DEC jusqu'à la position du tableau. Les angles partent de la position home. « À droite » veut dire que l'avant de la platine, du côté de la poignée, pointe à droite.
 
   | Platine | Position de l'axe DEC | Vis que vous atteignez |
   |---|---|---|
   | v2.0 | **45°** (38 à 51°), les molettes vers la poignée | les six |
-  | v2.2 | **45° à droite** (32 à 57°) | celle de gauche, du côté de la poignée |
-  | v2.2 | **90°** (86 à 94°), les molettes vers la poignée | les quatre le long du châssis principal A |
-  | v2.2 | **45° à gauche** (32 à 57°) | celle de droite, du côté de la poignée |
+  | Kit Platine | **45° à droite** (32 à 57°) | celle de gauche, du côté de la poignée |
+  | Kit Platine | **90°** (86 à 94°), les molettes vers la poignée | les quatre le long du châssis principal A |
+  | Kit Platine | **45° à gauche** (32 à 57°) | celle de droite, du côté de la poignée |
 
   Ces angles sont lus dans le modèle 3D. Si une tête reste derrière le bord de la platine, corrigez avec les boutons. N'entrez jamais la clé de travers.
 - **e.** Attendez que l'axe s'arrête. **La première fois, sortez chacune de ces vis, une à la fois, et mesurez-la : ce doit être une M4x10.** Une M4x8 n'a là que 2 mm de filetage : ne la serrez pas à 1,0 N·m, remplacez-la par une M4x10. Contrôlez ensuite les vis à **1,0 N·m**, comme l'explique le [tableau des 28 vis](../../mount/assembly.fr.md#vis-du-chassis). **Personne ne touche aux commandes tant qu'un outil ou un doigt est derrière la platine.** Comptez les têtes : il doit y en avoir six, bien à plat.
 - **f.** Ramenez l'axe DEC en position home avec les boutons.
-- **g. Seulement avec le kit v2.1 :** une des six vis sous le châssis principal A est cachée par le petit boîtier du fusible F3. Si vous ne l'avez pas contrôlée en montant la bride v2.1, tournez l'axe AD de 60 à 90° avec les boutons, pour que la platine penche **à droite**. Débranchez l'alimentation et les câbles, retirez la monture du trépied et contrôlez cette vis à 1,0 N·m. Remettez la monture sur le trépied et rebranchez-la. Ramenez ensuite l'axe AD en position home : étapes 3 à 6 de [Allumer](#allumer).
+- **g. Seulement avec le kit Alimentation :** une des six vis sous le châssis principal A est cachée par le petit boîtier du fusible F3. Si vous ne l'avez pas contrôlée en montant la nouvelle bride, tournez l'axe AD de 60 à 90° avec les boutons, pour que la platine penche **à droite**. Débranchez l'alimentation et les câbles, retirez la monture du trépied et contrôlez cette vis à 1,0 N·m. Remettez la monture sur le trépied et rebranchez-la. Ramenez ensuite l'axe AD en position home : étapes 3 à 6 de [Allumer](#allumer).
 
 ### Ouvrir la monture
 
 1. Amenez la monture en position home avec les moteurs : platine en haut, sa rainure parallèle à l'axe AD. Retirez le télescope. Débranchez l'alimentation, puis les câbles USB. Couchez la monture sur une surface souple, posée sur sa platine, **la plaque inférieure vers le haut**.
 2. Retirez les quatre vis de la plaque inférieure A06 : 2 M4x6 et 2 M3x5. **Gardez-les :** il vous les faudra si vous retirez le kit.
-3. Soulevez A06 par le bord d'une de ses ouvertures, avec le crochet en plastique. **Pas d'outil en métal :** avec le kit v2.1, la carte à fusibles est juste derrière.
+3. Soulevez A06 par le bord d'une de ses ouvertures, avec le crochet en plastique. **Pas d'outil en métal :** avec le kit Alimentation, la carte à fusibles est juste derrière.
 
 ### Préparer les vis, A06 hors de la monture
 
@@ -307,13 +307,13 @@ Ces six M4x10 sont à l'extérieur du châssis principal B, derrière la platine
    | 4 M4x6 | plaques latérales, du côté de la platine | 1,0 N·m |
    | 2 M4x6 | plaque supérieure, du côté de la platine | **0,7 N·m** : elles ne tiennent que sur 3 mm de filetage |
 
-   Ces couples sont calculés, pas essayés. Si le tournevis n'atteint pas une vis, prenez une clé Allen ordinaire, son bras court dans la vis, avec les forces données sous le tableau des [28 vis du châssis](../../mount/assembly.fr.md#vis-du-chassis). Avec le kit v2.1, une des quatre M4x10 du côté de la platine est cachée. Ne la contrôlez pas ici, mais monture fermée, comme au [point g](#vis-chassis-b).
+   Ces couples sont calculés, pas essayés. Si le tournevis n'atteint pas une vis, prenez une clé Allen ordinaire, son bras court dans la vis, avec les forces données sous le tableau des [28 vis du châssis](../../mount/assembly.fr.md#vis-du-chassis). Avec le kit Alimentation, une des quatre M4x10 du côté de la platine est cachée. Ne la contrôlez pas ici, mais monture fermée, comme au [point g](#vis-chassis-b).
 
    Si vos plaques latérales ont des vis M3x6, regardez leurs têtes : elles doivent être bien à plat. Sinon, le bout de la vis bute sur la vis de la plaque supérieure, dans le petit cube, et elle ne serre rien. Raccourcissez-la de 1 mm ou mettez une M3x5.
 
 ### Monter la plaque
 
-8. **Avec le kit v2.1 ou v2.2,** posez d'abord une bande de papier sur les fils, près de l'ouverture, et tenez A06 à sa place. Le papier doit encore glisser. Sinon, repliez le fil qui appuie. Remettez ensuite A06. Posez la plaque dessus, la fenêtre devant les prises. Mettez une goutte de frein-filet sur chaque vis, et engagez les quatre à la main, chacune dans son trou : les M4x12 du côté du châssis principal A, les M3x12 du côté de la plaque supérieure.
+8. **Avec le kit Alimentation ou Platine,** posez d'abord une bande de papier sur les fils, près de l'ouverture, et tenez A06 à sa place. Le papier doit encore glisser. Sinon, repliez le fil qui appuie. Remettez ensuite A06. Posez la plaque dessus, la fenêtre devant les prises. Mettez une goutte de frein-filet sur chaque vis, et engagez les quatre à la main, chacune dans son trou : les M4x12 du côté du châssis principal A, les M3x12 du côté de la plaque supérieure.
 9. Serrez en croix, un peu à la fois : **1,0 N·m pour les M4x12, 0,5 N·m pour les M3x12. Pas plus.** Si une vis tourne sans se serrer, arrêtez : son filetage est abîmé. Remplacez le cube d'angle.
 10. Mesurez de nouveau à quelle profondeur sont les têtes sous la face avant de la plaque. Vous devez retrouver la profondeur notée à l'étape 5, à 0,1 mm près : environ **3,6 mm** pour les M4, **4,0 mm** pour les M3. Une tête plus haute veut dire que la vis bute sur quelque chose : retirez-la et mesurez-la de nouveau.
 11. Glissez la cale de 0,4 mm entre la plaque et les bords de la monture, tout autour. Elle doit passer partout, sauf aux quatre coins, où elle bute sur les appuis : c'est normal. La plaque ne doit toucher A06 que par ces quatre appuis.
@@ -348,7 +348,7 @@ Ces six M4x10 sont à l'extérieur du châssis principal B, derrière la platine
 6. Contrôlez de nouveau les 28 vis. Contrôler veut dire : régler le tournevis dynamométrique au même couple qu'avant et tourner dans le sens du serrage. La vis ne doit pas bouger.
    - D'abord les quatre vis de la plaque. Si l'une d'elles tourne, retirez-la, nettoyez-la, mettez du frein-filet neuf et resserrez-la.
    - Ensuite les douze vis des plaques latérales et de la plaque supérieure. Si l'une d'elles tourne, serrez-la à son couple et contrôlez les autres vis du même cube.
-   - Puis les six du châssis principal B, [comme avant](#vis-chassis-b). Il faut rebrancher l'alimentation pour ce contrôle : débranchez-la de nouveau après. Avec le kit v2.1, tournez d'abord l'axe AD comme au [point g](#vis-chassis-b) : en position home, une des vis du point suivant est cachée.
+   - Puis les six du châssis principal B, [comme avant](#vis-chassis-b). Il faut rebrancher l'alimentation pour ce contrôle : débranchez-la de nouveau après. Avec le kit Alimentation, tournez d'abord l'axe AD comme au [point g](#vis-chassis-b) : en position home, une des vis du point suivant est cachée.
    - Enfin les six sous le châssis principal A, quand la monture quitte la table équatoriale. Avant, le tournevis dynamométrique n'a pas la place.
 7. Resserrez la barre à 15 N·m : les pièces se tassent sous la première charge. Tracez un nouveau trait de peinture si l'ancien a bougé.
 
@@ -360,7 +360,7 @@ Ces six M4x10 sont à l'extérieur du châssis principal B, derrière la platine
 
 - La monture doit déjà être là où la barre va tourner. Le [premier tour](#premier-tour) demande un cercle libre de 33 cm de rayon autour de l'axe AD. Si votre établi ne laisse pas cette place, posez la monture sur son trépied **maintenant**, installé comme dans [À chaque session](#session). **Ne portez jamais la monture avec le contrepoids :** s'il est déjà en place, retirez-le d'abord.
 - Laissez l'alimentation débranchée du côté de la batterie ou de l'alimentation. Branchez les câbles dans la fenêtre, et mettez l'interrupteur de la monture sur marche. Une fois le contrepoids posé, votre main n'a presque plus de place.
-- Attachez les câbles. Ceux qui entrent dans la fenêtre tournent avec la monture : attachez-les sur le côté de la monture, avec assez de longueur pour toute la course. Le câble d'alimentation du kit v2.1 ne tourne pas : attachez-le le long de la table équatoriale.
+- Attachez les câbles. Ceux qui entrent dans la fenêtre tournent avec la monture : attachez-les sur le côté de la monture, avec assez de longueur pour toute la course. Le câble d'alimentation du kit Alimentation ne tourne pas : attachez-le le long de la table équatoriale.
 - Mettez à portée de main le collier extérieur, sa vis déjà desserrée, et la clé Allen. À deux, c'est plus facile.
 
 En position home, la barre descend en pente. **Un contrepoids de 5 kg glisse et tombe tout seul.** Ne mettez jamais un pied dessous, et ne laissez personne le faire.
@@ -391,7 +391,7 @@ L'interrupteur de la monture est derrière le contrepoids, et le frein AD s'ouvr
 
 1. Avec un télescope, **tenez le tube maintenant, et jusqu'à la fin de cette liste** (sauf à l'étape 5) : l'axe DEC n'a pas de frein.
 2. Laissez l'interrupteur de la monture sur marche. Allumez **du côté de la batterie ou de l'alimentation**, jamais avec une main derrière le contrepoids. Choisissez une alimentation qui a son propre interrupteur. Si la vôtre n'en a pas, branchez le câble à ce bout-là, mais seulement avec une alimentation de 12 V : voir « No capacitor at the input » dans les [défauts connus des cartes](../../mount/wiring.md#known-issues-of-the-boards) (en anglais).
-3. Regardez la monture. La platine doit être en haut, sa rainure parallèle à l'axe AD. Avec le kit v2.1, les deux traits de peinture doivent être l'un en face de l'autre. Le firmware ne voit pas un mouvement fait à la main ou pendant la mise sous tension.
+3. Regardez la monture. La platine doit être en haut, sa rainure parallèle à l'axe AD. Avec le kit Alimentation, les deux traits de peinture doivent être l'un en face de l'autre. Le firmware ne voit pas un mouvement fait à la main ou pendant la mise sous tension.
 4. Attendez que la date et l'heure soient connues : avant, la monture refuse de bouger.
 5. Si un axe n'est pas à sa place, lancez le suivi : les moteurs tiennent alors les deux axes. **Lâchez le tube et la barre,** ramenez l'axe avec les boutons de direction, puis tenez de nouveau le tube.
 6. Réinitialisez la position home : **Home (Reset)** sur la page web, ou `:hF#`. Cela coupe aussi les moteurs.
@@ -433,7 +433,7 @@ Faites-le sans télescope, avec le contrepoids en place. Restez à côté de la 
 4. Branchez et attachez les câbles, puis posez le collier intérieur, le contrepoids et le collier extérieur, [dans cet ordre](#ordre).
 5. Montez le télescope **en dernier**, juste après le contrepoids. [Équilibrez-le en DEC](../../mount/assembly.fr.md#equilibrage), courant coupé, puis revenez en position home.
 6. **Tenez le tube.** Ensuite, allumez, réinitialisez la position home et lancez le suivi, [dans cet ordre](#allumer).
-7. Ne lâchez le tube que lorsque le suivi fonctionne, et avant de lancer un goto. **Ensuite, pas de main sur la barre, le contrepoids ou la tête du trépied quand l'axe AD tourne.** Rien ne détecte un contact, et le moteur peut pousser avec environ 200 N au bout de la barre (valeur calculée). Avec le kit v2.5, la course du contrepoids doit aussi être libre avant chaque homing.
+7. Ne lâchez le tube que lorsque le suivi fonctionne, et avant de lancer un goto. **Ensuite, pas de main sur la barre, le contrepoids ou la tête du trépied quand l'axe AD tourne.** Rien ne détecte un contact, et le moteur peut pousser avec environ 200 N au bout de la barre (valeur calculée). Avec le kit Home, la course du contrepoids doit aussi être libre avant chaque homing.
 
 **Démonter**
 
@@ -479,7 +479,7 @@ Faites-le sans télescope, avec le contrepoids en place. Restez à côté de la 
 
 ## Ouvrir la monture plus tard
 
-Pour changer le fusible F1 ou F2 (kit v2.1), pour [contrôler les câbles](../README.fr.md#controle-cables) une fois par an, ou pour tout autre travail à l'intérieur, l'ordre est :
+Pour changer le fusible F1 ou F2 (kit Alimentation), pour [contrôler les câbles](../README.fr.md#controle-cables) une fois par an, ou pour tout autre travail à l'intérieur, l'ordre est :
 
 1. Si les moteurs marchent, amenez d'abord la monture en position home. **S'ils ne marchent plus et que la monture n'est pas en position home, n'agissez pas seul :** voir [Si le courant est coupé ou si les moteurs s'arrêtent](#panne).
 2. Tenez le tube, car l'axe DEC n'a pas de frein. Éteignez, puis débranchez l'alimentation du côté de la batterie ou de l'alimentation.
@@ -488,7 +488,7 @@ Pour changer le fusible F1 ou F2 (kit v2.1), pour [contrôler les câbles](../RE
 5. Retirez les quatre vis de la plaque, 2 M4x12 et 2 M3x12. Elles tenaient aussi A06 : gardez la monture couchée. **La plaque vient seule.**
 6. Soulevez A06 par le bord d'une ouverture, avec le crochet en plastique. Pas d'outil en métal.
 
-Pour refermer, refaites les étapes 5 et 7 à 16 de [Monter le kit sur la monture](#montage) : mesurez les vis, contrôlez les autres, puis serrez aux mêmes couples, avec du frein-filet neuf. Refaites ensuite tout l'essai [Tirer sur la barre](#traction), avant de poser le contrepoids. Si vous avez sorti le berceau du kit v2.1, vérifiez d'abord que ses deux cales de 10 mm sont sur la table. Refaites aussi l'essai de la bande de papier et les contrôles au multimètre du [guide v2.1](../power/README.fr.md#controles).
+Pour refermer, refaites les étapes 5 et 7 à 16 de [Monter le kit sur la monture](#montage) : mesurez les vis, contrôlez les autres, puis serrez aux mêmes couples, avec du frein-filet neuf. Refaites ensuite tout l'essai [Tirer sur la barre](#traction), avant de poser le contrepoids. Si vous avez sorti le berceau du kit Alimentation, vérifiez d'abord que ses deux cales de 10 mm sont sur la table. Refaites aussi l'essai de la bande de papier et les contrôles au multimètre du [guide du kit Alimentation](../power/README.fr.md#controles).
 
 > [!CAUTION]
 > **À chaque jeu de vis sa plaque.** Les M4x12 et les M3x12 ne passent qu'à travers la nouvelle plaque. Sans cette plaque, montez A06 avec ses anciennes vis M4x6 et M3x5 : les longues toucheraient les autres vis dans les cubes, ou entreraient trop loin dans la monture.
@@ -497,7 +497,7 @@ Pour refermer, refaites les étapes 5 et 7 à 16 de [Monter le kit sur la montur
 
 ## Volume à laisser libre
 
-La barre et le contrepoids tournent avec l'axe AD. Laissez cet anneau libre autour de l'axe AD, sur un tour complet. Il existe aussi en [fichier STEP](step/HEMY2.6%20-%20Swept%20volume.step).
+La barre et le contrepoids tournent avec l'axe AD. Laissez cet anneau libre autour de l'axe AD, sur un tour complet. Il existe aussi en [fichier STEP](step/HEMY%20Counterweight%20-%20Swept%20volume.step).
 
 | | De | À |
 |---|---|---|
@@ -505,7 +505,7 @@ La barre et le contrepoids tournent avec l'axe AD. Laissez cet anneau libre auto
 | Hauteur, mesurée le long de l'axe AD à partir du dessous du châssis principal A | 15 mm **en dessous** | 180 mm au-dessus |
 
 - Environ 1 cm de marge est compris. L'anneau est bon pour une barre de 230 mm, ou de 250 mm avec son bouchon, et pour un contrepoids de 150 mm de diamètre au plus, sa molette tournée vers le côté de la poignée (plaque supérieure A05).
-- En pratique : entre 8,5 et 33 cm de l'axe AD, rien de fixe ne doit monter à plus de 15,5 mm au-dessus du dessous de la bride v2.1, ou de 12,5 mm au-dessus du dessous de la bride v2.0.
+- En pratique : entre 8,5 et 33 cm de l'axe AD, rien de fixe ne doit monter à plus de 15,5 mm au-dessus du dessous de la nouvelle bride, ou de 12,5 mm au-dessus du dessous de la bride v2.0.
 - Regardez tout ce qui ne tourne pas : la table équatoriale et ses molettes, une base motorisée, la tête et les jambes du trépied, le câble d'alimentation, une caméra d'alignement polaire.
 - **Si vous dessinez ou achetez une base motorisée,** laissez ce volume libre dès le début. Le jeu avec une base motorisée n'a pas été vérifié.
 - Cet anneau ne concerne que la barre et le contrepoids. La platine, ses molettes et le télescope ont besoin de leur propre place.

@@ -178,7 +178,7 @@
 <text x="812" y="594.5" font-size="13" text-anchor="middle" fill="#1a1a1a">right-hand contact</text>
 <text x="812" y="611.5" font-size="13" text-anchor="middle" fill="#1a1a1a">of each fuse</text>
 <text x="616" y="705.5" font-size="13" font-weight="bold" fill="#b3151b">F1: 3 A with the v2.0 saddle, 10 A only</text>
-<text x="616" y="722.5" font-size="13" font-weight="bold" fill="#b3151b">with the v2.2 one.</text>
+<text x="616" y="722.5" font-size="13" font-weight="bold" fill="#b3151b">with the new one.</text>
 <text x="616" y="740.5" font-size="13" fill="#1a1a1a">IN: INPUT pair (battery). IN1: to the main</text>
 <text x="616" y="757.5" font-size="13" fill="#1a1a1a">board. SADDLE: SADDLE pair. Do not</text>
 <text x="616" y="774.5" font-size="13" fill="#1a1a1a">confuse IN and IN1.</text>
@@ -225,7 +225,7 @@
 <text x="518" y="1012" font-size="13" text-anchor="middle" fill="#0b3d91">solder side</text>
 <text x="318" y="1034" font-size="13" fill="#1a1a1a">+: red, square end. −: black, chamfered end.</text>
 <rect x="604" y="798" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="616" y="820" font-size="14" font-weight="bold" fill="#1a1a1a">12 V board of the v2.2 saddle</text>
+<text x="616" y="820" font-size="14" font-weight="bold" fill="#1a1a1a">12 V board of the new saddle</text>
 <text x="616" y="837" font-size="13" fill="#1a1a1a">2.0 mm holes, soldered wires</text>
 <text x="616" y="853" font-size="13" fill="#0b3d91">Seen: top face, front edge (outlets) towards</text>
 <text x="616" y="870" font-size="13" fill="#0b3d91">you</text>
@@ -258,7 +258,7 @@
 <text x="841.5" y="972.7" font-size="15" font-weight="bold" fill="#1a1a1a">+</text>
 <text x="616" y="1063" font-size="13" fill="#1a1a1a">W1: red, on the left. W2: black, on the right.</text>
 <rect x="8" y="1118" width="288" height="330" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="20" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Outlets of the v2.2 saddle</text>
+<text x="20" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Outlets of the new saddle</text>
 <text x="20" y="1157" font-size="13" fill="#0b3d91">Seen: from outside. XT60PW-F female, two</text>
 <text x="20" y="1174" font-size="13" fill="#0b3d91">5.5 × 2.1 mm jacks</text>
 <path d="M36.32 1253.6 L101.28 1253.6 A22.4 22.4 0 0 1 101.28 1298.4 L36.32 1298.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6"/>
@@ -283,7 +283,7 @@
 <text x="20" y="1358" font-size="13" fill="#1a1a1a">F4 (J3) and F5 (J4): 5 A, soldered, 4 A at</text>
 <text x="20" y="1375" font-size="13" fill="#1a1a1a">most per jack. The XT60 has only F1.</text>
 <rect x="306" y="1118" width="288" height="330" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="318" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">USB board of the v2.2 saddle</text>
+<text x="318" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">USB board of the new saddle</text>
 <text x="318" y="1157" font-size="13" fill="#1a1a1a">0.9 mm holes, 2.0 mm pitch, soldered wires</text>
 <text x="318" y="1173" font-size="13" fill="#0b3d91">Seen: parts side, USB-C at the front, row of</text>
 <text x="318" y="1190" font-size="13" fill="#0b3d91">pads on the left</text>
@@ -348,5 +348,5 @@
 <text x="616" y="1379.5" font-size="13" fill="#1a1a1a">+12 V (4) is right beside the USB. White and</text>
 <text x="616" y="1396.5" font-size="13" fill="#1a1a1a">black wires: which one is +, to be confirmed.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Connectors of the kits and of the saddles: pins, signals and colours</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. The drawings are not to scale. Colours of kits v2.1 and v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. The drawings are not to scale. Colours of the Power and Saddle kits.</text>
 </svg>

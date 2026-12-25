@@ -182,7 +182,7 @@
 <text x="812" y="594.5" font-size="13" text-anchor="middle" fill="#1a1a1a">contact de droite</text>
 <text x="812" y="611.5" font-size="13" text-anchor="middle" fill="#1a1a1a">de chaque fusible</text>
 <text x="616" y="705.5" font-size="13" font-weight="bold" fill="#b3151b">F1 : 3 A avec la platine v2.0, 10 A</text>
-<text x="616" y="722.5" font-size="13" font-weight="bold" fill="#b3151b">seulement avec la v2.2.</text>
+<text x="616" y="722.5" font-size="13" font-weight="bold" fill="#b3151b">seulement avec la nouvelle.</text>
 <text x="616" y="740.5" font-size="13" fill="#1a1a1a">IN : paire ENTRÉE (batterie). IN1 : vers la</text>
 <text x="616" y="757.5" font-size="13" fill="#1a1a1a">carte principale. SADDLE : paire PLATINE.</text>
 <text x="616" y="774.5" font-size="13" fill="#1a1a1a">Ne confondez pas IN et IN1.</text>
@@ -229,7 +229,7 @@
 <text x="518" y="1012" font-size="13" text-anchor="middle" fill="#0b3d91">côté soudure</text>
 <text x="318" y="1034" font-size="13" fill="#1a1a1a">+ : rouge, bout carré. − : noir, bout biseauté.</text>
 <rect x="604" y="798" width="288" height="306" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="616" y="820" font-size="14" font-weight="bold" fill="#1a1a1a">Carte 12 V de la platine v2.2</text>
+<text x="616" y="820" font-size="14" font-weight="bold" fill="#1a1a1a">Carte 12 V de la nouvelle platine</text>
 <text x="616" y="837" font-size="13" fill="#1a1a1a">trous de 2,0 mm, fils soudés</text>
 <text x="616" y="853" font-size="13" fill="#0b3d91">Vu : dessus, bord avant (prises) vers vous</text>
 <path d="M625 983.6 L625 931.6 L716 931.6 L716 916 L809.6 916 L809.6 931.6 L871.5 931.6 L871.5 1007.5 L719.7 1007.5 L719.7 983.6 Z" fill="#e3f3e6" stroke="#2e7d32" stroke-width="1.8" stroke-linejoin="round"/>
@@ -261,7 +261,7 @@
 <text x="841.5" y="965.7" font-size="15" font-weight="bold" fill="#1a1a1a">+</text>
 <text x="616" y="1056" font-size="13" fill="#1a1a1a">W1 : rouge, à gauche. W2 : noir, à droite.</text>
 <rect x="8" y="1118" width="288" height="330" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="20" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Sorties de la platine v2.2</text>
+<text x="20" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Sorties de la nouvelle platine</text>
 <text x="20" y="1157" font-size="13" fill="#0b3d91">Vu : de l'extérieur. XT60PW-F femelle, deux</text>
 <text x="20" y="1174" font-size="13" fill="#0b3d91">jacks 5,5 × 2,1 mm</text>
 <path d="M36.32 1253.6 L101.28 1253.6 A22.4 22.4 0 0 1 101.28 1298.4 L36.32 1298.4 Z" fill="#f7c548" stroke="#2b2b2b" stroke-width="1.6"/>
@@ -286,7 +286,7 @@
 <text x="20" y="1358" font-size="13" fill="#1a1a1a">F4 (J3) et F5 (J4) : 5 A, soudés, 4 A au plus</text>
 <text x="20" y="1375" font-size="13" fill="#1a1a1a">par jack. La XT60 n'a que F1.</text>
 <rect x="306" y="1118" width="288" height="330" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="318" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Carte USB de la platine v2.2</text>
+<text x="318" y="1140" font-size="14" font-weight="bold" fill="#1a1a1a">Carte USB de la nouvelle platine</text>
 <text x="318" y="1157" font-size="13" fill="#1a1a1a">trous de 0,9 mm, au pas de 2,0 mm, fils</text>
 <text x="318" y="1174" font-size="13" fill="#1a1a1a">soudés</text>
 <text x="318" y="1190" font-size="13" fill="#0b3d91">Vu : composants vers vous, prise USB-C</text>
@@ -351,5 +351,5 @@
 <text x="616" y="1371" font-size="13" fill="#1a1a1a">Le +12 V (4) touche presque l'USB. Fils</text>
 <text x="616" y="1388" font-size="13" fill="#1a1a1a">blanc et noir : lequel est le +, à confirmer.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Connecteurs des kits et des platines : broches, signaux et couleurs</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Les dessins ne sont pas à l'échelle. Couleurs des kits v2.1 et v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Les dessins ne sont pas à l'échelle. Couleurs des kits Alimentation et Platine.</text>
 </svg>

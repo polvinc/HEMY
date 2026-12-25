@@ -1,4 +1,4 @@
-# Saddle 12 V board, kit v2.2 - netlist
+# Saddle 12 V board, Saddle kit - netlist
 
 **Prototype. Never made, never tested.** Tables written by `check_board.py`, which reads `saddle12v.kicad_pcb`.
 
@@ -48,14 +48,14 @@ F4 and F5 are the soldered 5 A fuses of the two jacks. F1, F2 and F3 are fuses i
 
 | Area | Net | Face | mm2 | Pieces |
 |---|---|---|---|---|
+| +12V top | +12V | top | 261 | 1 |
 | GND top front | GND | top | 160 | 1 |
 | GND top W2 | GND | top | 45 | 1 |
-| +12V top | +12V | top | 261 | 1 |
-| +12V W1-F4 | +12V | bottom | 13 | 1 |
 | GND bottom | GND | bottom | 401 | 1 |
-| J3P | J3P | bottom | 17 | 1 |
-| J4P | J4P | bottom | 12 | 1 |
 | +12V F5 | +12V | bottom | 9 | 1 |
+| +12V W1-F4 | +12V | bottom | 13 | 1 |
+| J4P | J4P | bottom | 12 | 1 |
+| J3P | J3P | bottom | 17 | 1 |
 
 Vias, 0.5 mm: 4 on +12V, 14 on GND.
 
@@ -88,4 +88,4 @@ Seen from outside, connector under the board: **+ is on the left, x = -17.60, sq
 8. Before the first power-up: XT60 +, W1 and the 12 V side of both fuses must be connected; + to - must read open; no contact between the two retention legs of J2 and + or -; the centre of each jack must show the fuse only (about 0.03 ohm) to W1, and its sleeve must be connected to W2.
 9. First power-up with nothing plugged in and a supply limited to 0.5 A: measure +12 V on the **square** side of the XT60 against the round side, and on the **centre** of each jack against its sleeve. A minus sign on the meter means the polarity is reversed: stop.
 
-To change F4 or F5, take the drawer out and work from below. With kit v2.1, first free the SADDLE wires inside the mount.
+To change F4 or F5, take the drawer out and work from below. With the Power kit, first free the SADDLE wires inside the mount.

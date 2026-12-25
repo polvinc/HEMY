@@ -26,7 +26,7 @@ G=$WORK/g; mkdir "$G"
 "$CLI" pcb export drill --format excellon --drill-origin plot --excellon-separate-th --excellon-units mm -o "$G/" $B > /dev/null 2>&1
 rm -f "$G"/*.gbrjob
 cat > "$G/fabrication.txt" <<T
-IN1 plug board, kit v2.1, rev A. PROTOTYPE: never made, never tested.
+IN1 plug board, Power kit, rev A. PROTOTYPE: never made, never tested.
 14.6 x 15.2 mm, not a rectangle. 2 layers, 1.6 mm, FR-4, 35 um copper (1 oz).
 Smallest gap 0.30 mm, smallest hole 0.30 mm, vias 0.55 mm, tented on both sides.
 T

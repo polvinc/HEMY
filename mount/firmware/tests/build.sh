@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the HEMY OnStepX firmware as a macOS program.
-#   ./build.sh [-o OUTPUT] [-s SKETCH_DIR] [NAME=VALUE ...]     e.g.  ./build.sh -o build/hemy-homing HEMY_KIT_HOMING=ON HEMY_KIT_BASE_FLANGE=ON
+#   ./build.sh [-o OUTPUT] [-s SKETCH_DIR] [NAME=VALUE ...]     e.g.  ./build.sh -o build/hemy-homing HEMY_KIT_HOMING=ON HEMY_KIT_POWER=ON
 # NAME=VALUE replaces that #define in a private copy of Config.h, +NAME=VALUE adds a new one. The sketch itself is never modified.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -17,6 +17,7 @@ cp -R "$SKETCH/src" "$SKETCH"/*.h "$SKETCH"/*.ino "$W/sketch/"
 sed -i '' -E '/inline size_t write\((unsigned )?long n\)/d' "$W/sketch/src/lib/commands/SerialWrapper.h" "$W/sketch/src/lib/serial/Serial_Local.h"
 for kv in "$@"; do n="${kv%%=*}"; v="${kv#*=}"
   case "$n" in +*) echo "#define ${n#+} $v" >> "$W/sketch/Config.h"; echo "Config.h: added ${n#+} = $v"; continue;; esac
+  if [ "$n" = HEMY_KIT_POWER ] && grep -q "define HEMY_KIT_BASE_FLANGE" "$W/sketch/Config.h"; then n=HEMY_KIT_BASE_FLANGE; fi   # its name until December 2026
   grep -qE "^ *#define +$n( |$)" "$W/sketch/Config.h" || { echo "build.sh: no #define $n in Config.h" >&2; exit 1; }
   sed -i '' -E "s|^( *#define +$n) +[^ ]+|\1 $v|" "$W/sketch/Config.h"; echo "Config.h: $n = $v"; done
 CXX="${CXX:-clang++}"

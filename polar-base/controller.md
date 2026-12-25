@@ -1,8 +1,8 @@
-# Kit v2.4 – controller box and wiring of the motor kit
+# Polar Base – controller box and wiring of the motor kit
 
 *[En français](controller.fr.md) · [All kits](../kits/README.md)*
 
-The motor kit of the [v2.4 base](README.md) is optional. By hand, the base works without any of this. This page covers the electric half of the kit: one bought board drives the two motors, azimuth and altitude. The board is a **FYSETC E4** (ESP32 processor and TMC2209 drivers). It sits in a printed box, strapped to a tripod leg. Three end switches on the base are meant to cut the 12 V of the motors before the metal stops. KStars and N.I.N.A. talk to it by USB or Wi-Fi: KStars with its driver OAPA, N.I.N.A. with the plug-in Three Point Polar Alignment (TPPA).
+The motor kit of the [Polar Base](README.md) is optional. By hand, the base works without any of this. This page covers the electric half of the kit: one bought board drives the two motors, azimuth and altitude. The board is a **FYSETC E4** (ESP32 processor and TMC2209 drivers). It sits in a printed box, strapped to a tripod leg. Three end switches on the base are meant to cut the 12 V of the motors before the metal stops. KStars and N.I.N.A. talk to it by USB or Wi-Fi: KStars with its driver OAPA, N.I.N.A. with the plug-in Three Point Polar Alignment (TPPA).
 
 <img src="pictures/box-open.png" width="760" alt="The open box: E4 board, relay in its socket under two cable ties, fan under the lid. On the short side the round motor sockets AZ and ALT, the main switch and the cable gland. On the long side the START button and the socket END">
 
@@ -113,8 +113,8 @@ Prices are **estimates, not quotes**, in EUR with VAT, for one kit. "Seen" means
 
 | Part | File | On the bed |
 |---|---|---|
-| P13, box | [STEP](step/HEMY2.4%20-%20Controller%20box.step) · [STL](stl/HEMY2.4%20-%20Controller%20box.stl) | floor down |
-| P14, lid | [STEP](step/HEMY2.4%20-%20Controller%20lid.step) · [STL](stl/HEMY2.4%20-%20Controller%20lid.stl) | **outer face down**, as it is in the file |
+| P13, box | [STEP](step/HEMY%20Polar%20Base%20-%20Controller%20box.step) · [STL](stl/HEMY%20Polar%20Base%20-%20Controller%20box.stl) | floor down |
+| P14, lid | [STEP](step/HEMY%20Polar%20Base%20-%20Controller%20lid.step) · [STL](stl/HEMY%20Polar%20Base%20-%20Controller%20lid.stl) | **outer face down**, as it is in the file |
 
 - Size: 180 × 89 mm, 113 mm over the strap ears, 38.4 mm high with the lid. It fits an Ultimaker 2, S7 or S8.
 - PETG, or ASA if the box stays in the sun. Layers 0.2 mm, 6 walls of 0.4 mm, **no support**. No carbon or metal in the filament: the Wi-Fi antenna is behind the wall.
@@ -174,7 +174,7 @@ Prices are **estimates, not quotes**, in EUR with VAT, for one kit. "Seen" means
 
 1. Stick two strips of foam on the back of the box, across it. They hold it on the leg and leave the air slots free.
 2. Put it on a leg with the **sockets up and the USB down**, lid to the outside. Pass the two straps through the ears and around the leg.
-3. Not on the leg toward the pole: the counterweight of kit v2.6 is above it. Check that the telescope never reaches the box.
+3. Not on the leg toward the pole: the counterweight of the Counterweight kit is above it. Check that the telescope never reaches the box.
 4. Leave a loop in each motor cable. Do the same with the two leads of the end switches. The plug of the altitude motor points to the west, the plug of the azimuth motor to the north. The altitude plug and its bend may stand out 10 mm at most: tie the cable down along the motor. No cable may pull at 20° or 65° of latitude, nor at both ends of the azimuth travel. The cables are not drawn in the 3D model.
 5. The box is **not rainproof**. Bring it in with the mount.
 
@@ -390,7 +390,7 @@ The firmware refuses each move that would pass its **soft limits**, before the m
 - The 65° limit matters: at the metal stop of 65.3° the altitude belt reaches 0.09 mm into the free zone of the telescope.
 - The board counts steps only, and **it does not see the hand wheels.** A soft limit is only as good as the position that you give it.
 - In bench mode there are no soft limits.
-- If an end switch fails and a motor runs into a stop, it stalls and buzzes. **It is strong enough to do damage:** at 1.4 A the altitude motor pushes with 2540 to 3320 N, and the screw train is calculated for 3000 N. The azimuth motor pushes with 1360 to 1770 N, and the nut B08 lifts at about 550 N. Stop it, switch off, turn the wheel back by hand. The stops are screws that also hold the base together: [change them after a stall](README.md#limits-of-the-motors), then start again from the middle.
+- If an end switch fails and a motor runs into a stop, it stalls and buzzes. **It is strong enough to do damage:** at 1.4 A altitude motor pushes with 2540 to 3320 N, and the screw train is calculated for 3000 N. The azimuth motor pushes with 1360 to 1770 N, and the nut B08 lifts at about 550 N. Stop it, switch off, turn the wheel back by hand. The stops are screws that also hold the base together: [change them after a stall](README.md#limits-of-the-motors), then start again from the middle.
 
 ### Tell the base where it stands
 
@@ -536,4 +536,4 @@ Everything is **calculated, compiled and simulated, never tried on a board**. Th
 - Relays: data sheets Hongfa HFV4, Panasonic CB and TE F4 A. Diode across a relay coil: TE application note 13C3311.
 - Pins, resistors and USB power of a V1.0: schematic "FYSETC E4_V1.0 SCH" in the `hardware` folder of the maker's page above.
 - GX12: https://www.olimex.com/Products/Components/Connectors/CONNECTOR-GX12-4/ (12 mm hole, 5 A).
-- Torque, ratios, limits, dead zone, prices: design calculation of the v2.4 base, in [`params.py`](cad/params.py). End switches: [`end_switches.py`](cad/end_switches.py). Steps, currents and heat: our own calculation.
+- Torque, ratios, limits, dead zone, prices: design calculation of the Polar Base, in [`params.py`](cad/params.py). End switches: [`end_switches.py`](cad/end_switches.py). Steps, currents and heat: our own calculation.

@@ -1,8 +1,8 @@
-# Kit v2.4 – options : trépieds Sky-Watcher, pince Vixen, écrou et tourillon faits maison
+# Base polaire – options : trépieds Sky-Watcher, pince Vixen, écrou et tourillon faits maison
 
-*[In English](options.md) · [Tous les kits](../kits/README.fr.md) · [Kit v2.4](README.fr.md)*
+*[In English](options.md) · [Tous les kits](../kits/README.fr.md) · [Base polaire](README.fr.md)*
 
-Trois options pour la [base v2.4](README.fr.md). Vous n'avez besoin d'aucune si votre trépied a une vis 3/8" et trois trous M6, si vous vissez la monture directement sur la base et si vous commandez toutes les pièces usinées.
+Trois options pour la [base polaire](README.fr.md). Vous n'avez besoin d'aucune si votre trépied a une vis 3/8" et trois trous M6, si vous vissez la monture directement sur la base et si vous commandez toutes les pièces usinées.
 
 - **[Adaptateur pour trépieds Sky-Watcher](#adaptateur) :** EQ5, HEQ5 et EQ6. Environ 86 EUR.
 - **[Option Vixen](#option-vixen) :** pour enlever la monture sans aller chercher les six vis en dessous. Environ 116 EUR. **10 kg de matériel au plus.**
@@ -44,9 +44,9 @@ Aucun plan de Sky-Watcher n'a été trouvé. Ces cotes viennent de magasins et d
 
 | N° | Pièce | Qté | Matière | Fichiers |
 |---|---|---|---|---|
-| B10 | Plaque d'adaptation, 120 mm de large, 15 mm d'épaisseur, 0,38 kg | 1 | 6061-T6, brut d'usinage, les deux faces planes | [STEP](step/HEMY2.4%20-%20Tripod%20adapter%20EQ5-EQ6.step) · [plan](drawings/HEMY2.4%20-%20Tripod%20adapter%20EQ5-EQ6.pdf) |
-| B10a | Douille M10 × 1,5, pour EQ5 et HEQ5 | 1 des deux | acier tourné, 0,19 kg | [STEP](step/HEMY2.4%20-%20Adapter%20bush%20M10%20%28EQ5%29.step) · [plan](drawings/HEMY2.4%20-%20Adapter%20bush%20M10%20%28EQ5%29.pdf) |
-| B10b | Douille M12 × 1,75, pour EQ6 | | acier tourné, 0,19 kg | [STEP](step/HEMY2.4%20-%20Adapter%20bush%20M12%20%28EQ6%29.step) · [plan](drawings/HEMY2.4%20-%20Adapter%20bush%20M12%20%28EQ6%29.pdf) |
+| B10 | Plaque d'adaptation, 120 mm de large, 15 mm d'épaisseur, 0,38 kg | 1 | 6061-T6, brut d'usinage, les deux faces planes | [STEP](step/HEMY%20Polar%20Base%20-%20Tripod%20adapter%20EQ5-EQ6.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Tripod%20adapter%20EQ5-EQ6.pdf) |
+| B10a | Douille M10 × 1,5, pour EQ5 et HEQ5 | 1 des deux | acier tourné, 0,19 kg | [STEP](step/HEMY%20Polar%20Base%20-%20Adapter%20bush%20M10%20%28EQ5%29.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Adapter%20bush%20M10%20%28EQ5%29.pdf) |
+| B10b | Douille M12 × 1,75, pour EQ6 | | acier tourné, 0,19 kg | [STEP](step/HEMY%20Polar%20Base%20-%20Adapter%20bush%20M12%20%28EQ6%29.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Adapter%20bush%20M12%20%28EQ6%29.pdf) |
 | | Vis CHC M6x20, classe 8.8 | 4 | | standard |
 | | Vis à tête fraisée M3x10 | 2 | | standard |
 | | **Seulement si l'ergot EQ5 reste :** tube en acier, 12 mm extérieur, 6,4 mm intérieur, 15 mm de long | 4 | | standard |
@@ -94,11 +94,11 @@ La barre est orientée **est-ouest**. La mâchoire fixe de la platine est du **c
 
 | N° | Pièce | Qté | Matière | Fichiers |
 |---|---|---|---|---|
-| B11 | Plaque porte-platine, 79 × 64 × 10 mm, 0,11 kg | 1 | 6061-T6, brut d'usinage | [STEP](step/HEMY2.4%20-%20Saddle%20plate%20%28Vixen%20option%29.step) · [plan](drawings/HEMY2.4%20-%20Saddle%20plate%20%28Vixen%20option%29.pdf) |
-| B12 | Barre à queue d'aronde, 44 × 15 × 110 mm, 0,17 kg | 1 | 6061-T6, brut d'usinage | [STEP](step/HEMY2.4%20-%20Dovetail%20bar%20%28Vixen%20option%29.step) · [plan](drawings/HEMY2.4%20-%20Dovetail%20bar%20%28Vixen%20option%29.pdf) |
+| B11 | Plaque porte-platine, 79 × 64 × 10 mm, 0,11 kg | 1 | 6061-T6, brut d'usinage | [STEP](step/HEMY%20Polar%20Base%20-%20Saddle%20plate%20%28Vixen%20option%29.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Saddle%20plate%20%28Vixen%20option%29.pdf) |
+| B12 | Barre à queue d'aronde, 44 × 15 × 110 mm, 0,17 kg | 1 | 6061-T6, brut d'usinage | [STEP](step/HEMY%20Polar%20Base%20-%20Dovetail%20bar%20%28Vixen%20option%29.step) · [plan](drawings/HEMY%20Polar%20Base%20-%20Dovetail%20bar%20%28Vixen%20option%29.pdf) |
 | | Platine, **deux vis de serrage**, donnée pour 15 kg ou plus, 90 mm de long au plus | 1 | du commerce | dessinée d'après la TS-Optics TSPKV, 87 × 87 mm, 60,80 EUR en décembre 2026 |
 | | Vis CHC M5x16, classe 8.8 | 10 | | six pour B11 (celles de la base), quatre pour B12 |
-| | Vis CHC M6x16 | 1 | | B12, seulement avec la bride v2.1 |
+| | Vis CHC M6x16 | 1 | | B12, seulement avec la nouvelle bride |
 | | Vis à tête bombée M5x10 | 2 | | vis d'arrêt, sous les bouts de la barre |
 | | Vis CHC M6 pour la platine | – | | 6 à 10 mm de filetage dans B11 |
 | | Vis CHC à la place des deux molettes de la platine | 2 | | même filetage que les molettes |
@@ -116,7 +116,7 @@ Prix : B11 et B12 environ 51 EUR, platine 61 EUR, vis 4 EUR : **environ 116 EUR*
 
 1. Base à 20° de latitude, monture démontée. Posez B11 sur le berceau B04, entre les trois goupilles. Six M5x16 par le dessous, clé de 4 mm, **5,5 N·m**, frein-filet, 6,5 mm dans B11.
 2. Vissez la platine sur B11, **mâchoire fixe du côté bas**, 8 N·m.
-3. Télescope démonté. Vissez la barre B12 sous la bride de la monture, côté large à l'opposé de la monture : quatre M5x16, **5,5 N·m**, frein-filet, **6,5 mm dans la bride, jamais plus**. Avec la bride v2.1, ajoutez la M6x16, 8 N·m.
+3. Télescope démonté. Vissez la barre B12 sous la bride de la monture, côté large à l'opposé de la monture : quatre M5x16, **5,5 N·m**, frein-filet, **6,5 mm dans la bride, jamais plus**. Avec la nouvelle bride, ajoutez la M6x16, 8 N·m.
 4. **Marquez « HAUT » sur un côté de la barre :** elle se monte aussi à l'envers. La prise d'alimentation de la monture doit être du côté ouest.
 5. Mettez une vis d'arrêt M5x10 sous chaque bout de la barre. Elles empêchent seulement la barre de glisser vers l'est ou vers l'ouest. **Elles ne retiennent pas la monture si la pince se desserre :** la barre peut alors basculer hors de la mâchoire basse, et la monture tombe avec le télescope.
 6. Accrochez la barre dans la mâchoire du bas, couchez-la, et serrez les deux vis de serrage chacune à son tour : **1,5 N·m chacune en M6, 2 N·m chacune en M8**. Cela donne environ 2500 N en tout.
@@ -183,9 +183,9 @@ PETG ou PLA, 5 parois, sans support. Les fichiers sont déjà couchés dans le b
 
 | Guide | Usage | Fichiers |
 |---|---|---|
-| Guide de perçage de l'écrou | Se glisse au bout de la barre hexagonale. Il donne la place des deux trous M6 | [STL](stl/HEMY2.4%20-%20Drill%20guide%20for%20the%20nut%20%28home-made%20option%29.stl) · [STEP](step/HEMY2.4%20-%20Drill%20guide%20for%20the%20nut%20%28home-made%20option%29.step) |
-| Guide du tourillon | Tient la barre ronde pour la lime et pour le foret | [STL](stl/HEMY2.4%20-%20Guide%20for%20the%20pin%20%28home-made%20option%29.stl) · [STEP](step/HEMY2.4%20-%20Guide%20for%20the%20pin%20%28home-made%20option%29.step) |
-| Plaque de limage des collerettes | **Utile à tout le monde**, pour l'étape 1 du [travail à la maison](README.fr.md#travail-maison) : tient les quatre collerettes H04 sciées, face grise en bas, pendant que vous limez | [STL](stl/HEMY2.4%20-%20File%20plate%20for%20the%20ring%20flanges%20%28home-made%20option%29.stl) · [STEP](step/HEMY2.4%20-%20File%20plate%20for%20the%20ring%20flanges%20%28home-made%20option%29.step) |
+| Guide de perçage de l'écrou | Se glisse au bout de la barre hexagonale. Il donne la place des deux trous M6 | [STL](stl/HEMY%20Polar%20Base%20-%20Drill%20guide%20for%20the%20nut%20%28home-made%20option%29.stl) · [STEP](step/HEMY%20Polar%20Base%20-%20Drill%20guide%20for%20the%20nut%20%28home-made%20option%29.step) |
+| Guide du tourillon | Tient la barre ronde pour la lime et pour le foret | [STL](stl/HEMY%20Polar%20Base%20-%20Guide%20for%20the%20pin%20%28home-made%20option%29.stl) · [STEP](step/HEMY%20Polar%20Base%20-%20Guide%20for%20the%20pin%20%28home-made%20option%29.step) |
+| Plaque de limage des collerettes | **Utile à tout le monde**, pour l'étape 1 du [travail à la maison](README.fr.md#travail-maison) : tient les quatre collerettes H04 sciées, face grise en bas, pendant que vous limez | [STL](stl/HEMY%20Polar%20Base%20-%20File%20plate%20for%20the%20ring%20flanges%20%28home-made%20option%29.stl) · [STEP](step/HEMY%20Polar%20Base%20-%20File%20plate%20for%20the%20ring%20flanges%20%28home-made%20option%29.step) |
 
 - **Un trou imprimé sort trop petit.** Les trous de perçage sont imprimés à 4,6 mm exprès. Ouvrez-les une fois avec le foret de 5,0 mm qui fera la pièce. Ouvrez les trous M4 à 3,3 mm et taraudez-les. Une vis sans tête M4x6 (H21) tient la barre.
 - Si une barre n'entre pas, limez la pièce imprimée. Ne forcez pas.
@@ -206,7 +206,7 @@ PETG ou PLA, 5 parois, sans support. Les fichiers sont déjà couchés dans le b
 
 ### Faire l'écrou B08
 
-Toutes les hauteurs partent du méplat du bas. Ce sont celles du plan de B08. La forme finie : [STEP](step/HEMY2.4%20-%20Azimuth%20cross%20nut%20%28home-made%20option%29.step).
+Toutes les hauteurs partent du méplat du bas. Ce sont celles du plan de B08. La forme finie : [STEP](step/HEMY%20Polar%20Base%20-%20Azimuth%20cross%20nut%20%28home-made%20option%29.step).
 
 1. **Méplat et tracé.** Limez un bout de la barre d'équerre. Sciez puis limez une arête de la barre jusqu'à un méplat de **13,7 mm de large** (13,5 à 13,9), sur environ 25 mm de long. Tracez ensuite le trou transversal sur une face latérale : **à 11,3 mm au-dessus du méplat et à 6,5 mm du bout**. Le trou est 0,2 mm trop haut, exprès. La toile émeri reprend cela à l'étape 7.
 2. **Trou transversal M6.** Posez la barre avec une **face latérale directement sur la table de la perceuse**, au-dessus d'un trou de la table. Ni bavure ni copeau dessous : 0,05 mm à cet endroit inclinent le trou de 0,2°. Glissez le guide au bout de la barre jusqu'à sa butée et serrez légèrement sa vis M4. Amenez le foret dans le guide, puis bridez la barre. Amorcez le trou sur 1 mm et comparez avec votre tracé. Enlevez le guide. Percez à 5,0 mm de part en part. Laissez la barre bridée, mettez le taraud M6 dans le mandrin, débranchez, et taraudez à la main, sur au moins 12 mm de profondeur. Un taraud à main court ne traverse pas les 22 mm : le reste se fait à l'étape 4.
@@ -238,7 +238,7 @@ Toutes les hauteurs partent du méplat du bas. Ce sont celles du plan de B08. La
 
 ### Faire le tourillon B07
 
-La forme finie : [STEP](step/HEMY2.4%20-%20Cross%20pin%20%28home-made%20option%29.step). Le plan de B07 interdit la barre étirée. Cette barre est une exception, **seulement si vous mesurez de 13,96 à 14,00 mm** sur tout le tour et sur toute la longueur. Plus mince, elle a trop de jeu dans le berceau.
+La forme finie : [STEP](step/HEMY%20Polar%20Base%20-%20Cross%20pin%20%28home-made%20option%29.step). Le plan de B07 interdit la barre étirée. Cette barre est une exception, **seulement si vous mesurez de 13,96 à 14,00 mm** sur tout le tour et sur toute la longueur. Plus mince, elle a trop de jeu dans le berceau.
 
 1. Limez un bout d'équerre et cassez son arête, 0,5 mm. Pas de bavure.
 2. **Méplat.** Poussez la barre dans le guide jusqu'à sa butée. Tenez-la avec une vis sans tête M4x6 sur 3 mm de fil de cuivre. Si la barre a encore du jeu dans la pièce imprimée, enroulez une couche de ruban adhésif mince autour : elle ne doit pas bouger sous le foret. Serrez le guide dans l'étau, fenêtre en haut. Limez dans la fenêtre, en travers de la barre, jusqu'à ce qu'il reste **12,5 mm** (± 0,1). Le fond de la fenêtre arrête la lime, mais c'est le pied à coulisse qui décide.
@@ -265,6 +265,6 @@ La forme finie : [STEP](step/HEMY2.4%20-%20Cross%20pin%20%28home-made%20option%2
 
 - Aucune vraie tête de trépied et aucune vraie platine n'a été mesurée.
 - La recherche de collisions a pris la base avant ses dernières petites modifications. Aucune n'est près de ces pièces (supposé).
-- Avec l'option Vixen à 65°, la base n'a pas été comparée à la boîte à fusible et à la fiche d'alimentation de la bride v2.1, ni au contrepoids du futur kit v2.6.
+- Avec l'option Vixen à 65°, la base n'a pas été comparée à la boîte à fusible et à la fiche d'alimentation de la nouvelle bride, ni au contrepoids du futur kit Contrepoids.
 - Écrou et tourillon faits maison : personne n'a rien scié, percé ni imprimé. On ne connaît pas l'angle réel de la barre, l'équerrage de vos trous, la durée du travail à la toile émeri, et on ne sait pas si le magasin des barres livre chez vous.
 - Fatigue, tolérances, vrais câbles et essai réel : rien de tout cela n'a été fait.

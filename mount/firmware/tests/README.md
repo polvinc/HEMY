@@ -16,7 +16,7 @@ You need a Mac with:
 ./run_tests.py
 ```
 
-It builds the firmware four times (default settings, kit v2.1, kit v2.5, and one with a limit switch), runs all the tests in parallel and takes one to two minutes. The exit code is 0 only if everything is as expected.
+It builds the firmware four times (default settings, the Power kit, the Homing kit, and one with a limit switch), runs all the tests in parallel and takes one to two minutes. The exit code is 0 only if everything is as expected.
 
 | Command | What it does |
 |---|---|

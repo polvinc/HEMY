@@ -1,8 +1,8 @@
-# Firmware de la base polaire motorisée (kit v2.4)
+# Firmware de la base polaire motorisée
 
 *[In English](README.md) · [Guide du boîtier de commande](../controller.fr.md) · [Guide KStars](../../kstars/README.fr.md)*
 
-Ce firmware fait tourner les deux moteurs de la [base v2.4](../README.fr.md). Il va dans une carte FYSETC E4 (ESP32, deux drivers TMC2209). KStars et N.I.N.A. lui parlent par USB ou par Wi-Fi.
+Ce firmware fait tourner les deux moteurs de la [base polaire](../README.fr.md). Il va dans une carte FYSETC E4 (ESP32, deux drivers TMC2209). KStars et N.I.N.A. lui parlent par USB ou par Wi-Fi.
 
 > [!IMPORTANT]
 > **Compilé et simulé, jamais lancé sur une vraie carte.** Il a été essayé sur un ordinateur, avec le vrai pilote de KStars 3.8.6. Faites la [première mise sous tension](../controller.fr.md#premiere-mise-sous-tension) avec les moteurs sur la table.

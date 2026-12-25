@@ -139,7 +139,7 @@ for p in j.Pads():
     if p.GetNumber() in ("SH", ""): print("   J1", p.GetNumber() or "peg", XY(p.GetPosition()), "hole", mm(p.GetDrillSize().x), "x", mm(p.GetDrillSize().y))
 
 with open(os.path.join(HERE, "netlist.md"), "w") as f:
-    f.write("# Saddle USB-C board (kit v2.2): netlist read back from saddleusb.kicad_pcb\n\n"
+    f.write("# Saddle USB-C board (Saddle kit): netlist read back from saddleusb.kicad_pcb\n\n"
             "**Prototype. This board has never been made or tested.** Written by check.py from the saved board file.\n\n"
             "## By net\n\n| Net | Pads |\n|---|---|\n")
     key = lambda s: (s.split(".")[0], s.split(".")[1][0], int("".join(c for c in s.split(".")[1] if c.isdigit()) or 0))

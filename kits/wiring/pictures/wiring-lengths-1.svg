@@ -136,12 +136,13 @@
 <text x="26" y="476" font-size="14" fill="#1a1a1a">Flange wires (5 and 6): white tape 40 mm from the end of the RA tube, accepted from 39 to 41 mm. Saddle wires (13 and 14): yellow</text>
 <text x="26" y="494" font-size="14" fill="#1a1a1a">tape 43 mm from the end of the DEC tube, accepted from 42 to 44 mm. The middle of the tape counts, with the wires straight.</text>
 <circle cx="14" cy="514" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="26" y="519" font-size="14" fill="#1a1a1a">Two marks, not one: at 42 mm, the flange wire would pass 2.0 mm from the DEC disc of kit v2.5. At 41 mm, the saddle pair does not</text>
-<text x="26" y="537" font-size="14" fill="#1a1a1a">reach slot 3. Without kit v2.5, the same lengths are good.</text>
+<text x="26" y="519" font-size="14" fill="#1a1a1a">Two marks, not one: at 42 mm, the flange wire would pass 2.0 mm from the DEC disc of the Homing kit. At 41 mm, the saddle pair does</text>
+<text x="26" y="537" font-size="14" fill="#1a1a1a">not reach slot 3. Without the Homing kit, the same lengths are good.</text>
 <circle cx="14" cy="557" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="26" y="562" font-size="14" fill="#1a1a1a">Count the slots from the shafts: slot 1 is the nearest to the shafts and stays empty. The numbers are engraved on the guard.</text>
 <circle cx="14" cy="582" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="26" y="587" font-size="14" fill="#1a1a1a">A tape does not reach the slot? Do not pull on it: check the 10 mm of the cradle and the place of the tape.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Lengths 1: the slack of the wires and tie B</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Seen from lateral plate A, to scale. Shapes calculated for 3 mm wires, kits v2.1 and v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Seen from lateral plate A, to scale. Shapes calculated for 3 mm wires, the Power and</text>
+<text x="14" y="76" font-size="14" fill="#4a4f55">Saddle kits.</text>
 </svg>

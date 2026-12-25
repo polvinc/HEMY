@@ -14,8 +14,8 @@ SOFTWARE = os.path.normpath(os.path.join(HERE, ".."))
 # the firmware is built once for each of these
 VARIANTS = {
     "default": [],                                             # as in the repository
-    "homing": ["HEMY_KIT_HOMING=ON"],                          # kit v2.5
-    "flange": ["HEMY_KIT_BASE_FLANGE=ON"],                     # kit v2.1
+    "homing": ["HEMY_KIT_HOMING=ON"],                          # Homing kit
+    "flange": ["HEMY_KIT_POWER=ON"],                           # Power kit
     # a limit switch, that HEMY does not have: a way to make a goto fail. And the RA limits of 360 degrees that HEMY had before
     "switch": ["AXIS2_SENSE_LIMIT_MAX=HIGH", "+AXIS2_SENSE_LIMIT_MAX_PIN=6", "AXIS1_LIMIT_MIN=-360", "AXIS1_LIMIT_MAX=360"],
 }
@@ -1075,7 +1075,7 @@ def pec_and_library(m):
     m.power_cut()
     m.power_on(60)
     check(int(m.ask(":VR%d#" % (n - 1))) == 5 + (n - 1) % 7, "PEC table not kept")
-@case(13, "kit v2.1: RA limits at 180 degrees, tracking goes on past the meridian and stops 15 degrees after it", "flange", guard=True)
+@case(13, "Power kit: RA limits at 180 degrees, tracking goes on past the meridian and stops 15 degrees after it", "flange", guard=True)
 def flange_meridian(m):
     m.client()
     check(m.ask(":GXEe#") == "-180" and m.ask(":GXEw#") == "180", "RA limits %s %s" % (m.ask(":GXEe#"), m.ask(":GXEw#")))
@@ -1085,7 +1085,7 @@ def flange_meridian(m):
     m.sync(14.9, 20)
     m.wait(60)
     check(not m.tracking() and m.error() == 7 and 14.9 < m.ha() < 15.2, "status %s at %.2f" % (m.status(), m.ha()))
-@case(13, "kit v2.1: gotos on both sides", "flange", guard=True)
+@case(13, "Power kit: gotos on both sides", "flange", guard=True)
 def flange_gotos(m):
     m.client()
     m.place(-30, 20)

@@ -1,6 +1,6 @@
-"""HEMY v2.4 alt/az base: the latitude scale on paper, at 1:1, as PDF and SVG (A4). Standard library only.
+"""HEMY Polar Base: the latitude scale on paper, at 1:1, as PDF and SVG (A4). Standard library only.
 
-    python3 latitude_scale.py [folder]      # writes v2.4-latitude-scale.pdf and .svg
+    python3 latitude_scale.py [folder]      # writes latitude-scale.pdf and .svg
 
 The radii and the place of each latitude come from params.py (SCALE_R, scale_angle), like the plate P10 and the
 pointer P11 of the model. The paper has the outline of the plate P10.
@@ -43,7 +43,7 @@ def arc(centre, r, a0, a1):
 class Page:
     """collects lines and text, writes them as SVG and as PDF"""
 
-    def __init__(self, title="HEMY v2.4 latitude scale"):
+    def __init__(self, title="HEMY Polar Base latitude scale"):
         self.title = title
         self.svg, self.pdf = [], []
 
@@ -129,7 +129,7 @@ def scale(page, c):
 
 def write(folder):
     q = Page()
-    q.text(15, 20, "HEMY v2.4 – latitude scale / échelle de latitude", 5.6)
+    q.text(15, 20, "HEMY Polar Base – latitude scale / échelle de latitude", 5.6)
     q.text(
         15,
         27,

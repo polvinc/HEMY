@@ -10,9 +10,9 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.890] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 22761 >>
+<< /Length 22767 >>
 stream
-BT /F1 15.874 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 785.1969 Tm (HEMY v2.4 – latitude scale / échelle de latitude) Tj ET
+BT /F1 15.874 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 785.1969 Tm (HEMY Polar Base – latitude scale / échelle de latitude) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 765.3543 Tm (Designed and calculated only, never built or tested. / Conçue et calculée seulement, jamais construite ni essayée.) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 752.5984 Tm (A qualified person must check the base before anybody makes or uses it.) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 739.8425 Tm (Une personne qualifiée doit contrôler la base avant toute fabrication ou utilisation.) Tj ET
@@ -277,7 +277,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Title (HEMY v2.4 latitude scale) >>
+<< /Title (HEMY Polar Base latitude scale) >>
 endobj
 xref
 0 7
@@ -286,10 +286,10 @@ xref
 0000000109 00000 n 
 0000000166 00000 n 
 0000000300 00000 n 
-0000023114 00000 n 
-0000023211 00000 n 
+0000023120 00000 n 
+0000023217 00000 n 
 trailer
 << /Size 7 /Root 1 0 R /Info 6 0 R >>
 startxref
-23266
+23278
 %%EOF

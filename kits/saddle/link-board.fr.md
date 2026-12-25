@@ -5,11 +5,11 @@
 > [!IMPORTANT]
 > **Prototype : jamais fabriquée, jamais montée.** Tout est calculé ou vérifié sur le modèle 3D. Les longueurs de câble sont des premières valeurs, à essayer. Faites d'abord les [essais sur table](boards/linkboard/README.md#bench-tests) (en anglais).
 
-Cette petite carte remplace l'adaptateur USB `PCB09`. Elle sert aux kits [v2.2](README.fr.md) et [v2.5](../homing/README.fr.md), ensemble ou séparément.
+Cette petite carte remplace l'adaptateur USB `PCB09`. Elle sert aux kits [Platine](README.fr.md) et [Home](../homing/README.fr.md), ensemble ou séparément.
 
 - **La prise USB de la carte mère fonctionne de nouveau, platine branchée.** Sans cette carte, le câble de la platine la rend muette.
-- Le câble USB de la platine se débranche : plus de soudure USB à défaire. Pour enlever tout à fait le tiroir, il faut toujours dessouder la XT30, ou retirer le tube, comme dans le guide v2.2.
-- Les deux capteurs du kit v2.5 se branchent par une fiche. Il reste quatre fils à souder sur `H1`, au lieu de six.
+- Le câble USB de la platine se débranche : plus de soudure USB à défaire. Pour enlever tout à fait le tiroir, il faut toujours dessouder la XT30, ou retirer le tube, comme dans le guide du kit Platine.
+- Les deux capteurs du kit Home se branchent par une fiche. Il reste quatre fils à souder sur `H1`, au lieu de six.
 
 <img src="pictures/link-board-mounted.png" width="820" alt="Vue 3D par-dessous : la carte de liaison est branchée sous la carte mère, entre les drivers des moteurs et le moteur DEC. J3 et J4 regardent la poulie DEC, J2 le côté opposé au moteur DEC, J5 est de l'autre côté de la carte">
 
@@ -42,7 +42,7 @@ Cette petite carte remplace l'adaptateur USB `PCB09`. Elle sert aux kits [v2.2](
 | Boîtier JST GH 5 contacts, GHR-05V-S | 1 | Câble USB de la platine |
 | Fils 28 AWG déjà sertis pour JST GH | 5 | Même usage. Ne sertissez pas vous-même sans la bonne pince |
 | Câble à fiche JST SH 4 broches, 100 mm (« Qwiic ») | 1 | Fils vers `H1` |
-| Câbles à **deux** fiches JST SH 4 broches, 300 et 200 mm | 1 de chaque | Capteurs AD et DEC du kit v2.5. À la place des deux câbles à une fiche de ce kit |
+| Câbles à **deux** fiches JST SH 4 broches, 300 et 200 mm | 1 de chaque | Capteurs AD et DEC du kit Home. À la place des deux câbles à une fiche de ce kit |
 
 Gardez l'entretoise de 11 mm et sa vis M3x6.
 
@@ -55,7 +55,7 @@ Gardez l'entretoise de 11 mm et sa vis M3x6.
 
 ### Câble USB
 
-Ces étapes remplacent les étapes 20 à 24 de l'établi du [guide v2.2](README.fr.md#câble-usb-et-adaptateur).
+Ces étapes remplacent les étapes 20 à 24 de l'établi du [guide du kit Platine](README.fr.md#câble-usb-et-adaptateur).
 
 2. Mesurez **110 mm du bout du tube DEC au dos de la fiche GH**. C'est une première valeur. Coupez le câble **97 mm** après le bout du tube, puis retirez les **15 derniers mm** de sa gaine : elle s'arrête alors à 82 mm.
 3. Coupez les fils sertis à 20 mm. Raccourcissez les fils pour que le dos de la fiche arrive **28 mm** après la fin de la gaine. Soudez-les bout à bout aux fils du câble, avec une gaine thermorétractable fine sur chacun. Enfoncez-les dans le boîtier :
@@ -78,8 +78,8 @@ Ces étapes remplacent les étapes 20 à 24 de l'établi du [guide v2.2](README.
 
 La carte mère doit être sur la table :
 
-- **avec le kit v2.5,** faites les étapes 5, 9 et 10 au chapitre 2 de [son guide](../homing/README.fr.md), après son chapitre 1 ;
-- **sans le kit v2.5,** faites les étapes 5 et 9 quand la plaque supérieure est posée à côté de la monture : étape 7 du guide v2.2 ou étape 15 du guide v2.1, dans leur partie sur la monture. Laissez les deux axes en position home. Repérez les fiches des deux moteurs, débranchez-les et emportez la plaque avec sa carte. Après l'étape 9, reposez la plaque à côté de la monture et rebranchez les deux moteurs.
+- **avec le kit Home,** faites les étapes 5, 9 et 10 au chapitre 2 de [son guide](../homing/README.fr.md), après son chapitre 1 ;
+- **sans le kit Home,** faites les étapes 5 et 9 quand la plaque supérieure est posée à côté de la monture : étape 7 du guide du kit Platine ou étape 15 du guide du kit Alimentation, dans leur partie sur la monture. Laissez les deux axes en position home. Repérez les fiches des deux moteurs, débranchez-les et emportez la plaque avec sa carte. Après l'étape 9, reposez la plaque à côté de la monture et rebranchez les deux moteurs.
 
 5. Coupez une fiche du câble de 100 mm. Gardez 60 à 70 mm de fil du côté de l'autre fiche. Soudez sur `H1` :
 
@@ -90,7 +90,7 @@ La carte mère doit être sur la table :
    | 3 | bleu | **3**, capteur AD |
    | 4 | jaune | **4**, capteur DEC |
 
-   **Ne coupez pas le fil bleu :** ici, il sert. Soudez ces quatre fils même sans le kit v2.5. La carte sait ainsi quand la monture est éteinte, et n'envoie alors pas de 5 V au Teensy.
+   **Ne coupez pas le fil bleu :** ici, il sert. Soudez ces quatre fils même sans le kit Home. La carte sait ainsi quand la monture est éteinte, et n'envoie alors pas de 5 V au Teensy.
 
 ### Contrôles au multimètre
 
@@ -98,15 +98,15 @@ Rien n'est branché. Sortez le tiroir de 25 mm pour atteindre les pastilles de l
 
 6. **Fiche GH hors de la carte.** Il doit y avoir un bip, un à un : P5 avec le contact 1, P4 avec le 2, P3 avec le 3, P2 avec le 4, P1 avec le 5. **Aucun** autre bip, surtout entre 4 et 5. **Ne sautez pas ce contrôle :** un +5 V et une masse échangés peuvent détruire votre ordinateur.
 7. **Aucun** bip entre le + de la prise XT60 et un contact de la fiche GH. Aucun bip entre le − de la prise XT60 et le contact 4.
-8. Faites les étapes 26 à 28 de l'établi du guide v2.2. À l'étape 28, le bip doit être entre la coque de la prise USB-C et le contact 4 de la fiche GH.
-9. Sur `H1`, ces paires ne doivent **pas** biper : 1-3, 1-7, 2-4, 3-4, 3-5, 4-6, 5-7. Ensuite, fiche des fils de `H1` hors de la carte, il doit y avoir un bip, un à un : contact 1 de la fiche avec la broche 1 de `H1`, contact 2 avec la broche 7, contact 3 avec la broche 3, contact 4 avec la broche 4. **Ne sautez pas ce contrôle, même sans le kit v2.5 :** si le noir et le rouge sont échangés, la carte met le 5 V de la carte mère en court-circuit.
-10. **Kit v2.5 seulement.** Sur chaque câble à deux fiches, il doit y avoir un bip entre le contact 1 d'une fiche et le contact 1 de l'autre, et entre le 4 et le 4. Branchez ensuite la carte pour le chapitre 3 du guide v2.5, alimentation débranchée : fils de `H1` sur **J5**, carte sur `U13` avec sa vis, câble AD sur **J3**, câble DEC sur **J4**, rien dans J2. Faites le chapitre 3 : le 5 V se mesure sur la fiche libre de chaque câble de capteur. Câble AD débranché, environ 0,6 V sur la broche 3 de `H1`, c'est normal. Débranchez ensuite l'alimentation, et retirez la carte et les deux câbles.
+8. Faites les étapes 26 à 28 de l'établi du guide du kit Platine. À l'étape 28, le bip doit être entre la coque de la prise USB-C et le contact 4 de la fiche GH.
+9. Sur `H1`, ces paires ne doivent **pas** biper : 1-3, 1-7, 2-4, 3-4, 3-5, 4-6, 5-7. Ensuite, fiche des fils de `H1` hors de la carte, il doit y avoir un bip, un à un : contact 1 de la fiche avec la broche 1 de `H1`, contact 2 avec la broche 7, contact 3 avec la broche 3, contact 4 avec la broche 4. **Ne sautez pas ce contrôle, même sans le kit Home :** si le noir et le rouge sont échangés, la carte met le 5 V de la carte mère en court-circuit.
+10. **Kit Home seulement.** Sur chaque câble à deux fiches, il doit y avoir un bip entre le contact 1 d'une fiche et le contact 1 de l'autre, et entre le 4 et le 4. Branchez ensuite la carte pour le chapitre 3 du guide du kit Home, alimentation débranchée : fils de `H1` sur **J5**, carte sur `U13` avec sa vis, câble AD sur **J3**, câble DEC sur **J4**, rien dans J2. Faites le chapitre 3 : le 5 V se mesure sur la fiche libre de chaque câble de capteur. Câble AD débranché, environ 0,6 V sur la broche 3 de `H1`, c'est normal. Débranchez ensuite l'alimentation, et retirez la carte et les deux câbles.
 
 ## Sur la monture
 
 Alimentation et câbles USB débranchés. Suivez le guide de votre kit. Les étapes citées ci-dessous sont celles de sa partie sur la monture, pas celles de l'établi.
 
-**Quand la plaque supérieure est posée à côté de la monture** (étape 7 du guide v2.2, étape 15 du guide v2.1, étape 26 du guide v2.3, étape 19 du chapitre 4 du guide v2.5), faites les étapes 1 à 3. Avec la plaque ouverte de 6 cm seulement, il n'y a pas la place.
+**Quand la plaque supérieure est posée à côté de la monture** (étape 7 du guide du kit Platine, étape 15 du guide du kit Alimentation, étape 26 du guide du kit Silence, étape 19 du chapitre 4 du guide du kit Home), faites les étapes 1 à 3. Avec la plaque ouverte de 6 cm seulement, il n'y a pas la place.
 
 1. **Écartez les câbles des antennes GPS et Wi-Fi** et attachez-les. Ils passent aujourd'hui à la place de la carte, entre les deux drivers.
 2. Vissez les fils du moteur DEC et serrez-les : la carte cachera leurs vis.
@@ -116,7 +116,7 @@ Alimentation et câbles USB débranchés. Suivez le guide de votre kit. Les éta
 
 4. Branchez les fils de `H1` dans **J5**, au dos de la carte. Repliez leur mou à plat entre les deux cartes, du côté de J5, jamais sur F1, et tenez-le avec du ruban polyimide. Aucune boucle ne doit dépasser du bord de la carte vers la poulie DEC.
 5. Branchez la carte sur `U13`, à fond, puis serrez doucement sa vis M3x6. Si le trou n'est pas en face de l'entretoise, la carte est mal placée : retirez-la. N'utilisez jamais la carte sans sa vis.
-6. Kit v2.5 : branchez le capteur **AD sur J3** et le capteur **DEC sur J4**. Mettez un point de couleur différente sur chaque fiche et à côté de sa prise.
+6. Kit Home : branchez le capteur **AD sur J3** et le capteur **DEC sur J4**. Mettez un point de couleur différente sur chaque fiche et à côté de sa prise.
 
    > [!CAUTION]
    > La poulie et la courroie DEC tournent juste sous ces deux fiches : il reste 2,6 mm (calculé).
@@ -124,12 +124,12 @@ Alimentation et câbles USB débranchés. Suivez le guide de votre kit. Les éta
    > - Amenez-les vers l'entretoise en passant **entre les deux cartes**, à côté du bornier du moteur DEC, jamais par-dessus. Le mou va au-dessus du moteur AD, avec les autres fils.
    > - Rien ne doit pendre plus bas que les fiches, et aucun fil ne doit passer sous la carte.
 
-7. Refermez la plaque supérieure comme le dit votre guide : étape 31 du guide v2.2, étape 45 du guide v2.1 ou étape 28 du guide v2.3. Laissez la plaque latérale A démontée. Si ce n'est pas encore fait, retenez le berceau du kit v2.1 avec du ruban et couchez la monture sur la plaque latérale B, comme à l'étape 24 du guide v2.2.
-8. Si vous avez fait les contrôles du 12 V à l'étape 23 du guide v2.2, passez à l'étape 9. Sinon, faites-les maintenant (première partie, « Monture encore ouverte »), fiche GH **hors de J2** et entourée de ruban. Avec le kit v2.1 : F1 en place, **F2 retiré**. IN1 peut rester branché : sans F2, il ne reçoit rien. Sans le kit v2.1 : interrupteur de la monture éteint. Débranchez ensuite l'alimentation et, avec le kit v2.1, remettez F2 (5 A).
+7. Refermez la plaque supérieure comme le dit votre guide : étape 31 du guide du kit Platine, étape 45 du guide du kit Alimentation ou étape 28 du guide du kit Silence. Laissez la plaque latérale A démontée. Si ce n'est pas encore fait, retenez le berceau du kit Alimentation avec du ruban et couchez la monture sur la plaque latérale B, comme à l'étape 24 du guide du kit Platine.
+8. Si vous avez fait les contrôles du 12 V à l'étape 23 du guide du kit Platine, passez à l'étape 9. Sinon, faites-les maintenant (première partie, « Monture encore ouverte »), fiche GH **hors de J2** et entourée de ruban. Avec le kit Alimentation : F1 en place, **F2 retiré**. IN1 peut rester branché : sans F2, il ne reçoit rien. Sans le kit Alimentation : interrupteur de la monture éteint. Débranchez ensuite l'alimentation et, avec le kit Alimentation, remettez F2 (5 A).
 9. Alimentation débranchée, retirez le ruban de la fiche GH. Vérifiez encore une fois qu'aucun de ses cinq contacts ne bipe avec le + de la prise XT60. Enfoncez-la ensuite dans **J2**, par l'ouverture de la plaque latérale A.
-10. Réglez la boucle comme à l'étape 32 du guide v2.2, mais avec ces valeurs : du collier du haut au dos de la fiche, **32 à 36 mm**. La gaine s'arrête environ 6 mm après ce collier. Le mou va dans la boucle du bas, environ 52 mm. Serrez ensuite le collier du haut, puis celui du bas, comme à l'étape 33.
-11. Faites les étapes 34 et 35 du guide v2.2 : axe DEC à la main de −180° à +180°, 20 fois, puis l'essai au carton (avec le kit v2.5, le contrôle à l'œil). Il doit rester **2 mm** partout entre la poulie DEC et le câble USB, les fils des capteurs et les fils de `H1`.
-12. Faites le contrôle des câbles et remettez la plaque latérale A, comme à l'étape 36 du guide v2.2. Continuez ensuite avec votre guide : étape 37 du guide v2.2, dernier point de l'étape 46 du guide v2.1, ou étape 30 du guide v2.3.
+10. Réglez la boucle comme à l'étape 32 du guide du kit Platine, mais avec ces valeurs : du collier du haut au dos de la fiche, **32 à 36 mm**. La gaine s'arrête environ 6 mm après ce collier. Le mou va dans la boucle du bas, environ 52 mm. Serrez ensuite le collier du haut, puis celui du bas, comme à l'étape 33.
+11. Faites les étapes 34 et 35 du guide du kit Platine : axe DEC à la main de −180° à +180°, 20 fois, puis l'essai au carton (avec le kit Home, le contrôle à l'œil). Il doit rester **2 mm** partout entre la poulie DEC et le câble USB, les fils des capteurs et les fils de `H1`.
+12. Faites le contrôle des câbles et remettez la plaque latérale A, comme à l'étape 36 du guide du kit Platine. Continuez ensuite avec votre guide : étape 37 du guide du kit Platine, dernier point de l'étape 46 du guide du kit Alimentation, ou étape 30 du guide du kit Silence.
 
 ## Essais
 
@@ -140,7 +140,7 @@ Sans télescope, alimentation 12 V limitée à 1 A pour la première mise sous t
 - [ ] Platine branchée, puis la carte mère avec la [règle ci-dessus](#utiliser-les-deux-prises-usb) : celui de la carte mère prend la main
 - [ ] On débranche celui de la carte mère : la platine reprend
 - [ ] Flasher le firmware une fois par chaque prise, 12 V allumé
-- [ ] Kit v2.5 : contrôle des drapeaux du [guide v2.5](../homing/README.fr.md)
+- [ ] Kit Home : contrôle des drapeaux du [guide du kit Home](../homing/README.fr.md)
 
 ## Si quelque chose ne va pas
 
@@ -160,6 +160,6 @@ Sans télescope, alimentation 12 V limitée à 1 A pour la première mise sous t
 
 ## Revenir à l'adaptateur PCB09
 
-**Rouvrez JP1** sur la carte USB de la platine. Coupez ensuite la fiche GH et soudez le câble à l'adaptateur, comme aux étapes 20 à 28 de l'établi du guide v2.2, contrôles compris. Le câble sera trop court pour les longueurs de ce guide : prévoyez-en un neuf.
+**Rouvrez JP1** sur la carte USB de la platine. Coupez ensuite la fiche GH et soudez le câble à l'adaptateur, comme aux étapes 20 à 28 de l'établi du guide du kit Platine, contrôles compris. Le câble sera trop court pour les longueurs de ce guide : prévoyez-en un neuf.
 
-Dessoudez les quatre fils de `H1` : leur fiche porterait du 5 V, libre dans la monture. Avec le kit v2.5, soudez ensuite deux câbles à une fiche sur `H1`, comme au chapitre 2 de son guide.
+Dessoudez les quatre fils de `H1` : leur fiche porterait du 5 V, libre dans la monture. Avec le kit Home, soudez ensuite deux câbles à une fiche sur `H1`, comme au chapitre 2 de son guide.

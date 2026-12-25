@@ -42,7 +42,7 @@
 <text x="596" y="190" font-size="13" text-anchor="middle" fill="#1a1a1a">wire: to be confirmed</text>
 <text x="22" y="324" font-size="13" fill="#1a1a1a">F1 must be added: there is none on the photos. At full load on both sides (5.4 A), F0 can blow: stay below 5 A in all.</text>
 <rect x="8" y="362" width="884" height="256" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="22" y="388" font-size="17" font-weight="bold" fill="#1a1a1a">Kit v2.1 with the v2.0 saddle</text>
+<text x="22" y="388" font-size="17" font-weight="bold" fill="#1a1a1a">Power kit with the v2.0 saddle</text>
 <rect x="16" y="404" width="288" height="172" rx="4" fill="#e9ebee"/>
 <path d="M388 404 L694 404 L694 508 L884 508 L884 576 L388 576 Z" fill="#e6f0fb" stroke="#e6f0fb" stroke-width="0" stroke-linejoin="round"/>
 <rect x="766" y="420" width="118" height="60" rx="4" fill="#fdf0dc"/>
@@ -104,7 +104,7 @@
 <text x="612" y="519" font-size="13" text-anchor="middle" fill="#1a1a1a">18 AWG</text>
 <text x="22" y="594" font-size="13" fill="#1a1a1a">F1: 3 A, never more. The old saddle board has 1 mm tracks. Total: 5.4 A continuous.</text>
 <rect x="8" y="632" width="884" height="256" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="22" y="658" font-size="17" font-weight="bold" fill="#1a1a1a">Kit v2.2 without kit v2.1</text>
+<text x="22" y="658" font-size="17" font-weight="bold" fill="#1a1a1a">Saddle kit without the Power kit</text>
 <rect x="16" y="674" width="146" height="172" rx="4" fill="#f7f7f7"/>
 <rect x="176" y="674" width="490" height="172" rx="4" fill="#e6f0fb"/>
 <rect x="758" y="722" width="126" height="76" rx="4" fill="#fdf0dc"/>
@@ -135,7 +135,7 @@
 <path d="M672 760 L752 760" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
 <path d="M672 760 L752 760" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
 <rect x="764" y="738" width="116" height="44" rx="4" fill="#fff" stroke="#a86a10" stroke-width="1.8"/>
-<text x="822" y="756" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">v2.2 saddle</text>
+<text x="822" y="756" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">new saddle</text>
 <text x="822" y="774" font-size="13" text-anchor="middle" fill="#1a1a1a">2.4 A continuous</text>
 <text x="24" y="692" font-size="13" font-weight="bold" fill="#4a4f55">CABLE</text>
 <text x="188" y="692" font-size="13" font-weight="bold" fill="#4a4f55">BODY, turns with RA</text>
@@ -146,7 +146,7 @@
 <text x="562" y="730" font-size="13" text-anchor="middle" fill="#1a1a1a">18 AWG</text>
 <text x="22" y="864" font-size="13" fill="#1a1a1a">F1 in line, close to the IN1 plug. At full load on both sides (5.4 A), F0 can blow: stay below 5 A in all.</text>
 <rect x="8" y="902" width="884" height="256" rx="8" fill="#fff" stroke="#8b8b8b" stroke-width="1.2"/>
-<text x="22" y="928" font-size="17" font-weight="bold" fill="#1a1a1a">Kits v2.1 and v2.2 together</text>
+<text x="22" y="928" font-size="17" font-weight="bold" fill="#1a1a1a">The Power and Saddle kits together</text>
 <rect x="16" y="944" width="288" height="172" rx="4" fill="#e9ebee"/>
 <path d="M388 944 L694 944 L694 1048 L884 1048 L884 1116 L388 1116 Z" fill="#e6f0fb" stroke="#e6f0fb" stroke-width="0" stroke-linejoin="round"/>
 <rect x="766" y="960" width="118" height="60" rx="4" fill="#fdf0dc"/>
@@ -193,7 +193,7 @@
 <path d="M694 990 L766 990" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
 <path d="M694 990 L766 990" fill="none" stroke="#d8232a" stroke-width="5" stroke-linejoin="round"/>
 <rect x="770" y="968" width="112" height="44" rx="4" fill="#fff" stroke="#a86a10" stroke-width="1.8"/>
-<text x="826" y="986" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">v2.2 saddle</text>
+<text x="826" y="986" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">new saddle</text>
 <text x="826" y="1004" font-size="13" text-anchor="middle" fill="#1a1a1a">7.5 A continuous</text>
 <rect x="770" y="1064" width="112" height="44" rx="4" fill="#fff" stroke="#2e7d32" stroke-width="1.8"/>
 <text x="826" y="1082" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">Main board</text>
@@ -206,7 +206,7 @@
 <text x="396" y="962" font-size="13" font-weight="bold" fill="#4a4f55">BODY</text>
 <text x="612" y="1028" font-size="13" text-anchor="middle" fill="#1a1a1a">16 AWG</text>
 <text x="612" y="1059" font-size="13" text-anchor="middle" fill="#1a1a1a">18 AWG</text>
-<text x="22" y="1134" font-size="13" fill="#1a1a1a">F1: 10 A only with the v2.2 saddle. Total: 10.5 A continuous.</text>
+<text x="22" y="1134" font-size="13" fill="#1a1a1a">F1: 10 A only with the new saddle. Total: 10.5 A continuous.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Power: the four possible arrangements</text>
 <text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested (except the v2.0 mount alone). One line stands for both wires, + and −.</text>
 </svg>

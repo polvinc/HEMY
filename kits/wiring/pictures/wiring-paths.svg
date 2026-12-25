@@ -40,7 +40,7 @@
 <path d="M703.6 236.3 L683 236.3 L683 220.6 L699.2 220.6 L699.2 199.2" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
 <path d="M703.6 236.3 L683 236.3 L683 220.6 L699.2 220.6 L699.2 199.2" fill="none" stroke="#111" stroke-width="10" stroke-linejoin="round"/>
 <path d="M703.6 236.3 L683 236.3 L683 220.6 L699.2 220.6 L699.2 199.2" fill="none" stroke="#d8232a" stroke-width="4" stroke-linejoin="round"/>
-<text x="169.9" y="133.7" font-size="13" font-weight="bold" fill="#1a1a1a">v2.2 saddle,</text>
+<text x="169.9" y="133.7" font-size="13" font-weight="bold" fill="#1a1a1a">new saddle,</text>
 <text x="169.9" y="150.7" font-size="13" font-weight="bold" fill="#1a1a1a">turns with DEC</text>
 <text x="201.5" y="264" font-size="13" fill="#1a1a1a">12 V and</text>
 <text x="201.5" y="281" font-size="13" fill="#1a1a1a">USB boards</text>
@@ -48,7 +48,7 @@
 <text x="302.2" y="233.6" font-size="13" fill="#1a1a1a">reducer</text>
 <text x="381.2" y="568.2" font-size="13" fill="#1a1a1a">RA reducer</text>
 <text x="586.7" y="627.4" font-size="13" fill="#1a1a1a">hollow shaft</text>
-<text x="551.1" y="726.1" font-size="13" fill="#1a1a1a">v2.1 flange, fixed</text>
+<text x="551.1" y="726.1" font-size="13" fill="#1a1a1a">new flange, fixed</text>
 <text x="539.2" y="781.5" font-size="13" text-anchor="middle" fill="#1a1a1a">Vixen plate</text>
 <text x="653.8" y="422" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">INPUT,</text>
 <text x="653.8" y="439" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">SADDLE</text>
@@ -372,7 +372,7 @@
 <text x="367" y="2401" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">84</text>
 <text x="367" y="2380" font-size="13" text-anchor="middle" fill="#1a1a1a">plate open by 60 mm, clip</text>
 <text x="480" y="2401" font-size="13" font-weight="bold" fill="#b34700">Fold the rest flat above the RA motor, under the Teensy</text>
-<text x="14" y="2430" font-size="13" font-weight="bold" fill="#1a1a1a">13 + 14: 12 V, with kit v2.1</text>
+<text x="14" y="2430" font-size="13" font-weight="bold" fill="#1a1a1a">13 + 14: 12 V, with the Power kit</text>
 <text x="14" y="2448" font-size="13" fill="#1a1a1a">path 186, first cut 0.30 m</text>
 <rect x="262" y="2434" width="87.5" height="20" rx="2" fill="#e8ebee" stroke="#444" stroke-width="1.2"/>
 <text x="305.8" y="2449" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">35</text>
@@ -386,7 +386,7 @@
 <rect x="622" y="2434" width="105" height="20" rx="2" fill="#e8ebee" stroke="#444" stroke-width="1.2"/>
 <text x="674.5" y="2449" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">42</text>
 <text x="674.5" y="2428" font-size="13" text-anchor="middle" fill="#1a1a1a">slot 3 → SADDLE</text>
-<text x="14" y="2478" font-size="13" font-weight="bold" fill="#1a1a1a">13 + 14: 12 V, without kit v2.1</text>
+<text x="14" y="2478" font-size="13" font-weight="bold" fill="#1a1a1a">13 + 14: 12 V, without the Power kit</text>
 <text x="14" y="2496" font-size="13" fill="#1a1a1a">path 211, first cut 0.35 m</text>
 <rect x="262" y="2482" width="87.5" height="20" rx="2" fill="#e8ebee" stroke="#444" stroke-width="1.2"/>
 <text x="305.8" y="2497" font-size="13" text-anchor="middle" font-weight="bold" fill="#1a1a1a">35</text>
@@ -429,13 +429,13 @@
 <text x="14" y="2654" font-size="13" font-weight="bold" fill="#1a1a1a">24 to 27: DEC motor → MOT2</text>
 <text x="262" y="2654" font-size="13" fill="#1a1a1a">58 mm, with the wires on the RA motor side, tied to the spacer of the USB adapter. Keep at least 150 mm.</text>
 <text x="14" y="2676" font-size="13" font-weight="bold" fill="#1a1a1a">28 and 29: brake → P3</text>
-<text x="262" y="2676" font-size="13" fill="#1a1a1a">79 mm with kit v2.1, through the window of the cradle. Without this kit: up between the two motors. At least</text>
-<text x="262" y="2693" font-size="13" fill="#1a1a1a">120 mm to open the plate by 60 mm, 135 mm to pull the cradle out by 35 mm.</text>
+<text x="262" y="2676" font-size="13" fill="#1a1a1a">79 mm with the Power kit, through the window of the cradle. Without this kit: up between the two motors.</text>
+<text x="262" y="2693" font-size="13" fill="#1a1a1a">At least 120 mm to open the plate by 60 mm, 135 mm to pull the cradle out by 35 mm.</text>
 <text x="14" y="2715" font-size="13" font-weight="bold" fill="#1a1a1a">30: GPS antenna → JP1</text>
 <text x="262" y="2715" font-size="13" fill="#1a1a1a">75 mm, everything stays on the top plate.</text>
 <text x="14" y="2737" font-size="13" font-weight="bold" fill="#1a1a1a">31: Wi-Fi antenna → module</text>
 <text x="262" y="2737" font-size="13" fill="#1a1a1a">130 mm at most, out of 150, along main frame B, then between the terminals of the two motors. Tie it</text>
 <text x="262" y="2754" font-size="13" fill="#1a1a1a">under the top plate, at least 8 mm from the DEC belt, which turns just below.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Where the cables go in the mount</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Simplified section of the 3D model, home position, kits v2.1 and v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Simplified section of the 3D model, home position, the Power and Saddle kits.</text>
 </svg>

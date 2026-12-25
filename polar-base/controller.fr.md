@@ -1,8 +1,8 @@
-# Kit v2.4 – boîtier de commande et câblage du kit moteurs
+# Base polaire – boîtier de commande et câblage du kit moteurs
 
 *[In English](controller.md) · [Tous les kits](../kits/README.fr.md)*
 
-Le kit moteurs de la [base v2.4](README.fr.md) est une option. À la main, la base fonctionne sans rien de tout cela. Cette page décrit la moitié électrique du kit : une carte du commerce commande les deux moteurs, azimut et altitude. La carte est une **FYSETC E4** (processeur ESP32 et drivers TMC2209, les circuits qui alimentent les moteurs). Elle est dans un boîtier imprimé, sanglé sur un pied du trépied. Trois fins de course (de petits interrupteurs à levier) sur la base sont censés couper le 12 V des moteurs avant la butée en métal. KStars et N.I.N.A. lui parlent par USB ou par Wi-Fi : KStars avec son pilote OAPA, N.I.N.A. avec l'extension Three Point Polar Alignment (TPPA).
+Le kit moteurs de la [base polaire](README.fr.md) est une option. À la main, la base fonctionne sans rien de tout cela. Cette page décrit la moitié électrique du kit : une carte du commerce commande les deux moteurs, azimut et altitude. La carte est une **FYSETC E4** (processeur ESP32 et drivers TMC2209, les circuits qui alimentent les moteurs). Elle est dans un boîtier imprimé, sanglé sur un pied du trépied. Trois fins de course (de petits interrupteurs à levier) sur la base sont censés couper le 12 V des moteurs avant la butée en métal. KStars et N.I.N.A. lui parlent par USB ou par Wi-Fi : KStars avec son pilote OAPA, N.I.N.A. avec l'extension Three Point Polar Alignment (TPPA).
 
 <img src="pictures/box-open.png" width="760" alt="Le boîtier ouvert : carte E4, relais dans son support sous deux serre-câbles, ventilateur sous le couvercle. Sur le petit côté, les prises moteur rondes AZ et ALT, l'interrupteur général et le presse-étoupe. Sur le grand côté, le bouton START et la prise END">
 
@@ -115,8 +115,8 @@ Les prix sont des **estimations, pas des devis**, en EUR TTC, pour un kit. « Vu
 
 | Pièce | Fichier | Sur le plateau |
 |---|---|---|
-| P13, boîtier | [STEP](step/HEMY2.4%20-%20Controller%20box.step) · [STL](stl/HEMY2.4%20-%20Controller%20box.stl) | fond en bas |
-| P14, couvercle | [STEP](step/HEMY2.4%20-%20Controller%20lid.step) · [STL](stl/HEMY2.4%20-%20Controller%20lid.stl) | **face extérieure en bas**, comme dans le fichier |
+| P13, boîtier | [STEP](step/HEMY%20Polar%20Base%20-%20Controller%20box.step) · [STL](stl/HEMY%20Polar%20Base%20-%20Controller%20box.stl) | fond en bas |
+| P14, couvercle | [STEP](step/HEMY%20Polar%20Base%20-%20Controller%20lid.step) · [STL](stl/HEMY%20Polar%20Base%20-%20Controller%20lid.stl) | **face extérieure en bas**, comme dans le fichier |
 
 - Taille : 180 × 89 mm, 113 mm avec les pattes de sangle, 38,4 mm de haut avec le couvercle. Il tient sur une Ultimaker 2, S7 ou S8.
 - PETG, ou ASA si le boîtier reste au soleil. Couches de 0,2 mm, 6 parois de 0,4 mm, **sans support**. Pas de carbone ni de métal dans le filament : l'antenne Wi-Fi est derrière la paroi.
@@ -178,7 +178,7 @@ Les prix sont des **estimations, pas des devis**, en EUR TTC, pour un kit. « Vu
 
 1. Collez deux bandes de mousse au dos du boîtier, en travers. Elles le tiennent sur le pied et laissent les fentes d'air libres.
 2. Posez-le sur un pied, **prises en haut et USB en bas**, couvercle vers l'extérieur. Passez les deux sangles dans les pattes et autour du pied.
-3. Pas sur le pied tourné vers le pôle : le contrepoids du kit v2.6 est au-dessus. Vérifiez que le télescope n'atteint jamais le boîtier.
+3. Pas sur le pied tourné vers le pôle : le contrepoids du kit Contrepoids est au-dessus. Vérifiez que le télescope n'atteint jamais le boîtier.
 4. Laissez une boucle dans chaque câble de moteur. Faites pareil avec les deux câbles des fins de course. La prise du moteur d'altitude regarde vers l'ouest, celle du moteur d'azimut vers le nord. La fiche du moteur d'altitude et son coude peuvent dépasser de 10 mm au plus : attachez le câble vers le bas, le long du moteur. Aucun câble ne doit tirer à 20° ni à 65° de latitude, ni aux deux bouts de la course d'azimut. Les câbles ne sont pas dessinés dans le modèle 3D.
 5. Le boîtier **ne résiste pas à la pluie**. Rentrez-le avec la monture.
 
@@ -570,4 +570,4 @@ Tout est **calculé, compilé et simulé, jamais essayé sur une carte**. La [pa
 - Relais : fiches techniques Hongfa HFV4, Panasonic CB et TE F4 A. Diode sur la bobine d'un relais : note d'application TE 13C3311.
 - Broches, résistances et alimentation USB d'une V1.0 : schéma « FYSETC E4_V1.0 SCH » dans le dossier `hardware` de la page du fabricant ci-dessus.
 - GX12 : https://www.olimex.com/Products/Components/Connectors/CONNECTOR-GX12-4/ (trou de 12 mm, 5 A).
-- Couple, rapports, limites, zone morte, prix : calcul de conception de la base v2.4, dans [`params.py`](cad/params.py). Fins de course : [`end_switches.py`](cad/end_switches.py). Pas, courants et chaleur : notre propre calcul.
+- Couple, rapports, limites, zone morte, prix : calcul de conception de la base polaire, dans [`params.py`](cad/params.py). Fins de course : [`end_switches.py`](cad/end_switches.py). Pas, courants et chaleur : notre propre calcul.

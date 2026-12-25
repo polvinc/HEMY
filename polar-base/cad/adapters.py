@@ -1,4 +1,4 @@
-"""HEMY v2.4 alt/az base: two optional interface parts, with their dimensions.
+"""HEMY Polar Base: two optional interface parts, with their dimensions.
 
 DESIGNED AND CALCULATED ONLY, NEVER BUILT OR TESTED. A qualified person must check the design before anybody makes
 or uses it.
@@ -49,7 +49,7 @@ M6_SADDLE = ((19, 19), (-19, 19), (19, -19), (-19, -19), (17.5, 0), (-17.5, 0))
 W_BAR, H_BAR, L_BAR, ANGLE = 44.0, 15.0, 110.0, 15.0  # wide side down, flanks 15 deg from the vertical
 M5_BAR = p.M5_FL[2:]  # four of the six flange screws. The other two would cut the flanks
 D_M5, D_CB5, H_CB5 = 5.5, 9.5, 5.5  # M5 x 16: 6.5 mm in the flange, never more
-M6_BAR, H_CB6B = (26.87, 0.0), 6.2  # one more screw M6 x 16, only for the v2.1 flange
+M6_BAR, H_CB6B = (26.87, 0.0), 6.2  # one more screw M6 x 16, only for the flange of the Power kit
 X_STOP = 49.5  # M5 button-head stop screws under the bar ends
 
 

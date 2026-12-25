@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the saddle USB-C board (kit v2.2) from scratch.
+"""Rebuild the saddle USB-C board (Saddle kit) from scratch.
 
 PROTOTYPE: this board has never been made or tested.
 
@@ -282,10 +282,10 @@ gnd_zone(F_Cu); gnd_zone(B_Cu)
 # ---------------------------------------------------------------- silkscreen
 for s, y in (("BRAID", -40.15), ("GND", -38), ("D+", -36), ("D-", -34), ("+5V", -32)):
     board.Add(text(board, s, (-9.35, y), F_SilkS, just="left"))
-for s, y in (("SADDLE USB", -32.0), ("HEMY v2.x", -33.15), ("- prototype", -34.3)):
+for s, y in (("SADDLE USB", -32.0), ("HEMY", -33.15), ("- prototype", -34.3)):
     board.Add(text(board, s, (3.0, y), F_SilkS))
 board.Add(text(board, "K", (11.05, -40.25), F_SilkS))
-for s, x, y in (("SADDLE USB-C  rev A", -0.5, -35.5), ("HEMY v2.x - prototype", -0.5, -36.8),
+for s, x, y in (("SADDLE USB-C  rev A", -0.5, -35.5), ("HEMY - prototype", -0.5, -36.8),
              ("NOT TESTED", 3.8, -38.05), ("5 V ONLY, NO 12 V", 1.0, -39.3)):
     board.Add(text(board, s, (x, y), B_SilkS, mirror=True))
 for s, y in (("P1", -40), ("P2", -38), ("P3", -36), ("P4", -34), ("P5", -32)):
@@ -293,7 +293,7 @@ for s, y in (("P1", -40), ("P2", -38), ("P3", -36), ("P4", -34), ("P5", -32)):
 
 # ---------------------------------------------------------------- title block, fill, save
 tb = board.GetTitleBlock()
-tb.SetTitle("Saddle USB-C board, kit v2.2"); tb.SetRevision("A"); tb.SetDate("2026-12-23")
+tb.SetTitle("Saddle USB-C board, Saddle kit"); tb.SetRevision("A"); tb.SetDate("2026-12-23")
 tb.SetComment(0, "PROTOTYPE: never made, never tested")
 board.BuildConnectivity()
 pcbnew.SaveBoard(PCB, board)

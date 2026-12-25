@@ -1,6 +1,6 @@
-# Boards of kit v2.5 – home sensors
+# Boards of the Homing kit – home sensors
 
-One small panel for the [v2.5 homing kit](../README.md). It holds **two identical boards**, one per axis, that you break apart. One panel is enough for a mount.
+One small panel for the [Homing kit](../README.md). It holds **two identical boards**, one per axis, that you break apart. One panel is enough for a mount.
 
 > [!IMPORTANT]
 > **Prototype: never made, never tested.** The wiring, the design rules and the voltage levels were checked on the files only.

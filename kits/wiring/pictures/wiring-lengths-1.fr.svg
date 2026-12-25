@@ -137,13 +137,13 @@
 <text x="26" y="476" font-size="14" fill="#1a1a1a">Fils de la bride (5 et 6) : ruban blanc à 40 mm du bout du tube AD, accepté de 39 à 41 mm. Fils de la platine (13 et 14) : ruban jaune à</text>
 <text x="26" y="494" font-size="14" fill="#1a1a1a">43 mm du bout du tube DEC, accepté de 42 à 44 mm. C'est le milieu du ruban qui compte, sur les fils bien droits.</text>
 <circle cx="14" cy="514" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
-<text x="26" y="519" font-size="14" fill="#1a1a1a">Deux repères, pas un : à 42 mm, le fil de la bride passerait à 2,0 mm du disque DEC du kit v2.5. À 41 mm, la paire de la platine n'atteint</text>
-<text x="26" y="537" font-size="14" fill="#1a1a1a">pas la fente 3. Sans le kit v2.5, les mêmes longueurs conviennent.</text>
+<text x="26" y="519" font-size="14" fill="#1a1a1a">Deux repères, pas un : à 42 mm, le fil de la bride passerait à 2,0 mm du disque DEC du kit Home. À 41 mm, la paire de la platine</text>
+<text x="26" y="537" font-size="14" fill="#1a1a1a">n'atteint pas la fente 3. Sans le kit Home, les mêmes longueurs conviennent.</text>
 <circle cx="14" cy="557" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="26" y="562" font-size="14" fill="#1a1a1a">Comptez les fentes à partir des arbres : la fente 1 est la plus proche des arbres et reste vide. Les numéros sont gravés sur l'écran.</text>
 <circle cx="14" cy="582" r="3" fill="#c26a00" stroke="#c26a00" stroke-width="1.4"/>
 <text x="26" y="587" font-size="14" fill="#1a1a1a">Un ruban n'arrive pas à la fente ? Ne tirez pas dessus : contrôlez les 10 mm du berceau et la place du ruban.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Longueurs 1 : le mou des fils et le collier B</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Vu de la plaque latérale A, à l'échelle. Formes calculées pour des fils de 3 mm, kits v2.1 et</text>
-<text x="14" y="76" font-size="14" fill="#4a4f55">v2.2.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Conçu et calculé, jamais construit ni essayé. Vu de la plaque latérale A, à l'échelle. Formes calculées pour des fils de 3 mm, kits</text>
+<text x="14" y="76" font-size="14" fill="#4a4f55">Alimentation et Platine.</text>
 </svg>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Talk to the HEMY v2.4 polar base from a PC, by USB or by Wi-Fi. Python 3 only, nothing to install.
+"""Talk to the HEMY Polar Base from a PC, by USB or by Wi-Fi. Python 3 only, nothing to install.
 
   python3 hemy_base.py --port /dev/cu.usbserial-10 status
   python3 hemy_base.py --host hemy-base-a1b2c3.local middle 48.5

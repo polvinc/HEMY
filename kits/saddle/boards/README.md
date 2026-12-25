@@ -1,6 +1,6 @@
-# Boards of kit v2.2 – saddle
+# Boards of the Saddle kit – saddle
 
-Two small boards for the connector drawer of the [v2.2 saddle](../README.md), described on this page.
+Two small boards for the connector drawer of the [new saddle](../README.md), described on this page.
 
 A third one, the [link board](linkboard/README.md), goes on the main board in place of the USB adapter PCB09. It has its own page.
 

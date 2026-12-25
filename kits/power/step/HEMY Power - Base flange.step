@@ -8,7 +8,7 @@ DATA;
 #1=APPLICATION_CONTEXT('shapes of mechanical parts');
 #2=APPLICATION_PROTOCOL_DEFINITION('international standard','ap242_managed_model_based_3d_engineering',2014,#1);
 #3=PRODUCT_CONTEXT('',#1,'mechanical');
-#4=PRODUCT('Bride d\X2\0027\X0\accouplement v2.1','Bride d\X2\0027\X0\accouplement v2.1','',(#3));
+#4=PRODUCT('Bride d\X2\0027\X0\accouplement','Bride d\X2\0027\X0\accouplement','',(#3));
 #5=PRODUCT_DEFINITION_FORMATION('1','',#4);
 #6=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
 #7=PRODUCT_DEFINITION('as built','',#5,#6);

@@ -1,8 +1,8 @@
-# Firmware of the motorized polar base (kit v2.4)
+# Firmware of the motorized Polar Base
 
 *[En français](README.fr.md) · [Guide of the controller box](../controller.md) · [KStars guide](../../kstars/README.md)*
 
-This firmware turns the two motors of the [v2.4 base](../README.md). It runs on a FYSETC E4 board (ESP32, two TMC2209 drivers). KStars and N.I.N.A. talk to it by USB or Wi-Fi.
+This firmware turns the two motors of the [Polar Base](../README.md). It runs on a FYSETC E4 board (ESP32, two TMC2209 drivers). KStars and N.I.N.A. talk to it by USB or Wi-Fi.
 
 > [!IMPORTANT]
 > **Compiled and simulated, never run on a real board.** It was tried on a computer, with the real driver of KStars 3.8.6. Do the [first power-up](../controller.md#first-power-up-without-load) with the motors on the table.

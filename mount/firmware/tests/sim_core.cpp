@@ -110,7 +110,7 @@ void digitalWrite(uint8_t p, uint8_t v) {
 int digitalRead(uint8_t p) {
   if (p >= 64) return 0;
   if (pinForce[p]) return pinForce[p] - 1;
-  if (opt.homeSensors) { if (p == 2) return axDeg(0) >= 0; if (p == 33) return axDeg(1) < 0; }   // kit v2.5: the polarity that Config.h expects, not a proof of the wiring
+  if (opt.homeSensors) { if (p == 2) return axDeg(0) >= 0; if (p == 33) return axDeg(1) < 0; }   // Homing kit: the polarity that Config.h expects, not a proof of the wiring
   return pinVal[p];
 }
 int analogRead(uint8_t) { return 512; }

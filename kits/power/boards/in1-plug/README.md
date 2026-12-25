@@ -1,4 +1,4 @@
-# IN1 plug board for kit v2.1
+# IN1 plug board for the Power kit
 
 > [!IMPORTANT]
 > **Prototype: never made, never tested.** Everything here was calculated or checked on the files and on the 3D model. Do the [measurements](../../in1-plug.md#measure-first) before you order.

@@ -20,7 +20,7 @@ G=$TMP/g; mkdir "$G"
 "$CLI" pcb export drill --format excellon --drill-origin plot --excellon-separate-th --excellon-units mm -o "$G/" $B > /dev/null
 rm -f "$G"/*.gbrjob
 cat > "$G/fabrication.txt" <<T
-Saddle USB-C board, kit v2.2, rev A. PROTOTYPE: never made, never tested.
+Saddle USB-C board, Saddle kit, rev A. PROTOTYPE: never made, never tested.
 2 layers, finished thickness 1.0 mm (not 1.6), 35 um copper, FR-4, 24.0 x 17.6 mm over all.
 Smallest track and gap 0.20 mm, smallest hole 0.30 mm. Plated slots 0.6 x 1.4 and 0.6 x 1.7 mm.
 The slots end 0.58 mm from the board edge: ask the board maker to confirm. Inner corners of the outline: radius 1.0 mm.

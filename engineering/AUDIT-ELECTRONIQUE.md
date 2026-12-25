@@ -6,7 +6,7 @@ Fait le 24/12/2026 sur la branche `dev` (f36736a). **Tout est lu dans les fichie
 
 - **La carte principale et la carte frein marchent sur le papier, mais trois points touchent à la sécurité ou à la fiabilité :** la mémoire sans masse, le frein AD qui s'ouvre quand sa commande manque, et l'entrée 12 V non protégée. Tous les trois étaient déjà connus. Aucune carte corrigée n'existe.
 - **Un défaut nouveau dépend de la version des drivers TMC5160.** La liste des pièces ne dit pas laquelle acheter.
-- **Quatre cartes manquaient pour les kits.** Deux sont réunies dans la [carte de liaison](../kits/saddle/boards/linkboard/README.md), dessinée le 25/12/2026, jamais fabriquée : l'adaptateur USB du v2.2 et le raccordement des capteurs du v2.5. **Il en manque encore deux :** la commande du kit v2.4 et une petite carte d'entrée pour le v2.1.
+- **Quatre cartes manquaient pour les kits.** Deux sont réunies dans la [carte de liaison](../kits/saddle/boards/linkboard/README.md), dessinée le 25/12/2026, jamais fabriquée : l'adaptateur USB du kit Platine et le raccordement des capteurs du kit Home. **Il en manque encore deux :** la commande de la base polaire et une petite carte d'entrée pour le kit Alimentation.
 - **Les cinq cartes KiCad des kits passent le contrôle des règles de dessin sans erreur,** mais aucune n'a de schéma.
 
 ## 2. Ce qui a été contrôlé
@@ -29,7 +29,7 @@ Fait le 24/12/2026 sur la branche `dev` (f36736a). **Tout est lu dans les fichie
 |---|---|---|---|---|
 | E1 | **Mémoire FRAM U11 : la broche 4 (VSS, la masse) n'est reliée à rien** | Une mauvaise lecture au démarrage peut effacer les réglages | Pont de soudure entre les broches 3 et 4 | Connu (S4), confirmé par la datasheet et les Gerbers |
 | E2 | **Frein AD : il s'ouvre quand sa commande manque.** Sur la carte frein, R8 tire l'entrée du DRV103 vers « ouvert » dès que Q1 n'est plus commandé | Le frein s'ouvre au démarrage, avec un Teensy absent ou vierge, **et si le contact `M1_ENA` du petit connecteur se coupe** | 1,5 à 2,2 kΩ entre les broches 1 et 3 de P1, **sur la carte frein**. Jamais la broche 2. Cette place couvre aussi le contact coupé. Calculé : 2,5 à 2,7 V sur `M1_ENA`, assez pour bloquer le frein et couper le driver | Démarrage connu (S5). Contact coupé : **nouveau** |
-| E3 | **Aucune protection contre l'inversion de polarité.** Le schéma s'intitule « Power reverse protection », mais le DPS1135 ne supporte pas moins de −0,3 V : il bloque un *courant* inverse, pas une *tension* inverse | Une alimentation inversée peut détruire la carte | Kit v2.1, ou diode idéale sur le câble | Connu (S9). Titre trompeur : **nouveau** |
+| E3 | **Aucune protection contre l'inversion de polarité.** Le schéma s'intitule « Power reverse protection », mais le DPS1135 ne supporte pas moins de −0,3 V : il bloque un *courant* inverse, pas une *tension* inverse | Une alimentation inversée peut détruire la carte | Kit Alimentation, ou diode idéale sur le câble | Connu (S9). Titre trompeur : **nouveau** |
 | E4 | **Pas de condensateur à l'entrée.** La datasheet demande au moins 10 µF | Pointe de tension au branchement | 100 µF 35 V **et** 10 µF, jamais la céramique seule | Connu (S9) |
 | E5 | **Adaptateur USB PCB2_1 : le fichier d'avril 2025, sans masse, est toujours dans le dossier principal.** Le bon, de mars, est rangé dans `old/` | On commande facilement le mauvais | Échanger les deux fichiers | Masse connue. Rangement à corriger |
 
@@ -60,23 +60,23 @@ HEMY relie cette broche au Teensy (réseaux `M1_M4` et `M2_M4`, broches 32 et 26
 | E12 | Sorties `DIAG` des drivers non reliées : un décrochage ou une surchauffe passe inaperçu, et le frein reste ouvert | À relier |
 | E13 | Bouton de programmation du Teensy (broche 11) non câblé | Connu |
 | E14 | Deux prises USB en parallèle, sans commutateur : la prise de la carte ne marche plus avec le faisceau de platine | Connu. Le mode 12 Mbit/s contourne le problème, jamais essayé. La [carte de liaison](../kits/saddle/boards/linkboard/README.md) le supprime, par calcul : jamais fabriquée |
-| E15 | USB sans condensateur ni écrêteur sur le 5 V ; ancienne platine PCB5_2 sans aucune protection contre l'électricité statique | La carte USB v2.2 corrige la platine. **Nouveau** pour la carte principale |
+| E15 | USB sans condensateur ni écrêteur sur le 5 V ; ancienne platine PCB5_2 sans aucune protection contre l'électricité statique | La carte USB du kit Platine corrige la platine. **Nouveau** pour la carte principale |
 | E16 | IN1 : connecteur au pas de 2,54 mm, sans détrompeur ni verrou, jusqu'à 3 A. La même fiche entre dans U13 et H2, donc vers le Teensy | Connu. La [carte-fiche IN1](../kits/power/boards/in1-plug/README.md) le supprime, par calcul : jamais fabriquée |
-| E17 | Ancienne platine et ancienne bride : pistes de 1 mm, sortie sans fusible, +12 V voisin de D+ et D− | Connu (S10), traité par v2.1 et v2.2 |
+| E17 | Ancienne platine et ancienne bride : pistes de 1 mm, sortie sans fusible, +12 V voisin de D+ et D− | Connu (S10), traité par les kits Alimentation et Platine |
 
 ## 4. Les cartes qui manquent pour les kits
 
 | Kit | Cartes présentes | Ce qui manque |
 |---|---|---|
-| v2.1 | Carte à fusibles, fusible d'entrée, et depuis le 25/12/2026 carte-fiche IN1 (C) | Rien |
-| v2.2 | 12 V, USB-C | **Adaptateur USB** (B) : le kit reprend celui de la v2.0 |
-| v2.3 | – | Rien |
-| v2.4 | **aucune** | **Carte de commande** (A) |
-| v2.5 | Capteur optique | **Raccordement sur H1** (B) |
-| v2.6 | – | Rien |
+| Kit Alimentation | Carte à fusibles, fusible d'entrée, et depuis le 25/12/2026 carte-fiche IN1 (C) | Rien |
+| Kit Platine | 12 V, USB-C | **Adaptateur USB** (B) : le kit reprend celui de la v2.0 |
+| Kit Silence | – | Rien |
+| Base polaire | **aucune** | **Carte de commande** (A) |
+| Kit Home | Capteur optique | **Raccordement sur H1** (B) |
+| Kit Contrepoids | – | Rien |
 | Toutes | – | **Carte principale et carte frein corrigées** (D) ; raquette (E) |
 
-### A. Carte de commande du kit v2.4 — le plus gros manque
+### A. Carte de commande de la base polaire — le plus gros manque
 
 Aujourd'hui : une FYSETC E4 du commerce, un relais automobile, une diode, une résistance, un fusible réarmable, un bouton et une vingtaine de liaisons à la main.
 
@@ -86,12 +86,12 @@ Aujourd'hui : une FYSETC E4 du commerce, un relais automobile, une diode, une r�
 
 **Carte proposée :** module ESP32, deux supports pour drivers TMC2209 du commerce, relais et circuit START sur la carte, lecture séparée des trois fins de course, protection d'inversion, fusible 3 A, sortie ventilateur, connecteurs à détrompeur. Garder les broches de l'E4 attendues par OAPA 1.3.7, pour que le firmware public reste utilisable. La coupure du 12 V doit rester matérielle, sans passer par l'ESP32.
 
-### B. Carte de liaison, pour les kits v2.2 et v2.5
+### B. Carte de liaison, pour les kits Platine et Home
 
 Deux besoins au même endroit : U13 (USB) et H1 (capteurs) sont à **3,8 mm** l'un de l'autre.
 
-- v2.2 : l'adaptateur PCB09 a une masse douteuse selon le fichier, et son câble est soudé. Pour sortir le tiroir, il faut dessouder.
-- v2.5 : six fils à souder sur des pastilles au pas de 1,27 mm.
+- Kit Platine : l'adaptateur PCB09 a une masse douteuse selon le fichier, et son câble est soudé. Pour sortir le tiroir, il faut dessouder.
+- Kit Home : six fils à souder sur des pastilles au pas de 1,27 mm.
 
 **Place vérifiée dans FreeCAD le 24/12/2026 : elle entre, mais pas dans la forme de l'adaptateur actuel.** Gabarit de 31,6 × 11,4 mm (la carte dessinée ensuite fait 31,6 × 11,9 mm), à la même hauteur que PCB09, essayé avec les modèles 3D des connecteurs JST. Tout est calculé, rien n'est mesuré sur une monture.
 
@@ -99,7 +99,7 @@ Deux besoins au même endroit : U13 (USB) et H1 (capteurs) sont à **3,8 mm** l'
 |---|---|---|
 | moteur DEC | 0,15 mm | 0,75 mm |
 | driver DEC | **0** : 0,15 mm de recouvrement | 0,66 mm |
-| support du capteur DEC (v2.5) | 1,2 mm | 1,8 mm |
+| support du capteur DEC (kit Home) | 1,2 mm | 1,8 mm |
 | poulie et courroie DEC, qui tournent | – | 2,7 mm sous la fiche du capteur la plus proche |
 | ouverture de la plaque supérieure de 6 cm | passe | passe, 0,8 mm au plus juste (la vis de fixation, comme aujourd'hui) |
 
@@ -112,7 +112,7 @@ Deux besoins au même endroit : U13 (USB) et H1 (capteurs) sont à **3,8 mm** l'
 - **À mesurer sur une monture :** la hauteur des drivers au-dessus de la carte principale. Le modèle 3D les dessine sans leurs supports femelles, 8,5 mm trop près de la carte. Le calcul prend 11 mm, d'après la nomenclature et les photos.
 - **Radiateurs des drivers :** à cette hauteur, il reste 4,8 mm entre le circuit du driver et le moteur AD. Les radiateurs de 12 mm du modèle 3D n'entreraient pas. Les photos n'en montrent pas.
 
-### C. Carte d'entrée IN1, pour le kit v2.1
+### C. Carte d'entrée IN1, pour le kit Alimentation
 
 Aujourd'hui, les condensateurs de 100 µF et 10 µF sont soudés en l'air sur le câble, derrière une fiche sans détrompeur qui peut détruire la carte principale si elle est inversée.
 
@@ -128,7 +128,7 @@ Les nouveaux constructeurs commandent encore des cartes avec E1 à E4. À faire 
 - **Frein :** logique inversée, fermé par défaut (E2), et retour de défaut du DRV103 vers le Teensy.
 - **Composants :** quatre puces semblaient en rupture chez JLCPCB le 23/12/2026 (DPS1135, AP63203, SDB628, DRV103H). À revérifier avant de dessiner.
 
-Les propriétaires actuels n'ont pas besoin de changer de carte : les réparations E1 et E2 et le kit v2.1 suffisent.
+Les propriétaires actuels n'ont pas besoin de changer de carte : les réparations E1 et E2 et le kit Alimentation suffisent.
 
 ### E. Raquette
 
@@ -147,9 +147,9 @@ La carte principale a une prise SHC, mais le dépôt n'a ni carte ni programme p
 
 1. **Tout de suite, sur votre monture :** version des drivers (E6), pont sur U11 (E1), résistance sur la carte frein (E2). Puis essai du frein sans télescope.
 2. **Dans le dépôt :** ranger PCB2_1 (E5), préciser la version des drivers dans le BOM, avertir pour la prise SHC (E7), retirer les binaires périmés.
-3. **Carte de liaison (B) puis carte IN1 (C) :** petites, et elles suppriment les soudures les plus délicates des kits v2.1, v2.2 et v2.5.
+3. **Carte de liaison (B) puis carte IN1 (C) :** petites, et elles suppriment les soudures les plus délicates des kits Alimentation, Platine et Home.
 4. **Schémas des cinq cartes existantes**, puis relecture par une personne qualifiée, puis une commande groupée de prototypes.
-5. **Carte de commande v2.4 (A)**, avec son firmware.
+5. **Carte de commande de la base polaire (A)**, avec son firmware.
 6. **Révision de la carte principale et du frein (D)**, après les mesures du point 3 de la section 5.
 
 ## 7. Ce qui n'a pas pu être vérifié

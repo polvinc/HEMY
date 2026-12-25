@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inlet fuse board of kit v2.1 (HEMY v2.x): one 15 A MINI blade fuse, F3, right behind the 12 V inlet - PROTOTYPE, nothing made or tested.
+"""Inlet fuse board of the HEMY Power kit: one 15 A MINI blade fuse, F3, right behind the 12 V inlet - PROTOTYPE, nothing made or tested.
 
 Rebuild (KiCad 10): sh make.sh, or only the board with KiCad's own Python: python3 build.py
 Writes inlet.kicad_pcb, inlet.kicad_pro, inlet.kicad_dru, fp-lib-table, inlet_parts.pretty/ and 3d/.
@@ -174,11 +174,11 @@ def build():
     stackup(); project()                       # KiCad rewrites the project file when it saves: put ours back
 
 def TOP(t):          # in the two strips beside the holder, visible with the fuse in place
-    t('IN', 6.35, 11.75, 1.4, bold=True); t('HEMY v2.1', 11.75, 12.5, .95, bold=True); t('INLET FUSE', 11.75, 11.0, .85)
+    t('IN', 6.35, 11.75, 1.4, bold=True); t('HEMY Power', 11.75, 12.5, .8, bold=True); t('INLET FUSE', 11.75, 11.0, .85)
     t('OUT', 9.15, 1.75, 1.1, bold=True); t('15 A MAX', 3.75, 2.4, .95, bold=True); t('prototype', 3.75, .95, .85)
 
 def BOTTOM(t):
-    t('IN', 6.35, 11.75, 1.4, bold=True); t('HEMY v2.1', 11.75, 12.5, .95, bold=True); t('INLET FUSE', 11.75, 11.0, .85)
+    t('IN', 6.35, 11.75, 1.4, bold=True); t('HEMY Power', 11.75, 12.5, .8, bold=True); t('INLET FUSE', 11.75, 11.0, .85)
     t('15 A', 8, 8.75, 1.1, bold=True); t('MAX', 8, 7.2, 1.1, bold=True)
     t('TAILS MAX', 8, 5.5, .85); t('1.5 mm', 8, 4.2, .9)
     t('OUT', 9.15, 1.75, 1.1, bold=True); t('F3  12 V', 3.75, 2.4, .9, bold=True); t('prototype', 3.75, .95, .85)

@@ -4,10 +4,10 @@ This guide shows how to connect the boards, the motors, the brake, the antennas 
 
 The pin tables come from the schematics and the production files in [mount/boards/gerbers](boards/gerbers). They were not measured on a board. What is not known is marked "to be confirmed".
 
-**With kit v2.1 or v2.2,** follow the [wiring diagram of the kits](../kits/wiring/README.md) ([PDF to print](../kits/wiring/wiring-diagram.pdf)). In French: [schéma de câblage](../kits/wiring/README.fr.md) ([PDF](../kits/wiring/wiring-diagram.fr.pdf)).
+**With the Power or Saddle kit,** follow the [wiring diagram of the kits](../kits/wiring/README.md) ([PDF to print](../kits/wiring/wiring-diagram.pdf)). In French: [schéma de câblage](../kits/wiring/README.fr.md) ([PDF](../kits/wiring/wiring-diagram.fr.pdf)).
 
 > [!WARNING]
-> - Use a **12 V** supply, centre positive. **19 V is the maximum, and 15 V with a [v2.1 or v2.2 kit](../kits/README.md). Never use 24 V.**
+> - Use a **12 V** supply, centre positive. **19 V is the maximum, and 15 V with a [Power or Saddle kit](../kits/README.md). Never use 24 V.**
 > - Nothing protects the input against reversed polarity. Check your supply with a multimeter first.
 > - Always disconnect the supply before you touch a wire. The power switch is not enough: the saddle line stays live when the switch is off.
 > - Never connect or disconnect a motor while the board is powered. It can destroy the driver.
@@ -54,7 +54,7 @@ This view is called "the picture" in the rest of this guide: motor terminals on 
 | 13 | JP1 | U.FL socket, under the Wi-Fi module | GPS antenna |
 | 14 | CN2 | USB-C socket | Computer |
 | – | CN1 | 3.5 mm socket marked "SHC", under the Wi-Fi module, between the DC jack and the USB-C socket | Hand controller, see the [firmware guide](firmware/README.md#hand-controller) |
-| – | H1 | 8 small pads between the two motor terminals | Nothing on v2.0: these are the encoder inputs. Home sensors with [kit v2.5](../kits/homing/README.md#2-solder-the-cables-to-the-main-board) |
+| – | H1 | 8 small pads between the two motor terminals | Nothing on v2.0: these are the encoder inputs. Home sensors with the [Homing kit](../kits/homing/README.md#2-solder-the-cables-to-the-main-board) |
 | – | B1 | Battery holder, on the back | **ML1220 rechargeable** cell |
 
 > [!WARNING]
@@ -180,7 +180,7 @@ Connection:
 2. If you fit the saddle board, put a **3 A fuse** on the + wire between IN1 and the saddle.
 3. Plug the supply into the DC jack of the main board, centre positive.
 
-These fuse values come from a calculation on the tracks of the present boards, which are 1 mm wide. For more current, see the [v2.1 base flange kit](../kits/power/README.md). It is designed but not yet built or tested.
+These fuse values come from a calculation on the tracks of the present boards, which are 1 mm wide. For more current, see the [new base flange kit](../kits/power/README.md). It is designed but not yet built or tested.
 
 **Base flange jack (PCB08).** The jack of this board is connected to two pads of the 6-hole round footprint: pad 1 is +, pad 2 is GND. Pads 3 to 6 are not connected. Two wires go from there to the main board through the hollow RA shaft. The connection used on the main board side, the wire size and the length are to be confirmed. Never feed the base flange jack and the main board jack at the same time.
 
@@ -221,7 +221,7 @@ Build it in this order:
 3. Solder the two power wires to the 2-pin plug of IN1. Insulate each joint with heat-shrink tubing.
 4. Connect the harness to the saddle board. Check the position of pin 1.
 5. Do the multimeter test below, **before** you plug anything into the main board.
-6. Put the cables in a braided sleeve, through the whole hollow shaft. This shaft turns 100 times faster than the axis. By calculation, the cables rub on the edge of its pulley whatever their length, and it can wear them through. Look at the sleeve regularly. The [v2.2 saddle](../kits/saddle/README.md) holds the cables in a fixed tube instead.
+6. Put the cables in a braided sleeve, through the whole hollow shaft. This shaft turns 100 times faster than the axis. By calculation, the cables rub on the edge of its pulley whatever their length, and it can wear them through. Look at the sleeve regularly. The [new saddle](../kits/saddle/README.md) holds the cables in a fixed tube instead.
 7. Fit the saddle board, then pass the adapter and the 2-pin plug through the hollow DEC shaft, one at a time, as in step 11 of the assembly guide.
 
 | Multimeter on "continuity", harness connected to the saddle board only | Expected |
@@ -245,7 +245,7 @@ Then connect the harness to the main board, with the supply unplugged:
 
 ## USB
 
-> This section is for the PCB09 adapter. With the [link board](../kits/saddle/link-board.md) of kits v2.2 and v2.5 (prototype), read its page.
+> This section is for the PCB09 adapter. With the [link board](../kits/saddle/link-board.md) of the Saddle and Homing kits (prototype), read its page.
 
 The USB-C socket of the main board and the one of the saddle share the same wires, without any switch between them.
 
@@ -315,5 +315,5 @@ These points were found in the schematics and production files of version 2.6.5M
 | **No protection against reversed polarity** (S9) | A reversed supply can destroy the board | Check the polarity. Mark your cable |
 | **No capacitor at the input** (S9) | A voltage peak can occur when you plug in the supply, mainly with 19 V | Stay at 12 V. Plug the supply in with the switch off. If you add capacitors near U8, use 100 µF / 35 V electrolytic **and** 10 µF ceramic, never the ceramic one alone |
 | **The saddle outlet has no fuse and ignores the switch** (S10) | A short circuit in the harness is limited only by your supply | 3 A fuse on the harness, 5 A fuse on the supply |
-| **USB adapter PCB09 without ground.** In the file `Gerber_PCB2_1_2025-04-23.zip`, the ground area is missing: the `GND` pad of the cable goes nowhere. The file of March 2025 is right (both read in the files) | With the v2.0 saddle, the USB ground returns through the 12 V wires. With the [v2.2 saddle](../kits/saddle/README.md), the two grounds are separate, and USB should not work | With a multimeter, check for a beep between the `GND` pad and pin 3 of the adapter: the round one at the end of the board, which goes into U13 pin 1. No beep: solder a short insulated wire between the two. Never use pin 1 of the adapter, the square one: it is the +5 V of the USB. Then check that `GND` does not beep with `V.USB` |
+| **USB adapter PCB09 without ground.** In the file `Gerber_PCB2_1_2025-04-23.zip`, the ground area is missing: the `GND` pad of the cable goes nowhere. The file of March 2025 is right (both read in the files) | With the v2.0 saddle, the USB ground returns through the 12 V wires. With the [new saddle](../kits/saddle/README.md), the two grounds are separate, and USB should not work | With a multimeter, check for a beep between the `GND` pad and pin 3 of the adapter: the round one at the end of the board, which goes into U13 pin 1. No beep: solder a short insulated wire between the two. Never use pin 1 of the adapter, the square one: it is the +5 V of the USB. Then check that `GND` does not beep with `V.USB` |
 | **No program button** for the Teensy: that pin is not wired | A Teensy that does not answer cannot be forced into programming mode on this board | See the [troubleshooting](firmware/README.md#troubleshooting) section |

@@ -7,7 +7,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "af5becaf-dd9b-4435-93e4-2015a5635e96")
+		(uuid "56d180d8-a8a2-4382-a22b-84f557bb01ca")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "197c1af0-3836-438d-b8fc-688dbbfa8181")
+		(uuid "baf46640-172c-4c50-a1fa-2c1fd714fb9d")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "a4f15aab-c850-431c-b5ab-b0a9785d42ee")
+		(uuid "24c32898-61b0-4662-8325-67559d72bf22")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "6d56b403-64f9-4ed2-a844-49b420f7a0f2")
+		(uuid "d39d19c7-f19c-4524-8ac5-a855f27e1b66")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -59,7 +59,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "a1bd0cba-e7e5-407a-845e-ba78957ee2a2")
+		(uuid "80babbd4-14b0-4c9a-9613-350d7f44f79e")
 	)
 	(fp_line
 		(start -1.65 4.999999)
@@ -69,7 +69,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "60fc118c-9293-409d-b258-0c08fe67cce1")
+		(uuid "9c0725ff-671b-4681-bd8a-db877dd96bb3")
 	)
 	(fp_line
 		(start 1.65 -1.4)
@@ -79,7 +79,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "818424a1-ab01-43fa-a53c-8f671b032c13")
+		(uuid "cb153248-a5b6-4445-b60a-35f75ee77d6d")
 	)
 	(fp_line
 		(start 1.65 4.999999)
@@ -89,7 +89,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "f4efb989-5a73-4cfe-9651-d280b17c332f")
+		(uuid "6d59a9b3-4a3d-4ddb-9e10-af7570a86bf8")
 	)
 	(pad "1" thru_hole oval
 		(at 0 0)
@@ -99,7 +99,7 @@
 		(remove_unused_layers no)
 		(zone_connect 2)
 		(thermal_bridge_angle 45)
-		(uuid "a99030ea-3012-401e-bcc0-3571371cd4ce")
+		(uuid "346974a7-7b13-499f-9365-032360501bb0")
 	)
 	(pad "2" thru_hole rect
 		(at 0 3.599999)
@@ -109,7 +109,7 @@
 		(remove_unused_layers no)
 		(zone_connect 2)
 		(thermal_bridge_angle 45)
-		(uuid "17eaa3d1-a258-4463-a4b3-64e10d68c8cb")
+		(uuid "befd6465-91a7-4cb6-b4c4-5058c782cafd")
 	)
 	(embedded_fonts no)
 )

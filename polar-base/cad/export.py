@@ -1,4 +1,4 @@
-"""HEMY v2.4 alt/az base: writes every STEP and STL file and the two paper sheets. One command:
+"""HEMY Polar Base: writes every STEP and STL file and the two paper sheets. One command:
 
     python export.py                 # into the repository: polar-base/step, stl and pictures
     python export.py some/folder     # the same tree below another folder, to try
@@ -88,13 +88,13 @@ def main(root):
     for folder in (step, stl, pictures):
         folder.mkdir(parents=True, exist_ok=True)
     for name, make in {**MACHINED, **SHEET}.items():
-        write_step(make(), step / f"HEMY2.4 - {name}.step")
+        write_step(make(), step / f"HEMY Polar Base - {name}.step")
     for name, (make, turn) in PRINTED.items():
         part = make()
-        write_step(part, step / f"HEMY2.4 - {name}.step", exact_edges=False)
-        write_stl(turn * part, stl / f"HEMY2.4 - {name}.stl")
+        write_step(part, step / f"HEMY Polar Base - {name}.step", exact_edges=False)
+        write_stl(turn * part, stl / f"HEMY Polar Base - {name}.stl")
     for name, make in ASSEMBLIES.items():
-        write_step(make(), step / f"HEMY2.4 - {name}.step", exact_edges=False)
+        write_step(make(), step / f"HEMY Polar Base - {name}.step", exact_edges=False)
     latitude_scale.write(pictures)
     sliding_sheet.write(pictures)
     print(f"done in {time.time() - start:.0f} s")

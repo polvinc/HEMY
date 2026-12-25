@@ -2,7 +2,7 @@
 
 `wiring.py` holds one table with every wire, pin, length, tape mark, tie and fuse. It checks this table, then writes the drawings, the two pages and the two PDF files of [kits/wiring/README.md](../README.md).
 
-1. Change a value in the table at the top of `wiring.py`. Never edit the drawings or the pages by hand. The marks and the cuts of the wires that come out of the tubes, and of the leads of the fuse board, are in `BENCH`. In `TIES`, only ties A to D have a letter, as in the v2.1 guide. The guides give no letter to the others: they have a name.
+1. Change a value in the table at the top of `wiring.py`. Never edit the drawings or the pages by hand. The marks and the cuts of the wires that come out of the tubes, and of the leads of the fuse board, are in `BENCH`. In `TIES`, only ties A to D have a letter, as in the Power kit guide. The guides give no letter to the others: they have a name.
 2. Run `python3 kits/wiring/source/wiring.py --check`. It refuses:
    - a wire end without a known pin, or two nets on one pin;
    - a wire too thin for its current or its fuse, or cut too short;
@@ -18,13 +18,13 @@ They show the shape of the wires inside the mount. `SHAPES` holds the outlines o
 
 The third drawing is at true size, on its own sheet of the PDF. Print it at 100 %.
 
-## Sensors of kit v2.5
+## Sensors of the Homing kit
 
-`KIT_V25`, near the top of `wiring.py`, is `True`: the page has the drawing of the sensor cables of kit v2.5. Set it to `False` and run the script again to leave them out. It adds:
+`KIT_HOMING`, near the top of `wiring.py`, is `True`: the page has the drawing of the sensor cables of the Homing kit. Set it to `False` and run the script again to leave them out. It adds:
 
 - one drawing, `wiring-homing`, and one section of the page;
 - wires 41 to 46, with their pins and their multimeter table;
 - the two discs of the kit on the first two length drawings;
 - another label for H1 on the overview and on the main board, and another sentence at the head of the page.
 
-The wires, the lengths and the fuses of kits v2.1 and v2.2 stay the same.
+The wires, the lengths and the fuses of the Power and Saddle kits stay the same.

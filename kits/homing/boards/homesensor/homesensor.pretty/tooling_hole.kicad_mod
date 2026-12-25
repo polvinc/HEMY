@@ -7,7 +7,7 @@
 		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "a55f7b28-7063-4d7f-8a7f-5eeabd0672a3")
+		(uuid "8b8c4af9-2ae7-481a-8bee-288b8f4fa3e1")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17,7 +17,7 @@
 	(property "Value" ""
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "63bc44e1-e70a-4ce9-9659-e32d42788a68")
+		(uuid "9361d899-586b-42d5-a33d-57c021464985")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28,7 +28,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "7bf63413-2e1d-4302-852a-bd0d3e1dab32")
+		(uuid "15997e9c-5c75-4e56-830f-61cf5e090259")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,7 +39,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c41bbafd-f510-4679-91d3-a26c571762ac")
+		(uuid "e86eb10a-1759-4de3-a60a-5a3ca27f8eed")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -57,7 +57,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "bcedc103-99a6-488e-b6cd-fa07a2c52401")
+		(uuid "058d2dd9-bccc-4079-bd17-35f769184fde")
 	)
 	(pad "" np_thru_hole circle
 		(at 0 0)
@@ -65,7 +65,7 @@
 		(drill 1.152)
 		(layers "*.Cu" "*.Mask")
 		(solder_mask_margin 0.148)
-		(uuid "5ee41e5e-19ba-4970-84e3-feb0ca6641e3")
+		(uuid "1d675391-486e-494b-b989-bb6d0d47aedf")
 	)
 	(embedded_fonts no)
 )
