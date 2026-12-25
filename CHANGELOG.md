@@ -33,10 +33,10 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Changed
 
-- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 75 [tests on a simulated mount](software/tests/mount/README.md), of which 60 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
+- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](software/tests/mount/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
   - **a goto to a target that has passed the meridian changes side,** as Ekos expects for its meridian flip. Before, the mount stayed on its side and stopped one hour later (`MFLIP_GOTO_PAST_MERIDIAN`);
   - after a stop at the meridian limit or at the overhead limit, a goto, a park or a move to home may leave the limit. Before, they were all stopped at once. A goto also goes around the 80° limit when its way would pass above it;
-  - **RA no longer turns the wrong way round.** The RA limits are ±180° instead of ±360° on every mount. With ±360°, a sync just after the stop at the meridian limit, then a goto, could turn RA further past the meridian. The firmware now refuses such a turn even if the old limits are still in its memory;
+  - **RA no longer turns the wrong way round.** The RA limits are ±180° instead of ±360° on every mount. With ±360°, a sync just after the stop at the meridian limit, then a goto, could turn RA further past the meridian. The firmware now refuses such a turn even if the old limits are still in its memory. Tracking now stops 12 hours after the meridian too: send the goto again, the mount changes side;
   - a park asked for during a goto or a move is done once the axes have stopped. Before, it was refused without a word, and the mount stayed unparked. A power cut during a park no longer makes the next goto end as a park;
   - a guiding pulse that met a faster move could make an axis run on and ignore the stop: this cannot happen any more, and a late pulse no longer stops a goto;
   - a stop during a park or a move to home leaves tracking off;

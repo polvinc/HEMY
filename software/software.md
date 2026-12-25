@@ -150,7 +150,7 @@ The limits are active as soon as the date and time are known. Before that, nothi
 | Past the meridian, east side | 60 minutes (15°) | `:GXE9#` | `:SXE9,30#` for 30 minutes |
 | Past the meridian, west side | 60 minutes (15°) | `:GXEA#` | `:SXEA,30#` for 30 minutes |
 
-A target that has passed the meridian is reached from the other side of the mount: this is the meridian flip. A goto goes around the overhead limit when its way would pass above it. When tracking has stopped at a limit, a goto or a park may leave it, but not go further. The direction buttons are different: a second press can still move the mount further into the zone above 80°, so look at the tube.
+A target that has passed the meridian is reached from the other side of the mount: this is the meridian flip. A goto goes around the overhead limit when its way would pass above it. Tracking also stops 12 hours after the meridian, for a target near the pole that passes under it (error 6): send the goto again and the mount changes side. When tracking has stopped at a limit, a goto or a park may leave it, but not go further. The direction buttons are different: a second press can still move the mount further into the zone above 80°, so look at the tube.
 
 > [!WARNING]
 > The limits only know the position that the firmware believes. They are wrong if the mount was not in its home position when you reset it. The RA limits (±180° in hour angle) leave 270° on one side of home, where only the meridian limit stops the axis earlier. Watch the cables during the first slews.
