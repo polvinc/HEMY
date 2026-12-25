@@ -34,15 +34,20 @@ bool NonVolatileStorageMB85RC::busy() {
 uint8_t NonVolatileStorageMB85RC::readFromStorage(uint16_t i) {
   while (busy()) {}
 
-  // HEMY: one glitch on the I2C bus read as 0, and a wrong key wipes all the settings: try again, then report it
-  for (int i2cTry = 0; i2cTry < 5; i2cTry++) {
+  // HEMY: one glitch on the I2C bus read as 0, and a wrong key wipes all the settings: try again, then report it.
+  // Only one try while the bus is down, each one may take 17 ms
+  int tries = readFailed ? 1 : 5;
+  for (int i2cTry = 0; i2cTry < tries; i2cTry++) {
     if (i2cTry > 0) delayMicroseconds(200);
     wire->beginTransmission(framAddress);
     wire->write(MSB(i));
     wire->write(LSB(i));
-    if (wire->endTransmission() == 0 && wire->requestFrom(framAddress, (uint8_t)1) == 1) return wire->read();
+    if (wire->endTransmission() == 0 && wire->requestFrom(framAddress, (uint8_t)1) == 1) {
+      readResult(true);
+      return wire->read();
+    }
   }
-  readFault = true;
+  readResult(false);
   return 0;
 }
 

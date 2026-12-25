@@ -619,6 +619,7 @@ void Tasks::updatePriorityRange() {
   // scan for highest priority
   highest_priority = 0;
   for (uint8_t e = 0; e <= highest_task; e++) {
+    if (!allocated[e]) continue;                               // HEMY: as upstream, a removed task is freed memory
     uint8_t p = task[e]->getPriority();
     if (p > highest_priority) highest_priority = p;
   }

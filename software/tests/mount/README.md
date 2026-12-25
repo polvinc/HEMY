@@ -45,7 +45,7 @@ Everything that is built goes to the folder `build`, which git ignores. The sour
 | `sim_core.cpp`, `sim_prefix.h`, `shim/` | the simulator: clock, step pulses, pins, serial ports, FRAM, GPS, motor drivers, and small copies of the Teensy libraries |
 | `web/` | a small test of the command ports of the Smart Web Server |
 
-You can also start the simulator alone and connect KStars to it: `build/new/default --usb 9999`, then a network connection to `127.0.0.1`, port 9999. A wrong option, for example `build/new/default --help`, prints the list of the options. The control port (9990) gives the true angles of the axes (`pos`), and can move a pin, break a home sensor, reset the board and more.
+You can also start the simulator alone and connect KStars to it: `build/new/default --usb 9999`, then a network connection to `127.0.0.1`, port 9999. A wrong option, for example `build/new/default --help`, prints the list of the options. If it starts with an empty memory on a Mac that is very busy, it may show error 15 (settings memory) and refuse the gotos: the clean-up of the memory took too long. Start it again. The control port (9990) gives the true angles of the axes (`pos`), and can move a pin, break a home sensor, reset the board and more.
 
 ## What it cannot show
 

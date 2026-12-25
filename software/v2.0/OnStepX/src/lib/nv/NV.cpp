@@ -145,6 +145,7 @@ void NonVolatileStorage::poll(bool disableInterrupts) {
     if (!delayedCommitEnabled || (long)(millis() - commitReadyTimeMs) >= 0)
       dirtyW = bitRead(cacheStateWrite[cacheIndex/8], cacheIndex%8); else cacheCleanThisPass = false;
     dirtyR = bitRead(cacheStateRead[cacheIndex/8], cacheIndex%8);
+    if (dirtyR && isReadPaused()) { dirtyR = 0; cacheCleanThisPass = false; } // HEMY
     if (dirtyW || dirtyR) { cacheCleanThisPass = false; break; }
   }
 
@@ -169,7 +170,7 @@ void NonVolatileStorage::poll(bool disableInterrupts) {
   } else {
     if (dirtyR) {
       cache[cacheIndex] = readFromStorage(cacheIndex);
-      bitWrite(cacheStateRead[cacheIndex/8], cacheIndex%8, 0);
+      if (!readFailed) bitWrite(cacheStateRead[cacheIndex/8], cacheIndex%8, 0); // HEMY: read it again later
     }
   }
 
@@ -205,6 +206,16 @@ bool valid() {
   return true;
 }
 
+// HEMY
+void NonVolatileStorage::readResult(bool success) {
+  if (!success) {
+    readFault = true;
+    readFailedTime = millis();
+    if (!readFailed) firstFailedTime = readFailedTime;
+  }
+  readFailed = !success;
+}
+
 void NonVolatileStorage::ignoreCache(bool state) {
   readAndWriteThrough = state;
 }
@@ -218,7 +229,7 @@ uint8_t NonVolatileStorage::readFromCache(uint16_t i) {
     
     // store and mark as clean
     cache[i] = j;
-    bitWrite(cacheStateRead[i/8], i%8, 0);
+    if (!readFailed) bitWrite(cacheStateRead[i/8], i%8, 0);    // HEMY: read it again later
 
     return j;
   } else return cache[i];

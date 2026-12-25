@@ -66,8 +66,8 @@ class Limits {
     // true if an above overhead limit
     bool isAboveOverhead() { return error.altitude.max; }
 
-    // HEMY: called when a goto starts at hour angle h, beyond a limit it may move as long as it does not go further
-    void leave(double h);
+    // HEMY: called when a goto starts at hour angle h and altitude a, beyond a limit it may move as long as it does not go further
+    void leave(double h, double a);
 
     // return general error code
     uint8_t errorCode();
@@ -97,6 +97,7 @@ class Limits {
 
     bool leaving = false;                  // HEMY
     double leavingH = 0.0;
+    double leavingA = 0.0;
 
     bool limitsEnabled = false;
     LimitsError error;

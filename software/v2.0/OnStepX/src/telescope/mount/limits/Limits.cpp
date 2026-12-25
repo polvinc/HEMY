@@ -238,17 +238,18 @@ uint8_t Limits::errorCode() {
     if (error.limit.axis2.max) return (uint8_t)ERR_ALT_MAX;
   }
   if (error.meridian.east || error.meridian.west) return (uint8_t)ERR_MERIDIAN;
-  if (initError.nv || initError.value) return (uint8_t)ERR_NV_INIT;
+  if (initError.nv || initError.value || nv.isNotAnswering()) return (uint8_t)ERR_NV_INIT; // HEMY: also shown when the memory fails in use, gotos still work then
   if (home.failed) return (uint8_t)ERR_LIMIT_SENSE;            // HEMY: a home sensor was not found. Before the GPS error, which would hide it
   if (initError.tls) return (uint8_t)ERR_SITE_INIT;
   if (initError.weather) return (uint8_t)ERR_WEATHER_INIT;
   return ERR_NONE;
 }
 
-// HEMY: called when a goto starts at hour angle h, beyond a limit it may move as long as it does not go further
-void Limits::leave(double h) {
+// HEMY: called when a goto starts at hour angle h and altitude a, beyond a limit it may move as long as it does not go further
+void Limits::leave(double h, double a) {
   leaving = true;
   leavingH = h;
+  leavingA = a;
 }
 
 // HEMY: true if a goto that started beyond a RA limit may still move at hour angle h
@@ -488,7 +489,8 @@ void Limits::poll() {
     if (error.altitude.max) stopAxis2(GA_FORWARD);
   } else {
     if (!lastError.altitude.min && error.altitude.min) stop();
-    if (!lastError.altitude.max && error.altitude.max) stop();
+    if (!lastError.altitude.max && error.altitude.max) stop(); else
+    if (leaving && error.altitude.max && current.a > leavingA + degToRad(0.5)) stop(); // HEMY: a goto that started above the limit goes higher
   }
 
   // if first time breaking a meridian or min/max limit stop all guides

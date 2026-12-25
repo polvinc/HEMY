@@ -6,7 +6,7 @@
   run_tests.py --compare REF    run them also on the firmware of a git revision, to show which tests fail there
   run_tests.py --list           names of the tests
 The exit code is 0 only if every test gives the expected result."""
-import argparse, concurrent.futures, io, json, os, re, shutil, signal, socket, subprocess, sys, tarfile, tempfile, time
+import argparse, concurrent.futures, io, json, math, os, re, shutil, signal, socket, subprocess, sys, tarfile, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build")
@@ -398,6 +398,40 @@ def fram_bad_settings(m):
     m.power_cut()
     check(e == 15, "error %d, 15 expected" % e)
     check(open(m.nv, "rb").read() == before, "the memory was written")
+@case(4, "a longer glitch while the key is read: the settings are read, and gotos work")
+def fram_long_glitch(m):
+    saved_site(m)
+    m.power_on(3600, "--nv-fault", "0,7,5")
+    m.client()
+    e = m.error()
+    r = m.goto(40, 20)
+    check(m.ask(":GM#") == "MyPlace" and e != 15 and r == "0", "site %s, error %d, goto %s" % (m.ask(":GM#"), e, r))
+def bus_stuck(m, move, rate):
+    """the I2C bus gets stuck during a move at full speed: the stop command must still work, and the error is shown"""
+    m.client()
+    m.place(75, 0)
+    move()
+    m.wait(6)
+    m.set_speed(1)                                             # the time that the bus takes away from the main loop is real time
+    m.control("i2c 0")
+    m.wait(3)
+    check(abs(m.rates(0.5)[0]) > rate, "test setup: no move")
+    a = m.axes()[0]
+    m.send(":Q#")
+    m.wait(6)
+    b = m.axes()[0]
+    check(abs(b - a) < 4 and abs(m.rates(0.5)[0]) < 30, "turned %.1f degrees after the stop" % abs(b - a))
+    m.set_speed(20)
+    m.wait(25)
+    check(m.error() == 15, "the mount does not say that its memory fails, status %s" % m.status())
+    m.control("i2c 1")
+    m.wait(15)
+    check(m.error() == 0, "the error stays, status %s" % m.status())
+    check(m.goto(60, 10) == "0" and m.settled(), "no goto after the fault")
+@case(4, "memory bus stuck during a move by hand: stop works, the error is shown, all works again after it")
+def bus_stuck_move(m): bus_stuck(m, lambda: m.send(":R9#:Mw#"), 3000)
+@case(4, "memory bus stuck during a goto: the same")
+def bus_stuck_goto(m): bus_stuck(m, lambda: m.goto(-10, 0), 3000)
 @case(4, "an empty memory gets the default settings", guard=True)
 def fram_empty(m):
     m.power_cut()
@@ -417,6 +451,28 @@ def park_here(m, ha=60, dec=60):
     m.client()
     m.place(ha, dec)
     check(m.num(":hQ#") == "1", "park position refused")
+@case(3, "a goto that fails to start does not start tracking after a stop", "switch")
+def goto_that_fails_no_tracking(m):
+    m.control("pin 6 0")
+    m.wait(1)
+    m.client()
+    m.place(30, 20)
+    for i in range(8):
+        m.send(":hC#")
+        m.wait(3)
+        m.send(":Q#")
+        check(m.settled(), "no stop")
+        check(not m.tracking(), "test setup: tracking after the stop")
+        m.target(40, 30)
+        m.control("pinthen 6 1 20 :MS#")
+        r = m._read(True)
+        check(r != "0", "test setup: the goto started")
+        m.wait(4)
+        still(m, "after a refused goto", 3)
+        m.control("pin 6 0")
+        m.wait(0.5 + 0.03*(i % 4))
+        m.sync(30, 20)
+        m.num(":Td#")
 @case(5, "a power cut during a park: the mount is not parked, and a goto works")
 def park_power_cut(m):
     park_here(m)
@@ -731,6 +787,57 @@ def overhead_home(m):
     m.wait(1)
     check("H" in m.status(), "not at home, status %s" % m.status())
     check(max(high) < top + 0.7, "went up from %.1f to %.1f degrees" % (top, max(high)))
+def leave_zone(m, side, dec, go):
+    """enter the overhead zone by tracking or by hand on one side of the pier, then leave it: never more than 1 degree higher"""
+    m.client()
+    h = math.degrees(math.acos((math.sin(math.radians(79.8)) - math.sin(math.radians(dec))*math.sin(math.radians(LAT)))/
+        (math.cos(math.radians(dec))*math.cos(math.radians(LAT)))))
+    m.sync(-40 if side == "west" else 40, dec)                 # this chooses the side
+    m.wait(0.5)
+    m.sync(h if side == "west" else -h, dec)
+    m.wait(1)
+    check(m.side() == side, "test setup: %s side" % m.side())
+    m.send(":R8#" + (":Me#" if side == "west" else ":Mw#"))
+    check(m.until(lambda: m.error() == 12, 30, 0.1), "test setup: no overhead error, altitude %.1f" % altitude(m))
+    m.wait(4)
+    top = altitude(m)
+    go()
+    high = [top]
+    m.wait(0.3)
+    check(m.slewing(), "refused, status %s" % m.status())
+    check(m.until(lambda: high.append(altitude(m)) or not m.slewing(), 300, 0.4), "without end")
+    m.wait(2)
+    check(max(high) < top + 1, "went up from %.1f to %.1f degrees" % (top, max(high)))
+    check(m.error() == 0, "status %s" % m.status())
+@case(12, "from the overhead zone, east side before the meridian: the park does not pass the zenith")
+def overhead_east_park(m): leave_zone(m, "east", 46, lambda: m.num(":hP#"))
+@case(12, "the same for the move to home")
+def overhead_east_home(m): leave_zone(m, "east", 47, lambda: m.send(":hC#"))
+@case(12, "the same for a goto")
+def overhead_east_goto(m): leave_zone(m, "east", 46, lambda: m.goto(30, 46))
+@case(12, "the same on the west side after the meridian")
+def overhead_west_goto(m): leave_zone(m, "west", 47, lambda: m.goto(-20, 47))
+@case(12, "after a stop at a limit, a refused park does not keep the next goto from tracking")
+def refused_park_then_goto(m):
+    m.client()
+    m.place(80, 5)
+    check(m.num(":hQ#") == "1", "test setup: park position not saved")
+    m.num(":Sh+20#")
+    m.send(":hF#")
+    m.wait(1)
+    at_meridian_limit(m)
+    check(m.num(":hP#") == "0", "test setup: the park below the horizon limit was accepted")
+    check(m.goto(25, 45) == "0" and m.settled(), "goto refused or without end")
+    m.wait(2)
+    check(m.tracking(), "no tracking, status %s" % m.status())
+@case(12, "pause at home: a way around the overhead zone does not wait for the user")
+def overhead_no_pause(m):
+    m.num(":SX98,1#")
+    at_overhead_limit(m, dec=43)
+    m.send(":hC#")
+    m.wait(1)
+    check(m.slewing(), "no move to home")
+    check(m.until(lambda: "H" in m.status(), 200), "not at home, status %s" % m.status())
 def altitude(m): return m.sexa(m.ask(":GA#").replace("*", ":"))
 @case(12, "a flip near the zenith goes around the overhead zone")
 def overhead_flip(m): flip_around(m, 12, 37)

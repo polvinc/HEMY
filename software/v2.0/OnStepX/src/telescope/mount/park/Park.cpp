@@ -125,6 +125,7 @@ CommandError Park::request() {
     wasTracking = mount.isTracking();
     mount.tracking(false);
     mount.enable(true);
+    bool firstGoto = goTo.firstGoto;                           // HEMY
     goTo.firstGoto = false;
 
     #if AXIS1_PEC == ON
@@ -159,6 +160,7 @@ CommandError Park::request() {
 
     if (e != CE_NONE) {
       mount.tracking(wasTracking);
+      goTo.firstGoto = firstGoto;                              // HEMY: a refused park changes nothing for the next goto
       axis1.setBacklash(mount.settings.backlash.axis1);        // HEMY
       axis2.setBacklash(mount.settings.backlash.axis2);
 

@@ -53,6 +53,7 @@ void Home::getReady() {
 
   // make sure the motors are powered on
   mount.enable(true);
+  wasFirstGoto = goTo.firstGoto;
   goTo.firstGoto = false;
 }
 
@@ -117,6 +118,7 @@ CommandError Home::request() {
           VF("WRN: Mount, moving to home goto failed (code "); V(result); VLF(")");
           state = HS_NONE;
           mount.tracking(wasTracking);                         // HEMY
+          goTo.firstGoto = wasFirstGoto;
         }
         return result;
       #else

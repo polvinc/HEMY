@@ -79,6 +79,7 @@ class Home {
     void getReady();
 
     bool wasTracking = false;
+    bool wasFirstGoto = false;             // HEMY
     Coordinate position;
 
 };

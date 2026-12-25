@@ -130,16 +130,19 @@ int sim_sprintf(char *out, const char *fmt, ...) {
 }
 
 // ---- FRAM ---------------------------------------------------------------------------------------------------------------
+static bool i2cHung = false;                                                                 // control command i2c: each transfer fails after 17 ms, as on a Teensy when the bus is stuck
 static uint8_t fram[8192]; static bool framDirty = false; static long framWrites = 0;
 TwoWire Wire, Wire1, Wire2; SPIClass SPI, SPI1;
 static void i2cBusy(int bytes) { if (opt.i2cTime) delayMicroseconds(bytes*90); }          // 100 kHz bus
 uint8_t TwoWire::endTransmission(bool) {
+  if (i2cHung) { delayMicroseconds(17000); n = 0; return 4; }
   i2cBusy(n + 1); if (this != &Wire || addr != 0x50) return 2;
   if (n >= 2) { ptr = (tx[0] << 8 | tx[1]) & 8191; for (size_t i = 2; i < n; i++) { fram[ptr] = tx[i]; ptr = (ptr + 1) & 8191; framDirty = true; framWrites++; } }
   n = 0; return 0;
 }
 uint8_t TwoWire::requestFrom(uint8_t a, uint8_t c, bool) {
-  ri = rn = 0; i2cBusy(c + 1); if (this != &Wire || a != 0x50) return 0;
+  ri = rn = 0; if (i2cHung) { delayMicroseconds(17000); return 0; }
+  i2cBusy(c + 1); if (this != &Wire || a != 0x50) return 0;
   if (opt.faultCount && ptr >= opt.faultFrom && ptr <= opt.faultTo) { if (opt.faultCount > 0) opt.faultCount--; return 0; }   // --nv-fault: a glitch on the bus
   while (rn < c) { rx[rn++] = fram[ptr]; ptr = (ptr + 1) & 8191; } return c;
 }
@@ -212,8 +215,9 @@ static std::string control(const std::string &l) {
   if (!strcmp(c, "tmc") && sscanf(l.c_str(), "%*s %lf %31s", &a, w) == 2 && a >= 1 && a <= 2) { uint32_t s = !strcmp(w, "otpw") ? 1u << 26 : !strcmp(w, "ot") ? 1u << 25 : !strcmp(w, "s2ga") ? 1u << 27 : !strcmp(w, "ola") ? 1u << 29 : 0; tmc[(int)a - 1].drvStatus = s; return "ok"; }
   if (!strcmp(c, "pinthen") && sscanf(l.c_str(), "%*s %lf %lf %lf %31s", &a, &b, &d, w) == 4 && a >= 0 && a < 64) { pinForce[(int)a] = 1 + (b != 0); later = w; laterAt = simNow + (u64)(d*24000); return "ok"; }
   if (!strcmp(c, "gpsfix") && sscanf(l.c_str(), "%*s %lf", &a) == 1) { opt.gpsFix = a != 0; return "ok"; }
+  if (!strcmp(c, "i2c") && sscanf(l.c_str(), "%*s %lf", &a) == 1) { i2cHung = a == 0; return "ok"; }
   if (!strcmp(c, "reset")) sim_reset();
-  return "commands: pos | speed N | mech DEG1 DEG2 | pin N 0/1/auto | pinthen N 0/1 MS COMMAND (the pin, then MS later this command on the USB port) | getpin N | nvget ADDRESS | tmc AXIS otpw/ot/s2ga/ola/clear | gpsfix 0/1 | reset";
+  return "commands: pos | speed N | mech DEG1 DEG2 | pin N 0/1/auto | pinthen N 0/1 MS COMMAND (the pin, then MS later this command on the USB port) | getpin N | nvget ADDRESS | tmc AXIS otpw/ot/s2ga/ola/clear | gpsfix 0/1 | i2c 0/1 (0: the bus is stuck) | reset";
 }
 
 static void saveNv() {

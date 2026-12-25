@@ -110,6 +110,7 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
   limits.enabled(true);
   mount.syncFromOnStepToEncoders = false;
   home.searchAll = false;                                      // HEMY: after Home (Reset), the whole travel may be searched only until the next goto or park
+  bool trackingStarted = firstGoto && !mount.isTracking();     // HEMY
   if (firstGoto) {
     mount.tracking(true);
     firstGoto = false;
@@ -137,7 +138,7 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
   destination = target;
 
   // HEMY: let a goto, a park or a home that starts beyond a limit leave it
-  limits.leave(current.h);
+  limits.leave(current.h, current.a);
 
   // add waypoint if needed
   if (transform.isEquatorial() && MFLIP_SKIP_HOME == OFF && start.pierSide != destination.pierSide) {
@@ -145,9 +146,13 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
     waypoint(&current);
   }
 
-  // HEMY: do not pass above the overhead limit, nor go higher when the goto starts there
-  if (transform.mountType == GEM && limits.settings.altitude.max < Deg90 - OneArcSec &&
-      highestOnWay(&current, &destination) > fmax(limits.settings.altitude.max, current.a + degToRad(0.1))) waypointOverhead(&current);
+  // HEMY: do not pass above the overhead limit, nor go higher when the goto starts there. Without a way around, a goto that
+  // starts below the limit will stop at the limit, and a goto that starts above it is refused: nothing would stop it
+  if (transform.mountType == GEM && limits.settings.altitude.max < Deg90 - OneArcSec) {
+    double highest = fmax(limits.settings.altitude.max, current.a + degToRad(0.1));
+    if (highestOnWay(&current, &destination, highest) > highest && !waypointOverhead(&current) &&
+        current.a > limits.settings.altitude.max) return undoRequest(CE_SLEW_ERR_OUTSIDE_LIMITS, trackingStarted);
+  }
 
   // start the goto monitor
   if (taskHandle != 0) tasks.remove(taskHandle);
@@ -159,14 +164,11 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
     e = startAutoSlew();
     if (e != CE_NONE) {
       VF("MSG: Mount, goto failed with error "); VL(e);
-      // HEMY: undo the goto, else it looks like a slew without end and every later goto and park is refused
-      axis1.autoSlewAbort();
+      axis1.autoSlewAbort();                                   // HEMY
       axis2.autoSlewAbort();
       tasks.remove(taskHandle);
       taskHandle = 0;
-      stage = GG_NONE;
-      state = GS_NONE;
-      return e;
+      return undoRequest(e, trackingStarted);
     }
 
     tasks.setPeriodMicros(taskHandle, FRACTIONAL_SEC_US);
@@ -176,12 +178,21 @@ CommandError Goto::request(Coordinate coords, PierSideSelect pierSideSelect, boo
 
   } else {
     DLF("WRN: Mount, start goto monitor task... FAILED!");
-    stage = GG_NONE;                                           // HEMY
-    state = GS_NONE;
-    return CE_SLEW_ERR_UNSPECIFIED;
+    return undoRequest(CE_SLEW_ERR_UNSPECIFIED, trackingStarted); // HEMY
   }
 
   return CE_NONE;
+}
+
+// HEMY: undo a goto that did not start, else it looks like a slew without end and every later goto and park is refused
+CommandError Goto::undoRequest(CommandError e, bool trackingStarted) {
+  stage = GG_NONE;
+  state = GS_NONE;
+  if (trackingStarted) {
+    mount.tracking(false);
+    firstGoto = true;
+  }
+  return e;
 }
 #else
 
@@ -471,7 +482,7 @@ void Goto::waypoint(Coordinate *current) {
 }
 
 // HEMY: highest altitude on the way between two places, both axes start together at the same speed
-double Goto::highestOnWay(Coordinate *from, Coordinate *to) {
+double Goto::highestOnWay(Coordinate *from, Coordinate *to, double enough) {
   double a1, a2, b1, b2;
   transform.mountToInstrument(from, &a1, &a2);
   transform.mountToInstrument(to, &b1, &b2);
@@ -483,31 +494,38 @@ double Goto::highestOnWay(Coordinate *from, Coordinate *to) {
     Coordinate way = transform.instrumentToMount(a1 + constrain(b1 - a1, -s, s), a2 + constrain(b2 - a2, -s, s));
     transform.equToAlt(&way);
     if (way.a > highest) highest = way.a;
+    if (highest > enough) break;
   }
   return highest;
 }
 
 // HEMY: go around the overhead limit: first to a place on the same side, away from the meridian (and from the zenith in Dec
 // if necessary), then by way of home. Otherwise a flip, a park or a goto near the zenith would stop at the limit
-void Goto::waypointOverhead(Coordinate *current) {
+bool Goto::waypointOverhead(Coordinate *current) {
   Coordinate homePosition = home.getPosition(CR_MOUNT);
   double altitudeMax = limits.settings.altitude.max;
+  double toPlace = fmax(altitudeMax - degToRad(0.5), current->a + degToRad(0.1));
+  double toHome = altitudeMax - degToRad(2.0);
 
-  for (int d = 0; d <= 6; d++) {
-    for (int h = 1; h <= 18; h++) {
+  // the side that must cross the meridian to leave the zone needs a move in Dec alone (h = 0), up to 48 degrees near the zenith
+  for (int d = 0; d <= 16; d++) {
+    for (int h = d == 0 ? 1 : 0; h <= 18; h++) {
       Coordinate place = *current;
       place.h += degToRad(current->pierSide == PIER_SIDE_WEST ? -5.0*h : 5.0*h);
-      place.d += degToRad(d % 2 ? -3.0*(d + 1) : 3.0*d);       // 0, -6, 6, -12, 12, -18, 18
+      place.d += degToRad(d % 2 ? -3.0*(d + 1) : 3.0*d);       // 0, -6, 6, -12, 12 ... -48, 48
       if (fabs(place.d) > Deg90) continue;
-      if (highestOnWay(&place, &homePosition) < altitudeMax - degToRad(2.0) &&
-          highestOnWay(current, &place) < fmax(altitudeMax - degToRad(0.5), current->a + degToRad(0.1))) {
+      Coordinate placeAltitude = place;
+      transform.equToAlt(&placeAltitude);
+      if (placeAltitude.a > toHome || placeAltitude.a < limits.settings.altitude.min + degToRad(5.0)) continue;
+      if (highestOnWay(current, &place, toPlace) < toPlace && highestOnWay(&place, &homePosition, toHome) < toHome) {
         VLF("MSG: Mount, goto would pass above the overhead limit, going around it");
         stage = GG_WAYPOINT_AVOID;
         destination = place;
-        return;
+        return true;
       }
     }
   }
+  return false;
 }
 
 // monitor goto
@@ -546,7 +564,9 @@ void Goto::poll() {
     } else
 
     if (stage == GG_WAYPOINT_HOME) {
-      if (settings.meridianFlipPause && !meridianFlipHome.resume) { meridianFlipHome.paused = true; goto skip; }
+      // HEMY: no pause for a move to home, nor when home is only a way around the overhead limit
+      bool flip = start.pierSide != target.pierSide && home.state != HS_HOMING;
+      if (settings.meridianFlipPause && flip && !meridianFlipHome.resume) { meridianFlipHome.paused = true; goto skip; }
       meridianFlipHome.paused = false;
       meridianFlipHome.resume = false;
 
