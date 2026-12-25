@@ -69,7 +69,7 @@ The mount fits on the HEMY v1 alt/az base, or on a commercial alt/az base with a
 - **DEC has no brake.** Balance the tube before each session, and hold it until the motors are on.
 - **Secure the telescope:** tighten both saddle knobs, and fit a stop screw at each end of its dovetail bar.
 - **Power: 12 V. Never more than 19 V (15 V with a v2.1 or v2.2 kit), and never 24 V.** Check the polarity first: the input is not protected against a reversed supply. The saddle outlet passes the input voltage straight through.
-- **Use one USB socket at a time.** When the saddle harness is fitted, the main socket stops working.
+- **Use one USB socket at a time.** When the saddle harness is fitted, the main socket stops working. A [link board](docs/kits/link-board.md) that removes this limit is designed for kit v2.2. It has never been made or tested.
 
 ## Documentation
 

@@ -155,7 +155,7 @@ with open(os.path.join(HERE, "netlist.md"), "w") as f:
 
 1. J1 first. Solder paste and a hot plate or hot air is the easy way. With an iron: flux, tack the shell stakes, then the contacts, then remove bridges with braid.
 2. Then U1, D1 (bar towards the letter K), R1 to R4, C1, C2. The large ground areas are joined to the pads by thin spokes, so a normal iron is enough.
-3. Leave JP1 open.
+3. JP1: **leave it open with the PCB09 adapter**, because D1 is then the only part that blocks a 5 V coming back. **Close it with solder with the link board** (../linkboard): the Teensy would otherwise get too little voltage.
    Fit R4 too: it is a 0 ohm link, not an option. Without it U1 no longer clamps to the 5 V line.
 4. The shell stakes of J1 must not stick out under the board, or it will not lie flat in the drawer. Cut and file the solder flush, or use the version with short stakes, USB4105-GF-A-060 (same pads).
 5. Cable wires go in from the top (parts side). Solder on top and cut them flush underneath: the drawer in the CAD leaves only 0.5 mm there.

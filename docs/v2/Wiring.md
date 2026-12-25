@@ -245,6 +245,8 @@ Then connect the harness to the main board, with the supply unplugged:
 
 ## USB
 
+> This section is for the PCB09 adapter. With the [link board](../kits/link-board.md) of kits v2.2 and v2.5 (prototype), read its page.
+
 The USB-C socket of the main board and the one of the saddle share the same wires, without any switch between them.
 
 - **Never connect both sockets at the same time.** The 5 V of the two computers or chargers would be joined.

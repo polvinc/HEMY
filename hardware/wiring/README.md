@@ -20,7 +20,7 @@ The third drawing is at true size, on its own sheet of the PDF. Print it at 100 
 
 ## Sensors of kit v2.5
 
-`KIT_V25`, near the top of `wiring.py`, is `False`: the page has no drawing of the sensor cables of kit v2.5. Set it to `True` once the guide `docs/kits/v2.5-homing.md` is published, then run the script again. This adds:
+`KIT_V25`, near the top of `wiring.py`, is `True`: the page has the drawing of the sensor cables of kit v2.5. Set it to `False` and run the script again to leave them out. It adds:
 
 - one drawing, `wiring-homing`, and one section of the page;
 - wires 41 to 46, with their pins and their multimeter table;

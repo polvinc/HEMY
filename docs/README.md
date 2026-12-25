@@ -50,7 +50,7 @@ Prototypes: never made, never tested.
 | [hardware/pcb/v2.1](../hardware/pcb/v2.1/README.md) | Kit v2.1: fuse board, and small board of the inlet fuse |
 | [hardware/step/v2.2](../hardware/step/v2.2) | Kit v2.2: saddle, stop plate, cable tube, trial tube, connector drawer, complete kit |
 | [hardware/drawings/v2.2](../hardware/drawings/v2.2) | Kit v2.2: two-page plan of the saddle for the workshop, in English and in French |
-| [hardware/pcb/v2.2](../hardware/pcb/v2.2/README.md) | Kit v2.2: 12 V board and USB board of the saddle |
+| [hardware/pcb/v2.2](../hardware/pcb/v2.2/README.md) | Kit v2.2: 12 V board and USB board of the saddle, and link board (also for v2.5) |
 | [hardware/step/v2.4](../hardware/step/v2.4) | Kit v2.4: all parts of the base, of the motor kit and of the options, and two assemblies |
 | [hardware/drawings/v2.4](../hardware/drawings/v2.4) | Kit v2.4: one PDF drawing for each machined part. Always send it with the STEP file |
 | [hardware/stl/v2.4](../hardware/stl/v2.4) | Kit v2.4: printed parts |

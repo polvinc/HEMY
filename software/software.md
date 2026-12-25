@@ -64,7 +64,7 @@ No other library is needed. Older versions of this page also listed "Makuna RTC"
 
 ## 3. Connect the board
 
-1. If the USB adapter of the saddle is plugged into the main board, unplug it. The USB socket of the main board does not work with it.
+1. If the USB adapter of the saddle is plugged into the main board, unplug it. The USB socket of the main board does not work with it. The [link board](../docs/kits/link-board.md) can stay in place: only unplug the USB cable of the saddle.
 2. Connect the 12 V supply and switch the board on. USB alone does not power it. The white LED must light up.
 3. Connect the USB-C socket of the main board to your computer. Never connect the saddle USB socket at the same time.
 
@@ -228,7 +228,7 @@ Four settings at the top of the file. For a plain v2.0 mount, leave them as they
 | Setting | Value | Meaning |
 |---|---|---|
 | `HEMY_KIT_BASE_FLANGE` | `OFF` | `ON` with the [v2.1 base flange](../docs/kits/v2.1-base-flange.md): the RA limits become ±180° in hour angle. Keep the meridian limits at 15° too: see the guide of the kit |
-| `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../docs/v2/Wiring.md#usb) before you try it |
+| `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../docs/v2/Wiring.md#usb) before you try it. Leave it `OFF` with the [link board](../docs/kits/link-board.md) |
 | `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [v2.3 quiet kit](../docs/kits/v2.3-quiet.md). The value depends on your motors |
 | `HEMY_KIT_HOMING` | `OFF` | `ON` with the [v2.5 homing kit](../docs/kits/v2.5-homing.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
 

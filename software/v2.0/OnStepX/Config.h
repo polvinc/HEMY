@@ -36,7 +36,7 @@
 // Set these four settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
 // Guides: docs/kits/README.md. These options compile, but they have not been tested on a mount yet.
 #define HEMY_KIT_BASE_FLANGE    OFF              // ON = kit v2.1 fitted: a cable runs in the RA axis, so the RA limits become +/-180 deg (hour angle; home is at +90). Keep the meridian limits at 15 deg too
-#define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness. Read docs/v2/Wiring.md first
+#define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness and the PCB09 adapter. Read docs/v2/Wiring.md first. Leave OFF with the link board
 #define HEMY_KIT_QUIET          0                // Kit v2.3. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
                                                  // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
                                                  // NEVER use 2 or 3 with a 0.9 A motor on that axis: 1.68 A would overheat it

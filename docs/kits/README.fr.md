@@ -22,6 +22,8 @@ Ces kits améliorent une monture HEMY v2.0 existante. Vous gardez votre monture 
 
 **Câblage :** le [schéma de câblage](wiring.fr.md) montre chaque fil des kits v2.1 et v2.2, avec sa taille, sa longueur, ses broches et ses contrôles. Pour l'imprimer pour l'atelier : [PDF, format A3](wiring-diagram.pdf).
 
+**Option pour le v2.2 et le v2.5 :** la [carte de liaison](link-board.fr.md), un prototype, garde les deux prises USB utilisables et donne des fiches aux capteurs.
+
 ## Par quel kit commencer ?
 
 - **D'abord les réglages du v2.3 :** ils sont gratuits, ne demandent aucune pièce, et vous pouvez revenir en arrière en deux minutes.
@@ -90,7 +92,7 @@ Les kits v2.1, v2.2, v2.3 et v2.5 utilisent le même firmware que la v2.0. Quatr
 | Ligne | Valeur à mettre | Quand |
 |---|---|---|
 | `HEMY_KIT_BASE_FLANGE` | `ON` | Le kit v2.1 est monté. Les limites AD passent à ±180° en angle horaire, car un câble se tord dans l'axe. Gardez aussi les limites de méridien à **15° ou moins, jamais plus** : voir le [guide v2.1](v2.1-base-flange.fr.md#firmware) |
-| `HEMY_USB_FULL_SPEED` | `ON` | Un faisceau de platine est branché sur la carte principale, ancien ou nouveau. L'USB fonctionne alors à 12 Mbit/s, et les deux prises USB devraient marcher, **un seul ordinateur à la fois**. Lisez d'abord la [section USB](../v2/Wiring.md#usb) (en anglais) |
+| `HEMY_USB_FULL_SPEED` | `ON` | Un faisceau de platine est branché sur la carte principale, ancien ou nouveau. L'USB fonctionne alors à 12 Mbit/s, et les deux prises USB devraient marcher, **un seul ordinateur à la fois**. Lisez d'abord la [section USB](../v2/Wiring.md#usb) (en anglais). Avec la [carte de liaison](link-board.fr.md), laissez `OFF` |
 | `HEMY_KIT_QUIET` | `1`, `2` ou `3` | Kit v2.3. La valeur dépend de vos moteurs : voir le [guide](v2.3-quiet.fr.md) |
 | `HEMY_KIT_HOMING` | `ON` | Le kit v2.5 est monté, avec ses **deux** capteurs branchés. Jamais sans eux : après **Home (Reset)**, les deux axes pourraient tourner d'environ 160° |
 

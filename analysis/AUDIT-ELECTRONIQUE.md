@@ -6,7 +6,7 @@ Fait le 24/12/2026 sur la branche `dev` (f36736a). **Tout est lu dans les fichie
 
 - **La carte principale et la carte frein marchent sur le papier, mais trois points touchent à la sécurité ou à la fiabilité :** la mémoire sans masse, le frein AD qui s'ouvre quand sa commande manque, et l'entrée 12 V non protégée. Tous les trois étaient déjà connus. Aucune carte corrigée n'existe.
 - **Un défaut nouveau dépend de la version des drivers TMC5160.** La liste des pièces ne dit pas laquelle acheter.
-- **Quatre cartes manquent pour les kits :** la commande du kit v2.4, un adaptateur USB propre pour le v2.2, une carte de raccordement des capteurs pour le v2.5, et une petite carte d'entrée pour le v2.1.
+- **Quatre cartes manquaient pour les kits.** Deux sont réunies dans la [carte de liaison](../hardware/pcb/v2.2/linkboard/README.md), dessinée le 25/12/2026, jamais fabriquée : l'adaptateur USB du v2.2 et le raccordement des capteurs du v2.5. **Il en manque encore deux :** la commande du kit v2.4 et une petite carte d'entrée pour le v2.1.
 - **Les cinq cartes KiCad des kits passent le contrôle des règles de dessin sans erreur,** mais aucune n'a de schéma.
 
 ## 2. Ce qui a été contrôlé
@@ -59,7 +59,7 @@ HEMY relie cette broche au Teensy (réseaux `M1_M4` et `M2_M4`, broches 32 et 26
 | E11 | Pas de rappel sur `M2_ENA` : l'état du moteur DEC n'est pas défini au démarrage | 10 kΩ vers 3,3 V. **Nouveau** |
 | E12 | Sorties `DIAG` des drivers non reliées : un décrochage ou une surchauffe passe inaperçu, et le frein reste ouvert | À relier |
 | E13 | Bouton de programmation du Teensy (broche 11) non câblé | Connu |
-| E14 | Deux prises USB en parallèle, sans commutateur : la prise de la carte ne marche plus avec le faisceau de platine | Connu. Le mode 12 Mbit/s contourne le problème, jamais essayé |
+| E14 | Deux prises USB en parallèle, sans commutateur : la prise de la carte ne marche plus avec le faisceau de platine | Connu. Le mode 12 Mbit/s contourne le problème, jamais essayé. La [carte de liaison](../hardware/pcb/v2.2/linkboard/README.md) le supprime, par calcul : jamais fabriquée |
 | E15 | USB sans condensateur ni écrêteur sur le 5 V ; ancienne platine PCB5_2 sans aucune protection contre l'électricité statique | La carte USB v2.2 corrige la platine. **Nouveau** pour la carte principale |
 | E16 | IN1 : connecteur au pas de 2,54 mm, sans détrompeur ni verrou, jusqu'à 3 A. La même fiche entre dans U13 et H2, donc vers le Teensy | Connu |
 | E17 | Ancienne platine et ancienne bride : pistes de 1 mm, sortie sans fusible, +12 V voisin de D+ et D− | Connu (S10), traité par v2.1 et v2.2 |
@@ -93,7 +93,7 @@ Deux besoins au même endroit : U13 (USB) et H1 (capteurs) sont à **3,8 mm** l'
 - v2.2 : l'adaptateur PCB09 a une masse douteuse selon le fichier, et son câble est soudé. Pour sortir le tiroir, il faut dessouder.
 - v2.5 : six fils à souder sur des pastilles au pas de 1,27 mm.
 
-**Place vérifiée dans FreeCAD le 24/12/2026 : elle entre, mais pas dans la forme de l'adaptateur actuel.** Gabarit de 31,6 × 11,4 mm, à la même hauteur que PCB09, essayé avec les modèles 3D des connecteurs JST. Tout est calculé, rien n'est mesuré sur une monture.
+**Place vérifiée dans FreeCAD le 24/12/2026 : elle entre, mais pas dans la forme de l'adaptateur actuel.** Gabarit de 31,6 × 11,4 mm (la carte dessinée ensuite fait 31,6 × 11,9 mm), à la même hauteur que PCB09, essayé avec les modèles 3D des connecteurs JST. Tout est calculé, rien n'est mesuré sur une monture.
 
 | Jeu avec | Adaptateur actuel | Gabarit |
 |---|---|---|
@@ -105,7 +105,7 @@ Deux besoins au même endroit : U13 (USB) et H1 (capteurs) sont à **3,8 mm** l'
 
 **Carte proposée :** elle s'enfiche sur U13 et se visse sur C23. Dessous : un connecteur JST GH à 5 contacts pour l'USB, tourné vers la plaque latérale A, et deux JST SH à 4 contacts pour les capteurs. Il reste la place du fusible réarmable de la masse USB (K4) et d'un commutateur USB (E14).
 
-- **Contour,** dans le repère des Gerbers de la carte principale (x ; y en mm) : (25,4 ; −9,5) (25,4 ; −2,1) (21 ; −2,1) (21 ; −3,3) (−6,2 ; −3,3) (−6,2 ; −13,5) (15,5 ; −13,5) (15,5 ; −9,5). Trou de 3,2 mm en (23 ; −5).
+- **Contour,** dans le repère des Gerbers de la carte principale (x ; y en mm) : (25,4 ; −9,5) (25,4 ; −2,1) (21 ; −2,1) (21 ; −3,3) (−6,2 ; −3,3) (−6,2 ; −14,0) (15,5 ; −14,0) (15,5 ; −9,5). Trou de 3,2 mm en (23 ; −5).
 - **Ne pas la souder sur H1.** Elle couvre les vis du bornier MOT2 : il faut pouvoir la retirer. Aucune barrette courante au pas de 1,27 mm n'a été trouvée pour les 11 mm entre les deux cartes. Donc : quatre fils soudés une fois sur H1 (masse, 5 V, deux signaux) et une petite fiche sur le dessus de la carte.
 - **Câbles à déplacer :** l'antenne GPS et l'antenne Wi-Fi passent aujourd'hui entre les deux drivers, à cet endroit. Les fils des moteurs frôlent l'encoche du coin.
 - **Câble USB :** 12 mm seulement entre la fiche et la plaque latérale A. Retirer la gaine sur environ 30 mm au lieu de 10, pour que seuls les fils fins tournent.
