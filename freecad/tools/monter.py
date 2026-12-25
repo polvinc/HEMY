@@ -58,22 +58,22 @@ if not os.environ.get('MONDONE'):
         else: o.Placement=mat(L[0])
         return o,src
     def nouveau(f,lab,note):
-        p=m.RACINE+f+'.FCStd'; os.makedirs(os.path.dirname(p),exist_ok=True); d=App.newDocument('Assemblage'); d.saveAs(p); d.Label=os.path.basename(f)
+        p=m.RACINE+f+'.FCStd'; os.makedirs(os.path.dirname(p),exist_ok=True); d=App.newDocument('Assemblage'); d.saveAs(p); d.Label=lab
         if os.environ.get('HAUT') in('base','tout'): d.addObject('App::VarSet','Reglages')   # made first: it is then at the top of the tree
         a=d.addObject('Assembly::AssemblyObject','Assemblage'); a.Type='Assembly'; a.Label=lab; a.Label2=note; jg=UtilsAssembly.getJointGroup(a); jg.Label='Liaisons'; return d,a,jg
     def lien_se(asm,k,S):
         f=S[k]['file']; DOCS.setdefault(f,None)
         if DOCS[f] is None: DOCS[f]=App.openDocument(m.RACINE+f+'.FCStd',True)
         l=asm.newObject('Assembly::AssemblyLink','SE_'+k); l.LinkedObject=DOCS[f].getObject('Assemblage'); l.Rigid=True; l.Label=S[k]['label']; l.Label2=S[k]['note']; return l
-    def pieces_se(l):
-        """the parts seen inside a sub-assembly link, for the joints"""
+    def pieces_se(l,bloc=None):
+        """the parts seen inside a sub-assembly link, for the joints; bloc = the block of the tree that holds the link"""
         R=[]
         for o in l.Group:
             if o.TypeId!='App::Link': continue
             t=o.getLinkedObject(True)
             if t.TypeId=='App::Part' or t.isDerivedFrom('App::Part'): continue
             if getattr(o.LinkedObject,'ElementCount',0): continue
-            R.append(Piece(l,o.Name+'.',t,l.Placement*o.Placement))
+            R.append(Piece(bloc or l,(l.Name+'.' if bloc else '')+o.Name+'.',t,(bloc.Placement if bloc else P0)*l.Placement*o.Placement))
         return R
     S=m.se(); NOM={}
     def remet():
@@ -101,28 +101,37 @@ if not os.environ.get('MONDONE'):
         else:
             f,lab,L=m.HAUT[os.environ['HAUT']]; d,asm,jg=nouveau(f,lab,'Position home : télescope au pôle. Conçu dans les axes de la monture : AD = Z, DEC = X à 70 mm' if os.environ['HAUT'] in('v20','kits') else 'Réglée à 48° de latitude. X = est, Y = vers le pôle, Z = en haut'); K={}
             haut=os.environ['HAUT']; pose=m.pose24(48,0) if haut in('base','tout') else {}; Fm=mat(pose['monture']) if pose else P0
-            for k,h in L:
-                K[k]=lien_se(asm,k,S)
-                if k in m.CACHE24: K[k].Visibility=False
+            BL={}; tient=dict(L); tete=[]      # BL: block of the tree that holds a sub-assembly; tete = what is directly in the assembly
+            for q in m.ARBRE:
+                P=[k for k in((q,) if isinstance(q,str) else q[1]) if k in tient]
+                if not P: continue
+                b=None if isinstance(q,str) else asm.newObject('App::Part','Bloc')
+                if b: b.Label=q[0]; b.Label2=q[2]
+                for k in P:
+                    K[k]=lien_se(b or asm,k,S)
+                    if b: BL[k]=b
+                    if k in m.CACHE24: K[k].Visibility=False
+                tete.append((b or K[P[0]],P[0]))
             if pose:
                 d.recompute()
-                for k,l in K.items(): l.Placement=mat(pose[k]) if k in pose else Fm
+                for k,l in K.items(): l.Placement=mat(pose[k]) if k in pose else P0 if k in BL else Fm
+                if 'chassis' in BL: BL['chassis'].Placement=Fm
             def vu(R,F): i=F.inverse(); return [Piece(q.comp,q.sub,q.src,i*q.pl) for q in R]   # the same parts, in the axes of the mount or of a group of the base
-            nominal(); brut={k:pieces_se(l) for k,l in K.items()}; ref={k:vu(R,Fm) for k,R in brut.items() if k not in pose}; base=None
+            nominal(); brut={k:pieces_se(l,BL.get(k)) for k,l in K.items()}; ref={k:vu(R,Fm) for k,R in brut.items() if k not in pose}; base=None
             if pose:   # the base is a closed loop (cradle, arm, screw): FreeCAD cannot drag it with the mouse. A table of angles places every sub-assembly
                 R=d.getObject('Reglages'); R.Label='Réglages - '+('latitude, azimut, AD et DEC' if haut=='tout' else 'latitude et azimut'); R.Label2='Tapez un angle : tout se place, volants compris'
                 for n,v,t in(('Latitude','48 deg','De 19,7° à 65,3° (butées du frein)'),('Azimut','0 deg','De -8,29° à +8,29° ; + = vers l\'ouest'))+((('AD','0 deg','De -105° à +90° (limites du firmware) ; 0 = position home'),('DEC','0 deg','De -180° à +180° ; 0 = position home')) if haut=='tout' else ()): R.addProperty('App::PropertyAngle',n,'1 À régler',t); setattr(R,n,v)
                 for n,ty,e,t in m.CALCUL24+(m.CALCUL24_AXES if haut=='tout' else []): R.addProperty('App::Property'+ty,n,'2 Calculé',t); R.setExpression(n,e); R.setEditorMode(n,1)
                 d.recompute(); F0=mat(m.inv(pose['b4']))*Fm
-                tient=dict(L); mont=m.EXPR24['b4']+' * '+m.place24(F0)
-                for k,l in K.items():
-                    e=m.EXPR24.get(k) or mont+('' if k=='pied24' else m.EXPR24_AD+(m.EXPR24_DEC if tient[k]=='DEC' else ''))
-                    q=App.Placement(l.Placement); l.setExpression('Placement',e); d.recompute(); x=(q.inverse()*l.Placement); assert x.Base.Length<1e-6 and min(x.Rotation.Angle,2*math.pi-x.Rotation.Angle)<1e-8,(k,x)
+                mont=m.EXPR24['b4']+' * '+m.place24(F0)
+                for l,e in [(l,m.EXPR24[k]) for k,l in K.items() if k in m.EXPR24]+[(l,mont+('' if k=='pied24' else m.EXPR24_AD+(m.EXPR24_DEC if tient[k]=='DEC' else ''))) for l,k in tete if k not in m.EXPR24]:
+                    q=App.Placement(l.Placement); l.setExpression('Placement',e); d.recompute(); x=(q.inverse()*l.Placement); assert x.Base.Length<1e-6 and min(x.Rotation.Angle,2*math.pi-x.Rotation.Angle)<1e-8,(l.Label,x)
+                for l,k in tete:
                     g=jg.newObject('App::FeaturePython','Base'); JointObject.GroundedJoint(g,l); g.Label='Placé par Réglages - '+l.Label
                 nominal()
             for k,h in L:
                 l=K[k]
-                if pose: continue
+                if pose or (h=='fixe' and k in BL): continue      # fixed inside its block
                 if h=='sol': g=jg.newObject('App::FeaturePython','Base'); JointObject.GroundedJoint(g,l); g.Label='Base - '+l.Label; g.Label2='Fixe sur le trépied'; sol=ref[k]
                 elif h=='AD': j=liaison(jg,1,'AD - pivot (-105° à +90°)',sol,ref[k][:1],droite(V(),V(0,0,1))); j.EnableAngleMin=j.EnableAngleMax=True; j.AngleMin,j.AngleMax=-105,90; base=ref[k]
                 elif h=='DEC': j=liaison(jg,1,'DEC - pivot (-180° à +180°)',[p for p in base if 'A02' in p.sub],ref[k][:1],droite(V(0,0,70),V(1,0,0))); j.EnableAngleMin=j.EnableAngleMax=True; j.AngleMin,j.AngleMax=-180,180

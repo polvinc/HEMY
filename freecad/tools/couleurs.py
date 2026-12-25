@@ -1,9 +1,9 @@
-"""Run in a FreeCAD window (freecad couleurs.py): puts the colours in every file, hides sketches and axes, saves. LOT=pieces|se|haut."""
+"""Run in a FreeCAD window (freecad couleurs.py): puts the colours in every file, hides sketches and axes, saves. LOT=pieces|se|haut (HAUT=v20,kits,base,tout)."""
 import FreeCAD as App, FreeCADGui as Gui, os, sys, json, glob, traceback
 from PySide import QtCore
 O=os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); O+='/'; sys.path.insert(0,O); import monture as m, noms, re; sys.path.append(App.getHomePath()+'Mod/Assembly'); import JointObject
 log=open(os.environ.get('IMGLOG','/tmp/couleurs.log'),'w'); dit=lambda *a:(log.write(' '.join(map(str,a))+'\n'),log.flush())
-ESSAI={'parts/mount/HEMY2 - Main frame A','parts/mount/HEMY2 - Lateral A','parts/mount/HEMY2 - Motor Support','parts/mount/HEMY2 - Cube M4 12x12x12'}  # the first four parts: their features already have clear names
+ESSAI={m.codes.fichier(c) for c in('A01','A03','A08','C10')}  # the first four parts: their features already have clear names
 class Filtre(str):
     """'a|b' in FILTRE: one of the texts is enough"""
     def ok(s,t): return any(x in t for x in s.split('|'))
@@ -14,11 +14,11 @@ def cache(d):
     for o in d.Objects:
         if o.TypeId in('App::Origin',) or o.TypeId.startswith('Sketcher'): o.ViewObject.Visibility=False
 def piece(f,coul):
-    d=App.openDocument(m.RACINE+f+'.FCStd'); b=next(o for o in d.Objects if o.TypeId=='PartDesign::Body'); c=m.C[coul]; v20={a:l for a,l,_ in m.P20.values()}|{'parts/mount/HEMY2 - Top plate without antennas':'A05 bis Plaque supérieure sans antennes','parts/mount/HEMY2 - SWB-003-shaft coupling':'A13 Accouplement de l\'arbre du frein'}
+    d=App.openDocument(m.RACINE+f+'.FCStd'); b=next(o for o in d.Objects if o.TypeId=='PartDesign::Body'); c=m.C[coul]; v20={a:l for a,l,_ in m.P20.values()}|{m.codes.fichier(c):m.codes.label(c) for c in('A05b','A13')}; en=m.codes.anglais(f)
     if f in v20 and b.Label!=v20[f]:
         if f not in ESSAI:
-            for o,a,n in noms.renomme(b,os.path.basename(f)[8:]): o.Label=n
-        b.Label=v20[f]; b.Label2='Onshape : '+os.path.basename(f)[8:]+(' · impression 3D' if coul=='imprime' else ' · aluminium, usinage')
+            for o,a,n in noms.renomme(b,en): o.Label=n
+        b.Label=v20[f]; b.Label2='Onshape : '+en+(' · impression 3D' if coul=='imprime' else ' · aluminium, usinage')
     if not f.startswith('parts/mount/'):
         for o in d.Objects:
             if o.TypeId=='PartDesign::Body' and o is not b and o!=b: o.Visibility=False; o.ViewObject.Visibility=False   # tool bodies
@@ -56,7 +56,7 @@ def go():
         App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('NoPartialLoading',True); L=os.environ['LOT']
         FI=Filtre(os.environ.get('FILTRE',''))
         if L=='pieces':
-            for a,l,c in list(m.P20.values())+[('parts/mount/HEMY2 - Top plate without antennas','','plaque'),('parts/mount/HEMY2 - SWB-003-shaft coupling','','mobile')]:
+            for a,l,c in list(m.P20.values())+[(m.codes.fichier('A05b'),'','plaque'),(m.codes.fichier('A13'),'','mobile')]:
                 if FI.ok(a): piece(a,c); dit(a)
             for a,c in m.PK.values():
                 if FI.ok(a): piece(a,c); dit(a)
@@ -66,8 +66,8 @@ def go():
             for k,s in m.se().items():
                 if FI.ok(s['file']): assemblage(s['file'])
         if L=='haut':
-            for f,_,_ in m.HAUT.values():
-                if FI.ok(f): assemblage(f)
+            for h,(f,_,_) in m.HAUT.items():
+                if h in os.environ.get('HAUT','v20,kits,base,tout').split(','): assemblage(f)
         dit('done')
     except Exception: dit(traceback.format_exc())
     for n in list(App.listDocuments()): App.closeDocument(n)

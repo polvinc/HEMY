@@ -1,7 +1,7 @@
 """Small language to write the parts of the kits as native FreeCAD features: constrained sketches, pads, pockets, holes, fillets.
 Every feature gets a clear French name, its reason in the "Description" column, and the main dimensions live in the table "Cotes".
 Used by kit_power.py, kit_saddle.py, base_pieces.py, kit_homing.py, kit_counterweight.py. The result is compared with the published STEP file."""
-import math, os, sys, traceback
+import math, os, re, sys, traceback; import codes
 import FreeCAD as App, Part, Sketcher
 V=App.Vector; C=Sketcher.Constraint; EPS=1e-6
 RACINE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
@@ -248,9 +248,10 @@ def pres(*pts,tol=1e-3):
 def union(*s): return lambda sh:list(dict.fromkeys(n for q in s for n in q(sh)))
 
 class Piece:
-    def __init__(p,step,titre,kit,ref='',dossier=None):
-        p.step,p.kit=step,kit; p.name=os.path.basename(step)[:-5]; p.doc=App.newDocument('Piece'); p.doc.Label=p.name; p.n=0; p.log=[]; p.bad=[]; p.feats={}
-        p.var=p.doc.addObject('App::VarSet','Cotes'); p.var.Label='Cotes'; p.body=p.doc.addObject('PartDesign::Body','Corps'); p.body.Label=titre; p.body.Label2=ref; p.out=RACINE+(dossier or f'parts/{kit}')+'/'+p.name+'.FCStd'
+    def __init__(p,step,titre,kit,ref=''):
+        p.step,p.kit=step,kit; c=next(c for c,(e,_) in codes.PIECES.items() if codes.dossier(c)==kit and e==re.sub('^HEMY [^-]+ - ','',os.path.basename(step)[:-5])); p.name=codes.label(c)   # titre = what the step says; the name comes from codes.py
+        p.doc=App.newDocument('Piece'); p.doc.Label=p.name; p.n=0; p.log=[]; p.bad=[]; p.feats={}
+        p.var=p.doc.addObject('App::VarSet','Cotes'); p.var.Label='Cotes'; p.body=p.doc.addObject('PartDesign::Body','Corps'); p.body.Label=p.name; p.body.Label2=ref; p.out=RACINE+codes.fichier(c)+'.FCStd'
     def cote(p,n,v,desc): p.var.addProperty('App::PropertyLength',n,'Cotes principales',desc); setattr(p.var,n,float(v)); return D(v,'Cotes.'+n)
     def report(p,label,k):
         if k.o.DoF or k.o.solve(): p.bad.append(f'{label}: DoF {k.o.DoF}, solve {k.o.solve()}')

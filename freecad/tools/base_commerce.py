@@ -28,7 +28,7 @@ if not os.environ.get('B24DONE'):
         json.dump(OUT,open(J,'w'),ensure_ascii=False,indent=0); print('OK',len(OUT),'formes')
     else:
         import monture as m
-        f=m.LIB24; p=m.RACINE+f+'.FCStd'; os.makedirs(os.path.dirname(p),exist_ok=True); d=App.newDocument('lib'); d.Label=f.split('/')[1]; G={}; col={}; x=y=h=0
+        f=m.LIB24; p=m.RACINE+f+'.FCStd'; os.makedirs(os.path.dirname(p),exist_ok=True); d=App.newDocument('lib'); d.Label=m.codes.titre(f); G={}; col={}; x=y=h=0
         for k,(n,l,note,c) in sorted(m.V24.items(),key=lambda t:t[1][1]):
             if k in m.PK: continue   # rebuilt with sketches and features (base_pieces.py)
             s=Part.Shape(); s.importBrep(brep(n)); q0=s.Placement; s.Placement=App.Placement(); s.transformShape(q0.toMatrix(),True); o=d.addObject('Part::Feature',k); o.Shape=s; o.Label=l; o.Label2=note; b=o.Shape.BoundBox

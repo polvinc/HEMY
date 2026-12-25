@@ -10,8 +10,7 @@ if not os.environ.get('MAI'):
             for c in (o if o.TypeId=='Assembly::AssemblyLink' else t).Group:
                 if hasattr(c,'Placement') and c.TypeId!='App::Origin': va(c,chemin+c.Name+'.',se)
         else: R.append((se,o.Label,Part.getShape(asm,chemin,needSubElement=False)))
-    for o in asm.Group:
-        if o.TypeId=='Assembly::AssemblyLink': va(o,o.Name+'.',o.Label)
+    for ch,o in m.liens(asm): va(o,ch,o.Label)
     P=[];T=[];N=[];K=[];n=0
     for se,l,s in R:
         for i,q in enumerate(s.Solids):

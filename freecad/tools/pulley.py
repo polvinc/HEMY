@@ -4,9 +4,9 @@ import sys, os, math, time
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 if not os.environ.get('PULLEY_DONE'):
     os.environ['PULLEY_DONE']='1'; sys.stdout.reconfigure(encoding='utf-8'); t0=time.time()
-    import FreeCAD as App, Part, Sketcher, build as B
-    V=App.Vector; C=Sketcher.Constraint; NAME='Pulley 70Ts CNC'; out=os.environ.get('OUTDIR',os.path.dirname(H)+'/parts/mount')+f'/HEMY2 - {NAME}.FCStd'
-    doc=App.newDocument('Pulley_70Ts_CNC'); doc.Label=NAME; var=doc.addObject('App::VarSet','Cotes'); var.Label='Cotes'
+    import FreeCAD as App, Part, Sketcher, build as B, codes
+    V=App.Vector; C=Sketcher.Constraint; NAME='Pulley 70Ts CNC'; F=codes.modele('2',NAME); out=os.path.join(os.environ.get('OUTDIR',os.path.dirname(H)+'/parts/mount'),os.path.basename(F)+'.FCStd')
+    doc=App.newDocument('Pulley_70Ts_CNC'); doc.Label=codes.titre(F); var=doc.addObject('App::VarSet','Cotes'); var.Label='Cotes'
     def put(ty,n,v,txt,ex=None):
         var.addProperty('App::Property'+ty,n,'Denture GT2' if n in('nombre_dents','pas','PLD','profondeur_creux','rayon_fond','rayon_flanc','rayon_pointe','decalage_flanc','rayon_primitif','rayon_exterieur') else 'Cotes principales',txt)
         if ex: var.setExpression(n,ex)

@@ -16,7 +16,7 @@ def vue(d,nom,dirv,haut=(0,0,1),t=(2600,2100)):
     v=Gui.getDocument(d.Name).activeView(); z=-App.Vector(*dirv).normalize(); x=App.Vector(*haut).cross(z).normalize(); y=z.cross(x); v.setCameraType('Orthographic'); v.setCameraOrientation(App.Rotation(App.Matrix(x.x,y.x,z.x,0,x.y,y.y,z.y,0,x.z,y.z,z.z,0,0,0,0,1)).Q); calm(5); v.fitAll(); calm(15); v.fitAll(); calm(15); v.saveImage(IMG+nom+'.png',*t,'White'); cadre(IMG+nom+'.png'); dit(nom)
 def gros(d,nom,dirv,cible,zoom=1.0,cache=()):
     """close view: the camera is set on the objects of cible only, then the rest comes back, but for cache"""
-    A=[o for o in d.getObject('Assemblage').Group if o.TypeId=='Assembly::AssemblyLink' and o.ViewObject.Visibility]; v=Gui.getDocument(d.Name).activeView()
+    A=[o for _,o in m.liens(d.getObject('Assemblage')) if o.ViewObject.Visibility]; v=Gui.getDocument(d.Name).activeView()
     for o in A: o.ViewObject.Visibility=o.Name in cible
     z=-App.Vector(*dirv).normalize(); x=App.Vector(0,0,1).cross(z).normalize(); y=z.cross(x); v.setCameraType('Orthographic'); v.setCameraOrientation(App.Rotation(App.Matrix(x.x,y.x,z.x,0,x.y,y.y,z.y,0,x.z,y.z,z.z,0,0,0,0,1)).Q); calm(8); v.fitAll(); calm(15); c=v.getCameraNode(); c.height.setValue(c.height.getValue()*zoom); q=App.Vector(*c.position.getValue().getValue())+z*600; c.position.setValue(q.x,q.y,q.z); c.focalDistance.setValue(c.focalDistance.getValue()+600); c.farDistance.setValue(c.farDistance.getValue()+1500)
     for o in A: o.ViewObject.Visibility=o.Name not in cache
@@ -41,7 +41,7 @@ def go():
                 for t in mw.findChildren(QtWidgets.QTreeWidget):
                     for n in(d.Label,a.Label):
                         L=t.findItems(n,QtCore.Qt.MatchExactly|QtCore.Qt.MatchRecursive)
-                        if L: L[0].setExpanded(True); calm(3)
+                        if L: [q.setExpanded(True) for q in L]; calm(3)
                     if t.topLevelItemCount(): t.setColumnWidth(0,430); t.scrollToTop()
                 Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.getObject('Reglages'))
                 for _ in range(30): calm(1); QtCore.QThread.msleep(40)
@@ -51,36 +51,36 @@ def go():
             if w.startswith('ouvert-'):   # without the plates: what is inside
                 h=w[7:]; d=ouvre(m.HAUT[h][0])
                 for o in d.Objects:
-                    if o.Label.startswith(('A03 ','A05 ','2b ','C14','C21','Visserie - 2 ')) : o.ViewObject.Visibility=False
+                    if o.Label.startswith(('A03 ','A05 ','Plaque inférieure','C14','C21','Visserie - Châssis')) : o.ViewObject.Visibility=False
                 vue(d,w+'-cote',(1,1.1,-.7)); vue(d,w+'-arriere',(-1,1.0,-.6))
             if w.startswith('cables-'):   # wiring in place: chassis A, plates and boards hidden, then seen from the top
-                h=w[7:]; d=ouvre(m.HAUT[h][0]); n=('A03 ','A05 ','A06 ','2b ','C14','C21','C10','C09','Visserie - 2 ','A04 ','Silence : Butyle','Kit Silence - ')
+                h=w[7:]; d=ouvre(m.HAUT[h][0]); n=('A03 ','A05 ','A06 ','Plaque inférieure','C14','C21','C10','C09','Visserie - Châssis','A04 ','QT Butyle','Amortissement')
                 for o in d.Objects:
                     if o.Label.startswith(n): o.ViewObject.Visibility=False
                 vue(d,w+'-moteurs',(.55,1.1,-.35)); vue(d,w+'-cote-frein',(.75,-1,-.35))
                 for o in d.Objects:
-                    if o.Label.startswith(('PCB01','B02','B03','C17 Antenne','C13','A02 ','S11','S10','S17','Visserie - 5 ')): o.ViewObject.Visibility=False
+                    if o.Label.startswith(('PCB01','B02','B03','C17 Antenne','C13','A02 ','S11','S10','S17','Visserie - Électronique')): o.ViewObject.Visibility=False
                 vue(d,w+'-dessus',(.12,.35,-1)); vue(d,w+'-sans-carte',(.4,1,-.75))
             if w.startswith('fenetre-'):
                 c=w.startswith('fenetre-cables-'); h=w[15 if c else 8:]; d=ouvre(m.HAUT[h][0])
                 for o in d.Objects if c else ():   # fenetre-cables-: without the plates, wiring opened in the tree
-                    if o.Label.startswith(('A03 ','A05 ','2b ','C14','C21','Visserie - 2 ')): o.ViewObject.Visibility=False
+                    if o.Label.startswith(('A03 ','A05 ','Plaque inférieure','C14','C21','Visserie - Châssis')): o.ViewObject.Visibility=False
                 vue(d,'tmp',(1,1.1,-.7),t=(300,200)); a=d.getObject('Assemblage')
                 for t in mw.findChildren(QtWidgets.QTreeWidget):
                     it=QtWidgets.QTreeWidgetItemIterator(t)
                     while it.value():
                         q=it.value(); n=q.text(0)
-                        if n==a.Label or n.startswith(('7 C',) if c else ('Liaisons','1 Pied','3 Axe AD')) or q.parent() is None: q.setExpanded(True)
+                        if n==a.Label or n.startswith(('Corps','Câbles') if c else ('Liaisons','Pied AD','Corps','Motorisation AD')) or q.parent() is None: q.setExpanded(True)
                         it+=1
                     if t.topLevelItemCount(): t.setColumnWidth(0,430)
                 calm(20); mw.grab().save(IMG+w+'.png'); dit(w)
             if w=='piece-platine':   # the saddle as an example of a part: its features, then a sketch
-                d=ouvre('parts/saddle/HEMY Saddle - Saddle'); vue(d,'tmp',(-1,1,-.9),t=(300,200))
+                d=ouvre(m.codes.fichier('SD-01')); vue(d,'tmp',(-1,1,-.9),t=(300,200))
                 for t in mw.findChildren(QtWidgets.QTreeWidget):
                     it=QtWidgets.QTreeWidgetItemIterator(t)
                     while it.value():
                         q=it.value(); n=q.text(0)
-                        if n.startswith(('HEMY','Platine')): q.setExpanded(True)
+                        if n.startswith('SD-01'): q.setExpanded(True)
                         it+=1
                     if t.topLevelItemCount(): t.setColumnWidth(0,560)
                 calm(20); mw.grab().save(IMG+'fenetre-platine-fonctions.png'); s=next(o for o in d.Objects if o.TypeId=='Sketcher::SketchObject'); Gui.getDocument(d.Name).setEdit(s.Name); calm(20); Gui.SendMsgToActiveView('ViewFit'); calm(30); mw.grab().save(IMG+'fenetre-platine-esquisse.png'); Gui.getDocument(d.Name).resetEdit(); dit(w)
@@ -88,7 +88,7 @@ def go():
                 h=w[7:]; d=ouvre(m.HAUT[h][0]); V=App.Vector
                 for ad,dec,nom in((60,40,'a'),(-60,-70,'b')):
                     T=App.Placement(V(),App.Rotation(V(0,0,1),ad)); D=App.Placement(V(),App.Rotation(V(1,0,0),dec),V(0,0,70))
-                    K=[o for o in d.getObject('Assemblage').Group if o.TypeId=='Assembly::AssemblyLink']; P={o.Name:App.Placement(o.Placement) for o in K}
+                    K=[o for o in d.getObject('Assemblage').Group if o.TypeId=='Assembly::AssemblyLink' or o.Name.startswith('Bloc')]; P={o.Name:App.Placement(o.Placement) for o in K}
                     for o in K:
                         if o.Name.startswith('SE_pied'): continue
                         o.Placement=T*(D if o.Name.startswith('SE_plat') else App.Placement())*o.Placement

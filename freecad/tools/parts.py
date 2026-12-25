@@ -1,5 +1,5 @@
 """Settings of each part. Run with PIECE=<name> freecadcmd parts.py ; OUTDIR overrides the output folder."""
-import sys, os, json, re, time
+import sys, os, json, re, time, codes
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 STEP=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/mount/step/HEMY2 - %s.step'; ROOT=os.path.dirname(H)
 CFG={k:dict(doc=d,title=t,step=s) for k,d,t,s in (
@@ -66,7 +66,7 @@ sizes('motor',epaisseur=ep(5,'Épaisseur du support'),lamage_profondeur=ep(2,'Pr
 
 def run():
     os.environ['PIECE_DONE']='1'; sys.stdout.reconfigure(encoding='utf-8'); import build as B
-    k=os.environ['PIECE']; c=CFG[k]; c['texts']=B.outlines(STEP%c['step'],c['text_z'],0) if 'text_z' in c else None; t=time.time(); out=os.environ.get('OUTDIR',ROOT+'/parts/mount')+f'/HEMY2 - {c["title"]}.FCStd'
+    k=os.environ['PIECE']; c=CFG[k]; c['texts']=B.outlines(STEP%c['step'],c['text_z'],0) if 'text_z' in c else None; t=time.time(); f=codes.modele('2',c['title']); out=os.path.join(os.environ.get('OUTDIR',ROOT+'/parts/mount'),os.path.basename(f)+'.FCStd'); c['nom']=codes.titre(f)
     doc,body,rep,steps,bad=B.build(f'{H}/json/{c.get("json",k)}.json',c,out)
     for r in rep: print(json.dumps(r,ensure_ascii=False))
     for s in steps: print('  ',s)

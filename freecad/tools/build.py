@@ -392,12 +392,12 @@ def shift(data,dz):
             for q in e.get('box',[]): mv(q)
 
 def build(src,cfg,out,log=print):
-    data=json.load(open(src)); doc=App.newDocument(cfg['doc']); doc.Label=cfg['title']; rep=[]; steps=[]
+    data=json.load(open(src)); doc=App.newDocument(cfg['doc']); doc.Label=cfg.get('nom',cfg['title']); rep=[]; steps=[]
     if cfg.get('shift'): shift(data,cfg['shift'])
     for n,z in cfg.get('plane_z',{}).items(): next(r for r in data if r['name']==n)['matrix'][11]=z
     var=doc.addObject('App::VarSet','Cotes'); var.Label='Cotes'
     for n,(val,desc) in cfg.get('vars',{}).items(): var.addProperty('App::PropertyLength',n,'Cotes principales',desc); setattr(var,n,val)
-    body=doc.addObject('PartDesign::Body','Corps'); body.Label=cfg['title']; sk={}; made=[]; levels={0.0:None}; bad=0
+    body=doc.addObject('PartDesign::Body','Corps'); body.Label=cfg.get('nom',cfg['title']); sk={}; made=[]; levels={0.0:None}; bad=0
     D=cfg.get('labels',{}); count={}
     def label(kind,r):
         n=r['name'].split()[-1] if r['name'].split()[-1].isdigit() else ''; base=f'{kind} {n}'.strip(); d=D.get(r['name']) or D.get(r['name'].replace('Sketch','S').replace('Extrude','E')); base=base+(f' - {d}' if d else '')

@@ -41,10 +41,10 @@ if not os.environ.get('CABDONE'):
         D=json.load(open(O+'/json/cables.json'))
         for f,L in D.items():
             if os.environ.get('FICHIER','') not in f: continue
-            p=m.RACINE+f+'.FCStd'; os.makedirs(os.path.dirname(p),exist_ok=True); d=App.newDocument('Cables'); d.Label=os.path.basename(f); col={}
+            p=m.RACINE+f+'.FCStd'; os.makedirs(os.path.dirname(p),exist_ok=True); d=App.newDocument('Cables'); d.Label=m.codes.titre(f); col={}
             G=groupe(d,'Trajets et balayages (à modifier ici)')
             for c in L:
-                g=groupe(d,c['label'],G); fc=[]
+                g=groupe(d,'Trajets - '+c['label'],G); fc=[]
                 if 'fils' in c: P=[fil(d,g,w) for w in c['fils']]; cc=[m.C[w['couleur']] for w in c['fils']]
                 elif 'contour' in c: P=[collier(d,g,c)]; cc=[m.C['noir']]
                 else: P=[ressort(d,g,c)]; cc=[m.C['acier']]

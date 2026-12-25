@@ -1,7 +1,7 @@
 """Angle at which each end switch of the Polar Base trips: its roller, held at the click, starts to touch the cam P18 or the plate B01. Run with freecadcmd."""
 import sys,math,os; sys.stdout.reconfigure(encoding='utf-8'); sys.dont_write_bytecode=True; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import FreeCAD as App, Part, monture as m; V=App.Vector
 def mat(r): return App.Placement(App.Matrix(*[x for l in r for x in l],0,0,0,1))
-def corps(n): d=App.openDocument(m.RACINE+'parts/polar-base/HEMY Polar Base - '+n+'.FCStd',True); s=next(o for o in d.Objects if o.TypeId=='PartDesign::Body').Shape.copy(); s.Placement=App.Placement(); return s
+def corps(n): d=App.openDocument(m.RACINE+m.codes.modele('PB',n)+'.FCStd',True); s=next(o for o in d.Objects if o.TypeId=='PartDesign::Body').Shape.copy(); s.Placement=App.Placement(); return s
 cam,b01=corps('Switch cam with pointer (kit)'),corps('Tripod plate'); H=(-3.3,5.95); ARM=math.hypot(14.5-H[0],14.5-2.4-H[1])
 def centre(d):   # centre of the roller (a, h) when it is pressed d past the click
     t=math.asin((14.5-2.4-H[1]-d)/ARM); return H[0]+ARM*math.cos(t),H[1]+ARM*math.sin(t)
