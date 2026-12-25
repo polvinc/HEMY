@@ -41,11 +41,14 @@ Le dossier source est `pour-freecad`, fait par la session qui conçoit la base. 
 ## Plans et dossier PDF (`plans/`)
 
 1. Plans de pièces : `T=170 plans/fais.sh v20:A01,A02 kits:2.1-02 kits2:2.2-01 v24:B01 v24p:P01`. Un FreeCAD par argument, neuf au plus à la fois. Les gros plans (`kits2`, `v24p:P01`, `v24p:P14`) demandent `T=300`.
-2. Vues d'ensemble : `ICI_ENS=$PWD/plans/ensembles T=115 ./fc.sh plans/ensembles/boites.py` relit les sous-ensembles, `plans/ensembles/rendu.sh <dossier> pied,ad dec` fait les images (vraie fenêtre FreeCAD), puis `RENDUS=<dossier> plans/fais.sh ensembles:pied,ad,G-v20` fait les plans.
+2. Vues d'ensemble : `ICI_ENS=$PWD/plans/ensembles T=115 ./fc.sh plans/ensembles/boites.py` relit les sous-ensembles, `plans/ensembles/rendu.sh <dossier> pied,ad dec` fait les images (vraie fenêtre FreeCAD). `ICI_ENS=$PWD/plans/ensembles SORTIE=<dossier> SCENES=pied,ad T=110 ./fc.sh plans/ensembles/zones.py` calcule quelle pièce se voit à quel endroit (`SCENES=tailles:v20,tailles:base,tailles:tout` : dimensions hors tout ; `cables` : ajouter `TOL=.5`). Enfin `RENDUS=<dossier> plans/fais.sh ensembles:pied,ad,G-v20` fait les plans.
 3. Dossier : `python3 plans/dossier.py <dossier des images>` (il lui faut `pymupdf`). Un deuxième argument limite aux fichiers dont le nom correspond.
+4. PDF court « Comprendre la monture » : faire d'abord les images `mv-*` avec `rendu.sh`, puis leurs cartes avec `zones.py` (`SCENES=mv-titre`, `mv-visaz,mv-visalt`, `mv-moteur`, `mv-eclate`), puis `python3 plans/comprendre.py <dossier des images>` (il lui faut `pymupdf`, `pillow`, `scipy` et `fonttools`). Les textes sont dans `comprendre.py`.
 
 - `mep.py` : petit langage pour écrire un plan (vues, coupes, détails, cotes, tableaux). Il mesure chaque cote sur le modèle et signale un écart. `gabarit.py` : cadres et cartouche.
 - `v20.py`, `kits.py`, `kits2.py`, `v24.py`, `v24p.py` : les plans. `auto.py` : mise en page des pièces imprimées. `releve_v24.py` et `v24.json` : cotes et notes des plans v2.4 publiés, `fr24.py` : leur traduction.
 - `ensembles/scenes.py` : ce que montre chaque vue éclatée, et dans quel sens part chaque pièce. C'est le fichier à modifier. `python3 ensembles/scenes.py` contrôle qu'aucune pièce n'est oubliée.
+- `ensembles/mouvements.py` : les images du PDF court, une couleur par bloc qui bouge, dans plusieurs positions. Les poses viennent de `monture.py`. Le télescope est un exemple, dessiné dans ce fichier.
+- `ensembles/reperes.py` : place les repères numérotés, le point au milieu de la partie visible, le trait à l'écart des autres pièces. Trait interrompu : pièce cachée.
 - `verif.py *.pdf` : textes superposés, traits sur un texte, éléments hors du cadre. `HEMY_DATE` : date des cartouches.
 - `kit_v24_options.py` (dans `outils/`) : les cinq pièces optionnelles de la base, avec leurs fonctions.
