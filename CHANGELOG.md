@@ -6,37 +6,37 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Added
 
-- Design of five upgrade kits for existing v2.0 mounts. They can be fitted independently, except v2.5, and they have not been built or tested yet. See the [kits overview](docs/kits/README.md).
+- Design of five upgrade kits for existing v2.0 mounts. They can be fitted independently, except v2.5, and they have not been built or tested yet. See the [kits overview](kits/README.md).
   - **v2.1:** new RA base flange with a high-current power inlet, a 15 A fuse right behind this inlet, and a fuse board that clips behind the bottom plate. The fuse of the supply cable stays mandatory. Inside the mount, the input connector has three contacts and the saddle connector has two: they are meant not to fit together.
   - **v2.2:** new dovetail saddle with better connectors, in 7075-T6 aluminium.
   - **v2.3:** quieter slews, with settings, an optional motor and damping.
   - **v2.5:** an optical home sensor on each axis, so that the mount finds its home position by itself. It needs kits v2.1 and v2.2. Tried in a simulator only.
   - **v2.6:** a counterweight of 5 kg at most, on a bar held by one machined plate that is bolted from outside over the bottom plate. It halves the torque on the RA axis, but the telescope alone must still stay below 20 N·m. It needs no other kit.
   - The kits do **not** raise the payload of the mount. Kits v2.1 and v2.2 accept 15 V at most, never 19 V.
-- Design of **kit v2.4:** a new [alt/az base](docs/kits/v2.4-altaz-base.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
+- Design of **kit v2.4:** a new [alt/az base](polar-base/README.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
   - Latitude 20 to 65°, azimuth ± 8°, about 39 arcmin per turn of the wheel. It takes the v2.0 flange and the v2.1 flange.
   - Nine machined parts, with STEP files and drawings, printed parts, and the source of the 3D model.
-  - [Controller guide](docs/kits/v2.4-controller.md) for the two motors, and [options](docs/kits/v2.4-options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
-  - Motor kit with three [end switches](docs/kits/v2.4-controller.md#end-switches), for both ends of both axes. They are meant to cut the 12 V of the motors before the metal stops, through a relay in the controller box, and only a START button brings it back. New printed parts P15 to P18, belt cover P05 and controller box changed (box now 180 mm long). Calculated, never built or tested.
+  - [Controller guide](polar-base/controller.md) for the two motors, and [options](polar-base/options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
+  - Motor kit with three [end switches](polar-base/controller.md#end-switches), for both ends of both axes. They are meant to cut the 12 V of the motors before the metal stops, through a relay in the controller box, and only a START button brings it back. New printed parts P15 to P18, belt cover P05 and controller box changed (box now 180 mm long). Calculated, never built or tested.
   - Dust cover P07: its fin is 0.4 mm shorter, because it touched the pinch screw of the nut B08 in the model.
-  - [Firmware for its two motors](software/v2.4/PolarBase/README.md), a fork of OAPA 1.3.7: soft limits, moves that always end from the same side against the dead zone, no current at rest, refusal to move when the position is not known, Wi-Fi network with a key. The page of the board and a small program give it its orders. **Compiled for the boards V1.3 and V1.0, tried in a simulator with the real driver of KStars 3.8.6, never run on a real board.** Ask for the version of the board before you buy.
+  - [Firmware for its two motors](polar-base/firmware/README.md), a fork of OAPA 1.3.7: soft limits, moves that always end from the same side against the dead zone, no current at rest, refusal to move when the position is not known, Wi-Fi network with a key. The page of the board and a small program give it its orders. **Compiled for the boards V1.3 and V1.0, tried in a simulator with the real driver of KStars 3.8.6, never run on a real board.** Ask for the version of the board before you buy.
   - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 810 EUR with motors and end switches.
   - It does **not** raise the payload of the mount.
-- Design of a [link board](docs/kits/link-board.md) for kits v2.2 and v2.5. It replaces the USB adapter PCB09: both USB sockets stay usable, with priority to the main board, the USB cable of the saddle and the home sensors have plugs, and a small resettable fuse protects the USB ground. Schematic, board and production files made with KiCad. Calculated, never made or tested.
-- Design of an [IN1 plug board](docs/kits/in1-plug.md) for kit v2.1. It gives the lead of the fuse board a plug that cannot go into the 12 V socket of the main board the wrong way round, nor send 12 V into the USB and Wi-Fi sockets. It carries the two input capacitors, and a diode as a last resort against a lead soldered the wrong way round. The empty sockets of the motor drivers are not protected. Calculated, never made or tested.
-- [KStars and Ekos guide](software/kstars.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
-- [Patches for INDI and KStars](software/indi/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
+- Design of a [link board](kits/saddle/link-board.md) for kits v2.2 and v2.5. It replaces the USB adapter PCB09: both USB sockets stay usable, with priority to the main board, the USB cable of the saddle and the home sensors have plugs, and a small resettable fuse protects the USB ground. Schematic, board and production files made with KiCad. Calculated, never made or tested.
+- Design of an [IN1 plug board](kits/power/in1-plug.md) for kit v2.1. It gives the lead of the fuse board a plug that cannot go into the 12 V socket of the main board the wrong way round, nor send 12 V into the USB and Wi-Fi sockets. It carries the two input capacitors, and a diode as a last resort against a lead soldered the wrong way round. The empty sockets of the motor drivers are not protected. Calculated, never made or tested.
+- [KStars and Ekos guide](kstars/README.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
+- [Patches for INDI and KStars](kstars/patches/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
 - Four firmware options for kits v2.1, v2.2, v2.3 and v2.5, at the top of `Config.h`: `HEMY_KIT_BASE_FLANGE`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
-- Workshop plans, in English and in French: [base flange](hardware/drawings/v2.1) of kit v2.1, [saddle](hardware/drawings/v2.2) of kit v2.2 and [counterweight plate](hardware/drawings/v2.6) of kit v2.6.
-- [Wiring diagram](docs/kits/wiring.md) of kits v2.1 and v2.2, with a PDF to print, in English and in French.
-- [Documentation index](docs/README.md), with the checks for the first power-up and the first night.
-- [Wiring guide](docs/v2/Wiring.md). It replaces `pcb_assembly.md`, which the assembly guide cited but which did not exist.
-- [Engineering notes](analysis/README.md) and [improvement notes](analysis/PROPOSITIONS.md), in French. They are calculated, not measured.
+- Workshop plans, in English and in French: [base flange](kits/power/drawings) of kit v2.1, [saddle](kits/saddle/drawings) of kit v2.2 and [counterweight plate](kits/counterweight/drawings) of kit v2.6.
+- [Wiring diagram](kits/wiring/README.md) of kits v2.1 and v2.2, with a PDF to print, in English and in French.
+- [Documentation index](mount/README.md), with the checks for the first power-up and the first night.
+- [Wiring guide](mount/wiring.md). It replaces `pcb_assembly.md`, which the assembly guide cited but which did not exist.
+- [Engineering notes](engineering/README.md) and [improvement notes](engineering/PROPOSITIONS.md), in French. They are calculated, not measured.
 - This changelog.
 
 ### Changed
 
-- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](software/tests/mount/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
+- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](mount/firmware/tests/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
   - **a goto to a target that has passed the meridian changes side,** as Ekos expects for its meridian flip. Before, the mount stayed on its side and stopped one hour later (`MFLIP_GOTO_PAST_MERIDIAN`);
   - after a stop at the meridian limit or at the overhead limit, a goto, a park or a move to home may leave the limit. Before, they were all stopped at once. A goto also goes around the 80° limit when its way would pass above it;
   - **RA no longer turns the wrong way round.** The RA limits are ±180° instead of ±360° on every mount. With ±360°, a sync just after the stop at the meridian limit, then a goto, could turn RA further past the meridian. The firmware now refuses such a turn even if the old limits are still in its memory. Tracking now stops 12 hours after the meridian too: send the goto again, the mount changes side;
@@ -63,7 +63,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
 - v2.0 assembly guide: calculated torques for the 28 screws of the frame, a check of the cables before you close the mount, a sleeve on the wires of the brake, and ties on the Wi-Fi cable and on the spare length of the motor cables. **If your mount has M4x8 screws on main frame B, replace them with M4x10:** an M4x8 has only 2 mm of thread there.
 - Guides of the kits: a second long tie on the USB cable of the v2.2 saddle, tape on the DEC sensor cable of kit v2.5, and a check of the 28 screws of the frame with kit v2.6, not only 12.
 - The README, the parts list, the assembly guide and the firmware guide have been cleaned up.
-- The French assembly guide is now [Assembly.fr.md](docs/v2/Assembly.fr.md), maintained by hand.
+- The French assembly guide is now [assembly.fr.md](mount/assembly.fr.md), maintained by hand.
 - Published values corrected in the README:
   - payload: 15 kg is a design target, with a provisional limit of 10.7 kg at 48° of latitude;
   - slew speed: 2°/s;
@@ -72,8 +72,8 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Fixed
 
-- The 74 broken links and pictures of the [v1 page](docs/v1/README.md).
-- The motor references and a lost link in the [v1 parts list](docs/v1/BOM.md).
+- The 74 broken links and pictures of the [v1 page](archive/v1/README.md).
+- The motor references and a lost link in the [v1 parts list](archive/v1/BOM.md).
 
 ### Removed
 
@@ -83,7 +83,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Firmware
 
-These settings compile, but they have not been tested on a mount. Flash the firmware to use them: see the [firmware guide](software/software.md).
+These settings compile, but they have not been tested on a mount. Flash the firmware to use them: see the [firmware guide](mount/firmware/README.md).
 
 - The mount no longer starts tracking at power-up (`TRACK_AUTOSTART OFF`).
 - The limits are active as soon as the date and time are known (`LIMIT_STRICT ON`).
@@ -142,7 +142,7 @@ Main steps:
 
 ## v1.1 – 2024-12-05
 
-Upgrade of v1. See the [v1 page](docs/v1/README.md).
+Upgrade of v1. See the [v1 page](archive/v1/README.md).
 
 - Extra support bearing at the output of the harmonic reducer, in a 3D-printed housing.
 - Electronics inside the mount: TeenAstro Redux board and brake driver.
