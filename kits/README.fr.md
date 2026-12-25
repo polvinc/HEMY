@@ -140,3 +140,31 @@ Une courroie peut entraîner un câble qui la touche, et un bout de collier oubl
 **Après la première nuit, puis une fois par an,** couchez la monture sur le côté platine, ouverture vers le haut. Retirez seulement la plaque inférieure et refaites ce contrôle avec la lampe et le miroir. Avec le kit Contrepoids, retirez d'abord la barre et sa plaque, comme le dit [son guide](counterweight/README.fr.md#ouvrir). Vous voyez de là les deux colliers longs du câble USB, les colliers des fils 12 V et les fils du frein. Avec le kit Alimentation ou Platine, refaites l'essai de la bande de papier avant de refermer : étape 52 du [guide du kit Alimentation](power/README.fr.md#fusibles-plaque-vixen-et-plaque-inférieure), ou étape 39 du [guide du kit Platine](saddle/README.fr.md#fermer-la-monture) sans le kit Alimentation.
 
 **N'utilisez pas la monture tant qu'un collier cassé ou jauni n'est pas remplacé.** Avec le kit Alimentation, il faut sortir le berceau pour remplacer un des deux colliers longs : étapes 2 à 6, puis 12 à 15, de [Sortir le tiroir](saddle/README.fr.md#sortir-le-tiroir).
+
+## Les fichiers de chaque kit
+
+Tous les dossiers sont rangés de la même façon : `README.fr.md` est le guide, `step/` contient les pièces, `drawings/` les plans pour l'atelier, `boards/` l'électronique.
+
+| Kit | Dossiers |
+|---|---|
+| Kit Alimentation | [step](power/step), [drawings](power/drawings), [boards](power/boards/README.md) (carte à fusibles, carte du fusible d'entrée, carte de la prise IN1) |
+| Kit Platine | [step](saddle/step), [drawings](saddle/drawings), [boards](saddle/boards/README.md) (carte 12 V, carte USB, carte de liaison) |
+| Kit Silence | Aucun fichier : des réglages, et des pièces à acheter |
+| Kit Home | [step](homing/step), [cad](homing/cad), [boards](homing/boards/README.md) (cartes des capteurs) |
+| Kit Contrepoids | [step](counterweight/step), [drawings](counterweight/drawings) |
+| Fils de tous les kits | [plan de câblage](wiring/README.fr.md) et sa [source](wiring/source/README.md) |
+
+Toutes les pièces sont aussi dans [FreeCAD](../freecad/LISEZ-MOI.md), seules et montées.
+
+## Les anciens numéros des kits
+
+Jusqu'en décembre 2026, les kits portaient des numéros qui ressemblaient à des versions de la monture. On les trouve encore dans la vidéo, dans d'anciens messages et dans d'anciens fichiers.
+
+| Ancien numéro | Nom actuel |
+|---|---|
+| v2.1 | [Kit Alimentation](power/README.fr.md) |
+| v2.2 | [Kit Platine](saddle/README.fr.md) |
+| v2.3 | [Kit Silence](quiet/README.fr.md) |
+| v2.4 | [Base polaire](../polar-base/README.fr.md) |
+| v2.5 | [Kit Home](homing/README.fr.md) |
+| v2.6 | [Kit Contrepoids](counterweight/README.fr.md) |

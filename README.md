@@ -36,20 +36,29 @@ It is made for astrophotographers and visual observers who want an affordable mo
 
 This table replaces the older one printed on the [v2.0 drawing](mount/drawings/HEMY2-MainDrawing.pdf) (5 kg, 5°/s, Bluetooth, TeenAstro).
 
-## Versions and upgrade kits
+## The mount, its base and its kits
 
-The kits bolt onto an existing v2.0 mount. You can fit one without the others, except the Homing kit.
+HEMY is three things, and only the first one is needed:
 
-| Version | What it is | Status |
+- **[The mount, HEMY v2.0](mount/README.md):** built, and the current version. Only the mount has a version number.
+- **[The Polar Base](polar-base/README.md):** goes between the tripod and the mount, to aim at the celestial pole, by hand or with two motors.
+- **[Five upgrade kits](kits/README.md):** each one adds or changes a few parts of a v2.0 mount. Each has a name, and their order means nothing.
+
+> [!IMPORTANT]
+> The Polar Base and the kits are designed and calculated, but **not built or tested yet**.
+
+### Which kit for me?
+
+| You want | Take | Good to know |
 |---|---|---|
-| [v1.0 and v1.1](archive/v1/README.md) | First generation, 2024 | Archived |
-| **[v2.0](mount/assembly.md)** | Base mount | **Current version** |
-| [Power kit](kits/power/README.md) | New RA base flange with a high-current power inlet, and fuses | Designed, not built or tested yet |
-| [Saddle kit](kits/saddle/README.md) | New dovetail saddle with better connectors | Designed, not built or tested yet |
-| [Quiet kit](kits/quiet/README.md) | Quieter slews: settings, optional motor and damping | Designed, not built or tested yet |
-| [Polar Base](polar-base/README.md) | New alt/az base for polar alignment, by hand or with two motors | Designed, not built or tested yet. The firmware of its motors has only run in a simulator |
-| [Homing kit](kits/homing/README.md) | Home sensors on both axes. Needs the Power and Saddle kits | Designed, not built or tested yet |
-| [Counterweight kit](kits/counterweight/README.md) | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | Designed, not built or tested yet |
+| A quieter mount | [Quiet kit](kits/quiet/README.md) | Starts with settings that are free. Motor and damping are options |
+| A stronger power inlet, and fuses | [Power kit](kits/power/README.md) | New flange under the mount |
+| Real 12 V and USB-C outlets next to the telescope | [Saddle kit](kits/saddle/README.md) | Best with the Power kit |
+| A mount that finds its home position by itself | [Homing kit](kits/homing/README.md) | **Needs the Power and Saddle kits** |
+| Less work for the RA motor and brake | [Counterweight kit](kits/counterweight/README.md) | 5 kg at most, about half the torque on RA. Does not raise the payload |
+| An easy and precise polar alignment | [Polar Base](polar-base/README.md) | Changes nothing in the mount. The firmware of its motors has only run in a simulator |
+
+The first generation of the mount, v1.0 and v1.1, is in the [archive](archive/v1/README.md).
 
 ## 🔧 Getting started
 
@@ -71,12 +80,22 @@ The mount fits on the HEMY v1 alt/az base, or on a commercial alt/az base with a
 - **Power: 12 V. Never more than 19 V (15 V with a Power or Saddle kit), and never 24 V.** Check the polarity first: the input is not protected against a reversed supply. The saddle outlet passes the input voltage straight through.
 - **Use one USB socket at a time.** When the saddle harness is fitted, the main socket stops working. A [link board](kits/saddle/link-board.md) that removes this limit is designed for the Saddle kit. It has never been made or tested.
 
-## Documentation
+## What is in this repository
 
-The [documentation index](mount/README.md) lists every guide. The hardware files are here:
+| Folder | Contents |
+|---|---|
+| [`mount/`](mount/README.md) | The v2.0 mount: parts list, assembly, wiring, firmware, STEP files, drawings, boards |
+| [`polar-base/`](polar-base/README.md) | The Polar Base: guides, STEP and STL files, drawings, firmware of its motors |
+| [`kits/`](kits/README.md) | The five upgrade kits, one folder each, and their [wiring diagram](kits/wiring/README.md) |
+| [`kstars/`](kstars/README.md) | Using the mount and the Polar Base with KStars and Ekos |
+| [`freecad/`](freecad/README.md) | The mount, the base and the kits in FreeCAD, with drawings and PDF files to print (in French) |
+| [`engineering/`](engineering/README.md) | Calculations and ideas for improvements (in French) |
+| [`media/`](media/README.md) | Video of the kits |
+| [`archive/`](archive/v1/README.md) | HEMY v1.0 and v1.1 |
 
-- [CAD files](mount/step) (STEP) and [drawings](mount/drawings);
-- [board files](mount/boards): EasyEDA projects, schematics and production files, also on [OSHWLab](https://oshwlab.com/pololamag/hemy-2-0).
+In `mount/`, in `polar-base/` and in each kit, files have the same place: `README.md` is the guide, `step/` the parts, `drawings/` the plans for the workshop, `boards/` the electronics. What changed, and when: [changelog](CHANGELOG.md).
+
+The board files of the mount are also on [OSHWLab](https://oshwlab.com/pololamag/hemy-2-0).
 
 ## Community
 

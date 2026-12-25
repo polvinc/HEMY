@@ -96,7 +96,7 @@ bd.export_step(model.assembly(lat=65, az=8, kit=True), "try.step")
 - Bought parts are simplified. The mount and the telescope are not drawn.
 - **The assembly with the motor kit shows the end switches**, without their cables. There the cam P18 replaces the pointer P11.
 - The side parts have no assembly file. The tripod heads and the bought saddle are known only from shop pages, so a drawing of them would look more certain than it is. Measure yours first.
-- `Sliding sheet (cutting pattern)` is not a machined part: it is the outline for cutting the PTFE sheet. For cutting by hand, print `v2.4-sliding-sheet.pdf`.
+- `Sliding sheet (cutting pattern)` is not a machined part: it is the outline for cutting the PTFE sheet. For cutting by hand, print [`sliding-sheet.pdf`](../pictures/sliding-sheet.pdf).
 
 ## About the STL files
 

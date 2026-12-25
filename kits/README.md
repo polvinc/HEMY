@@ -136,3 +136,31 @@ A belt can pull in a cable that touches it, and a piece of tie left inside can j
 **After the first night, then once a year,** lay the mount on the saddle side, opening upwards. Remove only the bottom plate and do this check again with the lamp and the mirror. With the Counterweight kit, take the bar and its plate off first, as [its guide](counterweight/README.md#open-the-mount-later) says. From there you can see the two long ties of the USB cable, the ties of the 12 V wires and the brake wires. With the Power or Saddle kit, do the paper-strip test again before you close: step 52 of the [Power kit guide](power/README.md#fuses-vixen-plate-and-bottom-plate), or step 39 of the [Saddle kit guide](saddle/README.md#close-the-mount) without the Power kit.
 
 **Do not use the mount until a broken or yellowed tie is replaced.** With the Power kit, the cradle must come out before you can replace one of the two long ties: steps 2 to 6, then 12 to 15, of [Take the drawer out](saddle/README.md#take-the-drawer-out-with-the-power-kit).
+
+## The files of each kit
+
+Each folder is built the same way: `README.md` is the guide, `step/` the parts, `drawings/` the plans for the workshop, `boards/` the electronics.
+
+| Kit | Folders |
+|---|---|
+| Power kit | [step](power/step), [drawings](power/drawings), [boards](power/boards/README.md) (fuse board, inlet fuse board, IN1 plug board) |
+| Saddle kit | [step](saddle/step), [drawings](saddle/drawings), [boards](saddle/boards/README.md) (12 V board, USB board, link board) |
+| Quiet kit | No file: settings, and parts to buy |
+| Homing kit | [step](homing/step), [cad](homing/cad), [boards](homing/boards/README.md) (sensor boards) |
+| Counterweight kit | [step](counterweight/step), [drawings](counterweight/drawings) |
+| Wires of all the kits | [wiring diagram](wiring/README.md) and its [source](wiring/source/README.md) |
+
+All the parts are also in [FreeCAD](../freecad/README.md), alone and in the mount.
+
+## Old numbers of the kits
+
+Until December 2026 the kits had numbers that looked like versions of the mount. You can still meet them in the video, in old messages and in old files.
+
+| Old number | Name now |
+|---|---|
+| v2.1 | [Power kit](power/README.md) |
+| v2.2 | [Saddle kit](saddle/README.md) |
+| v2.3 | [Quiet kit](quiet/README.md) |
+| v2.4 | [Polar Base](../polar-base/README.md) |
+| v2.5 | [Homing kit](homing/README.md) |
+| v2.6 | [Counterweight kit](counterweight/README.md) |

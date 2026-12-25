@@ -1,8 +1,8 @@
-# HEMY documentation
+# HEMY v2.0, the mount
 
 New to the project? Read the [project page](../README.md) first, in particular its [limits and safety](../README.md#limits-and-safety) section.
 
-## Build a v2.0 mount
+## Build the mount
 
 Follow these guides in order.
 
@@ -15,61 +15,21 @@ Follow these guides in order.
 | 5 | [First power-up](#first-power-up) and [first night](#first-night) | Checks to do before and with the telescope |
 | 6 | [KStars and Ekos](../kstars/README.md) – [en français](../kstars/README.fr.md) | Drivers, settings, meridian flip, polar alignment |
 
-## Upgrade a v2.0 mount
-
-The kits bolt onto an existing v2.0 mount. You can fit one without the others, except the Homing kit. They are designed and calculated, but not built or tested yet. Start with the [overview of the kits](../kits/README.md).
-
-| Kit | What it changes | Guide |
-|---|---|---|
-| Power kit | New RA base flange with a high-current power inlet, and fuses | [English](../kits/power/README.md) – [français](../kits/power/README.fr.md) |
-| Saddle kit | New dovetail saddle with better connectors | [English](../kits/saddle/README.md) – [français](../kits/saddle/README.fr.md) |
-| Quiet kit | Quieter slews: settings, optional motor and damping | [English](../kits/quiet/README.md) – [français](../kits/quiet/README.fr.md) |
-| Polar Base | New alt/az base for polar alignment, by hand or with two motors | [English](../polar-base/README.md) – [français](../polar-base/README.fr.md)<br>Motor controller: [English](../polar-base/controller.md) – [français](../polar-base/controller.fr.md)<br>Its firmware: [English](../polar-base/firmware/README.md) – [français](../polar-base/firmware/README.fr.md)<br>Tripod adapter, Vixen option, home-made nut and pin: [English](../polar-base/options.md) – [français](../polar-base/options.fr.md) |
-| Homing kit | Home sensors on both axes. Needs the Power and Saddle kits | [English](../kits/homing/README.md) – [français](../kits/homing/README.fr.md) |
-| Counterweight kit | Counterweight of 5 kg at most: about half the torque on RA. Does not raise the payload | [English](../kits/counterweight/README.md) – [français](../kits/counterweight/README.fr.md) |
-
-Every wire of the Power and Saddle kits, with its length and its pins, is on the wiring diagram: [English](../kits/wiring/README.md) – [français](../kits/wiring/README.fr.md). To print it: [PDF in English](../kits/wiring/wiring-diagram.pdf) – [PDF en français](../kits/wiring/wiring-diagram.fr.pdf).
-
-## Hardware files, v2.0
+## Files of the mount
 
 | Files | Contents |
 |---|---|
-| [mount/step](step) | One STEP file per part, the complete assembly, and the tapping drawings of the saddle and the base flange |
-| [mount/drawings](drawings) | General drawing, as [PDF](drawings/HEMY2-MainDrawing.pdf) and pictures |
-| [mount/boards/gerbers](boards/gerbers) | Production files and schematics of the boards. The `old` folder holds earlier versions: do not order them |
-| [mount/boards/easyEDA](boards/easyEDA) | EasyEDA project files |
-| [Onshape](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55) | 3D model to open in a web browser |
+| [`step/`](step) | One STEP file per part, the complete assembly, and the tapping drawings of the saddle and the base flange |
+| [`drawings/`](drawings) | General drawing, as [PDF](drawings/HEMY2-MainDrawing.pdf) and pictures |
+| [`boards/`](boards/README.md) | Production files, schematics and EasyEDA projects of the boards. Read this page before you order |
+| [`firmware/`](firmware/README.md) | OnStepX with the HEMY settings, the web page of the Wi-Fi module, and [tests on a simulated mount](firmware/tests/README.md) |
+| [Onshape](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55) | 3D model to open in a web browser. The same model is in [FreeCAD](../freecad/README.md) |
 
-## Hardware files, upgrade kits
+## Go further
 
-Prototypes: never made, never tested.
-
-| Files | Contents |
-|---|---|
-| [kits/power/step](../kits/power/step) | Power kit: base flange, cable tube, connector cover, inlet fuse box with its roof and its cap, two sizes of the cradle of the fuse board, wire guard, two spacers for the assembly, insulating sheet, complete kit |
-| [kits/power/drawings](../kits/power/drawings) | Power kit: two-page plan of the base flange for the workshop, in English and in French |
-| [kits/power/boards](../kits/power/boards/README.md) | Power kit: fuse board, small board of the inlet fuse, and IN1 plug board |
-| [kits/saddle/step](../kits/saddle/step) | Saddle kit: saddle, stop plate, cable tube, trial tube, connector drawer, complete kit |
-| [kits/saddle/drawings](../kits/saddle/drawings) | Saddle kit: two-page plan of the saddle for the workshop, in English and in French |
-| [kits/saddle/boards](../kits/saddle/boards/README.md) | Saddle kit: 12 V board and USB board of the saddle, and link board (also for the Homing kit) |
-| [polar-base/step](../polar-base/step) | Polar Base: all parts of the base, of the motor kit and of the options, and two assemblies |
-| [polar-base/drawings](../polar-base/drawings) | Polar Base: one PDF drawing for each machined part. Always send it with the STEP file |
-| [polar-base/stl](../polar-base/stl) | Polar Base: printed parts |
-| [polar-base/cad](../polar-base/cad/README.md) | Polar Base: source of the 3D model, with every dimension and calculation |
-| [kits/homing/step](../kits/homing/step) | Homing kit: flags, sensor brackets, clamp bar, gauge, complete kit |
-| [kits/homing/boards](../kits/homing/boards/README.md) | Homing kit: home sensor boards |
-| [kits/counterweight/step](../kits/counterweight/step) | Counterweight kit: counterweight plate, with and without its text, complete kit, and the volume to keep free around the mount |
-| [kits/counterweight/drawings](../kits/counterweight/drawings) | Counterweight kit: drawing of the plate for the workshop, in English and in French |
-| [kits/wiring/source](../kits/wiring/source/README.md) | Power and Saddle kits: source of the wiring diagram |
-
-## Background
-
-| Document | Contents |
-|---|---|
-| [Changelog](../CHANGELOG.md) | What changed, and when |
-| [Engineering notes](../engineering/README.md) (in French) | Model of the mount: torque, stiffness, tracking error, points to check. Calculated, not measured |
-| [Improvement notes](../engineering/PROPOSITIONS.md) (in French) | Safety fixes, cost savings and possible improvements, with their price |
-| [v1 archive](../archive/v1/README.md) | Drawings, parts list and settings of v1.0 and v1.1 |
+- [Upgrade kits](../kits/README.md): five sets of parts that improve this mount.
+- [Polar Base](../polar-base/README.md): a base for polar alignment, under the mount.
+- [Improvement notes](../engineering/PROPOSITIONS.md) (in French): safety fixes, cost savings and possible improvements.
 
 ## First power-up
 

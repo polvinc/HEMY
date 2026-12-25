@@ -27,6 +27,8 @@ This file lists the changes that matter to people who build or use HEMY. The for
 - [KStars and Ekos guide](kstars/README.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
 - [Patches for INDI and KStars](kstars/patches/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
 - Four firmware options for the Power, Saddle, Quiet and Homing kits, at the top of `Config.h`: `HEMY_KIT_POWER`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
+- The mount, the Polar Base and the kits [in FreeCAD](freecad/README.md): parts, assemblies whose axes turn, drawings, and PDF files to print. Texts in French.
+- [Video](media/README.md) of the kits and of the Polar Base.
 - Workshop plans, in English and in French: [base flange](kits/power/drawings) of the Power kit, [saddle](kits/saddle/drawings) of the Saddle kit and [counterweight plate](kits/counterweight/drawings) of the Counterweight kit.
 - [Wiring diagram](kits/wiring/README.md) of the Power and Saddle kits, with a PDF to print, in English and in French.
 - [Documentation index](mount/README.md), with the checks for the first power-up and the first night.
@@ -36,6 +38,10 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Changed
 
+- **The upgrade kits have names, and no longer version numbers.** The mount is v2.0, with or without kits. v2.1 is now the Power kit, v2.2 the Saddle kit, v2.3 the Quiet kit, v2.4 the Polar Base, v2.5 the Homing kit and v2.6 the Counterweight kit: see the [table](kits/README.md#old-numbers-of-the-kits). In the firmware, the option of the Power kit is `HEMY_KIT_POWER` (before: `HEMY_KIT_BASE_FLANGE`).
+- **One folder per product:** `mount/`, `polar-base/` and `kits/`, each with its guides, parts, drawings and boards. HEMY v1 is in `archive/v1/`. The folders `hardware/`, `software/`, `scripts/` and `images/` no longer exist. `docs/` keeps only one page, which sends old links to the assembly guide to its new place.
+- Five boards of the kits carry the name of their kit instead of its number, and the lid of the controller box of the Polar Base is engraved "HEMY" without a number. Their electronics and their dimensions do not change.
+- PCB09: the good production file, of March 2025, is back with the others. The faulty one, of April 2025, is marked "DO NOT ORDER".
 - **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](mount/firmware/tests/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
   - **a goto to a target that has passed the meridian changes side,** as Ekos expects for its meridian flip. Before, the mount stayed on its side and stopped one hour later (`MFLIP_GOTO_PAST_MERIDIAN`);
   - after a stop at the meridian limit or at the overhead limit, a goto, a park or a move to home may leave the limit. Before, they were all stopped at once. A goto also goes around the 80° limit when its way would pass above it;
