@@ -1,8 +1,9 @@
-"""HEMY Polar Base: the cutting pattern of the PTFE sheet H03 on paper, at 1:1, as PDF and SVG (A4).
+"""HEMY Polar Base: the cutting pattern of the PTFE sheet PB-H03 on paper, at 1:1, as PDF and SVG (A4).
 
     python sliding_sheet.py [folder]      # writes sliding-sheet.pdf and .svg
 
-The outline is read from model.film(), the same shape as the STEP file "Sliding sheet (cutting pattern)".
+The outline is read from model.film(), the same shape as the STEP file
+"PB-H03 Sliding sheet, cutting pattern". The text is in English only.
 """
 
 import math
@@ -46,18 +47,16 @@ def outline(page, wire, width):
 
 def write(folder):
     q = Page("HEMY Polar Base cutting pattern of the PTFE sheet")
-    q.text(15, 20, "HEMY Polar Base – PTFE sheet H03, cutting pattern / feuille de PTFE H03, gabarit de découpe", 4.6)
+    q.text(15, 20, "HEMY Polar Base – PTFE sheet PB-H03, cutting pattern", 4.6)
     for y, words in (
-        (27, "Designed and calculated only, never built or tested. / Conçue et calculée seulement, jamais construite ni essayée."),
+        (27, "Designed and calculated only, never built or tested."),
         (31.5, "A qualified person must check the base before anybody makes or uses it."),
-        (36, "Une personne qualifiée doit contrôler la base avant toute fabrication ou utilisation."),
     ):
         q.text(15, y, words, 3.2)
     q.line((15, 47), (115, 47), 0.25)
     for i in range(11):
         q.line((15 + 10 * i, 47 - (3 if i % 5 == 0 else 2)), (15 + 10 * i, 47), 0.2)
     q.text(119, 45, "Print at 100 %. This line must be 100 mm long.")
-    q.text(119, 50, "Imprimer à 100 %. Ce trait doit mesurer 100 mm.")
 
     top = model.film().faces().filter_by(bd.Axis.Z).sort_by(bd.Axis.Z)[-1]
     for wire in top.wires():
@@ -65,19 +64,14 @@ def write(folder):
     x, y = MIDDLE
     q.line((x - 4, y), (x + 4, y), 0.12)
     q.line((x, y - 4), (x, y + 4), 0.12)
-    q.text(x - 14, y - 26, "north / nord", 3.2)
-    q.text(x - 12, y + 30, "south / sud", 3.2)
+    q.text(x - 14, y - 26, "north", 3.2)
+    q.text(x - 12, y + 30, "south", 3.2)
     y = 222
     for words in (
         "1. Print this sheet at 100 %. Check the 100 mm line with a ruler.",
         "2. Tape the PTFE sheet (0.5 mm) on it. Cut along all the lines, on a soft board, with a new blade.",
         "3. No fold, no scratch, no grease, no glue. The large hole, 88 mm, stays empty.",
-        "4. Lay the sheet dry on the tripod plate B01: its four small holes stand over the four arc slots.",
-        "",
-        "1. Imprimer cette feuille à 100 %. Vérifier le trait de 100 mm avec un réglet.",
-        "2. Fixer la feuille de PTFE (0,5 mm) dessus avec du ruban. Couper sur tous les traits, sur une planche tendre, lame neuve.",
-        "3. Pas de pli, pas de rayure, pas de graisse, pas de colle. Le grand trou, 88 mm, reste vide.",
-        "4. Poser la feuille à sec sur la plaque de trépied B01 : ses quatre petits trous sont au-dessus des quatre lumières en arc.",
+        "4. Lay the sheet dry on the tripod plate PB-B01: its four small holes stand over the four arc slots.",
     ):
         q.text(15, y, words, 3.2)
         y += 5.2

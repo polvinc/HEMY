@@ -1,0 +1,72 @@
+﻿Shop,Ref,Buy,Need,What,Select this,Price each,Link
+AliExpress,C06,2,2,"Harmonic reducer, hollow shaft","ZXK17-100: ratio 100. Not 50, not 80",$115,https://fr.aliexpress.com/item/1005006525104869.html
+AliExpress,C15,1,1,"Brake, NEMA 11 size","SWB-003, 24 V. Not SWB-004, not SWB-01",$55,https://fr.aliexpress.com/item/1005006548662343.html
+AliExpress,C07,2,2,Motor NEMA 17,"17HM15-0904S: 0.9° per step, 0.9 A. Not 1.8°",$20,https://fr.aliexpress.com/item/33017087864.html
+AliExpress,C18,1,1,"Vixen plate, under the mount","80 mm long, four M5 holes in line",$10,https://fr.aliexpress.com/item/1005008496465572.html
+AliExpress,C20,2,2,Clamping knob M6,"screw 40 mm long, head under 28 mm",$1,https://fr.aliexpress.com/item/1005003126830447.html
+AliExpress,C22,2,2,"Spring, one per knob","8 mm outside, wire 0.8 mm, 25 mm long",$1,https://fr.aliexpress.com/item/1005001408406253.html
+AliExpress,C03,1,1,"Closed belt GT2, DEC axis","166 mm long, 6 mm wide",$1,https://fr.aliexpress.com/item/1005007066821495.html
+AliExpress,C04,1,1,"Closed belt GT2, RA axis","200 mm long, 6 mm wide",$1,https://fr.aliexpress.com/item/1005007066821495.html
+AliExpress,C01,1,1,"Pulley GT2, brake","16 teeth, bore 5 mm, for 6 mm belt",< $1,https://fr.aliexpress.com/item/32781681772.html
+AliExpress,C02,2,2,"Pulley GT2, motors","20 teeth, bore 5 mm, for 6 mm belt",< $1,https://fr.aliexpress.com/item/32781681772.html
+AliExpress,C05,2,2,Ball bearing,625ZZ,< $1,https://fr.aliexpress.com/item/1005006995866051.html
+AliExpress,C08,1,1,Brake shaft with a ground flat,"5 mm x 40 mm, not 45",< $1,https://fr.aliexpress.com/item/1005004016804299.html
+AliExpress,C09,3,2,"Small corner cube, M3 threads",10 x 10 x 6 mm,< $1,https://fr.aliexpress.com/item/1005005387777809.html
+AliExpress,C10,10,8,"Corner cube, M4 threads",12 x 12 x 12 mm,< $1,https://fr.aliexpress.com/item/1005007257652761.html
+AliExpress,C11,6,6,"Hex spacer M3, male-female","21 mm, male thread 4 mm, not 6",< $1,https://fr.aliexpress.com/item/1005005462128073.html
+AliExpress,C12,3,3,"Hex spacer M3, female-female","19 mm, 5 mm across flats",< $1,https://fr.aliexpress.com/item/1005006049595637.html
+AliExpress,C13,3,3,"Hex spacer M3, female-female",8 mm,< $1,https://fr.aliexpress.com/item/1005006049595637.html
+AliExpress,C21,1,1,Option: viewfinder support,Neewer LS-15 type,$16,https://fr.aliexpress.com/item/1005005998174975.html
+AliExpress,PCB02,1,1,Option: Wi-Fi module LilyGO,T-01 C3. Not ESP-01S,$6,https://fr.aliexpress.com/item/1005007250044931.html
+AliExpress,C16,1,1,"Option: Wi-Fi cable, U.FL to RP-SMA female","15 cm. Same family as the antenna C19, not plain SMA: see the antenna pair",$2,https://fr.aliexpress.com/item/32806195194.html
+Farnell,PCB06,2,2,Motor driver TMC5160 SilentStepStick,"version 1.4 or 1.5, not 1.3",$14,https://ch.farnell.com/en-CH/trinamic/tmc5160-silentstepstick/breakout-brd-stepper-motor-ctrl/dp/3019059
+Farnell,C14,1,1,"Carrying handle, steel","Mentor 3270.0883, 88 mm between holes",$15,https://ie.farnell.com/mentor/3270-0883/handle-steel-88mm-ctrs-black/dp/4216398
+Farnell,E01,1,1,"Power switch, PS1",Multicomp 4US1R102M7RN,$3.14,https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227
+RS,C17,1,1,"GPS antenna 25 x 25 mm, U.FL cable",TE 2108852-1,$17,https://uk.rs-online.com/web/p/gps-antennas/2351412
+RS,C19,1,1,"Option: Wi-Fi antenna 2.4 GHz, right angle",It is RP-SMA: see the antenna pair,$17,https://uk.rs-online.com/web/p/wifi-antennas/1248672
+SparkFun,PCB04,1,1,Processor MicroMod Teensy,DEV-16402. Not a Teensy 4.0 or 4.1,$21,https://www.sparkfun.com/sparkfun-micromod-teensy-processor.html
+LCSC,E02,5,1,"12 V jack, DC1","DC-005-5A-2.0, for a 5.5 x 2.1 mm plug",$0.23,https://www.lcsc.com/product-detail/C381116.html
+LCSC,E03,2,2,"Screw terminals, MOT1 and MOT2","DB125-2.54-4P-GN-S: 4 ways, 2.54 mm",$0.46,https://www.lcsc.com/product-detail/C918122.html
+LCSC,E06,5,1,"Female header, H2","2 x 4 ways, 2.54 mm",$0.11,https://www.lcsc.com/product-detail/C92271.html
+LCSC,E07,10,1,"Female header, U13: used only with the saddle sockets","2 x 2 ways, 2.54 mm",$0.08,https://www.lcsc.com/product-detail/C2977590.html
+Electronics shop,E04,1,1,"Female socket, IN1","1 x 2 ways, 2.54 mm, no key",-,search for: female header 1x2 2.54 mm
+Electronics shop,E05,4,4,Female headers for the two drivers,"1 x 8 ways, 2.54 mm",-,search for: female header 1x8 2.54 mm
+Electronics shop,E09,1,1,"Battery holder, B1","CR1220-2, surface mount. No shop known: it was out of stock at JLCPCB (picture), and LCSC does not list it. Another holder must fit the same two pads, 16 mm apart (read in the order files)",$0.24,search for: CR1220-2 battery holder SMD
+Electronics shop,E10,1,1,"3 V cell for the clock, B1","ML1220, rechargeable. Never a CR1220",about $1,search for: ML1220 rechargeable
+Electronics shop,E11,1,1,Socket P1 of the brake driver,"2 x 2 ways, 2.00 mm, surface mount",about $1.50,search for: Würth 62100421821
+Electronics shop,-,1,1,Power supply,"12 V, 3 A or more, plug 5.5 x 2.1 mm, plus in the centre",-,search for: 12 V 3 A supply 5.5 x 2.1 mm
+Electronics shop,-,1,1,"Fuse with holder, for the supply cable","5 A, and a few spare fuses",-,search for: in-line fuse holder 5 A
+Electronics shop,-,1,1,"With PCB02: USB to serial adapter, to program it",3.3 V logic and supply. 5 V destroys the module,-,search for: ESP-01 programmer 3.3 V
+Screw shop - telescope,S06,25,21,"Socket head screw M3x30: 9 hold the saddle, 12 the flange",class 12.9,-,search for: ISO 4762 M3x30 12.9
+Screw shop - telescope,S25,10,4,Button head screw M5x12: they hold the whole mount,class 8.8 or higher,-,search for: ISO 7380 M5x12 8.8
+Screw shop - telescope,-,2,2,"Stop screws, for the two ends of the bar of your telescope",the thread of your bar,-,in a screw shop
+Screw shop,S04,10,3,Socket head screw,M2x10,-,search for: ISO 4762 M2x10
+Screw shop,S05,10,6,Socket head screw,M3x10,-,search for: ISO 4762 M3x10
+Screw shop,S07,10,6,"Set screw, cone point",M3x3,-,search for: set screw cone point M3x3
+Screw shop,S16,10,7,Button head screw,M3x5,-,search for: ISO 7380 M3x5
+Screw shop,S17,10,6,"Button head screw, one of them only with PCB08",M3x6,-,search for: ISO 7380 M3x6
+Screw shop,S11,10,4,Button head screw,M3x10,-,search for: ISO 7380 M3x10
+Screw shop,S12,10,6,Button head screw,M3x12,-,search for: ISO 7380 M3x12
+Screw shop,S13,10,4,Button head screw,M3x16,-,search for: ISO 7380 M3x16
+Screw shop,S14,20,16,Button head screw,M3x30,-,search for: ISO 7380 M3x30
+Screw shop,S15,10,4,Button head screw,M3x35,-,search for: ISO 7380 M3x35
+Screw shop,S19,20,10,Button head screw,M4x6,-,search for: ISO 7380 M4x6
+Screw shop,S18,20,12,Button head screw,M4x10. Not M4x8,-,search for: ISO 7380 M4x10
+Screw shop,S23,5,2,With C21: button head screw,M5x8,-,search for: ISO 7380 M5x8
+Screw shop,S08,5,2,With C21: button head screw,M5x10,-,search for: ISO 7380 M5x10
+Screw shop,S09,10,3,Thin nut,M2,-,search for: thin nut M2
+Screw shop,S10,30,22,Thin nut,M3,-,search for: thin nut M3
+Screw shop,S21,10,4,"With C21: thin nut, up to 4",M5,-,search for: thin nut M5
+Screw shop,S01,10,3,Washer,M2,-,search for: washer M2
+Screw shop,S02,50,24,Washer,M3,-,search for: washer M3
+Screw shop,S24,10,6,Washer,M4. 0.8 mm thick,-,search for: washer M4 0.8 mm thick
+Screw shop,S03,10,2,Washer,M5,-,search for: washer M5
+Screw shop,S22,5,2,Brass washer,M6. Exact size not known,-,search for: brass washer M6
+Option - saddle sockets,E08,20,1,"Pin header, H1 of PCB09, from LCSC","2 x 2 ways, 2.54 mm",$0.03,https://www.lcsc.com/product-detail/C492419.html
+Option - saddle sockets,C23,1,1,"Hex spacer M3, male-female, under PCB09","11 mm, male thread 6 mm, 5.5 mm across flats",-,search for: M3 spacer 11 mm male-female
+Option - saddle sockets,-,1,1,"Pin header, H1 of PCB07","2 x 3 ways, 2.54 mm",-,search for: PZ254V-12-6P
+Option - saddle sockets,-,1,1,USB cable to solder,"shielded, 4 wires. Length not known",-,search for: shielded USB 2.0 cable 4 wires
+Option - saddle sockets,-,1,1,"Red and black wires, saddle to IN1",length and size not known,-,in an electronics shop
+Option - saddle sockets,-,1,1,Male plug for IN1,"2 pins, 2.54 mm",-,search for: pin header 1x2 2.54 mm
+Option - saddle sockets,-,1,1,Braided sleeve for the cables in the DEC shaft,about 60 mm or longer,-,search for: expandable braided sleeve
+Option - saddle sockets,-,1,1,"Fuse with holder, saddle line","3 A, never more",-,search for: in-line fuse holder 3 A

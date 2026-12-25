@@ -67,6 +67,16 @@ ASSEMBLIES = {
 }
 
 
+def file_names(whole):
+    """names of the parts inside an assembly: B01_tripod_plate of model.py becomes PB-B01 Tripod plate, as its file.
+    A bought part has no file: H05_nut_springs becomes PB-H05 Nut springs"""
+    files = {name.split()[0]: name for name in (*MACHINED, *PRINTED)}  # PB-B06, PB-B08: the last one, with the cuts
+    for part in whole.children:
+        code, words = f"PB-{part.label}".split("_", 1)
+        part.label = files.get(code, f"{code} {words[0].upper()}{words[1:].replace('_', ' ')}")
+    return whole
+
+
 def write_step(shape, path, exact_edges=True):
     """neutral header, no name of a person and a fixed date. exact_edges = False leaves out the
     second description of each edge (its curve on the surface): the shape is the same, the file about half as big"""
@@ -95,7 +105,7 @@ def main(root):
         write_step(part, step / f"{name}.step", exact_edges=False)
         write_stl(turn * part, stl / f"{name}.stl")
     for name, make in ASSEMBLIES.items():
-        write_step(make(), step / f"{name}.step", exact_edges=False)
+        write_step(file_names(make()), step / f"{name}.step", exact_edges=False)
     latitude_scale.write(pictures)
     sliding_sheet.write(pictures)
     print(f"done in {time.time() - start:.0f} s")

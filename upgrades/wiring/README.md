@@ -1,13 +1,20 @@
 # Wiring diagram
 
-*[En français](../../archive/french-guides-2026-12/kits/wiring/README.fr.md) · [All kits](../README.md)*
+[All upgrades](../README.md) · **Wiring diagram** · [Rules for every upgrade](../rules.md)
 
-This diagram shows every wire of the HEMY v2 mount, with the Power and Saddle kits: sizes, lengths, pins and fuses. The settings of the Quiet kit change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of the Homing kit have their own drawing, [below](#sensors). The step by step work is in the guides: [Power kit](../power/README.md), [Saddle kit](../saddle/README.md) and [wiring of the v2.0 mount](../../mount/wiring.md).
+> [!IMPORTANT]
+> <!-- same: untested -->
+> **Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.
+>
+> Before you connect anything, do all the multimeter checks of this page and of the guides, and have your work checked too. What is not known is marked "to be confirmed".
+
+This page shows every wire of a HEMY v2.0 mount with the Power and Saddle kits: sizes, lengths, pins and fuses. The steps are in the guides: [Power kit](../power/build.md), [Saddle kit](../saddle/build.md) and [wiring of the v2.0 mount](../../mount/wiring.md).
+
+The settings of the Quiet kit change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of the Homing kit have their own drawing, [below](#sensors).
 
 **To print for the workshop:** [all the drawings, the cutting list and the checks in one A3 PDF](wiring-diagram.pdf).
 
-> [!IMPORTANT]
-> **Designed and calculated, never built or tested.** Before you connect anything, do all the multimeter checks of this page and of the guides, and have your work checked by a qualified person. What is not known is marked "to be confirmed".
+**On this page:** [overview](#overview) · [fuses and currents](#power-according-to-the-kits-fitted) · [paths and ties](#where-the-cables-go) · [lengths](#lengths-marks-and-sleeves) · [cutting list](#cutting-list) · [contacts](#contacts) · [multimeter check](#multimeter-check) · [not known](#what-is-not-known)
 
 ## Overview
 
@@ -35,20 +42,23 @@ The full list of contacts is [below](#contacts). Take care, a square pad does no
 
 <img src="pictures/wiring-power-variants.svg" width="900" alt="The four ways to feed the mount, with their fuses and currents">
 
+<!-- same: supply-kits -->
+**With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply: 19 V would go into your camera.
+
 | Arrangement | F0, cable | F3, inlet | F1, saddle | F2, mount | Saddle, continuous | Total |
 |---|---|---|---|---|---|---|
-| v2.0 mount alone | **5 A** | – | **3 A**, in line | – | 2.4 A | 5.4 A |
+| v2.0 mount alone (built) | **5 A** | – | **3 A**, in line | – | 2.4 A | 5.4 A |
 | Power kit with the v2.0 saddle | **15 A** | **15 A** | **3 A** | **5 A** | 2.4 A | 5.4 A |
 | Saddle kit without the Power kit | **5 A** | – | **3 A**, in line | – | 2.4 A | 5.4 A |
 | The Power and Saddle kits together | **15 A** | **15 A** | **10 A** | **5 A** | 7.5 A | 10.5 A |
 
-Without the Power kit, the total of both is above the 5 A of F0 and of the jack: stay below 5 A in all. The role of each fuse is explained on [the page of the kits](../README.md).
+Without the Power kit, the total of both is above the 5 A of F0 and of the jack: stay below 5 A in all. The role of each fuse is explained in [the rules](../rules.md#which-fuses-which-current).
 
 At full load, about 0.8 to 0.9 V is lost between the battery and the saddle (calculated, 10.5 A in all, cable of 1.5 m). With an 11 V supply, a device can draw more current: the limits of the table stay the same.
 
 ### What changes with each kit
 
-| Point | v2.0 mount alone | Power kit with the v2.0 saddle | Saddle kit without the Power kit | The Power and Saddle kits together |
+| Point | v2.0 mount alone (built) | Power kit with the v2.0 saddle | Saddle kit without the Power kit | The Power and Saddle kits together |
 |---|---|---|---|---|
 | **12 V inlet** | `DC1` jack of the main board | XT60 of the flange, then fuse board | `DC1` jack of the main board | XT60 of the flange, then fuse board |
 | **Flange wires (5, 6)** | – | white tape 40 mm from the RA tube, cut at 85 mm | – | white tape 40 mm from the RA tube, cut at 85 mm |
@@ -65,7 +75,7 @@ At full load, about 0.8 to 0.9 V is lost between the battery and the saddle (ca
 
 ### Zip ties
 
-Letters A to D are those of the [Power kit guide](../power/README.md#tie-the-wires-and-push-the-cradle-in). The guides give no letter to the other ties. Slot 1, the nearest to the shafts, stays empty.
+Letters A to D are those of the [Power kit guide](../power/build.md#tie-the-wires-and-push-the-cradle-in). The guides give no letter to the other ties. Slot 1, the nearest to the shafts, stays empty.
 
 | Tie | Place | Size | Use |
 |---|---|---|---|
@@ -80,7 +90,7 @@ Letters A to D are those of the [Power kit guide](../power/README.md#tie-the-wir
 | **Arm** | Arm of the flange | 4 mm at most | supply cable: the tie takes the pull, not the inlet |
 | **No Power kit** | Front brass spacer of the brake | 2.5 × 100 mm | only without the Power kit: the 12 V pair (13 and 14), at its yellow tape, above the belt. Of the two front spacers, it is **the one nearest to the RA motor** |
 
-**To tie the wires:** join the connectors with the cradle 35 mm at most from its place. Tighten B with the cradle **10 mm** out, on its two spacers. **To take it apart:** first open the top plate, as in step 15 of the [Power kit guide](../power/README.md#prepare-the-wires-inside-the-mount): without this, a screwdriver does not reach P3. Then cut D and the small tie of the brake wires, pull the cradle out by 10 mm, then cut B and C.
+**To tie the wires:** join the connectors with the cradle 35 mm at most from its place. Tighten B with the cradle **10 mm** out, on its two spacers. **To take it apart:** first open the top plate, as in step 15 of the [Power kit guide](../power/build.md#prepare-the-wires-inside-the-mount): without this, a screwdriver does not reach P3. Then cut D and the small tie of the brake wires, pull the cradle out by 10 mm, then cut B and C.
 
 ## Lengths, marks and sleeves
 
@@ -175,7 +185,7 @@ With wires 11 and 12 plugged in, open the top plate by **60 mm** at most, like 
 
 **In this order:** solder the wires to the 12 V board, pass them through the DEC tube, slide 40 mm of braided sleeve on, half of it inside the tube, stick the yellow tape, cut the wires, slide the heat-shrink on, then solder the XT30. The boards do not go through the tube.
 
-**Before you pull the drawer out,** unplug the supply and free the wires: it needs 25 mm of travel, and the tied wires do not give it. See [Take the drawer out](../saddle/README.md#take-the-drawer-out-with-the-power-kit), in the Saddle kit guide.
+**Before you pull the drawer out,** unplug the supply and free the wires: it needs 25 mm of travel, and the tied wires do not give it. See [Take the drawer out](../saddle/use.md#take-the-drawer-out-with-the-power-kit), in the Saddle kit guide.
 
 ### Saddle, USB (Saddle kit)
 
@@ -212,7 +222,7 @@ At the USB board, remove about 20 mm of jacket (calculated), then trim each wir
 | 30 | coaxial, supplied | GPS antenna: fixed to the antenna | JP1: clip the U.FL before the Wi-Fi module | cable of the antenna: 100 mm according to the distributor | none | signal |
 | 31 | coaxial, supplied | SMA socket: SMA nut | Wi-Fi module: clip the U.FL on the module, not on JP1 | cable C16: 150 mm, ready made | none | signal |
 
-With the new RA motor of the Quiet kit, the colours of wires 20 to 23 can differ. Find its two coils with a multimeter, as in [its guide](../quiet/README.md#replace-the-ra-motor): one goes to contacts 1 and 2 of MOT1, the other to contacts 3 and 4.
+With the new RA motor of the Quiet kit, the colours of wires 20 to 23 can differ. Find its two coils with a multimeter, as in [its guide](../quiet/motor.md#replace-the-ra-motor): one goes to contacts 1 and 2 of MOT1, the other to contacts 3 and 4.
 
 ### Lead from IN1 to the XT30 (Saddle kit without the Power kit)
 
@@ -537,7 +547,7 @@ Nothing is plugged in, F1 and F2 are out.
 
 Then set the multimeter to "diode": red lead on `IN` +, black lead on the right-hand contact of F1. Expected: about 0.4 to 0.7 V, and nothing with the leads swapped. This proves that the Pololu module is the right way round.
 
-### new saddle, USB wires
+### New saddle, USB wires
 
 Drawer still open, adapter soldered, nothing plugged in. These are the only checks that show two swapped USB wires.
 
@@ -558,7 +568,7 @@ Drawer still open, adapter soldered, nothing plugged in. These are the only chec
 
 The braid and the black wire join the same pads: the multimeter does not show if one of the two is cut. Pull gently on each.
 
-### new saddle, 12 V
+### New saddle, 12 V
 
 Drawer closed, adapter soldered, nothing plugged in.
 
@@ -691,4 +701,4 @@ If a contact does not beep with its pad, the colours of this cable are different
 | Wire 16, USB ground | No fuse protects it if wire 14 breaks: the current of the saddle can then go through this thin wire. The Saddle kit guide gives the check to repeat every year. |
 | Tight bends | Calculated radii: about 4 mm for wire 6 behind the XT60 inlet (bend it before you solder it, and do not pull it afterwards), 7 mm for wire 4, 6 to 8 mm for the USB cable in its loop. At the ends of INPUT and SADDLE, the wires turn tighter than 4 times their diameter: keep the heat-shrink short, and check that the bottom plate does not press on them. |
 
-The drawings and the tables of this page come from one data table: [kits/wiring/source](source/README.md). To correct a value, change it there.
+The drawings and the tables of this page come from one data table: [upgrades/wiring/source](source/README.md). To correct a value, change it there.

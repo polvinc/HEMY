@@ -1,6 +1,6 @@
 # Audit de l'électronique de HEMY
 
-Fait le 24/12/2026 sur la branche `dev` (f36736a). **Tout est lu dans les fichiers ou calculé. Rien n'a été mesuré sur une carte.** Les numéros S1 à S11 et K1 à K5 sont ceux de [PROPOSITIONS.md](improvements.fr.md).
+Fait le 24/12/2026 sur la branche `dev` (f36736a). **Tout est lu dans les fichiers ou calculé. Rien n'a été mesuré sur une carte.** Les numéros S1 à S11 et K1 à K5 sont ceux des [améliorations proposées](improvements.fr.md).
 
 ## 1. Conclusion
 

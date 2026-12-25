@@ -85,7 +85,7 @@ Les `.hex` et `.elf` de `mount/firmware/OnStepX/build` sont plus anciens que `Co
 
 ## Améliorations proposées
 
-Les propositions chiffrées (sécurité, coût, performances, ordre conseillé) sont dans [PROPOSITIONS.md](improvements.fr.md). Cette section garde le détail technique.
+Les propositions chiffrées (sécurité, coût, performances, ordre conseillé) sont dans [les améliorations proposées](improvements.fr.md). Cette section garde le détail technique.
 
 **15 kg sous 12 V.** À 2,5°/s, le modèle donnait 23,6 N·m pour 25,9 nécessaires : décrochage prévu près de l'horizontale. `Config.h` est maintenant à 2°/s (28,9 N·m). `SLEW_RATE_MEMORY` peut conserver l'ancienne vitesse : envoyer `:SX93,3#`, vérifier avec `:GX97#`. Au-delà de 2°/s sous 12 V, augmenter `IGOTO` n'apporte rien : la tension limite.
 

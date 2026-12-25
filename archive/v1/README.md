@@ -69,7 +69,7 @@ Click a sheet to open the PDF.
 
 ## Base drawings
 
-This alt/az base also fits HEMY v2.0.
+This alt/az base also fits HEMY v2.0. To make it: [STEP files](step/v1.1/parts/HEMY%20v1.1%20-%20CNC%20base%20parts.zip?raw=true), [parts list](BOM.md#base).
 
 <p align="center">
   <a href="drawings/v1.1/pdf/Drawing_HEMY_Base.pdf"><img src="drawings/v1.1/jpg/HEMY_v1.1_base_drawing_00001.jpeg" width="49%" alt="HEMY v1.1 base, sheet 1: Views and sections"></a>
@@ -137,4 +137,4 @@ A belt and a pair of pulleys between the motor and the reducer bring the resolut
 
 ## Questions and support
 
-Ask on the [Discord server](https://discord.gg/SYYkTSaXZt) or in the [Discussions](https://github.com/polvinc/HEMY/discussions). To support the project, see the [project page](../../README.md#support).
+Ask on the [Discord server](https://discord.gg/SYYkTSaXZt) or in the [Discussions](https://github.com/polvinc/HEMY/discussions). To support the project, see the [project page](../../README.md#help-and-help-us).

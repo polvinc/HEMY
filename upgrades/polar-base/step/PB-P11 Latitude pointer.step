@@ -15,7 +15,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('P11_latitude_pointer','P11_latitude_pointer','',(#8));
+#7 = PRODUCT('PB-P11 Latitude pointer','PB-P11 Latitude pointer','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15),#19);
@@ -41,7 +41,7 @@ GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#23)) GLOBAL_UNIT_ASSIGNED_CONTEXT(
 #26 = PRODUCT_DEFINITION_SHAPE('','',#27);
 #27 = PRODUCT_DEFINITION('design','',#28,#31);
 #28 = PRODUCT_DEFINITION_FORMATION('','',#29);
-#29 = PRODUCT('P11_latitude_pointer','P11_latitude_pointer','',(#30));
+#29 = PRODUCT('PB-P11 Latitude pointer','PB-P11 Latitude pointer','',(#30));
 #30 = PRODUCT_CONTEXT('',#2,'mechanical');
 #31 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #32 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#33),#474);
@@ -507,7 +507,7 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #481 = ITEM_DEFINED_TRANSFORMATION('','',#11,#15);
 #482 = PRODUCT_DEFINITION_SHAPE('Placement','Placement of an item',#483
   );
-#483 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('5','P11_latitude_pointer','',#5,
+#483 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('5','PB-P11 Latitude pointer','',#5,
   #27,$);
 #484 = PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#29));
 #485 = SHAPE_DEFINITION_REPRESENTATION(#482,#486);

@@ -53,7 +53,7 @@ web) at the [OnStep Group](https://groups.io/g/onstep/).
 # License
 OnStep is open source free software, licensed under the GPL.
 
-See [LICENSE.txt](./LICENSE.txt) file.
+See the [LICENSE](./LICENSE) file.
 
 # Author
 [Howard Dutton](http://www.stellarjourney.com)

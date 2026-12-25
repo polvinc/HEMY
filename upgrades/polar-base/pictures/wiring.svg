@@ -4,7 +4,7 @@
 <text x="40" y="46" font-size="27" font-weight="700" text-anchor="start">HEMY Polar Base, motor kit: wiring</text>
 <text x="40" y="74" font-size="16" font-weight="400" text-anchor="start">Designed on paper, never built or tested. Do all wiring with the 12 V and the USB unplugged.</text>
 <rect x="420" y="100" width="560" height="872" rx="18" fill="#fff" stroke="#000" stroke-width="3.5" />
-<text x="440" y="130" font-size="18" font-weight="700" text-anchor="start">Controller box P13, on a tripod leg</text>
+<text x="440" y="130" font-size="18" font-weight="700" text-anchor="start">Controller box PB-P13, on a tripod leg</text>
 <rect x="620" y="160" width="290" height="430" rx="6" fill="#f1f1f1" stroke="#000" stroke-width="2.5" />
 <text x="634" y="186" font-size="18" font-weight="700" text-anchor="start">FYSETC E4 board</text>
 <rect x="40" y="190" width="340" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="3" />
@@ -186,7 +186,7 @@
 <path d="M1110 875 L1115 843" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
 <text x="1126" y="850" font-size="13" font-weight="700" text-anchor="start">Azimuth, minus end</text>
 <text x="1126" y="866" font-size="13" font-weight="400" text-anchor="start">COM-NO, held closed</text>
-<text x="1126" y="882" font-size="13" font-weight="400" text-anchor="start">by plate B01</text>
+<text x="1126" y="882" font-size="13" font-weight="400" text-anchor="start">by plate PB-B01</text>
 <rect x="40" y="890" width="300" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="2.5" />
 <text x="190" y="920" font-size="15" font-weight="700" text-anchor="middle">HEMY mount and saddle</text>
 <text x="190" y="942" font-size="15" font-weight="400" text-anchor="middle">own 12 V cable, own fuse</text>

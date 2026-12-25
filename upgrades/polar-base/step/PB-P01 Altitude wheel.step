@@ -15,7 +15,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('P01_altitude_wheel_90T','P01_altitude_wheel_90T','',(#8));
+#7 = PRODUCT('PB-P01 Altitude wheel','PB-P01 Altitude wheel','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15),#19);
@@ -41,7 +41,7 @@ GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#23)) GLOBAL_UNIT_ASSIGNED_CONTEXT(
 #26 = PRODUCT_DEFINITION_SHAPE('','',#27);
 #27 = PRODUCT_DEFINITION('design','',#28,#31);
 #28 = PRODUCT_DEFINITION_FORMATION('','',#29);
-#29 = PRODUCT('P01_altitude_wheel_90T','P01_altitude_wheel_90T','',(#30)
+#29 = PRODUCT('PB-P01 Altitude wheel','PB-P01 Altitude wheel','',(#30)
   );
 #30 = PRODUCT_CONTEXT('',#2,'mechanical');
 #31 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
@@ -34071,7 +34071,7 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #30114 = ITEM_DEFINED_TRANSFORMATION('','',#11,#15);
 #30115 = PRODUCT_DEFINITION_SHAPE('Placement','Placement of an item',
   #30116);
-#30116 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('1','P01_altitude_wheel_90T','',
+#30116 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('1','PB-P01 Altitude wheel','',
   #5,#27,$);
 #30117 = PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#29));
 #30118 = SHAPE_DEFINITION_REPRESENTATION(#30115,#30119);

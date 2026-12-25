@@ -1562,7 +1562,7 @@ def b06(cuts=False):
     own += [f"Two crossed saw cuts {g(ws)} wide, {g(H['top']-zs)} deep from the top. Make them last. Then clean the M6 "
         f"thread with a tap."] if cuts else ["Two crossed saw cuts at the top are made later by the builder. If the "
         "shop makes them: use the drawing and the file \"with saw cuts\"."]
-    sh = Sheet("B06"+("S" if cuts else ""), "Altitude hub"+(", with saw cuts" if cuts else ""), BRASS, "A3", "2:1",
+    sh = Sheet("B06", "Altitude hub"+(", with saw cuts" if cuts else ", plain"), BRASS, "A3", "2:1",
         "AS MACHINED, NO COATING", notes=turned_notes(*own))
     v = View(sh, s, "front", (110, 186), 2.0, "SECTION A-A", cut=("Y", 0, -1), taps=taps, label_at=(110, 108),
         thin=0 if cuts else .01)
@@ -1649,7 +1649,7 @@ def b08(slit=False):
         f"height {g(zm-3.2)} to the top."] if slit else [
         "A slit and a pinch screw are made later by the builder. If the shop makes them: use the drawing and the file "
         "\"with slit\"."]
-    sh = Sheet("B08"+("S" if slit else ""), "Azimuth cross nut"+(", with slit" if slit else ""), BRASS, "A3", "3:1",
+    sh = Sheet("B08", "Azimuth cross nut"+(", with slit" if slit else ", plain"), BRASS, "A3", "3:1",
         "AS MACHINED, NO COATING", notes=turned_notes(*own))
     v = View(sh, s, "front", (95, 170), 3.0, "SECTION A-A", cut=("Y", 0, -1), taps=taps, first=17.0,
         label_at=(95, 108), thin=0 if slit else .01, full=None if not slit

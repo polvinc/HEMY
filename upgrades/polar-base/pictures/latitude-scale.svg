@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
 <title>HEMY Polar Base latitude scale, print at 100 %</title>
 <rect width="100%" height="100%" fill="white"/>
-<text transform="translate(15.0000 20.0000) rotate(0.0000)" font-size="5.6" font-family="Helvetica, Arial, sans-serif">HEMY Polar Base – latitude scale / échelle de latitude</text>
-<text transform="translate(15.0000 27.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Designed and calculated only, never built or tested. / Conçue et calculée seulement, jamais construite ni essayée.</text>
+<text transform="translate(15.0000 20.0000) rotate(0.0000)" font-size="5.6" font-family="Helvetica, Arial, sans-serif">HEMY Polar Base – latitude scale</text>
+<text transform="translate(15.0000 27.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Designed and calculated only, never built or tested.</text>
 <text transform="translate(15.0000 31.5000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">A qualified person must check the base before anybody makes or uses it.</text>
-<text transform="translate(15.0000 36.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Une personne qualifiée doit contrôler la base avant toute fabrication ou utilisation.</text>
 <path d="M15.0000 47.0000 L115.0000 47.0000" fill="none" stroke="black" stroke-width="0.25"/>
 <path d="M15.0000 44.0000 L15.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
 <path d="M25.0000 45.0000 L25.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
@@ -18,7 +17,6 @@
 <path d="M105.0000 45.0000 L105.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
 <path d="M115.0000 44.0000 L115.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
 <text transform="translate(119.0000 45.0000) rotate(0.0000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">Print at 100 %. This line must be 100 mm long.</text>
-<text transform="translate(119.0000 50.0000) rotate(0.0000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">Imprimer à 100 %. Ce trait doit mesurer 100 mm.</text>
 <path d="M59.2425 71.1371 C55.7952 73.2496 51.9891 74.7106 48.0138 75.4474 C44.0384 76.1842 39.9616 76.1842 35.9862 75.4474 C32.0109 74.7106 28.2048 73.2496 24.7575 71.1371 C23.9344 70.6327 23.2585 69.9204 22.7978 69.0720 C22.3371 68.2235 22.1079 67.2688 22.1332 66.3036 C22.1584 65.3385 22.4373 64.3970 22.9418 63.5739 C23.4462 62.7507 24.1585 62.0748 25.0069 61.6141 C25.8554 61.1534 26.8101 60.9242 27.7753 60.9495 C28.7404 60.9748 29.6818 61.2536 30.5050 61.7581 C32.8032 63.1664 35.3406 64.1404 37.9908 64.6316 C40.6410 65.1228 43.3590 65.1228 46.0092 64.6316 C48.6594 64.1404 51.1968 63.1664 53.4950 61.7581 C54.1995 61.3264 54.9922 61.0589 55.8143 60.9756 C56.6363 60.8923 57.4666 60.9953 58.2434 61.2770 C59.0202 61.5586 59.7235 62.0116 60.3012 62.6024 C60.8789 63.1932 61.3160 63.9065 61.5801 64.6894 C61.8443 65.4723 61.9286 66.3047 61.8269 67.1247 C61.7252 67.9447 61.4400 68.7312 60.9926 69.4258 C60.5451 70.1205 59.9470 70.7054 59.2425 71.1371 Z" fill="none" stroke="black" stroke-width="0.1"/>
 <path d="M50.4190 63.3253 L52.2559 67.7600" fill="none" stroke="black" stroke-width="0.28" data-latitude="20"/>
 <text transform="translate(52.0784 72.2713) rotate(-22.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">20</text>
@@ -175,8 +173,8 @@
 <path d="M160.2954 63.6068 L159.4900 65.7611" fill="none" stroke="black" stroke-width="0.12" data-latitude="63"/>
 <path d="M159.9370 63.4692 L159.0940 65.6091" fill="none" stroke="black" stroke-width="0.12" data-latitude="64"/>
 <path d="M159.5810 63.3253 L158.2033 66.6513" fill="none" stroke="black" stroke-width="0.2" data-latitude="65"/>
-<text transform="translate(15.0000 85.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Three equal scales. Cut one out along the outer line. / Trois échelles identiques. En découper une sur le trait extérieur.</text>
-<text transform="translate(15.0000 95.0000) rotate(0.0000)" font-size="4.2" font-family="Helvetica, Arial, sans-serif">Where it goes, 1:1, seen from the west / Sa place, 1:1, vue de l'ouest</text>
+<text transform="translate(15.0000 85.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Three equal scales. Cut one out along the outer line.</text>
+<text transform="translate(15.0000 95.0000) rotate(0.0000)" font-size="4.2" font-family="Helvetica, Arial, sans-serif">Where it goes, 1:1, seen from the west</text>
 <path d="M79.2425 150.1371 C75.7952 152.2496 71.9891 153.7106 68.0138 154.4474 C64.0384 155.1842 59.9616 155.1842 55.9862 154.4474 C52.0109 153.7106 48.2048 152.2496 44.7575 150.1371 C43.9344 149.6327 43.2585 148.9204 42.7978 148.0720 C42.3371 147.2235 42.1079 146.2688 42.1332 145.3036 C42.1584 144.3385 42.4373 143.3970 42.9418 142.5739 C43.4462 141.7507 44.1585 141.0748 45.0069 140.6141 C45.8554 140.1534 46.8101 139.9242 47.7753 139.9495 C48.7404 139.9748 49.6818 140.2536 50.5050 140.7581 C52.8032 142.1664 55.3406 143.1404 57.9908 143.6316 C60.6410 144.1228 63.3590 144.1228 66.0092 143.6316 C68.6594 143.1404 71.1968 142.1664 73.4950 140.7581 C74.3182 140.2536 75.2596 139.9748 76.2247 139.9495 C77.1899 139.9242 78.1446 140.1534 78.9931 140.6141 C79.8415 141.0748 80.5538 141.7507 81.0582 142.5739 C81.5627 143.3970 81.8416 144.3385 81.8668 145.3036 C81.8921 146.2688 81.6629 147.2235 81.2022 148.0720 C80.7415 148.9204 80.0656 149.6327 79.2425 150.1371 Z" fill="none" stroke="black" stroke-width="0.1"/>
 <path d="M70.4190 142.3253 L72.2559 146.7600" fill="none" stroke="black" stroke-width="0.28" data-latitude="20"/>
 <text transform="translate(72.0784 151.2713) rotate(-22.5000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">20</text>
@@ -235,29 +233,17 @@
 <path d="M62.0000 118.0000 L62.0000 126.0000" fill="none" stroke="black" stroke-width="0.12"/>
 <path d="M17.0000 157.0000 L107.0000 157.0000" fill="none" stroke="black" stroke-width="0.35"/>
 <path d="M59.8147 144.6950 L57.9048 141.5763 L58.1911 134.4295 L63.3672 134.9279 L62.2846 141.9980 Z" fill="none" stroke="black" stroke-width="0.2"/>
-<text transform="translate(16.0000 113.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">pole / pôle</text>
-<text transform="translate(82.0000 113.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">equator / équateur</text>
-<text transform="translate(17.0000 162.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">top of the azimuth plate B02 / dessus de la plaque d'azimut B02</text>
+<text transform="translate(16.0000 113.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">pole</text>
+<text transform="translate(82.0000 113.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">equator</text>
+<text transform="translate(17.0000 162.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">top of the azimuth plate PB-B02</text>
 <text transform="translate(112.0000 104.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Large circle: round recess of the west cheek, 36.6 mm.</text>
 <text transform="translate(112.0000 109.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Small circle: head of the pivot screw.</text>
 <text transform="translate(112.0000 114.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">The pointer is drawn at 48°.</text>
-<text transform="translate(112.0000 119.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif"></text>
-<text transform="translate(112.0000 124.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Grand cercle : lamage rond de la joue ouest, 36,6 mm.</text>
-<text transform="translate(112.0000 129.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Petit cercle : tête de la vis du pivot.</text>
-<text transform="translate(112.0000 134.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">L'aiguille est dessinée à 48°.</text>
 <text transform="translate(15.0000 178.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">1. Print this sheet at 100 %. Check the 100 mm line with a ruler.</text>
-<text transform="translate(15.0000 183.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">2. Cut out one scale. Glue it on the printed plate P10: both have the same outline.</text>
+<text transform="translate(15.0000 183.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">2. Cut out one scale. Glue it on the printed plate PB-P10: both have the same outline.</text>
 <text transform="translate(15.0000 188.4000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">3. Stick the plate on the outside of the west cheek with double tape: 2 mm above the azimuth plate, and 3.7 mm from</text>
 <text transform="translate(19.0000 193.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">the round recess all along. The middle (42.5°) is then straight below the pivot, and 20 is on the equator side.</text>
-<text transform="translate(15.0000 198.8000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">4. Turn the altitude wheel down to the low stop (19.7°). Turn the pointer P11 on its screw head until it stands just before</text>
+<text transform="translate(15.0000 198.8000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">4. Turn the altitude wheel down to the low stop (19.7°). Turn the pointer PB-P11 on its screw head until it stands just before</text>
 <text transform="translate(19.0000 204.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">the 20 line. It turns with the cradle from now on.</text>
 <text transform="translate(15.0000 209.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">This scale is for the first setting only, to about 1° (estimate). The polar alignment does the rest.</text>
-<text transform="translate(15.0000 214.4000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif"></text>
-<text transform="translate(15.0000 219.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">1. Imprimer cette feuille à 100 %. Vérifier le trait de 100 mm avec un réglet.</text>
-<text transform="translate(15.0000 224.8000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">2. Découper une échelle. La coller sur la plaque imprimée P10 : les deux ont le même contour.</text>
-<text transform="translate(15.0000 230.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">3. Fixer la plaque sur l'extérieur de la joue ouest avec du ruban double face : à 2 mm au-dessus de la plaque d'azimut,</text>
-<text transform="translate(19.0000 235.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">et à 3,7 mm du lamage rond sur toute la longueur. Le milieu (42,5°) est alors juste sous le pivot, et le 20 est côté équateur.</text>
-<text transform="translate(15.0000 240.4000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">4. Descendre avec le volant d'altitude jusqu'à la butée basse (19,7°). Tourner l'aiguille P11 sur la tête de sa vis pour qu'elle soit</text>
-<text transform="translate(19.0000 245.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">juste avant le trait 20. Elle tourne ensuite avec le berceau.</text>
-<text transform="translate(15.0000 250.8000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Cette échelle sert seulement au premier réglage, à 1° près environ (estimation). La mise en station fait le reste.</text>
 </svg>

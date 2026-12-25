@@ -15,7 +15,7 @@ https://onstep.groups.io/g/main/wiki/26881
 # License
 The Smart Web Server is open source free software, licensed under the GPL.
 
-See [LICENSE.txt](./LICENSE.txt) file.
+See the [LICENSE](./LICENSE) file.
 
 # Primary Author
 [Howard Dutton](http://www.stellarjourney.com)

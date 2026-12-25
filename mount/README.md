@@ -1,65 +1,49 @@
 # HEMY v2.0, the mount
 
-New to the project? Read the [project page](../README.md) first, in particular its [limits and safety](../README.md#limits-and-safety) section.
+*[Home](../README.md)*
 
-## Build the mount
+**Built.** This folder holds everything you need to make it. Read the [safety box](../README.md#hemy-v20-in-short) of the home page first.
 
-Follow these guides in order.
+<img src="pictures/how-it-works/v2-front.png" width="300" alt="3D view of HEMY v2.0 alone, the saddle in front">
 
-| Step | Guide | What you find in it |
-|---|---|---|
-| 1 | [Parts list](parts-list.md) | Machined, printed and purchased parts, boards, screws and tools |
-| 2 | [Assembly guide](assembly.md) – [en français](assembly.fr.md) | Mechanical assembly, step by step, with photos |
-| 3 | [Wiring guide](wiring.md) | Boards, connectors and cables |
-| 4 | [Firmware guide](firmware/README.md) | Installing the tools and flashing OnStepX |
-| 5 | [First power-up](#first-power-up) and [first night](#first-night) | Checks to do before and with the telescope |
-| 6 | [KStars and Ekos](kstars.md) – [en français](../archive/french-guides-2026-12/kstars/README.fr.md) | Drivers, settings, meridian flip, polar alignment |
+## The six steps
 
-## Files of the mount
+1. [Understand how it works](how-it-works.md)
+2. [Order the parts](order/README.md): one page for each supplier
+3. [Assemble](assembly.md), 18 steps with photos ([en français](assembly.fr.md))
+4. [Wire](wiring.md)
+5. [Flash the firmware](firmware/README.md)
+6. [Test the brake, then spend your first night](first-night.md)
 
-| Files | Contents |
+You do steps 4 and 5 during step 3.
+
+Later: [control it from a computer, with KStars and Ekos](kstars.md) · [check a mount that is already built](older-mounts.md) · [what nobody has measured yet](open-points.md)
+
+## The folders
+
+| Folder | What is in it |
 |---|---|
-| [`step/`](step) | One STEP file per part, the complete assembly, and the tapping drawings of the saddle and the base flange |
-| [`drawings/`](../archive/v2.0-drawing-2025) | General drawing, as [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf) and pictures |
-| [`boards/`](boards/README.md) | Production files, schematics and EasyEDA projects of the boards. Read this page before you order |
-| [`firmware/`](firmware/README.md) | OnStepX with the HEMY settings, the web page of the Wi-Fi module, and [tests on a simulated mount](firmware/tests/README.md) |
-| [Onshape](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55) | 3D model to open in a web browser. The same model is in [FreeCAD](../freecad/README.md) |
+| [`order/`](order/README.md) | What to order, how many, in which material |
+| [`downloads/`](downloads) | The files to send, ready: one for each supplier, and the firmware |
+| [`step/`](step) | 3D files, one for each part, and the complete mount |
+| [`stl/`](stl) | The 3 parts to print |
+| [`drawings/`](drawings) | Drawings of the 2 parts with threads: A09 and A11 |
+| [`boards/`](boards/README.md) | Circuit boards, one folder for each |
+| [`firmware/`](firmware/README.md) | The program of the mount, and of its Wi-Fi module |
+| [`pictures/`](pictures) | Photos and 3D views |
 
-## Go further
+## What the letters mean
 
-- [Upgrade kits](../upgrades/README.md): five sets of parts that improve this mount.
-- [Polar Base](../upgrades/polar-base/README.md): a base for polar alignment, under the mount.
-- [Improvement notes](../engineering/improvements.fr.md) (in French): safety fixes, cost savings and possible improvements.
+Each part has one number, the same everywhere: page, file name, guide, 3D model.
 
-## First power-up
+| Letter | Part | Example |
+|---|---|---|
+| A | machined | A09 Saddle |
+| B | printed | B02 GPS cover |
+| C | bought | C07 Motor |
+| PCB | circuit board or module | PCB01 Main board |
+| E | small part to solder | E01 Switch |
+| S | screw, nut or washer | S06 Screw M3x30 |
+| T | tool | T01 Hex key 1.5 mm |
 
-Do this **without a telescope**, once the mount is assembled, wired and flashed.
-
-1. Check the power supply: 12 V, correct polarity. Never use more than 19 V, or 15 V with a Power or Saddle kit.
-2. Switch the mount on.
-3. Connect to it by Wi-Fi or by USB. Use one USB socket at a time.
-4. Wait for the date and time. They come from the GPS or from your app. Until then the mount refuses to move: this is normal.
-5. Send `:GX97#` to read the slew speed. The answer must be `2.0#` (degrees per second). If it is not, an older value is still in memory: send `:SX93,3#`, then check again.
-6. Put the mount in its home position: saddle above the mount, its groove pointing at the celestial pole. In the OnStep web page, click **Home (Reset)**, or send `:hF#`. With the [Homing kit](../upgrades/homing/README.md#6-check-the-flags), follow its guide instead.
-7. Start tracking. This switches the motors on, and you should hear the RA brake release. Before that, the direction buttons do nothing.
-8. Move RA slowly in both directions, then DEC. The right axis must move, in the right direction, and stop when you release the button.
-9. Slew each axis at full speed and watch the cables. The RA software limits are ±180° in hour angle, so they still leave 270° on one side of home and do not protect the cables on that side. With the Power kit, set `HEMY_KIT_POWER` to `ON`. In all cases, keep the meridian limits at 15° or less, never more: they are what stops RA first, about 105° from home with the standard 15°.
-10. Switch the mount off. The RA brake must hold the axis. DEC has no brake: only friction holds it.
-
-The holding torque of the RA brake has not been measured yet. The test to do is described in the [improvement notes](../engineering/improvements.fr.md) (item S2, in French). Until it is done, keep to the [payload limit](../README.md#limits-and-safety).
-
-## First night
-
-1. Set up the base and polar-align it.
-2. With the power off, fit the telescope and balance it in DEC, as explained at the end of the [assembly guide](assembly.md).
-3. Put the mount in its home position: telescope above the mount, pointing at the celestial pole.
-4. Hold the tube and switch the mount on. The RA brake may release for about 1.5 s at that moment (calculated), and DEC has no brake at all.
-5. Wait for the date and time.
-6. In the OnStep web page, click **Home (Reset)**. The mount restores its last known position, and that position is wrong if you turned an axis by hand. With the Homing kit, start tracking and click **Find Home** instead: see [Every night](../upgrades/homing/README.md#every-night).
-7. Start tracking, or launch a first goto. Hold the tube until the motors are on: DEC has no brake.
-
-If the stars drift steadily in RA, by about 9 arcmin per hour without guiding, your reducers may have a true ratio of 101:1 instead of 100:1. The [engineering notes](../engineering/notes.fr.md) explain how to check it and which settings to change (item 2, in French).
-
-## Help improve these guides
-
-Something is missing or unclear? Open an [issue](https://github.com/polvinc/HEMY/issues), send a pull request, or ask on the [Discord server](https://discord.gg/SYYkTSaXZt). The English and French assembly guides are both maintained by hand: when you change one, please change the other.
+Upgrades are in [another folder](../upgrades/README.md). Nobody has built them.

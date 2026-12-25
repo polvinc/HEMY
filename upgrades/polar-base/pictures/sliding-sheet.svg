@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
 <title>HEMY Polar Base cutting pattern of the PTFE sheet, print at 100 %</title>
 <rect width="100%" height="100%" fill="white"/>
-<text transform="translate(15.0000 20.0000) rotate(0.0000)" font-size="4.6" font-family="Helvetica, Arial, sans-serif">HEMY Polar Base – PTFE sheet H03, cutting pattern / feuille de PTFE H03, gabarit de découpe</text>
-<text transform="translate(15.0000 27.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Designed and calculated only, never built or tested. / Conçue et calculée seulement, jamais construite ni essayée.</text>
+<text transform="translate(15.0000 20.0000) rotate(0.0000)" font-size="4.6" font-family="Helvetica, Arial, sans-serif">HEMY Polar Base – PTFE sheet PB-H03, cutting pattern</text>
+<text transform="translate(15.0000 27.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Designed and calculated only, never built or tested.</text>
 <text transform="translate(15.0000 31.5000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">A qualified person must check the base before anybody makes or uses it.</text>
-<text transform="translate(15.0000 36.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">Une personne qualifiée doit contrôler la base avant toute fabrication ou utilisation.</text>
 <path d="M15.0000 47.0000 L115.0000 47.0000" fill="none" stroke="black" stroke-width="0.25"/>
 <path d="M15.0000 44.0000 L15.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
 <path d="M25.0000 45.0000 L25.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
@@ -18,7 +17,6 @@
 <path d="M105.0000 45.0000 L105.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
 <path d="M115.0000 44.0000 L115.0000 47.0000" fill="none" stroke="black" stroke-width="0.2"/>
 <text transform="translate(119.0000 45.0000) rotate(0.0000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">Print at 100 %. This line must be 100 mm long.</text>
-<text transform="translate(119.0000 50.0000) rotate(0.0000)" font-size="3.4" font-family="Helvetica, Arial, sans-serif">Imprimer à 100 %. Ce trait doit mesurer 100 mm.</text>
 <path d="M150.1474 197.4548 C153.7997 193.9801 157.0387 190.0953 159.8000 185.8777 L159.8000 114.1223 C156.7573 109.4749 153.1358 105.2334 149.0227 101.5000 L60.9773 101.5000 C56.8642 105.2334 53.2427 109.4749 50.2000 114.1223 L50.2000 185.8777 C55.9195 194.6138 63.6448 201.8559 72.7316 207.0000 L137.2684 207.0000 C141.1007 204.8305 144.7045 202.2800 148.0250 199.3873 C148.5560 198.5726 149.2867 197.9074 150.1474 197.4548 Z" fill="none" stroke="black" stroke-width="0.15"/>
 <path d="M80.9683 189.3193 C80.9683 189.9337 80.8066 190.5372 80.4994 191.0693 C80.1922 191.6014 79.7504 192.0432 79.2183 192.3504 C78.6863 192.6576 78.0827 192.8193 77.4683 192.8193 C76.8540 192.8193 76.2504 192.6576 75.7183 192.3504 C75.1863 192.0432 74.7444 191.6014 74.4372 191.0693 C74.1301 190.5372 73.9683 189.9337 73.9683 189.3193 C73.9683 188.7049 74.1301 188.1014 74.4372 187.5693 C74.7444 187.0372 75.1863 186.5954 75.7183 186.2882 C76.2504 185.9810 76.8540 185.8193 77.4683 185.8193 C78.0827 185.8193 78.6863 185.9810 79.2183 186.2882 C79.7504 186.5954 80.1922 187.0372 80.4994 187.5693 C80.8066 188.1014 80.9683 188.7049 80.9683 189.3193 Z" fill="none" stroke="black" stroke-width="0.15"/>
 <path d="M136.0317 189.3193 C136.0317 189.9337 135.8699 190.5372 135.5628 191.0693 C135.2556 191.6014 134.8137 192.0432 134.2817 192.3504 C133.7496 192.6576 133.1460 192.8193 132.5317 192.8193 C131.9173 192.8193 131.3137 192.6576 130.7817 192.3504 C130.2496 192.0432 129.8078 191.6014 129.5006 191.0693 C129.1934 190.5372 129.0317 189.9337 129.0317 189.3193 C129.0317 188.7049 129.1934 188.1014 129.5006 187.5693 C129.8078 187.0372 130.2496 186.5954 130.7817 186.2882 C131.3137 185.9810 131.9173 185.8193 132.5317 185.8193 C133.1460 185.8193 133.7496 185.9810 134.2817 186.2882 C134.8137 186.5954 135.2556 187.0372 135.5628 187.5693 C135.8699 188.1014 136.0317 188.7049 136.0317 189.3193 Z" fill="none" stroke="black" stroke-width="0.15"/>
@@ -30,15 +28,10 @@
 <path d="M158.5000 117.0000 C158.5000 118.0006 158.2366 118.9835 157.7363 119.8500 C157.2361 120.7165 156.5165 121.4361 155.6500 121.9363 C154.7835 122.4366 153.8006 122.7000 152.8000 122.7000 C151.7994 122.7000 150.8165 122.4366 149.9500 121.9363 C149.0835 121.4361 148.3639 120.7165 147.8637 119.8500 C147.3634 118.9835 147.1000 118.0006 147.1000 117.0000 C147.1000 115.9994 147.3634 115.0165 147.8637 114.1500 C148.3639 113.2835 149.0835 112.5639 149.9500 112.0637 C150.8165 111.5634 151.7994 111.3000 152.8000 111.3000 C153.8006 111.3000 154.7835 111.5634 155.6500 112.0637 C156.5165 112.5639 157.2361 113.2835 157.7363 114.1500 C158.2366 115.0165 158.5000 115.9994 158.5000 117.0000 Z" fill="none" stroke="black" stroke-width="0.15"/>
 <path d="M101.0000 150.0000 L109.0000 150.0000" fill="none" stroke="black" stroke-width="0.12"/>
 <path d="M105.0000 146.0000 L105.0000 154.0000" fill="none" stroke="black" stroke-width="0.12"/>
-<text transform="translate(91.0000 124.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">north / nord</text>
-<text transform="translate(93.0000 180.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">south / sud</text>
+<text transform="translate(91.0000 124.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">north</text>
+<text transform="translate(93.0000 180.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">south</text>
 <text transform="translate(15.0000 222.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">1. Print this sheet at 100 %. Check the 100 mm line with a ruler.</text>
 <text transform="translate(15.0000 227.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">2. Tape the PTFE sheet (0.5 mm) on it. Cut along all the lines, on a soft board, with a new blade.</text>
 <text transform="translate(15.0000 232.4000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">3. No fold, no scratch, no grease, no glue. The large hole, 88 mm, stays empty.</text>
-<text transform="translate(15.0000 237.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">4. Lay the sheet dry on the tripod plate B01: its four small holes stand over the four arc slots.</text>
-<text transform="translate(15.0000 242.8000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif"></text>
-<text transform="translate(15.0000 248.0000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">1. Imprimer cette feuille à 100 %. Vérifier le trait de 100 mm avec un réglet.</text>
-<text transform="translate(15.0000 253.2000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">2. Fixer la feuille de PTFE (0,5 mm) dessus avec du ruban. Couper sur tous les traits, sur une planche tendre, lame neuve.</text>
-<text transform="translate(15.0000 258.4000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">3. Pas de pli, pas de rayure, pas de graisse, pas de colle. Le grand trou, 88 mm, reste vide.</text>
-<text transform="translate(15.0000 263.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">4. Poser la feuille à sec sur la plaque de trépied B01 : ses quatre petits trous sont au-dessus des quatre lumières en arc.</text>
+<text transform="translate(15.0000 237.6000) rotate(0.0000)" font-size="3.2" font-family="Helvetica, Arial, sans-serif">4. Lay the sheet dry on the tripod plate PB-B01: its four small holes stand over the four arc slots.</text>
 </svg>

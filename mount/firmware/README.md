@@ -1,32 +1,25 @@
 # HEMY firmware guide
 
-This page explains how to install, check and set the HEMY v2 firmware. It is the only place where flashing is described: the other guides link to it.
+*[Home](../../README.md) · **Step 5 of 6**, during [step 15.3 of the assembly](../assembly.md#step-15-fit-the-electronics-wire-them-and-test-them) · Next: [first power-up](../first-night.md#first-power-up)*
 
-HEMY uses two programs. Both are in this repository, with the HEMY settings already in place.
+This page tells you how to install the program of the mount. The program is called **OnStepX**. It runs on the **Teensy**, the small processor board that you plugged into the main board. To "flash" means to copy the program into it, through a USB cable. You do it at step 15.3 of the assembly guide, before you close the mount.
 
-| Program | Runs on | Role | Folder |
-|---|---|---|---|
-| [OnStepX](https://github.com/hjd1964/OnStepX) 10.25i | Teensy, on the main board | Controls the mount | [v2.0/OnStepX](OnStepX) |
-| Smart Web Server 2.08r | LilyGO T-01 C3 Wi-Fi module | Web page and Wi-Fi link (optional) | [v2.0/SmartWebServer](SmartWebServer) |
-
-Both are free software written by Howard Dutton, under the GPL version 3. The [OnStep wiki](https://groups.io/g/onstep/wiki/home) gives more detail.
-
-> [!NOTE]
-> Checked in December 2026: both programs compile from clean copies of this repository, with the versions given below. The firmware also ran in a [simulator](tests/README.md), with the real drivers of KStars 3.8.6. It has **not been tested on a mount** yet. Do the first tests without a telescope.
-
-**Contents:** [Before you start](#before-you-start) · [Install the tools](#1-install-the-tools) · [Get the firmware](#2-get-the-firmware) · [Connect the board](#3-connect-the-board) · [Compile and flash](#4-compile-and-flash) · [Check](#5-check) · [First settings](#6-first-settings) · [Wi-Fi module](#wi-fi-module) · [Hand controller](#hand-controller) · [KStars and Ekos](../kstars.md) · [Settings made for HEMY](#settings-made-for-hemy) · [Update a mount](#update-a-mount-that-already-works) · [Troubleshooting](#troubleshooting)
-
-## Before you start
+- **First flash:** do sections 1 to 5, then go back to step 15.3. It sends you to the [first power-up](../first-night.md#first-power-up), and [section 6](#6-first-settings) gives the commands for it.
+- **With the Wi-Fi option:** flash the [Wi-Fi module](#wi-fi-module) before you fit it at step 15.2. You can do it on another day, before the assembly.
+- **For later:** [troubleshooting](#troubleshooting), [update](#update-a-mount-that-already-works), [all the settings](#settings-made-for-hemy).
 
 You need:
 
 - a computer with Windows, macOS or Linux;
 - a USB-C cable that carries data, not only power;
 - the main board, wired and checked with the [wiring guide](../wiring.md);
-- a 12 V supply. 19 V is the maximum, or 15 V with a [Power or Saddle kit](../../upgrades/README.md). Never use 24 V.
+- your 12 V supply with its fuse.
 
 > [!WARNING]
-> - Remove the telescope before you flash or test.
+> <!-- same: supply -->
+> **12 V only, plus in the centre of the plug, with a 5 A fuse on the cable.** Never more than 19 V, never 24 V. A reversed supply can destroy the electronics.
+>
+> - Remove the telescope before you flash or test. This firmware ran in a simulator: it has **not been tested on a mount** yet.
 > - Do not use the official version of OnStepX. Its current version rejects the HEMY settings.
 
 ## 1. Install the tools
@@ -38,7 +31,7 @@ You need:
 | Library TMCStepper, by teemuatlut | 0.7.3 | Library Manager |
 | Library TinyGPSPlus, by Mikal Hart | 1.0.3 | Library Manager |
 
-No other library is needed. Older versions of this page also listed "Makuna RTC" and "Time": the HEMY settings do not use them.
+No other library is needed.
 
 1. Install the Arduino IDE and start it.
 2. Open the preferences: **File > Preferences** on Windows and Linux, **Arduino IDE > Settings** on macOS.
@@ -56,14 +49,14 @@ No other library is needed. Older versions of this page also listed "Makuna RTC"
 
 ## 2. Get the firmware
 
-1. Open the [HEMY project page](https://github.com/polvinc/HEMY). Click the green **Code** button, then **Download ZIP**.
-2. Unpack the ZIP file.
-3. Go to the folder `mount/firmware/OnStepX`. Do not rename it: the Arduino IDE needs a folder and a file with the same name.
-4. Open `OnStepX.ino` with the Arduino IDE. The settings are in the `Config.h` tab.
+1. [Download the firmware](../downloads/HEMY-v2.0_5-firmware.zip?raw=true) (zip, about 1 MB) and unpack it. You get two folders: `OnStepX` for the mount, `SmartWebServer` for the Wi-Fi module.
+2. Do not rename these folders: the Arduino IDE needs a folder and a file with the same name.
+3. In the folder `OnStepX`, open `OnStepX.ino` with the Arduino IDE. The HEMY settings are already in place, in the `Config.h` tab.
+4. **Only if you counted 101 turns** at [step 5 of the assembly](../assembly.md#step-5-check-the-dec-reducer): in `Config.h`, set `AXIS1_STEPS_PER_DEGREE` and `AXIS2_STEPS_PER_DEGREE` to `25137.778`. Do not change `PEC_STEPS_PER_WORM_ROTATION`.
 
 ## 3. Connect the board
 
-1. If the USB adapter of the saddle is plugged into the main board, unplug it. The USB socket of the main board does not work with it. The [link board](../../upgrades/saddle/link-board.md) can stay in place: only unplug the USB cable of the saddle.
+1. Only with the sockets on the saddle (option): unplug their USB adapter (PCB09) from the main board. The USB socket of the main board does not work with it.
 2. Connect the 12 V supply and switch the board on. USB alone does not power it. The white LED must light up.
 3. Connect the USB-C socket of the main board to your computer. Never connect the saddle USB socket at the same time.
 
@@ -85,10 +78,10 @@ No other library is needed. Older versions of this page also listed "Makuna RTC"
 <details>
 <summary>The same thing from a command line</summary>
 
-With [arduino-cli](https://arduino.github.io/arduino-cli/) (1.4.1 checked), from the root of the repository, once the board package and the two libraries are installed:
+With [arduino-cli](https://arduino.github.io/arduino-cli/) (1.4.1 checked), from the folder that contains `OnStepX`, once the board package and the two libraries are installed:
 
 ```bash
-arduino-cli compile -b teensy:avr:teensyMM mount/firmware/OnStepX
+arduino-cli compile -b teensy:avr:teensyMM OnStepX
 ```
 
 </details>
@@ -108,9 +101,28 @@ arduino-cli compile -b teensy:avr:teensyMM mount/firmware/OnStepX
 
 Close the Serial Monitor before you open another program that uses the same USB port.
 
+**The mount is flashed.** Go back to [step 15.3 of the assembly](../assembly.md#step-15-fit-the-electronics-wire-them-and-test-them), point 6.
+
 ## 6. First settings
 
-You can use the web page of the Wi-Fi module, a program with an OnStep driver (ASCOM or INDI), or the Serial Monitor. The commands below are for the Serial Monitor.
+Control the mount with one of these:
+
+| You have | Use |
+|---|---|
+| The Wi-Fi option | The web page of the mount: [how to connect](#wi-fi-module) |
+| Linux or macOS | [KStars](../kstars.md). Its driver for OnStep is included |
+| Windows | A program that uses ASCOM, with the OnStep driver: see the [OnStep wiki](https://groups.io/g/onstep/wiki/home). Not tried for this guide |
+| No program yet | The Serial Monitor of [section 5](#5-check), with the commands of this page |
+
+In the Serial Monitor, these commands are the direction buttons. They work once tracking runs:
+
+| West | East | North | South | Stop |
+|---|---|---|---|---|
+| `:Mw#` | `:Me#` | `:Mn#` | `:Ms#` | `:Q#` |
+
+A move goes on until you send `:Q#`, or until it stops by itself after 120 s or 60°. It is slow at first, 5° per minute. `:RS#` chooses 1° per second, `:RM#` the slow speed again.
+
+Goto, slew, home: see the [ten words](../how-it-works.md#10-ten-words).
 
 ### Date, time and place
 
@@ -156,25 +168,28 @@ A target that has passed the meridian is reached from the other side of the moun
 
 ### Home position and direction of the axes
 
-1. Put the mount in its home position: the telescope above the mount, pointing at the celestial pole.
+1. Put the mount in its home position: the telescope above the mount, pointing at the celestial pole. RA does not turn by hand: see point 6 of the [first power-up](../first-night.md#first-power-up).
 2. If a telescope is fitted, hold it. Send `:hF#`, or click **Home (Reset)** on the web page. There is no answer. This also switches the motors off.
 3. Start tracking with `:Te#`. This switches the motors on. To stop tracking, send `:Td#`. Each command answers `1`. `:Te#` answers `0` while the date and time are unknown.
-4. Move each axis slowly with the direction buttons. If RA turns the wrong way, change `AXIS1_REVERSE` to `ON` in `Config.h`. For DEC, change `AXIS2_REVERSE`. Then flash again.
-
-With the [Homing kit](../../upgrades/homing/README.md), the mount finds its home position with its sensors: follow the guide of the kit instead of steps 1 and 2.
+4. Move each axis slowly with the direction buttons ([which direction is right](../first-night.md#first-power-up), point 8). If RA turns the wrong way, change `AXIS1_REVERSE` to `ON` in `Config.h`. For DEC, change `AXIS2_REVERSE`. Then flash again.
 
 Tracking never starts by itself: it starts with this command, from your application, or with a goto.
 
-After a power-up, the motors stay off. **In its home position,** a goto switches them on. **Anywhere else,** for example after a power cut, a goto is refused until you start tracking. Until then, the direction buttons do nothing. The mount starts from the position that it has in memory, **even if somebody has turned an axis by hand**: do a plate solve and a sync before the first target. **DEC has no brake:** hold the tube until tracking has started.
+After a power-up, the motors stay off. Until you start tracking or launch a goto, the direction buttons do nothing. **As soon as the date and time are known, a goto switches the motors on, also away from home,** for example after a power cut. The mount then trusts the position that it has in memory, **even if somebody has turned an axis by hand**, and it can go to a wrong place. So start tracking first, then do a plate solve and a sync before the first goto.
 
-Then follow [First power-up](../README.md#first-power-up) and [First night](../README.md#first-night).
+<!-- same: dec -->
+**The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.
+
+Next: [first power-up, brake test and first night](../first-night.md).
 
 ## Wi-Fi module
 
-The module is a **LilyGO T-01 C3**, built around an ESP32-C3. It has the same connector as an ESP-01S. A new module does not contain the Smart Web Server: you must flash it once, **outside the mount**.
+The module is a **LilyGO T-01 C3**, built around an ESP32-C3. It has the same connector as an ESP-01S. A new module does not contain the Smart Web Server: flash it once, **before you fit it on the main board**.
 
 > [!NOTE]
-> The program compiles for this module (December 2026). The flashing procedure below follows the documents of the module, but it was not tested for this guide.
+> The program compiles for this module (December 2026). The procedure below follows the documents of the module. It was not tested for this guide.
+
+First do sections [1](#1-install-the-tools) and [2](#2-get-the-firmware) of this page: the Arduino IDE and the firmware.
 
 You need a USB to serial adapter **with 3.3 V logic and supply**, for example an ESP-01 programmer. 5 V destroys the module.
 
@@ -185,7 +200,7 @@ You need a USB to serial adapter **with 3.3 V logic and supply**, for example an
    ```
 
 2. In the Boards Manager, search for `esp32` by Espressif and install version **3.3.0**, the one that was checked.
-3. Open `mount/firmware/SmartWebServer/SmartWebServer.ino`. No extra library is needed.
+3. In the folder `SmartWebServer`, open `SmartWebServer.ino`. No extra library is needed.
 4. **Change the password.** Open the `Extended.config.h` tab. Replace `password` in the `AP_PASSWORD` line by your own, with 8 characters or more. Do the same in the `PASSWORD_DEFAULT` line, which protects the network page. These values are read at the first flash only. Later, change them on the **Network** page.
 5. On Linux only: in `src/pinmaps`, rename `Pins.Esp32c3.h` to `Pins.Esp32C3.h`. Otherwise the file is not found.
 6. Choose **Tools > Board > esp32 > ESP32C3 Dev Module**. Leave the other options at their default values.
@@ -212,28 +227,62 @@ HEMY settings of the Smart Web Server:
 
 **Flashing through the main board:** OnStepX has a command for this (`:ESPFLASH#`), made for another module, the ESP8266. It is switched off in the HEMY settings. Whether it works with the T-01 C3 is to be confirmed.
 
-## Hand controller
+## Troubleshooting
 
-The main board has a 3.5 mm socket marked "SHC", for a Smart Hand Controller. The firmware is ready for it: the socket is connected to serial port C (`Serial1`, 9600 baud), and `ST4_HAND_CONTROL` is `ON`.
+### Red LED of the main board
 
-This repository contains no hand controller for v2.0, neither a board nor a program. The board files of an older one (SHC Redux 1.5.2) are in [archive/v1/boards/v1.1/obsolete](../../archive/v1/boards/v1.1/obsolete), but they are marked as obsolete. The use of a hand controller with HEMY v2 is therefore **not documented yet**. Use the web page or an application. If you made one work, tell us in the [Discussions](https://github.com/polvinc/HEMY/discussions).
+At start-up, the red LED shows the most serious problem. It flashes, pauses, then repeats. Once the motors have been on, it shows the movement of the mount instead.
+
+| Red LED at start-up | Meaning |
+|---|---|
+| Steady | No error |
+| 1 flash | The settings memory (FRAM) does not answer, or could not be read well at power-up. Gotos are blocked, and nothing is written, so your settings are kept. Switch off and on again. If the memory fails later, during use, the mount goes on working and shows error 15 (NV): your new settings and the position are no longer saved. See the [known issues of the boards](../wiring.md#known-issues-of-the-boards) |
+| 2 flashes | A stored value is out of range |
+| 4 flashes | A motor axis did not start |
+| 5 flashes | The GPS receiver does not answer, or it found nothing in 10 minutes. Enter the date and time by hand. This error does not show if a program has given them |
+
+### Common problems
+
+| Problem | What to check |
+|---|---|
+| The computer does not see the Teensy | Is the 12 V supply on? Does the cable carry data? Is the saddle adapter unplugged from the main board? Is only one USB socket connected? On Linux, is `00-teensy.rules` installed? |
+| The upload asks you to press the button of the Teensy | The HEMY main board has no such button. Switch the board off and on while the Teensy window is open. If it still fails, flash the Teensy once on a MicroMod carrier board that has a BOOT button, then put it back |
+| Error `TMCStepper.h` or `TinyGPSPlus.h: No such file` | Install the two libraries of [section 1](#1-install-the-tools) |
+| Many errors about `Config.h` | You are using the official OnStepX. Use the firmware of [section 2](#2-get-the-firmware) |
+| `:GVP#` gives no answer | Choose the right port and **No Line Ending**. Close any other program that uses the port |
+| The mount answers but nothing moves | Send `:GX89#`. If the answer is `1`, the date and time are not known. If the answer is `0`, start tracking first: the direction buttons do nothing while the motors are off. Check also that the mount is not parked: `:hR#` releases it |
+| The GPS never finds the time | Go outside, with the antenna towards the sky. Check that the antenna is on the main board and not on the Wi-Fi module |
+| The slew speed is not 2 deg/s | See [Slew speed](#slew-speed) |
+| A motor vibrates and does not turn | Switch off. Check the two pairs of wires: blue with red, black with green |
+| A motor stalls during a slew | Reduce the speed with `:SX93,4#`. Check the belt tension, the balance and the load |
+| The Wi-Fi network HEMY-SWS does not appear | Has the module been flashed? Is it fitted the right way round? |
+| The web page opens but shows no mount | The module does not talk to the Teensy. Check that `:GVP#` works by USB, then refit the module |
+
+Still stuck? Ask in the [Discussions](https://github.com/polvinc/HEMY/discussions) or on the [Discord server](https://discord.gg/SYYkTSaXZt).
+
+---
+
+## Update a mount that already works
+
+Flashing keeps the values stored in the memory of the board: place, limits, speed. So the new settings of `Config.h` do not all apply by themselves.
+
+1. Remove the telescope.
+2. Flash the firmware: sections 2 to 4 above.
+3. Send `:SX93,3#`, then `:GX97#`. The answer must be `2.0#`.
+4. Send `:GXA0#`. If the answer is `1`, the motor settings come from the memory instead of `Config.h`: send `:SXAC,1#` (answer `1`), then `:ERESET#` to restart.
+5. Check the [limits](#limits).
+6. If you use PEC or the object library of the mount, record the PEC again and upload the library again: their places in the memory have changed.
+7. The speed of the guiding pulses can now be changed only while tracking is off. Choose 0.5x or 1x on the web page before you start tracking, then calibrate the guiding.
+
+Before you switch the mount off, wait about 10 s after a park or a changed setting: the memory is written little by little.
+
+What changes in use: the mount no longer tracks at power-up, it waits for the date and time, and it changes side with a goto past the meridian. The list is in the [changelog](../../CHANGELOG.md).
 
 ## Settings made for HEMY
 
 These are the lines of [`Config.h`](OnStepX/Config.h) that differ from a standard OnStepX, or that matter for safety. After any change, compile and flash again.
 
-### Options for the kits
-
-Four settings at the top of the file. For a plain v2.0 mount, leave them as they are.
-
-| Setting | Value | Meaning |
-|---|---|---|
-| `HEMY_KIT_POWER` | `OFF` | `ON` with the [new base flange](../../upgrades/power/README.md): the RA limits are ±180° in hour angle, whatever is written further down. Keep the meridian limits at 15° too: see the guide of the kit |
-| `HEMY_USB_FULL_SPEED` | `OFF` | `ON`: USB runs at 12 Mbit/s, so that both USB sockets are expected to work with the saddle harness plugged in. See the [wiring guide](../wiring.md#usb) before you try it. Leave it `OFF` with the [link board](../../upgrades/saddle/link-board.md) |
-| `HEMY_KIT_QUIET` | 0 | `1`, `2` or `3` with the [Quiet kit](../../upgrades/quiet/README.md). The value depends on your motors |
-| `HEMY_KIT_HOMING` | `OFF` | `ON` with the [Homing kit](../../upgrades/homing/README.md): `:hC#` then looks for the home sensors, and `:hD#` gives their state. **Never `ON` without the sensors** |
-
-These options compile. They have not been tested on a mount.
+The four `HEMY_...` lines at the top of the file are options. For a plain v2.0 mount, leave them as they are. `HEMY_USB_FULL_SPEED` is explained in the [wiring guide](../wiring.md#usb). The three `HEMY_KIT_...` lines are for upgrades that nobody has built: see their [rules](../../upgrades/rules.md).
 
 ### Mechanics and motors
 
@@ -251,7 +300,7 @@ These options compile. They have not been tested on a mount.
 | `AXIS1_REVERSE`, `AXIS2_REVERSE` | `OFF` | Set to `ON` if the axis turns the wrong way |
 | `PEC_STEPS_PER_WORM_ROTATION` | 89600 | One turn of the input of the RA reducer, about 862 s |
 
-The reduction of 350 assumes that the reducer is an exact 100:1. It could be 101:1 with the way it is mounted. The test to do is in the [engineering notes](../../engineering/notes.fr.md) (in French).
+The reduction of 350 assumes that the reducer is an exact 100:1. It could be 101:1 with the way it is mounted. The test is at [step 5 of the assembly guide](../assembly.md#step-5-check-the-dec-reducer), the values for 101:1 in [section 2](#2-get-the-firmware).
 
 ### Safety
 
@@ -290,52 +339,19 @@ Keep the first three together: they were chosen as a set.
 | `SERIAL_GPS_BAUD` | 115200 | Speed of the ATGM336H-6N-74 receiver of the main board |
 | `TIME_LOCATION_PPS_SENSE` | `HIGH` | Uses the precise pulse of the GPS |
 
-## Update a mount that already works
+## Hand controller
 
-Flashing keeps the values stored in the memory of the board: place, limits, speed. So the new settings of `Config.h` do not all apply by themselves.
+The main board has a 3.5 mm socket marked "SHC", for a Smart Hand Controller. **Never plug anything into it with the power on:** it carries [5 V](../wiring.md#main-board-connectors). The firmware is ready for it: the socket is connected to serial port C (`Serial1`, 9600 baud), and `ST4_HAND_CONTROL` is `ON`.
 
-1. Remove the telescope.
-2. Flash the firmware with steps 2 to 4 above.
-3. Send `:SX93,3#`, then `:GX97#`. The answer must be `2.0#`.
-4. Send `:GXA0#`. If the answer is `1`, the motor settings come from the memory instead of `Config.h`: send `:SXAC,1#` (answer `1`), then `:ERESET#` to restart.
-5. Check the [limits](#limits).
+This repository contains no hand controller for v2.0, neither a board nor a program. The board files of an [older one](../../archive/v1/boards/v1.1/obsolete) (SHC Redux 1.5.2) are marked as obsolete. The use of a hand controller with HEMY v2 is therefore **not documented yet**. Use the web page or an application. If you made one work, tell us in the [Discussions](https://github.com/polvinc/HEMY/discussions).
 
-6. If you use PEC or the object library of the mount, record the PEC again and upload the library again: their places in the memory have changed.
-7. The speed of the guiding pulses can now be changed only while tracking is off. Choose 0.5x or 1x on the web page before you start tracking, then calibrate the guiding.
+## The two programs
 
-Before you switch the mount off, wait about 10 s after a park or a changed setting: the memory is written little by little.
+| Program | Runs on | Role | Folder |
+|---|---|---|---|
+| [OnStepX](https://github.com/hjd1964/OnStepX) 10.25i | Teensy, on the main board | Controls the mount | [OnStepX](OnStepX) |
+| Smart Web Server 2.08r | LilyGO T-01 C3 Wi-Fi module | Web page and Wi-Fi link (optional) | [SmartWebServer](SmartWebServer) |
 
-What changes in use: the mount no longer tracks at power-up, it waits for the date and time, and it changes side with a goto past the meridian. The list is in the [changelog](../../CHANGELOG.md).
+Both are free software written by Howard Dutton, under the GPL version 3. The [OnStep wiki](https://groups.io/g/onstep/wiki/home) gives more detail.
 
-## Troubleshooting
-
-### Red LED of the main board
-
-At start-up, the red LED shows the most serious problem. It flashes, pauses, then repeats. Once the motors have been on, it shows the movement of the mount instead.
-
-| Red LED at start-up | Meaning |
-|---|---|
-| Steady | No error |
-| 1 flash | The settings memory (FRAM) does not answer, or could not be read well at power-up. Gotos are blocked, and nothing is written, so your settings are kept. Switch off and on again. If the memory fails later, during use, the mount goes on working and shows error 15 (NV): your new settings and the position are no longer saved. See the [known issues of the boards](../wiring.md#known-issues-of-the-boards) |
-| 2 flashes | A stored value is out of range |
-| 4 flashes | A motor axis did not start |
-| 5 flashes | The GPS receiver does not answer, or it found nothing in 10 minutes. Enter the date and time by hand. This error does not show if a program has given them |
-
-### Common problems
-
-| Problem | What to check |
-|---|---|
-| The computer does not see the Teensy | Is the 12 V supply on? Does the cable carry data? Is the saddle adapter unplugged from the main board? Is only one USB socket connected? On Linux, is `00-teensy.rules` installed? |
-| The upload asks you to press the button of the Teensy | The HEMY main board has no such button. Switch the board off and on while the Teensy window is open. If it still fails, flash the Teensy once on a MicroMod carrier board that has a BOOT button, then put it back |
-| Error `TMCStepper.h` or `TinyGPSPlus.h: No such file` | Install the two libraries of [step 1](#1-install-the-tools) |
-| Many errors about `Config.h` | You are using the official OnStepX. Use the folder of this repository |
-| `:GVP#` gives no answer | Choose the right port and **No Line Ending**. Close any other program that uses the port |
-| The mount answers but nothing moves | Send `:GX89#`. If the answer is `1`, the date and time are not known. If the answer is `0`, start tracking first: the direction buttons do nothing while the motors are off. Check also that the mount is not parked: `:hR#` releases it |
-| The GPS never finds the time | Go outside, with the antenna towards the sky. Check that the antenna is on the main board and not on the Wi-Fi module |
-| The slew speed is not 2 deg/s | See [Slew speed](#slew-speed) |
-| A motor vibrates and does not turn | Switch off. Check the two pairs of wires: blue with red, black with green |
-| A motor stalls during a slew | Reduce the speed with `:SX93,4#`. Check the belt tension, the balance and the load |
-| The Wi-Fi network HEMY-SWS does not appear | Has the module been flashed? Is it fitted the right way round? |
-| The web page opens but shows no mount | The module does not talk to the Teensy. Check that `:GVP#` works by USB, then refit the module |
-
-Still stuck? Ask in the [Discussions](https://github.com/polvinc/HEMY/discussions) or on the [Discord server](https://discord.gg/SYYkTSaXZt).
+**What was checked,** in December 2026: both programs compile from clean copies of this repository, with the versions given on this page. The firmware also ran in a [simulator](tests/README.md), with the real drivers of KStars 3.8.6.

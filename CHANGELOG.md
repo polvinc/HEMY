@@ -16,22 +16,25 @@ This file lists the changes that matter to people who build or use HEMY. The for
 - Design of **the Polar Base:** a new [alt/az base](upgrades/polar-base/README.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
   - Latitude 20 to 65°, azimuth ± 8°, about 39 arcmin per turn of the wheel. It takes the v2.0 flange and the new flange.
   - Nine machined parts, with STEP files and drawings, printed parts, and the source of the 3D model.
-  - [Controller guide](upgrades/polar-base/controller.md) for the two motors, and [options](upgrades/polar-base/options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
-  - Motor kit with three [end switches](upgrades/polar-base/controller.md#end-switches), for both ends of both axes. They are meant to cut the 12 V of the motors before the metal stops, through a relay in the controller box, and only a START button brings it back. New printed parts P15 to P18, belt cover P05 and controller box changed (box now 180 mm long). Calculated, never built or tested.
-  - Dust cover P07: its fin is 0.4 mm shorter, because it touched the pinch screw of the nut B08 in the model.
+  - [Controller guide](upgrades/polar-base/motors/README.md) for the two motors, and [options](upgrades/polar-base/options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
+  - Motor kit with three [end switches](upgrades/polar-base/motors/build.md#end-switches), for both ends of both axes. They are meant to cut the 12 V of the motors before the metal stops, through a relay in the controller box, and only a START button brings it back. New printed parts PB-P15 to PB-P18, azimuth belt cover PB-P05 and controller box PB-P13 changed (box now 180 mm long). Calculated, never built or tested.
+  - Azimuth cover PB-P07: its fin is 0.4 mm shorter, because it touched the pinch screw of the nut PB-B08 in the model.
   - [Firmware for its two motors](upgrades/polar-base/firmware/README.md), a fork of OAPA 1.3.7: soft limits, moves that always end from the same side against the dead zone, no current at rest, refusal to move when the position is not known, Wi-Fi network with a key. The page of the board and a small program give it its orders. **Compiled for the boards V1.3 and V1.0, tried in a simulator with the real driver of KStars 3.8.6, never run on a real board.** Ask for the version of the board before you buy.
   - Goals that it does not reach, by calculation: lost motion of 1.8 to 2.3 arcmin when you change direction, 15 kg only up to about 55° of latitude, about 630 EUR by hand and 810 EUR with motors and end switches.
   - It does **not** raise the payload of the mount.
 - Design of a [link board](upgrades/saddle/link-board.md) for the Saddle and Homing kits. It replaces the USB adapter PCB09: both USB sockets stay usable, with priority to the main board, the USB cable of the saddle and the home sensors have plugs, and a small resettable fuse protects the USB ground. Schematic, board and production files made with KiCad. Calculated, never made or tested.
 - Design of an [IN1 plug board](upgrades/power/in1-plug.md) for the Power kit. It gives the lead of the fuse board a plug that cannot go into the 12 V socket of the main board the wrong way round, nor send 12 V into the USB and Wi-Fi sockets. It carries the two input capacitors, and a diode as a last resort against a lead soldered the wrong way round. The empty sockets of the motor drivers are not protected. Calculated, never made or tested.
-- [KStars and Ekos guide](mount/kstars.md), in English and in French, for the mount and for the motorized base. It needs KStars 3.8.6 or later.
+- KStars and Ekos guides, for [the mount](mount/kstars.md) and for [the motorized base](upgrades/polar-base/kstars.md). It needs KStars 3.8.6 or later.
 - [Patches for INDI and KStars](engineering/kstars-patches/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
 - Four firmware options for the Power, Saddle, Quiet and Homing kits, at the top of `Config.h`: `HEMY_KIT_POWER`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
-- The mount, the Polar Base and the kits [in FreeCAD](freecad/README.md): parts and assemblies whose axes turn, and a short PDF that explains how it all works. Texts in French. Each part has the same number and the same name in the tree and in its file.
+- The mount, the kits and the Polar Base [in FreeCAD](freecad/README.md): parts and assemblies whose axes turn. In the tree, one line belongs to one product only: the mount v2.0 and an upgrade never share a line. The three complete files that show an upgrade have NOT BUILT in their name.
+- [How HEMY works](mount/how-it-works.md), in pictures, and as a [PDF](mount/how-it-works.pdf). The upgrades have [their own PDF](upgrades/upgrades-in-pictures.pdf).
+- **One page for each supplier, with one file to send:** [machining, printing, boards, shops](mount/order/README.md). `tools/make_downloads.py` makes these files from the tables of the pages. GitHub checks them, the links and the safety sentences on each pull request.
+- STL files of every printed part, already lying the right way for the printer.
+- New pages: [first night](mount/first-night.md), [check an older mount](mount/older-mounts.md), [what nobody has measured yet](mount/open-points.md), [how to contribute](CONTRIBUTING.md).
 - [Video](media/README.md) of the kits and of the Polar Base.
-- Workshop plans, in English: [base flange](upgrades/power/drawings) of the Power kit, [saddle](upgrades/saddle/drawings) of the Saddle kit and [counterweight plate](upgrades/counterweight/drawings) of the Counterweight kit.
-- [Wiring diagram](upgrades/wiring/README.md) of the Power and Saddle kits, with a PDF to print, in English and in French.
-- [Documentation index](mount/README.md), with the checks for the first power-up and the first night.
+- Workshop drawings, in English: [base flange](upgrades/power/drawings) of the Power kit, [saddle](upgrades/saddle/drawings) of the Saddle kit and [counterweight plate](upgrades/counterweight/drawings) of the Counterweight kit.
+- [Wiring diagram](upgrades/wiring/README.md) of the Power and Saddle kits, with a PDF to print.
 - [Wiring guide](mount/wiring.md). It replaces `pcb_assembly.md`, which the assembly guide cited but which did not exist.
 - [Engineering notes](engineering/notes.fr.md) and [improvement notes](engineering/improvements.fr.md), in French. They are calculated, not measured.
 - This changelog.
@@ -39,9 +42,15 @@ This file lists the changes that matter to people who build or use HEMY. The for
 ### Changed
 
 - **The upgrade kits have names, and no longer version numbers.** The mount is v2.0, with or without kits. v2.1 is now the Power kit, v2.2 the Saddle kit, v2.3 the Quiet kit, v2.4 the Polar Base, v2.5 the Homing kit and v2.6 the Counterweight kit: see the [table](upgrades/README.md#old-numbers-of-the-kits). In the firmware, the option of the Power kit is `HEMY_KIT_POWER` (before: `HEMY_KIT_BASE_FLANGE`).
-- **One folder per product:** `mount/`, `polar-base/` and `kits/`, each with its guides, parts, drawings and boards. HEMY v1 is in `archive/v1/`. The folders `hardware/`, `software/`, `scripts/` and `images/` no longer exist. `docs/` keeps only one page, which sends old links to the assembly guide to its new place.
+- **The repository is easier to follow.** The [home page](README.md) leads to six steps: understand, order, assemble, wire, flash, first night.
+  - `mount/` holds HEMY v2.0, which is built. `upgrades/` holds the five kits and the Polar Base, which nobody has built or tested.
+  - A part has one name everywhere, for example `A09 Saddle`: page, file, drawing, 3D model.
+  - The guide of each kit is cut into four pages: is it for me, order, build, use.
+  - 3D models, drawings and PDF files are in English only. The home page, "how it works" and the assembly guide also exist in French. The French copies of the guides of the upgrades are frozen in `archive/french-guides-2026-12/`.
+  - HEMY v1 is in `archive/v1/`, next to the files that must not be ordered. The folders `hardware/`, `software/`, `scripts/` and `images/` no longer exist. The old addresses of the assembly guide and of the parts lists in `docs/` lead to the new pages.
+- **Base flange of the Power kit (PW-01):** the word on its rim is `DOWN`. Drawing revision B. Nothing else changes.
 - Five boards of the kits carry the name of their kit instead of its number, and the lid of the controller box of the Polar Base is engraved "HEMY" without a number. Their electronics and their dimensions do not change.
-- PCB09: the good production file, of March 2025, is back with the others. The faulty one, of April 2025, is marked "DO NOT ORDER".
+- PCB09: the good production file, of March 2025, is back with the others. The faulty one, of April 2025, is in `archive/v2.0-not-to-order/`.
 - **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](mount/firmware/tests/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
   - **a goto to a target that has passed the meridian changes side,** as Ekos expects for its meridian flip. Before, the mount stayed on its side and stopped one hour later (`MFLIP_GOTO_PAST_MERIDIAN`);
   - after a stop at the meridian limit or at the overhead limit, a goto, a park or a move to home may leave the limit. Before, they were all stopped at once. A goto also goes around the 80° limit when its way would pass above it;
@@ -83,7 +92,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
 
 ### Removed
 
-- `docs/v2/Auto-Translate-Assemblage.md`, the machine translation of the assembly guide.
+- The machine translation of the assembly guide. Its old address leads to [assembly.fr.md](mount/assembly.fr.md).
 
 ## v2.0 corrections – 2026-12-23
 

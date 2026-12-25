@@ -10,12 +10,11 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.890] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 22767 >>
+<< /Length 20401 >>
 stream
-BT /F1 15.874 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 785.1969 Tm (HEMY Polar Base – latitude scale / échelle de latitude) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 765.3543 Tm (Designed and calculated only, never built or tested. / Conçue et calculée seulement, jamais construite ni essayée.) Tj ET
+BT /F1 15.874 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 785.1969 Tm (HEMY Polar Base – latitude scale) Tj ET
+BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 765.3543 Tm (Designed and calculated only, never built or tested.) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 752.5984 Tm (A qualified person must check the base before anybody makes or uses it.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 739.8425 Tm (Une personne qualifiée doit contrôler la base avant toute fabrication ou utilisation.) Tj ET
 0.7087 w 42.5197 708.6614 m 325.9843 708.6614 l S
 0.5669 w 42.5197 717.1654 m 42.5197 708.6614 l S
 0.5669 w 70.8661 714.3307 m 70.8661 708.6614 l S
@@ -29,7 +28,6 @@ BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 739.8425 Tm (Une pe
 0.5669 w 297.6378 714.3307 m 297.6378 708.6614 l S
 0.5669 w 325.9843 717.1654 m 325.9843 708.6614 l S
 BT /F1 9.638 Tf 1.000000 -0.000000 0.000000 1.000000 337.3228 714.3307 Tm (Print at 100 %. This line must be 100 mm long.) Tj ET
-BT /F1 9.638 Tf 1.000000 -0.000000 0.000000 1.000000 337.3228 700.1575 Tm (Imprimer à 100 %. Ce trait doit mesurer 100 mm.) Tj ET
 0.2835 w 167.9314 640.2412 m 158.1596 634.2531 147.3707 630.1116 136.1020 628.0231 c 124.8334 625.9346 113.2769 625.9346 102.0082 628.0231 c 90.7395 630.1116 79.9506 634.2531 70.1789 640.2412 c 67.8454 641.6711 65.9295 643.6901 64.6237 646.0952 c 63.3178 648.5003 62.6681 651.2067 62.7397 653.9425 c 62.8113 656.6782 63.6019 659.3470 65.0318 661.6804 c 66.4617 664.0138 68.4807 665.9297 70.8857 667.2356 c 73.2908 668.5414 75.9973 669.1912 78.7330 669.1196 c 81.4688 669.0479 84.1375 668.2574 86.4710 666.8275 c 92.9854 662.8354 100.1781 660.0744 107.6905 658.6821 c 115.2029 657.2897 122.9073 657.2897 130.4197 658.6821 c 137.9322 660.0744 145.1248 662.8354 151.6393 666.8275 c 153.6363 668.0513 155.8834 668.8094 158.2137 669.0455 c 160.5439 669.2816 162.8974 668.9896 165.0993 668.1913 c 167.3013 667.3930 169.2950 666.1088 170.9325 664.4342 c 172.5700 662.7595 173.8091 660.7374 174.5578 658.5182 c 175.3065 656.2989 175.5456 653.9394 175.2573 651.6150 c 174.9689 649.2907 174.1606 647.0612 172.8923 645.0921 c 171.6240 643.1230 169.9284 641.4650 167.9314 640.2412 c  h S
 0.7937 w 142.9201 662.3848 m 148.1270 649.8143 l S
 BT /F1 9.638 Tf 0.923880 0.382683 -0.382683 0.923880 147.6239 637.0262 Tm (20) Tj ET
@@ -186,8 +184,8 @@ BT /F1 9.638 Tf 0.953717 -0.300706 0.300706 0.953717 444.7709 638.0748 Tm (60) T
 0.3402 w 454.3808 661.5871 m 452.0975 655.4802 l S
 0.3402 w 453.3646 661.9771 m 450.9752 655.9111 l S
 0.5669 w 452.3555 662.3848 m 448.4503 652.9569 l S
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 600.9449 Tm (Three equal scales. Cut one out along the outer line. / Trois échelles identiques. En découper une sur le trait extérieur.) Tj ET
-BT /F1 11.906 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 572.5984 Tm (Where it goes, 1:1, seen from the west / Sa place, 1:1, vue de l'ouest) Tj ET
+BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 600.9449 Tm (Three equal scales. Cut one out along the outer line.) Tj ET
+BT /F1 11.906 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 572.5984 Tm (Where it goes, 1:1, seen from the west) Tj ET
 0.2835 w 224.6243 416.3042 m 214.8525 410.3161 204.0636 406.1746 192.7949 404.0861 c 181.5263 401.9976 169.9698 401.9976 158.7011 404.0861 c 147.4325 406.1746 136.6435 410.3161 126.8718 416.3042 c 124.5384 417.7341 122.6224 419.7531 121.3166 422.1582 c 120.0107 424.5632 119.3610 427.2697 119.4326 430.0055 c 119.5043 432.7412 120.2948 435.4100 121.7247 437.7434 c 123.1546 440.0768 125.1736 441.9927 127.5787 443.2986 c 129.9837 444.6044 132.6902 445.2542 135.4259 445.1826 c 138.1617 445.1109 140.8304 444.3204 143.1639 442.8905 c 149.6784 438.8984 156.8710 436.1374 164.3834 434.7450 c 171.8959 433.3527 179.6002 433.3527 187.1126 434.7450 c 194.6251 436.1374 201.8177 438.8984 208.3322 442.8905 c 210.6656 444.3204 213.3343 445.1109 216.0701 445.1826 c 218.8059 445.2542 221.5123 444.6044 223.9174 443.2986 c 226.3225 441.9927 228.3414 440.0768 229.7714 437.7434 c 231.2013 435.4100 231.9918 432.7412 232.0634 430.0055 c 232.1351 427.2697 231.4853 424.5632 230.1795 422.1582 c 228.8736 419.7531 226.9577 417.7341 224.6243 416.3042 c  h S
 0.7937 w 199.6130 438.4478 m 204.8199 425.8772 l S
 BT /F1 9.638 Tf 0.923880 0.382683 -0.382683 0.923880 204.3168 413.0892 Tm (20) Tj ET
@@ -246,31 +244,19 @@ BT /F1 9.638 Tf 0.953717 -0.300706 0.300706 0.953717 144.2984 414.1378 Tm (60) T
 0.3402 w 175.7480 507.4016 m 175.7480 484.7244 l S
 0.9921 w 48.1890 396.8504 m 303.3071 396.8504 l S
 0.5669 w 169.5535 431.7306 m 164.1397 440.5712 l 164.9513 460.8297 l 179.6236 459.4170 l 176.5547 439.3758 l  h S
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 45.3543 521.5748 Tm (pole / pôle) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 232.4409 521.5748 Tm (equator / équateur) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 48.1890 382.6772 Tm (top of the azimuth plate B02 / dessus de la plaque d'azimut B02) Tj ET
+BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 45.3543 521.5748 Tm (pole) Tj ET
+BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 232.4409 521.5748 Tm (equator) Tj ET
+BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 48.1890 382.6772 Tm (top of the azimuth plate PB-B02) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 317.4803 547.0866 Tm (Large circle: round recess of the west cheek, 36.6 mm.) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 317.4803 532.9134 Tm (Small circle: head of the pivot screw.) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 317.4803 518.7402 Tm (The pointer is drawn at 48°.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 317.4803 504.5669 Tm () Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 317.4803 490.3937 Tm (Grand cercle : lamage rond de la joue ouest, 36,6 mm.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 317.4803 476.2205 Tm (Petit cercle : tête de la vis du pivot.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 317.4803 462.0472 Tm (L'aiguille est dessinée à 48°.) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 337.3228 Tm (1. Print this sheet at 100 %. Check the 100 mm line with a ruler.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 322.5827 Tm (2. Cut out one scale. Glue it on the printed plate P10: both have the same outline.) Tj ET
+BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 322.5827 Tm (2. Cut out one scale. Glue it on the printed plate PB-P10: both have the same outline.) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 307.8425 Tm (3. Stick the plate on the outside of the west cheek with double tape: 2 mm above the azimuth plate, and 3.7 mm from) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 53.8583 293.1024 Tm (the round recess all along. The middle \(42.5°\) is then straight below the pivot, and 20 is on the equator side.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 278.3622 Tm (4. Turn the altitude wheel down to the low stop \(19.7°\). Turn the pointer P11 on its screw head until it stands just before) Tj ET
+BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 278.3622 Tm (4. Turn the altitude wheel down to the low stop \(19.7°\). Turn the pointer PB-P11 on its screw head until it stands just before) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 53.8583 263.6220 Tm (the 20 line. It turns with the cradle from now on.) Tj ET
 BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 248.8819 Tm (This scale is for the first setting only, to about 1° \(estimate\). The polar alignment does the rest.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 234.1417 Tm () Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 219.4016 Tm (1. Imprimer cette feuille à 100 %. Vérifier le trait de 100 mm avec un réglet.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 204.6614 Tm (2. Découper une échelle. La coller sur la plaque imprimée P10 : les deux ont le même contour.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 189.9213 Tm (3. Fixer la plaque sur l'extérieur de la joue ouest avec du ruban double face : à 2 mm au-dessus de la plaque d'azimut,) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 53.8583 175.1811 Tm (et à 3,7 mm du lamage rond sur toute la longueur. Le milieu \(42,5°\) est alors juste sous le pivot, et le 20 est côté équateur.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 160.4409 Tm (4. Descendre avec le volant d'altitude jusqu'à la butée basse \(19,7°\). Tourner l'aiguille P11 sur la tête de sa vis pour qu'elle soit) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 53.8583 145.7008 Tm (juste avant le trait 20. Elle tourne ensuite avec le berceau.) Tj ET
-BT /F1 9.071 Tf 1.000000 -0.000000 0.000000 1.000000 42.5197 130.9606 Tm (Cette échelle sert seulement au premier réglage, à 1° près environ \(estimation\). La mise en station fait le reste.) Tj ET
 endstream
 endobj
 5 0 obj
@@ -286,10 +272,10 @@ xref
 0000000109 00000 n 
 0000000166 00000 n 
 0000000300 00000 n 
-0000023120 00000 n 
-0000023217 00000 n 
+0000020754 00000 n 
+0000020851 00000 n 
 trailer
 << /Size 7 /Root 1 0 R /Info 6 0 R >>
 startxref
-23278
+20912
 %%EOF

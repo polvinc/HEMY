@@ -15,7 +15,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('P14 controller lid','P14 controller lid','',(#8));
+#7 = PRODUCT('PB-P14 Controller lid','PB-P14 Controller lid','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15),#19);
@@ -41,7 +41,7 @@ GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#23)) GLOBAL_UNIT_ASSIGNED_CONTEXT(
 #26 = PRODUCT_DEFINITION_SHAPE('','',#27);
 #27 = PRODUCT_DEFINITION('design','',#28,#31);
 #28 = PRODUCT_DEFINITION_FORMATION('','',#29);
-#29 = PRODUCT('P14 controller lid','P14 controller lid','',(#30));
+#29 = PRODUCT('PB-P14 Controller lid','PB-P14 Controller lid','',(#30));
 #30 = PRODUCT_CONTEXT('',#2,'mechanical');
 #31 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #32 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#33),#20829);
@@ -21908,7 +21908,7 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #20836 = ITEM_DEFINED_TRANSFORMATION('','',#11,#15);
 #20837 = PRODUCT_DEFINITION_SHAPE('Placement','Placement of an item',
   #20838);
-#20838 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('19','P14 controller lid','',#5,
+#20838 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('19','PB-P14 Controller lid','',#5,
   #27,$);
 #20839 = PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#29));
 #20840 = SHAPE_DEFINITION_REPRESENTATION(#20837,#20841);

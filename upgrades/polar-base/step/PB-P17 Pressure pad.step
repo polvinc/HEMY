@@ -15,7 +15,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('P17_pressure_pad','P17_pressure_pad','',(#8));
+#7 = PRODUCT('PB-P17 Pressure pad','PB-P17 Pressure pad','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = SHAPE_REPRESENTATION('',(#11,#15),#19);
@@ -41,7 +41,7 @@ GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#23)) GLOBAL_UNIT_ASSIGNED_CONTEXT(
 #26 = PRODUCT_DEFINITION_SHAPE('','',#27);
 #27 = PRODUCT_DEFINITION('design','',#28,#31);
 #28 = PRODUCT_DEFINITION_FORMATION('','',#29);
-#29 = PRODUCT('P17_pressure_pad','P17_pressure_pad','',(#30));
+#29 = PRODUCT('PB-P17 Pressure pad','PB-P17 Pressure pad','',(#30));
 #30 = PRODUCT_CONTEXT('',#2,'mechanical');
 #31 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #32 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#33),#183);
@@ -211,7 +211,7 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #190 = ITEM_DEFINED_TRANSFORMATION('','',#11,#15);
 #191 = PRODUCT_DEFINITION_SHAPE('Placement','Placement of an item',#192
   );
-#192 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('17','P17_pressure_pad','',#5,#27,
+#192 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('17','PB-P17 Pressure pad','',#5,#27,
   $);
 #193 = PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#29));
 #194 = SHAPE_DEFINITION_REPRESENTATION(#191,#195);

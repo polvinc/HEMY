@@ -1,0 +1,40 @@
+name: Check the pages and the files to order
+
+# The zips must match the tables of the order pages, and no link may be dead.
+# Problem? Run "python3 tools/make_downloads.py" and commit what it changes: see CONTRIBUTING.md.
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Order pages, zips, links and safety sentences
+        run: python3 tools/make_downloads.py --check
+
+      - name: Names inside the STEP files
+        run: python3 tools/step_names.py --check
+
+      - name: Licence and warning in the FreeCAD files
+        run: python3 freecad/tools/properties.py --check
+
+      - name: Wiring diagram of the upgrades
+        run: python3 upgrades/wiring/source/wiring.py --check

@@ -1,19 +1,23 @@
 # Firmware of the motorized Polar Base
 
-*[En français](../../../archive/french-guides-2026-12/polar-base/firmware/README.fr.md) · [Guide of the controller box](../controller.md) · [KStars guide](../../../mount/kstars.md)*
+[Polar Base](../README.md) · [Motors](../motors/README.md) · [Build](../motors/build.md) · [Use](../motors/use.md) · **Firmware** · [KStars](../kstars.md)
 
 This firmware turns the two motors of the [Polar Base](../README.md). It runs on a FYSETC E4 board (ESP32, two TMC2209 drivers). KStars and N.I.N.A. talk to it by USB or Wi-Fi.
 
 > [!IMPORTANT]
-> **Compiled and simulated, never run on a real board.** It was tried on a computer, with the real driver of KStars 3.8.6. Do the [first power-up](../controller.md#first-power-up-without-load) with the motors on the table.
+> **Compiled and simulated, never run on a real board.** It was tried on a computer, with the real driver of KStars 3.8.6. Do the [first power-up](../motors/build.md#first-power-up-without-load) with the motors on the table.
 
 It is a fork of the [OAPA firmware](https://github.com/michelebergo/oapa-firmware) 1.3.7 by Michele Bergo, under the MIT licence ([LICENSE-OAPA](LICENSE-OAPA)). The library AccelStepper, which is compiled in, is under the GPL version 3. So the compiled program follows the GPL version 3.
 
 ## Compile and load
 
+**When?** At step 6 of the [first power-up](../motors/build.md#first-power-up-without-load), not before.
+
 You need [PlatformIO](https://platformio.org/install/cli) and a USB-B cable. **Read the version printed on your board first: V1.3 or V1.0.**
 
-1. Main switch of the box OFF, motors unplugged.
+**Before you compile:** if the small resistors beside the motor sockets are marked R220, change `HEMY_R_SENSE=0.11f` to `0.22f` in `platformio.ini`.
+
+1. Main switch of the box OFF, motors unplugged. With a V1.0, then main switch ON and push START: this board gets no power from the USB cable (read in its schematic).
 2. Open a terminal in the folder `upgrades/polar-base/firmware`.
 3. Compile and load, with the line of **your** board:
 
@@ -26,8 +30,6 @@ You need [PlatformIO](https://platformio.org/install/cli) and a USB-B cable. **R
    ```
 
 4. Open the serial terminal at 115200 baud (`pio device monitor`). After a restart the board writes its name, version 2.4.0, and one line with the name of its Wi-Fi network. Type `$BASE?wifi` to read the key.
-
-If the small resistors beside the motor sockets are marked R220, change `HEMY_R_SENSE=0.11f` to `0.22f` in `platformio.ini` before you compile.
 
 ## The page of the base
 

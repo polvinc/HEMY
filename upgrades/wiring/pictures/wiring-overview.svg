@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="2053" viewBox="0 0 900 2053" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
-<title>HEMY v2 wiring diagram with the Power and Saddle kits</title>
+<title>HEMY v2.0 wiring diagram with the Power and Saddle kits</title>
 <rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
 <rect x="10" y="92" width="880" height="246" rx="8" fill="#fdf0dc" stroke="#c9a15a" stroke-width="1.2"/>
 <text x="24" y="116" font-size="15" font-weight="bold" fill="#1a1a1a">NEW SADDLE: turns with the DEC axis</text>
@@ -545,6 +545,6 @@
 <text x="494" y="1943" font-size="14" fill="#1a1a1a">** And all the other lengths: see the drawings of the lengths.</text>
 <text x="494" y="1961" font-size="14" fill="#1a1a1a">Never pull a wire or a cable, above all with the motors</text>
 <text x="494" y="1979" font-size="14" fill="#1a1a1a">running.</text>
-<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">HEMY v2 wiring diagram with the Power and Saddle kits</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">HEMY v2.0 wiring diagram with the Power and Saddle kits</text>
 <text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Principle only, not to scale. The settings of the Quiet kit change no wire.</text>
 </svg>

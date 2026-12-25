@@ -2,8 +2,8 @@
 
     python3 latitude_scale.py [folder]      # writes latitude-scale.pdf and .svg
 
-The radii and the place of each latitude come from params.py (SCALE_R, scale_angle), like the plate P10 and the
-pointer P11 of the model. The paper has the outline of the plate P10.
+The radii and the place of each latitude come from params.py (SCALE_R, scale_angle), like the plate PB-P10 and
+the pointer PB-P11 of the model. The paper has the outline of the plate PB-P10. The text is in English only.
 """
 
 import math
@@ -129,32 +129,20 @@ def scale(page, c):
 
 def write(folder):
     q = Page()
-    q.text(15, 20, "HEMY Polar Base – latitude scale / échelle de latitude", 5.6)
-    q.text(
-        15,
-        27,
-        "Designed and calculated only, never built or tested. / Conçue et calculée seulement, jamais construite ni essayée.",
-        3.2,
-    )
+    q.text(15, 20, "HEMY Polar Base – latitude scale", 5.6)
+    q.text(15, 27, "Designed and calculated only, never built or tested.", 3.2)
     q.text(15, 31.5, "A qualified person must check the base before anybody makes or uses it.", 3.2)
-    q.text(15, 36, "Une personne qualifiée doit contrôler la base avant toute fabrication ou utilisation.", 3.2)
     q.line((15, 47), (115, 47), 0.25)
     for i in range(11):
         q.line((15 + 10 * i, 47 - (3 if i % 5 == 0 else 2)), (15 + 10 * i, 47), 0.2)
     q.text(119, 45, "Print at 100 %. This line must be 100 mm long.")
-    q.text(119, 50, "Imprimer à 100 %. Ce trait doit mesurer 100 mm.")
     for x in (42, 105, 168):
         scale(q, (x, 43))
-    q.text(
-        15,
-        85,
-        "Three equal scales. Cut one out along the outer line. / Trois échelles identiques. En découper une sur le trait extérieur.",
-        3.2,
-    )
+    q.text(15, 85, "Three equal scales. Cut one out along the outer line.", 3.2)
 
     # where it goes, 1:1, seen from the west
     c = (62, 122)
-    q.text(15, 95, "Where it goes, 1:1, seen from the west / Sa place, 1:1, vue de l'ouest", 4.2)
+    q.text(15, 95, "Where it goes, 1:1, seen from the west", 4.2)
     scale(q, c)
     q.circle(c, p.REC_OUT[0] / 2)
     q.circle(c, p.PIV_SCREW[1] / 2)
@@ -162,22 +150,18 @@ def write(folder):
     q.line((c[0], c[1] - 4), (c[0], c[1] + 4), 0.12)
     foot = c[1] + p.Z_P - p.Z_AZ1  # top of the azimuth plate
     q.line((c[0] - 45, foot), (c[0] + 45, foot), 0.35)
-    # the pointer P11: its tip reaches 0.8 mm over the inner edge of the scale
+    # the pointer PB-P11: its tip reaches 0.8 mm over the inner edge of the scale
     aside = lambda r, mm: at(c, r, 48 + math.degrees(math.asin(mm / r)))
     corners = [at(c, R0 + 0.8, 48), aside(R0 - 2, 2.2), aside(13, 2.6), aside(13, -2.6), aside(R0 - 2, -2.2)]
     q.path([("M", *corners[0]), *(("L", *k) for k in corners[1:]), ("Z",)], 0.2)
-    q.text(c[0] - 46, c[1] - 9, "pole / pôle", 3.2)
-    q.text(c[0] + 20, c[1] - 9, "equator / équateur", 3.2)
-    q.text(c[0] - 45, foot + 5, "top of the azimuth plate B02 / dessus de la plaque d'azimut B02", 3.2)
+    q.text(c[0] - 46, c[1] - 9, "pole", 3.2)
+    q.text(c[0] + 20, c[1] - 9, "equator", 3.2)
+    q.text(c[0] - 45, foot + 5, "top of the azimuth plate PB-B02", 3.2)
     x, y = 112, 104
     for words in (
         "Large circle: round recess of the west cheek, 36.6 mm.",
         "Small circle: head of the pivot screw.",
         "The pointer is drawn at 48°.",
-        "",
-        "Grand cercle : lamage rond de la joue ouest, 36,6 mm.",
-        "Petit cercle : tête de la vis du pivot.",
-        "L'aiguille est dessinée à 48°.",
     ):
         q.text(x, y, words, 3.2)
         y += 5
@@ -185,20 +169,12 @@ def write(folder):
     y = 178
     for words in (
         "1. Print this sheet at 100 %. Check the 100 mm line with a ruler.",
-        "2. Cut out one scale. Glue it on the printed plate P10: both have the same outline.",
+        "2. Cut out one scale. Glue it on the printed plate PB-P10: both have the same outline.",
         "3. Stick the plate on the outside of the west cheek with double tape: 2 mm above the azimuth plate, and 3.7 mm from",
         "    the round recess all along. The middle (42.5°) is then straight below the pivot, and 20 is on the equator side.",
-        "4. Turn the altitude wheel down to the low stop (19.7°). Turn the pointer P11 on its screw head until it stands just before",
+        "4. Turn the altitude wheel down to the low stop (19.7°). Turn the pointer PB-P11 on its screw head until it stands just before",
         "    the 20 line. It turns with the cradle from now on.",
         "This scale is for the first setting only, to about 1° (estimate). The polar alignment does the rest.",
-        "",
-        "1. Imprimer cette feuille à 100 %. Vérifier le trait de 100 mm avec un réglet.",
-        "2. Découper une échelle. La coller sur la plaque imprimée P10 : les deux ont le même contour.",
-        "3. Fixer la plaque sur l'extérieur de la joue ouest avec du ruban double face : à 2 mm au-dessus de la plaque d'azimut,",
-        "    et à 3,7 mm du lamage rond sur toute la longueur. Le milieu (42,5°) est alors juste sous le pivot, et le 20 est côté équateur.",
-        "4. Descendre avec le volant d'altitude jusqu'à la butée basse (19,7°). Tourner l'aiguille P11 sur la tête de sa vis pour qu'elle soit",
-        "    juste avant le trait 20. Elle tourne ensuite avec le berceau.",
-        "Cette échelle sert seulement au premier réglage, à 1° près environ (estimation). La mise en station fait le reste.",
     ):
         q.text(19 if words.startswith(" ") else 15, y, words.strip(), 3.2)
         y += 5.2
