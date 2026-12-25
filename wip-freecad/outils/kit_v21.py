@@ -36,7 +36,7 @@ def bride():
     p.gravure_ronde('tour du disque',32,.4,[('tension, sur le tour',-42,-11,[('12 V',6,(0,.8)),('11-15 V',3.6,(0,-5.6))]),('côté à tourner vers le bas',0,-9,[('BAS',5,(0,-2.5))])],why='La gravure suit le tour du disque'); p.fin()
 
 def passe_cable():
-    p=Piece('v2.1/HEMY2.1 - Cable tube.step','Passe-câble fixe','v2.1','PA12 fritté (SLS), jamais en PLA ni en PETG · fixé à la bride, au milieu de l\'arbre creux AD qui tourne')
+    p=Piece('v2.1/HEMY2.1 - Cable tube.step','Tube passe-câble','v2.1','PA12 fritté (SLS), jamais en PLA ni en PETG · fixé à la bride, au milieu de l\'arbre creux AD qui tourne')
     d=p.cote('tube_diametre',16,'Diamètre extérieur du tube'); b=p.cote('alesage',13.2,'Passage des fils et de la fiche MR30'); L=p.cote('longueur',66.5,'Longueur totale')
     p.pad('plaque',XY(),rond(44.4),2,why='Garde les fils dans leur rainure'); p.tour('tube et son pied',XZ(),poly([(12,0),(12,2),(8.5,2),(d/2,20),(d/2,L),(4,L),(4,0)],[0,0,1,0,0,0,0]),why='Congé de 1 mm et pied de 17 mm : c\'est là que le tube casserait')
     p.cut('alésage',XY(L),rond(b),why='La fiche MR30 (11,90 mm) passe déjà soudée'); p.trous('six vis M3 fraisées',XY(2),VIS_GUIDE,d=3.4,fraise=6)
@@ -68,13 +68,13 @@ def boitier_fusible():
     p.avant_gravure(); p.texte('consigne',PL((-51.1,2.2,-10.35),(-1,0,0),(0,0,1)),[('15 A MAX',2.4,(0,8.4)),('UNPLUG',2.7,(0,4.4)),('FIRST',2.7,(0,.6))],.4); p.fin()
 
 def toit():
-    p=Piece('v2.1/HEMY2.1 - Inlet fuse box roof.step','Toit du boîtier du fusible','v2.1','ASA imprimé ou PA12 · descend par le dessus, tenu par la vis arrière et le couvercle de la prise')
+    p=Piece('v2.1/HEMY2.1 - Inlet fuse box roof.step','Toit du boîtier du fusible d\'entrée','v2.1','ASA imprimé ou PA12 · descend par le dessus, tenu par la vis arrière et le couvercle de la prise')
     p.pad('toit',XY(H),(poly(CONT,CONT_R)-poly([(-32.15,0),(0,0),(0,53.45),(-32.15,53.45)],[0,0,0,22.15]))-rond(64.3),1.6); p.pad('appui sur la carte',XY(H),rect(16,8.9,(-41.1,7.55)),1,down=True,why='Garde la carte au fond de son logement')
     p.pad('pilier de la vis arrière',XY(H),rect(8,8.6,(-38.5,18.4)),11.1,down=True,why='Entre les deux fils'); p.pad('nervure qui pince le fil OUT',XY(H),rect(6.3,2,(-45.15,18.4)),1.7,down=True,why='Une traction n\'arrive pas à la soudure')
     p.pad('bouchon au-dessus des fils',XY(-5.85),rect(1.9,7,(-33.15,33.75)),3.95); p.pad('languette dans l\'encoche de la bride',XY(-5.85),rect(3.8,7,(-30.6,33.75)),3.05); p.trous('vis arrière M3x20',PL((-42.5,0,0),(-1,0,0),(0,-1,0)),[(-18.4,-10.6)],d=3.4); p.fin()
 
 def capot():
-    p=Piece('v2.1/HEMY2.1 - Inlet fuse box cap.step','Capot du fusible d\'entrée','v2.1','ASA imprimé ou PA12 · tourne sur la charnière du boîtier, s\'ouvre au pouce'); h=CAPOT; D1,D2,b=-.5,-18.6,1.5
+    p=Piece('v2.1/HEMY2.1 - Inlet fuse box cap.step','Capot du boîtier du fusible d\'entrée','v2.1','ASA imprimé ou PA12 · tourne sur la charnière du boîtier, s\'ouvre au pouce'); h=CAPOT; D1,D2,b=-.5,-18.6,1.5
     p.pad('plaque avant',XY(D2),poly([(-51.1,-9.3),(-35.8,-9.3),(-35.8,-7.3),(-51.1,-7.3)],[1.2,0,0,0]),D1-D2); p.pad('joue du haut',XY(D1),poly([(-51.1,-9.3),(-35.3,-9.3),(-35.3,b),(-51.1,b)],[1.2,0,0,.5]),1.5,down=True)
     p.pad('joue du bas',XY(D2),poly([(-51.1,-9.3),(-35.8,-9.3),(-35.8,-7.3),(-35.3,-6.8),(-35.3,b),(-51.1,b)],[1.2,0,0,0,0,.5]),1.5); p.pad('flanc',XY(D2),poly([(-51.1,-8.5),(-49.6,-8.5),(-49.6,b),(-51.1,b)],[0,0,0,.5]),D1-D2)
     p.cut('deux fentes de la languette élastique',YZ(-49),rep(rect(8.6,.6,(-2.6,0)),[(0,-13.6),(0,-5.6)]),3); p.pad('bosse du cran',XY(-13.1),poly([(-50,.3),(-49.6,.3),(-48.45,.8),(-48.45,1),(-49.6,1.5),(-50,1.5)]),7,why='Force de 0,45 mm au passage : c\'est elle qui tient le capot fermé')

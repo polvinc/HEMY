@@ -13,14 +13,14 @@ def platine():
     p.trous('douze vis M3x30 du réducteur',XY(v),q,d=3.2,lamage=6.2,prof_lamage=v-12.5,why='Cercle de 54 mm ; 12,5 mm serrés comme en v2.0')
     p.cut('retrait au milieu, côté Losmandy',XY(h),rect(56,18.5,(0,-29.75),4),h-l+.4,why='La barre porte sur deux zones éloignées et ne peut pas basculer')
     p.cut('retrait au milieu, côté Vixen',XY(l),rect(56,48.25,(0,1.375),3),l-v+.3,why='La barre porte sur deux zones éloignées et ne peut pas basculer'); p.cut('retrait au milieu, suite vers les mors',XY(l),rect(30,20,(0,20.5),3),l-v+.3)
-    p.cut('creux du bout du réducteur',XY(9),rond(45.1),10,why='Le réducteur dépasse de 8,5 mm'); p.cut('logement de la cheminée',XY(11),rond(40.4),3,why='La cheminée écarte les câbles de l\'arbre, qui tourne 100 fois plus vite que l\'axe')
+    p.cut('creux du bout du réducteur',XY(9),rond(45.1),10,why='Le réducteur dépasse de 8,5 mm'); p.cut('logement du tube passe-câble',XY(11),rond(40.4),3,why='Le tube passe-câble écarte les câbles de l\'arbre, qui tourne 100 fois plus vite que l\'axe')
     p.cut('passage des câbles, au centre',XY(pa+9),fente((0,0),(0,-14),24),pa); p.cut('passage des câbles, tunnel',XZ(d),rect(24,pa+2.5,(0,pa/2+7.75),2.5),d-18,why='De l\'arbre creux au tiroir de prises')
     p.cut('logement du tiroir',XZ(d),rect(51.4,18,(0,14),2),18.5,why='On change les prises sans démonter la platine'); p.cut('fond du logement du tiroir',XZ(d),rect(26,18,(0,14),2),25)
     p.cut('dégagement de la prise USB',XZ(d),rect(13,6,(0,21),2),9.5); p.cut('dégagement des prises rondes',XZ(d),rect(27,6,(9.5,7.5),2),15.5); p.cut('feuillure de la façade',XZ(d),rect(66.8,40,(0,5.3),3),3)
     tun=lambda q:(plan('x',12)(q) or plan('x',-12)(q) or plan('z',6.5)(q) or plan('z',16)(q) or cyl(2.5,ax='y')(q)) and q.BoundBox.YMax<-15
     p.conge('sortie des câbles',entre(plan('y',-25),tun),.5,why='Là où les câbles entrent dans le logement du tiroir')
     p.conge('seuil du passage des câbles',entre(lambda q:cyl(22.55)(q) or plan('z',9)(q),lambda q:tun(q) or q.BoundBox.YMax<-15),.5,why='Là où les câbles sortent de l\'arbre creux')
-    p.trous('deux vis M3 du tiroir',XZ(d-3),[(-29,14),(29,14)],filet='M3',h=9,filet_h=7); p.trous('quatre vis M2,5 de la cheminée',XY(11),[(-16,5),(16,5),(-15,-7.5),(15,-7.5)],filet='M2.5',h=5,filet_h=3.8,up=True)
+    p.trous('deux vis M3 du tiroir',XZ(d-3),[(-29,14),(29,14)],filet='M3',h=9,filet_h=7); p.trous('quatre vis M2,5 du tube passe-câble',XY(11),[(-16,5),(16,5),(-15,-7.5),(15,-7.5)],filet='M2.5',h=5,filet_h=3.8,up=True)
     K=PL((0,d,0),(0,1,0),(-1,0,0)); two=lambda f:[f(-1),f(1)]
     p.cut('logements des deux mors mobiles',K,two(lambda s:rond(23.1,(m*s,v+1.45))),21,why='Mors, molettes M6 et ressorts de la v2.0 réutilisés')
     p.cut('avant des logements des mors',K,two(lambda s:rond(23.1,(36*s,19.45))&rect(140,20,(0,28))),30); p.cut('ouvertures au-dessus des mors',XY(h),rep(rect(19,12,(0,46.5)),[(-36,0),(36,0)]),h-l+.5,why='0,5 mm sous l\'assise Losmandy : ne laisse pas de lame de métal au bord des logements')
@@ -42,7 +42,7 @@ def platine():
     p.fin()
 
 def cheminee():
-    p=Piece('v2.2/HEMY2.2 - Cable tube.step','Cheminée de câbles','v2.2','PA12 fritté (SLS) · se visse sous la platine, dans l\'arbre creux DEC')
+    p=Piece('v2.2/HEMY2.2 - Cable tube.step','Tube passe-câble','v2.2','PA12 fritté (SLS) · se visse sous la platine, dans l\'arbre creux DEC')
     L=p.cote('longueur',66,'Longueur sous la platine'); d=p.cote('passage',14,'Diamètre intérieur'); pa_=p.cote('paroi',1.2,'Épaisseur du tube'); k=p.cote('encoche_profondeur',3.4,'Profondeur des encoches'); w=p.cote('encoche_largeur',1.9,'Largeur des encoches')
     r=d/2; R=r+pa_
     p.pad('collerette',XY(9.3),rond(39.8),1.7,why='Se loge dans la platine, 0,8 mm au-dessus du bout de l\'arbre'); p.pad('tube',XY(10),rond(d+pa_*2),L-1,down=True,why='Finit 4 mm après la poulie, avec 1,3 mm d\'air tout autour')
@@ -58,7 +58,7 @@ def cheminee():
     p.trous('quatre vis M2,5 fraisées',PL((0,0,9.3),(0,0,-1),(1,0,0)),[(-16,-5),(16,-5),(-15,7.5),(15,7.5)],d=2.8,fraise=5.2); p.fin()
 
 def tiroir():
-    p=Piece('v2.2/HEMY2.2 - Drawer.step','Tiroir de prises','v2.2','PETG imprimé ou PA12 · se glisse dans la platine, on change les prises sans la démonter')
+    p=Piece('v2.2/HEMY2.2 - Drawer.step','Tiroir des connecteurs','v2.2','PETG imprimé ou PA12 · se glisse dans la platine, on change les prises sans la démonter')
     F=XZ(50)
     p.pad('façade',F,rect(66.4,23.7,(0,13.25),2.8),3,down=True); p.pad('renfort derrière la prise USB',XZ(47),rect(50.8,6.6,(0,19.5),2),1.4,down=True,why='Peau épaisse pour les vis de verrouillage USB')
     p.pad('étagère, partie large',XY(15.8),rect(50.8,15.2,(0,-39.4)),2.6,why='La carte 12 V dessous, la carte USB dessus'); p.pad('étagère, fond',XY(15.8),rect(25.4,22,(0,-36.2)),2.6)
@@ -79,7 +79,7 @@ def plaque_arret():
     p.pad('plaque',XY(),rect(42,h+13,(0,(h+3)/2),3),e,why='Empêche le tube de glisser si les molettes se desserrent'); p.trous('deux vis M5x12',XY(e),[(-15,0),(15,0)],d=5.5); p.chanfrein('arête avant',entre(plan('z',4),mur,lambda m:abs(m.x)>17.9 or m.y>14 or m.y<-3.5),.5); p.fin()
 
 def tube_essai():
-    p=Piece('v2.2/HEMY2.2 - Trial tube.step','Tube d\'essai','v2.2','Impression 3D · pour essayer le passage des câbles avant de commander la cheminée')
+    p=Piece('v2.2/HEMY2.2 - Trial tube.step','Tube d\'essai','v2.2','Impression 3D · pour essayer le passage des câbles avant de commander le tube passe-câble')
     p.pad('collerette',XY(9.3),rond(39.8),1.7); p.pad('tube',XY(10),rond(16.4),65,down=True); p.cut('alésage Ø14',XY(11),rond(14)); p.conge('pied du tube',entre(plan('z',9.3),cyl(8.2)),1.5,1); p.avant_gravure()
     p.texte('dessus',XY(11),[('TRIAL',5,(0,11.8))],.6); p.texte('dessous',PL((0,0,9.3),(0,0,-1),(1,0,0)),[('TRIAL',5,(0,11.8))],.6); p.fin()
 lance([platine,cheminee,tiroir,plaque_arret,tube_essai])

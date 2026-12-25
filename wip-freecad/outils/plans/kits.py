@@ -12,8 +12,8 @@ YZ=dict(sens=(-1,1),noms='YZ')
 
 @piece('2.1-02','Cable tube')
 def f2102(p):
-    s=S(p,'TUBE PASSE-CÂBLE FIXE',SLS+', ou POM tourné',['La forme vient du fichier STEP du même nom.','Quantité : 2, dont une de rechange. Jamais imprimé avec du filament.','Alésage lisse, sans bavure : les fils y frottent. Arêtes intérieures rondes aux deux bouts.','Bout du haut : Ø15,8 à 16,1. Encoche : un foret de 1,8 y entre, un foret de 2,0 n\'y entre pas ; profondeur 3,3 à 3,5. Elle sert au kit v2.5.','Trous A : vis M3x6 à tête fraisée, sans frein-filet.'],face=0,densite=1.01,taps={})
-    d,a=s.dessus,s.face; d.cercle(0,0,17.8); d.dia(0,0,35.6,(-34,20),'Ø<>')
+    s=S(p,'TUBE PASSE-CÂBLE',SLS+', ou POM tourné',['La forme vient du fichier STEP du même nom.','Quantité : 2, dont une de rechange. Jamais imprimé avec du filament.','Alésage lisse, sans bavure : les fils y frottent. Arêtes intérieures rondes aux deux bouts.','Bout du haut : Ø15,8 à 16,1. Encoche : un foret de 1,8 y entre, un foret de 2,0 n\'y entre pas ; profondeur 3,3 à 3,5. Elle sert au kit v2.5.','Trous A : vis M3x6 à tête fraisée, sans frein-filet.'],face=0,densite=1.01,taps={})
+    d,a=s.dessus,s.face; d.cercle(0,0,17.8); d.dia(0,0,35.6,(40,31),'Ø<>')
     a.h(-8,8,'H',0,'Ø<>'); a.h(-6.6,6.6,'B',0,'Ø<>'); a.w(0,2,'D',0); a.w(0,20,'D',1); s.gauche.h(-.95,.95,'H',0); s.fin()
 @piece('2.1-03','Connector cover')
 def f2103(p):
@@ -21,23 +21,23 @@ def f2103(p):
     d,a=s.dessus,s.face; d.origine(-26.7,25) if False else None; a.w(0,2,'D',0); a.w(-3.3,0,'D',1); d.h(-26.7,-16.4,'H',0); d.w(25,47.1,'D',0); s.fin()
 @piece('2.1-04','Inlet fuse box')
 def f2104(p):
-    s=S(p,'BOÎTIER DU FUSIBLE D\'ENTRÉE',SLS+', sinon ASA',[IMPR,'Quantité : 1. Table : trous vus de gauche. Les deux trous reçoivent les vis M3 qui tiennent le boîtier sur la bride (trous H6).','Ce boîtier n\'est pas une poignée : ne jamais soulever la monture par lui.'],densite=1.01,table='gauche')
+    s=S(p,'BOÎTIER DU FUSIBLE D\'ENTRÉE',SLS+', sinon ASA',[IMPR,'Quantité : 1. Table : trous vus de gauche. Les deux trous reçoivent les vis M3 qui tiennent le boîtier sur la bride (repère H6 du plan HEMY2.1-01).','Ce boîtier n\'est pas une poignée : ne jamais soulever la monture par lui.'],densite=1.01,table='gauche')
     d,a,g_=s.dessus,s.face,s.gauche; a.w(-18.6,-16.9,'D',0); g_.h(3.3,-18.4,'H',0) ; s.fin(**YZ)
 @piece('2.1-05','Inlet fuse box roof')
 def f2105(p):
-    s=S(p,'TOIT DU BOÎTIER DU FUSIBLE',SLS+', sinon ASA',[IMPR,'Quantité : 1. La vis M3 du haut du boîtier passe aussi dans la patte du toit.'],densite=1.01,table='gauche')
+    s=S(p,'TOIT DU BOÎTIER DU FUSIBLE D\'ENTRÉE',SLS+', sinon ASA',[IMPR,'Quantité : 1. La vis M3 du haut du boîtier passe aussi dans la patte du toit.'],densite=1.01,table='gauche')
     a,g_=s.face,s.gauche; a.h(-42.5,-34.5,'H',0); a.w(-2.1,-.5,'D',0); g_.h(-22.7,-14.1,'H',0); s.fin(**YZ)
 @piece('2.1-06','Inlet fuse box cap')
 def f2106(p):
-    s=S(p,'CAPOT DU FUSIBLE D\'ENTRÉE',SLS+' ou ASA, bleu',[IMPR,'Quantité : 2, dont un de rechange. Bleu : couleur d\'un fusible de 15 A.','Le capot tourne sur une vis dans le trou Ø2,2. Texte gravé : 15 A MAX, UNPLUG FIRST.'],densite=1.01,taps={})
-    d,a,g_=s.dessus,s.face,s.gauche; a.w(-9.5,-2.7,'D',0); g_.w(-13.3,-13.9,'D',0) if False else None; s.fin()
+    s=S(p,'CAPOT DU BOÎTIER DU FUSIBLE D\'ENTRÉE',SLS+' ou ASA, bleu',[IMPR,'Quantité : 2, dont un de rechange. Bleu : couleur d\'un fusible de 15 A.','Le capot tourne sur une vis dans le trou Ø2,2. Texte gravé : 15 A MAX, UNPLUG FIRST. Comme dans le modèle, la première ligne va jusqu\'aux deux bords de la face.','Trou Ø2,5 dans la joue du bas, à X 16 et Y -5,9 depuis le repère rouge : évacuation de l\'eau. Il est caché sur la vue de dessus.'],densite=1.01,taps={})
+    d,a,g_=s.dessus,s.face,s.gauche; a.w(-9.5,-2.7,'D',0); d.origine(-53.6,1.5,'XY',7.); s.fin(zero=(-53.6,1.5),titre='TROUS, DEPUIS LE REPÈRE ROUGE')
 def berceau(p,titre,txt,z):
-    s=S(p,titre,ASA,[IMPR,'Quantité : 1. '+txt,'Trous A1 et A2 : carte à fusibles, écrous dans les poches. Trous A3 et A4 : écran des fils, vis M3x8.','Se clipse sur deux entretoises en laiton. Aucun perçage dans la monture.'],densite=1.07,k=1)
+    s=S(p,titre,ASA,[IMPR,'Quantité : 1. '+txt,'Trous A1 et A2 : carte à fusibles, écrous dans les poches. Trous A3 et A4 : écran des fils, vis M3x8.','Se clipse sur deux entretoises en laiton. Aucun perçage dans la monture. Trait « 10 mm » sur le flanc : repère de montage, au ras de la plaque latérale quand le berceau est sorti de 10.'],densite=1.07,k=1)
     d,a=s.dessus,s.face; d.h(4.2,38,'H',0) ; s.fin(); return s
 @piece('2.1-07','Fuse board cradle')
-def f2107(p): berceau(p,'BERCEAU DE LA CARTE, 12','Pour une profondeur libre de 11,6 mm ou plus.',11)
+def f2107(p): berceau(p,'BERCEAU DE LA CARTE À FUSIBLES, 12 mm','Le chiffre 12 est gravé dessus. Pour une profondeur libre de 11,6 mm ou plus.',11)
 @piece('2.1-08','Fuse board cradle 11 mm')
-def f2108(p): berceau(p,'BERCEAU DE LA CARTE, 11','À la place du berceau gravé 12, pour une profondeur libre de 10,9 à 11,6 mm.',10.9)
+def f2108(p): berceau(p,'BERCEAU DE LA CARTE À FUSIBLES, 11 mm','Le chiffre 11 est gravé dessus. À la place du berceau gravé 12, pour une profondeur libre de 10,9 à 11,6 mm.',10.9)
 @piece('2.1-09','Wire guard')
 def f2109(p):
     s=S(p,'ÉCRAN DES FILS',ASA,[IMPR,'Quantité : 1. Les fils sont attachés par des colliers à travers les fenêtres.','Se visse sur le berceau : 2 vis à tête bombée M3x8 et 2 écrous bas M3. À imprimer debout sur son grand bord, sans support.'],densite=1.07)
@@ -62,8 +62,8 @@ def f2202(p):
     d,a=s.dessus,s.face; d.origine(); d.suite([-15,0,15],'H',0); d.w(0,16,'D',0); d.w(-5,0,'D',0); d.rep(18+3*.7071,13+3*.7071,(10,8),'4 × R3'); a.rep(20.75,3.75,(8,8),'0,5 × 45°'); s.fin()
 @piece('2.2-03','Cable tube')
 def f2203(p):
-    s=S(p,'CHEMINÉE DE CÂBLES',SLS,['La forme vient du fichier STEP du même nom.','Quantité : 2, dont une de rechange. Jamais imprimée avec du filament.','Trous A : 4 vis à tête fraisée M2,5x5, par-dessous.','Alésage lisse, arêtes rondes : les câbles y frottent. Le U du dessus guide les câbles vers l\'avant.','Bout libre : Ø16,2 à 16,5. Les deux encoches : un foret de 1,8 y entre, un foret de 2,0 n\'y entre pas ; profondeur 3,3 à 3,5, fond plat.'],face=0,densite=1.01)
-    d,a=s.dessus,s.face; a.h(-8.2,8.2,'B',0,'Ø<>'); a.h(-7,7,'B',1,'Ø<>'); a.h(-11.7,11.7,'H',0,'Ø<>'); a.w(9.3,15.5,'D',0); a.w(9.3,11,'D',1); a.w(-55.001,11,'G',0); s.gauche.h(-.95,.95,'B',0); s.fin()
+    s=S(p,'TUBE PASSE-CÂBLE',SLS,['La forme vient du fichier STEP du même nom.','Quantité : 2, dont une de rechange. Jamais imprimée avec du filament.','Trous A : 4 vis à tête fraisée M2,5x5, par-dessous.','Alésage lisse, arêtes rondes : les câbles y frottent. Le U du dessus guide les câbles vers l\'avant.','Bout libre : Ø16,2 à 16,5. Les deux encoches : un foret de 1,8 y entre, un foret de 2,0 n\'y entre pas ; profondeur 3,3 à 3,5, fond plat.'],face=0,densite=1.01)
+    d,a=s.dessus,s.face; a.h(-8.2,8.2,'B',0,'Ø<>'); a.h(-7,7,'B',1,'Ø<>'); a.h(-11.7,11.7,'H',0,'Ø<>'); a.w(9.3,15.5,'D',0); a.w(9.3,11,'D',1); a.w(-55.001,11,'G',0); s.gauche.h(-.95,.95,'B',0); s.fin(texte=lambda t:txt_trou(t,{}).replace('↧55 dessous, fond conique','↧56 depuis le bout du bas, fond conique'))      # the 14 mm bore stops 1 mm before the end: rounding
 @piece('2.2-04','Trial tube')
 def f2204(p):
     s=S(p,'TUBE D\'ESSAI','PETG ou PLA, imprimé en filament',[IMPR,'Quantité : 1. Outil : il montre si le tube passe-câble tournera sans toucher dans l\'arbre DEC.','À imprimer debout, collerette sur le plateau, sans support.'],face=0,densite=1.27)
@@ -71,7 +71,7 @@ def f2204(p):
 @piece('2.2-05','Drawer')
 def f2205(p):
     s=S(p,'TIROIR DES CONNECTEURS','PETG ou PA12',[IMPR,'Quantité : 1. Façade sur le plateau, 4 parois, remplissage de 60 % ou plus, sans support.','Table : trous de la façade, vus de face. Trous Ø3,4 fraisés : vis M3 dans la platine.'],densite=1.27,table='face',kmax=1.5)
-    d,a=s.dessus,s.face; d.w(-50,-47,'D',0); a.h(-29,29,'H',0); a.w(1.4,14,'D',0); s.fin(noms='XZ',zero=(0,0))
+    d,a=s.dessus,s.face; d.w(-50,-47,'D',0); a.h(-29,29,'H',0); a.w(1.4,14,'D',0); a.v.ViewObject.LineWidth=.25; s.fin(noms='XZ')
 
 def drapeau(p,titre,d_,axe):
     s=S(p,titre,MJF+', noir ou gris',[IMPR,'Quantité : 1. '+axe,'Le demi-disque coupe la lumière du capteur : il doit être opaque.','Alésage : la languette entre dans l\'encoche du tube passe-câble, trois petites nervures serrent le tube. Il entre en poussant légèrement.'],densite=1.01,k=3)
@@ -81,8 +81,8 @@ def f2501(p): drapeau(p,'DRAPEAU AD',16.3,'Axe AD : c\'est celui qui a le plus p
 @piece('2.5-02','DEC flag')
 def f2502(p): drapeau(p,'DRAPEAU DEC',16.7,'Axe DEC : c\'est celui qui a le plus grand trou (tube du kit v2.2).')
 def support(p,titre,c):
-    s=S(p,titre,'PA12, imprimé par SLS ou MJF',[IMPR,'Quantité : 1. Trous Ø1,7 : vis M2x5 de la carte capteur. Elles taillent leur filet dans le plastique : serrer très doucement.','Creux R2,9 : pince sur une entretoise hexagonale en laiton de 5 sur plats, avec la contre-mâchoire.'],densite=1.01,table='gauche')
-    s.gauche.h(4.3,-8.4,'H',0); s.dessus.h(16.6,19.6,'H',0); s.gauche.w(.6,6.2,'D',0); d=s.dessus; d.ajoute(*c); d.h(16.6,c[0],'B',0,pb=c[1]); d.w(c[1],8.4,'D',0,pa=c[0]) if c[1]<8.4 and False else None; d.ray(c[0],c[1],2.9,(16,14 if c[1]<0 else -14)); s.dessus.label_at=(150,60); s.fin(**YZ)
+    s=S(p,titre,'PA12, imprimé par SLS ou MJF',[IMPR,'Quantité : 1. Trous Ø1,7 : vis M2x5 de la carte capteur. Elles taillent leur filet dans le plastique : serrer très doucement.','Creux R2,9 : pince sur une entretoise hexagonale en laiton de 5 sur plats, avec la contre-mâchoire.'],densite=1.01,table='gauche',monte=6)
+    s.gauche.h(4.3,-8.4,'H',0); s.dessus.h(16.6,19.6,'H',0); s.gauche.w(.6,6.2,'D',0); d=s.dessus; d.ajoute(*c); d.h(16.6,c[0],'B',0,pb=c[1]); d.w(c[1],8.4,'D',0,pa=c[0]) if c[1]<8.4 and False else None; d.ray(c[0],c[1],2.9,(16,14 if c[1]<0 else -14)); s.fin(**YZ)
 @piece('2.5-03','RA sensor bracket')
 def f2503(p): support(p,'SUPPORT DU CAPTEUR AD',(42.09,-16.33))
 @piece('2.5-04','DEC sensor bracket')
@@ -99,7 +99,7 @@ def f2506(p):
 @piece('2.1-01','Base flange',corps='Corps')
 def f2101(p):
     f=p.feuille(p.ref,"BRIDE D'ACCOUPLEMENT",'6061-T6 ou 7075-T6','1,5:1','A2','anodisée noire, 10 à 20 µm',etat=ETAT,projet='HEMY v2.1',densite=2.7,notes=[
-     'Quantité : 1. Masse finie : environ 126 g en 6061, 131 g en 7075.',
+     'Quantité : 1. Masse finie : environ 126 g en 6061, 131 g en 7075. Référence R : la face R, contre le réducteur.',
      'Cote serrée, mesurée APRÈS anodisation : logement Ø45,1 +0,05/0, profondeur 11,5 ±0,05. Rayon au fond du logement : 0,3 au plus.',
      '21 trous sont filetés (H2 à H6) : 8 M5, 3 M6 et 10 M3. Le modèle et le fichier STEP montrent des trous lisses : la table fait foi.',
      'H2 : ces huit trous portent toute la monture. Fond plat, plein diamètre sur 8,8 +0,2/0, aucune pointe de foret dessous. Filets fraisés, ou taraud à entrée de 1,5 filet. Il reste 1,3 de métal au moins au-dessus.',
@@ -119,15 +119,15 @@ def f2101(p):
     v.rep(-7.6,8,(-43,-60),'rainure 7,6')
     b.h(-10,10,'B',0); b.h(-20,20,'B',1); b.h(-26.87,26.87,'B',2); b.w(-6.75,6.75,'G',0); b.w(-26.87,0,'D',0,pa=0)
     for u,w,q,n in ((25.679,8.343,(16,22),'H1'),(11.69,6.75,(36,34),'H2'),(-20,0,(-36,14),'H2'),(26.87,0,(14,8),'H3'),(-22,31.2,(-14,6),'H9'),(0,-26.87,(-14,-12),'H3')): b.rep(u,w,q,n)
-    d.h(-32,-6,'B',0); d.w(26.75,47.25,'D',0,pa=-6,pb=-6); d.w(0,26.75,'D',0,pb=-6); d.rep(-28,18.4,(-20,10),'H6'); d.rep(-7,47.25,(20,8),'H7'); d.rep(-7,26.75,(32,16),'H7')
-    a.w(-22,0,'G',0,'<> ±0,1'); a.h(-32,0,'B',0); a.h(0,53.3,'B',0); a.w(-11.5,0,'D',0,'<> ±0,05'); a.reference(-28,0,(0,1),'A') if hasattr(a,'reference') else None
+    d.h(-32,-6,'B',0); d.w(26.75,47.25,'G',0,pa=-9,pb=-9); d.w(0,26.75,'G',0,pb=-9); d.rep(-28,18.4,(-20,10),'H6'); d.rep(-7,47.25,(20,8),'H7'); d.rep(-7,26.75,(32,16),'H7')
+    a.w(-22,0,'G',0,'<> ±0,1'); a.h(-32,0,'B',0); a.h(0,53.3,'B',0); a.w(-11.5,0,'D',0,'<> ±0,05')
     c.w(-17.4,0,'D',0); c.w(-22,-13.2,'G',0,'<> +0,2/0')
-    e.ligne((-36,0),(12,0)); e.rep(8,0,(8,8),'face R'); e.ajoute(-33,0); e.ajoute(-8,0); e.w(-16.3,0,'G',0,pb=-33); e.w(-14,0,'G',1,pb=-33); e.w(-18.6,0,'G',2,pb=-33); e.w(-20,-15,'D',0); e.h(-9,-6,'B',0)
+    e.ligne((-36,0),(12,0)); e.rep(8,0,(8,8),'Face R'); e.ajoute(-33,0); e.ajoute(-8,0); e.w(-16.3,0,'G',0,pb=-33); e.w(-14,0,'G',1,pb=-33); e.w(-18.6,0,'G',2,pb=-33); e.w(-20,-15,'D',0); e.h(-9,-6,'B',0)
     g_.h(-18.4,0,'B',0); g_.h(0,3.3,'B',0); g_.w(-10.6,0,'G',0); g_.w(-8,0,'D',0); g_.h(-37.5,-30,'B',1); r_.w(-14.5,0,'D',1)
-    k1=f.detail(d,'E',(-6.5,26.75),6.5,(212,56),4,'DÉTAIL E, trou H7 (4:1)'); k1.w(25.25,28.25,'G',0,'Ø<>'); k1.h(-9,-6,'B',0); k1.rep(-6.3,24.3,(14,-24),'fraisure 90° Ø5,5\naccès Ø5,8');
+    k1=f.detail(d,'E',(-6.5,26.75),6.5,(212,56),4,'DÉTAIL E, trou H7 (4:1)',label_at=(197,15)); k1.w(25.25,28.25,'D',0,'Ø<>'); k1.h(-9,-6,'B',0); k1.rep(-6.3,24.3,(14,-24),'fraisure 90° Ø5,5\naccès Ø5,8');
     k2=f.detail(c,'F',(14,-15.5),8.5,(300,56),3,'DÉTAIL F, trous H2 (3:1)'); k2.w(-22,-13.2,'D',0,'<> +0,2/0'); k2.w(-22,-17.4,'G',0); k2.rep(10,-13.2,(-6,34),'fond plat, sans pointe de foret')
     f.iso((510,355),1.2); f.iso((510,270),1.2,(-1,1,-.8),'VUE 3D, DE DESSOUS')
-    f.tableau(339,222,'TROUS',['Rep.','Nb','Position','Trou','Profondeur','Filetage utile'],[
+    f.tableau(329,222,'TROUS',['Rep.','Nb','Position','Trou','Profondeur','Filetage utile'],[
      ['H1',12,'sur Ø54, à 18, 36, 144, 162, 198, 216, 234, 252, 288, 306, 324, 342°','Ø3,4 débouchant, lamage Ø6,2 dessous','fond à 12,8 ±0,1 de R','lisse'],
      ['H2',8,'dessous : (±10, 0), (±20, 0), (±11,69, ±6,75)','M5 × 0,8 – 6H (Ø4,2), fond plat','8,8 +0,2/0, sans pointe','7,5 mini, note 4'],
      ['H3',3,'dessous : (±26,87, 0), (0, -26,87)','M6 × 1 – 6H (Ø5)','10 ; 11,5 au plus','8 mini'],
@@ -137,5 +137,5 @@ def f2101(p):
      ['H7',2,'face avant (X -6) : Y 26,75 et 47,25, Z -10','Ø3 débouchant, fraisure 90° Ø5,5','paroi de 3','lisse'],
      ['H8',1,'(-25, 38)','Ø3 débouchant, évacuation d\'eau','–','lisse'],
      ['H9',2,'bras : (22, 31,2), (22, 42,8)','Ø4,5 débouchant','–','lisse']],h=2.2,ligne=4.4)
-    rep_iso(a,20,0,(20,14),['<PLAN|0,03>','<Ra 1,6>']); reference(a,-28,0,(0,1),'A'); rep_iso(a,-20,-22,(-14,-22),['<PARA|0,05|A>','<Ra 1,6>'])
+    rep_iso(a,20,0,(20,14),['<PLAN|0,03>','<Ra 1,6>']); reference(a,-28,0,(0,1),'R'); rep_iso(a,-20,-22,(-14,-22),['<PARA|0,05|R>','<Ra 1,6>'])
     f.notes(345,166,238)

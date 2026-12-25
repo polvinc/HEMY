@@ -21,7 +21,7 @@ def b10a(): douille('Douille M10 (EQ5)','M10','EQ5')
 def b10b(): douille('Douille M12 (EQ6)','M12','EQ6')
 FL=[(x*6.75,y*11.69) for x in(1,-1) for y in(1,-1)]
 def b11():
-    p=Piece(S+'Saddle plate (Vixen option).step','Platine, option Vixen','v2.4',AL+' · 10 kg de matériel au plus · ACHETER ET MESURER LA PLATINE DU COMMERCE AVANT'); e=p.cote('epaisseur',10,'Épaisseur de la plaque')
+    p=Piece(S+'Saddle plate (Vixen option).step','Plaque porte-platine, option Vixen','v2.4',AL+' · 10 kg de matériel au plus · ACHETER ET MESURER LA PLATINE DU COMMERCE AVANT'); e=p.cote('epaisseur',10,'Épaisseur de la plaque')
     p.pad('disque et oreilles',XY(),rond(64)+rect(79,44,r=5),e,why='Même tour Ø64 que la bride de la monture : il se place entre les trois goupilles du berceau'); x=math.sqrt(32**2-22**2); p.conge('raccord des oreilles',pres(*[(i*x,j*22,5) for i in(1,-1) for j in(1,-1)]),4,4)
     p.trous('vis du berceau',XY(e),[(0,20),(0,-20)]+FL,filet='M5'); p.trous('platine du commerce',XY(e),[(19,19),(-19,19),(19,-19),(-19,-19),(17.5,0),(-17.5,0)],filet='M6',why='Positions lues dans des magasins, pas sur un plan : mesurer d\'abord'); p.fin()
 def b12():

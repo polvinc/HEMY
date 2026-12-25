@@ -55,20 +55,20 @@ def cartouche(p):
 def casse(t):
     """capitals of a title -> normal writing"""
     t=t.capitalize(); t=re.sub(r'\b(ad|dec|gps|usb|gt2|ptfe|f\d|xt\d+|pcb\d*|km1|eq\d)\b',lambda m:m[0].upper(),t); t=re.sub(r'\b(vixen|losmandy)\b',lambda m:m[0].capitalize(),t); t=re.sub(r' ?\(\d/\d\)$','',t); t=re.sub(r'\bm(\d+)\b',r'M\1',t); return re.sub(r' (a|b)$',lambda m:m[0].upper(),t).replace('Eq5','EQ5')
-REM={'Vis CHC M3x30':'classe 12.9','Vis M5x12 bombée':'classe 8.8 ou plus','Vis M4x12 cyl':'classe 8.8 ou plus','Vis M3x12 cyl':'classe 8.8 ou plus','Vis M2x10':'avec un écrou M2 chacune','Rondelles ressort':'paquet : voir le guide','Rondelles de réglage':'paquet : voir le guide'}
+REM={'Vis CHC M3x30':'classe 12.9','Vis M5x12 bombée':'classe 8.8 ou plus','Vis M4x12 cyl':'classe 8.8 ou plus','Vis M3x12 cyl':'classe 8.8 ou plus','Rondelles ressort':'nombre par paquet : voir le guide','Rondelles de réglage':'nombre par paquet : voir le guide'}
 def achats(k,noms):
     """what is not drawn in this kit: bought parts, screws, parts kept from the v2.0"""
     D={}; REF=json.load(open(PH+'ref.json'))
     for n in noms:
         vus=set()
-        for p in json.load(open(PH+n+'.json'))['pieces']:
+        for p in SC.pieces(n):
             c=(n,p['se'],p['label']); m=re.search(r'\(×(\d+)\)',p['label'])
             if p['fichier'] in REF or re.search(r'P12 Bague|Fins? de course.* - (bornes|levier|borne coupée|galets)',p['label']): continue
             if m and c in vus: continue
             vus.add(c); t=re.sub(r' - série$','',re.sub(r' ?\(×\d+\)','',p['label'])); t=re.sub(r'^(Kit )?v2\.\d ','',t); q=re.match(r'^((?:[ABCSHKP]|PCB)\d+[EWab]?) (.*)$',t); r,t=(q[1],q[2]) if q else ('',t)
             if re.search('Câble|^Fils',t): continue
-            t=t.split(' - ')[0]; t=re.sub(' de la v2.0$','',t); v0='reprise de la v2.0' if p['fichier'].startswith('HEMY2 ') or r[:1]=='C' else next((c for m,c in REM.items() if t.startswith(m) and (m!='Vis M2x10' or k=='Kit v2.5')),''); D[(r,t,v0)]=D.get((r,t,v0),0)+(int(m[1]) if m else 1)
-    return [[n,r,t,v] for (r,t,v),n in sorted(D.items(),key=lambda q:(q[0][2][:7]=='reprise',q[0][0]=='' ,q[0][0],q[0][1]))]
+            t=t.split(' - ')[0]; t=SC.singulier(re.sub(' de la v2.0$','',t)); v0='reprise de la v2.0' if p['fichier'].startswith('HEMY2 ') or r[:1]=='C' else next((c for m,c in REM.items() if t.startswith(m)),''); D[(r,t,v0)]=D.get((r,t,v0),0)+(int(m[1]) if m else 1)
+    return [[f'{n} paquet'+'s'*(n>1) if 'paquet' in v else n,r,t,v] for (r,t,v),n in sorted(D.items(),key=lambda q:(q[0][2][:7]=='reprise',q[0][0]=='' ,q[0][0],q[0][1]))]
 def nomenclature_v20():
     D={}
     for se in SC.V2+['cables']+['frein']:
@@ -76,9 +76,9 @@ def nomenclature_v20():
             m=re.search(r'\(×(\d+)\)',p['label']); t=re.sub(r' - série$','',re.sub(r' ?\(×\d+\)','',p['label'])); q=re.match(r'^((?:[ABCS]|PCB)\d+) (.*)$',t); r,t=(q[1],q[2]) if q else ('',t)
             if r=='C06': t='Réducteur harmonique (corps, générateur, bride de sortie)' ; n=1 if 'corps' in p['label'] else 0
             else: n=int(m[1]) if m else len(p['M'])
-            if 'Câble' in t and r in('C07','C15','C17'): continue
-            t=t.split(' - ')[0]
-            if r in('A07','A08','A12','C01','C02','C06','C07'): t=re.sub(r',? (côté \w+|AD|DEC)(?= |$)','',t)
+            if 'Câble' in t and r in('C07','C15','C17') or r=='C16' and 'Wi-Fi' in t: continue      # the wires of a part that is already counted
+            t=SC.singulier(t.split(' - ')[0])
+            if r in('A07','A08','A12','C01','C02','C06','C07'): t=re.sub(r',? (côté \w+|AD|DEC)(?=[ ,]|$)','',t)
             c=(r,t) if r[:1]!='A' and r!='C06' and r!='' else (r,'' if r else t); o=D.setdefault(c,[0,t]); o[0]+=n
     K=lambda c:(re.sub(r'\d','',c[0]),int(re.sub(r'\D','',c[0]) or 0),c[1]); return [[c[0] or '–',D[c][1],D[c][0]] for c in sorted(D,key=K)]
 def ensemble(d,titre,sous,choix,complet):
@@ -123,7 +123,7 @@ def ensemble(d,titre,sous,choix,complet):
         s.t(x+col,y,str(n+1),2.7,al='r'); s.lien(x,y-3.4,x+col,y+1.2,n); y+=5.4 if niv==0 else 4.75
     x3=20+2*(col+8); y=y+14 if x>=x3-1 else 38; s.t(x3,y,'Conventions',5.5,BLEU,gras=True); s.ligne(x3,y+2.5,W-20,y+2.5,.3,BLEU); y+=9
     CONV=['Projection : premier dièdre (européenne). Cotes en millimètres. L\'état, la matière, la finition et les tolérances sont dans chaque cartouche.','Numéros : HEMY2-A.. pièces usinées de la v2.0, HEMY2-B.. pièces imprimées ; HEMY2.x-nn pièces des kits ; HEMY2.4-B.. usinées et HEMY2.4-P.. imprimées de la base ; -E.. plans d\'ensemble ; -G.. encombrement.','Dans les nomenclatures : C.. pièces achetées, S.. visserie, H.. et K.. pièces achetées de la base v2.4 et de son kit moteurs.','AD : axe d\'ascension droite. DEC : axe de déclinaison.']
-    C2=['Les modèles FreeCAD et les fichiers des plans sont dans le dossier wip-freecad du projet. Ces plans suivent les modèles : après une modification, rouvrir le plan et recalculer.','Pour commander une pièce usinée : envoyer le fichier STEP et le plan. Le STEP donne la forme, le plan donne les filetages et les tolérances.','Pour les pièces des kits v2.1, v2.2, v2.4 et v2.6 qui ont un plan publié dans hardware/drawings, ce plan publié reste la référence.','Quantités : comptées dans les assemblages FreeCAD. Les noms des pièces peuvent varier un peu d\'un plan à l\'autre : le numéro fait foi.']
+    C2=['Les modèles FreeCAD et les fichiers des plans sont dans le dossier wip-freecad du projet. Ces plans suivent les modèles : après une modification, rouvrir le plan et recalculer.','Pour commander une pièce usinée : envoyer le fichier STEP et le plan. Le STEP donne la forme, le plan donne les filetages et les tolérances.','Pour les pièces des kits v2.1, v2.2, v2.4 et v2.6 qui ont un plan publié dans hardware/drawings, ce plan publié reste la référence.','Quantités : comptées dans les assemblages FreeCAD. Le numéro de plan désigne la pièce.']
     for u in CONV+C2: y=s.para(x3+4,y,col-5,u,2.9,puce='•')+1.6
     for i,p in enumerate(d):       # page number on every page, with a way back to the contents
         w,h=p.rect.width/MM,p.rect.height/MM; p.insert_font('osi',FONTE); t=f'{titre}   ·   page {i+1} / {len(d)}   ·   sommaire'; l=F.text_length(t,2.1*MM*1.38)/MM; p.insert_text(((w-14-l)*MM,(h-1.5)*MM),t,fontsize=2.1*MM*1.38,fontname='osi',color=GRIS)

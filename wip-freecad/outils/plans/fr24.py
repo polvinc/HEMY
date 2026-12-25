@@ -17,7 +17,7 @@ Azimuth cross nut, with slit|ÉCROU D'AZIMUT, FENDU
 Tripod adapter EQ#-EQ#|ADAPTATEUR DE TRÉPIED EQ5-EQ6
 Adapter bush M10 (EQ5)|DOUILLE M10 (EQ5)
 Adapter bush M12 (EQ6)|DOUILLE M12 (EQ6)
-Saddle plate (Vixen option)|PLATINE (OPTION VIXEN)
+Saddle plate (Vixen option)|PLAQUE PORTE-PLATINE (OPTION VIXEN)
 Dovetail bar (Vixen option)|QUEUE D'ARONDE (OPTION VIXEN)
 ALUMINIUM 6061-T6|6061-T6
 BRASS H59 (CuZn39Pb3 also good)|laiton H59 ou CuZn39Pb3
@@ -144,7 +144,7 @@ Top face (datum A): flat #, Ra #. Bottom face: flat #. No coating on the top fac
 # arc slots on R#, middles at #°, #°, #° and #°. Centres of the ends: slot ± #° from the middle, pocket below ± #° from the middle. The ends of the slots are the azimuth stops.|# lumières en arc sur R#, milieux à #°, #°, #° et #°. Centres des bouts : lumière à ±#° du milieu, poche de dessous à ±#° du milieu. Les bouts des lumières sont les butées d'azimut.
 V-way: two flat sides at #° to the top face, flat floor, round north end (half cone), open to the south. The sizes # (section A-A) and # (top view) are those before the edge chamfer.|Glissière en V : deux flancs plans à #° du dessus, fond plat, bout nord rond (demi-cône), ouverte au sud. Les cotes # (coupe A-A) et # (vue de dessus) sont celles avant le chanfrein.
 The fits marked h6, H7, f7 are tighter than ± #. If the shop cannot hold them: ask before making.|Les ajustements h6, H7 et f7 sont plus serrés que ±#. Si l'atelier ne peut pas les tenir : demander avant de faire la pièce.
-Bottom face (datum A): flat #, Ra #. No coating on it, in the bore and on the two sides of the tongue at the groove.|Dessous (référence A) : plan à #, Ra #. Pas de revêtement dessus, ni dans l'alésage, ni sur les deux côtés de la languette à la rainure.
+Bottom face (datum A): flat #, Ra #. No coating on it, in the bore and on the two sides of the tongue at the groove.|Dessous (référence A) : plan à #, Ra #. Pas de revêtement sur cette face, ni dans l'alésage, ni sur les deux côtés de la languette à la rainure.
 Both sides of the tongue at the groove (Ø14 round it) are bearing seats: square to the groove (its floor, datum C, and its sides) within #, Ra #.|Les deux côtés de la languette à la rainure (Ø14 autour) sont des appuis de butée : perpendiculaires à la rainure (son fond, référence C, et ses flancs) à #, Ra #.
 The groove is open to the top. Its floor is flat, # ±# above the bottom face. It goes through the tongue only (X # to #).|La rainure est ouverte en haut. Son fond est plat, à # ±# du dessous. Elle ne traverse que la languette (X # à #).
 Foot face (datum A) and inner face: flat #. Inner face square to datum A within #. Pivot bore square to the inner face within #.|Face du pied (référence A) et face intérieure : planes à #. Face intérieure perpendiculaire à A à #. Alésage du pivot perpendiculaire à la face intérieure à #.
@@ -198,7 +198,7 @@ Flanks #°. Narrow face (top): flat #.|Flancs à #°. Face étroite (dessus) : p
         p=l.split('|'); a,b='|'.join(p[:len(p)//2]),'|'.join(p[len(p)//2:])
     FR[a]=b
 N=re.compile(r'(?<![A-Za-zØ\d.])[-±]?\d+(?:\.\d+)?|(?<=[ØR])\d+(?:\.\d+)?')
-def virgule(t): return re.sub(r'(?<=\d)\.(?=\d)',',',t)
+def virgule(t): return re.sub(r'(?<!v\d)(?<=\d)\.(?=\d)',',',t)      # but v2.1 is a name
 def tol(t): return re.sub(r'\{([^|}]*)\|([^}]*)\}',r' \1/\2',t)
 manque=set()
 def fr(t):

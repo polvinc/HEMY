@@ -31,7 +31,7 @@ def bord(z,aire=0):
     return f
 
 def b05():
-    p=Piece(SRC+'Yoke.step','Traverse du bras','v2.4',AL+' · pivote entre les deux joues et porte le moteur d\'altitude')
+    p=Piece(SRC+'Yoke.step','Traverse','v2.4',AL+' · pivote entre les deux joues et porte le moteur d\'altitude')
     e=p.cote('epaisseur',12,'Épaisseur de la barre'); L=p.cote('longueur',78.6,'Longueur, entre les pointes des vis coniques'); c=10; X=39.3; v0,v1=-25.5,16.5; XM,VM=-13.1076,-4; a,b=round(XM-1.2,4),round(XM+2.4,4)
     p.pad('barre',XY(),poly([(-X+c,v0),(X-c,v0),(X,v0+c),(X,v1),(-X,v1),(-X,v0+c)]),e,both=True,why='Coins coupés au sud : le télescope y passe à 65° de latitude')
     p.cut('passage du moyeu',XY(),rond(12,(25,0)),why='Le moyeu B06 tourne dedans, entre deux butées à aiguilles')
@@ -113,13 +113,13 @@ def tour_(sel,c=.5):
 RES,ANG=48,(55,125,235,305)
 def b01():
     p=Piece(SRC+'Tripod plate.step','Plaque de trépied','v2.4',AL+' · fixe, vissée sur le trépied')
-    e=p.cote('epaisseur',15,'Épaisseur de la plaque'); lp=p.cote('poche_largeur',17,'Largeur des 4 poches du dessous, pour les ressorts et les rondelles de l\'anneau'); pp=p.cote('poche_profondeur',11.5,'Profondeur de ces 4 poches, depuis le dessous'); lf=p.cote('fente_largeur',8,'Largeur des 4 fentes : leurs bouts sont les butées d\'azimut')
+    e=p.cote('epaisseur',15,'Épaisseur de la plaque'); lp=p.cote('poche_largeur',17,'Largeur des 4 poches du dessous, pour les ressorts et les rondelles de la couronne'); pp=p.cote('poche_profondeur',11.5,'Profondeur de ces 4 poches, depuis le dessous'); lf=p.cote('fente_largeur',8,'Largeur des 4 fentes : leurs bouts sont les butées d\'azimut')
     t30=math.tan(math.radians(30)); p.pad('disque',XY(),rond(132),e); p.pad('langue sud',XY(),poly([(-12.5,-101),(44,-101),(45.5,-47),(-19.5,-57),(-17.5,-66)]),e,why='Porte l\'écrou d\'azimut. À l\'ouest, elle s\'arrête avant le volant d\'azimut')
     p.cut('méplat nord',XY(),rect(160,20,(0,63.5)),why='Rien ne dépasse du plan de la bride à 20° de latitude')
     for s,n in((1,'est'),(-1,'ouest')):
         c,q=math.cos(math.radians(8.29)),-s*math.sin(math.radians(8.29)); r=lambda x,y:(round(x*c-y*q,6),round(x*q+y*c,6)); p.cut(f'coin nord-{n}',XY(),poly([r(-60,56.1),r(60,56.1),r(60,90),r(-60,90)]),why='Même raison, avec l\'azimut en butée à 8,29°')
     coins(p,'coins rentrants','z',6)
-    p.cut('fentes de l\'anneau d\'azimut',XY(),[arc(RES,a-7.1,a+7.1,lf) for a in ANG],why='Quatre vis M6 y glissent. Course : 7,1° plus 1 mm de jeu = ±8,29°')
+    p.cut('fentes de la couronne d\'azimut',XY(),[arc(RES,a-7.1,a+7.1,lf) for a in ANG],why='Quatre vis M6 y glissent. Course : 7,1° plus 1 mm de jeu = ±8,29°')
     p.cut('poches des ressorts, par le dessous',XY(),[arc(RES,a-8.5,a+8.5,lp) for a in ANG],pp,up=True)
     p.cut('gorge du roulement 6804',XY(e),rond(34)-rond(20),4,why='Le roulement se pose autour du centre Ø20 h6')
     w1=11-.3/t30; zf=15-(w1-6)*t30; yn=-74.5-w1; h=2*t30
@@ -136,7 +136,7 @@ def b02():
     p.pad('langue de la joue ouest',H,poly([(-40.3,-40),(-40.3,-107),(-55.3,-107),(-55.3,-12)]),e,why='Porte la vis d\'azimut'); p.pad('renfort de la langue',H,poly([(-41.3,-40),(-41.3,-63.5),(-22,-63.5),(-8,-50)]),e,why='Va jusqu\'à 2 mm du volant d\'azimut')
     coins(p,'coins rentrants','z',4); p.cut('trou central',H,rond(32),why='Ajusté sur la bague extérieure du roulement 6804')
     p.cut('rainure de la vis d\'azimut',XY(z0+e),rect(50,8,(-55,-87.5)),z1-20,why='Le coussinet 6x8x10 y est posé ; les deux butées à billes s\'appuient sur les côtés de la langue')
-    p.trous('vis de l\'anneau d\'azimut',XY(z0+e),[pol(RES,a) for a in ANG],filet='M6')
+    p.trous('vis de la couronne d\'azimut',XY(z0+e),[pol(RES,a) for a in ANG],filet='M6')
     p.trous('pieds des joues, vis M6x16 par le dessous',PL((0,0,z0),(0,0,-1),(1,0,0)),[(PX,-y) for y in PE]+[(-PX,-y) for y in PO],d=6.6,lamage=11,prof_lamage=7.2); p.trous('collier du câble 12 V',XY(z0+e),[(28,22)],filet='M5')
     p.chanfrein('tour du dessus',tour_(bord(z1,3000)),.5); p.chanfrein('tour du dessous',tour_(bord(z0,3000)),.5); p.fin()
 
@@ -154,7 +154,7 @@ def contour_joue(est):
 def joue(est):
     p=Piece(SRC+f'Cheek {"east" if est else "west"}.step','Joue est' if est else 'Joue ouest','v2.4',AL+(' · porte le frein et les butées de latitude' if est else ' · porte le moteur d\'azimut et l\'échelle de latitude'))
     e=p.cote('epaisseur',15,'Épaisseur de la joue'); s=1 if est else -1; xi,xo=40.3*s,55.3*s; DE,DI=YZ(xo),YZ(xi); pe=dict(up=not est); pi=dict(up=est)   # outside and inside faces; the cuts go into the metal
-    p.pad('joue',DI,contour_joue(est),e,down=not est,why='Contour fait de cercles et de leurs tangentes : pivot du berceau, axe du bras, pieds')
+    p.pad('joue',DI,contour_joue(est),e,down=not est,why='Contour fait de cercles et de leurs tangentes : pivot du berceau, tourillon, pieds')
     coins(p,'coins rentrants','x',5); p.chanfrein('tour, côté extérieur',tour_(bordx(xo,500)),.5); p.chanfrein('tour, côté berceau',tour_(bordx(xi,500)),.5)
     p.cut('logement des ressorts du pivot',DE,rond(36.6,PV),5,**pe); p.cut('alésage du coussinet',DE,rond(18,PV),e+1,**pe)
     if est:
@@ -186,7 +186,7 @@ def b04():
     p.pad('flanc est',YZ(xi),est,15,why='Pivot et vis du frein'); p.pad('flanc ouest',YZ(-X),ouest,15,why='Plus court : place pour les deux moteurs')
     p.pad('fond entre les flancs',XY(bas),rect(50,62,(0,-21)),4,down=True); p.pad('bras de l\'axe',XY(H),rect(28.5,33.5,(25.75,-85.75)),24,down=True,why='Reçoit l\'axe B07, poussé par la vis d\'altitude')
     p.cut('fente de la vis d\'altitude',XY(H),rect(13,23.5,(25.5,-91.75))); p.chanfrein('tour du dessus',tour_(bord(H,1000)),.5); coins(p,'coins de fraisage verticaux','z',6); coins(p,'coins de fraisage horizontaux','x',3,True)
-    p.trous('axe du bras, Ø14',YZ(X),[(-92.5,8.6)],d=14); p.trous('blocage de l\'axe, M4',XY(H),[(15.25,-92.5),(36,-92.5)],filet='M4',h=H-8.6)
+    p.trous('tourillon, Ø14',YZ(X),[(-92.5,8.6)],d=14); p.trous('blocage de l\'axe, M4',XY(H),[(15.25,-92.5),(36,-92.5)],filet='M4',h=H-8.6)
     B=[(0,20),(0,-20),(6.75,11.69),(-6.75,11.69),(6.75,-11.69),(-6.75,-11.69)]; p.trous('six M5 de la bride HEMY',XY(H),[(x,y-46) for x,y in B],d=5.5,why='Mêmes places que la plaque Vixen')
     for s,n in((1,'côté pivot'),(-1,'côté bras')): p.cut(f'poche de trois têtes de vis, {n}',XY(12.5),enveloppe(*[(x,y-46,4.75) for x,y in B if y*s>0]),40,why='9,5 mm de métal restent sous la bride')
     for s,n in((1,'est'),(-1,'ouest')):
@@ -254,7 +254,7 @@ def p05():
     p.cut('ouverture autour de la grande poulie',YZ(x1),(rect(121.5,140,(-139.25,20))+rond(35.2,(YA,ZA))),why='Ouvert au sud : la poulie reste dans la zone libre du télescope')
     siege_alt(p,x0,G(.8)); p.avant_gravure(); p.texte('repère ALT',PL((x0,-40.5,47.5),(-1,0,0),(0,-1,0)),[('ALT',5,(0,-2.5))],.6); p.fin()
 def p06():
-    p=Piece(SRC+'Altitude belt cover (kit).step','Capot de la courroie d\'altitude','v2.4',PRT+' · kit moteurs, sous la traverse du bras'); rb=90/math.pi-.254+.63+1.2; G=lambda g:enveloppe((XM+2.4,VM,10+g),(XM-1.2,VM,10+g),(25,0,rb+g)); z1,zf=-6.1,-19.5; V2=[(XM,VM-15.9),(XM-17,VM)]
+    p=Piece(SRC+'Altitude belt cover (kit).step','Capot de la courroie d\'altitude','v2.4',PRT+' · kit moteurs, sous la traverse'); rb=90/math.pi-.254+.63+1.2; G=lambda g:enveloppe((XM+2.4,VM,10+g),(XM-1.2,VM,10+g),(25,0,rb+g)); z1,zf=-6.1,-19.5; V2=[(XM,VM-15.9),(XM-17,VM)]
     p.pad('capot',XY(zf-1.6),G(1.6),15); p.pad('oreilles des vis',XY(z1),[enveloppe((XM,VM-15.9,3.6),(XM,VM-7.95,3.6)),enveloppe((XM-17,VM,3.6),(XM-8.5,VM,3.6))],3,down=True); p.cut('intérieur',XY(z1),G(0),z1-zf,why='Paroi de 1,6 mm')
     bx=lambda a,b,c,d:rect(round(b-a,4),round(d-c,4),(round((a+b)/2,4),round((c+d)/2,4))); p.cut('pas de paroi au nord',XY(z1),bx(XM-11.2,60,VM-.5,60)+bx(-80,60,VM+3.8,60),z1-zf,why='Le capot se glisse par le sud'); p.cut('fond ouvert sous le volant',XY(z1),bx(-5.5,60,VM-.5,60)+bx(9,90,-60,60)+rond(2*rb,(25,0)))
     p.cut('deux vis M3',XY(z1),[rond(3.4,c) for c in V2]); p.cut('têtes des vis du capot',XY(z1-3),[rond(6,c) for c in V2],20)
@@ -265,19 +265,19 @@ def p08():
 def p10():
     p=Piece(SRC+'Latitude scale.step','Échelle de latitude','v2.4',PRT+' · collée sur la joue ouest, sous le pivot'); p.pad('plaque de l\'échelle',YZ(-55.3),arc(27.5,-121.5,-58.5,11,PV),1.6,down=True,why='Lisse : l\'échelle imprimée sur papier se colle dessus'); p.fin()
 def p11():
-    p=Piece(SRC+'Latitude pointer.step','Index de latitude','v2.4',PRT+' en rouge · serré sur la tête de la vis du pivot ouest'); a=math.radians(-42.5); A=lambda x:PL((x,0,0),(1,0,0),(0,math.cos(a),math.sin(a))); r=22; xh=-61
+    p=Piece(SRC+'Latitude pointer.step','Aiguille de latitude','v2.4',PRT+' en rouge · serré sur la tête de la vis du pivot ouest'); a=math.radians(-42.5); A=lambda x:PL((x,0,0),(1,0,0),(0,math.cos(a),math.sin(a))); r=22; xh=-61
     p.pad('anneau',A(-67),rond(22.4),5.7); p.pad('aiguille',A(-63.3),poly([(0,-5),(r-2,-2.2),(r+.8,0),(r-2,2.2),(0,5)]),2); p.pad('pointe',A(-61.5),poly([(16.8,-2.6),(r-2,-2.2),(r+.8,0),(r-2,2.2),(16.8,2.6)]),4.2,why='S\'approche à 0,4 mm de l\'échelle')
     p.cut('trou de la tête de vis',A(-61),rond(18.06)); p.cut('dégagement de la rondelle M12',A(-57),rond(33.2),4.35); p.fin(place=App.Placement(V(),App.Rotation(V(1,0,0),47.5))*App.Placement(V(0,-14,-62.5),App.Rotation()))
 
 # ---- turned parts, their cover and the centring rings
 def b06():
-    p=Piece(SRC+'Altitude hub (with saw cuts).step','Moyeu du volant d\'altitude','v2.4','Laiton tourné · tourne dans la traverse, entre deux butées à aiguilles, et pousse la vis'); A=PL((25,0,0),(0,-1,0),(1,0,0))
+    p=Piece(SRC+'Altitude hub (with saw cuts).step','Moyeu d\'altitude','v2.4','Laiton tourné · tourne dans la traverse, entre deux butées à aiguilles, et pousse la vis'); A=PL((25,0,0),(0,-1,0),(1,0,0))
     p.tour('moyeu',A,poly([(0,-26.6),(8,-26.6),(8,-14),(13,-14),(13,-10),(6,-10),(6,18.2),(5,18.2),(5,27.4),(0,27.4)]),why='De bas en haut : portée du volant, collerette, passage dans la traverse, filetage M12x1 de l\'écrou KM1, queue de la bague de serrage')
     p.chanfrein('bouts et collerette',union(entre(plan('z',-26.6),cyl(8)),entre(plan('z',27.4),cyl(5)),entre(plan('z',-14),cyl(13)),entre(plan('z',-10),cyl(13))),.5,4)
     p.trous('vis d\'altitude, 18 mm de filetage',XY(27.4),[(25,0)],filet='M6',h=17.9); p.trous('passage de la vis d\'altitude',PL((25,0,-26.6),(0,0,-1),(1,0,0)),[(0,0)],d=6.6,h=36.1)
     p.cut('premier trait de scie',XY(27.4),rect(18,1,(25,0)),8.6,why='Quatre doigts : la bague de serrage les ferme sur la vis, sans jeu'); p.cut('second trait de scie',XY(27.4),rect(1,18,(25,0)),8.6); p.fin()
 def b07():
-    p=Piece(SRC+'Cross pin.step','Axe du bras','v2.4','Rond d\'acier ou de laiton Ø14 · tourne dans le berceau et reçoit la poussée de la vis d\'altitude')
+    p=Piece(SRC+'Cross pin.step','Tourillon','v2.4','Rond d\'acier ou de laiton Ø14 · tourne dans le berceau et reçoit la poussée de la vis d\'altitude')
     p.pad('axe',YZ(12),rond(13.98),27.5); p.chanfrein('deux bouts',lambda sh:[f'Edge{i}' for i,e in enumerate(sh.Edges,1) if e.Curve.TypeId=='Part::GeomCircle'],.5,2); p.trous('vis d\'altitude',XY(20),[(25,0)],filet='M6'); p.cut('appui de la tête de vis',XY(20),rond(12,(25,0)),14.5); p.fin()
 NUT=App.Placement(V(-2,87.5,0),App.Rotation())   # the nut group has its own frame: centre of the nut
 def b08():
@@ -286,12 +286,12 @@ def b08():
     p.cut('fente',YZ(20),rect(1.5,22,(0,29)),40,why='La vis M3 la referme : plus de jeu dans le filet'); p.cut('méplat de la tête de vis M3',XZ(5.5),rect(18,12.6,(0,33)),20,up=True)
     p.trous('passage de la vis de pincement',XZ(5.5),[(0,29.9)],d=3.4,h=5.5); p.trous('vis de pincement',XZ(0),[(0,29.9)],filet='M3',h=10); p.fin(place=NUT)
 def p07():
-    p=Piece(SRC+'Azimuth cover.step','Capot de l\'écrou d\'azimut','v2.4',PRT+' · posé sur l\'écrou, contre la poussière'); bx=lambda a,b,c,d:rect(round(b-a,4),round(d-c,4),(round((a+b)/2,4),round((c+d)/2,4)))
+    p=Piece(SRC+'Azimuth cover.step','Cache-poussière de l\'écrou d\'azimut','v2.4',PRT+' · posé sur l\'écrou, contre la poussière'); bx=lambda a,b,c,d:rect(round(b-a,4),round(d-c,4),(round((a+b)/2,4),round((c+d)/2,4)))
     p.pad('capot',XY(17),bx(-8.3,6.5,-12.1,3),17.9); p.cut('intérieur',XY(33.3),bx(-6.7,20,-10.5,20),20,why='Ouvert au nord et à l\'est'); p.pad('pied',XY(17),bx(-13,11.5,-13.5,-10.5),1.2,why='Couvre le bout du V'); p.cut('passage de la vis d\'azimut',XY(27.5),bx(-9.3,-5.7,-3.5,20),20)
     p.pad('languette',XY(31.7),bx(-5.5,5,-.55,.55),1.7,why='Elle entre dans la fente de l\'écrou et tient le capot'); p.fin(place=NUT)
 def p12():
     p=Piece(SRC+'Centring rings (set).step','Bagues de centrage, jeu de 11','v2.4',PRT+' · posées à plat pour l\'impression'); p.body.AllowCompound=True
-    a=lambda D,d,L:[f for c in L for f in(rond(D,c),rond(d,c))]; p.pad('cinq bagues des rondelles ressort',XY(),a(8.1,6.1,[(12*i,0) for i in range(5)]),1.7); p.pad('deux bagues des rondelles M18',XY(),a(18.8,16.2,[(14+24*i,18) for i in range(2)]),2.8); p.pad('quatre bagues des collerettes de l\'anneau',XY(),a(7.9,6.1,[(12*i,-12) for i in range(4)]),2); p.fin()
+    a=lambda D,d,L:[f for c in L for f in(rond(D,c),rond(d,c))]; p.pad('cinq bagues des rondelles ressort',XY(),a(8.1,6.1,[(12*i,0) for i in range(5)]),1.7); p.pad('deux bagues des rondelles M18',XY(),a(18.8,16.2,[(14+24*i,18) for i in range(2)]),2.8); p.pad('quatre bagues des collerettes de la couronne',XY(),a(7.9,6.1,[(12*i,-12) for i in range(4)]),2); p.fin()
 # ---- azimuth end switches, frame of the cheeks. Places given by end_switches.py: the motor stops 0.75 to 1 turn of the hand wheel before the metal
 XM_=(51.291305,41.791305); XP_=68.988369; YP_=(-53.5,-63); ZM_,YB_=29.15,-70.8   # holes of the minus switch (x), of the plus switch (x, y), height of the minus switch, south face
 bte=lambda a,b,c,d,r=0:rect(round(b-a,6),round(d-c,6),(round((a+b)/2,6),round((c+d)/2,6)),r)   # rectangle given by its four sides
@@ -313,10 +313,10 @@ def p16():
     p=Piece(SRC+'Nut bar (kit).step','Barrette à écrous','v2.4',PRT+' · kit moteurs, glisse dans le bloc P15 et tient les deux écrous M2 du fin de course AZ-')
     p.pad('barrette',XZ(68.1),bte(round(XM_[1]-3.4,6),round(XM_[0]+3.4,6),25.85,32.05),2.8,down=True); p.trous('deux vis M2',XZ(68.1),[(x,ZM_) for x in XM_],d=2.4); p.cut('logements des écrous M2',XZ(67),[hexh(4.3,(x,ZM_)) for x in XM_],3,why='Posés par l\'arrière'); p.fin()
 def p17():
-    p=Piece(SRC+'Pressure pad (kit).step','Patin de serrage','v2.4',PRT+' · kit moteurs, libre entre les deux vis de serrage et la joue est'); p.pad('patin',YZ(55.32),bte(-60.2,-42.5,28.5,38),1.98,why='Répartit la poussée des vis : la joue n\'est pas marquée'); p.fin()
+    p=Piece(SRC+'Pressure pad (kit).step','Patin de pression','v2.4',PRT+' · kit moteurs, libre entre les deux vis de serrage et la joue est'); p.pad('patin',YZ(55.32),bte(-60.2,-42.5,28.5,38),1.98,why='Répartit la poussée des vis : la joue n\'est pas marquée'); p.fin()
 def p18():
     """frame of the cradle, like P11: pointer at -42.5 deg from +Y"""
-    p=Piece(SRC+'Switch cam with pointer (kit).step','Came du fin de course d\'altitude, avec index','v2.4',PRT+' en rouge · kit moteurs, remplace l\'index P11 ; serrée sur la tête de la vis du pivot ouest')
+    p=Piece(SRC+'Switch cam with pointer (kit).step','Came des fins de course, avec aiguille','v2.4',PRT+' en rouge · kit moteurs, remplace l\'aiguille P11 ; serrée sur la tête de la vis du pivot ouest')
     a=math.radians(-42.5); u=(0,math.cos(a),math.sin(a)); A=lambda x:PL((x,0,0),(1,0,0),u); H,B=-62.292420,-13.828200; w=math.degrees(2.2/math.tan(math.radians(50))/45); x0,x1,xr=-73,-68.6,-61.3; e=x1-x0
     p.pad('bague',A(x0),rond(25.2),xr-x0); p.pad('aiguille',A(x0),poly([(0,-5),(20,-3),(39,-2.2),(39,2.2),(20,3),(0,5)]),e); p.pad('rayon de la came',A(x0),rect(32,8,pol(24,(H+B)/2-4),turn=(H+B)/2-4),e)
     p.pad('came',A(x0),came(H,B,w),e,why='Deux paliers à R45, un creux à R42,8 : le galet monte sur un palier un tour de volant avant chaque butée'); p.pad('pointe de l\'index',A(x1-.1),poly([(27,-2.4),(31.2,-2.2),(33.8,0),(31.2,2.2),(27,2.4)]),11.3,why='S\'approche à 0,5 mm de l\'échelle')
