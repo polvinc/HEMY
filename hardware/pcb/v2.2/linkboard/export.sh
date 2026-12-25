@@ -1,6 +1,7 @@
 #!/bin/bash
 # Rebuild everything: schematic, board, checks, Gerbers + drill (zip), positions, STEP, pictures, PDF of the schematic.
 # The parts list (linkboard-bom.csv) is written by hand; check.py compares it with the board.
+# linkboard-pos-back.csv holds the parts of the back only, without J1: assembly on one side, the cheaper way.
 # PROTOTYPE: this board has never been made or tested.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -34,9 +35,16 @@ rm -f $N-gerbers.zip; (cd "$G" && zip -q -X "$OLDPWD/$N-gerbers.zip" *)
 "$CLI" pcb export pos --format csv --units mm --side both --exclude-dnp --use-drill-file-origin -o "$TMP/pos.csv" $B > /dev/null 2>&1
 "$PY" - "$TMP/pos.csv" <<'P'
 import csv, sys
+# Angles for JLCPCB. Back side: 180 - angle of KiCad, as in files exported by EasyEDA. OFF: parts that the library of
+# JLCPCB draws turned (public table of JLCKicadTools; not known for the JST SH). The rule was changed more than once
+# by JLCPCB: the preview of the order decides, see README.md.
+OFF = {"Q1": 180, "U1": -90, "U2": -90, "J2": 180}
 r = [x for x in csv.DictReader(open(sys.argv[1])) if x["Ref"][0] not in "HT"]
-w = csv.writer(open("linkboard-pos.csv", "w", newline="")); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-for x in r: w.writerow([x["Ref"], f'{float(x["PosX"]):.3f}mm', f'{float(x["PosY"]):.3f}mm', x["Side"].capitalize(), f'{float(x["Rot"]) % 360:.0f}'])
+for name, keep in (("linkboard-pos.csv", lambda x: True), ("linkboard-pos-back.csv", lambda x: x["Side"] == "bottom" and x["Ref"] != "J1")):
+    w = csv.writer(open(name, "w", newline="")); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+    for x in filter(keep, r):
+        a = float(x["Rot"]); a = (180 - a if x["Side"] == "bottom" else a) + OFF.get(x["Ref"], 0)
+        w.writerow([x["Ref"], f'{float(x["PosX"]):.3f}mm', f'{float(x["PosY"]):.3f}mm', x["Side"].capitalize(), f"{a % 360:.0f}"])
 P
 "$CLI" pcb export step --force --subst-models --drill-origin -o $N.step $B > /dev/null 2>&1
 "$CLI" sch export pdf -o $N-schematic.pdf $N.kicad_sch > /dev/null 2>&1

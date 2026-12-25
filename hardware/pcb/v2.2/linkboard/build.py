@@ -25,8 +25,8 @@ O = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y))
 K = lambda x, y: pcbnew.VECTOR2I(mm(round(OX + x, 6)), mm(round(OY - y, 6)))
 
 exec(open(os.path.join(HERE, "placement.py")).read())      # PLACE = {reference: (side, x, y, angle)}
-TEXTS = (("USB", 0.1, -4.2), ("RA", 6.75, -7.3), ("DEC", 11.6, -7.3), ("OFF", 12.0, -4.2), ("HEMY", 17.3, -5.4), ("LINK A", 17.3, -6.6), ("v2.2 v2.5", 17.3, -7.8, F_SilkS, 0.7),
-         ("JST", 13.7, -10.6, B_SilkS), ("= H1", 13.7, -11.8, B_SilkS), ("HEMY", 18.4, -5.2, B_SilkS), ("LINK A", 18.0, -8.4, B_SilkS, 0.7))
+TEXTS = (("USB", 0.1, -4.2), ("<RA", 7.35, -7.3), ("DEC", 11.35, -7.3), ("OFF", 12.0, -4.1), ("HEMY", 17.3, -5.6), ("LINK A", 17.3, -7.4),
+         ("JST", 13.7, -10.6, B_SilkS), ("=H1", 13.7, -12.2, B_SilkS), ("HEMY", 18.4, -5.7, B_SilkS), ("LINK A", 18.0, -8.4, B_SilkS))
 
 
 def sexpr(t):
@@ -69,7 +69,13 @@ def make_own():
                              ("JST_GH_SM05B-GHS-TB", "JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal", [(-3.1, -2.95), (3.1, -2.95), (3.1, -1.9), (5.1, -1.9), (5.1, 2.95), (-5.1, 2.95), (-5.1, -1.9), (-3.1, -1.9)])):
         fp = pcbnew.FootprintLoad(os.path.join(LIB, "Connector_JST.pretty"), src)      # KiCad footprint with a tighter outline
         for g in [g for g in fp.GraphicalItems() if g.GetLayer() == F_CrtYd]: fp.Delete(g)
+        if "SH_" in name:                                                              # 0.15 mm shorter at the tip: more room between J3 and the solder of J1
+            for p in fp.Pads():
+                if p.GetNumber() in "1234": p.SetSize(O(0.6, 1.4)); p.SetPosition(O(p.GetPosition().x / 1e6, -1.925))
         shape(fp, court, F_CrtYd, 0.05); fp.SetFPID(pcbnew.LIB_ID(NAME, name)); out[name] = fp
+    fp = pcbnew.FootprintLoad(os.path.join(LIB, "Diode_SMD.pretty"), "D_SOD-123F")     # pads of the DSK34 data sheet, a little closer
+    for p in fp.Pads(): p.SetSize(O(1.2, 1.2)); p.SetPosition(O(1.5 if p.GetNumber() == "2" else -1.5, 0))
+    fp.SetFPID(pcbnew.LIB_ID(NAME, "D_SOD-123FL")); out["D_SOD-123FL"] = fp
     # male header for U13: pads named as U13, holes 1.0 mm, pads narrower along y to leave room for J3 and for the USB pair.
     # Drawn for the BACK of the board: local x = x of the main board reversed by the turn-over.
     fp = pcbnew.FOOTPRINT(None); fp.SetFPID(pcbnew.LIB_ID(NAME, "Header_2x2_to_U13")); fp.SetAttributes(pcbnew.FP_THROUGH_HOLE)
@@ -115,7 +121,7 @@ def new_board():
         if os.path.exists(os.path.join(HERE, NAME + ext)): os.remove(os.path.join(HERE, NAME + ext))
     b = pcbnew.NewBoard(PCB); b.SetCopperLayerCount(4); ds = b.GetDesignSettings(); ds.SetBoardThickness(mm(1.6))
     ds.m_TrackMinWidth = mm(0.2); ds.m_MinClearance = mm(0.15); ds.m_CopperEdgeClearance = mm(0.25); ds.m_HoleClearance = mm(0.2); ds.m_HoleToHoleMin = mm(0.25)
-    ds.m_ViasMinSize = mm(0.5); ds.m_ViasMinAnnularWidth = mm(0.1); ds.m_MinThroughDrill = mm(0.3); ds.m_MinSilkTextHeight = mm(0.7); ds.m_MinSilkTextThickness = mm(0.1)
+    ds.m_ViasMinSize = mm(0.5); ds.m_ViasMinAnnularWidth = mm(0.1); ds.m_MinThroughDrill = mm(0.3); ds.m_MinSilkTextHeight = mm(1.0); ds.m_MinSilkTextThickness = mm(0.15)
     ds.m_MinResolvedSpokes = 1; ds.SetAuxOrigin(K(-6.2, -14.0))
     c = ds.m_NetSettings.GetDefaultNetclass(); c.SetClearance(mm(0.15)); c.SetTrackWidth(mm(0.2)); c.SetViaDiameter(mm(0.5)); c.SetViaDrill(mm(0.3))
     nets = {}
@@ -145,7 +151,7 @@ def copper(b, nets):
     b.BuildConnectivity(); pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 
 
-def text(b, s, x, y, layer=F_SilkS, size=0.8, angle=0):
+def text(b, s, x, y, layer=F_SilkS, size=1.0, angle=0):
     t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(K(x, y)); t.SetLayer(layer); t.SetMirrored(layer == B_SilkS)
     t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(0.15)); t.SetTextAngleDegrees(angle); b.Add(t)
 

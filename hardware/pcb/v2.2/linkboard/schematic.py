@@ -35,12 +35,12 @@ s.frame(12.7, 20.32, 124.46, 132.08, "1. Saddle USB cable (kit v2.2)")
 s.place(JST, "Conn_01x05_MountingPin", "J2", "SM05B-GHS-TB", 33.02, 50.8, footprint=f"{NAME}:JST_GH_SM05B-GHS-TB", fields={"LCSC": "C189896"}, mirror="y", refat=(43.18, 36.83), valat=(43.18, 39.37))
 for pin, net in ((1, "VSAD"), (2, "DM_S"), (3, "DP_S"), (4, "CGND")): out(net, "J2", pin, 7.62)
 x, y = s.pin("J2", 5); s.wire((x, y), (x + 2.54, y), (x + 2.54, y + 7.62)); s.power("GND", x + 2.54, y + 7.62); gnd("J2", "MP")
-s.text("1 VSAD   +5 V of the saddle computer\n2 DM_S   USB D-\n3 DP_S   USB D+\n4 CGND  ground of the cable\n5 braid", 60.96, 43.18)
-res("R6", "4.7k", 93.98, 53.34, "C23162", fp=R6); s.label("VSAD", ("R6", 1), 90); gnd("R6", 2)
+s.text("JP1 of the saddle USB board: CLOSED\n1 VSAD   +5 V of the saddle computer\n2 DM_S   USB D-\n3 DP_S   USB D+\n4 CGND  ground of the cable\n5 braid, never joined to 4", 60.96, 40.64)
+res("R6", "10k", 93.98, 53.34, "C25804", fp=R6); s.label("VSAD", ("R6", 1), 90); gnd("R6", 2)
 s.text("R6 empties the 5 V line\nwhen the saddle is unplugged", 83.82, 66.04)
-s.text("Ground of the cable (point K4 of the audit). If the 12 V ground wire of the saddle breaks, its current\nwould come back through the thin USB wire: F1 opens, Q1 cuts the feed and the data.\nD2 holds the opposite fault (ground of the mount broken) near -0.5 V.", 15.24, 78.74)
-s.place("Device", "Polyfuse", "F1", "0.5A 30V", 63.5, 101.6, 90, "Fuse:Fuse_1206_3216Metric", {"LCSC": "C883126"}, refat=(57.15, 97.79), valat=(73.66, 97.79))
-s.place("Device", "D_Schottky", "D2", "DSK34", 63.5, 109.22, 0, "Diode_SMD:D_SOD-123F", {"LCSC": "C41029"}, refat=(58.42, 106.68), valat=(64.77, 106.68))
+s.text("Ground of the cable (point K4 of the audit). If the 12 V ground wire of the saddle breaks, its current\nwould come back through the thin USB wire: F1 opens, Q1 cuts the feed, then the data within 4 ms.\nOpposite fault (ground wire of the mount broken): D2 protects the chips only. The current of the\nmount then flows in the thin wire and nothing cuts it. Check both ground wires every year.", 15.24, 78.74)
+s.place("Device", "Polyfuse", "F1", "0.5A 24V", 63.5, 101.6, 90, "Fuse:Fuse_1206_3216Metric", {"LCSC": "C883125"}, refat=(57.15, 97.79), valat=(73.66, 97.79))
+s.place("Device", "D_Schottky", "D2", "DSK34", 63.5, 109.22, 0, f"{NAME}:D_SOD-123FL", {"LCSC": "C41029"}, refat=(58.42, 106.68), valat=(64.77, 106.68))
 cap("C5", "100nF", 63.5, 116.84, "C307331", 90, refat=(57.15, 114.3), valat=(73.66, 114.3))
 for r in ("F1", "D2", "C5"):
     a, b = sorted((s.pin(r, 1), s.pin(r, 2))); s.wire(a, (45.72, a[1])); s.wire(b, (81.28, b[1]))
@@ -73,8 +73,8 @@ s.text("SEL high (3.2 V): the saddle feeds the Teensy, data closed.\nSEL low: da
 # ---- 3. enable
 s.frame(12.7, 137.16, 180.34, 226.06, "3. Permission to feed: EN high = allowed")
 res("R9", "10k", 48.26, 162.56, "C25744"); s.power("+5V", *s.pin("R9", 1)); s.wire(("R9", 2), (48.26, 172.72))
-res("R8", "1M", 68.58, 162.56, "C26083"); s.label("VSAD", ("R8", 1), 90); s.wire(("R8", 2), (68.58, 172.72))
-res("R10", "33k", 48.26, 182.88, "C25779"); s.wire((48.26, 172.72), ("R10", 1)); s.label("RA_SIG", ("R10", 2), 270)
+res("R8", "470k", 68.58, 162.56, "C25790"); s.label("VSAD", ("R8", 1), 90); s.wire(("R8", 2), (68.58, 172.72))
+res("R10", "22k", 48.26, 182.88, "C25768"); s.wire((48.26, 172.72), ("R10", 1)); s.label("RA_SIG", ("R10", 2), 270)
 cap("C6", "10nF", 83.82, 182.88, "C15195"); s.wire((83.82, 172.72), ("C6", 1)); gnd("C6", 2)
 s.wire((48.26, 172.72), (149.86, 172.72)); s.label("EN", (149.86, 172.72))
 s.place("Transistor_BJT", "MMBT3904", "Q1", "MMBT3904", 111.76, 187.96, 0, "Package_TO_SOT_SMD:SOT-23", {"LCSC": "C20526"}, mirror="y", refat=(107.95, 180.34), valat=(107.95, 200.66))
@@ -84,9 +84,10 @@ s.wire(("Q1", 1), a); s.wire(b, (149.86, b[1])); s.label("CGND", (149.86, b[1]))
 cap("C7", "100nF", 124.46, 195.58, "C307331"); s.wire((124.46, 187.96), ("C7", 1)); gnd("C7", 2)
 s.place("Connector", "TestPoint", "TP1", "EN", 160.02, 172.72, 0, f"{NAME}:TestPad", refat=(162.56, 167.64), valat=(162.56, 170.18), bom=False); s.wire((149.86, 172.72), ("TP1", 1))
 s.place("Connector", "TestPoint", "TP2", "GND", 170.18, 172.72, 0, f"{NAME}:TestPad", refat=(172.72, 167.64), valat=(172.72, 170.18), bom=False); gnd("TP2", 1)
-s.text("Mount off, H1 wires fitted: R10 finds the 4.5 k of the main board and holds EN low (0.2 V).\n"
-       "Mount on: R9 lifts EN to 3.8 V or more. Without the H1 wires: R8 alone, always allowed.\n"
-       "Ground of the cable above 0.65 V: Q1 pulls EN low. TP1 and TP2 joined: saddle USB off.", 15.24, 210.82)
+s.text("Mount off, H1 wires fitted: R10 finds the 4.5 k of the main board and holds EN low (0.3 V).\n"
+       "Mount on: R9 lifts EN to 3.2 V or more. Without the H1 wires: R8 alone, always allowed.\n"
+       "Ground of the cable 0.5 to 0.7 V too high: Q1 pulls EN low. TP1 and TP2 joined: saddle USB off.\n"
+       "Never fit a sensor without the H1 wires: it would have no supply and could hold EN low.", 15.24, 210.82)
 
 # ---- 4. data switch and header
 s.frame(185.42, 137.16, 406.4, 226.06, "4. Data switch and plug into U13 of the main board")
@@ -114,7 +115,7 @@ for ref, y, sig, t in (("J3", 45.72, "RA_SIG", "Right ascension sensor"), ("J4",
     gnd(ref, "MP")
     if sig: s.nc(ref, 3); out(sig, ref, 4, 7.62)
     else: out("RA_SIG", ref, 3, 7.62); out("DEC_SIG", ref, 4, 7.62)
-s.text("J5: 1 GND to H1.1, 2 +5 V to H1.7,\n3 RA to H1.3, 4 DEC to H1.4", 363.22, 107.95)
+s.text("J5: 1 GND to H1.1, 2 +5 V to H1.7,\n3 RA to H1.3, 4 DEC to H1.4\nAll four wires, contact to contact", 363.22, 107.95)
 s.place("Mechanical", "MountingHole", "H1", "M3", 345.44, 218.44, 0, f"{NAME}:M3_hole", refat=(348.0, 217.17), valat=(348.0, 219.71), bom=False)
 s.save(os.path.join(HERE, NAME + ".kicad_sch"))
 write_lib(os.path.join(HERE, NAME + ".kicad_sym"), OWN)

@@ -535,12 +535,12 @@
 		(comp
 			(ref "D2")
 			(value "DSK34")
-			(footprint "Diode_SMD:D_SOD-123F")
+			(footprint "linkboard:D_SOD-123FL")
 			(fields
 				(field
 					(name "LCSC") "C41029")
 				(field
-					(name "Footprint") "Diode_SMD:D_SOD-123F")
+					(name "Footprint") "linkboard:D_SOD-123FL")
 				(field
 					(name "Datasheet")
 				)
@@ -594,11 +594,11 @@
 		)
 		(comp
 			(ref "F1")
-			(value "0.5A 30V")
+			(value "0.5A 24V")
 			(footprint "Fuse:Fuse_1206_3216Metric")
 			(fields
 				(field
-					(name "LCSC") "C883126")
+					(name "LCSC") "C883125")
 				(field
 					(name "Footprint") "Fuse:Fuse_1206_3216Metric")
 				(field
@@ -615,7 +615,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C883126")
+				(value "C883125")
 			)
 			(property
 				(name "Sheetname")
@@ -1412,11 +1412,11 @@
 		)
 		(comp
 			(ref "R6")
-			(value "4.7k")
+			(value "10k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "LCSC") "C23162")
+					(name "LCSC") "C25804")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
@@ -1433,7 +1433,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C23162")
+				(value "C25804")
 			)
 			(property
 				(name "Sheetname")
@@ -1532,11 +1532,11 @@
 		)
 		(comp
 			(ref "R8")
-			(value "1M")
+			(value "470k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C26083")
+					(name "LCSC") "C25790")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -1553,7 +1553,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C26083")
+				(value "C25790")
 			)
 			(property
 				(name "Sheetname")
@@ -1652,11 +1652,11 @@
 		)
 		(comp
 			(ref "R10")
-			(value "33k")
+			(value "22k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C25779")
+					(name "LCSC") "C25768")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -1673,7 +1673,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25779")
+				(value "C25768")
 			)
 			(property
 				(name "Sheetname")
