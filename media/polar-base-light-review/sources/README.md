@@ -15,8 +15,9 @@ The film explains the [Polar Base Light](../../../upgrades/polar-base-light/READ
 | `app/scenes/` | One file for each chapter: the drawings |
 | `build.sh`, `shot.mjs` | Builds the page, takes still pictures of it |
 | `app/script.js`, `app/speak.js` | The words, and how the voice reads numbers and units |
-| `say.mjs`, `voice.py` | The sentences for the voice, and the voice |
+| `say.mjs`, `voice.py` | The sentences for the voice, and the voice: Kyutai TTS 1.6B with voice 5790 of CML-TTS, both CC-BY 4.0 |
 | `render.mjs` | The pictures of the film |
+| `timing.py`, `first-reading.json` | Ties the drawings to the words of the voice |
 | `film.mjs`, `mux.py` | The times of the scenes; then sound, subtitles and chapters |
 | `text.mjs` | Writes `script.fr.md` |
 
@@ -37,7 +38,7 @@ node shot.mjs PAGE_DIR OUT_DIR altitude                  # one picture at the en
 node shot.mjs PAGE_DIR OUT_DIR altitude:4.5 altitude:9   # at these seconds. SMALL=0.5: half the size
 ```
 
-**Time.** `c.t` seconds since the start of the scene, `c.T` its length, `c.at(i)` and `c.end(i)` start and end of sentence i (from 0). `c.p(i, delay, dur)` goes from 0 to 1, smoothly, when sentence i starts: for a movement. `c.on(i, j)` is the opacity of something that stays from sentence i to the end of sentence j (leave j out: to the end of the scene). `c.u(i, j)` goes from 0 to 1, evenly, during sentences i to j. `c.ease(x)`, `c.lerp(a, b, k)` (numbers or arrays).
+**Time.** `c.t` seconds since the start of the scene, `c.T` its length, `c.at(i)` and `c.end(i)` start and end of sentence i (from 0). `c.p(i, delay, dur)` goes from 0 to 1, smoothly, when sentence i starts: for a movement. `c.on(i, j)` is the opacity of something that stays from sentence i to the end of sentence j (leave j out: to the end of the scene). `c.u(i, j)` goes from 0 to 1, evenly, during sentences i to j. All these follow the words: a drawing set on the first reading of the voice stays on the same word when the voice changes. For a movement at its real speed, use `c.now` and `c.len`: seconds of the film itself.`c.ease(x)`, `c.lerp(a, b, k)` (numbers or arrays).
 
 **3D.** World frame in mm: X east, Y toward the pole, Z up, origin on the tripod plane, on the azimuth axis. `W.draw({...})` draws one picture:
 
@@ -73,13 +74,14 @@ node export_mount.mjs MODEL3D.js $WORK/mount.json                               
 $PY export_fe.py $WORK/fe.json alt48=FOLDER side48=FOLDER ...                       # results of $CAD/fe_study.py
 node data.mjs $WORK/page/data.js $WORK/model.json $WORK/mount.json $WORK/fe.json    # without the voice: lengths are estimated
 ./build.sh $WORK/page
-node say.mjs $WORK/say.json                                                         # then voice.py on a computer with an Nvidia card
-python3 mux.py times $WORK/say.json $WORK/take $WORK/voice.json
+node say.mjs $WORK/say.json                                                         # the voice needs a computer with an Nvidia card
+MODELS=FOLDER python3 voice.py $WORK/say.json VOICE.safetensors $WORK/take              # there; then copy the folder take back
+python3 timing.py $WORK/say.json $WORK/take/voice.json first-reading.json $WORK/voice.json
 node data.mjs $WORK/page/data.js $WORK/model.json $WORK/mount.json $WORK/fe.json $WORK/voice.json
-node render.mjs $WORK/page $WORK/picture.mp4 4                                      # 1280 x 720, 4 browsers: about 8 minutes. HEIGHT=1080 for a larger picture
+node render.mjs $WORK/page $WORK/picture.mp4 4                                      # 1280 x 720, 4 browsers: about 9 minutes. HEIGHT=1080 for a larger picture
 node film.mjs $WORK/page $WORK/film.json
 python3 mux.py film $WORK/say.json $WORK/take $WORK/film.json $WORK/picture.mp4 ../HEMY-Polar-Base-Light-review-fr.mp4
 node text.mjs $WORK/film.json ../script.fr.md
 ```
 
-After a change of one sentence: `say.mjs`, `voice.py` (it reads only what is new), then from `mux.py times` on.
+After a change of one sentence: `say.mjs`, `voice.py` (it reads only what is new), then from `timing.py` on.

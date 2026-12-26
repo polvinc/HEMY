@@ -1,116 +1,191 @@
 #!/usr/bin/env python3
-"""The voice of the review film, on a computer with an Nvidia card: python voice.py SAY.json REFERENCE.wav OUTDIR [K N]
+"""The voice of the review film, on a computer with an Nvidia card: python voice.py SAY.json VOICE.safetensors OUT_DIR
 
-SAY.json: {"scene.0": "sentence", ...}. Chatterbox (Resemble AI, MIT) reads each sentence with the timbre of the reference, here the synthetic
-voice "tom" of Piper, no real person of the project. Whisper listens to it, and the sentence is read again if a word is missing or changed.
-Writes one wav for each sentence, and OUTDIR/voice-K.json. A sentence that is already good is not read again. K N: only the part K of N, to run
-several at the same time.
-Uses the comparison of narration.py, next to it in ~/voix (written by the author for another film)."""
-import glob
+SAY.json: {"scene.0": "sentence", ...}. Kyutai TTS 1.6B (CC-BY 4.0) reads each sentence several times with one French voice of kyutai/tts-voices.
+Whisper listens to every reading: the reading that is kept has every word, no silence in the middle of a group of words, a pause at every comma
+and full stop, and a normal speed. A pause that is too short is then made longer (PAUSE). The words and their times go to OUT_DIR/voice.json with
+one wav for each sentence. A sentence that is already good is not read again.
+MODELS: folder with the files of kyutai/tts-1.6b-en_fr. TAKES: readings of each sentence (3)."""
+import difflib
 import hashlib
 import json
 import os
 import re
 import sys
 import time
+import unicodedata
+from pathlib import Path
 
 import librosa
 import numpy as np
 import soundfile as sf
 import torch
+from moshi.models.loaders import CheckpointInfo
+from moshi.models.tts import TTSModel
 from num2words import num2words
-
-sys.path.insert(0, os.path.expanduser("~/voix"))
-from narration import ecarts
-
-say, ref, out = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
-K, N = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (0, 1)
-os.makedirs(out, exist_ok=True)
-book = os.path.join(out, f"voice-{os.path.splitext(os.path.basename(sys.argv[1]))[0]}-{K}.json")
-old = [q for f in glob.glob(os.path.join(out, "voice-*.json")) for q in json.load(open(f)).values()]
-
-
-def plain(t):
-    """what Whisper wrote, with its numbers and units in words, as speak.js writes them"""
-    w = lambda n: num2words(int(n), lang="fr")
-    t = re.sub(r"(?<=\d)[ \u202f\u00a0.](?=\d{3}\b)", "", t)
-    t = re.sub(r"2768", "vingt-sept soixante-huit", re.sub(r"6061|60[ -]?61", "soixante soixante et un", t))
-    t = re.sub(r"(\d+),(\d+)", lambda m: f"{w(m[1])} virgule " + "zéro " * (len(m[2]) - len(m[2].lstrip("0"))) + (w(m[2]) if int(m[2]) else ""), t)
-    t = re.sub(r"\b[aA][zs]i(?:mu(?:th?|te|the)?s?|mou)\b", "azimute", t)                     # spelling of Whisper, same sound
-    t = re.sub(r"\bvi[sc]e?s?\b", "visse", t)
-    t = re.sub(r"\bN[.,·]? ?m(?:ettre|ètre|etre)?s?\b", "newton mètre", t)
-    t = re.sub(r"\bk(?:m|ilomètres?)[ /]?(?:h\b|heures?)", "kilomètres heure", t)
-    for a, b in ((r"N[.·]m\b|newtons?[- ]mètres?", "newton mètre"), (r"MPa\b", "mégapascals"), (r"\bkg\b", "kilogrammes"), (r"km/h", "kilomètres heure"), (r"\bmm\b", "millimètres"), (r"\bcm\b", "centimètres"), (r"(?<= )m(?= )", "mètres"),
-                 (r"(?<=\d )N\b", "newtons"), (r"°", " degrés"), (r"%", " pour cent"), (r"€", " euros"), (r"\bPTFE\b", "P T F E"), (r"\bm²", "mètres carrés"), (r"\+/-|±", "plus ou moins")):
-        t = re.sub(a, b, t)
-    return t
-
-
-from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from transformers import pipeline
 
-tts = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
-tts.prepare_conditionals(ref, exaggeration=0.4)
+say, voice, out, M, TAKES = json.load(open(sys.argv[1])), Path(sys.argv[2]), sys.argv[3], os.environ["MODELS"], int(os.environ.get("TAKES", 3))
+os.makedirs(out, exist_ok=True)
+book = os.path.join(out, "voice.json")
+old = {q["text"]: q for q in json.load(open(book)).values() if q["ok"] and q["voice"] == voice.name} if os.path.exists(book) else {}
+
+
+def norm(t):
+    """words without accents, figures and units in full, so that two spellings of the same sound are equal"""
+    w = lambda n: num2words(int(n), lang="fr")
+    t = t.lower().replace("’", "'").replace("\u202f", " ").replace("\u00a0", " ")
+    t = re.sub(r"(?<=\d)[ .](?=\d{3}\b)", "", t)
+    t = re.sub(r"\b6061\b", "soixante soixante et un", t)
+    t = re.sub(r"\b(?:aime|èmme|me|emme|m)[ .-]*(?=5\b|6\b|six|cinq|a?\d)", "m ", t)
+    t = re.sub(r"(\d+)[,.](\d+) ?kg", lambda m: f"{w(m[1])} kilos " + ("et demi" if m[2] == "5" else w(m[2])), t)
+    t = re.sub(r"(\d+)[,.](\d+) ?mm", lambda m: f"{w(m[1])} millimetres " + w(m[2]), t)
+    t = re.sub(r"(\d+)[,.](\d+)", lambda m: f"{w(m[1])} virgule {w(m[2])}", t)
+    t = re.sub(r"n(?:ew|eu|iou|u)ton+e?(s?)\b", r"newton\1", t)
+    for a, b in ((r"\bn[.·]?m\b", "newton metre"), (r"new?ton[- ]?m[eè]tres?", "newton metre"), (r"new?tom[eè]tres?", "newton metre"), (r"\bmpa\b", "megapascals"), (r"\bkg\b", "kilos"), (r"\bkm[ /]?h\b", "kilometres a l heure"), (r"\bmm\b", "millimetres"), (r"\bcm\b", "centimetres"), (r"(?<=\d) ?n\b", " newtons"), (r"°c?", " degres"), (r"%", " pour cent"), (r"€", " euros"), (r"\b1er\b", "premier")):
+        t = re.sub(a, b, t)
+    t = re.sub(r"\d+", lambda m: " " + w(m[0]) + " ", t)
+    t = "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+    L = re.findall(r"[a-z]+", t)
+    return [re.sub(r"(?<=\w\w\w)(?:es|s|e|ent|x|ees|ee|er|ez)$", "", {"une": "un", "azimuth": "azimut", "sert": "serre", "sers": "serre", "flechi": "flechit"}.get(x, x)) for x in L]
+
+
+info = CheckpointInfo.from_hf_repo("local", moshi_weights=f"{M}/dsm_tts_1e68beda@240.safetensors", mimi_weights=f"{M}/tokenizer-e351c8d8-checkpoint125.safetensors", tokenizer=f"{M}/tokenizer_spm_8k_en_fr_audio.model", config_path=f"{M}/config.json")
+tts = TTSModel.from_checkpoint_info(info, n_q=32, temp=0.6, device="cuda")
+SR, STEP = tts.mimi.sample_rate, tts.mimi.frame_size
 asr = pipeline("automatic-speech-recognition", model="openai/whisper-large-v3-turbo", device="cuda", torch_dtype=torch.float16)
-by_text = {q["text"]: q for q in old if q.get("ok")}
 
 
-def parts(t, short=70, most=230):
-    """a long text, sentence by sentence: the voice stays steady. A very short sentence stays with its neighbour"""
-    L = []
-    for p in re.split(r"(?<=[.!?]) +", t):
-        if L and (len(L[-1]) < short or len(p) < short) and len(L[-1]) + len(p) < most:
-            L[-1] += " " + p
-        else:
-            L.append(p)
-    return L
+# after each sign: pause asked from the voice, shortest and longest pause that is left in the sound, in seconds
+PAUSE = {",": (.12, .24, .42), ";": (.24, .42, .60), ":": (.24, .42, .60), ".": (.32, .60, .80), "?": (.32, .65, .85), "!": (.32, .60, .80)}
 
 
-def read(text, seed):
-    """the best of six readings: every word heard, normal speed, no long silence"""
-    best = None
-    for k in range(6):
-        torch.manual_seed(seed + k)
-        y = tts.generate(text, language_id="fr", exaggeration=0.4, cfg_weight=0.5, temperature=0.65).squeeze(0).cpu().numpy().astype(np.float32)
-        y, _ = librosa.effects.trim(y, top_db=38)
-        d = len(y) / tts.sr
-        if d > 29:                                            # the voice got lost
+def tokens(t):
+    """words with their sign: 'les pointes :' gives 'pointes:'"""
+    return re.sub(r"\s+([:;?!])", r"\1", t).split()
+
+
+def script(t):
+    L = tokens(t)
+    return " ".join(re.sub(r"[:;]$", ",", w) + (f' <break time="{PAUSE[w[-1]][0]:.2f}s"/>' if w[-1] in PAUSE and i < len(L) - 1 else "") for i, w in enumerate(L))
+
+
+def silences(y):
+    """[(start, length)] of the quiet parts, seconds"""
+    e = librosa.feature.rms(y=y, frame_length=1024, hop_length=120)[0]
+    R, n = [], 0
+    for i, z in enumerate([*(e < .03 * e.max()), False]):
+        if z:
+            n += 1
+        elif n:
+            R.append(((i - n) * 120 / SR, n * 120 / SR))
+            n = 0
+    return R
+
+
+def breathe(y, words):
+    """every pause within its limits: silence added or taken away in the middle of the quiet part. Gives also the pauses as they were read"""
+    Q, cuts, was = silences(y), [], []
+    for (w, t), (_, u) in zip(words, words[1:]):
+        if w[-1] not in PAUSE:
             continue
-        heard = asr({"raw": librosa.resample(y, orig_sr=tts.sr, target_sr=16000), "sampling_rate": 16000}, generate_kwargs={"language": "french", "task": "transcribe"})["text"].strip()
-        bad, small = ecarts(plain(text), plain(heard))
-        rate = d / max(len(text), 1)
-        e = librosa.feature.rms(y=y, frame_length=1024, hop_length=256)[0]
-        quiet, run, longest = e < 0.012 * max(e.max(), 1e-6) / 0.3, 0, 0
-        for q in quiet:
-            run = run + 1 if q else 0
-            longest = max(longest, run)
-        gap = longest * 256 / tts.sr
-        score = (len(bad) + (not 0.043 <= rate <= 0.100) + (gap > 0.95), len(small), abs(rate - 0.066))
-        if best is None or score < best[0]:
-            best = (score, y, dict(heard=heard, bad=bad, gap=round(gap, 2), take=k + 1, ok=bool(score[0] == 0 and score[1] <= 1)))
-        if best[2]["ok"]:
-            break
-    if best is None:
-        raise SystemExit("no reading below 30 s: " + text)
-    return best[1], best[2]
+        q = max([(min(a + n, u + .3) - max(a, t), a, n) for a, n in Q if a < u + .3 and a + n > t + .05], default=(0, 0, 0))
+        was.append((w, round(q[2], 2)))
+        if q[2] > .03 and (not cuts or q[1] + q[2] / 2 > cuts[-1][0] + .1):           # one quiet part serves one sign only
+            cuts.append((q[1] + q[2] / 2, min(max(q[2], PAUSE[w[-1]][1]), PAUSE[w[-1]][2]) - q[2]))
+    out, last, W, F = [], 0, [list(w) for w in words], int(.004 * SR)
+    for at, more in cuts:
+        n = int(at * SR)
+        a = y[last:n if more >= 0 else n + int(more * SR / 2)].copy()
+        a[-F:] *= np.linspace(1, 0, F)[-len(a):]
+        out += [a, np.zeros(max(0, int(more * SR)), y.dtype)]
+        last = n if more >= 0 else n - int(more * SR / 2)
+        for q, (_, t) in zip(W, words):
+            q[1] = round(q[1] + (more if t > at - .12 else 0), 3)
+    return np.concatenate(out + [y[last:]]), [tuple(w) for w in W], was
 
 
-res, t0 = {}, time.time()
-for n, (key, text) in list(enumerate(say.items()))[K::N]:
-    if text in by_text and os.path.exists(os.path.join(out, by_text[text]["file"])):
-        res[key] = by_text[text]
-        continue
-    ys, qs = [], []
-    for j, part in enumerate(parts(text)):
-        y, q = read(part, 97 * n + 1009 * j)
-        ys += [np.zeros(int(0.30 * tts.sr), "f4"), y] if ys else [y]
-        qs.append(q)
-    y, ok = np.concatenate(ys), all(q["ok"] for q in qs)
-    q = dict(text=text, d=round(len(y) / tts.sr, 3), ok=ok, take=max(q["take"] for q in qs), heard=" | ".join(q["heard"] for q in qs), bad=[b for q in qs for b in q["bad"]], gap=max(q["gap"] for q in qs))
-    q["file"] = f"{key}_{hashlib.md5(text.encode()).hexdigest()[:8]}.wav"
-    sf.write(os.path.join(out, q["file"]), y, tts.sr)
-    res[key] = q
-    print(("ok   " if ok else "CHECK"), key, f"{q['d']:.1f} s, {len(qs)} parts, take {q['take']}", "" if ok else f"| {text} | heard: {q['heard']} | {q['bad']} gap {q['gap']}", flush=True)
-    json.dump(res, open(book, "w"), ensure_ascii=False, indent=1)
-json.dump(res, open(book, "w"), ensure_ascii=False, indent=1)
-print(f"{len(res)} sentences, {sum(q['d'] for q in res.values()):.0f} s of speech, {sum(not q['ok'] for q in res.values())} to check, {time.time() - t0:.0f} s")
+def read(texts, seed):
+    """[(sound, [(word, start)])]"""
+    torch.manual_seed(seed)
+    cond, pcm = tts.make_condition_attributes([voice], cfg_coef=2.0), [[] for _ in texts]
+    with torch.no_grad():
+        res = tts.generate([tts.prepare_script([script(t)], padding_between=1) for t in texts], [cond] * len(texts))
+        fr = torch.cat(res.frames, -1)
+        with tts.mimi.streaming(len(texts)):
+            for t in range(tts.delay_steps, fr.shape[-1]):
+                x = tts.mimi.decode(fr[:, 1:, t:t + 1].clamp(min=0)).cpu().numpy()
+                for i in range(len(texts)):
+                    pcm[i].append(x[i, 0])
+    out = []
+    for i in range(len(texts)):
+        y, end = np.clip(np.concatenate(pcm[i]), -1, 1), res.end_steps[i]
+        y = y[: int((end + tts.final_padding) * STEP)] if end is not None else y
+        e = librosa.feature.rms(y=y, frame_length=1024, hop_length=240)[0]
+        k = np.flatnonzero(e > .02 * e.max())
+        a, b = max(0, k[0] * 240 - int(.04 * SR)), min(len(y), k[-1] * 240 + int(.12 * SR))
+        T = [n for w, n in res.all_transcripts[i] if w]
+        W = tokens(texts[i])
+        assert len(T) == len(W), (len(T), len(W), texts[i])
+        out.append((y[a:b], [(w, round(n * STEP / SR - a / SR, 3)) for w, n in zip(W, T)]))
+    return out
+
+
+def ending(text, z):
+    """how clearly the voice says "newtonne" and not "newton" with a nasal vowel, for each time the word comes: about -4 when right, -12 when wrong"""
+    n = len(re.findall(r"newtonne", text))
+    if not n:
+        return 0
+    feat = asr.feature_extractor(z, sampling_rate=16000, return_tensors="pt").input_features.to("cuda", torch.float16)
+    pre, L = asr.tokenizer.convert_tokens_to_ids(["<|startoftranscript|>", "<|fr|>", "<|transcribe|>", "<|notimestamps|>"]), []
+    for t in (text.replace("newtonne", "neutonne"), text.replace("newtonne", "neuton")):
+        ids = torch.tensor([pre + asr.tokenizer.encode(t, add_special_tokens=False)], device="cuda")
+        with torch.no_grad():
+            p = asr.model(input_features=feat, decoder_input_ids=ids).logits[0].float().log_softmax(-1)
+        L.append(sum(p[i - 1, ids[0, i]].item() for i in range(len(pre), ids.shape[1])))
+    return round((L[0] - L[1]) / n, 2)
+
+
+def judge(text, y, words, q):
+    A, B = norm(text), norm(q["text"])
+    bad = [(" ".join(A[a:b]), " ".join(B[c:d])) for o, a, b, c, d in difflib.SequenceMatcher(None, A, B, autojunk=False).get_opcodes() if o != "equal" and "".join(A[a:b]) != "".join(B[c:d])]
+    miss = sum(max(len(a.split()), len(b.split())) for a, b in bad)
+    runs = silences(y)
+    # a silence is allowed after a comma or a full stop only: "quatre virgule ... six mètres" hurts the ear
+    inside = [(round(g, 2), w) for t, g in runs if g > .2 for w in [([w for w, s in words if s <= t + .05] or [""])[-1]] if not re.search(r"[.,;:!?]$", w)]
+    y2, words2, was = breathe(y, words)
+    return y2, dict(heard=q["text"].strip(), bad=bad, gap=round(max([g for _, g in runs] or [0]), 2), inside=inside, swallowed=[w for w, g in was if g < (.05 if w[-1] == "," else .12)], pauses=was, d=round(len(y2) / SR, 3), rate=round(len(y) / SR / len(text), 4), words=words2, miss=miss, ending=ending(text, librosa.resample(y, orig_sr=SR, target_sr=16000)))
+
+
+def score(q, rate):
+    return round(q["miss"] + .5 * max(0, -5.5 - q["ending"]) + sum(4 * (g - .2) for g, _ in q["inside"]) + .4 * len(q["swallowed"]) + 60 * max(0, abs(q["rate"] - rate) - .008), 3)
+
+
+t0 = time.time()
+res = {k: old[t] for k, t in say.items() if t in old}
+todo = sorted([k for k in say if k not in res], key=lambda k: len(say[k]))
+best, rate = {}, None
+for n in range(TAKES):
+    L = [k for k in todo if n < 2 or best[k][1]["score"] > .3]
+    for b in range(0, len(L), 24):
+        K = L[b:b + 24]
+        R = read([say[k] for k in K], 1000 * n + b + 1)
+        H = asr([{"raw": librosa.resample(y, orig_sr=SR, target_sr=16000), "sampling_rate": 16000} for y, _ in R], batch_size=6, generate_kwargs={"language": "french", "task": "transcribe"})
+        Q = [judge(say[k], y, w, h) for k, (y, w), h in zip(K, R, H)]
+        rate = rate or float(np.median([q["rate"] for _, q in Q]))
+        for k, (y, q) in zip(K, Q):
+            q["score"] = score(q, rate)
+            if k not in best or q["score"] < best[k][1]["score"]:
+                best[k] = (y, q)
+        torch.cuda.empty_cache()
+        print(f"  {n + 1}.{b}: {time.time() - t0:.0f} s", flush=True)
+    print(f"reading {n + 1}: {len(L)} sentences, {sum(best[k][1]['score'] > .3 for k in todo)} not good yet, {time.time() - t0:.0f} s", flush=True)
+for k, (y, q) in best.items():
+    f = f"{k}_{hashlib.md5((voice.name + say[k]).encode()).hexdigest()[:8]}.wav"
+    sf.write(os.path.join(out, f), y, SR)
+    res[k] = dict(text=say[k], voice=voice.name, file=f, ok=q["score"] <= 1.5, **q)
+json.dump({k: res[k] for k in say}, open(book, "w"), ensure_ascii=False, indent=1)
+for k in say:
+    if res[k]["score"] > .3:
+        print("LISTEN" if not res[k]["ok"] else "small ", k, res[k]["score"], res[k]["bad"], "gap", res[k]["gap"], res[k]["inside"], "no pause", res[k]["swallowed"], "newtonne", res[k].get("ending", 0), "rate", res[k]["rate"])
+print(f"{len(say)} sentences, {sum(res[k]['d'] for k in say):.0f} s of speech, {sum(not res[k]['ok'] for k in say)} to listen to, {time.time() - t0:.0f} s")

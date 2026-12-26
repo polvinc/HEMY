@@ -1,5 +1,6 @@
 // Chapter 5: forces
 import { C, K, fr, BODY } from '../lib.js';
+import { width } from '../ui.js';
 // force in the rod, N, + = pushed: weight of telescope and mount about the altitude pivot, as calc.py. ra: degrees from the home position
 const M = { b: 4.49, ub: 80, db: 17.6 }, GUST = 7;
 export function load(lat, ra, m = 10.7, cm = .2) { const a = lat * K.D, h = ra * K.D, ax = [0, Math.cos(a), Math.sin(a)], up = [0, -Math.sin(a), Math.cos(a)], r = [Math.sin(h), up[1] * Math.cos(h), up[2] * Math.cos(h)], f = K.tilt(lat, 26, 7), T = m + M.b, g = [0, 1, 2].map(i => (i ? f[i - 1] : 0) + (m * (100.5 * ax[i] + (78.5 + 1000 * cm) * r[i]) + M.b * (M.ub * ax[i] + M.db * r[i])) / T); return { g, W: T * 9.81, F: -T * 9.81 * (g[1] - 27) / K.strut(lat).arm }; }
@@ -52,7 +53,7 @@ export default {
     const g = c.on(1), up = [], lo = []; for (let q = -105; q <= 105; q += 3) { up.push([ax.px(q), ax.py(load(48, q).F + d)]); lo.unshift([ax.px(q), ax.py(load(48, q).F - d)]); }
     ui.poly([...up, ...lo], { a: g * .28, fill: C.orange, c: 'none', w: 0, close: 1 }); if (pt.length > 1) ui.poly(pt, { c: C.rod, w: 6 });
     // sentence 1: the largest pull, the springs, the margin, each when the voice says it
-    const said = v => c.ease((c.t - lerp(c.at(1), c.end(1), v)) / .5), g1 = said(.2), g2 = said(.33), g3 = said(.53), g4 = said(.68), pull = load(48, 105).F - d, xr = ax.px(105);
+    const said = v => c.ease((c.t - lerp(c.at(1), c.end(1), v)) / .5), g1 = said(.2), g2 = said(.33), g3 = said(.53), g4 = said(.62), g5 = said(.79), pull = load(48, 105).F - d, xr = ax.px(105);
     ui.line(ax.px(-105), ax.py(-386), xr, ax.py(-386), { a: g2, c: C.wheel, w: 4, dash: '14 9' }); ui.text(ax.px(104), ax.py(-386) + 34, 'Ressorts : 386 N', { a: g2, size: 25, w: 'd', fill: C.wheel, anchor: 'end' });
     ui.circle(xr, ax.py(pull), 10, { a: g1, c: '#fff', w: 3, fill: C.orange }); ui.text(xr - 18, ax.py(pull) + 32, `Avec la rafale : **${fr(pull)} N**`, { a: g1, size: 27, w: 'd', fill: C.orange, anchor: 'end', halo: 7 });
     ui.arrow(xr, ax.py(pull) + 12, xr, ax.py(-386) - 3, { a: g3, c: C.ink, w: 3, s: 14, both: 1 }); ui.text(xr - 18, ax.py(-386) - 14, 'Marge : 386 ÷ 271 = **1,4**', { a: g3, size: 25, w: 'd', anchor: 'end', halo: 7 });
@@ -60,24 +61,25 @@ export default {
     ui.text(ax.px(-105) + 24, ax.py(-176) + 22, '−176 N', { a: c.on(0) * c.ease((ra + 80) / 25), size: 27, w: 'b', fill: C.rod, halo: 7 }); ui.text(ax.px(0), ax.py(204) - 26, '204 N', { a: c.on(0) * c.ease((ra - 30) / 20), size: 27, w: 'b', fill: C.rod, anchor: 'middle', halo: 7 });
     ui.text(ax.px(-104), ax.py(330), 'Tige poussée', { a: c.on(0), size: 24, fill: C.soft }); ui.text(ax.px(-104), ax.py(-332), 'Tige tirée', { a: c.on(0), size: 24, fill: C.soft }); ui.text(ax.px(104), ax.py(255), 'Rafale : ± 95 N', { a: g, size: 24, w: 'd', fill: C.orange, anchor: 'end' });
     ui.circle(ax.px(ra), ax.py(F), 11, { c: '#fff', w: 3, fill: C.red }); ui.text(ax.px(Math.max(-72, Math.min(72, ra))) + 44 * c.ease(ra / 25) * c.ease((95 - ra) / 30), ax.py(F) - 26, `${fr(F)} N`, { size: 30, w: 'b', fill: C.red, anchor: 'middle', halo: 7 });
-    ui.chip(930, 984, 'À 43° : marge de 1,3. Un pan oublié au réglage : plus aucune marge', { a: g4, c: C.gold, size: 25 });
-    ui.chip(930, 1034, 'Ressorts dépassés : 0,7 mm au plus, puis la molette revient', { a: c.on(2, 2), c: C.wheel, size: 25 }); ui.chip(930, 1034, 'Tige : 401 N au plus, 20 MPa, ≈ 150 avec la flexion (estimée). Limite : 640', { a: c.on(3), c: C.green, size: 24 });
+    ui.chip(930, 984, 'Plus au sud, à 43° : marge de 1,3', { a: g4, c: C.gold, size: 25 }); ui.chip(1860, 984, 'Un pan oublié : plus aucune marge', { a: g5, c: C.gold, size: 25, anchor: 'end' });
+    ui.chip(930, 1034, 'Ressorts dépassés : 0,7 mm au plus, puis la molette revient', { a: c.on(2, 2), c: C.wheel, size: 25 }); ui.chip(930, 1034, 'Tige : ≈ 150 MPa, flexion comprise (estimée). Limite : 640 MPa', { a: c.on(3, 99, 2.5), c: C.green, size: 25 });
   },
   pointes(c, W, ui) {
     // seen from the south, telescope to the east (right). The section opens as far as the pivot axis. The arrows are the push of the tilt plate on the points
-    const z = c.ease((c.t - lerp(c.at(0), c.end(0), .45)) / 3), g = c.ease((c.t - lerp(c.at(1), c.end(1), .55)) / 2), z2 = c.p(2, 0, 2.4), ra = 90 + 15 * g, L = load(48, 90), b = K.strut(48).lean * K.D, V = L.W - L.F * Math.cos(b), side = L.W * L.g[0] / 70, big = lerp(side + V / 2, 718, g), small = side - V / 2;
+    const z = c.ease((c.t - lerp(c.at(0), c.end(0), .45)) / 3), g = c.ease((c.t - lerp(c.at(1), c.end(1), .63)) / 1.6), z2 = c.p(2, 0, 2.4), ra = 90 + 15 * g, L = load(48, 90), b = K.strut(48).lean * K.D, V = L.W - L.F * Math.cos(b), side = L.W * L.g[0] / 70, big = lerp(side + V / 2, 718, g), small = side - V / 2;
+    const said = (i, v) => K.ease((c.t - lerp(c.at(i), c.end(i), v)) / .5);
     const cam = camOf(camOf({ at: [60, 27, 128], h: 470, az: 0, el: 0, shift: [330, 0] }, { at: [0, 27, 40], h: 142, az: 0, el: 0, shift: [330, 0] }, z), { at: [37, 27, 48], h: 66, az: 24, el: 8, shift: [240, -20] }, z2);
     ghosts(W, .34 * (1 - K.ease(z / .3)), { lat: 48, ra, dec: -115, floor: false, show: p => !p.kit, paint: p => ({ c: BODY(p), o: /PL-H05.*[13456]$/.test(p.name) ? 1 - z : 1 }), cut: z > 0 ? { n: [0, -1, 0], d: 75 - 102 * z, on: p => !/PL-H0[78].*pivot|PL-H06.*3/.test(p.name) } : null, cam: { lens: 5, ...cam } });
     const px = p => W.project(p).slice(0, 2), q = px(L.g), m = px([0, 27, 48]), w0 = c.on(0) * (1 - K.ease(z / .25)), yd = px([0, 27, -28])[1];
     // the overhang
     ui.line(m[0], m[1] - 40, m[0], yd + 14, { a: w0, c: C.tilt, w: 3, dash: '10 8' }); ui.line(q[0], q[1], q[0], yd + 14, { a: w0, c: C.red, w: 3, dash: '10 8' }); dim(ui, m[0], yd, q[0], yd, '201' + NB + 'mm', { a: w0 }); force(ui, q[0], q[1], [0, 1], 110, { a: w0 }); ui.circle(q[0], q[1], 12, { a: w0, c: '#fff', w: 3, fill: C.red }); ui.text(q[0] + 24, q[1] + 78, '149' + NB + 'N', { a: w0, size: 32, w: 'b', fill: C.red, halo: 8 });
-    ui.arc3([0, 27, 48], [1, 0, 0], [0, 0, 1], 100, 150, 100, { a: w0, w: 9 }); ui.tag(null, 850, 520, '30' + NB + 'N·m', { a: w0, c: C.red, size: 30 });
+    ui.arc3([0, 27, 48], [1, 0, 0], [0, 0, 1], 100, 150, 100, { a: w0, w: 9 }); ui.tag(null, 850, 520, '30' + NB + 'N·m', { a: w0 * said(0, .16), c: C.red, size: 30 });
     // forces on the two points
-    const e = px([33.8, 27, 49.4]), o = px([-33.8, 27, 46.6]), a1 = c.on(1), y70 = px([0, 27, -7])[1], xa = px([-35, 27, 0])[0], xb = px([35, 27, 0])[0], w1 = K.ease((z - .7) / .3) * (1 - z2);
+    const e = px([33.8, 27, 49.4]), o = px([-33.8, 27, 46.6]), a1 = c.on(1), s1 = a1 * said(1, .36) * (1 - g), y70 = px([0, 27, -7])[1], xa = px([-35, 27, 0])[0], xb = px([35, 27, 0])[0], w1 = K.ease((z - .7) / .3) * (1 - z2);
     ui.line(xa, y70 - 60, xa, y70 + 12, { a: w1, c: C.ink, w: 2, dash: '8 7' }); ui.line(xb, y70 - 60, xb, y70 + 12, { a: w1, c: C.ink, w: 2, dash: '8 7' }); dim(ui, xa, y70, xb, y70, '70' + NB + 'mm', { a: w1, dy: 38 }); ui.text((xa + xb) / 2, y70 + 96, 'Flèches : effort du plateau sur chaque pointe', { a: a1 * (1 - z2), size: 25, fill: C.soft, anchor: 'middle' });
-    force(ui, e[0], e[1], [0, 1], big * .34, { a: a1, to: 1, w: 12 }); ui.text(e[0] + 26, e[1] - big * .34 + 30, `${fr(big)}${NB}N`, { a: a1, size: 40, w: 'b', fill: C.red, halo: 9 });
-    force(ui, o[0], o[1], [0, -1], small * .34, { a: a1 * (1 - g), to: 1, w: 12 }); ui.text(o[0] + 26, o[1] + small * .34 + 26, `${fr(small)}${NB}N`, { a: a1 * (1 - g), size: 40, w: 'b', fill: C.red, halo: 9 });
-    ui.card(70, 180, 520, 'Porte-à-faux', ['149 N × 201 mm = **30 N·m**'], { a: c.on(0, 1), c: C.ink });
+    force(ui, e[0], e[1], [0, 1], big * .34, { a: a1, to: 1, w: 12 }); ui.text(e[0] + 26, e[1] - big * .34 + 30, `${fr(big)}${NB}N`, { a: a1 * said(1, .2), size: 40, w: 'b', fill: C.red, halo: 9 });
+    force(ui, o[0], o[1], [0, -1], small * .34, { a: s1, to: 1, w: 12 }); ui.text(o[0] + 26, o[1] + small * .34 + 26, `${fr(small)}${NB}N`, { a: s1, size: 40, w: 'b', fill: C.red, halo: 9 });
+    ui.card(70, 180, 520, 'Porte-à-faux', ['149 N × 201 mm = **30 N·m**'], { a: c.on(0, 1), c: C.ink, al: [said(0, .16)] });
     ui.card(70, 340, 520, 'Deux pointes, à 70 mm', ['30 N·m ÷ 70 mm = **429 N**, vers le bas d’un côté, vers le haut de l’autre', 'Poids et tige : **≈ 120 N** vers le bas, sur chaque pointe'], { a: c.on(1, 1), c: C.tilt });
     ui.card(70, 650, 520, 'Avec la rafale', ['7 N·m de plus sur chaque axe', 'Au pire angle de la monture : 105°'], { a: Math.min(g, c.on(1, 1)), c: C.orange });
     // sentence 2: load against clamping. The left of the picture fades, for the card
@@ -95,14 +97,14 @@ export default {
     const z = c.ease((c.t - lerp(c.at(0), c.end(0), .42)) / 3), z2 = c.p(2, 0, 2.4), hid = p => /tilt|yoke|rod$|wheel/.test(p.body) || /PL-H0[78].*(pivot|yoke)/.test(p.name), end = c.end(2) - c.at(2), F = 18 * c.ease((c.t - c.at(2) - 2.2) / (end * .38)), px = p => W.project(p).slice(0, 2);
     ghosts(W, .34 * (1 - K.ease(z / .35)), { lat: 48, ra: 90, dec: 0, floor: false, show: p => !p.kit, paint: p => ({ c: BODY(p), o: hid(p) ? 1 - z : /PL-H02|on the rod end/.test(p.name) ? 1 - z2 : p.id === 'PL-B02' ? 1 - .6 * z : 1 }), cam: { az: 0, el: 89.9, lens: 6, ...camOf(camOf({ at: [110, 60, 60], h: 800, shift: [330, -35] }, { at: [0, 0, 20], h: 190, shift: [340, 30] }, z), { at: [0, 0, 20], h: 568, shift: [-150, -90] }, z2) } });
     // the gust: wind from the south on the tube, to the east of the axis
-    const w0 = c.on(0) * (1 - K.ease(z / .25)), O = px([0, 0, 20]); for (const x of [130, 170, 210]) { const q = px([x, -195, 100]); ui.arrow(q[0], q[1] + 130, q[0], q[1], { a: w0, c: C.orange, w: 8 }); } ui.text(px([230, 0, 100])[0], 960, 'Vent', { a: w0, size: 32, w: 'b', fill: C.orange }); ui.circle(O[0], O[1], 9, { a: w0, c: '#fff', w: 3, fill: C.red });
-    ui.arc3([0, 0, 60], [1, 0, 0], [0, 1, 0], 135, 100, 175, { a: w0, w: 9 }); ui.text(px([-135, 95, 60])[0], px([0, 118, 60])[1], '7' + NB + 'N·m', { a: w0, size: 38, w: 'b', fill: C.red, anchor: 'end', halo: 8 });
+    const w0 = c.on(0) * (1 - K.ease(z / .25)), said0 = K.ease((c.t - lerp(c.at(0), c.end(0), .2)) / .5), O = px([0, 0, 20]); for (const x of [130, 170, 210]) { const q = px([x, -195, 100]); ui.arrow(q[0], q[1] + 130, q[0], q[1], { a: w0, c: C.orange, w: 8 }); } ui.text(px([230, 0, 100])[0], 960, 'Vent', { a: w0, size: 32, w: 'b', fill: C.orange }); ui.circle(O[0], O[1], 9, { a: w0, c: '#fff', w: 3, fill: C.red });
+    ui.arc3([0, 0, 60], [1, 0, 0], [0, 1, 0], 135, 100, 175, { a: w0, w: 9 }); ui.text(px([-135, 95, 60])[0], px([0, 118, 60])[1], '7' + NB + 'N·m', { a: w0 * said0, size: 38, w: 'b', fill: C.red, anchor: 'end', halo: 8 });
     // the plate: gust in one direction, friction in the other
     const w1 = K.ease((z - .75) / .25) * (1 - K.ease(z2 / .3)), tag = (p, x, y, t, a, col) => ui.tag(p, x, y, t, { a, c: col });
     ui.arc3([0, 0, 20], [1, 0, 0], [0, 1, 0], 61, 38, 142, { a: w1, w: 12 }); ui.text(1590, 268, 'Rafale : 7' + NB + 'N·m', { a: w1, size: 32, w: 'b', fill: C.red, halo: 8 }); ui.arc3([0, 0, 20], [1, 0, 0], [0, 1, 0], 61, -58, -122, { a: w1, col: C.green, w: 12 }); ui.text(1300, 985, 'Frottement', { a: w1, size: 32, w: 'b', fill: C.green, halo: 8, anchor: 'middle' });
     tag([-14, 20, 18], 745, 430, 'Toile sous le plateau', w1, C.gold); tag([-26, -3, 26], 745, 580, 'Toile sous\nles 3 rondelles', w1, C.gold); tag([-20.5, -40, 18], 745, 900, 'Vis : environ 16′ de jeu', w1, C.wheel);
     // the figures
-    ui.card(70, 180, 500, 'Rafale de calcul', ['**7 N·m**, supposée'], { a: c.on(0), c: C.red });
+    ui.card(70, 180, 500, 'Rafale de calcul', ['**7 N·m**, supposée'], { a: c.on(0), c: C.red, al: [said0] });
     const a1 = c.on(1), X = v => 100 + v * 21.5, y = 640; ui.card(70, 330, 500, 'Frottement, calculé', ['Sous le plateau : 5 à 10 N·m', 'Sous les 3 rondelles : 4 à 8 N·m', 'Ensemble : **9 à 18 N·m**'], { a: a1, c: C.green, h: 440 });
     ui.rect(X(0), y - 9, X(20) - X(0), 18, { a: a1, fill: '#e3e8ee', r: 4 }); ui.rect(X(9), y - 16, (X(18) - X(9)) * c.p(1, .4, 1.4), 32, { a: a1, fill: C.green, r: 5 }); ui.line(X(7), y - 26, X(7), y + 26, { a: a1, c: C.red, w: 6 }); ui.text(X(7), y - 36, 'Rafale', { a: a1, size: 24, w: 'd', fill: C.red, anchor: 'middle' }); for (const v of [0, 7, 9, 18]) ui.text(X(v), y + 54, v, { a: a1, size: 24, w: 'd', fill: v === 7 ? C.red : C.ink, anchor: 'middle' }); ui.text(X(20) + 4, y + 54, 'N·m', { a: a1, size: 24, fill: C.soft, anchor: 'middle' });
     ui.chip(96, 744, 'Coefficient 0,06 à 0,12 : jamais mesuré', { a: c.on(1, 99, 3), c: C.gold, size: 24 });
@@ -118,7 +120,7 @@ export default {
   },
   moteurs(c, W, ui) {
     // the kit comes in, then both axes move at the real speed: never more than 9 arcmin per second in altitude, 27 in azimuth
-    const k = c.ease((c.t - .3) / 3), t0 = 3.6, m = c.ease((c.t - t0) / (c.T - t0 + 1)), n = c.T - t0 + 1, dl = Math.min(2, 5.5 * n / 60), dz = Math.min(9, 17 * n / 60), q = p => /PL-P07|PL-K06/.test(p.name) || p.body === 'yoke';
+    const k = c.ease((c.now - .3) / 3), t0 = 3.6, m = c.ease((c.now - t0) / (c.len - t0 + 1)), n = c.len - t0 + 1, dl = Math.min(2, 5.5 * n / 60), dz = Math.min(9, 17 * n / 60), q = p => /PL-P07|PL-K06/.test(p.name) || p.body === 'yoke';
     W.draw({ lat: 48.5 - dl * m, az: -dz / 2 + dz * m, kit: true, off: p => p.kit ? (q(p) ? [0, -70 * (1 - k), -6 * (1 - k)] : [-100 * (1 - k), 0, 0]) : null, cam: { at: [-14, -30, 40], az: -34, el: 26, h: 236, lens: 14, shift: [300, 10] } });
     const a = K.ease((c.t - 3.2) / .5); ui.tag(W.center('PL-P07'), 1640, 330, 'Altitude', { a, c: C.ink, size: 30, sub: 'pignon de 10 dents,\nmolette de 46' }); ui.tag(W.bodyPoint('az', [-57, -55.5, 12]), 960, 950, 'Azimut', { a, c: C.ink, size: 30, sub: 'courroie, 16 et 48 dents' });
     const at = v => K.ease((c.t - lerp(c.at(0), c.end(0), v)) / .5);
@@ -127,7 +129,8 @@ export default {
     const s = at(.55); ui.card(70, 610, 500, 'Pas de fin de course', ['À monter après les essais à la main'], { a: s, c: C.red });
     // torque in hand
     const b = c.on(1), Z = v => 98 + v * 165, y2 = 850; ui.card(70, 760, 500, 'Couple : disponible ÷ nécessaire', [], { a: b, c: C.green, h: 285 }); ui.line(Z(1), y2 - 24, Z(1), y2 + 122, { a: b, c: C.red, w: 3, dash: '8 7' }); ui.text(Z(1), y2 + 152, '1', { a: b, size: 24, w: 'd', fill: C.red, anchor: 'middle' }); ui.text(Z(1) + 34, y2 + 152, 'Frottements supposés', { a: b, size: 24, fill: C.soft });
-    ui.rect(Z(0), y2 - 4, (Z(1.45) - Z(0)) * c.p(1, .3, 1.2), 30, { a: b, fill: C.wheel, r: 5 }); ui.text(Z(1.45) + 12, y2 + 20, '**1,45** altitude', { a: b, size: 24 }); const v = c.ease((c.t - lerp(c.at(1), c.end(1), .5)) / 1.2), bz = Math.min(b, v); ui.rect(Z(0), y2 + 66, (Z(1.1) - Z(0)) * v, 30, { a: bz, fill: C.wheel, r: 5 }); ui.rect(Z(1.1), y2 + 66, (Z(2.5) - Z(1.1)) * v, 30, { a: bz, fill: '#9db8e6', r: 5 }); ui.text(Z(1.1) + 10, y2 + 89, '**1,1** à **2,5** azimut', { a: bz, size: 24 });
+    // both motors at the worst, 1.1; then what each has with a normal friction, when the voice says it
+    for (const [y, n, top, x, f, d] of [[y2 - 4, 'altitude', 1.45, Z(1.45) + 12, .2, 1.1], [y2 + 66, 'azimut', 2.5, Z(1.1) + 10, .66, .9]]) { const v = b * c.ease((c.t - lerp(c.at(1), c.end(1), f)) / d), t = `${n} **1,1**`; ui.rect(Z(0), y, (Z(1.1) - Z(0)) * c.p(1, 0, .7), 30, { a: b, fill: C.wheel, r: 5 }); if (v > .004) ui.rect(Z(1.1), y, (Z(top) - Z(1.1)) * v, 30, { a: b, fill: '#9db8e6', r: 5 }); ui.text(x, y + 24, t, { a: b, size: 24 }); ui.text(x + width(t, 24) + 5, y + 24, `${NB}à **${fr(top, top === 2.5 ? 1 : 2)}**`, { a: v, size: 24 }); }
     ui.text(1420, 1030, 'Mouvement à la vitesse réelle', { a: a, size: 25, fill: C.soft, anchor: 'middle' });
   },
 };

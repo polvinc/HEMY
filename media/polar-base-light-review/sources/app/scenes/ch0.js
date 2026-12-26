@@ -103,13 +103,13 @@ export default {
     ui.tag(W.bodyPoint('md', [-190, 0, -60]), 1720, 400, 'Télescope', { a: c.on(0, 0) });
     earth(ui, 70, 190, c.on(0, 0));
     // sentence 1: what moves
-    const near1 = [47.5, -60, 34]; ui.tag(W.F(40, 40, 62), 1720, 420, 'Monture', { a: c.on(1, 1, 1.2) }); ui.tag(near1, 1720, 690, 'Base', { a: c.on(1, 1, 1.5) }); ui.tag([0, -66, -68], 1720, 940, 'Trépied', { a: c.on(1, 1, 1.8) });
+    const near1 = [47.5, -60, 34]; ui.tag(W.F(40, 40, 62), 1720, 420, 'Monture', { a: c.on(1, 1, 2.1) }); ui.tag(near1, 1720, 690, 'Base', { a: c.on(1, 1, .8) }); ui.tag([0, -66, -68], 1720, 940, 'Trépied', { a: c.on(1, 1, 1.5) });
     const m1 = c.on(1, 1, .35 * d1), m2 = c.on(1, 1, .68 * d1);
     ui.arc3([0, 27, 48], [0, 1, 0], [0, 0, 1], 215, 18, 40, { a: m1, col: C.tilt, w: 8 }); ui.arc3([0, 0, -13], EAST, [0, 1, 0], 88, -95, -195, { a: m2, col: C.az, w: 8 });
     ui.tag(null, 730, 470, 'Altitude', { a: m1, c: C.tilt }); ui.tag(null, 960, 990, 'Azimut', { a: m2, c: C.az });
     const path = []; for (let i = 0; i <= 20; i++) { const x = 43 + 5 * i / 20; if (x <= lat) path.push([x, -5]); } for (let i = 0; i <= 20; i++) { const x = -5 + 5 * i / 20; if (lat >= 48 && x <= az) path.push([48, x]); } path.push([lat, az]);
     target(ui, 70, 190, c.on(1, 2), lat, az, path); night(ui, 70, 760, c.on(2, 2), k2);
-    ui.tag([-47.5, 22, 24], 950, 900, 'Base immobile', { a: c.on(2, 2, .61 * d2), c: C.az });
+    ui.tag([-47.5, 22, 24], 950, 900, 'Base immobile', { a: c.on(2, 2, .5 * d2), c: C.az });
     // sentence 3: two demands
     const g = c.on(3, 99, .56 * d3), arcs = c.on(3, 99, 1.1) * (1 - r);
     ui.card(70, 200, 640, 'Un réglage fin', ['Une dent de molette : environ **1′** (1/60°)', 'Il faut des vis et des articulations'], { a: f, c: C.wheel }); ui.card(70, 640, 640, 'Un support rigide', ['1 N·m sur le télescope : environ **5″** (1/720°)', 'Il ne faut ni jeu, ni souplesse'], { a: r, c: C.az });

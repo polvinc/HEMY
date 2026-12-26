@@ -4,14 +4,14 @@ Two videos of December 2026. **What they show is calculated, never built or test
 
 ## Design review of the Polar Base Light
 
-For the mechanic who must accept or refuse the [Polar Base Light](../upgrades/polar-base-light/README.md): requirements, movements, play, forces, bending, assembly, risks and tests. In French, 23 min, 1280 x 720, with chapters and subtitles.
+For the mechanic who must accept or refuse the [Polar Base Light](../upgrades/polar-base-light/README.md): requirements, movements, play, forces, bending, assembly, risks and tests. In French, 25 min, 1280 x 720, with chapters and subtitles.
 
 | File | What it is |
 |---|---|
 | [script.fr.md](polar-base-light-review/script.fr.md) | Every word of the film, with the times |
 | [polar-base-light-review/sources](polar-base-light-review/sources/README.md) | Texts, drawings and scripts that make the film again |
 
-The film itself (223 MB) is not in the repository: it stays on the author's computer for now. Its voice is synthetic.
+The film itself (242 MB) is not in the repository: it stays on the author's computer for now. Its voice is synthetic: Kyutai TTS 1.6B with voice 5790 of the CML-TTS collection, both under CC-BY 4.0.
 
 ## Teaser of the kits
 

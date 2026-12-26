@@ -16,18 +16,18 @@ export const SCRIPT = [
   // ------------------------------------------------------------------ 1. Cahier des charges
   { id: 'exigences', ch: 1, title: 'Ce qui était demandé, ce qui est obtenu', say: [
     'Les objectifs ont été écrits avant le dessin. Quatre sont tenus : la masse, 1,05 kg ; la hauteur, 71 mm jusqu’à la bride, la face de fixation de la monture ; le nombre de pièces ; et la plage de latitude.',
-    'Quatre autres ne le sont pas : la raideur, la finesse de l’azimut, l’effort à la molette, 0,67 N·m au lieu de 0,6, et le prix sans offre spéciale.',
+    'Quatre autres ne le sont pas : la raideur, la finesse de l’azimut, l’effort à la molette, trop fort de 12 %, et le prix sans offre spéciale.',
     'C’est à vous de dire si ces quatre écarts sont acceptables.'],
     vis: 'Tableau : exigence, objectif, obtenu, tenu ou non.' },
   { id: 'fabrication', ch: 1, title: 'Une contrainte forte : aucun ajustement', say: [
-    'Les pièces suivent les règles d’une offre d’usinage à bas prix : aluminium 6061, poches sur une seule face, et tolérance générale ISO 2768-m. Donc aucun ajustement précis.',
+    'Les pièces suivent les règles d’une offre d’usinage à bas prix : aluminium 6061, poches sur une seule face, et tolérances générales de 0,2 à 0,3 mm. Donc aucun ajustement précis.',
     'Or 0,2 mm de jeu, dans deux pivots écartés de 70 mm, donnerait déjà 10 minutes d’arc de basculement, soit un sixième de degré.',
     'D’où la règle : on supprime les jeux avec des cônes, des ressorts et une bague imprimée, jamais avec un ajustement. Une seule exception : l’azimut, dont le filet garde du jeu.'],
     vis: 'Schéma de deux pivots écartés de 70 mm avec un jeu de 0,2 mm, qui basculent ; puis les trois moyens de rattraper le jeu.' },
   { id: 'charges', ch: 1, title: 'Ce que la base doit porter', say: [
-    'La base porte la monture, 4,5 kg, et le télescope, dont le centre de gravité est à 20 cm de sa fixation : 10,7 kg au plus à partir de 48° de latitude, 9,8 kg à 43°.',
+    'La base porte la monture, 4,5 kg, et le télescope, dont le centre de gravité est à 20 cm de sa fixation : 10,7 kg au plus à 48° de latitude, un peu moins plus au sud.',
     'Il n’y a pas de contrepoids. Quand le télescope passe sur le côté, tout son poids est en porte-à-faux.',
-    'On ajoute une rafale de vent, comptée comme un couple de 7 N·m dans toutes les directions. C’est 3,5 à 5 fois l’effet d’un vent régulier de 30 km/h sur une lunette de 100 à 130 mm.',
+    'On ajoute une rafale de vent, comptée comme un couple de 7 N·m dans toutes les directions. C’est à peu près un vent de 55 à 65 km/h sur une lunette ordinaire.',
     'Enfin, un accident : quelqu’un s’appuie sur le bout du tube, avec 200 N. Cela fait 150 N·m de plus.'],
     vis: 'Monture et télescope sur le côté, vus de face. Masses, distances, flèches de poids, couple de rafale, poussée de 200 N.' },
   // ------------------------------------------------------------------ 2. Architecture
@@ -81,7 +81,7 @@ export const SCRIPT = [
   { id: 'cones', ch: 4, title: 'Trois articulations, sur six pointes', say: [
     'Chaque articulation d’altitude est faite de deux vis pointeau, serrées dans des cônes. Une pointe appuyée n’a pas de jeu, même si l’entraxe est faux de 0,2 mm.',
     'Au pivot, on serre à 1,5 N·m. Chaque pointe appuie alors avec environ 1 000 N. Un contre-écrou mince la bloque.',
-    'La joue sert de ressort : elle s’écarte d’environ un dixième de millimètre. Un tassement d’un centième fait donc perdre 5 à 20 % du serrage, selon le modèle.',
+    'La joue sert de ressort : elle s’écarte de 0,05 à 0,2 mm. Un tassement d’un centième fait donc perdre 5 à 20 % du serrage, selon le modèle.',
     'En contrepartie, les pointes écartent les joues en permanence. Leur pied est déjà près de s’ouvrir, avec un facteur 3 avant de basculer. Les six vis au pied des joues sont donc les plus importantes de la base.'],
     vis: 'Coupe par l’axe du pivot : deux pointes, cônes, joues, contre-écrous, vis de pied. Flèches de 1 000 N, joue qui s’écarte (exagéré).' },
   { id: 'molette', ch: 4, title: 'La molette : deux écrous et quatre rondelles Belleville', say: [
@@ -115,13 +115,13 @@ export const SCRIPT = [
     vis: 'Vue de côté : centre de gravité, poids, pivot, bras de levier, force dans la tige. Calcul du moment affiché.' },
   { id: 'courbe', ch: 5, title: 'L’effort dans la tige pendant que la monture tourne', say: [
     'Voici cet effort quand l’axe de la monture tourne. Sans vent, il va de 176 N en traction à 204 N en compression.',
-    'À 48°, avec la rafale, la traction monte à 271 N. Les ressorts en donnent 386 : la marge est de 1,4. Elle descend à 1,3 à 43°, et un seul pan oublié au réglage la supprime.',
+    'À 48°, avec la rafale, la traction monte à 271 N. Les ressorts en donnent 386 : la marge est de 1,4. Un peu plus au sud, elle descend à 1,3, et un seul pan oublié au réglage la supprime.',
     'Si les ressorts étaient dépassés, la molette décollerait de 0,7 mm au plus, puis reviendrait. Rien ne se détacherait.',
-    'En service, la tige porte au plus 401 N, soit 20 MPa, et environ 150 avec la flexion, estimée à la main. Sa limite est de 640.'],
+    'En service, la tige travaille à environ 150 MPa, flexion comprise. C’est une estimation à la main. Sa limite est de 640.'],
     vis: 'La monture tourne, à côté la courbe force / angle se trace. Bande de rafale. Ligne des ressorts à -386 N.' },
   { id: 'pointes', ch: 5, title: 'L’effort sur les pointes du pivot', say: [
     'Avec le télescope sur le côté, le porte-à-faux donne 30 N·m. Les deux pointes du pivot, écartées de 70 mm, reprennent ce couple.',
-    'L’une est chargée de 549 N vers le bas, l’autre de 308 N vers le haut. Avec la rafale, la plus chargée atteint 718 N.',
+    'L’une est poussée vers le bas avec 549 N, l’autre vers le haut avec 308. Avec la rafale, la plus chargée atteint 718 N.',
     'Un cône à 45° repousse la vis d’autant. C’est moins que les 1 000 N de serrage, mais de peu : il faut un outil dynamométrique, et des pointes graissées.'],
     vis: 'Vue de face des deux joues et du plateau basculant : moment de 30 N·m, forces sur les pointes.' },
   { id: 'vent', ch: 5, title: 'Le vent, en azimut', say: [
@@ -131,7 +131,7 @@ export const SCRIPT = [
     vis: 'Vue de dessus : couple de rafale, deux surfaces frottantes, jauge 7 / 9 à 18. Puis le peson à 0,5 m.' },
   { id: 'moteurs', ch: 5, title: 'Deux moteurs, en option', say: [
     'Deux moteurs sont prévus, en option, jusqu’à 50° de latitude, sans changer de pièce usinée. Ils n’ont pas de fin de course : on ne les monte qu’après les essais à la main.',
-    'Le moteur d’altitude a 1,45 fois le couple nécessaire, dans le pire des cas. Celui d’azimut, de 1,1 à 2,5 fois, selon le frottement.'],
+    'Au pire, chaque moteur n’a que 10 % de couple en réserve. Avec un frottement normal, il a environ 1,5 fois le couple nécessaire en altitude, et jusqu’à 2,5 fois en azimut.'],
     vis: 'La base avec son kit moteur, pignon et courroie en mouvement.' },
   // ------------------------------------------------------------------ 6. Déformations et contraintes
   { id: 'modele', ch: 6, title: 'Le calcul par éléments finis', say: [
@@ -145,11 +145,11 @@ export const SCRIPT = [
     vis: 'Déformée animée du cas altitude, couleurs de déplacement, échelle.' },
   { id: 'deflat', ch: 6, title: 'Déformation sur le côté', say: [
     'Deuxième cas : le moment agit sur le côté, comme le fait le télescope en porte-à-faux.',
-    'Cette fois, tout passe par les deux pointes du pivot. Pour 1 N·m, la bride tourne de 5,1 secondes d’arc, sans compter la souplesse des cônes. Là non plus, l’objectif n’est pas tenu.',
+    'Cette fois, tout passe par les deux pointes du pivot. Pour 1 N·m, la bride tourne d’un peu plus de 5 secondes d’arc, sans compter la souplesse des cônes. Là non plus, l’objectif n’est pas tenu.',
     'Si la monture appuyait sur toute la face, et pas seulement autour des vis, ce serait jusqu’à 2,7 fois plus raide. D’où l’intérêt de bien dresser cette face, et de contrôler celle de la monture.'],
     vis: 'Déformée animée du cas latéral. Comparaison 40 700 contre 110 000 N·m/rad.' },
   { id: 'repartition', ch: 6, title: 'Quelle pièce est la plus souple', say: [
-    'D’où vient cette souplesse ? En altitude, 43 % viennent du plateau basculant, et 9 % seulement de la tige. Sur le côté, 63 % viennent du plateau, et 18 % du contact avec la bride.',
+    'D’où vient cette souplesse ? En altitude, du plateau basculant surtout : 43 %. La tige ne compte que pour 9 %. Sur le côté, le plateau fait 63 %, et le contact avec la bride 18 %.',
     'Une tige plus grosse n’apporterait donc presque rien. Il faudrait un meilleur contact de la bride, ou un plateau plus épais. Mais 14 mm est le maximum de l’offre d’usinage pour une pièce filetée.'],
     vis: 'Barres horizontales : part de chaque pièce, pour les deux cas ; la pièce s’allume dans la vue 3D.' },
   { id: 'pole', ch: 6, title: 'Ce que cela change pour la nuit', say: [
@@ -159,19 +159,19 @@ export const SCRIPT = [
     'En pratique, on fait la mise en station avec le télescope près de la position où il va travailler.'],
     vis: 'L’axe de la monture tourne de -90 à 90 degrés, la base se déforme en direct (mélange des cas), la trace de l’axe polaire se dessine sur une cible en minutes d’arc.' },
   { id: 'contraintes', ch: 6, title: 'Les contraintes', say: [
-    'Pour ces 70 N·m, l’aluminium monte à 143 MPa au plus, à 20° de latitude, au bord du trou du pivot, là où le modèle simplifie la pointe. Ailleurs, le plateau reste sous 60 environ. Sa limite élastique est de 240 à 276.',
+    'Pour ces 70 N·m, l’aluminium monte à 143 MPa au plus, au bord du trou du pivot, là où le modèle simplifie la pointe. Ailleurs, le plateau reste sous 60 environ. Sa limite élastique est d’au moins 240.',
     'Avec le vrai télescope, à 48°, le calcul donne 58 MPa sans vent, et environ 71 avec la rafale. Il reste un facteur 3 à 4, sans compter le serrage des pointes, absent de ce calcul.',
     'Ces pièces sont dimensionnées en raideur, et non en résistance.'],
     vis: 'Contraintes de von Mises en couleurs, point maximal désigné, barre 58 / 71 / 143 / 240 à 276.' },
   { id: 'accident', ch: 6, title: 'L’accident : 200 N au bout du tube', say: [
     'Reste l’accident : 150 N·m, ajoutés au poids du télescope.',
-    'La tige prend 2 600 N au plus, soit 129 MPa. Si le choc vient de côté, elle plie aussi : on estime 250 à 350 MPa, pour une limite de 640. Elle garde un facteur 2 avant de flamber.',
+    'La tige prend 2 600 N au plus. Si le choc vient de côté, elle plie aussi : on estime jusqu’à 350 MPa, pour une limite de 640. Elle garde un facteur 2 avant de flamber.',
     'Ce n’est pas elle qui cède. L’aluminium du plateau basculant et de l’étrier dépasse par endroits sa limite élastique, et les cônes sont marqués.',
     'La géométrie devrait retenir les pièces, avec peu de marge au pied des joues. Il faut ensuite démonter la base et tout contrôler. Ce cas est estimé, et non simulé.'],
-    vis: 'Télescope poussé. Trois barres : tige 300/640 dont 129 en traction, plateau 340/276, étrier 354/276. Zones marquées en rouge.' },
+    vis: 'Télescope poussé. Trois barres : tige 350/640, plateau 340/276, étrier 354/276. Zones marquées en rouge.' },
   // ------------------------------------------------------------------ 7. Fabrication et montage
   { id: 'pieces', ch: 7, title: 'Sept pièces, à tolérances larges', say: [
-    'Voici les sept pièces usinées. La plus grande mesure 98 mm. La tolérance générale est large, 0,2 à 0,3 mm en plus ou en moins. Les plans demandent 0,1 sur la position des trous, et des faces planes.',
+    'Voici les sept pièces usinées. La plus grande mesure 98 mm. La tolérance générale est large, 0,2 à 0,3 mm en plus ou en moins. À prix réduit, l’usineur ne lit pas les plans : c’est donc à nous de contrôler les trous et la planéité.',
     'Le plateau basculant est une simple plaque de 14 mm : c’est le maximum de l’offre d’usinage pour une pièce filetée. Il coûte environ 22 € hors taxes.',
     'Au prix normal, le site de l’usineur affiche 166 € hors taxes pour ces pièces. La base complète revient à environ 340 €, avec le port, les taxes et la visserie.'],
     vis: 'Les pièces usinées, une par une, avec leurs cotes hors tout.' },
@@ -194,18 +194,18 @@ export const SCRIPT = [
     vis: 'Étapes 10 et 11, puis pose sur le trépied, avec le centre de gravité qui dépasse.' },
   // ------------------------------------------------------------------ 8. Risques et essais
   { id: 'defaillances', ch: 8, title: 'Et si une pièce se desserre ?', say: [
-    'Si une seule pointe se desserre, le télescope ne tombe pas. Le plateau basculant n’a que 0,5 mm de jeu entre les joues, et la pointe ne quitte son cône qu’après 2,5 tours.',
+    'Si une seule pointe se desserre, le télescope ne tombe pas. Le plateau basculant n’a que 0,5 mm de jeu entre les joues, et la pointe ne quitte son cône qu’après deux tours.',
     'Les vis au pied des joues ne peuvent pas tomber, mais on ne les voit plus. On les contrôle avec une cale de 0,05 mm : elle ne doit pas passer sous les joues, du côté intérieur.',
     'Le point le plus sérieux est la tige : rien ne la double. Si son écrou se desserre, elle peut tourner avec la molette et sortir peu à peu de la barre, sans que rien ne paraisse anormal.',
-    'Son bout doit donc rester à fleur de la barre : à vérifier après la première nuit, à chaque saison, et avant de changer de latitude. Une goupille supprimerait ce risque. Elle n’est pas dessinée : dites si vous l’exigez.'],
+    'Son bout doit donc rester à fleur de la barre : à vérifier après la première nuit, à chaque saison, et avant de changer de latitude. Un écrou-frein au-dessus de la barre supprimerait ce risque. Il est proposé, mais pas encore dessiné.'],
     vis: 'Coupe : pointe qui recule ; pied de joue et cale ; tige qui se dévisse de la barre, 11 mm de filet.' },
   { id: 'bascule', ch: 8, title: 'Le premier danger : le trépied qui bascule', say: [
-    'Le premier danger n’est pas la rupture, c’est la chute. Avec 10,7 kg, un trépied carbone, dont les pieds sont sur un cercle de 950 mm, bascule pour 20 N, à 25 cm au-dessus de sa tête. Une rafale de 30 km/h pousse déjà avec 13 à 20 N.',
+    'Le premier danger n’est pas la rupture, c’est la chute. Avec 10,7 kg, un trépied carbone de taille moyenne bascule pour 20 N, à 25 cm au-dessus de sa tête. Un vent de 40 à 50 km/h pousse déjà avec 13 à 20 N.',
     'Il faut mettre un pied à l’opposé du pôle. Dans l’autre sens, 9 N suffisent.',
     'Avec un trépied en acier, plus large et plus lourd, il faut 34 N. Notre critère : si un pied s’allège avant 30 N au peson, on change de trépied, ou on le leste.'],
     vis: 'Vue de dessus : triangle des pieds, centre de gravité, bras de levier. Trois tableaux de poussée.' },
   { id: 'faibles', ch: 8, title: 'Les points faibles, dits clairement', say: [
-    'Voici ce qui reste discutable. Le frottement en azimut est supposé, et la vis d’azimut a du jeu. La raideur est 20 % sous l’objectif à 48°, jusqu’à 40 % à 20°, et une partie de ce chiffre est estimée à la main.',
+    'Voici ce qui reste discutable. Le frottement en azimut est supposé, et la vis d’azimut a du jeu. La raideur est 20 à 40 % sous l’objectif, selon la latitude, et une partie de ce chiffre est estimée à la main.',
     'Les rondelles Belleville de la molette sont guidées par le filet de la tige. En atelier, on préfère un guide lisse : il faudra surveiller l’apparition d’un point dur.',
     'Enfin, avec la rosée, l’aluminium se corrode au contact de l’acier : il faut des vis zinguées, sauf les vis pointeau, et une base gardée au sec.'],
     vis: 'Liste numérotée, avec pour chaque point ce qui le rend acceptable ou l’essai qui tranche.' },
@@ -216,12 +216,12 @@ export const SCRIPT = [
     vis: 'Tableau avant / après des sept défauts.' },
   { id: 'essais', ch: 8, title: 'Les essais, dans l’ordre', say: [
     'On fait ces essais dans l’ordre, et on s’arrête au premier qui échoue. D’abord la planéité, le frottement en azimut, et la course entière des deux axes, sans point dur.',
-    'Puis la charge : 1,5 fois le poids réel au-dessus de la base, puis 45 N·m en porte-à-faux, sur chacun des quatre côtés, sans personne dessous.',
+    'Puis la charge : 1,5 fois le poids réel au-dessus de la base, puis 45 N·m en porte-à-faux, sur chacun des quatre côtés. Pour cet essai, la base est vissée sur un établi, jamais sur son trépied. Et personne dessous.',
     'Enfin la raideur, au comparateur, et le basculement du trépied, avec le vrai télescope tenu à la main. Après un transport en voiture, on contrôle de nouveau les serrages et le frottement.'],
     vis: 'Liste d’essais avec critère chiffré, qui se coche.' },
   // ------------------------------------------------------------------ 9. Décision
   { id: 'synthese', ch: 9, title: 'Synthèse', say: [
-    'En résumé : en service, l’aluminium et la tige restent loin de leur limite. Les marges faibles sont dans les serrages : 1,4 aux pointes du pivot, 1,3 aux ressorts et au frottement d’azimut.',
+    'En résumé : en service, l’aluminium et la tige restent loin de leur limite. La vis d’azimut s’en approche seulement en bout de course. Les marges faibles sont dans les serrages : 1,4 aux pointes du pivot, 1,3 aux ressorts. Elles supposent une clé dynamométrique et des filets graissés.',
     'La base est moins raide que prévu, mais sans doute plus raide que les réducteurs qu’elle porte. En azimut, la vis perd environ 16 minutes d’arc quand on change de sens. Une fois le réglage fini, c’est le frottement qui tient.',
     'Les principales inconnues sont le frottement réel, la raideur réelle, et la tenue des serrages dans le temps.'],
     vis: 'Tableau : exigence, calcul, marge, à confirmer par quel essai.' },

@@ -9,7 +9,7 @@ Le film explique la [Polar Base Light](../../upgrades/polar-base-light/README.md
 |---|---|
 | Durée | ${at(F.total)}, ${F.chapters.length} chapitres, ${F.list.length} scènes |
 | Image | calculée à partir du modèle 3D de la base, 1280 x 720, 30 images/s |
-| Voix | voix de synthèse (Chatterbox, timbre de la voix « tom » de Piper) : celle de personne du projet |
+| Voix | voix de synthèse (Kyutai TTS 1.6B, voix 5790 du corpus CML-TTS, CC-BY 4.0) : celle de personne du projet |
 | Sous-titres | dans la vidéo, à activer dans le lecteur, et dans le fichier \`.srt\` |
 
 Ce fichier est écrit par \`sources/text.mjs\`. Le texte se corrige dans \`sources/app/script.js\`.
