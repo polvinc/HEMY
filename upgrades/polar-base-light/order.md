@@ -140,6 +140,8 @@ Search for the exact size: no shop link is known. Prices are estimates in EUR wi
 
 **Sum: about 76 EUR,** with 14 EUR for the shipping of two small orders.
 
+**Before you buy outside the European Union** (AliExpress for example): count the duty first. France asks 3 EUR of duty and 2 EUR of processing for **each category of goods in each parcel,** for orders up to 150 EUR ([French customs](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne), read on 26 December 2026). We put this whole list in a basket that day: 75 EUR with shipping, and about 45 EUR more for the duty, our estimate. The two parts that can still pay off there are the rod end PL-H09 and the needle bearings PL-H15, because our price for them is the highest of the list. Take the screws, the thin nuts and the threaded rod from a screw shop: they hold the telescope, and nothing proves the class of a screw sold without a brand.
+
 **Not in the sum:** three M6 screws for your tripod: [5 to 7 mm of thread](build.md#on-the-tripod) must go into PL-B01, never more than 8.
 
 **Next:** [Build the Polar Base Light](build.md).
