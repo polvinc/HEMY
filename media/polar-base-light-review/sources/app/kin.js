@@ -11,14 +11,15 @@ export function strut(lat) {              // length B-A, arm about the pivot, le
 export const perTurn = lat => P.PITCH / strut(lat).arm / D * 60;                    // arcmin for one turn of the altitude wheel
 export function latOf(L) { let a = 5, b = 85; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; strut(m).L > L ? a = m : b = m; } return (a + b) / 2; }
 export const rodOf = lat => (P.RODS.find(r => lat >= r[1] - .01 && lat <= r[2] + .01) || P.RODS[lat < 40 ? 2 : 0])[0];
-export function stops(rod) {              // latitudes of the two stops of a rod, as check_design.py
-  const s = P.RODS.find(r => r[0] === rod)[3], lo = latOf(P.YK.floor[0] - P.BAR.w + rod - 6.5), hi = latOf(P.YK_TOP + P.BAR.w + 5 + s); return [lo, hi];
+export function stops(rod) {              // latitudes of the two stops of a rod, as rod_stops() of params.py
+  const s = P.RODS.find(r => r[0] === rod)[3], lo = latOf(P.YK.floor[0] - P.BAR.w + rod - P.STOP_LOW), hi = latOf(P.YK_TOP + P.BAR.w + P.H6 + s); return [lo, hi];
 }
-// azimuth: distance from the hole of the west cheek to the axis of the rod end screw, for the plate turned by az (east = +)
+// azimuth, plate turned by az (east = +): middle of the hole of the west cheek (x, y), distance to the axis of the round nut, direction of the screw.
+// Screw and nut always stand on one line: the nut turns in the tripod plate
 export function azScrew(az) {
   const a = -az * D, hx = -(P.X_OUT + P.X_CHEEK) / 2, x = hx * Math.cos(a) - P.Y_AZ * Math.sin(a), y = hx * Math.sin(a) + P.Y_AZ * Math.cos(a);
-  const dx = x - P.X_PIN, dy = y - P.Y_AZ; return { d: Math.hypot(dx, dy), ang: Math.atan2(dy, dx) / D - 180, hx, x, y };   // ang: direction of screw and rod end, always the same axis; x, y: middle of the hole
+  const dx = P.X_PIN - x, dy = P.Y_NUT - y; return { d: Math.hypot(dx, dy), ang: Math.atan2(dy, dx) / D, hx, x, y };
 }
-export const knobTurns = az => (azScrew(az).d - azScrew(0).d) / P.PITCH;            // + = the screw comes out of the rod end
-export const ease = x => { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); };
+export const knobTurns = az => (azScrew(az).d - azScrew(0).d) / P.PITCH_AZ;      // turns of the azimuth wheel from the middle
+export const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
 export const lerp = (a, b, k) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : a + (b - a) * k;

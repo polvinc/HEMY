@@ -13,9 +13,11 @@ const mul = (...L) => L.reduce((a, b) => a.multiply(b), new M4());
 const basis = (x, y, z, o) => new M4().makeBasis(new V3(...x), new V3(...y), new V3(...z)).setPosition(...o);
 export const frameT = lat => { const c = Math.cos(lat * D), s = Math.sin(lat * D); return basis([-1, 0, 0], [0, -s, c], [0, c, s], [0, P.Y_P, P.Z_P]); };
 // colours: one for each rigid body
-export const COL = { fix: '#a9b1ba', rodend: '#c9535a', az: '#7fb48a', azs: '#2f62bd', tilt: '#e0805c', yoke: '#a48fd0', rod: '#d9a52f', wheel: '#2f62bd', pinion: '#e07b28', pulley: '#e07b28', steel: '#8b939c', spring: '#c06a1e', brass: '#cfa646', cloth: '#8a6d45' };
-export const REAL = p => { const n = p.name; return n.startsWith('PL-P07') || n.startsWith('PL-P04') ? '#e08a2a' : /^PL-P(08|09|1)/.test(n) ? '#2f9a72' : n.startsWith('PL-K01') ? '#2d3138' : n.startsWith('PL-K02') ? '#d0a83c' : n.startsWith('PL-K03') ? '#17191c' : n.startsWith('PL-K05') ? '#e8e6df' : n.startsWith('PL-B') ? '#c9ced5' : n.startsWith('PL-P') ? '#2b5cb0' : n.startsWith('PL-H13') ? COL.cloth : n.startsWith('PL-P15') ? COL.wheel : n.startsWith('PL-H12') ? COL.spring : n.startsWith('PL-H15') ? COL.brass : n.startsWith('PL-H09') ? '#d6d2c6' : COL.steel; };
-export const BODY = p => { const n = p.name; return n.startsWith('PL-H12') ? COL.spring : n.startsWith('PL-H15') ? '#e3c77c' : n.startsWith('PL-H13') ? COL.cloth : n.startsWith('PL-P15') ? COL.wheel : n.startsWith('PL-K01') ? '#3a4048' : n.startsWith('PL-K03') ? '#17191c' : /^PL-H(0[1-8]|1[016789])/.test(n) && (p.body !== 'azs' || n.startsWith('PL-H16')) && p.body !== 'wheel' && p.body !== 'rod' ? COL.steel : COL[p.body]; };
+export const COL = { fix: '#a9b1ba', nut: '#c9535a', az: '#7fb48a', azs: '#2f62bd', tilt: '#e0805c', yoke: '#a48fd0', rod: '#d9a52f', wheel: '#2f62bd', pinion: '#e07b28', pulley: '#e07b28', steel: '#8b939c', spring: '#c06a1e', brass: '#cfa646', cloth: '#8a6d45' };
+const is = (...q) => new RegExp('^PL-(' + q.join('|') + ')\\b');
+const SPRING = is('H12', 'H25'), BEARING = is('H15', 'H23', 'H27', 'H29', 'H30', 'H36', 'H24', 'H40'), CLOTH = is('H13'), MOTOR = is('K01'), BELT = is('K03', 'K24'), BRACKET = is('K21', 'K23'), SMALL = is('K02', 'K25'), WHEELS = is('H37', 'H41'), ALU = is('B\\d\\d'), PRINT = is('P\\d\\d');
+export const REAL = p => { const n = p.name; return ALU.test(n) ? '#c9ced5' : PRINT.test(n) ? '#e08a2a' : WHEELS.test(n) ? '#2b5cb0' : SPRING.test(n) ? COL.spring : CLOTH.test(n) ? COL.cloth : BEARING.test(n) || SMALL.test(n) ? COL.brass : MOTOR.test(n) ? '#2d3138' : BELT.test(n) ? '#17191c' : BRACKET.test(n) ? '#2f9a72' : COL.steel; };
+export const BODY = p => { const n = p.name; return SPRING.test(n) ? COL.spring : BEARING.test(n) ? '#e3c77c' : CLOTH.test(n) ? COL.cloth : MOTOR.test(n) ? '#3a4048' : BELT.test(n) ? '#17191c' : BRACKET.test(n) ? '#2f9a72' : /^PL-[HK]/.test(n) && ['fix', 'az', 'tilt', 'yoke'].includes(p.body) ? COL.steel : COL[p.body]; };
 
 export function world(canvas, model, mount, fes, SS = 2) {
   K.load(model.par);
@@ -25,7 +27,7 @@ export function world(canvas, model, mount, fes, SS = 2) {
   const pm = new T.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentRotation.set(Math.PI / 2, 0, 0); S.environmentIntensity = .5;
   const key = new T.DirectionalLight(0xffffff, 1.45), fill = new T.DirectionalLight(0xdfe8ff, .6), back = new T.DirectionalLight(0xffffff, .6); S.add(key, key.target, fill, fill.target, back, back.target);
   key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -.0004; key.shadow.normalBias = .25; key.shadow.radius = 5;
-  const bodies = {}; for (const b of ['fix', 'rodend', 'az', 'azs', 'tilt', 'yoke', 'rod', 'wheel', 'pinion', 'pulley', 'mf', 'mr', 'md', 'free']) { const g = new T.Group(); g.matrixAutoUpdate = false; bodies[b] = g; S.add(g); }
+  const bodies = {}; for (const b of ['fix', 'nut', 'az', 'azs', 'tilt', 'yoke', 'rod', 'wheel', 'pinion', 'pulley', 'mf', 'mr', 'md', 'free']) { const g = new T.Group(); g.matrixAutoUpdate = false; bodies[b] = g; S.add(g); }
   const plane = new T.Plane(new V3(-1, 0, 0), 0), planes = [plane], INK = new T.Color('#1b2530');
   const mat = {}, getMat = (c, o, cut) => { const k = c + '|' + o.toFixed(2) + '|' + cut; return mat[k] ||= new T.MeshStandardMaterial({ color: c, metalness: .08, roughness: .55, transparent: o < .995, opacity: o, depthWrite: o > .5, side: cut ? T.DoubleSide : T.FrontSide, clippingPlanes: cut ? planes : null, clipShadows: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }); };
   const lmat = {}, getLine = (c, w, o, cut) => { const k = [c, w, o.toFixed(2), cut].join('|'); if (lmat[k]) return lmat[k]; const m = lmat[k] = new LineMaterial({ color: new T.Color(c), linewidth: w * SS, transparent: true, opacity: o, clippingPlanes: cut ? planes : null }); m.resolution.set(1920 * SS, 1080 * SS); return m; };
@@ -64,8 +66,8 @@ export function world(canvas, model, mount, fes, SS = 2) {
     // frame S of the parts: x = X, w up along the rod, v north. build123d gives local y = z cross x
     const wt = s.wheel ?? (K.strut(48).L - q.L) / P.PITCH, zt = s.knob ?? K.knobTurns(az);
     bodies.fix.matrix.identity(); bodies.az.matrix.copy(a); bodies.tilt.matrix.copy(T_); bodies.yoke.matrix.copy(S_); bodies.rod.matrix.copy(mul(S_, tr(0, 0, q.L + (s.lift || 0)))); bodies.wheel.matrix.copy(mul(S_, tr(0, 0, s.wlift || 0), rz(wt * 360)));
-    bodies.azs.matrix.copy(mul(tr(zs.x, zs.y, P.Z_AZ), rz(zs.ang), tr(-zs.hx, 0, 0), rx(-zt * 360))); bodies.rodend.matrix.copy(mul(tr(P.X_PIN, P.Y_AZ, P.Z_AZ), rz(zs.ang)));
-    bodies.pinion.matrix.copy(mul(S_, tr(0, -P.C_ALT, 0), rz(-wt * 360 * 4.6))); bodies.pulley.matrix.copy(mul(a, tr(0, P.Y_AZM, P.Z_AZM), rx(-zt * 360 * 3)));
+    bodies.azs.matrix.copy(mul(tr(zs.x, zs.y, P.Z_AZ), rz(zs.ang), tr(-zs.hx, 0, 0), rx(-zt * 360))); bodies.nut.matrix.copy(mul(tr(P.X_PIN, P.Y_NUT, 0), rz(zs.ang)));
+    bodies.pinion.matrix.copy(mul(S_, tr(0, -P.C_ALT, 0), rz(wt * 360 * 60 / 16))); bodies.pulley.matrix.copy(mul(a, tr(0, P.Y_AZM, P.Z_AZM), rx(-zt * 360 * 3)));
     // mount: x_r, y_r, h -> x = -y_r... same matrix as in the pictures of the pages
     const c = Math.cos(lat * D), n = Math.sin(lat * D), M = new M4().set(0, -1, 0, 0, n, 0, c, P.Y_P + P.U_FL * c - P.S_RA * n, -c, 0, n, P.Z_P + P.U_FL * n + P.S_RA * c, 0, 0, 0, 1), F = mul(a, M, tr(0, 0, 27.5)); bodies.mf.matrix.copy(F); const ra = mul(F, rz(s.ra || 0)); bodies.mr.matrix.copy(ra); bodies.md.matrix.copy(mul(ra, tr(0, 0, 70), rx(s.dec || 0), tr(0, 0, -70)));
     bodies.free.matrix.identity(); return { lat, az };
@@ -80,17 +82,17 @@ export function world(canvas, model, mount, fes, SS = 2) {
   }
   W.pose = pose;
   W.draw = s => {
-    const { lat, az } = pose(s), rod = s.rod || K.rodOf(lat), cut = s.cut, cutOn = !!cut, zs = K.azScrew(az), lean = Math.tan((zs.ang + az) * D);
+    const { lat, az } = pose(s), rod = s.rod || K.rodOf(lat), cut = s.cut, cutOn = !!cut;
     if (cutOn) { plane.normal.set(...cut.n).negate(); plane.constant = cut.d; }                          // keeps the side n.x < d
     let order = 0; const base = s.base !== false;
     for (const p of parts) {
       let v = !!(base && (!p.rod || p.rod === rod) && (!p.kit || s.kit)); if (v && s.show) v = !!s.show(p); p.grp.visible = v; p.cap.visible = p.ol.visible = false; if (!v) continue;
-      const o = s.off ? s.off(p) : null; p.grp.matrix.identity(); if (/bearing azimuth/.test(p.name)) p.grp.matrix.setPosition(0, ((p.box[0][0] + p.box[1][0]) / 2 - zs.hx) * lean, 0);   // the two bearings slide on the cheek with the screw
+      const o = s.off ? s.off(p) : null; p.grp.matrix.identity();
       if (o) { const inv = new M4().extractRotation(bodies[p.body].matrix).invert(), d = new V3(...o).applyMatrix4(inv); p.grp.matrix.setPosition(d); }
       let c = (s.paint || BODY)(p), op = 1; if (c && typeof c === 'object') { op = c.o ?? 1; c = c.c; } c ||= '#c9ced5'; if (op < .02) { p.grp.visible = false; continue; }
-      const k = cutOn && (cut.on ? cut.on(p) : !/^PL-H(02|03|05|06|07|09|14|17|18|19)|^PL-K06/.test(p.name));
+      const k = cutOn && (cut.on ? cut.on(p) : !/^PL-H(03|05|06|07|14|17|18|19|28|34|35|39)|^PL-K(07|19|22|26)/.test(p.name));
       p.m.material = getMat(c, op, k); p.m.castShadow = op > .6; p.m.renderOrder = op < .995 ? 300 : 200; const lo = (s.lines ?? 1) * (op < .995 ? Math.min(1, op * 1.6) : 1); if (p.el) { p.el.visible = lo > .03; p.el.material = getLine('#1b2530', s.lw || 1.15, .85 * lo, k); p.el.renderOrder = 310; } if (p.hl) { p.hl.visible = lo > .03; p.hl.material = getLine('#1b2530', .8, .5 * lo, k); p.hl.renderOrder = 310; }
-      const kc = k && op > .99; p.sb.visible = p.sf.visible = kc; if (kc) { order++; p.sb.renderOrder = p.sf.renderOrder = order; p.cap.renderOrder = order + .5; p.cap.visible = true; p.cap.material = getCap(c, /^PL-H1[23]|PL-H04|PL-H11/.test(p.name) ? 0 : 1 + (p.idx * 7 + (p.body === 'az' ? 1 : 0)) % 2, op); }
+      const kc = k && op > .99; p.sb.visible = p.sf.visible = kc; if (kc) { order++; p.sb.renderOrder = p.sf.renderOrder = order; p.cap.renderOrder = order + .5; p.cap.visible = true; p.cap.material = getCap(c, /^PL-H1[23]|PL-H25|PL-H04|PL-H11/.test(p.name) ? 0 : 1 + (p.idx * 7 + (p.body === 'az' ? 1 : 0)) % 2, op); }
     }
     for (const b in bodies) bodies[b].matrixWorldNeedsUpdate = true; for (const p of parts) p.grp.matrixWorldNeedsUpdate = true;
     if (cutOn) { const n = new V3(...cut.n), pt = n.clone().multiplyScalar(cut.d), q = new T.Quaternion().setFromUnitVectors(new V3(0, 0, 1), n), m = new M4().compose(pt, q, new V3(1, 1, 1)); for (const p of parts) if (p.cap.visible) { p.cap.matrix.copy(m); p.cap.matrixWorldNeedsUpdate = true; outline(p, n, cut.d); } }

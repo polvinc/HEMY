@@ -2,8 +2,8 @@
 """The parts of the Polar Base Light for the 3D pictures of the review film: python export_model.py OUT.json
 
 Every part is written in the frame of the body that carries it, so that the film can move it with the equations of params.py:
-  fix   tripod plate and all that is screwed on it         rodend  rod end, turns on its screw
-  az    azimuth plate and cheeks, turns round Z            azs     azimuth screw and knob, turns round its own axis
+  fix   tripod plate and all that is screwed on it         nut     round nut of the azimuth screw, turns in the tripod plate
+  az    azimuth plate and cheeks, turns round Z            azs     azimuth screw and wheel, turns round its own axis
   tilt  tilt plate, frame T of params.py                   yoke    yoke and what does not turn in it, frame S
   rod   threaded rod and bar, frame S, moves along w       wheel   altitude wheel, its nuts and its clip, frame S, turns round w
 Python with build123d, as for cad/."""
@@ -95,9 +95,9 @@ def helix(d, z0, z1, pitch, ax="z", n=28):
     return np.repeat(q, 2, axis=0)[1:-1].astype("f4")
 
 
-def disc(z, flip, s):
+def disc(kind, z, flip, s):
     """a real disc spring, pressed by s, large edge down unless flip"""
-    De, Di, t, h0 = p.SPR["12.5x6.2x0.7"]
+    De, Di, t, h0 = p.SPR[kind]
     h = h0 - s
     q = [(De / 2, 0), (De / 2, t), (Di / 2, h + t), (Di / 2, h)]
     if flip:
@@ -105,15 +105,12 @@ def disc(z, flip, s):
     return bd.Pos(0, 0, z) * bd.revolve(bd.Plane.XZ * m.poly([(r, y, 0) for r, y in q]), bd.Axis.Z)
 
 
-def pile(kind):
-    """the springs of the three places, stacked as build.md says. z = 0 at the first edge"""
-    if kind == "hold":
-        s, h = p.S_SPR_HOLD, 1.7 - p.S_SPR_HOLD
-        q = [disc(i * h + j * 0.7, i == 1, s) for i in range(3) for j in range(2)]
-    else:
-        n, s = (p.N_SPR_ALT, p.S_SPR_ALT) if kind == "alt" else (p.N_SPR_AZ, p.S_SPR_AZ)
-        q = [disc(i * (1.0 - s), i % 2 == 0, s) for i in range(n)]
-    return q
+def pile(label):
+    """the springs of the four places, stacked as build.md says. z = 0 at the first edge"""
+    a, b = "12.5x6.2x0.7", "16x8.2x0.9"
+    kind, n, nest, s = (a, 3, 2, p.S_SPR_HOLD) if "hold" in label else (a, p.N_SPR_ALT, 1, p.S_SPR_ALT) if "altitude" in label else (b, p.N_SPR_AZ, 1, p.S_SPR_AZ) if "azimuth" in label else (a, p.N_SPR_P, 3, p.S_SPR_P)
+    t, h = p.SPR[kind][2], p.SPR[kind][3] - s
+    return [disc(kind, i * (h + t * nest) + j * t, i % 2 == 1, s) for i in range(n) for j in range(nest)]
 
 
 out = []
@@ -124,12 +121,10 @@ def put(shape, body, frame=None, rod=None, kit=0, thread=None):
     s = shape if frame is None else frame.inverse() * shape
     if "Disc springs" in label:                          # cones in place of the plain rings of the model
         c = s.bounding_box()
-        q = pile("hold" if "hold" in label else "alt" if "altitude" in label else "az")
-        at = bd.Pos(c.min.X, c.center().Y, c.center().Z) * bd.Rot(0, 90, 0) if "azimuth" in label else bd.Pos(c.center().X, c.center().Y, c.min.Z - (0 if "hold" in label else 0.1))
+        q, y = pile(label), c.center()
+        at = bd.Pos(c.min.X, y.Y, y.Z) * bd.Rot(0, 90, 0) if "azimuth" in label or "pivot" in label else bd.Pos(y.X, y.Y, c.min.Z - 0.1)
         if "azimuth" in label:
             at = bd.Pos(-0.1, 0, 0) * at
-        if "hold" in label:
-            at = bd.Pos(0, 0, -0.1) * at
         M = [(mesh(at * d), lines(at * d)) for d in q]
         n0 = np.cumsum([0] + [len(a[0][0]) for a in M])
         v, n, i, e = np.concatenate([a[0][0] for a in M]), np.concatenate([a[0][1] for a in M]), np.concatenate([a[0][2] + n0[j] for j, a in enumerate(M)]).astype("u4"), np.concatenate([a[1] for a in M])
@@ -148,29 +143,32 @@ m.TEETH = True
 T, S = m.frame_t(LAT), m.frame_s(LAT)
 L = p.strut(LAT)[0]
 SR = S * bd.Pos(0, 0, L)
-ROD = ("PL-B06", "PL-H14", "PL-H10 Nut M6 under", "PL-H16 Stop", "PL-H11 Washer M6 above", "PL-P05", "PL-P06")
-WHEEL = ("PL-P01", "PL-P04", "PL-H10 Nut M6 altitude", "PL-H17")
-AZS = ("PL-P02", "PL-H18", "PL-H16 Lock nut M6 azimuth", "PL-H12 Disc springs 12.5 azimuth")
-az_axis = bd.Pos(0, p.Y_AZ, p.Z_AZ)
-# the thread of the cone screws, drawn as a thin line, in the frame of the screw turned like in model.py
+ROD = ("PL-B06", "PL-H14", "PL-H10 Nut M6 under", "PL-H16", "PL-H11", "PL-P05", "PL-P06")
+WHEEL = ("PL-H37", "PL-H38", "PL-H39", "PL-H21", "PL-P04", "PL-H17", "PL-H12")
+AZS = ("PL-H18", "PL-H41", "PL-H39", "PL-H24 Bush SF-1 8 x 10 x 5 wheel", "PL-H31", "PL-H25")
+x, y, _, ang, _ = p.az_screw(0.0)
+hx = -(p.X_OUT + p.X_CHEEK) / 2
+az_axis = bd.Pos(x, y, p.Z_AZ) * bd.Rot(0, 0, ang) * bd.Pos(-hx, 0, 0)
+nut_axis = bd.Pos(p.X_PIN, p.Y_NUT, 0) * bd.Rot(0, 0, ang)
 for s, g in m.assembly(LAT, 0.0):
     n = s.label
-    if n.startswith("PL-H09"):
-        put(s, "rodend", bd.Pos(p.X_PIN, p.Y_AZ, p.Z_AZ))
+    if n.startswith("PL-H26") or n == "PL-H08 Thin nut M8 azimuth":
+        put(s, "nut", nut_axis)
     elif g == "fixed":
         put(s, "fix")
-    elif n.startswith(AZS):
+    elif g == "azimuth" and n.startswith(AZS):
         th = None
         if n.startswith("PL-H18"):
-            h = helix(6.02, 0, p.L_AZ - 0.5, 1.0)
-            th = np.c_[-p.X_OUT - p.AXK[2] + h[:, 2], h[:, 0], h[:, 1]].astype("f4")
+            h = helix(8.02, 0, p.L_AZ - 0.5, p.PITCH_AZ)
+            x0 = -p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["h"]
+            th = np.c_[x0 + h[:, 2], h[:, 0], h[:, 1]].astype("f4")
         put(s, "azs", az_axis, thread=th)
     elif g == "azimuth":
         put(s, "az")
     elif g == "tilt":
         put(s, "tilt", T)
     elif n.startswith(ROD):
-        if n.startswith(("PL-H14", "PL-H16", "PL-P05", "PL-H11")):
+        if n.startswith(("PL-H14", "PL-H16 Stop", "PL-P05", "PL-P06", "PL-H11 Washer M6 above")):
             continue
         put(s, "rod", SR)
     elif n.startswith(WHEEL):
@@ -180,32 +178,34 @@ for s, g in m.assembly(LAT, 0.0):
 # the three rods with their sleeves, frame of the bar (w = 0 on the axis of the bar)
 top = p.BAR["w"]
 for l, lo, hi, sl in p.RODS:
-    r = m.cyl(6, top - l, top)
+    r = m.cyl(6, top - l, top + p.ROD_TOP)
     r.label = f"PL-H14 Threaded rod M6 x {l:g}"
-    put(r, "rod", rod=l, thread=helix(6.02, top - l + 0.3, top - 0.2, 1.0))
-    q = bd.Pos(0, 0, top - l + 0.5) * (m.hexa(10, 0, 6) - m.cyl(6, -1, 9))
+    put(r, "rod", rod=l, thread=helix(6.02, top - l + 0.3, top + p.ROD_TOP - 0.2, 1.0))
+    q = bd.Pos(0, 0, top - l + 0.5) * m.nut(10, 6, p.H_LOCK)
     q.label = "PL-H16 Stop nut M6"
     put(q, "rod", rod=l)
     if sl:
-        zn = -p.BAR["w"] - 5.0
-        q = bd.Pos(0, 0, zn - sl) * m.p05(sl)
-        q.label = m.p05(sl).label
+        zn = -p.BAR["w"] - p.H6
+        q = m.p05(sl)
+        t = q.label
+        q = bd.Pos(0, 0, zn - sl) * q
+        q.label = t
         put(q, "rod", rod=l)
-        q = m.cyl(12, zn - p.H_WASH, zn) - m.cyl(6.4, zn - 5, zn + 5)
+        q = m.ring(12, 6.4, zn - p.H_WASH, zn)
         q.label = "PL-H11 Washer M6 above the stop sleeve"
         put(q, "rod", rod=l)
 # the motor kit
 for s, g in k.assembly(LAT, 0.0):
     n = s.label
-    if n.startswith(("PL-P07", "PL-K06")):
+    if n == "PL-K02 Pulley GT2 16 teeth altitude":
         put(s, "pinion", S * bd.Pos(0, -k.C_ALT, 0), kit=1)
     elif g == "alt":
         put(s, "yoke", S, kit=1)
     elif n.startswith("PL-K02"):
-        put(s, "pulley", bd.Pos(0, k.Y_AZM, k.Z_AZM), kit=1)
+        put(s, "pulley", bd.Pos(0, p.AZM["y"], p.AZM["z"]), kit=1)
     else:
         put(s, "az", kit=1)
-par = {q: getattr(p, q) for q in ("Y_P", "Z_P", "Y_B", "Z_B", "N_A", "S_RA", "T_TILT", "U_FL", "X_PIN", "Y_AZ", "Z_AZ", "X_OUT", "X_CHEEK", "X_TILT", "WIN", "H_PACK", "YK", "BAR", "HOLD", "RODS", "AXK", "L_AZ", "ROD", "Z_WHEEL", "R_WHEEL", "R_KNOB", "Z_NUT2", "N_SPR_ALT", "S_SPR_ALT", "H_WASH", "T_FILM", "PITCH", "FLANGE", "Z1", "Z2", "T_B01", "R_CLIP", "T_CLIP")}
-par.update(C_ALT=k.C_ALT, Y_AZM=k.Y_AZM, Z_AZM=k.Z_AZM, YK_TOP=p.YK_TOP)
+par = {q: getattr(p, q) for q in ("Y_P", "Z_P", "Y_B", "Z_B", "N_A", "S_RA", "T_TILT", "U_FL", "X_PIN", "Y_AZ", "Z_AZ", "Y_NUT", "X_OUT", "X_CHEEK", "X_TILT", "WIN", "YK", "BAR", "HOLD", "RODS", "L_AZ", "ROD_TOP", "STOP_LOW", "H6", "PITCH", "PITCH_AZ", "FLANGE", "RIM", "Z1", "Z2", "T_B01", "YK_TOP")}
+par.update(C_ALT=k.C_ALT, Y_AZM=p.AZM["y"], Z_AZM=p.AZM["z"])
 json.dump(dict(par=par, parts=out), open(sys.argv[1], "w"), separators=(",", ":"))
 print(len(out), "parts", round(os.path.getsize(sys.argv[1]) / 1e6, 1), "MB")

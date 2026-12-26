@@ -95,7 +95,7 @@ def main():
     wav, meta, sub = base + ".wav.tmp", base + ".meta.tmp", base + ".srt"
     track.tofile(wav)
     open(sub, "w").write("\n".join(f"{i + 1}\n{stamp(a)} --> {stamp(b)}\n{t}\n" for i, (a, b, t) in enumerate(srt)))
-    m = [";FFMETADATA1", "title=Polar Base Light : revue de conception", "comment=Base calculée, jamais construite. Voix de synthèse.", "language=fra"]
+    m = [";FFMETADATA1", "title=Polar Base Light : relecture de conception", "comment=Base calculée, jamais construite. Voix de synthèse.", "language=fra"]
     for c in film["chapters"]:
         L = [s for s in film["list"] if s["ch"] == c["n"]]
         if L:
@@ -104,7 +104,7 @@ def main():
     ff = ["ffmpeg", "-y", "-loglevel", "error"]
     af = "highpass=f=60,acompressor=threshold=-20dB:ratio=2:attack=8:release=160,loudnorm=I=-16:TP=-1.5:LRA=9"
     src = ["-i", picture, "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", wav, "-i", sub, "-i", meta, "-map", "0:v", "-map", "1:a", "-map", "2:s", "-map_metadata", "3", "-map_chapters", "3"]
-    tail = ["-c:a", "aac", "-b:a", "128k", "-ar", str(SR), "-c:s", "mov_text", "-metadata:s:s:0", "language=fra", "-metadata:s:a:0", "language=fra", "-movflags", "+faststart", "-shortest"]
+    tail = ["-c:a", "aac", "-b:a", "128k", "-ar", str(SR), "-c:s", "mov_text", "-metadata:s:s:0", "language=fra", "-metadata:s:a:0", "language=fra", "-movflags", "+faststart", "-t", f"{film['total']:.3f}"]
     subprocess.run(ff + src + ["-c:v", "copy", "-af", af] + tail + [out], check=True)
     os.unlink(wav), os.unlink(meta)
     print(out, f"{film['total']:.1f} s, {len(srt)} subtitles")

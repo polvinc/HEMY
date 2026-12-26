@@ -13,7 +13,7 @@ const NUM = '(\\d{1,3}(?:\\s\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?)', END = '(?![\\w�
 export function speak(t) {
   let s = t.replace(/[\u202f\u00a0]/g, ' ');
   const R = (re, f) => { s = s.replace(new RegExp(re, 'g'), f); };
-  s = s.replace(/par N·m/g, 'par newtonne-mètre').replace(/ISO 2768-m/g, 'ISO vingt-sept soixante-huit, classe moyenne').replace(/\b6061\b/g, 'soixante soixante et un').replace(/\bPTFE\b/g, 'téflon').replace(/\bHEMY\b/g, 'Hémi').replace(/\bM(\d+)\b/g, (_, a) => 'aime ' + words(+a));
+  s = s.replace(/par N·m/g, 'par newtonne-mètre').replace(/\b3D\b/g, 'trois dé').replace(/ISO 2768-m/g, 'ISO vingt-sept soixante-huit, classe moyenne').replace(/\b6061\b/g, 'soixante soixante et un').replace(/\bPTFE\b/g, 'téflon').replace(/\bHEMY\b/g, 'Hémi').replace(/\bM(\d+)\b/g, (_, a) => 'aime ' + words(+a));
   R(`0,(\\d+) à 0,(\\d+) mm${END}`, (_, a, b) => `${a.length === b.length ? words(+a) : tenths('0,' + a, '')} à ${tenths('0,' + b, ' de millimètre')}`);
   R(`0,06 à 0,12`, () => 'six à douze centièmes');
   R(`0,5 mm${END}`, () => 'un demi-millimètre'); R(`(0,\\d+) mm${END}`, (_, a) => tenths(a, ' de millimètre')); R(`0,5 m${END}`, () => 'cinquante centimètres'); R(`(0,\\d+) tour${END}`, (_, a) => tenths(a, ' de tour')); R(`demandent 0,1${END}`, () => 'demandent un dixième');

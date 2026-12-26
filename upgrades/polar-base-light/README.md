@@ -42,6 +42,8 @@ The same mount on both bases, at the same scale.
 | **Fits with** | The v2.0 flange, and better the flange of the Power kit: [two more screws](#will-it-fit). Counterweight kit: not checked |
 | **Work** | Medium to hard (our judgement): you drill two stainless screws right through, saw, file, tap a few threads and glue bearing rings. Then 11 steps and the tests |
 
+**In pictures:** [presentation of the base](presentation.pdf), 8 pages.
+
 **Next:** 1. [Order the parts](order.md). 2. [Build and check](build.md). 3. [Use](use.md). **You want the [motors](motors/README.md) one day?** Read their page before you build: two small things are much easier now.
 
 > [!WARNING]
@@ -58,7 +60,7 @@ The same mount on both bases, at the same scale.
 <img src="pictures/section.png" width="900" alt="Section of the base with the name of each part">
 
 - **Altitude pivot.** The tilt plate turns between two screws with a cone point, near the ground. Springs pull the two cones together, so there is no play. A steel shaft goes through both screws and the plate: if a cone got loose, the shaft would still carry it.
-- **Altitude.** The other end of the tilt plate hangs on a threaded rod M6 that does not turn. The altitude wheel is a bought pulley with a nut in its middle. It turns in the window of the yoke, between two needle bearings. A second nut turns with it, and springs push the two apart: the play of the thread and of the bearings is gone, in both directions.
+- **Altitude.** The other end of the tilt plate hangs on a threaded rod M6 that does not turn. The altitude wheel is a bought pulley with a nut in its middle. It turns in the window of the yoke, between two needle bearings. A second nut turns with it, and springs between this nut and the upper bearing push it down: the play of the thread and of the bearings is gone, in both directions.
 - **Azimuth.** The azimuth plate turns round a ball bearing and slides on four pieces of PTFE tape. Three screws with disc springs press it down. An M8 screw with the azimuth wheel pushes it round. It screws into a round nut that turns in the tripod plate, so the screw never bends.
 - **Play.** No part has a tight fit. Cones, springs, a clamp and glue take out the play. So any shop can make the parts.
 

@@ -19,6 +19,7 @@ These files make every part, the STEP and STL files, and the drawings. You need 
 | `check_motors.py LAT AZ [ROD]` | The motor kit on the base: overlaps, room for the telescope |
 | `calc_motors.py` | Torque in hand, speed, and what happens when a motor runs into a stop |
 | `fe_study.py` | The finite element study of the stiffness: writes the model and its loads, reads the results. The program that solves it is named in its first lines |
+| `presentation/` | Text and script of the [presentation in pictures](../presentation.pdf): `python3 presentation/make.py` |
 | `mass.py` | Mass and size. `mass.py motors`: with the motor kit |
 | `export.py` | Writes `step/` and `stl/` |
 | `drawings.py`, `sheet.py` | Writes `drawings/`. `sheet.py` is the drawing engine of the Polar Base |

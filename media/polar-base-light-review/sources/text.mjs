@@ -1,7 +1,7 @@
 // node text.mjs FILM.json OUT.md : the words of the film, with the time of each scene
 import fs from 'fs'; import { SCRIPT } from './app/script.js';
 const F = JSON.parse(fs.readFileSync(process.argv[2])), at = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, by = Object.fromEntries(F.list.map(s => [s.id, s]));
-let o = `# Polar Base Light : revue de conception, le texte du film
+let o = `# Polar Base Light : relecture de conception, le texte du film
 
 Le film explique la [Polar Base Light](../../upgrades/polar-base-light/README.md) à la personne qui doit vérifier cette conception. **Base calculée, jamais construite :** aucun chiffre n’est mesuré.
 
