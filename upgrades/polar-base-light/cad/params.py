@@ -12,27 +12,29 @@ FRAME T (tilts)  origin on the altitude pivot axis P. x = -X. u along the RA axi
 FRAME S (strut)  origin on the axis B of the yoke. x = X. w along the threaded rod, up. v across it, north side.
                  world: Y = Y_B + v cos(a) + w sin(a) ;  Z = Z_B - v sin(a) + w cos(a) ;  a = lean of the rod
 
-Altitude drive: the threaded rod M6 hangs on the tilt plate and does not turn. The hand wheel is a bought GT2 pulley of 60 teeth, fixed on a
-round nut M6 with two set screws. It turns in the window of the yoke between two needle bearings. A second, thin nut turns with the pulley: a
-slotted plate holds it. Disc springs between this nut and the upper bearing take out the play of the thread and of the bearings.
-Altitude pivot: a screw M6 goes through both cheeks and the tilt plate, inside two drilled cone point screws M12. Disc springs under its head
-press the two cones into the tilt plate. If a cone failed, the screw would still hold the plate.
-Azimuth centre: a ball bearing glued in the azimuth plate, on a bearing inner ring glued in the tripod plate.
+Altitude drive: the threaded rod M6 hangs on the tilt plate and does not turn. The hand wheel is a bought GT2 pulley of 60 teeth. Its bore is
+tapped M6, so it is the nut. It turns in the window of the yoke between two needle bearings. A second, thin nut turns with the pulley: a printed
+clip on the hub of the pulley holds it. Disc springs between this nut and the upper bearing take out the play of the thread and of the bearings.
+Altitude pivot: two shoulder screws, tight in the tilt plate, turn in two plain bushes with PTFE. A slit in each cheek and a small screw close
+the hole round the bush: no play. A shim ring on each side sets the plate between the cheeks.
+Azimuth centre: a thin ball bearing on a boss of the tripod plate. Small screws with washers hold its two rings: no glue.
 Azimuth drive: a hexagon screw M8 turns with the hand wheel, a bought GT2 pulley of 48 teeth, outside the west cheek. The cheek holds it between
-two thrust bearings, with disc springs under a lock nut. It screws into a bought barrel nut that turns in a clamped hole of the tripod plate.
+two thrust bearings, with disc springs under a lock nut. It screws into a bought barrel nut that turns in a plain bush, in a clamped hole of the
+tripod plate.
 
-Rules of the parts: made for the low-price offer of JLCCNC (read on 25 December 2026): 6061, general tolerance ISO 2768-m, NO tight
-fit; at most 100 x 90 x 55 mm with side holes, 200 x 200 x 15 mm without; coarse metric threads only, never in a part thicker than
-14 mm; inside corners R0.75 or more. So every seat of a bearing is FIT wider than the bearing, and glue or a clamp closes it.
+Rules of the parts: 6061, general tolerance ISO 2768-m, NO tight fit. Every seat of a bearing or a bush is FIT wider than the bought part, and a
+clamp or screws hold it: no glue anywhere. Inside corners R0.75 or more. For the low-price offer of JLCCNC (read on 25 December 2026) also: at
+most 100 x 90 x 55 mm with side holes, 200 x 200 x 15 mm without; coarse metric threads only, never in a part thicker than 14 mm. Only PL-B01
+breaks this last rule: a thread 3/8"-16 through its boss.
 """
 import math
 
 # ---------------------------------------------------------------- 1. ranges
-LAT = (20.0, 65.0)
+LAT = (30.5, 60.5)
 AZ = 6.0            # deg each side. Metal stops at 6.5 (6.6 with a real screw of 5.9 mm): ends of the slots of B02 on the hold-down screws
-TAP = {"M3": 2.5, "M4": 3.3, "M5": 4.2, "M6": 5.0, "M8": 6.8, "M12": 10.2}
+TAP = {"M3": 2.5, "M4": 3.3, "M5": 4.2, "M6": 5.0, "M8": 6.8, "3/8": 8.0}     # 3/8"-16 UNC: the screw of the tripod
 PITCH, PITCH_AZ = 1.0, 1.25  # M6 altitude, M8 azimuth
-FIT = 0.1                    # every seat that is glued or clamped is this much wider than the bought part in it
+FIT = 0.1                    # every seat is this much wider than the bought part in it
 
 # ---------------------------------------------------------------- 2. main points
 Y_P, Z_P = 27.0, 47.0        # altitude pivot
@@ -47,94 +49,99 @@ RIM = ((-26.87, 0.0), (19.5, -13.0))
 
 # ---------------------------------------------------------------- 3. heights
 T_B01, T_B02 = 10.0, 8.0     # two flat plates
-T_FILM, W_TAPE = 0.14, 20.0  # self-adhesive glass cloth coated with PTFE, on B01: thickness (0.13 to 0.14), width
-TAPE = (("NE", 1, 18.0, 40.0), ("NW", -1, 18.0, 40.0), ("SE", 1, -29.0, -14.0), ("SW", -1, -29.0, -14.0))   # four pieces: side, Y from, to
+T_FILM, W_TAPE = 0.14, 20.0  # glass cloth coated with PTFE between B01 and B02, cut with scissors, no glue: thickness (0.13 to 0.14). Width of a pad
+RELIEF = 0.3                 # it presses only on four raised pads of B01: the rest of the face is this much lower
+TAPE = (("NE", 1, 18.0, 37.2), ("NW", -1, 18.0, 37.2), ("SE", 1, -29.0, -14.0), ("SW", -1, -29.0, -14.0))   # the four pads: side, Y from, to
 Z1 = T_B01 + T_FILM          # under side of B02
 Z2 = Z1 + T_B02              # its top, the cheeks stand here
 
 # ---------------------------------------------------------------- 4. widths
 T_CHEEK = 10.0
-X_TILT = 35.0                # half width of the tilt plate at the pivots
-GAP = 0.5
+X_TILT = 34.5                # half width of the tilt plate at the pivots
+GAP = 1.0                    # one shim ring 10 x 16 x 1 on each side
 X_CHEEK = X_TILT + GAP       # inner face of the cheeks
 X_OUT = X_CHEEK + T_CHEEK    # 45.5
 X_PLATE = 48.5               # half width of the two plates: metal round the counterbores of B02
 X_FOOT = X_CHEEK + T_CHEEK / 2
-Y_FOOT = (-26.0, 3.0, 28.0)  # M6 x 16 low head, from below through B02 into the cheeks
-H_FOOT, F_FOOT, L_FOOT = 17.0, 14.0, 16.0   # depth of these holes, full thread at least (a tap with a lead of 3 threads), length of the screws
+Y_FOOT = (-26.0, 3.0, 18.0)  # M6 x 12 low head, from below through B02 into the cheeks. The last one stays clear of the slit of the pivot
+H_FOOT, F_FOOT, L_FOOT = 13.2, 10.2, 12.0   # depth of these holes, full thread at least (a tap with a lead of 3 threads), length of the screws
 C_FOOT = 4.6                 # counterbore of B02 for their heads
 TIP = 2.6                    # the point of a set screw M8 (90 deg, flat of 2 mm) goes this deep into its seat
-L_CONE, L_CONE_W = 20.0, 18.0   # the four cone point screws M8. The one of the yoke on the west side is ground to 18: the azimuth wheel is near
+L_CONE, L_CONE_W = 20.0, 20.0   # the four cone point screws M8: length, and length of the one of the yoke on the west side
 SEAT = (4.5, 7.2)            # their seat: plain hole, chamfer 45 deg to this diameter
 SEAT_M = 5.0                 # its depth
-R_P, R_B = 8.5, 8.0          # outline of the cheek round the pivot and round the yoke axis. 10 at the pivot: the flange PW-01 would touch it
+R_P, R_B = 8.5, 8.0          # outline of the cheek round the pivot and round the yoke axis. With 10 at the pivot, the flange PW-01 would touch it
 R_LEG = 2.0                  # inside corner between the leg of the cheek and its foot: 1.3 mm clear of the edge of B02
 
 # ---------------------------------------------------------------- 5. tripod side
 R_TRI, A_TRI = 30.0, (30.0, 150.0, 270.0)              # 3 x M6 for the tripod
 HOLD = ((0.0, 31.0), (-26.0, -3.0), (26.0, -3.0))      # 3 x M6 hold-down screws with springs
-Y_N, Y_S = 40.0, -29.0                                 # north and south edge of B01
-X_TONGUE, Y_TONGUE, R_PLATE = 18.0, -53.0, 5.0         # its tongue for the azimuth nut; outside corners
+Y_N, Y_S = 37.2, -29.0                                 # north edge of B01 and B02, south edge of B01
+X_TONGUE, Y_TONGUE, R_PLATE = 18.0, -52.8, 5.0         # its tongue for the azimuth nut; outside corners
 Y_EAR = -32.8                                          # south end of B02 under the legs of the cheeks: 0.2 mm clear of the needle bearing
-NUT38 = (14.29, 8.5, 16.5)   # 3/8"-16 hexagon nut: across flats, height, across corners
-Z_NUT38 = 3.0                # metal under this nut
-RING_C, Z_RING_C = (20.0, 25.0, 16.0), 5.0             # needle bearing inner ring in the centre of B01: bore, outside, height; it stands on this level
-BALL, Z_BALL = (25.0, 37.0, 7.0), Z1 + 0.5             # ball bearing 6805-2RS in B02, on this ring
+# centre: a boss of B01, with the thread 3/8"-16 for the screw of the tripod right through it. The ball bearing sits on its ledge
+BOSS = dict(d=24.9, top=16.4, ledge=27.4, r=9.9)   # outside, top, outside of the ledge, circle of the three M3 on its top that hold the inner ring
+BALL, Z_BALL = (25.0, 32.0, 4.0), Z1 + 2.5         # ball bearing 6705-2RS: bore, outside, height; it stands on this level
+LIP = 29.6                   # opening of B02 above the bearing: its outer ring lies against this edge
+CLAMP_B = dict(r=18.2, a=(90.0, 210.0, 330.0), d=7.6, more=0.1)   # three M3 from below hold its outer ring: circle, angles, pocket for the washer
 D_PLAIN = 7.0                # plain hole for M6. Never 6.8: the shop reads 6.8 as a thread M8
 W_SLOT = 7.6
 # openings, half of them: the other half is the mirror image
-WINDOWS_B01 = (((10.0, 34.0), (10.0, 16.0), (17.0, 16.0), (31.5, 27.0), (31.5, 34.0)), ((9.5, -24.5), (9.5, -16.5), (17.0, -10.8), (31.0, -10.8), (31.0, -24.5)))
-WINDOW_B02 = ((13.0, 34.5), (13.0, 21.0), (23.5, 8.8), (31.0, 8.8), (31.0, 34.5))
+WINDOWS_B01 = (((10.0, 33.0), (10.0, 17.0), (17.0, 17.0), (31.5, 26.6), (31.5, 33.0)), ((9.5, -24.5), (9.5, -16.5), (17.0, -10.8), (31.0, -10.8), (31.0, -24.5)))
+WINDOW_B02 = ((13.0, 33.0), (13.0, 21.0), (23.5, 8.8), (31.0, 8.8), (31.0, 33.0))
 
 # ---------------------------------------------------------------- 6. drives
 AF6, H6, C6 = 10.0, 5.0, 11.55           # M6 nut DIN 934: flats, height, corners
 H_THIN = 3.2                             # thin nut M6 ISO 4035
 AXK = (6.0, 19.0, 4.0)                   # AXK0619 + 2 AS0619: bore, outside, height
-AXK8 = (8.0, 21.0, 5.0)                  # AXK0821 + THREE AS0821: the azimuth wheel stays clear of the nut of the yoke screw
+AXK8 = (8.0, 21.0, 4.0)                  # AXK0821 + THREE AS0821: the azimuth wheel stays clear of the nut of the yoke screw
 F816 = (8.0, 16.0, 5.0)                  # ball thrust bearing F8-16M
 SPR = {"12.5x6.2x0.7": (12.5, 6.2, 0.7, 0.30), "16x8.2x0.9": (16.0, 8.2, 0.9, 0.35)}     # disc springs: outside, bore, thickness, free cone height
 H_WASH = 1.6                             # washer M6
 S_SPR_HOLD = 0.13                        # hold-down: 3 nested pairs of 12.5 on each screw, each pressed by this: 0.4 turn
-# bought GT2 pulleys without hub: teeth, outside, flange, height, tooth face, bore. The flanges are assumed
-WHEEL_ALT = dict(z=60, od=37.72, flange=42.0, h=11.0, slot=7.0, bore=10.0)
-WHEEL_AZ = dict(z=48, od=30.07, flange=34.4, h=11.0, slot=7.0, bore=10.0)
+# bought GT2 pulleys: teeth, outside, flange, height of the toothed part, tooth face, bore, hub: outside, height. Flanges and hubs are assumed
+WHEEL_ALT = dict(z=60, od=37.72, flange=44.0, h=10.0, slot=7.0, bore=5.0, hub=20.0, hh=7.0)
+WHEEL_AZ = dict(z=48, od=30.07, flange=35.0, h=10.0, slot=7.0, bore=8.0, hub=20.0, hh=7.0)
 # altitude
 N_SPR_ALT, FLATS_ALT = 3, 3              # disc springs 12.5 in series; the thin nut turned by this many flats past the first touch: about 500 N
 S_SPR_ALT = FLATS_ALT / 6 * PITCH / N_SPR_ALT
-YK = dict(x=X_TILT - 0.3, v=9.0, floor=(-7.5, 2.0), ceil=5.0, win=25.0, r=5.0, c=2.0)   # yoke B05, frame S: half length x, half width v, floor, ceiling
+YK = dict(x=X_CHEEK - 0.8, v=9.0, floor=(-7.5, 2.0), ceil=5.0, win=25.0, r=5.0, c=2.0)   # yoke B05, frame S: half length x, half width v, floor, ceiling
 # thickness, half width of the window, its corners, chamfer 45 deg on the four outer edges
-WIN = 25.9                               # window of the yoke, floor to ceiling
+D_FLOOR = 6.6                            # hole of the rod in the floor of the yoke
+WIN = 32.0                               # window of the yoke, floor to ceiling
 YK_TOP = YK["floor"][1] + WIN + YK["ceil"]
-D_BUSH = 8.0                             # bush 6 x 8 x 8 for the rod in the floor of the yoke
-L_NUT = 10.0                             # round nut M6, 10 across, 10 long
-T_FORK, R_FORK = 4.0, 14.0               # slotted plate P04 on the pulley: thickness, radius of its two screws M3 x 8
-W_PUL = YK["floor"][1] + AXK[2]          # under side of the pulley and of its round nut
+H_CLIP = 4.2                             # clip P04: so far above the hub of the pulley
+W_PUL = YK["floor"][1] + AXK[2]          # under side of the pulley
 W_BELT = W_PUL + WHEEL_ALT["h"] / 2
 W_CEIL = YK["floor"][1] + WIN
+W_HUB = W_PUL + WHEEL_ALT["h"] + WHEEL_ALT["hh"]
 W_THIN = W_CEIL - AXK[2] - N_SPR_ALT * (1.0 - S_SPR_ALT) - H_THIN       # under side of the thin nut when the springs are set
 YOKE_M5 = dict(x=10.0, w=-2.9, l=12.0)   # two threads M5 through the south face into the floor, made at home with the motor bracket as a template
 # bar B06 at joint A: half x, half v, half w. The threaded rod M6 is screwed through it, with a nut below and a self-locking nut on top
 BAR = dict(x=13.0, v=6.0, w=6.0)
 N_FORK, X_FORK = 63.0, 13.8              # bottom of the fork of the tilt plate, half width of its slot
 X_EAR = 26.0                             # outside of the ears of the tilt plate
-# altitude pivot
-D_SHAFT, D_SHAFT_HOLE = 6.0, 6.6         # screw M6 x 130, sawn to 125
-L_SHAFT = 125.0
-SEAT12 = (11.0, 2.2)                     # cone seat in the tilt plate: diameter, depth
-SET12, L12, D_SET12 = 4.0, 25.0, 6.5     # cone point screw M12 x 25: how deep the point goes, length, hole drilled through it
-N_SPR_P, S_SPR_P = 2, 0.25               # two piles of three nested disc springs 12.5 under the head of the shaft, each spring pressed by this: 3 flats
-H_SPR_P = N_SPR_P * (0.7 * 3 + 0.3 - S_SPR_P)
+# altitude pivot. Shoulder screw ISO 7379, class 12.9: shoulder, its length, head, its height, thread M8 long; bush SF-1 10 x 12 x 10: outside
+PIV = dict(d=10.0, l=12.0, dk=16.0, k=7.0, b=13.0, bush=12.0)
+H_PIV = 17.0                             # threads M8 for them in the tilt plate: this deep
+X_BUSH = X_CHEEK + T_CHEEK / 2           # middle of the bush in the cheek
+# the cheek clamps the bush: a straight slit below the hole, width; height of the clamp screw M4; under side of the finger. Nothing below the finger,
+# so the slit is short and open. A slit with a closed end would not clamp
+SLIT = dict(w=3.0, zm=37.9, low=33.0)
+N_EDGE = -8.5                            # end of the tilt plate behind the pivot
 # azimuth, screw parallel to X
 Y_AZ, Z_AZ = -43.35, 20.3                # hole of the cheek
 X_PIN, Y_NUT = 0.0, -43.5                # axis of the barrel nut in the tripod plate
+D_BN = 14.0                              # bush SF-1 12 x 14 x 10 round the barrel nut, in the clamped hole
 D_NUT, H_NUT = 12.0, (0.3, 26.5)         # barrel nut M8, 12 x 40, sawn to 26.2: from, to
-RING_N = (12.0, 16.0, 13.0)              # needle bearing inner ring round it: bore, outside, height
-X_CL, Y_CL = 13.0, -43.5                 # clamp screw M4 x 20, countersunk, along Y in the tongue; saw cut at this Y
-X_LOCK, H_LOCK8 = 5.0, 4.0               # flat filed on the barrel nut, thin nut M8 on it
+X_CL, Y_CL, Z_CL = 12.5, -43.5, 4.8      # clamp screw M4 x 16, along Y in the tongue; slit of W_CL at this Y
+W_CL = 2.0
+NOTCH = (7.0, -48.8, 2.0)                # corner of the tongue cut away for the head of this screw: from X, up to Y, inside radius. Without it, the
+# stop nut of the rod touches the head near 60 deg of latitude, with the base turned to the end
 N_SPR_AZ, S_SPR_AZ = 2, 0.167            # disc springs 16 in series, each pressed by this: 1.6 flats of the lock nut
-L_AZ, K8 = 80.0, 5.3                     # hexagon screw M8 x 80, full thread; height of its head
-# two threads M4 in each cheek for the plate of the azimuth motor (motors.py): a bought plate, 32.55 and 52.55 mm from the motor axis
-AZM = dict(y=17.43, z=27.0, phi=72.0, holes=((10.0, 32.55), (0.0, 52.55)))
+L_AZ, K8 = 90.0, 5.3                     # hexagon screw M8 x 90, full thread; height of its head
+# three threads M4 in each cheek for the plate of the azimuth motor (motors.py): a bought plate, 32.55 and 52.55 mm from the motor axis
+AZM = dict(y=17.43, z=27.0, phi=72.0, holes=((10.0, 32.55), (0.0, 52.55), (-10.0, 32.55)))
 
 
 def azm_point(a, b):
@@ -178,24 +185,31 @@ def slot_length(x, y):
     return W_SLOT - 1.0 + 2 * math.hypot(x, y) * math.sin(math.radians(AZ))
 
 
-# threaded rod: length below the top face of the bar B06, from latitude, to latitude, length of the stop sleeve P05 or P06. This length is the
-# name of the rod; the rod is sawn ROD_TOP longer: 96, 113 and 133 mm. Without the sleeve, the tip of the two longer rods
-# would reach the tripod before the nut under the bar reaches the yoke. 19.5 also stops the plate at 51.2 deg, before the altitude motor of
-# the motor kit can come near the telescope
-RODS = ((87.0, 49.4, 65.1, 0.0), (104.0, 36.1, 50.9, 19.5), (124.0, 20.0, 38.2, 36.0))
+# threaded rod: length below the top face of the bar B06, from latitude, to latitude, height of the stop sleeve with its washer. This length is the
+# name of the rod; the rod is ROD_TOP longer: 100 and 120 mm, as bought. Without the sleeve P05, the tip of the longer rod would reach the tripod
+# before the nut under the bar reaches the yoke
+RODS = ((91.0, 46.4, 60.5, 0.0), (111.0, 30.5, 47.8, 17.5))
+# only for the altitude motor above 47.8 deg: a rod of 120 sawn to 113. Its sleeve P16 stops the plate at 51.2 deg, before this motor can come near
+# the telescope
+ROD_MOTOR = (104.0, 36.1, 50.9, 13.4)
 ROD_TOP = 9.0       # the rod above the bar: one washer M6 and one self-locking nut, tight against the bar. 1 to 1.5 mm of rod shows above the nut
 H_LOCK = 6.0        # self-locking nut M6 DIN 985
 STOP_LOW = 6.5      # height of the stop nut on the tip of the rod, with the 0.5 mm of rod below it
 
 
 def rod_length(lat):
-    """the rod for this latitude. Where two rods will do, the middle one: with the altitude motor it is the one to use up to 50.9 deg"""
-    return next(l for l, a, b, c in RODS[1:] + RODS[:1] if a - 0.01 <= lat <= b + 0.01)
+    """the rod for this latitude, by hand. Where both will do, the longer one"""
+    return next(l for l, a, b, c in RODS[::-1] if a - 0.01 <= lat <= b + 0.01)
+
+
+def rod_motor(lat):
+    """the rod for this latitude with the altitude motor: the usual one if it stops the plate early enough"""
+    return RODS[1][0] if lat <= RODS[1][2] + 0.01 else ROD_MOTOR[0] if lat <= ROD_MOTOR[2] + 0.01 else rod_length(lat)
 
 
 def sleeve(rod):
-    """length of the stop sleeve of this rod, 0 = none"""
-    return next(c for l, a, b, c in RODS if l == rod)
+    """height of the stop sleeve of this rod with its washer, 0 = none"""
+    return next(c for l, a, b, c in (*RODS, ROD_MOTOR) if l == rod)
 
 
 def sleeve_length(lat):
@@ -210,7 +224,7 @@ def strut_point(lat, v, w):
 def rod_stops():
     """for each rod: name, sleeve, from, to, latitude at its low stop, at its high stop, height of its tip above the tripod plane at the high stop"""
     out, lats, length = [], [x / 50 for x in range(500, 3750)], lambda a: strut(a)[0]
-    for l, a, b, s in RODS:
+    for l, a, b, s in (*RODS, ROD_MOTOR):
         lo = next(x for x in lats if length(x) + BAR["w"] - l + STOP_LOW <= YK["floor"][0])
         hi = next(x for x in lats if length(x) - BAR["w"] - H6 - s <= YK_TOP)
         tip = strut_point(hi, 0, length(hi) + BAR["w"] - l)[1] - 3 * math.sin(math.radians(abs(strut(hi)[2])))
@@ -239,7 +253,7 @@ def compress(name, force):
 
 
 if __name__ == "__main__":
-    for lat in (20, 25, 30, 37, 40, 48, 53, 55, 60, 65):
+    for lat in (31, 35, 40, 43, 48, 50, 55, 60):
         L, arm, lean, skew = strut(lat)
         l = rod_length(lat)
         tip = strut_point(lat, 0, L + BAR["w"] - l)

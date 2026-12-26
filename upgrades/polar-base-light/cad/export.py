@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the files of the order page: step/, stl/ (printed parts, lying as they are printed) and the two complete bases.
-The six machined parts lie flat with one corner at zero, as they are sent to the shop. The cuts made at home are not in them: the saw cut and the
-M4 clamp hole of PL-B01, the two M5 threads of PL-B05. The complete bases show them.
+The six machined parts lie flat with one corner at zero, as they are sent to the shop. The two M5 threads of PL-B05 for the altitude motor are made at
+home and are not in them. The complete bases show them.
     python export.py [b05 p04 complete ...]     then: python3 tools/step_names.py and python drawings.py"""
 import os
 import sys
@@ -14,7 +14,7 @@ import motors as k
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PRINTED = {**{n: f for n, f in m.PARTS.items() if n[0] == "p"}, "p13": box.p13, "p14": box.p14}
-LIE = getattr(box, "LIE", {})      # how a printed part lies on the bed of the printer, if not as it is drawn
+LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0)}      # how a printed part lies on the bed of the printer, if not as it is drawn
 
 if __name__ == "__main__":
     for d in ("step", "stl"):
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     if "complete" in asked:
         m.TEETH = False      # plain cylinders in place of the teeth: a file five times smaller
         for name, motors in (("HEMY Polar Base Light complete at 48 deg", False), ("HEMY Polar Base Light with motors complete at 48 deg", True)):
-            c = bd.Compound(children=[s for s, g in m.assembly(48.0, 0.0) + (k.assembly(48.0, 0.0) if motors else [])])
+            c = bd.Compound(children=[s for s, g in m.assembly(48.0, 0.0, rod=m.p.rod_motor(48.0) if motors else None) + (k.assembly(48.0, 0.0) if motors else [])])
             c.label = name.split(" complete")[0].split(" at ")[0]
             bd.export_step(c, os.path.join(ROOT, "step", name + ".step"))
             print(name)

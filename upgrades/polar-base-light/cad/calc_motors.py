@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Motor kit: torque in hand, speed, steps, and what happens when a motor runs into a stop. python calc_motors.py
-Calculated, never measured. Assumed: friction 0.12 in the threads and in the cones of the pivot, or 0.15 in the thread of the altitude with
-ordinary grease; friction of the azimuth plate on its tape 0.06 to 0.12; 70 % of the holding torque usable; belts 0.95. Gust: 7 N.m, see calc.py."""
+Calculated, never measured. Assumed: friction 0.12 in the threads and in the bushes of the pivot, or 0.15 in the thread of the altitude with
+ordinary grease; friction of the azimuth plate on its PTFE sheet 0.06 to 0.12; 70 % of the holding torque usable; belts 0.95. Gust: 7 N.m, see calc.py."""
 import math
 
 import calc as c
@@ -15,7 +15,7 @@ I_MAX_ALT, I_MAX_AZ = 1.35, 1.1                # A: the most that the firmware t
 FRICTION = c.MU_THREAD, c.MU_HIGH
 R_ALT, R_AZ = p.WHEEL_ALT["z"] / k.Z_PUL, p.WHEEL_AZ["z"] / k.Z_PUL
 RAW = 3200                                     # steps of 1/16 per motor turn
-LATS_ALT = 20, 30, 35, 43, 48
+LATS_ALT = 30, 35, 43, 48
 
 
 def screw_force(torque, mu, r, lead, pre=0.0, second=0.0):
@@ -54,7 +54,7 @@ if __name__ == "__main__":
     low, up = c.ring_table(c.hold_force(p.S_SPR_HOLD))[0][0][2], c.washer_face(c.hold_force(p.S_SPR_HOLD))
     FR = 0.06 * (low + up), 0.08 * (low + up), 0.12 * (low + up), 0.12 * (1.5 * low + up)        # least, middle, most, most with the plate bent
     need = [c.knob_torque(q) for q in FR]
-    print("  plate friction " + " / ".join(f"{q:.0f}" for q in FR) + f" N.m, and {c.swivel():.1f} N.m for the nut in its clamp: " + " / ".join(f"{q:.2f}" for q in need) + " N.m at the wheel")
+    print("  plate friction " + " / ".join(f"{q:.0f}" for q in FR) + f" N.m, and {c.swivel():.1f} N.m for the nut in its bush: " + " / ".join(f"{q:.2f}" for q in need) + " N.m at the wheel")
     for name, (T, I, i_alt, i_az) in MOTORS.items():
         for i in sorted({i_az, I_MAX_AZ}):
             give = T * i / I * USABLE * R_AZ * ETA

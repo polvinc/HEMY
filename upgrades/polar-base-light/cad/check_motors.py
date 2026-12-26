@@ -18,7 +18,7 @@ ALL_THREADS = THREADS + [("PL-K19", "PL-B03"), ("PL-K22", "PL-B05"), ("PL-K07", 
 
 R_SADDLE, H_SADDLE, RA_END = 78.5, 100.5, 105      # saddle face from the RA axis, its middle above the flange plane, deg to each side
 ROOM = 5.0                                         # mm between motor and telescope, our choice
-WALL, WALL_70, REAR = 51.0, 29.0, 95.0             # what the page asks: saddle face to tube, the same if RA stays within 70 deg, plate and rings from the middle of the saddle
+WALL, WALL_70, REAR = 56.0, 34.0, 95.0             # what the page asks: saddle face to tube, the same if RA stays within 70 deg, plate and rings from the middle of the saddle
 OUTSIDE = ("PL-K01 Az", "PL-K23", "PL-K18", "PL-K19", "PL-K20", "PL-K07", "PL-K02 Pulley GT2 16 teeth azimuth", "PL-K03")    # the azimuth motor and what holds it
 
 
@@ -61,7 +61,7 @@ def zone(lat, az, shapes):
 if __name__ == "__main__":
     lat, az = float(sys.argv[1]), float(sys.argv[2])
     m.TEETH = False
-    rod = float(sys.argv[3]) if len(sys.argv) > 3 else p.rod_length(lat)
+    rod = float(sys.argv[3]) if len(sys.argv) > 3 else p.rod_motor(lat)
     base, kit = m.assembly(lat, az, mount=True, rod=rod), k.assembly(lat, az)
     names = " and ".join(n for n, g in (("altitude", "alt"), ("azimuth", "az")) if any(q[1] == g for q in kit))
     bad, thr, gaps = pairs(kit + base, ALL_THREADS)

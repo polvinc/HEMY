@@ -55,10 +55,10 @@ class Design:
     teeth_alt, teeth_az, teeth_motor = 60, 48, 16
     hole = (-(45.5 + 35.5) / 2, -43.35)   # X, Y of the azimuth screw in the middle of the west cheek, azimuth 0
     nut = (0.0, -43.5)                    # X, Y of the axis on which its nut swivels, on the tripod plate
-    rods = [(87.0, 49.4, 65.1, 0.0), (104.0, 36.1, 50.9, 19.5), (124.0, 20.0, 38.2, 36.0)]   # name, from, to, sleeve
+    rods = [(91.0, 46.4, 60.5, 0.0), (104.0, 36.1, 50.9, 13.4), (111.0, 30.5, 47.8, 17.5)]   # name, from, to, sleeve
     rod_top = 9.0
     bar_half, nut_under, stop_nut = 6.0, 5.0, 6.5   # half of the bar, nut M6 under it, nut and tip at the low end of the rod
-    yoke_floor, yoke_top = -7.5, 32.9     # under side and top of the yoke, from its axis
+    yoke_floor, yoke_top = -7.5, 39.0     # under side and top of the yoke, from its axis
     hold = [(0.0, 31.0), (-26.0, -3.0), (26.0, -3.0)]   # screws that stop the azimuth, in slots of the azimuth plate
     slot, slot_for, screw = 7.6, 6.0, 6.0  # width of the slots, azimuth for which they were drawn, diameter of the screws
 
@@ -80,9 +80,9 @@ def compare_with_cad(d):
     for what, a, b in (("pivot", d.pivot, (p.Y_P, p.Z_P)), ("yoke", d.yoke, (p.Y_B, p.Z_B)), ("hole of the cheek", d.hole, (-(p.X_OUT + p.X_CHEEK) / 2, p.Y_AZ)), ("nut", d.nut, (p.X_PIN, p.Y_NUT)),
                        ("bar and pitches", (d.bar, d.pitch_alt, d.pitch_az), (p.N_A, p.PITCH, p.PITCH_AZ)), ("teeth", (d.teeth_alt, d.teeth_az), (p.WHEEL_ALT["z"], p.WHEEL_AZ["z"])),
                        ("yoke and bar", (d.bar_half, d.nut_under, d.stop_nut, d.yoke_floor, d.yoke_top, d.rod_top), (p.BAR["w"], p.H6, p.STOP_LOW, p.YK["floor"][0], p.YK_TOP, p.ROD_TOP)),
-                       ("slots", (d.slot, d.slot_for), (p.W_SLOT, p.AZ))) + tuple(("rod", x, y) for x, y in zip(d.rods, p.RODS)) + tuple(("hold-down screw", x, y) for x, y in zip(d.hold, p.HOLD)):
+                       ("slots", (d.slot, d.slot_for), (p.W_SLOT, p.AZ))) + tuple(("rod", x, y) for x, y in zip(d.rods, sorted((*p.RODS, p.ROD_MOTOR)))) + tuple(("hold-down screw", x, y) for x, y in zip(d.hold, p.HOLD)):
         for x, y in zip(a, b): same("params.py: " + what, x, y)
-    if (len(p.RODS), len(p.HOLD)) != (len(d.rods), len(d.hold)): sys.exit("ERROR: another number of rods or of hold-down screws in params.py")
+    if (len(p.RODS) + 1, len(p.HOLD)) != (len(d.rods), len(d.hold)): sys.exit("ERROR: another number of rods or of hold-down screws in params.py")
     away = max(abs(d.rod_length(x) - p.strut(x)[0]) for x in range(18, 67)) + max(abs(d.screw_length(x) - p.az_screw(x)[2]) for x in range(-7, 8))
     if away > 1e-9: sys.exit("ERROR: params.py and check_geometry.py do not move the base in the same way")
 

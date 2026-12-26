@@ -2,6 +2,8 @@
 
 The film explains the [Polar Base Light](../../../upgrades/polar-base-light/README.md) to a mechanic, in French. Every picture is computed: the 3D model comes from `upgrades/polar-base-light/cad`, and it moves with the same equations. The page `app/index.html` is a pure function of time: `window.seek(seconds)` draws one frame, `window.scene(id, seconds)` one moment of one scene.
 
+**The film shows the third issue of the base.** `export_model.py` does not follow the present model: take the files of commit `b1aeb34` to make the film again.
+
 | File | What it does |
 |---|---|
 | `export_model.py` | The parts of the base, each in the frame of the body that carries it |

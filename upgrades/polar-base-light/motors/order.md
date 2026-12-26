@@ -10,12 +10,14 @@
 |---|---|---|---|
 | 0 | **Measure your tripod head and your telescope:** [will the motors have room?](README.md#is-it-for-me) Then [both wheels of the base](../build.md#measure-both-wheels): 30 N at most on the cord | - | - |
 | 1 | [Ask which version of the board](#which-board) the shop sells | - | - |
-| 2 | [Print](#printing) the box | filament: in the 150 | [STL](../downloads/HEMY-Polar-Base-Light_NOT-TESTED_3-printing-motors_STL.zip?raw=true), [STEP](../downloads/HEMY-Polar-Base-Light_NOT-TESTED_3-printing-motors_STEP.zip?raw=true) |
+| 2 | [Print](#printing) the box and the sleeve | filament: in the 150 | [STL](../downloads/HEMY-Polar-Base-Light_NOT-TESTED_3-printing-motors_STL.zip?raw=true), [STEP](../downloads/HEMY-Polar-Base-Light_NOT-TESTED_3-printing-motors_STEP.zip?raw=true) |
 | 3 | [Buy the parts](#shops) | 150 | - |
 
-No metal part to have made. The base must be the present one: drawings of the third issue.
+No metal part to have made. The base must be the present one: drawings of the fourth issue.
 
 **Order the motors, the bracket, the plate and the belts together with the base if you can:** the yoke needs two threads at the places of the real bracket, and the belt of the altitude goes in when you build the yoke.
+
+**For the altitude motor above 47.8° of latitude,** saw one more rod PL-H14 from the pack of ten: **113 mm.** Its name is 104.
 
 ## Which board?
 
@@ -28,19 +30,20 @@ No metal part to have made. The base must be the present one: drawings of the th
 
 ## Printing
 
-2 models, 2 pieces. PETG or ASA, 5 walls, no support. Nothing printed holds a motor.
+3 models, 3 pieces. PETG or ASA, 5 walls, no support. Nothing printed holds a motor. The sleeve PL-P16 is only for the rod 104: print it solid.
 
 <!-- zip: 3-printing-motors -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="../pictures/parts/PL-P13.png" width="110" alt="Controller box"> | PL-P13 | 1 | Controller box | PETG or ASA | 124 × 110 × 34 | Floor down. **[Measure your board first](build.md#box-and-wiring)** | [STL](../stl/PL-P13%20Controller%20box.stl?raw=true), [STEP](../step/PL-P13%20Controller%20box.step?raw=true) |
 | <img src="../pictures/parts/PL-P14.png" width="110" alt="Controller lid"> | PL-P14 | 1 | Controller lid | PETG or ASA | 124 × 88.8 × 4.9 | Outer face down | [STL](../stl/PL-P14%20Controller%20lid.stl?raw=true), [STEP](../step/PL-P14%20Controller%20lid.step?raw=true) |
+| <img src="../pictures/parts/PL-P16.png" width="110" alt="Motor stop sleeve"> | PL-P16 | 1 | Motor stop sleeve | PETG or ASA | 13 × 13 × 11.8 | Upright, solid | [STL](../stl/PL-P16%20Motor%20stop%20sleeve.stl?raw=true), [STEP](../step/PL-P16%20Motor%20stop%20sleeve.step?raw=true) |
 
 Text for a printing service:
 
 <!-- text: 3-printing-motors -->
 ```text
-One piece of each STL file, printed as it lies, without support. PETG or ASA, no carbon filler, 5 walls.
+One piece of each STL file, printed as it lies, without support. PETG or ASA, no carbon filler, 5 walls. The small sleeve: solid.
 ```
 
 ## Shops
@@ -57,10 +60,10 @@ EUR with French VAT. "Read" = on the page of the shop on 26 December 2026. The o
 | PL-K24 | 1 | [Closed GT2 belt](https://www.aliexpress.com/item/1005004685071461.html), 6 wide, **144 mm**, sold by two. Read | Altitude | 1.7 |
 | PL-K21 | 1 | [L bracket for a NEMA 17 motor](https://www.aliexpress.com/item/1005006692606173.html), machined aluminium, 42.5 × 42.5, two screws 20 apart through its foot. Read | Altitude motor on the yoke | 4.5 |
 | PL-K23 | 1 | [Flat plate for a NEMA 17 motor](https://www.aliexpress.com/item/1005005479621698.html), OpenBuilds type, 82 × 39.5 × 3. Read | Azimuth motor | 3.5 |
-| PL-K18 | 2 | [Aluminium spacer](https://www.aliexpress.com/item/1005005962614409.html), 8 outside, 20 long, for M4, sold by ten. Read | Between plate and west cheek | 4.6 |
-| PL-K19 | 2 | [Screw M4 × 30](https://www.aliexpress.com/item/1005002320975566.html), 12.9, sold by twenty. Read. Not longer: it would come out inside the cheek | Plate on the west cheek | 3.6 |
+| PL-K18 | 3 | [Aluminium spacer](https://www.aliexpress.com/item/1005003491862942.html), 8 outside, **25 long,** for M4, sold by ten. Read | Between plate and west cheek | 4.9 |
+| PL-K19 | 3 | [Screw M4 × 35](https://www.aliexpress.com/item/1005002320975566.html), 12.9, sold by twenty. Read. Not longer: it would come out inside the cheek | Plate on the west cheek | 4.1 |
 | PL-K22 | 2 | Screw M5 × 16, same page, sold by ten. Read | Bracket on the yoke | 3.4 |
-| PL-K20 | 6 | Washer M4, 0.8 thick | Between plate and spacer | 0.5 |
+| PL-K20 | 9 | Washer M4, 0.8 thick | Between plate and spacer | 0.5 |
 | PL-K27 | 4 | **Small** washer M5, 9 outside, 1 thick (DIN 433). One of 10 touches the bracket | Under PL-K22 | 0.5 |
 | PL-K25 | 2 | Shims 5 × 10, 0.7 to 0.8 mm in all: cut them from sheet or from thin washers | Between bracket and yoke | 0.5 |
 | PL-K26, PL-K07 | 4 + 4 | Button screws, M3 × 6 for the bracket and M3 × 8 for the plate. Your bracket may come with some | Motors | 1 |
@@ -94,7 +97,7 @@ Search for the exact size: no shop link is known.
 | Ref | Must be, mm | If not |
 |---|---|---|
 | PL-K21 | From the middle of the motor to the face of the foot: 21.25. From the face of the motor to the screws of the foot: 9 | Another thickness of the shims PL-K25: the belt decides. More than 1 mm of difference: ask in an [issue](https://github.com/polvinc/HEMY/issues) |
-| PL-K23 | Holes 5.1, at 32.5 and 52.5 from the middle of the motor. Slots for the motor screws | - |
+| PL-K23 | Holes 5.1 in rows, at 32.5 and 52.5 from the middle of the motor. Slots for the motor screws | Lay it on the west cheek first: three of its holes must meet the three M4 threads |
 | PL-K01 | Shaft 24 long, body 40 | A longer body hangs lower beside the tripod head |
 
 **Next:** [Build and test the motors](build.md).

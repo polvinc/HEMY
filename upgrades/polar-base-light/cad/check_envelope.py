@@ -9,8 +9,7 @@ Zone (measured on the v2.0 model): r = distance to the RA axis, h = height above
                  Beyond r = 70: nothing above the flange plane. On the lower side, past 140 deg: free up to h = 20
   south-up side: nothing beyond r = 78.5 at any depth (telescope tube, parallel to the RA axis)
 The last lines give the room to the flange and the fuse box of the Power kit, measured on the solids. Its fuse box hangs beside the nut on top of
-the bar: too little room above 55 deg. The cable arm of its flange passes the west pivot, where the corners of the thin nut M12 are in its way. These
-lines are only printed, for the README."""
+the bar: too little room above 55 deg. The cable arm of its flange passes the west pivot. These lines are only printed, for the README."""
 import math
 import os
 import sys
@@ -76,10 +75,11 @@ def power_kit(lat):
 
 
 def cable_arm():
-    """mm from the cable arm of the flange PW-01 to the west cheek, and the largest radius of a nut on the outside of this cheek that it clears.
-    The same at every latitude: both are measured round the pivot"""
+    """mm from the cable arm of the flange PW-01 to the west cheek, to the shim ring beside it and to the head of the pivot screw. The same at every
+    latitude: all are round the pivot"""
     arm = bd.Pos(0, p.S_RA, p.U_FL + 30.5) * bd.Rot(0, 0, -90) * next(q for q in bd.import_step(POWER).children if q.label == "PW-01_Base_flange")
-    return arm.distance_to(m.cyl_x(2 * p.R_P, p.X_CHEEK, p.X_OUT)), 6.0 + arm.distance_to(m.cyl_x(12.0, p.X_OUT, p.X_OUT + 6.0))
+    x = p.X_TILT + p.PIV["l"]
+    return [arm.distance_to(q) for q in (m.cyl_x(2 * p.R_P, p.X_CHEEK, p.X_OUT), m.cyl_x(16.0, p.X_TILT, p.X_CHEEK), m.cyl_x(p.PIV["dk"], x, x + p.PIV["k"]))]
 
 
 if __name__ == "__main__":
@@ -107,6 +107,5 @@ if __name__ == "__main__":
     print(f"   worst: top h {B[2][0]:.1f} {B[0]}; telescope r {C[3][0]:.1f} (h {C[3][1]:.1f}) {C[0]}")
     own, ((a1, a2), (b1, b2)) = power_kit(lat)
     print(f"   with the Power kit: {own:.1f} mm to the bar; to the nut on top of it {a1:.1f} mm at any angle, {a2:.1f} with a flat parallel to the bar; to a thin nut of 3.2 mm alone {b1:.1f} and {b2:.1f}")
-    gap, r = cable_arm()
-    print(f"   its cable arm: {gap:.1f} mm to the west cheek; it clears a nut on this pivot up to radius {r:.1f}, the corners of the thin nut M12 are at {18 / math.sqrt(3):.1f}")
+    print("   its cable arm: {:.2f} mm to the west cheek, {:.2f} to the shim ring, {:.2f} to the head of the pivot screw".format(*cable_arm()))
     sys.exit(bad > 0)

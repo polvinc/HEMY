@@ -92,26 +92,26 @@ There is no START button and no `load` setting. The board must know two things b
 
 | Command | Meaning |
 |---|---|
-| `rod 104` | name of the threaded rod: 87, 104 or 124. **It is not the sawn length,** which is 9 mm more: 96, 113 or 133 mm. It is saved. Another rod makes the position unknown |
-| `gap 23.8 middle` | "the azimuth is in its middle", and the gap in mm between the nut under the bar and the yoke, from the [table](../../polar-base-light/use.md) |
-| `gap 23.8` | only the altitude again. The azimuth must be known |
+| `rod 104` | name of the threaded rod: 91, 104 or 111. **It is not its length,** which is 9 mm more: 100, 113 or 120 mm. It is saved. Another rod makes the position unknown |
+| `gap 17.7 middle` | "the azimuth is in its middle", and the gap in mm between the nut under the bar and the yoke, from the [table](../../polar-base-light/use.md) |
+| `gap 17.7` | only the altitude again. The azimuth must be known |
 | `middle 48` | the same as `gap … middle`, with the latitude instead of the gap |
 
-For KStars and for a serial terminal, these are `$BASE=rod,104` and `$BASE=gap,23.8,middle`. A gap that the rod cannot have is refused.
+For KStars and for a serial terminal, these are `$BASE=rod,104` and `$BASE=gap,17.7,middle`. A gap that the rod cannot have is refused.
 
-**Both motors work from 40 to 50.9° of latitude, with the rod of 104 mm.** Outside, one or both axes are for the hand, and the firmware refuses to turn their motor:
+**Both motors work from 40 to 50.9° of latitude:** up to 47.8° with the rod of 111 mm, and over the whole range with the rod of 104 mm. Outside, one axis is for the hand, and the firmware refuses to turn its motor:
 
 | Rod | Stops, calculated | Altitude motor | Azimuth motor |
 |---|---|---|---|
-| 87 | 48.5 and 65.5° | **no**: take it off the base | yes |
-| 104, with a stop sleeve of 19.5 mm | 35.3 and 51.2° | 36.1 to 50.9° | from 40° |
-| 124, with a stop sleeve of 36 mm | 18.4 and 38.5° | **no**: take it off the base | **no**: take it off the base |
+| 91 | 45.5 and 61.1° | **no**: take it off the base | yes |
+| 104, with the sleeve PL-P16: 13.4 mm with its washer | 35.3 and 51.2° | 36.1 to 50.9° | from 40° |
+| 111, with the sleeve PL-P05: 17.5 mm with its washer | 29.6 and 48.1° | 30.5 to 47.8° | from 40° |
 
 - **Below 40°, the azimuth motor stands in the way of the saddle knobs.** The firmware only refuses to turn it. It does not know if the motor is still on the base: if you drive the altitude below 40°, take the azimuth motor off before the mount turns.
 - **When one axis is for the hand,** ask for the other one alone: the arrows of the page, or an adjustment by hand in KStars with 0 for the first. The automatic correction of KStars asks for both axes in one order: it is refused, and nothing moves. `Controller aligns` of N.I.N.A. moves the free axis once or twice at most, then stops with the reason: it corrects nothing.
 
 > [!WARNING]
-> **At the top, only 0.4 mm of the rod is left between the soft limit and the metal,** 1 mm at the bottom. So measure the gap with a caliper, to 0.3 mm or better. If it is wrong by more than 0.4 mm, the altitude motor can run into the stop. The azimuth stops at ± 6.0°, about half a degree before the metal.
+> **At the top, only 0.4 mm of the rod is left between the soft limit and the metal,** 1 mm or more at the bottom. So measure the gap with a caliper, to 0.3 mm or better. If it is wrong by more than 0.4 mm, the altitude motor can run into the stop. The azimuth stops at ± 6.0°, about half a degree before the metal.
 >
 > These limits are only as good as the rod and the gap that you gave. The board does not notice a motor that slips. Stay beside it, with a hand near the main switch.
 
@@ -120,7 +120,7 @@ What the motors do, calculated from the [numbers of the 3D model](../../polar-ba
 | | Altitude, at 48° | Azimuth, in the middle |
 |---|---|---|
 | Belt | 60 teeth driven by 16: 3.75 | 48 teeth driven by 16: 3 |
-| Thread | M6 x 1: the rod stands still, the nut turns with the wheel | M8 x 1.25: the screw turns with the wheel, the nut swivels on the tripod plate |
+| Thread | M6 x 1: the rod stands still, the wheel is its nut | M8 x 1.25: the screw turns with the wheel, the nut swivels on the tripod plate |
 | One turn of the wheel | 45.5 arcmin, 12 000 steps of the board | 98.8 arcmin, 9 600 steps |
 | Steps of the board | 4.4 for 1 arcsec | 1.6 for 1 arcsec |
 | One full step of the motor | 3.6 arcsec | 9.9 arcsec |
@@ -129,7 +129,7 @@ What the motors do, calculated from the [numbers of the 3D model](../../polar-ba
 
 - **Currents:** 1000 mA in azimuth and 1200 mA in altitude. `current 1000 1200` changes them. More than 1100 and 1350 mA is refused: these limits come from the force at a metal stop, for motors of 0.42 to 0.45 N·m at 1.5 A. For another motor, calculate them again. With 700 mA in azimuth, the motor would stall when the friction is at its worst (calculated). With resistors marked R220, the driver gives about 960 mA at most, by calculation.
 - **Direction:** seen on the end of the shaft, `motor x 1` must turn the azimuth motor **clockwise**, and `motor y 1` the altitude motor **anticlockwise**. We do not know the order of the coils of your motors. If they turn the other way, send `invert x 1` and `invert y 1`. If both motors are the same, with the same lead, both are wrong or none.
-- **Play:** when it changes direction, the azimuth drive loses about 7 arcmin, 13 at worst, if its second nut is set (calculated). With this nut loose, up to 26. Each move ends clockwise seen from above. To go the other way, the base first goes 30 arcmin too far, then comes back. So the motor cannot stop below about −5.5°.
+- **Play:** when it changes direction, the azimuth drive loses about 13 arcmin, 26 at worst (calculated). Each move ends clockwise seen from above. To go the other way, the base first goes 30 arcmin too far, then comes back. So the motor cannot stop below about −5.5°.
 - **The first move of the azimuth** after `gap … middle`, after `middle` or after a STOP can be wrong by the whole play, because the screw stands anywhere in it. The next ones are right. When the board calculates the alignment itself, it takes up the play first.
 
 **Assumed, to measure on the bench:** the currents, the play and the way of 30 and 1.6 arcmin that takes it up (`$BASE=deadzone,x,2915,78` and `$BASE=deadzone,y,422,0`, in steps), the ramp of 4000 steps/s² and the 3000 steps/s. The ramp and the step rate are those of the large base: a PC cannot prove that the real board keeps up.

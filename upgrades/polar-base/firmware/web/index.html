@@ -65,11 +65,11 @@ button.sel{background:#fff;color:#000}
   <p id="bWarn" style="color:#fff;border-left:3px solid var(--bad);padding-left:8px" hidden></p></div>
  <!-- class "light": the Polar Base Light only. Class "large": the large base only. The page asks the board which one it is. -->
  <div class="card light" hidden><label>Threaded rod of the altitude</label>
-  <p class="note">Which rod is in the base? <b>Its name is not its sawn length: the rod is 9 mm longer.</b> Not sure? Measure from the top face of the bar PL-B06 down to the tip of the rod. <b>This base has no end switches:</b> the motor stops at the right place only if the rod and the gap are right. Another rod: the position is unknown again. Rods 87 and 124: altitude by hand only, take its motor off the base. For the azimuth, use the arrows: an automatic correction is refused, because it also asks for the altitude. <b>Below 40&deg; of latitude the azimuth is by hand only, too:</b> its motor would be in the way of the saddle knobs, take it off.</p>
-  <div class="row"><button data-rod="87">87 (sawn 96)</button><button data-rod="104">104 (sawn 113)</button><button data-rod="124">124 (sawn 133)</button></div></div>
+  <p class="note">Which rod is in the base? <b>Its name is not its length: the rod is 9 mm longer.</b> Not sure? Measure from the top face of the bar PL-B06 down to the tip of the rod. <b>This base has no end switches:</b> the motor stops at the right place only if the rod and the gap are right. Another rod: the position is unknown again. Rod 91: altitude by hand only, take its motor off the base. For the azimuth, use the arrows: an automatic correction is refused, because it also asks for the altitude. <b>Below 40&deg; of latitude the azimuth is by hand only, too:</b> its motor would be in the way of the saddle knobs, take it off.</p>
+  <div class="row"><button data-rod="91">91 (rod of 100)</button><button data-rod="104">104 (sawn to 113)</button><button data-rod="111">111 (rod of 120)</button></div></div>
  <div class="card light" hidden><label>Where the base stands</label>
   <p class="note">Main switch OFF. Azimuth: turn its wheel until the east and west sides of the two plates are flush. Altitude: measure the gap between the nut under the bar and the metal of the yoke, to 0.3 mm or better: with a caliper, not with a ruler. Main switch ON, then press here.</p>
-  <div class="row"><div><label>Gap (mm)</label><input id="bGap" type="number" step="0.1" min="0" max="61" placeholder="measure it"></div><button class="primary" id="bGapMiddle">Azimuth in its middle, and this gap</button></div>
+  <div class="row"><div><label>Gap (mm)</label><input id="bGap" type="number" step="0.1" min="0" max="41" placeholder="measure it"></div><button class="primary" id="bGapMiddle">Azimuth in its middle, and this gap</button></div>
   <div class="row" style="margin-top:8px"><button id="bGapOnly">Only the gap: the azimuth is as shown above</button></div>
   <p class="note" style="margin-top:8px">After this, and after each STOP, make one move of the azimuth before you measure the error: it takes up the play of its drive.</p></div>
  <div class="card"><label><span class="large">I put the base on its marks</span><span class="light" hidden>At power-up</span></label>
@@ -210,7 +210,7 @@ const gap = more => $('bGap').value ? api('/api/base', {cmd: 'gap,' + $('bGap').
 $('bGapMiddle').onclick = () => gap(',middle');
 $('bGapOnly').onclick = () => gap('');
 document.querySelectorAll('[data-rod]').forEach(b => b.onclick = () => {
-  if (Number(b.dataset.rod) === baseNow.rod || confirm('Is the rod ' + b.dataset.rod + ' in the base (sawn to ' + (Number(b.dataset.rod) + 9) + ' mm)? The position is then unknown until you give the gap.')) base('rod,' + b.dataset.rod);
+  if (Number(b.dataset.rod) === baseNow.rod || confirm('Is the rod ' + b.dataset.rod + ' in the base (its whole length is ' + (Number(b.dataset.rod) + 9) + ' mm)? The position is then unknown until you give the gap.')) base('rod,' + b.dataset.rod);
 });
 $('bConfirm').onclick = () => { if (confirm('The wheels were not turned by hand since the last move?')) base('confirm'); };
 $('bStart').onclick = () => base(baseNow.start === 'marks' ? 'start,ask' : 'start,marks');

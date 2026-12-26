@@ -5,6 +5,8 @@ let o = `# Polar Base Light : relecture de conception, le texte du film
 
 Le film explique la [Polar Base Light](../../upgrades/polar-base-light/README.md) à la personne qui doit vérifier cette conception. **Base calculée, jamais construite :** aucun chiffre n’est mesuré.
 
+**Ce film montre la troisième version de la base.** La quatrième, celle des pages, a un autre pivot d’altitude, d’autres roues, deux tiges et aucune colle : les pages font foi.
+
 | | |
 |---|---|
 | Durée | ${at(F.total)}, ${F.chapters.length} chapitres, ${F.list.length} scènes |

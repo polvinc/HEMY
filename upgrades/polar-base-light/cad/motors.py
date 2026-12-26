@@ -8,10 +8,10 @@ Both axes: a NEMA 17 motor with a GT2 pulley of 16 teeth, a closed belt 6 mm wid
 that hold the motors are bought.
 Altitude: 16 on 60 teeth, belt of 144 mm. The motor hangs on an L bracket on the south face of the yoke, so it leans with the yoke. Shims
 between bracket and yoke set the belt.
-Azimuth: 16 on 48 teeth, belt of 188 mm. The motor sits on a flat plate, on two spacers outside the west cheek. The slots of the plate set the
+Azimuth: 16 on 48 teeth, belt of 188 mm. The motor sits on a flat plate, on three spacers outside the west cheek. The slots of the plate set the
 belt.
-LAT_ALT and LAT_AZ say where each motor may stay on the base. Above LAT_ALT the telescope would come near the altitude motor: the stop sleeve
-PL-P05 stops the plate there. Below LAT_AZ the azimuth motor stands above the plane of the mount flange, where the knobs of the saddle pass.
+LAT_ALT and LAT_AZ say where each motor may stay on the base. Above LAT_ALT the telescope would come near the altitude motor: the rod of 104 mm with
+its sleeve PL-P16 stops the plate there, and the rod of 111 mm with its sleeve PL-P05 earlier. Below LAT_AZ the azimuth motor stands above the plane of the mount flange, where the knobs of the saddle pass.
 Frames: see params.py. Marked "assumed": not read on a drawing of the seller, measure your part."""
 import math
 
@@ -20,7 +20,7 @@ import build123d as bd
 import model as m
 import params as p
 
-LAT_ALT, LAT_AZ = 51.3, 40.0               # altitude motor up to the first (metal stop of the middle rod: 51.2), azimuth motor from the second on
+LAT_ALT, LAT_AZ = 51.3, 40.0               # altitude motor up to the first (metal stop of the rod 104: 51.2), azimuth motor from the second on
 
 # ---------------------------------------------------------------- bought parts
 Q, CORNER = 42.3, 4.0                      # NEMA 17
@@ -30,7 +30,7 @@ PULLEY = dict(l=16.0, d=13.0, f=1.0, t=7.0, bore=5.0)      # length, outside, fl
 LB = dict(q=42.5, h=13.0, bore=23.5, dx=p.YOKE_M5["x"], t=4.0, foot=4.0, rib=3.0, s2f=21.25, dw=9.0, cut=4.0)   # L bracket. Shaft to foot 21.25,
 # foot screws 9 above the motor face and plate of 4 are assumed
 PLATE = dict(w=39.5, t=3.0, s=21.25, n=60.75, bore=25.0)   # flat motor plate 82 x 39.5 x 3: width, thickness, south and north end from the motor axis
-SPACER, WASH4, L_AZM = 20.0, 0.8, 30.0     # spacer M4, washer M4, screw M4. Three washers between plate and spacer: the head of the azimuth
+SPACER, WASH4, L_AZM = 25.0, 0.8, 35.0     # spacer M4, washer M4, screw M4. Three washers between plate and spacer: the head of the azimuth
 # screw turns 1 mm behind the plate. None under the head: the thread would be too short
 WASH5, L_ALT = 1.0, 16.0                   # small washer M5 (9 x 1), two under the head of each screw M5 in the yoke
 WASHERS = 3 * WASH4
@@ -59,7 +59,7 @@ C_AZ = math.dist((p.AZM["y"], p.AZM["z"]), (p.Y_AZ, p.Z_AZ))
 X_A = -p.X_OUT - SPACER - WASHERS                                  # plate: side of the cheek
 X_FACE = X_A - PLATE["t"]                                          # face of the motor
 IN_CHEEK = L_AZM - PLATE["t"] - WASHERS - SPACER           # screw M4 in its thread: it must not reach the inner face
-X_BELT = -p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["h"] / 2                # middle of the belt
+X_BELT = -p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["hh"] - p.WHEEL_AZ["h"] / 2                # middle of the belt
 
 
 # ---------------------------------------------------------------- helpers
@@ -176,9 +176,9 @@ def assembly(lat=48.0, az=0.0, altitude=None, azimuth=None):
         t(P(X_BELT) * pulley(), "PL-K02 Pulley GT2 16 teeth azimuth", BR)
         t(bd.Plane(origin=(0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location * band((p.Y_AZ, p.Z_AZ), land(p.WHEEL_AZ["z"]), (p.AZM["y"], p.AZM["z"]), land(Z_PUL), BELT_BACK, X_BELT - BELT_W / 2, X_BELT + BELT_W / 2), "PL-K03 Belt GT2 188 azimuth", K)
         for i, (y, z) in enumerate(p.CHEEK_M4):
-            t(m.ring_x(8.0, 4.3, X_A + WASHERS, -p.X_OUT, y, z), f"PL-K18 Spacer M4, 8 x 20, no {i + 1}", ST)
+            t(m.ring_x(8.0, 4.3, X_A + WASHERS, -p.X_OUT, y, z), f"PL-K18 Spacer M4, 8 x 25, no {i + 1}", ST)
             t(m.ring_x(9.0, 4.3, X_A, X_A + WASHERS, y, z), f"PL-K20 Three washers M4 no {i + 1}", ST)
-            t(socket(4, L_AZM, 7.6, 2.2, X_FACE, y, z, (1, 0, 0), 2.5), f"PL-K19 Button screw M4 x 30 no {i + 1}", ST)
+            t(socket(4, L_AZM, 7.6, 2.2, X_FACE, y, z, (1, 0, 0), 2.5), f"PL-K19 Button screw M4 x 35 no {i + 1}", ST)
         for i, (sx, sy) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
             t(P(X_A) * socket(3, 8, 5.7, 1.65, sx * 15.5, sy * 15.5, 0, (0, 0, -1), 2), f"PL-K07 Motor screw M3 x 8 azimuth {i + 1}", ST)
     return out

@@ -36,12 +36,12 @@ try:
     if light:
         check("network", ["status"], 0, r"(?s)base: light.*rod: unknown.*blocked: rod not known")
         check("serial", ["middle", "48.5"], 1, r"rod not known")
-        check("serial", ["rod", "105"], 1, r"87, 104 or 124")
+        check("serial", ["rod", "105"], 1, r"91, 104 or 111")
         check("network", ["rod", "104"], 0, r"^ok")
-        check("network", ["gap", "23.8"], 1, r"azimuth not known")
-        check("network", ["gap", "50", "middle"], 1, r"19\.5 to 40\.1 mm")
-        check("network", ["gap", "23.8", "middle"], 0, r"^ok")
-        check("network", ["status"], 0, r"(?s)pos: known.*alt: 47\.9[78].*rod: 104.*gap: 23\.8.*limits: -6\.00,6\.00,36\.10,50\.90.*max: 1100,1350")
+        check("network", ["gap", "17.7"], 1, r"azimuth not known")
+        check("network", ["gap", "50", "middle"], 1, r"13\.4 to 34\.0 mm")
+        check("network", ["gap", "17.7", "middle"], 0, r"^ok")
+        check("network", ["status"], 0, r"(?s)pos: known.*alt: 47\.9[78].*rod: 104.*gap: 17\.7.*limits: -6\.00,6\.00,36\.10,50\.90.*max: 1100,1350")
         check("serial", ["load", "heavy"], 1, r"no load setting")
         check("serial", ["current", "1200", "1200"], 1, r"azimuth 400 to 1100 mA")
     else:

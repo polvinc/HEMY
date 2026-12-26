@@ -29,7 +29,7 @@ constexpr bool kReversedX = false, kReversedY = true;   // see above
 
 constexpr char kSettingsName[] = "hemylight";      // of the memory of the board: never the one of the large base
 constexpr char kInvertKeyX[] = "linvx", kInvertKeyY[] = "linvy";
-constexpr uint32_t kRecordMagic = 0x484C5432;      // a position saved by the large base is not valid here, nor one of the first shape of this base (...5431)
+constexpr uint32_t kRecordMagic = 0x484C5433;      // a position saved by the large base is not valid here, nor one of an earlier shape of this base (...5431, ...5432)
 
 namespace geo {
 // Both axes: length of the thread between its two pivots, L^2 = K0 - K1 sin(angle + offset), in mm.
@@ -59,16 +59,17 @@ inline double azRaw(double degrees) { return kAzRawPerMm * (geo::azLength(degree
 inline double azDegrees(double raw) { return geo::azAngle(geo::azLength(0) + raw / kAzRawPerMm); }
 
 // --- the threaded rods ----------------------------------------------------------------------------
-// One rod covers 15 to 18 degrees, between two metal stops: the nut on its tip against the yoke (low),
+// One rod covers 14 to 17 degrees, between two metal stops: the nut on its tip against the yoke (low),
 // the sleeve against the yoke (high). There are no end switches: only the limits below stop the motor.
-// mm is the name of the rod: its length below the top face of the bar. It is sawn kRodTopMm longer, for the nut on top of the bar.
-// from, to: the latitudes of the rod. They are also the soft limits of the altitude motor, which is only for the rod of 104 mm.
+// mm is the name of the rod: its length below the top face of the bar. The rod is kRodTopMm longer, for the nut on top of the bar.
+// from, to: the latitudes of the rod. They are also the soft limits of the altitude motor. Not with the rod of 91 mm: nothing would stop the plate
+// before this motor comes near the telescope, at 51.3 degrees.
 struct Rod { int mm; double sleeveMm, from, to; bool motor; };
-constexpr Rod kRods[] = {{87, 0.0, 49.4, 65.1, false}, {104, 19.5, 36.1, 50.9, true}, {124, 36.0, 20.0, 38.2, false}};
+constexpr Rod kRods[] = {{91, 0.0, 46.4, 60.5, false}, {104, 13.4, 36.1, 50.9, true}, {111, 17.5, 30.5, 47.8, true}};
 constexpr double kRodTopMm = 9.0;
 constexpr double kLowStopMm = 20.0;    // length at the low stop = rod less this
-constexpr double kGapZeroMm = 43.9;    // gap under the bar = length less this. At the high stop the gap is the sleeve
-// What the soft limits leave before the metal, in mm of the rod = turns of the wheel: about 1.0 low and 0.4 high. So a gap
+constexpr double kGapZeroMm = 50.0;    // gap under the bar = length less this. At the high stop the gap is the sleeve
+// What the soft limits leave before the metal, in mm of the rod = turns of the wheel: 1.0 or more low and 0.4 high. So a gap
 // measured wrong by more than 0.4 mm lets the motor run into the high stop. Calculated.
 constexpr double kStopRoomMm = 0.4;
 constexpr double kAzStopDeg = 6.5;     // metal stop of the azimuth: 6.56 calculated, about 0.4 more or less when built
@@ -77,7 +78,7 @@ constexpr double kAzMotorFromDeg = 40.0;  // below this latitude the azimuth mot
 constexpr long kAzMotorFromUnits = static_cast<long>(kAzMotorFromDeg * kUnitsPerDegree) - 18;  // 0.001 degree for the rounding
 // Latitudes that the owner can give: every place between the metal stops of the three rods, so that each
 // gap that is accepted is also good as the place at power-up. The rod in use narrows it: base_service.
-constexpr double kMarksLatitudeMin = 18.3, kMarksLatitudeMax = 65.6;
+constexpr double kMarksLatitudeMin = 29.5, kMarksLatitudeMax = 61.2;
 
 inline const Rod *rodOf(int mm) {
   for (const Rod &r : kRods) if (r.mm == mm) return &r;

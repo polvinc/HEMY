@@ -87,7 +87,7 @@ inline constexpr Text kServiceError = text("current from ", kMinRunMa, " to ", k
 inline constexpr Text kDeadzoneError = text("deadzone,<axis>,<approach ", kMinApproach, " to ", kMaxApproach, ">,<relief 0 to ", kMaxRelief, ">, approach at least ", kMinWayBack, " above relief");
 inline constexpr Text kTurnError = text("turn,<axis>,<turns of the wheel>, ", kServiceTurnMax, " at most");
 #if HEMY_BASE_LIGHT
-inline constexpr Text kRodError = text("rod is ", kRods[0].mm, ", ", kRods[1].mm, " or ", kRods[2].mm, " (sawn ", kRodTopMm, " mm longer)");
+inline constexpr Text kRodError = text("rod is ", kRods[0].mm, ", ", kRods[1].mm, " or ", kRods[2].mm, " (the rod is ", kRodTopMm, " mm longer)");
 inline constexpr Text kRodUnknown = text("rod not known: send rod,", kRods[0].mm, " or rod,", kRods[1].mm, " or rod,", kRods[2].mm);
 inline constexpr Text kRodByHand = text("altitude: by hand only with this rod, take its motor off");
 inline constexpr Text kAzByHand = text("azimuth: by hand only below ", kAzMotorFromDeg, " degrees, take its motor off");

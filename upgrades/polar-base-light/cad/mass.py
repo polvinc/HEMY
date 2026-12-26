@@ -18,7 +18,7 @@ def grams(s):
 
 if __name__ == "__main__":
     motors = "motors" in sys.argv
-    parts = m.assembly(48.0, 0.0) + (k.assembly(48.0, 0.0) if motors else [])
+    parts = m.assembly(48.0, 0.0, rod=m.p.rod_motor(48.0) if motors else None) + (k.assembly(48.0, 0.0) if motors else [])
     tot, lo, hi = collections.Counter(), [1e9] * 3, [-1e9] * 3
     for s, g in parts:
         n, w = s.label, grams(s)

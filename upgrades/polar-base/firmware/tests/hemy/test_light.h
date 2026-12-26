@@ -37,7 +37,7 @@ TEST(Light_the_rod_must_be_told_first) {
   fresh(0, 43, false);
   CHECK(says("|rod:unknown|") && says("|limits:-6.00,6.00,none,none|") && says("blocked:rod not known"));
   for (const char *c : {"$J=G91G21X300F2000", "$J=G91G21Y300F2000", "X300", "$BASE=middle,43", "$BASE=middle", "$BASE=set,0,43", "$BASE=gap,30.4", "$BASE=gap,30.4,middle", "$BASE=latitude,43"}) CHECK(refused(c, "rod not known"));
-  for (const char *c : {"$BASE=rod", "$BASE=rod,", "$BASE=rod,86", "$BASE=rod,90", "$BASE=rod,104.5", "$BASE=rod,-104", "$BASE=rod,1e30"}) CHECK(usb(c).rfind("error", 0) == 0);
+  for (const char *c : {"$BASE=rod", "$BASE=rod,", "$BASE=rod,87", "$BASE=rod,124", "$BASE=rod,104.5", "$BASE=rod,-104", "$BASE=rod,1e30"}) CHECK(usb(c).rfind("error", 0) == 0);
   CHECK_EQ_STR(usb("$BASE=service,on"), "ok");    // motors on the table, before anything else
   long y = g_alt.motor;
   CHECK_EQ_STR(usb("$BASE=motor,y,1"), "ok"); spin(9); CHECK(g_alt.motor - y == 3200);
@@ -50,11 +50,11 @@ TEST(Light_the_rod_must_be_told_first) {
   CHECK(says("|rod:104|") && says("pos:known"));
   CHECK_EQ_STR(usb("$BASE=rod,104"), "ok"); CHECK(says("pos:known"));  // the same rod changes nothing
   usb("$BASE=start,marks"); CHECK(says("start:marks"));
-  CHECK_EQ_STR(usb("$BASE=rod,124"), "ok");       // another rod: nothing of the old one is left
-  CHECK(says("pos:unknown") && says("start:ask") && says("marks:0.000") && says("|rod:124|"));
+  CHECK_EQ_STR(usb("$BASE=rod,111"), "ok");       // another rod: nothing of the old one is left
+  CHECK(says("pos:unknown") && says("start:ask") && says("marks:0.000") && says("|rod:111|"));
   for (const char *c : {"$BASE=middle", "$BASE=start,marks"}) CHECK(refused(c, "send gap,MM,middle first"));  // no example of a latitude: it may be impossible with this rod
   CHECK(refused("$BASE=confirm", "no saved position"));
-  startBoard(); CHECK(says("pos:unknown") && says("|rod:124|"));
+  startBoard(); CHECK(says("pos:unknown") && says("|rod:111|"));
   powerOff(); powerOn(); startBoard(); CHECK(says("pos:unknown"));
 }
 TEST(Light_a_known_position_without_a_rod_is_not_taken) {
@@ -64,7 +64,7 @@ TEST(Light_a_known_position_without_a_rod_is_not_taken) {
 }
 TEST(Light_limits_of_the_altitude) {
   struct { int rod; double low, high, stopLow, stopHigh; const char *text; } t[] = {
-      {87, 49.4, 65.1, 48.501, 65.500, "|limits:-6.00,6.00,none,none|"}, {104, 36.1, 50.9, 35.259, 51.213, "|limits:-6.00,6.00,36.10,50.90|"}, {124, 20.0, 38.2, 18.396, 38.527, "|limits:none,none,none,none|"}};
+      {91, 46.4, 60.5, 45.454, 61.094, "|limits:-6.00,6.00,none,none|"}, {104, 36.1, 50.9, 35.259, 51.213, "|limits:-6.00,6.00,36.10,50.90|"}, {111, 30.5, 47.8, 29.548, 48.122, "|limits:none,none,30.50,47.80|"}};
   for (auto &c : t) {
     OnRod rod(c.rod);
     hemy::Range stops = hemy::altStops(c.rod);
@@ -74,7 +74,7 @@ TEST(Light_limits_of_the_altitude) {
     CHECK(says(c.text));
     // A declared place outside the metal stops is a mistake: wrong rod, or wrong measure.
     CHECK(refused("$BASE=set,0," + number(c.stopHigh + 0.1), "with the rod of") && refused("$BASE=gap," + number(hemy::gapStops(c.rod).hi + 0.1), "with the rod of") && says("pos:known"));
-    if (c.rod != 104) continue;                   // the others have no motor
+    if (c.rod == 91) continue;                    // no motor with this one
     // As near to the limits as the PC can ask.
     for (bool up : {true, false}) {
       hemy::Limits h = limitsOf(hemy::AxisId::Alt);
@@ -82,7 +82,7 @@ TEST(Light_limits_of_the_altitude) {
       CHECK(refused("$J=G53Y" + std::to_string(up ? hemy::unitsFromRaw(hemy::AxisId::Alt, h.hi) + 40 : hemy::unitsFromRaw(hemy::AxisId::Alt, h.lo) - 40) + "F3000", "altitude: beyond the soft limits"));
       CHECK_EQ_STR(usb("$J=G53Y" + std::to_string(to) + "F3000"), "ok"); waitIdle(300); spin(1);
       double room = std::fabs(hemy::altRaw(up ? stops.hi : stops.lo) - (up ? g_highAlt : g_lowAlt)) / kTurnAlt;  // turns of the wheel before the metal
-      CHECK(room >= (up ? 0.41 : 1.04) && room < (up ? 0.43 : 1.07));
+      CHECK(room >= (up ? 0.41 : 1.04) && room < (up ? 0.43 : 1.17));
     }
     CHECK(g_alt.slipped == 0 && g_alt.degrees() < 50.9);
   }
@@ -109,11 +109,11 @@ TEST(Light_azimuth_motor_only_from_40_degrees) {
   fresh(0, 39.99); CHECK(refused("$J=G91G21X300F2000", "below 40"));
   CHECK_EQ_STR(usb("$BASE=set,0,43"), "ok"); CHECK(indiMove(300, 0) == "OK");
 }
-TEST(Light_rods_of_87_and_124_mm_leave_the_altitude_to_the_hand) {
-  { OnRod low(124); fresh(0, 30); for (const char *c : {"$J=G91G21Y300F2000", "$J=G91G21X300F2000", "$BASE=turn,y,0.5"}) CHECK(refused(c, "by hand only")); CHECK_EQ_STR(usb("$J=G91G21X0Y0F2000"), "ok"); }
-  OnRod rod(87);
+TEST(Light_the_rod_of_91_mm_leaves_the_altitude_to_the_hand) {
+  { OnRod low(111); fresh(0, 35); CHECK(refused("$J=G91G21X300F2000", "by hand only below 40") && indiMove(0, 300) == "OK"); }   // the other way round
+  OnRod rod(91);
   fresh(0, 55);
-  CHECK(says("|rod:87|") && says("|limits:-6.00,6.00,none,none|") && says("blocked:no"));
+  CHECK(says("|rod:91|") && says("|limits:-6.00,6.00,none,none|") && says("blocked:no"));
   for (const char *c : {"$J=G91G21Y300F2000", "$J=G53Y900000F2000", "$J=G91G21X300Y300F2000", "$J=G91G21X300Y-3F2000", "Y-300", "$BASE=turn,y,0.5", "$BASE=motor,y,1"}) CHECK(refused(c, "altitude: by hand only with this rod"));
   usb("$BASE=service,on"); CHECK(refused("$BASE=motor,y,1", "by hand only")); usb("$BASE=service,off");
   spin(3); CHECK(!status().moving && g_lowAz == g_highAz && g_lowAlt == g_highAlt);
@@ -122,7 +122,7 @@ TEST(Light_rods_of_87_and_124_mm_leave_the_altitude_to_the_hand) {
   CHECK_EQ_STR(usb("$R=2,0"), "ok"); for (int i = 0; i < 12; ++i) { spin(1); usb("$R?"); } CHECK(usb("$R?").find("state:done") != std::string::npos);
   CHECK_EQ_STR(usb("$R=0,2"), "ok"); spin(3); CHECK(usb("$R?").find("by hand only") != std::string::npos);
   CHECK(g_lowAlt == g_highAlt && g_alt.lost == 0);
-  CHECK_EQ_STR(usb("$BASE=gap,14.4"), "ok"); CHECK(says("alt:54.9") || says("alt:55.0"));
+  CHECK_EQ_STR(usb("$BASE=gap,8.3"), "ok"); CHECK(says("alt:54.9") || says("alt:55.0"));
   // An alignment by the board: a small move of the azimuth, then the end with the reason (README.md).
   fresh(0, 55); usb("$F=195,367"); usb("$T=1"); usb("$M=30");
   double a0 = g_az.degrees();
@@ -136,9 +136,9 @@ TEST(Light_rods_of_87_and_124_mm_leave_the_altitude_to_the_hand) {
 }
 TEST(Light_gap_measured_with_a_caliper) {
   // From the geometry: tests/check_geometry.py compares the same numbers with the table of upgrades/polar-base-light/use.md
-  struct { double lat, gap; } t[] = {{20, 58.3}, {25, 52.5}, {30, 46.6}, {35, 40.4}, {40, 34.1}, {43, 30.3}, {45, 27.7}, {48, 23.8}, {50, 21.1}, {55, 14.4}, {60, 7.6}, {65, 0.7}};
+  struct { double lat, gap; } t[] = {{31, 39.2}, {33, 36.8}, {35, 34.3}, {38, 30.6}, {40, 28}, {43, 24.2}, {45, 21.6}, {48, 17.7}, {50, 15}, {55, 8.3}, {60, 1.5}};
   for (auto &c : t) {
-    OnRod rod(c.lat < 36 ? 124 : c.lat <= 50 ? 104 : 87);
+    OnRod rod(c.lat <= 45 ? 111 : c.lat <= 50 ? 104 : 91);
     fresh(0, c.lat, false);
     CHECK_EQ_STR(usb("$BASE=gap," + number(c.gap) + ",middle"), "ok");
     CHECK_NEAR(hemy::altDegrees(stepY.rawPosition()), c.lat, 0.05);
@@ -146,19 +146,19 @@ TEST(Light_gap_measured_with_a_caliper) {
   }
   fresh(0, 48, false);
   CHECK(refused("$BASE=gap,24", "azimuth not known"));                    // never guessed
-  CHECK(refused("$BASE=gap,19.4,middle", "the gap is 19.5 to 40.1 mm") && refused("$BASE=gap,40.2,middle", "the gap is 19.5 to 40.1 mm"));
+  CHECK(refused("$BASE=gap,13.3,middle", "the gap is 13.4 to 34.0 mm") && refused("$BASE=gap,34.1,middle", "the gap is 13.4 to 34.0 mm"));
   for (const char *c : {"$BASE=gap", "$BASE=gap,", "$BASE=gap,-1", "$BASE=gap,2x", "$BASE=gap,24,center", "$BASE=gap,24,middle,1", "$BASE=gap,nan"}) CHECK(usb(c).rfind("error", 0) == 0);
-  CHECK_EQ_STR(usb("$BASE=gap,23.8,middle"), "ok"); CHECK_EQ_STR(usb("$BASE=start,marks"), "ok");
+  CHECK_EQ_STR(usb("$BASE=gap,17.7,middle"), "ok"); CHECK_EQ_STR(usb("$BASE=start,marks"), "ok");
   CHECK(indiMove(18000, 0) == "OK");
-  CHECK_EQ_STR(usb("$BASE=gap,27.7"), "ok");                              // measured again: the azimuth is kept
+  CHECK_EQ_STR(usb("$BASE=gap,21.6"), "ok");                              // measured again: the azimuth is kept
   CHECK_NEAR(status().x, 18000, 1); CHECK_NEAR(status().y / 18000, 45, 0.05);
-  spin(1); powerOff(); powerOn(); startBoard();                           // the marks are those of "gap,23.8,middle": 3 degrees away
-  CHECK(says("pos:to-confirm") && refused("$BASE=gap,27.7", "azimuth not known"));
+  spin(1); powerOff(); powerOn(); startBoard();                           // the marks are those of "gap,17.7,middle": 3 degrees away
+  CHECK(says("pos:to-confirm") && refused("$BASE=gap,21.6", "azimuth not known"));
   CHECK_EQ_STR(usb("$BASE=confirm"), "ok");
 }
 TEST(Light_every_gap_of_a_rod_can_be_the_place_at_power_up) {
-  // Also the last degree before a metal stop, below 20 and above 65 degrees.
-  struct { int rod; double gap, lat; } t[] = {{87, 0, 65.50}, {87, 0.5, 65.14}, {87, 23.1, 48.50}, {104, 19.5, 51.21}, {104, 40.1, 35.26}, {124, 36, 38.53}, {124, 60.0, 18.48}, {124, 60.1, 18.40}};
+  // Also the last degree before a metal stop, below 30.5 and above 60.5 degrees.
+  struct { int rod; double gap, lat; } t[] = {{91, 0, 61.09}, {91, 0.5, 60.73}, {91, 21, 45.45}, {104, 13.4, 51.21}, {104, 34, 35.26}, {111, 17.5, 48.12}, {111, 40.9, 29.63}, {111, 41, 29.55}};
   for (auto &c : t) {
     OnRod rod(c.rod);
     fresh(0, c.lat, false);
@@ -168,7 +168,7 @@ TEST(Light_every_gap_of_a_rod_can_be_the_place_at_power_up) {
     spin(1); powerOff(); powerOn(); startBoard();
     CHECK(says("pos:known") && says("start:marks"));
     CHECK_NEAR(hemy::altDegrees(stepY.rawPosition()), c.lat, 0.01);
-    if (c.rod != 104) continue;
+    if (c.rod == 91) continue;
     bool top = c.lat > (hemy::altRange(c.rod).lo + hemy::altRange(c.rod).hi) / 2;  // outside the soft limits: only the way back is open
     CHECK(refused(top ? "$J=G91G21Y300F2000" : "$J=G91G21Y-300F2000", "altitude: beyond the soft limits"));
     CHECK(indiMove(0, top ? -45000 : 45000) == "OK" && g_alt.slipped == 0);
@@ -219,7 +219,7 @@ TEST(Light_a_motor_that_slips_at_a_metal_stop) {
   CHECK(g_alt.slipped > 0 && status().moving);
   usb("!"); long n = g_alt.slipped; spin(2); CHECK(g_alt.slipped - n < 1300 && !status().moving);
 }
-TEST(Light_azimuth_with_the_play_that_was_calculated) {   // 7 to 13 arcminutes, 10 of it wind-up; 26 when the second nut is loose
+TEST(Light_azimuth_with_the_play_that_was_calculated) {   // 13 arcminutes, 26 at worst, 10 of it wind-up
   double per = (hemy::azRaw(0.01) - hemy::azRaw(-0.01)) / 1.2, all = 0, slowest = 0, t = 0;
   for (double play : {0., 1., 3., 18.}) for (double wind : {1.5, 5.}) for (double alt : {0.2, 0.5}) {
     fresh();

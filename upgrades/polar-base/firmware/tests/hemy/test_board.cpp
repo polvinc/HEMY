@@ -442,7 +442,7 @@ TEST(Inverted_motor) {
 TEST(Settings_survive_and_wait_for_the_motors) {
   fresh();
   usb("$J=G91G21X9000F2000"); spin(1);
-  const std::string own = hemy::kLight ? "$BASE=rod,124" : "$BASE=load,heavy";
+  const std::string own = hemy::kLight ? "$BASE=rod,111" : "$BASE=load,heavy";
   for (std::string c : {kMiddle, own, std::string("$BASE=forget"), "$BASE=set,0," + number(kLat), std::string("$BASE=service,on")}) CHECK(usb(c).rfind("error: wait", 0) == 0);
   waitIdle(); spin(1);
   if (!hemy::kLight) usb("$BASE=load,heavy");

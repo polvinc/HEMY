@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Every pair of parts that shares volume, at one position, by hand: python check_collision.py LAT AZ [ROD]
-With the motor kit: check_motors.py. ROD: another threaded rod than the usual one, where two will do (87, 104 or 124).
+With the motor kit: check_motors.py. ROD: another threaded rod than the usual one, where two will do (91, 104 or 111).
 Then the axis of the azimuth screw and the axis of the thread in the barrel nut, measured on the solids: they must be one line.
 Threads are drawn as plain cylinders, so a screw overlaps its thread: these pairs are listed in THREADS and only counted."""
 import itertools
@@ -9,8 +9,8 @@ import sys
 import model as m
 
 THREADS = [("PL-H03", "PL-B01"), ("PL-H19", "PL-B01"), ("PL-H28", "PL-B01"), ("PL-H06", "PL-B03"), ("PL-H07", "PL-B03"), ("PL-H07", "PL-B04"),
-           ("PL-H07", "PL-H08"), ("PL-H32", "PL-B03"), ("PL-H14", "PL-B06"), ("PL-H18", "PL-H26"), ("PL-H17", "PL-H37"), ("PL-H39", "PL-H37"),
-           ("PL-H39", "PL-H38"), ("PL-H39", "PL-H41"), ("PL-H05", "mount flange"), ("PL-H35", "mount flange")]
+           ("PL-H07", "PL-H08"), ("PL-H44", "PL-B04"), ("PL-H28", "PL-B03"), ("PL-H47", "PL-B01"), ("PL-H47", "PL-B02"), ("PL-H14", "PL-B06"), ("PL-H18", "PL-H26"),
+           ("PL-H48", "PL-H37"), ("PL-H14", "PL-H37"), ("PL-H05", "mount flange"), ("PL-H35", "mount flange")]
 NEAR = 0.8            # mm: gaps smaller than this between parts that move against each other are printed
 
 
