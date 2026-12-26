@@ -16,7 +16,7 @@ COMMANDS = """commands:
   confirm                  "nobody touched the wheels": keep the saved position
   start marks|ask          at each power-up: taken as on its marks, or ask
   load light|heavy         up to 10 kg, or 10 to 15 kg (large base only)
-  rod 86|104|122           length of the threaded rod in mm (light base only). Another rod: the position is unknown
+  rod 86|104|122           name of the threaded rod (light base only): it is sawn 9 mm longer. Another rod: the position is unknown
   gap MM [middle]          distance from the nut under the bar to the yoke, measured with a ruler (light base only).
                            With "middle": and the azimuth stands in its middle
   service on|off           bench mode: slow, NO soft limits

@@ -58,6 +58,7 @@ def small():
     # Rods and metal stops, as in check_design.py
     rods = [(float(a), float(b)) for a, b in re.findall(r"\{(\d+), ([0-9.]+), (?:true|false)\}", src)]
     if rods != [(r[0], r[3]) for r in p.RODS]: sys.exit("ERROR: rods and sleeves are %r in the firmware, %r in the model" % (rods, [(r[0], r[3]) for r in p.RODS]))
+    same("kRodTopMm", const("kRodTopMm"), p.ROD_TOP)
     same("kLowStopMm", const("kLowStopMm"), p.BAR["w"] + 6.5 - p.YK["floor"][0])
     same("kGapZeroMm", const("kGapZeroMm"), p.BAR["w"] + p.H6 + p.YK_TOP)
     stop = min(math.degrees(math.asin((p.slot_length(x, y) / 2 - 3.0) / math.hypot(x, y))) for x, y in p.HOLD)

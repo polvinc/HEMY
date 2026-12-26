@@ -125,8 +125,9 @@ TEST(A_correction_moves_the_telescope_by_what_was_asked_whatever_the_dead_zone) 
       CHECK(indiMove(lround(m.first * 300), lround(m.second * 300)) == "OK");
       worst = std::max({worst, fabs(arcmin(g_az, a0) - m.first), fabs(arcmin(g_alt, h0) - m.second)});
     }
-    if (worst > 0.02) printf("  dead zone %.0f/%.0f: worst error %.3f arcmin\n", az, alt, worst);
-    CHECK(worst <= 0.02);
+    double allowed = hemy::kLight ? 0.03 : 0.02;  // arcminutes. One step is not the same angle everywhere: a longer dead zone shows it more
+    if (worst > allowed) printf("  dead zone %.0f/%.0f: worst error %.3f arcmin\n", az, alt, worst);
+    CHECK(worst <= allowed);
   }
 }
 TEST(The_force_left_in_the_screws_is_small) {
@@ -193,7 +194,7 @@ TEST(Random_orders_never_pass_the_limits_nor_turn_both_motors) {
       hemy::Limits a = limitsOf(hemy::AxisId::Az), h = limitsOf(hemy::AxisId::Alt);
       bool up = i == 700;
       long x = hemy::unitsFromRaw(hemy::AxisId::Az, up ? a.hi : a.lo), y = hemy::unitsFromRaw(hemy::AxisId::Alt, up ? h.hi : h.lo);
-      x += up ? -5000 : hemy::kLight ? 9000 : 5000; y += up ? -4000 : 5000;
+      x += up ? -5000 : hemy::kLight ? 11000 : 5000; y += up ? -4000 : 5000;
       CHECK_EQ_STR(usb("$J=G53X" + std::to_string(x) + "Y" + std::to_string(y) + "F3000"), "ok"); waitIdle(300);
     }
     long v = (long)(g() % 1600001) - 800000;
@@ -444,7 +445,7 @@ TEST(Settings_survive_and_wait_for_the_motors) {
   usb("$BASE=current," + std::to_string(kMaAzOther) + "," + std::to_string(kMaAltOther)); usb("$BASE=deadzone,y,1900,400");
   startBoard();
   std::string s = usb("$BASE?");
-  CHECK(s.find(hemy::kLight ? "|ma:750,1300|max:800,1350|dead:2681,89,1900,400" : "load:heavy|ma:1100,1450|dead:900,190,1900,400") != std::string::npos);
+  CHECK(s.find(hemy::kLight ? "|ma:750,1300|max:800,1350|dead:3798,89,1900,400" : "load:heavy|ma:1100,1450|dead:900,190,1900,400") != std::string::npos);
   CHECK(indiMove(300, 300) == "OK" && g_driver[1].ma == kMaAzOther && g_driver[3].ma == kMaAltOther);
 }
 TEST(Two_wire_board_V10) {
@@ -563,7 +564,8 @@ TEST(An_alignment_goes_on_after_a_short_loss_of_the_network) {
     double x = 25 - arcmin(g_az, a0), y = -20 - arcmin(g_alt, h0);
     char c[60]; snprintf(c, sizeof c, "$E=%.3f,%.3f", x, y); tcp(c); spin(1);
     if (i == 6) { g_tcp.open = false; spin(2); openTcp(); }   // TPPA opens the link again by itself
-    spin(4); e = std::hypot(25 - arcmin(g_az, a0), -20 - arcmin(g_alt, h0));
+    for (int k = 0; k < 4; ++k) { spin(1); tcp("$L?"); }       // TPPA asks for news while the board corrects: a silence of 5 s would stop a long move
+    e = std::hypot(25 - arcmin(g_az, a0), -20 - arcmin(g_alt, h0));
   }
   CHECK(e <= 1 && logged("closed the link"));
 }
@@ -719,18 +721,20 @@ TEST(A_tenth_of_an_arcminute_moves_the_telescope) {
 }
 TEST(Every_allowed_dead_zone_is_fast_enough_for_kstars) {
   double worst = 0;
-  for (const char *t : {"900,190", "2000,430", "2600,500", "3000,600", "3000,1000"}) for (int f : {800, 1000, 2000, 3000}) {
+  std::vector<std::string> tunings = {"900,190", "2000,430", "2600,500", "3000,600", "3000,1000"};
+  if (hemy::kLight) tunings.push_back("4000,1000");
+  for (const std::string &t : tunings) for (int f : {800, 1000, 2000, 3000}) {
     fresh();
     for (const char *a : {"x", "y"}) CHECK_EQ_STR(usb(std::string("$BASE=deadzone,") + a + "," + t), "ok");
     for (long n : {-15L, -60L, -300L, 300L, -900L, -9000L}) {
       double s = 0; std::string r = indiMove(n, n, f, &s);
       double allowed = 2 * (labs(n) / (double)f + f / 1000.0) + 10;
       if (allowed - s < worst || worst == 0) worst = allowed - s;
-      if (r != "OK") { CHECK(false); printf("  dead zone %s F%d %ld: %s\n", t, f, n, r.c_str()); waitIdle(); }
+      if (r != "OK") { CHECK(false); printf("  dead zone %s F%d %ld: %s\n", t.c_str(), f, n, r.c_str()); waitIdle(); }
     }
   }
   printf("  shortest time left: %.0f s\n", worst);
-  CHECK_EQ_STR(usb("$BASE=deadzone,x,3100,600").substr(0, 5), "error");
+  CHECK_EQ_STR(usb(hemy::kLight ? "$BASE=deadzone,x,4100,600" : "$BASE=deadzone,x,3100,600").substr(0, 5), "error");
 }
 TEST(The_network_link_cannot_change_the_wifi) {
   fresh(); openTcp();

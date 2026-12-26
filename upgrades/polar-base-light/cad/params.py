@@ -15,7 +15,7 @@ FRAME S (strut)  origin on the axis B of the yoke. x = X. w along the altitude s
 Altitude drive: the threaded rod M6 hangs on the tilt plate and does not turn. A hand wheel holds two ordinary M6 nuts, nut 1 in its
 hexagon pocket, nut 2 by a printed clip. The wheel sits in the window of the yoke: needle bearing on the floor, disc springs under
 the ceiling. The springs push nut 2, nut 2 pushes the screw, the screw pushes nut 1 on the bearing: one set of springs takes out the
-play of the thread and of the bearing.
+play of the thread and of the bearing. A self-locking nut on top of the bar B06 keeps the rod in the bar.
 Azimuth drive: a hexagon screw M6 turns with the knob outside the west cheek. It is held on the cheek by its head on one side and by a
 lock nut on disc springs on the other side, and it screws into a standard rod end (female, M6) that swivels on the tripod plate.
 
@@ -27,7 +27,7 @@ import math
 
 # ---------------------------------------------------------------- 1. ranges
 LAT = (20.0, 65.0)
-AZ = 6.0            # deg each side. Metal stops at 6.5: ends of the slots of B02 on the hold-down screws
+AZ = 6.0            # deg each side. Metal stops at 6.5 (6.6 with a real screw of 5.9 mm): ends of the slots of B02 on the hold-down screws
 TAP = {"M3": 2.5, "M4": 3.3, "M5": 4.2, "M6": 5.0, "M8": 6.8}
 PITCH = 1.0         # M6, both axes
 
@@ -61,6 +61,7 @@ L_CONE = 20.0                # length of the six cone-point screws
 X_FOOT = X_CHEEK + T_CHEEK / 2
 Y_FOOT = (-22.0, 3.0, 28.0)  # M6 x 16 low head, from below through B02 into the cheeks
 R_END = 8.0                  # cheek outline round the pivot and round the yoke axis
+LEG = 0.7                    # lower edge of the leg of the cheek above the under side of B02: from 4 deg of azimuth on, the leg passes over the edge of B01
 
 # ---------------------------------------------------------------- 5. tripod side
 R_TRI, A_TRI = 30.0, (30.0, 150.0, 270.0)              # 3 x M6 for the tripod
@@ -85,7 +86,7 @@ S_SPR_HOLD = 0.13                        # hold-down: the same springs, 3 nested
 WIN = 23.4                               # window of the yoke, floor to ceiling
 GEAR = dict(m=1.0, zw=46, zp=10, xw=-0.2, xp=0.4)   # teeth of the wheel P01: grip by hand, gear for the motor kit. zp: pinion of the kit
 R_WHEEL = GEAR["m"] * (GEAR["zw"] / 2 + 1 + GEAR["xw"])   # 23.8
-Z_WHEEL = (-5.2, 6.1)                    # wheel, from 0.3 mm above the bearing and its washer: rim down, top face
+Z_WHEEL = (-4.7, 6.1)                    # wheel, from 0.3 mm above the bearing and its washer: rim down, top face
 H_PACK = 4.0 + 1.6                       # bearing and washer under nut 1
 D_CLIP, R_CLIP = 36.0, 14.0               # clip P04: outside, radius of its two screws M3 x 8
 T_CLIP = 4.5                             # clip P04 on the wheel, holds nut 2
@@ -94,7 +95,7 @@ YK = dict(x=X_TILT - 0.3, v=10.0, floor=(-7.5, 4.5), ceil=5.0, win=25.0)
 YK_TOP = YK["floor"][1] + WIN + YK["ceil"]
 # under side of nut 2 when the springs are set. Above it: springs, washer 18, disc of PTFE cloth, ceiling
 Z_NUT2 = WIN - H_PACK - 0.3 - H6 - N_SPR_ALT * (1.0 - S_SPR_ALT) - H_WASH - T_FILM
-# bar B06 at joint A: half x, half v, half w. The threaded rod M6 is screwed into it, flush on top, and locked by a nut below
+# bar B06 at joint A: half x, half v, half w. The threaded rod M6 is screwed through it, with a nut below and a self-locking nut on top
 BAR = dict(x=13.0, v=6.5, w=5.5)
 SEAT = (4.5, 7.2)                        # cone seat: plain hole, chamfer 45 deg to this diameter
 N_FORK = 60.0                            # bottom of the fork of the tilt plate
@@ -104,8 +105,9 @@ ROD = dict(B=9.0, D=20.0, C=6.75, h=30.0, l=12.0, w=11.0, d=10.0)
 # rod end SI 6 T/K or GIKR 6-PB (series K, never SI 6 E or GIR 6), female M6: ball width, head, head width, centre to end, thread,
 # flats, neck
 Y_AZ, Z_AZ = -40.0, T_B01 + 2 * H_WASH + 4.5   # two washers under the ball
-REST = dict(d=12.7, D=16.0, h=4.2)        # printed ring P15 round the two washers: the rod end lies on it and cannot roll round the azimuth screw
-X_PIN = 11.2                             # screw M6 x 20 in the tripod plate, through the ball of the rod end
+REST = dict(d=12.7, D=16.0, h=round(2 * H_WASH + 0.9, 2))   # printed ring P15 round the two washers: it stops the rod end from rolling round the azimuth
+# screw. Height: the two washers as measured + 0.9 mm
+X_PIN = 11.2                             # hexagon screw M6 x 20 in the tripod plate, through the ball of the rod end
 Z_KNOB, T_KNOB, H_NECK = 48, 16.0, 2.2   # knob outside the west cheek: 48 belt teeth GT2, grip by hand and pulley for the motor kit
 R_KNOB = Z_KNOB / math.pi - 0.254        # 15.02
 N_SPR_AZ = 2                             # each pressed by S_SPR_AZ: 2 flats of the lock nut
@@ -146,10 +148,13 @@ def slot_length(x, y):
     return W_SLOT - 1.0 + 2 * math.hypot(x, y) * math.sin(math.radians(AZ))
 
 
-# threaded rod: length, from latitude, to latitude, length of the stop sleeve P05 or P06. Without the sleeve, the tip of the two longer rods
+# threaded rod: length below the top face of the bar B06, from latitude, to latitude, length of the stop sleeve P05 or P06. This length is the
+# name of the rod; the rod is sawn ROD_TOP longer: 95, 113 and 131 mm. Without the sleeve, the tip of the two longer rods
 # would reach the tripod before the nut under the bar reaches the yoke. 19.5 also stops the plate at 51.5 deg, before the altitude motor of
 # the motor kit can come near the telescope
 RODS = ((86.0, 50.0, 65.5, 0.0), (104.0, 36.0, 50.0, 19.5), (122.0, 19.9, 36.0, 35.0))
+ROD_TOP = 9.0       # the rod above the bar: one washer M6 and one self-locking nut, tight against the bar. 1 to 1.5 mm of rod shows above the nut
+H_LOCK = 6.0        # self-locking nut M6 DIN 985
 
 
 def rod_length(lat):

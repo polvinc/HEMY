@@ -18,7 +18,7 @@ from OCP.TopExp import TopExp_Explorer
 from build123d.topology import downcast
 import model as M, params as p
 
-DATE, REV = "2026-12-26", "Polar Base Light, first issue"
+DATE, REV = "2026-12-26", "Polar Base Light, second issue"      # raise the issue when a sheet changes
 THICK, THIN, HEAVY = .5, .18, .7  # line widths, mm
 SIZES = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}
 rad = math.radians
@@ -355,7 +355,7 @@ def pdf(sheets):
     font = lambda n: f"<< /Type /Font /Subtype /Type1 /BaseFont /{n} /Encoding /WinAnsiEncoding >>".encode()
     kids = " ".join(f"{5+2*i} 0 R" for i in range(len(sheets)))
     ob = [b"<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Kids [{kids}] /Count {len(sheets)} >>".encode(),
-        font("Helvetica"), f"<< /Title ({esc(f'HEMY Polar Base {s.name}, drawing HEMY-PB-{s.key}, revision 5')}) /Creator "
+        font("Helvetica"), f"<< /Title ({esc(f'HEMY {REV}: {s.name}, drawing HEMY-PL-{s.key}')}) /Creator "
         f"(drawings.py) >>".encode("latin-1")]
     for i, q in enumerate(sheets):
         body = zlib.compress((f"1 J 1 j {k:.6f} 0 0 {k:.6f} 0 0 cm\n"+"\n".join(q.ops)).encode("latin-1"), 9)

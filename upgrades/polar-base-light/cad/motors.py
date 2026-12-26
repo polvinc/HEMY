@@ -9,7 +9,8 @@ leans with the yoke. It comes in from the south: the threaded rod, the mount and
 Azimuth: a closed belt GT2 of 180 mm from a pulley of 16 teeth to the knob P02 (48 teeth). The motor sits on the outside of the west
 cheek, held through the north window of the cheek.
 The altitude motor may stay on the base from 20 to 51.5 deg only: above, the telescope would touch it. The stop sleeve P05 stops the
-plate there. Frames: see params.py."""
+plate there. The azimuth motor stands where a telescope on the west side can pass, at every latitude: check_motors.py gives the room that
+the telescope must leave. Frames: see params.py."""
 import math
 
 import build123d as bd
@@ -39,7 +40,7 @@ def gear_centre(z1, z2, x1, x2, mod=1.0):
 C_ALT = gear_centre(p.GEAR["zp"], p.GEAR["zw"], p.GEAR["xp"], p.GEAR["xw"]) + 0.12
 R_PIN = p.GEAR["m"] * (p.GEAR["zp"] / 2 + 1 + p.GEAR["xp"])
 W_FACE, T_PLATE = -10.0, 4.5               # face of the motor, plate of the bracket on it
-W_PIN = (4.4, 17.2)                        # teeth of the pinion, longer than the wheel at both ends: 5.2 to 16.5
+W_PIN = (4.4, 17.2)                        # teeth of the pinion, longer than the wheel at both ends: 5.7 to 16.5
 R_HUB, W_HUB = 9.0, (-5.0, -0.45)          # its hub, under the wheel. From there a cone at 45 deg up to the root of the teeth
 W_TOP = (17.2, 26.0)                       # small hand knob on top of it
 W_FLAT = 0.2                               # the bore is round below, D-shaped above: the flat of the shaft may start 10 mm from the motor

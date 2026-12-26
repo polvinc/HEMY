@@ -182,7 +182,7 @@ TEST(Light_a_motor_that_slips_at_a_metal_stop) {
     fresh(4 * way, kLat, false);
     CHECK_EQ_STR(usb(kMiddle), "ok");             // but it was not in its middle
     CHECK(indiMove(way * 81000, 0) == "OK" && g_az.slipped > 9600);
-    CHECK_NEAR(hemy::azDegrees(g_az.motor), way * 6.56, 0.42);            // the way back up at the end goes away from the low stop
+    CHECK_NEAR(hemy::azDegrees(g_az.motor), way * 6.56, 0.6);             // the way back up at the end goes away from the low stop
     spin(6); CHECK(g_pin[kEnable] == 1);
     g_az.place(0); long slipped = g_az.slipped;   // switched off, turned back by hand, told again
     CHECK_EQ_STR(usb(kMiddle), "ok");
@@ -193,9 +193,9 @@ TEST(Light_a_motor_that_slips_at_a_metal_stop) {
   CHECK(g_alt.slipped > 0 && status().moving);
   usb("!"); long n = g_alt.slipped; spin(2); CHECK(g_alt.slipped - n < 1300 && !status().moving);
 }
-TEST(Light_azimuth_with_14_arcminutes_of_play) {
+TEST(Light_azimuth_with_the_play_that_was_calculated) {   // up to 31 arcminutes in all: 23 of play and 2 x 4 of wind-up
   double per = (hemy::azRaw(0.01) - hemy::azRaw(-0.01)) / 1.2, all = 0, slowest = 0, t = 0;
-  for (double play : {1., 5., 9., 14.}) for (double wind : {0.9, 2.7}) for (double alt : {0.2, 0.5}) {
+  for (double play : {1., 13., 18., 23.}) for (double wind : {1.5, 4.}) for (double alt : {0.2, 0.5}) {
     fresh();
     g_az.deadZone = (play + 2 * wind) * per; g_alt.deadZone = alt * 306;
     CHECK(indiMove(300, 300) == "OK");
@@ -206,8 +206,8 @@ TEST(Light_azimuth_with_14_arcminutes_of_play) {
       if (std::max(fabs(m.first), fabs(m.second)) <= 5) slowest = std::max(slowest, t);
       worst = std::max({worst, fabs(arcmin(g_az, a0) - m.first), fabs(arcmin(g_alt, h0) - m.second)});
     }
-    if (worst > 0.02) printf("  play %.0f', wind-up 2 x %.1f': worst error %.3f arcmin\n", play, wind, worst);
-    CHECK(worst <= 0.02);
+    if (worst > 0.03) printf("  play %.0f', wind-up 2 x %.1f': worst error %.3f arcmin\n", play, wind, worst);
+    CHECK(worst <= 0.03);
     all = std::max(all, worst);
   }
   printf("  worst error %.3f arcmin, slowest correction of 5 arcmin or less: %.0f s\n", all, slowest);

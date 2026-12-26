@@ -124,7 +124,7 @@ def cheek_profile():
     # tangent of the two circles on top
     a = math.atan2(P[1] - B[1], P[0] - B[0]) + math.pi / 2
     t = (r * math.cos(a), r * math.sin(a))
-    n0, n1, zn = p.Y_AZ - 8.5, p.Y_AZ + 8.0, p.Z1 + 0.3
+    n0, n1, zn = p.Y_AZ - 8.5, p.Y_AZ + 8.0, p.Z1 + p.LEG
     pts = [(P[0] + t[0], P[1] + t[1]), (B[0] + t[0], B[1] + t[1]), (B[0], B[1]), (B[0] - r, B[1]), (B[0] - r, 28.0), (n0, zn + 6), (n0, zn), (n1, zn),
            (n1, p.Z2), (P[0] + r, p.Z2), (P[0] + r, P[1]), P]
     f = poly([(y, z, 0) for y, z in pts])
@@ -290,7 +290,7 @@ def p05(l):
 
 
 def p15():
-    """Ring under the rod end, round its two washers. The flat face of the rod end is 0.125 mm above it: the thread cannot roll the rod
+    """Ring under the rod end, round its two washers. The flat face of the rod end is 0.225 mm above it: the thread cannot roll the rod
     end round the azimuth screw when the knob turns the other way. Not wider: the neck of the rod end is lower than this face"""
     q = p.REST
     s = cyl(q["D"], 0, q["h"]) - cyl(q["d"], -1, 30)
@@ -359,7 +359,8 @@ def assembly(lat=48.0, az=0.0, mount=False, only=None):
     zb = p.T_B01 + 2 * p.H_WASH
     add(cyl(12, p.T_B01, zb, p.X_PIN, p.Y_AZ) - cyl(6.4, 0, 60, p.X_PIN, p.Y_AZ), ST, "fixed", "PL-H11 Washers M6 rod end")
     add(cyl(12, zb + 9.0, zb + 10.6, p.X_PIN, p.Y_AZ) - cyl(6.4, 0, 60, p.X_PIN, p.Y_AZ), ST, "fixed", "PL-H11 Washer M6 on the rod end")
-    add(bd.Pos(p.X_PIN, p.Y_AZ, zb + 10.6) * lowhead(6, 20, 10, 6), ST, "fixed", "PL-H02 Rod end screw M6 x 20")
+    # hexagon head: under the altitude wheel there is no room for a key, but a flat spanner goes in from the south
+    add(bd.Pos(p.X_PIN, p.Y_AZ, zb + 10.6) * hexscrew(6, 20, 10, 4), ST, "fixed", "PL-H02 Rod end screw M6 x 20")
     add(rod_end(az), "#d9d3c4", "fixed", "PL-H09 Rod end M6")
     add(bd.Pos(p.X_PIN, p.Y_AZ, p.T_B01) * p15(), BL, "fixed", "PL-P15 Rod end ring")
     add(p03(), BL, "fixed")
@@ -433,7 +434,9 @@ def assembly(lat=48.0, az=0.0, mount=False, only=None):
     turn(S * (bd.Pos(0, 0, L) * b06()), "#e0b64f", "strut", "PL-B06 Altitude bar")
     l_screw = p.rod_length(lat)
     w_top = L + p.BAR["w"]
-    turn(S * cyl(6, w_top - l_screw, w_top), ST, "strut", f"PL-H14 Threaded rod M6 x {l_screw:g}")
+    turn(S * cyl(6, w_top - l_screw, w_top + p.ROD_TOP), ST, "strut", f"PL-H14 Threaded rod M6 x {l_screw:g}, sawn {l_screw + p.ROD_TOP:g} mm")
+    turn(S * (cyl(12, w_top, w_top + p.H_WASH) - cyl(6.4, 0, 200)), ST, "strut", "PL-H11 Washer M6 on top of the bar")
+    turn(S * (bd.Pos(0, 0, w_top + p.H_WASH) * (hexa(10, 0, p.H_LOCK) - cyl(6, -1, 9))), "#6f8f6a", "strut", "PL-H16 Lock nut M6 on top of the bar")
     turn(S * (bd.Pos(0, 0, L - p.BAR["w"] - 5.0) * (hexa(10, 0, 5) - cyl(6, -1, 9))), ST, "strut", "PL-H10 Nut M6 under the bar")
     f1 = p.YK["floor"][1]
     zw = f1 + p.H_PACK + 0.3

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """The motor kit on the base: python check_motors.py LAT AZ [slide]
-Overlaps with every part of the base and of the kit, zone of the telescope and of the mount (see check_envelope.py), tripod plane.
+Overlaps with every part of the base and of the kit, room for the telescope and the mount, tripod plane. Run it at 20, 48, 51.5, 55 and 65 deg.
+Telescope: its saddle face is 78.5 mm from the RA axis and turns 105 deg to each side. The tube can point anywhere, so it clears a part when its
+wall is further from the saddle face than this part. Everything but the azimuth motor must stay behind the saddle face. The azimuth motor does not,
+on the west side: the script gives the distance that the telescope must have, and compares it with the figures of motors/README.md.
 slide: the altitude motor pushed 1 mm toward the wheel or away from it (+1 or -1), to try the ends of its slots.
 Teeth are plain cylinders here: the meshing pairs are left out. `python check_motors.py teeth` looks at the real teeth."""
 import itertools
@@ -22,24 +25,46 @@ def volume(q):
     return 0.0 if q is None else sum(x.volume for x in q) if isinstance(q, (list, tuple)) else q.volume
 
 
+R_SADDLE, H_SADDLE, RA_END = 78.5, 100.5, 105      # saddle face from the RA axis, its middle above the flange plane, deg to each side
+ROOM = 5.0                                         # mm between motor and telescope, our choice
+WALL, WALL_70, REAR = 54.0, 34.0, 95.0             # what motors/README.md asks: saddle face to tube, the same if RA stays within 70 deg, plate and rings from the middle of the saddle
+OUTSIDE = ("PL-K01 Az", "PL-K05 Az", "PL-P10", "PL-K07 Motor screw M3 x 8 azimuth", "PL-K02", "PL-K03")    # the azimuth motor and what holds it
+
+
 def zone(lat, az, shapes):
+    """flange: largest radius above the flange plane. low: lowest point near the middle of the tripod. rest: how far a part stands beyond the
+    saddle face, without the azimuth motor. east, wall: the same for the azimuth motor, telescope on the east side, and on the west side for RA up
+    to 70, 90 and 105 deg. rear: its nearest point beyond the saddle face, from the middle of the saddle. west: distances from the centre where it
+    is less than 2 mm above the tripod plane"""
     a, r = math.radians(lat), math.radians(az)
-    tele, flange, low, side = (0, ""), (0, ""), (99, ""), (-99, "")
+    flange, low, rest, east, wall, rear, west = (0, ""), (99, ""), (-99, ""), -99, {70: -99, 90: -99, RA_END: -99}, 999, []
+    turn = [(math.sin(math.radians(q)), math.cos(math.radians(q))) for q in range(-RA_END, 1)]      # deg of RA, - = west
     for s in shapes:
+        out = s.label.startswith(OUTSIDE)
         for v in s.tessellate(0.15, 0.2)[0]:
             x, y = v.X * math.cos(r) - v.Y * math.sin(r), v.X * math.sin(r) + v.Y * math.cos(r)
             dy, dz = y - p.Y_P, v.Z - p.Z_P
             n, u = -dy * math.sin(a) + dz * math.cos(a) - p.S_RA, dy * math.cos(a) + dz * math.sin(a) - p.U_FL
             d = math.hypot(x, n)
-            if n > 0:
-                tele = max(tele, (d, s.label))
             if u > 0.3:                    # at 20 deg a corner of the azimuth motor reaches 0.1 mm above this plane
                 flange = max(flange, (d, s.label))
-            if abs(x) > 78:
-                side = max(side, (n, s.label))
             if math.hypot(v.X, v.Y) < 75:
                 low = min(low, (v.Z, s.label))
-    return tele, flange, low, side
+            if out and v.Z < 2:
+                west.append(math.hypot(v.X, v.Y))
+            q = math.degrees(math.atan2(x, n))
+            beyond = lambda a0, a1: d * math.cos(math.radians(max(a0 - q, q - a1, 0.0))) - R_SADDLE      # most, for RA from a0 to a1. + = beyond the face
+            if not out:
+                rest = max(rest, (beyond(-RA_END, RA_END), s.label))
+                continue
+            east = max(east, beyond(0, RA_END))
+            for e in wall:
+                wall[e] = max(wall[e], beyond(-e, 0))
+            if d > R_SADDLE:
+                for sn, cs in turn:
+                    if x * sn + n * cs > R_SADDLE:
+                        rear = min(rear, math.hypot(u - H_SADDLE, x * cs - n * sn))
+    return flange, low, rest, east, wall, rear, (min(west), max(west))
 
 
 def check(lat, az, slide=0.0):
@@ -103,10 +128,12 @@ if __name__ == "__main__":
     if sys.argv[1] == "teeth":
         sys.exit(bool(teeth()))
     lat, az = float(sys.argv[1]), float(sys.argv[2])
-    kit, bad, (tele, flange, low, side) = check(lat, az, float(sys.argv[3]) if len(sys.argv) > 3 else 0.0)
+    kit, bad, (flange, low, rest, east, wall, rear, west) = check(lat, az, float(sys.argv[3]) if len(sys.argv) > 3 else 0.0)
     print(f"lat {lat:g} az {az:g}: {len(kit)} parts of the kit, {len(bad)} overlaps")
     for b in bad:
         print("   ", *b)
-    print(f"   telescope side r {tele[0]:.1f} (limit 78.5) {tele[1]}; above the flange plane r {flange[0]:.1f} (limit 57) {flange[1]}")
-    print(f"   beside |x| > 78: {side[0]:.1f} mm from the upper side (limit 0) {side[1]}; lowest inside r 75: z {low[0]:.1f} {low[1]}")
-    sys.exit(bool(bad) or tele[0] > 78.5 or flange[0] > 57 or side[0] > 0 or low[0] < 0)
+    print(f"   above the flange plane r {flange[0]:.1f} (limit 57) {flange[1]}; lowest inside r 75: z {low[0]:.2f} {low[1]}")
+    print(f"   telescope: every part but the azimuth motor stays {-rest[0]:.1f} mm behind the saddle face, {rest[1]}. The azimuth motor {-east:.1f} mm, telescope on the east side")
+    print(f"   telescope on the west side: the azimuth motor stands {wall[70]:.1f} mm beyond the saddle face for RA within 70 deg (page {WALL_70:g} with {ROOM:g} mm of room), {wall[90]:.1f} at 90, {wall[RA_END]:.1f} at {RA_END} (page {WALL:g})")
+    print(f"   its nearest point beyond the saddle face: {rear:.1f} mm from the middle of the saddle (page {REAR:g} with {ROOM:g} mm of room). Less than 2 mm above the tripod plane from {west[0]:.0f} to {west[1]:.0f} mm from the centre")
+    sys.exit(bool(bad) or flange[0] > 57 or low[0] < 0 or max(rest[0], east) > 0 or wall[70] + ROOM > WALL_70 or wall[RA_END] + ROOM > WALL or rear < REAR + ROOM)

@@ -12,9 +12,9 @@ First build the [base](../build.md), and use it by hand. Nobody has built this k
 2. [First power-up, motors on the table](#first-power-up-motors-on-the-table)
 3. [Altitude motor](#altitude-motor), [azimuth motor](#azimuth-motor)
 4. [Box and leads on the tripod](#box-and-leads-on-the-tripod)
-5. [Tests with power](#tests-with-power)
+5. [Room for the telescope](#room-for-the-telescope), [tests with power](#tests-with-power)
 
-**Tools:** hex keys 1.5, 2.5 and 3 mm (the 3 mm one at least 100 mm long), soldering iron, multimeter, luggage scale, thin cord, caliper, paint pen, small flat and cross-head screwdrivers, wire stripper, a thermometer up to 100 °C, a strip of copy paper, and the [tools of the base](../build.md#tools).
+**Tools:** hex keys 1.5, 2.5 and 3 mm (the 3 mm one at least 100 mm long), soldering iron, multimeter, luggage scale, thin cord, caliper, paint pen, small flat and cross-head screwdrivers, wire stripper, a thermometer up to 100 °C, five strips of copy paper, and the [tools of the base](../build.md#tools). For the small screws (0.2 to 0.6 N·m), a torque screwdriver. Or pull the key with the luggage scale: force = torque / arm. On an arm of 20 mm, 0.6 N·m is 30 N (3 kg).
 
 ## Box and wiring
 
@@ -60,7 +60,7 @@ Motors unplugged, nothing on the base.
 | 0.42 to 0.45 N·m at 1.5 A | **1200 mA** (the firmware starts with it) | **700 mA** |
 | 0.41 N·m at 1.7 A | 1350 mA | 800 mA |
 
-Set them with `current 700 1200`: azimuth first. The firmware refuses more than 800 and 1350 mA. These limits come from the force at a stop, not from the label of the motor.
+Set them with `current 700 1200`: azimuth first. The firmware refuses more than 800 and 1350 mA. These limits come from the force at a stop, not from the label of the motor. **Never more than 1200 mA with a motor of 0.42 to 0.45 N·m:** if it is blocked, a tooth of the pinion can break (calculated).
 
 ## Altitude motor
 
@@ -68,7 +68,7 @@ Telescope off. Mount and base off the tripod, on a table, base near 48°. **Sout
 
 <img src="../pictures/motors-exploded.png" width="900" alt="The motor kit taken apart">
 
-1. **On the bench.** Motor under the bracket PL-P08, **plug to the east** (to the north it touches the tripod, to the south it comes too close to the telescope), two screws M3x8 with washers in the two slots, loose. Push the nut M3 into the pinion PL-P07 from below. Push the pinion on the shaft, hand knob up, with **0.5 mm** (a plastic card) between pinion and bracket. Its flat must meet the flat of the shaft. The set screw only keeps it from sliding: 0.2 N·m, just tight.
+1. **On the bench.** Motor under the bracket PL-P08, **plug to the east** (to the north it touches the tripod, to the south it comes too close to the telescope), two screws M3x8 with washers in the two slots, loose. Push the nut M3 into the pinion PL-P07 from below. Push the pinion on the shaft, hand knob up, with **0.5 mm** (five strips of copy paper) between pinion and bracket. Its flat must meet the flat of the shaft. The set screw only keeps it from sliding: 0.2 N·m, just tight.
 2. **Nut strip PL-P09.** Two nuts M4 in its pockets, with a little grease so that they stay in. Pockets toward the yoke. Bring it in **from above, between the yoke and the tilt plate,** to the north face of the yoke, below the wheel. Press **one end** of it with a finger, close to a cheek.
 3. Bracket on the south face of the yoke. Two screws M4x30 from the south, 3 mm key, **0.6 N·m**: first the one at the end that you press, then the other.
 4. **Play of the gear.** Push the altitude wheel to the north, away from the motor. Put a strip of copy paper between the teeth. Push the motor in until the paper is held, tighten the two screws M3x8 from above, 2.5 mm key. Turn the paper out by hand.
@@ -84,15 +84,26 @@ Telescope off. Mount and base off the tripod, on a table, base near 48°. **Sout
 3. Bracket on the outside of the **west** cheek. Clamp plate PL-P11 inside, behind the north window. Two screws M4x35 from inside: the long 3 mm key goes through the window of the other cheek. Only finger tight.
 4. Lay the belt over the azimuth knob, from outside.
 5. **Turn the base to its +6° end:** pole end toward the **east**, knob anticlockwise. Hook the luggage scale to the motor, pull away from the knob with **1 kg**, and tighten the two screws, **0.5 N·m**: more breaks the plastic. **Tighten them again to 0.5 N·m after one day.** Never set the belt in the middle: at the +6° end it would then be far too tight.
-6. Turn the knob by hand from stop to stop. It must turn easily, and the belt must stay in the middle of the pulley.
-7. The nut of the west pivot must stay free for a 13 mm spanner, and its paint line visible.
+6. Turn the knob by hand from stop to stop, five times. It must turn easily, and the belt must stay in the middle of the pulley. Go back to the +6° end and **set the belt again with 1 kg:** the azimuth screw can slide a little in its hole.
+7. **At the west end the belt is at its loosest.** There, you must not be able to lift it over a tooth of the pulley with your fingers. If you can, set it again.
+8. The nut of the west pivot must stay free for a 13 mm spanner, and its paint line visible.
 
 ## Box and leads on the tripod
 
 1. Box on a tripod leg, cable slots up, lid to the outside, two straps. **Main switch within reach of your hand** when you stand beside the telescope.
 2. Each lead hangs in a loop below the slots before it goes in, so that dew drops off.
-3. Turn the azimuth from stop to stop by hand: belt and motors must not touch the tripod head or a leg.
+3. Turn the azimuth from stop to stop by hand: belt and motors must not touch the tripod head or a leg. On the west side, look at the hinge and the clamp of the leg under the azimuth motor: this motor is only 0.25 mm above the plane of the tripod top.
 4. Turn both wheels over the whole range by hand, and RA and DEC over theirs. No lead may pull, or come near the gear, the belt or the saddle.
+
+## Room for the telescope
+
+Main switch of the box OFF. Telescope on, balanced in DEC, a hand on the tube. Move the mount with its own buttons, slowly.
+
+1. Bring the telescope to the **west** side, RA step by step up to the end that you will use.
+2. At each step, turn DEC through its whole range. Look at the tube, the dovetail plate, the camera and their cables.
+3. **Nothing may come closer than 5 mm** (our choice) to the azimuth motor, its plug or its belt. If something does: [what to do](README.md#if-the-telescope-comes-too-close).
+
+Do it again with each new telescope or camera.
 
 ## Tests with power
 
@@ -104,6 +115,8 @@ Telescope off. Mount and base off the tripod, on a table, base near 48°. **Sout
 4. **With the telescope on, tube held:** the same moves in small steps, between 43 and 48° for example. Look at the tube and at the tripod legs all the time.
 5. Paint lines on the two screws M4 of each bracket.
 
-**Take the kit off:** main switch OFF, leads out, two screws M4 per motor. The base works by hand as before.
+## Take the motors off
+
+Main switch OFF, leads out, two screws M4 per motor. The base works by hand as before. You can take off one motor alone. When the azimuth motor goes on again, [set its belt again](#azimuth-motor).
 
 **Next:** [Use the motors](use.md).

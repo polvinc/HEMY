@@ -140,7 +140,7 @@ class BaseAxis : protected AccelStepper {
     state_ = Waiting;
   }
   // Light base, before the board aligns by itself. Turned by hand or stopped on its way, the screw stands
-  // anywhere in its play, and the next move is wrong by up to the whole dead zone: 20 arcminutes in
+  // anywhere in its play, and the next move is wrong by up to the whole dead zone: 31 arcminutes in
   // azimuth. So it goes round the dead zone once and comes back to the same place, on the usual side.
   bool loose() const { return known_ && !flankUp_ && forbidden_ == nullptr; }
   bool takeUpPlay() {

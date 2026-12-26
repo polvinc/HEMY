@@ -37,17 +37,22 @@ constexpr int kMaxRunMa = 1500, kMaxAzMa = kMaxRunMa, kMaxAltMa = kMaxRunMa;
 constexpr int kMaxServiceMa = kMaxAzMa < kMaxAltMa ? kMaxAzMa : kMaxAltMa;  // one value for both motors
 constexpr int maxRunMa(AxisId axis) { return axis == AxisId::Az ? kMaxAzMa : kMaxAltMa; }
 constexpr int kServiceMa = 600;
-constexpr long kMaxApproach = 3000;            // raw steps: with more, a correction of both axes takes longer than KStars allows
+// Raw steps. With more, a correction of both axes takes longer than KStars allows.
+#if HEMY_BASE_LIGHT
+constexpr long kMaxApproach = 4000;            // its azimuth screw has more play: 31 arcmin are 3500 steps
+#else
+constexpr long kMaxApproach = 3000;
+#endif
 constexpr double kServiceTurnMax = 3.0;       // turns of the wheel in one command
 constexpr float kServiceRawSpeed = 500;       // raw steps per second
 
 struct MotorSettings { int maX, maY; Tuning az, alt; };
 #if HEMY_BASE_LIGHT
 // One setting for every telescope. The dead zone, in arcminutes, calculated and never measured:
-// azimuth: typical 16, worst 31 (thread, ball, centre ring, wind-up): see cad/README.md of the light base. The move back lets out the
-// wind-up only: more, and the screw would stand free inside its play.
+// azimuth: typical 16, worst 31 (thread, ball, centre ring, wind-up): see cad/README.md of the light base. The approach is longer than
+// the worst. The move back lets out the wind-up only: more, and the screw would stand free inside its play.
 // altitude: springs take out the play, about 0.3 is left. Nothing is wound up, so no move back.
-constexpr double kAzApproachArcmin = 24.0, kAzReliefArcmin = 0.8, kAltApproachArcmin = 1.6, kAltReliefArcmin = 0.0;
+constexpr double kAzApproachArcmin = 34.0, kAzReliefArcmin = 0.8, kAltApproachArcmin = 1.6, kAltReliefArcmin = 0.0;
 inline MotorSettings motorDefaults(bool = false) {
   double az = rawPerUnit(AxisId::Az, 0) * kUnitsPerArcmin;
   double alt = rawPerUnit(AxisId::Alt, std::lround(geo::kAltZeroDeg * kUnitsPerDegree)) * kUnitsPerArcmin;
@@ -80,7 +85,7 @@ inline constexpr Text kServiceError = text("current from ", kMinRunMa, " to ", k
 inline constexpr Text kDeadzoneError = text("deadzone,<axis>,<approach ", kMinApproach, " to ", kMaxApproach, ">,<relief 0 to ", kMaxRelief, ">, approach at least ", kMinWayBack, " above relief");
 inline constexpr Text kTurnError = text("turn,<axis>,<turns of the wheel>, ", kServiceTurnMax, " at most");
 #if HEMY_BASE_LIGHT
-inline constexpr Text kRodError = text("rod is ", kRods[0].mm, ", ", kRods[1].mm, " or ", kRods[2].mm, " (its length in mm)");
+inline constexpr Text kRodError = text("rod is ", kRods[0].mm, ", ", kRods[1].mm, " or ", kRods[2].mm, " (sawn ", kRodTopMm, " mm longer)");
 inline constexpr Text kRodUnknown = text("rod not known: send rod,", kRods[0].mm, " or rod,", kRods[1].mm, " or rod,", kRods[2].mm);
 inline constexpr Text kRodByHand = text("altitude: by hand only with the rod of ", kRods[0].mm, " mm, take its motor off");
 inline constexpr Text kPositionUnknown = text("position unknown: azimuth to its middle, then send gap,MM,middle");

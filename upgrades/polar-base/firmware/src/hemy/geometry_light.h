@@ -57,8 +57,10 @@ inline double azDegrees(double raw) { return geo::azAngle(geo::azLength(0) + raw
 // --- the threaded rods ----------------------------------------------------------------------------
 // One rod covers about 15 degrees, between two metal stops: the nut on its tip against the yoke (low),
 // the sleeve against the yoke (high). There are no end switches: only the limits below stop the motor.
+// mm is the name of the rod: its length below the top face of the bar. It is sawn kRodTopMm longer, for the nut on top of the bar.
 struct Rod { int mm; double sleeveMm; bool motor; };
 constexpr Rod kRods[] = {{86, 0.0, false}, {104, 19.5, true}, {122, 35.0, true}};
+constexpr double kRodTopMm = 9.0;
 constexpr double kLowStopMm = 19.5;    // length of the screw at the low stop = rod less this
 constexpr double kGapZeroMm = 43.4;    // gap under the bar = length less this. At the high stop the gap is the sleeve
 constexpr double kStopTurns = 1.5;     // turns of the wheel (mm) kept between a metal stop and the soft limit

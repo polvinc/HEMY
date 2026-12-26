@@ -65,8 +65,8 @@ button.sel{background:#fff;color:#000}
   <p id="bWarn" style="color:#fff;border-left:3px solid var(--bad);padding-left:8px" hidden></p></div>
  <!-- class "light": the Polar Base Light only. Class "large": the large base only. The page asks the board which one it is. -->
  <div class="card light" hidden><label>Threaded rod of the altitude</label>
-  <p class="note">Which rod is in the base? Measure it when you are not sure. <b>This base has no end switches:</b> the motor stops at the right place only if the rod and the gap are right. Another rod: the position is unknown again. Rod of 86 mm: altitude by hand only, take its motor off the base. For the azimuth, use the arrows: an automatic correction is refused, because it also asks for the altitude.</p>
-  <div class="row"><button data-rod="86">86 mm</button><button data-rod="104">104 mm</button><button data-rod="122">122 mm</button></div></div>
+  <p class="note">Which rod is in the base? <b>Its name is not its sawn length: the rod is 9 mm longer.</b> Not sure? Measure from the top face of the bar PL-B06 down to the tip of the rod. <b>This base has no end switches:</b> the motor stops at the right place only if the rod and the gap are right. Another rod: the position is unknown again. Rod 86: altitude by hand only, take its motor off the base. For the azimuth, use the arrows: an automatic correction is refused, because it also asks for the altitude.</p>
+  <div class="row"><button data-rod="86">86 (sawn 95)</button><button data-rod="104">104 (sawn 113)</button><button data-rod="122">122 (sawn 131)</button></div></div>
  <div class="card light" hidden><label>Where the base stands</label>
   <p class="note">Main switch OFF. Azimuth: turn the knob until the sides of the cheeks and of the lower plate are flush. Altitude: measure the gap between the nut under the bar and the metal of the yoke, with a ruler. Main switch ON, then press here.</p>
   <div class="row"><div><label>Gap (mm)</label><input id="bGap" type="number" step="0.1" min="0" max="60" placeholder="measure it"></div><button class="primary" id="bGapMiddle">Azimuth in its middle, and this gap</button></div>
@@ -210,7 +210,7 @@ const gap = more => $('bGap').value ? api('/api/base', {cmd: 'gap,' + $('bGap').
 $('bGapMiddle').onclick = () => gap(',middle');
 $('bGapOnly').onclick = () => gap('');
 document.querySelectorAll('[data-rod]').forEach(b => b.onclick = () => {
-  if (Number(b.dataset.rod) === baseNow.rod || confirm('Is the rod of ' + b.dataset.rod + ' mm in the base? The position is then unknown until you give the gap.')) base('rod,' + b.dataset.rod);
+  if (Number(b.dataset.rod) === baseNow.rod || confirm('Is the rod ' + b.dataset.rod + ' in the base (sawn to ' + (Number(b.dataset.rod) + 9) + ' mm)? The position is then unknown until you give the gap.')) base('rod,' + b.dataset.rod);
 });
 $('bConfirm').onclick = () => { if (confirm('The wheels were not turned by hand since the last move?')) base('confirm'); };
 $('bStart').onclick = () => base(baseNow.start === 'marks' ? 'start,ask' : 'start,marks');

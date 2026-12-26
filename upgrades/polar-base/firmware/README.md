@@ -92,7 +92,7 @@ There is no START button and no `load` setting. The board must know two things b
 
 | Command | Meaning |
 |---|---|
-| `rod 104` | length of the threaded rod in mm: 86, 104 or 122. It is saved. Another rod makes the position unknown |
+| `rod 104` | name of the threaded rod: 86, 104 or 122. **It is not the sawn length,** which is 9 mm more: 95, 113 or 131 mm. It is saved. Another rod makes the position unknown |
 | `gap 24.0 middle` | "the azimuth is in its middle", and the gap in mm between the nut under the bar and the yoke, from the [table](../../polar-base-light/use.md) |
 | `gap 24.0` | only the altitude again. The azimuth must be known |
 | `middle 48` | the same as `gap … middle`, with the latitude instead of the gap |
@@ -101,9 +101,9 @@ For KStars and for a serial terminal, these are `$BASE=rod,104` and `$BASE=gap,2
 
 | Rod | Stops | Soft limits of the altitude |
 |---|---|---|
-| 86 mm | 48.7 and 66.0° | **no motor**: by hand only, with the motor off the base |
-| 104 mm, washer and sleeve of 19.5 mm | 34.4 and 51.5° | 35.6 to 50.3° |
-| 122 mm, washer and sleeve of 35 mm | 18.8 and 39.3° | 20.2 to 38.1° |
+| 86 | 48.7 and 66.0° | **no motor**: by hand only, with the motor off the base |
+| 104, washer and sleeve of 19.5 mm | 34.4 and 51.5° | 35.6 to 50.3° |
+| 122, washer and sleeve of 35 mm | 18.8 and 39.3° | 20.2 to 38.1° |
 
 **With the rod of 86 mm, the azimuth moves only when you ask for the azimuth alone:** the arrows of the page, or an adjustment by hand in KStars with 0 for the altitude. The automatic correction of KStars asks for both axes in one order: it is refused, and nothing moves. `Controller aligns` of N.I.N.A. moves the azimuth once or twice, then stops with the reason: it corrects nothing.
 
@@ -111,8 +111,8 @@ The altitude stops 1.5 turns of the wheel before the metal, and the azimuth at �
 
 - **Currents:** 700 mA in azimuth and 1200 mA in altitude. `current 700 1200` changes them. More than 800 and 1350 mA is refused: these limits come from the force at a metal stop. With resistors marked R220, the driver gives about 960 mA at most, by calculation.
 - **Direction:** `motor x 1` and `motor y 1` must both turn the shaft **clockwise, seen on its end**. We do not know the order of the coils of your motors. If they turn the other way, send `invert x 1` and `invert y 1`. The two motors are the same, so with the same lead both are wrong, or none.
-- **Play:** the azimuth screw loses about 16 arcmin when it changes direction, 31 at worst ([calculated](../../polar-base-light/cad/README.md#play-of-the-azimuth-screw)). Each move ends clockwise seen from above. To go the other way, the base first goes 24 arcmin too far, then comes back. So the motor cannot stop below about −5.1°.
-- **The first move of the azimuth** after `gap … middle`, after `middle` or after a STOP can be wrong by up to 30 arcmin, because the screw stands anywhere in its play. The next ones are right. When the board calculates the alignment itself, it takes up the play first.
+- **Play:** the azimuth screw loses about 16 arcmin when it changes direction, 31 at worst ([calculated](../../polar-base-light/cad/README.md#play-of-the-azimuth-screw)). Each move ends clockwise seen from above. To go the other way, the base first goes 34 arcmin too far, then comes back. So the motor cannot stop below about −4.9°.
+- **The first move of the azimuth** after `gap … middle`, after `middle` or after a STOP can be wrong by up to 31 arcmin, because the screw stands anywhere in its play. The next ones are right. When the board calculates the alignment itself, it takes up the play first.
 - **Speed, by calculation:** at most 0.2 turn of the altitude wheel per second. 1° of altitude takes about 8 s, and 11 s at the speed that KStars asks for. We did not raise the step rate of the large base: a PC cannot prove that the real board keeps up.
 
 **Not tested:** everything on a real board and a real base. It was compiled for both boards, and simulated with its play, its metal stops and the driver of KStars. The currents, the direction, the heat and the real play are still to be measured.

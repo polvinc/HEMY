@@ -57,7 +57,7 @@ def make(lat, var, out):
         add(bd.Pos(0, p.Y_P, p.Z_P) * pin(p.X_TILT, sx, p.X_CHEEK - p.X_TILT, 12.0), "pinP" + n)
         add(bd.Pos(0, p.Y_B, p.Z_B) * pin(xb, sx, p.X_CHEEK - xb, 12.0), "pinB" + n)
         add(T * (bd.Pos(0, p.N_A, 0) * pin(xa, sx, 13.8 - xa, p.X_EAR - 13.8)), "pinA" + n)
-    add(S * m.cyl(5.06, f1 + p.H_PACK, L + p.BAR["w"]), "screw")
+    add(S * m.cyl(5.06, f1 + p.H_PACK, L + p.BAR["w"]), "screw")                                          # its end above the bar carries nothing: left out
     ring = [(19, f1, f1 + 4, 7.0), (12, f1 + 4, f1 + p.H_PACK, 7.0), (10, f1 + p.H_PACK, f1 + p.H_PACK + 5, 5.06)]
     add(S * sum((m.cyl(a, b, c) - m.cyl(d, 0, 60) for a, b, c, d in ring[1:]), m.cyl(*ring[0][:3]) - m.cyl(7.0, 0, 60)), "stack")
     post = m.cyl(64, 0 if var == "full" else 0.4, 19) + m.box(-22, 22, -22, 22, 19, 39) + m.box(-20, 20, -20, 20, 39, 89) + m.box(-22, 22, -22, 22, 89, 109)

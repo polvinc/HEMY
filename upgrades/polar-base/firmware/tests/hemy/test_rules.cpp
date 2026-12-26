@@ -239,14 +239,14 @@ TEST(Commands) {
 }
 TEST(Texts_of_refusals_follow_the_numbers) {
   auto e = [](const char *t) { return std::string(parseBaseCommand(t).error); };
-  CHECK_EQ_STR(e("deadzone,x,1,1"), "deadzone,<axis>,<approach 200 to 3000>,<relief 0 to 1000>, approach at least 100 above relief");
+  CHECK_EQ_STR(e("deadzone,x,1,1"), std::string("deadzone,<axis>,<approach 200 to ") + (kLight ? "4000" : "3000") + ">,<relief 0 to 1000>, approach at least 100 above relief");
   CHECK_EQ_STR(e("turn,x,9"), "turn,<axis>,<turns of the wheel>, 3 at most");
 #if HEMY_BASE_LIGHT
   CHECK_EQ_STR(e("middle,95"), "latitude from 18.8 to 66.1 degrees, without sign");
   CHECK_EQ_STR(e("set,9,48"), "azimuth -6.5 to 6.5 and altitude 18.8 to 66.1 degrees");
   CHECK_EQ_STR(e("current,1,1"), "current: azimuth 400 to 800 mA, altitude 400 to 1350 mA");
   CHECK_EQ_STR(e("service,on,1"), "current from 400 to 800 mA");
-  CHECK_EQ_STR(e("rod,1"), "rod is 86, 104 or 122 (its length in mm)");
+  CHECK_EQ_STR(e("rod,1"), "rod is 86, 104 or 122 (sawn 9 mm longer)");
   CHECK_EQ_STR(hostDriverReply("CX801"), "error: more than 800 mA is refused"); CHECK_EQ_STR(hostDriverReply("cy1351"), "error: more than 1350 mA is refused");
   CHECK_EQ_STR(hostDriverReply("CX800"), "ok"); CHECK_EQ_STR(hostDriverReply("CY1350"), "ok");
 #else
@@ -265,10 +265,10 @@ TEST(Dead_zones_and_currents_of_the_light_base) {
   MotorSettings d = motorDefaults();
   CHECK(d.maX == 700 && d.maY == 1200 && kMaxAzMa == 800 && kMaxAltMa == 1350);
   CHECK(validTuning(d.az.approach, d.az.relief) && validTuning(d.alt.approach, d.alt.relief));
-  CHECK_NEAR(d.az.approach, 24 * 111.7, 1); CHECK_NEAR(d.az.relief, 0.8 * 111.7, 1);
+  CHECK_NEAR(d.az.approach, 34 * 111.7, 1); CHECK_NEAR(d.az.relief, 0.8 * 111.7, 1);
   CHECK_NEAR(d.alt.approach, 1.6 * 316.6, 1); CHECK(d.alt.relief == 0);
-  // The way up is longer than the largest calculated dead zone, 14 of play and 2 x 2.7 of wind-up, everywhere.
-  for (double az : {-5.5, 0., 5.5}) CHECK(d.az.approach > (14 + 2 * 2.7) * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
+  // The way up is longer than the largest calculated dead zone, 31 arcminutes, everywhere.
+  for (double az : {-5.5, 0., 5.5}) CHECK(d.az.approach > 31 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
   // And the move back is not longer than the smallest wind-up.
   for (double az : {-5.5, 0., 5.5}) CHECK(d.az.relief < 0.9 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
 }

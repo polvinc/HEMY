@@ -12,14 +12,14 @@ constexpr double kLat = 43;                         // where most tests start
 constexpr double kAzEnd = 5.5, kAltEnd = 50.3;      // soft limits
 constexpr int kMaAz = 700, kMaAlt = 1200;           // currents of a new board
 constexpr int kMaAzOther = 750, kMaAltOther = 1300;
-constexpr long kApproachAz = 2681, kReliefAz = 89, kApproachAlt = 507, kReliefAlt = 0;
-constexpr double kDeadAz = 960, kDeadAlt = 130;     // play 5' and wind-up 2 x 1.8' ; 0.4'
-constexpr double kDeadAzWorst = 2167;               // play 14' and wind-up 2 x 2.7'
+constexpr long kApproachAz = 3798, kReliefAz = 89, kApproachAlt = 507, kReliefAlt = 0;
+constexpr double kDeadAz = 1787, kDeadAlt = 130;    // play and wind-up, typical: 16' ; 0.4'
+constexpr double kDeadAzWorst = 3463;               // the largest that was calculated: 31'
 constexpr double kTurnAlt = 14720;
-constexpr double kStopDoubt = 0.08;                 // degrees after a STOP: half of the dead zone of the azimuth
-constexpr double kStopError = 10;                   // arcminutes, first move after a STOP: the whole dead zone, 8.6'
+constexpr double kStopDoubt = 0.14;                 // degrees after a STOP: half of the dead zone of the azimuth
+constexpr double kStopError = 17;                   // arcminutes, first move after a STOP: the whole dead zone, 16'
 constexpr long kFar = 90000;                        // units: a long way in azimuth from the middle
-const std::vector<double> kDeadsAz = {112, 960, 2167}, kDeadsAlt = {30, 130, 200};
+const std::vector<double> kDeadsAz = {112, 1787, 3463}, kDeadsAlt = {30, 130, 200};
 const std::string kFlash = "hemylight", kName = "hemy_light_e4_v13";
 constexpr const char *kAzLimitsText = "limits:-5.50,5.50", *kAzLimitsAfterOneDegree = "limits:-4.48,4.48";
 #else
