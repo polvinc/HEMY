@@ -46,15 +46,9 @@ def small():
         return lambda deg: math.sqrt(K0 - K1 * math.sin(math.radians(deg + off)))
     length, travel = screw("Alt"), screw("Az")
 
-    # Azimuth: the lines of model.py itself that place the hole of the west cheek, so that a change there is seen.
-    body = open(os.path.join(cad, "model.py")).read().split("def rod_end(az):")[1].split("\ndef ")[0]
-    lines = [re.search(r"^\s*(%s = .*)$" % n, body, re.M) for n in ("a", "hx, hy", "x, y")]
-    if None in lines: sys.exit("ERROR: rod_end() of model.py has changed: look at check_geometry.py")
-
-    def model(az):  # hole of the cheek to the ball of the rod end. az + = clockwise seen from above, as in the firmware
-        v = {"az": az, "p": p, "math": math}
-        for line in lines: exec(line.group(1), v)
-        return math.hypot(v["x"] - p.X_PIN, v["y"] - p.Y_AZ)
+    # Azimuth: params.py gives the axis that model.py uses for the screw and the rod end, from the hole of the cheek to the ball. az + = clockwise seen from above, as in the firmware
+    if "p.az_screw(az)" not in open(os.path.join(cad, "model.py")).read().split("def rod_end(az):")[1].split("\ndef ")[0]: sys.exit("ERROR: rod_end() of model.py has changed: look at check_geometry.py")
+    model = lambda az: p.az_screw(az)[2]
 
     alt = max(abs(length(d / 10) - p.strut(d / 10)[0]) for d in range(180, 671))
     az = max(abs(travel(d / 10) - model(d / 10)) for d in range(-70, 71))
