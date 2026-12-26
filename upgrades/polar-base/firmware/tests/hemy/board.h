@@ -53,13 +53,13 @@ inline void powerOn() { g_vm = true; }
 inline int angleFromShaft(hemy::AxisId id, int clockwise) {
   if (id == hemy::AxisId::Alt) {
     int fromAbove = clockwise;        // the shaft points up: seen from above is seen on its end
-    int wheel = -fromAbove;           // a pair of gears turns the other way
-    int length = wheel;               // right-hand thread: a wheel turned clockwise from above lifts the rod out of the yoke
+    int wheel = fromAbove;            // a belt keeps the direction. The nut turns with the wheel, the rod stands still
+    int length = wheel;               // right-hand thread: a nut turned clockwise from above goes down the rod. It is held in the yoke, so the rod goes up
     return -length;                   // and a longer screw lowers the pole
   }
   int fromWest = -clockwise;          // the shaft points east: from the west it is seen from behind
-  int knob = fromWest;                // a belt keeps the direction
-  int length = -knob;                 // clockwise screws the knob in: the cheek comes nearer to the rod end
+  int screw = fromWest;               // a belt keeps the direction. The screw turns with its wheel, held in the cheek by its bearings
+  int length = -screw;                // clockwise screws it into the nut on the tripod plate: the cheek comes nearer
   return length;                      // and a longer screw turns the base clockwise, seen from above
 }
 // Metal stops, in degrees. Not the limits of the firmware: the real ones, where the axis can go no further.

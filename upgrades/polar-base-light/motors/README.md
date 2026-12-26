@@ -8,35 +8,45 @@
 >
 > The firmware was only compiled and simulated on a computer. It has never run on a real board.
 
-Two small motors turn the same two wheels as your hand. Nothing is machined again, and no screw that holds the telescope comes off. KStars or N.I.N.A. then does the polar alignment.
+Two small motors turn the same two wheels as your hand, each with a toothed belt. No screw that holds the telescope comes off. KStars or N.I.N.A. then does the polar alignment.
 
-<img src="../pictures/motors.png" width="860" alt="The Polar Base Light with both motors, seen from the south-west: azimuth motor with its belt on the left, altitude motor with its pinion on the right">
+<img src="../pictures/motors.png" width="860" alt="The Polar Base Light with both motors, seen from the south-west: azimuth motor with its belt on the left, altitude motor with its belt on the right">
 
 ## Is it for me?
 
 | | |
 |---|---|
 | **You get** | A polar alignment driven by KStars (driver OAPA) or by N.I.N.A. (plug-in TPPA), by USB or Wi-Fi |
-| **Latitude** | **20 to 50° by motor.** Above, the altitude motor would touch the telescope: take it off and turn this wheel by hand |
-| **Telescope** | **Measure it before you order.** On the west side of the mount, the telescope passes close to the azimuth motor. From the face of the saddle on which the dovetail plate lies, to the tube: **54 mm or more** is enough at every latitude. Closer to this face, the plate and the rings may reach **95 mm** from the middle of the saddle toward the camera, not more. [What if it is less?](#if-the-telescope-comes-too-close) |
-| **You add** | Two motors, a gear, a belt, one bought board in a small box on a tripod leg. 7 printed parts |
-| **Weight** | about 0.7 kg more on the base, and the box on the leg |
-| **Size** | The base gets 165 mm wide and 166 mm long, in place of 120 × 123 mm |
-| **Tripod head** | **Measure it before you order.** Flat top 125 mm wide at most: the belt runs just above its plane. On the south side, above the leg, the altitude motor hangs up to 7.5 mm **below** this plane. There, from 70 to 110 mm from the centre and 35 mm to each side, nothing may stand higher than 10 mm below the top. **On the west side,** the azimuth motor turns only 0.25 mm above this plane: from 62 to 120 mm from the centre, nothing may stand higher than the flat top. A second leg is partly under this motor: look at its hinge and its clamp. If something is too high, put a pier extension or a flat spacer under the base |
-| **Needs** | The [Polar Base Light](../README.md), built and tested by hand, with [both wheels measured](order.md#measure-both-wheels). A 12 V battery |
+| **Latitude** | **40 to 50° with both motors.** Elsewhere, one or both wheels are for the hand: [why?](#which-motor-at-which-latitude) |
+| **Telescope** | **Measure it before you order.** On the west side of the mount, the telescope passes close to the azimuth motor. From the face of the saddle on which the dovetail plate lies, to the tube: **51 mm or more** is enough. Closer to this face, the plate and the rings may reach **95 mm** from the middle of the saddle toward the camera, not more. [What if it is less?](#if-the-telescope-comes-too-close) |
+| **You add** | Two motors, two belts, two pulleys, a bought bracket and a bought plate, one bought board in a small box on a tripod leg. 2 printed parts: the box and its lid |
+| **At home** | [Two M5 threads in the yoke](../build.md#work-at-home). The belt of the altitude goes round the threaded rod: **think of both before you close the base** |
+| **Weight** | about 0.65 kg more on the base, and the box on the leg |
+| **Size** | The base gets 179 mm wide and 163 mm long, in place of 135 × 113 mm |
+| **Tripod head** | **Measure it before you order.** Both motors sit just outside of the flat top, at its height. South, above the leg: the altitude motor hangs up to 9 mm **below** it, from 76 to 122 mm from the centre. West: the azimuth motor stays less than 2 mm above it, from 75 to 115 mm, and its lead goes about 10 mm below (assumed). So the flat top must not reach further than **73 mm** from the centre on these two sides, and nothing beyond may stand higher than 12 mm below it: look at the hinges and the clamps of the legs. If something is in the way, put a pier extension or a flat spacer under the base |
+| **Needs** | The [Polar Base Light](../README.md), built and tested by hand, with [both wheels measured](../build.md#measure-both-wheels). A 12 V battery |
 | **Work** | Medium to hard (our judgement): 12 V wiring, a firmware to load, tests with a scale. Little soldering |
-| **Price** | **About 137 EUR** (estimate, no basket yet) |
+| **Price** | **About 150 EUR** (estimate; the parts of the motors and brackets are real prices) |
 
 **Next:** 1. [Order](order.md): **measure first, then ask for the version of the board.** 2. [Build and test](build.md). 3. [Use](use.md).
 
 ## How it works
 
-<img src="../pictures/motors-exploded.png" width="900" alt="The motor kit taken apart: motors, brackets, pinion, pulley, belt and the two screws through the yoke">
+<img src="../pictures/motors-exploded.png" width="900" alt="The motor kit taken apart: motors, L bracket, motor plate, spacers, pulleys and belts">
 
-- **Altitude.** A pinion of 10 teeth turns the altitude wheel, which has 46 teeth. The motor hangs on the yoke and leans with it. It goes in from the south: the threaded rod and the mount stay in place.
-- **Azimuth.** A closed belt goes from a pulley of 16 teeth to the azimuth knob, which has 48. The motor sits outside the west cheek, held through its window.
-- **Without power, nothing moves.** The two M6 threads hold the base, not the motors. By hand, you still turn both wheels, main switch OFF.
-- **The pinion and the wheel are printed.** They do not hold the telescope: if a tooth breaks, the thread still holds it, and you turn the wheel by hand. [Will the teeth hold?](#the-printed-gear)
+- **Altitude.** A closed belt goes from a pulley of 16 teeth to the altitude wheel, which has 60. The motor hangs on an L bracket on the south face of the yoke and leans with it.
+- **Azimuth.** The same, with 48 teeth on the wheel. The motor sits on a flat plate, on two spacers outside the west cheek.
+- **Without power, nothing moves.** The two threads hold the base, not the motors. By hand, you still turn both wheels, main switch OFF.
+- **All parts that hold a motor are bought metal parts.** Nothing printed carries a force.
+
+### Which motor at which latitude
+
+| Latitude | Rod | Altitude motor | Azimuth motor |
+|---|---|---|---|
+| 20 to 36° | 124 | off, for now: the 3D model has room for it, but the firmware refuses it | **off:** it stands in the way of the saddle knobs |
+| 36 to 40° | 104 | on | **off,** same reason |
+| **40 to 50.9°** | 104 | **on** | **on** |
+| 50 to 65° | 87 | **off:** from about 53° its bracket comes into the way of the telescope | on |
 
 [How it moves, and where it stops](../README.md#how-it-moves-and-where-it-stops): sections at each stop.
 
@@ -48,9 +58,9 @@ Only the azimuth motor is in the way, only on the west side, also with the teles
 
 | Your latitude | RA up to 105° from home | RA within 70° of home |
 |---|---|---|
-| 20° | 54 mm | 25 mm |
-| 48° | 52 mm | 29 mm |
-| 65° | 50 mm | 34 mm |
+| 40° | 51 mm | 27 mm |
+| 48° | 50 mm | 28 mm |
+| 65° | 47 mm | 29 mm |
 
 - **Room only for 70°:** keep RA within 70° of home as long as this motor is on. Or [take it off](build.md#take-the-motors-off) after the alignment.
 - **Less than that:** align with the telescope on the east side of the mount, then take the motor off.
@@ -66,8 +76,8 @@ In all cases, do the [slow test on the west side](build.md#room-for-the-telescop
 
 - The main switch is the emergency stop. Put it where you find it in the dark.
 - **Main switch OFF for the rest of the night** once the pole is found. A wrong order can then no longer move the base under the telescope.
-- Fingers, hair, scarves and cables stay away from the open gear and from the belt.
-- After a stall: main switch OFF, turn the wheel back by hand, look at every paint line, at the clip PL-P04, at the stop sleeve and at the teeth, [set the position again](use.md#tell-the-base-where-it-stands).
+- Fingers, hair, scarves and cables stay away from both belts.
+- After a stall: main switch OFF, turn the wheel back by hand, look at every paint line, at the plate PL-P04, at the stop sleeve and at the three hold-down screws, [set the position again](use.md#tell-the-base-where-it-stands).
 - **Never plug or unplug a motor with the 12 V on.** It can destroy the board.
 - 12 V battery with a fuse of 3 A at most, close to it. Never take these 12 V from the saddle or from the mount.
 - Wi-Fi: whoever has the key of the board can move the base. If you only use USB, switch it off.
@@ -81,49 +91,32 @@ Nearer to the equator it is less: 8.7 kg at 35°, 8.2 kg at 30°, 7.5 kg at 20°
 
 ## Main figures, calculated
 
-Friction is assumed. For motors of 0.42 N·m at 1.5 A. Gust: 7 N·m, our design gust, about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm.
+Friction is assumed. For motors of 0.45 N·m at 1.5 A. Gust: 7 N·m, our design gust, about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm.
 
 | | Altitude | Azimuth |
 |---|---|---|
-| Ratio | 4.6 | 3.0 |
-| Current | 1.2 A | 0.7 A |
-| Torque in hand | **1.1 to 1.45 times** what the wheel needs, by the friction, at the worst latitude (35°) with a gust. Motor of 0.45 N·m: 1.2 to 1.55 | 1.1 times with the most friction that we expect, 2.5 times with the least |
-| Fastest move | 9 arcmin per second | 27 arcmin per second |
-| One full motor step | 3 arcsec | 9 arcsec |
-| Soft limits of the firmware | rod of 104 mm: 35.6 to 50.3°. Rod of 122 mm: 20.2 to 38.1° | ± 5.5°. A move cannot end beyond 4.9° to the west |
-| Stops | rod of 104 mm: 34.4 and 51.5°. Rod of 122 mm: 18.8 and 39.3° | about ± 6.5° |
-| A motor runs into a stop | 2600 to 3500 N in the threaded rod, 172 MPa at most. Class 8.8 yields at 640 | 1300 to 1700 N on one hold-down screw, about 320 MPa in bending |
+| Ratio | 3.75 | 3.0 |
+| Current | 1.2 A | 1.0 A |
+| Torque in hand, 1.0 = the motor stalls | **1.25 to 1.5** at 48° with the largest telescope and a gust, by the friction of the thread | **1.2 to 1.9** by the friction of the tape. If it rubs a lot and the plate is bent, 0.96: that is why you [measure the wheel](../build.md#measure-both-wheels) |
+| Fastest move | 11 arcmin per second | 31 arcmin per second |
+| One full motor step | 3.6 arcsec | 9.9 arcsec |
+| Soft limits of the firmware | 36.1 to 50.9° | ± 6° |
+| Stops of the metal | 35.3 and 51.2° | about ± 6.5° |
+| Play at a change of direction | 0.3 arcmin | 7 arcmin, 13 at worst |
+| A motor runs into a stop | 2200 to 3000 N in the threaded rod, 150 MPa at most. Class 8.8 yields at 640 | 1700 to 2200 N on one hold-down screw, about 410 MPa in bending |
 
-With the rod of 86 mm (50 to 65°), the firmware refuses to move the altitude.
-
-## The printed gear
-
-Force on the teeth, all of it on the tip of **one** tooth, and a sharp corner at its root: the worst case. We assume 45 MPa for printed PETG.
-
-| | At the root of a tooth | Strength divided by stress |
-|---|---|---|
-| Telescope on, no wind, 48° | 13 MPa | 3.4 |
-| Worst latitude (35°) with a gust | 20 to 26 MPa, by the friction | 2.2 to 1.7 |
-| **Motor blocked at a stop,** 0.45 N·m at 1.2 A | 45 MPa | **1.0** |
-
-So the teeth hold in normal use, and a blocked motor brings them to their limit. That is why you look at them after each stall, and why a motor of 0.42 to 0.45 N·m never gets more than 1200 mA. The wear stays small: 1° of altitude is about 1.3 turns of the wheel. Nothing is measured.
-
-- Print the pinion **upright, solid, in layers of 0.12 mm:** the teeth then bend inside the layers, not between them. PA12 from a printing service (SLS) is tougher and wears less.
-- The azimuth pulley and the belt are bought parts. Only the knob PL-P02 is printed, and about half of its 48 teeth share the load.
-- Keep a spare pinion: it costs a few cents.
+**Why not the motor of the [Quiet kit](../../quiet/motor.md)?** The 17HM15-1684S has the same size and would fit, but it is weaker: 0.32 N·m at 1.68 A. At 1.2 A, the altitude would stall at 48° (calculated: 0.8 to 0.97). It also has twice as many steps for a turn, which this firmware does not know.
 
 ## Known weak points
 
-1. **Nobody has built it.** Print the pinion PL-P07 and turn it on the wheel PL-P01 by hand before you buy the motors.
-2. **The gear is open.** Dust and wear were not studied.
-3. **The azimuth belt has no spring.** The azimuth screw leans by up to 1.5° when the base turns, so the way of the belt gets 1.4 mm shorter from the east end to the west end. If this screw also slides to the side in its 7 mm hole, the belt loses up to 1.3 mm more. About 2 mm are enough to jump over a tooth (calculated), and the firmware does not see it. That is why you [set the belt at the east end, twice,](build.md#azimuth-motor) and check it at the west end.
-4. **The azimuth motor has little torque in hand** if the plate rubs hard. [Measure this friction](../build.md#measure-the-friction): above 30 N on the scale, do not add the motor. At 40 N it has nothing left (calculated).
-5. **The altitude gear pulls on the free end of the motor shaft,** 22 mm from the motor: 23 N in calm use, 35 to 45 N with a gust at the worst latitude, 72 to 77 N when the motor is blocked (calculated). Data sheets of common NEMA 17 motors allow 28 N at 20 mm. The motor runs only for minutes, so we expect a worn front bearing one day, not a sudden break. [Feel its play](use.md#care) once per season.
-6. **Dew.** The plugs of the motors are not made for it. Cover them.
-7. **The heat of the drivers** at 1.2 A, without a fan, was not measured. A [test](build.md#first-power-up-motors-on-the-table) decides if you need one.
-8. **The rod end screw PL-H02** can slip by a few hundredths of a millimetre when the azimuth motor stalls (calculated). Look at its paint line.
-9. **The bracket of the azimuth motor** is held by two screws on plastic. Tighten them again after one day.
-10. **The centre ring PL-P03** can get up to about 3000 N when the azimuth motor stalls (estimated by hand, 19 MPa on plastic). Look at it after a stall.
+1. **Nobody has built it.** Some sizes of the bought bracket are assumed: [measure it](order.md#measure-the-bought-parts) first.
+2. **The limits are close to the metal.** At 50.9° only 0.4 mm of the rod is left before the stop, 1 mm at 36.1°. A gap measured wrong by more than that lets the altitude motor run into the stop. [Measure it with a caliper](use.md#tell-the-base-where-it-stands).
+3. **The azimuth motor has little torque in hand** if the plate rubs hard. [Measure the wheel](../build.md#measure-both-wheels): above 30 N on the cord, look for the reason before you add the motor.
+4. **Below 40° the firmware refuses to turn the azimuth motor, but it does not know if you took it off.** Take it off before the mount turns.
+5. **The stop of the azimuth is a hold-down screw,** hit from the side. It holds by calculation, about 410 MPa for a limit of 640. Look at it after each stall.
+6. **Only 4.6 mm of the two screws PL-K19 are in the west cheek.** This is enough by calculation, for 1.5 N·m and not more.
+7. **Dew.** The motors are not made for it. Cover them.
+8. **The heat of the drivers** at 1.2 A, without a fan, was not measured. A [test](build.md#first-power-up-motors-on-the-table) decides if you need one.
 
 ## Files
 

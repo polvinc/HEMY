@@ -105,7 +105,7 @@ You do not need to download the whole project. Each link gives you one thing.
 | 12 V and USB-C sockets beside the telescope | [Saddle kit](upgrades/saddle/README.md) | blue |
 | A mount that finds its start position alone | [Homing kit](upgrades/homing/README.md): needs the Power and Saddle kits | purple |
 | Less work for the RA motor and brake | [Counterweight kit](upgrades/counterweight/README.md) | yellow, and the black weight |
-| An easier polar alignment | [Polar Base Light](upgrades/polar-base-light/README.md): 1.05 kg, between the tripod and the mount | not shown |
+| An easier polar alignment | [Polar Base Light](upgrades/polar-base-light/README.md): 1.15 kg, between the tripod and the mount | not shown |
 
 Not sure? [Which upgrade for me?](upgrades/README.md)
 

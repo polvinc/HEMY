@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HEMY Polar Base Light: loads, strut, cones, azimuth ring, wheel torque, accident. numpy only.  python calc.py
+"""HEMY Polar Base Light: loads, rod, pivot, azimuth plate on its tape, wheel torque, accident. numpy only.  python calc.py
 Calculated, never measured. Frame: X east, Y toward the pole, Z up, origin on the tripod plane at the azimuth axis. N, mm, N.m where said."""
 import math
 
@@ -15,8 +15,9 @@ MMAX20 = {20: 7.5, 30: 8.2, 35: 8.7, 43: 9.8, 48: 10.7, 55: 10.7, 60: 10.7, 65: 
 MMAX12 = {20: 10.5, 30: 11.5, 35: 12.1, 43: 13.0, 48: 13.0, 55: 13.0, 60: 13.0, 65: 13.0}
 MB, UB, DB = 4.49, 80.0, 17.6          # mount with kits: kg, centre of mass above F on the RA axis, toward the saddle
 GUST = 7.0                             # N.m on any axis: our design gust, about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm
-MU_THREAD, MU_PTFE, MU_STEEL = 0.12, 0.08, 0.12   # assumed, greased
-MU_HIGH = 0.15, 0.12                   # thread and PTFE, the high end: ordinary grease, dirty cloth
+MU_THREAD, MU_CONE = 0.12, 0.12        # assumed, greased
+MU_HIGH = 0.15                         # the high end: ordinary grease
+K_ROLL = 0.004                         # needle and ball thrust bearings, assumed
 
 
 def com(lat, H, m, c):
@@ -51,48 +52,82 @@ def strut_forces(lat, gust=GUST):
     return min(f), max(f), min(f) - d, max(f) + d
 
 
-R2 = 5.35 / 2                                         # M6 pitch radius
-LEAD = math.atan(1.0 / (math.pi * 5.35))
-RHO = math.atan(MU_THREAD / math.cos(math.radians(30)))
+def screw(d2, pitch):
+    """pitch radius mm, lead angle"""
+    return d2 / 2, math.atan(pitch / (math.pi * d2))
 
 
-def wheel_torque(load, pre, mu=MU_THREAD, ptfe=MU_PTFE):
-    """N.m at the altitude wheel to lift: nut 1 carries preload + load, nut 2 the preload; springs rub on PTFE cloth, needle bearing below"""
-    n1, rho = pre + max(load, 0), math.atan(mu / math.cos(math.radians(30)))
-    t = n1 * R2 * math.tan(rho + LEAD) + pre * R2 * math.tan(rho - LEAD) + pre * ptfe * 4.6 + n1 * 0.004 * 6.5
-    return t / 1000
+R2, LEAD = screw(5.35, p.PITCH)                       # M6, altitude
+R8, LEAD8 = screw(7.188, p.PITCH_AZ)                  # M8, azimuth
+angle = lambda mu: math.atan(mu / math.cos(math.radians(30)))          # friction angle in a thread of 60 deg
+A6, A8 = 20.1, 36.6                                   # mm2, stress area of M6 and M8
 
 
-def preload(flats):
-    """N, altitude springs after nut 2 has turned this many sixths of a turn past the first touch"""
+def wheel_torque(load, pre, mu=MU_THREAD):
+    """N.m at the altitude wheel to lift: the round nut carries preload + load, the thin nut the preload. Needle bearings on both sides"""
+    n1, rho = pre + max(load, 0), angle(mu)
+    return (n1 * R2 * math.tan(rho + LEAD) + pre * R2 * math.tan(rho - LEAD) + (n1 + pre) * K_ROLL * 6.5) / 1000
+
+
+def preload(flats=p.FLATS_ALT):
+    """N, altitude springs after the thin nut has turned this many sixths of a turn past the first touch"""
     return p.spring_force("12.5x6.2x0.7", flats / 6 * p.PITCH / p.N_SPR_ALT)
 
 
-def knob_torque(moment):
-    """N.m at the azimuth knob to turn the plate against the friction moment N.m; needle bearings on both sides of the cheek, springs under
-    the lock nut. With plain steel washers in place of the bearings it would be about four times more"""
-    f = 1000 * moment / abs(p.Y_AZ)
-    pre = p.spring_force("12.5x6.2x0.7", p.S_SPR_AZ)
-    return (f * R2 * math.tan(RHO + LEAD) + (f + 2 * pre) * 0.004 * 6.5) / 1000
+def pivot_preload():
+    """N, push of the springs under the head of the shaft on each cone: three nested springs"""
+    return 3 * p.spring_force("12.5x6.2x0.7", p.S_SPR_P)
 
 
-# ---------------------------------------------------------------- azimuth ring: stiff plates, no tension
+def pivot_friction(mu=MU_CONE):
+    """N.m about the altitude axis: two cones of 90 deg, middle radius of the seat"""
+    r = (p.SEAT12[0] + p.D_SHAFT_HOLE) / 4
+    return 2 * mu * pivot_preload() / math.sin(math.radians(45)) * r / 1000
+
+
+CLAMP = 1000.0                                        # N, assumed force of the clamp screw M4 on the ring of the azimuth nut
+
+
+def swivel(mu=0.12):
+    """N.m to turn the azimuth nut in its clamped hole"""
+    return 2 * mu * CLAMP * p.RING_N[1] / 2 / 1000
+
+
+def az_force(moment):
+    """N in the azimuth screw to turn the plate against the friction moment N.m, and the nut in its clamp"""
+    return 1000 * (moment + swivel()) / abs(p.Y_AZ)
+
+
+def knob_torque(moment, mu=MU_THREAD):
+    """N.m at the azimuth wheel; thrust bearings on both sides of the cheek, springs under the lock nut, 0.05 N.m for the lock nut and the bush (assumed)"""
+    f, pre = az_force(moment), p.spring_force("16x8.2x0.9", p.S_SPR_AZ)
+    return (f * R8 * math.tan(angle(mu) + LEAD8) + (f + 2 * pre) * K_ROLL * 7.25) / 1000 + 0.05
+
+
+# ---------------------------------------------------------------- azimuth plate on its four pieces of tape: stiff plates, no tension
+def within(x, y, poly):
+    """is the point inside the polygon"""
+    c = False
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
+            c = not c
+    return c
+
+
 def ring_points(step=1.0):
+    """points where the azimuth plate rests: the four pieces of tape, without the openings and the holes of the two plates"""
     pts = []
-    for x in np.arange(-50, 50.01, step):
-        for y in np.arange(-50, 50.01, step):
-            r = math.hypot(x, y)
-            if abs(x) > p.X_B01 or r < p.D_BORE / 2 or y < -29 or (y < -22.5 and abs(x) < 31) or y > 40 or y - 40 > -(abs(x) - 30.5):
-                continue
-            if any(math.hypot(x - hx, y - hy) < 6.0 for hx, hy in p.HOLD):
-                continue
-            if any(abs(abs(x) - p.X_FOOT) < 5.5 and math.hypot(abs(x) - p.X_FOOT, y - fy) < 5.5 for fy in p.Y_FOOT):
-                continue
-            if math.hypot(abs(x) - 25.98, y - 15) < p.D_WELL / 2:
-                continue
-            if 13 < abs(x) < 31 and 25 < y < 41:
-                continue
-            pts.append((x, y))
+    for name, sx, y0, y1 in p.TAPE:
+        for ax in np.arange(p.X_PLATE - p.W_TAPE + step / 2, p.X_PLATE, step):
+            for y in np.arange(y0 + step / 2, y1, step):
+                x = sx * ax
+                if any(within(ax, y, list(w)) for w in (*p.WINDOWS_B01, p.WINDOW_B02)):
+                    continue
+                if any(math.hypot(x - hx, y - hy) < 6.0 for hx, hy in p.HOLD) or any(math.hypot(ax - p.X_FOOT, y - fy) < 5.5 for fy in p.Y_FOOT):
+                    continue
+                if math.hypot(ax - p.R_TRI * math.cos(math.radians(30)), y - p.R_TRI / 2) < 2.5:
+                    continue
+                pts.append((x, y))
     return np.array(pts), step * step
 
 
@@ -126,16 +161,16 @@ def washer_face(pre):
 def lift_moment(lat, pre):
     """N.m about the pole edge of the tripod plate (Y = 40) that lifts the azimuth plate off it, stiff plates: the whole moment of the three
     springs, and what is left for a push when the telescope already leans toward the pole"""
-    springs = sum(40.0 - y for x, y in p.HOLD) * pre / 1000
-    return springs, springs + min(W * (40.0 - g[1]) for _, _, W, g in cases(lat)) / 1000
+    springs = sum(p.Y_N - y for x, y in p.HOLD) * pre / 1000
+    return springs, springs + min(W * (p.Y_N - g[1]) for _, _, W, g in cases(lat)) / 1000
 
 
 # ---------------------------------------------------------------- side test of build.md: a weight on a bar, on the pole side of the base
 def side_test(lat, kg, reach=600.0, gauge=300.0):
     """rod force N (+ = pull), lift of the wheel on its springs mm, movement mm at the gauge from this lift. reach: horizontal, from the azimuth axis"""
-    arm, flats = p.strut(lat)[1], 3 if lat >= 43 else 4
+    arm = p.strut(lat)[1]
     f = kg * G * (reach - p.Y_P) / arm
-    lift = max(0.0, p.compress("12.5x6.2x0.7", f) * p.N_SPR_ALT - flats / 6 * p.PITCH) if f > preload(flats) else 0.0
+    lift = max(0.0, p.compress("12.5x6.2x0.7", f) * p.N_SPR_ALT - p.FLATS_ALT / 6 * p.PITCH) if f > preload() else 0.0
     return f, lift, lift / arm * gauge
 
 
@@ -159,49 +194,47 @@ def ring_table(pre=800.0, gust=GUST):
     return res, len(pts) * dA
 
 
-# ---------------------------------------------------------------- cones
+# ---------------------------------------------------------------- altitude pivot
 def cone_loads(lat, gust=GUST):
-    """largest radial load on one pivot cone at P, N: weight + strut, side moment on the 70 mm between the cones"""
+    """largest radial load on one pivot cone, N: weight + rod, side moment on the 70 mm between the cones"""
     best = 0
     L, arm, lean, _ = p.strut(lat)
     a = math.radians(lean)
     for name, h, W, g in cases(lat):
         for s in (-1, 1):
             f = (-W * (g[1] - p.Y_P) + s * 1000 * gust) / arm
-            R = np.array([0 + f * math.sin(a), -W + f * math.cos(a)])     # pushed on the plate by strut and weight
+            R = np.array([0 + f * math.sin(a), -W + f * math.cos(a)])     # pushed on the plate by rod and weight
             side = (abs(W * g[0]) + 1000 * gust) / (2 * p.X_TILT)
-            tw = abs(W * g[0]) * 0                                     # no torque about the vertical from the weight
             best = max(best, np.hypot(R[0] / 2, abs(R[1]) / 2 + side))
     return best
 
 
 if __name__ == "__main__":
-    print("altitude springs: 4 in series. Nut 2: 3 flats from 43 deg, 4 flats below. Preload", *(f"{f} flats {preload(f):.0f} N" for f in (3, 4)))
-    print("lat   arm  arcmin/turn |  strut force N (+ = compression), without gust | with gust | wheel N.m lift, no gust / gust | cone P N")
+    print(f"altitude springs: {p.N_SPR_ALT} in series, thin nut {p.FLATS_ALT} flats past the first touch: {preload():.0f} N")
+    print(f"altitude pivot: {pivot_preload():.0f} N on each cone, friction {pivot_friction(0.08):.1f} to {pivot_friction():.1f} N.m about the axis for 0.08 to 0.12; shaft {pivot_preload() / A6:.0f} MPa (class 8.8: 640)")
+    print("lat   arm  arcmin/turn |  rod force N (+ = compression), without gust | with gust | wheel N.m lift with the friction of the pivot, no gust / gust / gust and friction 0.15 | cone N")
     for lat in LATS:
         L, arm, *_ = p.strut(lat)
         a, b, c, d = strut_forces(lat)
-        pre = preload(3 if lat >= 43 else 4)
-        print(f"{lat:3d}  {arm:5.1f}   {math.degrees(p.PITCH/arm)*60:4.1f}    |  {a:6.0f} .. {b:5.0f}   |  {c:6.0f} .. {d:5.0f}   |  {wheel_torque(b, pre):.2f} / {wheel_torque(d, pre):.2f}  |  {cone_loads(lat):.0f}  |  preload / largest pull {-pre / c:.2f}")
-    print("the same wheel torque with a gust, friction %.2f in the thread and %.2f on the PTFE:" % MU_HIGH, ", ".join(f"{lat} deg {wheel_torque(strut_forces(lat)[3], preload(3 if lat >= 43 else 4), *MU_HIGH):.2f}" for lat in LATS), "N.m")
-    pre = 1034.0                                                       # N, cone screw of the pivot at 1.5 N.m, friction 0.15
-    print(f"pivot cone, preload about {pre:.0f} N: contact all round is lost above {pre / 2:.0f} N across, the cone comes off above {pre:.0f} N. Largest load without a gust: {min(cone_loads(q, 0) for q in LATS):.0f} to {max(cone_loads(q, 0) for q in LATS):.0f} N. The point leaves its seat after {p.TIP / 1.25:.1f} turns")
+        fr = 1000 * pivot_friction() / arm
+        print(f"{lat:3d}  {arm:5.1f}   {math.degrees(p.PITCH/arm)*60:4.1f}    |  {a:6.0f} .. {b:5.0f}   |  {c:6.0f} .. {d:5.0f}   |  {wheel_torque(b + fr, preload()):.2f} / {wheel_torque(d + fr, preload()):.2f} / {wheel_torque(d + fr, preload(), MU_HIGH):.2f}  |  {cone_loads(lat):.0f}  |  preload / largest pull {-preload() / c:.2f}, while it turns {-preload() / (c - fr):.2f}")
+    pre = pivot_preload()
+    print(f"pivot cone: contact all round is lost above {pre / 2:.0f} N across, the cone comes off above {pre:.0f} N. Largest load without a gust {min(cone_loads(q, 0) for q in LATS):.0f} to {max(cone_loads(q, 0) for q in LATS):.0f} N, with it {max(cone_loads(q) for q in LATS):.0f}")
     h = hold_force(p.S_SPR_HOLD)
     print(f"hold-down springs: 3 screws, {h:.0f} N each")
     res, area = ring_table(h)
-    print(f"ring area {area:.0f} mm2")
+    print(f"area of the tape under the plate {area:.0f} mm2")
     top = washer_face(h)
     for lat, (fr, q, name, ha), mf in res:
-        print(f"{lat:3d}  worst: {100*fr:.0f} % of the ring still pressed, peak {q:.1f} MPa ({name}, RA {ha}), for stiff plates")
+        print(f"{lat:3d}  worst: {100*fr:.0f} % of the tape still pressed, peak {q:.1f} MPa ({name}, RA {ha}), for stiff plates")
     mf = res[0][2]
-    print(f"friction x radius, N.m per unit of friction: {mf:.0f} below the plate, {top:.0f} above it, under the three large washers")
-    print("the cones bend B02 a little: it then rests on its two sides, and the friction below it grows by up to 1.5 (review, beam model)")
+    print(f"friction x radius, N.m per unit of friction: {mf:.0f} below the plate, {top:.0f} above it, under the three large washers; the nut in its clamp {swivel():.1f} N.m more, at the screw")
+    turn = [60 * p.PITCH_AZ / abs(p.az_screw(q + 0.5)[2] - p.az_screw(q - 0.5)[2]) for q in (-6, 0, 6)]
+    print("azimuth: one turn of the wheel = " + " / ".join(f"{q:.1f}" for q in turn) + f" arcmin at -6 / 0 / +6 deg, one tooth {turn[1] / p.WHEEL_AZ['z']:.2f}")
     for mu in (0.06, 0.08, 0.12):
         a, b = mu * (mf + top), mu * (1.5 * mf + top)
-        print(f"  friction {mu}: holds {a:.1f} N.m, {b:.1f} with the plate bent: {a/GUST:.1f} times the gust, {2*a:.0f} to {2*b:.0f} N on the scale at 0.5 m; screw {1000*a/abs(p.Y_AZ):.0f} to {1000*b/abs(p.Y_AZ):.0f} N, knob {knob_torque(a):.2f} to {knob_torque(b):.2f} N.m")
-    pre = 2 * p.spring_force("12.5x6.2x0.7", p.S_SPR_AZ)
-    f = 1000 * 0.08 * (mf + top) / abs(p.Y_AZ)
-    print(f"  the knob with steel washers in place of the needle bearings, friction 0.08: {(f * R2 * math.tan(RHO + LEAD) + (f + pre) * MU_STEEL * 4.6) / 1000:.2f} in place of {knob_torque(0.08 * (mf + top)):.2f} N.m")
+        print(f"  friction {mu}: holds {a:.1f} N.m, {b:.1f} if the plate is bent: {a/GUST:.1f} times the gust, {2*a:.0f} to {2*b:.0f} N on the scale at 0.5 m; screw {az_force(a):.0f} to {az_force(b):.0f} N, wheel {knob_torque(a):.2f} to {knob_torque(b):.2f} N.m")
+    print(f"  with no friction at all in the plate, the gust gives {1000 * GUST / abs(p.Y_AZ):.0f} N in the azimuth screw. Its springs give {p.spring_force('16x8.2x0.9', p.S_SPR_AZ):.0f} N")
     # accident: 200 N at the end of the tube = 150 N.m on any axis
     print("accident 150 N.m:")
     for lat in (20, 48, 65):
@@ -209,11 +242,11 @@ if __name__ == "__main__":
         f = 150000 / arm
         f += max(abs(v) for v in strut_forces(lat, 0))                 # the weight of the telescope is there as well
         side = 150000 / (2 * p.X_TILT) + cone_loads(lat, 0)
-        print(f"  lat {lat}: altitude: screw {f:.0f} N = {f/20.1:.0f} MPa on 20.1 mm2 (8.8: 640), Euler {math.pi**2*206000*math.pi/64*4.773**4/L**2:.0f} N; side: cone {side:.0f} N; the azimuth plate lifts at {lift_moment(lat, h)[0]:.0f} N.m in all, {lift_moment(lat, h)[1]:.0f} N.m of push with the telescope toward the pole")
+        print(f"  lat {lat}: altitude: rod {f:.0f} N = {f/A6:.0f} MPa on 20.1 mm2 (8.8: 640), Euler {math.pi**2*206000*math.pi/64*4.773**4/L**2:.0f} N; side: cone {side:.0f} N for {pre:.0f} N of springs; the azimuth plate lifts at {lift_moment(lat, h)[0]:.0f} N.m in all, {lift_moment(lat, h)[1]:.0f} N.m of push with the telescope toward the pole")
     print("side test, weight 600 mm toward the pole, gauge 300 mm from the pivot on the other side:")
     for lat in LATS:
         a, b = side_test(lat, 7.6), side_test(lat, 4.5)
-        print(f"  lat {lat}: 7.6 kg pull {a[0]:.0f} N, springs {preload(3 if lat >= 43 else 4):.0f} N, wheel lifts {a[1]:.2f} mm = {a[2]:.2f} mm at the gauge; 4.5 kg pull {b[0]:.0f} N, lift {b[1]:.2f} mm")
+        print(f"  lat {lat}: 7.6 kg pull {a[0]:.0f} N, springs {preload():.0f} N, wheel lifts {a[1]:.2f} mm = {a[2]:.2f} mm at the gauge; 4.5 kg pull {b[0]:.0f} N, lift {b[1]:.2f} mm")
     for name, kg, r in (("7.6 kg east or west", 7.6, 600.0), ("7.6 kg toward the pole, without the lift", 7.6, 600.0 - p.Y_P), ("7.6 kg away from the pole", 7.6, 600.0 + p.Y_P), ("4.5 kg toward the pole", 4.5, 600.0 - p.Y_P)):
         q = kg * G * r / 1000
-        print(f"  {name}: {q:.0f} N.m = " + ", ".join(f"{300 * q / k:.2f}" for k in (30000, 35000, 40000)) + " mm at the gauge for 30 000, 35 000, 40 000 N.m/rad")
+        print(f"  {name}: {q:.0f} N.m = " + ", ".join(f"{300 * q / k:.2f}" for k in (30000, 34000, 43000, 65000)) + " mm at the gauge for 30 000, 34 000, 43 000, 65 000 N.m/rad")

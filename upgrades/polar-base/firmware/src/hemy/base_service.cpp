@@ -175,11 +175,18 @@ void saveRecord(bool atRest) {
   prefs.putBytes("rest", &r, sizeof r);
 }
 
+#if HEMY_BASE_LIGHT
+// Below 40 degrees the azimuth motor is in the way of the mount: no motor there. Looked at whenever the altitude stands still.
+bool azByHand() { return known && hw.y->currentPosition() < hemy::kAzMotorFromUnits; }
+void followLatitude() { hw.x->forbid(azByHand() ? hemy::kAzByHand.s : nullptr); }
+#endif
+
 void applyLimits() {
   hw.x->setLimits(hemy::softLimits(AxisId::Az, marginAz));
   hw.y->setLimits(hemy::softLimits(AxisId::Alt, marginAlt, set.rodMm));
 #if HEMY_BASE_LIGHT
   hw.y->forbid(hemy::altMotorAllowed(set.rodMm) ? nullptr : hemy::kRodByHand.s);
+  followLatitude();
 #endif
 }
 
@@ -438,7 +445,7 @@ String tellRod(int mm) {
   return "ok";
 }
 
-// The gap measured with a ruler gives the altitude. The azimuth stays as it is known, or is in its middle.
+// The gap, measured with a caliper, gives the altitude. The azimuth stays as it is known, or is in its middle.
 String tellGap(double mm, bool middle) {
   String reply;
   if (!possible(mm, hemy::gapStops(set.rodMm), "gap", "mm", reply)) return reply;
@@ -588,6 +595,9 @@ hemy::BaseSnapshot collect() {
   s.altLo = altitude.lo + marginAlt;
   s.altHi = altitude.hi - marginAlt;
   s.rodMm = rodMissing() ? 0 : set.rodMm;
+#if HEMY_BASE_LIGHT
+  s.azByHand = azByHand();
+#endif
   s.maX = set.maX;
   s.maY = set.maY;
   s.approachX = set.x.approach;
@@ -632,6 +642,9 @@ void service(uint32_t nowMs) {
     stopAll();
   }
   watchDrivers(nowMs);
+#if HEMY_BASE_LIGHT
+  if (!hw.y->isRunning()) followLatitude();
+#endif
   if (!moving() && !hemy::bus().inMotion()) {
     if (lossPending != nullptr) {
       const char *reason = lossPending;

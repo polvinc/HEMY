@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The base against the zone of the mount and the telescope: python check_envelope.py LAT [AZ]
+"""The base against the zone of the mount and the telescope: python check_envelope.py LAT [AZ] [motors]
+motors: with the motor kit, each motor only where it may stand (motors.py).
 Zone (measured on the v2.0 model): r = distance to the RA axis, h = height above the flange plane.
   r < 57       : free up to h = 20
   r > 57       : the knobs of the saddle pass here when RA and DEC turn, up to 140 deg from the upper side (RA stops at 105, and the
@@ -7,8 +8,9 @@ Zone (measured on the v2.0 model): r = distance to the RA axis, h = height above
                  8 mm, with the saddle of the Saddle kit (estimated; the v2.0 saddle stays 2.5 mm higher). The base must stay 2 mm below.
                  Beyond r = 70: nothing above the flange plane. On the lower side, past 140 deg: free up to h = 20
   south-up side: nothing beyond r = 78.5 at any depth (telescope tube, parallel to the RA axis)
-The last line gives the room to the flange and the fuse box of the Power kit, measured on the solids. Its fuse box hangs beside the nut on top of
-the bar. It is only printed, for the README: too little room above 55 deg."""
+The last lines give the room to the flange and the fuse box of the Power kit, measured on the solids. Its fuse box hangs beside the nut on top of
+the bar: too little room above 55 deg. The cable arm of its flange passes the west pivot, where the corners of the thin nut M12 are in its way. These
+lines are only printed, for the README."""
 import math
 import os
 import sys
@@ -16,6 +18,7 @@ import sys
 import build123d as bd
 
 import model as m
+import motors as k
 import params as p
 
 KNOBS = ((57.0, 11.0), (60.0, 10.6), (66.0, 8.8), (70.0, 5.0))
@@ -37,11 +40,11 @@ def points(s, tol=0.15):
     return v
 
 
-def check(lat, az=0.0):
+def check(lat, az=0.0, motors=False):
     a = math.radians(lat)
     ca, sa, r = math.cos(a), math.sin(a), math.radians(az)
     out = []
-    for s, g in m.assembly(lat, az):
+    for s, g in m.assembly(lat, az) + (k.assembly(lat, az) if motors else []):
         far = hi = tele = None
         for v in points(s):
             x, y, z = v.X, v.Y, v.Z
@@ -71,14 +74,23 @@ def power_kit(lat):
     return room(*own), [(room(m.cyl(p.C6, w + z, w + z + h)), room(m.hexa(p.AF6, w + z, w + z + h))) for z, h in ((p.H_WASH, p.H_LOCK), (0.0, 3.2))]
 
 
+
+def cable_arm():
+    """mm from the cable arm of the flange PW-01 to the west cheek, and the largest radius of a nut on the outside of this cheek that it clears.
+    The same at every latitude: both are measured round the pivot"""
+    arm = bd.Pos(0, p.S_RA, p.U_FL + 30.5) * bd.Rot(0, 0, -90) * next(q for q in bd.import_step(POWER).children if q.label == "PW-01_Base_flange")
+    return arm.distance_to(m.cyl_x(2 * p.R_P, p.X_CHEEK, p.X_OUT)), 6.0 + arm.distance_to(m.cyl_x(12.0, p.X_OUT, p.X_OUT + 6.0))
+
+
 if __name__ == "__main__":
     lat = float(sys.argv[1])
-    az = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
-    res = check(lat, az)
+    m.TEETH, motors = False, "motors" in sys.argv
+    az = float(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] != "motors" else 0.0
+    res = check(lat, az, motors)
     A = min((q for q in res if q[1]), key=lambda q: room(*q[1]), default=None)
     B = max((q for q in res if q[2]), key=lambda q: q[2][0])
     C = max((q for q in res if q[3]), key=lambda q: q[3][0])
-    print(f"lat {lat:g} az {az:g}")
+    print(f"lat {lat:g} az {az:g} {'with motors' if motors else 'by hand'}")
     bad = 0
     for q in res:
         if q[1] and room(*q[1]) < 2:
@@ -95,4 +107,6 @@ if __name__ == "__main__":
     print(f"   worst: top h {B[2][0]:.1f} {B[0]}; telescope r {C[3][0]:.1f} (h {C[3][1]:.1f}) {C[0]}")
     own, ((a1, a2), (b1, b2)) = power_kit(lat)
     print(f"   with the Power kit: {own:.1f} mm to the bar; to the nut on top of it {a1:.1f} mm at any angle, {a2:.1f} with a flat parallel to the bar; to a thin nut of 3.2 mm alone {b1:.1f} and {b2:.1f}")
+    gap, r = cable_arm()
+    print(f"   its cable arm: {gap:.1f} mm to the west cheek; it clears a nut on this pivot up to radius {r:.1f}, the corners of the thin nut M12 are at {18 / math.sqrt(3):.1f}")
     sys.exit(bad > 0)

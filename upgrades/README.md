@@ -32,7 +32,7 @@ RA is the axis that follows the sky, DEC is the other one.
 | 12 V and USB-C sockets beside the telescope, stops for its bar | [Saddle](saddle/README.md) | The saddle | nothing | Hard | No quote yet, first guess 220 EUR |
 | A mount that finds its start position (home) alone, to about 0.1° (estimate) | [Homing](homing/README.md) | One optical sensor per axis | **Power and Saddle kits** | Expert | No quote yet, 60 to 90 EUR, plus the two kits |
 | About half the torque on RA: less work for motor and brake | [Counterweight](counterweight/README.md) | A plate over the bottom plate, a bar, a weight of 5 kg at most | nothing | Medium, then a fixed order every night | No quote yet, first guess 150 EUR |
-| A finer polar alignment that stays, from 20 to 65° of latitude | [Polar Base Light](polar-base-light/README.md) | The base between tripod and mount, 1.05 kg. You only take the Vixen plate off. By hand, or with [motors](polar-base-light/motors/README.md) from 20 to 50° | nothing | Medium. With motors: medium to hard | About 340 EUR, from a real basket for the machined parts. 170 to 190 EUR if a [monthly offer](polar-base-light/README.md#price) takes them. Motors: 137 EUR more (estimates) |
+| A finer polar alignment that stays, from 20 to 65° of latitude | [Polar Base Light](polar-base-light/README.md) | The base between tripod and mount, 1.15 kg. You only take the Vixen plate off. By hand, or with [motors](polar-base-light/motors/README.md): both from 40 to 50° | nothing | Medium to hard | About 465 EUR, from real baskets for most parts. 320 to 340 EUR if a [monthly offer](polar-base-light/README.md#price) takes the machined parts. Motors: about 150 EUR more (estimates) |
 
 "Work" is our own judgement. **What you open:** nothing for the Quiet settings and the Polar Base Light. The bottom plate for the Counterweight kit. The bottom plate, the top plate and lateral plate A for the Power kit, the Saddle kit and a new RA motor; also lateral plate B for the Homing kit. One plate at a time for the damping.
 
@@ -56,7 +56,7 @@ RA is the axis that follows the sky, DEC is the other one.
 | New RA motor + Power or Saddle | Yes | Wires of these kits are tied to [this motor](quiet/motor.md#replace-the-ra-motor) |
 | Damping + Power or Homing | In part | [Smaller patches](quiet/damping.md#c-damping-option), none on the bottom plate |
 | Counterweight + any kit | Yes | Its plate goes on last and comes off first |
-| Polar Base Light + any kit | Yes, two doubts | With the flange of the Power kit, [about 1 mm is free](polar-base-light/README.md#will-it-fit) beside its cable arm. Room for the Counterweight kit: not checked |
+| Polar Base Light + any kit | Yes, one doubt | **Better with the flange of the Power kit:** two more screws, and the base is stiffer. Its fuse box is [close to a nut](polar-base-light/README.md#will-it-fit). Room for the Counterweight kit: not checked |
 
 **Two optional boards,** also prototypes. [IN1 plug](power/in1-plug.md), for the Power kit: a 12 V plug that cannot go in the wrong way. [Link board](saddle/link-board.md), for the Saddle and Homing kits: both USB sockets stay usable, and the home sensors get plugs.
 
@@ -64,7 +64,7 @@ All the wires: [wiring diagram](wiring/README.md). All the parts: [FreeCAD](../f
 
 ## For a larger mount, one day
 
-The first [Polar Base](polar-base/README.md) weighs 2.7 kg and costs about 630 EUR by hand, 810 EUR with motors (estimates). That is too much for a light mount like v2.0, so it is no longer in the list above. It stays in the project, with all its files, as a study for a larger HEMY v3. No such mount exists.
+The first [Polar Base](polar-base/README.md) weighs 2.7 kg and costs about 630 EUR by hand, 810 EUR with motors (estimates). That is too much for a light mount like v2.0: it was never made, and it is no longer in the list above. The Polar Base Light is the reference base. It stays in the project, with all its files, as a study for a larger HEMY v3. No such mount exists.
 
 ## If you want to be the first
 

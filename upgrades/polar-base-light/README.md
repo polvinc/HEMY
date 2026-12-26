@@ -8,7 +8,7 @@
 >
 > This base carries the whole mount and your telescope, above people and equipment. Before anybody makes it or uses it, a qualified person must check the load-bearing design, the files and your work.
 
-This base goes between the tripod and the mount. It tilts and turns the whole mount, so that you can point the RA axis at the celestial pole. You turn it by hand, with one wheel per axis, or with the [motor kit](motors/README.md). It takes the place of the first [Polar Base](../polar-base/README.md), which is too big for this mount: about 1 kg instead of 2.7 kg, for less money.
+This base goes between the tripod and the mount. It tilts and turns the whole mount, so that you can point the RA axis at the celestial pole. You turn it by hand, with one wheel per axis, or with the [motor kit](motors/README.md). **It is the reference base of the project.** The first [Polar Base](../polar-base/README.md) was never made: too big for this mount, and too expensive.
 
 <img src="pictures/on-the-mount.png" width="820" alt="The same mount v2.0 on the Polar Base, left, and on the Polar Base Light, right, at the same scale and at 48 degrees of latitude">
 
@@ -16,20 +16,20 @@ The same mount on both bases, at the same scale.
 
 ## Light, or not?
 
-| | Polar Base Light | [Polar Base](../polar-base/README.md) |
+| | Polar Base Light | [Polar Base](../polar-base/README.md), a study |
 |---|---|---|
-| Weight, without motors | **1.05 kg** | 2.7 kg |
-| Size at 48°, without the mount | 120 × 123 × 116 mm | 136 × 172 × 147 mm |
-| Tripod to the middle of the mount flange, at 48° | **71 mm** | 110 mm |
+| Weight, without motors | **1.15 kg** | 2.7 kg |
+| Size at 48°, without the mount | 135 × 113 × 118 mm | 136 × 172 × 147 mm |
+| Tripod to the middle of the mount flange, at 48° | **72 mm** | 110 mm |
 | Machined parts | 7, all in aluminium, no tight fit | 9, three of them in brass, with tight fits |
-| Price for one set, estimated | **about 340 EUR**, or 170 to 190 EUR if a [monthly offer](#price) takes the parts | about 630 EUR |
+| Wheels | bought toothed pulleys | printed |
+| Price for one set, estimated | **about 465 EUR**, or 320 to 340 EUR if a [monthly offer](#price) takes the machined parts | about 630 EUR |
 | Latitude | 20 to 65°, with **one length of threaded rod for each 15°** | 20 to 65° |
 | Azimuth | ± 6° | ± 8° |
-| One turn of a wheel | altitude 44 to 54 arcmin, azimuth 86 arcmin | about 39 arcmin |
-| Motors | [an option](motors/README.md): 20 to 50° only, + 0.7 kg | [an option](../polar-base/motors/README.md), 21 to 64° |
+| Play of the azimuth, calculated | 7 arcmin, 13 at worst | about 2 arcmin |
+| One turn of a wheel | altitude 43 to 53 arcmin, azimuth 99 arcmin | about 39 arcmin |
+| Motors | [an option](motors/README.md): both from 40 to 50°, + 0.65 kg | [an option](../polar-base/motors/README.md), 21 to 64° |
 | Made for | the payload of HEMY v2.0 | up to 15 kg on the base |
-
-**Take the Light one** for a mount v2.0. The other one is a study for a larger mount.
 
 ## Is it for me?
 
@@ -38,11 +38,11 @@ The same mount on both bases, at the same scale.
 | **You get** | A wedge with two fine screws. Springs hold the aim all the time: there is no brake, and nothing to tighten when the pole is found |
 | **It is not** | a way to carry more weight. Nobody has made one |
 | **You take off** | The Vixen plate under the mount. Keep it. The mount stays closed |
-| **You add** | 7 machined parts, 6 printed parts, screws, springs, three needle bearings and a rod end |
-| **Fits with** | The v2.0 flange. The flange of the Power kit, with [one thing to check](#will-it-fit). Counterweight kit: not checked |
-| **Work** | Medium (our judgement): a hacksaw, a file, a torque wrench, 12 steps, three checks |
+| **You add** | 7 machined parts, 2 printed parts, two bought toothed wheels, bearings, springs, screws |
+| **Fits with** | The v2.0 flange, and better the flange of the Power kit: [two more screws](#will-it-fit). Counterweight kit: not checked |
+| **Work** | Medium to hard (our judgement): you drill two stainless screws right through, saw, file, tap a few threads and glue bearing rings. Then 11 steps and the tests |
 
-**Next:** 1. [Order the parts](order.md). 2. [Build and check](build.md). 3. [Use](use.md). Later, if you like: [motors](motors/README.md). Nothing is machined again for them.
+**Next:** 1. [Order the parts](order.md). 2. [Build and check](build.md). 3. [Use](use.md). **You want the [motors](motors/README.md) one day?** Read their page before you build: two small things are much easier now.
 
 > [!WARNING]
 > <!-- same: payload -->
@@ -57,53 +57,55 @@ The same mount on both bases, at the same scale.
 
 <img src="pictures/section.png" width="900" alt="Section of the base with the name of each part">
 
-- **Altitude.** The tilt plate turns on two screws with a cone point, near the ground. At the other end, it hangs on a threaded rod that does not turn. The blue wheel holds two ordinary nuts and sits in the window of the yoke, on a needle bearing. Disc springs push the upper nut down. It takes the rod with it, and the rod presses the lower nut on the bearing: the play of the thread and of the bearing is gone, in both directions.
-- **Azimuth.** The azimuth plate slides on PTFE cloth. Three screws with disc springs press it down. An M6 screw with a blue knob pushes it round, through a standard rod end. A needle bearing on each side of the cheek keeps the knob light.
-- **Play.** No part has a tight fit. Cone points, springs and one printed ring take out the play. So any shop can make the parts.
+- **Altitude pivot.** The tilt plate turns between two screws with a cone point, near the ground. Springs pull the two cones together, so there is no play. A steel shaft goes through both screws and the plate: if a cone got loose, the shaft would still carry it.
+- **Altitude.** The other end of the tilt plate hangs on a threaded rod M6 that does not turn. The altitude wheel is a bought pulley with a nut in its middle. It turns in the window of the yoke, between two needle bearings. A second nut turns with it, and springs push the two apart: the play of the thread and of the bearings is gone, in both directions.
+- **Azimuth.** The azimuth plate turns round a ball bearing and slides on four pieces of PTFE tape. Three screws with disc springs press it down. An M8 screw with the azimuth wheel pushes it round. It screws into a round nut that turns in the tripod plate, so the screw never bends.
+- **Play.** No part has a tight fit. Cones, springs, a clamp and glue take out the play. So any shop can make the parts.
 
 ## How it moves, and where it stops
 
-The pictures show the base with its [motors](motors/README.md). By hand, everything is the same: you turn the blue wheel and the blue knob.
+The pictures show the base with its [motors](motors/README.md). By hand, everything is the same: you turn the two wheels.
 
 **Altitude.** The wheel turns two nuts, and the nuts pull the rod down or push it up. The red circles show what touches at each end.
 
-<img src="pictures/motion-altitude.png" width="1000" alt="Section of the base at 34.4, 43 and 51.5 degrees: the nut at the tip of the rod touches the yoke at the low stop, the sleeve touches it at the high stop">
+<img src="pictures/motion-altitude.png" width="1000" alt="Section of the base at its low stop, in the middle and at its high stop: the nut at the tip of the rod touches the yoke at the low stop, the sleeve touches it at the high stop">
 
-**Azimuth.** The knob turns a screw in the rod end, and the rod end stays on the tripod plate. So the rest of the base turns.
+**Azimuth.** The wheel turns a screw in the round nut, and this nut stays in the tripod plate. So the rest of the base turns.
 
 <img src="pictures/motion-azimuth.png" width="1000" alt="Section seen from above, turned 6.5 degrees west, in the middle, and 6.5 degrees east: at each end, a hold-down screw touches the end of its slot">
 
 **All the limits:**
 
-<img src="pictures/motion-limits.png" width="860" alt="Stops and motor limits for the rods of 122, 104 and 86 mm, and for the azimuth">
+<img src="pictures/motion-limits.png" width="860" alt="Stops and motor limits for the rods of 124, 104 and 87 mm, and for the azimuth">
 
 ## Will it fit
 
 | Your equipment | Does it fit? |
 |---|---|
 | Tripod with three M6 holes or slots on a 60 mm circle (30 mm from the centre), such as the ZWO AM5 type | Yes, the holes fit: three M6 and the 3/8" centre screw. But a light carbon tripod tips over too easily without a weight under it: do the [tipping check](build.md#tipping-check) |
-| Flat top of the tripod head | 125 mm wide at most, also without motors: the azimuth knob turns less than 1 mm above its plane. Measure it before you order |
+| Flat top of the tripod head | The azimuth wheel turns 3 mm above its plane, on the west side, up to 67 mm from the centre. On a head wider than 125 mm it is hard to reach with the fingers. [With motors](motors/README.md#is-it-for-me) the head must be smaller |
 | Tripod with only a 3/8"-16 centre screw | Yes, tightened **with a key**. Three M6 are better |
 | Sky-Watcher EQ5, HEQ5 or EQ6 tripod | Not alone. The [adapter of the Polar Base](../polar-base/options.md#adapter-for-sky-watcher-tripods) was not checked with this base |
 | Latitude below 20° or above 65° | No |
 | Southern hemisphere | Point the base at the south pole: east and west then change places. Not studied in detail |
 | Mount with the v2.0 flange (A11) | Yes, bolted straight on |
-| Mount with the flange of the [Power kit](../power/README.md) | Yes, but only about 1 mm stays free between its cable arm and the west cheek (calculated). Put the zip tie on the inner hole of the arm, and look at the cable over the whole range. Its fuse box hangs beside the nut on top of the bar PL-B06: tighten this nut with one flat parallel to the long side of the bar. About 1.7 mm stays free at 48°, 0.6 at 60° (calculated). Above 60°, use a thin nut M6 (PL-H21) there |
+| Mount with the flange of the [Power kit](../power/README.md) | Yes, and it is the better one: two more screws near the rim, and the base gets about twice as stiff to the side (calculated). **Its cable arm is 0.7 mm from the west cheek,** and it touches the corners of the west nut PL-H33: [file them](build.md#the-altitude-pivot). Put the zip tie on the inner hole of the arm, and look at the cable over the whole range. **Its fuse box hangs beside the nut on top of the bar PL-B06:** tighten this nut with one flat parallel to the long side of the bar. Then 2 mm stay free at 48°, 1.4 at 55°, 1.1 at 60°, 0.7 at 65° (calculated). With the nut at any other angle, it can touch above 60° |
 | You want to take the mount off quickly | No. The base stays on the mount: you put both on the tripod together |
 
 ## Price
 
-In EUR for **one set by hand**. The [motor kit](motors/README.md) is extra: about 137 EUR.
+In EUR for **one set by hand**, tax, shipping and duty included. The [motor kit](motors/README.md) is extra: about 150 EUR.
 
 | | Normal price | With the monthly offer, not confirmed |
 |---|---|---|
-| Seven machined parts | **about 265** | about 95 to 111 |
-| Bought and printed parts | about 79 | about 79 |
-| **One set** | **about 340** | **about 170 to 190** |
+| Seven machined parts | **about 240** | about 95 to 111 |
+| Bought and printed parts | about 225 | about 225 |
+| **One set** | **about 465** | **about 320 to 340** |
 
-- **Normal price: a real basket at JLCCNC,** 26 December 2026, 6061 without finish: 165.74 EUR for the seven pieces, plus 33 EUR of shipping to France. With 20 % of VAT, that is 238.50 EUR. Duty and the fee of the carrier come on top: about 25 EUR, our estimate. PL-B01, PL-B03 and PL-B05 have changed a little since then.
+- **Machined parts: a real basket at JLCCNC,** 26 December 2026, 6061 without finish, ISO 2768-m: 149.34 EUR for the seven pieces, plus 28 EUR of shipping to France, before tax and duty. With 20 % of VAT, that is 213 EUR. Duty and the fee of the carrier come on top: about 25 EUR, our estimate.
+- **Bought parts: a real basket too,** the same day: 114 EUR at AliExpress and 12 for two bearing rings. The rest is an estimate: shipping, duty (about 50), glue and two screws. Most screws come in packs of ten or more.
 - **The offer** is the [monthly special of JLCCNC](https://jlccnc.com/events/monthly-cnc-prototyping-subsidy): 2 or 7 USD for a part in 6061, blasted and anodised. You must upload the files **on that page**: the normal basket does not give this price. All parts are drawn to its [published rules](https://jlccnc.com/help/article/special-deal-design-guidelines), but the shop may refuse a part after a look at the file, and nobody has tried yet. **20 pieces a month at most** (read on 26 December 2026; this number changes). This base needs 7.
-- The other prices are estimates, tax and shipping included, read on 25 and 26 December 2026. **Build and test one set first.**
+- **Build and test one set first.**
 
 **Ready-made latitude bases exist** at 76 to 118 USD for 0.4 to 0.8 kg. We found no measured play, stiffness or safe load for them. If you only want the cheapest wedge, look there first.
 
@@ -111,28 +113,31 @@ In EUR for **one set by hand**. The [motor kit](motors/README.md) is extra: abou
 
 | | |
 |---|---|
-| Latitude, from stop to stop | rod of 122 mm: 18.8 to 39.3°. Rod of 104 mm: 34.4 to 51.5°. Rod of 86 mm: 48.7 to 66.0° |
+| Latitude to use, and from stop to stop | rod of 124 mm: 20 to 38°, stops 18.4 and 38.5°. Rod of 104 mm: 36 to 50.9°, stops 35.3 and 51.2°. Rod of 87 mm: 49.4 to 65°, stops 48.5 and 65.5° |
 | Azimuth, stops | about ± 6.5° |
-| Force on the altitude wheel | 0.5 to 0.7 N·m, with telescope. Up to 0.9 if grease and cloth rub more than we assume |
-| Force on the azimuth knob | 0.15 to 0.35 N·m, about 10 to 24 N at its rim |
-| How far the aim moves for 1 N·m on the telescope | in altitude, about 5 arcsec at 48° and 5.5 to 7 at 20°. To the side, about 4 to 6.5. For comparison, a reducer of the same size moves by 13 to 21, by the catalogue of another make: ours is not measured |
+| Force on the altitude wheel | 0.4 to 0.8 N·m, with telescope and a gust |
+| Force on the azimuth wheel | 0.3 to 0.6 N·m, about 18 to 36 N at its edge |
+| How far the aim moves for 1 N·m on the telescope, v2.0 flange | in altitude, 4.5 arcsec at 48° and 5.3 at 20°. To the side, 5.2 and 5.9. For comparison, a reducer of the same size moves by 13 to 21, by the catalogue of another make: ours is not measured |
+| The same with the flange of the Power kit, at 48° | 4.3 in altitude, **2.6 to the side** |
 | How far the aim moves when the telescope changes sides | 1 to 2 arcmin to each side, with 10.7 kg at 48° |
-| Push of 200 N at the end of the tube (150 N·m) | parts bend, and nothing should come off: an estimate, with little margin at the feet of the cheeks. Take the base apart and check it after that. The azimuth plate starts to lift on its springs at about 65 N·m |
+| Our design gust, 7 N·m: about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm | The azimuth screw alone holds it, also if the plate had no friction at all. The springs of the altitude hold 1.5 times the largest pull |
+| Push of 200 N at the end of the tube (150 N·m) | parts bend, the metal round the cones can give way a little, and nothing should come off: an estimate. Take the base apart and check it after that. The azimuth plate starts to lift on its springs at a push of about 65 N·m |
 
 ## Known weak points
 
-1. **Azimuth has a dead zone.** When the knob changes direction, the base does not follow at once: about 16 arcmin are lost, 31 at worst. The [table](cad/README.md#play-of-the-azimuth-screw) shows where they come from: the M6 thread first, then the screw that bends, the ball of the rod end and the centre ring. The rod end could also roll round its screw: the small ring PL-P15 stops that. So always finish in the same direction. After the last move, only the friction of the azimuth plate holds the aim: [measure it](build.md#measure-the-friction) once.
-2. **The friction of the PTFE cloth is assumed,** not measured: 0.06 to 0.12. With it, the azimuth holds 9 to 18 N·m. Our design gust is 7 N·m: about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm.
-3. **One rod for each 15° of latitude.** To change it, telescope and mount must come off.
-4. **The six cone screws are held by thin nuts.** If a nut gets loose, the play comes back. Paint marks show it.
-5. **Less stiff than our goal** of 50 000 N·m/rad in each direction: about 40 000 in altitude and 35 000 to 37 000 to the side at 48°, 30 000 to 37 000 in altitude at 20°. Flat faces matter most: [rub them](build.md#work-at-home).
-6. **The key does not reach the six mount screws** when the base is closed. The base stays on the mount. The six foot screws of the cheeks are hidden too. A feeler gauge finds only a cheek that is very loose, so you also [look for play at the pivot](use.md#care).
-7. **The telescope hangs on one M6 rod.** It is screwed 11 mm into the bar, with a nut below and a self-locking nut on top. If the lower nut gets loose, the top nut still keeps the rod in the bar. Nothing takes over if the rod breaks, but the force is small: at most 401 N, that is 20 MPa, about 150 with the bending, for a limit of 640. Both nuts are on the [check list](use.md#care).
-8. **The azimuth screw has no swivel in the cheek.** It leans by up to 1.5° at the ends of the range, and less than 3 mm of its thread are left in the rod end at the east stop. There this screw bends: 400 to 600 MPa by a rough hand estimate if the plate rubs a lot, for a limit of 640. So work near the middle, and turn the tripod for the rest, **before the telescope is on.** Never turn, lift or drag the tripod with the telescope on it.
-9. **Azimuth is coarser than our goal** of 60 arcmin for one turn: 86.
+1. **Some sizes of the bought parts are assumed.** The shops do not give them all. [Measure them](order.md#measure-the-bought-parts) before you order the machining.
+2. **The two cone screws of the pivot are drilled by hand:** 1.7 mm of wall is left. If the hole runs off, take another screw.
+3. **The nut in the altitude wheel is held by glue and two set screws.** If it slips, the wheel turns for nothing, but the nut still holds the telescope. You [test this joint](build.md#work-at-home) with 2.5 N·m.
+4. **The telescope hangs on one M6 rod.** It is screwed 12 mm into the bar, with a nut below and a self-locking nut on top. Nothing but the safety cable takes over if the rod breaks, but the force is small: about 400 N at most, that is 20 MPa, about 150 with the bending (estimate), for a limit of 640.
+5. **One rod for each 15° of latitude.** To change it, telescope and mount must come off.
+6. **Thin metal round the pivot:** 1.5 mm beside the two cone seats in the tilt plate. Enough in use. In the accident above, this edge gives way, then the shaft takes over (calculated).
+7. **Less stiff than our goal** of 50 000 N·m/rad in each direction with the v2.0 flange: about 45 000 in altitude and 39 000 to the side at 48°, 39 000 and 35 000 at 20°. With the flange of the Power kit: 47 000 and 79 000. Flat faces matter most: [rub them](build.md#work-at-home).
+8. **The key does not reach the six mount screws** when the base is closed. The base stays on the mount. The six foot screws of the cheeks are hidden too. A feeler gauge finds only a cheek that is very loose, so you also [look for play at the pivot](use.md#care).
+9. **Azimuth is coarser than our goal** of 60 arcmin for one turn: 99, or 2 arcmin for one tooth of the wheel.
+10. **The friction of the tape is assumed,** not measured: 0.06 to 0.12. It no longer holds the aim, but it decides how hard the azimuth wheel is, and if the [azimuth motor](motors/README.md) is strong enough.
 
 ## Files
 
-The parts are on the [order page](order.md), one by one. The whole base in STEP, at 48°: [complete base](step/HEMY%20Polar%20Base%20Light%20complete%20at%2048%20deg.step?raw=true), [with motors](step/HEMY%20Polar%20Base%20Light%20with%20motors%20complete%20at%2048%20deg.step?raw=true). In these two, the teeth are plain cylinders. Every dimension and all the calculations: [source of the model](cad/README.md).
+The parts are on the [order page](order.md), one by one. The whole base in STEP, at 48°: [complete base](step/HEMY%20Polar%20Base%20Light%20complete%20at%2048%20deg.step?raw=true), [with motors](step/HEMY%20Polar%20Base%20Light%20with%20motors%20complete%20at%2048%20deg.step?raw=true). Every dimension and all the calculations: [source of the model](cad/README.md).
 
 <img src="pictures/latitudes.png" width="700" alt="The base at 20, 48 and 65 degrees of latitude">

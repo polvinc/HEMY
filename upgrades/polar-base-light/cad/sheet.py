@@ -18,7 +18,7 @@ from OCP.TopExp import TopExp_Explorer
 from build123d.topology import downcast
 import model as M, params as p
 
-DATE, REV = "2026-12-26", "Polar Base Light, second issue"      # raise the issue when a sheet changes
+DATE, REV = "2026-12-26", "Polar Base Light, third issue"      # raise the issue when a sheet changes
 THICK, THIN, HEAVY = .5, .18, .7  # line widths, mm
 SIZES = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}
 rad = math.radians
@@ -888,7 +888,7 @@ def iso(sheet, shape, at, scale, d=(1, -1, .8), label="3D VIEW, NOT TO SCALE"):
 # ================================================================= the sheets
 ALU, BRASS = "ALUMINIUM 6061-T6", "BRASS H59 (CuZn39Pb3 also good)"
 T = p.TAP
-TH = {T["M3"]: "M3", T["M4"]: "M4", T["M5"]: "M5", T["M6"]: "M6", T["M8"]: "M8"}
+TH = {T["M3"]: "M3", T["M4"]: "M4", T["M5"]: "M5", T["M6"]: "M6", T["M8"]: "M8", T["M12"]: "M12"}
 FULL = {"M3": "M3 × 0.5 – 6H", "M4": "M4 × 0.7 – 6H", "M5": "M5 × 0.8 – 6H", "M6": "M6 × 1 – 6H",
     "M8": "M8 × 1.25 – 6H", "M10": "M10 × 1.5 – 6H", "M12": "M12 × 1.75 – 6H", "3/8-16 UNC": "3/8-16 UNC – 2B"}
 STEPN = ("The STEP file gives the shape. Threads are plain holes of the tap-drill size there: this sheet gives "

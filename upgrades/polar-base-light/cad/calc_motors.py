@@ -1,61 +1,72 @@
 #!/usr/bin/env python3
-"""Motor kit: torque in hand, speed, and what happens when a motor runs into a stop. python calc_motors.py
-Calculated, never measured. Assumed: friction in the thread and on the PTFE cloth of the altitude 0.12 and 0.08, or 0.15 and 0.12 with ordinary
-grease and a dirty cloth; 70 % of the holding torque usable; gear 0.90 and belt 0.95. Gust: 7 N.m, see calc.py."""
+"""Motor kit: torque in hand, speed, steps, and what happens when a motor runs into a stop. python calc_motors.py
+Calculated, never measured. Assumed: friction 0.12 in the threads and in the cones of the pivot, or 0.15 in the thread of the altitude with
+ordinary grease; friction of the azimuth plate on its tape 0.06 to 0.12; 70 % of the holding torque usable; belts 0.95. Gust: 7 N.m, see calc.py."""
 import math
 
 import calc as c
 import motors as k
 import params as p
 
-# holding torque, its current, the settings of motors/build.md for the altitude and for the azimuth
-MOTORS = {"0.42 N.m at 1.5 A": (0.42, 1.5, 1.2, 0.7), "0.45 N.m at 1.5 A": (0.45, 1.5, 1.2, 0.7), "0.41 N.m at 1.7 A": (0.41, 1.7, 1.35, 0.8)}
-USABLE, ETA_GEAR, ETA_BELT = 0.70, 0.90, 0.95
-I_MAX_ALT, I_MAX_AZ = 1.35, 0.8                # A: the most that the firmware takes
-FRICTION = ((c.MU_THREAD, c.MU_PTFE), c.MU_HIGH)
-R_ALT, R_AZ = p.GEAR["zw"] / p.GEAR["zp"], p.Z_KNOB / k.Z_PUL
+# holding torque, its current, the settings of the firmware for the altitude and for the azimuth
+MOTORS = {"17HS15-1504S-X1, 0.45 N.m at 1.5 A": (0.45, 1.5, 1.2, 1.0)}
+USABLE, ETA = 0.70, 0.95
+I_MAX_ALT, I_MAX_AZ = 1.35, 1.1                # A: the most that the firmware takes
+FRICTION = c.MU_THREAD, c.MU_HIGH
+R_ALT, R_AZ = p.WHEEL_ALT["z"] / k.Z_PUL, p.WHEEL_AZ["z"] / k.Z_PUL
 RAW = 3200                                     # steps of 1/16 per motor turn
+LATS_ALT = 20, 30, 35, 43, 48
 
 
-def flats(lat):
-    return 3 if lat >= 43 else 4
+def screw_force(torque, mu, r, lead, pre=0.0, second=0.0):
+    """N in the screw for a torque N.m at the wheel, thread friction mu. pre: N on the bearings, second: N on a second nut that turns along"""
+    rho = c.angle(mu)
+    t = 1000 * torque - second * r * math.tan(rho - lead) - pre * c.K_ROLL * 6.5
+    return t / (r * math.tan(rho + lead) + c.K_ROLL * 6.5)
 
 
-def screw_force(torque, mu, pre, two=True):
-    """N on the rod for a torque N.m at the wheel, thread friction mu. pre: the springs press on the second nut"""
-    rho = math.atan(mu / math.cos(math.radians(30)))
-    t = 1000 * torque - (pre * c.R2 * math.tan(rho - c.LEAD) if two else 0) - pre * 0.026
-    return t / (c.R2 * math.tan(rho + c.LEAD) + 0.026)
+def need_alt(lat, mu):
+    """N.m at the altitude wheel: largest load, a gust, and the friction of the pivot"""
+    return c.wheel_torque(c.strut_forces(lat)[3] + 1000 * c.pivot_friction() / p.strut(lat)[1], c.preload(), mu)
+
+
+def arcmin_per_turn(axis, x):
+    """altitude at the latitude x, or azimuth at the angle x"""
+    if axis == "alt":
+        return 60 * math.degrees(p.PITCH / p.strut(x)[1])
+    return 60 * p.PITCH_AZ / abs(p.az_screw(x + 0.5)[2] - p.az_screw(x - 0.5)[2])
 
 
 if __name__ == "__main__":
-    print("ALTITUDE, gear", f"{R_ALT:.1f}")
+    print(f"ALTITUDE, belt {k.Z_PUL} on {p.WHEEL_ALT['z']} teeth = {R_ALT:.2f}, thread M6 x 1. Torque needed at the wheel, N.m, friction 0.12 / 0.15: "
+          + ", ".join(f"{lat} deg {need_alt(lat, FRICTION[0]):.2f} / {need_alt(lat, FRICTION[1]):.2f}" for lat in LATS_ALT))
     for name, (T, I, i_alt, i_az) in MOTORS.items():
         for mu in FRICTION:
-            row = [T * i_alt / I * USABLE * R_ALT * ETA_GEAR / c.wheel_torque(c.strut_forces(lat)[3], c.preload(flats(lat)), *mu) for lat in (20, 30, 35, 43, 48)]
-            print(f"  {name}: margin at {i_alt} A with the largest load and a gust, friction {mu[0]} and {mu[1]}: " + ", ".join(f"{lat}: {q:.2f}" for lat, q in zip((20, 30, 35, 43, 48), row)))
+            print(f"  {name}: margin at {i_alt} A with the largest load, a gust and the pivot, thread {mu}: " + ", ".join(f"{lat}: {T * i_alt / I * USABLE * R_ALT * ETA / need_alt(lat, mu):.2f}" for lat in LATS_ALT))
         for i in sorted({i_alt, I_MAX_ALT}):
             t = T * i / I * R_ALT
-            f = [screw_force(t, mu, c.preload(3)) for mu in (0.12, 0.08)]
-            print(f"      stall at {i} A: {t:.2f} N.m at the wheel, {f[0]:.0f} to {f[1]:.0f} N in the rod, {f[1] / 20.1:.0f} MPa at most (class 8.8: 640)")
-    r = p.R_WHEEL + 0.5                            # mm, a cord of 1 mm round the wheel
-    for n in (3, 4):
-        q = [c.wheel_torque(0, c.preload(n), *mu) for mu in FRICTION]
-        print(f"  measured by hand, nothing on the base, springs at {n} flats: {q[0]:.2f} to {q[1]:.2f} N.m at the wheel, {1000 * q[0] / r:.0f} to {1000 * q[1] / r:.0f} N on a cord round it")
-    print("AZIMUTH, belt", f"{R_AZ:.1f}")
+            f = [screw_force(t, mu, c.R2, c.LEAD, c.preload(), c.preload()) for mu in (0.12, 0.08)]
+            print(f"      stall at {i} A: {t:.2f} N.m at the wheel, {f[0]:.0f} to {f[1]:.0f} N in the rod, {f[1] / c.A6:.0f} MPa at most (class 8.8: 640); belt {1000 * t / (p.WHEEL_ALT['z'] / math.pi):.0f} N")
+    r = p.WHEEL_ALT["od"] / 2 + 0.5              # mm, a cord of 1 mm round the teeth
+    q = [c.wheel_torque(0, c.preload(), mu) for mu in FRICTION]
+    print(f"  measured by hand, nothing on the base, springs at {p.FLATS_ALT} flats: {q[0]:.2f} to {q[1]:.2f} N.m at the wheel, {1000 * q[0] / r:.0f} to {1000 * q[1] / r:.0f} N on a cord round its teeth")
+    print(f"AZIMUTH, belt {k.Z_PUL} on {p.WHEEL_AZ['z']} teeth = {R_AZ:.2f}, thread M8 x 1.25, arm {abs(p.Y_AZ):g} mm")
     low, up = c.ring_table(c.hold_force(p.S_SPR_HOLD))[0][0][2], c.washer_face(c.hold_force(p.S_SPR_HOLD))
-    FR = 0.06 * (low + up), 0.12 * (low + up), 0.12 * (1.5 * low + up)        # least, most, most with the plate bent by the cones
+    FR = 0.06 * (low + up), 0.08 * (low + up), 0.12 * (low + up), 0.12 * (1.5 * low + up)        # least, middle, most, most with the plate bent
+    need = [c.knob_torque(q) for q in FR]
+    print("  plate friction " + " / ".join(f"{q:.0f}" for q in FR) + f" N.m, and {c.swivel():.1f} N.m for the nut in its clamp: " + " / ".join(f"{q:.2f}" for q in need) + " N.m at the wheel")
     for name, (T, I, i_alt, i_az) in MOTORS.items():
-        need, give = [c.knob_torque(q) for q in FR], T * i_az / I * USABLE * R_AZ * ETA_BELT
-        print(f"  {name}: knob {need[0]:.2f} / {need[1]:.2f} / {need[2]:.2f} N.m for a plate friction of {FR[0]:.0f} / {FR[1]:.0f} / {FR[2]:.0f} N.m; margin at {i_az} A " + " / ".join(f"{give / n:.1f}" for n in need))
-        print("      margin after a reading on the scale at 0.5 m, before the cones bend the plate: " + ", ".join(f"{q} N: {give / c.knob_torque(0.5 * q * FR[2] / FR[1]):.2f}" for q in (20, 30, 35, 40)))
         for i in sorted({i_az, I_MAX_AZ}):
+            give = T * i / I * USABLE * R_AZ * ETA
+            print(f"  {name}: margin at {i} A " + " / ".join(f"{give / n:.2f}" for n in need) + "; after a reading on the scale at 0.5 m: " + ", ".join(f"{q} N: {give / c.knob_torque(0.5 * q * FR[3] / FR[2]):.2f}" for q in (20, 30, 40, 45)))
             t = T * i / I * R_AZ
-            f = [screw_force(t, mu, p.spring_force('12.5x6.2x0.7', p.S_SPR_AZ), two=False) for mu in (0.12, 0.08)]
-            grip = [mu * 8000 / (0.2 * 6) for mu in (0.12, 0.15)]           # screw PL-H02 of the rod end, 8 N.m, friction under the ball assumed
-            print(f"      grip of the rod end screw PL-H02: {grip[0]:.0f} to {grip[1]:.0f} N, so it can slip a few hundredths of a mm in a stall")
-            h = [q * abs(p.Y_AZ) / 31.0 for q in f]                        # the north hold-down screw stops the plate, plate friction left out
-            print(f"      stall at {i} A: {f[0]:.0f} to {f[1]:.0f} N in the azimuth screw, {h[0]:.0f} to {h[1]:.0f} N on one hold-down screw: bending {h[1] * 2.0 / (math.pi * 4.77**3 / 32):.0f} MPa with a lever of 2 mm (class 8.8: 640)")
+            f = [screw_force(t, mu, c.R8, c.LEAD8, 2 * p.spring_force("16x8.2x0.9", p.S_SPR_AZ)) for mu in (0.12, 0.08)]
+            h = [q * abs(p.Y_AZ) / math.dist((0, 0), p.HOLD[0]) for q in f]            # the north hold-down screw stops the plate, plate friction left out
+            print(f"      stall: {f[0]:.0f} to {f[1]:.0f} N in the azimuth screw, {f[1] / c.A8:.0f} MPa; {h[0]:.0f} to {h[1]:.0f} N on one hold-down screw at the stop: bending {h[1] * 2.0 / (math.pi * 4.77**3 / 32):.0f} MPa with a lever of 2 mm (class 8.8: 640)")
     top = 3000
-    print(f"SPEED at {top} steps/s: altitude {top / RAW / R_ALT:.2f} turn/s of the wheel = {top / RAW / R_ALT * 46.5:.0f} arcmin/s at 48 deg; azimuth {top / RAW / R_AZ:.2f} turn/s = {top / RAW / R_AZ * 85.9:.0f} arcmin/s")
-    print(f"One full step: altitude {46.5 * 60 / (200 * R_ALT):.1f} arcsec, azimuth {85.9 * 60 / (200 * R_AZ):.1f} arcsec")
+    a48, a0 = arcmin_per_turn("alt", 48), arcmin_per_turn("az", 0)
+    print("STEPS")
+    print(f"  altitude: {RAW * R_ALT / p.PITCH:.0f} steps of 1/16 per mm of rod = per turn of the wheel; one turn " + ", ".join(f"{arcmin_per_turn('alt', q):.2f} arcmin at {q} deg" for q in (20, 36, 48, 50.9)))
+    print(f"  azimuth: {RAW * R_AZ / p.PITCH_AZ:.0f} steps of 1/16 per mm of screw, {RAW * R_AZ:.0f} per turn of the wheel; one turn " + ", ".join(f"{arcmin_per_turn('az', q):.2f} arcmin at {q} deg" for q in (-6, 0, 6)))
+    for name, a, r in (("altitude at 48 deg", a48, R_ALT), ("azimuth at 0 deg", a0, R_AZ)):
+        print(f"  {name}: one full step {a * 60 / (200 * r):.2f} arcsec, one step of 1/16 {a * 60 / (RAW * r):.3f} arcsec = {RAW * r / (a * 60):.3f} steps per arcsec; at {top} steps/s {top / RAW / r:.2f} turn/s of the wheel = {top / RAW / r * a:.0f} arcmin/s")

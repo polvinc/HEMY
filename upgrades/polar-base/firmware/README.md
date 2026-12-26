@@ -75,7 +75,7 @@ On Windows, the port is `COM5` for example, and USB needs `python -m pip install
 
 ## The Polar Base Light
 
-The same firmware, with other gears, other limits and **no end switches**. Everything above stays true, except what follows. The wiring and the evening are in the [guide of its motors](../../polar-base-light/motors/README.md).
+The same firmware, with other belts, other limits and **no end switches**. Everything above stays true, except what follows. The wiring and the evening are in the [guide of its motors](../../polar-base-light/motors/README.md).
 
 > [!WARNING]
 > Load the build of **this** base: `hemy_light_e4_v13` or `hemy_light_e4_v10`. With the build of the large base, the limits are wrong and the motor can run into a metal stop. By Wi-Fi, a board refuses the file of the other base. By USB, nothing stops you.
@@ -92,28 +92,47 @@ There is no START button and no `load` setting. The board must know two things b
 
 | Command | Meaning |
 |---|---|
-| `rod 104` | name of the threaded rod: 86, 104 or 122. **It is not the sawn length,** which is 9 mm more: 95, 113 or 131 mm. It is saved. Another rod makes the position unknown |
-| `gap 24.0 middle` | "the azimuth is in its middle", and the gap in mm between the nut under the bar and the yoke, from the [table](../../polar-base-light/use.md) |
-| `gap 24.0` | only the altitude again. The azimuth must be known |
+| `rod 104` | name of the threaded rod: 87, 104 or 124. **It is not the sawn length,** which is 9 mm more: 96, 113 or 133 mm. It is saved. Another rod makes the position unknown |
+| `gap 23.8 middle` | "the azimuth is in its middle", and the gap in mm between the nut under the bar and the yoke, from the [table](../../polar-base-light/use.md) |
+| `gap 23.8` | only the altitude again. The azimuth must be known |
 | `middle 48` | the same as `gap … middle`, with the latitude instead of the gap |
 
-For KStars and for a serial terminal, these are `$BASE=rod,104` and `$BASE=gap,24.0,middle`. A gap that the rod cannot have is refused.
+For KStars and for a serial terminal, these are `$BASE=rod,104` and `$BASE=gap,23.8,middle`. A gap that the rod cannot have is refused.
 
-| Rod | Stops | Soft limits of the altitude |
+**Both motors work from 40 to 50.9° of latitude, with the rod of 104 mm.** Outside, one or both axes are for the hand, and the firmware refuses to turn their motor:
+
+| Rod | Stops, calculated | Altitude motor | Azimuth motor |
+|---|---|---|---|
+| 87 | 48.5 and 65.5° | **no**: take it off the base | yes |
+| 104, with a stop sleeve of 19.5 mm | 35.3 and 51.2° | 36.1 to 50.9° | from 40° |
+| 124, with a stop sleeve of 36 mm | 18.4 and 38.5° | **no**: take it off the base | **no**: take it off the base |
+
+- **Below 40°, the azimuth motor stands in the way of the saddle knobs.** The firmware only refuses to turn it. It does not know if the motor is still on the base: if you drive the altitude below 40°, take the azimuth motor off before the mount turns.
+- **When one axis is for the hand,** ask for the other one alone: the arrows of the page, or an adjustment by hand in KStars with 0 for the first. The automatic correction of KStars asks for both axes in one order: it is refused, and nothing moves. `Controller aligns` of N.I.N.A. moves the free axis once or twice at most, then stops with the reason: it corrects nothing.
+
+> [!WARNING]
+> **At the top, only 0.4 mm of the rod is left between the soft limit and the metal,** 1 mm at the bottom. So measure the gap with a caliper, to 0.3 mm or better. If it is wrong by more than 0.4 mm, the altitude motor can run into the stop. The azimuth stops at ± 6.0°, about half a degree before the metal.
+>
+> These limits are only as good as the rod and the gap that you gave. The board does not notice a motor that slips. Stay beside it, with a hand near the main switch.
+
+What the motors do, calculated from the [numbers of the 3D model](../../polar-base-light/cad/params.py):
+
+| | Altitude, at 48° | Azimuth, in the middle |
 |---|---|---|
-| 86 | 48.7 and 66.0° | **no motor**: by hand only, with the motor off the base |
-| 104, washer and sleeve of 19.5 mm | 34.4 and 51.5° | 35.6 to 50.3° |
-| 122, washer and sleeve of 35 mm | 18.8 and 39.3° | 20.2 to 38.1° |
+| Belt | 60 teeth driven by 16: 3.75 | 48 teeth driven by 16: 3 |
+| Thread | M6 x 1: the rod stands still, the nut turns with the wheel | M8 x 1.25: the screw turns with the wheel, the nut swivels on the tripod plate |
+| One turn of the wheel | 45.5 arcmin, 12 000 steps of the board | 98.8 arcmin, 9 600 steps |
+| Steps of the board | 4.4 for 1 arcsec | 1.6 for 1 arcsec |
+| One full step of the motor | 3.6 arcsec | 9.9 arcsec |
+| Highest step rate, 3000 per second | 11 arcmin per second | 31 arcmin per second, only on the hidden part of a move |
+| 1°, simulated, at the speed that KStars asks for | 11 s | 8 s |
 
-**With the rod of 86 mm, the azimuth moves only when you ask for the azimuth alone:** the arrows of the page, or an adjustment by hand in KStars with 0 for the altitude. The automatic correction of KStars asks for both axes in one order: it is refused, and nothing moves. `Controller aligns` of N.I.N.A. moves the azimuth once or twice, then stops with the reason: it corrects nothing.
+- **Currents:** 1000 mA in azimuth and 1200 mA in altitude. `current 1000 1200` changes them. More than 1100 and 1350 mA is refused: these limits come from the force at a metal stop, for motors of 0.42 to 0.45 N·m at 1.5 A. For another motor, calculate them again. With 700 mA in azimuth, the motor would stall when the friction is at its worst (calculated). With resistors marked R220, the driver gives about 960 mA at most, by calculation.
+- **Direction:** seen on the end of the shaft, `motor x 1` must turn the azimuth motor **clockwise**, and `motor y 1` the altitude motor **anticlockwise**. We do not know the order of the coils of your motors. If they turn the other way, send `invert x 1` and `invert y 1`. If both motors are the same, with the same lead, both are wrong or none.
+- **Play:** when it changes direction, the azimuth drive loses about 7 arcmin, 13 at worst, if its second nut is set (calculated). With this nut loose, up to 26. Each move ends clockwise seen from above. To go the other way, the base first goes 30 arcmin too far, then comes back. So the motor cannot stop below about −5.5°.
+- **The first move of the azimuth** after `gap … middle`, after `middle` or after a STOP can be wrong by the whole play, because the screw stands anywhere in it. The next ones are right. When the board calculates the alignment itself, it takes up the play first.
 
-The altitude stops 1.5 turns of the wheel before the metal, and the azimuth at ± 5.5°. **These limits are only as good as the rod and the gap that you gave.** The board does not notice a motor that slips. Stay beside it, with a hand near the main switch.
-
-- **Currents:** 700 mA in azimuth and 1200 mA in altitude. `current 700 1200` changes them. More than 800 and 1350 mA is refused: these limits come from the force at a metal stop. With resistors marked R220, the driver gives about 960 mA at most, by calculation.
-- **Direction:** `motor x 1` and `motor y 1` must both turn the shaft **clockwise, seen on its end**. We do not know the order of the coils of your motors. If they turn the other way, send `invert x 1` and `invert y 1`. The two motors are the same, so with the same lead both are wrong, or none.
-- **Play:** the azimuth screw loses about 16 arcmin when it changes direction, 31 at worst ([calculated](../../polar-base-light/cad/README.md#play-of-the-azimuth-screw)). Each move ends clockwise seen from above. To go the other way, the base first goes 34 arcmin too far, then comes back. So the motor cannot stop below about −4.9°.
-- **The first move of the azimuth** after `gap … middle`, after `middle` or after a STOP can be wrong by up to 31 arcmin, because the screw stands anywhere in its play. The next ones are right. When the board calculates the alignment itself, it takes up the play first.
-- **Speed, by calculation:** at most 0.2 turn of the altitude wheel per second. 1° of altitude takes about 8 s, and 11 s at the speed that KStars asks for. We did not raise the step rate of the large base: a PC cannot prove that the real board keeps up.
+**Assumed, to measure on the bench:** the currents, the play and the way of 30 and 1.6 arcmin that takes it up (`$BASE=deadzone,x,2915,78` and `$BASE=deadzone,y,422,0`, in steps), the ramp of 4000 steps/s² and the 3000 steps/s. The ramp and the step rate are those of the large base: a PC cannot prove that the real board keeps up.
 
 **Not tested:** everything on a real board and a real base. It was compiled for both boards, and simulated with its play, its metal stops and the driver of KStars. The currents, the direction, the heat and the real play are still to be measured.
 
@@ -144,7 +163,7 @@ pio pkg install -e hemy_base_e4_v13
 ./tests/run_tests.sh
 ```
 
-It runs the 225 tests of OAPA, the tests of our rules, a comparison with the 3D model ([large](../cad/params.py), [light](../../polar-base-light/cad/params.py)), and the **whole firmware on a simulated board**: motors, dead zone, drivers, end switches, power cuts, network. Our tests run once for each base.
+It runs the 225 tests of OAPA, the tests of our rules, a comparison with the 3D model ([large](../cad/params.py), [light](../../polar-base-light/cad/params.py)), and the **whole firmware on a simulated board**: motors, dead zone, drivers, end switches, power cuts, network. Our tests run once for each base. For the light one, [`check_geometry.py`](tests/check_geometry.py) calculates the base a second time from numbers of its own, and compares them with the 3D model.
 
 With KStars installed, this one adds its real driver. It does not touch your settings:
 

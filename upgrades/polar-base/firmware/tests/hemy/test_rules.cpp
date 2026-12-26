@@ -10,8 +10,8 @@ using namespace hemy;
 
 TEST(Geometry_steps_per_arcminute_of_the_guide) {
 #if HEMY_BASE_LIGHT
-  struct { double lat, steps; } t[] = {{20, 272.4}, {30, 290.2}, {43, 310.0}, {48, 316.6}, {50, 319.0}};
-  const double az = 111.7;
+  struct { double lat, steps; } t[] = {{20, 227.2}, {36.1, 249.9}, {43, 258.2}, {48, 263.6}, {50.9, 266.5}};
+  const double az = 97.2;
 #else
   struct { double lat, steps; } t[] = {{20, 322.4}, {30, 340.8}, {43, 360.9}, {48, 367.3}, {55, 375.1}, {65, 383.7}};
   const double az = 195.5;
@@ -29,13 +29,13 @@ TEST(Geometry_goes_there_and_back) {
 TEST(Geometry_soft_limits_of_the_guide) {
 #if HEMY_BASE_LIGHT
   Limits az = softLimits(AxisId::Az, 0), alt = softLimits(AxisId::Alt, 0, 104);
-  // 1.5 turns of 14720 steps inside the stops: L from 62.9 to 84.5 mm, and 67.4 mm at 48 degrees
-  double zero = geo::altLength(48);
-  CHECK_NEAR(alt.lo, (zero - 83.0) * 14720, 2); CHECK_NEAR(alt.hi, (zero - 64.4) * 14720, 2);
-  CHECK_NEAR(azDegrees(az.lo), -5.5, 1e-4); CHECK_NEAR(azDegrees(az.hi), 5.5, 1e-4);
+  CHECK_NEAR(altDegrees(alt.lo), 36.1, 1e-4); CHECK_NEAR(altDegrees(alt.hi), 50.9, 1e-4);
+  // Room to the metal: the stops are at 84.0 and 63.4 mm between the pivots, and it is 67.661 mm at 48 degrees
+  CHECK((67.661 - 84.0) * 12000 <= alt.lo - 1.0 * 12000); CHECK((67.661 - 63.4) * 12000 >= alt.hi + kStopRoomMm * 12000);
+  CHECK_NEAR(azDegrees(az.lo), -6, 1e-4); CHECK_NEAR(azDegrees(az.hi), 6, 1e-4);
   Limits narrow = softLimits(AxisId::Alt, 1, 104);
-  for (int rod : {0, 86, 90}) { Limits none = softLimits(AxisId::Alt, 0, rod); CHECK(none.lo == 0 && none.hi == 0); }  // no motor there
-  for (const Rod &rod : kRods) CHECK(altRange(rod.mm).hi <= kAltTopDeg);
+  for (int rod : {0, 87, 90, 124}) { Limits none = softLimits(AxisId::Alt, 0, rod); CHECK(none.lo == 0 && none.hi == 0); }  // no motor there
+  for (const Rod &rod : kRods) CHECK(altRange(rod.mm).hi <= 50.9);
 #else
   Limits az = softLimits(AxisId::Az, 0), alt = softLimits(AxisId::Alt, 0);
   CHECK_NEAR(alt.lo, -562902, 2); CHECK_NEAR(alt.hi, 360778, 2);
@@ -46,15 +46,17 @@ TEST(Geometry_soft_limits_of_the_guide) {
 }
 #if HEMY_BASE_LIGHT
 TEST(Rods_and_gaps) {
-  struct { int rod; double lo, hi, gapLo, gapHi; } t[] = {{86, 48.71, 66.05, 0, 23.1}, {104, 34.36, 51.47, 19.5, 41.1}, {122, 18.82, 39.33, 35, 59.1}};
+  struct { int rod; double lo, hi, gapLo, gapHi; } t[] = {{87, 48.50, 65.50, 0, 23.1}, {104, 35.26, 51.21, 19.5, 40.1}, {124, 18.40, 38.53, 36, 60.1}};
   for (auto &c : t) {
     CHECK_NEAR(altStops(c.rod).lo, c.lo, 0.01); CHECK_NEAR(altStops(c.rod).hi, c.hi, 0.01);
     CHECK_NEAR(gapStops(c.rod).lo, c.gapLo, 1e-9); CHECK_NEAR(gapStops(c.rod).hi, c.gapHi, 1e-9);
     CHECK_NEAR(latitudeFromGap(c.gapLo), altStops(c.rod).hi, 1e-9); CHECK_NEAR(latitudeFromGap(c.gapHi), altStops(c.rod).lo, 1e-9);
+    CHECK(rodOf(c.rod)->from > c.lo + 0.3 && rodOf(c.rod)->to < c.hi - 0.3);
     CHECK(altStops(c.rod).lo >= kMarksLatitudeMin && altStops(c.rod).hi <= kMarksLatitudeMax);  // a gap that is accepted is good at power-up, too
   }
   for (double d = 19; d < 66; d += 0.5) CHECK_NEAR(latitudeFromGap(gapFromLatitude(d)), d, 1e-9);
-  CHECK(rodOf(90) == nullptr && !altMotorAllowed(0) && !altMotorAllowed(86) && altMotorAllowed(104) && altMotorAllowed(122));
+  CHECK(rodOf(90) == nullptr && !altMotorAllowed(0) && !altMotorAllowed(87) && altMotorAllowed(104) && !altMotorAllowed(124));
+  CHECK(kAzMotorFromUnits > 39.998 * 18000 && kAzMotorFromUnits < 40 * 18000);
 }
 #endif
 TEST(Path_always_ends_by_coming_up) {
@@ -219,11 +221,11 @@ TEST(Commands) {
   }
   CHECK(v("set,-1.5,44") == BaseVerb::Set && v("confirm") == BaseVerb::Confirm && v("forget") == BaseVerb::Forget);
 #if HEMY_BASE_LIGHT
-  CHECK(v("rod,86") == BaseVerb::Rod && v("rod,104") == BaseVerb::Rod && v("rod,122") == BaseVerb::Rod && parseBaseCommand("rod,122").a == 122);
+  CHECK(v("rod,87") == BaseVerb::Rod && v("rod,104") == BaseVerb::Rod && v("rod,124") == BaseVerb::Rod && parseBaseCommand("rod,124").a == 124);
   CHECK(v("gap,24.0") == BaseVerb::Gap && !parseBaseCommand("gap,24.0").on && parseBaseCommand("gap,24.0,middle").on && v("gap,0") == BaseVerb::Gap);
-  for (const char *bad : {"load,heavy", "load,light", "current,801,1200", "current,700,1351", "service,on,801", "set,6.6,48", "rod,104,1", "rod,1e30"}) CHECK(v(bad) == BaseVerb::Invalid);
-  CHECK(v("middle,18.8") == BaseVerb::Middle && v("latitude,66.1") == BaseVerb::Latitude && v("middle,66.2") == BaseVerb::Invalid);
-  CHECK(v("current,800,1350") == BaseVerb::Current && v("service,on,800") == BaseVerb::Service && v("set,6.5,48") == BaseVerb::Set);
+  for (const char *bad : {"load,heavy", "load,light", "current,1101,1200", "current,1000,1351", "service,on,1101", "set,6.6,48", "rod,104,1", "rod,86", "rod,122", "rod,1e30"}) CHECK(v(bad) == BaseVerb::Invalid);
+  CHECK(v("middle,18.3") == BaseVerb::Middle && v("latitude,65.6") == BaseVerb::Latitude && v("middle,65.7") == BaseVerb::Invalid);
+  CHECK(v("current,1100,1350") == BaseVerb::Current && v("service,on,1100") == BaseVerb::Service && v("set,6.5,48") == BaseVerb::Set);
 #else
   CHECK(v("middle,19") == BaseVerb::Invalid && v("middle,66") == BaseVerb::Invalid && v("middle,20") == BaseVerb::Middle && v("latitude,65") == BaseVerb::Latitude);
   CHECK(v("load,heavy") == BaseVerb::Load && parseBaseCommand("load,heavy").on && !parseBaseCommand("load,light").on);
@@ -242,13 +244,13 @@ TEST(Texts_of_refusals_follow_the_numbers) {
   CHECK_EQ_STR(e("deadzone,x,1,1"), std::string("deadzone,<axis>,<approach 200 to ") + (kLight ? "4000" : "3000") + ">,<relief 0 to 1000>, approach at least 100 above relief");
   CHECK_EQ_STR(e("turn,x,9"), "turn,<axis>,<turns of the wheel>, 3 at most");
 #if HEMY_BASE_LIGHT
-  CHECK_EQ_STR(e("middle,95"), "latitude from 18.8 to 66.1 degrees, without sign");
-  CHECK_EQ_STR(e("set,9,48"), "azimuth -6.5 to 6.5 and altitude 18.8 to 66.1 degrees");
-  CHECK_EQ_STR(e("current,1,1"), "current: azimuth 400 to 800 mA, altitude 400 to 1350 mA");
-  CHECK_EQ_STR(e("service,on,1"), "current from 400 to 800 mA");
-  CHECK_EQ_STR(e("rod,1"), "rod is 86, 104 or 122 (sawn 9 mm longer)");
-  CHECK_EQ_STR(hostDriverReply("CX801"), "error: more than 800 mA is refused"); CHECK_EQ_STR(hostDriverReply("cy1351"), "error: more than 1350 mA is refused");
-  CHECK_EQ_STR(hostDriverReply("CX800"), "ok"); CHECK_EQ_STR(hostDriverReply("CY1350"), "ok");
+  CHECK_EQ_STR(e("middle,95"), "latitude from 18.3 to 65.6 degrees, without sign");
+  CHECK_EQ_STR(e("set,9,48"), "azimuth -6.5 to 6.5 and altitude 18.3 to 65.6 degrees");
+  CHECK_EQ_STR(e("current,1,1"), "current: azimuth 400 to 1100 mA, altitude 400 to 1350 mA");
+  CHECK_EQ_STR(e("service,on,1"), "current from 400 to 1100 mA");
+  CHECK_EQ_STR(e("rod,1"), "rod is 87, 104 or 124 (sawn 9 mm longer)");
+  CHECK_EQ_STR(hostDriverReply("CX1101"), "error: more than 1100 mA is refused"); CHECK_EQ_STR(hostDriverReply("cy1351"), "error: more than 1350 mA is refused");
+  CHECK_EQ_STR(hostDriverReply("CX1100"), "ok"); CHECK_EQ_STR(hostDriverReply("CY1350"), "ok");
 #else
   CHECK_EQ_STR(e("middle,95"), "latitude from 20 to 65 degrees, without sign");
   CHECK_EQ_STR(e("set,9,48"), "azimuth -8 to 8 and altitude 20 to 65 degrees");
@@ -263,14 +265,14 @@ TEST(Texts_of_refusals_follow_the_numbers) {
 #if HEMY_BASE_LIGHT
 TEST(Dead_zones_and_currents_of_the_light_base) {
   MotorSettings d = motorDefaults();
-  CHECK(d.maX == 700 && d.maY == 1200 && kMaxAzMa == 800 && kMaxAltMa == 1350);
+  CHECK(d.maX == 1000 && d.maY == 1200 && kMaxAzMa == 1100 && kMaxAltMa == 1350);
   CHECK(validTuning(d.az.approach, d.az.relief) && validTuning(d.alt.approach, d.alt.relief));
-  CHECK_NEAR(d.az.approach, 34 * 111.7, 1); CHECK_NEAR(d.az.relief, 0.8 * 111.7, 1);
-  CHECK_NEAR(d.alt.approach, 1.6 * 316.6, 1); CHECK(d.alt.relief == 0);
-  // The way up is longer than the largest calculated dead zone, 31 arcminutes, everywhere.
-  for (double az : {-5.5, 0., 5.5}) CHECK(d.az.approach > 31 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
+  CHECK_NEAR(d.az.approach, 30 * 97.18, 1); CHECK_NEAR(d.az.relief, 0.8 * 97.18, 1);
+  CHECK_NEAR(d.alt.approach, 1.6 * 263.6, 1); CHECK(d.alt.relief == 0);
+  // The way up is longer than the largest calculated dead zone, 28 arcminutes, everywhere.
+  for (double az : {-6., 0., 6.}) CHECK(d.az.approach > 28 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
   // And the move back is not longer than the smallest wind-up.
-  for (double az : {-5.5, 0., 5.5}) CHECK(d.az.relief < 0.9 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
+  for (double az : {-6., 0., 6.}) CHECK(d.az.relief < 0.9 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
 }
 #else
 TEST(Loads) {
@@ -289,7 +291,7 @@ TEST(Status_texts_fit) {
   s.proposal = true; s.rodMm = 104; s.drivers = DriverLink::Lost;
   char line[kBaseLineSize], json[kBaseJsonSize];
 #if HEMY_BASE_LIGHT
-  for (const Text *t : {&kRodUnknown, &kRodByHand, &kPositionUnknown, &kPositionToConfirm}) CHECK(std::strlen(t->s) + 7 <= 80);  // with "error: ", in the list of events
+  for (const Text *t : {&kRodUnknown, &kRodByHand, &kAzByHand, &kPositionUnknown, &kPositionToConfirm}) CHECK(std::strlen(t->s) + 7 <= 80);  // with "error: ", in the list of events
 #else
   CHECK(sizeof line == 480 && sizeof json == 640);
 #endif

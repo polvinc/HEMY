@@ -3,7 +3,7 @@
 [All upgrades](../README.md) · **Polar Base** · [Order](order.md) · [Build](build.md) · [Use](use.md) · [Motors, an option](motors/README.md) · [Other options](options.md) · [KStars](kstars.md)
 
 > [!NOTE]
-> **Not the base for a HEMY v2.0.** It is almost as big as the mount itself, and expensive. For v2.0, take the [Polar Base Light](../polar-base-light/README.md). This one stays here as a study for a larger mount, a possible HEMY v3, which does not exist.
+> **Not the base for a HEMY v2.0.** It was never made: it is almost as big as the mount itself, and too expensive. For v2.0, take the [Polar Base Light](../polar-base-light/README.md), the reference base. This one stays here as a study for a larger mount, a possible HEMY v3, which does not exist.
 
 > [!IMPORTANT]
 > <!-- same: untested -->

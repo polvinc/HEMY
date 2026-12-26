@@ -120,7 +120,8 @@ bool appliedInvert[2] = {false, false};
 void applyMotorDirection() {
   Axis *axes[2] = {&xAxis, &yAxis};
   for (int i = 0; i < 2; ++i) {
-    bool wanted = device::motorInverted(i == 0 ? 'X' : 'Y');
+    // HEMY: on the light base the two shafts turn opposite ways for "+"
+    bool wanted = device::motorInverted(i == 0 ? 'X' : 'Y') != (i == 0 ? hemy::kReversedX : hemy::kReversedY);
     if (wanted == appliedInvert[i] || axes[i]->stepper.isRunning()) continue;
     axes[i]->stepper.setPinsInverted(wanted, false, false);
     appliedInvert[i] = wanted;
@@ -457,6 +458,7 @@ void setup() {
                    net::resetReasonName());
   base::begin({&stepX, &stepY, configureDrivers, &DRIVER_SERIAL, X_DRIVER_ADDR, Y_DRIVER_ADDR,
                HEMY_UART_RX == HEMY_UART_TX ? HEMY_UART_TX : -1});
+  applyMotorDirection();  // HEMY: before the first order can come in
   if (net::enabled()) {
     webserver::begin(FW_VERSION, FW_BOARD, kImageMark);
     asiairclient::begin();

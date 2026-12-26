@@ -120,9 +120,9 @@ def main():
         r = move(1, 0); check("then the position is unknown", r[0] == "Alert" and "position unknown" in r[3])
         ctl("page $BASE=middle,48"); time.sleep(0.5); r = move(1, 0); check("and MIDDLE puts it right", r[0] == "Ok")
         if light:
-            ctl("page $BASE=rod,86"); ctl("page $BASE=middle,55"); time.sleep(0.5)
-            r = move(2, 1); check("rod of 86 mm, both axes: refused, nothing moves", r[0] == "Alert" and "by hand only" in r[3] and r[1] == r[2] == 0, r[3])
-            r = move(2, 0); check("rod of 86 mm, azimuth alone", r[0] == "Ok" and r[2] == 0 and r[1] > 0, "%.2f arcmin" % r[1])
+            ctl("page $BASE=rod,87"); ctl("page $BASE=middle,55"); time.sleep(0.5)
+            r = move(2, 1); check("rod of 87 mm, both axes: refused, nothing moves", r[0] == "Alert" and "by hand only" in r[3] and r[1] == r[2] == 0, r[3])
+            r = move(2, 0); check("rod of 87 mm, azimuth alone", r[0] == "Ok" and r[2] == 0 and r[1] > 0, "%.2f arcmin" % r[1])
         check("never both motors together", ctl("pos")["together"] == 0)
     finally:
         for p in (server, sim):

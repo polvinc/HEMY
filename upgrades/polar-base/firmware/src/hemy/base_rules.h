@@ -29,8 +29,9 @@ template <class... Parts> constexpr Text text(Parts... parts) { Text t; (t.add(p
 
 constexpr int kMinRunMa = 400, kHoldPercent = 10, kMicrosteps = 16;
 #if HEMY_BASE_LIGHT
-// Fixed maximum of each motor: chosen from the force when it runs into a metal stop, not from its label.
-constexpr int kMaxAzMa = 800, kMaxAltMa = 1350;
+// Fixed maximum of each motor: chosen from the force when it runs into a metal stop, not from its label. Calculated for
+// motors of 0.42 to 0.45 N.m at 1.5 A: with another torque per ampere, calculate it again.
+constexpr int kMaxAzMa = 1100, kMaxAltMa = 1350;
 #else
 constexpr int kMaxRunMa = 1500, kMaxAzMa = kMaxRunMa, kMaxAltMa = kMaxRunMa;
 #endif
@@ -39,7 +40,7 @@ constexpr int maxRunMa(AxisId axis) { return axis == AxisId::Az ? kMaxAzMa : kMa
 constexpr int kServiceMa = 600;
 // Raw steps. With more, a correction of both axes takes longer than KStars allows.
 #if HEMY_BASE_LIGHT
-constexpr long kMaxApproach = 4000;            // its azimuth screw has more play: 31 arcmin are 3500 steps
+constexpr long kMaxApproach = 4000;            // its azimuth screw can have more play: 28 arcmin are 2720 steps
 #else
 constexpr long kMaxApproach = 3000;
 #endif
@@ -48,15 +49,16 @@ constexpr float kServiceRawSpeed = 500;       // raw steps per second
 
 struct MotorSettings { int maX, maY; Tuning az, alt; };
 #if HEMY_BASE_LIGHT
-// One setting for every telescope. The dead zone, in arcminutes, calculated and never measured:
-// azimuth: typical 16, worst 31 (thread, ball, centre ring, wind-up): see cad/README.md of the light base. The approach is longer than
-// the worst. The move back lets out the wind-up only: more, and the screw would stand free inside its play.
+// One setting for every telescope. ASSUMED: the dead zone, in arcminutes, is calculated and was never measured.
+// azimuth: 7 typical and 13 at worst with the second nut set, 10 of it wind-up. 26 when this nut has come loose: the approach is
+// longer. Only a loose nut and springs of the cheek that open at the same time (6 more) can pass it: both are faults of the base.
+// The move back lets out the wind-up only: more, and a screw with play would stand free inside it.
 // altitude: springs take out the play, about 0.3 is left. Nothing is wound up, so no move back.
-constexpr double kAzApproachArcmin = 34.0, kAzReliefArcmin = 0.8, kAltApproachArcmin = 1.6, kAltReliefArcmin = 0.0;
+constexpr double kAzApproachArcmin = 30.0, kAzReliefArcmin = 0.8, kAltApproachArcmin = 1.6, kAltReliefArcmin = 0.0;
 inline MotorSettings motorDefaults(bool = false) {
   double az = rawPerUnit(AxisId::Az, 0) * kUnitsPerArcmin;
   double alt = rawPerUnit(AxisId::Alt, std::lround(geo::kAltZeroDeg * kUnitsPerDegree)) * kUnitsPerArcmin;
-  return {700, 1200, {std::lround(kAzApproachArcmin * az), std::lround(kAzReliefArcmin * az)},
+  return {1000, 1200, {std::lround(kAzApproachArcmin * az), std::lround(kAzReliefArcmin * az)},
           {std::lround(kAltApproachArcmin * alt), std::lround(kAltReliefArcmin * alt)}};
 }
 #else
@@ -87,7 +89,8 @@ inline constexpr Text kTurnError = text("turn,<axis>,<turns of the wheel>, ", kS
 #if HEMY_BASE_LIGHT
 inline constexpr Text kRodError = text("rod is ", kRods[0].mm, ", ", kRods[1].mm, " or ", kRods[2].mm, " (sawn ", kRodTopMm, " mm longer)");
 inline constexpr Text kRodUnknown = text("rod not known: send rod,", kRods[0].mm, " or rod,", kRods[1].mm, " or rod,", kRods[2].mm);
-inline constexpr Text kRodByHand = text("altitude: by hand only with the rod of ", kRods[0].mm, " mm, take its motor off");
+inline constexpr Text kRodByHand = text("altitude: by hand only with this rod, take its motor off");
+inline constexpr Text kAzByHand = text("azimuth: by hand only below ", kAzMotorFromDeg, " degrees, take its motor off");
 inline constexpr Text kPositionUnknown = text("position unknown: azimuth to its middle, then send gap,MM,middle");
 // No latitude as an example: it may be impossible with the rod in use.
 inline constexpr Text kNoMarksMiddle = text("no place was told for this rod: send gap,MM,middle first"), kNoMarksStart = kNoMarksMiddle;

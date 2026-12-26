@@ -23,6 +23,7 @@ struct BaseSnapshot {
   const char *why = "";                  // texts of the program only: no quotes, no '|'
   const char *blocked = nullptr;
   int rodMm = 0;                         // light base only: 0 = never told
+  bool azByHand = false;                 // light base only: too low for the azimuth motor
 };
 
 inline const char *positionWord(const BaseSnapshot &s) { return s.known ? "known" : s.proposal ? "to-confirm" : "unknown"; }
@@ -32,30 +33,32 @@ inline const char *driversWord(const BaseSnapshot &s) {
 
 #if HEMY_BASE_LIGHT
 // The light base has no load setting. It adds the rod, the gap that goes with the altitude, and the
-// maximum of the currents. An altitude without limits is an altitude that the motor must not turn.
+// maximum of the currents. An axis without limits is an axis that its motor must not turn.
 inline int formatBaseLine(const BaseSnapshot &s, char *out, size_t len) {
-  char rod[8] = "unknown", gap[12] = "-", alt[24] = "none,none";
+  char rod[8] = "unknown", gap[12] = "-", az[24] = "none,none", alt[24] = "none,none";
   if (s.rodMm != 0) std::snprintf(rod, sizeof rod, "%d", s.rodMm);
   if (s.known || s.proposal) std::snprintf(gap, sizeof gap, "%.1f", gapFromLatitude(s.altDeg));
+  if (!s.azByHand) std::snprintf(az, sizeof az, "%.2f,%.2f", s.azLo, s.azHi);
   if (altMotorAllowed(s.rodMm)) std::snprintf(alt, sizeof alt, "%.2f,%.2f", s.altLo, s.altHi);
   int n = std::snprintf(out, len,
-                        "<BASE|base:light|pos:%s|az:%.4f|alt:%.4f|rod:%s|gap:%s|limits:%.2f,%.2f,%s|marks:%.3f|start:%s|ma:%d,%d|max:%d,%d|"
+                        "<BASE|base:light|pos:%s|az:%.4f|alt:%.4f|rod:%s|gap:%s|limits:%s,%s|marks:%.3f|start:%s|ma:%d,%d|max:%d,%d|"
                         "dead:%ld,%ld,%ld,%ld|motors:%s|drivers:%s|service:%d|why:%s|blocked:%s|>",
-                        positionWord(s), s.azDeg, s.altDeg, rod, gap, s.azLo, s.azHi, alt, s.marksLatitude, s.startMarks ? "marks" : "ask",
+                        positionWord(s), s.azDeg, s.altDeg, rod, gap, az, alt, s.marksLatitude, s.startMarks ? "marks" : "ask",
                         s.maX, s.maY, kMaxAzMa, kMaxAltMa, s.approachX, s.reliefX, s.approachY, s.reliefY,
                         s.moving ? "moving" : s.powered ? "on" : "off", driversWord(s), s.service ? 1 : 0, s.why, s.blocked ? s.blocked : "no");
   return (n < 0 || static_cast<size_t>(n) >= len) ? -1 : n;
 }
 
 inline int formatBaseJson(const BaseSnapshot &s, char *out, size_t len) {
-  char gap[12] = "null", altLo[12] = "null", altHi[12] = "null";
+  char gap[12] = "null", azLo[12] = "null", azHi[12] = "null", altLo[12] = "null", altHi[12] = "null";
   if (s.known || s.proposal) std::snprintf(gap, sizeof gap, "%.1f", gapFromLatitude(s.altDeg));
+  if (!s.azByHand) { std::snprintf(azLo, sizeof azLo, "%.2f", s.azLo); std::snprintf(azHi, sizeof azHi, "%.2f", s.azHi); }
   if (altMotorAllowed(s.rodMm)) { std::snprintf(altLo, sizeof altLo, "%.2f", s.altLo); std::snprintf(altHi, sizeof altHi, "%.2f", s.altHi); }
   int n = std::snprintf(out, len,
-                        "{\"base\":\"light\",\"pos\":\"%s\",\"az\":%.4f,\"alt\":%.4f,\"rod\":%d,\"gap\":%s,\"azLo\":%.2f,\"azHi\":%.2f,\"altLo\":%s,\"altHi\":%s,"
+                        "{\"base\":\"light\",\"pos\":\"%s\",\"az\":%.4f,\"alt\":%.4f,\"rod\":%d,\"gap\":%s,\"azLo\":%s,\"azHi\":%s,\"altLo\":%s,\"altHi\":%s,"
                         "\"marks\":%.3f,\"start\":\"%s\",\"maX\":%d,\"maY\":%d,\"maxX\":%d,\"maxY\":%d,\"motors\":\"%s\",\"drivers\":\"%s\",\"service\":%s,"
                         "\"why\":\"%s\",\"blocked\":\"%s\"}",
-                        positionWord(s), s.azDeg, s.altDeg, s.rodMm, gap, s.azLo, s.azHi, altLo, altHi, s.marksLatitude, s.startMarks ? "marks" : "ask",
+                        positionWord(s), s.azDeg, s.altDeg, s.rodMm, gap, azLo, azHi, altLo, altHi, s.marksLatitude, s.startMarks ? "marks" : "ask",
                         s.maX, s.maY, kMaxAzMa, kMaxAltMa, s.moving ? "moving" : s.powered ? "on" : "off", driversWord(s),
                         s.service ? "true" : "false", s.why, s.blocked ? s.blocked : "");
   return (n < 0 || static_cast<size_t>(n) >= len) ? -1 : n;

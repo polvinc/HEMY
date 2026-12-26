@@ -195,6 +195,10 @@ TEST(Random_orders_never_pass_the_limits_nor_turn_both_motors) {
       bool up = i == 700;
       long x = hemy::unitsFromRaw(hemy::AxisId::Az, up ? a.hi : a.lo), y = hemy::unitsFromRaw(hemy::AxisId::Alt, up ? h.hi : h.lo);
       x += up ? -5000 : hemy::kLight ? 11000 : 5000; y += up ? -4000 : 5000;
+      if (hemy::kLight) {                         // it may stand below 40 degrees, where the azimuth is refused; and the low round stays just above
+        if (!up) y = 40 * 18000 + 600;
+        CHECK_EQ_STR(usb("$J=G53Y" + std::to_string(43 * 18000) + "F3000"), "ok"); waitIdle(300); spin(1);
+      }
       CHECK_EQ_STR(usb("$J=G53X" + std::to_string(x) + "Y" + std::to_string(y) + "F3000"), "ok"); waitIdle(300);
     }
     long v = (long)(g() % 1600001) - 800000;
@@ -438,14 +442,14 @@ TEST(Inverted_motor) {
 TEST(Settings_survive_and_wait_for_the_motors) {
   fresh();
   usb("$J=G91G21X9000F2000"); spin(1);
-  const std::string own = hemy::kLight ? "$BASE=rod,122" : "$BASE=load,heavy";
+  const std::string own = hemy::kLight ? "$BASE=rod,124" : "$BASE=load,heavy";
   for (std::string c : {kMiddle, own, std::string("$BASE=forget"), "$BASE=set,0," + number(kLat), std::string("$BASE=service,on")}) CHECK(usb(c).rfind("error: wait", 0) == 0);
   waitIdle(); spin(1);
   if (!hemy::kLight) usb("$BASE=load,heavy");
   usb("$BASE=current," + std::to_string(kMaAzOther) + "," + std::to_string(kMaAltOther)); usb("$BASE=deadzone,y,1900,400");
   startBoard();
   std::string s = usb("$BASE?");
-  CHECK(s.find(hemy::kLight ? "|ma:750,1300|max:800,1350|dead:3798,89,1900,400" : "load:heavy|ma:1100,1450|dead:900,190,1900,400") != std::string::npos);
+  CHECK(s.find(hemy::kLight ? "|ma:1050,1300|max:1100,1350|dead:2915,78,1900,400" : "load:heavy|ma:1100,1450|dead:900,190,1900,400") != std::string::npos);
   CHECK(indiMove(300, 300) == "OK" && g_driver[1].ma == kMaAzOther && g_driver[3].ma == kMaAltOther);
 }
 TEST(Two_wire_board_V10) {
@@ -645,7 +649,7 @@ TEST(The_limit_holds_for_an_order_that_follows_stop) {
     near = "$J=G53X" + std::to_string(units) + "F2000"; low = "$J=G53X" + std::to_string(units - 600) + "F2000";
   }
   for (double gap : {0.0, 0.2, 0.4, 0.6, 0.8}) for (double t = 0.3; t < 9; t += 0.05) {
-    fresh(hemy::kLight ? -4.7 : -6.5, kLat); CHECK_EQ_STR(usb(near), "ok"); spin(t); if (!status().moving) break;
+    fresh(hemy::kLight ? -5.3 : -6.5, kLat); CHECK_EQ_STR(usb(near), "ok"); spin(t); if (!status().moving) break;
     usb("!"); spin(gap); usb(low); waitIdle();
     if (g_lowAz < lo) { CHECK(false); break; }
   }
@@ -690,7 +694,7 @@ TEST(Speed_and_ramp) {
   double on = g_us / 1e6; long at = g_alt.motor; while (g_alt.motor == at) one();
   CHECK(g_us / 1e6 - on >= 0.19);                 // the driver measures its motor first
   spin(0.5); CHECK(g_alt.motor - at < 600);
-  spin(2.5); usb("?"); at = g_alt.motor; spin(1); CHECK(g_alt.motor - at <= 3010 && g_alt.motor - at > 2900);
+  spin(2.5); usb("?"); at = g_alt.motor; spin(1); CHECK(g_alt.motor - at <= 3010 && g_alt.motor - at > (hemy::kLight ? 2500 : 2900));  // F3000 is 2610 steps/s on the light base
   usb("!"); spin(3);
   usb("$BASE=service,on"); usb("$BASE=motor,x,1"); double t0 = g_us / 1e6;
   while (xAxis.stepper.isRunning()) spin(0.01);

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """HEMY Polar Base Light: the finite element study of cad/README.md, to do it again.
 
-    python fe_study.py make 48 bolts DIR          # writes DIR/fe_48_bolts.step and one study for each load: alt, side, twist, weight
-    cd DIR && cad step solve fe_48_bolts.step --study st_48_bolts_alt.json --out out_48_bolts_alt        # CalculiX, about half a minute
-    python fe_study.py read 48 bolts DIR          # stiffness at the flange, highest stress of each part
+    python fe_study.py make 48 m5 DIR          # writes DIR/fe_48_m5.step and one study for each load: alt, side, twist, weight
+    cd DIR && cad step solve fe_48_m5.step --study st_48_m5_alt.json --out out_48_m5_alt        # CalculiX, about half a minute
+    python fe_study.py read 48 m5 DIR          # stiffness at the flange, highest stress of each part
 
-bolts: the mount flange touches the tilt plate only on six circles of 11 mm round its M5 screws: the bad case, used for the pages.
-cone:  on six circles of 20 mm, the pressure cone of the screws. full: on its whole face, the upper limit.
+m5:   the mount flange touches the tilt plate only on six circles of 11 mm round its M5 screws: the v2.0 flange, the bad case.
+rim:  the same, and two circles of 13 mm round the rim screws M6: the flange PW-01 of the Power kit.
+full: on its whole face, the upper limit.
 
-The model: aluminium parts of model.py at this latitude, cone points as glued pins of 5 mm, threaded rod with its core diameter, needle bearing and nut 1 as
-one solid ring. Everything that touches is glued, the tripod is rigid, small movements, no preload, no play. Threads, needles and the real cone contact are not
-in it. `post` stands for the flange of the mount and carries the load, `foot` is the tripod head: they are not parts of the base.
+The model: aluminium parts of model.py at this latitude, points of the cone screws as glued pins, threaded rod with its core diameter, needle bearing and
+round nut as solid rings. The azimuth plate is glued to the tripod plate only on the four pieces of tape, the cheeks to it only on circles of 17 mm round
+the foot screws. Everything that touches is glued, the tripod is rigid, small movements, no preload, no play. Threads, needles, the shaft in the pivot and
+the real cone contact are not in it. `post` stands for the flange of the mount and carries the load, `foot` is the tripod head: they are not parts of the base.
 Loads: alt and side 70 N.m, twist 44 N.m, each as two forces of 1000 N; weight 1000 N down.
 Needs build123d, numpy, meshio, and the program `cad` (pip install cad, 0.11 or later) for `make` and for the solver."""
 import json
@@ -26,14 +28,15 @@ LOADS = {"alt": 70.0, "side": 70.0, "twist": 44.0, "weight": 1.0}
 
 def make(lat, var, out):
     import build123d as bd
-    p.T_FILM = 0.0                                            # the cloth has no thickness here: B02 lies on B01
+    p.T_FILM = 0.0                                            # the tape has no thickness here: B02 lies on B01
     p.Z1 = p.T_B01
     p.Z2 = p.Z1 + p.T_B02
     import model as m
     T, S, parts, tip = m.frame_t(lat), m.frame_s(lat), [], 1.5
+    X0, X1, X2 = p.X_CHEEK, p.X_OUT, p.X_TILT
 
     def add(s, name):
-        s = s if len(s.solids()) != 1 else s.solids()[0]
+        s = max(s.solids(), key=lambda q: q.volume)
         s.label = name
         parts.append(s)
 
@@ -45,25 +48,47 @@ def make(lat, var, out):
             s = s + m.cyl_x(7.3, sx * x, sx * (x - 5.2)) - m.cyl_x(5.0, sx * (x - tip), sx * (x + 1))
         return s
 
-    add(m.b01(), "B01")
-    add(m.b02(), "B02")
-    add(m.b03(), "B03W")
-    add(bd.mirror(m.b03(), bd.Plane.YZ), "B03E")
-    xb, xa, L, f1 = p.YK["x"], p.BAR["x"], p.strut(lat)[0], p.YK["floor"][1]
-    add(T * filled(m.b04(), p.X_TILT), "B04")
-    add(S * filled(m.b05(), xb), "B05")
-    add(S * (bd.Pos(0, 0, L) * (filled(m.b06(), xa) - m.cyl(5.06, -30, 30))), "B06")
+    add(m.b01(False), "B01")
+    gap = m.box(-60, 60, -40, 50, p.Z1 - 1, p.Z1 + 0.4)       # B02 touches B01 only on the tape
+    for name, sx, y0, y1 in p.TAPE:
+        gap -= m.box(*sorted((sx * (p.X_PLATE - p.W_TAPE), sx * 60)), y0, y1, p.Z1 - 1, p.Z1 + 0.4)
+    s = m.b02() - gap
+    for sx in (-1, 1):
+        for y in p.Y_FOOT:                                    # the foot screws fill their holes
+            s += m.cyl(11.2, p.Z1 + 0.5, p.Z2, sx * p.X_FOOT, y)
+    add(s, "B02")
+    s = m.b03()
+    for (y, z), d in [((p.Y_P, p.Z_P), 10.4), ((p.Y_B, p.Z_B), 7.0)] + [(q, 3.4) for q in p.CHEEK_M4]:
+        s += m.cyl_x(d, -X1, -X0, y, z)
+    for y in p.Y_FOOT:
+        s += m.cyl(5.1, p.Z2, p.Z2 + p.H_FOOT + 0.1, -p.X_FOOT, y)
+    s -= m.cyl_x(p.TAP["M12"], -99, 0, p.Y_P, p.Z_P) + m.cyl_x(p.TAP["M8"], -99, 0, p.Y_B, p.Z_B)
+    gap = m.box(-60, -20, -36.15, 45, p.Z2 - 1, p.Z2 + 0.4)
+    for y in p.Y_FOOT:
+        gap -= m.box(-60, -20, y - 8.5, y + 8.5, p.Z2 - 2, p.Z2 + 2)
+    s = m.one(s - gap, "cheek")
+    add(s, "B03W")
+    add(bd.mirror(s, bd.Plane.YZ), "B03E")
+    s, xb, xa, L, f1 = m.b04(), p.YK["x"], p.BAR["x"], p.strut(lat)[0], p.YK["floor"][1]
+    for sx in (-1, 1):                                        # seats of the cones M12, filled round the pins
+        s = s + m.cyl_x(11.4, sx * (X2 - 3), sx * X2) - m.cyl_x(8.4, sx * (X2 - 1.9), sx * 40) - m.cyl_x(p.D_SHAFT_HOLE, -50, 50)
+    add(T * (s & m.box(-X2, X2, -8.5, 99, -7, 7)), "B04")
+    add(S * filled(m.b05(False), xb), "B05")
+    add(S * (bd.Pos(0, 0, L) * (filled(m.b06(), xa) + m.cyl(5.2, -6, 6) - m.cyl(5.06, -30, 30))), "B06")
     for sx, n in ((-1, "W"), (1, "E")):
-        add(bd.Pos(0, p.Y_P, p.Z_P) * pin(p.X_TILT, sx, p.X_CHEEK - p.X_TILT, 12.0), "pinP" + n)
-        add(bd.Pos(0, p.Y_B, p.Z_B) * pin(xb, sx, p.X_CHEEK - xb, 12.0), "pinB" + n)
-        add(T * (bd.Pos(0, p.N_A, 0) * pin(xa, sx, 13.8 - xa, p.X_EAR - 13.8)), "pinA" + n)
-    add(S * m.cyl(5.06, f1 + p.H_PACK, L + p.BAR["w"]), "screw")                                          # its end above the bar carries nothing: left out
-    ring = [(19, f1, f1 + 4, 7.0), (12, f1 + 4, f1 + p.H_PACK, 7.0), (10, f1 + p.H_PACK, f1 + p.H_PACK + 5, 5.06)]
-    add(S * sum((m.cyl(a, b, c) - m.cyl(d, 0, 60) for a, b, c, d in ring[1:]), m.cyl(*ring[0][:3]) - m.cyl(7.0, 0, 60)), "stack")
+        q = m.cyl_x(8.4, sx * (X2 - 1.9), sx * X0) + m.cyl_x(p.TAP["M12"], sx * X0, sx * X1) - m.cyl_x(4.0, sx * 20, sx * 60)      # its hole is 6.5: the thin wall does not mesh
+        add(bd.Pos(0, p.Y_P, p.Z_P) * q, "pinP" + n)
+        add(bd.Pos(0, p.Y_B, p.Z_B) * pin(xb, sx, X0 - xb, p.T_CHEEK), "pinB" + n)
+        add(T * (bd.Pos(0, p.N_A, 0) * pin(xa, sx, p.X_FORK - xa, p.X_EAR - p.X_FORK)), "pinA" + n)
+    add(S * m.cyl(5.06, p.W_PUL, L + p.BAR["w"]), "screw")                                          # its end above the bar carries nothing: left out
+    add(S * (m.ring(17.6, 8.6, f1, p.W_PUL) + m.ring(10, 5.06, p.W_PUL, p.W_PUL + p.L_NUT)), "stack")
     post = m.cyl(64, 0 if var == "full" else 0.4, 19) + m.box(-22, 22, -22, 22, 19, 39) + m.box(-20, 20, -20, 20, 39, 89) + m.box(-22, 22, -22, 22, 89, 109)
     if var != "full":
         for x, n in p.FLANGE:
-            post = post + m.cyl(11 if var == "bolts" else 20, 0, 0.5, x, n)
+            post = post + m.cyl(11, 0, 0.5, x, n)
+    if var == "rim":
+        for x, n in p.RIM:
+            post = post + (m.cyl(13, 0, 0.5, x, n) & m.cyl(64, -1, 1))
     add(T * (bd.Pos(0, p.S_RA, p.U_FL) * post), "post")
     add(m.cyl(74, -2, 0) - m.cyl(12, -3, 1), "foot")
     c = bd.Compound(children=parts)

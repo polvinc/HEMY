@@ -39,6 +39,7 @@ namespace hemy {
 constexpr bool kLight = false;
 constexpr double kAzRawPerTurn = 7680.0;    // 3200 x 48 / 20 teeth
 constexpr double kAltRawPerTurn = 14400.0;  // 3200 x 90 / 20 teeth
+constexpr bool kReversedX = false, kReversedY = false;
 
 constexpr char kSettingsName[] = "hemybase";  // of the memory of the board
 constexpr char kInvertKeyX[] = "invx", kInvertKeyY[] = "invy";

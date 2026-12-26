@@ -2,37 +2,40 @@
 // the numbers of the large base when HEMY_BASE_LIGHT is 1 (platformio.ini: hemy_light_e4_...).
 // Pure maths, tested on the PC. Calculated, never tried on a base.
 //
-// The numbers come from upgrades/polar-base-light/cad/params.py and model.py; tests/check_geometry.py
-// compares them. One turn of the altitude wheel or of the azimuth knob is 1 mm of its M6 screw.
+// The numbers come from upgrades/polar-base-light/cad/params.py; tests/check_geometry.py compares them.
+// Altitude: a rod M6 x 1 stands still, a nut turns on it with the wheel of 60 teeth. Azimuth: a screw M8 x 1.25
+// turns with the wheel of 48 teeth, its nut swivels on the tripod plate. Each motor has a pulley of 16 teeth and a closed GT2 belt.
 //
-// WHICH WAY THE MOTORS TURN. Both screws have an ordinary right-hand thread.
-//   Altitude +, the pole goes up: the threaded rod must come down, so the wheel turns ANTICLOCKWISE seen
-//   from above (clockwise lowers the pole end: use.md). The motor drives the wheel by a pair of gears, so
-//   it turns the other way: CLOCKWISE seen from above. Its shaft points up: clockwise on its shaft end.
-//   Azimuth +, the base goes clockwise seen from above: the west cheek must move away from the rod end, so
-//   the knob turns ANTICLOCKWISE seen from the knob, from the west. The belt keeps the direction. The shaft
-//   points east, toward the cheek: seen on its shaft end this is again CLOCKWISE.
-// So for "+" both motors turn clockwise, seen on the end of their shafts. They are the same motor with the
-// same lead, so both need the same setting, and both start as "normal". Which way a motor really turns with
-// it depends on the order of its coils: nobody has read or tried it. If the bench test ("motor x 1") shows
-// the wrong way, the order "invert" corrects it, and the other motor needs it too.
+// WHICH WAY THE MOTORS TURN. Both threads are ordinary right-hand threads, and a belt keeps the direction.
+//   Altitude +, the pole goes up: the rod must come down through its nut, so the nut and its wheel turn ANTICLOCKWISE
+//   seen from above (clockwise lowers the pole end). The motor shaft points up: anticlockwise on its shaft end, too.
+//   Azimuth +, the base goes clockwise seen from above: the west cheek must move away from the nut, so the screw
+//   comes out of the nut and its wheel turns ANTICLOCKWISE seen from the wheel, from the west. The motor shaft
+//   points east, toward the cheek: seen on its shaft end this is CLOCKWISE.
+// So for "+" the azimuth motor turns clockwise and the altitude motor anticlockwise, each seen on its shaft end.
+// kReversedY takes this into account: with two equal motors and equal leads, both settings of the owner start as "normal",
+// and both are right or both are wrong. Which way a motor really turns depends on the order of its coils: nobody has
+// read or tried it. The bench test ("motor x 1", "motor y 1") shows it, and the order "invert" corrects it.
 #pragma once
 #include <cmath>
 
 namespace hemy {
 
 constexpr bool kLight = true;
-constexpr double kAzRawPerTurn = 9600.0;    // 3200 x 48 / 16 teeth, belt
-constexpr double kAltRawPerTurn = 14720.0;  // 3200 x 46 / 10 teeth, gears
+constexpr double kAzRawPerTurn = 9600.0;    // 3200 x 48 / 16 teeth, belt 188
+constexpr double kAltRawPerTurn = 12000.0;  // 3200 x 60 / 16 teeth, belt 144
+constexpr double kAzPitchMm = 1.25, kAltPitchMm = 1.0;  // one turn of the wheel moves the thread by this
+constexpr bool kReversedX = false, kReversedY = true;   // see above
 
 constexpr char kSettingsName[] = "hemylight";      // of the memory of the board: never the one of the large base
 constexpr char kInvertKeyX[] = "linvx", kInvertKeyY[] = "linvy";
-constexpr uint32_t kRecordMagic = 0x484C5431;      // a position saved by the large base is not valid here
+constexpr uint32_t kRecordMagic = 0x484C5432;      // a position saved by the large base is not valid here, nor one of the first shape of this base (...5431)
 
 namespace geo {
-// Both axes: length of the screw between its two pivots, L^2 = K0 - K1 sin(angle + offset), in mm.
-constexpr double kAltK0 = 13224.0, kAltK1 = 13217.200914, kAltOffsetDeg = -6.952957, kAltZeroDeg = 48.0;
-constexpr double kAzK0 = 5047.69, kAzK1 = -4788.462400, kAzOffsetDeg = -28.303349;
+// Both axes: length of the thread between its two pivots, L^2 = K0 - K1 sin(angle + offset), in mm.
+// Azimuth: from the middle of the hole in the west cheek to the axis of the nut. The screw leans in the cheek by 0.2 degrees at most: left out.
+constexpr double kAltK0 = 13694.0, kAltK1 = 13693.742366, kAltOffsetDeg = -6.263491, kAltZeroDeg = 48.0;
+constexpr double kAzK0 = 5411.7225, kAzK1 = -5161.287374, kAzOffsetDeg = -46.946692;
 
 inline double length(double k0, double k1, double offsetDeg, double deg) { return std::sqrt(k0 - k1 * std::sin((deg + offsetDeg) * kRad)); }
 inline double angle(double k0, double k1, double offsetDeg, double mm) {
@@ -47,29 +50,34 @@ inline double azLength(double degrees) { return length(kAzK0, kAzK1, kAzOffsetDe
 inline double azAngle(double mm) { return angle(kAzK0, kAzK1, kAzOffsetDeg, mm); }
 }  // namespace geo
 
-// + raises the pole: the screw gets shorter.
-inline double altRaw(double latitudeDeg) { return kAltRawPerTurn * (geo::altLength(geo::kAltZeroDeg) - geo::altLength(latitudeDeg)); }
-inline double altDegrees(double raw) { return geo::altAngle(geo::altLength(geo::kAltZeroDeg) - raw / kAltRawPerTurn); }
-// + turns the base clockwise, seen from above: the screw gets longer.
-inline double azRaw(double degrees) { return kAzRawPerTurn * (geo::azLength(degrees) - geo::azLength(0)); }
-inline double azDegrees(double raw) { return geo::azAngle(geo::azLength(0) + raw / kAzRawPerTurn); }
+constexpr double kAltRawPerMm = kAltRawPerTurn / kAltPitchMm, kAzRawPerMm = kAzRawPerTurn / kAzPitchMm;
+// + raises the pole: the length gets shorter.
+inline double altRaw(double latitudeDeg) { return kAltRawPerMm * (geo::altLength(geo::kAltZeroDeg) - geo::altLength(latitudeDeg)); }
+inline double altDegrees(double raw) { return geo::altAngle(geo::altLength(geo::kAltZeroDeg) - raw / kAltRawPerMm); }
+// + turns the base clockwise, seen from above: the length gets longer.
+inline double azRaw(double degrees) { return kAzRawPerMm * (geo::azLength(degrees) - geo::azLength(0)); }
+inline double azDegrees(double raw) { return geo::azAngle(geo::azLength(0) + raw / kAzRawPerMm); }
 
 // --- the threaded rods ----------------------------------------------------------------------------
-// One rod covers about 15 degrees, between two metal stops: the nut on its tip against the yoke (low),
+// One rod covers 15 to 18 degrees, between two metal stops: the nut on its tip against the yoke (low),
 // the sleeve against the yoke (high). There are no end switches: only the limits below stop the motor.
 // mm is the name of the rod: its length below the top face of the bar. It is sawn kRodTopMm longer, for the nut on top of the bar.
-struct Rod { int mm; double sleeveMm; bool motor; };
-constexpr Rod kRods[] = {{86, 0.0, false}, {104, 19.5, true}, {122, 35.0, true}};
+// from, to: the latitudes of the rod. They are also the soft limits of the altitude motor, which is only for the rod of 104 mm.
+struct Rod { int mm; double sleeveMm, from, to; bool motor; };
+constexpr Rod kRods[] = {{87, 0.0, 49.4, 65.1, false}, {104, 19.5, 36.1, 50.9, true}, {124, 36.0, 20.0, 38.2, false}};
 constexpr double kRodTopMm = 9.0;
-constexpr double kLowStopMm = 19.5;    // length of the screw at the low stop = rod less this
-constexpr double kGapZeroMm = 43.4;    // gap under the bar = length less this. At the high stop the gap is the sleeve
-constexpr double kStopTurns = 1.5;     // turns of the wheel (mm) kept between a metal stop and the soft limit
-constexpr double kAltTopDeg = 50.4;    // never higher with the altitude motor: above, it comes near the telescope
+constexpr double kLowStopMm = 20.0;    // length at the low stop = rod less this
+constexpr double kGapZeroMm = 43.9;    // gap under the bar = length less this. At the high stop the gap is the sleeve
+// What the soft limits leave before the metal, in mm of the rod = turns of the wheel: about 1.0 low and 0.4 high. So a gap
+// measured wrong by more than 0.4 mm lets the motor run into the high stop. Calculated.
+constexpr double kStopRoomMm = 0.4;
 constexpr double kAzStopDeg = 6.5;     // metal stop of the azimuth: 6.56 calculated, about 0.4 more or less when built
-constexpr double kAzLimitDeg = 5.5, kAzTellMaxDeg = kAzStopDeg;
+constexpr double kAzLimitDeg = 6.0, kAzTellMaxDeg = kAzStopDeg;
+constexpr double kAzMotorFromDeg = 40.0;  // below this latitude the azimuth motor is in the way of the saddle knobs: it must be off the base
+constexpr long kAzMotorFromUnits = static_cast<long>(kAzMotorFromDeg * kUnitsPerDegree) - 18;  // 0.001 degree for the rounding
 // Latitudes that the owner can give: every place between the metal stops of the three rods, so that each
 // gap that is accepted is also good as the place at power-up. The rod in use narrows it: base_service.
-constexpr double kMarksLatitudeMin = 18.8, kMarksLatitudeMax = 66.1;
+constexpr double kMarksLatitudeMin = 18.3, kMarksLatitudeMax = 65.6;
 
 inline const Rod *rodOf(int mm) {
   for (const Rod &r : kRods) if (r.mm == mm) return &r;
@@ -78,7 +86,7 @@ inline const Rod *rodOf(int mm) {
 inline bool altMotorAllowed(int rodMm) { const Rod *r = rodOf(rodMm); return r != nullptr && r->motor; }
 
 struct Range { double lo, hi; };
-// Metal stops of a rod, in degrees of latitude, and as the gap measured with a ruler (lo = high latitude).
+// Metal stops of a rod, in degrees of latitude, and as the gap measured by the owner (lo = high latitude).
 inline Range altStops(int rodMm) {
   const Rod *r = rodOf(rodMm);
   return r == nullptr ? Range{0, 0} : Range{geo::altAngle(r->mm - kLowStopMm), geo::altAngle(r->sleeveMm + kGapZeroMm)};
@@ -94,8 +102,7 @@ inline double latitudeFromGap(double gapMm) { return geo::altAngle(gapMm + kGapZ
 inline Range altRange(int rodMm) {
   if (!altMotorAllowed(rodMm)) return {0, 0};
   const Rod *r = rodOf(rodMm);
-  double hi = geo::altAngle(r->sleeveMm + kGapZeroMm + kStopTurns);
-  return {geo::altAngle(r->mm - kLowStopMm - kStopTurns), hi < kAltTopDeg ? hi : kAltTopDeg};
+  return {r->from, r->to};
 }
 
 }  // namespace hemy

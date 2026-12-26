@@ -6,6 +6,8 @@ Two videos of December 2026. **What they show is calculated, never built or test
 
 For the mechanic who must accept or refuse the [Polar Base Light](../upgrades/polar-base-light/README.md): requirements, movements, play, forces, bending, assembly, risks and tests. In French, 25 min, 1280 x 720, with chapters and subtitles.
 
+**The film shows the first shape of the base** (drawings of the second issue). Since then the base has got another shape: a shaft in the pivot, bought toothed wheels, belts on both axes. The way to check it stays the same, but its parts, figures and prices are no longer those of the pages.
+
 | File | What it is |
 |---|---|
 | [script.fr.md](polar-base-light-review/script.fr.md) | Every word of the film, with the times |
