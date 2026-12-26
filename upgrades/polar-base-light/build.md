@@ -48,7 +48,7 @@ Nobody has built this base yet, so the time is not known. Read each step to the 
 
 - **Disc springs have a small edge and a large edge.** The small edge must always lie on a washer PL-H11 or PL-H15, on a nut, or point outward. The table gives the stack for each place.
 - **Cone screws PL-H07:** tighten both sides evenly, so that the gap is the same left and right. Then hold the screw with the key while you tighten its thin nut to 6 N·m. Then **one paint line across screw, nut and metal.**
-- **Grease** only on the threaded rod, the azimuth screw, the needle bearings and the tips of the cone screws. Never on the PTFE cloth.
+- **Grease** only on the threaded rod, the azimuth screw, the needle bearings and the tips of the cone screws. Never on the PTFE cloth. **Ordinary grease, no PTFE or molybdenum paste:** the friction of the thread is what holds the altitude.
 
 | Springs PL-H12 | How many | How they lie |
 |---|---|---|
@@ -98,7 +98,7 @@ Glue the knob PL-P02 on its head, thin neck toward the cheek. No glue on the bea
    | 7 | The small PTFE disc, against the ceiling |
 
    Push the rod in from above and screw it through both nuts. Then the self-locking nut PL-H16 on its tip: the end of the rod must show.
-9. **Set the springs.** Hold the wheel. Turn the second nut up until the springs just touch, then **3 or 4 flats** more: see the table under [Work at home](#work-at-home). Push the clip PL-P04 over the nut, all the way in: it must grip four flats. Fix it with two screws PL-H17. If the holes do not meet, turn the nut a little further, never back.
+9. **Set the springs.** Hold the wheel. Turn the second nut up until the springs just touch, then **3 or 4 flats** more: see the table under [Work at home](#work-at-home). Turn the wheel a quarter turn if the yoke is in the way, and push the clip PL-P04 over the nut, all the way in: it must grip four flats. Turn the wheel back, and fix the clip with two screws PL-H17. If the holes do not meet, turn the nut a little further, never back.
 
 ## First checks and load test
 

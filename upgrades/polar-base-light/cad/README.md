@@ -71,6 +71,8 @@ The friction of the two bar cones also bends the rod when you change the latitud
 | 48° | −276 to +298 | 386 (3 flats) | 0.61 |
 | 65° | −217 to +401 | 386 (3 flats) | 0.66 |
 
+Each line is the worst of four telescopes, from 6 to 13 kg. At 48° the pull of 276 N comes from 13 kg at 12 cm; 10.7 kg at 20 cm, the case of the [review film](../../../media/polar-base-light-review/script.fr.md), gives 271 N.
+
 The springs must be stronger than the largest pull. Else the wheel lifts from its bearing in a gust, and comes back after it.
 
 **Azimuth.** Three hold-down screws of about 800 N. For stiff plates, at least 78 % of the contact stays in the worst position. In fact the cone screws bend PL-B02 a little, and it rests mostly under its two cheeks. PTFE cloth rubs on both faces: under the plate, and under the three large washers, which do not turn with it. Together they hold 9 to 18 N·m, for a friction of 0.06 to 0.12, and up to 23 with the plate bent. Our design gust is 7 N·m, 3.5 to 5 times the steady wind load at 30 km/h on a refractor of 100 to 130 mm. That is why the [friction must be measured](../build.md#measure-the-friction).

@@ -64,6 +64,7 @@ NOT_ORDERED = re.compile(r"complete|swept volume|without text|home-made|cutting 
 FRENCH_PAGES = {
     "README.fr.md", "mount/how-it-works.fr.md", "mount/assembly.fr.md", "engineering/notes.fr.md",
     "engineering/improvements.fr.md", "engineering/electronics-audit.fr.md", "media/teaser-2026-12/README.fr.md",
+    "media/polar-base-light-review/script.fr.md",
 }
 SKIP = ("mount/firmware/OnStepX/", "mount/firmware/SmartWebServer/", "engineering/kstars-patches/", "archive/french-guides")
 INNER = ("/boards/", "/cad/", "/source/", "/firmware/")  # pages of upgrades/ for people who work on the files

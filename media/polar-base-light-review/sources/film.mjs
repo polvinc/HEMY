@@ -1,0 +1,3 @@
+// node film.mjs PAGE_DIR OUT.json : times of the scenes and the sentences, for mux.py
+import fs from 'fs'; import path from 'path'; import { chrome } from './cdp.mjs';
+const c = await chrome(9500 + process.pid % 90, process.env.TMPDIR || '/tmp'); try { await c.send('Page.enable'); await c.send('Page.navigate', { url: 'file://' + path.resolve(process.argv[2]) + '/index.html' }); for (let i = 0; i < 300 && !(await c.run('!!window.READY').catch(() => false)); i++) await new Promise(r => setTimeout(r, 150)); const f = await c.run('JSON.stringify(window.FILM)'); fs.writeFileSync(process.argv[3], f); const F = JSON.parse(f); console.log(F.list.length, 'scenes,', (F.total / 60).toFixed(1), 'min'); } finally { c.close(); }

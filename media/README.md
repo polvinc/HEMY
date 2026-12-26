@@ -1,6 +1,21 @@
 # HEMY media
 
-One video, of December 2026: the five upgrade kits and the Polar Base. **They are calculated, never built or tested,** and the prices in the video are first guesses.
+Two videos of December 2026. **What they show is calculated, never built or tested.**
+
+## Design review of the Polar Base Light
+
+For the mechanic who must accept or refuse the [Polar Base Light](../upgrades/polar-base-light/README.md): requirements, movements, play, forces, bending, assembly, risks and tests. In French, 23 min, 1280 x 720, with chapters and subtitles.
+
+| File | What it is |
+|---|---|
+| [script.fr.md](polar-base-light-review/script.fr.md) | Every word of the film, with the times |
+| [polar-base-light-review/sources](polar-base-light-review/sources/README.md) | Texts, drawings and scripts that make the film again |
+
+The film itself (223 MB) is not in the repository: it stays on the author's computer for now. Its voice is synthetic.
+
+## Teaser of the kits
+
+The five upgrade kits and the Polar Base. The prices in this video are first guesses.
 
 | File | What it is |
 |---|---|
