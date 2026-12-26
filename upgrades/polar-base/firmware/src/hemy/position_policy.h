@@ -22,7 +22,7 @@ enum class Place : uint8_t {
 };
 
 struct RestRecord {  // saved in flash
-  uint32_t magic = 0;
+  uint32_t magic = 0;                    // kRecordMagic of geometry.h: each base has its own
   int32_t rawAz = 0, rawAlt = 0;
   uint8_t atRest = 0;
   Place place = Place::Unknown;
@@ -31,7 +31,6 @@ struct RestRecord {  // saved in flash
   uint32_t check = 0;
 };
 static_assert(sizeof(RestRecord) == 24, "the record is saved as it is in memory");
-constexpr uint32_t kRecordMagic = 0x48454D33;
 
 inline uint32_t recordCheck(const RestRecord &r) {
   uint32_t h = 2166136261u;
@@ -78,7 +77,6 @@ struct BootPosition {
 
 constexpr double kMarksToleranceDeg = 2.0;  // last position further than this from the marks: ask
 constexpr double kDoubtMaxDeg = 4.0;        // or when the doubts of several evenings add up to this
-constexpr double kMarksLatitudeMin = 20.0, kMarksLatitudeMax = 65.0;
 
 inline BootPosition decideBoot(const BootInputs &in) {
   BootPosition out;

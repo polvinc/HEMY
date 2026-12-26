@@ -17,6 +17,7 @@
 #include "device_state.h"
 #include "shared_state.h"
 #include "hemy/base_axis.h"
+#include "hemy/base_service.h"
 #include "hemy/geometry.h"
 
 namespace loopservice {
@@ -77,6 +78,12 @@ bool personStopped = false;  // HEMY: readings that go on must not start the mot
 constexpr uint32_t kPcSilenceMs = 5000, kPcSilenceCalibrationMs = 20000;
 
 void newRunAllowed() { personStopped = false; }
+
+// HEMY, light base: a run begins with a small probe, to learn which way each axis goes. An axis that stands
+// free in its play would answer the wrong way. So its play is taken up first, and only then the readings count.
+enum class Play { None, Wanted, Running } play = Play::None;
+bool readingsWait = false;     // for the first one that is newer than that move
+uint32_t readingsFromMs = 0;
 
 bool ninaDriving() { return ninaRun && alignment.running(); }
 
@@ -208,6 +215,35 @@ void publish(uint32_t nowMs, long stepsX, long stepsY) {
   }
   a.rejected = tracker.rejected();
   shared::publishAsiair(a);
+}
+
+// After the start of a run: the motors take up the play, the loop sees no reading meanwhile.
+void servicePlay(uint32_t nowMs, bool running) {
+  if (play == Play::None) return;
+  if (!alignment.running()) { play = Play::None; return; }
+  if (running) return;
+  if (play == Play::Wanted) {
+    base::beginCommand();
+    bool started = base::takeUpPlay();
+    const char *refused = base::endCommand();
+    if (refused != nullptr) alignment.stopBySource(refused);
+    play = started && refused == nullptr ? Play::Running : Play::None;
+    if (play == Play::Running) {
+      device::logEvent("move", "the play of the screws is taken up first");
+      if (ninaRun) base::hostAskedMove(kPcSilenceMs);
+    }
+    return;
+  }
+  play = Play::None;
+  readingsWait = true;
+  readingsFromMs = nowMs + alignment.settings().settleMs;
+}
+
+bool readingCounts() {
+  if (!hasLatest || play != Play::None) return false;
+  if (readingsWait && alignment.running() && static_cast<int32_t>(latest.receivedMs - readingsFromMs) < 0) return false;
+  readingsWait = false;
+  return true;
 }
 
 void logChanges() {
@@ -492,7 +528,9 @@ const char *tick(uint32_t nowMs, bool ninaActive, long stepsX, long stepsY, bool
     settings.sourceTimeoutMs = sim ? kSimSourceTimeoutMs : kAsiairSourceTimeoutMs;
     alignment.configure(settings);
     passMaxUs = 0;
-    if (alignment.start(nowMs, ninaActive)) {
+    bool loose = !sim && base::playLoose();
+    if (alignment.start(nowMs, ninaActive, loose)) {
+      play = loose ? Play::Wanted : Play::None;
       ninaRun = false;
       lastOutcome = paloop::Outcome::None;
       lastMoves = 0;
@@ -558,7 +596,9 @@ const char *tick(uint32_t nowMs, bool ninaActive, long stepsX, long stepsY, bool
       passMaxUs = 0;
       bool afterCalibration = ninaStartAfterCalibration;
       ninaStartAfterCalibration = false;
-      if (alignment.start(nowMs, false, afterCalibration)) {
+      bool loose = base::playLoose();
+      if (alignment.start(nowMs, false, afterCalibration || loose)) {
+        play = loose ? Play::Wanted : Play::None;
         ninaRun = true;
         lastOutcome = paloop::Outcome::None;
         lastMoves = 0;
@@ -589,7 +629,8 @@ const char *tick(uint32_t nowMs, bool ninaActive, long stepsX, long stepsY, bool
 
   paloop::TickInput in;
   in.nowMs = nowMs;
-  in.observation = hasLatest ? &latest : nullptr;
+  servicePlay(nowMs, runningX || runningY);
+  in.observation = readingCounts() ? &latest : nullptr;
   in.axisIdle[0] = !runningX;
   in.axisIdle[1] = !runningY;
   // N.I.N.A. is the source of a run it feeds, not a competitor for the motors.
@@ -671,6 +712,8 @@ void testReset() {  // a start of the simulated board
   ninaCalibrationHandled = ninaAlignAfterCalibration = true;
   ninaStartPending = ninaStartAfterCalibration = ninaCalibrateRequested = personStopped = ninaReadingTaken = false;
   ninaToleranceArcmin = ninaMoveCapArcmin = 0;
+  play = Play::None;
+  readingsWait = false;
 }
 #endif
 

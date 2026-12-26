@@ -59,14 +59,14 @@ The inlet is the socket where you plug the 12 V supply: a small round jack on v2
 | Saddle kit only | 5.5 × 2.1 mm jack | **5 A** | none | **3 A, in line** | none | about 2.4 A |
 | Power + Saddle kits | XT60 | 15 A | 15 A | **10 A** | 5 A | **7.5 A** |
 
-The Quiet and Homing kits change nothing in this table. The Polar Base Light does not either: by hand it needs no power.
+The Quiet and Homing kits change nothing in this table. The Polar Base Light does not either: by hand it needs no power, and its motors have their own lead.
 
 - **F0 is not optional.** It is the only fuse that protects the supply cable, even with the Power kit. Without this kit, it is also the only fuse in front of the main board.
 - **Never plug a battery pack straight into the mount.** Many model-aircraft packs have an XT60 that fits the inlet. With the Power kit, F3 limits the damage, but in a short circuit a very strong pack can give more than the 1000 A that this fuse can break. LiPo and Li-ion packs of four cells or more in series also exceed 15 V: a charged four-cell pack gives 16.8 V, and a fuse does not stop a voltage that is too high.
 - **Always unplug the supply before you open the mount.** The mount switch does not cut the saddle.
 - **Why only 3 A while one old part remains?** The old flange board and the old saddle board have 1 mm tracks, and the old saddle harness ends on a small connector. They would overheat before a 10 A fuse opens.
 - **Without the Power kit, keep the total below 5 A.** 2.4 A for the saddle and 3 A for the mount make 5.4 A, and F0 can blow.
-- **The motors of the Polar Base have their own 12 V cable, with their own 3 A fuse** less than 20 cm from the + of the battery. Never take this 12 V from the saddle or from the inlet of the mount. Never feed the mount through the controller box of the base. See [its wiring](polar-base/motors/build.md#wiring).
+- **The motors of the Polar Base and of the Polar Base Light have their own 12 V cable, with their own 3 A fuse** less than 20 cm from the + of the battery. Never take this 12 V from the saddle or from the inlet of the mount. Never feed the mount through the controller box of a base. Wiring: [Polar Base](polar-base/motors/build.md#wiring), [Polar Base Light](polar-base-light/motors/build.md#box-and-wiring).
 
 ## Firmware options
 
@@ -81,7 +81,7 @@ The Power, Saddle, Quiet and Homing kits use the same firmware as v2.0. Four set
 
 With `OFF`, `OFF`, `0` and `OFF`, the firmware is the one of a v2.0 mount without kits. What has changed in it since the first v2.0 is in the [changelog](../CHANGELOG.md). All the options compile. They have not been run on a mount.
 
-The **Polar Base** changes nothing in the firmware of the mount. Its two motors have their own board, with [its own firmware](polar-base/firmware/README.md), **compiled and simulated, never run on a real board**: see [what it does](polar-base/motors/README.md#what-the-firmware-does). Three [end switches](polar-base/motors/build.md#end-switches) are meant to cut the 12 V of the motors before the metal stops, whatever the firmware does. They are calculated, not tested.
+The **Polar Base** changes nothing in the firmware of the mount. Its two motors, and those of the [Polar Base Light](polar-base-light/motors/README.md), have their own board, with [its own firmware](polar-base/firmware/README.md), **compiled and simulated, never run on a real board**: see [what it does](polar-base/motors/README.md#what-the-firmware-does). Three [end switches](polar-base/motors/build.md#end-switches) are meant to cut the 12 V of the motors before the metal stops, whatever the firmware does. They are calculated, not tested. **The motors of the Polar Base Light have no end switches:** [stay beside them](polar-base-light/motors/README.md#safety).
 
 **KStars and Ekos** work with [the mount](../mount/kstars.md) and with [this base](polar-base/kstars.md).
 

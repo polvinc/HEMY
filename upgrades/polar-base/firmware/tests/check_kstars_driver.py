@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The real driver of KStars (indi_oapa) on the simulated base (build/base-sim).
+"""The real driver of KStars (indi_oapa) on the simulated base (build/base-sim, or build/light/base-sim).
 
-  python3 tests/check_kstars_driver.py /Applications/kstars.app/Contents/MacOS   [serial]
+  python3 tests/check_kstars_driver.py /Applications/kstars.app/Contents/MacOS   [serial] [light]
 
 The folder must hold indiserver and indi_oapa. Everything runs on free local ports and in a home
 folder of its own: your KStars settings are not touched. Real time: about one minute.
@@ -52,12 +52,12 @@ class Indi:
 
 
 def main():
-    drivers, serial = sys.argv[1], "serial" in sys.argv[2:]
+    drivers, serial, light = sys.argv[1], "serial" in sys.argv[2:], "light" in sys.argv[2:]
     tcp, control, port = free(), free(), free()
     bad = 0
     home = tempfile.TemporaryDirectory(); os.mkdir(home.name + "/.indi")
     env = {"HOME": home.name, "PATH": "/usr/bin:/bin", "TMPDIR": home.name}
-    sim = subprocess.Popen([here + "/build/base-sim", str(tcp), str(control)], stdout=subprocess.PIPE, text=True)
+    sim = subprocess.Popen([here + ("/build/light/base-sim" if light else "/build/base-sim"), str(tcp), str(control)], stdout=subprocess.PIPE, text=True)
     server = None
     try:
         for line in sim.stdout:
@@ -94,6 +94,10 @@ def main():
             b = ctl("pos")
             return i.p["PAC_MANUAL_ADJUSTMENT"]["state"], (b["az"] - a["az"]) * 60, (b["alt"] - a["alt"]) * 60, " / ".join(i.log[n:]), time.time() - t
 
+        if light:
+            r = move(3, 0)
+            check("rod unknown: refused, with the reason", r[0] == "Alert" and "rod not known" in r[3] and r[1] == 0, r[3])
+            ctl("page $BASE=rod,104"); time.sleep(0.5)
         r = move(3, 0)
         check("position unknown: refused, with the reason", r[0] == "Alert" and "position unknown" in r[3] and r[1] == 0, r[3])
         ctl("page $BASE=middle,48"); time.sleep(0.5)
@@ -115,6 +119,10 @@ def main():
         ctl("power on"); time.sleep(8)
         r = move(1, 0); check("then the position is unknown", r[0] == "Alert" and "position unknown" in r[3])
         ctl("page $BASE=middle,48"); time.sleep(0.5); r = move(1, 0); check("and MIDDLE puts it right", r[0] == "Ok")
+        if light:
+            ctl("page $BASE=rod,86"); ctl("page $BASE=middle,55"); time.sleep(0.5)
+            r = move(2, 1); check("rod of 86 mm, both axes: refused, nothing moves", r[0] == "Alert" and "by hand only" in r[3] and r[1] == r[2] == 0, r[3])
+            r = move(2, 0); check("rod of 86 mm, azimuth alone", r[0] == "Ok" and r[2] == 0 and r[1] > 0, "%.2f arcmin" % r[1])
         check("never both motors together", ctl("pos")["together"] == 0)
     finally:
         for p in (server, sim):

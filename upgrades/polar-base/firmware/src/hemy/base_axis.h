@@ -11,6 +11,7 @@
 #include <Arduino.h>
 
 #include "axis_path.h"
+#include "base_rules.h"
 
 namespace hemy {
 
@@ -83,7 +84,7 @@ inline const char *&refusal() { static const char *r = nullptr; return r; }
 inline const char *takeRefusal() { const char *r = refusal(); refusal() = nullptr; return r; }
 
 // Set by base_service: a reason that forbids every normal move, or nullptr.
-inline const char *&blocked() { static const char *r = "position unknown: put the base on its marks, then send MIDDLE"; return r; }
+inline const char *&blocked() { static const char *r = kPositionUnknown.s; return r; }
 
 class BaseAxis : protected AccelStepper {
  public:
@@ -104,6 +105,8 @@ class BaseAxis : protected AccelStepper {
   void setTuning(const Tuning &t) { tuning_ = t; }
   const Tuning &tuning() const { return tuning_; }
   void setLimits(const Limits &l) { limits_ = l; }
+  // A reason that forbids every normal move of this axis alone, or nullptr.
+  void forbid(const char *reason) { forbidden_ = reason; }
   const Limits &limits() const { return limits_; }
   long rawPosition() { return AccelStepper::currentPosition(); }
   // The base stands here. Only at rest.
@@ -136,6 +139,18 @@ class BaseAxis : protected AccelStepper {
     target_ = known_ ? unitsFromRaw(id_, path_.leg[0]) : 0;
     state_ = Waiting;
   }
+  // Light base, before the board aligns by itself. Turned by hand or stopped on its way, the screw stands
+  // anywhere in its play, and the next move is wrong by up to the whole dead zone: 20 arcminutes in
+  // azimuth. So it goes round the dead zone once and comes back to the same place, on the usual side.
+  bool loose() const { return known_ && !flankUp_ && forbidden_ == nullptr; }
+  bool takeUpPlay() {
+    if (!loose() || state_ != Rest) return false;
+    if (blocked() != nullptr) { refusal() = blocked(); return false; }
+    Path p = planPath(rawPosition(), rawPosition(), false, tuning_);
+    if (p.lowest < limits_.lo || p.highest > limits_.hi) { refuseLimit(); return false; }
+    start(p, shown_, feed_);
+    return true;
+  }
   // Two axes can be asked in one line. When one is refused, the other must not start either.
   void beginCommand() { fresh_ = false; }
   void rollback() {
@@ -162,6 +177,10 @@ class BaseAxis : protected AccelStepper {
   }
   void moveTo(long units) {
     if (blocked() != nullptr) { refusal() = blocked(); return; }
+    if (forbidden_ != nullptr) {
+      if (units != targetPosition()) refusal() = forbidden_;
+      return;
+    }
     // Otherwise a small move asked just after STOP would add up to the move that was stopped.
     if (state_ == Stopping) { refusal() = "the motor is still slowing down: ask again"; return; }
     if (units > kFar || units < -kFar) { refuseLimit(); return; }
@@ -256,7 +275,14 @@ class BaseAxis : protected AccelStepper {
     nextFeed_ = feed_;
   }
   void refuseLimit() {
-    if (refusal() == nullptr) refusal() = id_ == AxisId::Az ? "azimuth: beyond the soft limits (-7 to 7 degrees)" : "altitude: beyond the soft limits (21 to 64 degrees)";
+    if (refusal() != nullptr) return;
+    double lo = id_ == AxisId::Az ? -kAzLimitDeg : altRange(0).lo, hi = id_ == AxisId::Az ? kAzLimitDeg : altRange(0).hi;
+    if (kLight) {  // the limits in force: they depend on the rod and on the doubts. Rounded inward
+      lo = std::ceil(degreesFromRaw(id_, limits_.lo) * 10 - 1e-3) / 10;
+      hi = std::floor(degreesFromRaw(id_, limits_.hi) * 10 + 1e-3) / 10;
+    }
+    std::snprintf(limitText_, sizeof limitText_, "%s: beyond the soft limits (%g to %g degrees)", id_ == AxisId::Az ? "azimuth" : "altitude", lo, hi);
+    refusal() = limitText_;
   }
   void start(const Path &p, long units, float feed) {
     fresh_ = true;
@@ -302,6 +328,8 @@ class BaseAxis : protected AccelStepper {
   bool known_ = false, hasNext_ = false, hadNext_ = false, flankUp_ = false, bench_ = false, fresh_ = false;
   float feed_ = 1000, nextFeed_ = 1000, oldFeed_ = 1000, rawSpeed_ = 1000;
   uint32_t settleMs_ = 0;
+  const char *forbidden_ = nullptr;
+  char limitText_[80] = "";
 };
 
 }  // namespace hemy

@@ -26,8 +26,8 @@ constexpr uint32_t kCoolForMs = 30000;       // after a heat warning
 constexpr int kLostAfter = 3;                // questions without an answer in a row
 constexpr uint8_t kRegSlaveConf = 0x03;
 
-const char *const kUnknown = "position unknown: put the base on its marks, then send MIDDLE";
-const char *const kToConfirm = "position to confirm after a power-up: send MIDDLE or CONFIRM";
+const char *const kUnknown = hemy::kPositionUnknown.s;
+const char *const kToConfirm = hemy::kPositionToConfirm.s;
 const char *const kService = "service mode is on";
 const char *const kHot = "a motor driver is too hot: wait";
 const char *const kLost = "the motor drivers do not answer: is the 12 V on";
@@ -39,6 +39,7 @@ struct Settings {
   bool startMarks = false, heavy = false;
   int maX = 1000, maY = 1000;
   hemy::Tuning x{900, 190}, y{1400, 320};
+  int rodMm = 0;  // light base: the threaded rod in use, 0 = never told
 } set;
 
 bool known = false, proposal = false;
@@ -155,8 +156,17 @@ void driversOk() {
 
 bool moving() { return hw.x->isRunning() || hw.y->isRunning(); }
 
+#if HEMY_BASE_LIGHT
+bool rodMissing() { return hemy::rodOf(set.rodMm) == nullptr; }
+const char *const kNoRod = hemy::kRodUnknown.s;
+#else
+bool rodMissing() { return false; }
+const char *const kNoRod = nullptr;
+#endif
+
 void updateBlocked() {
-  hemy::blocked() = link_ == DriverLink::Lost ? kLost : hot ? kHot : service_ ? kService : known ? nullptr : proposal ? kToConfirm : kUnknown;
+  hemy::blocked() = link_ == DriverLink::Lost ? kLost : hot ? kHot : service_ ? kService : rodMissing() ? kNoRod
+                    : known ? nullptr : proposal ? kToConfirm : kUnknown;
 }
 
 void saveRecord(bool atRest) {
@@ -167,7 +177,10 @@ void saveRecord(bool atRest) {
 
 void applyLimits() {
   hw.x->setLimits(hemy::softLimits(AxisId::Az, marginAz));
-  hw.y->setLimits(hemy::softLimits(AxisId::Alt, marginAlt));
+  hw.y->setLimits(hemy::softLimits(AxisId::Alt, marginAlt, set.rodMm));
+#if HEMY_BASE_LIGHT
+  hw.y->forbid(hemy::altMotorAllowed(set.rodMm) ? nullptr : hemy::kRodByHand.s);
+#endif
 }
 
 // After a start, or when the drivers have lost their 12 V while the board stayed on.
@@ -179,6 +192,10 @@ void locate(bool driversAnswer, bool powerKept) {
   in.startOnMarks = set.startMarks;
   in.marksLatitude = set.marksLatitude;
   hemy::BootPosition p = hemy::decideBoot(in);
+  if (rodMissing()) {  // the limits depend on the rod: no rod, no position
+    p = hemy::BootPosition();
+    p.why = "the rod was never told";
+  }
   known = p.place == hemy::Place::Known;
   proposal = p.place == hemy::Place::ToConfirm;
   marginAz = p.marginAz;
@@ -366,20 +383,21 @@ void watchDrivers(uint32_t nowMs) {
 void loadSettings() {
   set.marksLatitude = prefs.getDouble("lat", 0);
   set.startMarks = prefs.getBool("marks", false);
-  set.heavy = prefs.getBool("heavy", false);
-  hemy::LoadSetting d = hemy::loadSetting(set.heavy);
-  set.maX = prefs.getInt("max", d.runMa);
-  set.maY = prefs.getInt("may", d.runMa);
+  set.heavy = !hemy::kLight && prefs.getBool("heavy", false);
+  hemy::MotorSettings d = hemy::motorDefaults(set.heavy);
+  set.maX = prefs.getInt("max", d.maX);
+  set.maY = prefs.getInt("may", d.maY);
   set.x = {prefs.getInt("xa", d.az.approach), prefs.getInt("xr", d.az.relief)};
   set.y = {prefs.getInt("ya", d.alt.approach), prefs.getInt("yr", d.alt.relief)};
-  if (set.maX < hemy::kMinRunMa || set.maX > hemy::kMaxRunMa) set.maX = d.runMa;
-  if (set.maY < hemy::kMinRunMa || set.maY > hemy::kMaxRunMa) set.maY = d.runMa;
+  if (set.maX < hemy::kMinRunMa || set.maX > hemy::kMaxAzMa) set.maX = d.maX;
+  if (set.maY < hemy::kMinRunMa || set.maY > hemy::kMaxAltMa) set.maY = d.maY;
   if (!hemy::validTuning(set.x.approach, set.x.relief)) set.x = d.az;
   if (!hemy::validTuning(set.y.approach, set.y.relief)) set.y = d.alt;
+  if (hemy::kLight) set.rodMm = prefs.getInt("rod", 0);
 }
 
 void saveMotorSettings() {
-  prefs.putBool("heavy", set.heavy);
+  if (!hemy::kLight) prefs.putBool("heavy", set.heavy);
   prefs.putInt("max", set.maX);
   prefs.putInt("may", set.maY);
   prefs.putInt("xa", static_cast<int>(set.x.approach));
@@ -392,13 +410,67 @@ void saveMotorSettings() {
 
 String errorText(const char *text) { return String("error: ") + text; }
 
+#if HEMY_BASE_LIGHT
+// Between the metal stops of the rod in use? A place outside is a wrong rod or a wrong measure.
+// The text is rounded inward.
+bool possible(double value, hemy::Range stops, const char *what, const char *unit, String &reply) {
+  if (rodMissing()) { reply = errorText(kNoRod); return false; }
+  if (value >= stops.lo - 1e-6 && value <= stops.hi + 1e-6) return true;
+  char text[80];
+  std::snprintf(text, sizeof text, "with the rod of %d mm the %s is %.1f to %.1f %s", set.rodMm, what,
+                std::ceil(stops.lo * 10 - 1e-3) / 10, std::floor(stops.hi * 10 + 1e-3) / 10, unit);
+  reply = errorText(text);
+  return false;
+}
+
+String tellRod(int mm) {
+  if (mm == set.rodMm) return "ok";
+  losePosition("the rod was changed");  // first of all: also if the power goes now
+  set.startMarks = false;               // the marks were those of the other rod
+  set.marksLatitude = 0;
+  set.rodMm = mm;
+  prefs.putBool("marks", false);
+  prefs.putDouble("lat", 0);
+  prefs.putInt("rod", mm);
+  applyLimits();
+  updateBlocked();
+  device::logEvent("settings", hemy::altMotorAllowed(mm) ? "rod of %d mm" : "rod of %d mm: altitude by hand only", mm);
+  return "ok";
+}
+
+// The gap measured with a ruler gives the altitude. The azimuth stays as it is known, or is in its middle.
+String tellGap(double mm, bool middle) {
+  String reply;
+  if (!possible(mm, hemy::gapStops(set.rodMm), "gap", "mm", reply)) return reply;
+  if (!known && !middle) return errorText("azimuth not known: put it in its middle, then send gap,MM,middle");
+  double latitude = hemy::latitudeFromGap(mm);
+  if (middle) {
+    set.marksLatitude = latitude;
+    prefs.putDouble("lat", latitude);
+  }
+  declareAt(middle ? 0 : hw.x->rawPosition(), std::lround(hemy::altRaw(latitude)), middle ? 0 : marginAz, 0, "altitude given by the gap");
+  return "ok";
+}
+#endif
+
 String execute(const hemy::BaseCommand &c) {
   if (c.verb == BaseVerb::Invalid) return errorText(c.error);
   if (moving() || hemy::bus().inMotion()) return errorText("wait until the motors stand still");
+#if HEMY_BASE_LIGHT
+  if (c.verb == BaseVerb::Set || c.verb == BaseVerb::Latitude || c.verb == BaseVerb::Middle) {
+    String reply;
+    double latitude = c.verb == BaseVerb::Set ? c.b : c.hasA ? c.a : set.marksLatitude;
+    if (rodMissing()) return errorText(kNoRod);
+    if (latitude != 0 && !possible(latitude, hemy::altStops(set.rodMm), "latitude", "degrees", reply)) return reply;
+  }
+  // Also on the bench. Without a rod told yet, the motors are on the table: they may be tried there.
+  bool bench = c.verb == BaseVerb::Turn || c.verb == BaseVerb::Motor;
+  if (bench && c.axis == 'Y' && !rodMissing() && !hemy::altMotorAllowed(set.rodMm)) return errorText(hemy::kRodByHand.s);
+#endif
   switch (c.verb) {
     case BaseVerb::Middle: {
       double latitude = c.hasA ? c.a : set.marksLatitude;
-      if (latitude < hemy::kMarksLatitudeMin) return errorText("say the latitude once: middle,48.5");
+      if (latitude < hemy::kMarksLatitudeMin) return errorText(hemy::kNoMarksMiddle.s);
       if (c.hasA && c.a != set.marksLatitude) {
         set.marksLatitude = c.a;
         prefs.putDouble("lat", c.a);
@@ -414,7 +486,7 @@ String execute(const hemy::BaseCommand &c) {
       return "ok";
     case BaseVerb::Forget: losePosition("asked by the owner"); return "ok";
     case BaseVerb::Start:
-      if (c.on && set.marksLatitude < hemy::kMarksLatitudeMin) return errorText("say the latitude first: latitude,48.5");
+      if (c.on && set.marksLatitude < hemy::kMarksLatitudeMin) return errorText(hemy::kNoMarksStart.s);
       set.startMarks = c.on;
       prefs.putBool("marks", c.on);
       return "ok";
@@ -422,6 +494,10 @@ String execute(const hemy::BaseCommand &c) {
       set.marksLatitude = c.a;
       prefs.putDouble("lat", c.a);
       return "ok";
+#if HEMY_BASE_LIGHT
+    case BaseVerb::Rod: return tellRod(static_cast<int>(c.a));
+    case BaseVerb::Gap: return tellGap(c.a, c.on);
+#else
     case BaseVerb::Load: {
       hemy::LoadSetting d = hemy::loadSetting(c.on);
       set.heavy = c.on;
@@ -432,6 +508,7 @@ String execute(const hemy::BaseCommand &c) {
       device::logEvent("settings", "%s load, %d mA", c.on ? "heavy" : "light", d.runMa);
       return "ok";
     }
+#endif
     case BaseVerb::Current:
       set.maX = static_cast<int>(std::lround(c.a));
       set.maY = static_cast<int>(std::lround(c.b));
@@ -507,8 +584,10 @@ hemy::BaseSnapshot collect() {
   s.marksLatitude = set.marksLatitude;
   s.azLo = -hemy::kAzLimitDeg + marginAz;
   s.azHi = hemy::kAzLimitDeg - marginAz;
-  s.altLo = hemy::kAltLowDeg + marginAlt;
-  s.altHi = hemy::kAltHighDeg - marginAlt;
+  hemy::Range altitude = hemy::altRange(set.rodMm);
+  s.altLo = altitude.lo + marginAlt;
+  s.altHi = altitude.hi - marginAlt;
+  s.rodMm = rodMissing() ? 0 : set.rodMm;
   s.maX = set.maX;
   s.maY = set.maY;
   s.approachX = set.x.approach;
@@ -528,7 +607,7 @@ void begin(const Hardware &hardware) {
   hw = hardware;
   drivers[0].address = hw.addressX;
   drivers[1].address = hw.addressY;
-  prefs.begin("hemybase", false);
+  prefs.begin(hemy::kSettingsName, false);
   loadSettings();
   hw.x->configure(AxisId::Az, set.x);
   hw.y->configure(AxisId::Alt, set.y);
@@ -594,7 +673,7 @@ const char *endCommand() {
 bool command(const char *line, bool usb, String &reply) {
   if (std::strncmp(line, "$BASE", 5) != 0) return false;
   if (std::strcmp(line, "$BASE?") == 0) {
-    char text[480];
+    char text[hemy::kBaseLineSize];
     reply = hemy::formatBaseLine(collect(), text, sizeof text) > 0 ? String(text) : errorText("answer too long");
   } else if (std::strcmp(line, "$BASE?wifi") == 0) {
     reply = usb ? net::describe() : errorText("on the USB port only");
@@ -606,6 +685,12 @@ bool command(const char *line, bool usb, String &reply) {
     reply = errorText("unknown command of the base");
   }
   return true;
+}
+
+bool playLoose() { return hemy::kLight && (hw.x->loose() || hw.y->loose()); }
+bool takeUpPlay() {
+  bool x = hw.x->takeUpPlay(), y = hw.y->takeUpPlay();
+  return x || y;
 }
 
 void hostAskedMove(uint32_t silenceMs) { if (moving()) guard.moveAsked(silenceMs); }

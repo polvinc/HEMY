@@ -1,5 +1,6 @@
 // The world around the firmware: two motors on their screws, the friction that holds the telescope,
-// the two TMC2209, the 12 V, the end switches. The firmware is the real one, src/main.cpp.
+// the two TMC2209, the 12 V, the end switches of the large base, the metal stops of the light one.
+// The firmware is the real one, src/main.cpp.
 #pragma once
 #include <deque>
 #include <string>
@@ -7,6 +8,7 @@
 #include "Arduino.h"
 #include "../../src/hemy/geometry.h"
 #include "../../src/hemy/tmc_link.h"
+#include "numbers.h"
 
 extern std::deque<std::string> g_queue, g_events;
 extern bool g_stop, g_loopStop, g_talk;
@@ -18,6 +20,7 @@ struct MotorModel {
   bool wiredBackward = false;
   long motor = 0;           // raw steps really made, from the zero of the geometry
   long lost = 0;            // steps sent while the motor had no current
+  long slipped = 0;         // steps sent while the axis stood against a metal stop: the motor buzzes there
   double loaded = 0;        // where the telescope follows, raw steps
   uint64_t lastUs = 0;
   double degrees() const { return hemy::degreesFromRaw(id, loaded); }
@@ -28,13 +31,14 @@ struct MotorModel {
   }
   void place(double deg) { loaded = hemy::rawFromDegrees(id, deg); motor = std::lround(loaded); }
 };
-inline MotorModel g_az{27, 26, hemy::AxisId::Az, 410}, g_alt{33, 32, hemy::AxisId::Alt, 740};
+inline MotorModel g_az{27, 26, hemy::AxisId::Az, kDeadAz}, g_alt{33, 32, hemy::AxisId::Alt, kDeadAlt};
 constexpr int kEnable = 25;
 
 inline bool g_vm = true;              // the 12 V of the board
 inline bool g_readable = true;        // the drivers can be read (unknown on a real V1.3)
 inline bool g_switches = false;       // the end switches cut the 12 V
 inline bool g_oneWire = true;
+inline int g_rod = kRodInUse;         // the threaded rod that is really in the light base
 inline uint32_t g_drvStatus[4], g_gstat[4] = {1, 1, 1, 1};
 inline int g_released[4];             // microsteps that a driver has forgotten its settings: 1 = lost
 inline double g_togetherS = 0;        // time with both motors turning
@@ -43,11 +47,38 @@ inline uint64_t g_lastAz = 0, g_lastAlt = 0;
 inline void powerOff() { g_vm = false; for (int a : {1, 3}) { g_gstat[a] = 1; g_released[a] = 1; } }
 inline void powerOn() { g_vm = true; }
 
+#if HEMY_BASE_LIGHT
+// From the motor to the angle, link by link, without the sign that the firmware uses. +1 = clockwise.
+// clockwise: the shaft, seen on its end. Motors and leads wired so that DIR high turns them clockwise.
+inline int angleFromShaft(hemy::AxisId id, int clockwise) {
+  if (id == hemy::AxisId::Alt) {
+    int fromAbove = clockwise;        // the shaft points up: seen from above is seen on its end
+    int wheel = -fromAbove;           // a pair of gears turns the other way
+    int length = wheel;               // right-hand thread: a wheel turned clockwise from above lifts the rod out of the yoke
+    return -length;                   // and a longer screw lowers the pole
+  }
+  int fromWest = -clockwise;          // the shaft points east: from the west it is seen from behind
+  int knob = fromWest;                // a belt keeps the direction
+  int length = -knob;                 // clockwise screws the knob in: the cheek comes nearer to the rod end
+  return length;                      // and a longer screw turns the base clockwise, seen from above
+}
+// Metal stops, in degrees. Not the limits of the firmware: the real ones, where the axis can go no further.
+inline hemy::Range metalStops(hemy::AxisId id) { return id == hemy::AxisId::Az ? hemy::Range{-6.56, 6.56} : hemy::altStops(g_rod); }
+inline bool againstStop(hemy::AxisId id, long motor) {
+  hemy::Range r = metalStops(id);
+  return motor < hemy::rawFromDegrees(id, r.lo) || motor > hemy::rawFromDegrees(id, r.hi);
+}
+#else
+inline int angleFromShaft(hemy::AxisId, int clockwise) { return clockwise; }
+inline bool againstStop(hemy::AxisId, long) { return false; }
+#endif
+
 inline void pinChanged(int pin, int value) {
   for (MotorModel *m : {&g_az, &g_alt}) {
     if (pin != m->stepPin || !value || g_pin[pin]) continue;
-    int dir = (g_pin[m->dirPin] ? 1 : -1) * (m->wiredBackward ? -1 : 1);
+    int dir = angleFromShaft(m->id, (g_pin[m->dirPin] ? 1 : -1) * (m->wiredBackward ? -1 : 1));
     if (g_pin[kEnable] || !g_vm) { m->lost++; continue; }
+    if (againstStop(m->id, m->motor + dir) && !againstStop(m->id, m->motor)) { m->slipped++; continue; }
     m->motor += dir;
     m->follow();
     // Turning together: this motor has made a step just before, and the other one in between.

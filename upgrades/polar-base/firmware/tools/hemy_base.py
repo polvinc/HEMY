@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Talk to the HEMY Polar Base from a PC, by USB or by Wi-Fi. Python 3 only, nothing to install.
+"""Talk to the HEMY Polar Base, large or light, from a PC, by USB or by Wi-Fi. Python 3 only, nothing to install.
 
   python3 hemy_base.py --port /dev/cu.usbserial-10 status
   python3 hemy_base.py --host hemy-base-a1b2c3.local middle 48.5
@@ -10,12 +10,15 @@ On Windows the USB port needs "pip install pyserial"; Wi-Fi needs nothing.
 import argparse, getpass, os, socket, sys, time
 
 COMMANDS = """commands:
-  status                   position, limits, load, state of the drivers
+  status                   position, limits, state of the drivers; load (large base) or rod and gap (light base)
   middle [LATITUDE]        "the wheels are on the marks", with the latitude read on the scale
   latitude LATITUDE        only store the latitude of the marks
   confirm                  "nobody touched the wheels": keep the saved position
   start marks|ask          at each power-up: taken as on its marks, or ask
-  load light|heavy         up to 10 kg, or 10 to 15 kg
+  load light|heavy         up to 10 kg, or 10 to 15 kg (large base only)
+  rod 86|104|122           length of the threaded rod in mm (light base only). Another rod: the position is unknown
+  gap MM [middle]          distance from the nut under the bar to the yoke, measured with a ruler (light base only).
+                           With "middle": and the azimuth stands in its middle
   service on|off           bench mode: slow, NO soft limits
   turn x|y TURNS           bench mode: turns of the hand wheel (x azimuth, y altitude; 3 at most)
   motor x|y TURNS          bench mode: turns of the motor (10 at most)
@@ -96,7 +99,7 @@ def command_line(words):
         if len(rest) != 1: sys.exit("wifi-join needs the name of the network (in quotes if it has spaces)")
         password = getpass.getpass("password of %s (empty if none): " % rest[0])
         return "$BASE=wifi-join," + rest[0] + ("," + password if password else "")
-    known = ("middle", "latitude", "confirm", "start", "load", "service", "turn", "motor", "invert", "wifi", "set", "forget", "current", "deadzone")
+    known = ("middle", "latitude", "confirm", "start", "load", "service", "turn", "motor", "invert", "wifi", "set", "forget", "current", "deadzone", "rod", "gap")
     if verb not in known: sys.exit("unknown command: %s\n\n%s" % (verb, COMMANDS))
     return "$BASE=" + ",".join([verb] + rest)
 

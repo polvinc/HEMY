@@ -1,4 +1,4 @@
-// The pure rules of src/hemy, one by one.
+// The pure rules of src/hemy, one by one. Compiled once for each base.
 #include "../../src/hemy/base_rules.h"
 #include "../../src/hemy/base_status.h"
 #include "../../src/hemy/tmc_link.h"
@@ -9,23 +9,54 @@
 using namespace hemy;
 
 TEST(Geometry_steps_per_arcminute_of_the_guide) {
+#if HEMY_BASE_LIGHT
+  struct { double lat, steps; } t[] = {{20, 272.4}, {30, 290.2}, {43, 310.0}, {48, 316.6}, {50, 319.0}};
+  const double az = 111.7;
+#else
   struct { double lat, steps; } t[] = {{20, 322.4}, {30, 340.8}, {43, 360.9}, {48, 367.3}, {55, 375.1}, {65, 383.7}};
+  const double az = 195.5;
+#endif
   for (auto &c : t) CHECK_NEAR((altRaw(c.lat + 0.01) - altRaw(c.lat - 0.01)) / 1.2, c.steps, 0.15);
-  CHECK_NEAR((azRaw(0.01) - azRaw(-0.01)) / 1.2, 195.5, 0.1);
+  CHECK_NEAR((azRaw(0.01) - azRaw(-0.01)) / 1.2, az, 0.1);
 }
 TEST(Geometry_goes_there_and_back) {
+  CHECK(azRaw(1) > 0 && azRaw(-1) < 0 && std::fabs(azRaw(0)) < 1e-6);               // + is clockwise from above
   for (double d = -8.2; d <= 8.2; d += 0.1) CHECK_NEAR(azDegrees(azRaw(d)), d, 1e-9);
   for (double d = 19.7; d <= 65.3; d += 0.1) CHECK_NEAR(altDegrees(altRaw(d)), d, 1e-9);
   CHECK(altRaw(49) > 0 && altRaw(47) < 0 && std::fabs(altRaw(48)) < 1e-6);  // + raises the pole
   CHECK(std::isfinite(altDegrees(1e7)) && std::isfinite(altDegrees(-1e7)) && std::isfinite(azDegrees(1e8)));
 }
 TEST(Geometry_soft_limits_of_the_guide) {
+#if HEMY_BASE_LIGHT
+  Limits az = softLimits(AxisId::Az, 0), alt = softLimits(AxisId::Alt, 0, 104);
+  // 1.5 turns of 14720 steps inside the stops: L from 62.9 to 84.5 mm, and 67.4 mm at 48 degrees
+  double zero = geo::altLength(48);
+  CHECK_NEAR(alt.lo, (zero - 83.0) * 14720, 2); CHECK_NEAR(alt.hi, (zero - 64.4) * 14720, 2);
+  CHECK_NEAR(azDegrees(az.lo), -5.5, 1e-4); CHECK_NEAR(azDegrees(az.hi), 5.5, 1e-4);
+  Limits narrow = softLimits(AxisId::Alt, 1, 104);
+  for (int rod : {0, 86, 90}) { Limits none = softLimits(AxisId::Alt, 0, rod); CHECK(none.lo == 0 && none.hi == 0); }  // no motor there
+  for (const Rod &rod : kRods) CHECK(altRange(rod.mm).hi <= kAltTopDeg);
+#else
   Limits az = softLimits(AxisId::Az, 0), alt = softLimits(AxisId::Alt, 0);
   CHECK_NEAR(alt.lo, -562902, 2); CHECK_NEAR(alt.hi, 360778, 2);
   CHECK_NEAR(az.lo, -82396, 2); CHECK_NEAR(az.hi, 82627, 2);
   Limits narrow = softLimits(AxisId::Alt, 1);
+#endif
   CHECK(narrow.lo > alt.lo && narrow.hi < alt.hi);
 }
+#if HEMY_BASE_LIGHT
+TEST(Rods_and_gaps) {
+  struct { int rod; double lo, hi, gapLo, gapHi; } t[] = {{86, 48.71, 66.05, 0, 23.1}, {104, 34.36, 51.47, 19.5, 41.1}, {122, 18.82, 39.33, 35, 59.1}};
+  for (auto &c : t) {
+    CHECK_NEAR(altStops(c.rod).lo, c.lo, 0.01); CHECK_NEAR(altStops(c.rod).hi, c.hi, 0.01);
+    CHECK_NEAR(gapStops(c.rod).lo, c.gapLo, 1e-9); CHECK_NEAR(gapStops(c.rod).hi, c.gapHi, 1e-9);
+    CHECK_NEAR(latitudeFromGap(c.gapLo), altStops(c.rod).hi, 1e-9); CHECK_NEAR(latitudeFromGap(c.gapHi), altStops(c.rod).lo, 1e-9);
+    CHECK(altStops(c.rod).lo >= kMarksLatitudeMin && altStops(c.rod).hi <= kMarksLatitudeMax);  // a gap that is accepted is good at power-up, too
+  }
+  for (double d = 19; d < 66; d += 0.5) CHECK_NEAR(latitudeFromGap(gapFromLatitude(d)), d, 1e-9);
+  CHECK(rodOf(90) == nullptr && !altMotorAllowed(0) && !altMotorAllowed(86) && altMotorAllowed(104) && altMotorAllowed(122));
+}
+#endif
 TEST(Path_always_ends_by_coming_up) {
   Tuning t{1400, 320};
   for (long now : {-5000L, 0L, 77L, 5000L}) for (long to : {-9000L, -100L, 0L, 50L, 1000L, 30000L}) for (bool flank : {false, true}) {
@@ -82,6 +113,9 @@ TEST(Boot_position) {
   CHECK(decideBoot(in).place == Place::ToConfirm);                                 // the question is still open
   in.record.rawAz++;
   CHECK(decideBoot(in).place == Place::Unknown);                                   // damaged memory
+  in.record = makeRecord(1000, -2000, true, Place::Known);
+  in.record.magic = kLight ? 0x48454D33 : 0x484C5431; in.record.check = recordCheck(in.record);
+  CHECK(!recordValid(in.record) && decideBoot(in).place == Place::Unknown);        // written by the other base
   in.startOnMarks = true; in.marksLatitude = 48;
   CHECK(decideBoot(in).place == Place::Unknown);                                   // no power-up: the promise is not for this
   for (bool kept : {false, true}) {
@@ -152,7 +186,7 @@ TEST(Page_only_under_its_own_address) {
 }
 TEST(Update_file_of_this_board) {
   const char *mark = "HEMY-IMAGE:hemy_base_e4_v13";
-  auto found = [&](const std::string &file, size_t piece) {
+  auto found = [&mark](const std::string &file, size_t piece) {
     size_t seen = 0;
     for (size_t i = 0; i < file.size(); i += piece) ota::lookForMark(mark, reinterpret_cast<const uint8_t *>(file.data()) + i, std::min(piece, file.size() - i), seen);
     return mark[seen] == 0;
@@ -160,6 +194,11 @@ TEST(Update_file_of_this_board) {
   for (size_t piece : {1u, 7u, 1000u}) {
     CHECK(found("\xE9 xx HHEMY-IMAGE:hemy_base_e4_v13 yy", piece) && found("HEMY-IMHEMY-IMAGE:hemy_base_e4_v13", piece));
     CHECK(!found("\xE9 HEMY-IMAGE:hemy_base_e4_v10 ", piece) && !found("OAPA fysetc_e4", piece) && !found("HEMY-IMAGE:hemy_base_e4_v1", piece));
+  }
+  for (const char *board : {"hemy_base_e4_v13", "hemy_base_e4_v10", "hemy_light_e4_v13", "hemy_light_e4_v10"}) for (const char *file : {"hemy_base_e4_v13", "hemy_base_e4_v10", "hemy_light_e4_v13", "hemy_light_e4_v10"}) {
+    std::string own = std::string("HEMY-IMAGE:") + board;
+    mark = own.c_str();
+    CHECK(found("\xE9 xx HEMY-IMAGE:" + std::string(file) + " yy", 7) == (std::string(board) == file));  // the other base too
   }
 }
 TEST(Only_real_orders_pass) {
@@ -171,22 +210,69 @@ TEST(Commands) {
   auto v = [](const char *t) { return parseBaseCommand(t).verb; };
   CHECK(v("middle") == BaseVerb::Middle && v("middle,48.5") == BaseVerb::Middle && v("latitude,43") == BaseVerb::Latitude);
   CHECK_NEAR(parseBaseCommand("middle,48.5").a, 48.5, 1e-12);
-  for (const char *bad : {"", "middle,", "middle,19", "middle,-48", "middle,48,1", "middle,nan", "middle,4x", "set,9,48", "set,0,70", "load", "load,big", "start,", "current,1000",
-                          "current,1000,1501", "current,399,1000", "deadzone,x,900,850", "deadzone,z,900,190", "deadzone,x,1e30,1", "invert,x,2", "invert,,1", "service", "service,on,2000",
+  for (const char *bad : {"", "middle,", "middle,18", "middle,-48", "middle,48,1", "middle,nan", "middle,4x", "set,9,48", "set,0,70", "load", "load,big", "start,", "current,1000",
+                          "current,1000,1501", "current,399,1000", "rod", "rod,90", "gap", "gap,-1", "gap,24,center", "deadzone,x,900,850", "deadzone,z,900,190", "deadzone,x,1e30,1", "invert,x,2", "invert,,1", "service", "service,on,2000",
                           "turn,x,0", "turn,x,3.1", "turn,y,-3.1", "motor,x,11", "wifi,maybe", "wifi-join,", "wifi-join,net,short", "nothing", "middle,48.5 ;x",
                           "0123456789012345678901234567890123456789012345678901234567890123456789"}) {
     if (v(bad) != BaseVerb::Invalid) std::printf("  accepted: %s\n", bad);
     CHECK(v(bad) == BaseVerb::Invalid && parseBaseCommand(bad).error != nullptr);
   }
   CHECK(v("set,-1.5,44") == BaseVerb::Set && v("confirm") == BaseVerb::Confirm && v("forget") == BaseVerb::Forget);
+#if HEMY_BASE_LIGHT
+  CHECK(v("rod,86") == BaseVerb::Rod && v("rod,104") == BaseVerb::Rod && v("rod,122") == BaseVerb::Rod && parseBaseCommand("rod,122").a == 122);
+  CHECK(v("gap,24.0") == BaseVerb::Gap && !parseBaseCommand("gap,24.0").on && parseBaseCommand("gap,24.0,middle").on && v("gap,0") == BaseVerb::Gap);
+  for (const char *bad : {"load,heavy", "load,light", "current,801,1200", "current,700,1351", "service,on,801", "set,6.6,48", "rod,104,1", "rod,1e30"}) CHECK(v(bad) == BaseVerb::Invalid);
+  CHECK(v("middle,18.8") == BaseVerb::Middle && v("latitude,66.1") == BaseVerb::Latitude && v("middle,66.2") == BaseVerb::Invalid);
+  CHECK(v("current,800,1350") == BaseVerb::Current && v("service,on,800") == BaseVerb::Service && v("set,6.5,48") == BaseVerb::Set);
+#else
+  CHECK(v("middle,19") == BaseVerb::Invalid && v("middle,66") == BaseVerb::Invalid && v("middle,20") == BaseVerb::Middle && v("latitude,65") == BaseVerb::Latitude);
   CHECK(v("load,heavy") == BaseVerb::Load && parseBaseCommand("load,heavy").on && !parseBaseCommand("load,light").on);
+  CHECK(v("service,on,1000") == BaseVerb::Service && parseBaseCommand("service,on,1000").a == 1000);
+  for (const char *bad : {"rod,104", "gap,24.0", "gap,24.0,middle"}) { CHECK(v(bad) == BaseVerb::Invalid); CHECK_EQ_STR(parseBaseCommand(bad).error, "unknown command of the base"); }
+#endif
   CHECK(v("deadzone,alt,1500,300") == BaseVerb::Tuning && parseBaseCommand("deadzone,alt,1500,300").axis == 'Y');
-  CHECK(v("service,on") == BaseVerb::Service && parseBaseCommand("service,on").a == 600 && parseBaseCommand("service,on,1000").a == 1000);
+  CHECK(v("service,on") == BaseVerb::Service && parseBaseCommand("service,on").a == 600);
   CHECK(v("turn,x,-0.5") == BaseVerb::Turn && v("motor,y,1") == BaseVerb::Motor);
   BaseCommand w = parseBaseCommand("wifi-join,My net,pass,with,commas");
   CHECK(w.verb == BaseVerb::WifiJoin); CHECK_EQ_STR(w.ssid, "My net"); CHECK_EQ_STR(w.password, "pass,with,commas");
   CHECK(v("wifi-join,Open net") == BaseVerb::WifiJoin);
 }
+TEST(Texts_of_refusals_follow_the_numbers) {
+  auto e = [](const char *t) { return std::string(parseBaseCommand(t).error); };
+  CHECK_EQ_STR(e("deadzone,x,1,1"), "deadzone,<axis>,<approach 200 to 3000>,<relief 0 to 1000>, approach at least 100 above relief");
+  CHECK_EQ_STR(e("turn,x,9"), "turn,<axis>,<turns of the wheel>, 3 at most");
+#if HEMY_BASE_LIGHT
+  CHECK_EQ_STR(e("middle,95"), "latitude from 18.8 to 66.1 degrees, without sign");
+  CHECK_EQ_STR(e("set,9,48"), "azimuth -6.5 to 6.5 and altitude 18.8 to 66.1 degrees");
+  CHECK_EQ_STR(e("current,1,1"), "current: azimuth 400 to 800 mA, altitude 400 to 1350 mA");
+  CHECK_EQ_STR(e("service,on,1"), "current from 400 to 800 mA");
+  CHECK_EQ_STR(e("rod,1"), "rod is 86, 104 or 122 (its length in mm)");
+  CHECK_EQ_STR(hostDriverReply("CX801"), "error: more than 800 mA is refused"); CHECK_EQ_STR(hostDriverReply("cy1351"), "error: more than 1350 mA is refused");
+  CHECK_EQ_STR(hostDriverReply("CX800"), "ok"); CHECK_EQ_STR(hostDriverReply("CY1350"), "ok");
+#else
+  CHECK_EQ_STR(e("middle,95"), "latitude from 20 to 65 degrees, without sign");
+  CHECK_EQ_STR(e("set,9,48"), "azimuth -8 to 8 and altitude 20 to 65 degrees");
+  CHECK_EQ_STR(e("current,1,1"), "current from 400 to 1500 mA");
+  CHECK_EQ_STR(e("service,on,1"), "current from 400 to 1500 mA");
+  CHECK_EQ_STR(hostDriverReply("CX1501"), "error: more than 1500 mA is refused"); CHECK_EQ_STR(hostDriverReply("CY1501"), "error: more than 1500 mA is refused");
+  CHECK_EQ_STR(kPositionUnknown.s, "position unknown: put the base on its marks, then send MIDDLE");
+  CHECK_EQ_STR(kPositionToConfirm.s, "position to confirm after a power-up: send MIDDLE or CONFIRM");
+  CHECK_EQ_STR(kNoMarksMiddle.s, "say the latitude once: middle,48.5"); CHECK_EQ_STR(kNoMarksStart.s, "say the latitude first: latitude,48.5");
+#endif
+}
+#if HEMY_BASE_LIGHT
+TEST(Dead_zones_and_currents_of_the_light_base) {
+  MotorSettings d = motorDefaults();
+  CHECK(d.maX == 700 && d.maY == 1200 && kMaxAzMa == 800 && kMaxAltMa == 1350);
+  CHECK(validTuning(d.az.approach, d.az.relief) && validTuning(d.alt.approach, d.alt.relief));
+  CHECK_NEAR(d.az.approach, 24 * 111.7, 1); CHECK_NEAR(d.az.relief, 0.8 * 111.7, 1);
+  CHECK_NEAR(d.alt.approach, 1.6 * 316.6, 1); CHECK(d.alt.relief == 0);
+  // The way up is longer than the largest calculated dead zone, 14 of play and 2 x 2.7 of wind-up, everywhere.
+  for (double az : {-5.5, 0., 5.5}) CHECK(d.az.approach > (14 + 2 * 2.7) * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
+  // And the move back is not longer than the smallest wind-up.
+  for (double az : {-5.5, 0., 5.5}) CHECK(d.az.relief < 0.9 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
+}
+#else
 TEST(Loads) {
   for (bool heavy : {false, true}) {
     LoadSetting l = loadSetting(heavy);
@@ -195,11 +281,18 @@ TEST(Loads) {
     CHECK(l.az.approach >= 750 && l.alt.approach >= (heavy ? 1640 : 1210));
   }
 }
+#endif
 TEST(Status_texts_fit) {
   BaseSnapshot s;
   s.why = "the last position is too far from the marks"; s.blocked = "position unknown: put the base on its marks, then send MIDDLE";
   s.azLo = s.azHi = s.altLo = s.altHi = -100.55; s.azDeg = s.altDeg = -100.5555; s.approachX = s.reliefX = s.approachY = s.reliefY = 4000; s.maX = s.maY = 1500; s.marksLatitude = 48.123;
-  char line[480], json[640];
+  s.proposal = true; s.rodMm = 104; s.drivers = DriverLink::Lost;
+  char line[kBaseLineSize], json[kBaseJsonSize];
+#if HEMY_BASE_LIGHT
+  for (const Text *t : {&kRodUnknown, &kRodByHand, &kPositionUnknown, &kPositionToConfirm}) CHECK(std::strlen(t->s) + 7 <= 80);  // with "error: ", in the list of events
+#else
+  CHECK(sizeof line == 480 && sizeof json == 640);
+#endif
   CHECK(formatBaseLine(s, line, sizeof line) > 0 && formatBaseJson(s, json, sizeof json) > 0);
 }
 

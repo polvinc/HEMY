@@ -126,6 +126,7 @@ The box was drawn from the maker's drawing of the board marked V1.0. The holes o
 | Place of the connectors and drivers | see the picture of the [open box](build.md#wiring) | read by eye on the drawing, ± 0.5 mm |
 | Board thickness | 1.6 mm | **assumed** |
 | Height of the parts and plugs above the board | 15 mm at most, 16 mm free under the fan | **assumed** |
+| Height of the two upright blade fuses beside `PWR IN`, under the corner of the fan | 16 mm at most, or the lid stays open. 14 to 21 mm | **estimated** from a photo of a V1.0. This box was drawn without them |
 | Moulded end of your USB-B plug | opening 18 mm wide, 15 mm high at full width | **assumed** |
 | Holes for the sockets AZ, ALT and END | 12.3 mm | 12 mm on a shop page |
 | Hole for the gland | 12.8 mm | 12.5 to 12.7 mm on shop pages |

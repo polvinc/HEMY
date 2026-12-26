@@ -13,14 +13,19 @@ These files make every part, the STEP and STL files, and the drawings. You need 
 | `check_design.py` | Threads, stops, springs, distances to an edge. Stops with an error if one is wrong |
 | `check_collision.py LAT AZ` | Volume shared by two parts, for one position |
 | `check_envelope.py LAT AZ` | Parts that come too close to the turning mount |
-| `mass.py` | Mass and size |
+| `motors.py` | The motor kit: shape of all parts, and their place on the base |
+| `controller_box.py` | The box of the controller board |
+| `calc_motors.py` | Torque in hand, speed, and what happens when a motor runs into a stop |
+| `calc_teeth.py` | Bending of the printed teeth |
+| `check_motors.py LAT AZ` | The motor kit on the base: overlaps, room for the telescope. `check_motors.py teeth` looks at the real teeth, flat and as whole parts |
+| `mass.py` | Mass and size, without motors |
 | `export.py` | Writes `step/` and `stl/` |
 | `drawings.py`, `sheet.py` | Writes `drawings/`. `sheet.py` is the drawing engine of the Polar Base |
 
 Python 3.12 with build123d 0.13.0 and numpy. After a change, in this order:
 
 ```bash
-for f in "check_design.py" "check_collision.py 20 6" "check_collision.py 48 -6" "check_collision.py 65.5 0" "calc.py" "export.py" "drawings.py"; do sh -c "python $f" || break; done
+for f in "check_design.py" "check_collision.py 20 6" "check_collision.py 48 -6" "check_collision.py 65.5 0" "check_motors.py 48 0" "check_motors.py 20 -6" "check_motors.py 51.5 6" "check_motors.py teeth" "calc.py" "calc_motors.py" "export.py" "drawings.py"; do sh -c "python $f" || break; done
 cd ../../.. && python3 tools/step_names.py && python3 tools/make_downloads.py && python3 tools/make_downloads.py --check
 ```
 
@@ -64,6 +69,8 @@ Finite elements, linear, tripod held. Threads, needle bearing and cone points ar
 The springs must be stronger than the largest pull. Else the wheel lifts from its bearing in a gust, and comes back after it.
 
 **Azimuth.** Three hold-down screws of about 800 N. The plate keeps at least 78 % of its contact in the worst position. Its friction holds 5 to 10 N·m, for a friction of 0.06 to 0.12. A gust of 30 km/h on a large tube gives 7 N·m. That is why the [friction must be measured](../build.md#measure-the-friction).
+
+The azimuth knob needs 0.10 to 0.17 N·m for this friction, 0.24 in the worst case. With steel washers in place of the two needle bearings it would be about three times more.
 
 **Cones.** The largest load on one pivot cone is 718 N, with weight and gust, for a preload of about 1000 N (1.5 N·m).
 

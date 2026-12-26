@@ -178,6 +178,8 @@ def b05():
     s -= bd.fillet(w.edges().filter_by(bd.Axis.Y), 3.0)
     s = bd.chamfer([q for q in s.edges() if abs(q.length - 2 * x) < 0.1 and q.center().Z < 0], 3.0)
     s -= cyl(p.D_PLAIN, -30, 60)
+    for sx in (-1, 1):                              # plain holes for the bracket of the altitude motor
+        s -= bd.Pos(sx * p.X_YHOLE, 0, p.W_YHOLE) * bd.Rot(90, 0, 0) * bd.Cylinder(p.D_YHOLE / 2, 4 * v)
     s = seat(s, x, 5.0)
     s.label = "PL-B05 Yoke"
     return s
@@ -203,10 +205,41 @@ def grip(r, z0, z1, n=16, d=1.4):
     return s
 
 
+def gear_pts(z, x, mod=1.0, thin=0.0, n=7, turn=0.0):
+    """outline of a spur gear: involute flanks of 20 deg, profile shift x, each flank `thin` mm back, first tooth at `turn` deg. Straight below
+    the base circle"""
+    al = math.radians(20)
+    r, rb = mod * z / 2, mod * z / 2 * math.cos(al)
+    ra, rf = r + mod * (1 + x), r + mod * (x - 1.25)
+    inv = lambda a: math.tan(a) - a
+    half = lambda q: (math.pi / 2 + 2 * x * math.tan(al)) / z - thin / r + inv(al) - inv(math.acos(min(1.0, rb / q)))
+    rs = [max(rb, rf + 0.05) + (ra - max(rb, rf + 0.05)) * i / (n - 1) for i in range(n)]
+    o = []
+    for i in range(z):
+        c = 2 * math.pi * i / z + math.radians(turn)
+        o += [(q * math.cos(c - half(q)), q * math.sin(c - half(q))) for q in [rf] + rs]
+        o += [(q * math.cos(c + half(q)), q * math.sin(c + half(q))) for q in rs[::-1] + [rf]]
+    return o
+
+
+def gt2_pts(z):
+    """outline of a GT2 pulley, 2 mm pitch, a little simplified: groove 0.75 deep, 1.40 wide at the outside"""
+    r, o = z / math.pi - 0.254, []
+    for i in range(z):
+        c = 2 * math.pi * i / z
+        for a, d in ((-0.70, 0), (-0.56, 0.30), (-0.42, 0.60), (-0.18, 0.75), (0.18, 0.75), (0.42, 0.60), (0.56, 0.30), (0.70, 0)):
+            o.append(((r - d) * math.cos(c + a / r), (r - d) * math.sin(c + a / r)))
+    return o
+
+
+TEETH = True      # False: plain cylinders in place of the teeth, for the quick checks
+
+
 def p01():
-    """Altitude wheel, z = 0 just above the bearing and its washer. Nut 1 sits in the hexagon, from below. Twelve pilot holes for the clip"""
+    """Altitude wheel, z = 0 just above the bearing and its washer. Nut 1 sits in the hexagon, from below. Twelve pilot holes for the clip.
+    46 gear teeth: grip by hand, and gear for the motor kit"""
     z0, z1 = p.Z_WHEEL
-    s = grip(p.R_WHEEL, z0, z1, 20)
+    s = prism(gear_pts(p.GEAR["zw"], p.GEAR["xw"]), z0, z1) if TEETH else cyl(2 * p.R_WHEEL, z0, z1)
     s -= cyl(p.AXK[1] + 2.0, z0 - 1, 0)
     s -= hexa(p.AF6 + 0.2, -1, p.H6 - 0.1)
     s -= cyl(7.0, -9, 30)
@@ -218,9 +251,10 @@ def p01():
 
 
 def p04():
-    """Clip on the altitude wheel: it slides on nut 2 from the side, two screws M3 hold it. z = 0 on the wheel"""
+    """Clip on the altitude wheel: it slides on nut 2 from the side and grips four of its flats, two screws M3 hold it. z = 0 on the wheel"""
     s = cyl(p.D_CLIP, 0, p.T_CLIP)
-    s -= box(-6.1, 40, -5.08, 5.08, -1, 20)
+    h = p.AF6 / 2 + 0.08
+    s -= prism([(40, -h), (40, h), (-h / math.sqrt(3), h), (-2 * h / math.sqrt(3), 0), (-h / math.sqrt(3), -h)], -1, 20)
     for i in (90, 270):
         a = math.radians(i)
         s -= cyl(3.4, -1, 20, p.R_CLIP * math.cos(a), p.R_CLIP * math.sin(a))
@@ -230,8 +264,8 @@ def p04():
 
 def p02():
     """Azimuth knob, z = 0 on the side of the cheek. The head of the screw M6 (10 x 4) is glued in it. The thinner neck leaves room for
-    the 13 mm spanner on the nut of the yoke cone"""
-    s = grip(p.R_KNOB, 3.0, p.T_KNOB, 16) + cyl(24.0, 0, 4.0)
+    the 13 mm spanner on the nut of the yoke cone. 48 belt teeth: grip by hand, and pulley for the motor kit"""
+    s = (prism(gt2_pts(p.Z_KNOB), p.H_NECK, p.T_KNOB) if TEETH else cyl(2 * p.R_KNOB, p.H_NECK, p.T_KNOB)) + cyl(24.0, 0, p.H_NECK + 1)
     s -= hexa(p.AF6 + 0.2, -1, 4.2)
     s -= cyl(13.0, 4.2 + 1.2, 30)
     s -= hexa(p.AF6 + 0.2, -1, 30)
@@ -247,9 +281,10 @@ def p03():
 
 
 def p05(l):
-    """Stop sleeve on the threaded rod, between the nut under the bar and the yoke: metal to metal stop for the two longer rods"""
-    s = cyl(13.0, 0, l) - cyl(6.8, -1, 60)
-    s.label = f"PL-P0{5 if l < 25 else 6} Stop sleeve {l:g}"
+    """Stop sleeve on the threaded rod, for the two longer rods. l: the whole stop, with one washer PL-H11 between the nut under the bar
+    and the sleeve: the bare nut would crush the plastic when a motor runs into this stop"""
+    s = cyl(13.0, 0, l - p.H_WASH) - cyl(6.8, -1, 60)
+    s.label = "PL-P05 Short stop sleeve" if l < 25 else "PL-P06 Long stop sleeve"
     return s
 
 
@@ -359,14 +394,15 @@ def assembly(lat=48.0, az=0.0, mount=False, only=None):
     ax = bd.Pos(0, p.Y_AZ, p.Z_AZ)
     xo, xi = -p.X_OUT, -p.X_CHEEK
     cx = lambda d, x0, x1, bore=6.4: cyl_x(d, x0, x1, p.Y_AZ, p.Z_AZ) - cyl_x(bore, x0 - 1, x1 + 1, p.Y_AZ, p.Z_AZ)
-    turn(cx(12, xo - 3.2, xo), ST, "azimuth", "PL-H11 Washers M6 azimuth outside")
-    head = bd.Pos(xo - 3.2, p.Y_AZ, p.Z_AZ) * bd.Rot(0, -90, 0)
+    hb = p.AXK[2]
+    turn(cx(p.AXK[1], xo - hb, xo, 6.2), OR, "azimuth", "PL-H15 Needle bearing azimuth outside")
+    head = bd.Pos(xo - hb, p.Y_AZ, p.Z_AZ) * bd.Rot(0, -90, 0)
     turn(head * hexscrew(6, p.L_AZ, 10, 4), ST, "azimuth", "PL-H18 Azimuth screw M6 x 40")
     turn(head * bd.Pos(0, 0, 0.3) * p02(), BL, "azimuth", "PL-P02 Azimuth knob")
-    hs = p.N_SPR_AZ * (1.0 - 0.10)
-    turn(cx(12, xi, xi + 1.6), ST, "azimuth", "PL-H11 Washer M6 azimuth inside")
-    turn(bd.Pos(xi + 1.6, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 90, 0) * spring_pile("12.5x6.2x0.7", p.N_SPR_AZ, hs), OR, "azimuth", "PL-H12 Disc springs 12.5 azimuth")
-    turn(bd.Pos(xi + 1.6 + hs, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 90, 0) * (hexa(10, 0, 6) - cyl(6, -1, 9)), ST, "azimuth", "PL-H16 Lock nut M6 azimuth")
+    hs = p.N_SPR_AZ * (1.0 - p.S_SPR_AZ)
+    turn(cx(p.AXK[1], xi, xi + hb, 6.2), OR, "azimuth", "PL-H15 Needle bearing azimuth inside")
+    turn(bd.Pos(xi + hb, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 90, 0) * spring_pile("12.5x6.2x0.7", p.N_SPR_AZ, hs), OR, "azimuth", "PL-H12 Disc springs 12.5 azimuth")
+    turn(bd.Pos(xi + hb + hs, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 90, 0) * (hexa(10, 0, 6) - cyl(6, -1, 9)), ST, "azimuth", "PL-H16 Lock nut M6 azimuth")
     # tilting parts
     T, S = frame_t(lat), frame_s(lat)
     turn(T * b04(), A4, "tilt", "PL-B04 Tilt plate")
@@ -404,6 +440,8 @@ def assembly(lat=48.0, az=0.0, mount=False, only=None):
         turn(S * q, ST, "strut", f"PL-H17 Clip screw M3 x 8 {sx}")
     if p.sleeve_length(lat):
         turn(S * (bd.Pos(0, 0, L - p.BAR["w"] - 5.0 - p.sleeve_length(lat)) * p05(p.sleeve_length(lat))), BL, "strut")
+        zn = L - p.BAR["w"] - 5.0
+        turn(S * (cyl(12, zn - p.H_WASH, zn) - cyl(6.4, zn - 5, zn + 5)), ST, "strut", "PL-H11 Washer M6 above the stop sleeve")
     w_tip = w_top - l_screw
     turn(S * (bd.Pos(0, 0, w_tip + 0.5) * (hexa(10, 0, 6) - cyl(6, -1, 9))), "#6f8f6a", "strut", "PL-H16 Stop nut M6")
     if mount:

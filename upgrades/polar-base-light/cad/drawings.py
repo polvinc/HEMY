@@ -184,7 +184,11 @@ def b05():
     a.dim(Q(-x, 0), Q(-p.YK["win"], f1), "L", 1, check=False)
     a.dim(Q(-x, f0), Q(-x, top), "L", 2, check=False)
     a.dim(Q(p.YK["win"], f1), Q(p.YK["win"], f1 + p.WIN), "R", 0, check=False)
-    a.note(Q(p.YK["win"] - 0.88, f1 + 0.88), (20, -20), "4 × R3", check=False)
+    a.note(Q(p.YK["win"] - 0.88, f1 + p.WIN - 0.88), (18, 16), "4 × R3", check=False)
+    hx, hz = p.X_YHOLE, p.W_YHOLE
+    a.dim(Q(-hx, hz), Q(hx, hz), "B", 0, check=False)
+    a.dim(Q(hx, f0), Q(hx, hz), "R", 1, check=False)
+    a.note(Q(hx + p.D_YHOLE / 2 * 0.707, hz - p.D_YHOLE / 2 * 0.707), (26, -14), f"2 × Ø{g(p.D_YHOLE)}, through, plain", check=False)
     t.dim((-x, -v_, top), (-x, v_, top), "L", 0, check=False)
     C = lambda v, z: (0, v, z)
     c.dim(C(-p.D_PLAIN / 2, top), C(p.D_PLAIN / 2, top), "T", 0, pre="Ø", check=False)

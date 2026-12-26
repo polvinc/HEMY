@@ -10,8 +10,15 @@
 //
 // The screws push on arms, so the ratio changes with the angle: the exact formulas are below.
 // The numbers come from upgrades/polar-base/cad/params.py; tests/check_geometry.py compares both.
+//
+// With HEMY_BASE_LIGHT=1 the numbers of the Polar Base Light take the place of these: geometry_light.h.
 #pragma once
 #include <cmath>
+#include <cstdint>
+
+#ifndef HEMY_BASE_LIGHT
+#define HEMY_BASE_LIGHT 0
+#endif
 
 namespace hemy {
 
@@ -19,12 +26,25 @@ enum class AxisId { Az, Alt };
 
 constexpr double kUnitsPerArcmin = 300.0;
 constexpr double kUnitsPerDegree = kUnitsPerArcmin * 60.0;
+constexpr double kRawPerMotorTurn = 3200.0;
+namespace geo { constexpr double kRad = 0.017453292519943295; }
+
+}  // namespace hemy
+
+#if HEMY_BASE_LIGHT
+#include "geometry_light.h"
+#else
+namespace hemy {
+
+constexpr bool kLight = false;
 constexpr double kAzRawPerTurn = 7680.0;    // 3200 x 48 / 20 teeth
 constexpr double kAltRawPerTurn = 14400.0;  // 3200 x 90 / 20 teeth
-constexpr double kRawPerMotorTurn = 3200.0;
+
+constexpr char kSettingsName[] = "hemybase";  // of the memory of the board
+constexpr char kInvertKeyX[] = "invx", kInvertKeyY[] = "invy";
+constexpr uint32_t kRecordMagic = 0x48454D33;
 
 namespace geo {
-constexpr double kRad = 0.017453292519943295;
 // Altitude: length of the screw between its two pivots, L^2 = K0 - K1 sin(latitude + offset), in mm.
 constexpr double kK0 = 17658.58, kK1 = 17654.090637, kOffsetDeg = 0.062897, kAltZeroDeg = 48.0;
 // Azimuth: the nut is 87.5 mm south of the pivot and 2 mm to the side.
@@ -55,6 +75,20 @@ inline double azDegrees(double raw) {
   return (std::atan2(s, geo::kArmMm) - std::asin(geo::kSideMm / std::hypot(geo::kArmMm, s))) / geo::kRad;
 }
 
+// Soft limits, in degrees. The end switches open at about -7.6 / +7.8 and 20.4 / 64.7,
+// the metal stops are at 8.29 and at 19.7 / 65.3 (calculated on the 3D model).
+constexpr double kAzLimitDeg = 7.0, kAltLowDeg = 21.0, kAltHighDeg = 64.0;
+constexpr double kAzTellMaxDeg = 8.0;         // the largest azimuth that the owner can give
+constexpr double kMarksLatitudeMin = 20.0, kMarksLatitudeMax = 65.0;  // and the latitudes
+
+struct Range { double lo, hi; };
+inline Range altRange(int) { return {kAltLowDeg, kAltHighDeg}; }
+
+}  // namespace hemy
+#endif
+
+namespace hemy {
+
 inline double rawFromDegrees(AxisId axis, double degrees) { return axis == AxisId::Az ? azRaw(degrees) : altRaw(degrees); }
 inline double degreesFromRaw(AxisId axis, double raw) { return axis == AxisId::Az ? azDegrees(raw) : altDegrees(raw); }
 
@@ -69,17 +103,15 @@ inline double rawPerUnit(AxisId axis, long units) {
 
 inline double rawPerWheelTurn(AxisId axis) { return axis == AxisId::Az ? kAzRawPerTurn : kAltRawPerTurn; }
 
-// Soft limits, in degrees. The end switches open at about -7.6 / +7.8 and 20.4 / 64.7,
-// the metal stops are at 8.29 and at 19.7 / 65.3 (calculated on the 3D model).
-constexpr double kAzLimitDeg = 7.0, kAltLowDeg = 21.0, kAltHighDeg = 64.0;
-
 struct Limits { long lo, hi; };  // raw steps
 
-// margin: how far the real position may be from the one we believe, in degrees.
-inline Limits softLimits(AxisId axis, double marginDeg) {
-  double lo = axis == AxisId::Az ? -kAzLimitDeg : kAltLowDeg, hi = axis == AxisId::Az ? kAzLimitDeg : kAltHighDeg;
-  return {static_cast<long>(std::ceil(rawFromDegrees(axis, lo + marginDeg))),
-          static_cast<long>(std::floor(rawFromDegrees(axis, hi - marginDeg)))};
+// Soft limits. margin: how far the real position may be from the one we believe, in degrees.
+// rodMm: the threaded rod of the light base; the large base has only one screw.
+inline Limits softLimits(AxisId axis, double marginDeg, int rodMm = 0) {
+  Range r = axis == AxisId::Az ? Range{-kAzLimitDeg, kAzLimitDeg} : altRange(rodMm);
+  if (r.lo >= r.hi) return {0, 0};
+  return {static_cast<long>(std::ceil(rawFromDegrees(axis, r.lo + marginDeg))),
+          static_cast<long>(std::floor(rawFromDegrees(axis, r.hi - marginDeg)))};
 }
 
 }  // namespace hemy

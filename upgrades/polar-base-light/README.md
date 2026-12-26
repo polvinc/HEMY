@@ -1,6 +1,6 @@
 # Polar Base Light – a small alt/az base for HEMY v2.0
 
-[All upgrades](../README.md) · **Polar Base Light** · [Order](order.md) · [Build](build.md) · [Use](use.md)
+[All upgrades](../README.md) · **Polar Base Light** · [Order](order.md) · [Build](build.md) · [Use](use.md) · [Motors](motors/README.md)
 
 > [!IMPORTANT]
 > <!-- same: untested -->
@@ -8,7 +8,7 @@
 >
 > This base carries the whole mount and your telescope, above people and equipment. Before anybody makes it or uses it, a qualified person must check the load-bearing design, the files and your work.
 
-This base goes between the tripod and the mount. It tilts and turns the whole mount, so that you can point the RA axis at the celestial pole. You turn it by hand, with one wheel per axis. It takes the place of the first [Polar Base](../polar-base/README.md), which is too big for this mount: 1.0 kg instead of 2.7 kg, for less money.
+This base goes between the tripod and the mount. It tilts and turns the whole mount, so that you can point the RA axis at the celestial pole. You turn it by hand, with one wheel per axis, or with the [motor kit](motors/README.md). It takes the place of the first [Polar Base](../polar-base/README.md), which is too big for this mount: about 1 kg instead of 2.7 kg, for less money.
 
 <img src="pictures/on-the-mount.png" width="820" alt="The same mount v2.0 on the Polar Base, left, and on the Polar Base Light, right, at the same scale and at 48 degrees of latitude">
 
@@ -18,18 +18,18 @@ The same mount on both bases, at the same scale.
 
 | | Polar Base Light | [Polar Base](../polar-base/README.md) |
 |---|---|---|
-| Weight | **1.0 kg** | 2.7 kg |
-| Size at 48°, without the mount | 117 × 123 × 112 mm | 136 × 172 × 147 mm |
+| Weight, without motors | **1.05 kg** | 2.7 kg |
+| Size at 48°, without the mount | 120 × 124 × 112 mm | 136 × 172 × 147 mm |
 | Tripod to the middle of the mount flange, at 48° | **71 mm** | 110 mm |
 | Machined parts | 7, all in aluminium, no tight fit | 9, three of them in brass, with tight fits |
-| Price for one set, estimated | **about 160 to 180 EUR** with the low-price offer of a web shop, about 330 EUR without it | about 630 EUR |
+| Price for one set, estimated | **about 340 EUR**, or 170 to 190 EUR if a [monthly offer](#price) takes the parts | about 630 EUR |
 | Latitude | 20 to 65°, with **one length of threaded rod for each 15°** | 20 to 65° |
 | Azimuth | ± 6° | ± 8° |
 | One turn of a wheel | altitude 44 to 54 arcmin, azimuth 86 arcmin | about 39 arcmin |
-| Motors | **no**, by hand only | [an option](../polar-base/motors/README.md) |
+| Motors | [an option](motors/README.md): 20 to 50° only, + 0.7 kg | [an option](../polar-base/motors/README.md), 21 to 64° |
 | Made for | the payload of HEMY v2.0 | up to 15 kg on the base |
 
-**Take the Light one** for a mount v2.0 that you carry outside every night. **Take the other one** if you want motors.
+**Take the Light one** for a mount v2.0. The other one is a study for a larger mount.
 
 ## Is it for me?
 
@@ -38,11 +38,11 @@ The same mount on both bases, at the same scale.
 | **You get** | A wedge with two fine screws. Springs hold the aim all the time: there is no brake, and nothing to tighten when the pole is found |
 | **It is not** | a way to carry more weight. Nobody has made one |
 | **You take off** | The Vixen plate under the mount. Keep it. The mount stays closed |
-| **You add** | 7 machined parts, 5 printed parts, screws, springs, a needle bearing and a rod end |
+| **You add** | 7 machined parts, 5 printed parts, screws, springs, three needle bearings and a rod end |
 | **Fits with** | The v2.0 flange. The flange of the Power kit, with [one thing to check](#will-it-fit). Counterweight kit: not checked |
 | **Work** | Medium (our judgement): a hacksaw, a file, a torque wrench, 12 steps, three checks |
 
-**Next:** 1. [Order the parts](order.md). 2. [Build and check](build.md). 3. [Use](use.md).
+**Next:** 1. [Order the parts](order.md). 2. [Build and check](build.md). 3. [Use](use.md). Later, if you like: [motors](motors/README.md). Nothing is machined again for them.
 
 > [!WARNING]
 > <!-- same: payload -->
@@ -58,8 +58,24 @@ The same mount on both bases, at the same scale.
 <img src="pictures/section.png" width="900" alt="Section of the base with the name of each part">
 
 - **Altitude.** The tilt plate turns on two screws with a cone point, near the ground. At the other end, it hangs on a threaded rod that does not turn. The blue wheel holds two ordinary nuts and sits in the window of the yoke, on a needle bearing. Disc springs push the two nuts apart: they take out the play of the thread and of the bearing, in both directions.
-- **Azimuth.** The azimuth plate slides on PTFE cloth. Three screws with disc springs press it down. An M6 screw with a blue knob pushes it round, through a standard rod end.
+- **Azimuth.** The azimuth plate slides on PTFE cloth. Three screws with disc springs press it down. An M6 screw with a blue knob pushes it round, through a standard rod end. A needle bearing on each side of the cheek keeps the knob light.
 - **Play.** No part has a tight fit. Cone points, springs and one printed ring take out the play. So any shop can make the parts.
+
+## How it moves, and where it stops
+
+The pictures show the base with its [motors](motors/README.md). By hand, everything is the same: you turn the blue wheel and the blue knob.
+
+**Altitude.** The wheel turns two nuts, and the nuts pull the rod down or push it up. The red circles show what touches at each end.
+
+<img src="pictures/motion-altitude.png" width="1000" alt="Section of the base at 34.4, 43 and 51.5 degrees: the nut at the tip of the rod touches the yoke at the low stop, the sleeve touches it at the high stop">
+
+**Azimuth.** The knob turns a screw in the rod end, and the rod end stays on the tripod plate. So the rest of the base turns.
+
+<img src="pictures/motion-azimuth.png" width="1000" alt="Section seen from above, turned 6.5 degrees west, in the middle, and 6.5 degrees east: at each end, a hold-down screw touches the end of its slot">
+
+**All the limits:**
+
+<img src="pictures/motion-limits.png" width="860" alt="Stops and motor limits for the rods of 122, 104 and 86 mm, and for the azimuth">
 
 ## Will it fit
 
@@ -76,18 +92,17 @@ The same mount on both bases, at the same scale.
 
 ## Price
 
-Every figure is an **estimate in EUR for one set, tax and shipping included**. No basket of this base exists yet. Read on 25 and 26 December 2026.
+In EUR for **one set by hand**. The [motor kit](motors/README.md) is extra: about 135 EUR.
 
-| | With the offer | Without it |
+| | Normal price | With the monthly offer, not confirmed |
 |---|---|---|
-| Seven machined parts | about 95 to 111 | about 263 |
-| Bought and printed parts | about 67 | about 67 |
-| **One set** | **about 160 to 180** | **about 330** |
-| Range | 80 to 240 | 250 to 435 |
+| Seven machined parts | **about 265** | about 95 to 111 |
+| Bought and printed parts | about 76 | about 76 |
+| **One set** | **about 340** | **about 170 to 190** |
 
-- **The offer** is the [monthly low-price CNC offer of JLCCNC](https://jlccnc.com/help/article/special-deal-design-guidelines): 2 to 7 USD for a simple part in aluminium 6061. All seven parts are drawn to its published rules. **But the shop may refuse a part after a look at the file,** and nobody has sent these files yet. Each part refused adds about 20 to 40 EUR.
-- About a third of the machining money is shipping, duty and the fee of the carrier. Two sets in one parcel cost much less than twice one set. **But build and test one first.**
-- Without the offer, the figure comes from two real baskets of other parts, by their size.
+- **Normal price: a real basket at JLCCNC,** 26 December 2026, 6061 without finish: 165.74 EUR for the seven pieces, plus 33 EUR of shipping to France. With 20 % of VAT, that is 238.50 EUR. Duty and the fee of the carrier come on top: about 25 EUR, our estimate. **PL-B01 and PL-B05 have changed since this basket:** upload both again.
+- **The offer** is the [monthly special of JLCCNC](https://jlccnc.com/events/monthly-cnc-prototyping-subsidy): from 2 or 7 USD for a part in 6061, blasted and anodised. You must upload the files **on that page**: the normal basket does not give this price. All parts are drawn to its [published rules](https://jlccnc.com/help/article/special-deal-design-guidelines), but the shop may refuse a part after a look at the file, and nobody has tried yet. **10 pieces a month:** 6 on the web site and 4 in the JLCONE app (read on 26 December 2026). This base needs 7.
+- The other prices are estimates, tax and shipping included, read on 25 and 26 December 2026. **Build and test one set first.**
 
 **Ready-made latitude bases exist** at 76 to 118 USD for 0.4 to 0.8 kg. We found no measured play, stiffness or safe load for them. If you only want the cheapest wedge, look there first.
 
@@ -95,10 +110,10 @@ Every figure is an **estimate in EUR for one set, tax and shipping included**. N
 
 | | |
 |---|---|
-| Latitude, metal stops | rod of 122 mm: 18.9 to 39.4°. Rod of 104 mm: 34.4 to 52.7°. Rod of 86 mm: 48.8 to 66.1° |
-| Azimuth, metal stops | about ± 6.5° |
+| Latitude, from stop to stop | rod of 122 mm: 18.8 to 39.3°. Rod of 104 mm: 34.4 to 51.5°. Rod of 86 mm: 48.7 to 66.0° |
+| Azimuth, stops | about ± 6.5° |
 | Force on the altitude wheel | 0.5 to 0.7 N·m, with telescope |
-| Force on the azimuth knob | 0.5 to 0.8 N·m, about 40 N at its rim |
+| Force on the azimuth knob | 0.1 to 0.25 N·m, about 7 to 16 N at its rim |
 | How far the aim moves for 1 N·m on the telescope | in altitude, about 5 arcsec at 48° and 5.5 to 7 at 20°. To the side, about 4 to 6.5. For comparison, the reducers of the mount move by 13 to 21 |
 | Push of 200 N at the end of the tube (150 N·m) | parts bend, nothing comes off. The azimuth plate lifts on its springs from about 67 N·m |
 
@@ -113,6 +128,6 @@ Every figure is an **estimate in EUR for one set, tax and shipping included**. N
 
 ## Files
 
-The parts are on the [order page](order.md), one by one. The whole base in STEP, at 48°: [complete base](step/HEMY%20Polar%20Base%20Light%20complete%20at%2048%20deg.step?raw=true). Every dimension and all the calculations: [source of the model](cad/README.md).
+The parts are on the [order page](order.md), one by one. The whole base in STEP, at 48°: [complete base](step/HEMY%20Polar%20Base%20Light%20complete%20at%2048%20deg.step?raw=true), [with motors](step/HEMY%20Polar%20Base%20Light%20with%20motors%20complete%20at%2048%20deg.step?raw=true). In these two, the teeth are plain cylinders. Every dimension and all the calculations: [source of the model](cad/README.md).
 
 <img src="pictures/latitudes.png" width="700" alt="The base at 20, 48 and 65 degrees of latitude">

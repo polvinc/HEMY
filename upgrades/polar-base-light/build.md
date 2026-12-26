@@ -1,6 +1,6 @@
 # Build the Polar Base Light
 
-[All upgrades](../README.md) · [Polar Base Light](README.md) · [Order](order.md) · **Build** · [Use](use.md)
+[All upgrades](../README.md) · [Polar Base Light](README.md) · [Order](order.md) · **Build** · [Use](use.md) · [Motors](motors/README.md)
 
 > [!IMPORTANT]
 > <!-- same: untested -->
@@ -33,11 +33,11 @@ Nobody has built this base yet, so the time is not known. Read each step to the 
    | Latitude | Rod | Sleeve on it | Nut PL-H10 against the springs |
    |---|---|---|---|
    | 50 to 65° | 86 mm | none | 3 flats |
-   | 43 to 50° | 104 mm | PL-P05, 18 mm | 3 flats |
-   | 36 to 43° | 104 mm | PL-P05, 18 mm | **4 flats** |
-   | 20 to 36° | 122 mm | PL-P06, 35 mm | **4 flats** |
+   | 43 to 50° | 104 mm | PL-P05, short | 3 flats |
+   | 36 to 43° | 104 mm | PL-P05, short | **4 flats** |
+   | 20 to 36° | 122 mm | PL-P06, long | **4 flats** |
 
-   A flat is one side of the hexagon: a sixth of a turn. **Never fit a longer rod:** its tip would reach the tripod before the metal stop.
+   A flat is one side of the hexagon: a sixth of a turn. **Never fit a longer rod:** its tip would reach the tripod before the stop.
 2. **Rub three faces flat:** the underside of PL-B02 (the side with the counterbores), the plain large face of PL-B04, and the face of PL-B01 round its boss. For the first two, lay the paper on the glass and move the part on it until it is marked all over. For PL-B01, stick the paper on a small flat block. Then wash off all the dust. This is the cheapest way to a stiff base.
 3. **Cut the PTFE cloth PL-H13.** Lay PL-B02 on it as a pattern. Mark the outline, the large hole, and every other hole and slot, and cut them. Then lay the cloth on PL-B01 and cut off what hangs over: PL-B02 is 1 mm wider on each side and 8 mm longer at the north end. Cut also one small disc of 18 mm with a hole of 7 mm.
 4. **Glue the nut PL-H01** into the hexagon pocket of PL-B01, two drops. Screw it on an oiled 3/8" screw while the glue sets.
@@ -45,21 +45,21 @@ Nobody has built this base yet, so the time is not known. Read each step to the 
 
 ## Three rules
 
-- **Disc springs have a small edge and a large edge.** The small edge must always lie on a washer PL-H11, on a nut, or point outward. The table gives the stack for each place.
+- **Disc springs have a small edge and a large edge.** The small edge must always lie on a washer PL-H11 or PL-H15, on a nut, or point outward. The table gives the stack for each place.
 - **Cone screws PL-H07:** tighten both sides evenly, so that the gap is the same left and right. Then hold the screw with the key while you tighten its thin nut to 6 N·m. Then **one paint line across screw, nut and metal.**
-- **Grease** only on the threaded rod, the azimuth screw, the needle bearing and the tips of the cone screws. Never on the PTFE cloth.
+- **Grease** only on the threaded rod, the azimuth screw, the needle bearings and the tips of the cone screws. Never on the PTFE cloth.
 
 | Springs PL-H12 | How many | How they lie |
 |---|---|---|
 | Each hold-down screw | 6 | Three pairs. The two springs of a pair lie one in the other. The first pair with the large edge down on the large washer, the next one turned over, the last one like the first |
-| Azimuth screw | 4 | One against the other, turned over each time. Small edges at both ends |
-| Altitude wheel | 4 | The same. Small edges at both ends |
+| Azimuth screw | 2 | One against the other. Small edges at both ends |
+| Altitude wheel | 4 | One against the other, turned over each time. Small edges at both ends |
 
 ## Azimuth, steps 1 to 5
 
 1. **Cheeks on PL-B02.** Six low head screws PL-H06 from below, by hand. Put the tilt plate PL-B04 between the cheeks as a gauge, with two cone screws just touching. Now tighten the six screws: **8 N·m**, medium thread lock. Take the tilt plate out again.
    **These six screws matter most.** The cone screws try to turn the cheeks over all the time.
-2. **Azimuth screw,** on the west cheek (left when you look toward the pole). From outside: PL-H18 with two washers PL-H11, through the 7 mm hole. Inside: one washer, four springs, the self-locking nut PL-H16. Turn the nut until the springs just touch, then 2 to 3 flats more. The screw must turn by hand. Screw the rod end PL-H09 on it by about 7 mm.
+2. **Azimuth screw,** on the west cheek (left when you look toward the pole). From outside: PL-H18 with a needle bearing PL-H15 between its two washers, greased, through the 7 mm hole. Inside: the second needle bearing between its two washers, two springs, the self-locking nut PL-H16. Turn the nut until the springs just touch, then **2 flats** more. The screw must turn easily by hand. Screw the rod end PL-H09 on it by about 7 mm.
 3. **Tripod plate.** Ring PL-P03 on the boss, cloth on the plate, then the unit with the cheeks. The heads of the foot screws must not touch the cloth.
 4. **Hold-down screws.** On each: large washer PL-H04, six springs, one washer PL-H11, screw. The hexagon head PL-H19 goes to the **north** place, away from the azimuth screw: later no key fits there. Turn each screw until the springs just touch, then **0.4 turn** (a little more than two flats).
 5. **Settle it.** Turn the plate from stop to stop 20 times by hand. Loosen the three screws and set them again, now with medium thread lock. When the [friction](#measure-the-friction) is right, make **one paint line across each screw, its washers and the plate.**
@@ -73,12 +73,16 @@ Do this before the rod end is fixed. Nobody has measured this value yet, and it 
 3. **It must read at least 14 N (1.4 kg)** before the plate moves: that is 7 N·m, a gust of 30 km/h on a large tube.
 4. Less? Turn the three hold-down screws by 0.1 turn more and measure again. **Never more than 0.5 turn in all.** More than 30 N? The knob will be hard to turn: clean the cloth and look for a high spot.
 
-Then fix the rod end: two washers PL-H11 under the ball, one on top, screw PL-H02, medium thread lock, 8 N·m. Turn the azimuth screw through its whole range. If it gets hard before the stop, the thread of the rod end is not deep enough: file 1 mm off the tip of the screw. Glue the knob PL-P02 on its head, thin neck toward the cheek. The base is straight when the sides of the cheeks and of PL-B01 are flush.
+Then fix the rod end: two washers PL-H11 under the ball, one on top, screw PL-H02, medium thread lock, 8 N·m. Paint line across this screw, its washer and the ball.
+
+Turn the azimuth screw through its whole range before you glue the knob. **At the west end, look between the nut PL-H16 and the rod end: some light must stay** (0.4 mm in the model). If the screw gets hard before the stop, file 0.5 mm off its tip, not more. If the nut touches first, take a thin M6 nut (3.2 mm high) with medium thread lock in its place.
+
+Glue the knob PL-P02 on its head, thin neck toward the cheek. No glue on the bearing. The base is straight when the sides of the cheeks and of PL-B01 are flush.
 
 ## Altitude, steps 6 to 9
 
 6. **Yoke PL-B05** between the cheeks, thick side down, slanted edges down. Two cone screws, **0.7 N·m** only. Thin nuts, paint.
-7. **Rod in the bar.** Screw the rod PL-H14 into the bar PL-B06 until it is flush on top. Medium thread lock. Lock the two spare nuts PL-H10 against each other lower down on the rod, and hold them with a spanner: they keep the rod from turning. Tighten one nut PL-H10 under the bar, 8 N·m. Take the two spare nuts off again. Paint line across rod, nut and bar. Slide the sleeve on the rod, if your latitude needs one.
+7. **Rod in the bar.** Screw the rod PL-H14 into the bar PL-B06 until it is flush on top. Medium thread lock. Lock the two spare nuts PL-H10 against each other lower down on the rod, and hold them with a spanner: they keep the rod from turning. Tighten one nut PL-H10 under the bar, 8 N·m. Take the two spare nuts off again. Paint line across rod, nut and bar. If your latitude needs a sleeve: first one washer PL-H11 against this nut, then the sleeve. **Never the sleeve without the washer:** the nut would crush it.
 8. **Wheel in the window of the yoke.** From the floor to the ceiling:
 
    | | Part |
@@ -92,7 +96,7 @@ Then fix the rod end: two washers PL-H11 under the ball, one on top, screw PL-H0
    | 7 | The small PTFE disc, against the ceiling |
 
    Push the rod in from above and screw it through both nuts. Then the self-locking nut PL-H16 on its tip: the end of the rod must show.
-9. **Set the springs.** Hold the wheel. Turn the second nut up until the springs just touch, then **3 or 4 flats** more: see the table under [Work at home](#work-at-home). Push the clip PL-P04 over the nut and fix it with two screws PL-H17. If the holes do not meet, turn the nut a little further, never back.
+9. **Set the springs.** Hold the wheel. Turn the second nut up until the springs just touch, then **3 or 4 flats** more: see the table under [Work at home](#work-at-home). Push the clip PL-P04 over the nut, all the way in: it must grip four flats. Fix it with two screws PL-H17. If the holes do not meet, turn the nut a little further, never back.
 
 ## First checks and load test
 

@@ -160,7 +160,7 @@ void begin(const char *fwVersion, const char *board, const char *imageMark) {
 
   // HEMY: position, load and settings of the base.
   server.on("/api/base", HTTP_GET, [](AsyncWebServerRequest *req) {
-    char body[640];
+    char body[hemy::kBaseJsonSize];
     if (hemy::formatBaseJson(base::snapshot(), body, sizeof body) < 0) {
       req->send(500, "text/plain", "base status too long");
       return;

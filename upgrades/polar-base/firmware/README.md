@@ -4,6 +4,8 @@
 
 This firmware turns the two motors of the [Polar Base](../README.md). It runs on a FYSETC E4 board (ESP32, two TMC2209 drivers). KStars and N.I.N.A. talk to it by USB or Wi-Fi.
 
+**You have the small one, the [Polar Base Light](../../polar-base-light/README.md)?** It has its own builds and a few orders of its own: read [its section](#the-polar-base-light) first.
+
 > [!IMPORTANT]
 > **Compiled and simulated, never run on a real board.** It was tried on a computer, with the real driver of KStars 3.8.6. Do the [first power-up](../motors/build.md#first-power-up-without-load) with the motors on the table.
 
@@ -44,7 +46,7 @@ Join the network `hemy-base-…` with its key, then open `http://192.168.4.1/bas
 
 **STOP** is on every tab. It is sent again until the base answers. If the page says "STOP NOT RECEIVED", use the main switch.
 
-An update by Wi-Fi takes only a file made for your board: `firmware.bin` of `hemy_base_e4_v13` or of `hemy_base_e4_v10`.
+An update by Wi-Fi takes only a file made for your board and your base: `firmware.bin` of `hemy_base_e4_v13` or of `hemy_base_e4_v10`.
 
 ## The small program
 
@@ -70,6 +72,50 @@ On Windows, the port is `COM5` for example, and USB needs `python -m pip install
 | `invert x 1` | turn the azimuth motor the other way (`y`: altitude). Then tell the marks again |
 | `service on`, then `motor x 1` or `turn y -0.5` | bench mode: turns of the motor or of the hand wheel, **without soft limits**. It ends after 10 minutes |
 | `wifi`, `wifi off`, `wifi-join "network"` | Wi-Fi, by USB only |
+
+## The Polar Base Light
+
+The same firmware, with other gears, other limits and **no end switches**. Everything above stays true, except what follows. The wiring and the evening are in the [guide of its motors](../../polar-base-light/motors/README.md).
+
+> [!WARNING]
+> Load the build of **this** base: `hemy_light_e4_v13` or `hemy_light_e4_v10`. With the build of the large base, the limits are wrong and the motor can run into a metal stop. By Wi-Fi, a board refuses the file of the other base. By USB, nothing stops you.
+
+```bash
+pio run -e hemy_light_e4_v13 -t upload
+```
+
+```bash
+pio run -e hemy_light_e4_v10 -t upload
+```
+
+There is no START button and no `load` setting. The board must know two things before a motor moves:
+
+| Command | Meaning |
+|---|---|
+| `rod 104` | length of the threaded rod in mm: 86, 104 or 122. It is saved. Another rod makes the position unknown |
+| `gap 24.0 middle` | "the azimuth is in its middle", and the gap in mm between the nut under the bar and the yoke, from the [table](../../polar-base-light/use.md) |
+| `gap 24.0` | only the altitude again. The azimuth must be known |
+| `middle 48` | the same as `gap … middle`, with the latitude instead of the gap |
+
+For KStars and for a serial terminal, these are `$BASE=rod,104` and `$BASE=gap,24.0,middle`. A gap that the rod cannot have is refused.
+
+| Rod | Stops | Soft limits of the altitude |
+|---|---|---|
+| 86 mm | 48.7 and 66.0° | **no motor**: by hand only, with the motor off the base |
+| 104 mm, washer and sleeve of 19.5 mm | 34.4 and 51.5° | 35.6 to 50.3° |
+| 122 mm, washer and sleeve of 35 mm | 18.8 and 39.3° | 20.2 to 38.1° |
+
+**With the rod of 86 mm, the azimuth moves only when you ask for the azimuth alone:** the arrows of the page, or an adjustment by hand in KStars with 0 for the altitude. The automatic correction of KStars asks for both axes in one order: it is refused, and nothing moves. `Controller aligns` of N.I.N.A. moves the azimuth once or twice, then stops with the reason: it corrects nothing.
+
+The altitude stops 1.5 turns of the wheel before the metal, and the azimuth at ± 5.5°. **These limits are only as good as the rod and the gap that you gave.** The board does not notice a motor that slips. Stay beside it, with a hand near the main switch.
+
+- **Currents:** 700 mA in azimuth and 1200 mA in altitude. `current 700 1200` changes them. More than 800 and 1350 mA is refused: these limits come from the force at a metal stop. With resistors marked R220, the driver gives about 960 mA at most, by calculation.
+- **Direction:** `motor x 1` and `motor y 1` must both turn the shaft **clockwise, seen on its end**. We do not know the order of the coils of your motors. If they turn the other way, send `invert x 1` and `invert y 1`. The two motors are the same, so with the same lead both are wrong, or none.
+- **Play:** the thread of the azimuth has up to 14 arcmin of play. Each move ends clockwise seen from above. To go the other way, the base first goes 24 arcmin too far, then comes back. So the motor cannot stop below about −5.1°.
+- **The first move of the azimuth** after `gap … middle`, after `middle` or after a STOP can be wrong by up to 20 arcmin, because the screw stands anywhere in its play. The next ones are right. When the board calculates the alignment itself, it takes up the play first.
+- **Speed, by calculation:** at most 0.2 turn of the altitude wheel per second. 1° of altitude takes about 8 s, and 11 s at the speed that KStars asks for. We did not raise the step rate of the large base: a PC cannot prove that the real board keeps up.
+
+**Not tested:** everything on a real board and a real base. It was compiled for both boards, and simulated with its play, its metal stops and the driver of KStars. The currents, the direction, the heat and the real play are still to be measured.
 
 ## What is different from OAPA
 
@@ -98,7 +144,7 @@ pio pkg install -e hemy_base_e4_v13
 ./tests/run_tests.sh
 ```
 
-It runs the 225 tests of OAPA, the tests of our rules, a comparison with the [3D model](../cad/params.py), and the **whole firmware on a simulated board**: motors, dead zone, drivers, end switches, power cuts, network.
+It runs the 225 tests of OAPA, the tests of our rules, a comparison with the 3D model ([large](../cad/params.py), [light](../../polar-base-light/cad/params.py)), and the **whole firmware on a simulated board**: motors, dead zone, drivers, end switches, power cuts, network. Our tests run once for each base.
 
 With KStars installed, this one adds its real driver. It does not touch your settings:
 
@@ -106,6 +152,8 @@ With KStars installed, this one adds its real driver. It does not touch your set
 python3 tests/check_kstars_driver.py /Applications/kstars.app/Contents/MacOS
 ```
 
-`tests/build/base-sim` is the simulated base alone: KStars can connect to it at `localhost`, port 2323.
+Add `light` at the end for the Polar Base Light.
+
+`tests/build/base-sim` is the simulated base alone: KStars can connect to it at `localhost`, port 2323. The light one is `tests/build/light/base-sim`.
 
 **What these tests cannot show:** the real friction, the heat, the noise on the wires, the real serial line of the drivers, and everything about a V1.3 board.

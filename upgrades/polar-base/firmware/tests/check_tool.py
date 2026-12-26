@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""tools/hemy_base.py against the simulated base (build/base-sim), by network and by serial port."""
+"""tools/hemy_base.py against the simulated base (build/base-sim), by network and by serial port.
+
+  python3 check_tool.py [large|light]
+"""
 import os, re, socket, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
+light = "light" in sys.argv[1:]
 
 
 def free():
@@ -9,7 +13,7 @@ def free():
 
 
 tcp, control = free(), free()
-sim = subprocess.Popen([os.path.join(here, "build/base-sim"), str(tcp), str(control)], stdout=subprocess.PIPE, text=True)
+sim = subprocess.Popen([os.path.join(here, "build/light/base-sim" if light else "build/base-sim"), str(tcp), str(control)], stdout=subprocess.PIPE, text=True)
 bad = 0
 try:
     for line in sim.stdout:
@@ -29,6 +33,20 @@ try:
     check("network", ["raw", "$BASE?wifi"], 1, r"^error")
     check("network", ["raw", "$BASE=wifi,off"], 1, r"^error")
     check("serial", ["wifi"], 0, r"^WIFI")
+    if light:
+        check("network", ["status"], 0, r"(?s)base: light.*rod: unknown.*blocked: rod not known")
+        check("serial", ["middle", "48.5"], 1, r"rod not known")
+        check("serial", ["rod", "105"], 1, r"86, 104 or 122")
+        check("network", ["rod", "104"], 0, r"^ok")
+        check("network", ["gap", "24.0"], 1, r"azimuth not known")
+        check("network", ["gap", "50", "middle"], 1, r"19\.5 to 41\.1 mm")
+        check("network", ["gap", "24.0", "middle"], 0, r"^ok")
+        check("network", ["status"], 0, r"(?s)pos: known.*alt: (47\.99|48\.0).*rod: 104.*gap: 24\.0.*limits: -5\.50,5\.50,35\.59,50\.32.*max: 800,1350")
+        check("serial", ["load", "heavy"], 1, r"no load setting")
+        check("serial", ["current", "900", "1200"], 1, r"azimuth 400 to 800 mA")
+    else:
+        for words in (["rod", "104"], ["gap", "24.0", "middle"]): check("serial", words, 1, r"^error: unknown command of the base")
+        check("serial", ["load", "light"], 0, r"^ok")
     check("serial", ["middle", "48.5"], 0, r"^ok")
     check("network", ["status"], 0, r"(?s)pos: known.*alt: 48\.5")
     check("serial", ["turn", "x", "-0.25"], 1, r"^error")  # bench mode is off

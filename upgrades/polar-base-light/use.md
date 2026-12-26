@@ -1,6 +1,6 @@
 # Use the Polar Base Light
 
-[All upgrades](../README.md) · [Polar Base Light](README.md) · [Order](order.md) · [Build](build.md) · **Use**
+[All upgrades](../README.md) · [Polar Base Light](README.md) · [Order](order.md) · [Build](build.md) · **Use** · [Motors](motors/README.md)
 
 > [!IMPORTANT]
 > <!-- same: untested -->
@@ -19,7 +19,7 @@
 You need a way to measure the error: a camera with the polar alignment of KStars/Ekos or the Three Point Polar Alignment of N.I.N.A., or any other tool that shows the error in arcmin. Telescope on, balanced in DEC, tube held when you switch the mount on.
 
 1. **Azimuth to the middle:** the sides of the cheeks and of the lower plate are flush. You then have 6° each way.
-2. Point the base roughly north, one leg toward the pole.
+2. Point the base roughly north, **one tripod leg away from the pole**.
 3. **Altitude:** set the gap between the nut under the bar and the top of the yoke, with a ruler.
 
    | Latitude | 20° | 25° | 30° | 35° | 40° | 43° | 45° | 48° | 50° | 55° | 60° | 65° |
@@ -29,10 +29,10 @@ You need a way to measure the error: a camera with the polar alignment of KStars
    The gap goes from the nut to the metal of the yoke, also where the sleeve is on the rod. The ground must be level.
 4. **Measure the error and turn the wheels.**
 
-   | | One turn | One groove | Which way |
+   | | One turn | One tooth | Which way |
    |---|---|---|---|
-   | Altitude wheel, 20 grooves | 44 to 54 arcmin | about 2.4 arcmin | Clockwise, seen from above: the pole end goes **down** |
-   | Azimuth knob, 16 grooves | 86 arcmin | about 5.4 arcmin | Clockwise, seen from the knob: the pole end goes **west** |
+   | Altitude wheel, 46 teeth | 44 to 54 arcmin | about 1 arcmin | Clockwise, seen from above: the pole end goes **down** |
+   | Azimuth knob, 48 teeth | 86 arcmin | about 1.8 arcmin | Clockwise, seen from the knob: the pole end goes **west** |
 
 5. **Altitude:** from any side. Its springs take out the play.
 6. **Azimuth: always finish in the same direction.** If you go too far, turn back by a quarter turn and come again. Its thread has a little play.
@@ -55,7 +55,7 @@ One rod covers about 15°. For the next range you need another rod, and another 
 
 After the first night, then once per season, telescope off:
 
-- [ ] **Every paint line** is still straight: six cone screws, bar, six mount screws, three hold-down screws
+- [ ] **Every paint line** is still straight: six cone screws, bar, six mount screws, three hold-down screws, the rod end screw PL-H02
 - [ ] The free end of the tilt plate has no play
 - [ ] Both wheels turn as on the first day
 - [ ] The clip PL-P04 and its two screws are there, and not cracked

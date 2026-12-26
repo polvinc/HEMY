@@ -12,20 +12,86 @@
 
 namespace hemy {
 
-constexpr int kMinRunMa = 400, kMaxRunMa = 1500, kHoldPercent = 10, kMicrosteps = 16;
+// A text put together by the compiler, so that the numbers in it are always those of the rules.
+struct Text {
+  char s[112] = {};
+  int n = 0;
+  constexpr void add(const char *t) { while (*t != 0) s[n++] = *t++; }
+  constexpr void add(double v) {  // one decimal at most
+    if (v < 0) { s[n++] = '-'; v = -v; }
+    long tenths = static_cast<long>(v * 10 + 0.5), whole = tenths / 10, scale = 1;
+    while (whole / scale >= 10) scale *= 10;
+    for (; scale > 0; scale /= 10) s[n++] = static_cast<char>('0' + whole / scale % 10);
+    if (tenths % 10 != 0) { s[n++] = '.'; s[n++] = static_cast<char>('0' + tenths % 10); }
+  }
+};
+template <class... Parts> constexpr Text text(Parts... parts) { Text t; (t.add(parts), ...); return t; }
+
+constexpr int kMinRunMa = 400, kHoldPercent = 10, kMicrosteps = 16;
+#if HEMY_BASE_LIGHT
+// Fixed maximum of each motor: chosen from the force when it runs into a metal stop, not from its label.
+constexpr int kMaxAzMa = 800, kMaxAltMa = 1350;
+#else
+constexpr int kMaxRunMa = 1500, kMaxAzMa = kMaxRunMa, kMaxAltMa = kMaxRunMa;
+#endif
+constexpr int kMaxServiceMa = kMaxAzMa < kMaxAltMa ? kMaxAzMa : kMaxAltMa;  // one value for both motors
+constexpr int maxRunMa(AxisId axis) { return axis == AxisId::Az ? kMaxAzMa : kMaxAltMa; }
 constexpr int kServiceMa = 600;
 constexpr long kMaxApproach = 3000;            // raw steps: with more, a correction of both axes takes longer than KStars allows
 constexpr double kServiceTurnMax = 3.0;       // turns of the wheel in one command
 constexpr float kServiceRawSpeed = 500;       // raw steps per second
 
+struct MotorSettings { int maX, maY; Tuning az, alt; };
+#if HEMY_BASE_LIGHT
+// One setting for every telescope. The dead zone, in arcminutes, calculated and never measured:
+// azimuth: play of the thread 1 to 14, and up to 2.7 of wind-up each way. The move back lets out the
+// wind-up only: more, and the screw would stand free inside its play.
+// altitude: springs take out the play, about 0.3 is left. Nothing is wound up, so no move back.
+constexpr double kAzApproachArcmin = 24.0, kAzReliefArcmin = 0.8, kAltApproachArcmin = 1.6, kAltReliefArcmin = 0.0;
+inline MotorSettings motorDefaults(bool = false) {
+  double az = rawPerUnit(AxisId::Az, 0) * kUnitsPerArcmin;
+  double alt = rawPerUnit(AxisId::Alt, std::lround(geo::kAltZeroDeg * kUnitsPerDegree)) * kUnitsPerArcmin;
+  return {700, 1200, {std::lround(kAzApproachArcmin * az), std::lround(kAzReliefArcmin * az)},
+          {std::lround(kAltApproachArcmin * alt), std::lround(kAltReliefArcmin * alt)}};
+}
+#else
 // The load decides the current and the friction of the arc brake.
 struct LoadSetting { int runMa; Tuning az, alt; };
 inline LoadSetting loadSetting(bool heavy) {
   return heavy ? LoadSetting{1400, {900, 190}, {2000, 430}} : LoadSetting{1000, {900, 190}, {1400, 320}};
 }
-inline bool validTuning(long approach, long relief) {
-  return relief >= 0 && relief <= 1000 && approach >= 200 && approach <= kMaxApproach && approach >= relief + 100;
+inline MotorSettings motorDefaults(bool heavy) {
+  LoadSetting l = loadSetting(heavy);
+  return {l.runMa, l.runMa, l.az, l.alt};
 }
+#endif
+constexpr long kMinApproach = 200, kMaxRelief = 1000, kMinWayBack = 100;
+inline bool validTuning(long approach, long relief) {
+  return relief >= 0 && relief <= kMaxRelief && approach >= kMinApproach && approach <= kMaxApproach && approach >= relief + kMinWayBack;
+}
+
+// Why an order or a move is refused.
+inline constexpr Text kTooMuchAz = text("error: more than ", kMaxAzMa, " mA is refused"), kTooMuchAlt = text("error: more than ", kMaxAltMa, " mA is refused");
+inline constexpr Text kLatitudeError = text("latitude from ", kMarksLatitudeMin, " to ", kMarksLatitudeMax, " degrees, without sign");
+inline constexpr Text kSetError = text("azimuth ", -kAzTellMaxDeg, " to ", kAzTellMaxDeg, " and altitude ", kMarksLatitudeMin, " to ", kMarksLatitudeMax, " degrees");
+inline constexpr Text kCurrentError = kMaxAzMa == kMaxAltMa ? text("current from ", kMinRunMa, " to ", kMaxAzMa, " mA")
+                                                           : text("current: azimuth ", kMinRunMa, " to ", kMaxAzMa, " mA, altitude ", kMinRunMa, " to ", kMaxAltMa, " mA");
+inline constexpr Text kServiceError = text("current from ", kMinRunMa, " to ", kMaxServiceMa, " mA");
+inline constexpr Text kDeadzoneError = text("deadzone,<axis>,<approach ", kMinApproach, " to ", kMaxApproach, ">,<relief 0 to ", kMaxRelief, ">, approach at least ", kMinWayBack, " above relief");
+inline constexpr Text kTurnError = text("turn,<axis>,<turns of the wheel>, ", kServiceTurnMax, " at most");
+#if HEMY_BASE_LIGHT
+inline constexpr Text kRodError = text("rod is ", kRods[0].mm, ", ", kRods[1].mm, " or ", kRods[2].mm, " (its length in mm)");
+inline constexpr Text kRodUnknown = text("rod not known: send rod,", kRods[0].mm, " or rod,", kRods[1].mm, " or rod,", kRods[2].mm);
+inline constexpr Text kRodByHand = text("altitude: by hand only with the rod of ", kRods[0].mm, " mm, take its motor off");
+inline constexpr Text kPositionUnknown = text("position unknown: azimuth to its middle, then send gap,MM,middle");
+// No latitude as an example: it may be impossible with the rod in use.
+inline constexpr Text kNoMarksMiddle = text("no place was told for this rod: send gap,MM,middle first"), kNoMarksStart = kNoMarksMiddle;
+inline constexpr Text kPositionToConfirm = text("position to confirm after a power-up: send GAP or CONFIRM");
+#else
+inline constexpr Text kPositionUnknown = text("position unknown: put the base on its marks, then send MIDDLE");
+inline constexpr Text kNoMarksMiddle = text("say the latitude once: middle,48.5"), kNoMarksStart = text("say the latitude first: latitude,48.5");
+inline constexpr Text kPositionToConfirm = text("position to confirm after a power-up: send MIDDLE or CONFIRM");
+#endif
 
 // KStars and N.I.N.A. send their own motor settings at each connection, 600 mA by default. The
 // board keeps its own: those commands are acknowledged and not applied, as the protocol allows.
@@ -37,7 +103,7 @@ inline const char *hostDriverReply(const char *line) {
   char *end = nullptr;
   long value = std::strtol(line + 2, &end, 10);
   if (end == line + 2 || *end != 0 || value < 0) return "error: not a number";
-  if (type == 'C' && value > kMaxRunMa) return "error: more than 1500 mA is refused";
+  if (type == 'C' && value > maxRunMa(axis == 'X' ? AxisId::Az : AxisId::Alt)) return axis == 'X' ? kTooMuchAz.s : kTooMuchAlt.s;
   return "ok";
 }
 
@@ -79,7 +145,8 @@ class LinkGuard {
 
 // $BASE=... : the commands of this base, from USB, from the network link or from its page.
 enum class BaseVerb {
-  Invalid, Middle, Set, Confirm, Forget, Start, Latitude, Load, Current, Tuning, Invert, Service, Turn, Motor, WifiOn, WifiOff, WifiJoin
+  Invalid, Middle, Set, Confirm, Forget, Start, Latitude, Load, Current, Tuning, Invert, Service, Turn, Motor, WifiOn, WifiOff, WifiJoin,
+  Rod, Gap  // light base only
 };
 struct BaseCommand {
   BaseVerb verb = BaseVerb::Invalid;
@@ -139,15 +206,15 @@ inline BaseCommand parseBaseCommand(const char *text) {
 
   if (is("middle", 1)) { c.verb = BaseVerb::Middle; return c; }
   if (is("middle", 2) || is("latitude", 2)) {
-    c.error = "latitude from 20 to 65 degrees, without sign";
+    c.error = kLatitudeError.s;
     if (!detail::number(f[1], c.a) || c.a < kMarksLatitudeMin || c.a > kMarksLatitudeMax) return c;
     c.hasA = true;
     c.verb = f[0][0] == 'm' ? BaseVerb::Middle : BaseVerb::Latitude;
     return c;
   }
   if (is("set", 3)) {
-    c.error = "azimuth -8 to 8 and altitude 20 to 65 degrees";
-    if (!detail::number(f[1], c.a) || !detail::number(f[2], c.b) || std::fabs(c.a) > 8 || c.b < 20 || c.b > 65) return c;
+    c.error = kSetError.s;
+    if (!detail::number(f[1], c.a) || !detail::number(f[2], c.b) || std::fabs(c.a) > kAzTellMaxDeg || c.b < kMarksLatitudeMin || c.b > kMarksLatitudeMax) return c;
     c.verb = BaseVerb::Set;
     return c;
   }
@@ -159,21 +226,38 @@ inline BaseCommand parseBaseCommand(const char *text) {
     if (c.on || std::strcmp(f[1], "ask") == 0) c.verb = BaseVerb::Start;
     return c;
   }
+#if HEMY_BASE_LIGHT
+  if (is("rod", 2)) {
+    c.error = kRodError.s;
+    if (!detail::number(f[1], c.a) || c.a != std::floor(c.a) || c.a < 0 || c.a > 1000 || rodOf(static_cast<int>(c.a)) == nullptr) return c;
+    c.verb = BaseVerb::Rod;
+    return c;
+  }
+  if (is("gap", 2) || is("gap", 3)) {  // which gaps are possible depends on the rod: see base_service
+    c.error = "gap,MM or gap,MM,middle: MM is the distance from the nut under the bar to the yoke, in mm";
+    c.on = n == 3;
+    if (!detail::number(f[1], c.a) || c.a < 0 || c.a > 100 || (c.on && std::strcmp(f[2], "middle") != 0)) return c;
+    c.verb = BaseVerb::Gap;
+    return c;
+  }
+  if (is("load", 2)) { c.error = "this base has no load setting"; return c; }
+#else
   if (is("load", 2)) {
     c.error = "load is light or heavy";
     c.on = std::strcmp(f[1], "heavy") == 0;
     if (c.on || std::strcmp(f[1], "light") == 0) c.verb = BaseVerb::Load;
     return c;
   }
+#endif
   if (is("current", 3)) {
-    c.error = "current from 400 to 1500 mA";
+    c.error = kCurrentError.s;
     if (!detail::number(f[1], c.a) || !detail::number(f[2], c.b)) return c;
-    if (c.a < kMinRunMa || c.a > kMaxRunMa || c.b < kMinRunMa || c.b > kMaxRunMa) return c;
+    if (c.a < kMinRunMa || c.a > kMaxAzMa || c.b < kMinRunMa || c.b > kMaxAltMa) return c;
     c.verb = BaseVerb::Current;
     return c;
   }
   if (is("deadzone", 4)) {
-    c.error = "deadzone,<axis>,<approach 200 to 3000>,<relief 0 to 1000>, approach at least 100 above relief";
+    c.error = kDeadzoneError.s;
     c.axis = detail::axisOf(f[1]);
     if (!c.axis || !detail::number(f[2], c.a) || !detail::number(f[3], c.b)) return c;
     if (std::fabs(c.a) > 1e6 || std::fabs(c.b) > 1e6 || !validTuning(std::lround(c.a), std::lround(c.b))) return c;
@@ -192,13 +276,13 @@ inline BaseCommand parseBaseCommand(const char *text) {
     c.on = std::strcmp(f[1], "on") == 0;
     if (!c.on && std::strcmp(f[1], "off") != 0) return c;
     c.a = kServiceMa;
-    if (n == 3 && (!detail::number(f[2], c.a) || c.a < kMinRunMa || c.a > kMaxRunMa)) { c.error = "current from 400 to 1500 mA"; return c; }
+    if (n == 3 && (!detail::number(f[2], c.a) || c.a < kMinRunMa || c.a > kMaxServiceMa)) { c.error = kServiceError.s; return c; }
     c.verb = BaseVerb::Service;
     return c;
   }
   if (is("turn", 3) || is("motor", 3)) {
     bool motor = f[0][0] == 'm';
-    c.error = motor ? "motor,<axis>,<turns>, 10 turns at most" : "turn,<axis>,<turns of the wheel>, 3 at most";
+    c.error = motor ? "motor,<axis>,<turns>, 10 turns at most" : kTurnError.s;
     c.axis = detail::axisOf(f[1]);
     if (!c.axis || !detail::number(f[2], c.a) || c.a == 0 || std::fabs(c.a) > (motor ? 10.0 : kServiceTurnMax)) return c;
     c.verb = motor ? BaseVerb::Motor : BaseVerb::Turn;

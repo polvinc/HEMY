@@ -1,4 +1,4 @@
-// The base as a program on the PC, in real time: KStars, N.I.N.A. or a test connect to it over TCP
+// The base as a program on the PC, in real time (build/base-sim the large one, build/light/base-sim the light one): KStars, N.I.N.A. or a test connect to it over TCP
 // or over a serial port (its name is printed at the start), as to the real board.
 //   base-sim [port of the board, 2323] [control port, 2324] [known]
 // Control port, one command per line: pos | power off | power on | restart | place <az> <alt> |
@@ -36,7 +36,7 @@ int main(int argc, char **argv) {
   g_talk = true;
   g_az.place(0); g_alt.place(48);
   startBoard();
-  if (argc > 3 && !strcmp(argv[3], "known")) { Serial.in += "$BASE=middle,48\n"; }
+  if (argc > 3 && !strcmp(argv[3], "known")) { Serial.in += hemy::kLight ? "$BASE=rod,104\n$BASE=middle,48\n" : "$BASE=middle,48\n"; }
   int usbPort = posix_openpt(O_RDWR | O_NOCTTY);
   grantpt(usbPort); unlockpt(usbPort);
   int keep = open(ptsname(usbPort), O_RDWR | O_NOCTTY);  // keeps the port alive between two programs
@@ -77,10 +77,10 @@ int main(int argc, char **argv) {
         else if (sscanf(line.c_str(), "switches %lf", &u) == 1) g_switches = u != 0;
         else if (line.rfind("page ", 0) == 0) g_queue.push_back(line.substr(5));
         else if (line == "quit") return 0;
-        char o[700];
+        char o[800];
         int k;
         if (line == "json") { k = hemy::formatBaseJson(base::snapshot(), o, sizeof o - 1); o[k++] = '\n'; }
-        else k = snprintf(o, sizeof o, "{\"az\":%.6f,\"alt\":%.6f,\"motorAz\":%ld,\"motorAlt\":%ld,\"current\":%d,\"together\":%.3f}\n", g_az.degrees(), g_alt.degrees(), g_az.motor, g_alt.motor, !g_pin[kEnable], g_togetherS);
+        else k = snprintf(o, sizeof o, "{\"az\":%.6f,\"alt\":%.6f,\"motorAz\":%ld,\"motorAlt\":%ld,\"current\":%d,\"together\":%.3f,\"slipped\":%ld}\n", g_az.degrees(), g_alt.degrees(), g_az.motor, g_alt.motor, !g_pin[kEnable], g_togetherS, g_az.slipped + g_alt.slipped);
         if (write(ctl, o, k) < 0) { close(ctl); ctl = -1; }
         line.clear();
       }

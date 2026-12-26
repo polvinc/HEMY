@@ -25,7 +25,7 @@ if __name__ == "__main__":
         ok(f"thread outside for the thin nut, {name}, mm", seat - p.TIP + p.L_CONE - face, 4.0)
     # the shop reads a plain hole of a tap-drill size as a thread
     taps = set(p.TAP.values())
-    for d in (p.D_PLAIN, p.SEAT[0], 10.5, 6.6, 5.5):
+    for d in (p.D_PLAIN, p.SEAT[0], p.D_YHOLE, 10.5, 6.6, 5.5):
         ok(f"plain hole {d:g}: distance to the next tap drill, mm", min(abs(d - t) for t in taps), 0.15)
     # screws in blind or short threads
     ok("foot screws M6 x 16: mm in the cheek", 16 - (p.T_B02 - 4.6), 9.0)
@@ -41,20 +41,21 @@ if __name__ == "__main__":
         lo = next(x for x in lats if L(x) + p.BAR["w"] - l + 6.5 <= p.YK["floor"][0])
         hi = next(x for x in lats if L(x) - p.BAR["w"] - p.H6 - s <= p.YK_TOP)
         tip = p.strut_point(hi, 0, L(hi) + p.BAR["w"] - l)[1] - 3 * math.sin(math.radians(abs(p.strut(hi)[2])))
-        print(f"     rod {l:g}, sleeve {s:g}: metal stops at {lo:.1f} and {hi:.1f} deg")
+        print(f"     rod {l:g}, sleeve {s:g}: stops at {lo:.1f} and {hi:.1f} deg")
         ok(f"rod {l:g}: low stop below its range by, deg", a - lo, 0.8)
         ok(f"rod {l:g}: high stop above its range by, deg", hi - b, 0.4)
         ok(f"rod {l:g}: tip above the tripod plane at the high stop, mm", tip, 0.5)
     # azimuth screw in the rod end
-    head = p.X_OUT + 3.2
     for az in (-p.AZ - 0.5, 0, p.AZ + 0.5):
         r = math.radians(az)
         x, y = -(p.X_OUT - 6) * math.cos(r) - p.Y_AZ * math.sin(r) * -1, -(p.X_OUT - 6) * math.sin(r) * -1 + p.Y_AZ * math.cos(r)
-        d = math.hypot(x - p.X_PIN, y - p.Y_AZ) + 6 + 3.2
+        d = math.hypot(x - p.X_PIN, y - p.Y_AZ) + 6 + p.AXK[2]
         inn = p.L_AZ - (d - p.ROD["h"])
         print(f"     azimuth {az:+.1f} deg: {inn:.1f} mm of the screw in the rod end")
         ok("azimuth screw: thread in the rod end, mm", inn, 2.5)
-        ok("azimuth screw: thread in the rod end, mm", inn, p.ROD["l"], False)
+        ok("azimuth screw: left before the end of the thread, mm (build.md: file the tip if needed)", p.ROD["l"] - inn, 0.0)
+        nut = p.L_AZ - (p.AXK[2] + p.T_CHEEK + p.AXK[2] + p.N_SPR_AZ * (1.0 - p.S_SPR_AZ) + 6.0) - inn
+        ok("azimuth screw: from the lock nut to the rod end, mm", nut, 0.4)
     # preload against the largest pull with a gust
     for lat in c.LATS:
         ok(f"lat {lat}: altitude preload / largest pull with gust", -c.preload(3 if lat >= 43 else 4) / c.strut_forces(lat)[2], 1.25)

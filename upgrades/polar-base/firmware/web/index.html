@@ -60,20 +60,31 @@ button.sel{background:#fff;color:#000}
 </header>
 
 <section id="base" class="on">
- <div class="card"><div class="big"><div><small>Azimuth (&deg;)</small><span id="bAz">-</span></div><div><small>Latitude (&deg;)</small><span id="bAlt">-</span></div></div>
+ <div class="card"><div class="big"><div><small>Azimuth (&deg;)</small><span id="bAz">-</span></div><div><small>Latitude (&deg;)</small><span id="bAlt">-</span></div><div class="light" hidden><small>Gap (mm)</small><span id="bGapNow">-</span></div></div>
   <p id="bPos" class="note" style="font-size:14px;margin-top:8px"></p>
   <p id="bWarn" style="color:#fff;border-left:3px solid var(--bad);padding-left:8px" hidden></p></div>
- <div class="card"><label>I put the base on its marks</label>
-  <p class="note">Main switch OFF, turn both wheels by hand: azimuth on the middle line, latitude on the scale. Main switch ON, START, then press here.</p>
-  <div class="row"><div><label>Latitude on the scale (&deg;)</label><input id="bLat" type="number" step="0.1" min="20" max="65"></div><button class="primary" id="bMiddle">On the marks</button></div>
+ <!-- class "light": the Polar Base Light only. Class "large": the large base only. The page asks the board which one it is. -->
+ <div class="card light" hidden><label>Threaded rod of the altitude</label>
+  <p class="note">Which rod is in the base? Measure it when you are not sure. <b>This base has no end switches:</b> the motor stops at the right place only if the rod and the gap are right. Another rod: the position is unknown again. Rod of 86 mm: altitude by hand only, take its motor off the base. For the azimuth, use the arrows: an automatic correction is refused, because it also asks for the altitude.</p>
+  <div class="row"><button data-rod="86">86 mm</button><button data-rod="104">104 mm</button><button data-rod="122">122 mm</button></div></div>
+ <div class="card light" hidden><label>Where the base stands</label>
+  <p class="note">Main switch OFF. Azimuth: turn the knob until the sides of the cheeks and of the lower plate are flush. Altitude: measure the gap between the nut under the bar and the metal of the yoke, with a ruler. Main switch ON, then press here.</p>
+  <div class="row"><div><label>Gap (mm)</label><input id="bGap" type="number" step="0.1" min="0" max="60" placeholder="measure it"></div><button class="primary" id="bGapMiddle">Azimuth in its middle, and this gap</button></div>
+  <div class="row" style="margin-top:8px"><button id="bGapOnly">Only the gap: the azimuth is as shown above</button></div>
+  <p class="note" style="margin-top:8px">After this, and after each STOP, make one move of the azimuth before you measure the error: it takes up the play of its thread.</p></div>
+ <div class="card"><label><span class="large">I put the base on its marks</span><span class="light" hidden>At power-up</span></label>
+  <p class="note large">Main switch OFF, turn both wheels by hand: azimuth on the middle line, latitude on the scale. Main switch ON, START, then press here.</p>
+  <div class="row large"><div><label>Latitude on the scale (&deg;)</label><input id="bLat" type="number" step="0.1" min="20" max="65"></div><button class="primary" id="bMiddle">On the marks</button></div>
   <div class="row" style="margin-top:8px" id="bConfirmRow" hidden><button id="bConfirm">Nobody touched the wheels: keep the saved position</button></div>
   <div class="row" style="margin-top:8px"><button id="bStart"></button></div>
-  <p class="note">"Always on its marks": at each power-up the base takes for granted that you did the step above.</p></div>
- <div class="card"><label>Telescope</label>
-  <div class="row"><button data-load="light">up to 10 kg</button><button data-load="heavy">10 to 15 kg</button></div>
+  <p class="note large">"Always on its marks": at each power-up the base takes for granted that you did the step above.</p>
+  <p class="note light" hidden>"Always at this middle and gap": at each power-up the base takes for granted that you set both by hand to the place of the last "Azimuth in its middle, and this gap".</p></div>
+ <div class="card"><label><span class="large">Telescope</span><span class="light" hidden>Motor currents</span></label>
+  <div class="row large"><button data-load="light">up to 10 kg</button><button data-load="heavy">10 to 15 kg</button></div>
   <div class="row"><div><label>Azimuth motor (mA)</label><input id="bMaX" type="number" min="400" max="1500" step="50"></div><div><label>Altitude motor (mA)</label><input id="bMaY" type="number" min="400" max="1500" step="50"></div><button id="bMa" style="flex:0 0 auto">Save</button></div>
   <p class="note" id="bInfo"></p></div>
  <div class="card"><label>Motor direction</label><p class="note">AZ + must turn the base clockwise seen from above, ALT + must raise the pole. If not, invert that motor here. Do not change the wires.</p>
+  <p class="note light" hidden>Both motors are the same, with the same lead: when one is wrong, the other is too. On the table, "+" must turn each shaft clockwise, seen on its end.</p>
   <div class="row"><button id="invX" data-invert="x">Azimuth: normal</button><button id="invY" data-invert="y">Altitude: normal</button></div></div>
  <div class="card"><label>Bench mode</label><p class="note">For the tests of the guide only: slow moves in turns of the hand wheel, <b>without soft limits</b>. Telescope off, one hand on the main switch.</p>
   <div class="row"><button id="bService">Turn on</button></div>
@@ -195,15 +206,30 @@ $('saveSettings').onclick = async () => {
 $('saveHost').onclick = async () => { await api('/api/settings', {asiairHost: $('ahost').value.trim()}); loadSettings(); };
 const base = cmd => api('/api/base', {cmd}).then(() => setTimeout(pollBase1, 300)).catch(() => {});
 $('bMiddle').onclick = () => $('bLat').value ? base('middle,' + $('bLat').value) : say('type the latitude first');
+const gap = more => $('bGap').value ? api('/api/base', {cmd: 'gap,' + $('bGap').value + more}).then(() => { $('bGap').value = ''; setTimeout(pollBase1, 300); }).catch(() => {}) : say('type the gap first');
+$('bGapMiddle').onclick = () => gap(',middle');
+$('bGapOnly').onclick = () => gap('');
+document.querySelectorAll('[data-rod]').forEach(b => b.onclick = () => {
+  if (Number(b.dataset.rod) === baseNow.rod || confirm('Is the rod of ' + b.dataset.rod + ' mm in the base? The position is then unknown until you give the gap.')) base('rod,' + b.dataset.rod);
+});
 $('bConfirm').onclick = () => { if (confirm('The wheels were not turned by hand since the last move?')) base('confirm'); };
 $('bStart').onclick = () => base(baseNow.start === 'marks' ? 'start,ask' : 'start,marks');
 document.querySelectorAll('[data-load]').forEach(b => b.onclick = async () => { await base('load,' + b.dataset.load); $('bMaX').value = $('bMaY').value = ''; });
 $('bMa').onclick = () => base(`current,${$('bMaX').value},${$('bMaY').value}`);
 $('bService').onclick = () => { if (baseNow.service || confirm('Bench mode has NO soft limits. Telescope and counterweight off?')) base(baseNow.service ? 'service,off' : 'service,on'); };
 document.querySelectorAll('[data-turn]').forEach(b => b.onclick = () => base(`turn,${b.dataset.turn},${b.dataset.dir * $('bTurns').value}`));
-let baseNow = {};
+let baseNow = {}, light = false;
+// The same page serves both bases.
+function showKind(b) {
+  if ((b.base === 'light') === light) return;
+  light = !light;
+  document.querySelectorAll('.light').forEach(e => e.hidden = !light);
+  document.querySelectorAll('.large').forEach(e => e.hidden = light);
+  $('bMaX').max = light ? b.maxX : 1500; $('bMaY').max = light ? b.maxY : 1500;
+}
 async function pollBase1() {
   const b = baseNow = await api('/api/base');
+  showKind(b);
   const shown = b.pos !== 'unknown';
   $('bAz').textContent = shown ? (b.az >= 0 ? '+' : '') + b.az.toFixed(2) : '-';
   $('bAlt').textContent = shown ? b.alt.toFixed(2) : '-';
@@ -211,13 +237,18 @@ async function pollBase1() {
   $('bWarn').hidden = !b.blocked; $('bWarn').textContent = b.blocked ? 'The motors refuse to move: ' + b.blocked + '.' : '';
   $('bConfirmRow').hidden = b.pos !== 'to-confirm';
   if (!$('bLat').value && b.marks) $('bLat').value = b.marks;
-  $('bStart').textContent = b.start === 'marks' ? 'At power-up: always on its marks' : 'At power-up: ask me';
+  $('bStart').textContent = b.start !== 'marks' ? 'At power-up: ask me' : light ? 'At power-up: always at this middle and gap' : 'At power-up: always on its marks';
   $('bStart').classList.toggle('sel', b.start === 'marks');
   document.querySelectorAll('[data-load]').forEach(x => x.classList.toggle('sel', x.dataset.load === b.load));
   if (!$('bMaX').value) $('bMaX').value = b.maX;
   if (!$('bMaY').value) $('bMaY').value = b.maY;
   $('bService').textContent = b.service ? 'Turn off' : 'Turn on'; $('bBench').hidden = !b.service;
-  $('bInfo').textContent = `Motors ${b.motors} · heat check: ${b.drivers === 'not-read' ? 'not possible on this board' : b.drivers} · soft limits: azimuth ${b.azLo.toFixed(1)} to ${b.azHi.toFixed(1)}°, latitude ${b.altLo.toFixed(1)} to ${b.altHi.toFixed(1)}°`;
+  $('bInfo').textContent = `Motors ${b.motors} · heat check: ${b.drivers === 'not-read' ? 'not possible on this board' : b.drivers} · soft limits: azimuth ${b.azLo.toFixed(1)} to ${b.azHi.toFixed(1)}°, ${light && b.altLo === null ? 'altitude: not by motor' : `latitude ${b.altLo.toFixed(1)} to ${b.altHi.toFixed(1)}°`}`;
+  if (light) {
+    $('bGapNow').textContent = b.gap === null ? '-' : b.gap.toFixed(1);
+    $('bInfo').textContent += ` · at most ${b.maxX} and ${b.maxY} mA`;
+    document.querySelectorAll('[data-rod]').forEach(x => x.classList.toggle('sel', Number(x.dataset.rod) === b.rod));
+  }
 }
 async function pollBase() { try { await pollBase1(); } catch (e) {} setTimeout(pollBase, 1000); }
 

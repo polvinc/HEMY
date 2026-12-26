@@ -68,10 +68,11 @@ def preload(flats):
 
 
 def knob_torque(moment):
-    """N.m at the azimuth knob to turn the plate against the friction moment N.m; own springs 300 N under the lock nut"""
+    """N.m at the azimuth knob to turn the plate against the friction moment N.m; needle bearings on both sides of the cheek, springs under
+    the lock nut. With plain steel washers in place of the bearings it would be about three times more"""
     f = 1000 * moment / abs(p.Y_AZ)
-    pre = p.spring_force("12.5x6.2x0.7", 0.10)
-    return (f * R2 * math.tan(RHO + LEAD) + (f + 2 * pre) * MU_STEEL * 4.3) / 1000
+    pre = p.spring_force("12.5x6.2x0.7", p.S_SPR_AZ)
+    return (f * R2 * math.tan(RHO + LEAD) + (f + 2 * pre) * 0.004 * 6.5) / 1000
 
 
 # ---------------------------------------------------------------- azimuth ring: stiff plates, no tension

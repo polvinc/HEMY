@@ -83,7 +83,8 @@ N_SPR_ALT = 4                            # disc springs 12.5 x 6.2 x 0.7 in seri
 S_SPR_ALT = 0.125                        # each pressed by this much, 3 flats of nut 2: about 390 N
 S_SPR_HOLD = 0.13                        # hold-down: the same springs, 3 nested pairs on each screw, each pressed by this: 0.4 turn
 WIN = 23.4                               # window of the yoke, floor to ceiling
-R_WHEEL = 23.0
+GEAR = dict(m=1.0, zw=46, zp=10, xw=-0.2, xp=0.4)   # teeth of the wheel P01: grip by hand, gear for the motor kit. zp: pinion of the kit
+R_WHEEL = GEAR["m"] * (GEAR["zw"] / 2 + 1 + GEAR["xw"])   # 23.8
 Z_WHEEL = (-5.2, 6.1)                    # wheel, from 0.3 mm above the bearing and its washer: rim down, top face
 H_PACK = 4.0 + 1.6                       # bearing and washer under nut 1
 D_CLIP, R_CLIP = 36.0, 14.0               # clip P04: outside, radius of its two screws M3 x 8
@@ -103,9 +104,12 @@ ROD = dict(B=9.0, D=20.0, C=6.75, h=30.0, l=12.0, w=11.0, d=10.0)
 # rod end SI 6 T/K or GIKR 6-PB (series K, never SI 6 E or GIR 6), female M6: ball width, head, head width, centre to end, thread,
 # flats, neck
 Y_AZ, Z_AZ = -40.0, T_B01 + 2 * H_WASH + 4.5   # two washers under the ball
-X_PIN = 12.0                             # screw M6 x 20 in the tripod plate, through the ball of the rod end
-R_KNOB, T_KNOB = 15.0, 14.0              # knob outside the west cheek
-N_SPR_AZ = 4
+X_PIN = 11.2                             # screw M6 x 20 in the tripod plate, through the ball of the rod end
+Z_KNOB, T_KNOB, H_NECK = 48, 16.0, 2.2   # knob outside the west cheek: 48 belt teeth GT2, grip by hand and pulley for the motor kit
+R_KNOB = Z_KNOB / math.pi - 0.254        # 15.02
+N_SPR_AZ = 2                             # each pressed by S_SPR_AZ: 2 flats of the lock nut
+S_SPR_AZ = 0.167
+X_YHOLE, W_YHOLE, D_YHOLE = 22.5, -1.5, 4.5   # two plain holes through the floor of the yoke, along v: bracket of the altitude motor
 L_AZ = 40.0                              # hexagon screw M6 x 40, full thread
 
 
@@ -132,8 +136,9 @@ def slot_length(x, y):
 
 
 # threaded rod: length, from latitude, to latitude, length of the stop sleeve P05 or P06. Without the sleeve, the tip of the two longer rods
-# would reach the tripod before the nut under the bar reaches the yoke
-RODS = ((86.0, 50.0, 65.5, 0.0), (104.0, 36.0, 50.0, 18.0), (122.0, 19.9, 36.0, 35.0))
+# would reach the tripod before the nut under the bar reaches the yoke. 19.5 also stops the plate at 51.5 deg, before the altitude motor of
+# the motor kit can come near the telescope
+RODS = ((86.0, 50.0, 65.5, 0.0), (104.0, 36.0, 50.0, 19.5), (122.0, 19.9, 36.0, 35.0))
 
 
 def rod_length(lat):

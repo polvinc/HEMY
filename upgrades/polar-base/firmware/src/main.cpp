@@ -62,10 +62,18 @@
 // Which build this is, reported in /api/status so the page offers the matching update
 // image from the installer site. The names are the PlatformIO envs.
 // HEMY: a name of our own, so that a page never offers the public firmware as an update.
-#if HEMY_E4_BOARD == 10
-#define FW_BOARD "hemy_base_e4_v10"
+// The light base has its own names too: the file of one base is refused by the other.
+#if HEMY_BASE_LIGHT
+#define HEMY_BASE_NAME "HEMY polar base light"
+#define FW_IMAGE "hemy_light_e4_v"
 #else
-#define FW_BOARD "hemy_base_e4_v13"
+#define HEMY_BASE_NAME "HEMY polar base"
+#define FW_IMAGE "hemy_base_e4_v"
+#endif
+#if HEMY_E4_BOARD == 10
+#define FW_BOARD FW_IMAGE "10"
+#else
+#define FW_BOARD FW_IMAGE "13"
 #endif
 
 // Reported in the status frame (V: field). Must stay purely numeric: the
@@ -436,11 +444,11 @@ void setup() {
 
   // Boot banner. The plugin discards and retries past this (it clears the
   // input buffer before probing), but a human on a terminal gets oriented.
-  Serial.println("\n--- HEMY polar base ready ---");
+  Serial.println("\n--- " HEMY_BASE_NAME " ready ---");
   Serial.print("firmware ");
   Serial.print(FW_VERSION);
   Serial.println(" | protocol: github.com/michelebergo/oapa-firmware");
-  Serial.println("HEMY polar base, commands: $BASE? and $BASE=...");
+  Serial.println(HEMY_BASE_NAME ", commands: $BASE? and $BASE=...");
 
   shared::begin();
   net::begin();

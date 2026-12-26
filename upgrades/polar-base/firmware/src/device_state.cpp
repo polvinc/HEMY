@@ -8,6 +8,7 @@
 #include <esp_system.h>
 #include <mbedtls/sha256.h>
 
+#include "hemy/geometry.h"
 #include "ota_rules.h"
 
 namespace device {
@@ -58,8 +59,8 @@ void begin() {
   y.runMa = prefs.getInt("yr", y.runMa);
   y.holdPct = prefs.getInt("yh", y.holdPct);
   y.microsteps = prefs.getInt("ym", y.microsteps);
-  bool invX = prefs.getBool("invx", false);
-  bool invY = prefs.getBool("invy", false);
+  bool invX = prefs.getBool(hemy::kInvertKeyX, false);
+  bool invY = prefs.getBool(hemy::kInvertKeyY, false);
   bool drivers = prefs.getBool("drv", false) && !devset::validateDriver(x) && !devset::validateDriver(y);
   bool ota = prefs.getBytesLength("otasalt") == sizeof otaSalt && prefs.getBytesLength("otahash") == sizeof otaHash &&
              prefs.getBytes("otasalt", otaSalt, sizeof otaSalt) == sizeof otaSalt &&
@@ -176,7 +177,7 @@ bool motorInverted(char axis) {
 }
 
 void saveMotorInverted(char axis, bool inverted) {
-  prefs.putBool(axis == 'Y' ? "invy" : "invx", inverted);
+  prefs.putBool(axis == 'Y' ? hemy::kInvertKeyY : hemy::kInvertKeyX, inverted);
   portENTER_CRITICAL(&mux);
   (axis == 'Y' ? invertedY : invertedX) = inverted;
   portEXIT_CRITICAL(&mux);

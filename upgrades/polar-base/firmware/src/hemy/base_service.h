@@ -32,6 +32,11 @@ const char *endCommand();
 // password of the Wi-Fi network, and are given on the USB port only.
 bool command(const char *line, bool usb, String &reply);
 
+// Light base: an axis stands free in its play, and the move that ends this. False when nothing has started;
+// the reason, if there is one, comes from endCommand(). See BaseAxis::takeUpPlay().
+bool playLoose();
+bool takeUpPlay();
+
 void hostAskedMove(uint32_t silenceMs = hemy::LinkGuard::kSilenceMs);
 void hostHeard(uint32_t nowMs);
 void hostClosed();
