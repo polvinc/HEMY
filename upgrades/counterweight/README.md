@@ -25,7 +25,7 @@ You bolt one machined plate from outside over the bottom plate (A06), which stay
 | **You take off** | Only four short screws. Keep them, to go back |
 | **You add** | 1 machined plate, 1 bar, 2 collars, 1 weight, 4 screws: about 1.2 kg, plus the weight itself. Check what your tripod and your wedge (the tilted base under the mount) can carry |
 | **Needs** | No other kit |
-| **Fits with** | All the others. Fit it after those that open the mount: its plate goes on last and comes off first. With the [Polar Base](../polar-base/README.md): not checked |
+| **Fits with** | All the others. Fit it after those that open the mount: its plate goes on last and comes off first. With the [Polar Base Light](../polar-base-light/README.md): not checked |
 | **Work** | Medium, then a fixed order every night. Only the bottom plate comes off, but you check the 28 screws of the frame, and you choose four screws by measuring |
 | **Price** | No quote yet. First guess: about 150 EUR, with the weight, shipping and tax |
 | **Limits** | Weight on the bar: 5 kg at most. Telescope: the box below, never more than 13 kg, and a torque below 20 N·m that you calculate |
@@ -157,6 +157,6 @@ So: **never lift the mount by the bar, never lean on it, and take the weight off
 ## Not known yet
 
 - The friction in the joints of the frame, and the limit of the RA reducer.
-- The room for the bar and the weight above a motorised base, or above the [Polar Base](../polar-base/README.md), by hand or with motors.
+- The room for the bar and the weight above a motorised base, or above the [Polar Base Light](../polar-base-light/README.md).
 - The side on which RA goes on to about 105°: see [First turn](build.md#first-turn).
 - The price, and the threaded end of the bars on sale.

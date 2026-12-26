@@ -35,7 +35,7 @@ Read this page before you open the mount. Keep it open on the bench: the guides 
     - With what: one adhesive tie base, 12 × 12 mm and 5 mm high at most, and one 2.5 × 100 mm zip tie.
     - Where: [step 15 of the assembly guide](../mount/assembly.md#step-15-fit-the-electronics-wire-them-and-test-them) says where to stick the base and where the cable goes, at least 8 mm from the DEC belt.
 11. **When you put a plate back, tighten its screws to the torques of the table [The 28 screws of the frame](../mount/assembly.md#the-28-screws-of-the-frame)** in the assembly guide. Take care with the top plate: **0.7 N·m** for its two M4x6, not 1.0. Below the table, the guide also says what to do without a torque screwdriver. These torques are calculated, not tested. Check the 28 screws after the first night, then once a year. **With the Power or Saddle kit, the new parts hide some of them:** [how to reach them](counterweight/build.md#check-the-six-screws-of-main-frame-b), points a to g. You do not need the Counterweight kit for this.
-12. **Polar Base: the base carries everything.** With the telescope on, never loosen a pivot, a ring screw, a cone screw or the clamp collar, and never take the arc brake screw out.
+12. **Polar Base Light: the base carries everything.** Telescope off, mount and base on a table, and a second person who holds the mount, before you loosen any M8 screw or the threaded rod. **Polar Base** (the large one): with the telescope on, never loosen a pivot, a ring screw, a cone screw or the clamp collar, and never take the arc brake screw out.
 
 ## Which fuses, which current?
 
@@ -59,7 +59,7 @@ The inlet is the socket where you plug the 12 V supply: a small round jack on v2
 | Saddle kit only | 5.5 × 2.1 mm jack | **5 A** | none | **3 A, in line** | none | about 2.4 A |
 | Power + Saddle kits | XT60 | 15 A | 15 A | **10 A** | 5 A | **7.5 A** |
 
-The Quiet and Homing kits change nothing in this table. The Polar Base does not either: by hand it needs no power.
+The Quiet and Homing kits change nothing in this table. The Polar Base Light does not either: by hand it needs no power.
 
 - **F0 is not optional.** It is the only fuse that protects the supply cable, even with the Power kit. Without this kit, it is also the only fuse in front of the main board.
 - **Never plug a battery pack straight into the mount.** Many model-aircraft packs have an XT60 that fits the inlet. With the Power kit, F3 limits the damage, but in a short circuit a very strong pack can give more than the 1000 A that this fuse can break. LiPo and Li-ion packs of four cells or more in series also exceed 15 V: a charged four-cell pack gives 16.8 V, and a fuse does not stop a voltage that is too high.
@@ -96,7 +96,7 @@ The **Polar Base** changes nothing in the firmware of the mount. Its two motors 
 | Soldering iron of 60 W or more | Power and Saddle kits | |
 | Bench supply with an adjustable current limit | Power and Saddle kits | |
 
-The Polar Base needs [other tools](polar-base/build.md#tools), up to 25 N·m. Each guide lists the rest.
+The Polar Base Light needs [other tools](polar-base-light/build.md#tools), up to 12 N·m. Each guide lists the rest.
 
 ## Check the cables before you close
 

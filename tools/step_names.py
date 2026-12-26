@@ -10,7 +10,7 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "freecad", "tools")); sys.dont_write_bytecode = True
 import codes
-KITS = {"power": "PW", "saddle": "SD", "homing": "HM", "counterweight": "CW", "polar-base": "PB"}
+KITS = {"power": "PW", "saddle": "SD", "homing": "HM", "counterweight": "CW", "polar-base": "PB", "polar-base-light": "PL"}
 OTHER = {"Cable tube, fixed": "PW-02 Cable tube, fixed", "Fuse board cradle": "PW-07 Fuse board cradle",
          "INLET pair, MR30": "INPUT pair, MR30", "Flange wires, from the RA tube to INLET": "Flange wires, from the RA tube to INPUT",
          "HEMY_Polar_Base_by_hand": "HEMY Polar Base, by hand", "HEMY_Polar_Base_with_motor_kit": "HEMY Polar Base, with motor kit"}

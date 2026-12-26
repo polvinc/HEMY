@@ -18,8 +18,8 @@ A 15 kg telescope needs more torque than the best value calculated for the brake
 | [Quiet kit](quiet/README.md) | [Power kit](power/README.md) | [Saddle kit](saddle/README.md) |
 |:---:|:---:|:---:|
 | <img src="pictures/kit-quiet.png" width="260" alt="Quiet kit"> | <img src="pictures/kit-power.png" width="260" alt="Power kit"> | <img src="pictures/kit-saddle.png" width="260" alt="Saddle kit"> |
-| **[Homing kit](homing/README.md)** | **[Counterweight kit](counterweight/README.md)** | **[Polar Base](polar-base/README.md)** |
-| <img src="pictures/kit-homing.png" width="260" alt="Homing kit"> | <img src="pictures/kit-counterweight.png" width="260" alt="Counterweight kit"> | <img src="pictures/polar-base.png" width="260" alt="Polar Base"> |
+| **[Homing kit](homing/README.md)** | **[Counterweight kit](counterweight/README.md)** | **[Polar Base Light](polar-base-light/README.md)** |
+| <img src="pictures/kit-homing.png" width="260" alt="Homing kit"> | <img src="pictures/kit-counterweight.png" width="260" alt="Counterweight kit"> | <img src="pictures/polar-base-light.png" width="260" alt="Polar Base Light"> |
 
 ## Choose
 
@@ -32,9 +32,9 @@ RA is the axis that follows the sky, DEC is the other one.
 | 12 V and USB-C sockets beside the telescope, stops for its bar | [Saddle](saddle/README.md) | The saddle | nothing | Hard | No quote yet, first guess 220 EUR |
 | A mount that finds its start position (home) alone, to about 0.1° (estimate) | [Homing](homing/README.md) | One optical sensor per axis | **Power and Saddle kits** | Expert | No quote yet, 60 to 90 EUR, plus the two kits |
 | About half the torque on RA: less work for motor and brake | [Counterweight](counterweight/README.md) | A plate over the bottom plate, a bar, a weight of 5 kg at most | nothing | Medium, then a fixed order every night | No quote yet, first guess 150 EUR |
-| A finer polar alignment that stays, from 20 to 65° of latitude | [Polar Base](polar-base/README.md) | The base between tripod and mount. You only take the Vixen plate off | nothing | By hand: hard. With motors: expert | About 630 EUR by hand, 810 EUR with motors (estimates) |
+| A finer polar alignment that stays, from 20 to 65° of latitude | [Polar Base Light](polar-base-light/README.md) | The base between tripod and mount, 1.0 kg. You only take the Vixen plate off | nothing | Medium, by hand | About 160 to 180 EUR with the low-price offer of a web shop, 330 EUR without it (estimates) |
 
-"Work" is our own judgement. **What you open:** nothing for the Quiet settings and the Polar Base. The bottom plate for the Counterweight kit. The bottom plate, the top plate and lateral plate A for the Power kit, the Saddle kit and a new RA motor; also lateral plate B for the Homing kit. One plate at a time for the damping.
+"Work" is our own judgement. **What you open:** nothing for the Quiet settings and the Polar Base Light. The bottom plate for the Counterweight kit. The bottom plate, the top plate and lateral plate A for the Power kit, the Saddle kit and a new RA motor; also lateral plate B for the Homing kit. One plate at a time for the damping.
 
 ## Which kit first?
 
@@ -43,7 +43,7 @@ RA is the axis that follows the sky, DEC is the other one.
 3. **Power and Saddle kits, [on the same day](same-day.md) if you can:** you tie the wires only once. On two days, either one can go first.
 4. **Homing kit** last, or together with these two. Its sensors sit next to the motors and the belts: change the motor and tension the belts first.
 5. **Counterweight kit** after the kits that open the mount: its plate, its bar and the weight come off each time you open it.
-6. **Polar Base** at any time. Start by hand: the firmware of its motors has only run in a simulator, and nobody has tried its end switches. Before you buy the motor board, [check its version](polar-base/motors/order.md#before-you-buy-which-board-version).
+6. **Polar Base Light** at any time.
 
 ### Which kits work together?
 
@@ -56,11 +56,15 @@ RA is the axis that follows the sky, DEC is the other one.
 | New RA motor + Power or Saddle | Yes | Wires of these kits are tied to [this motor](quiet/motor.md#replace-the-ra-motor) |
 | Damping + Power or Homing | In part | [Smaller patches](quiet/damping.md#c-damping-option), none on the bottom plate |
 | Counterweight + any kit | Yes | Its plate goes on last and comes off first |
-| Polar Base + any kit | Yes, one doubt | It takes the v2.0 flange and the one of the Power kit. Room for the Counterweight kit: not checked |
+| Polar Base Light + any kit | Yes, two doubts | With the flange of the Power kit, [about 1 mm is free](polar-base-light/README.md#will-it-fit) beside its cable arm. Room for the Counterweight kit: not checked |
 
 **Two optional boards,** also prototypes. [IN1 plug](power/in1-plug.md), for the Power kit: a 12 V plug that cannot go in the wrong way. [Link board](saddle/link-board.md), for the Saddle and Homing kits: both USB sockets stay usable, and the home sensors get plugs.
 
 All the wires: [wiring diagram](wiring/README.md). All the parts: [FreeCAD](../freecad/README.md).
+
+## For a larger mount, one day
+
+The first [Polar Base](polar-base/README.md) weighs 2.7 kg and costs about 630 EUR by hand, 810 EUR with motors (estimates). That is too much for a light mount like v2.0, so it is no longer in the list above. It stays in the project, with all its files, as a study for a larger HEMY v3. No such mount exists.
 
 ## If you want to be the first
 

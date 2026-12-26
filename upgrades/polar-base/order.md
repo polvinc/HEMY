@@ -2,6 +2,9 @@
 
 [All upgrades](../README.md) · [Polar Base](README.md) · **Order** · [Build](build.md) · [Use](use.md) · [Motors, an option](motors/README.md) · [Other options](options.md) · [KStars](kstars.md)
 
+> [!NOTE]
+> **Not the base for a HEMY v2.0.** It is almost as big as the mount itself, and expensive. For v2.0, take the [Polar Base Light](../polar-base-light/order.md). This one stays here as a study for a larger mount, a possible HEMY v3, which does not exist.
+
 > [!IMPORTANT]
 > <!-- same: untested -->
 > **Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.

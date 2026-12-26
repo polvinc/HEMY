@@ -13,6 +13,8 @@ You do not need this folder to build a mount. **To order parts, use the [order p
 | `HEMY Polar Base - NOT BUILT.FCStd` | The [Polar Base](../upgrades/polar-base/README.md) alone | No |
 | `HEMY v2.0 mount with the 5 kits, on the Polar Base - NOT BUILT.FCStd` | Everything together | No |
 
+The Polar Base in these files is the large one, now a study for a later mount. The [Polar Base Light](../upgrades/polar-base-light/README.md), made for v2.0, is not in FreeCAD yet: see its [STEP file](../upgrades/polar-base-light/README.md#files).
+
 <img src="pictures/four-files.png" width="900" alt="The four files: the mount v2.0, built; the mount with the five kits in colour, not built; the Polar Base with its controller box, not built; all of them together, not built">
 
 1. Download the whole project, or the whole `freecad` folder. Do not move a file inside it: the assemblies look for their parts at their place.

@@ -13,7 +13,8 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - **Homing kit:** an optical home sensor on each axis, so that the mount finds its home position by itself. It needs the Power and Saddle kits. Tried in a simulator only.
   - **Counterweight kit:** a counterweight of 5 kg at most, on a bar held by one machined plate that is bolted from outside over the bottom plate. It halves the torque on the RA axis, but the telescope alone must still stay below 20 N·m. It needs no other kit.
   - The kits do **not** raise the payload of the mount. The Power and Saddle kits accept 15 V at most, never 19 V.
-- Design of **the Polar Base:** a new [alt/az base](upgrades/polar-base/README.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
+- Design of **the Polar Base Light:** a small [alt/az base](upgrades/polar-base-light/README.md) for v2.0. 1.0 kg, seven machined parts in aluminium without any tight fit, latitude 20 to 65°, azimuth ± 6°. About 160 to 180 EUR with the low-price offer of a web shop, 330 EUR without it (estimates). Nobody has built or tested it.
+- Design of **the Polar Base,** now kept as a study for a larger mount: it is too big and too expensive for v2.0. A new [alt/az base](upgrades/polar-base/README.md) for polar alignment, by hand or with a motor kit. Nobody has built or tested it.
   - Latitude 20 to 65°, azimuth ± 8°, about 39 arcmin per turn of the wheel. It takes the v2.0 flange and the new flange.
   - Nine machined parts, with STEP files and drawings, printed parts, and the source of the 3D model.
   - [Controller guide](upgrades/polar-base/motors/README.md) for the two motors, and [options](upgrades/polar-base/options.md): adapter for Sky-Watcher tripods, Vixen clamp for 10 kg at most, azimuth nut and cross pin made at home from bar without a lathe.
