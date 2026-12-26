@@ -37,9 +37,9 @@ Nobody has built this base yet, so the time is not known. Read each step to the 
    | 36 to 43° | 104 mm | PL-P05, short | **4 flats** |
    | 20 to 36° | 122 mm | PL-P06, long | **4 flats** |
 
-   A flat is one side of the hexagon: a sixth of a turn. **Never fit a longer rod:** its tip would reach the tripod before the stop.
+   A flat is one side of the hexagon: a sixth of a turn. **Never fit a longer rod:** its tip would reach the tripod before the stop. Cut it to the length of the table, or up to 0.5 mm shorter.
 2. **Rub three faces flat:** the underside of PL-B02 (the side with the counterbores), the plain large face of PL-B04, and the face of PL-B01 round its boss. For the first two, lay the paper on the glass and move the part on it until it is marked all over. For PL-B01, stick the paper on a small flat block. Then wash off all the dust. This is the cheapest way to a stiff base.
-3. **Cut the PTFE cloth PL-H13.** Lay PL-B02 on it as a pattern. Mark the outline, the large hole, and every other hole and slot, and cut them. Then lay the cloth on PL-B01 and cut off what hangs over: PL-B02 is 1 mm wider on each side and 8 mm longer at the north end. Cut also one small disc of 18 mm with a hole of 7 mm.
+3. **Cut the PTFE cloth PL-H13.** Lay PL-B02 on it as a pattern. Mark the outline, the large hole, and every other hole and slot, and cut them. Then lay the cloth on PL-B01 and cut off what hangs over: PL-B02 is 1 mm wider on each side and 8 mm longer at the north end. Cut also **four small discs of 18 mm with a hole of 7 mm:** three for the hold-down screws, one for the altitude wheel.
 4. **Glue the nut PL-H01** into the hexagon pocket of PL-B01, two drops. Screw it on an oiled 3/8" screw while the glue sets.
 5. **Fit the ring PL-P03.** It must go over the boss and into the bore of PL-B02, turn by hand, and have no play. If not, print it again 0.05 mm larger or smaller.
 
@@ -61,8 +61,8 @@ Nobody has built this base yet, so the time is not known. Read each step to the 
    **These six screws matter most.** The cone screws try to turn the cheeks over all the time.
 2. **Azimuth screw,** on the west cheek (left when you look toward the pole). From outside: PL-H18 with a needle bearing PL-H15 between its two washers, greased, through the 7 mm hole. Inside: the second needle bearing between its two washers, two springs, the self-locking nut PL-H16. Turn the nut until the springs just touch, then **2 flats** more. The screw must turn easily by hand. Screw the rod end PL-H09 on it by about 7 mm.
 3. **Tripod plate.** Ring PL-P03 on the boss, cloth on the plate, then the unit with the cheeks. The heads of the foot screws must not touch the cloth.
-4. **Hold-down screws.** On each: large washer PL-H04, six springs, one washer PL-H11, screw. The hexagon head PL-H19 goes to the **north** place, away from the azimuth screw: later no key fits there. Turn each screw until the springs just touch, then **0.4 turn** (a little more than two flats).
-5. **Settle it.** Turn the plate from stop to stop 20 times by hand. Loosen the three screws and set them again, now with medium thread lock. When the [friction](#measure-the-friction) is right, make **one paint line across each screw, its washers and the plate.**
+4. **Hold-down screws.** On each: one small disc of PTFE cloth on the plate, large washer PL-H04, six springs, one washer PL-H11, screw. **Never forget the three discs:** these washers do not turn with the plate, and steel on aluminium would make the knob about twice as hard. The hexagon head PL-H19 goes to the **north** place, away from the azimuth screw: later no key fits there. Turn each screw until the springs just touch, then **0.4 turn** (a little more than two flats).
+5. **Settle it.** Turn the plate from stop to stop 20 times by hand. Loosen the three screws and set them again, still without thread lock. When the [friction](#measure-the-friction) is right, take out one screw at a time, put medium thread lock on it, and set it again by the same number of flats. Then **one paint line across each screw, its washers and the plate.**
 
 ### Measure the friction
 
@@ -71,7 +71,7 @@ Do this before the rod end is fixed. Nobody has measured this value yet, and it 
 1. Hold PL-B01 in a vice with soft jaws, or fix it on the tripod.
 2. Clamp the flat bar on the cheeks. Pull with the luggage scale 0.5 m from the centre, square to the bar.
 3. **It must read at least 14 N (1.4 kg)** before the plate moves: that is 7 N·m, a gust of 30 km/h on a large tube.
-4. Less? Turn the three hold-down screws by 0.1 turn more and measure again. **Never more than 0.5 turn in all.** More than 30 N? The knob will be hard to turn: clean the cloth and look for a high spot.
+4. We expect 18 to 37 N (calculated, for a friction of 0.06 to 0.12). Less than 14 N? Turn the three hold-down screws by 0.1 turn more and measure again. **Never more than 0.5 turn in all.** More than 40 N? The knob will be hard to turn: look for a disc that is missing, clean the cloth, and look for a high spot.
 
 Then fix the rod end: two washers PL-H11 under the ball, one on top, screw PL-H02, medium thread lock, 8 N·m. Paint line across this screw, its washer and the ball.
 
@@ -81,8 +81,9 @@ Glue the knob PL-P02 on its head, thin neck toward the cheek. No glue on the bea
 
 ## Altitude, steps 6 to 9
 
-6. **Yoke PL-B05** between the cheeks, thick side down, slanted edges down. Two cone screws, **0.7 N·m** only. Thin nuts, paint.
-7. **Rod in the bar.** Screw the rod PL-H14 into the bar PL-B06 until it is flush on top. Medium thread lock. Lock the two spare nuts PL-H10 against each other lower down on the rod, and hold them with a spanner: they keep the rod from turning. Tighten one nut PL-H10 under the bar, 8 N·m. Take the two spare nuts off again. Paint line across rod, nut and bar. If your latitude needs a sleeve: first one washer PL-H11 against this nut, then the sleeve. **Never the sleeve without the washer:** the nut would crush it.
+6. **Yoke PL-B05** between the cheeks, thick side down, slanted edges down. Two cone screws, **0.7 N·m** only. Thin nuts at 6 N·m. **No paint yet:** you set them again in step 11.
+7. **Rod in the bar.** Screw the rod PL-H14 into the bar PL-B06 until it is flush on top. Medium thread lock. Lock the two spare nuts PL-H10 against each other lower down on the rod, and hold them with a spanner: they keep the rod from turning. Tighten one nut PL-H10 under the bar, **6 N·m, not more:** it presses on the bare aluminium. Take the two spare nuts off again. Paint line across rod, nut and bar.
+   **The telescope hangs on this thread.** If the nut gets loose, the rod can turn with the wheel and come out of the bar, and the altitude moves as if nothing were wrong. So the end of the rod must always stay flush with the top of the bar. If your latitude needs a sleeve: first one washer PL-H11 against this nut, then the sleeve. **Never the sleeve without the washer:** the nut would crush it.
 8. **Wheel in the window of the yoke.** From the floor to the ceiling:
 
    | | Part |
@@ -108,7 +109,9 @@ Without the mount. Put the tilt plate between the cheeks: two cone screws at the
 
 **Load test.** Base on its tripod, over a soft floor, **nobody below.** Take PL-B04 out once more: in the closed base, no key reaches its six holes. On the bench, bolt a strong plate on these holes, with M5 screws from below that are long enough for your plate, and nuts on top (not in the parts list). Put PL-B04 back between the cheeks. Fix 1.5 times the weight of your telescope and mount on it. Move slowly through the whole range. Take the weight off, then look at every screw and every paint line.
 
-**This test is weaker than real use:** the weight sits almost above the base, and a real telescope hangs to the side. Ask the person who checks the design for a stronger one.
+**This test is weaker than real use:** the weight sits almost above the base, and a real telescope hangs to the side. So do a second one.
+
+**Side test, our proposal:** let the person who checks the design decide on it. Bolt a strong bar on the plate and hang a weight on it, 0.6 m from the centre: **7.6 kg give 45 N·m,** 1.5 times what a telescope of 10.7 kg gives to the side. Ten minutes on each of the four sides, nobody below. Read a dial gauge on the plate, 300 mm from the pivot, before and after: it must come back to within 0.03 mm. With the weight on, a gauge held on the tripod plate should show 0.3 to 0.4 mm. More than 0.45 mm means less than 30 000 N·m/rad: stop, and look for the reason. Then the feeler gauge of 0.05 mm must still not go under the feet of the cheeks.
 
 ## The mount, steps 10 to 12
 
@@ -116,7 +119,9 @@ Telescope off, supply unplugged. Lay the mount on something soft.
 
 10. **Tilt plate on the mount, on the bench.** Take the Vixen plate off the mount flange and keep it. Take PL-B04 out of the base. Rubbed face on the flange, **pivot end toward the bottom plate of the mount,** fork toward the saddle side. Six screws PL-H05, crosswise, **5.5 N·m**, medium thread lock, paint marks. They go 6.5 mm into the flange. **Never use longer ones.** With the flange of the Power kit, the side engraved `DOWN` is the pivot side.
     The six holes also fit after half a turn: that is wrong.
-11. **Mount on the base.** A second person holds the mount. Pivot end between the cheeks, two cone screws, **1.5 N·m**. Then lift the bar PL-B06 into the fork, two cone screws, **1.5 N·m**. Thin nuts at 6 N·m, paint lines. The nuts at the bar are easy to reach at 48° or less.
+11. **Mount on the base.** A second person holds the mount. Pivot end between the cheeks, two cone screws, **1.5 N·m**. Then lift the bar PL-B06 into the fork, two cone screws, **1.5 N·m**. Thin nuts at 6 N·m. The nuts at the bar are easy to reach at 48° or less.
+    **Then set the two cone screws of the yoke again:** the pivot screws have pushed the cheeks apart, and the yoke screws can lose up to half of their force (calculated). Loosen their thin nuts, screws at 0.7 N·m, thin nuts at 6 N·m. Now the paint lines on all six.
+    **Last check:** a feeler gauge of 0.05 mm must not go under the feet of the cheeks, on their inner side.
 12. Look at every paint line. Move the base through its whole range, and look at the cables. **Somebody holds the mount all the time:** on the bench it tips over by itself.
 
 ## On the tripod
@@ -124,7 +129,7 @@ Telescope off, supply unplugged. Lay the mount on something soft.
 The base stays on the mount. You put both on the tripod together, telescope off.
 
 > [!WARNING]
-> **A second person holds the mount until the 3/8" centre screw is tight.** Up to about 48° of latitude, mount and base do not stand alone: they tip over toward the pole (calculated).
+> **A second person holds the mount until the 3/8" centre screw is tight.** Mount and base do not stand alone: they tip over toward the pole, up to about 48° of latitude with RA at its home position, and up to 57° with RA turned to the side (calculated).
 
 1. **One tripod leg away from the pole,** so a gap between two legs toward the pole. Legs fully spread and pulled out. Level the head. With the [Counterweight kit](../counterweight/README.md), its guide asks for the opposite: the two together were not checked.
 2. Azimuth screw to the south. Tighten the 3/8" centre screw **with a key,** about 12 N·m. Add the three M6 screws if your tripod has the holes, 5 N·m each.

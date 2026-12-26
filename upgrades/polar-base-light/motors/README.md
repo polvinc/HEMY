@@ -69,7 +69,7 @@ Friction is assumed. For motors of 0.42 N·m at 1.5 A.
 |---|---|---|
 | Ratio | 4.6 | 3.0 |
 | Current | 1.2 A | 0.7 A |
-| Torque in hand, worst case | 1.45 times what the wheel needs (35°, gust of 30 km/h) | 1.6 times |
+| Torque in hand, worst case | 1.45 times what the wheel needs (35°, gust of 30 km/h) | 1.1 times, with the most friction that we expect. 2.5 times with the least |
 | Fastest move | 9 arcmin per second | 27 arcmin per second |
 | One full motor step | 3 arcsec | 9 arcsec |
 | Soft limits of the firmware | rod of 104 mm: 35.6 to 50.3°. Rod of 122 mm: 20.2 to 38.1° | ± 5.5° |
@@ -84,9 +84,9 @@ Force on the teeth, all of it on the tip of **one** tooth, and a sharp corner at
 
 | | At the root of a tooth | Strength divided by stress |
 |---|---|---|
-| Telescope on, no wind, 48° | 12 MPa | 3.8 |
-| Worst latitude, gust of 30 km/h | 18 MPa | 2.5 |
-| **Motor blocked at a stop,** 0.45 N·m at 1.2 A | 40 MPa | **1.1** |
+| Telescope on, no wind, 48° | 13 MPa | 3.6 |
+| Worst latitude, gust of 30 km/h | 19 MPa | 2.3 |
+| **Motor blocked at a stop,** 0.45 N·m at 1.2 A | 43 MPa | **1.1** |
 
 So the teeth hold in normal use, and a blocked motor brings them close to their limit. That is why you look at them after each stall. The wear stays small: 1° of altitude is about 1.3 turns of the wheel. Nothing is measured.
 
@@ -99,7 +99,8 @@ So the teeth hold in normal use, and a blocked motor brings them close to their 
 1. **Nobody has built it.** Print the pinion PL-P07 and turn it on the wheel PL-P01 by hand before you buy the motors.
 2. **The gear is open.** Dust and wear were not studied.
 3. **The azimuth belt has no spring.** The azimuth screw leans by up to 1.6° when the base turns, so the belt is not equally tight everywhere. That is why you [set it at one end](build.md#azimuth-motor), never in the middle.
-4. **Dew.** The plugs of the motors are not made for it. Cover them.
+4. **The azimuth motor has little torque in hand** if the plate rubs hard. [Measure this friction](../build.md#measure-the-friction): above 40 N on the scale, do not add the motor.
+5. **Dew.** The plugs of the motors are not made for it. Cover them.
 5. **The heat of the drivers** at 1.2 A, without a fan, was not measured. A [test](build.md#first-power-up-motors-on-the-table) decides if you need one.
 6. **The rod end screw PL-H02** can slip by a few hundredths of a millimetre when the azimuth motor stalls (calculated). Look at its paint line.
 7. **The bracket of the azimuth motor** is held by two screws on plastic. Tighten them again after one day.

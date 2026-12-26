@@ -10,7 +10,7 @@ import model as m
 import motors as k
 import params as p
 
-WIDTH, STRENGTH, CORNER = 11.0, 45.0, 1.5      # mm of teeth in contact (the wheel is 11.3 mm thick), MPa, corner at the root
+WIDTH, STRENGTH, CORNER = 10.3, 45.0, 1.5      # mm of teeth in contact (wheel of 11.3 mm, less its chamfer), MPa, corner at the root
 
 
 def root_stress(z, x, force, width):

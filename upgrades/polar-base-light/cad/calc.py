@@ -69,7 +69,7 @@ def preload(flats):
 
 def knob_torque(moment):
     """N.m at the azimuth knob to turn the plate against the friction moment N.m; needle bearings on both sides of the cheek, springs under
-    the lock nut. With plain steel washers in place of the bearings it would be about three times more"""
+    the lock nut. With plain steel washers in place of the bearings it would be about four times more"""
     f = 1000 * moment / abs(p.Y_AZ)
     pre = p.spring_force("12.5x6.2x0.7", p.S_SPR_AZ)
     return (f * R2 * math.tan(RHO + LEAD) + (f + 2 * pre) * 0.004 * 6.5) / 1000
@@ -115,6 +115,11 @@ def ring(N, mx, my, pts, dA):
 def hold_force(s):
     """one hold-down screw: 3 nested pairs of disc springs in series, each pressed s mm"""
     return 2 * p.spring_force("12.5x6.2x0.7", s)
+
+
+def washer_face(pre):
+    """N.m per unit of friction on top of the azimuth plate: the three large washers do not turn with it. A disc of PTFE cloth lies under each"""
+    return sum(math.hypot(x, y) for x, y in p.HOLD) * pre / 1000
 
 
 def ring_table(pre=800.0, gust=GUST):
@@ -165,12 +170,23 @@ if __name__ == "__main__":
     print(f"hold-down springs: 3 screws, {h:.0f} N each")
     res, area = ring_table(h)
     print(f"ring area {area:.0f} mm2")
+    top = washer_face(h)
     for lat, (fr, q, name, ha), mf in res:
-        print(f"{lat:3d}  worst: {100*fr:.0f} % of the ring still pressed, peak {q:.1f} MPa ({name}, RA {ha}); friction x radius {mf:.0f} N.m per unit of friction: {0.06*mf:.1f} to {0.12*mf:.1f} N.m, screw {1000*0.06*mf/abs(p.Y_AZ):.0f} to {1000*0.12*mf/abs(p.Y_AZ):.0f} N, knob {knob_torque(0.06*mf):.2f} to {knob_torque(0.12*mf):.2f} N.m")
-    print("the cones bend B02 a little: it then rests on its two sides, and the friction moment grows by up to 1.5 (review, beam model)")
+        print(f"{lat:3d}  worst: {100*fr:.0f} % of the ring still pressed, peak {q:.1f} MPa ({name}, RA {ha}), for stiff plates")
+    mf = res[0][2]
+    print(f"friction x radius, N.m per unit of friction: {mf:.0f} below the plate, {top:.0f} above it, under the three large washers")
+    print("the cones bend B02 a little: it then rests on its two sides, and the friction below it grows by up to 1.5 (review, beam model)")
+    for mu in (0.06, 0.08, 0.12):
+        a, b = mu * (mf + top), mu * (1.5 * mf + top)
+        print(f"  friction {mu}: holds {a:.1f} N.m, {b:.1f} with the plate bent: {a/GUST:.1f} times the gust, {2*a:.0f} to {2*b:.0f} N on the scale at 0.5 m; screw {1000*a/abs(p.Y_AZ):.0f} to {1000*b/abs(p.Y_AZ):.0f} N, knob {knob_torque(a):.2f} to {knob_torque(b):.2f} N.m")
+    pre = 2 * p.spring_force("12.5x6.2x0.7", p.S_SPR_AZ)
+    f = 1000 * 0.08 * (mf + top) / abs(p.Y_AZ)
+    print(f"  the knob with steel washers in place of the needle bearings, friction 0.08: {(f * R2 * math.tan(RHO + LEAD) + (f + pre) * MU_STEEL * 4.6) / 1000:.2f} in place of {knob_torque(0.08 * (mf + top)):.2f} N.m")
     # accident: 200 N at the end of the tube = 150 N.m on any axis
     print("accident 150 N.m:")
     for lat in (20, 48, 65):
         L, arm, *_ = p.strut(lat)
         f = 150000 / arm
-        print(f"  lat {lat}: altitude: screw {f:.0f} N = {f/20.1:.0f} MPa on 20.1 mm2 (8.8: 640), Euler {math.pi**2*206000*math.pi/64*5.06**4/L**2:.0f} N; side: cone {150000/70+85:.0f} N; hold-down opens at about {3*h*28/1000:.0f} N.m")
+        f += max(abs(v) for v in strut_forces(lat, 0))                 # the weight of the telescope is there as well
+        side = 150000 / (2 * p.X_TILT) + cone_loads(lat, 0)
+        print(f"  lat {lat}: altitude: screw {f:.0f} N = {f/20.1:.0f} MPa on 20.1 mm2 (8.8: 640), Euler {math.pi**2*206000*math.pi/64*4.773**4/L**2:.0f} N; side: cone {side:.0f} N; hold-down opens at about {3*h*28/1000:.0f} N.m (rough: 3 screws x 28 mm)")

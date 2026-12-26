@@ -57,7 +57,7 @@ The same mount on both bases, at the same scale.
 
 <img src="pictures/section.png" width="900" alt="Section of the base with the name of each part">
 
-- **Altitude.** The tilt plate turns on two screws with a cone point, near the ground. At the other end, it hangs on a threaded rod that does not turn. The blue wheel holds two ordinary nuts and sits in the window of the yoke, on a needle bearing. Disc springs push the two nuts apart: they take out the play of the thread and of the bearing, in both directions.
+- **Altitude.** The tilt plate turns on two screws with a cone point, near the ground. At the other end, it hangs on a threaded rod that does not turn. The blue wheel holds two ordinary nuts and sits in the window of the yoke, on a needle bearing. Disc springs push the upper nut down. It takes the rod with it, and the rod presses the lower nut on the bearing: the play of the thread and of the bearing is gone, in both directions.
 - **Azimuth.** The azimuth plate slides on PTFE cloth. Three screws with disc springs press it down. An M6 screw with a blue knob pushes it round, through a standard rod end. A needle bearing on each side of the cheek keeps the knob light.
 - **Play.** No part has a tight fit. Cone points, springs and one printed ring take out the play. So any shop can make the parts.
 
@@ -113,18 +113,22 @@ In EUR for **one set by hand**. The [motor kit](motors/README.md) is extra: abou
 | Latitude, from stop to stop | rod of 122 mm: 18.8 to 39.3°. Rod of 104 mm: 34.4 to 51.5°. Rod of 86 mm: 48.7 to 66.0° |
 | Azimuth, stops | about ± 6.5° |
 | Force on the altitude wheel | 0.5 to 0.7 N·m, with telescope |
-| Force on the azimuth knob | 0.1 to 0.25 N·m, about 7 to 16 N at its rim |
-| How far the aim moves for 1 N·m on the telescope | in altitude, about 5 arcsec at 48° and 5.5 to 7 at 20°. To the side, about 4 to 6.5. For comparison, the reducers of the mount move by 13 to 21 |
-| Push of 200 N at the end of the tube (150 N·m) | parts bend, nothing comes off. The azimuth plate lifts on its springs from about 67 N·m |
+| Force on the azimuth knob | 0.15 to 0.35 N·m, about 10 to 24 N at its rim |
+| How far the aim moves for 1 N·m on the telescope | in altitude, about 5 arcsec at 48° and 5.5 to 7 at 20°. To the side, about 4 to 6.5. For comparison, a reducer of the same size moves by 13 to 21, by the catalogue of another make: ours is not measured |
+| How far the aim moves when the telescope changes sides | 1 to 2 arcmin to each side, with 10.7 kg at 48° |
+| Push of 200 N at the end of the tube (150 N·m) | parts bend, and nothing should come off: an estimate, with little margin at the feet of the cheeks. Take the base apart and check it after that. The azimuth plate starts to lift on its springs at about 75 N·m |
 
 ## Known weak points
 
-1. **Azimuth has a small dead zone.** The M6 thread of the azimuth screw has play: 1 to 14 arcmin. Inside it, only the friction of the azimuth plate holds the aim. So always finish in the same direction, and [measure this friction](build.md#measure-the-friction) once.
-2. **The friction of the PTFE cloth is assumed,** not measured: 0.06 to 0.12.
+1. **Azimuth has a dead zone.** The M6 thread of the azimuth screw has play: 1 to 14 arcmin. The rod end can roll a little as well: 5 arcmin at most. Inside it, only the friction of the azimuth plate holds the aim. So always finish in the same direction, and [measure this friction](build.md#measure-the-friction) once.
+2. **The friction of the PTFE cloth is assumed,** not measured: 0.06 to 0.12. With it, the azimuth holds 9 to 18 N·m. Our design gust is 7 N·m.
 3. **One rod for each 15° of latitude.** To change it, telescope and mount must come off.
 4. **The six cone screws are held by thin nuts.** If a nut gets loose, the play comes back. Paint marks show it.
-5. **Less stiff than our goal** of 50 000 N·m/rad in altitude: about 40 000 at 48°, 30 000 to 37 000 at 20°. Flat faces matter most: [rub them](build.md#work-at-home).
-6. **The key does not reach the six mount screws** when the base is closed. The base stays on the mount.
+5. **Less stiff than our goal** of 50 000 N·m/rad in each direction: about 40 000 in altitude and 35 000 to 37 000 to the side at 48°, 30 000 to 37 000 in altitude at 20°. Flat faces matter most: [rub them](build.md#work-at-home).
+6. **The key does not reach the six mount screws** when the base is closed. The base stays on the mount. The six foot screws of the cheeks are hidden too: you check them with a feeler gauge.
+7. **The telescope hangs on one M6 rod,** screwed 11 mm into the bar and locked by one nut. The force is small (at most 401 N: 20 MPa, about 150 with the bending, for a limit of 640), but nothing takes over if the rod comes out. So the end of the rod is on the [check list](use.md#care). A cross pin through bar and rod would remove this risk. It is not drawn: the person who checks the design should say if it is needed.
+8. **The azimuth screw has no swivel in the cheek.** It leans by up to 1.5° at the ends of the range, and 2.8 mm of its thread are left in the rod end at the east stop. There this screw bends: 400 to 600 MPa by a rough hand estimate if the plate rubs a lot, for a limit of 640. So work near the middle, and turn the tripod for the rest.
+9. **Azimuth is coarser than our goal** of 60 arcmin for one turn: 86.
 
 ## Files
 

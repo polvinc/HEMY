@@ -100,7 +100,7 @@ One piece of each STL file, printed as it lies, without support. PETG or ASA, 5 
 
 ## 4. Shops
 
-Search for the exact size: no shop link is known. Prices are estimates in EUR with French VAT, read on 26 December 2026 for most of the parts, for the pieces used. All steel screws in class 8.8 or higher.
+Search for the exact size: no shop link is known. Prices are estimates in EUR with French VAT, read on 26 December 2026 for most of the parts, for the pieces used. All steel screws in class 8.8 or higher, zinc-plated if you can choose: they get dew. **But not the cone screws PL-H07:** black, or stainless. A hard screw can crack after electroplating.
 
 **Bearing shop (seen at 123roulement)**
 
@@ -135,7 +135,7 @@ Search for the exact size: no shop link is known. Prices are estimates in EUR wi
 
 | Ref | Buy | Part, exact size | Where it goes | EUR |
 |---|---|---|---|---|
-| PL-H13 | 1 | Glass cloth coated with PTFE, 0.11 to 0.13 mm thick, 100 × 80 mm or more: a baking sheet or a heat-press sheet | Between PL-B01 and PL-B02, and under the ceiling of the yoke | 8 |
+| PL-H13 | 1 | Glass cloth coated with PTFE, 0.11 to 0.13 mm thick, 120 × 100 mm or more: a baking sheet or a heat-press sheet | Between PL-B01 and PL-B02, and four small discs: under the three hold-down washers, and under the ceiling of the yoke | 8 |
 | PL-H20 | - | Medium thread lock (8.3), grease, glue for PETG on steel, paint pen, 40 g of filament | - | 10 |
 
 **Sum: about 76 EUR,** with 14 EUR for the shipping of two small orders.

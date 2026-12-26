@@ -34,10 +34,12 @@ if __name__ == "__main__":
             f = [screw_force(t, mu, c.preload(3)) for mu in (0.12, 0.08)]
             print(f"      stall at {i} A: {f[0]:.0f} to {f[1]:.0f} N in the rod, {f[1] / 20.1:.0f} MPa at most (class 8.8: 640)")
     print("AZIMUTH, belt", f"{R_AZ:.1f}")
+    low, up = c.ring_table(c.hold_force(p.S_SPR_HOLD))[0][0][2], c.washer_face(c.hold_force(p.S_SPR_HOLD))
+    FR = 0.06 * (low + up), 0.12 * (low + up), 0.12 * (1.5 * low + up)        # least, most, most with the plate bent by the cones
     for name, (T, I) in MOTORS.items():
-        need = [c.knob_torque(q) for q in (5.2, 10.3, 15.5)]
+        need = [c.knob_torque(q) for q in FR]
         s = [T * i / I * R_AZ for i in I_AZ]
-        print(f"  {name}: knob {need[0]:.2f} / {need[1]:.2f} / {need[2]:.2f} N.m for a plate friction of 5.2 / 10.3 / 15.5 N.m; margin at {I_AZ[0]} A " + " / ".join(f"{T * I_AZ[0] / I * USABLE * R_AZ * ETA_BELT / n:.1f}" for n in need))
+        print(f"  {name}: knob {need[0]:.2f} / {need[1]:.2f} / {need[2]:.2f} N.m for a plate friction of {FR[0]:.0f} / {FR[1]:.0f} / {FR[2]:.0f} N.m; margin at {I_AZ[0]} A " + " / ".join(f"{T * I_AZ[0] / I * USABLE * R_AZ * ETA_BELT / n:.1f}" for n in need))
         for i, t in zip(I_AZ, s):
             f = [screw_force(t, mu, p.spring_force('12.5x6.2x0.7', p.S_SPR_AZ), two=False) for mu in (0.12, 0.08)]
             grip = [mu * 8000 / (0.2 * 6) for mu in (0.12, 0.15)]           # screw PL-H02 of the rod end, 8 N.m, friction under the ball assumed

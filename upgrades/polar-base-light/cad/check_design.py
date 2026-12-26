@@ -34,6 +34,10 @@ if __name__ == "__main__":
     # stack of the altitude wheel with free springs
     free = p.WIN - (p.H_PACK + p.H6 + (p.Z_WHEEL[1] - p.H6 + 0.1) + p.H6 + p.N_SPR_ALT * 1.0 + p.H_WASH + p.T_FILM)
     ok("room in the window of the yoke with free springs, mm", free, 0.5)
+    # lower rim of the wheel (chamfer 1 mm) against the corners R3 of the window, wheel resting on its nut: 0.2 mm lower than drawn
+    cx, cw, w0 = p.YK["win"] - 3.0, p.YK["floor"][1] + 3.0, p.YK["floor"][1] + p.H_PACK + 0.3 + p.Z_WHEEL[0] - 0.2
+    rim = [(p.R_WHEEL - 1.0 + i / 20, w0 + i / 20) for i in range(21)]
+    ok("altitude wheel: from its rim to the corner of the window, mm", min(3.0 - math.hypot(max(x - cx, 0), max(cw - w, 0)) for x, w in rim), 0.3)
     # stops of the three rods
     L = lambda a: p.strut(a)[0]
     for l, a, b, s in p.RODS:
@@ -59,6 +63,9 @@ if __name__ == "__main__":
     # preload against the largest pull with a gust
     for lat in c.LATS:
         ok(f"lat {lat}: altitude preload / largest pull with gust", -c.preload(3 if lat >= 43 else 4) / c.strut_forces(lat)[2], 1.25)
+    # friction of the azimuth plate, both faces, at the lowest friction assumed, against a gust
+    low, up = c.ring_table(c.hold_force(p.S_SPR_HOLD))[0][0][2], c.washer_face(c.hold_force(p.S_SPR_HOLD))
+    ok("azimuth: friction of both faces at 0.06 / gust", 0.06 * (low + up) / c.GUST, 1.25)
     # hole to edge in the tripod plate
     b1 = m.b01()
     out = max(b1.faces().filter_by(bd.Axis.Z).sort_by(bd.Axis.Z)[0:1], key=lambda f: f.area).outer_wire()

@@ -237,9 +237,10 @@ TEETH = True      # False: plain cylinders in place of the teeth, for the quick 
 
 def p01():
     """Altitude wheel, z = 0 just above the bearing and its washer. Nut 1 sits in the hexagon, from below. Twelve pilot holes for the clip.
-    46 gear teeth: grip by hand, and gear for the motor kit"""
+    46 gear teeth: grip by hand, and gear for the motor kit. Chamfer of 1 mm on the lower rim: the corners R3 of the window are close"""
     z0, z1 = p.Z_WHEEL
     s = prism(gear_pts(p.GEAR["zw"], p.GEAR["xw"]), z0, z1) if TEETH else cyl(2 * p.R_WHEEL, z0, z1)
+    s -= cyl(2 * p.R_WHEEL + 4, z0, z0 + 1.0) - bd.Pos(0, 0, z0 + 0.5) * bd.Cone(p.R_WHEEL - 1.0, p.R_WHEEL, 1.0)   # clear of the corners of the window
     s -= cyl(p.AXK[1] + 2.0, z0 - 1, 0)
     s -= hexa(p.AF6 + 0.2, -1, p.H6 - 0.1)
     s -= cyl(7.0, -9, 30)
@@ -359,6 +360,7 @@ def assembly(lat=48.0, az=0.0, mount=False, only=None):
     # hold-down screws (fixed to B01)
     for i, (x, y) in enumerate(p.HOLD):
         z = p.Z2 + p.T_FILM
+        add(cyl(18, p.Z2, z, x, y) - cyl(7.0, 0, 60, x, y), "#7a6a52", "fixed", f"PL-H13 PTFE disc hold-down no {i+1}")
         w = cyl(18, z, z + 1.6, x, y) - cyl(6.4, 0, 60, x, y)
         add(w, ST, "fixed", f"PL-H04 Washer 18 x 1.6 no {i+1}")
         hs = 5.1 - 3 * p.S_SPR_HOLD
