@@ -19,7 +19,7 @@ The same mount on both bases, at the same scale.
 | | Polar Base Light | [Polar Base](../polar-base/README.md) |
 |---|---|---|
 | Weight, without motors | **1.05 kg** | 2.7 kg |
-| Size at 48°, without the mount | 120 × 124 × 112 mm | 136 × 172 × 147 mm |
+| Size at 48°, without the mount | 120 × 123 × 112 mm | 136 × 172 × 147 mm |
 | Tripod to the middle of the mount flange, at 48° | **71 mm** | 110 mm |
 | Machined parts | 7, all in aluminium, no tight fit | 9, three of them in brass, with tight fits |
 | Price for one set, estimated | **about 340 EUR**, or 170 to 190 EUR if a [monthly offer](#price) takes the parts | about 630 EUR |
@@ -38,7 +38,7 @@ The same mount on both bases, at the same scale.
 | **You get** | A wedge with two fine screws. Springs hold the aim all the time: there is no brake, and nothing to tighten when the pole is found |
 | **It is not** | a way to carry more weight. Nobody has made one |
 | **You take off** | The Vixen plate under the mount. Keep it. The mount stays closed |
-| **You add** | 7 machined parts, 5 printed parts, screws, springs, three needle bearings and a rod end |
+| **You add** | 7 machined parts, 6 printed parts, screws, springs, three needle bearings and a rod end |
 | **Fits with** | The v2.0 flange. The flange of the Power kit, with [one thing to check](#will-it-fit). Counterweight kit: not checked |
 | **Work** | Medium (our judgement): a hacksaw, a file, a torque wrench, 12 steps, three checks |
 
@@ -120,7 +120,7 @@ In EUR for **one set by hand**. The [motor kit](motors/README.md) is extra: abou
 
 ## Known weak points
 
-1. **Azimuth has a dead zone.** The M6 thread of the azimuth screw has play: 1 to 14 arcmin. The rod end can roll a little as well: 5 arcmin at most. Inside it, only the friction of the azimuth plate holds the aim. So always finish in the same direction, and [measure this friction](build.md#measure-the-friction) once.
+1. **Azimuth has a dead zone.** When the knob changes direction, the base does not follow at once: about 16 arcmin are lost, 31 at worst. The [table](cad/README.md#play-of-the-azimuth-screw) shows where they come from: the M6 thread first, then the screw that bends, the ball of the rod end and the centre ring. The rod end could also roll round its screw: the small ring PL-P15 stops that. So always finish in the same direction. After the last move, only the friction of the azimuth plate holds the aim: [measure it](build.md#measure-the-friction) once.
 2. **The friction of the PTFE cloth is assumed,** not measured: 0.06 to 0.12. With it, the azimuth holds 9 to 18 N·m. Our design gust is 7 N·m.
 3. **One rod for each 15° of latitude.** To change it, telescope and mount must come off.
 4. **The six cone screws are held by thin nuts.** If a nut gets loose, the play comes back. Paint marks show it.

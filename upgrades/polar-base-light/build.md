@@ -41,7 +41,8 @@ Nobody has built this base yet, so the time is not known. Read each step to the 
 2. **Rub three faces flat:** the underside of PL-B02 (the side with the counterbores), the plain large face of PL-B04, and the face of PL-B01 round its boss. For the first two, lay the paper on the glass and move the part on it until it is marked all over. For PL-B01, stick the paper on a small flat block. Then wash off all the dust. This is the cheapest way to a stiff base.
 3. **Cut the PTFE cloth PL-H13.** Lay PL-B02 on it as a pattern. Mark the outline, the large hole, and every other hole and slot, and cut them. Then lay the cloth on PL-B01 and cut off what hangs over: PL-B02 is 1 mm wider on each side and 8 mm longer at the north end. Cut also **four small discs of 18 mm with a hole of 7 mm:** three for the hold-down screws, one for the altitude wheel.
 4. **Glue the nut PL-H01** into the hexagon pocket of PL-B01, two drops. Screw it on an oiled 3/8" screw while the glue sets.
-5. **Fit the ring PL-P03.** It must go over the boss and into the bore of PL-B02, turn by hand, and have no play. If not, print it again 0.05 mm larger or smaller.
+5. **Fit the ring PL-P03.** It must go over the boss and into the bore of PL-B02, turn by hand, and have no play. If not, print it again 0.05 mm larger or smaller. Its play counts in full when the azimuth knob changes direction: 0.05 mm = 4 arcmin.
+6. **Check the rod end PL-H09.** Clamp its ball between washers with a screw and a nut, hold it in the vice, then push and pull the shank along its length. You must feel no click. With a dial gauge: 0.02 mm at most (2 arcmin). Not sideways: the ball only turns. Try all the screws PL-H18 that you have in its thread and keep the one that rocks least.
 
 ## Three rules
 
@@ -73,9 +74,9 @@ Do this before the rod end is fixed. Nobody has measured this value yet, and it 
 3. **It must read at least 14 N (1.4 kg)** before the plate moves: that is 7 N·m, a gust of 30 km/h on a large tube.
 4. We expect 18 to 37 N (calculated, for a friction of 0.06 to 0.12). Less than 14 N? Turn the three hold-down screws by 0.1 turn more and measure again. **Never more than 0.5 turn in all.** More than 40 N? The knob will be hard to turn: look for a disc that is missing, clean the cloth, and look for a high spot.
 
-Then fix the rod end: two washers PL-H11 under the ball, one on top, screw PL-H02, medium thread lock, 8 N·m. Paint line across this screw, its washer and the ball.
+Then fix the rod end: two washers PL-H11 under the ball **with the ring PL-P15 round them,** one washer on top, screw PL-H02, medium thread lock, 8 N·m. The ring stops the rod end from rolling round the azimuth screw. **It must not lift the rod end:** the rod end still swings freely by hand, and a strip of paper (0.1 mm) goes between the two. No paper goes in? Rub the ring on the abrasive paper. Paint line across this screw, its washer and the ball.
 
-Turn the azimuth screw through its whole range before you glue the knob. **At the west end, look between the nut PL-H16 and the rod end: some light must stay** (0.4 mm in the model). If the screw gets hard before the stop, file 0.5 mm off its tip, not more. If the nut touches first, take a thin M6 nut (3.2 mm high) with medium thread lock in its place.
+Turn the azimuth screw one way, then the other: the rod end must not rock. Then turn it through its whole range before you glue the knob. **At the west end, look between the nut PL-H16 and the rod end: some light must stay** (0.4 mm in the model). If the screw gets hard before the stop, file 0.5 mm off its tip, not more. If the nut touches first, take a thin M6 nut (3.2 mm high) with medium thread lock in its place.
 
 Glue the knob PL-P02 on its head, thin neck toward the cheek. No glue on the bearing. The base is straight when the sides of the cheeks and of PL-B01 are flush.
 

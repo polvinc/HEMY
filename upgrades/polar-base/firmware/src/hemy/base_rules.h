@@ -44,7 +44,7 @@ constexpr float kServiceRawSpeed = 500;       // raw steps per second
 struct MotorSettings { int maX, maY; Tuning az, alt; };
 #if HEMY_BASE_LIGHT
 // One setting for every telescope. The dead zone, in arcminutes, calculated and never measured:
-// azimuth: play of the thread 1 to 14, and up to 2.7 of wind-up each way. The move back lets out the
+// azimuth: typical 16, worst 31 (thread, ball, centre ring, wind-up): see cad/README.md of the light base. The move back lets out the
 // wind-up only: more, and the screw would stand free inside its play.
 // altitude: springs take out the play, about 0.3 is left. Nothing is wound up, so no move back.
 constexpr double kAzApproachArcmin = 24.0, kAzReliefArcmin = 0.8, kAltApproachArcmin = 1.6, kAltReliefArcmin = 0.0;

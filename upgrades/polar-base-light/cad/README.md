@@ -83,6 +83,23 @@ The printed ring PL-P03 is the only printed part in the path of a force: it take
 
 **Feet of the cheeks.** The cone screws push the cheeks apart all the time: 39 N·m on the three foot screws of each cheek. The joint starts to open at 40 to 47 N·m and turns over at about 120. So these six screws matter most.
 
+### Play of the azimuth screw
+
+What is lost when the knob changes direction. 1 mm on the arm of 40 mm = 86 arcmin.
+
+| Source | mm | arcmin |
+|---|---|---|
+| Thread M6, 6g in 6H | 0.015 to 0.166 | 1 to 14 |
+| Bending of screw, cheek and plates: twice the force divided by the stiffness, 9 to 18 N·m of friction | 0.03 to 0.10 | 3 to 8 |
+| Ball of the rod end, by the makers (Schaeffler, Rollon) | 0 to 0.035 | 0 to 3 |
+| Centre ring PL-P03, if its play is 0.05 mm at most | 0 to 0.05 | 0 to 4 |
+| Rod end that rolls round the screw: 10° each way until it touches a washer. With the ring PL-P15 | 0.056. With the ring 0.005 to 0.01 | 5. With the ring 0.5 to 1 |
+| **Sum with the ring** | typical 0.18, worst 0.36 | **typical 16, worst 31** |
+
+Two separate calculations gave the same figures, nothing is measured. To see the sum on your base: turn the knob back and count its teeth until the image moves, 1.8 arcmin for each. Expect about 9 teeth. More than 15: look at PL-H02 and PL-P03 first.
+
+The azimuth screw, the hole in the cheek and the rod end stay on one axis: the screw leans in the cheek, by up to 1.5° at the stops. `check_collision.py` measures it, and also that PL-H02 is in the middle of the ball. A second nut on springs would remove the play of the thread. There is no room for it here (0.4 mm at the west stop), and the knob would become twice as hard.
+
 ## How it was checked
 
 Four separate reviews (mechanics, making, assembly, parts and price) and a check of their findings, all by AI agents, on 26 December 2026. They found four faults that would have stopped the build: cone screws too short for their nuts, a tripod hole through the edge of the plate, foot screws that hit the bottom of their holes, and a spring stack too high for its window. All four are corrected, and `check_design.py` now looks at them. 

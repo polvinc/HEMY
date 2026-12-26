@@ -34,6 +34,12 @@ if __name__ == "__main__":
     # stack of the altitude wheel with free springs
     free = p.WIN - (p.H_PACK + p.H6 + (p.Z_WHEEL[1] - p.H6 + 0.1) + p.H6 + p.N_SPR_ALT * 1.0 + p.H_WASH + p.T_FILM)
     ok("room in the window of the yoke with free springs, mm", free, 0.5)
+    # ring under the rod end: it stops the roll round the azimuth screw. A roll of 360 deg = one pitch = 86 arcmin of azimuth
+    gap = 2 * p.H_WASH + (p.ROD["B"] - p.ROD["C"]) / 2 - p.REST["h"]
+    ok("ring under the rod end: gap to its flat face, mm", gap, 0.05)
+    turn = math.degrees(p.PITCH / abs(p.Y_AZ)) * 60 / 360
+    ok("azimuth lost when the rod end rolls from one side to the other, arcmin", 2 * math.degrees(math.atan(gap / (p.REST["D"] / 2))) * turn, 0.5, False)
+    ok("... the same with a gap of 0.3 mm", 2 * math.degrees(math.atan(0.3 / (p.REST["D"] / 2))) * turn, 1.1, False)
     # lower rim of the wheel (chamfer 1 mm) against the corners R3 of the window, wheel resting on its nut: 0.2 mm lower than drawn
     cx, cw, w0 = p.YK["win"] - 3.0, p.YK["floor"][1] + 3.0, p.YK["floor"][1] + p.H_PACK + 0.3 + p.Z_WHEEL[0] - 0.2
     rim = [(p.R_WHEEL - 1.0 + i / 20, w0 + i / 20) for i in range(21)]

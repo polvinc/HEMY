@@ -104,6 +104,7 @@ ROD = dict(B=9.0, D=20.0, C=6.75, h=30.0, l=12.0, w=11.0, d=10.0)
 # rod end SI 6 T/K or GIKR 6-PB (series K, never SI 6 E or GIR 6), female M6: ball width, head, head width, centre to end, thread,
 # flats, neck
 Y_AZ, Z_AZ = -40.0, T_B01 + 2 * H_WASH + 4.5   # two washers under the ball
+REST = dict(d=12.7, D=16.0, h=4.2)        # printed ring P15 round the two washers: the rod end lies on it and cannot roll round the azimuth screw
 X_PIN = 11.2                             # screw M6 x 20 in the tripod plate, through the ball of the rod end
 Z_KNOB, T_KNOB, H_NECK = 48, 16.0, 2.2   # knob outside the west cheek: 48 belt teeth GT2, grip by hand and pulley for the motor kit
 R_KNOB = Z_KNOB / math.pi - 0.254        # 15.02
@@ -114,6 +115,16 @@ L_AZ = 40.0                              # hexagon screw M6 x 40, full thread
 
 
 # ================================================================ kinematics
+def az_screw(az):
+    """Azimuth screw and rod end always have the same axis: from the middle of the hole in the west cheek to the ball of the rod end.
+    Gives the middle of the hole (world x, y), the length to the ball, the angle of the axis from X in the world, and its lean in the
+    cheek (deg). The cheek has no joint, so the screw leans in its 7 mm hole when the base turns"""
+    a, h = math.radians(-az), -(X_OUT + X_CHEEK) / 2
+    x, y = h * math.cos(a) - Y_AZ * math.sin(a), h * math.sin(a) + Y_AZ * math.cos(a)
+    ang = math.degrees(math.atan2(Y_AZ - y, X_PIN - x))
+    return x, y, math.hypot(X_PIN - x, Y_AZ - y), ang, ang + az
+
+
 def tilt(lat, n, u):
     p = math.radians(lat)
     return Y_P + u * math.cos(p) - n * math.sin(p), Z_P + u * math.sin(p) + n * math.cos(p)

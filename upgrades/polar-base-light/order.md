@@ -11,7 +11,7 @@ This page is for **one base**.
 | | You get | About, EUR paid | File to send |
 |---|---|---|---|
 | [1. Machining](#1-machining) | 7 parts in aluminium, from 6 files | 265, or 95 to 111 with the offer | [zip](downloads/HEMY-Polar-Base-Light_NOT-TESTED_1-machining.zip?raw=true) |
-| [2. Printing](#2-printing) | 5 printed parts | filament: in the 76 | [STL](downloads/HEMY-Polar-Base-Light_NOT-TESTED_2-printing_STL.zip?raw=true), [STEP](downloads/HEMY-Polar-Base-Light_NOT-TESTED_2-printing_STEP.zip?raw=true) |
+| [2. Printing](#2-printing) | 6 printed parts | filament: in the 76 | [STL](downloads/HEMY-Polar-Base-Light_NOT-TESTED_2-printing_STL.zip?raw=true), [STEP](downloads/HEMY-Polar-Base-Light_NOT-TESTED_2-printing_STEP.zip?raw=true) |
 | 3. Boards | none | - | - |
 | [4. Shops](#4-shops) | screws, springs, bearings, rod end | 76 | - |
 
@@ -69,7 +69,7 @@ Count seven parts. Screw an M8 and an M6 screw into every thread by hand. Lay PL
 
 ## 2. Printing
 
-5 models, 5 pieces. Download the [STL files](downloads/HEMY-Polar-Base-Light_NOT-TESTED_2-printing_STL.zip?raw=true): they lie the right way for the print. The [STEP files](downloads/HEMY-Polar-Base-Light_NOT-TESTED_2-printing_STEP.zip?raw=true) do not.
+6 models, 6 pieces. Download the [STL files](downloads/HEMY-Polar-Base-Light_NOT-TESTED_2-printing_STL.zip?raw=true): they lie the right way for the print. The [STEP files](downloads/HEMY-Polar-Base-Light_NOT-TESTED_2-printing_STEP.zip?raw=true) do not.
 
 ### Printed parts
 
@@ -83,6 +83,7 @@ PETG or ASA, 5 walls, no support. No printed part carries the telescope.
 | <img src="pictures/parts/PL-P03.png" width="110" alt="Centre ring"> | PL-P03 | 1 | Centre ring | PETG or ASA | 34 × 34 × 9 | It must turn without play. Adjust the horizontal size in your slicer by 0.05 mm at a time | [STL](stl/PL-P03%20Centre%20ring.stl?raw=true), [STEP](step/PL-P03%20Centre%20ring.step?raw=true) |
 | <img src="pictures/parts/PL-P04.png" width="110" alt="Nut clip"> | PL-P04 | 1 | Nut clip | PETG or ASA | 35.3 × 36 × 4.5 | Another colour helps: it must be there | [STL](stl/PL-P04%20Nut%20clip.stl?raw=true), [STEP](step/PL-P04%20Nut%20clip.step?raw=true) |
 | <img src="pictures/parts/PL-P05.png" width="110" alt="Stop sleeve"> | PL-P05 | 1 | Short stop sleeve | PETG or ASA | 13 × 13 × 17.9 | Solid. For the rod of 104 mm: 36 to 50° | [STL](stl/PL-P05%20Short%20stop%20sleeve.stl?raw=true), [STEP](step/PL-P05%20Short%20stop%20sleeve.step?raw=true) |
+| <img src="pictures/parts/PL-P15.png" width="110" alt="Rod end ring"> | PL-P15 | 1 | Rod end ring | PETG or ASA | 16 × 16 × 4.2 | **Measure two washers PL-H11 first:** height of the ring = the two washers + 1.0 mm. Change the height in your slicer if it is not 4.2 | [STL](stl/PL-P15%20Rod%20end%20ring.stl?raw=true), [STEP](step/PL-P15%20Rod%20end%20ring.step?raw=true) |
 
 **Below 36° of latitude,** print the long sleeve in its place. **Above 50°,** print none. The long one is not in the zip:
 
@@ -106,7 +107,7 @@ Search for the exact size: no shop link is known. Prices are estimates in EUR wi
 
 | Ref | Buy | Part, exact size | Where it goes | EUR |
 |---|---|---|---|---|
-| PL-H09 | 1 | Rod end with **female** thread M6, right hand, bore 6, **ball 9 mm wide**, thread at least 12 mm deep, 30 mm from ball to end. Names: SI 6 T/K, GIKR 6-PB, "series K". **Never SI 6 E or GIR 6:** their ball is 6 mm wide | Azimuth screw | 10.8 |
+| PL-H09 | 1 | Rod end with **female** thread M6, right hand, bore 6, **ball 9 mm wide**, thread at least 12 mm deep, 30 mm from ball to end. Names: SI 6 T/K, GIKR 6-PB, "series K". **Never SI 6 E or GIR 6:** their ball is 6 mm wide. The makers allow up to 0.035 mm of play in the ball: [check it](build.md#work-at-home) | Azimuth screw | 10.8 |
 | PL-H15 | 3 | Needle thrust bearing AXK0619, 6 × 19 × 2 | Altitude wheel 1, azimuth screw 2 | 8.7 |
 | PL-H15 | 6 | Washer AS0619, 6 × 19 × 1 | Both sides of each bearing | 6.0 |
 

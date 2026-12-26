@@ -289,6 +289,15 @@ def p05(l):
     return s
 
 
+def p15():
+    """Ring under the rod end, round its two washers. The flat face of the rod end is 0.125 mm above it: the thread cannot roll the rod
+    end round the azimuth screw when the knob turns the other way. Not wider: the neck of the rod end is lower than this face"""
+    q = p.REST
+    s = cyl(q["D"], 0, q["h"]) - cyl(q["d"], -1, 30)
+    s.label = "PL-P15 Rod end ring"
+    return s
+
+
 # ---------------------------------------------------------------- bought parts, simplified
 def hexscrew(d, l, af, k):
     """head from 0 to k, shank down to -l"""
@@ -312,16 +321,12 @@ def cone_screw(l):
 
 
 def rod_end(az):
-    """female rod end M6 on the tripod plate, turned to follow the hole of the west cheek at azimuth az"""
+    """female rod end M6 on the tripod plate, on the axis of the azimuth screw"""
     q = p.ROD
-    a = math.radians(-az)
-    hx, hy = -(p.X_OUT + p.X_CHEEK) / 2, p.Y_AZ
-    x, y = hx * math.cos(a) - hy * math.sin(a), hx * math.sin(a) + hy * math.cos(a)
-    ang = math.degrees(math.atan2(y - p.Y_AZ, x - p.X_PIN)) - 180
     s = cyl(q["D"], -q["C"] / 2, q["C"] / 2) + cyl_x(q["d"], -q["h"], -9) + cyl_x(13.0, -q["h"], -q["h"] + 5) + cyl(9.0, -q["B"] / 2, q["B"] / 2)
     s -= cyl(6.15, -20, 20)
     s -= cyl_x(6.0, -q["h"] - 1, -q["h"] + q["l"])
-    return bd.Pos(p.X_PIN, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 0, ang) * s
+    return bd.Pos(p.X_PIN, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 0, p.az_screw(az)[3]) * s
 
 
 def cloth():
@@ -356,6 +361,7 @@ def assembly(lat=48.0, az=0.0, mount=False, only=None):
     add(cyl(12, zb + 9.0, zb + 10.6, p.X_PIN, p.Y_AZ) - cyl(6.4, 0, 60, p.X_PIN, p.Y_AZ), ST, "fixed", "PL-H11 Washer M6 on the rod end")
     add(bd.Pos(p.X_PIN, p.Y_AZ, zb + 10.6) * lowhead(6, 20, 10, 6), ST, "fixed", "PL-H02 Rod end screw M6 x 20")
     add(rod_end(az), "#d9d3c4", "fixed", "PL-H09 Rod end M6")
+    add(bd.Pos(p.X_PIN, p.Y_AZ, p.T_B01) * p15(), BL, "fixed", "PL-P15 Rod end ring")
     add(p03(), BL, "fixed")
     # hold-down screws (fixed to B01)
     for i, (x, y) in enumerate(p.HOLD):
@@ -392,19 +398,24 @@ def assembly(lat=48.0, az=0.0, mount=False, only=None):
             turn(c, ST, "azimuth", f"PL-H07 Cone screw M8 {'W' if sx<0 else 'E'} {'pivot' if y>0 else 'yoke'}")
             nx = sx * (p.X_OUT + 2.0)
             turn(cyl_x(13.5, nx - 2.0, nx + 2.0, y, z) - cyl_x(7.9, nx - 3, nx + 3, y, z), ST, "azimuth", f"PL-H08 Thin nut M8 {'W' if sx<0 else 'E'} {'pivot' if y>0 else 'yoke'}")
-    # azimuth drive: the screw turns with the knob and stays on the west cheek
-    ax = bd.Pos(0, p.Y_AZ, p.Z_AZ)
+    # azimuth drive: the screw turns with the knob and stays on the west cheek. It keeps the axis of the rod end, so it leans in the
+    # hole of the cheek. The bearings stay flat on the cheek; the head touches its bearing on one edge, and the springs take the rest
+    lean = p.az_screw(az)[4]
+    hx, sl = -(p.X_OUT + p.X_CHEEK) / 2, abs(math.sin(math.radians(lean)))
+    shift, wedge = 5.8 * sl, 6.25 * sl                          # radius of the head, radius of the springs
+    on_screw = bd.Pos(hx, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 0, lean) * bd.Pos(-hx - shift, -p.Y_AZ, -p.Z_AZ)
     xo, xi = -p.X_OUT, -p.X_CHEEK
     cx = lambda d, x0, x1, bore=6.4: cyl_x(d, x0, x1, p.Y_AZ, p.Z_AZ) - cyl_x(bore, x0 - 1, x1 + 1, p.Y_AZ, p.Z_AZ)
     hb = p.AXK[2]
-    turn(cx(p.AXK[1], xo - hb, xo, 6.2), OR, "azimuth", "PL-H15 Needle bearing azimuth outside")
+    side = lambda x: bd.Pos(0, (x - hx) * math.tan(math.radians(lean)), 0)       # the bearings are free: they slide on the cheek with the screw
+    turn(side(xo - hb / 2) * cx(p.AXK[1], xo - hb, xo, 6.2), OR, "azimuth", "PL-H15 Needle bearing azimuth outside")
     head = bd.Pos(xo - hb, p.Y_AZ, p.Z_AZ) * bd.Rot(0, -90, 0)
-    turn(head * hexscrew(6, p.L_AZ, 10, 4), ST, "azimuth", "PL-H18 Azimuth screw M6 x 40")
-    turn(head * bd.Pos(0, 0, 0.3) * p02(), BL, "azimuth", "PL-P02 Azimuth knob")
+    turn(on_screw * head * hexscrew(6, p.L_AZ, 10, 4), ST, "azimuth", "PL-H18 Azimuth screw M6 x 40")
+    turn(on_screw * head * bd.Pos(0, 0, 0.3) * p02(), BL, "azimuth", "PL-P02 Azimuth knob")
     hs = p.N_SPR_AZ * (1.0 - p.S_SPR_AZ)
-    turn(cx(p.AXK[1], xi, xi + hb, 6.2), OR, "azimuth", "PL-H15 Needle bearing azimuth inside")
-    turn(bd.Pos(xi + hb, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 90, 0) * spring_pile("12.5x6.2x0.7", p.N_SPR_AZ, hs), OR, "azimuth", "PL-H12 Disc springs 12.5 azimuth")
-    turn(bd.Pos(xi + hb + hs, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 90, 0) * (hexa(10, 0, 6) - cyl(6, -1, 9)), ST, "azimuth", "PL-H16 Lock nut M6 azimuth")
+    turn(side(xi + hb / 2) * cx(p.AXK[1], xi, xi + hb, 6.2), OR, "azimuth", "PL-H15 Needle bearing azimuth inside")
+    turn(on_screw * bd.Pos(xi + hb + shift + wedge, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 90, 0) * spring_pile("12.5x6.2x0.7", p.N_SPR_AZ, hs - shift - wedge), OR, "azimuth", "PL-H12 Disc springs 12.5 azimuth")
+    turn(on_screw * bd.Pos(xi + hb + hs, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 90, 0) * (hexa(10, 0, 6) - cyl(6, -1, 9)), ST, "azimuth", "PL-H16 Lock nut M6 azimuth")
     # tilting parts
     T, S = frame_t(lat), frame_s(lat)
     turn(T * b04(), A4, "tilt", "PL-B04 Tilt plate")
@@ -452,7 +463,7 @@ def assembly(lat=48.0, az=0.0, mount=False, only=None):
     return out
 
 
-PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p01=p01, p02=p02, p03=p03, p04=p04, p05=lambda: p05(p.RODS[1][3]), p06=lambda: p05(p.RODS[2][3]))
+PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p01=p01, p02=p02, p03=p03, p04=p04, p05=lambda: p05(p.RODS[1][3]), p06=lambda: p05(p.RODS[2][3]), p15=p15)
 
 if __name__ == "__main__":
     tot = 0

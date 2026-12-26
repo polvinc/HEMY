@@ -20,7 +20,7 @@ Two small motors turn the same two wheels as your hand. Nothing is machined agai
 | **Latitude** | **20 to 50° by motor.** Above, the altitude motor would touch the telescope: take it off and turn this wheel by hand. The azimuth motor may stay |
 | **You add** | Two motors, a gear, a belt, one bought board in a small box on a tripod leg. 7 printed parts |
 | **Weight** | about 0.7 kg more on the base, and the box on the leg |
-| **Size** | The base gets 165 mm wide and 166 mm long, in place of 120 × 124 mm |
+| **Size** | The base gets 165 mm wide and 166 mm long, in place of 120 × 123 mm |
 | **Tripod head** | **Measure it before you order.** Flat top 125 mm wide at most: the belt runs just above its plane. On the south side, above the leg, the altitude motor hangs up to 7.5 mm **below** this plane. There, from 70 to 110 mm from the centre and 35 mm to each side, nothing may stand higher than 10 mm below the top. If it does, put a pier extension or a flat spacer under the base |
 | **Needs** | The [Polar Base Light](../README.md), built and tested by hand. A 12 V battery |
 | **Work** | Medium to hard (our judgement): 12 V wiring, a firmware to load, tests with a scale. Little soldering |

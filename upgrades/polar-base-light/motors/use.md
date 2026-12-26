@@ -37,9 +37,9 @@ Main switch OFF first. Turn slowly: you also turn the motor, 3 or 4.6 times fast
 
 ## The moves look strange: this is normal
 
-The thread of the azimuth has up to 14 arcmin of play. So the firmware always comes from the same side: to go back, it first goes 24 arcmin too far, then returns. One correction can take several seconds. **Leave the compensation of KStars and N.I.N.A. off.**
+The azimuth screw loses about 16 arcmin when it changes direction (31 at worst, [calculated](../cad/README.md#play-of-the-azimuth-screw)). So the firmware always comes from the same side: to go back, it first goes 24 arcmin too far, then returns. If your base loses more than 24, the first correction falls short and the next one finishes it. One correction can take several seconds. **Leave the compensation of KStars and N.I.N.A. off.**
 
-**After `gap … middle`, and after each STOP, make one move of the azimuth before you measure the error.** This first move can be wrong by up to 20 arcmin, because the screw stands anywhere in its play. The next ones are right.
+**After `gap … middle`, and after each STOP, make one move of the azimuth before you measure the error.** This first move can be wrong by up to 30 arcmin, because the screw stands anywhere in its play. The next ones are right.
 
 ## If a motor buzzes and does not turn
 
@@ -56,7 +56,7 @@ It runs against something.
 | `rod not known` | Send `rod 104`, `rod 122` or `rod 86` |
 | `position unknown` | Send the gap again |
 | The motor shakes without turning | One wire of a coil is in the wrong place, or the current is too low |
-| The knob turns, the aim does not | Normal for up to a quarter turn: the play of the thread. More: the belt jumps, [set it again](build.md#azimuth-motor) |
+| The knob turns, the aim does not | Normal for up to a third of a turn: the play of the screw. More: the belt jumps, [set it again](build.md#azimuth-motor) |
 | The motor turns, the wheel does not | Set screw of the pinion or of the pulley |
 
 ## Care

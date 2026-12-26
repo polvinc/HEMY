@@ -37,7 +37,7 @@ You need a way to measure the error: a camera with the polar alignment of KStars
    The azimuth figures are angles round the vertical axis. On the sky, multiply by the cosine of your latitude: 58 arcmin for one turn at 48°.
 
 5. **Altitude:** from any side. Its springs take out the play.
-6. **Azimuth: always finish in the same direction.** If you go too far, turn back by a quarter turn and come again. Its thread has a little play.
+6. **Azimuth: always finish in the same direction,** best clockwise. If you go too far, turn back by **half a turn** and come again: about 16 arcmin of the knob are lost at each change of direction, 31 at worst.
 7. Measure again. There is nothing to tighten.
 
 **Measure with the telescope on the side of the sky that you will photograph.** The mount has no counterweight, so the base bends a little when the telescope changes sides: with 10.7 kg at 48°, the pole end moves by 1 to 2 arcmin to each side (calculated). Do not look for a smaller error than that. It is slow, and the autoguiding corrects it.
@@ -69,7 +69,7 @@ After the first night, after a long drive, then once per season, telescope off:
 
 Keep the base dry: steel screws in aluminium corrode with dew. Do not leave it outside without a cover.
 
-**After a shock** (tripod down, somebody ran into the telescope): telescope and mount off. Look at the threaded rod, the azimuth screw, the six cone seats and the screws of the cheeks. A bent screw, a crack or a loose cheek means: do not use the base.
+**After a shock** (tripod down, somebody ran into the telescope): telescope and mount off. Look at the threaded rod, the azimuth screw, the six cone seats, the yoke round the hole of the rod, and the screws of the cheeks. A bent screw, a crack or a loose cheek means: do not use the base.
 
 ## What to report after you have built one
 
