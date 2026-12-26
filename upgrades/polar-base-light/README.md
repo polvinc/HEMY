@@ -8,28 +8,25 @@
 >
 > This base carries the whole mount and your telescope, above people and equipment. Before anybody makes it or uses it, a qualified person must check the load-bearing design, the files and your work.
 
-This base goes between the tripod and the mount. It tilts and turns the whole mount, so that you can point the RA axis at the celestial pole. You turn it by hand, with one wheel per axis, or with the [motor kit](motors/README.md). **It is the reference base of the project.** The first [Polar Base](../polar-base/README.md) was never made: too big for this mount, and too expensive.
+This base goes between the tripod and the mount. It tilts and turns the whole mount, so that you can point the RA axis at the celestial pole. You turn it by hand, with one wheel per axis, or with the [motor kit](motors/README.md). **It is the base of the project for HEMY v2.0.**
 
-<img src="pictures/on-the-mount.png" width="820" alt="The same mount v2.0 on the Polar Base, left, and on the Polar Base Light, right, at the same scale and at 48 degrees of latitude">
+<img src="pictures/on-the-mount.png" width="420" alt="The mount v2.0 on the Polar Base Light, at 48 degrees of latitude">
 
-The same mount on both bases, at the same scale.
+## In short
 
-## Light, or not?
-
-| | Polar Base Light | [Polar Base](../polar-base/README.md), a study |
-|---|---|---|
-| Weight, without motors | **1.08 kg** | 2.7 kg |
-| Size at 48°, without the mount | 125 × 114 × 118 mm | 136 × 172 × 147 mm |
-| Tripod to the middle of the mount flange, at 48° | **72 mm** | 110 mm |
-| Machined parts | 7, all in aluminium, no tight fit | 9, three of them in brass, with tight fits |
-| Wheels | bought toothed pulleys | printed |
-| Price for one set, estimated | **about 435 EUR**, or about 300 EUR if a [monthly offer](#price) takes the machined parts | about 630 EUR |
-| Latitude | 30.5 to 60.5°, with **two lengths of threaded rod,** both sold ready-made | 20 to 65° |
-| Azimuth | ± 6° | ± 8° |
-| Play of the azimuth when you turn the wheel back, calculated | 13 arcmin, 26 at worst | about 2 arcmin |
-| One turn of a wheel | altitude 44 to 50 arcmin, azimuth 99 arcmin | about 39 arcmin |
-| Motors | [an option](motors/README.md): both from 40 to 50°, + 0.65 kg | [an option](../polar-base/motors/README.md), 21 to 64° |
-| Made for | the payload of HEMY v2.0 | up to 15 kg on the base |
+| | |
+|---|---|
+| Weight, without motors | **1.08 kg** |
+| Size at 48°, without the mount | 125 × 114 × 118 mm |
+| Tripod to the middle of the mount flange, at 48° | **72 mm** |
+| Machined parts | 7, all in aluminium, no tight fit |
+| Wheels | bought toothed pulleys |
+| Price for one set, estimated | **about 435 EUR**, or about 300 EUR if a [monthly offer](#price) takes the machined parts |
+| Latitude | 30.5 to 60.5°, with **two lengths of threaded rod,** both sold ready-made |
+| Azimuth | ± 6° |
+| Play of the azimuth when you turn the wheel back, calculated | 13 arcmin, 26 at worst |
+| One turn of a wheel | altitude 44 to 50 arcmin, azimuth 99 arcmin |
+| Motors | [an option](motors/README.md): both from 40 to 50°, + 0.65 kg |
 
 ## Is it for me?
 
@@ -87,7 +84,7 @@ The pictures show the base with its [motors](motors/README.md). By hand, everyth
 | Tripod with three M6 holes or slots on a 60 mm circle (30 mm from the centre), such as the ZWO AM5 type | Yes, the holes fit: three M6 and the 3/8" centre screw. But a light carbon tripod tips over too easily without a weight under it: do the [tipping check](build.md#tipping-check) |
 | Flat top of the tripod head | The azimuth wheel turns 3 mm above its plane, on the west side, up to 72 mm from the centre. On a head wider than 125 mm it is hard to reach with the fingers. [With motors](motors/README.md#is-it-for-me) the head must be smaller |
 | Tripod with only a 3/8"-16 centre screw | Yes, tightened **with a key**. Three M6 are better |
-| Sky-Watcher EQ5, HEQ5 or EQ6 tripod | Not alone. The [adapter of the Polar Base](../polar-base/options.md#adapter-for-sky-watcher-tripods) was not checked with this base |
+| Sky-Watcher EQ5, HEQ5 or EQ6 tripod | Not alone, and we have no adapter for this base |
 | Latitude below 30.5° or above 60.5° | No |
 | Southern hemisphere | Point the base at the south pole: east and west then change places. Not studied in detail |
 | Mount with the v2.0 flange (A11) | Yes, bolted straight on |

@@ -121,33 +121,22 @@ def kits():
             p.rect(x,y,w,h,WHITE,LINE,.35); p.rect(x,y,w,11,PALE); p.text(x+4,y+7.6,'All five: in which order?',14,INK,'b'); p.image('all-kits',x+3,y+12.5,w-6,28); yy=y+46
             for n,(t,c) in enumerate(((' **Quiet**: the settings. Free, you can go back',KIT['Quiet']),('**Power** and **Saddle**, on the same day',KIT['Power']),('**Homing**',KIT['Homing']),('**Counterweight**, last',KIT['Counterweight']))): p.number(x+6.4,yy-1.3,n+1,c,2.5); p.para(x+11,yy,w-13,t.strip(),10.5); yy+=6
             p.para(x+4,yy+.2,w-7,'The RA motor of the Quiet kit, if you want it: before the Power kit, or on the same day.',9.4,GREY,step=1.2)
-    p.para(MARGIN,200.4,W-2*MARGIN,'**No kit lets you carry a heavier telescope** (limit: page 4), not even the counterweight. All of them are calculated, none has been built or tested.',11.2,RED)
-# ------------------------------------------------------------------ 8 the Polar Base: two wheels, two screws
-GOLD=RGB('#9A7400')
-def base():
-    p=Page(d,'The Polar Base: two wheels, two screws','It goes between the tripod and the mount, and aims the RA axis at the pole. One turn of a wheel: 1 mm of screw, about 2/3 of a degree.',top=22); band(p,2)
-    p.text(MARGIN,40,'Latitude: like a car jack',15,BLUE,'b'); f=p.image('base-latitude',MARGIN+4,42,84,70)
-    labels(p,'base-latitude',f,[('b4/PB-B04','Cradle','it carries the mount','r',BLUE),('b7/PB-H16','Screw','it goes up or down','r',GOLD),('b5/PB-B05','Yoke','it holds the nut','r',BLUE),('b6/PB-P01','Wheel and nut','they turn together','r',GOLD)],0,MARGIN+91,43,110,10,34,10.5)
-    x=144; step=47
-    F=[p.image(f'base-lat{lat}',x+k*step,45,42,46) for k,lat in enumerate((20,48,65))]      # all the pictures first: their white edges would cover the arrows
-    for k,(lat,l) in enumerate(((20,'20°: long screw'),(48,'48°'),(65,'65°: short screw'))):
-        n=f'base-lat{lat}'; f=F[k]; g=project(n,m.mul(m.pose24(lat,0)['b4'],m.mul(m.autour((0,0,0),(0,0,1),90),m.M((-46,0,22))))); a,b=f(*g((0,0,0))),f(*g((0,0,62))); p.line([a,b],WHITE,1.4); p.arrow([a,b],RA,.45,halo=False,dash=AXIS); R=8; p.line([a,(a[0]+12,a[1])],GREY,.3,'[2 2] 0'); p.line([(a[0]+R*math.cos(t),a[1]-R*math.sin(t)) for t in np.radians(np.linspace(0,lat,30))],BLUE,.6)
-        t=math.radians(lat/2); q=(a[0]+(R+3.6)*math.cos(t),a[1]-(R+3.6)*math.sin(t)) if lat>30 else (a[0]+R+3,a[1]+2.8); p.text(q[0],q[1]+1,f'{lat}°',7.6,BLUE,'b','c'); p.text(x+k*step+21,96,l,11.5,BLUE,'b','c')
-    p.text(x+1,41,'RA axis',10,RA,'b'); p.arrow([(x+15,39.8),(x+24,39.8)],RA,.45,halo=False,dash=AXIS)
-    p.para(x,102,W-MARGIN-x,'You turn the wheel. The nut, hidden in its centre, turns with it, and the screw goes up or down. It pushes or pulls the **cradle**, which tilts with the whole mount. From 20 to 65°: 67 turns.',11.2)
-    p.line([(MARGIN,117.5),(W-MARGIN,117.5)],LINE,.3); p.text(MARGIN,126,'Azimuth: like a vice',15,GREEN,'b'); f=p.image('base-azimuth',MARGIN+4,127.5,84,62)
-    labels(p,'base-azimuth',f,[('b3v/PB-P02','Wheel and screw','they turn together','r',GOLD),('b2/PB-P07','Nut','under this cover. The fixed plate holds it','r',FOOT),('b1/PB-B01','Fixed plate','screwed on the tripod','r',FOOT)],0,MARGIN+91,131,189,10,34,10.5)
-    for k,(q,l) in enumerate((('left','8° to the left'),('middle','in the middle'),('right','8° to the right'))): p.image(f'base-az-{q}',x+k*step,121.5,42,44.5); p.text(x+k*step+21,171,l,11,GREEN,'b','c')
-    p.para(x,177,W-MARGIN-x,'You turn the wheel, and the screw turns with it. The fixed plate holds the nut: so all the rest turns a little, left or right, around the centre. Seen from above, north at the top. Grey: the fixed plate. Green: what turns.',11.2)
-    p.text(MARGIN,200.4,'Springs press the parts together all the time: they hold by themselves, also while you turn the wheels. A camera and a program show the error that is left.',10.6,INK,'b')
-# ------------------------------------------------------------------ 9 exploded view of the base
-PB=[('>b4/PB-B04','PB-B04','Cradle','it tilts and carries the mount','r'),('b7/PB-B07','PB-B07','Cross pin','it joins the latitude screw to the cradle','r'),('bk3/PB-K01','PB-K01','Altitude motor','for the latitude, option','r'),('b5/PB-B05','PB-B05','Yoke','it holds the wheel and its nut','r'),('b6/PB-P01','PB-P01','Altitude wheel','for the latitude: it moves the screw up or down','r'),('bk4/PB-K09 End switch AZ-, ','PB-K09','End switches','with the motors: meant to stop them before the metal stops','r'),('b2/PB-P07','PB-P07','Azimuth cover','the azimuth nut is under it','r'),('b1/PB-B01','PB-B01','Tripod plate','fixed, screwed on the tripod','r'),
-    ('bk5/PB-P18','PB-P18','Switch cam with pointer','it shows the latitude','l'),('>b3/PB-B03W','PB-B03W','Cheek west','with the cheek east PB-B03E, it holds the cradle. Both are on the azimuth plate PB-B02, which turns','l'),('b3/PB-P10','PB-P10','Latitude scale','with a paper scale glued on it, for the first setting','l'),('>bk1/PB-K01','PB-K01','Azimuth motor','option','l'),('b3v/PB-P02','PB-P02','Azimuth wheel','it turns the mount a little','l')]
-def base_apart():
-    p=Page(d,'The Polar Base, taken apart','Dark turquoise: metal parts from a workshop. Light turquoise: 3D printed. Black, grey and bronze: bought parts.',top=22); band(p,2); f=p.image('polar-base-exploded',MARGIN+56,37,160,152)
-    for side,top in(('l',88),('r',44)): labels(p,'polar-base-exploded',f,[(q,n+NBSP+' '+t,u,s) for q,n,t,u,s in PB if s==side],MARGIN,W-MARGIN-50,top,193,50,50,10.6)
-    p.rect(MARGIN,37,48,46,WHITE,LINE,.35); p.image('polar-base-mount',MARGIN+2,38.5,44,37); p.text(MARGIN+24,80.2,'the base under the mount',9.8,GREY,al='c')
-    p.text(MARGIN,200.4,'The base weighs about 3 kg and raises the mount by about 11 cm (calculated). You can build it without motors. The control box of the motors is not shown.',10.5,GREY)
+    p.para(MARGIN,200.4,W-2*MARGIN,'**No kit lets you carry a heavier telescope** (limit: page 3), not even the counterweight. All of them are calculated, none has been built or tested.',11.2,RED)
+# ------------------------------------------------------------------ 8 the Polar Base Light. It is not in FreeCAD: its pictures come from its own folder
+LIGHT_BASE=os.path.abspath(HERE+'/../../../upgrades/polar-base-light/pictures')+'/'
+def light_base():
+    p=Page(d,'The Polar Base Light: two wheels, two screws','It goes between the tripod and the mount, and aims the RA axis at the celestial pole.',top=22); band(p,2); c=KIT['Base']
+    def picture(name,x,y,w,h): p.p.insert_image(fitz.Rect(x*MM,y*MM,(x+w)*MM,(y+h)*MM),filename=LIGHT_BASE+name+'.png')
+    picture('overview',MARGIN,36,146,110); picture('on-the-mount',MARGIN,148,60,46)
+    x=172; w=W-MARGIN-x; y=44
+    for t,s in (('Latitude','You turn one wheel. It is the nut of a threaded rod that tilts the mount, from 30.5 to 60.5°. One turn is 44 to 50 arcmin.'),
+                ('Azimuth','You turn the other wheel. Its screw turns the mount by 6° at most to each side. One turn is 99 arcmin.'),
+                ('It stays in place','Springs press the parts together all the time. There is nothing to lock when the alignment is good.'),
+                ('Small and light','1.08 kg, about 12 x 12 x 12 cm. Seven parts from a machining shop, without any tight fit. The rest is bought in shops.'),
+                ('With motors, if you want','Two small motors with toothed belts turn the same two wheels, from 40 to 50° of latitude. KStars or N.I.N.A. then does the alignment.')):
+        p.text(x,y,t,14,c,'b'); y=p.para(x,y+6.2,w,s,11.8)+5.5
+    p.para(80,160,84,'The base under the mount v2.0. The telescope is not drawn. You take the Vixen plate off, and nothing else.',10.5,GREY)
+    p.text(MARGIN,200.4,'All these figures are calculated. The guide of the base says how it is made, what it costs and what is still open.',10.6,INK,'b')
 # ------------------------------------------------------------------ last page, one for each document
 WEIGHT='**The weight** of the telescope and its accessories%s: **10.7 kg at most at 48° of latitude, 9.8 kg at 43°, 8.2 kg at 30°, 7.5 kg at 20°.** It is a calculation, for a centre of gravity 20 cm from the saddle at most. Keep to it until your own mount has passed the brake test, without a telescope: step 18 of the assembly guide. After that, see the table in "Before you order".%s'
 HAND='**A hand on the telescope** when you switch off, and from switch-on until the mount tracks. DEC has no brake, and the RA brake opens for a moment at switch-on.'
@@ -155,14 +144,14 @@ FIXED='**The telescope well fixed:** tighten both knobs of the saddle, and put a
 TRIPOD='**A wide and heavy tripod.** The telescope hangs on one side: a light tripod can tip over.'
 WORDS={'RA':'**RA** (right ascension): the axis that points at the pole and follows the stars.','DEC':'**DEC** (declination): the axis that carries the telescope.','pole':'**Celestial pole**: the point of the sky that does not move.','tracking':'**Tracking**: to turn slowly, to follow a star.',
  'latitude':'**Latitude**: from 0° at the equator to 90° at the poles.','azimuth':'**Azimuth**: the direction on the horizon, to the left or to the right.','altaz':'**Alt/az base**: the support that tilts and turns the whole mount.','flange':'**Flange**: the round part that joins the mount to its base.','saddle':'**Saddle**: the part that holds the bar fixed under the telescope.','reducer':'**Reducer**: it makes the rotation slower and stronger.',
- 'cradle':'**Cradle**: the part of the Polar Base that tilts and carries the mount.','home':'**Home position**: the start position: telescope above the mount, pointing at the pole.','kit':'**Kit**: a set of parts that changes or adds something to the mount.','base':'**Polar Base**: an alt/az base made for HEMY.'}
+ 'home':'**Home position**: the start position: telescope above the mount, pointing at the pole.','kit':'**Kit**: a set of parts that changes or adds something to the mount.','base':'**Polar Base Light**: an alt/az base made for HEMY v2.0.'}
 def before(rules,words,part):
     p=Page(d,'Before you start',top=22 if part==2 else 20); band(p,part); w=143; y0=32 if part==2 else 28
     p.box(MARGIN,y0,w,'Never forget',rules,RED,12.6,6); x=MARGIN+w+8; p.text(x,y0+8.8,'Words to know',15,BLUE,'b'); y=y0+17.5
     for k in words: y=p.para(x,y,W-MARGIN-x,WORDS[k],12.4,step=1.24)+2.9
     p.text(MARGIN,200,'To go further: the guides, the order pages, the drawings and the 3D models are at github.com/polvinc/HEMY',11,GREY)
 def last_mount(): before([WEIGHT%('',''),HAND,FIXED,TRIPOD,'**12 V only, never 24 V,** plus in the centre of the plug, with a 5 A fuse on the cable. Check plus and minus first: the mount has no protection if they are swapped.'],('RA','DEC','pole','tracking','latitude','altaz','flange','saddle','reducer','home'),1)
-def last_upgrades(): before(['**None of this has been built.** Have the 12 V wiring and the parts that carry the load checked by a qualified person, before you make them and before you use them.',WEIGHT%(' (do not count the counterweight)',' **No upgrade raises this limit.**'),HAND,FIXED,'**The counterweight first, then the telescope.** To take them off, the telescope first.',TRIPOD,'**12 V, with the fuses of the guide. With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply.'],('kit','base','RA','DEC','latitude','azimuth','cradle','flange','saddle','home'),2)
+def last_upgrades(): before(['**None of this has been built.** Have the 12 V wiring and the parts that carry the load checked by a qualified person, before you make them and before you use them.',WEIGHT%(' (do not count the counterweight)',' **No upgrade raises this limit.**'),HAND,FIXED,'**The counterweight first, then the telescope.** To take them off, the telescope first.',TRIPOD,'**12 V, with the fuses of the guide. With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply.'],('kit','base','RA','DEC','latitude','azimuth','flange','saddle','home'),2)
 # ------------------------------------------------------------------ pictures for the web pages: white background, short labels at most
 def few_colours(s):
     """256 colours, mixed point by point: no bands in the shadows. White stays really white, or the picture would show as a grey box on a web page"""
@@ -181,7 +170,7 @@ def drawn(name,size,draw,**k):
     """a picture with lines and labels: drawn on a page of its own"""
     t=fitz.open(); p=Page(t,size=size); draw(p); x=p.p.get_pixmap(dpi=int(1.32*k.get('wide',1600)/size[0]*25.4),alpha=False); save(Image.frombytes('RGB',(x.width,x.height),x.samples),name,**k)
 def web():
-    for n in('v2-telescope','v2-front','kit-power','kit-saddle','kit-quiet','kit-homing','kit-counterweight','all-kits','polar-base'): save(layout.picture(n)[0],n,high=1500)
+    for n in('v2-telescope','v2-front','kit-power','kit-saddle','kit-quiet','kit-homing','kit-counterweight','all-kits'): save(layout.picture(n)[0],n,high=1500)
     drawn('v2-blocks',(150,170),lambda p:blocks(p,22,8,104,152,('Foot: fixed','Body: RA','Saddle: DEC')),high=1500)
     def three_poses(kind):
         def draw(p):
@@ -195,7 +184,7 @@ def web():
     def parts_of_mount(p): f=p.image('v2-exploded',22,4,186,166); numbered(p,'v2-exploded',f,[(WHERE.get(n,'/'+n+' '),n,'',TONE(n)) for n,t in V2],0,212,6,170,18,14,8.2)
     drawn('v2-exploded',(230,176),parts_of_mount)
 DOCS=(('how-it-works','HEMY · How it works','The mount HEMY v2.0: its movements and its parts',((title,'HEMY at a glance'),(sky,'The sky turns'),(three,'Three blocks, two movements'),(two_axes,'Two axes, two motors'),(drive,'From the motor to the telescope'),(inside,'Inside the mount'),(last_mount,'Before you start'))),
-      ('upgrades-in-pictures','HEMY · The upgrades, never built','The five kits and the Polar Base: designed and calculated, never built or tested',((kits,'Five kits'),(base,'The Polar Base: two wheels, two screws'),(base_apart,'The Polar Base, taken apart'),(last_upgrades,'Before you start'))))
+      ('upgrades-in-pictures','HEMY · The upgrades, never built','The five kits and the Polar Base Light: designed and calculated, never built or tested',((kits,'Five kits'),(light_base,'The Polar Base Light: two wheels, two screws'),(last_upgrades,'Before you start'))))
 if __name__=='__main__':
     only=os.environ.get('ONLY','')      # ONLY=web: the web pictures alone. ONLY=how-it-works: one document alone
     for name,foot,subject,pages in DOCS:

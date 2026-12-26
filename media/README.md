@@ -17,7 +17,7 @@ The film itself is not in the repository: it stays on the author's computer for 
 
 ## Teaser of the kits
 
-The five upgrade kits and the Polar Base. The prices in this video are first guesses.
+The five upgrade kits and the first, large Polar Base, which is now in the Git branch `polar-base`. The prices in this video are first guesses.
 
 | File | What it is |
 |---|---|

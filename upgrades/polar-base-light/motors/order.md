@@ -1,6 +1,6 @@
 # Order the motors of the Polar Base Light
 
-[All upgrades](../../README.md) · [Polar Base Light](../README.md) · [Motors](README.md) · **Order** · [Build](build.md) · [Use](use.md) · [Firmware](../../polar-base/firmware/README.md#the-polar-base-light)
+[All upgrades](../../README.md) · [Polar Base Light](../README.md) · [Motors](README.md) · **Order** · [Build](build.md) · [Use](use.md) · [Firmware](../firmware/README.md)
 
 > [!IMPORTANT]
 > <!-- same: untested -->
@@ -22,7 +22,21 @@ No metal part to have made. The base must be the present one: drawings of the fo
 ## Which board?
 
 > [!CAUTION]
-> **Ask before you order.** The firmware has one build for a board **V1.3** and one for a **V1.0**. The [older order page](../../polar-base/motors/order.md#before-you-buy-which-board-version) explains the difference and gives the question for the seller.
+> **Ask before you order.** The firmware has one build for a board **V1.3** and one for a **V1.0**. With the wrong one, the settings of the motors do not reach the drivers. The maker's page still gives V1.0 as the latest version, and we have seen no drawing of a V1.3.
+
+The version is printed large in the middle of the board, for example "E4 V1.0".
+
+| | V1.0 | V1.3 |
+|---|---|---|
+| Where our facts come from | drawing, schematic and photo of the maker | only the name and one pin, in the source of OAPA. We found no drawing and no schematic |
+| Serial line to the drivers | GPIO 21 and 22, **and two jumper caps** that join SCL and SDA to the pins beside them, near the ESP32 | GPIO 15, as in OAPA 1.3.7 |
+| Build of the firmware | `hemy_light_e4_v10` | `hemy_light_e4_v13` |
+| Small resistors beside the motor sockets | the schematic says 0.22 Ω. The photo looks like 0.11 Ω, but it is blurred | not known |
+| Works from the USB cable alone | no | not known |
+
+**Ask the seller before you order:**
+
+> Which version is printed on the board, V1.0 or V1.3? Please send a photo of the board you will ship. Are the resistors beside the motor sockets marked R110 or R220? Is the antenna on the board?
 
 **The small resistors beside the motor sockets must be marked R110.** With R220, the drivers give 0.96 A at most: not enough. The schematic of the V1.0 says 0.22 Ω, its photo looks like 0.11 Ω: only the seller can tell.
 
@@ -82,7 +96,7 @@ Search for the exact size: no shop link is known.
 | PL-K14 | 10 | Cable tie, 2.5 mm wide, and 3 of 3.6 mm | Leads | 1 |
 | PL-K15 | 2 | Heat sink 9 × 9 × 5 mm with thermal tape. Some boards come with them | Drivers X and Y | 1.5 |
 | PL-K16 | 1 | USB cable, type A to B | PC to box | 4 |
-| PL-K17 | 2 | Jumper cap, 2.54 mm. **Only for a board V1.0,** not in the sum | [Serial line of the drivers](../../polar-base/motors/order.md#before-you-buy-which-board-version) | - |
+| PL-K17 | 2 | Jumper cap, 2.54 mm. **Only for a board V1.0,** not in the sum | [Serial line of the drivers](#which-board) | - |
 | - | - | Two plugs JST-XH, 4 pins, for the leads of the motors, if your board has these sockets | Motor to board | 2 |
 | - | - | 150 g of filament, wire, heat-shrink tubing | - | 5 |
 

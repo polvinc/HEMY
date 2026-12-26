@@ -10,10 +10,9 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "freecad", "tools")); sys.dont_write_bytecode = True
 import codes
-KITS = {"power": "PW", "saddle": "SD", "homing": "HM", "counterweight": "CW", "polar-base": "PB", "polar-base-light": "PL"}
+KITS = {"power": "PW", "saddle": "SD", "homing": "HM", "counterweight": "CW", "polar-base-light": "PL"}
 OTHER = {"Cable tube, fixed": "PW-02 Cable tube, fixed", "Fuse board cradle": "PW-07 Fuse board cradle",
-         "INLET pair, MR30": "INPUT pair, MR30", "Flange wires, from the RA tube to INLET": "Flange wires, from the RA tube to INPUT",
-         "HEMY_Polar_Base_by_hand": "HEMY Polar Base, by hand", "HEMY_Polar_Base_with_motor_kit": "HEMY Polar Base, with motor kit"}
+         "INLET pair, MR30": "INPUT pair, MR30", "Flange wires, from the RA tube to INLET": "Flange wires, from the RA tube to INPUT"}
 HEADER = re.compile(r"(FILE_NAME\s*\(\s*')((?:[^']|'')*)(')")      # the name of the file is also in its header
 STEP = re.compile(r"=\s*PRODUCT\s*\(\s*'((?:[^']|'')*)'")
 
@@ -28,10 +27,7 @@ def in_kit(name, prefix):
     if name in OTHER: return OTHER[name]
     for code, label in codes.PIECES.items():
         if code.startswith(prefix + "-") and label == name: return f"{code} {name}"
-    m = re.fullmatch(r"([BPHK]\d\d[A-Z]?)[_ ](.*)", name) if prefix == "PB" else None      # names of polar-base/cad/model.py
-    if not m: return name
-    code, rest = "PB-" + m[1], m[2].replace("_", " ")
-    return f"{code} {codes.PIECES[code]}" if code in codes.PIECES and m[1][0] in "BP" and code != "PB-P12" else f"{code} {rest[0].upper()}{rest[1:]}"
+    return name
 
 def wanted(path, names):
     base = os.path.basename(path)[:-5]; folder = os.path.relpath(path, ROOT).split(os.sep)

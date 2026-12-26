@@ -84,4 +84,4 @@ For developers: the [KStars patches](../engineering/kstars-patches/README.md) co
 
 ---
 
-[Upgrades](../upgrades/README.md) are in another folder and nobody has built them. The large Polar Base with motors, a study for a later mount, has [its own KStars page](../upgrades/polar-base/kstars.md).
+[Upgrades](../upgrades/README.md) are in another folder and nobody has built them. The motors of the Polar Base Light have [their own KStars page](../upgrades/polar-base-light/kstars.md).

@@ -64,7 +64,7 @@ All the wires: [wiring diagram](wiring/README.md). All the parts: [FreeCAD](../f
 
 ## For a larger mount, one day
 
-The first [Polar Base](polar-base/README.md) weighs 2.7 kg and costs about 630 EUR by hand, 810 EUR with motors (estimates). That is too much for a light mount like v2.0: it was never made, and it is no longer in the list above. The Polar Base Light is the reference base. It stays in the project, with all its files, as a study for a larger HEMY v3. No such mount exists.
+The first Polar Base weighs 2.7 kg and costs about 630 EUR by hand, 810 EUR with motors (estimates). That is too much for a light mount like v2.0, and it was never made. All its files are in the Git branch `polar-base`, as a study for a larger HEMY v3. No such mount exists.
 
 ## If you want to be the first
 

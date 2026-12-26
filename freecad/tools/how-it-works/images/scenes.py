@@ -6,7 +6,7 @@ RGB=lambda c:tuple(int(c[i:i+2],16)/255 for i in(1,3,5))
 FIXED,AZIMUTH,LATITUDE,RA,DEC,STILL=map(RGB,('#8A919C','#2E9E6B','#2F6FD0','#F08A24','#9B4FC9','#D5D9DF'))      # one colour for each block that moves
 PALE_BLUE,PALE_GREY,YELLOW,LIGHT=map(RGB,('#8FB4EE','#C3C9D2','#F2C230','#E9ECF0'))
 S={}; X,Y,Z=(1,0,0),(0,1,0),(0,0,1); mX,mY,mZ=(-1,0,0),(0,-1,0),(0,0,-1)
-SCREWS=r'S0[1-9] |S1[0-9] |S2[0-9] |[Ss]crew |Nut M|[Tt]hin nut|[Ss]quare nut|[Ww]asher|[Dd]owel pin|H1[1235] |H2[0123] |H0[5-8] |K05|terminals|rollers|lever|[Tt]hreaded insert'
+SCREWS=r'S0[1-9] |S1[0-9] |S2[0-9] |[Ss]crew |Nut M|[Tt]hin nut|[Ss]quare nut|[Ww]asher|[Dd]owel pin|[Tt]hreaded insert'
 CABLES=r'(?<!the )[Cc]able(?! t(?:ube|ie))|[Ww]ires'
 # ---------------------------------------------------------------- the mount v2.0: three blocks, two movements
 V20=[(k,move) for _,subs,_,move in m.V20 for k in subs]          # (sub-assembly, what it turns with): 'ground', 'RA' or 'DEC'
@@ -50,20 +50,6 @@ kit('quiet','QT',['foot','frame','bottom','ra','dec','saddle','qt'])
 kit('homing','HM',['foot_k',*BODY,'saddle_k','pw_flange','sd_saddle','hm_flag_ra','hm_flag_dec','hm_ra','hm_dec'],view=(1,-1.1,-.6))      # on the tubes of the Power and Saddle kits
 kit('counterweight','CW',['foot','frame','bottom_k','ra','ra_motor','dec','saddle','cw'],view=(-1,1.2,-.6))
 kit('all','(?:PW|SD|QT|HM|CW)',['foot_k','frame','bottom_k','ra','dec','saddle_k']+[k for _,subs,_,_ in m.KITS5 for k in subs]); S['all-kits']=S.pop('kit-all')
-# ---------------------------------------------------------------- Polar Base
-HAND=[k for k in m.PB24[0][1] if k!='b4m']; MOTORS=[k for k in m.PB24[1][1] if k!='bk6']      # without the controller box: its place is not fixed
-P0=m.pose24(48,0); on=lambda *L:'^('+'|'.join(L)+')/'
-S['polar-base']=dict(subs=[(k,P0[k]) for k in HAND+MOTORS],view=(1,1.15,-.55),px=5200)
-S['polar-base-exploded']=dict(subs=[(k,P0[k]) for k in HAND+MOTORS],view=(1,1.15,-.55),px=5200,gap=12,fixed=on('b3'),explode=[(mZ,on('b1'),dict(gap=26)),(mY,on('b2'),dict(by=46)),(mX,on('b3v'),dict(by=58)),(mX,on('bk2'),dict(like='^b3v/',by=22)),(mX,on('bk1'),dict(by=120)),(Z,on('b4'),dict(by=95)),(mX,on('bk5'),dict(like='^b4/',by=40)),(mY,on('b5','b6','bk3'),dict(by=95)),(mY,on('b7'),dict(by=60)),((.7,-1,0),on('bk4'),dict(by=85))])
-T=m.mul(P0['b4'],m.mul(m.autour((0,0,0),Z,90),m.M((-46,0,49.5)))); P=pose(F=T)      # the foot of v2.0 without its Vixen plate, screwed on the cradle
-S['polar-base-mount']=dict(subs=[(k,P0[k]) for k in HAND+MOTORS]+[(q,P[t]) for q,t in V20],without=CABLES+'|C18|C21|S08 .*(Vixen|viewfinder)|S23',view=(1,1.15,-.55),colour=lambda i:None if i['sub'] in P0 else LIGHT,px=3400)
-def base(name,view,kept,colour,lat=48,az=0,**k):
-    """the base set by hand: the two screws and what they push; the rest is see-through"""
-    P=m.pose24(lat,az); S[name]={**dict(subs=[(q,P[q]) for q in HAND+['b4m']],without=NOTHING,ghost=f'^(?!{kept})',view=view,colour=lambda i:None if i['ghost'] else colour[i['sub']],px=3000),**k}
-ALT=dict(b4=LATITUDE,b4m=LATITUDE,b5=PALE_BLUE,b6=YELLOW,b7=YELLOW); SHOWN='b4/|b5/|b6/|b7/|b4m/'
-base('base-latitude',(1,1.0,-.35),SHOWN,ALT); base('base-azimuth',(1,1.15,-.75),'b1/|b2/|b3v/',dict(b1=FIXED,b2=PALE_GREY,b3v=YELLOW))
-for a in(20,48,65): base(f'base-lat{a}',(-1,0,0),SHOWN,ALT,lat=a,frame=(-130,70,-8,180))
-for t,a in(('left',8),('middle',0),('right',-8)): base(f'base-az-{t}',(0,0,-1),'',{**{k:AZIMUTH for k in HAND+['b4m']},'b1':FIXED,'b2':FIXED,'b3v':YELLOW},az=a,up=(0,1,0),frame=(-100,100,-125,75))      # from above
 if __name__=='__main__':
     for k,s in S.items():
         I=engine.build(s); b=[min(i['box'][r]+i['shift'][r] for i in I) for r in range(3)]+[max(i['box'][r+3]+i['shift'][r] for i in I) for r in range(3)]; print(f'{k:22}',len(I),'parts, box',[round(v) for v in b])

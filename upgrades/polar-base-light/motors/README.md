@@ -1,6 +1,6 @@
 # Polar Base Light – motors, an option
 
-[All upgrades](../../README.md) · [Polar Base Light](../README.md) · **Motors** · [Order](order.md) · [Build](build.md) · [Use](use.md) · [Firmware](../../polar-base/firmware/README.md#the-polar-base-light)
+[All upgrades](../../README.md) · [Polar Base Light](../README.md) · **Motors** · [Order](order.md) · [Build](build.md) · [Use](use.md) · [Firmware](../firmware/README.md)
 
 > [!IMPORTANT]
 > <!-- same: untested -->

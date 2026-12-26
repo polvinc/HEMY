@@ -1,6 +1,6 @@
 # Build the motors of the Polar Base Light
 
-[All upgrades](../../README.md) · [Polar Base Light](../README.md) · [Motors](README.md) · [Order](order.md) · **Build** · [Use](use.md) · [Firmware](../../polar-base/firmware/README.md#the-polar-base-light)
+[All upgrades](../../README.md) · [Polar Base Light](../README.md) · [Motors](README.md) · [Order](order.md) · **Build** · [Use](use.md) · [Firmware](../firmware/README.md)
 
 > [!IMPORTANT]
 > <!-- same: untested -->
@@ -39,7 +39,7 @@ First build the [base](../build.md), and use it by hand. Nobody has built this k
    | E4 `MOT Y` | altitude motor, four wires |
 
 5. **The two coils of a motor:** find them with the multimeter, 2 to 3 Ω inside a coil, no contact between the coils. On the board, the pins A2 and A1 belong to one coil, B1 and B2 to the other. Do not trust the colours. The lead is fixed to the motor: the plug goes on its free end.
-6. A V1.0 board needs two jumper caps for the serial line: see [the board versions](../../polar-base/motors/order.md#before-you-buy-which-board-version).
+6. A V1.0 board needs two jumper caps for the serial line: see [the board versions](order.md#which-board).
 7. Red paint beside the switch on the side ON.
 
 ## First power-up, motors on the table
@@ -47,8 +47,8 @@ First build the [base](../build.md), and use it by hand. Nobody has built this k
 Motors unplugged, nothing on the base.
 
 1. USB unplugged. Multimeter at the fuse holder, switch ON, battery unplugged: no lasting contact between + and −. **Switch OFF.** Plug the battery in. Measure from the battery side of the main switch (red probe) to the screw GND of the board (black probe): **+12 V. If it shows −12 V, + and − are swapped: unplug.** Only then switch ON, and measure + on Vin.
-2. [Load the firmware](../../polar-base/firmware/README.md#the-polar-base-light), with the build of **this base and of your board**: `hemy_light_e4_v13` or `hemy_light_e4_v10`. The one of the large base has other gears and other limits.
-3. Switch OFF, wait 10 s, plug both motors in, switch ON. Send `service on`, then `motor x 1` and `motor y 1`, with the [small program](../../polar-base/firmware/README.md#the-small-program). **Each motor must make exactly one turn.** If the **azimuth** motor makes half a turn, the settings do not reach the drivers: wrong build, or jumper caps missing. Stop there, even if the altitude motor makes one turn: it does so without its settings, too.
+2. [Load the firmware](../firmware/README.md), with the build of **your board**: `hemy_light_e4_v13` or `hemy_light_e4_v10`.
+3. Switch OFF, wait 10 s, plug both motors in, switch ON. Send `service on`, then `motor x 1` and `motor y 1`, with the [small program](../firmware/README.md#the-small-program). **Each motor must make exactly one turn.** If the **azimuth** motor makes half a turn, the settings do not reach the drivers: wrong build, or jumper caps missing. Stop there, even if the altitude motor makes one turn: it does so without its settings, too.
 4. **Direction,** seen on the end of the shaft: `motor x 1` must turn the azimuth motor **clockwise**, and `motor y 1` the altitude motor **anticlockwise**. If they do not: `invert x 1` or `invert y 1`. With two equal motors and equal leads, both are wrong or none.
 5. **Check the real current, once per motor.** Fix the pulley PL-K02 on the shaft, wind a cord round it, and hang the luggage scale on the cord. Send `service on 600`, then `motor x 10`, about one minute (`motor y 10` for the other motor). Read the scale **while the motor turns**: at rest it holds almost nothing. It must slip at about **3 kg**. About 1.8 kg: the resistors are R220, [too weak](order.md#which-board). About 6 kg: the motor gets twice the current, because the firmware is set to 0.22 and the resistors are R110. In both cases, stop there.
 6. **Heat.** Lid closed, altitude motor: it gets the larger [current](#currents). Send `service off`, `rod 104` and `gap 24 middle`. On the page of the board, tab **Move**, type 180 as the step and press ALT + and ALT − in turn for 5 minutes, about 30 s for each move. Open: the heat sink must stay below 70 °C (our limit). Hotter: fit the fan under the lid, blowing in, on the 12 V pins beside `MOT X`.

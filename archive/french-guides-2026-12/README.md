@@ -11,9 +11,8 @@
 | [Homing kit](kits/homing/README.fr.md) | [homing](../../upgrades/homing/README.md) |
 | [Counterweight kit](kits/counterweight/README.fr.md) | [counterweight](../../upgrades/counterweight/README.md) |
 | [Wiring of the kits](kits/wiring/README.fr.md) | [wiring](../../upgrades/wiring/README.md) |
-| [Polar Base](polar-base/README.fr.md), [motors](polar-base/controller.fr.md), [options](polar-base/options.fr.md), [firmware](polar-base/firmware/README.fr.md) | [polar-base](../../upgrades/polar-base/README.md), [motors](../../upgrades/polar-base/motors/README.md), [options](../../upgrades/polar-base/options.md), [firmware](../../upgrades/polar-base/firmware/README.md) |
-| [KStars](kstars/README.fr.md) | [mount](../../mount/kstars.md), [Polar Base](../../upgrades/polar-base/kstars.md) |
+| [KStars](kstars/README.fr.md) | [mount](../../mount/kstars.md) |
 | [FreeCAD](freecad/LISEZ-MOI.md), [its scripts](freecad/tools/LISEZ-MOI.md) | [freecad](../../freecad/README.md), [tools](../../freecad/tools/README.md) |
 | [The mount in pictures, PDF](freecad/HEMY%20-%20Comprendre%20la%20monture.pdf) | [How HEMY works](../../mount/how-it-works.md), [upgrades in pictures, PDF](../../upgrades/upgrades-in-pictures.pdf) |
 
-Some links and pictures inside these old pages no longer work.
+Some links and pictures inside these old pages no longer work. The guides of the large Polar Base are in the Git branch `polar-base`, with all its files.

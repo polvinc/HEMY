@@ -35,7 +35,7 @@ Read this page before you open the mount. Keep it open on the bench: the guides 
     - With what: one adhesive tie base, 12 × 12 mm and 5 mm high at most, and one 2.5 × 100 mm zip tie.
     - Where: [step 15 of the assembly guide](../mount/assembly.md#step-15-fit-the-electronics-wire-them-and-test-them) says where to stick the base and where the cable goes, at least 8 mm from the DEC belt.
 11. **When you put a plate back, tighten its screws to the torques of the table [The 28 screws of the frame](../mount/assembly.md#the-28-screws-of-the-frame)** in the assembly guide. Take care with the top plate: **0.7 N·m** for its two M4x6, not 1.0. Below the table, the guide also says what to do without a torque screwdriver. These torques are calculated, not tested. Check the 28 screws after the first night, then once a year. **With the Power or Saddle kit, the new parts hide some of them:** [how to reach them](counterweight/build.md#check-the-six-screws-of-main-frame-b), points a to g. You do not need the Counterweight kit for this.
-12. **Polar Base Light: the base carries everything.** Telescope off, mount and base on a table, and a second person who holds the mount, before you loosen a cone screw, a pivot screw or the threaded rod. **Polar Base** (the large one): with the telescope on, never loosen a pivot, a ring screw, a cone screw or the clamp collar, and never take the arc brake screw out.
+12. **Polar Base Light: the base carries everything.** Telescope off, mount and base on a table, and a second person who holds the mount, before you loosen a cone screw, a pivot screw or the threaded rod.
 
 ## Which fuses, which current?
 
@@ -66,7 +66,7 @@ The Quiet and Homing kits change nothing in this table. The Polar Base Light doe
 - **Always unplug the supply before you open the mount.** The mount switch does not cut the saddle.
 - **Why only 3 A while one old part remains?** The old flange board and the old saddle board have 1 mm tracks, and the old saddle harness ends on a small connector. They would overheat before a 10 A fuse opens.
 - **Without the Power kit, keep the total below 5 A.** 2.4 A for the saddle and 3 A for the mount make 5.4 A, and F0 can blow.
-- **The motors of the Polar Base and of the Polar Base Light have their own 12 V cable, with their own 3 A fuse** less than 20 cm from the + of the battery. Never take this 12 V from the saddle or from the inlet of the mount. Never feed the mount through the controller box of a base. Wiring: [Polar Base](polar-base/motors/build.md#wiring), [Polar Base Light](polar-base-light/motors/build.md#box-and-wiring).
+- **The motors of the Polar Base Light have their own 12 V cable, with their own 3 A fuse** less than 20 cm from the + of the battery. Never take this 12 V from the saddle or from the inlet of the mount. Never feed the mount through the controller box of the base: see its [wiring](polar-base-light/motors/build.md#box-and-wiring).
 
 ## Firmware options
 
@@ -81,9 +81,9 @@ The Power, Saddle, Quiet and Homing kits use the same firmware as v2.0. Four set
 
 With `OFF`, `OFF`, `0` and `OFF`, the firmware is the one of a v2.0 mount without kits. What has changed in it since the first v2.0 is in the [changelog](../CHANGELOG.md). All the options compile. They have not been run on a mount.
 
-The **Polar Base** changes nothing in the firmware of the mount. Its two motors, and those of the [Polar Base Light](polar-base-light/motors/README.md), have their own board, with [its own firmware](polar-base/firmware/README.md), **compiled and simulated, never run on a real board**: see [what it does](polar-base/motors/README.md#what-the-firmware-does). Three [end switches](polar-base/motors/build.md#end-switches) are meant to cut the 12 V of the motors before the metal stops, whatever the firmware does. They are calculated, not tested. **The motors of the Polar Base Light have no end switches:** [stay beside them](polar-base-light/motors/README.md#safety).
+The **Polar Base Light** changes nothing in the firmware of the mount. Its two [motors](polar-base-light/motors/README.md) have their own board, with [its own firmware](polar-base-light/firmware/README.md), **compiled and simulated, never run on a real board**. **They have no end switches:** [stay beside them](polar-base-light/motors/README.md#safety).
 
-**KStars and Ekos** work with [the mount](../mount/kstars.md) and with [this base](polar-base/kstars.md).
+**KStars and Ekos** work with [the mount](../mount/kstars.md) and with [this base](polar-base-light/kstars.md).
 
 ## Tools for any work inside the mount
 

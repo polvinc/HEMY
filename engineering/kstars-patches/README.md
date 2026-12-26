@@ -1,6 +1,6 @@
 # Patches for INDI and KStars
 
-*[HEMY with KStars and Ekos](../../mount/kstars.md) · [Polar alignment with the motors of the Polar Base](../../upgrades/polar-base/kstars.md) · [Firmware of the mount](../../mount/firmware/README.md) · [Firmware of the Polar Base](../../upgrades/polar-base/firmware/README.md)*
+*[HEMY with KStars and Ekos](../../mount/kstars.md) · [Polar alignment with the motors of the Polar Base Light](../../upgrades/polar-base-light/kstars.md) · [Firmware of the mount](../../mount/firmware/README.md) · [Firmware of the Polar Base Light](../../upgrades/polar-base-light/firmware/README.md)*
 
 > [!IMPORTANT]
 > **You do not need these patches.** HEMY works with KStars as it is. The patches only correct messages and states that the drivers show, and a few rare cases.

@@ -1,6 +1,6 @@
 """Small language to write the parts of the kits as native FreeCAD features: constrained sketches, pads, pockets, holes, fillets.
 Every feature gets a clear French name, its reason in the "Description" column, and the main dimensions live in the table "Cotes".
-Used by kit_power.py, kit_saddle.py, base_pieces.py, kit_homing.py, kit_counterweight.py. The result is compared with the published STEP file."""
+Used by kit_power.py, kit_saddle.py, kit_homing.py, kit_counterweight.py. The result is compared with the published STEP file."""
 import math, os, re, sys, traceback; import codes
 import FreeCAD as App, Part, Sketcher
 V=App.Vector; C=Sketcher.Constraint; EPS=1e-6

@@ -45,7 +45,6 @@ PRODUCTS = {
     "upgrades/saddle": "HEMY-Saddle-kit_NOT-TESTED",
     "upgrades/homing": "HEMY-Homing-kit_NOT-TESTED",
     "upgrades/counterweight": "HEMY-Counterweight-kit_NOT-TESTED",
-    "upgrades/polar-base": "HEMY-Polar-Base_NOT-TESTED",
     "upgrades/polar-base-light": "HEMY-Polar-Base-Light_NOT-TESTED",
 }
 FIRMWARE = ("mount/firmware/OnStepX", "mount/firmware/SmartWebServer")

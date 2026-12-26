@@ -26,28 +26,7 @@ def go():
     try:
         mw=Gui.getMainWindow(); mw.resize(1700,1050); App.ParamGet('User parameter:BaseApp/Preferences/View').SetBool('ShowNaviCube',False); calm(40)
         for w in os.environ['VUES'].split(','):
-            if w in('base','tout'):   # axes of these two: X east, Y toward the pole, Z up
-                d=ouvre(m.HAUT[w][0]); vue(d,f'{w}-south-east',(-1,1.15,-.55)); vue(d,f'{w}-south-west',(1,1.15,-.55)); vue(d,f'{w}-north-west',(1,-1.1,-.6))
-            elif w=='switches':   # end switches of the motor kit, close views, then the box
-                d=ouvre(m.HAUT['base'][0]); gros(d,'switches-altitude',(1,.45,-.3),('SE_bk5','SE_bk1'),.95,('SE_bk6',)); gros(d,'switches-azimuth',(-.75,1,-.5),('SE_bk4',),.62,('SE_bk6',)); gros(d,'controller-box',(-.6,1,-.35),('SE_bk6',),1.15)
-            elif w.startswith('settings-'):   # the table at work: latitude, azimuth, RA, DEC
-                h=w[len('settings-'):]; d=ouvre(m.HAUT[h][0]); R=d.getObject('Settings')
-                for nom,v in(('lat20',(20,0,0,0)),('lat65',(65,0,0,0)),('pointing',(48,8,-50,60)) if h=='tout' else ('azimuth',(48,8))):
-                    for k,x in zip(('Latitude','Azimuth','RA','DEC'),v):
-                        if hasattr(R,k): setattr(R,k,x)
-                    d.recompute(); vue(d,f'{h}-{nom}',(-1,1.15,-.4)); dit(nom,R.lat,R.az,round(R.altitude_turns,2))
-            elif w.startswith('window24-'):
-                h=w[len('window24-'):]; d=ouvre(m.HAUT[h][0]); vue(d,'tmp',(-1,1.15,-.55),t=(300,200)); a=d.getObject('Assemblage')
-                for t in mw.findChildren(QtWidgets.QTreeWidget):
-                    for n in(d.Label,a.Label):
-                        L=t.findItems(n,QtCore.Qt.MatchExactly|QtCore.Qt.MatchRecursive)
-                        if L: [q.setExpanded(True) for q in L]; calm(3)
-                    if t.topLevelItemCount(): t.setColumnWidth(0,430); t.scrollToTop()
-                Gui.runCommand('Std_TreeSingleDocument'); K=[k for k in mw.findChildren(QtWidgets.QDockWidget) if any(t.topLevelItemCount() for t in k.findChildren(QtWidgets.QTreeWidget))]; mw.resizeDocks(K,[640]*len(K),QtCore.Qt.Horizontal); calm(10); [t.setColumnWidth(0,600) for k in K for t in k.findChildren(QtWidgets.QTreeWidget)]      # wide enough to read NOT BUILT
-                Gui.Selection.clearSelection(); Gui.Selection.addSelection(d.getObject('Settings'))
-                for _ in range(30): calm(1); QtCore.QThread.msleep(40)
-                calm(40); mw.grab().save(IMG+w+'.png'); dit(w)
-            elif w in m.HAUT:
+            if w in m.HAUT:
                 d=ouvre(m.HAUT[w][0]); vue(d,f'{w}-front',(1,1.1,-.7)); vue(d,f'{w}-back',(-1,1.0,-.6)); vue(d,f'{w}-below',(-.8,-1,.8))
             if w.startswith('open-'):   # without the plates: what is inside
                 h=w[5:]; d=ouvre(m.HAUT[h][0])
@@ -76,7 +55,7 @@ def go():
                     if t.topLevelItemCount(): t.setColumnWidth(0,430)
                 calm(20); mw.grab().save(IMG+w+'.png'); dit(w)
             if w.startswith('page-'):   # one picture of a complete file, from the front, white background
-                h=w[5:]; d=ouvre(m.HAUT[h][0]); vue(d,w,(-1,1.15,-.55) if h in('base','tout') else (1,1.1,-.7),t=(1600,1300))
+                h=w[5:]; d=ouvre(m.HAUT[h][0]); vue(d,w,(1,1.1,-.7),t=(1600,1300))
             if w=='part-saddle':   # the saddle as an example of a part: its features, then a sketch
                 d=ouvre(m.codes.fichier('SD-01')); vue(d,'tmp',(-1,1,-.9),t=(300,200))
                 for t in mw.findChildren(QtWidgets.QTreeWidget):

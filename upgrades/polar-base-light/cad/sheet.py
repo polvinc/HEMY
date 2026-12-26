@@ -1,5 +1,5 @@
 """Drawing engine of the workshop drawings: sheets, views with hidden lines, dimensions, tables, PDF. Copied from the drawings of the
-Polar Base (upgrades/polar-base/cad/drawings.py), without its sheets. A dimension must be level with a line or a centre of the
+Polar Base (the large one, kept in the branch polar-base), without its sheets. A dimension must be level with a line or a centre of the
 projected part, else the run says so; each sheet is checked for text on lines and outside the frame.
 Projection: first angle (ISO 5456-2). Threads: ISO 6410. Lines: ISO 128. Dimensions: ISO 129."""
 import math, os, re, sys, zlib

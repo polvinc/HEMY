@@ -1,6 +1,6 @@
 # Use the motors of the Polar Base Light
 
-[All upgrades](../../README.md) · [Polar Base Light](../README.md) · [Motors](README.md) · [Order](order.md) · [Build](build.md) · **Use** · [Firmware](../../polar-base/firmware/README.md#the-polar-base-light)
+[All upgrades](../../README.md) · [Polar Base Light](../README.md) · [Motors](README.md) · [Order](order.md) · [Build](build.md) · **Use** · [Firmware](../firmware/README.md)
 
 > [!IMPORTANT]
 > <!-- same: untested -->
@@ -14,8 +14,23 @@
 1. Main switch **OFF**. By hand: azimuth in the middle, altitude close to your latitude.
 2. Turn the telescope to the places that the alignment will use. **The tube must stay clear of the tripod legs, also 6° further on each side.** On the west side, it must also stay clear of the azimuth motor: respect the [limit of your telescope](README.md#if-the-telescope-comes-too-close). **Below 40° of latitude, this motor must be off the base.**
 3. Main switch ON. [Tell the base where it stands](#tell-the-base-where-it-stands).
-4. Connect and align: [KStars](../../polar-base/kstars.md#each-evening), or N.I.N.A. with [these settings](../../polar-base/motors/use.md#settings-in-nina). Two differences from these pages: this kit has no START button and no evening test, and a move in azimuth can only end between 5.5° west and 6° east.
+4. Connect and align: [KStars](../kstars.md#each-evening), or N.I.N.A. with [these settings](#settings-in-nina). A move in azimuth can only end between 5.5° west and 6° east.
 5. **Main switch OFF for the rest of the night.** The threads hold the base. Take the azimuth motor off now if your telescope needs its place.
+
+### Settings in N.I.N.A.
+
+In the OAPA panel of TPPA, once:
+
+| Field | Value | Why |
+|---|---|---|
+| `Calibration Factor`, both axes | **300** | the fixed scale of this base |
+| `Factor from` | `Steps/arcmin` | |
+| `Speed (steps/s)` | 2000 | |
+| `Backlash mode` | `Off` | the firmware does it. Another value is ignored |
+| `Move cap (')` | 30 | the largest single correction |
+| Run, hold, microsteps | leave them | the firmware ignores them |
+
+Connect the mount first, then OAPA: TPPA looks for the board on all the COM ports, so it is better if the port of the mount is already taken (our advice, not tried). A refused move is only written in the log of N.I.N.A.: **if nothing moves, look at the page of the board.** `Controller aligns` works too, one axis at a time.
 
 ## Tell the base where it stands
 
