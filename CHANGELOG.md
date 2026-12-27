@@ -45,7 +45,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - The guide of each kit is cut into four pages: is it for me, order, build, use.
   - 3D models, drawings and PDF files are in English only. The home page, "how it works" and the assembly guide also exist in French. The French copies of the guides of the upgrades are frozen in `archive/french-guides-2026-12/`.
   - HEMY v1 is in `archive/v1/`, next to the files that must not be ordered. The folders `hardware/`, `software/`, `scripts/` and `images/` no longer exist. The old addresses of the assembly guide and of the parts lists in `docs/` lead to the new pages.
-- **Base flange of the Power kit (PW-01):** the word on its rim is `DOWN`. Drawing revision B. Nothing else changes.
+- **Base flange of the Power kit (PW-01):** the word on its rim is `DOWN`, and it has one more M6 thread, H10, for the second rim screw of the Polar Base Light. Before, this screw met no thread. Drawing revision C, volume 46 531 mm³.
 - Five boards of the kits carry the name of their kit instead of its number, and the lid of the controller box of the Polar Base is engraved "HEMY" without a number. Their electronics and their dimensions do not change.
 - PCB09: the good production file, of March 2025, is back with the others. The faulty one, of April 2025, is in `archive/v2.0-not-to-order/`.
 - **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](mount/firmware/tests/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**

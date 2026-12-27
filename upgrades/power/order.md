@@ -64,10 +64,10 @@ The list is in [section 4](#connectors).
 <!-- zip: 1-machining -->
 | | Ref | Qty | Part | Material | Size, mm | Text for the shop | Files |
 |---|---|---|---|---|---|---|---|
-| <img src="pictures/parts/PW-01.png" width="110" alt="PW-01"> | PW-01 | 1 | Base flange | 6061-T6, anodised | 85.3 x 64 x 22 | **21 threads: see the drawing.** Threads plugged. Centre bore masked if needed | [STEP](step/PW-01%20Base%20flange.step?raw=true), [drawing](drawings/PW-01%20Base%20flange.pdf) |
+| <img src="pictures/parts/PW-01.png" width="110" alt="PW-01"> | PW-01 | 1 | Base flange | 6061-T6, anodised | 85.3 x 64 x 22 | **22 threads: see the drawing.** Threads plugged. Centre bore masked if needed | [STEP](step/PW-01%20Base%20flange.step?raw=true), [drawing](drawings/PW-01%20Base%20flange.pdf) |
 
 > [!IMPORTANT]
-> **For the flange, send the STEP file and the two-page drawing together.** The STEP file does not say which holes are threaded. The drawing gives the threads, the depths and the tolerances. The workshop must find **6 holes** at the bottom of the round recess and a volume of **46 688 mm³**: this shows that it has the right file, revision B, engraved `DOWN`.
+> **For the flange, send the STEP file and the two-page drawing together.** The STEP file does not say which holes are threaded. The drawing gives the threads, the depths and the tolerances. The workshop must find **6 holes** at the bottom of the round recess and a volume of **46 531 mm³**: this shows that it has the right file, revision C. With revision B, 46 688 mm³, one M6 thread for the [Polar Base Light](../polar-base-light/README.md) is missing.
 
 The drawing also allows 7075-T6. Order 6061-T6: the margins are calculated for it.
 
@@ -76,9 +76,9 @@ The drawing also allows 7075-T6. Order 6061-T6: the margins are calculated for i
 <!-- text: 1-machining -->
 ```text
 1 piece, never built before. Aluminium 6061-T6 only, not 7075.
-Please follow the two-page drawing, revision B, for the 21 threads, the depths and the tolerances: the STEP file shows threads as plain holes.
+Please follow the two-page drawing, revision C, for the 22 threads, the depths and the tolerances: the STEP file shows threads as plain holes.
 After anodising: centre bore 45.1 mm +0.05/0, depth 11.5 +/-0.05 mm.
-Black anodising, 10 to 20 micrometres. Plug the 21 threads (H2 to H6). Mask the centre bore if needed.
+Black anodising, 10 to 20 micrometres. Plug the 22 threads (H2 to H6, H10). Mask the centre bore if needed.
 Right file: 6 holes at the bottom of the round recess, engraved DOWN.
 Please confirm the drawing.
 ```

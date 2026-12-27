@@ -92,7 +92,6 @@ After a change that you want to publish, the STEP file and the drawing must chan
 - The socket H1 drawn on the main board is an old model. The cables of the home sensors go to the real pads.
 - Not drawn: the plug of IN1, the sleeves and small ties of the brake wires, the wires of the option PCB08, and the parts of the main board below 1.5 mm³.
 - The engraved letters of the kits are in Arial, and differ a little from those of the STEP files.
-- **Polar Base Light: one of the two rim screws PL-H35 meets no thread.** The file shows the base as it is designed. PL-B04 has a hole for this screw at 23.4 mm from the RA axis, and the flange PW-01 has no thread there. The other rim screw is right.
 - Polar Base Light: the wheels, the brackets and the motors are simplified, as in its STEP file. The two threads M5 of PL-B05 for the altitude motor are drawn, and you make them at home. The springs of the azimuth screw keep their length: on the real base they move by 0.03 mm.
 - Polar Base Light, not drawn: the tripod, the controller board, its switch and all cables. The place of the controller box is only an example.
 

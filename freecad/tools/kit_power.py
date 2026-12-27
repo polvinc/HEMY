@@ -29,6 +29,7 @@ def bride():
     p.trous('twelve M3x30 screws of the reducer',bas,[(round(27*math.cos(math.radians(a)),6),round(-27*math.sin(math.radians(a)),6)) for a in A],d=m3,lamage=6.2,prof_lamage=e-12.8,why='The 12 screws of v2.0, at the same places')
     p.trous('eight M5 of the Vixen plate',bas,[(10,0),(-10,0),(20,0),(-20,0),(11.69,6.75),(-11.69,6.75),(11.69,-6.75),(-11.69,-6.75)],filet='M5',h=t5,why='Blind, with a flat bottom, so that a screw that is too long does not touch the wave generator')
     p.trous('three M6 for a head or a wedge',bas,[(26.87,0),(0,26.87),(-26.87,0)],filet='M6',h=10,why='On a 38 mm square. No fourth one: only 7 mm of metal is left under the bay')
+    p.trous('M6 for the Polar Base Light',bas,[(13,-19.5)],filet='M6',h=8,why='Second rim screw PL-H35, which goes in 6 mm. 8 mm deep and not 10, to keep metal next to the recess for the reducer')
     p.trous('six M3 of the cable tube',XY(-rec),VIS_GUIDE,filet='M3',h=6,why='Unequal spacing: only one position is possible, so the notch of the tube falls on the correct side')
     p.trous('two M3 of the fuse box',PL((-32,0,0),(-1,0,0),(0,-1,0)),[(-a,b) for a,b in VIS_BOITE],filet='M3',h=7); p.trous('cable tie',XY(BAIE),[(22,y-5.8),(22,y+5.8)],d=4.5)
     p.chanfrein('edge of the underside',entre(plan('z',-22),cyl(32)),.8)
