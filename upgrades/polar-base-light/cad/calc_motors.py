@@ -46,7 +46,7 @@ if __name__ == "__main__":
         for i in sorted({i_alt, I_MAX_ALT}):
             t = T * i / I * R_ALT
             f = [screw_force(t, mu, c.R2, c.LEAD, c.preload(), c.preload()) for mu in (0.12, 0.08)]
-            print(f"      stall at {i} A: {t:.2f} N.m at the wheel, {f[0]:.0f} to {f[1]:.0f} N in the rod, {f[1] / c.A6:.0f} MPa at most (class 8.8: 640); belt {1000 * t / (p.WHEEL_ALT['z'] / math.pi):.0f} N")
+            print(f"      stall at {i} A: {t:.2f} N.m at the wheel, {f[0]:.0f} to {f[1]:.0f} N in the rod, {f[1] / c.A6:.0f} MPa at most (class 4.8: 340); belt {1000 * t / (p.WHEEL_ALT['z'] / math.pi):.0f} N")
     r = p.WHEEL_ALT["od"] / 2 + 0.5              # mm, a cord of 1 mm round the teeth
     q = [c.wheel_torque(0, c.preload(), mu) for mu in FRICTION]
     print(f"  measured by hand, nothing on the base, springs at {p.FLATS_ALT} flats: {q[0]:.2f} to {q[1]:.2f} N.m at the wheel, {1000 * q[0] / r:.0f} to {1000 * q[1] / r:.0f} N on a cord round its teeth")

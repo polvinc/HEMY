@@ -353,14 +353,16 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     add(bd.Pos(p.X_PIN, p.Y_NUT, 0) * ring(p.D_BN, p.D_NUT, 0, p.T_B01), PT, "fixed", "PL-H43 Bush SF-1 12 x 14 x 10 azimuth nut")
     add(bd.Pos(p.X_CL, p.NOTCH[1], p.Z_CL) * bd.Rot(90, 0, 0) * lowhead(4, 16, 7, 4), ST, "fixed", "PL-H28 Clamp screw M4 x 16 azimuth nut")
     for i, (x, y) in enumerate(p.HOLD):
-        z, hs = p.Z2 + p.T_FILM, 5.1 - 3 * p.S_SPR_HOLD
+        z, hs = p.Z2 + p.T_FILM, p.N_SPR_HOLD * (1.0 - p.S_SPR_HOLD)
         zt = z + p.H_WASH + hs
         add(cyl(18, p.Z2, z, x, y) - cyl(7.0, 0, 60, x, y), PT, "fixed", f"PL-H13 PTFE disc hold-down no {i + 1}")
-        add(cyl(18, z, z + p.H_WASH, x, y) - cyl(6.4, 0, 60, x, y), ST, "fixed", f"PL-H04 Washer 18 x 1.6 no {i + 1}")
-        add(bd.Pos(x, y, z + p.H_WASH) * spring_pile("12.5x6.2x0.7", 6, hs), OR, "fixed", f"PL-H12 Disc springs hold-down no {i + 1}")
-        add(cyl(12, zt, zt + p.H_WASH, x, y) - cyl(6.4, 0, 60, x, y), ST, "fixed", f"PL-H11 Washer M6 hold-down no {i + 1}")
+        add(cyl(18, z, z + p.H_WASH, x, y) - cyl(6.4, 0, 60, x, y), ST, "fixed", f"PL-H04 Washer 18 x 1.2 no {i + 1}")
+        add(bd.Pos(x, y, z + p.H_WASH) * spring_pile("12.5x6.2x0.7", p.N_SPR_HOLD, hs), OR, "fixed", f"PL-H12 Disc springs hold-down no {i + 1}")
+        for j in range(p.N_WASH_HOLD):
+            w0 = zt + j * p.H_WASH
+            add(cyl(12, w0, w0 + p.H_WASH, x, y) - cyl(6.4, 0, 60, x, y), ST, "fixed", f"PL-H11 Washer M6 hold-down no {i + 1}{'abcd'[j]}")
         q = hexscrew(6, 25, 10, 4) if i == 0 else lowhead(6, 25, 10, 6)     # the north one takes a spanner: no room there for a key
-        add(bd.Pos(x, y, zt + p.H_WASH) * q, ST, "fixed", f"PL-H{'19' if i == 0 else '03'} Hold-down screw M6 x 25 no {i + 1}")
+        add(bd.Pos(x, y, zt + p.N_WASH_HOLD * p.H_WASH) * q, ST, "fixed", f"PL-H{'19' if i == 0 else '03'} Hold-down screw M6 x 25 no {i + 1}")
 
     # ---- azimuth plate and cheeks
     turn(b02(), A2, "PL-B02 Azimuth plate")

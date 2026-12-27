@@ -21,10 +21,10 @@ This base goes between the tripod and the mount. It tilts and turns the whole mo
 | Tripod to the middle of the mount flange, at 48° | **72 mm** |
 | Machined parts | 7, all in aluminium, no tight fit |
 | Wheels | bought toothed pulleys |
-| Price for one set, estimated | **about 435 EUR**, or about 300 EUR if a [monthly offer](#price) takes the machined parts |
-| Latitude | 30.5 to 60.5°, with **two lengths of threaded rod,** both sold ready-made |
+| Price for one set, estimated | **about 425 EUR**, or about 290 EUR if a [monthly offer](#price) takes the machined parts |
+| Latitude | 30.5 to 60.5°, with **two lengths of threaded rod,** both sawn from one bar of 1 m |
 | Azimuth | ± 6° |
-| Play of the azimuth when you turn the wheel back, calculated | 13 arcmin, 26 at worst |
+| Play of the azimuth when you turn the wheel back, calculated | about 15 arcmin, 11 to 20 |
 | One turn of a wheel | altitude 44 to 50 arcmin, azimuth 99 arcmin |
 | Motors | [an option](motors/README.md): both from 40 to 50°, + 0.65 kg |
 
@@ -88,7 +88,7 @@ The pictures show the base with its [motors](motors/README.md). By hand, everyth
 | Latitude below 30.5° or above 60.5° | No |
 | Southern hemisphere | Point the base at the south pole: east and west then change places. Not studied in detail |
 | Mount with the v2.0 flange (A11) | Yes, bolted straight on |
-| Mount with the flange of the [Power kit](../power/README.md) | Yes, and it is the better one: two more screws near the rim, and the base gets about twice as stiff to the side (calculated). **Its cable arm is 0.7 mm from the west cheek,** and 1.8 mm from the head of the pivot screw. Put the zip tie on the inner hole of the arm, and look at the cable over the whole range. **Its fuse box hangs beside the nut on top of the bar PL-B06:** tighten this nut with one flat parallel to the long side of the bar. Then 2 mm stay free at 48°, 1.4 at 55°, 1.0 at 60° (calculated). With the nut at any other angle, only 0.3 mm stay at 60° |
+| Mount with the flange of the [Power kit](../power/README.md) | Yes, and it is the better one: two more screws near the rim, and the base gets about 1.6 times as stiff to the side (calculated). **Its cable arm is 0.7 mm from the west cheek,** and 1.8 mm from the head of the pivot screw. Put the zip tie on the inner hole of the arm, and look at the cable over the whole range. **Its fuse box hangs beside the nut on top of the bar PL-B06:** tighten this nut with one flat parallel to the long side of the bar. Then 2 mm stay free at 48°, 1.4 at 55°, 1.0 at 60° (calculated). With the nut at any other angle, only 0.3 mm stay at 60° |
 | You want to take the mount off quickly | No. The base stays on the mount: you put both on the tripod together |
 
 ## Price
@@ -98,11 +98,12 @@ In EUR for **one set by hand**, tax, shipping and duty included. The [motor kit]
 | | Normal price | With the monthly offer, not confirmed |
 |---|---|---|
 | Seven machined parts | **about 240** | about 95 to 111 |
-| Bought and printed parts | about 195 | about 195 |
-| **One set** | **about 435** | **about 290 to 310** |
+| Bought and printed parts | about 185 | about 185 |
+| **One set** | **about 425** | **about 280 to 295** |
 
 - **Machined parts: not asked again for this shape.** The figure comes from a real basket at JLCCNC for the shape before, 26 December 2026, 6061 without finish, ISO 2768-m: 149.34 EUR for the seven pieces, plus 28 EUR of shipping to France, before tax and duty. With 20 % of VAT, that is 213 EUR. Duty and the fee of the carrier come on top: about 25 EUR, our estimate. PL-B01 has got more work since then, the cheeks less.
-- **Bought parts: prices read** at AliExpress the same day, 104 EUR. The rest is an estimate: shipping, duty (about 50), thread lock and one screw. Most screws come in packs of ten or more.
+- **You can make PL-B06 at home:** about 15 EUR less.
+- **Bought parts: prices read** on 27 December 2026. Screws and springs from a French screw shop, 75 EUR. Bearings and bushes from a French bearing shop, 43. Two wheels, one nut and the pivot screws from AliExpress, 22 with shipping. The rest, about 45, is an estimate: duty, one shipping, thread lock, a baking sheet, a cable. [All the lines](order.md#4-shops).
 - **The offer** is the [monthly special of JLCCNC](https://jlccnc.com/events/monthly-cnc-prototyping-subsidy): 2 or 7 USD for a part in 6061, blasted and anodised. You must upload the files **on that page**: the normal basket does not give this price. The parts are drawn to its [published rules](https://jlccnc.com/help/article/special-deal-design-guidelines), **except PL-B01:** it has a thread 3/8-16 UNC in a boss of 16.4 mm, and the rules want metric threads in 14 mm at most. The shop may also refuse another part after a look at the file: nobody has tried yet. **20 pieces a month at most** (read on 26 December 2026; this number changes). This base needs 7.
 - **Build and test one set first.**
 
@@ -116,23 +117,24 @@ In EUR for **one set by hand**, tax, shipping and duty included. The [motor kit]
 | Azimuth, stops | about ± 6.5° |
 | Force on the altitude wheel | 0.4 to 0.8 N·m, with telescope and a gust |
 | Force on the azimuth wheel | 0.3 to 0.6 N·m, about 18 to 36 N at its edge |
-| How far the aim moves for 1 N·m on the telescope, v2.0 flange | in altitude, 4.6 arcsec at 48° and 5.0 at 30°. To the side, 5.0 and 5.3. For comparison, a reducer of the same size moves by 13 to 21, by the catalogue of another make: ours is not measured |
-| The same with the flange of the Power kit, at 48° | 4.4 in altitude, **2.5 to the side** |
-| How far the aim moves when the telescope changes sides | 1 to 2 arcmin to each side, with 10.7 kg at 48° |
+| How far the aim moves for 1 N·m on the telescope, v2.0 flange | in altitude, about 6.0 arcsec at 48° and 6.7 at 30°. To the side, 6.6 and 6.9. With the [joints](cad/README.md#realistic-figures). For comparison, a reducer of the same size moves by 13 to 21, by the catalogue of another make: ours is not measured |
+| The same with the flange of the Power kit, at 48° | 5.8 in altitude, **4.0 to the side** |
+| How far the aim moves when the telescope changes sides | at 48°, to each side: 2.5 arcmin with 10.7 kg at 20 cm, 1.8 with 11 kg at 12 cm |
+| Play | altitude: 0 to 0.5 arcmin if cones and clamps are set as in the guide, 1 to 4 if not. Azimuth: 11 to 20 arcmin when you turn back, none if you always finish in the same direction |
 | Our design gust, 7 N·m: about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm | The azimuth screw alone holds it, also if the plate had no friction at all. The springs of the altitude hold 1.6 times the largest pull |
-| Push of 200 N at the end of the tube (150 N·m) | parts bend, and nothing should come off: an estimate. The necks of the pivot screws then get about 530 MPa, for a limit of 1080. Take the base apart and check it after that. The azimuth plate starts to lift on its springs at a push of about 56 N·m |
+| Push of 200 N at the end of the tube (150 N·m) | parts bend, and nothing should come off: an estimate. The necks of the pivot screws then get about 530 MPa, for a limit of 1080. Take the base apart and check it after that. The azimuth plate starts to lift on its springs at a push of about 45 N·m |
 
 ## Known weak points
 
 1. **Some sizes of the bought parts are assumed.** The shops do not give them all. [Measure them](order.md#measure-the-bought-parts) before you order the machining: the window of the yoke depends on the height of the altitude wheel.
 2. **The thread that you cut in the altitude wheel carries the telescope.** It is 17 mm long, in aluminium: strong enough by a wide margin (calculated), if you tap it straight. It wears: keep it greased.
-3. **The telescope hangs on one M6 rod.** It is screwed 12 mm into the bar, with a nut below and a self-locking nut on top. Nothing but the safety cable takes over if the rod breaks, but the force is small: about 370 N at most, that is 18 MPa, about 150 with the bending (estimate), for a limit of 640.
+3. **The telescope hangs on one M6 rod.** It is screwed 12 mm into the bar, with a nut below and a self-locking nut on top. Nothing but the safety cable takes over if the rod breaks, but the force is small: about 370 N at most, that is 18 MPa, about 150 with the bending (estimate), for a limit of 340: a common rod of class 4.8.
 4. **The two pivot screws are held by thread lock and their shoulder.** If one gets loose, it must come out by about 10 mm, eight turns, before it leaves its bush. That is why there is [a line on each head](build.md#the-altitude-pivot).
 5. **One rod for each 14 to 17° of latitude.** To change it, telescope and mount must come off.
-6. **Less stiff than our goal** of 50 000 N·m/rad in each direction with the v2.0 flange: about 45 000 in altitude and 41 000 to the side at 48°, 41 000 and 39 000 at 30°. With the flange of the Power kit: 47 000 and 84 000. Flat faces matter most: [rub them](build.md#work-at-home).
+6. **Less stiff than our goal** of 50 000 N·m/rad in each direction with the v2.0 flange: about 35 000 in altitude and 31 000 to the side at 48°. With the flange of the Power kit: 36 000 and 51 000. Our older figures, 45 000 and 41 000, left the joints out. Flat faces matter most: [rub them](build.md#work-at-home).
 7. **The key does not reach the six mount screws** when the base is closed. The base stays on the mount. The six foot screws of the cheeks are hidden too. A feeler gauge finds only a cheek that is very loose, so you also [look for play at the pivot](use.md#care).
 8. **Azimuth is coarser than our goal** of 60 arcmin for one turn: 99, or 2 arcmin for one tooth of the wheel. And its thread has play when you turn the wheel back. Always finish in the same direction, and you do not see it.
-9. **The friction of the PTFE sheet is assumed,** not measured: 0.06 to 0.12. It does not hold the aim, but it decides how hard the azimuth wheel is, and if the [azimuth motor](motors/README.md) is strong enough.
+9. **The friction of the PTFE sheet is assumed,** not measured: 0.05 to 0.13. It does not hold the aim, but it decides how hard the azimuth wheel is, and if the [azimuth motor](motors/README.md) is strong enough.
 10. **Little room at 60°:** at both ends of the azimuth, the nut at the tip of the rod passes 2 mm above the tongue of PL-B01 (calculated).
 
 ## Files

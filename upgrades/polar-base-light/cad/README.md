@@ -11,6 +11,7 @@ These files make every part, the STEP and STL files, and the drawings. You need 
 | `params.py` | Every dimension, and the kinematics. Its first lines explain the frames and the rules for the parts |
 | `model.py` | The shape of all parts, and the assembly at any latitude and azimuth |
 | `calc.py` | Loads of the mount, force in the threaded rod, pivot, azimuth plate, torque of the wheels, accident, side test of the guide |
+| `realistic.py` | Play, stiffness and torque of the wheels with friction, clearances and joints that vary: 5 %, median, 95 % |
 | `check_design.py` | Threads, stops, springs, distances to an edge. Stops with an error if one is wrong |
 | `check_collision.py LAT AZ [ROD]` | Volume shared by two parts, for one position |
 | `check_envelope.py LAT AZ [motors]` | Parts that come too close to the turning mount, to the knobs of its saddle or to the Power kit |
@@ -27,7 +28,7 @@ These files make every part, the STEP and STL files, and the drawings. You need 
 Python 3.12 with build123d 0.13.0 and numpy. After a change, in this order:
 
 ```bash
-for f in "check_design.py" "check_collision.py 30.5 6.5" "check_collision.py 48 -6.5" "check_collision.py 60.5 -6.5" "check_collision.py 50.9 6.5 104" "check_envelope.py 48 -6.5" "check_envelope.py 60.5 0" "check_motors.py 30.5 0" "check_motors.py 40 0" "check_motors.py 47.8 6.5" "check_motors.py 50.9 -6.5" "check_motors.py 60.5 -6.5" "calc.py" "calc_motors.py" "mass.py" "export.py" "drawings.py"; do sh -c "python $f" || break; done
+for f in "check_design.py" "check_collision.py 30.5 6.5" "check_collision.py 48 -6.5" "check_collision.py 60.5 -6.5" "check_collision.py 50.9 6.5 104" "check_envelope.py 48 -6.5" "check_envelope.py 60.5 0" "check_motors.py 30.5 0" "check_motors.py 40 0" "check_motors.py 47.8 6.5" "check_motors.py 50.9 -6.5" "check_motors.py 60.5 -6.5" "calc.py" "realistic.py" "calc_motors.py" "mass.py" "export.py" "drawings.py"; do sh -c "python $f" || break; done
 cd ../../.. && python3 tools/step_names.py && python3 tools/make_downloads.py && python3 tools/make_downloads.py --check
 ```
 
@@ -51,14 +52,38 @@ And our own rule: **buy a part before you machine it.** Wheels, nuts, bearings, 
 
 Calculated in December 2026. Nothing is measured.
 
-| Stiffness at the flange, N·m/rad | In altitude | To the side | Twist |
+### Realistic figures
+
+`realistic.py` draws 20 000 bases. The ranges are **assumptions** from general practice: friction of the PTFE sheet 0.05 to 0.13 and of the greased threads 0.11 to 0.19, stiffness of each thread, bearing, cone and bush 60 to 250 N/µm. These are the figures of all pages.
+
+| | 5 % | Middle | 95 % |
+|---|---|---|---|
+| Azimuth: lost when the wheel turns back, arcmin | 11 | 15 | 20 |
+| ... of which the thread / the bending | 4 / 4 | 7 / 7 | 11 / 10 |
+| Azimuth wheel, N·m | 0.31 | 0.43 | 0.57 |
+| Azimuth: smallest jump, arcmin | 0.2 | 0.5 | 0.9 |
+| Altitude wheel, no gust, N·m | 0.45 | 0.58 | 0.75 |
+| Altitude: play of the cones if they are badly set, arcmin | 0.3 | 1.6 | 2.9 |
+| Altitude: play of the pivot if its clamps stay open, arcmin | 0.8 | 2.4 | 3.9 |
+| Stiffness with joints, v2.0 flange, 48°, altitude, N·m/rad | 32 700 | 34 600 | 36 000 |
+| ... to the side | 28 300 | 31 300 | 33 100 |
+| Stiffness with joints, flange of the Power kit, altitude | 33 800 | 35 800 | 37 300 |
+| ... to the side | 43 700 | 51 400 | 56 600 |
+| Aim, telescope of 10.7 kg at 20 cm on one side, arcmin on the sky | 2.3 | 2.5 | 2.7 |
+| ... of 11 kg at 12 cm | 1.7 | 1.8 | 2.0 |
+
+With cones at their torque and closed clamps, no play is left in altitude by calculation. We say 0 to 0.5 arcmin.
+
+### Stiffness of the parts alone
+
+| Finite elements, N·m/rad, without joints | In altitude | To the side | Twist |
 |---|---|---|---|
 | Flange of v2.0, 30° | 41 000 | 39 000 | |
 | Flange of v2.0, 48° | 45 000 | 41 000 | 80 000 |
 | Flange of v2.0, 60° | 47 000 | 41 000 | |
 | Flange of the Power kit with its two rim screws PL-H35, 48° | 47 000 | 84 000 | 94 000 |
 
-Finite elements, linear, tripod held. PL-B02 rests only on its four pads, and the mount touches only round its screws. Threads, needle bearings, the play in the bushes and the real contact of the cones are not in it: they make the base softer, and we did not calculate by how much. For the shape before this one, another finite element program gave 4 to 16 % less. Our goal was 50 000 in each direction. The contact of the flange matters most: rub the faces flat. To do this study again: `fe_study.py`.
+Finite elements, linear, tripod held. PL-B02 rests only on its four pads, and the mount touches only round its screws. Threads, needle bearings, the play in the bushes and the real contact of the cones are not in it: they make the base softer: [by about a quarter](#realistic-figures). For the shape before this one, another finite element program gave 4 to 16 % less. Our goal was 50 000 in each direction. The contact of the flange matters most: rub the faces flat. To do this study again: `fe_study.py`.
 
 | With a moment of 70 N·m on the flange, worst of 30, 48 and 60° | Highest stress, MPa | Limit |
 |---|---|---|
@@ -85,30 +110,32 @@ The springs must be stronger than the largest pull. Else the wheel lifts from it
 
 **The altitude pivot.** Each shoulder screw stands on the tilt plate with its shoulder and turns with it in a dry bush of 10 × 10 mm. The largest load on one bush is 644 N, with weight and gust: 6.4 MPa. This gives 145 MPa in the neck of the screw, where the shoulder ends. Each clamp closes the cheek round its bush, with 1000 N at most: the friction of the pivot is then 1.0 to 2.4 N·m, for a friction of 0.05 to 0.12. In the accident of 150 N·m to the side, one screw gets 2303 to 2365 N, and 520 to 534 MPa in its neck.
 
-**The azimuth plate.** Three hold-down screws of 801 N each press PL-B02 on the four raised pads of PL-B01, 1006 mm² in all, with the PTFE sheet between. For stiff plates the pads stay pressed all over, with 3.9 MPa at most. How much the plate bends is not calculated: the table gives both cases.
+**The azimuth plate.** Three hold-down screws of 652 N each press PL-B02 on the four raised pads of PL-B01, 1006 mm² in all, with the PTFE sheet between. Each has three single disc springs, and its screw is turned by 4 flats: half a flat too little or too much gives 578 to 725 N. For stiff plates 99 % of the pads or more stay pressed in a gust, with 4.0 MPa at most. How much the plate bends is not calculated: the table gives both cases.
 
 | Friction of the sheet | The plate holds | Azimuth wheel | Force in the azimuth screw |
 |---|---|---|---|
-| 0.06 | 11 N·m, 15 if the plate is bent | 0.30 to 0.36 N·m | 293 to 376 N |
-| 0.08 | 15, 20 if bent | 0.37 to 0.45 | 379 to 490 |
-| 0.12 | 23, 30 if bent | 0.49 to 0.61 | 552 to 719 |
+| 0.06 | 9 N·m, 12 if the plate is bent | 0.27 to 0.32 N·m | 246 to 315 N |
+| 0.08 | 12, 16 if bent | 0.32 to 0.39 | 317 to 409 |
+| 0.12 | 18, 24 if bent | 0.42 to 0.53 | 459 to 597 |
 
 Our design gust is 7 N·m, about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm. If the sheet had no friction at all, the gust would give 161 N in the azimuth screw, and its springs hold 667. So the friction no longer holds the aim. But it decides how hard the wheel is, and if the azimuth motor is strong enough: [measure it](../build.md#measure-both-wheels).
 
-The plate starts to lift on its springs at a moment of 69 N·m toward the pole. The telescope can already give a part of it, so 56 to 60 N·m are left for a push.
+The plate starts to lift on its springs at a moment of 56 N·m toward the pole. The telescope can already give a part of it, so 44 to 47 N·m are left for a push.
+
+**Why not six springs on each screw?** Until 27 December 2026 there were three nested pairs, 801 N. Three single ones hold enough, need nine springs less, turn easier by about 15 %, and forgive an error twice as large.
 
 **Side test of the [guide](../build.md#first-checks-and-load-test).** A weight hangs 0.6 m from the azimuth axis, measured horizontally, on a bar that goes through to the other side. The gauge is on the free end, 300 mm from the pivot: that end carries nothing, so it does not bend.
 
-| Weight and side | Moment | Movement at the gauge, for 43 000 / 34 000 / 30 000 N·m/rad |
+| Weight and side | Moment | Movement at the gauge, for 35 000 / 31 000 / 25 000 N·m/rad |
 |---|---|---|
-| 7.6 kg, east or west | 45 N·m | 0.31 / 0.39 / 0.45 mm |
-| 7.6 kg, away from the pole | 47 N·m | 0.33 / 0.41 / 0.47 mm |
-| 4.5 kg, toward the pole | 25 N·m | 0.18 / 0.22 / 0.25 mm |
-| 7.6 kg, toward the pole | 43 N·m | 0.30 / 0.38 / 0.43 mm, **and 0.17 to 0.55 mm more:** the wheel lifts |
+| 7.6 kg, east or west | 45 N·m | 0.38 / 0.43 / 0.54 mm |
+| 7.6 kg, away from the pole | 47 N·m | 0.40 / 0.45 / 0.56 mm |
+| 4.5 kg, toward the pole | 25 N·m | 0.22 / 0.24 / 0.30 mm |
+| 7.6 kg, toward the pole | 43 N·m | 0.37 / 0.41 / 0.51 mm, **and 0.17 to 0.55 mm more:** the wheel lifts |
 
 Toward the pole, 7.6 kg pull the rod with 543 to 617 N. That is about twice the largest pull in use, and more than the springs hold: the wheel lifts by 0.04 to 0.13 mm on them (0.07 at 48°, that is 0.28 at the gauge). This is a good test of the thread in PL-B06, but not of the stiffness. With 4.5 kg the pull is 322 to 365 N, and the wheel does not lift at any latitude.
 
-**Motors.** Two motors of 0.45 N·m at 1.5 A. At 1.2 A, the altitude motor has 1.5 times the torque that it needs at 48° with the largest load and a gust, and 1.3 times with a friction of 0.15 in the thread. The azimuth motor at 1.0 A: 2.0 / 1.6 / 1.2 times for a friction of 0.06 / 0.08 / 0.12, **and 0.97 with 0.12 and a bent plate: it would stall.** A motor that runs into a stop gives 148 MPa in the threaded rod, and 406 MPa in bending in one hold-down screw, for a limit of 640.
+**Motors.** Two motors of 0.45 N·m at 1.5 A. At 1.2 A, the altitude motor has 1.5 times the torque that it needs at 48° with the largest load and a gust, and 1.3 times with a friction of 0.15 in the thread. The azimuth motor at 1.0 A: 2.2 / 1.9 / 1.4 times for a friction of 0.06 / 0.08 / 0.12, and 1.1 with 0.12 and a bent plate. A motor that runs into a stop gives 148 MPa in the threaded rod, for a limit of 340, and 406 MPa in bending in one hold-down screw, for a limit of 640.
 
 ### Play of the azimuth screw
 
@@ -116,13 +143,13 @@ What is lost when the wheel changes direction. 1 mm on the arm of 43.35 mm = 79 
 
 | Source | mm | arcmin |
 |---|---|---|
-| Thread M8, 6g in 6H: nothing presses it to one side | 0.016 to 0.177 | 1 to 14 |
-| Bending of screw, cheek and plates: twice the force divided by the stiffness, 11 600 N/mm, for a friction of 0.06 to 0.12 | 0.05 to 0.13 | 4 to 10 |
+| Thread M8, 6g in 6H: nothing presses it to one side | 0.05 to 0.14 | 4 to 11 |
+| Bending of screw, cheek and plates: twice the force divided by the stiffness, 7500 to 11 500 N/mm | 0.05 to 0.12 | 4 to 10 |
 | Ball bearing PL-H23 in the middle, normal clearance | 0.005 to 0.020 | 0.4 to 1.6 |
 | Barrel nut PL-H26 in its bush PL-H43, if you close the clamp | 0 | 0 |
-| **Sum** | typical 0.17, worst 0.33 | **typical 13, worst 26** |
+| **Sum** | 0.14 to 0.25 | **11 to 20, middle 15** |
 
-Nothing is measured, and the stiffness is that of an earlier version of this drive. To see the sum on your base: turn the wheel back and count its teeth until the image moves, 2 arcmin for each. Expect about 6 teeth, 13 at worst. More: look at the clamp PL-H28. The shape before had a thin nut that took out the play of the thread. It is gone: always finish in the same direction, and this play does not count.
+Nothing is measured. To see the sum on your base: turn the wheel back and count its teeth until the image moves, 2 arcmin for each. Expect about 7 teeth, 5 to 10. More: look at the clamp PL-H28. Always finish in the same direction, and this play does not count.
 
 The azimuth screw goes through the axis of its nut in every position: the round nut turns in its bush in the tongue of PL-B01. So the screw leans in the cheek by 0.21° at most. `check_collision.py` measures both.
 
@@ -134,9 +161,9 @@ On the upper side of the mount flange, this nut and the end of the rod stand abo
 
 | Latitude | Fuse box to the bar | To the nut, one flat parallel to the long side of the bar | To the nut at any angle |
 |---|---|---|---|
-| 48° | 1.2 mm | 2.0 mm | 1.2 mm |
-| 55° | 1.2 | 1.4 | 0.7 |
-| 60.5° | 1.3 | 1.0 | 0.3 |
+| 48° | 1.4 mm | 2.0 mm | 1.2 mm |
+| 55° | 1.5 | 1.4 | 0.7 |
+| 60.5° | 1.7 | 1.0 | 0.3 |
 
 Further south, there is more room. So give this nut a flat parallel to the bar. A thinner nut does not help.
 
@@ -158,7 +185,7 @@ So the flat top of the tripod must not reach further than 73 mm from the centre 
 
 ## How it was checked
 
-All by calculation and on the 3D model, by AI agents, on 26 December 2026.
+All by calculation and on the 3D model, by AI agents, on 26 and 27 December 2026.
 
 - The first shape of this base went through several separate reviews. The faults that they found are corrected: cone screws too short for their nuts, foot screws that hit the bottom of their holes, no friction counted under the three large washers, the nut on top of the bar, and others.
 - The present shape came out of a review by the author of the project: a plain pivot, no glue, bought parts that are easy to find, less work at home.

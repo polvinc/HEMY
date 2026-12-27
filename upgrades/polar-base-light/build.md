@@ -41,13 +41,14 @@ Nobody has built this base yet, so the time is not known. Count one night of wai
 
 ## Work at home
 
-**[Measure the bought parts](order.md#measure-the-bought-parts) first.** Then there are five small jobs.
+**[Measure the bought parts](order.md#measure-the-bought-parts) first.** Then there are six small jobs.
 
 1. **Tap the altitude wheel PL-H37, M6.** Its bore of 5.0 mm is the right hole for this thread. Take out its two set screws. Hold the wheel in the vice with soft jaws, hub up, and tap right through, straight and with oil. **This thread carries the telescope.** Wash it, then screw it over the whole threaded rod: it must run without a hard spot, and it must not wobble.
 2. **Saw the barrel nut PL-H26.** Its thread is in the middle, 20 mm from each end. Saw one end off, **6.2 mm above the middle of the thread:** 26.2 mm stay. File the edge round. The nut must turn easily in the bush PL-H43.
 3. **Rub two faces flat:** the underside of PL-B02 (the side with the counterbores) and the plain large face of PL-B04. Lay the paper on the glass and move the part on it until it is marked all over. Then wash off all the dust. This is the cheapest way to a stiff base.
 4. **Cut the PTFE sheet PL-H13** with scissors. Lay PL-B02 on it and mark its outline, 97 mm wide, but only 67 mm long: from the north edge to the south edge of PL-B01. Cut a hole of 45 mm in the middle, and three holes of 7 mm for the hold-down screws. Then three discs, 18 mm across with a hole of 7 mm, for the washers PL-H04. No fold, no glue.
-5. **Only if the shop did not do it:** tap 3/8-16 UNC in the middle of PL-B01, from below.
+5. **Saw the threaded rod PL-H14** to the length of [your latitude](#the-rod-for-your-latitude).
+6. **Only if the shop did not do it:** tap 3/8-16 UNC in the middle of PL-B01, from below.
 
 **Only for the motors, yoke PL-B05:** two threads M5, 12 mm deep, in its south face. Do not measure them: hold the real L bracket PL-K21 on the yoke and mark them through its holes, 20 mm apart, 2.9 mm below the line of the two cone seats. Drill 4.2 mm. The drill must not come out in the hole of the rod.
 
@@ -57,21 +58,22 @@ The name of a rod is its length **below** the top of the bar PL-B06. Another 9 m
 
 | Latitude | Name of the rod | Its length | Sleeve on it |
 |---|---|---|---|
-| 46.4 to 60.5° | 91 mm | **100 mm,** as you buy it, or a rod of 120 sawn | none |
-| 30.5 to 47.8° | 111 mm | **120 mm,** as you buy it | PL-P05 |
+| 46.4 to 60.5° | 91 mm | **100 mm** | none |
+| 30.5 to 47.8° | 111 mm | **120 mm** | PL-P05 |
 
-If you saw one: screw a nut on first, saw, file the end, then unscrew the nut: it cleans the thread. **Never longer than in the table:** the tip of the rod would reach the tripod before the stop. Up to 0.5 mm shorter is good. With the altitude motor above 47.8°, you need [a third length](motors/README.md#which-motor-at-which-latitude).
+You saw it from the rod of 1 m. Take a straight piece: roll it on the glass. Screw a nut on first, saw, file both ends, then unscrew the nut: it cleans the thread. **Never longer than in the table:** the tip of the rod would reach the tripod before the stop. Up to 0.5 mm shorter is good. With the altitude motor above 47.8°, you need [a third length](motors/README.md#which-motor-at-which-latitude).
 
-## Four rules
+## Five rules
 
 - **Disc springs have a small edge and a large edge.** The table gives the stack for each place. Both ends of a stack press on a steel washer, a bearing or a nut, never on aluminium or plastic.
 - **At the end, one paint line across screw, nut and metal,** everywhere. You will look at these lines after each trip.
+- **The altitude has no play if you set it right:** cone screws at their torque, and both clamps of the pivot closed. Forgotten, each of them costs up to 3 or 4 arcmin (calculated).
 - **Medium thread lock** needs a clean and dry thread, and time: **wait 24 hours after the last drop** before a load test and before the telescope goes on. Longer when it is cold.
 - **Grease** on the threaded rod, the azimuth screw, the needle and thrust bearings and the points of the cone screws. Never on the PTFE sheet or in the bushes: they run dry. **Ordinary grease, no PTFE or molybdenum paste:** the friction of the thread is what holds the altitude.
 
 | Springs | How many | How they lie |
 |---|---|---|
-| Each hold-down screw | 6 PL-H12 | Three pairs. The two springs of a pair lie one in the other. The first pair with the large edge down on the large washer, the next one turned over, the last one like the first |
+| Each hold-down screw | 3 PL-H12 | One on the other, turned over each time: the first with its large edge down on the large washer, the next one turned over, the last one like the first |
 | Altitude wheel | 3 PL-H12 | One on the other, turned over each time. Small edge on the thin nut |
 | Azimuth screw | 2 PL-H25 | One against the other. Small edges at both ends |
 
@@ -95,7 +97,7 @@ If you saw one: screw a nut on first, saw, file the end, then unscrew the nut: i
 
    Now tighten the two set screws in the hub of the wheel: medium thread lock, 1.5 N·m. The screw must turn easily by hand, and it must not move along its axis when you push and pull. Turn the barrel nut until the middle of its pin is **35.5 mm** from the inner face of the west cheek: this is the middle of the azimuth.
 4. **Down on PL-B01.** Put the bush PL-H43 in the hole of the tongue, and the PTFE sheet on the plate. The whole unit goes straight down: the barrel nut into its bush, the bearing over the boss until it stands on the ledge. From above, three washers PL-H42 and three button screws PL-H47 in the top of the boss: medium thread lock, 0.8 N·m. The lower end of the barrel nut must not stick out below the plate.
-5. **Hold-down screws.** On each: a disc of the PTFE sheet, large washer PL-H04, six springs, one washer PL-H11, screw. South PL-H03, north PL-H19. The hexagon head goes to the **north** place: no key fits there later. Turn each screw until the springs just touch, then **0.4 turn** (a little more than two flats). Turn the base from stop to stop 20 times with the wheel, loosen the three screws and set them again. Then one screw at a time: medium thread lock, and back by the same number of flats. Paint lines.
+5. **Hold-down screws.** On each: a disc of the PTFE sheet, large washer PL-H04, three springs, **four washers PL-H11,** screw. South PL-H03, north PL-H19. The hexagon head goes to the **north** place: no key fits there later. Turn each screw until the springs just touch, then **4 flats, that is two thirds of a turn:** about 650 N (calculated). Half a flat too much or too little changes it by 11 %. **Look from below: no tip may stand out of PL-B01.** With fewer washers it could. Turn the base from stop to stop 20 times with the wheel, loosen the three screws and set them again. Then one screw at a time: medium thread lock, and back by the same number of flats. Paint lines.
 6. **Clamp PL-H28 of the azimuth nut.** Close it slowly until you feel no click when you push and pull the south end of the base, and no more: about 0.5 N·m. The barrel nut must still turn a little in its bush: go once from stop to stop, the wheel must stay easy. One drop of thread lock on the head.
 
 What stays is the play of the thread itself. You feel it only when you change the direction of the wheel. It does not move under the telescope: the friction of the plate and the springs hold it.
@@ -105,8 +107,8 @@ What stays is the play of the thread itself. You feel it only when you change th
 Steps 7 to 10 are done on the bench, with the yoke in your hand.
 
 7. **Rod in the bar.** Put medium thread lock in the thread of the bar PL-B06. Screw the rod PL-H14 through it until **9.0 mm** stand above the bar. Measure them with the caliper: if it is less, the tip of the rod comes too close to the tripod.
-   Screw one nut PL-H10 up under the bar. Below it, lock two spare nuts M6 against each other, and hold them with a spanner: they keep the rod from turning. Tighten the nut under the bar, **6 N·m, not more:** it presses on the bare aluminium. Measure the 9.0 mm again.
-   On top of the bar: one washer PL-H11 and one self-locking nut PL-H16, medium thread lock, **4 N·m**. It must be tight against the bar, not only touch it: a loose nut turns with the rod and holds nothing. **1 to 1.5 mm of the rod must show above it.** Take the two spare nuts off. Paint line across rod, top nut, bar and lower nut.
+   Screw one nut PL-H10 up under the bar. Below it, lock two spare nuts M6 against each other, and hold them with a spanner: they keep the rod from turning. Tighten the nut under the bar, **4 N·m, not more:** the rod is of class 4.8. Measure the 9.0 mm again.
+   On top of the bar: one washer PL-H11 and one self-locking nut PL-H16, medium thread lock, **4 N·m**. It must be tight against the bar, not only touch it: a loose nut turns with the rod and holds nothing. **1 to 2 mm of the rod must show above it.** Take the two spare nuts off. Paint line across rod, top nut, bar and lower nut.
    **The telescope hangs on this rod.** The lower nut keeps it from turning. The top nut keeps it from coming out of the bar if the lower one gets loose.
    If your latitude needs a sleeve: one washer PL-H11 against the lower nut, then the sleeve. **Never the sleeve without the washer:** the nut would crush it.
 8. **Wheel in the yoke PL-B05,** thick side of the yoke down. From the floor to the top of the window, you will have:
@@ -160,11 +162,11 @@ Nobody has measured these values yet. Hold the base on a table, test plate on, n
 | Wheel | Calculated | If it is more |
 |---|---|---|
 | Altitude, PL-H37 | 21 to 26 N (2.1 to 2.6 kg) | Dirt, a dry bearing, or more than 3 flats on the springs |
-| Azimuth, PL-H41 | 20 to 40 N (2 to 4 kg), by the friction of the PTFE sheet. We expect about 25 | Grease or a chip on the sheet, or the clamp PL-H28 too tight |
+| Azimuth, PL-H41 | 17 to 35 N (1.7 to 3.5 kg), by the friction of the PTFE sheet. We expect about 25 | Grease or a chip on the sheet, or the clamp PL-H28 too tight |
 
 **For the motors:** 30 N at most on both. Above that, look for the reason first.
 
-**Play of the azimuth:** fix the dial gauge 300 mm from the centre. Turn the wheel one way, then back, and count its teeth until the gauge moves. One tooth is 2 arcmin. We expect about 6 teeth, 13 at worst. More: look at the clamp PL-H28.
+**Play of the azimuth:** fix the dial gauge 300 mm from the centre. Turn the wheel one way, then back, and count its teeth until the gauge moves. One tooth is 2 arcmin. We expect about 7 teeth, 5 to 10. More: look at the clamp PL-H28.
 
 ### Load test
 
@@ -186,18 +188,18 @@ Fix 1.5 times the weight of your telescope and mount on the test plate. Move slo
 
 | Side of the weight | Weight | Gauge with the weight on, calculated for 48° |
 |---|---|---|
-| East, west, south | **7.6 kg:** 45 N·m, 1.5 times what a telescope of 10.7 kg gives to the side | 0.3 to 0.35 mm. **More than 0.45 mm: stop** |
-| Pole, first for the stiffness | **4.5 kg** | about 0.2 mm. **More than 0.25 mm: stop** |
-| Pole, then for the strength | **7.6 kg.** This side pulls on the rod with about twice the largest pull in use | about 0.6 mm. This is normal: the wheel lifts by about 0.1 mm on its springs. Only the way back to 0.03 mm counts |
+| East, west, south | **7.6 kg:** 45 N·m, 1.5 times what a telescope of 10.7 kg gives to the side | 0.4 to 0.5 mm. **More than 0.55 mm: stop** |
+| Pole, first for the stiffness | **4.5 kg** | about 0.22 mm. **More than 0.3 mm: stop** |
+| Pole, then for the strength | **7.6 kg.** This side pulls on the rod with about twice the largest pull in use | about 0.65 mm. This is normal: the wheel lifts by about 0.1 mm on its springs. Only the way back to 0.03 mm counts |
 
-Stop means: the base is less stiff than about 30 000 N·m/rad. Look for the reason before you go on. After the tests, look at every screw and every paint line again. A feeler gauge of 0.05 mm must not go under the feet of the cheeks.
+Stop means: the base is less stiff than about 25 000 N·m/rad. We expect 31 000 to 35 000. Look for the reason before you go on. After the tests, look at every screw and every paint line again. A feeler gauge of 0.05 mm must not go under the feet of the cheeks.
 
 ## The mount
 
 Telescope off, supply unplugged. Lay the mount on something soft.
 
 1. **Tilt plate on the mount, on the bench.** Take the Vixen plate off the mount flange and keep it. Take PL-B04 out of the base, and the test plate off. Rubbed face on the flange, **pivot end toward the bottom plate of the mount,** fork toward the saddle side. The six holes also fit after half a turn: that is wrong. Six screws PL-H05, crosswise, **5.5 N·m**, medium thread lock, paint marks. They go 6 mm into the flange. **Never use longer ones.**
-   **Only with the flange of the Power kit:** the side engraved `DOWN` is the pivot side. Add the two screws PL-H35 near the rim, same torque: to the side, the base gets about twice as stiff (calculated).
+   **Only with the flange of the Power kit:** the side engraved `DOWN` is the pivot side. Add the two screws PL-H35 near the rim, same torque: to the side, the base gets about 1.6 times as stiff (calculated).
 2. **Mount on the base.** A second person holds the mount. Close the [pivot](#the-altitude-pivot): both pivot screws go in by hand first and carry this end, then you tighten them. Then lift the bar into the [fork](#the-bar-in-the-fork). The nuts at the bar are easy to reach at 48° or less.
 3. **Last look:** the rod in the middle of the hole of the yoke, no play when you push and pull the mount, a feeler gauge of 0.05 mm that does not go under the feet of the cheeks. Then every paint line.
 4. Move the base through its whole range, and look at the cables. **Somebody holds the mount all the time:** on the bench it tips over by itself.

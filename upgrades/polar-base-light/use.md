@@ -41,10 +41,10 @@ You need a way to measure the error: a camera with the polar alignment of KStars
    The azimuth figures are angles round the vertical axis. On the sky, multiply by the cosine of your latitude: 66 arcmin for one turn at 48°.
 
 6. **Altitude:** from any side. Its springs take out the play.
-7. **Azimuth: always finish in the same direction,** best clockwise. If you go too far, turn back by **a third of a turn** and come again: we expect about 13 arcmin of play at each change of direction, 26 at worst (calculated). In the last direction there is no play left.
+7. **Azimuth: always finish in the same direction,** best clockwise. If you go too far, turn back by **a third of a turn** and come again: we expect about 15 arcmin of play at each change of direction, 11 to 20 (calculated). In the last direction there is no play left.
 8. Measure again. There is nothing to tighten. Look at the line across PL-B01 and the tripod head: if it has moved, the base has turned on the tripod. [Tighten it again](build.md#on-the-tripod).
 
-**Measure with the telescope on the side of the sky that you will photograph.** The mount has no counterweight, so the base bends a little when the telescope changes sides: with 10.7 kg at 48°, the pole end moves by 1 to 2 arcmin to each side (calculated). Do not look for a smaller error than that. It is slow, and the autoguiding corrects it.
+**Measure with the telescope on the side of the sky that you will photograph.** The mount has no counterweight, so the base bends a little when the telescope changes sides: with 10.7 kg at 48°, the pole end moves by about 2.5 arcmin to each side; with 11 kg at 12 cm, such as a refractor of 100 mm, 1.8 (calculated). Do not look for a smaller error than that. It is slow, and the autoguiding corrects it.
 
 **You reach the altitude wheel better** when RA is turned by 30 to 60° away from the home position. The hand comes from the south, from below or from the side.
 
@@ -56,7 +56,7 @@ Do not adjust in strong wind. The base is calculated for 7 N·m: our design gust
 
 **One rod covers 14 to 17°.** Outside, you need the other rod, with its sleeve or without: see [the rod for your latitude](build.md#the-rod-for-your-latitude). Take two new nuts PL-H16.
 
-1. Telescope off, mount and base off the tripod, on a table. With the motor kit, take the [altitude motor](motors/build.md#take-the-motors-off) off. **Look at the top of the rod first:** the nut PL-H16 is tight on the bar PL-B06, and 1 to 1.5 mm of the rod show above it.
+1. Telescope off, mount and base off the tripod, on a table. With the motor kit, take the [altitude motor](motors/build.md#take-the-motors-off) off. **Look at the top of the rod first:** the nut PL-H16 is tight on the bar PL-B06, and 1 to 2 mm of the rod show above it.
 2. A second person holds the mount **until step 5 is finished.** Take out the two cone screws of the bar. Swing the bar toward the south, out of the fork and clear of the mount. Above 55° of latitude, the second person also lets the mount lean toward the pole. Then take out the two cone screws of the yoke, and lift the whole unit out: yoke, wheel, rod and bar.
 3. On the bench: take the clip PL-P04 off and turn the thin nut down until the springs are loose. Take the nut PL-H16 off the tip, and turn the rod out of the wheel. **The springs and bearings are then loose:** hold them. With the motors, the belt stays round the wheel.
 4. Take the two nuts and the washer off the bar PL-B06, and turn the old rod out. Clean the old thread lock out of the bar.
@@ -67,7 +67,7 @@ Do not adjust in strong wind. The base is calculated for 7 N·m: our design gust
 After the first night, after a long drive, then once per season, telescope off:
 
 - [ ] **Every paint line** is still straight: four cone screws of yoke and bar, the three clamp screws PL-H28, the top of the rod, six mount screws, three hold-down screws, and the line across PL-B01 and the tripod head. **The line on the head of each pivot screw PL-H44 points to the bar PL-B06**
-- [ ] **The nut PL-H16 on top of the bar PL-B06** is tight, and 1 to 1.5 mm of the rod show above it. If it has moved, stop: take the rod out and lock it again, as in [step 7](build.md#altitude)
+- [ ] **The nut PL-H16 on top of the bar PL-B06** is tight, and 1 to 2 mm of the rod show above it. If it has moved, stop: take the rod out and lock it again, as in [step 7](build.md#altitude)
 - [ ] A feeler gauge of 0.05 mm does not go under the feet of the cheeks, on their inner side. It finds only a cheek that is very loose
 - [ ] Push and pull the tilt plate at the pivot, then at its free end: no play. Play at the pivot: close the two clamps PL-H28 [a little more](build.md#the-altitude-pivot). **If the play stays, the hidden foot screws PL-H06 may be loose:** take the base apart
 - [ ] Both wheels turn as on the first day

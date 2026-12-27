@@ -99,13 +99,13 @@ Friction is assumed. For motors of 0.45 N·m at 1.5 A. Gust: 7 N·m, our design 
 |---|---|---|
 | Ratio | 3.75 | 3.0 |
 | Current | 1.2 A | 1.0 A |
-| Torque in hand, 1.0 = the motor stalls | **1.3 to 1.5** at 48° with the largest telescope and a gust, by the friction of the thread | **1.2 to 1.9** by the friction of the PTFE sheet. If it rubs a lot and the plate is bent, 0.97: that is why you [measure the wheel](../build.md#measure-both-wheels) |
+| Torque in hand, 1.0 = the motor stalls | **1.3 to 1.5** at 48° with the largest telescope and a gust, by the friction of the thread | **1.4 to 2.2** by the friction of the PTFE sheet. If it rubs a lot and the plate is bent, 1.1: that is why you [measure the wheel](../build.md#measure-both-wheels) |
 | Fastest move | 11 arcmin per second | 31 arcmin per second |
 | One full motor step | 3.6 arcsec | 9.9 arcsec |
 | Soft limits of the firmware | rod 111: 30.5 to 47.8°. Rod 104: 36.1 to 50.9° | ± 6° |
 | Stops of the metal | rod 111: 29.6 and 48.1°. Rod 104: 35.3 and 51.2° | about ± 6.5° |
-| Play at a change of direction | 0.3 arcmin | 13 arcmin, 26 at worst |
-| A motor runs into a stop | 2200 to 3000 N in the threaded rod, 150 MPa at most. Class 8.8 yields at 640 | 1700 to 2200 N on one hold-down screw, about 410 MPa in bending |
+| Play at a change of direction | 0 to 0.5 arcmin | 11 to 20 arcmin |
+| A motor runs into a stop | 2200 to 3000 N in the threaded rod, 150 MPa at most. Class 4.8 yields at 340 | 1700 to 2200 N on one hold-down screw, about 410 MPa in bending |
 
 **Why not the motor of the [Quiet kit](../../quiet/motor.md)?** The 17HM15-1684S has the same size and would fit, but it is weaker: 0.32 N·m at 1.68 A. At 1.2 A, the altitude would stall at 48° (calculated: about 0.8 to 1.0). It also has twice as many steps for a turn, which this firmware does not know.
 

@@ -17,7 +17,7 @@ No metal part to have made. The base must be the present one: drawings of the fo
 
 **Order the motors, the bracket, the plate and the belts together with the base if you can:** the yoke needs two threads at the places of the real bracket, and the belt of the altitude goes in when you build the yoke.
 
-**For the altitude motor above 47.8° of latitude,** saw one more rod PL-H14 from the pack of ten: **113 mm.** Its name is 104.
+**For the altitude motor above 47.8° of latitude,** saw one more rod PL-H14 from the same bar of 1 m: **113 mm.** Its name is 104.
 
 ## Which board?
 
@@ -51,7 +51,7 @@ The version is printed large in the middle of the board, for example "E4 V1.0".
 |---|---|---|---|---|---|---|---|
 | <img src="../pictures/parts/PL-P13.png" width="110" alt="Controller box"> | PL-P13 | 1 | Controller box | PETG or ASA | 124 × 110 × 34 | Floor down. **[Measure your board first](build.md#box-and-wiring)** | [STL](../stl/PL-P13%20Controller%20box.stl?raw=true), [STEP](../step/PL-P13%20Controller%20box.step?raw=true) |
 | <img src="../pictures/parts/PL-P14.png" width="110" alt="Controller lid"> | PL-P14 | 1 | Controller lid | PETG or ASA | 124 × 88.8 × 4.9 | Outer face down | [STL](../stl/PL-P14%20Controller%20lid.stl?raw=true), [STEP](../step/PL-P14%20Controller%20lid.step?raw=true) |
-| <img src="../pictures/parts/PL-P16.png" width="110" alt="Motor stop sleeve"> | PL-P16 | 1 | Motor stop sleeve | PETG or ASA | 13 × 13 × 11.8 | Upright, solid | [STL](../stl/PL-P16%20Motor%20stop%20sleeve.stl?raw=true), [STEP](../step/PL-P16%20Motor%20stop%20sleeve.step?raw=true) |
+| <img src="../pictures/parts/PL-P16.png" width="110" alt="Motor stop sleeve"> | PL-P16 | 1 | Motor stop sleeve | PETG or ASA | 13 × 13 × 12.2 | Upright, solid | [STL](../stl/PL-P16%20Motor%20stop%20sleeve.stl?raw=true), [STEP](../step/PL-P16%20Motor%20stop%20sleeve.step?raw=true) |
 
 Text for a printing service:
 
@@ -80,7 +80,7 @@ EUR with French VAT. "Read" = on the page of the shop on 26 December 2026. The o
 | PL-K20 | 9 | Washer M4, 0.8 thick | Between plate and spacer | 0.5 |
 | PL-K27 | 4 | **Small** washer M5, 9 outside, 1 thick (DIN 433). One of 10 touches the bracket | Under PL-K22 | 0.5 |
 | PL-K25 | 2 | Shims 5 × 10, 0.7 to 0.8 mm in all: cut them from sheet or from thin washers | Between bracket and yoke | 0.5 |
-| PL-K26, PL-K07 | 4 + 4 | Button screws, M3 × 6 for the bracket and M3 × 8 for the plate. Your bracket may come with some | Motors | 1 |
+| PL-K26, PL-K07 | 4 + 4 | Button screws, M3 × 6 for the bracket and M3 × 8 for the plate. Your bracket may come with some. The pack PL-H47 of the base has four M3 × 6 left | Motors | 1 |
 
 ### Board, box and cables
 
@@ -100,7 +100,7 @@ Search for the exact size: no shop link is known.
 | - | - | Two plugs JST-XH, 4 pins, for the leads of the motors, if your board has these sockets | Motor to board | 2 |
 | - | - | 150 g of filament, wire, heat-shrink tubing | - | 5 |
 
-**Sum: about 150 EUR,** with about 28 for shipping and duty (our estimate). [Each category of goods from outside the EU costs 5 EUR](../order.md#elsewhere). You may have the lead, the fuse and the USB cable already.
+**Sum: about 150 EUR,** with about 28 for shipping and duty (our estimate). [Each category of goods from outside the EU costs 5 EUR](../order.md#aliexpress). You may have the lead, the fuse and the USB cable already.
 
 **The lead of the motors is 1 m long.** From the motors to the box, count 0.8 m with a loop for the dew. Longer: solder a piece of cable of 4 × 0.5 mm² in between, and never leave a joint hanging free.
 

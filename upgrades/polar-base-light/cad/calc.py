@@ -141,8 +141,8 @@ def ring(N, mx, my, pts, dA):
 
 
 def hold_force(s):
-    """one hold-down screw: 3 nested pairs of disc springs in series, each pressed s mm"""
-    return 2 * p.spring_force("12.5x6.2x0.7", s)
+    """N of one hold-down screw: single disc springs in series, each pressed s mm"""
+    return p.spring_force("12.5x6.2x0.7", s)
 
 
 def washer_face(pre):
@@ -218,7 +218,7 @@ if __name__ == "__main__":
     most = max(pivot_loads(q) for q in LATS)
     print(f"pivot: largest load on one bush without a gust {min(pivot_loads(q, 0) for q in LATS):.0f} to {max(pivot_loads(q, 0) for q in LATS):.0f} N, with it {most:.0f} = {most / (p.PIV['d'] * p.T_CHEEK):.1f} MPa on the bush, {pin_bending(most):.0f} MPa in the neck of the screw")
     h = hold_force(p.S_SPR_HOLD)
-    print(f"hold-down springs: 3 screws, {h:.0f} N each")
+    print(f"hold-down springs: 3 screws, {h:.0f} N each, {p.FLATS_HOLD} flats past the first touch; half a flat less or more: {hold_force(p.S_SPR_HOLD - 1 / 12 / p.N_SPR_HOLD):.0f} to {hold_force(p.S_SPR_HOLD + 1 / 12 / p.N_SPR_HOLD):.0f} N")
     res, area = ring_table(h)
     print(f"area of the four pads under the plate {area:.0f} mm2")
     top = washer_face(h)
@@ -239,11 +239,11 @@ if __name__ == "__main__":
         f = 150000 / arm
         f += max(abs(v) for v in strut_forces(lat, 0))                 # the weight of the telescope is there as well
         side = 150000 / (2 * p.X_BUSH) + pivot_loads(lat, 0)
-        print(f"  lat {lat}: altitude: rod {f:.0f} N = {f/A6:.0f} MPa on 20.1 mm2 (8.8: 640), Euler {math.pi**2*206000*math.pi/64*4.773**4/L**2:.0f} N; side: {side:.0f} N on one pivot screw, {pin_bending(side):.0f} MPa in its neck (class 12.9: 1080); the azimuth plate lifts at {lift_moment(lat, h)[0]:.0f} N.m in all, {lift_moment(lat, h)[1]:.0f} N.m of push with the telescope toward the pole")
+        print(f"  lat {lat}: altitude: rod {f:.0f} N = {f/A6:.0f} MPa on 20.1 mm2 (4.8: 340), Euler {math.pi**2*206000*math.pi/64*4.773**4/L**2:.0f} N; side: {side:.0f} N on one pivot screw, {pin_bending(side):.0f} MPa in its neck (class 12.9: 1080); the azimuth plate lifts at {lift_moment(lat, h)[0]:.0f} N.m in all, {lift_moment(lat, h)[1]:.0f} N.m of push with the telescope toward the pole")
     print("side test, weight 600 mm toward the pole, gauge 300 mm from the pivot on the other side:")
     for lat in LATS:
         a, b = side_test(lat, 7.6), side_test(lat, 4.5)
         print(f"  lat {lat}: 7.6 kg pull {a[0]:.0f} N, springs {preload():.0f} N, wheel lifts {a[1]:.2f} mm = {a[2]:.2f} mm at the gauge; 4.5 kg pull {b[0]:.0f} N, lift {b[1]:.2f} mm")
     for name, kg, r in (("7.6 kg east or west", 7.6, 600.0), ("7.6 kg toward the pole, without the lift", 7.6, 600.0 - p.Y_P), ("7.6 kg away from the pole", 7.6, 600.0 + p.Y_P), ("4.5 kg toward the pole", 4.5, 600.0 - p.Y_P)):
         q = kg * G * r / 1000
-        print(f"  {name}: {q:.0f} N.m = " + ", ".join(f"{300 * q / k:.2f}" for k in (30000, 34000, 43000, 65000)) + " mm at the gauge for 30 000, 34 000, 43 000, 65 000 N.m/rad")
+        print(f"  {name}: {q:.0f} N.m = " + ", ".join(f"{300 * q / k:.2f}" for k in (25000, 31000, 35000)) + " mm at the gauge for 25 000, 31 000, 35 000 N.m/rad")

@@ -62,6 +62,10 @@ if __name__ == "__main__":
     ok("foot screws M6 x 12: mm in the cheek", inn, 8.5)
     ok("foot screws: full thread left behind the screw, mm (drawing PL-B03)", p.F_FOOT - inn, 1.0)
     ok("foot screws: hole below the full thread, mm", p.H_FOOT - p.F_FOOT, 2.9)
+    tip = 25 - p.N_WASH_HOLD * p.H_WASH - p.N_SPR_HOLD * (1.0 - p.S_SPR_HOLD) - p.H_WASH - 2 * p.T_FILM - p.T_B02
+    ok("hold-down screws M6 x 25: mm in the tripod plate", tip, 7.0)
+    ok("... and their tip stays above its lower face by, mm", p.T_B01 - tip, 1.0)
+    ok("hold-down springs: pressed by this part of their height", p.S_SPR_HOLD / p.SPR["12.5x6.2x0.7"][3], 0.75, False)
     ok("flange screws M5 x 20: mm in the mount", 20 - p.T_TILT, 6.0)
     ok("... and not more than", 20 - p.T_TILT, 7.5, False)
     ok("rim screws M6 x 20: mm in the flange", 20 - p.T_TILT, 6.0)
@@ -89,7 +93,7 @@ if __name__ == "__main__":
     ok("altitude wheel: from its flange to the side of the window, mm", p.YK["win"] - p.WHEEL_ALT["flange"] / 2, 2.0)
     # nut on top of the bar: it must have all its thread, and the rod must show
     ok("rod above the nut on top of the bar, mm", p.ROD_TOP - p.H_WASH - p.H_LOCK, 1.0)
-    ok("... and not more than", p.ROD_TOP - p.H_WASH - p.H_LOCK, 1.5, False)
+    ok("... and not more than", p.ROD_TOP - p.H_WASH - p.H_LOCK, 2.0, False)
     # azimuth drive
     ok("azimuth wheel above the tripod plane, mm", p.Z_AZ - p.WHEEL_AZ["flange"] / 2, 0.5)
     ok("needle bearing of the azimuth above the tripod plane, mm", p.Z_AZ - p.AXK8[1] / 2, 0.5)

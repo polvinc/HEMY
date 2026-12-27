@@ -20,32 +20,32 @@
 | Ref | Qty | Part | For |
 |---|---|---|---|
 | PL-P04 | 1 | Nut clip, holds the nut PL-H21 on the hub of the altitude wheel | base |
-| PL-P05 | 1 | Stop sleeve, 15.9 long | base, rod 111 |
+| PL-P05 | 1 | Stop sleeve, 16.3 long | base, rod 111 |
 | PL-P13 | 1 | Controller box | motor kit |
 | PL-P14 | 1 | Controller lid | motor kit |
-| PL-P16 | 1 | Motor stop sleeve, 11.8 long | motor kit, rod 104 |
+| PL-P16 | 1 | Motor stop sleeve, 12.2 long | motor kit, rod 104 |
 
 ## Bought, base by hand
 
 | Ref | Qty | Part, size in mm | Where |
 |---|---|---|---|
 | PL-H03 | 2 | Socket screw M6 × 25 | hold-down, east and west |
-| PL-H04 | 3 | Large washer M6, 18 × 1.6 | hold-down |
+| PL-H04 | 3 | Large washer M6, 18 × 1.2 | hold-down |
 | PL-H05 | 6 | Socket screw M5 × 20, DIN 912, class 12.9, head 8.5 × 5 | mount on PL-B04 |
 | PL-H06 | 6 | Low head screw M6 × 12, DIN 7984, head 10 × 4 | cheeks on PL-B02, 8.6 of thread |
 | PL-H07 | 4 | Set screw M8 × 20 with a cone point of 90° | yoke 2, altitude bar 2 |
 | PL-H08 | 4 | Thin nut M8, 4 high | on the four PL-H07 |
 | PL-H10 | 1 | Nut M6, 5 high | under the altitude bar |
-| PL-H11 | 5 | Washer M6, 12 × 1.6 | hold-down 3, top of the bar 1, stop sleeve 1 |
-| PL-H12 | 21 | Disc spring 12.5 × 6.2 × 0.7 | hold-down 3 × 6, altitude 3 |
+| PL-H11 | 14 | Washer M6, 12 × 1.2 | hold-down 3 × 4, top of the bar 1, stop sleeve 1 |
+| PL-H12 | 12 | Disc spring 12.5 × 6.2 × 0.7 | hold-down 3 × 3, altitude 3 |
 | PL-H13 | 1 | Glass cloth sheet with PTFE, 0.13 to 0.14 thick, cut by hand | between PL-B01 and PL-B02: 97 × 67. Under the washers PL-H04: 3 discs of 18 |
-| PL-H14 | 1 | Threaded rod M6, class 8.8 or better | rod 91: 100 long. Rod 111: 120. Rod 104, for the motors: 113 |
+| PL-H14 | 1 | Threaded rod M6, class 4.8 or better, sawn from 1 m | rod 91: 100 long. Rod 111: 120. Rod 104, for the motors: 113 |
 | PL-H15 | 2 sets | Needle bearing AXK0619 with two washers 6 × 19 × 1 | under and above the altitude wheel |
 | PL-H16 | 2 | Self-locking nut M6 | top of the bar, tip of the rod (low stop) |
 | PL-H18 | 1 | Hexagon screw M8 × 90, thread over the full length, steel 8.8, zinc plated | azimuth screw |
 | PL-H19 | 1 | Hexagon screw M6 × 25 | hold-down, north |
 | PL-H20 | - | Thread lock, grease. No glue | |
-| PL-H21 | 1 | Thin nut M6, 3.2 high, stainless | second nut of the altitude rod |
+| PL-H21 | 1 | Thin nut M6, 3.2 high | second nut of the altitude rod |
 | PL-H23 | 1 | Ball bearing 6705-2RS, 25 × 32 × 4 | azimuth centre, between PL-B01 and PL-B02 |
 | PL-H24 | 2 | Bush SF-1, 8 × 10 × 5 | azimuth screw in the west cheek, loose |
 | PL-H25 | 2 | Disc spring 16 × 8.2 × 0.9 | azimuth screw |
@@ -97,7 +97,7 @@ For parts bought or made for an earlier shape of this base. The third issue was 
 | PL-H01 nut 3/8" | gone: the thread is in PL-B01 |
 | PL-H06 M6 × 16 | M6 × 12 |
 | PL-H07, one ground to 18 | all four 20 long |
-| PL-H08, five; PL-H11, six; PL-H12, twenty-seven; PL-H16, three; PL-H24, four | four; five; twenty-one; two; two |
+| PL-H08, five; PL-H11, six; PL-H12, twenty-seven; PL-H16, three; PL-H24, four | four; fourteen; twelve; two; two |
 | PL-H13 self-adhesive tape | a sheet, without glue |
 | PL-H14 rods 87, 104 and 124 | rods 91 and 111. 104 only with the motors |
 | PL-H17, PL-H39, PL-H40 | gone. PL-H48 holds the clip |
@@ -107,7 +107,7 @@ For parts bought or made for an earlier shape of this base. The third issue was 
 | PL-H28 countersunk M4 × 20 | three socket screws M4 × 16 |
 | PL-H32, PL-H33, PL-H34 cone screws, nuts and shaft of the pivot | PL-H44, PL-H45, PL-H46 |
 | PL-H37 and PL-H41, bore 10, no hub; PL-H38 round nut | bore 5 and bore 8, with hub. The thread is in the wheel |
-| PL-P04 slotted plate, PL-P05 short sleeve | nut clip; sleeve of 15.9 |
+| PL-P04 slotted plate, PL-P05 short sleeve | nut clip; sleeve of 16.3 |
 | PL-P06 long sleeve | gone |
 | PL-K18 8 × 20, PL-K19 M4 × 30, two of each | 8 × 25 and M4 × 35, three of each |
 

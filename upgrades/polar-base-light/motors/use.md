@@ -52,7 +52,7 @@ Main switch OFF first. Turn slowly: you also turn the motor, 3 or 3.75 times fas
 
 ## The moves look strange: this is normal
 
-The azimuth loses about 13 arcmin when it changes direction, 26 at worst ([calculated](../cad/README.md#play-of-the-azimuth-screw)). So the firmware always comes from the same side: to go west, it first goes 30 arcmin too far, then returns. That is more than the largest play that we expect. **Leave the compensation of KStars and N.I.N.A. off.**
+The azimuth loses about 15 arcmin when it changes direction, 11 to 20 ([calculated](../cad/README.md#play-of-the-azimuth-screw)). So the firmware always comes from the same side: to go west, it first goes 30 arcmin too far, then returns. That is more than the largest play that we expect. **Leave the compensation of KStars and N.I.N.A. off.**
 
 **After `gap … middle`, and after each STOP, make one move of the azimuth before you measure the error.** This first move can be wrong by the whole play, because the screw stands anywhere in it. The next ones are right.
 
