@@ -83,7 +83,7 @@ With cones at their torque and closed clamps, no play is left in altitude by cal
 | Flange of v2.0, 60° | 47 000 | 41 000 | |
 | Flange of the Power kit with its two rim screws PL-H35, 48° | 47 000 | 84 000 | 94 000 |
 
-Finite elements, linear, tripod held. PL-B02 rests only on its four pads, and the mount touches only round its screws. Threads, needle bearings, the play in the bushes and the real contact of the cones are not in it: they make the base softer: [by about a quarter](#realistic-figures). For the shape before this one, another finite element program gave 4 to 16 % less. Our goal was 50 000 in each direction. The contact of the flange matters most: rub the faces flat. To do this study again: `fe_study.py`.
+Finite elements, linear, tripod held. PL-B02 rests only on its four pads, and the mount touches only round its screws. Threads, needle bearings, the play in the bushes and the real contact of the cones are not in it: they make the base softer: [by about a quarter](#realistic-figures). For the shape before this one, another finite element program gave 4 to 16 % less. At the start we had aimed at 50 000 in each direction. The contact of the flange matters most: rub the faces flat. To do this study again: `fe_study.py`.
 
 | With a moment of 70 N·m on the flange, worst of 30, 48 and 60° | Highest stress, MPa | Limit |
 |---|---|---|
@@ -93,6 +93,8 @@ Finite elements, linear, tripod held. PL-B02 rests only on its four pads, and th
 | Tilt plate PL-B04 | 98 | the same |
 | Yoke PL-B05, bar PL-B06 | 44 and 46 | the same |
 | Pivot screws PL-H44 | 208, rough: a plain pin in the model | 1080 for class 12.9 |
+
+**In use,** the largest moment at the flange is 38 N·m: weight of mount and telescope, and a gust of 7 N·m. Five cases were solved with the whole load, at 30, 48 and 60°: 10.7 kg at 20 cm or 13 kg at 12 cm, mount turned to the side or upright. The highest stress is **105 MPa, in PL-B02** at the edge of a pad, at 48°. PL-B01 gets 68 at most, PL-B04 51, PL-B03 42, the others less than 15. For all positions of the mount and all directions of the gust there is an upper limit, not a real case: the stresses of all the loads added up, 158 MPa, in PL-B01.
 
 | Latitude | Force in the rod with a gust, N (+ = pushed) | Springs 503 N / largest pull | Altitude wheel, N·m | One turn of the wheel |
 |---|---|---|---|---|

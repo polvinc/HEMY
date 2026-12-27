@@ -33,7 +33,7 @@ This base goes between the tripod and the mount. It tilts and turns the whole mo
 | | |
 |---|---|
 | **You get** | A wedge with two fine screws. Springs hold the aim all the time: there is no brake, and nothing to tighten when the pole is found |
-| **It is not** | a way to carry more weight. Nobody has made one |
+| **It carries** | What the mount carries, by latitude: 10.7 kg at 48°. Calculated: nobody has made one yet |
 | **You take off** | The Vixen plate under the mount. Keep it. The mount stays closed |
 | **You add** | 7 machined parts, 1 or 2 small printed parts, two bought toothed wheels, bearings, bushes, springs, screws |
 | **Fits with** | The v2.0 flange, and better the flange of the Power kit: [two more screws](#will-it-fit). Counterweight kit: not checked |
@@ -47,7 +47,7 @@ This base goes between the tripod and the mount. It tilts and turns the whole mo
 > <!-- same: payload -->
 > **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 >
-> **This base does not raise the payload of the mount.** It is calculated for 10.7 kg with the centre of mass 20 cm from the saddle, at 48° of latitude and above, and for 13 kg at 12 cm, at 43° and above. Nearer to the equator, it is calculated only for the lower weights of the [table of the mount](../../mount/order/README.md#how-much-it-can-carry): at 20 cm, 8.7 kg at 35° and 8.2 kg at 30°. Above that, nothing is calculated.
+> **The base carries what the mount carries, not more.** It is calculated for 10.7 kg with the centre of mass 20 cm from the saddle, at 48° of latitude and above, and for 13 kg at 12 cm, at 43° and above. Nearer to the equator, it is calculated only for the lower weights of the [table of the mount](../../mount/order/README.md#how-much-it-can-carry): at 20 cm, 8.7 kg at 35° and 8.2 kg at 30°. Above that, nothing is calculated.
 
 > [!CAUTION]
 > **A light tripod can tip over with the telescope on.** This mount has no counterweight, so the telescope hangs to one side, and a light base does not help. Do the [tipping check](build.md#tipping-check) before the first night, and after each change of tripod or telescope.
@@ -122,19 +122,25 @@ In EUR for **one set by hand**, tax, shipping and duty included. The [motor kit]
 | How far the aim moves when the telescope changes sides | at 48°, to each side: 2.5 arcmin with 10.7 kg at 20 cm, 1.8 with 11 kg at 12 cm |
 | Play | altitude: 0 to 0.5 arcmin if cones and clamps are set as in the guide, 1 to 4 if not. Azimuth: 11 to 20 arcmin when you turn back, none if you always finish in the same direction |
 | Our design gust, 7 N·m: about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm | The azimuth screw alone holds it, also if the plate had no friction at all. The springs of the altitude hold 1.6 times the largest pull |
+| Highest stress in the aluminium | in use, with the largest telescope and a gust: about 105 MPa, for a limit of 240. With 70 N·m, almost twice the largest moment in use: [228 at one point](cad/README.md#stiffness-of-the-parts-alone) |
 | Push of 200 N at the end of the tube (150 N·m) | parts bend, and nothing should come off: an estimate. The necks of the pivot screws then get about 530 MPa, for a limit of 1080. Take the base apart and check it after that. The azimuth plate starts to lift on its springs at a push of about 45 N·m |
 
-## Known weak points
+## Good to know
 
-1. **Some sizes of the bought parts are assumed.** The shops do not give them all. [Measure them](order.md#measure-the-bought-parts) before you order the machining: the window of the yoke depends on the height of the altitude wheel.
-2. **The thread that you cut in the altitude wheel carries the telescope.** It is 17 mm long, in aluminium: strong enough by a wide margin (calculated), if you tap it straight. It wears: keep it greased.
-3. **The telescope hangs on one M6 rod.** It is screwed 12 mm into the bar, with a nut below and a self-locking nut on top. Nothing but the safety cable takes over if the rod breaks, but the force is small: about 370 N at most, that is 18 MPa, about 150 with the bending (estimate), for a limit of 340: a common rod of class 4.8.
-4. **The two pivot screws are held by thread lock and their shoulder.** If one gets loose, it must come out by about 10 mm, eight turns, before it leaves its bush. That is why there is [a line on each head](build.md#the-altitude-pivot).
-5. **One rod for each 14 to 17° of latitude.** To change it, telescope and mount must come off.
-6. **Less stiff than our goal** of 50 000 N·m/rad in each direction with the v2.0 flange: about 35 000 in altitude and 31 000 to the side at 48°. With the flange of the Power kit: 36 000 and 51 000. Our older figures, 45 000 and 41 000, left the joints out. Flat faces matter most: [rub them](build.md#work-at-home).
-7. **The key does not reach the six mount screws** when the base is closed. The base stays on the mount. The six foot screws of the cheeks are hidden too. A feeler gauge finds only a cheek that is very loose, so you also [look for play at the pivot](use.md#care).
-8. **Azimuth is coarser than our goal** of 60 arcmin for one turn: 99, or 2 arcmin for one tooth of the wheel. And its thread has play when you turn the wheel back. Always finish in the same direction, and you do not see it.
-9. **The friction of the PTFE sheet is assumed,** not measured: 0.05 to 0.13. It does not hold the aim, but it decides how hard the azimuth wheel is, and if the [azimuth motor](motors/README.md) is strong enough.
+**When you make it**
+
+1. **Measure the bought parts first.** Some of their sizes are assumed, because the shops do not give them all. [Do it](order.md#measure-the-bought-parts) before you order the machining: the window of the yoke depends on the height of the altitude wheel.
+2. **The altitude wheel is the nut,** and its thread carries the telescope. It is 17 mm long, in aluminium: strong enough by a wide margin (calculated), if you tap it straight. It wears: keep it greased.
+3. **Rub the faces of the flange flat.** Nothing does more for the [stiffness](build.md#work-at-home). With all its joints, the base has about 35 000 N·m/rad in altitude and 31 000 to the side at 48°. With the flange of the Power kit: 36 000 and 51 000.
+4. **Measure the force on the azimuth wheel.** The friction of the PTFE sheet is assumed, 0.05 to 0.13. It does not hold the aim. It decides how hard this wheel is to turn, also for the [azimuth motor](motors/README.md).
+
+**When you use it**
+
+5. **The threaded rod M6 has margin.** It gets about 370 N at most, that is 18 MPa, about 150 with the bending (estimate), for a limit of 340: a common rod of class 4.8. It is screwed 12 mm into the bar, with a nut below and a self-locking nut on top. If it breaks, only the safety cable holds the telescope: fit it.
+6. **Finish each azimuth movement in the same direction.** The thread has play when you turn the wheel back, and this way you do not see it. One turn is 99 arcmin, one tooth 2 arcmin.
+7. **You choose one rod for your latitude.** It covers 14 to 17°. For a site outside of this range, you change it with telescope and mount off.
+8. **The two pivot screws are held by thread lock and their shoulder.** If one gets loose, it must come out by about 10 mm, eight turns, before it leaves its bush. [A line on each head](build.md#the-altitude-pivot) shows it long before.
+9. **The base stays on the mount.** When it is closed, the key does not reach the six mount screws, and the six foot screws of the cheeks are hidden. A feeler gauge finds only a cheek that is very loose, so you also [look for play at the pivot](use.md#care).
 10. **Little room at 60°:** at both ends of the azimuth, the nut at the tip of the rod passes 2 mm above the tongue of PL-B01 (calculated).
 
 ## Files

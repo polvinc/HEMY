@@ -99,7 +99,7 @@ Friction is assumed. For motors of 0.45 N·m at 1.5 A. Gust: 7 N·m, our design 
 |---|---|---|
 | Ratio | 3.75 | 3.0 |
 | Current | 1.2 A | 1.0 A |
-| Torque in hand, 1.0 = the motor stalls | **1.3 to 1.5** at 48° with the largest telescope and a gust, by the friction of the thread | **1.4 to 2.2** by the friction of the PTFE sheet. If it rubs a lot and the plate is bent, 1.1: that is why you [measure the wheel](../build.md#measure-both-wheels) |
+| Torque in hand, 1.0 = the motor stalls | **1.3 to 1.5** at 48° with the largest telescope and a gust, by the friction of the thread | **1.4 to 2.2** by the friction of the PTFE sheet. [Measure the wheel](../build.md#measure-both-wheels): it tells you where yours is. The least good case is with the [calculations](../cad/README.md) |
 | Fastest move | 11 arcmin per second | 31 arcmin per second |
 | One full motor step | 3.6 arcsec | 9.9 arcsec |
 | Soft limits of the firmware | rod 111: 30.5 to 47.8°. Rod 104: 36.1 to 50.9° | ± 6° |
@@ -109,11 +109,11 @@ Friction is assumed. For motors of 0.45 N·m at 1.5 A. Gust: 7 N·m, our design 
 
 **Why not the motor of the [Quiet kit](../../quiet/motor.md)?** The 17HM15-1684S has the same size and would fit, but it is weaker: 0.32 N·m at 1.68 A. At 1.2 A, the altitude would stall at 48° (calculated: about 0.8 to 1.0). It also has twice as many steps for a turn, which this firmware does not know.
 
-## Known weak points
+## Good to know
 
-1. **Nobody has built it.** Some sizes of the bought bracket are assumed: [measure it](order.md#measure-the-bought-parts) first.
+1. **Measure the bought bracket first.** [Some of its sizes](order.md#measure-the-bought-parts) are assumed.
 2. **The limits are close to the metal.** At the upper end only 0.4 mm of the rod is left before the stop, 1 mm at the lower end. A gap measured wrong by more than that lets the altitude motor run into the stop. [Measure it with a caliper](use.md#tell-the-base-where-it-stands).
-3. **The azimuth motor has little torque in hand** if the plate rubs hard. [Measure the wheel](../build.md#measure-both-wheels): above 30 N on the cord, look for the reason before you add the motor.
+3. **The azimuth motor likes a plate that slides well.** [Measure the wheel](../build.md#measure-both-wheels): above 30 N on the cord, look for the reason before you add the motor.
 4. **Below 40° the firmware refuses to turn the azimuth motor, but it does not know if you took it off.** Take it off before the mount turns.
 5. **The stop of the azimuth is a hold-down screw,** hit from the side. It holds by calculation, about 410 MPa for a limit of 640. Look at it after each stall.
 6. **Only 4.6 mm of the three screws PL-K19 are in the west cheek.** This is enough by calculation, for 1.5 N·m and not more.

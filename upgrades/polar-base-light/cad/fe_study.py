@@ -4,6 +4,8 @@
     python fe_study.py make 48 m5 DIR          # writes DIR/fe_48_m5.step and one study for each load: alt, side, twist, weight
     cd DIR && cad step solve fe_48_m5.step --study st_48_m5_alt.json --out out_48_m5_alt        # CalculiX, about half a minute
     python fe_study.py read 48 m5 DIR          # stiffness at the flange, highest stress of each part
+    python fe_study.py service 48 m5 DIR       # upper limit of the stress in use: the four loads added up
+    python fe_study.py use 48 m5 DIR 10.7 20 105 useA      # one real load, 10.7 kg at 20 cm with the mount turned by 105 deg: solve st_48_m5_useA.json
 
 m5:   the mount flange touches the tilt plate only on six circles of 11 mm round its M5 screws: the v2.0 flange, the bad case.
 rim:  the same, and two circles of 13 mm round the rim screws M6: the flange PW-01 of the Power kit.
@@ -160,5 +162,53 @@ def read(lat, var, out):
         print("       highest stress, MPa: " + ", ".join(f"{q['name']} {q['peak_MPa']:.0f}" for q in r["parts"] if q["name"] not in ("post", "foot")))
 
 
+def use(lat, var, out, kg, cm, ra, name):
+    """writes the study st_LAT_VAR_NAME.json: the whole load in use, weight of mount and telescope and a gust that adds to it. Solve it like the others"""
+    import numpy as np
+    import calc as c
+    a = math.radians(lat)
+    X, N, U = np.array([1.0, 0, 0]), np.array([0, -math.sin(a), math.cos(a)]), np.array([0, math.cos(a), math.sin(a)])
+    M, g = c.com(lat, ra, c.mass_at(lat, kg, cm / 100), cm / 100)
+    W = M * c.G
+    T = np.cross(g - np.array([0, *p.tilt(lat, p.S_RA, p.U_FL)]) - 29 * U, [0, 0, -W]) / 1000
+    T *= 1 + c.GUST / np.linalg.norm(T)
+    loads = []
+    for k, axis, arm in (("alt", X, 70 * U), ("side", N, 70 * U), ("twist", U, 44 * X), ("weight", None, None)):
+        study = json.load(open(os.path.join(out, f"st_{lat:g}_{var}_{k}.json")))
+        f = W / 1000 if axis is None else 1000 * (T @ axis) / (np.cross(arm, study["loads"][0]["vector_N"]) @ axis)
+        loads += [{**q, "vector_N": [f * i for i in q["vector_N"]]} for q in study["loads"]] if abs(f) > 1e-6 else []
+    json.dump({**study, "loads": loads}, open(os.path.join(out, f"st_{lat:g}_{var}_{name}.json"), "w"), indent=1)
+    print(f"{lat:g} deg, {kg:g} kg at {cm:g} cm, RA {ra:g}: {np.linalg.norm(T):.0f} N.m and {W:.0f} N")
+
+
+def service(lat, var, out):
+    """highest stress in use: weight of mount and telescope with a gust, the worst of the cases of calc.py. The von Mises stresses of the four loads are added
+    at each point, each one scaled to the real load. The real stress is never higher than this sum"""
+    import meshio
+    import numpy as np
+    import calc as c
+    a = math.radians(lat)
+    axes = {"alt": np.array([1.0, 0, 0]), "side": np.array([0, -math.sin(a), math.cos(a)]), "twist": np.array([0, math.cos(a), math.sin(a)])}
+    P = np.array([0, *p.tilt(lat, p.S_RA, p.U_FL)]) + 29 * axes["twist"]                              # the weight pulls here in the study
+    vm = {}
+    for k, load in LOADS.items():
+        m = meshio.read(os.path.join(out, f"out_{lat:g}_{var}_{k}", "result.vtu"))
+        vm[k] = m.point_data["von_mises"] / (1000.0 if k == "weight" else load)
+    part = np.concatenate([q for q, b in zip(m.cell_data["part"], m.cells) if b.type.startswith("tetra")]).ravel().astype(int)
+    tet = np.concatenate([b.data[:, :4] for b in m.cells if b.type.startswith("tetra")])
+    names = [q["name"] for q in json.load(open(os.path.join(out, f"out_{lat:g}_{var}_alt", "result.json")))["measurements"]["parts"]]
+    gust, worst, big = c.GUST * np.sqrt(sum(vm[k] ** 2 for k in axes)), {}, 0.0                      # the gust from its worst direction
+    for name, h, W, g in c.cases(lat):
+        M = np.cross(g - P, [0, 0, -W]) / 1000
+        big = max(big, np.linalg.norm(M) + c.GUST)
+        s = sum(abs(M @ v) * vm[k] for k, v in axes.items()) + W * vm["weight"] + gust
+        for i, n in enumerate(names):
+            if n not in ("post", "foot"):
+                worst[n] = max(worst.get(n, (0,)), (float(s[np.unique(tet[part == i])].max()), name, h))
+    print(f"{lat:g} deg, in use: up to {big:.0f} N.m at the flange, weight and gust. Highest stress, MPa, at most: " + ", ".join(f"{n} {q[0]:.0f}" for n, q in worst.items()))
+    n = max((n for n in worst if n[0] == "B"), key=lambda n: worst[n][0])
+    print("       ", n, worst[n])
+
+
 if __name__ == "__main__":
-    {"make": make, "read": read}[sys.argv[1]](float(sys.argv[2]), sys.argv[3], sys.argv[4])
+    {"make": make, "read": read, "service": service, "use": use}[sys.argv[1]](float(sys.argv[2]), *sys.argv[3:5], *map(float, sys.argv[5:8]), *sys.argv[8:])
