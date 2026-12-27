@@ -1,0 +1,3 @@
+# SolidCraft files are archives: with the setting of solidcraft/tools/README.md, Git shows their changes as text
+*.scprt diff=solidcraft
+*.scasm diff=solidcraft

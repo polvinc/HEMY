@@ -1,5 +1,5 @@
 .DS_Store
-# local settings of KiCad and FreeCAD, and caches
+# local settings of KiCad, FreeCAD and SolidCraft, and caches
 *.kicad_prl
 *-backups/
 fp-info-cache
@@ -7,5 +7,8 @@ fp-info-cache
 _autosave-*
 *.FCBak
 *.FCStd1
+*.scprt.bak
+*.scasm.bak
+.~*.lock
 .venv/
 __pycache__/

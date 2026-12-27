@@ -81,7 +81,7 @@ You do not need to download the whole project. Each link gives you one thing.
 | You want | Open |
 |---|---|
 | How it works, to print | [PDF](mount/how-it-works.pdf) |
-| The 3D model | [in your browser (Onshape)](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), [in FreeCAD](freecad/README.md), [as one STEP file](mount/step/HEMY%20v2.0%20mount%20complete.step.zip?raw=true) |
+| The 3D model | [in your browser (Onshape)](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), [in FreeCAD](freecad/README.md), [in SolidCraft](solidcraft/README.md), [as one STEP file](mount/step/HEMY%20v2.0%20mount%20complete.step.zip?raw=true) |
 | One part | [STEP](mount/step), [STL](mount/stl), [drawings](mount/drawings) |
 | Schematics and board files | [boards](mount/boards/README.md), also on [OSHWLab](https://oshwlab.com/pololamag/hemy-2-0) |
 | The firmware | [zip](mount/downloads/HEMY-v2.0_5-firmware.zip?raw=true), [guide and settings](mount/firmware/README.md) |
