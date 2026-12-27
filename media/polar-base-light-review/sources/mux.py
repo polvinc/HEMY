@@ -95,7 +95,7 @@ def main():
     wav, meta, sub = base + ".wav.tmp", base + ".meta.tmp", base + ".srt"
     track.tofile(wav)
     open(sub, "w").write("\n".join(f"{i + 1}\n{stamp(a)} --> {stamp(b)}\n{t}\n" for i, (a, b, t) in enumerate(srt)))
-    m = [";FFMETADATA1", "title=Polar Base Light : relecture de conception", "comment=Base calculée, jamais construite. Voix de synthèse.", "language=fra"]
+    m = [";FFMETADATA1", "title=Polar Base Light : explication et justification mécanique", "comment=Base calculée, jamais construite. Voix de synthèse.", "language=fra"]
     for c in film["chapters"]:
         L = [s for s in film["list"] if s["ch"] == c["n"]]
         if L:

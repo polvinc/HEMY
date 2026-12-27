@@ -2,11 +2,11 @@
 
 Two videos of December 2026. **What they show is calculated, never built or tested.**
 
-## Design review of the Polar Base Light
+## The Polar Base Light explained
 
-For the person who must accept or refuse the [Polar Base Light](../upgrades/polar-base-light/README.md): loads, movements, play, margins, stiffness, motors, weak points and tests. In French, 6 min 19, 1280 x 720, with chapters and subtitles. **It shows the third issue of the base. The fourth issue, on the pages now, has another altitude pivot, other wheels, two rods and no glue:** the film is no longer right on these points, nor its figures.
+Why the [Polar Base Light](../upgrades/polar-base-light/README.md) is made this way: loads, joints, play, strength, stiffness, motors, making, price, weak points and tests. In French, 12 min 58, 1280 x 720, with chapters and subtitles. It shows the base of the pages, as on 27 December 2026. **All figures are calculated: the base is not built yet.**
 
-An older film of 25 minutes shows the first shape of the base. Its parts and figures are no longer valid.
+Two older films, of 25 and 6 minutes, show earlier shapes of the base. Their parts and figures are no longer valid.
 
 | File | What it is |
 |---|---|

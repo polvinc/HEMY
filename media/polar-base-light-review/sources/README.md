@@ -2,7 +2,7 @@
 
 The film explains the [Polar Base Light](../../../upgrades/polar-base-light/README.md) to a mechanic, in French. Every picture is computed: the 3D model comes from `upgrades/polar-base-light/cad`, and it moves with the same equations. The page `app/index.html` is a pure function of time: `window.seek(seconds)` draws one frame, `window.scene(id, seconds)` one moment of one scene.
 
-**The film shows the third issue of the base.** `export_model.py` does not follow the present model: take the files of commit `b1aeb34` to make the film again.
+**The film shows the present base,** the fourth issue, with the changes of 27 December 2026.
 
 | File | What it does |
 |---|---|
@@ -45,7 +45,7 @@ node shot.mjs PAGE_DIR OUT_DIR altitude:4.5 altitude:9   # at these seconds. SMA
 | Key | Meaning |
 |---|---|
 | `lat`, `az` | latitude (default 48) and azimuth (east = +), degrees. Rod, wheel, knob and rod end follow |
-| `rod` | 87, 104 or 124: by default the one of this latitude |
+| `rod` | 91 or 111, or 104 with the altitude motor: by default 91 from 46.4° on, else 111. Give it when the latitude moves across 46.4° |
 | `ra`, `dec` | mount turned round RA and DEC, degrees |
 | `mount`, `ota` | `true`, `'ghost'` or `'grey'`: mount, telescope |
 | `tripod` | `true` or `{R, H, turn}`: radius of the feet, height, turn (0 = one leg to the south) |
@@ -80,7 +80,7 @@ python3 timing.py $WORK/say.json $WORK/take/voice.json $WORK/voice.json
 node data.mjs $WORK/page/data.js $WORK/model.json $WORK/mount.json $WORK/fe.json $WORK/voice.json
 node render.mjs $WORK/page $WORK/picture.mp4 4                                      # 1280 x 720, 4 browsers: about 3 minutes. HEIGHT=1080 for a larger picture
 node film.mjs $WORK/page $WORK/film.json
-python3 mux.py film $WORK/say.json $WORK/take $WORK/film.json $WORK/picture.mp4 ../HEMY-Polar-Base-Light-review-2-fr.mp4
+python3 mux.py film $WORK/say.json $WORK/take $WORK/film.json $WORK/picture.mp4 ../HEMY-Polar-Base-Light-review-3-fr.mp4
 node text.mjs $WORK/film.json ../script.fr.md
 ```
 

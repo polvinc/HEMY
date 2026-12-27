@@ -1,11 +1,9 @@
 // node text.mjs FILM.json OUT.md : the words of the film, with the time of each scene
 import fs from 'fs'; import { SCRIPT } from './app/script.js';
 const F = JSON.parse(fs.readFileSync(process.argv[2])), at = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, by = Object.fromEntries(F.list.map(s => [s.id, s]));
-let o = `# Polar Base Light : relecture de conception, le texte du film
+let o = `# Polar Base Light : explication et justification mécanique, le texte du film
 
-Le film explique la [Polar Base Light](../../upgrades/polar-base-light/README.md) à la personne qui doit vérifier cette conception. **Base calculée, jamais construite :** aucun chiffre n’est mesuré.
-
-**Ce film montre la troisième version de la base.** La quatrième, celle des pages, a un autre pivot d’altitude, d’autres roues, deux tiges et aucune colle : les pages font foi.
+Le film explique les choix mécaniques de la [Polar Base Light](../../upgrades/polar-base-light/README.md) : efforts, liaisons, jeu, résistance, raideur, fabrication et essais. Il montre la base des pages, au 27 décembre 2026. **Base calculée, jamais construite :** aucun chiffre n’est mesuré.
 
 | | |
 |---|---|

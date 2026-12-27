@@ -3,7 +3,7 @@ import { C, width } from './ui.js';
 import * as K from './kin.js';
 export { C, K };
 export { REAL, BODY, COL } from "./world.js";
-export const CHAPTERS = ['Objet', 'Charges', 'Architecture', 'Altitude', 'Azimut', 'Marges', 'Raideur', 'Moteurs', 'Fabrication', 'Points faibles et essais'].map((t, n) => ({ n, t }));
+export const CHAPTERS = ['Objet', 'Charges', 'Architecture', 'Altitude', 'Azimut', 'Résistance', 'Raideur et précision', 'Moteurs', 'Fabrication', 'Points faibles et essais'].map((t, n) => ({ n, t }));
 // number written the French way
 export const fr = (v, d = 0) => (v < 0 && Math.abs(v) >= .5 * 10 ** -d ? '−' : '') + Math.abs(v).toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))(?<!,\d*)/g, '\u202f');
 export function chrome(ui, s, c, ch) {

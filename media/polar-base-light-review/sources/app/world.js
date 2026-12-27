@@ -15,7 +15,7 @@ export const frameT = lat => { const c = Math.cos(lat * D), s = Math.sin(lat * D
 // colours: one for each rigid body
 export const COL = { fix: '#a9b1ba', nut: '#c9535a', az: '#7fb48a', azs: '#2f62bd', tilt: '#e0805c', yoke: '#a48fd0', rod: '#d9a52f', wheel: '#2f62bd', pinion: '#e07b28', pulley: '#e07b28', steel: '#8b939c', spring: '#c06a1e', brass: '#cfa646', cloth: '#8a6d45' };
 const is = (...q) => new RegExp('^PL-(' + q.join('|') + ')\\b');
-const SPRING = is('H12', 'H25'), BEARING = is('H15', 'H23', 'H27', 'H29', 'H30', 'H36', 'H24', 'H40'), CLOTH = is('H13'), MOTOR = is('K01'), BELT = is('K03', 'K24'), BRACKET = is('K21', 'K23'), SMALL = is('K02', 'K25'), WHEELS = is('H37', 'H41'), ALU = is('B\\d\\d'), PRINT = is('P\\d\\d');
+const SPRING = is('H12', 'H25'), BEARING = is('H15', 'H23', 'H24', 'H30', 'H36', 'H43', 'H45', 'H46'), CLOTH = is('H13'), MOTOR = is('K01'), BELT = is('K03', 'K24'), BRACKET = is('K21', 'K23'), SMALL = is('K02', 'K25'), WHEELS = is('H37', 'H41'), ALU = is('B\\d\\d'), PRINT = is('P\\d\\d');
 export const REAL = p => { const n = p.name; return ALU.test(n) ? '#c9ced5' : PRINT.test(n) ? '#e08a2a' : WHEELS.test(n) ? '#2b5cb0' : SPRING.test(n) ? COL.spring : CLOTH.test(n) ? COL.cloth : BEARING.test(n) || SMALL.test(n) ? COL.brass : MOTOR.test(n) ? '#2d3138' : BELT.test(n) ? '#17191c' : BRACKET.test(n) ? '#2f9a72' : COL.steel; };
 export const BODY = p => { const n = p.name; return SPRING.test(n) ? COL.spring : BEARING.test(n) ? '#e3c77c' : CLOTH.test(n) ? COL.cloth : MOTOR.test(n) ? '#3a4048' : BELT.test(n) ? '#17191c' : BRACKET.test(n) ? '#2f9a72' : /^PL-[HK]/.test(n) && ['fix', 'az', 'tilt', 'yoke'].includes(p.body) ? COL.steel : COL[p.body]; };
 
@@ -90,7 +90,7 @@ export function world(canvas, model, mount, fes, SS = 2) {
       const o = s.off ? s.off(p) : null; p.grp.matrix.identity();
       if (o) { const inv = new M4().extractRotation(bodies[p.body].matrix).invert(), d = new V3(...o).applyMatrix4(inv); p.grp.matrix.setPosition(d); }
       let c = (s.paint || BODY)(p), op = 1; if (c && typeof c === 'object') { op = c.o ?? 1; c = c.c; } c ||= '#c9ced5'; if (op < .02) { p.grp.visible = false; continue; }
-      const k = cutOn && (cut.on ? cut.on(p) : !/^PL-H(03|05|06|07|14|17|18|19|28|34|35|39)|^PL-K(07|19|22|26)/.test(p.name));
+      const k = cutOn && (cut.on ? cut.on(p) : !/^PL-H(03|05|06|07|14|18|19|28|35|44|47|48)|^PL-K(07|19|22|26)/.test(p.name));
       p.m.material = getMat(c, op, k); p.m.castShadow = op > .6; p.m.renderOrder = op < .995 ? 300 : 200; const lo = (s.lines ?? 1) * (op < .995 ? Math.min(1, op * 1.6) : 1); if (p.el) { p.el.visible = lo > .03; p.el.material = getLine('#1b2530', s.lw || 1.15, .85 * lo, k); p.el.renderOrder = 310; } if (p.hl) { p.hl.visible = lo > .03; p.hl.material = getLine('#1b2530', .8, .5 * lo, k); p.hl.renderOrder = 310; }
       const kc = k && op > .99; p.sb.visible = p.sf.visible = kc; if (kc) { order++; p.sb.renderOrder = p.sf.renderOrder = order; p.cap.renderOrder = order + .5; p.cap.visible = true; p.cap.material = getCap(c, /^PL-H1[23]|PL-H25|PL-H04|PL-H11/.test(p.name) ? 0 : 1 + (p.idx * 7 + (p.body === 'az' ? 1 : 0)) % 2, op); }
     }

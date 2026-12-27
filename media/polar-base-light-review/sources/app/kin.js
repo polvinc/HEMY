@@ -10,7 +10,7 @@ export function strut(lat) {              // length B-A, arm about the pivot, le
 }
 export const perTurn = lat => P.PITCH / strut(lat).arm / D * 60;                    // arcmin for one turn of the altitude wheel
 export function latOf(L) { let a = 5, b = 85; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; strut(m).L > L ? a = m : b = m; } return (a + b) / 2; }
-export const rodOf = lat => (P.RODS.find(r => lat >= r[1] - .01 && lat <= r[2] + .01) || P.RODS[lat < 40 ? 2 : 0])[0];
+export const rodOf = lat => (P.RODS.find(r => lat >= r[1] - .01 && lat <= r[2] + .01) || P.RODS[lat < 47 ? 1 : 0])[0];
 export function stops(rod) {              // latitudes of the two stops of a rod, as rod_stops() of params.py
   const s = P.RODS.find(r => r[0] === rod)[3], lo = latOf(P.YK.floor[0] - P.BAR.w + rod - P.STOP_LOW), hi = latOf(P.YK_TOP + P.BAR.w + P.H6 + s); return [lo, hi];
 }
