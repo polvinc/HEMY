@@ -8,7 +8,7 @@
 >
 > This base carries the whole mount and your telescope, above people and equipment. Before anybody makes it or uses it, a qualified person must check the load-bearing design, the files and your work.
 
-This base goes between the tripod and the mount. It tilts and turns the whole mount, so that you can point the RA axis at the celestial pole. You turn it by hand, with one wheel per axis, or with the [motor kit](motors/README.md). **It is the base of the project for HEMY v2.0.**
+This base goes between the tripod and the mount. It tilts and turns the whole mount, so that you can point the RA axis at the celestial pole. With the [motor kit](motors/README.md), KStars or N.I.N.A. moves it for you: this is automatic polar alignment, or APA. Without motors, you turn one wheel per axis by hand. **It is the base of the project for HEMY v2.0.**
 
 <img src="pictures/on-the-mount.png" width="420" alt="The mount v2.0 on the Polar Base Light, at 48 degrees of latitude">
 
@@ -39,7 +39,7 @@ This base goes between the tripod and the mount. It tilts and turns the whole mo
 | **Fits with** | The v2.0 flange, and better the flange of the Power kit: [two more screws](#will-it-fit). Counterweight kit: not checked |
 | **Work** | Medium (our judgement): you tap one thread, saw one nut, rub two faces flat and cut a sheet with scissors. No glue. Then 11 steps and the tests |
 
-**In pictures:** [presentation of the base](presentation.pdf), 8 pages.
+**In pictures:** [presentation of the base](presentation.pdf), 10 pages.
 
 **Next:** 1. [Order the parts](order.md). 2. [Build and check](build.md). 3. [Use](use.md). **You want the [motors](motors/README.md) one day?** Read their page before you build: two small things are much easier now.
 
@@ -84,10 +84,12 @@ The pictures show the base with its [motors](motors/README.md). By hand, everyth
 | Tripod with three M6 holes or slots on a 60 mm circle (30 mm from the centre), such as the ZWO AM5 type | Yes, the holes fit: three M6 and the 3/8" centre screw. But a light carbon tripod tips over too easily without a weight under it: do the [tipping check](build.md#tipping-check) |
 | Flat top of the tripod head | The azimuth wheel turns 3 mm above its plane, on the west side, up to 72 mm from the centre. On a head wider than 125 mm it is hard to reach with the fingers. [With motors](motors/README.md#is-it-for-me) the head must be smaller |
 | Tripod with only a 3/8"-16 centre screw | Yes, tightened **with a key**. Three M6 are better |
+| Pier extension for the ZWO AM5, such as the PE200 | Yes, by its holes and its size: shops give 124 mm of diameter, so the motors pass beside it. We have not measured one. It keeps a long tube away from the legs, but **a higher tripod tips sooner:** do the [tipping check](build.md#tipping-check) again |
 | Sky-Watcher EQ5, HEQ5 or EQ6 tripod | Not alone, and we have no adapter for this base |
 | Latitude below 30.5° or above 60.5° | No |
 | Southern hemisphere | Point the base at the south pole: east and west then change places. Not studied in detail |
 | Mount with the v2.0 flange (A11) | Yes, bolted straight on |
+| Another mount than HEMY | Not today. Its own polar base must come off, and it needs another tilt plate PL-B04 with its holes. Nobody has drawn or calculated one |
 | Mount with the flange of the [Power kit](../power/README.md) | Yes, and it is the better one: two more screws near the rim, and the base gets about 1.6 times as stiff to the side (calculated). **Its cable arm is 0.7 mm from the west cheek,** and 1.8 mm from the head of the pivot screw. Put the zip tie on the inner hole of the arm, and look at the cable over the whole range. **Its fuse box hangs beside the nut on top of the bar PL-B06:** tighten this nut with one flat parallel to the long side of the bar. Then 2 mm stay free at 48°, 1.4 at 55°, 1.0 at 60° (calculated). With the nut at any other angle, only 0.3 mm stay at 60° |
 | You want to take the mount off quickly | No. The base stays on the mount: you put both on the tripod together |
 

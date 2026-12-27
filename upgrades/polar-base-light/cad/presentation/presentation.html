@@ -12,24 +12,43 @@ h1{font-size:34pt;line-height:1.05;margin:0 0 3mm;font-weight:700;letter-spacing
 table{border-collapse:collapse;width:100%;font-size:10pt}td,th{padding:1.25mm 2mm;border-bottom:.25mm solid var(--line);text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}tr.sum td{font-weight:700;border-bottom:0}td.n{text-align:right;white-space:nowrap}
 .key{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}.key div{border-top:.8mm solid var(--blue);padding-top:1.6mm;font-size:9.4pt;color:var(--soft);line-height:1.25}.key b{display:block;font-size:17pt;color:var(--ink);line-height:1.2}
 .num{counter-reset:n;list-style:none;padding:0;margin:0}.num li{counter-increment:n;position:relative;padding-left:8mm;margin-bottom:2.3mm}.num li:before{content:counter(n);position:absolute;left:0;top:.2mm;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--blue);color:#fff;font-size:8.8pt;font-weight:700;text-align:center;line-height:5.2mm}.red .num li:before{background:var(--red)}
+.col li{margin-bottom:.7mm}.tight td,.tight th{padding:.8mm 2mm}.yes{color:var(--green);font-weight:700}.adp{color:var(--amber);font-weight:700}.no{color:var(--red);font-weight:700}
 </style></head><body>
 
 <section><div class="band">Designed and calculated. Never built, never tested.</div>
-<div class="g" style="grid-template-columns:112mm 1fr;height:134mm;align-items:center"><div>
+<div class="g" style="grid-template-columns:122mm 1fr;height:140mm;align-items:center"><div>
 <p style="color:var(--blue);font-weight:700;font-size:12pt;margin:0 0 1mm">HEMY telescope mount</p><h1>Polar Base Light</h1>
-<p style="font-size:14pt;line-height:1.35;color:var(--soft)">A small base between the tripod and the mount v2.0. Two wheels point the mount at the celestial pole.</p>
-<p>The mount follows the sky by turning round one axis. This axis must point at the pole, to a few minutes of arc. The base tilts the mount to your latitude, then turns it a few degrees left or right.</p>
-<p><b>This is the reference base of the project.</b> Its shape was settled on 26 December 2026. It replaces three designs that were never made.</p></div>
-<img class="fit" style="height:134mm" src="../../pictures/overview.png"></div>
-<div class="key" style="margin-top:6mm"><div><b>1.07 kg</b>without motors, 1.72 kg with them</div><div><b>30.5 to 60.5°</b>of latitude, with two lengths of threaded rod</div><div><b>± 6°</b>in azimuth, to the left and to the right</div><div><b>about 425 EUR</b>for one set by hand, 150 more with motors</div></div>
-<div class="foot"><span>HEMY Polar Base Light, fourth issue</span><span>1</span></div></section>
+<p style="font-size:17pt;line-height:1.3;font-weight:600;margin-bottom:4mm">Automatic polar alignment (APA) for the HEMY v2.0</p>
+<p style="font-size:12.6pt;line-height:1.4;color:var(--soft)">A small base with two motors, between the tripod and the mount. The computer measures how far the mount is from the pole, and the base corrects it.</p>
+<p>Once the pole is found, you switch the motors off. The threads hold the base for the rest of the night: nothing to lock, nothing to tighten.</p>
+<p><b>No motors yet?</b> The same base works by hand, with two wheels. You can add the motors later: read their page before you build.</p></div>
+<div style="height:140mm;border-radius:2.4mm;overflow:hidden;background:#dfe4ea"><img style="width:100%;height:140mm;object-fit:cover;object-position:52% 70%" src="../../pictures/motors-on-the-mount.png"></div></div>
+<div class="key" style="margin-top:6mm"><div><b>40 to 50.9°</b>of latitude with both motors. One motor, or none: 30.5 to 60.5°</div><div><b>± 6°</b>in azimuth, to the left and to the right</div><div><b>1.72 kg</b>with the motors, 1.07 kg by hand</div><div><b>about 575 EUR</b>for one set with motors, 425 by hand</div></div>
+<div class="foot"><span>HEMY Polar Base Light, fourth issue. It is the reference base of the project</span><span>1</span></div></section>
 
-<section><h2>What it does</h2><p class="under">It holds the whole mount and the telescope, and moves them on two axes. Nothing has to be locked afterwards.</p>
-<div class="g" style="grid-template-columns:104mm 1fr;height:153mm"><div style="overflow:hidden;border-radius:2.4mm;background:#dfe4ea"><img style="width:100%;height:153mm;object-fit:cover;object-position:52% 60%" src="../../pictures/motors-on-the-mount.png"></div>
-<div style="display:flex;flex-direction:column;gap:4.4mm"><div class="g" style="grid-template-columns:1fr 1fr"><div class="box"><h3>Altitude: up and down</h3>One turn of the altitude wheel moves the aim by 44 to 50 arcmin. The wheel has 60 teeth: about 0.8 arcmin for one tooth.</div><div class="box"><h3>Azimuth: left and right</h3>One turn of the azimuth wheel moves the aim by 99 arcmin. The wheel has 48 teeth: about 2 arcmin for one tooth.</div></div>
-<div style="height:86mm;border-radius:2.4mm;background:#eef1f5"><img style="width:100%;height:86mm;object-fit:contain" src="../../pictures/latitudes.png"></div>
-<div class="box"><h3>What it carries</h3>Telescope, camera and accessories together, with the centre of mass 20 cm from the saddle: <b>10.7 kg at 48° and further north</b>, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°. Within these limits, the base carries what the mount carries.</div></div></div>
-<div class="foot"><span>Left: the mount v2.0 on the base, here with its two motors. Right: the same base set for 31, 48 and 60° of latitude</span><span>2</span></div></section>
+<section><h2>Automatic polar alignment: how an evening goes</h2><p class="under">The mount follows the sky by turning round one axis. This axis must point at the pole, to a few minutes of arc. Here, two motors do this work.</p>
+<div class="g" style="grid-template-columns:146mm 1fr;gap:6mm"><img src="../../pictures/motors.png">
+<div class="box"><h3>Five steps</h3><ol class="num"><li><b>By hand,</b> put the azimuth in the middle and the altitude near your latitude. Turn the tripod to about 1° from the pole.</li><li><b>Tell the base where it stands:</b> one gap, measured with a caliper. If nobody has touched the wheels since the last time, one click.</li><li><b>Start the alignment</b> in KStars or N.I.N.A. Three images give the error.</li><li><b>The base moves,</b> the program measures again, until the error is below your limit. We set 2 arcmin in KStars.</li><li><b>Motors off.</b> The threads hold the base.</li></ol></div></div>
+<div class="g" style="grid-template-columns:1.35fr 1fr;margin-top:5mm"><div class="box"><h3>Programs</h3><ul style="margin-top:.5mm"><li><b>KStars 3.8.6 or later,</b> with its driver OAPA: tried in a simulator, with the real driver.</li><li><b>N.I.N.A.,</b> with the plug-in TPPA: the base speaks its language, and our settings are ready. Not tried with the program itself yet.</li><li><b>ASIAIR:</b> the function is in the firmware. Not tried yet.</li></ul></div>
+<div class="box"><h3>Stay beside it while it moves</h3>There are no end switches: the firmware stops the motors before the ends. Keep a hand on the main switch, and look at the telescope and the cables.</div></div>
+<div class="foot"><span>The firmware comes from OAPA, an open project by Michele Bergo. USB or Wi-Fi</span><span>2</span></div></section>
+
+<section><h2>What it moves, what it carries</h2><p class="under">It holds the whole mount and the telescope, and moves them on two axes. Nothing has to be locked afterwards.</p>
+<div class="g" style="grid-template-columns:1fr 1fr"><div style="height:94mm;display:flex;align-items:center"><img class="fit" src="../../pictures/overview.png"></div><div style="height:94mm;display:flex;align-items:center"><img class="fit" src="../../pictures/latitudes.png"></div></div>
+<div class="g" style="grid-template-columns:1fr 1fr 1.35fr;margin-top:5mm"><div class="box"><h3>Altitude: up and down</h3>One turn of the altitude wheel moves the aim by 44 to 50 arcmin. The wheel has 60 teeth: about 0.8 arcmin for one tooth.</div><div class="box"><h3>Azimuth: left and right</h3>One turn of the azimuth wheel moves the aim by 99 arcmin. The wheel has 48 teeth: about 2 arcmin for one tooth.</div><div class="box"><h3>What it carries</h3>Telescope, camera and accessories together, with the centre of mass 20 cm from the saddle: <b>10.7 kg at 48° and further north</b>, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°. Within these limits, the base carries what the mount carries.</div></div>
+<div class="foot"><span>Left: the base without its motors. Right: the same base set for 31, 48 and 60° of latitude</span><span>3</span></div></section>
+
+<section><h2>What it fits: tripods, extensions, mounts</h2><p class="under">The base has the holes of a tripod for the ZWO AM5 below, and the holes of the HEMY flange above.</p>
+<table style="font-size:10.6pt"><tr><th style="width:92mm">Your equipment</th><th style="width:44mm">Base by hand</th><th style="width:44mm">With motors</th><th>Good to know</th></tr>
+<tr><td><b>Tripod for the ZWO AM5 or AM3,</b> or with the same holes: three M6 at 30 mm from the centre, and a 3/8"-16 screw</td><td class="yes">Yes</td><td class="yes">Yes, with the room below</td><td>Four screws in all. The best choice</td></tr>
+<tr><td><b>Any tripod with a 3/8"-16 centre screw</b></td><td class="yes">Yes</td><td class="yes">Yes, with the room below</td><td>Tighten it with a key, about 12 N·m</td></tr>
+<tr><td><b>Pier extension for the AM5,</b> such as the ZWO PE200</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Shops give 124 mm of diameter: the motors pass beside it. It also keeps a long tube away from the legs</td></tr>
+<tr><td><b>Sky-Watcher EQ5, HEQ5, EQ6 tripod</b></td><td class="adp">With an adapter</td><td class="adp">With an adapter</td><td>It must give the holes of the AM5. We have not checked one</td></tr>
+<tr><td><b>HEMY v2.0, its own flange</b></td><td class="yes">Yes</td><td class="yes">Yes</td><td>Six M5 screws. The mount stays closed</td></tr>
+<tr><td><b>HEMY v2.0, flange of the Power kit</b></td><td class="yes">Yes</td><td class="yes">Yes</td><td>The better one: two more screws, 1.6 times as stiff to the side</td></tr>
+<tr><td><b>Another mount</b></td><td class="no">Not today</td><td class="no">Not today</td><td>Its own polar base must come off. Then it needs another tilt plate, PL-B04, with its holes, and a new calculation</td></tr></table>
+<div class="g" style="grid-template-columns:1fr 1fr 1fr;margin-top:6mm"><div class="box greenb"><h3>Room for the motors</h3>On the west and south sides, the flat top of the tripod must not reach further than <b>73 mm from the centre.</b> Beyond, nothing may stand higher than 12 mm below it.</div><div class="box greenb"><h3>Room for the telescope</h3>On the west side, <b>56 mm</b> from the face of the saddle to the tube are enough. With less, you take the azimuth motor off after the alignment.</div><div class="box greenb"><h3>A steady tripod</h3>The mount has no counterweight. With a light tripod, or a high one with an extension, do the <b>tipping check</b> of the build page. A weight under the tripod helps.</div></div>
+<div class="foot"><span>Calculated from the 3D model, and from the pages of the shops. Measure your own tripod</span><span>4</span></div></section>
 
 <section><h2>What is inside</h2><p class="under">No part has a tight fit, so any shop can make the parts. Clamps, springs and cones take out the play. There is no glue, so everything comes apart again.</p>
 <div class="g" style="grid-template-columns:166mm 1fr;height:151mm"><img class="fit" src="../../pictures/section.png">
@@ -37,33 +56,32 @@ table{border-collapse:collapse;width:100%;font-size:10pt}td,th{padding:1.25mm 2m
 <div class="box"><h3>2. Altitude drive</h3>The threaded rod does not turn. The wheel is a bought pulley with a thread cut in its bore: it is the nut. It turns between two needle bearings. A second nut, held by a printed clip, and three springs keep the thread pressed on one side.</div>
 <div class="box"><h3>3. Azimuth pivot</h3>The upper plate turns round a ball bearing and slides on a thin PTFE sheet. Three screws, each on three disc springs, press it down all the time.</div>
 <div class="box"><h3>4. Azimuth drive</h3>An M8 screw goes into a round nut. This nut turns in a bush in the tripod plate, so the screw always points at its middle and never bends.</div></div></div>
-<div class="foot"><span>Section through the middle of the base, at 47°, with the rod of 111 mm</span><span>3</span></div></section>
+<div class="foot"><span>Section through the middle of the base, at 47°, with the rod of 111 mm</span><span>5</span></div></section>
 
 <section><h2>Altitude: how it moves, and what stops it</h2><p class="under">The wheel is the nut of the rod: it turns, and the rod goes up or down. The tilt plate follows, and the mount with it.</p>
 <img style="width:100%" src="../../pictures/motion-altitude.png">
 <div class="g" style="grid-template-columns:112mm 1fr;margin-top:4mm"><img style="width:100%" src="../../pictures/motion-limits.png">
 <div style="display:flex;flex-direction:column;gap:3.4mm"><div class="box"><h3>Two rods, and one more for the motor</h3>You choose one rod for your latitude: it covers 14 to 17°. By hand, you use the rod 111 up to 47.8°, or the rod 91 from 46.4°: both as you buy them. The rod 104 is only for the altitude motor above 47.8°. The printed sleeve on a rod stops the plate at the top.</div><div class="box"><h3>Two stops</h3>In the low position, the nut at the end of the rod touches the yoke. In the high position, the sleeve does, or the nut under the bar on the shortest rod. So nobody can screw the rod out of the wheel by turning too far.</div></div></div>
-<div class="foot"><span>Drawn with the motors and the rod of 104 mm. By hand the movement is the same: you turn the wheel</span><span>4</span></div></section>
+<div class="foot"><span>Drawn with the motors and the rod of 104 mm. By hand the movement is the same: you turn the wheel</span><span>6</span></div></section>
 
 <section><h2>Azimuth: how it moves, and what stops it</h2><p class="under">The wheel turns the screw. Its nut stays in the tripod plate, so all the rest of the base turns round the centre.</p>
 <img style="height:122mm;margin:0 auto" src="../../pictures/motion-azimuth.png">
 <div class="box" style="margin-top:4mm"><h3>Play, and how to live with it</h3>When you change direction, about 15 arcmin are lost, 11 to 20: about 7 teeth of the wheel. So always finish in the same direction, best clockwise. The motors do this by themselves.</div>
-<div class="foot"><span>Seen from above, drawn with the motor</span><span>5</span></div></section>
+<div class="foot"><span>Seen from above, drawn with the motor</span><span>7</span></div></section>
 
-<section><h2>With motors, if you want them</h2><p class="under">The motor kit is an option: two motors and two toothed belts turn the same two wheels. It adds 0.65 kg and about 150 EUR.</p>
-<div class="g" style="grid-template-columns:154mm 1fr"><img src="../../pictures/motors.png">
-<div style="display:flex;flex-direction:column;gap:4mm"><div class="box"><h3>Two motors 17HS15-1504S-X1</h3><ul><li><b>Altitude: 1.5 times</b> the torque it needs at 48°, with the largest load and a gust.</li><li><b>Azimuth: 1.4 to 2.2 times,</b> by the friction of the PTFE sheet. Our advice: build the base by hand first. The force on its wheel tells you where yours is.</li></ul></div>
-<div class="box"><h3>Your tripod</h3>Its flat top must not reach further than 73 mm from the centre, on the west and south sides.</div></div></div>
+<section><h2>The motor kit</h2><p class="under">Two motors and two toothed belts turn the same two wheels as your hand. No screw that holds the telescope comes off. It adds 0.65 kg and about 150 EUR.</p>
+<div class="g" style="grid-template-columns:172mm 1fr"><img src="../../pictures/motors-exploded.png">
+<div style="display:flex;flex-direction:column;gap:4mm"><div class="box"><h3>Two motors 17HS15-1504S-X1</h3><ul><li><b>Altitude: 1.5 times</b> the torque it needs at 48°, with the largest load and a gust.</li><li><b>Azimuth: 1.4 to 2.2 times,</b> by the friction of the PTFE sheet. Our advice: build the base by hand first. The force on its wheel tells you where yours is.</li></ul></div><div class="box"><h3>All metal</h3>All the parts that hold a motor are bought metal parts. Nothing printed carries a force.</div></div></div>
 <div class="box" style="margin-top:5mm"><h3>Both motors from 40 to 50.9° of latitude, one motor everywhere else</h3>Further north, you keep the azimuth motor: the other one would come too close to the telescope. Further south, you keep the altitude motor: the other one would stand where the knobs of the saddle turn. You turn the second wheel by hand.</div>
-<div class="foot"><span>Torque at the currents of the firmware: 1.2 A in altitude, 1.0 A in azimuth</span><span>6</span></div></section>
+<div class="foot"><span>Torque at the currents of the firmware: 1.2 A in altitude, 1.0 A in azimuth</span><span>8</span></div></section>
 
 <section><h2>What you make, what you buy</h2><p class="under">Seven machined parts, one or two small printed parts. All the rest is bought: pulleys, bearings, bushes, springs, screws.</p>
 <div class="g" style="grid-template-columns:158mm 1fr;height:151mm"><img class="fit" src="../../pictures/exploded.png">
-<div style="display:flex;flex-direction:column;gap:4mm"><table><tr><th>One set by hand</th><th style="text-align:right">EUR</th></tr><tr><td>Seven machined parts, by the quote for the shape before, with shipping, VAT and duty</td><td class="n">about 240</td></tr><tr><td>Screws and springs, French shop</td><td class="n">75</td></tr><tr><td>Bearings and bushes, French shop</td><td class="n">about 48</td></tr><tr><td>Wheels, nut, pivot screws: AliExpress, with duty</td><td class="n">about 37</td></tr><tr><td>PTFE sheet, cable, thread lock, printed parts</td><td class="n">about 25</td></tr><tr class="sum"><td>Total</td><td class="n">about 425</td></tr></table>
-<p style="font-size:9.6pt;color:var(--soft);margin:0">Prices read on 27 December 2026, shipping and duty partly estimated. The motor kit adds about 150 EUR.</p>
-<div class="box"><h3>Work at home</h3><ul><li>Cut a thread M6 in the bore of one bought wheel.</li><li>Saw a bought nut to 26.2 mm, and the threaded rod to 100 or 120 mm.</li><li>Rub two faces flat on fine paper.</li><li>Cut the PTFE sheet with scissors.</li><li>Then 11 steps of assembly, and the tests.</li></ul></div>
-<div class="box greenb"><h3>Start with the bought parts</h3>Measure the wheels, the bearing, the bushes and the pivot screws before you order the machining: the window of the yoke depends on the height of the wheel.</div></div></div>
-<div class="foot"><span>B: machined, P: printed, H: bought. H35 only with the flange of the Power kit</span><span>7</span></div></section>
+<div style="display:flex;flex-direction:column;gap:2.4mm;font-size:9.8pt" class="col"><table class="tight" style="font-size:9.6pt"><tr><th>One set</th><th style="text-align:right">EUR</th></tr><tr><td>Seven machined parts, by the quote for the shape before, all included</td><td class="n">about 240</td></tr><tr><td>Screws and springs, French shop</td><td class="n">75</td></tr><tr><td>Bearings and bushes, French shop</td><td class="n">about 48</td></tr><tr><td>Wheels, nut, pivot screws: AliExpress, with duty</td><td class="n">about 37</td></tr><tr><td>PTFE sheet, cable, thread lock, printed parts</td><td class="n">about 25</td></tr><tr class="sum"><td style="border-bottom:.25mm solid var(--line)">Base by hand</td><td class="n" style="border-bottom:.25mm solid var(--line)">about 425</td></tr><tr><td>Motor kit: motors, belts, brackets, board, box</td><td class="n">about 150</td></tr><tr class="sum"><td>Base with motors</td><td class="n">about 575</td></tr></table>
+<p style="font-size:9.6pt;color:var(--soft);margin:0">Prices read on 27 December 2026, partly estimated.</p>
+<div class="box"><h3>Work at home</h3><ul><li>Cut a thread M6 in the bore of one bought wheel.</li><li>Saw a bought nut to 26.2 mm, and the threaded rod to its length.</li><li>Rub two faces flat on fine paper.</li><li>Cut the PTFE sheet with scissors.</li><li>Then 11 steps of assembly, and the tests.</li><li><b>With motors:</b> cut two threads M5 in the yoke, connect 12 V, load the firmware.</li></ul></div>
+<div class="box greenb"><h3>Start with the bought parts</h3>Measure them before you order the machining: the window of the yoke depends on the height of the wheel.</div></div></div>
+<div class="foot"><span>B: machined, P: printed, H: bought. H35 only with the flange of the Power kit</span><span>9</span></div></section>
 
 <section><div class="band">Designed and calculated. Never built, never tested.</div>
 <h2>Strong points, good to know, first measurements</h2><p class="under">All these figures come from calculation. The measurements on the first set come next.</p>
@@ -84,5 +102,5 @@ table{border-collapse:collapse;width:100%;font-size:10pt}td,th{padding:1.25mm 2m
 <li>The force on both wheels. The friction of the PTFE sheet is assumed, from 0.05 to 0.13. It decides how hard the azimuth is to turn.</li>
 <li>The base on a bench: 7.6 kg on a bar, 0.6 m from the axis. The gauge should move 0.4 to 0.5 mm.</li>
 <li>The tripod, with the telescope: the tipping check.</li></ol><p style="margin-top:4mm">The details are on the pages <b>order</b>, <b>build</b> and <b>use</b> of the project.</p></div></div>
-<div class="foot"><span>Make and test one set first</span><span>8</span></div></section>
+<div class="foot"><span>Make and test one set first</span><span>10</span></div></section>
 </body></html>

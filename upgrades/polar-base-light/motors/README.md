@@ -8,7 +8,7 @@
 >
 > The firmware was only compiled and simulated on a computer. It has never run on a real board.
 
-Two small motors turn the same two wheels as your hand, each with a toothed belt. No screw that holds the telescope comes off. KStars or N.I.N.A. then does the polar alignment.
+Two small motors turn the same two wheels as your hand, each with a toothed belt. No screw that holds the telescope comes off. KStars or N.I.N.A. then does the polar alignment: this is automatic polar alignment, or APA.
 
 <img src="../pictures/motors.png" width="860" alt="The Polar Base Light with both motors, seen from the south-west: azimuth motor with its belt on the left, altitude motor with its belt on the right">
 
