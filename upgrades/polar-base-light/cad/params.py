@@ -100,7 +100,7 @@ SPR = {"12.5x6.2x0.7": (12.5, 6.2, 0.7, 0.30), "16x8.2x0.9": (16.0, 8.2, 0.9, 0.
 H_WASH = 1.2                             # washers M6, narrow (12) and large (18), as French shops sell them: NF E 25-513. DIN 125 and DIN 9021 are 1.6
 N_SPR_HOLD, FLATS_HOLD = 3, 4            # hold-down: disc springs 12.5 in series on each screw; the screw turned by this many flats past the first touch
 S_SPR_HOLD = FLATS_HOLD / 6 / N_SPR_HOLD # one flat is a sixth of a turn, the thread M6 has 1 mm: about 650 N
-N_WASH_HOLD = 4                          # washers M6 between the springs and the head. With fewer, the screw M6 x 25 comes too close to the lower face of B01
+L_HOLD, N_WASH_HOLD = 20.0, 1            # length of these screws M6; one washer M6 between the springs and the head: the bore of a spring, 6.2, would sit on the round corner under it
 # bought GT2 pulleys: teeth, outside, flange, height of the toothed part, tooth face, bore, hub: outside, height. Flanges and hubs are assumed
 WHEEL_ALT = dict(z=60, od=37.72, flange=44.0, h=10.0, slot=7.0, bore=5.0, hub=20.0, hh=7.0)
 WHEEL_AZ = dict(z=48, od=30.07, flange=35.0, h=10.0, slot=7.0, bore=8.0, hub=20.0, hh=7.0)

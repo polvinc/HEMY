@@ -4,7 +4,7 @@ Two videos of December 2026. **What they show is calculated, never built or test
 
 ## The Polar Base Light explained
 
-Why the [Polar Base Light](../upgrades/polar-base-light/README.md) is made this way: loads, joints, play, strength, stiffness, motors, making, price, weak points and tests. In French, 12 min 58, 1280 x 720, with chapters and subtitles. It shows the base of the pages, as on 27 December 2026. **All figures are calculated: the base is not built yet.**
+Why the [Polar Base Light](../upgrades/polar-base-light/README.md) is made this way: loads, joints, play, strength, stiffness, motors, making, price, weak points and tests. In French, 12 min 58, 1280 x 720, with chapters and subtitles. It shows the base of the pages, as on 27 December 2026. **All figures are calculated: the base is not built yet.** One thing changed after the film: the three screws with springs are 5 mm shorter, with one washer in place of four. The base weighs 1.07 kg, not 1.08.
 
 Two older films, of 25 and 6 minutes, show earlier shapes of the base. Their parts and figures are no longer valid.
 

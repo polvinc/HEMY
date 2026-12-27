@@ -120,22 +120,22 @@ Prices in EUR with French VAT, read on 27 December 2026, for the pack in the col
 | PL-H25 | 2 | 10 | [Disc spring 16 × 8.2 × 0.9](https://www.vis-express.fr/rondelle-belleville-din-2093/29818-2425267-rondelle-belleville-82x16x09-acier-brut.html). Two single ones cost the same | 10.14 |
 | PL-H14 | 1 | 1 | [Threaded rod M6, 1 m](https://www.vis-express.fr/tige-filetee-longueur-1-metre-classe-48-din-975-din-975vs3347vs0104/4225-2418618-tige-filetee-m6-longueur-1-metre-classe-48-acier-zingue.html), class 4.8. [You saw it](build.md#the-rod-for-your-latitude) to 100 or 120 mm: one bar is enough for eight rods | 1.62 |
 | PL-H18 | 1 | 1 | [**Hexagon** screw M8 × 90](https://www.vis-express.fr/vis-metaux-tete-hexagonale-th-classe-8-8-iso-4017/6580-2605385-vis-metaux-tete-hexagonale-th-m8x90-classe-88-acier-zingue.html), **ISO 4017, thread over the full length,** 8.8. The same shop sells one with a part of the thread only (ISO 4014): it does not fit | 2.22 |
-| PL-H03 | 2 | 10 | [Socket screw M6 × 25](https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-classe-12-9-din-912-iso-4762/14790-2605805-vis-metaux-chc-btr-cle-de-5-hc5-m6x25-filetee-sur-24-classe-129-acier-brut.html), DIN 912, 12.9 | 4.44 |
-| PL-H19 | 1 | 1 | [Hexagon screw M6 × 25](https://www.vis-express.fr/vis-metaux-tete-hexagonale-th-classe-8-8-iso-4017/6464-2445430-vis-metaux-tete-hexagonale-th-m6x25-classe-88-acier-zingue.html), 8.8 | 0.60 |
+| PL-H03 | 2 | 10 | [Socket screw M6 × 20](https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-classe-12-9-din-912-iso-4762/14783-2606114-vis-metaux-chc-btr-cle-de-5-hc5-m6x20-filetage-total-classe-129-acier-brut.html), DIN 912, 12.9. The same pack holds the two PL-H35 | 4.44 |
+| PL-H19 | 1 | 1 | [Hexagon screw M6 × 20](https://www.vis-express.fr/vis-metaux-tete-hexagonale-th-classe-8-8-iso-4017/6459-2452536-vis-metaux-tete-hexagonale-th-m6x20-classe-88-acier-zingue.html), 8.8 | 0.08 |
 | PL-H28 | 3 | 3 | [Socket screw M4 × 16](https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36748-2505731-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x16-filetage-total.html), stainless: the three clamps | 1.80 |
 | PL-H47 | 6 | 10 | [Button screw M3 × 6](https://www.vis-express.fr/vis-metaux-bhc-tete-bombee-hexagonal-creux-filetage-total-classe-109-hexagonal-creux-iso-7380-filetage-total/31798-2618171-vis-metaux-bhc-tete-bombee-hexagonal-creux-m3x6-filetage-total-classe-109-cle-de-2-hc2-acier-zingue.html), ISO 7380: they hold the ball bearing. The other four fit the bracket of the motor kit | 4.44 |
 | PL-H48 | 2 | 10 | [Button screw M4 × 10](https://www.vis-express.fr/vis-metaux-bhc-tete-bombee-hexagonal-creux-filetage-total-classe-109-hexagonal-creux-iso-7380-filetage-total/31823-2608720-vis-metaux-bhc-tete-bombee-hexagonal-creux-m4x10-filetage-total-classe-109-cle-de-25-hc25-acier-zingue.html): the clip | 4.44 |
 | PL-H45 | 2 | 10 | [Shim ring 10 × 16 × **1**](https://www.vis-express.fr/rondelle-d-ajustage-inox-a2-din-988-din988/56024-2595781-rondelle-dajustage-inox-a2-10x16x1.html), DIN 988. Two single ones cost the same | 4.44 |
-| PL-H11 | 14 | 20 | [Washer M6, 12 × **1.2**](https://www.vis-express.fr/rondelle-plate-z-nfe-25513-nfe-25513vs-nfe25513-grade-c/29471-2420070-rondelle-plate-m6x12x12-z-acier-zingue.html), series Z | 0.26 |
+| PL-H11 | 5 | 10 | [Washer M6, 12 × **1.2**](https://www.vis-express.fr/rondelle-plate-z-nfe-25513-nfe-25513vs-nfe25513-grade-c/29471-2420070-rondelle-plate-m6x12x12-z-acier-zingue.html), series Z | 0.13 |
 | PL-H04 | 3 | 10 | [Large washer M6, 18 × **1.2**](https://www.vis-express.fr/rondelle-plate-l-nfe-25513-nfe-25513vs-nfe25513-grade-c/29538-2382454-rondelle-plate-m6x18x12-l-acier-zingue.html), series L | 0.13 |
 | PL-H10 | 1 | 10 | [Nut M6](https://www.vis-express.fr/ecrou-hexagonal-classe-8-iso-4032-nfe-24032-4032/31135-2445511-ecrou-hexagonal-hu-m6-classe-8-acier-zingue.html), 5 high. Two more are a tool | 0.13 |
 | PL-H16 | 2 | 10 | [Self-locking nut M6](https://www.vis-express.fr/ecrou-frein-din-985-din-985vs4325/31304-2474061-ecrou-frein-m6-acier-zingue.html), DIN 985 | 0.13 |
 | PL-H31 | 1 | 1 | [Self-locking nut M8](https://www.vis-express.fr/ecrou-frein-din-985-din-985vs4325/31317-2448967-ecrou-frein-m8-acier-zingue.html), DIN 985 | 0.08 |
-| PL-H35 | 2 | 2 | [Socket screw M6 × 20](https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-classe-12-9-din-912-iso-4762/14783-2606114-vis-metaux-chc-btr-cle-de-5-hc5-m6x20-filetage-total-classe-129-acier-brut.html), 12.9. **Only with the flange of the [Power kit](../power/README.md)** | (4.44) |
+| PL-H35 | 2 | 0 | Socket screw M6 × 20, from the pack of PL-H03. **Only with the flange of the [Power kit](../power/README.md)** | - |
 
-**Sum: 75.25 EUR,** without PL-H35.
+**Sum: 74.60 EUR.**
 
-**The washers are 1.2 mm thick,** as French shops sell them. DIN 125 and DIN 9021 are 1.6. With those, take three PL-H11 in place of four on each hold-down screw, and print the stop sleeve 0.4 mm shorter.
+**The washers are 1.2 mm thick,** as French shops sell them. DIN 125 and DIN 9021 are 1.6. With those, print the stop sleeve 0.4 mm shorter. The hold-down screws still go 6.2 mm into PL-B01: enough.
 
 ### Bearings and bushes
 
@@ -198,7 +198,7 @@ Nobody has held these parts yet. The drawings of the shops do not give every siz
 | PL-H44 | shoulder 10 across and 12.0 long, head 16 across | It must turn in PL-H46 without play that you can feel |
 | PL-H46, PL-H43 | 12 and 14 outside, 10 long | The holes are 12.1 and 14.1 |
 | PL-H26 | 12 across, thread 20 mm from the end that goes down | [The other end is sawn](build.md#work-at-home): measure 20 mm from the middle of the thread |
-| PL-H11, PL-H04 | 1.2 thick | [Another thickness](#screws-and-springs) changes their number |
+| PL-H11, PL-H04 | 1.2 thick | [Another thickness](#screws-and-springs) changes the length of the stop sleeve |
 | PL-H05 | head 8.5 across and 5 high | - |
 | PL-H06 | head 10 across and 4 high | - |
 

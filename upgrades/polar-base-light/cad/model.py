@@ -360,9 +360,9 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
         add(bd.Pos(x, y, z + p.H_WASH) * spring_pile("12.5x6.2x0.7", p.N_SPR_HOLD, hs), OR, "fixed", f"PL-H12 Disc springs hold-down no {i + 1}")
         for j in range(p.N_WASH_HOLD):
             w0 = zt + j * p.H_WASH
-            add(cyl(12, w0, w0 + p.H_WASH, x, y) - cyl(6.4, 0, 60, x, y), ST, "fixed", f"PL-H11 Washer M6 hold-down no {i + 1}{'abcd'[j]}")
-        q = hexscrew(6, 25, 10, 4) if i == 0 else lowhead(6, 25, 10, 6)     # the north one takes a spanner: no room there for a key
-        add(bd.Pos(x, y, zt + p.N_WASH_HOLD * p.H_WASH) * q, ST, "fixed", f"PL-H{'19' if i == 0 else '03'} Hold-down screw M6 x 25 no {i + 1}")
+            add(cyl(12, w0, w0 + p.H_WASH, x, y) - cyl(6.4, 0, 60, x, y), ST, "fixed", f"PL-H11 Washer M6 hold-down no {i + 1}" + ("abcd"[j] if p.N_WASH_HOLD > 1 else ""))
+        q = hexscrew(6, p.L_HOLD, 10, 4) if i == 0 else lowhead(6, p.L_HOLD, 10, 6)     # the north one takes a spanner: no room there for a key
+        add(bd.Pos(x, y, zt + p.N_WASH_HOLD * p.H_WASH) * q, ST, "fixed", f"PL-H{'19' if i == 0 else '03'} Hold-down screw M6 x {p.L_HOLD:.0f} no {i + 1}")
 
     # ---- azimuth plate and cheeks
     turn(b02(), A2, "PL-B02 Azimuth plate")

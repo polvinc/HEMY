@@ -16,7 +16,7 @@ This base goes between the tripod and the mount. It tilts and turns the whole mo
 
 | | |
 |---|---|
-| Weight, without motors | **1.08 kg** |
+| Weight, without motors | **1.07 kg** |
 | Size at 48°, without the mount | 125 × 114 × 118 mm |
 | Tripod to the middle of the mount flange, at 48° | **72 mm** |
 | Machined parts | 7, all in aluminium, no tight fit |

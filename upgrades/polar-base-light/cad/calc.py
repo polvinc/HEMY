@@ -145,6 +145,23 @@ def hold_force(s):
     return p.spring_force("12.5x6.2x0.7", s)
 
 
+def hold_thread(wash=p.H_WASH):
+    """mm of a hold-down screw in the tripod plate, springs set. wash: thickness of its washers"""
+    return p.L_HOLD - (p.N_WASH_HOLD + 1) * wash - p.N_SPR_HOLD * (1.0 - p.S_SPR_HOLD) - 2 * p.T_FILM - p.T_B02
+
+
+def thread_shear(length):
+    """N that shears a thread M6 cut in 6061-T6, yield 240 MPa: 12.1 mm2 for each mm, the first turn not counted"""
+    return 12.1 * (length - 1.0) * 0.577 * 240
+
+
+def hold_accident(moment=150.0):
+    """N in the most loaded hold-down screw when a push of this moment, N.m, tips a stiff azimuth plate round one edge of its pads. The weight is left out"""
+    pads = (p.X_PLATE, max(y1 for _, _, _, y1 in p.TAPE), -min(y0 for _, _, y0, _ in p.TAPE))
+    arms = ([pads[0] - x for x, _ in p.HOLD], [pads[1] - y for _, y in p.HOLD], [pads[2] + y for _, y in p.HOLD])
+    return max(1000 * moment * max(a) / sum(q * q for q in a) for a in arms)
+
+
 def washer_face(pre):
     """N.m per unit of friction on top of the azimuth plate: the three large washers do not turn with it. A disc of the PTFE sheet lies under each"""
     return sum(math.hypot(x, y) for x, y in p.HOLD) * pre / 1000
@@ -218,6 +235,7 @@ if __name__ == "__main__":
     most = max(pivot_loads(q) for q in LATS)
     print(f"pivot: largest load on one bush without a gust {min(pivot_loads(q, 0) for q in LATS):.0f} to {max(pivot_loads(q, 0) for q in LATS):.0f} N, with it {most:.0f} = {most / (p.PIV['d'] * p.T_CHEEK):.1f} MPa on the bush, {pin_bending(most):.0f} MPa in the neck of the screw")
     h = hold_force(p.S_SPR_HOLD)
+    print(f"hold-down screws M6 x {p.L_HOLD:.0f}: {hold_thread():.1f} mm in the tripod plate; accident {hold_accident():.0f} N in one screw, its thread shears at {thread_shear(hold_thread()):.0f} N")
     print(f"hold-down springs: 3 screws, {h:.0f} N each, {p.FLATS_HOLD} flats past the first touch; half a flat less or more: {hold_force(p.S_SPR_HOLD - 1 / 12 / p.N_SPR_HOLD):.0f} to {hold_force(p.S_SPR_HOLD + 1 / 12 / p.N_SPR_HOLD):.0f} N")
     res, area = ring_table(h)
     print(f"area of the four pads under the plate {area:.0f} mm2")

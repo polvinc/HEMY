@@ -110,7 +110,7 @@ The springs must be stronger than the largest pull. Else the wheel lifts from it
 
 **The altitude pivot.** Each shoulder screw stands on the tilt plate with its shoulder and turns with it in a dry bush of 10 × 10 mm. The largest load on one bush is 644 N, with weight and gust: 6.4 MPa. This gives 145 MPa in the neck of the screw, where the shoulder ends. Each clamp closes the cheek round its bush, with 1000 N at most: the friction of the pivot is then 1.0 to 2.4 N·m, for a friction of 0.05 to 0.12. In the accident of 150 N·m to the side, one screw gets 2303 to 2365 N, and 520 to 534 MPa in its neck.
 
-**The azimuth plate.** Three hold-down screws of 652 N each press PL-B02 on the four raised pads of PL-B01, 1006 mm² in all, with the PTFE sheet between. Each has three single disc springs, and its screw is turned by 4 flats: half a flat too little or too much gives 578 to 725 N. For stiff plates 99 % of the pads or more stay pressed in a gust, with 4.0 MPa at most. How much the plate bends is not calculated: the table gives both cases.
+**The azimuth plate.** Three hold-down screws of 652 N each press PL-B02 on the four raised pads of PL-B01, 1006 mm² in all, with the PTFE sheet between. Each has three single disc springs, and its screw M6 × 20 is turned by 4 flats: half a flat too little or too much gives 578 to 725 N. The screw goes 7 mm into PL-B01. In the accident of 150 N·m, one of them gets 1844 N at most, for stiff plates; its thread in the aluminium shears at about 10 000 N. For stiff plates 99 % of the pads or more stay pressed in a gust, with 4.0 MPa at most. How much the plate bends is not calculated: the table gives both cases.
 
 | Friction of the sheet | The plate holds | Azimuth wheel | Force in the azimuth screw |
 |---|---|---|---|
@@ -174,7 +174,7 @@ Further south, there is more room. So give this nut a flat parallel to the bar. 
 | | |
 |---|---|
 | Size of the base at 48° | by hand 125 × 114 × 118 mm, with motors 169 × 163 × 128 mm |
-| Mass | by hand 1.08 kg, with motors 1.73 kg |
+| Mass | by hand 1.07 kg, with motors 1.72 kg |
 | Altitude motor, behind the plane of the saddle face | 30 mm at 31°, 17 at 40°, 6.3 at 48°, 2.6 at 50.9°. **From about 53° on it passes this plane** |
 | Azimuth motor, beyond this plane on the west side, from 40° on | 27 to 28 mm with RA within 70°, 37 at 90°, 48 to 50 at 105°. Nowhere closer than 101 mm to the middle of the saddle |
 | Azimuth motor below 40° | it stands where the knobs of the saddle turn: take it off |
