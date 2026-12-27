@@ -1,11 +1,12 @@
 """Names of the parts and of their files. One rule: number, then name, such as "A09 Saddle". The same name is used in the tree of FreeCAD,
 for the STEP and STL files, for the workshop drawings and in the lists of parts.
-Numbers: A, B, C, S, PCB = mount v2.0; two letters in front = a kit, as on the drawings (HEMY-PW-01).
+Numbers: A, B, C, S, PCB = mount v2.0; two letters in front = a kit or the Polar Base Light, as on the drawings (HEMY-PW-01).
 Until December 2026 the kits had numbers, v2.1 to v2.6. The short names inside these scripts still use the last two digits:
-k21 and v21 = Power kit, 22 = Saddle, 23 = Quiet, 25 = Homing, 26 = Counterweight."""
+k21 and v21 = Power kit, 22 = Saddle, 23 = Quiet, 25 = Homing, 26 = Counterweight, 27 = Polar Base Light."""
 import re, unicodedata
 KITS={'PW':('21','power','Power kit'),'SD':('22','saddle','Saddle kit'),'QT':('23','quiet','Quiet kit'),
-      'HM':('25','homing','Homing kit'),'CW':('26','counterweight','Counterweight kit')}
+      'HM':('25','homing','Homing kit'),'CW':('26','counterweight','Counterweight kit'),
+      'PL':('27','polar-base-light','Polar Base Light')}
 PIECES={
  'A01':'Main frame A','A02':'Main frame B','A03':'Lateral plate A','A04':'Lateral plate B','A05':'Top plate','A05b':'Top plate without antennas','A06':'Bottom plate','A07':'Brake support','A08':'Motor support',
  'A09':'Saddle','A10':'Saddle clamp','A11':'Output flange','A12':'Main pulley 70 teeth','A13':'Brake shaft coupling','B01':'Saddle board cover','B02':'GPS cover','B03':'GPS antenna bracket','C10':'Corner cube M4',
@@ -13,9 +14,11 @@ PIECES={
  'PW-09':'Wire guard','PW-10':'Upper spacer 10 mm','PW-11':'Lower spacer 10 mm','PW-12':'Insulating sheet',
  'SD-01':'Saddle','SD-02':'Stop plate','SD-03':'Cable tube','SD-04':'Trial tube','SD-05':'Drawer',
  'HM-01':'RA flag','HM-02':'DEC flag','HM-03':'RA sensor bracket','HM-04':'DEC sensor bracket','HM-05':'Clamp bar','HM-06':'Gauge',
- 'CW-01':'Counterweight plate'}
+ 'CW-01':'Counterweight plate',
+ 'PL-B01':'Tripod plate','PL-B02':'Azimuth plate','PL-B03':'Cheek','PL-B04':'Tilt plate','PL-B05':'Yoke','PL-B06':'Altitude bar',
+ 'PL-P04':'Nut clip','PL-P05':'Stop sleeve','PL-P13':'Controller box','PL-P14':'Controller lid','PL-P16':'Motor stop sleeve'}
 ONSHAPE={'A01': 'Main frame A', 'A02': 'Main frame B', 'A03': 'Lateral A', 'A04': 'Lateral B', 'A05': 'Top plate', 'A05b': 'Top plate without antennas', 'A06': 'Bottom plate', 'A07': 'Brake support', 'A08': 'Motor Support', 'A09': 'Dovetail', 'A10': 'Dovetail Fix', 'A11': 'Output DC base', 'A12': 'Pulley 70Ts CNC', 'A13': 'SWB-003-shaft coupling', 'B01': 'I3D - Dovetail PCB cover', 'B02': 'I3D - GPS cover', 'B03': 'I3D - Antenna Support', 'C10': 'Cube M4 12x12x12'}      # names of the v2.0 parts in Onshape, used by parts.py, pulley.py and noms.py
-STEP={'mount':'mount/step','power':'upgrades/power/step','saddle':'upgrades/saddle/step','homing':'upgrades/homing/step','counterweight':'upgrades/counterweight/step'}      # folders of the published STEP files
+STEP={'mount':'mount/step','power':'upgrades/power/step','saddle':'upgrades/saddle/step','homing':'upgrades/homing/step','counterweight':'upgrades/counterweight/step','polar-base-light':'upgrades/polar-base-light/step'}      # folders of the published STEP files
 def simple(t): return unicodedata.normalize('NFD',t.replace('’',"'").replace('–','-').replace('Ø','').replace('/','-')).encode('ascii','ignore').decode()      # name of a file: no accents
 def dossier(code): return KITS[code[:2]][1] if code[:2] in KITS else 'mount'
 def label(code): return f'{code} {PIECES[code]}'                                           # name in the tree of FreeCAD, and name of the published files
@@ -28,10 +31,10 @@ def titre(f):
     n=f.split('/')[-1]; c=n.split(' ')[0]; return label(c) if c in PIECES else n
 def code(f): return re.split(r'[/ ]',re.sub(r'^.*/parts/|^parts/','',f))[1]                # file -> number of the part
 def nom(code): return KITS[code][2]
-REFERENCE=r'(?:(?:PW|SD|QT|HM|CW)-\d+|PCB\d+|[ABCS]\d+b?)'             # number of a part
+REFERENCE=r'(?:(?:PW|SD|QT|HM|CW)-\d+|PL-[BPHK]\d+|PCB\d+|[ABCS]\d+b?)'             # number of a part
 def coupe(t):
     """label in the tree -> (number, name); a bought part of a kit has only the letters of the kit: no number"""
-    t=re.sub(r' - series$','',re.sub(r' ?\(×\d+\)','',t)); m=re.match(f'^({REFERENCE}) (.*)$',t); return (m[1],m[2]) if m else ('',re.sub(r'^(?:PW|SD|QT|HM|CW) ','',t))
+    t=re.sub(r' - series$','',re.sub(r' ?\(×\d+\)','',t)); m=re.match(f'^({REFERENCE}) (.*)$',t); return (m[1],m[2]) if m else ('',re.sub(r'^(?:PW|SD|QT|HM|CW|PL) ','',t))
 def propre(png):
     """removes the hidden texts of a picture: FreeCAD writes the path of the file in it"""
     b=open(png,'rb').read(); o=b[:8]; i=8

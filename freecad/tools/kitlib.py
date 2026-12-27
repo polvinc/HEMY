@@ -1,6 +1,6 @@
 """Small language to write the parts of the kits as native FreeCAD features: constrained sketches, pads, pockets, holes, fillets.
 Every feature gets a clear French name, its reason in the "Description" column, and the main dimensions live in the table "Cotes".
-Used by kit_power.py, kit_saddle.py, kit_homing.py, kit_counterweight.py. The result is compared with the published STEP file."""
+Used by kit_power.py, kit_saddle.py, kit_homing.py, kit_counterweight.py, base_light.py. The result is compared with the published STEP file."""
 import math, os, re, sys, traceback; import codes
 import FreeCAD as App, Part, Sketcher
 V=App.Vector; C=Sketcher.Constraint; EPS=1e-6
@@ -338,7 +338,7 @@ class Piece:
             sh=p.body.Shape; r=Part.Shape(); r.read(step if step.startswith('/') else STEPS+step); r=r.Solids[0].copy() if len(r.Solids)==1 else r
             if place: r.transformShape(place.toMatrix(),True)
             ex,ma=sh.cut(r),r.cut(sh); a,b=sh.optimalBoundingBox(False,False),r.optimalBoundingBox(False,False); gap=max(abs(getattr(a,q)-getattr(b,q)) for q in('XMin','XMax','YMin','YMax','ZMin','ZMax'))
-            if ex.Volume>.5*sh.Volume or ex.Volume<-1e-3: co=sh.common(r,1e-5).Volume; ex,ma=(type('E',(),{'Volume':v-co,'Solids':[]})() for v in(sh.Volume,r.Volume))
+            if ex.Volume>.5*sh.Volume or ma.Volume>.5*r.Volume or ex.Volume<-1e-3: co=sh.common(r,1e-5).Volume; ex,ma=(type('E',(),{'Volume':v-co,'Solids':[]})() for v in(sh.Volume,r.Volume))
             msg=f'vol {sh.Volume:.3f} / {r.Volume:.3f}  excess {ex.Volume:.4f}  manque {ma.Volume:.4f}  encombrement {gap:.5f}  faces {len(sh.Faces)}/{len(r.Faces)}'
             if os.environ.get('DIAG'):
                 for n,q in(('EXCES',ex),('MANQUE',ma)):

@@ -1,4 +1,4 @@
-"""Run in a FreeCAD window (freecad couleurs.py): puts the colours in every file, hides sketches and axes, saves. LOT=pieces|se|haut (HAUT=v20,kits,base,tout)."""
+"""Run in a FreeCAD window (freecad couleurs.py): puts the colours in every file, hides sketches and axes, saves. LOT=pieces|se|haut (HAUT=v20,kits,light,all)."""
 import FreeCAD as App, FreeCADGui as Gui, os, sys, json, glob, traceback
 from PySide import QtCore
 O=os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); O+='/'; sys.path.insert(0,O); import monture as m, noms, re; sys.path.append(App.getHomePath()+'Mod/Assembly'); import JointObject
@@ -44,7 +44,7 @@ def assemblage(f):
             src=o.getLinkedObject(True); g=os.path.basename(src.Document.FileName)[:-6]
             if g in ESSAI: o.ViewObject.OverrideMaterial=True; o.ViewObject.ShapeAppearance=(mat(m.C[next(c for a,l,c in m.P20.values() if a==g)]),); n+=1
             if g in ESSAI and o.ElementCount: k=mat(m.C[next(c for a,l,c in m.P20.values() if a==g)]); o.ViewObject.OverrideMaterialList=[True]*o.ElementCount; o.ViewObject.MaterialList=[k]*o.ElementCount
-        if o.TypeId in('App::Link','App::Part','Assembly::AssemblyLink','Assembly::AssemblyObject'): o.Visibility=o.ViewObject.Visibility=True
+        if o.TypeId in('App::Link','App::Part','Assembly::AssemblyLink','Assembly::AssemblyObject') and not any(e[0]=='Visibility' for e in o.ExpressionEngine): o.Visibility=o.ViewObject.Visibility=True   # not the parts that Settings shows or hides
         if o.TypeId=='App::Origin': o.ViewObject.Visibility=False
         if hasattr(o,'JointType'): JointObject.ViewProviderJoint(o.ViewObject); o.ViewObject.Visibility=False   # icon and double-click: a joint made without a window has none
         if hasattr(o,'ObjectToGround'): JointObject.ViewProviderGroundedJoint(o.ViewObject); o.ViewObject.Visibility=False
@@ -65,7 +65,7 @@ def go():
                 if FI.ok(s['file']): assemblage(s['file'])
         if L=='haut':
             for h,(f,_) in m.HAUT.items():
-                if h in os.environ.get('HAUT','v20,kits,base,tout').split(','): assemblage(f)
+                if h in os.environ.get('HAUT','v20,kits,light,all').split(','): assemblage(f)
         dit('done')
     except Exception: dit(traceback.format_exc())
     for n in list(App.listDocuments()): App.closeDocument(n)

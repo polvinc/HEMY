@@ -139,6 +139,6 @@ In EUR for **one set by hand**, tax, shipping and duty included. The [motor kit]
 
 ## Files
 
-The parts are on the [order page](order.md), one by one. The whole base in STEP, at 48°: [complete base](step/HEMY%20Polar%20Base%20Light%20complete%20at%2048%20deg.step?raw=true), [with motors](step/HEMY%20Polar%20Base%20Light%20with%20motors%20complete%20at%2048%20deg.step?raw=true). Every dimension and all the calculations: [source of the model](cad/README.md).
+The parts are on the [order page](order.md), one by one. The whole base in STEP, at 48°: [complete base](step/HEMY%20Polar%20Base%20Light%20complete%20at%2048%20deg.step?raw=true), [with motors](step/HEMY%20Polar%20Base%20Light%20with%20motors%20complete%20at%2048%20deg.step?raw=true). The same base [in FreeCAD](../../freecad/README.md), with its sketches: type a latitude and an azimuth, and it moves there. Every dimension and all the calculations: [source of the model](cad/README.md).
 
 <img src="pictures/latitudes.png" width="700" alt="The base at 31, 48 and 60 degrees of latitude">
