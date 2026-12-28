@@ -7,7 +7,7 @@ The scripts read the FreeCAD models of [`freecad/`](../../freecad/README.md), wi
 | Step | Command | What it does |
 |---|---|---|
 | 1 | `./dump.sh W/dump` | Writes every FreeCAD part as JSON: sketches, constraints, dimensions, features, and the volume after each feature |
-| 2 | `python3 convert.py W/dump [A09 ...]` | Builds the 53 parts and compares them with FreeCAD after each feature. `DRY=1` checks without saving |
+| 2 | `python3 convert.py W/dump [A09 ...]` | Builds the 54 parts and compares them with FreeCAD after each feature. `DRY=1` checks without saving |
 | 3 | `./bought.sh W/bought v20,kits,light,all "PW SD HM CW PL QT"` | Writes the bought parts as STEP files, with the colour of every solid |
 | 4 | `python3 bought.py W/bought [name ...]` | Makes the bought parts and draws the cables. Also writes `bought.json`, the list that the assemblies use |
 | 5 | `python3 assemble.py v20` (or `kits`, `light`, `all`) | Builds the sub-assemblies and a complete file |

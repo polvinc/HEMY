@@ -74,7 +74,7 @@ A refusal leaves tracking as it was. After a homing that failed or was stopped, 
 | LED always on, even with an empty slot | dust or a wire in the slot, or sensor soldered half a turn wrong. Look with a magnifier: the side of the sensor whose middle contact is wider must be on the edge of the board with the solder tails of `J1` |
 | LED correct, but the figure of `:hD#` never changes | signal wire broken, or RA and DEC cables swapped on H1 |
 | The figure of `:hD#` is the opposite of the table, on DEC | flag on the wrong notch. Cut the glue with a knife, take the flag off and turn it by half a turn |
-| The figure of `:hD#` is the opposite of the table, on RA | home position wrong by half a turn, or flange fitted the wrong way round. At home, its side engraved `DOWN` must be opposite the saddle |
+| The figure of `:hD#` is the opposite of the table, on RA | home position wrong by half a turn, or flange fitted the wrong way round. At home, its inlet fuse box must be on the side of the saddle |
 | `:hD#` answers a single `0`, without a comma | the option is not `ON`, or another firmware was flashed |
 | An axis passes home by more than 5° in the normal case | stop: slipping flag or loose bracket |
 | The position changes by more than 0.2° from one homing to the next | loose flag or bracket, or cables that push on a tube |

@@ -425,7 +425,7 @@ TIES = [
     ("Motors", "Above the RA motor, under the Teensy", "2.5 × 100 mm",
      "the slack of the motor cables (20 to 27), folded flat, head on the side. Close it once the top plate is screwed on, cut it before you open this plate again. Another tie holds these cables to the spacer of the USB adapter"),
     ("Drawer", "Under the shelf of the saddle drawer", "2.5 × 100 mm", "the jacket of the USB cable alone, tight. The 12 V wires pass in a loop, at least 5 mm below the shelf; a second tie, loose, links them to the USB cable"),
-    ("Arm", "Arm of the flange", "4 mm at most", "supply cable: the tie takes the pull, not the inlet"),
+    ("Arm", "Arm of the flange, in the groove under it", "4 mm at most", "supply cable: the tie takes the pull, not the inlet"),
     ("No Power kit", "Front brass spacer of the brake", "2.5 × 100 mm",
      "only without the Power kit: the 12 V pair (13 and 14), at its yellow tape, above the belt. Of the two front spacers, it is **the one nearest to the RA motor**"),
 ]
@@ -471,7 +471,7 @@ TESTS = [
         (("fb", "F1L"), ("xtf", "+"), None), (("fb", "F2L"), ("plug", "2"), None), (("fb", "F1L"), ("fb", "F1R"), None), (("fb", "F2L"), ("fb", "F2R"), None),
         (("xtf", "+"), ("xtf", "-"), None), (("plug", "2"), ("plug", "1"), _CAPN)],
      "Then set the multimeter to \"diode\": red lead on `IN` +, black lead on the right-hand contact of F1. Expected: about 0.4 to 0.7 V, and nothing with the leads swapped. This proves that the Pololu module is the right way round."),
-    ("new saddle, USB wires", "Drawer still open, adapter soldered, nothing plugged in. These are the only checks that show two swapped USB wires.", "D", _S, [], ["F4", "F5"], [
+    ("new saddle, USB wires", "Lid of the drawer still off, adapter soldered, nothing plugged in. These are the only checks that show two swapped USB wires.", "D", _S, [], ["F4", "F5"], [
         (("usbb", "P2"), ("adp", "1"), None), (("usbb", "P3"), ("adp", "2"), None), (("usbb", "P4"), ("adp", "4"), None), (("usbb", "P5"), ("adp", "3"), None), (("usbb", "P1"), ("adp", "1"), None),
         (("adp", "1"), ("adpp", "3"), _PCB)] + _SHORTS,
      "The braid and the black wire join the same pads: the multimeter does not show if one of the two is cut. Pull gently on each."),

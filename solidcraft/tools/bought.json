@@ -151,7 +151,6 @@
 "parts/power/PW Bought parts#fils_in": "power/PW Bought parts/PW Wires, INPUT to fuse board.scprt",
 "parts/power/PW Bought parts#fils_platine": "power/PW Bought parts/PW Wires, saddle to SADDLE.scprt",
 "parts/power/PW Bought parts#fils_saddle": "power/PW Bought parts/PW Wires, fuse board to SADDLE.scprt",
-"parts/power/PW Bought parts#m25x8f": "power/PW Bought parts/Countersunk screw M2.5x8.scprt",
 "parts/power/PW Bought parts#m2x12": "power/PW Bought parts/Socket head screw M2x12.scprt",
 "parts/power/PW Bought parts#m3x20": "power/PW Bought parts/Button head screw M3x20.scprt",
 "parts/power/PW Bought parts#m3x4": "power/PW Bought parts/Button head screw M3x4.scprt",
@@ -168,9 +167,8 @@
 "parts/saddle/SD Bought parts#c12v": "saddle/SD Bought parts/SD 12 V board.scprt",
 "parts/saddle/SD Bought parts#cusb": "saddle/SD Bought parts/SD USB-C board.scprt",
 "parts/saddle/SD Bought parts#em2": "saddle/SD Bought parts/Nut M2.scprt",
-"parts/saddle/SD Bought parts#filet": "saddle/SD Bought parts/SD Threaded insert M6 x 12.scprt",
-"parts/saddle/SD Bought parts#m25x5f": "saddle/SD Bought parts/Countersunk screw M2.5x5.scprt",
 "parts/saddle/SD Bought parts#m2x8": "saddle/SD Bought parts/Screw M2x8.scprt",
+"parts/saddle/SD Bought parts#m3x25": "saddle/SD Bought parts/Socket head screw M3x25.scprt",
 "parts/saddle/SD Bought parts#m3x8f2": "saddle/SD Bought parts/Countersunk screw M3x8.scprt",
-"parts/saddle/SD Bought parts#m5x12b": "saddle/SD Bought parts/Button head screw M5x12.scprt"
+"parts/saddle/SD Bought parts#m5x16f": "saddle/SD Bought parts/Countersunk screw M5x16.scprt"
 }

@@ -28,8 +28,8 @@ RA is the axis that follows the sky, DEC is the other one.
 | You would like | Upgrade | What you change | Needs | Work | Price |
 |---|---|---|---|---|---|
 | Less noise in fast moves | [Quiet](quiet/README.md) | One line of the firmware. Then, if you want, the RA motor and damping sheet | nothing | Settings: easy. Motor: medium to hard. Damping: easy to medium | **0.** Motor about 10 EUR, damping about 5 EUR |
-| A strong 12 V inlet, with fuses | [Power](power/README.md) | The flange under the mount, and a small fuse board inside | nothing | Hard | No quote yet, first guess 160 EUR |
-| 12 V and USB-C sockets beside the telescope, stops for its bar | [Saddle](saddle/README.md) | The saddle | nothing | Hard | No quote yet, first guess 220 EUR |
+| A strong 12 V inlet, with fuses | [Power](power/README.md) | The flange under the mount, and a small fuse board inside | nothing | Hard | First guess 160 EUR (the flange alone: about 50 EUR, quoted) |
+| 12 V and USB-C sockets beside the telescope, stops for a Losmandy bar | [Saddle](saddle/README.md) | The saddle | nothing | Hard | No quote yet, first guess 220 EUR |
 | A mount that finds its start position (home) alone, to about 0.1° (estimate) | [Homing](homing/README.md) | One optical sensor per axis | **Power and Saddle kits** | Expert | No quote yet, 60 to 90 EUR, plus the two kits |
 | About half the torque on RA: less work for motor and brake | [Counterweight](counterweight/README.md) | A plate over the bottom plate, a bar, a weight of 5 kg at most | nothing | Medium, then a fixed order every night | No quote yet, first guess 150 EUR |
 | A finer polar alignment that stays, from 30.5 to 60.5° of latitude | [Polar Base Light](polar-base-light/README.md) | The base between tripod and mount, 1.07 kg. You only take the Vixen plate off. By hand, or with [motors](polar-base-light/motors/README.md): both from 40 to 50° | nothing | Medium | About 425 EUR (estimate), or 280 to 295 EUR if a [monthly offer](polar-base-light/README.md#price) takes the machined parts. Motors: about 150 EUR more |

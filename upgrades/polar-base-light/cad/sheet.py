@@ -19,6 +19,7 @@ from build123d.topology import downcast
 import model as M, params as p
 
 DATE, REV = "2026-12-26", "Polar Base Light, fourth issue"      # raise the issue when a sheet changes
+PREFIX = "HEMY-PL-"               # start of the drawing numbers; freecad/tools/kit_drawings.py uses its own
 THICK, THIN, HEAVY = .5, .18, .7  # line widths, mm
 SIZES = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}
 rad = math.radians
@@ -209,7 +210,7 @@ class Sheet:
         s.text(x+w/2, y+41.9, "A qualified person must check this load-bearing design before anybody makes or uses the "
             "part.", 1.9, "c")
         B(x, y+24, x+112, y+40, "PART", s.name.upper(), 4.6, True)
-        B(x+112, y+24, x+w, y+40, "DRAWING NUMBER", "HEMY-PL-"+s.key, 4.2, True)
+        B(x+112, y+24, x+w, y+40, "DRAWING NUMBER", PREFIX+s.key, 4.2, True)
         B(x, y+12, x+68, y+24, "MATERIAL", s.material, 2.5)
         B(x+68, y+12, x+112, y+24, "FINISH", s.finish, 2.2 if plain_width(s.finish, 2.2) < 41 else 1.75)
         B(x+112, y+12, x+134, y+24, "SCALE", s.scale, 3.0)
@@ -355,7 +356,7 @@ def pdf(sheets):
     font = lambda n: f"<< /Type /Font /Subtype /Type1 /BaseFont /{n} /Encoding /WinAnsiEncoding >>".encode()
     kids = " ".join(f"{5+2*i} 0 R" for i in range(len(sheets)))
     ob = [b"<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Kids [{kids}] /Count {len(sheets)} >>".encode(),
-        font("Helvetica"), f"<< /Title ({esc(f'HEMY {REV}: {s.name}, drawing HEMY-PL-{s.key}')}) /Creator "
+        font("Helvetica"), f"<< /Title ({esc(f'HEMY {REV}: {s.name}, drawing {PREFIX}{s.key}')}) /Creator "
         f"(drawings.py) >>".encode("latin-1")]
     for i, q in enumerate(sheets):
         body = zlib.compress((f"1 J 1 j {k:.6f} 0 0 {k:.6f} 0 0 cm\n"+"\n".join(q.ops)).encode("latin-1"), 9)

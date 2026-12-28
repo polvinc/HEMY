@@ -38,6 +38,9 @@ def build(sc):
                 I.append(dict(sub=k,name=k+'/'+p['label'],label=p['label'],key=p['key'],n=n,M=mul(M,m),box=move_box(M,b),shift=[0,0,0],placed=False,ghost=False,qty=quantity(p),file=p['file'],object=p['object'],repair=p['object']=='frein'))
         for a,m in BOXES[k]['sub']: add(a,mul(M,m))
     for s in sc['subs']: k,M=s if isinstance(s,(tuple,list)) else (s,None); add(k,M)
+    for what,M in sc.get('turned',[]):      # a lid drawn open: (what, matrix in the axes of the mount)
+        for i in I:
+            if re.search(what,i['name']): i['M']=mul(M,i['M']); i['box']=move_box(M,i['box'])
     for i in I: i['ghost']=bool(sc.get('ghost') and re.search(sc['ghost'],i['name'])); i['placed']=bool(re.search(sc.get('fixed','$^'),i['name']))
     now=lambda i:[i['box'][r]+i['shift'][r%3] for r in range(6)]
     for step in sc.get('explode',[]):

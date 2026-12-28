@@ -42,11 +42,12 @@ Every wire, with its pins, is on the [wiring diagram](../wiring/README.md). Ther
 
 **Flange,** while it is still bare:
 
-- Look at the bottom of the round recess: there must be **6 threaded holes**. If there are fewer, the flange does not match the drawing and the tube cannot be fitted: send it back to the workshop.
-- Turn a clean M5x12 screw by hand, without force, into each of the four M5 holes in line, under the flange. Then measure what stays outside, between its head and the metal: **4.5 mm at most**. The screw is then in by at least 7.5 mm.
-- Do the same with the M3x20 screw in the two holes made for the fuse box: **15 mm at most** stays outside. The screw is then in by at least 5 mm.
+- Look at the bottom of the round recess: there must be **6 small threaded holes, M3**, and the 8 M5 threads, which go right through. If one is missing, the flange does not match the drawing: send it back to the workshop.
+- Turn a clean M5x12 screw by hand, without force, into each of the four M5 holes in line, from under the flange. It must go in freely, until its tip shows in the recess.
+- Do the same with the M3x20 screw in the hole of the lug, the flat ear that carries the fuse box. It must go right through.
+- Try one M3x8 screw in each of the two holes beside the place of the inlet: **2.5 mm at most** stays outside, between its head and the metal.
 
-If more stays outside, the thread is too short: have it corrected before you go on.
+If a screw stops too early, the thread is too short or not clean: have it corrected before you go on.
 
 **The two cable tubes:**
 
@@ -66,7 +67,7 @@ If more stays outside, the thread is too short: have it corrected before you go 
 
 ### Flange and inlet fuse
 
-<img src="pictures/inlet-fuse.png" width="640" alt="The bare flange, in red, with its tube and its open inlet fuse box: the blue cap almost touches the flange and shows the blue fuse F3 in its white box. The tube has a small notch at its end, on the side of the box">
+<img src="pictures/inlet-fuse.png" width="640" alt="The bare flange, in red, with its cable tube, without the cover of the inlet and without the roof of the fuse box. The blue cap of the box is open and shows the blue fuse F3. The two ears of the yellow XT60 are in the long slot of the metal. The tube has a small notch at its end, on the side of the box">
 
 **The small board and the fuse box**
 
@@ -75,12 +76,12 @@ If more stays outside, the thread is too short: have it corrected before you go 
     - **The `IN` wire is the only + wire behind the inlet that F3 does not protect: do not make it longer.**
     - It leaves 34 mm between its two bare ends, with only about 1 mm to spare: try the path first with a scrap of the same wire. If it pulls, cut 44 mm, never more.
 3. Solder these two wires to the small board, with the advice of [its notes](boards/inlet-fuse/netlist.md#how-to-solder-it). They go in from the back of the board and are soldered on the parts side. Only then solder the fuse holder. At the back, nothing may stick out by more than 1.5 mm.
-4. Put the fuse box against the flat side of the flange, from above. Its spout, the small plastic channel for the wires, goes into the slot in the side of the flange.
-5. Fit the front screw of the box, countersunk M3x8, without threadlocker: it attacks ASA. Hold the key between two fingers and stop as soon as the screw resists (0.3 N·m at most).
-6. Check this screw:
-    - its head must reach the bottom of its countersink, the cone-shaped hollow made for it. It may then stick out by half a millimetre: this is normal. If it sticks out more, it would rub on fuse F3: deepen the countersink a little by hand;
-    - the wall of the box is very close to its head: if the head rubs, file the plastic a little;
-    - the box must no longer move. If it moves while the screw is tight, the head rubs on the wall, or the screw is too long.
+4. Put the fuse box on the lug of the flange, from above. Its spout, the small plastic channel for the wires, goes down into the notch in the side of the flange.
+5. Put the roof on the box and try the M3x20 screw from above, by hand: it goes through the roof and the column of the box, then into the lug. It must start without force. Take the screw and the roof off again.
+6. Check the box:
+    - it must lie flat on the lug, without rocking. If it rocks, remove what is left of the supports under it;
+    - the three small holes in its floor let water out: they must be open;
+    - the blue cap must not touch the flange when you hold it in its place.
 
 **The XT60 inlet**
 
@@ -92,15 +93,17 @@ If more stays outside, the thread is too short: have it corrected before you go 
 9. Lower the XT60 into its housing and the small board into the box, both together. The fuse holder faces the opening that the blue cap will close.
     - **The `IN` contact goes next to the flange, the `OUT` contact at the outer end of the box.**
     - The `IN` wire runs low, the `OUT` wire runs high, and both go through the plastic spout: neither may touch the metal of the slot.
-10. File one M2.5x8 screw down to **7.5 mm**. It is for the **outer** hole of the XT60, the one farthest from the round recess: at 8 mm it can touch the wall behind it before it clamps.
-11. Fit the two screws of the XT60 from the outside with the T8 key. Do not force them. Both heads must be flush.
+10. Push the XT60 down until it stops. Its two ears go into the long slot, behind the front wall of the flange. **It has no screws:** this wall holds it when you pull the plug, and the cover holds it from behind.
+11. Press the wires down to the bottom of their pocket. A block of the cover goes down above them, behind the ear that is near the centre: nothing may stand in its way.
 12. Lay the `OUT` wire and the black wire in the groove, up to the centre.
-13. Fit the roof of the box. Its pillar goes down between the `IN` wire and the `OUT` wire and clamps them.
-14. Fit the rear screw, M3x20, through the hole in the side of the box. Tighten it in the same way as the front one, without threadlocker. The roof must no longer move. Pull the `OUT` wire gently: the board must not move. Do not pull the `IN` wire: it is too short, and you would pull on its joint.
+13. Fit the roof of the box. Its foot goes into the hollow on top of the column, and its pillar goes down between the `IN` wire and the `OUT` wire and clamps them.
+14. Fit the two screws of this side, both without threadlocker: it attacks ASA. Hold the key between two fingers and stop as soon as the screw resists (0.3 N·m at most).
+    - **The M3x20 screw,** from above, through the roof. It holds the roof, the box and the wires on the metal. The box must no longer move. Pull the `OUT` wire gently: the board must not move. Do not pull the `IN` wire: it is too short, and you would pull on its joint.
+    - **The cover, with its two countersunk M3x8 screws.** It must first lie flat on the metal by itself. If it stays up, an ear of the XT60 is not at the bottom, or a wire is under the block. Its front tab closes the opening above the inlet, and its edge holds the tongue of the roof.
 
 **The cable tube**
 
-15. Pass the two wires through the cable tube. Lay the plate of the tube **flat** at the bottom of the recess. The wires stay in their groove: none may be pinched under the plate. The six holes match in one position only, and the notch at the end of the tube is then on the side of the fuse box, opposite the word `DOWN`.
+15. Pass the two wires through the cable tube. Lay the plate of the tube **flat** at the bottom of the recess. The wires stay in their groove: none may be pinched under the plate. The six holes match in one position only, and the notch at the end of the tube is then on the side of the fuse box.
 16. Fit the six countersunk M3x6 screws, without threadlocker. Leave the same gap all round the plate, about 0.35 mm. Tighten crosswise to **0.3 N·m**, with the key held between two fingers. The heads may stick out by half a millimetre: they face the output ring, which is screwed to the flange. But the plate must lie flat: the shaft turns 1 mm above its centre.
 17. Cut 40 mm of braided sleeve. Slide it over the two wires together, half into the tube: **20 mm inside the tube, 20 mm outside**.
     - Hold its outer end on the wires with a turn of polyimide tape. The other end, inside the tube, stays free.
@@ -116,7 +119,7 @@ If more stays outside, the thread is too short: have it corrected before you go 
     - Keep the male half plugged in while you solder: it holds the contacts straight.
     - **On `INPUT` and on `SADDLE`, the side that comes from the battery is always the female one: its contacts are set back in the plastic. Never swap the two halves:** the checks with the multimeter would not show it.
 23. Insulate each joint with the tubing, then push the black cap on. If the cap does not go over the wires, leave it off: the tubing is enough. Mark the connector `INPUT`, on white tape.
-24. Fit the cover with its two countersunk M3x6 screws, lightly tightened, without threadlocker. One of its tongues closes the opening above the inlet. The other one closes the slot of the flange and holds the roof of the fuse box.
+24. Push an XT60 plug with female contacts, connected to nothing, into the inlet and pull it out, five times. The inlet must not move, and the cover must stay flat. If the inlet moves by more than half a millimetre, stick a layer of tape on the back of its ears: take the cover off for that.
 
 **Checks, then the fuse and its cap**
 
@@ -208,8 +211,8 @@ Follow the [rules for every kit](../rules.md#rules-for-every-kit). Time: 3 hours
 
 1. Check that the mount is in its home position: saddle on top, its groove parallel to the RA axis. Telescope off, supply unplugged, mount lying down.
 2. Remove the Vixen plate, then the bottom plate A06 (2 M4x6 and 2 M3x5).
-3. Put each new M5x12 screw in its hole of the Vixen plate, and measure the thread that comes out on the other side: **7 mm expected, 7.5 mm at most**.
-    - If more comes out, do not use these screws with this plate: they would touch the bottom of the holes in the flange before they clamp it.
+3. Put each new M5x12 screw in its hole of the Vixen plate, and measure the thread that comes out on the other side: **7 mm expected, 10 mm at most**.
+    - If more comes out, do not use these screws with this plate: the holes go right through the flange (10.5 mm), and the plate of the cable tube lies just behind.
     - If less than 6.5 mm comes out, do not go on either: the kit is drawn for 7 mm.
 4. If a cable comes out of the RA axis, unplug it from IN1. The plug is just behind the power switch.
     - Its + is the contact farthest from the opening: mark it before the plug comes out.
@@ -226,8 +229,8 @@ Follow the [rules for every kit](../rules.md#rules-for-every-kit). Time: 3 hours
 **Bring the new flange in**
 
 7. Drop a string through the RA axis. Tie it **to the wires, behind the MR30, never to the connector**. Lift the cable with the string while you raise the flange. Do not pull it sideways: the tube would bend.
-8. Turn the flange until the side engraved `DOWN` is on the same side as the bottom plate, opposite the saddle. With this direction, the wires are not twisted in the home position, and they then twist equally both ways.
-9. Look through the 12 holes: each one must face a free thread. The flange fits **every 90° only**. If a hole faces a recessed screw, keep the `DOWN` side where it is and turn the large pulley by hand: five turns move the ring by one hole. **Never remove a recessed screw.**
+8. Turn the flange until its inlet fuse box is on the side of the saddle, opposite the bottom plate. With this direction, the wires are not twisted in the home position, and they then twist equally both ways.
+9. Look through the 12 holes: each one must face a free thread. The flange fits **every 90° only**. If a hole faces a recessed screw, keep the fuse box on the side of the saddle and turn the large pulley by hand: five turns move the ring by one hole. **Never remove a recessed screw.**
 10. Look at the heads of the 12 M3x30 screws: each must be marked **12.9**. Never tighten another class to 1.8 N·m: it would stretch. Never use longer screws.
 11. Fit **4** of these screws, in a cross, **without threadlocker**. Tighten them just enough to bring the flange flat against the ring.
 
@@ -238,7 +241,7 @@ Follow the [rules for every kit](../rules.md#rules-for-every-kit). Time: 3 hours
     - **The card binds: do not switch the motors on.** Take the flange off. Loosen the six screws of the tube, centre its plate, tighten again, and start again at step 11.
     - **It still binds:** measure the tube (15.8 to 16.1 mm), then look for a chip in the shaft and for a pulley screw that sticks out. Then fit the spare tube. If the `INPUT` connector does not pass through the tube, unsolder it first. The marks on the wires stay the same.
 13. Fit the other 8 screws with threadlocker. Then take the first 4 out, one by one, add threadlocker and put them back. Tighten the 12 in a cross pattern to **1.8 N·m**. Mark each head with paint.
-14. **Do the card test of step 12 again.** Then turn the large pulley back by as many turns as during the two tests. RA is then back in its home position: the word `DOWN` is in the middle, on the side of the bottom plate.
+14. **Do the card test of step 12 again.** Then turn the large pulley back by as many turns as during the two tests. RA is then back in its home position: the inlet fuse box is on the side of the saddle.
 
 ### Prepare the wires inside the mount
 
@@ -380,7 +383,7 @@ In this part, **up** means towards the top plate and **down** towards the flange
 
     Never fit a 10 A fuse with the v2.0 saddle: its thin tracks would overheat before the fuse blows. In the same way, the holder of F3 accepts fuses up to 30 A, but the wires could overheat before such a fuse blows.
 48. Put a cap on the DC jack of the main board and mark it "Do not use: power at the base". This jack is live when the base is powered.
-49. Fit the Vixen plate with the four **M5x12** screws, in the four holes in line that you checked on the bench, with threadlocker, tightened evenly to 4 N·m (calculated, for steel screws of class 8.8 or higher). Mark each head with paint. These four screws carry the whole mount. **Never use screws longer than M5x12**: they would touch the bottom of the holes before they clamp the plate.
+49. Fit the Vixen plate with the four **M5x12** screws, in the four holes in line that you checked on the bench, with threadlocker, tightened evenly to 4 N·m (calculated, for steel screws of class 8.8 or higher). Mark each head with paint. These four screws carry the whole mount. **Never use screws longer than M5x12**: the holes go right through, and a longer screw would push on the plate of the cable tube.
 50. Check that RA is still in its home position and that the wires in the axis are not twisted at all. **Draw a line across the flange and the main frame**, with paint or a scratch. You will need this mark every time: see [below](#the-untwisted-mark).
 51. Stick the insulating sheet inside the bottom plate with the thin double-sided tape, its 45 mm across the plate.
     - Place it about **7 mm** from the top edge, the one with the two M3x5 screws, and **1.5 mm** from the edge that goes on the side of lateral plate B. It then covers the whole fuse board and does not go under the corner seats.
@@ -396,7 +399,7 @@ In this part, **up** means towards the top plate and **down** towards the flange
 - 12 V, **11 to 15 V. Never 19 V.** Best between 13.0 and 13.8 V: at full load, about 0.9 V is lost between the battery and the saddle (calculated).
 - XT60 with female contacts, 14 AWG wire, 1.5 m at most. Red on the square end (+), black on the chamfered end (−), each joint insulated.
 - **F0, 15 A, less than 20 cm from the + of the battery. It is not optional:** F3 does not protect this cable. F0 and F3 break 1000 A at most. With a very strong pack, a short circuit right next to the battery can give more (estimate): protect the first centimetres of the cable with a sleeve, and ask a qualified person which fuse to use.
-- **Write or engrave "15 A fuse at the battery" next to the inlet.** The flange is engraved "12 V" and "11-15 V", but nothing on it speaks of this fuse.
+- **Write or engrave "15 A fuse at the battery" next to the inlet.** The cover of the inlet is engraved "12 V" and "11-15 V", but nothing on it speaks of this fuse.
 
 **Before you plug it in**
 
@@ -410,9 +413,9 @@ In this part, **up** means towards the top plate and **down** towards the flange
 
 ### Tie the cable
 
-Turn the side engraved `DOWN` towards the lower side of your wedge. Pass a zip tie through the two holes of the arm, around the cable. Put the head of the tie on top or on the side, never under the arm. The XT60 has no lock. The cable must then go down below the arm, so that the saddle and its knobs pass over it.
+Turn the side opposite the inlet fuse box towards the lower side of your wedge. Pass a zip tie, 4 mm wide at most, through the two holes of the arm, around the cable. Under the arm, the tie lies in a groove. Put the head of the tie on top or on the side, never under the arm. The XT60 has no lock. The cable must then go down below the arm, so that the saddle and its knobs pass over it.
 
-The lowest part is the cable arm: only **2.0 mm** above the Vixen plate, and the tie passes under it. The inlet fuse box is 3.4 mm above the plate (read in the 3D model). So the clamp of your wedge must not rise above the top of the Vixen plate. Check it, and check that the blue cap opens fully.
+The arm, the housing of the inlet and the lug of the fuse box are **level with the top of the Vixen plate**: there is no room under them. So the clamp of your wedge must not rise above the top of the Vixen plate. Check it, and check that the blue cap opens fully.
 
 ### The untwisted mark
 

@@ -15,7 +15,7 @@
 | [3. Boards](#3-boards) | 2 bare boards, and their parts | [zip](downloads/HEMY-Power-kit_NOT-TESTED_3-boards.zip?raw=true) |
 | [4. Shops](#4-shops) | connectors, fuses, wire, screws, ties | - |
 
-No quote yet for any of them. First guess for the whole kit: 160 EUR, shipping and tax included.
+Only the flange has a quote: 49.82 EUR at JLCCNC on 28 December 2026, for one piece alone, bead blasted, with natural matte anodising. It was for revision D: revision F, the one to order, has a slightly larger lug and one more groove, so expect about the same. First guess for the whole kit: 160 EUR, shipping and tax included.
 
 ## 0. Measure first
 
@@ -53,8 +53,8 @@ Follow the [rules for every kit](../rules.md#rules-for-every-kit): telescope off
 
 The list is in [section 4](#connectors).
 
-1. **XT60E1-M.** Turn an M2.5 screw by hand into each ear: it must grip in a **metal nut**. The XT60E-M, without the 1, looks the same, but has no nuts and does not fit.
-2. Measure it: 20.0 to 20.5 mm between the two screws, ears about 4 mm thick, front collar 15.8 mm wide and 8.4 mm high at most.
+1. **XT60E1-M.** The kit no longer uses the two nuts in its ears: the flange and its cover hold it. So the XT60E-M, without the 1, should fit too, but nobody has checked it.
+2. Measure it: ears **3.8 to 4.2 mm thick**, 29 mm at most from the end of one ear to the end of the other, front collar 15.8 mm wide and 8.4 mm high at most.
 3. Try the connectors while they are loose. The female MR30 must not go into the male XT30, and the female XT30 must not go into the male MR30. Try each pair both ways round. If one goes in, do not use these connectors.
 
 ## 1. Machining
@@ -64,22 +64,22 @@ The list is in [section 4](#connectors).
 <!-- zip: 1-machining -->
 | | Ref | Qty | Part | Material | Size, mm | Text for the shop | Files |
 |---|---|---|---|---|---|---|---|
-| <img src="pictures/parts/PW-01.png" width="110" alt="PW-01"> | PW-01 | 1 | Base flange | 6061-T6, anodised | 85.3 x 64 x 22 | **22 threads: see the drawing.** Threads plugged. Centre bore masked if needed | [STEP](step/PW-01%20Base%20flange.step?raw=true), [drawing](drawings/PW-01%20Base%20flange.pdf) |
+| <img src="pictures/parts/PW-01.png" width="110" alt="PW-01"> | PW-01 | 1 | Base flange | 6061-T6, anodised | 78.8 x 86 x 22 | **21 threads: see the drawing.** Threads plugged. Centre bore masked if needed | [STEP](step/PW-01%20Base%20flange.step?raw=true), [drawing](drawings/PW-01%20Base%20flange.pdf) |
 
 > [!IMPORTANT]
-> **For the flange, send the STEP file and the two-page drawing together.** The STEP file does not say which holes are threaded. The drawing gives the threads, the depths and the tolerances. The workshop must find **6 holes** at the bottom of the round recess and a volume of **46 531 mm³**: this shows that it has the right file, revision C. With revision B, 46 688 mm³, one M6 thread for the [Polar Base Light](../polar-base-light/README.md) is missing.
+> **For the flange, send the STEP file and the two-page drawing together.** The STEP file does not say which holes are threaded. The drawing gives the threads, the depths and the tolerances. The workshop must find a volume of **48 979 mm³** and, at the bottom of the round recess, 6 threads M3 and the 8 threads M5 that go through: this shows that it has the right file, revision F. The printed parts of this page do not fit a flange of revision A, B or C.
 
 The drawing also allows 7075-T6. Order 6061-T6: the margins are calculated for it.
 
-**At JLCCNC,** set this on the web page, because its choices count more than the drawing and the text: `Aluminum 6061`, *Threads* on *Yes* with the PDF drawing, finish black anodising. Then paste this text into the box `CNC Remark`:
+**At JLCCNC,** set this on the web page, because its choices count more than the drawing and the text: `Aluminum 6061`, *Threads* on *Yes* with the PDF drawing, finish bead blasting and anodising, natural or black. Then paste this text into the box `CNC Remark`:
 
 <!-- text: 1-machining -->
 ```text
 1 piece, never built before. Aluminium 6061-T6 only, not 7075.
-Please follow the two-page drawing, revision C, for the 22 threads, the depths and the tolerances: the STEP file shows threads as plain holes.
+Please follow the two-page drawing, revision F, for the 21 threads (H2 to H6, H10), depths and tolerances: the STEP file shows threads as plain holes.
 After anodising: centre bore 45.1 mm +0.05/0, depth 11.5 +/-0.05 mm.
-Black anodising, 10 to 20 micrometres. Plug the 22 threads (H2 to H6, H10). Mask the centre bore if needed.
-Right file: 6 holes at the bottom of the round recess, engraved DOWN.
+Anodising, natural or black, 10 to 20 micrometres. Plug the threads. Mask the centre bore if needed.
+Right file: 48 979 mm3, nothing engraved, no hole in the sides.
 Please confirm the drawing.
 ```
 
@@ -102,7 +102,7 @@ Please confirm the drawing.
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/PW-02.png" width="110" alt="PW-02"> | PW-02 | **2** | Cable tube | SLS PA12 | 44.4 x 44.4 x 66.5 | One to fit, one spare. Or turned in POM. **Never printed with filament** | [STL](stl/PW-02%20Cable%20tube.stl?raw=true), [STEP](step/PW-02%20Cable%20tube.step?raw=true) |
-| <img src="pictures/parts/PW-03.png" width="110" alt="PW-03"> | PW-03 | 1 | Connector cover | SLS PA12, or ASA | 25.7 x 31.3 x 5.3 | In ASA: upside down, its flat top on the bed. No supports | [STL](stl/PW-03%20Connector%20cover.stl?raw=true), [STEP](step/PW-03%20Connector%20cover.step?raw=true) |
+| <img src="pictures/parts/PW-03.png" width="110" alt="PW-03"> | PW-03 | 1 | Connector cover | SLS PA12, or ASA | 25.8 x 33.9 x 16.5 | In ASA: upside down, its flat top on the bed. No supports | [STL](stl/PW-03%20Connector%20cover.stl?raw=true), [STEP](step/PW-03%20Connector%20cover.step?raw=true) |
 | <img src="pictures/parts/PW-04.png" width="110" alt="PW-04"> | PW-04 | 1 | Inlet fuse box | SLS PA12, or else ASA | 22.5 x 49.3 x 18.1 | In ASA: the right way up, its underside on the bed. Supports under the front face, and under the spout (the small channel for the wires) | [STL](stl/PW-04%20Inlet%20fuse%20box.stl?raw=true), [STEP](step/PW-04%20Inlet%20fuse%20box.step?raw=true) |
 | <img src="pictures/parts/PW-05.png" width="110" alt="PW-05"> | PW-05 | 1 | Inlet fuse box roof | SLS PA12, same as the box | 22.4 x 36.9 x 12.7 | In ASA: upside down. Supports under its tongue | [STL](stl/PW-05%20Inlet%20fuse%20box%20roof.stl?raw=true), [STEP](step/PW-05%20Inlet%20fuse%20box%20roof.step?raw=true) |
 | <img src="pictures/parts/PW-06.png" width="110" alt="PW-06"> | PW-06 | **2** | Inlet fuse box cap | SLS PA12, same as the box | 22.3 x 18.1 x 12.2 | One to fit, one spare. In blue if you can: it is the colour of a 15 A fuse. In ASA: its three edges on the bed, the large engraved face on top. Supports under the hub of the hinge, and under the lip | [STL](stl/PW-06%20Inlet%20fuse%20box%20cap.stl?raw=true), [STEP](step/PW-06%20Inlet%20fuse%20box%20cap.step?raw=true) |
@@ -205,7 +205,7 @@ No shop link is known yet, except for the fuses: search for the exact name. "Buy
 
 | Buy | What | Select this | Use |
 |---|---|---|---|
-| 1 | Amass **XT60E1-M**, panel connector | **male pins, with a metal nut in each ear**. Not the XT60E-M | Inlet |
+| 1 | Amass **XT60E1-M**, panel connector | **male pins, with two flat ears**. [Measure it](#connectors-buy-them-first-and-measure-them) | Inlet |
 | 1 | Amass **XT60H-F**, cable connector | **female contacts** | Supply cable |
 | **1 pair, no more** | Amass **XT30U**, male + female | 2 contacts | `SADDLE` leads inside the mount. A spare XT30 could end up on `INPUT` |
 | 2 pairs (1 spare) | Amass **MR30-FB** (female) + **MR30-M** (male) | 3 contacts | `INPUT` leads inside the mount |
@@ -244,11 +244,10 @@ Button heads: ISO 7380-1, **without flange**. M3 countersunk heads: ISO 10642.
 |---|---|---|
 | 12 | Socket head screw M3x30, **class 12.9** | Flange. Use yours again only if each head is marked 12.9 |
 | 4 | Button head screw M5x12, **steel class 8.8 or higher** | Vixen plate, which you keep. They replace the M5x10 screws of older mounts |
-| 8 | Countersunk screw M3x6 | 6 for the cable tube, 2 for the cover |
-| 1 | Button head screw M3x20 | Inlet fuse box, at the back. A socket head also fits. **Never longer** |
-| 1 | Countersunk screw M3x8 | Inlet fuse box, at the front. **Never longer**: it would touch the bottom of its hole before it clamps the box |
+| 6 | Countersunk screw M3x6 | Cable tube |
+| 2 | Countersunk screw M3x8 | Cover of the inlet. **Never longer**: it would touch the bottom of its hole before it clamps the cover |
+| 1 | Button head screw M3x20 | Inlet fuse box and its roof, from above. A socket head also fits. **Never longer**: it would come out under the flange |
 | 1 | Socket head screw M2x12 | Hinge of the blue cap |
-| 2 | Countersunk screw M2.5x8, **ISO 14581, Torx T8** | XT60. Head of **4.7 mm at most: measure it**, or it touches the cable plug |
 | 2 | Button head screw M3x4 | Fuse board on its cradle |
 | 3 (1 spare) | Thin **square** nut M3, DIN 562, 5.5 × 5.5 × 1.8 mm | Fuse board on its cradle. No hexagon nut here: when hot, it would crush the plastic |
 | 2 | Washer M3, 0.5 mm thick, **7 mm in diameter at most** (ISO 7089) | **Only with the cradle of 11 mm:** under the heads of these two M3x4 screws. Never a large washer: it would touch the 12 V tracks |
@@ -262,7 +261,7 @@ Button heads: ISO 7380-1, **without flange**. M3 countersunk heads: ISO 10642.
 | 8 (3 spare) | Zip tie 2.5 × 100 mm | Ties A and D, the brake wires, and the motor cables (2) |
 | 4 (2 spare) | Zip tie 2.5 × 150 mm | Ties B and C. A tie of 4 mm does not go through the slots of the guard |
 | 4 (2 spare) | Zip tie 3.6 × 300 mm, **only if the new saddle is already fitted** | USB cable, round the RA motor |
-| 1 | Zip tie, 4 mm wide at most | Supply cable, on the arm of the flange |
+| 1 | Zip tie, 4 mm wide at most | Supply cable, on the arm of the flange. A wider one does not go into the groove under the arm |
 | 1 | Adhesive tie base, 12 × 12 mm and 5 mm high at most, and one more 2.5 × 100 mm zip tie, **only if the cable of the Wi-Fi antenna is loose** | Wi-Fi cable: rule 10 of the [rules for every kit](../rules.md#rules-for-every-kit) |
 | 1 | The same tie base, **only without the spacer of the USB adapter** | Motor cables: step 40 of the fitting on the mount |
 | 1, or **2 with the cradle of 11 mm** | Insulating sheet, polycarbonate or polyester, 0.25 mm, 45 × 40.5 mm ([PW-12](step/PW-12%20Insulating%20sheet.step?raw=true)) | Inside the bottom plate. With the cradle of 11 mm, the second one is cut to 45 × 39.5 mm |
@@ -283,7 +282,7 @@ Those of [all the kits](../rules.md#tools-for-any-work-inside-the-mount), and:
 - a strip of plastic or card **1 mm** thick, a strip of paper and adhesive tape;
 - drills of 1.8, 2.0 and 2.2 mm, used by hand as gauges;
 - a torque driver or wrench that covers 4 N·m, for the Vixen plate;
-- a Torx T8 key, a 5.5 mm spanner, long-nose pliers and small cutters;
+- a 5.5 mm spanner, long-nose pliers and small cutters;
 - a small flat screwdriver, its handle 20 mm thick at most, for terminal P3 of the brake;
 - a wire stripper, a small round file and a fine flat file;
 - two wire ferrules and a crimping tool, **only if the brake wires end in ferrules** that do not pass through the soft sleeve;

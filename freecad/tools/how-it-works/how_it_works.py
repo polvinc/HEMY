@@ -171,6 +171,10 @@ def drawn(name,size,draw,**k):
     t=fitz.open(); p=Page(t,size=size); draw(p); x=p.p.get_pixmap(dpi=int(1.32*k.get('wide',1600)/size[0]*25.4),alpha=False); save(Image.frombytes('RGB',(x.width,x.height),x.samples),name,**k)
 def web():
     for n in('v2-telescope','v2-front','kit-power','kit-saddle','kit-quiet','kit-homing','kit-counterweight','all-kits'): save(layout.picture(n)[0],n,high=1500)
+    for n in('inlet-fuse','fuse-board','saddle'): save(layout.picture('page-'+n)[0],n,wide=1280,high=1280)      # upgrades/power/pictures and upgrades/saddle/pictures
+    F=[layout.picture('page-base-flange-'+k)[0].convert('RGB') for k in 'abcd']; F=[f.resize((round(f.width*1000/max(f.size)),round(f.height*1000/max(f.size)))) for f in F]; O=Image.new('RGB',(2100,2100),'white')      # four sides in one picture
+    for i,f in enumerate(F): O.paste(f,(i%2*1050+(1050-f.width)//2,i//2*1050+(1050-f.height)//2))
+    save(O,'base-flange',wide=1280,high=1280)
     drawn('v2-blocks',(150,170),lambda p:blocks(p,22,8,104,152,('Foot: fixed','Body: RA','Saddle: DEC')),high=1500)
     def three_poses(kind):
         def draw(p):

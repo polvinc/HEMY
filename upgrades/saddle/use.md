@@ -27,7 +27,9 @@ On this page, a "mount step" is a step of [Fit it on the mount](build.md#fit-it-
 
 ## Take the drawer out with the Power kit
 
-The drawer needs **25 mm of travel** in front of the saddle. The tied wires do not allow it: free them first. You need two new ties of 2.5 × 150 mm (B and C), two of 2.5 × 100 mm (D and brake wires), and two of 3.6 × 300 mm (USB cable). If you open the top plate, add two of 2.5 × 100 mm (motor cables).
+**If you only want to look at the USB board,** take the telescope off, unplug the supply, remove the two M3x25 screws and lift the lid off: you see its top without any other work.
+
+For any other work, the drawer needs **25 mm of travel** in front of the saddle. The tied wires do not allow it: free them first. You need two new ties of 2.5 × 150 mm (B and C), two of 2.5 × 100 mm (D and brake wires), and two of 3.6 × 300 mm (USB cable). If you open the top plate, add two of 2.5 × 100 mm (motor cables).
 
 1. Telescope off, both axes in their home position. Unplug the supply and the USB cables.
 2. Lay the mount on the saddle side, opening upwards. Remove the bottom plate, then lateral plate A. **If you are going to touch the USB board, its cable or the adapter,** also open the top plate now, as in mount steps 5 to 7.
@@ -35,9 +37,9 @@ The drawer needs **25 mm of travel** in front of the saddle. The tied wires do n
 4. Pull the cradle out by 10 mm. Cut ties B and C.
 5. Pull the cradle out by 35 mm at most. Separate `SADDLE`. Leave `INPUT` joined.
 6. Cut the two long ties of the USB cable, round the RA motor, if they are still there. If the top plate is closed, leave the adapter on U13.
-7. Remove the two M3x8 screws of the drawer. Pull the drawer out by 25 mm, and at the same time push the 12 V wires and the USB cable up into the tube, from inside the mount. Never pull on the wires.
+7. Remove the two M3x25 screws and take the lid off. Pull the drawer out by 25 mm, towards the front, and at the same time push the 12 V wires and the USB cable up into the tube, from inside the mount. Never pull on the wires. The tube stays in its place.
 8. Do your repair. F4 and F5 are changed from below. **If you touched the USB board, its cable or the adapter,** do bench steps 25 and 26 now, while the drawer is out. The top plate must be open for this. If it is still closed, first push the cradle back to its place: when it is pulled out by 35 mm, the brake wires and the lead to IN1 are too short to open the plate.
-9. Push the drawer in. Check that the two 12 V wires still make their loop, at least 5 mm under the shelf. Fit the two M3x8 screws.
+9. Push the drawer back into its pocket. Check that the two 12 V wires still make their loop, at least 5 mm under the shelf. Put the lid back and fit the two M3x25 screws, 0.3 N·m at most.
 10. Check that the yellow tape is still at 43 mm from the end of the tube, and the braided sleeve half inside the tube.
 11. Do the [checks with the multimeter](build.md#checks-with-the-multimeter) again on the 12 V side. The + of the XT60 must not beep with the metal shell of the USB-C socket either.
 12. Pass two new long ties round the RA motor and the USB cable, as in mount steps 19 and 20. Do not tighten them yet.
@@ -51,8 +53,8 @@ The drawer needs **25 mm of travel** in front of the saddle. The tied wires do n
 
 **To take the drawer right off,** there are two ways, both with the adapter unplugged from U13, so with the top plate open:
 
-- unsolder the USB adapter **and** the XT30: neither passes between the tube and the drawer;
-- or take the saddle off, unscrew the tube and slide it off the cables, as in mount step 17.
+- unsolder the USB adapter **and** the XT30, then draw the wires up through the tube;
+- or unscrew the tube from the telescope side (three M3x8 screws), lift the drawer and the tube out together with their cables, then slide the tube off the cables, as in mount step 17. The saddle stays on the mount.
 
 If you unsoldered a wire, do **all** the [checks with the multimeter](build.md#checks-with-the-multimeter) again before you plug the adapter into U13.
 

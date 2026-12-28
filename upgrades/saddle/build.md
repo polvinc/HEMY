@@ -26,12 +26,10 @@ Do the parts of this page in order. You need everything of the [order page](orde
 
 Those of [all the kits](../rules.md#tools-for-any-work-inside-the-mount), and:
 
-- a **Torx T8** screwdriver with a blade of 70 mm or more, for the 4 screws of the tube;
-- for the torque driver, a 2.5 mm hex bit **whose thin part, 6 mm at most, is at least 10 mm long**: the screw heads sit in wells 6.2 mm wide;
-- an installing tool for the M6 inserts. You need the special tap for these inserts only if the workshop did not tap the two holes;
+- a 2.5 mm hex bit for the torque driver, and hex keys of 2 mm (tube, lid) and 3 mm (stop plates);
 - a caliper, a 1.8 mm and a 2.0 mm drill, a small file;
 - a 4 mm spanner for the M2 nuts, a 5.5 mm spanner for the C23 spacer, and some grease;
-- a torque driver or wrench that covers 4 N·m, for the stop plates;
+- a torque driver or wrench that covers 3 N·m, for the stop plates;
 - small cutters, a wire stripper, a small lamp, and a small flat screwdriver, its handle 20 mm thick at most, for terminal P3 of the brake;
 - for the tests, a 12 V load with a male XT60 plug: an adjustable electronic load, or 12 V lamps, about 35 W for 3 A (30 W for 2.5 A without the Power kit) and about 90 W for 7.5 A;
 - with the Power kit, a thermometer that can measure a small part (infrared or with a probe), and a 12 V supply that gives at least 11 A.
@@ -41,10 +39,10 @@ Those of [all the kits](../rules.md#tools-for-any-work-inside-the-mount), and:
 **Saddle**
 
 1. Measure the three bores: 45.10 to 45.15 mm for the large one, 23.10 to 23.15 mm for those of the clamps.
-2. Slide each clamp into its bore, without its spring. It must run freely over its whole travel. If it jams, the bore is too low: send the saddle back with note 9 of the [drawing](drawings/SD-01%20Saddle.pdf).
-3. Look under the saddle. There must be **4 small M2.5 threaded holes** around the centre. If one is missing, send the saddle back.
-4. Turn each screw into its hole by hand: 4 M2.5x5, 2 M3x8, 4 M5x12. None may need force. The M5x12 stop before their head touches: 8 mm of screw in the hole is enough.
-5. Feel the edges of the cable passage with a finger. None may be sharp. If one is, round it with a fine file, 0.3 to 0.8 mm.
+2. Slide each clamp into its bore, without its spring. It must run freely over its whole travel. If it jams, the bore is too low or too small: send the saddle back with its [drawing](drawings/SD-01%20Saddle.pdf).
+3. Look into the round pocket, from the telescope side. Between the 12 plain holes, there must be **3 small M3 threaded holes**. If one is missing, send the saddle back.
+4. Turn each screw into its hole by hand: 3 M3x8 in the round pocket, 2 M3x25 in the pocket of the drawer, 4 M5x16 at the two ends of the lower seat. None may need force.
+5. Feel the edges of the cable channel and of the central bore with a finger. None may be sharp. If one is, round it with a fine file, 0.3 to 0.8 mm.
 
 **Each cable tube**
 
@@ -65,10 +63,10 @@ Those of [all the kits](../rules.md#tools-for-any-work-inside-the-mount), and:
 
 ### Tube, boards and drawer
 
-1. Fit the two M6 inserts, a quarter turn below the surface. If they have a tang, break it off and take it out.
+1. Blow the chips out of the two M6 threads of the knobs, at the bottom of the clamp bores. There are no steel inserts: the knobs go straight into the aluminium, as on the v2.0 saddle.
 2. Turn each knob in by hand over its full length. It must not stop on the way.
-3. Put the cable tube under the saddle. The open side of its raised rim faces the drawer. Start the four M2.5x5 screws with the T8 screwdriver.
-4. Centre the tube: **14.3 mm** all round between the tube and the edge of the 45.1 mm bore. Tighten the four screws lightly, in a cross pattern. Do not force them.
+3. Put the cable tube in **from the top of the saddle**, the telescope side. The open side of its raised rim faces the pocket of the drawer, and its three tabs lie on the floor of the round pocket. Start the three countersunk M3x8 screws.
+4. Centre the tube: the same small gap all round its foot, in the 45.1 mm bore. Check it from below: **14.3 mm** all round between the tube and the edge of this bore. Tighten the three screws lightly, one after the other. Do not force them.
 5. Option: push the two M2 brass inserts, from the front, into the two small holes beside the USB opening of the drawer.
 6. Assemble both boards as explained in [their page](boards/README.md).
 7. Cut 0.30 m of 16 AWG wire of each colour, or 0.35 m without the Power kit. Strip one end of each by 3 mm. Solder them to the 12 V board: **red on W1 (+)**, **black on W2 (−)**. The wires come in from below and are soldered on top.
@@ -92,7 +90,7 @@ Those of [all the kits](../rules.md#tools-for-any-work-inside-the-mount), and:
 11. Pass the two 12 V wires down through the tube.
 12. Tie the jacket of the USB cable, **alone**, tight under the shelf, with a zip tie 2.5 mm wide. Pass this tie through the **two small slots at the back of the shelf**.
 13. Let the two 12 V wires pass below it in a loop, **at least 5 mm under the shelf**. Link them to the USB jacket with a second zip tie, left **loose**. Pulled tight against the shelf, they would pull on their solder joints.
-14. Push the drawer in, without its screws.
+14. Lower the drawer into its pocket, **from the top of the saddle**: its two columns stand on the floor of the pocket. Leave its lid off.
 
 ### 12 V wires
 
@@ -130,12 +128,12 @@ Those of [all the kits](../rules.md#tools-for-any-work-inside-the-mount), and:
 
 ### Checks with the multimeter
 
-Nothing is connected. Slide the drawer out by 25 mm to reach the pads of the USB board.
+Nothing is connected. The lid of the drawer is still off: you see the pads of the USB board from above.
 
 25. These must beep, one to one: P1 and P2 with `GND`, P3 with `D+`, P4 with `D-`, P5 with `V.USB`. **Do not skip this check:** if +5 V and ground are swapped, you can destroy the USB port of your computer or the main board.
 26. The + and the − of the XT30 must **not** beep: this is the short-circuit test. These must **not** beep either, in any combination: +12 V, +5 V, D+, D− and USB ground. Last, the − of the 12 V must not beep with the USB ground: here, the two grounds are separate.
 27. These must beep: XT30 + with the + of the XT60 and with the centre of both jacks; XT30 − with the − of the XT60 and with the sleeve of both jacks.
-28. Push the drawer in and fit its two M3x8 screws. The metal shell of the USB-C socket must beep with `GND` of the adapter.
+28. Put the lid on the drawer, its engraved scale up. Fit the two M3x25 screws: they go through the lid and the drawer, into the saddle. Stop as soon as they resist (0.3 N·m at most). The metal shell of the USB-C socket must beep with `GND` of the adapter.
 
 ## Fit it on the mount
 
@@ -180,10 +178,10 @@ Nothing is connected. Slide the drawer out by 25 mm to reach the pads of the USB
 15. Fit **4 of the 12 screws**, spread round the ring, **without threadlocker**. Tighten them lightly, in a cross pattern.
 16. **Card test, compulsory.** From inside the mount, slide a strip of **0.5 mm card** between the tube and the large pulley, all round the tube. Turn the pulley by a quarter turn and do it again, in four positions. The gap should be 1.3 mm, but small errors that add up can use all of it. Only this test shows it.
 17. If the card does not pass everywhere, **do not run the motors**:
-    - note which side of the tube touches, and take the saddle off;
-    - loosen the four screws of the tube. Slide a paper shim, 0.2 mm thick, between the collar and the saddle, **on the side that touches**: the end of the tube moves away from that side by about 0.3 mm. You can also sand the tube a little on that side;
-    - tighten the four screws again and go back to step 12;
-    - if the card still does not pass, fit the spare tube. Slide the first one off the cables, **past the XT30 first, then past the adapter**. By calculation, the adapter passes alone if it is **9.8 mm high at most**, pins included. Beside the 12 V wires, only 8.2 mm would pass. If it is higher, unsolder it first. Put the spare tube on in the reverse order, screw it on and centre it as in steps 3 and 4 of the bench, then go back to step 12. If you unsoldered a wire, do the [checks with the multimeter](#checks-with-the-multimeter) again.
+    - note which side of the tube touches. **The saddle stays on the mount:** you reach the three screws of the tube from the telescope side;
+    - loosen these three screws. Slide a paper shim, 0.2 mm thick, under the tab that is **opposite the side that touches**: the end of the tube moves away from that side by about 0.3 mm (calculated). There is no tab on the side of the drawer: in its place, put a shim under each of the two side tabs. You can also sand the tube a little on the side that touches;
+    - tighten the three screws again and do step 16 again;
+    - if the card still does not pass, fit the spare tube. Lift the lid, the drawer and the tube out of the saddle together, and draw the cables up out of the shaft. Slide the first tube off the cables, **past the XT30 first, then past the adapter**. By calculation, the adapter passes alone if it is **9.8 mm high at most**, pins included. Beside the 12 V wires, only 8.2 mm would pass. If it is higher, unsolder it first. Put the spare tube on in the reverse order. Pass the adapter, then the XT30, through the shaft again. Screw the tube on and centre it as in steps 3 and 4 of the bench, put the drawer and its lid back, then do step 16 again. If you unsoldered a wire, do the [checks with the multimeter](#checks-with-the-multimeter) again.
 18. When the card passes, start the 12 screws by hand. Take them out one by one, add threadlocker, put them back. Tighten in a cross pattern to **1.8 N·m**. Mark each head with paint. **Do the card test again.**
 
 ### Lay the USB cable under its two ties
@@ -267,8 +265,8 @@ Nothing is connected. Slide the drawer out by 25 mm to reach the pads of the USB
 
 They hold the telescope if both knobs loosen, but only with a **screw that stands out by 3 to 8 mm under each end of your telescope bar**.
 
-- **Losmandy bar:** fit both plates, each with two M5x12 screws (3 mm key), with threadlocker, tightened to 4 N·m. This is the value of the Power kit for the same screw: it is not calculated for this place. The screw under the bar meets the plate.
-- **Vixen bar:** remove the plates. The screw under the bar meets the end of the saddle.
+- **Losmandy bar:** fit both plates **inside the lower seat, the one for Vixen bars**, one at each end of the saddle. Each has two countersunk M5x16 screws (3 mm key), with threadlocker, tightened to 3 N·m: this value is not calculated for this place. Their top stays 0.5 mm below the bar. The screw under the bar meets the plate.
+- **Vixen bar:** remove the plates: the bar lies in this seat. The screw under the bar meets the end of the saddle.
 
 ## Firmware
 
