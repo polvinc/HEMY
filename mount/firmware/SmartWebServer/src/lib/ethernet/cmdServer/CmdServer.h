@@ -21,7 +21,7 @@
       bool persist;
 
       // HEMY: one buffer per port, a shared one mixed the commands of two programs connected at the same time
-      char cmdBuffer[40] = "";
+      char cmdBuffer[81] = "";
       int cmdBufferPos = 0;
   };
 

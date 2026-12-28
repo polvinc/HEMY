@@ -6,7 +6,7 @@
   run_tests.py --compare REF    run them also on the firmware of a git revision, to show which tests fail there
   run_tests.py --list           names of the tests
 The exit code is 0 only if every test gives the expected result."""
-import argparse, concurrent.futures, io, json, math, os, re, shutil, signal, socket, subprocess, sys, tarfile, tempfile, time
+import argparse, concurrent.futures, io, json, math, os, re, shutil, signal, socket, subprocess, sys, tarfile, tempfile, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build")
@@ -1111,6 +1111,32 @@ def web_ports(sources, out):
     check(not text, "; ".join(text))
 CASES.append(dict(name="web_two_ports", item=14, what="commands of two programs on two ports of the Smart Web Server are not mixed", variant=None, guard=False, run=web_ports))
 
+# the web page: each test starts its own mount and its own module, in real time
+sys.path.insert(0, os.path.join(HERE, "web"))
+import page_tests
+def web_module(sources, out):
+    global MODULE
+    with MODULE_LOCK:
+        if sources not in MODULE: MODULE[sources] = page_tests.build(sources, out)
+    return MODULE[sources]
+MODULE, MODULE_LOCK = {}, threading.Lock()
+def web_page(test):
+    def f(sources, out):
+        if not os.path.isdir(os.path.join(sources, "SmartWebServer/src/web")): raise Failed("this firmware does not have this page")
+        program, b = web_module(sources, out), os.path.join(out, "default")
+        port = page_tests.free_port()
+        with Mount(b, "--wifi", str(port), nv=b + ".fram") as m:
+            m.client(); m.saved(); m.set_speed(1)
+            with page_tests.Module(program, port, os.path.join(m.tmp, "module.nv")) as module:
+                page = page_tests.Page(module)
+                try:
+                    check(page.until(lambda: page.v.get("_link") == "1" and "GU" in page.v, 15), "the module does not find the mount")
+                    test(check, module, page, m)
+                finally: page.close()
+                check(not module.errors(), module.errors())
+    return f
+for _name, _test, _what in page_tests.TESTS: CASES.append(dict(name="web_" + _name, item=14, what=_what, variant=None, needs="default", guard=False, run=web_page(_test)))
+
 
 # ---- build and run -------------------------------------------------------------------------------------------------------
 def sources_of(ref):
@@ -1163,7 +1189,7 @@ def main():
         for c in cases: print("%-26s item %-3d %-8s %s%s" % (c["name"], c["item"], c["variant"] or "web", c["what"], " (worked before too)" if c["guard"] else ""))
         return 0
     t0 = time.time()
-    variants = sorted({c["variant"] for c in cases if c["variant"]})
+    variants = sorted({c["variant"] or c.get("needs") for c in cases} - {None})
     sets = [("new", SOFTWARE)] + ([(o.compare, sources_of(o.compare))] if o.compare else [])
     bad = 0
     for tag, src in sets:

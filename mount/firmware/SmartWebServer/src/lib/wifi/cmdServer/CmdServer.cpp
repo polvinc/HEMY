@@ -43,12 +43,12 @@
       // insert into the command buffer
       cmdBuffer[cmdBufferPos] = b;
       cmdBufferPos++;
-      if (cmdBufferPos > 39) cmdBufferPos = 39;
+      if (cmdBufferPos > 79) cmdBufferPos = 79;                // HEMY: was 39, the settings of an axis are longer
       cmdBuffer[cmdBufferPos] = 0;
 
       // send cmd and pickup the response
       if (b == '#' || (strlen(cmdBuffer) == 1 && b == (char)6)) {
-        char result[40] = "";
+        char result[80] = "";                                  // HEMY: was 40, an answer can have 79 characters
 
         onStep.processCommand(cmdBuffer, result, cmdTimeout); 
 

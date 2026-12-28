@@ -149,7 +149,7 @@ USB does not power the board: you need the 12 V supply to flash. **First do the 
 
 1. In [`Config.h`](../../mount/firmware/OnStepX/Config.h), set `HEMY_KIT_HOMING` to `ON`, then flash as in the [firmware guide](../../mount/firmware/README.md). Use the firmware of this repository: plain OnStepX 10.25i can say "At Home" when it has not found home.
 2. Send `:h?#` in the [Serial Monitor](../../mount/firmware/README.md#5-check), like all the commands of this page. The answer must be `1,0,0#`. If it starts with `0`, the option is not active. If the last two numbers are not 0, send `:hC1,0#`, then `:hC2,0#`.
-3. On the web page, leave **Automatically home at startup** on **Off**, or send `:hA0#`. On `On`, both axes start by themselves as soon as the GPS gives the time, and nobody watches the tube.
+3. On the web page, in **Settings > Home sensors**, leave **Look for home at each start** off, or send `:hA0#`. When it is on, both axes start by themselves as soon as the GPS gives the time, and nobody watches the tube.
 
 > [!CAUTION]
 > **Never use `ON` without the two sensors.** After **Home (Reset)**, an axis with a missing sensor can turn by 160° before it gives up.
@@ -183,17 +183,17 @@ This table is the same in both hemispheres. If a figure is the opposite, or if i
 ## 7. First homing
 
 > [!WARNING]
-> **Homing turns both axes at the same time, and the firmware ignores the limits while it does so.** Before each homing, look at the path of the tube, and keep a finger on **Stop!**.
+> **Homing turns both axes at the same time, and the firmware ignores the limits while it does so.** Before each homing, look at the path of the tube, and keep a finger on **STOP**.
 
 No telescope, no counterweight, supply limit at 5 A, one hand on the power switch.
 
 1. Click **Home (Reset)** with the mount set by eye, then start tracking. Use the highest speed of the buttons: each press stops after 60°, that is 30 s at 2°/s. Press again if needed. If a second press brings DEC back towards home, this is normal: past the pole, the DEC buttons work the other way round. Use the other DEC button to go further.
 2. Move each axis by about 20°.
-3. On the web page, open **Mount**. In the tile *Homing and Parking*, click **Find Home** once, or send `:hC#`. **It starts at once, without asking.** A second click stops it. **Each axis must turn back towards home.** If one goes away from home, click **Stop!** in the tile *Goto*.
+3. On the web page, open the tab **Move** and click **Find Home**, or send `:hC#`. **It starts at once, without asking. Each axis must turn back towards home.** If one goes away from home, click **STOP**.
 4. Each axis crosses the edge, comes back slowly, then very slowly, and stops. The page shows **At Home**. It takes about 25 s from 20° and 1 minute from 90°, a little more with the Quiet kit.
 5. Start again from the other side, then with RA and DEC on opposite sides. The mount must always stop in the same place.
 6. Move both axes by about 90° and start again. Watch the wires during the whole move: nothing may rub.
-7. **Check that the mount refuses a wrong memory.** With the buttons, turn RA by about 20° to the right, then unplug the supply. Turn RA by hand to about 20° on the left: 11 turns of its large pulley. Plug the supply in, wait for the date and time, start tracking and click **Find Home**. **Nothing may move**, and the page shows **Limit sense**. Then click **Home (Reset)**, start tracking and click **Find Home**: this time the mount finds home.
+7. **Check that the mount refuses a wrong memory.** With the buttons, turn RA by about 20° to the right, then unplug the supply. Turn RA by hand to about 20° on the left: 11 turns of its large pulley. Plug the supply in, wait for the date and time, start tracking and click **Find Home**. **Nothing may move**, and the page says that the sensors and the memory do not agree. Then click **Home (Reset)**, start tracking and click **Find Home**: this time the mount finds home.
 8. With the mount at home, unplug the supply. Lay the mount on the saddle side, opening upwards, and take the adhesive tape off the cradle. Do steps 52 and 53 of [Build the Power kit](../power/build.md#fuses-vixen-plate-and-bottom-plate), then close the bottom plate with its four screws. Never load the mount without its bottom plate and its two lateral plates.
 
 ## Correct what is left (optional)
@@ -206,7 +206,7 @@ The edge of the flag can be a few degrees away from the real home position. If y
    - RA offset = 15 × (RA of the mount − real RA, in **seconds of time**). In the southern hemisphere, change its sign;
    - DEC offset = real declination − declination of the mount, in arcseconds.
    - Use the **coordinates of today** (JNow) on both sides. A mix of J2000 and JNow gives a false error of 0.35°.
-4. Send `:hC1,n#` for RA and `:hC2,n#` for DEC, with these numbers in place of `n`. `:h?#` reads them back. The mount keeps them when it is off. The web page accepts 7200 at most, the commands more.
+4. Send `:hC1,n#` for RA and `:hC2,n#` for DEC, with these numbers in place of `n`. `:h?#` reads them back. The mount keeps them when it is off. You can also type them on the web page, in **Settings > Home sensors**.
 5. Run a homing and measure again. If the error has doubled instead of vanishing, change the sign of that offset. If you correct a second time, **add** the new error to the old offset.
 
 ## Final checklist
@@ -218,7 +218,7 @@ The edge of the flag can be a few degrees away from the real home position. If y
 - [ ] Both axes over their whole range, twice: nothing rubs, no wire on a flag
 - [ ] Ten homings in a row from different places, no telescope: always the same position
 - [ ] The mount refused the homing with a wrong memory: step 7 of [First homing](#7-first-homing)
-- [ ] First homing with the telescope: finger on **Stop!**
+- [ ] First homing with the telescope: finger on **STOP**
 - [ ] After the first night, then once a year: [check of the cables](../rules.md#check-the-cables-before-you-close), with the tapes of both sensor cables
 
 All good? Read [Use the Homing kit](use.md) before the first night.

@@ -1,44 +1,23 @@
 // -----------------------------------------------------------------------------------
-// Help with commands, etc.
+// The serial port of OnStep, and commands in the plain LX200 way
+// HEMY: only what the command ports (9996 to 9999) need. The web page uses src/web/MountLink.cpp, on the same port
 
 #include "Cmd.h"
-#include "../../locales/Locale.h"
 
-int webTimeout = TIMEOUT_WEB;
 int cmdTimeout = TIMEOUT_CMD;
 
-void OnStepCmd::serialBegin(long baudRate, int swap) {
-  static bool firstRun = true;
-  if (SERIAL_BAUD_DEFAULT == SERIAL_BAUD && (swap == ON || swap == OFF) && !firstRun) return;
-  if (!firstRun) SERIAL_ONSTEP.end();
-  firstRun = false;
-  if (swap == ON || swap == AUTO_ON) swap = 1; else swap = 0;
-  #ifdef ESP32
-    // locate WeMos D1 R32 serial port pins to match WeMos D1 Mini main and swapped port pins
-    if (swap) { 
-        VLF("MSG: Attempting connect on swapped port");
-        delay(500);
-        SERIAL_ONSTEP.begin(baudRate, SERIAL_8N1, SERIAL_SWAPPED_RX, SERIAL_SWAPPED_TX);
-      } else {
-        VLF("MSG: Attempting connect on non-swapped port");
-        delay(500);
-        SERIAL_ONSTEP.begin(baudRate, SERIAL_8N1, SERIAL_RX, SERIAL_TX);
-      }
-  #else
-    VF("MSG: Set baud rate to "); VL(baudRate);
-    SERIAL_ONSTEP.begin(baudRate);
-    #ifdef ESP8266
-      if (swap) {
-        VLF("MSG: Attempting connect on swapped port");
-        delay(500);
-        SERIAL_ONSTEP.swap();
-      } else {
-        VLF("MSG: Attempting connect on non-swapped port");
-      }
-    #endif
-  #endif
-  delay(500);
+static SemaphoreHandle_t port;
+
+void OnStepCmd::init() {
+  if (port) return;
+  port = xSemaphoreCreateMutex();
+  SERIAL_ONSTEP.begin(SERIAL_BAUD_DEFAULT, SERIAL_8N1, SERIAL_RX, SERIAL_TX);
 }
+
+void OnStepCmd::lock() { xSemaphoreTake(port, portMAX_DELAY); }
+void OnStepCmd::unlock() { xSemaphoreGive(port); }
+
+void OnStepCmd::setBaud(long baud) { SERIAL_ONSTEP.updateBaudRate(baud); delay(10); serialRecvFlush(); }
 
 const char* OnStepCmd::highSpeedCommsStr(long baud) {
   if (baud == 460800) { return ":SBB#"; }
@@ -56,42 +35,10 @@ char OnStepCmd::serialRecvFlush() {
   return c;
 }
 
-void OnStepCmd::clearSerialChannel() {
-  for (int i = 0; i < 3; i++) {
-    SERIAL_ONSTEP.print(":#");
-    #if LED_STATUS == ON
-      digitalWrite(LED_STATUS_PIN, LED_STATUS_OFF_STATE);
-    #endif
-    delay(200);
-
-    serialRecvFlush();
-    #if LED_STATUS == ON
-      digitalWrite(LED_STATUS_PIN, LED_STATUS_ON_STATE);
-    #endif
-    delay(200);
-  }
-}
-
-#ifdef ESP32
-  SemaphoreHandle_t xMutex;
-#endif
-
 // smart LX200 aware command and response (up to 80 chars) over serial
 bool OnStepCmd::processCommand(const char* cmd, char* response, long timeOutMs) {
+  lock();
 
-  #ifdef ESP32
-    // create the mutex automatically
-    static bool firstCall = true;
-    if (firstCall) {
-      xMutex = xSemaphoreCreateMutex();
-      firstCall = false;
-    }
-
-    xSemaphoreTake(xMutex, portMAX_DELAY);
-  #endif
-
-  SERIAL_ONSTEP.setTimeout(timeOutMs);
-  
   // clear the read/write buffers
   serialRecvFlush();
 
@@ -182,9 +129,7 @@ bool OnStepCmd::processCommand(const char* cmd, char* response, long timeOutMs) 
   unsigned long timeout = millis() + (unsigned long)timeOutMs;
   if (noResponse) {
     response[0] = 0;
-    #ifdef ESP32
-      xSemaphoreGive(xMutex);
-    #endif
+    unlock();
     return true;
   } else
   if (shortResponse) {
@@ -192,9 +137,7 @@ bool OnStepCmd::processCommand(const char* cmd, char* response, long timeOutMs) 
       if (SERIAL_ONSTEP.available()) { response[SERIAL_ONSTEP.readBytes(response, 1)] = 0; break; }
     }
     if ((long)(timeout - millis()) <= 0) { DF("WRN: cmd "); D(cmd); DLF(" timed out"); }
-    #ifdef ESP32
-      xSemaphoreGive(xMutex);
-    #endif
+    unlock();
     return (response[0] != 0);
   } else {
     // get full response, '#' terminated
@@ -210,85 +153,9 @@ bool OnStepCmd::processCommand(const char* cmd, char* response, long timeOutMs) 
       }
     }
     if ((long)(timeout - millis()) <= 0) { DF("WRN: cmd \""); D(cmd); DLF("\" timed out"); }
-    #ifdef ESP32
-      xSemaphoreGive(xMutex);
-    #endif
-    return response[strlen(response) - 1] == '#';
-//    return (response[0] != 0);
+    unlock();
+    return b == '#';
   }
-}
-
-bool OnStepCmd::command(const char* command, char* response) {
-  bool success = processCommand(command, response, webTimeout);
-  int l = strlen(response) - 1;
-  if (l >= 0 && response[l] == '#') response[l] = 0;
-  return success;
-}
-
-bool OnStepCmd::commandBlind(const char* command) {
-  char response[80] = "";
-  return processCommand(command, response, webTimeout);
-}
-
-bool OnStepCmd::commandEcho(const char* command) {
-  char response[80] = "";
-  char c[40] = "";
-  sprintf(c, ":EC%s#", command);
-  return processCommand(c, response, webTimeout);
-}
-
-bool OnStepCmd::commandBool(const char* command) {
-  char response[80] = "";
-  bool success = processCommand(command, response, webTimeout);
-  int l = strlen(response) - 1; if (l >= 0 && response[l] == '#') response[l] = 0;
-  if (!success) return false;
-  if (response[1] != 0) return false;
-  if (response[0] == '0') return false; else return true;
-}
-
-char* OnStepCmd::commandString(const char* command) {
-  static char response[80] = "";
-  bool success = processCommand(command, response, webTimeout);
-  int l = strlen(response) - 1;
-  if (l >= 0 && response[l] == '#') response[l] = 0;
-  if (!success) strcpy(response,"?");
-  return response;
-}
-
-char* OnStepCmd::commandErrorToStr(int e) {
-  static char reply[40];
-  strcpy(reply, "Error, ");
-  
-  switch (e) {
-    case CE_NONE: strcpy(reply, L_CE_NONE); break;
-    case CE_0: strcpy(reply, L_CE_0); break;
-    case CE_CMD_UNKNOWN: strcat(reply, L_CE_CMD_UNKNOWN); break;
-    case CE_REPLY_UNKNOWN: strcat(reply, L_CE_REPLY_UNKNOWN); break;
-    case CE_PARAM_RANGE: strcat(reply, L_CE_PARAM_RANGE); break;
-    case CE_PARAM_FORM: strcat(reply, L_CE_PARAM_FORM); break;
-    case CE_ALIGN_FAIL: strcat(reply, L_CE_ALIGN_FAIL); break;
-    case CE_ALIGN_NOT_ACTIVE: strcat(reply, L_CE_ALIGN_NOT_ACTIVE); break;
-    case CE_NOT_PARKED_OR_AT_HOME: strcat(reply, L_CE_NOT_PARKED_OR_AT_HOME); break;
-    case CE_PARKED: strcat(reply, L_CE_PARKED); break;
-    case CE_PARK_FAILED: strcat(reply, L_CE_PARK_FAILED); break;
-    case CE_NOT_PARKED: strcat(reply, L_CE_NOT_PARKED); break;
-    case CE_NO_PARK_POSITION_SET: strcat(reply, L_CE_NO_PARK_POSITION_SET); break;
-    case CE_GOTO_FAIL: strcat(reply, L_CE_GOTO_FAIL); break;
-    case CE_LIBRARY_FULL: strcat(reply, L_CE_LIBRARY_FULL); break;
-    case CE_GOTO_ERR_BELOW_HORIZON: strcat(reply, L_CE_GOTO_ERR_BELOW_HORIZON); break;
-    case CE_GOTO_ERR_ABOVE_OVERHEAD: strcat(reply, L_CE_GOTO_ERR_ABOVE_OVERHEAD); break;
-    case CE_SLEW_ERR_IN_STANDBY: strcat(reply, L_CE_SLEW_ERR_IN_STANDBY); break;
-    case CE_SLEW_ERR_IN_PARK: strcat(reply, L_CE_SLEW_ERR_IN_PARK); break;
-    case CE_GOTO_ERR_GOTO: strcat(reply, L_CE_GOTO_ERR_GOTO); break;
-    case CE_GOTO_ERR_OUTSIDE_LIMITS: strcat(reply, L_CE_GOTO_ERR_OUTSIDE_LIMITS); break;
-    case CE_SLEW_ERR_HARDWARE_FAULT: strcat(reply, L_CE_SLEW_ERR_HARDWARE_FAULT); break;
-    case CE_MOUNT_IN_MOTION: strcat(reply, L_CE_MOUNT_IN_MOTION); break;
-    case CE_GOTO_ERR_UNSPECIFIED: strcat(reply, L_CE_GOTO_ERR_UNSPECIFIED); break;
-    case CE_NULL: strcpy(reply,""); break;
-    default: strcat(reply,L_CE_UNK);
-  }
-
-  return reply;
 }
 
 OnStepCmd onStep;
