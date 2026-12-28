@@ -53,9 +53,21 @@ Everything that is built goes to the folder `build`, which git ignores. The sour
 | `indi_base_link.py` | the optional test of HEMY v2.1 with two INDI drivers |
 | `build.sh` | builds one simulator. `NAME=VALUE` changes a setting of a copy of `Config.h`, for example `./build.sh -o build/quiet HEMY_KIT_QUIET=1` |
 | `sim_core.cpp`, `sim_prefix.h`, `shim/` | the simulator: clock, step pulses, pins, serial ports, FRAM, GPS, motor drivers, and small copies of the Teensy libraries |
-| `web/` | a small test of the command ports of the Smart Web Server |
+| `web/module_sim.cpp`, `web/esp/` | the program of the Wi-Fi module on a Mac, with an imitation of the libraries of the ESP32 |
+| `web/page_tests.py` | the tests of the web page, called by `run_tests.py`: commands, direction buttons, STOP, lost link, passwords, update |
+| `web/sky_check.py` | optional: compares the positions computed by the page with those of astropy. It needs astropy and Node.js |
 
 You can also start the simulator alone and connect KStars to it: `build/new/default --usb 9999`, then a network connection to `127.0.0.1`, port 9999. A wrong option, for example `build/new/default --help`, prints the list of the options. If it starts with an empty memory on a Mac that is very busy, it may show error 15 (settings memory) and refuse the gotos: the clean-up of the memory took too long. Start it again. The control port (9990) gives the true angles of the axes (`pos`), and can move a pin, break a home sensor, reset the board and more.
+
+To see the web page with a simulated mount, start both programs, then open `http://127.0.0.1:8088`:
+
+```
+build/new/default --usb 9999 --wifi 9998
+```
+
+```
+build/new/web-module/module 8088 9998 build/module.nv
+```
 
 ## What it cannot show
 
@@ -63,5 +75,5 @@ You can also start the simulator alone and connect KStars to it: `build/new/defa
 - The timing of the real processor. The simulated firmware runs on a much faster computer with a virtual clock, interrupts never collide, and the USB, SPI and I2C drivers of the Teensy are replaced.
 - Real home sensors. The simulated ones are perfect, or swapped, or dead: a loose contact that comes and goes, or a slipping flag, is not tested.
 - The link to the Polar Base Light (`HEMY_V21`): the pins, the levels, the crossbar and the FlexIO of the chip, the noise on the wires. The simulator only knows which pins the firmware asks for, the speed of the line and the size of the buffers.
-- The real GPS, the Wi-Fi module and the hand controller. The Smart Web Server is only tested for its command ports, with an imitation of the Wi-Fi library.
+- The real GPS, the Wi-Fi module and the hand controller. The program of the module runs with an imitation of its libraries: neither the radio, nor its memory, nor its speed are tested. The tests send the same messages as the page, but they do not open a browser.
 - Faults that nobody thought of: each test looks at one situation.

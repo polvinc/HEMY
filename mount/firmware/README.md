@@ -169,7 +169,7 @@ A target that has passed the meridian is reached from the other side of the moun
 ### Home position and direction of the axes
 
 1. Put the mount in its home position: the telescope above the mount, pointing at the celestial pole. RA does not turn by hand: see point 6 of the [first power-up](../first-night.md#first-power-up).
-2. If a telescope is fitted, hold it. Send `:hF#`, or click **Home (Reset)** on the web page. There is no answer. This also switches the motors off.
+2. If a telescope is fitted, hold it. Send `:hF#`, or use **Home (Reset)** on the web page: tab **Move**, *Park and home positions*. There is no answer. This also switches the motors off.
 3. Start tracking with `:Te#`. This switches the motors on. To stop tracking, send `:Td#`. Each command answers `1`. `:Te#` answers `0` while the date and time are unknown.
 4. Move each axis slowly with the direction buttons ([which direction is right](../first-night.md#first-power-up), point 8). If RA turns the wrong way, change `AXIS1_REVERSE` to `ON` in `Config.h`. For DEC, change `AXIS2_REVERSE`. Then flash again.
 
@@ -201,29 +201,56 @@ You need a USB to serial adapter **with 3.3 V logic and supply**, for example an
 
 2. In the Boards Manager, search for `esp32` by Espressif and install version **3.3.0**, the one that was checked.
 3. In the folder `SmartWebServer`, open `SmartWebServer.ino`. No extra library is needed.
-4. **Change the password.** Open the `Extended.config.h` tab. Replace `password` in the `AP_PASSWORD` line by your own, with 8 characters or more. Do the same in the `PASSWORD_DEFAULT` line, which protects the network page. These values are read at the first flash only. Later, change them on the **Network** page.
-5. On Linux only: in `src/pinmaps`, rename `Pins.Esp32c3.h` to `Pins.Esp32C3.h`. Otherwise the file is not found.
-6. Choose **Tools > Board > esp32 > ESP32C3 Dev Module**. Leave the other options at their default values.
-7. Put the module on the adapter. Hold the **BOOT** button of the adapter while you connect it to the computer, then release it. The module itself has no button. If the adapter has none either, connect pin IO9 of the module to GND while you plug the adapter in.
-8. Choose the port of the adapter and click **Upload**. The program uses 98 % of the available space: this is normal.
-9. Disconnect everything. Fit the module on the main board, as shown in the [wiring guide](../wiring.md#fit-the-modules).
+4. **Change the passwords.** Open the `Extended.config.h` tab. Replace `password` in the `AP_PASSWORD` line by your own, with 8 characters or more: it is the key of the Wi-Fi network. Do the same in the `PASSWORD_DEFAULT` line: it protects the settings of the module. These values are read at the first flash only. Later, change them on the web page: **Settings > Wi-Fi**.
+5. Choose **Tools > Board > esp32 > ESP32C3 Dev Module**. Leave the other options at their default values.
+6. Put the module on the adapter. Hold the **BOOT** button of the adapter while you connect it to the computer, then release it. The module itself has no button. If the adapter has none either, connect pin IO9 of the module to GND while you plug the adapter in.
+7. Choose the port of the adapter and click **Upload**. The program uses 92 % of the available space: this is normal.
+8. Disconnect everything. Fit the module on the main board, as shown in the [wiring guide](../wiring.md#fit-the-modules).
 
-To connect:
+### Connect
 
 1. Switch the mount on and wait about 30 seconds.
-2. On your phone or computer, join the Wi-Fi network **HEMY-SWS** with your password.
+2. On your phone or computer, join the Wi-Fi network **HEMY-SWS** with your password. A phone may say that this network has no Internet: stay connected.
 3. Open `http://192.168.0.1` in a web browser.
-4. For programs that connect by network, use the address `192.168.0.1` and a port from 9996 to 9999.
+4. The first time, open **Settings > Place and time**: paste the coordinates of your place, then send the time of the device. With the GPS, the mount finds both by itself, outside.
 
-HEMY settings of the Smart Web Server:
+For programs that connect by network, use the address `192.168.0.1` and a port from 9996 to 9999. The page and one program can work at the same time.
+
+### The web page
+
+It is made for HEMY, in English and in French, for a phone, a tablet or a computer. It needs no Internet: the stars and the objects are in the module.
+
+| Tab | What you do there |
+|---|---|
+| **Move** | Direction buttons and their speed, tracking, park and home, goto to typed coordinates, meridian flip |
+| **Sky** | A map of the sky, with the place where the telescope points. Touch an object to see its height during the night, then go there |
+| **Objects** | Search among the planets, the bright stars and the Messier, Caldwell, NGC and IC objects of the module. Your own list stays in the mount |
+| **Align** | Alignment on 1 to 9 stars, error of the polar axis, periodic error (PEC) |
+| **Settings** | Place and time, speeds, limits, backlash, night colours, Wi-Fi, commands, update of the module |
+
+- **STOP** is always on the screen. The key **Escape** does the same on a computer.
+- The mount moves only while you hold a direction button. If the phone loses the Wi-Fi during this, the module stops the movement after about one second.
+- For the polar axis, align on six stars. With three or four, the measured error can be wrong by several minutes of arc (simulated).
+- The mount takes up to 4 seconds to read your own list of objects, and it does not hear STOP during this time. So the page reads this list only while the mount is still.
+
+> [!NOTE]
+> The page ran in a browser with a [simulated mount](tests/README.md) and an imitation of the module. It has **never run on a real module**. For the first test, take the telescope off, try **STOP** and the four direction buttons, and keep a hand on the switch of the supply.
+
+### Update the module by Wi-Fi
+
+Once this page is in the module, you no longer need the adapter.
+
+1. In the Arduino IDE, do steps 1 to 5 above, then **Sketch > Export Compiled Binary**.
+2. On the web page, open **Settings > Update of the module**. Choose the file `SmartWebServer.ino.bin`, in the folder `build` of the sketch, and click **Update**.
+3. Keep the 12 V on until the page is back. If the new program does not start, the module goes back to the old one.
+
+### Settings of the module
 
 | Setting | Value | Meaning |
 |---|---|---|
 | `HOST_NAME` | `HEMY-SWS` | Name of the Wi-Fi network |
-| `OPERATIONAL_MODE` | `WIFI` | Wi-Fi, not a cable |
+| `OPERATIONAL_MODE` | `WIFI` | Wi-Fi, not a cable. The page works only with Wi-Fi |
 | `SERIAL_BAUD_DEFAULT` and `SERIAL_BAUD` | 9600 and 115200 | The link with the Teensy starts at 9600 baud, then goes to 115200 |
-| `BLE_GAMEPAD` | `OFF` | Bluetooth is not used |
-| `AXIS1_ENCODER` and `AXIS2_ENCODER` | `OFF` | No encoders |
 
 **Flashing through the main board:** OnStepX has a command for this (`:ESPFLASH#`), made for another module, the ESP8266. It is switched off in the HEMY settings. Whether it works with the T-01 C3 is to be confirmed.
 
@@ -257,6 +284,7 @@ At start-up, the red LED shows the most serious problem. It flashes, pauses, the
 | A motor stalls during a slew | Reduce the speed with `:SX93,4#`. Check the belt tension, the balance and the load |
 | The Wi-Fi network HEMY-SWS does not appear | Has the module been flashed? Is it fitted the right way round? |
 | The web page opens but shows no mount | The module does not talk to the Teensy. Check that `:GVP#` works by USB, then refit the module |
+| The page asks for a password that you have forgotten | Flash the module again with the adapter, and choose **Tools > Erase All Flash Before Sketch Upload > Enabled**. It then takes the passwords of `Extended.config.h` |
 
 Still stuck? Ask in the [Discussions](https://github.com/polvinc/HEMY/discussions) or on the [Discord server](https://discord.gg/SYYkTSaXZt).
 
@@ -392,8 +420,8 @@ This repository contains no hand controller for v2.0, neither a board nor a prog
 | Program | Runs on | Role | Folder |
 |---|---|---|---|
 | [OnStepX](https://github.com/hjd1964/OnStepX) 10.25i | Teensy, on the main board | Controls the mount | [OnStepX](OnStepX) |
-| Smart Web Server 2.08r | LilyGO T-01 C3 Wi-Fi module | Web page and Wi-Fi link (optional) | [SmartWebServer](SmartWebServer) |
+| Smart Web Server 2.08r, with the page of HEMY | LilyGO T-01 C3 Wi-Fi module | Web page and Wi-Fi link (optional) | [SmartWebServer](SmartWebServer) |
 
-Both are free software written by Howard Dutton, under the GPL version 3. The [OnStep wiki](https://groups.io/g/onstep/wiki/home) gives more detail.
+Both are free software written by Howard Dutton, under the GPL version 3. The web page and the program that serves it were rewritten for HEMY: see [what changed](SmartWebServer/README.md). The [OnStep wiki](https://groups.io/g/onstep/wiki/home) gives more detail.
 
 **What was checked,** in December 2026: both programs compile from clean copies of this repository, with the versions given on this page. The firmware also ran in a [simulator](tests/README.md), with the real drivers of KStars 3.8.6.

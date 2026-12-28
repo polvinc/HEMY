@@ -1,0 +1,90 @@
+# Lines of the constellations, drawn for HEMY. One line per constellation: letters of the stars, "|" starts a new stroke.
+# "alp.Peg" is a star of another constellation. make_sky.py checks that every star exists and that no segment is absurdly long.
+And: alp del bet gam | bet mu nu | del eps zet eta
+Ant: alp eps
+Aps: alp gam bet
+Aqr: eps bet alp gam zet eta | alp the lam tau del | lam phi
+Aql: alp bet the | alp gam | alp del lam | del zet eps | del eta the
+Ara: alp bet gam del | bet zet eps1 alp | zet eta
+Ari: alp bet gam | alp 41
+Aur: alp bet the iot eta alp | bet del alp | the bet.Tau iot
+Boo: alp eps del bet gam rho alp eta | alp zet
+Cae: alp bet
+Cam: alp bet 7 | alp gam
+Cnc: alp del bet | del gam iot
+CVn: alp bet
+CMa: alp bet nu2 | alp iot gam | alp omi2 del eta | del sig eps | del omi1 eps
+CMi: alp bet
+Cap: alp bet psi ome zet del gam iot the alp
+Car: alp chi eps iot the bet ome the | alp ups
+Cas: bet alp gam del eps
+Cen: alp bet eps zet mu nu the | nu eta | zet gam del | eps gam | the iot
+Cep: alp bet gam iot zet del eps alp | bet iot
+Cet: alp gam del omi zet tau bet iot eta the zet | gam nu xi2 mu lam alp
+Cha: alp gam bet del2
+Cir: bet alp gam
+Col: eps alp bet gam del | bet eta
+Com: alp bet gam
+CrA: gam alp bet del
+CrB: the bet alp gam del eps iot
+Crv: alp eps gam del bet eps
+Crt: alp bet gam del alp | del eps the | gam zet eta
+Cru: alp gam | bet del
+Cyg: alp gam eta bet1 | eps gam del iot kap | eps zet
+Del: eps bet alp gam2 del bet
+Dor: gam alp bet del
+Dra: gam bet nu xi gam | xi del eps chi zet eta the iot alp kap lam
+Equ: alp del gam
+Eri: bet ome mu nu omi1 gam pi del eps eta | gam tau4 tau6 | alp chi phi kap iot the
+For: alp bet
+Gem: alp tau eps mu eta | eps nu | alp bet ups del zet gam | del lam xi | bet kap
+Gru: gam lam mu1 del1 bet eps zet | del1 alp bet
+Her: alp bet zet eps pi eta zet | bet gam | pi rho the | eta sig tau phi | eps del lam mu xi
+Hor: alp iot
+Hya: del sig eta rho eps zet the iot alp ups1 lam mu nu xi bet gam pi | eps del
+Hyi: alp bet gam alp
+Ind: alp the bet | alp del
+Lac: alp bet | alp 5 2 6 1
+Leo: alp eta gam zet mu eps | gam del bet the alp | the del
+LMi: bet 46 | bet 21 10
+Lep: alp bet gam del alp | alp mu eps bet | alp zet eta | mu lam | mu kap
+Lib: alp bet gam | alp sig ups tau
+Lup: alp bet del gam eps | gam eta | del phi1 chi | alp zet
+Lyn: alp 38 31 21 15 2
+Lyr: alp zet1 bet gam del2 zet1 | alp eps1
+Men: alp gam
+Mic: alp gam eps
+Mon: bet gam | bet del zet alp | del 18 13
+Mus: alp bet del gam alp | alp eps lam
+Nor: gam2 eps eta
+Oct: bet del nu bet
+Oph: alp bet gam nu | alp kap del eps ups zet eta | kap zet | bet eta the | gam
+Ori: alp gam del bet | alp zet kap | del eps zet | alp lam gam | alp mu xi | gam pi3 | pi1 pi2 pi3 pi4 pi5 pi6 | bet kap
+Pav: alp bet gam | bet del eps | del pi eta | del lam
+Peg: alp bet alp.And gam alp zet the eps | bet eta pi2 | bet mu lam iot kap
+Per: alp gam eta | alp del eps xi zet omi | alp kap bet rho | gam tau eta | eps bet
+Phe: alp bet gam del zet bet eps alp | alp kap
+Pic: alp gam bet
+PsA: alp eps mu bet gam del alp
+Psc: gam kap lam iot the gam | iot ome del eps zet mu nu alp omi eta rho phi tau
+Pup: zet pi nu | zet rho xi | zet sig tau nu
+Pyx: bet alp gam
+Ret: alp bet del eps alp
+Scl: alp iot del gam bet
+Sco: alp sig del bet1 nu | del pi rho | alp tau eps mu1 zet2 eta the iot1 kap lam ups
+Sct: alp bet | alp gam
+Ser: bet gam kap iot bet del alp eps mu | mu nu xi eta the1
+Sex: alp gam | alp bet
+Sge: gam del alp | del bet
+Sgr: gam2 del eps gam2 | del lam phi zet eps | phi sig tau zet | lam mu1 | sig omi pi
+Tau: alp the2 gam del1 eps bet | alp zet | gam lam xi omi | lam nu
+Tel: alp zet | alp eps
+Tri: alp bet gam alp
+TrA: alp bet gam alp
+Tuc: alp gam bet1 zet eps gam
+UMa: alp bet gam del alp | del eps zet eta | bet ups the iot | the kap | ups omi 23 alp | gam chi psi mu lam | chi nu
+UMi: alp del eps zet bet gam eta zet
+Vel: gam2 del kap phi mu lam gam2 | kap phi
+Vir: alp gam eta bet nu omi eta | gam del eps | del zet alp | zet tau | alp the | alp iot mu
+Vol: alp bet eps del gam2 eps alp
+Vul: alp 12

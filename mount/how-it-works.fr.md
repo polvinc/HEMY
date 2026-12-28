@@ -93,7 +93,7 @@ Le programme du processeur s'appelle OnStepX. Il transforme « va vers cette ét
 ## 7. Deux choses qui surprennent
 
 - **Rien ne bouge tant que la date et l'heure ne sont pas connues.** Elles viennent du GPS ou de votre application. C'est une sécurité, pas une panne.
-- **Aucun capteur ne trouve la position de départ.** Avant de commencer, vous placez le télescope au-dessus de la monture, vers le pôle, puis vous dites à la monture qu'elle y est : **Home (Reset)** dans sa page web, ou la commande `:hF#` par USB. La monture garde sa dernière position en mémoire, mais cette mémoire est fausse si quelqu'un tourne un axe à la main.
+- **Aucun capteur ne trouve la position de départ.** Avant de commencer, vous placez le télescope au-dessus de la monture, vers le pôle, puis vous dites à la monture qu'elle y est : **La monture est au départ** dans sa page web (**Home (Reset)** en anglais), ou la commande `:hF#` par USB. La monture garde sa dernière position en mémoire, mais cette mémoire est fausse si quelqu'un tourne un axe à la main.
 
 ## 8. Toutes les pièces
 

@@ -29,7 +29,7 @@ Two small optical sensors, one per axis. When you click **Find Home** on its web
 **Next:** [order the parts](order.md). Then [build it](build.md) and [use it](use.md).
 
 > [!WARNING]
-> **Homing turns both axes at the same time, and the firmware ignores the limits while it does so.** Before each homing, look at the path of the tube, and keep a finger on **Stop!**.
+> **Homing turns both axes at the same time, and the firmware ignores the limits while it does so.** Before each homing, look at the path of the tube, and keep a finger on **STOP**.
 
 <!-- same: payload -->
 **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.

@@ -1,9 +1,6 @@
 // Common includes
 #pragma once
 
-// enable lib support for the command and web servers
-#define WEB_SERVER ON
-
 #include <Arduino.h>
 
 #include "lib/Macros.h"
@@ -17,5 +14,4 @@
 
 #include "pinmaps/Models.h"
 
-#include "libApp/status/Version.h"
-#include "libApp/status/State.h"
+#include "web/Version.h"

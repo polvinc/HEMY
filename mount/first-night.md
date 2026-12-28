@@ -25,7 +25,7 @@ Do it twice, **without a telescope**:
 5. Send `:GX97#` to read the slew speed. The answer must be `2.0#` (degrees per second). If not, an older value is still in memory: send `:SX93,3#`, then check again.
 6. Put the mount in its **home position:** saddle above the mount, its groove pointing at the celestial pole.
    - DEC turns by hand. **RA does not: its brake is closed.** If RA is not in place, start tracking (point 7) and bring it there with the direction buttons.
-   - Then click **Home (Reset)** in the OnStep web page, or send `:hF#`. This also switches the motors off.
+   - Then use **Home (Reset)** on the web page (tab **Move**, *Park and home positions*), or send `:hF#`. This also switches the motors off.
 7. Start tracking: in your program, on the web page, or with `:Te#`. It does not start by itself. This switches the motors on, and you should hear the RA brake release. Before that, the direction buttons do nothing.
 8. Move RA slowly in both directions, then DEC.
    - The right axis must move, and stop when you release the button.

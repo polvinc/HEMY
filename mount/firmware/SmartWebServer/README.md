@@ -1,21 +1,34 @@
-# OnStep Smart Web Server
-This is the WiFi and Ethernet web server for OnStep, it is also sometimes referred to as the "SWS".
-The SWS enables OnStep to be controlled from a website and/or by passing commands over IP.
-The SWS is known to work from personal computers (using a web browser, ASCOM, or INDI), phones (Android and iOS), tablets, and the wireless Smart Hand Controller.
+# Smart Web Server, version for HEMY
 
-# Optionally, the SWS can also provide:
-Support for encoders where it integrates tightly with OnStep; or if not using Encoders, OnStepX can use those four connections (pins) as general purpose I/O.
-There is also support for using the "ACGAM R1 Bluetooth 4.0 Wireless Gamepad" over Bluetooth LE which you can read about here:
-https://onstep.groups.io/g/main/wiki/26762
+This program runs on the Wi-Fi module of HEMY, a LilyGO T-01 C3 (ESP32-C3). It gives the mount a web page and four network ports for astronomy programs. How to flash it and use it: [firmware guide](../README.md#wi-fi-module).
 
-# Flashing The Smart Web Server
-The exact flashing procedure depends on which device you will be using.  You can find instructions for setting up the SWS in its Wiki here:
-https://onstep.groups.io/g/main/wiki/26881
+It comes from the [Smart Web Server](https://github.com/hjd1964/SmartWebServer) 2.08r of Howard Dutton, for OnStep.
 
-# License
-The Smart Web Server is open source free software, licensed under the GPL.
+## What HEMY changed (December 2026)
 
-See the [LICENSE](./LICENSE) file.
+- **The web page is new,** made for this mount. It replaces all the old pages.
+- **The program that serves it is new:** [`src/web`](src/web). It keeps a copy of the state of the mount and sends only what changes, through one permanent link (WebSocket). STOP goes before all other commands.
+- **Removed,** because HEMY does not use them: pages for focusers, rotators, encoders and auxiliary outputs, Bluetooth gamepad, languages other than English and French. The motor settings are not on the page: they are in `Config.h` of OnStepX.
+- **Kept:** the four command ports (9996 to 9999), the link with OnStepX, the pin maps.
+- It compiles for the ESP32-C3 only. For another module or a cable network, use the original program.
 
-# Primary Author
-[Howard Dutton](http://www.stellarjourney.com)
+## Change the page
+
+The page is in the folder [`web`](web): plain HTML, CSS and JavaScript, no library. After each change:
+
+```
+python3 web/build.py
+```
+
+This puts the page into `src/web/assets`, as compressed files. Then compile as usual. Python 3 is enough. `web/make_sky.py` makes the list of stars and objects again: you need it only to change this list.
+
+## Data
+
+- Stars: Hipparcos and Tycho-2 (ESA), as packed by KStars.
+- Objects: [OpenNGC](https://github.com/mattiaverga/OpenNGC) by Mattia Verga, licence CC BY-SA 4.0. The file `web/sky.bin` holds a selection of it, under the same licence.
+- Planets: VSOP87 (Bretagnon and Francou). Moon: ELP-2000/82 (Chapront). Method of J. Meeus.
+- Lines of the constellations: drawn for HEMY.
+
+## Licence
+
+Free software under the GPL version 3, like the original: see [LICENSE](LICENSE). Primary author: [Howard Dutton](http://www.stellarjourney.com).
