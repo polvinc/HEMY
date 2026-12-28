@@ -72,7 +72,7 @@ class HardwareSerial : public Stream {
 };
 void setup();
 void loop();
-inline HardwareSerial Serial, Serial1;
+inline HardwareSerial Serial, Serial1, Serial2;  // Serial2: the line through the mount, builds with HEMY_LINK only
 
 inline uint64_t g_us = 0;
 void boardTime();  // the test lets the outside world follow the clock

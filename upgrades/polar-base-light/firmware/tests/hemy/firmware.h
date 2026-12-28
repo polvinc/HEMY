@@ -18,9 +18,13 @@ inline void startBoard() {
     lineBuffer = "";
     ninaTcpClient = WiFiClient();
     ninaTcpLine = "";
+#if HEMY_LINK
+    linkLine = "";
+#endif
   }
   first = false;
   Serial.in.clear(); Serial.out.clear(); Serial1.in.clear();
+  Serial2.in.clear(); Serial2.out.clear();
   Serial1.onWrite = driverLine;
   g_tcp = FakeLink();
   g_pin[kEnable] = 1;

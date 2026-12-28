@@ -29,6 +29,8 @@ You need [PlatformIO](https://platformio.org/install/cli) and a USB-B cable. **R
    pio run -e hemy_light_e4_v10 -t upload
    ```
 
+   The two other builds, `hemy_light_e4_v13_link` and `hemy_light_e4_v10_link`, are only for a mount HEMY v2.1 that carries the line of the computer. They add a second serial port on the microSD socket. USB and Wi-Fi stay as they are.
+
 4. Open the serial terminal at 115200 baud (`pio device monitor`). After a restart the board writes its name, version 2.4.0, and one line with the name of its Wi-Fi network. Type `$BASE?wifi` to read the key.
 
 ## The page of the base
@@ -144,7 +146,7 @@ pio pkg install -e hemy_light_e4_v13
 ./tests/run_tests.sh
 ```
 
-It runs the 225 tests of OAPA, the tests of our rules, a comparison with the [3D model](../cad/params.py), and the **whole firmware on a simulated board**: motors, dead zone, drivers, power cuts, network. [`check_geometry.py`](tests/check_geometry.py) calculates the base a second time from numbers of its own, and compares them with the 3D model.
+It runs the 225 tests of OAPA, the tests of our rules, a comparison with the [3D model](../cad/params.py), and the **whole firmware on a simulated board**: motors, dead zone, drivers, power cuts, network. The builds `_link` pass the same tests, and some of their own. [`check_geometry.py`](tests/check_geometry.py) calculates the base a second time from numbers of its own, and compares them with the 3D model.
 
 With KStars installed, this one adds its real driver. It does not touch your settings:
 

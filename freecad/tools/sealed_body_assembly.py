@@ -1,92 +1,97 @@
-"""Complete file of the mount v2.0 in the sealed body. The sealed body is drawn and checked in 3D, never built, never tested.
+"""Complete files of HEMY v2.1: the mount in the sealed body, with its cables. Drawn and checked in 3D, never built, never tested.
 
-  T=300 ./fc.sh $PWD/sealed_body_assembly.py                the groups in assemblies/sealed-body, then the complete file
-  LOT=se T=200 ./gui.sh $PWD/sealed_body_assembly.py        in a window, which closes by itself: colours of the groups
-  LOT=haut T=200 ./gui.sh $PWD/sealed_body_assembly.py      in a window, which closes by itself: colours of the complete file
-  CHECK=places|axes|step T=300 ./fc.sh $PWD/sealed_body_assembly.py      parts and places against sealed_body.py and what is off; both axes; solids of a STEP export
+  T=400 fc.sh sealed_body_assembly.py                      the groups in assemblies/hemy-v2.1, then the two complete files:
+                                                           "HEMY v2.1 - NOT BUILT" (home position, on its Vixen plate, axes that turn with the mouse)
+                                                           "HEMY v2.1 on the Polar Base Light - NOT BUILT" (48 degrees, motors, table "Settings" with latitude, azimuth, RA and DEC)
+  ONLY=v_ring,v21 T=200 fc.sh sealed_body_assembly.py      only these groups or files (v21, all)
+  LOT=pieces | se | haut T=200 gui.sh sealed_body_assembly.py      in a window, which closes by itself: colours of the library and of the cables, of the groups, of the two complete files. In this order
+  CHECK=places | base | axes | step T=300 fc.sh sealed_body_assembly.py      parts and places against sealed_body.py and what is off; the same on the base; both axes; solids of a STEP export
 
-It uses monter.py and couleurs.py as they are, and adds to monture.py, in memory only, what is described below. No other file of the project changes.
-The new parts and the places of the parts that move come from sealed_body.py: after a change there, run this script again."""
-import os, sys, zipfile, re, math
+It uses monter.py and couleurs.py as they are, and adds to monture.py, in memory only, what is described below. The files of the kits and of the mount v2.0 do not change.
+Parts and places come from sealed_body.py, the cables from sealed_body_cables.py: after a change there, run this script again, colours included.
+The first sealed body (commit 956c757) had its own complete file and its groups in assemblies/sealed-body: this script does not touch them any more."""
+import os, sys, zipfile, re, math, json
 HERE = os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 import FreeCAD as App, monture as m, codes
-NAME = 'HEMY v2.0 in the sealed body - NOT BUILT'
-NEVER = 'HEMY upgrade: study, drawn and checked in 3D, never built or tested'
-ALU, SEAL, BLACK, CLEAR, PRINT = (.80, .82, .84), (.85, .12, .10), (.10, .10, .11), (.93, .93, .90), (.80, .70, .52)      # natural aluminium, seals red, connectors black, GPS window, 3D prints sand
+NAME, ONBASE = 'HEMY v2.1 - NOT BUILT', 'HEMY v2.1 on the Polar Base Light - NOT BUILT'; FILES = {'v21': NAME, 'all': ONBASE}; FOLDER = 'assemblies/hemy-v2.1/'
+NEVER = 'HEMY v2.1: study, drawn and checked in 3D, never built or tested'
+GRAY, RED, ALU, CLEAR, PRINT = (.20, .21, .23), (.70, .08, .10), (.80, .82, .84), (.93, .93, .90), (.80, .70, .52)      # choice of the owner: ring, saddle and flange dark gray, rear plate red, doors natural. 3D prints sand
+COLOURS = {'SB-01': GRAY, 'SB-02': GRAY, 'SB-03': GRAY, 'SB-04': RED, 'SB-05': ALU, 'SB-09': CLEAR, 'SB-10': GRAY, 'SB-11': GRAY}
 os.environ['KIT_DONE'] = '1'; import sealed_body as w
 rows = lambda P: [list(P.Matrix.A[4 * i:4 * i + 4]) for i in range(3)]
 
 # ---- parts of the body: the made ones, then the bought ones (their file is a library: one object for each)
-MADE = [c for c in codes.PIECES if c.startswith('SB-') and c != 'SB-12']      # SB-12 is not on the mount: only for a saddle without drawer
+GONE = ('SB-12', 'SB-14', 'SB-15', 'SB-16')      # parts of the first sealed body
+MADE = [c for c in codes.PIECES if c.startswith('SB-') and c not in GONE]
 KEY = {c: c for c in MADE}; KEY['SB-02'] = 'SB_A02'      # monter.py hangs the DEC pivot on the part that has "A02" in its name: SB-02 takes the place of A02
 for c in MADE: m.PK[KEY[c]] = (codes.fichier(c), 'plaque')
 LIB = codes.commerce('SB'); BOUGHT = {n: (note, col, [rows(p) for _, p in P]) for n, _, note, col, P in w.achetes()}
-def colour(label):
-    if re.search('O-ring|V-ring|Sealing washer|Silicone', label): return SEAL
-    if re.search('connector|Bent plug|MOUNT plug|Vent', label): return BLACK
-    return CLEAR if label.startswith('SB-09') else PRINT if re.match('SB-1[3-8]', label) else BOUGHT[label][1] if label in BOUGHT else ALU
 def names():
     """label of a bought part -> name of its object in the library"""
     with zipfile.ZipFile(m.RACINE + LIB + '.FCStd') as z: t = z.read('Document.xml').decode()
     return dict((l, n) for n, l in re.findall(r'<Object name="(\w+)"[^>]*>(?:(?!</Object>).)*?<Property name="Label"[^>]*>\s*<String value="([^"]*)"', t[t.index('<ObjectData'):], re.S))
 _names = names(); _fichier = m.fichier
 m.fichier = lambda k: (LIB, _names[k]) if k in BOUGHT else _fichier(k)
+# ---- cables, made by sealed_body_cables.py
+CABLES = 'parts/cables/Cables v2.1'; DATA = {c['key']: c for c in json.load(open(HERE + '/json/cables-v2.1.json', encoding='utf-8'))}
+for k, c in DATA.items(): m.CABLE['21:' + k] = (CABLES, 'cable_' + k, c['label'], c['note'])
+m.CAB += (CABLES,)
 
 # ---- groups. RULE of monture.py: a group belongs to one product only and turns with one body only
 _se = m.se; KIT = w.kits()      # before m.se is replaced: kits() reads it
 def se():
     S = _se(); pos = lambda M: [r[3] for r in M]; near = lambda q, L: any(math.dist(q, x) < .1 for x in L); times = lambda t, n: re.sub(r'\(×\d+\)', f'(×{n})', t)
-    def keep(k, new, label, note, out=(), off={}, move={}):
-        """a group of the mount v2.0. out = parts and screws that are gone (keys); off = key of a screw -> (test of its place, number expected): only those are gone; move = key -> new place"""
-        s = S[k]; have = {p[0] for p in s['parts'] + s['vis']}; bad = [q for q in (*out, *off, *move) if q not in have]; assert not bad, bad
+    def add(k, label, note, parts, screws=(), sub=()): S[k] = dict(file=FOLDER + codes.simple(label), label=label, note=note, parts=parts, vis=list(screws), sub=list(sub), prod='sealed')
+    def drive(k, out, off):
+        """parts and screws of a drive of the mount v2.0. out = keys that are gone; off = key of a screw -> (test of its place, number expected): only those are gone"""
+        s = S[k]; have = {p[0] for p in s['parts'] + s['vis']}; assert not [q for q in (*out, *off) if q not in have]
         def screws(p):
             if p[0] not in off: return p
             test, n = off[p[0]]; L = [M for M in p[2] if not test(pos(M))]; assert len(p[2]) - len(L) == n, (p[1], len(p[2]), len(L)); return p[0], times(p[1], len(L)), L
-        go = lambda k, L: [m.mul(rows(move[k]), M) for M in L] if k in move else L
-        S[new] = dict(s, file='assemblies/sealed-body/' + codes.simple(label), label=label, note=note, prod='sealed', parts=[(a, b, go(a, L)) for a, b, L in s['parts'] if a not in out], vis=[(q[0], q[1], go(q[0], q[2])) for q in (screws(p) for p in s['vis'] if p[0] not in out)])
-    kit = lambda g, *K: [(k, l, [rows(p) for p in P]) for x in K for G, k, l, _, P in KIT if (G, k) == (g, x)]      # parts of the Power kit and of the Saddle kit, at their place in the sealed body
-    long_ra = [q[:2] for q in w.M3[:3]]; long_dec = [q[:2] for q in w.M3D[:1]]
-    keep('ra', 'sm_ra', 'RA drive and brake, on the sealed body', 'As on the mount. The three M3x35 are cut to 32 and come from inside, without nuts: they are with the ring', ('s15',), {'s10': (lambda q: near(q[:2], long_ra), 3)})
-    keep('dec', 'sm_dec', 'DEC drive, on the sealed body', 'As on the mount. The M3x35 is cut to 32 and comes from inside, without a nut: it is with the ring', ('s15',), {'s10': (lambda q: near(q[1:], long_dec), 1)})
-    keep('elec', 'sm_elec', 'Electronics, at their new place', 'The board PCB01 is on the rear plate, the GPS antenna under its window, the Wi-Fi antenna on the rear plate', ('B02', 'c13', 's17', 's11', 's10'), move={'pcb01': w.BOARD, 'B03': w.GPS_MOVE, 'gps': w.GPS_MOVE, 'sma': w.WIFI, 'wifi': w.WIFI2})
-    keep('usb', 'sm_usb', 'USB adapter, at its new place', 'On the third post of the main board, as on the mount', move={'pcb09': w.BOARD, 'c23': w.BOARD, 's17': w.BOARD})
+        return [p for p in s['parts'] if p[0] not in out], [screws(p) for p in s['vis'] if p[0] not in out], s['sub']
+    kit = lambda g, *K: [(k, l, [rows(p) for p in P]) for x in K for G, k, l, _, P in KIT if (G, k) == (g, x)]      # parts of the kits, at their place in the sealed body
     def made(c, n='', i=None): L = [rows(p) for _, _, p in w.PLACE.get(c, [('', '', App.Placement())])]; return KEY[c], codes.label(c) + n, L if i is None else L[i:i + 1]
     def buy(k, n='', test=lambda q: True): L = [M for M in BOUGHT[k][2] if test(pos(M))]; assert L, k; return k, k + (f' (×{len(L)})' if len(L) > 1 else '') + n, L
-    def add(k, label, note, parts, screws=()): S[k] = dict(file='assemblies/sealed-body/' + codes.simple(label), label=label, note=note, parts=parts, vis=list(screws), sub=[], prod='sealed')
-    handle = lambda q: w.XA < q[0] < w.XB; T = 'Sealed body - '      # the ring screws are in the two end plates, outside XA and XB
-    cradle = lambda q: near(q[:2], w.CRADLE)
-    add('sm_foot', 'Foot, on the new flange', 'Fixed. The output flange of the reducer is turned by 18 degrees, as with the Power kit', kit('foot_k', 'red_sortie') + kit('vixen', 'vixen'), kit('foot_k', 's06') + kit('vixen', 'm5x12'))
-    add('sm_saddle', 'Clamps and knobs, on the new saddle', 'Turns in DEC. The output flange of the reducer is turned by 18 degrees, as with the Saddle kit', kit('saddle_k', 'red_sortie', 'A10', 'molette', 'c22'), kit('saddle_k', 's06'))
-    add('sb_foot', T + 'output flange, V-ring', 'Fixed. SB-11 is the flange PW-01 of the Power kit, turned over, with a collar for the V-ring', [made('SB-11'), buy('SB V-ring V-80A RA')])
-    add('sb_inlet', T + '12 V inlet of the flange', 'Fixed. XT60 inlet and fuse F3 of the Power kit, reached from below. The tube PW-02 carries the wires through the RA shaft', [made('SB-13'), made('SB-14'), made('SB-15'), made('SB-16')] + kit('pw_flange', 'passe', 'xt60', 'fiche', 'cf3', 'f3') + [buy('SB Silicone cork RA')],
-        kit('pw_flange', 'm3x6f', 'm3x8f', 'm2x12') + [buy('SB Screw M3x16', ' - inlet fuse box'), buy('SB Washer M3 fuse box')])
-    add('sb_ring', T + 'ring of four plates', 'Turns in RA. Rebates locate the four plates, no corner cubes', [made('SB-01'), made('SB-02'), made('SB-03'), made('SB-04')],
-        [buy('SB Screw M4x12', ' - ring', lambda q: not handle(q)), buy('SB Screw M3x35 cut to 32', ' - reducers and brake, from inside'), buy('SB Vent M12x1.5'), buy('SB Drain M6')])
-    add('sb_top', T + 'handle, GPS window', 'Turns in RA. The two screws of the handle and those of the GPS bracket come from inside', [made('SB-09'), buy('SB O-ring 38 x 2'), buy('SB Handle 96')],
-        [buy('SB Screw M3x8', ' - GPS window'), buy('SB Washer M3', ' - GPS window'), buy('SB Screw M3x10', ' - GPS bracket', lambda q: abs(q[1]) < w.YR and not cradle(q)), buy('SB Screw M4x12', ' - handle', handle), buy('SB Sealing washer M4', ' - handle')])
-    add('sb_power', T + 'fuse board above the RA motor', 'Turns in RA. Fuse board F1 / F2 of the Power kit on the printed cradle SB-17, fuses toward the door -Y', [made('SB-17')] + kit('pw_fuses', 'cfus', 'f1', 'f2', 'mr30', 'xt30') + [buy('SB MOUNT plug'), buy('SB Insulating sheet')],
-        kit('pw_fuses', 'm3x4', 'ec3') + [buy('SB Screw M3x10', ' - cradle', cradle), buy('SB Washer M3 cradle')])
-    add('sb_conn', T + 'connectors of the rear plate', 'Turns in RA. Simple shapes, depths ESTIMATED: measure the real connectors before SB-04 is ordered', [buy('SB USB-C connector'), buy('SB Power switch 16'), buy('SB Bent plug 5.5 x 2.1'), buy('SB Bent plug USB-C'), buy('SB O-ring 6 x 1')],
-        [buy('SB Washer 6.4 x 12', ' - Wi-Fi'), buy('SB Screw M3x5', ' - main board')])
-    for i, (k, s) in enumerate((('+Y', 1), ('-Y', -1))): add('sb_door_' + 'pm'[i], T + f'door {k}', 'Turns in RA. The two doors are the same part', [made('SB-05', f', side {k}', i), ('SB O-ring 140 x 2', f'SB O-ring 140 x 2 - door {k}', BOUGHT['SB O-ring 140 x 2'][2][i:i + 1])], [buy('SB Screw M3x10', f' - door {k}', lambda q, s=s: q[1] * s > w.YR)])
-    add('sb_saddle', T + 'saddle, V-ring', 'Turns in DEC. SB-10 is the saddle SD-01 of the Saddle kit, with a collar for the V-ring. Its drawer, its boards and its stop plates are those of the kit', [made('SB-10'), buy('SB V-ring V-80A DEC'), made('SB-18')] + kit('sd_saddle', 'tiroir', 'tiroir_c', 'c12v', 'cusb', 'arret') + [buy('SB Silicone ring'), buy('SB Silicone cork DEC')],
-        kit('sd_saddle', 'm3x8f2', 'm3x25', 'm2x8', 'em2', 'm5x16f'))
+    old = lambda g, k, L, n=None: (k, n or next(p[1] for p in S[g]['parts'] + S[g]['vis'] if p[0] == k), [m.mul(rows(q), next(p[2][0] for p in S[g]['parts'] + S[g]['vis'] if p[0] == k)) for q in L])      # a part of the mount v2.0 at its new places
+    cable = lambda *K: [('21:' + k, DATA[k]['label'], [m.UN]) for k in K]
+    long_ra = [q[:2] for q in w.M3[:3]]; long_dec = [q[:2] for q in w.M3D[:1]]; handle = lambda q: w.XA < q[0] < w.XB; cradle = lambda q: near(q[:2], w.CRADLE); ra = lambda q: q[2] < 45      # the ring screws are in the two end plates, outside XA and XB
+    P, X, U = drive('ra', ('s15', 'A12', 's07'), {'s10': (lambda q: near(q[:2], long_ra), 3)}); add('v_ra', 'v2.1 - RA drive and brake', 'Turns in RA. Drive of the mount v2.0; its main pulley is now the printed SB-24, held by three set screws with a flat point', P + [made('SB-24', ', RA', 0)], X + [buy('SB Set screw M3x4 flat point', ' - RA pulley', ra)], U)
+    P, X, U = drive('dec', ('s15', 'A12', 's07'), {'s10': (lambda q: near(q[1:], long_dec), 1)}); add('v_dec', 'v2.1 - DEC drive', 'Turns in RA. Drive of the mount v2.0; its main pulley is now the printed SB-24', P + [made('SB-24', ', DEC', 1)], X + [buy('SB Set screw M3x4 flat point', ' - DEC pulley', lambda q: not ra(q))], U)
+    add('v_flange', 'v2.1 - output flange', 'Fixed. SB-11, 22 thick, with the V-ring of the RA axis. The tube PW-02 carries the wires through the RA shaft', [made('SB-11'), buy('SB V-ring V-80A RA')] + kit('pw_flange', 'passe') + [buy('SB Silicone cork RA')], kit('pw_flange', 'm3x6f'))
+    add('v_inlet', 'v2.1 - housing of the inlets', 'Fixed. 12 V inlet XT60, connector GX12-4 of the Polar Base Light with its fuse of 3 A', [made('SB-13')] + kit('pw_flange', 'xt60', 'fiche') + [buy('SB GX12-4 socket'), buy('SB GX12-4 plug'), buy('SB Fuse holder MINI'), buy('SB Fuse MINI 3 A')], [buy('SB Screw M3x10 button head')])
+    add('v_vixen', 'v2.1 - Vixen plate', 'Fixed. Not needed on the Polar Base Light', kit('vixen', 'vixen'), kit('vixen', 'm5x12') + [buy('SB Washer 9 x 1')])
+    add('v_ring', 'v2.1 - ring of four plates', 'Turns in RA. Rebates locate the four plates', [made('SB-01'), made('SB-02'), made('SB-03'), made('SB-04'), made('SB-19', ' (×2)')], [buy('SB Screw M4x12', ' - ring', lambda q: not handle(q)), buy('SB Screw M3x35 cut to 32', ' - reducers and brake, from inside'), buy('SB Screw M3x6 countersunk', ' - covers of the V-rings'), buy('SB Vent M12x1.5'), buy('SB Drain M6')])
+    add('v_top', 'v2.1 - handle and GPS', 'Turns in RA. GPS antenna of the mount v2.0, under a plastic window', [made('SB-09'), buy('SB O-ring 38 x 2'), buy('SB Handle 96'), old('elec', 'B03', [w.GPS_MOVE]), old('elec', 'gps', [w.GPS_MOVE])],
+        [buy('SB Screw M3x8', ' - GPS window'), buy('SB Washer M3', ' - GPS window'), buy('SB Screw M3x10', ' - GPS bracket', lambda q: not cradle(q)), buy('SB Screw M4x12', ' - handle', handle), buy('SB Sealing washer M4', ' - handle')])
+    add('v_power', 'v2.1 - fuse board', 'Turns in RA. Fuse board F1 / F2 of the Power kit on the printed cradle SB-17, fuses toward the door -Y', [made('SB-17')] + kit('pw_fuses', 'cfus', 'f1', 'f2', 'mr30', 'xt30') + [buy('SB Insulating sheet')], kit('pw_fuses', 'm3x4', 'ec3') + [buy('SB Screw M3x10', ' - cradle', cradle), buy('SB Washer M3 cradle')])
+    add('v_elec', 'v2.1 - main board, link board, Wi-Fi', 'Turns in RA. Main board PCB01 on the rear plate, link board on two spacers in front of it, Wi-Fi module on its bracket SB-25', [buy('SB Main board PCB01 without the Wi-Fi module'), buy('SB Link board'), made('SB-25'), buy('SB Wi-Fi module'), old('elec', 'sma', [w.WIFI]), old('elec', 'wifi', [w.WIFI2]), buy('SB Power switch 16'), buy('SB O-ring 6 x 1')],
+        [old('usb', 'c23', w.SPACERS, 'C23 Spacer M3x11 - link board (×2)'), old('usb', 's17', w.SPACERS, 'S17 Button head screw M3x6 - link board (×2)'), buy('SB Screw M3x5', ' - main board'), buy('SB Screw M3x6', ' - Wi-Fi bracket'), buy('SB Washer 6.4 x 12', ' - Wi-Fi antenna')])
+    for i, (k, s) in enumerate((('+Y', 1), ('-Y', -1))): add('v_door_' + 'pm'[i], f'v2.1 - door {k}', 'Turns in RA. The two doors are the same part', [made('SB-05', f', side {k}', i), ('SB O-ring 135 x 2', f'SB O-ring 135 x 2 - door {k}', BOUGHT['SB O-ring 135 x 2'][2][i:i + 1])], [buy('SB Screw M3x8 countersunk', f' - door {k}', lambda q, s=s: q[1] * s > 0)])
+    add('v_clamps', 'v2.1 - clamps, knobs and stops', 'Turns in DEC. Clamps, knobs and springs of the mount v2.0, stop plates of the Saddle kit', kit('saddle_k', 'red_sortie', 'A10', 'molette', 'c22') + kit('sd_saddle', 'arret'), kit('sd_saddle', 'm5x16f'))
+    add('v_saddle', 'v2.1 - saddle, cap and drawer', 'Turns in DEC. The drawer SB-21 carries the 12 V board and the USB board of the Saddle kit; the cap SB-23 closes the way of the cables', [made('SB-10'), buy('SB V-ring V-80A DEC'), made('SB-18'), made('SB-21'), made('SB-22'), made('SB-23')] + kit('sd_saddle', 'c12v', 'cusb') + [buy('SB Silicone ring'), buy('SB Silicone cork DEC')], [buy('SB Screw M3x25'), buy('SB Screw M3x10 countersunk')] + kit('sd_saddle', 'm2x8', 'em2'))
+    by = lambda b: [k for k, c in DATA.items() if c['moves'] == b]
+    add('v_cab_foot', 'v2.1 - cables, fixed', 'Fixed. Wires in the housing of the inlets and in the tube of the RA shaft, start of the supply cable', cable(*by('foot'))); add('v_cab_body', 'v2.1 - cables in the body', 'Turn in RA. Drawn at the home position', cable(*by('body')))
+    add('v_cab_saddle', 'v2.1 - cables of the saddle', 'Turn in DEC', cable(*by('saddle'))); add('v_cab_base', 'v2.1 - cable of the Polar Base Light', 'From the flange to the controller box. Drawn for 48 degrees of latitude: it is hidden at the other ones', cable(*by('base')))
     return S
-m.se = se; GROUPS = ('sm_foot', 'sm_ra', 'sm_dec', 'sm_elec', 'sm_usb', 'sm_saddle', 'sb_foot', 'sb_inlet', 'sb_ring', 'sb_top', 'sb_power', 'sb_conn', 'sb_door_p', 'sb_door_m', 'sb_saddle')
+m.se = se; GROUPS = ('v_ra', 'v_dec', 'v_flange', 'v_inlet', 'v_vixen', 'v_ring', 'v_top', 'v_power', 'v_elec', 'v_door_p', 'v_door_m', 'v_clamps', 'v_saddle', 'v_cab_foot', 'v_cab_body', 'v_cab_saddle', 'v_cab_base')      # foot_k, ra_motor and the four groups of the Homing kit are used as they are
 
-# ---- complete file. The line with SB-02 comes before the first line that turns in DEC
-LINES = [('Mount v2.0 - foot (fixed)', ('sm_foot',), 'Without the flange A11 and the 12 V inlet PCB08', 'ground'), ('Sealed body - output flange, 12 V inlet, V-ring (fixed)', ('sb_foot', 'sb_inlet'), '', 'ground'),
-         ('Mount v2.0 - drives, brake, electronics (turn in RA)', ('sm_ra', 'ra_motor', 'sm_dec', 'sm_elec', 'sm_usb'), 'Not drawn: the cables', 'RA'), ('Sealed body - ring, handle, GPS window, fuse board, connectors (turn in RA)', ('sb_ring', 'sb_top', 'sb_power', 'sb_conn'), '', 'RA'),
-         ('Sealed body - door +Y (turns in RA)', ('sb_door_p',), 'Click on its eye to see the inside', 'RA'), ('Sealed body - door -Y (turns in RA)', ('sb_door_m',), 'Click on its eye to see the inside', 'RA'),
-         ('Mount v2.0 - clamps and knobs (turn in DEC)', ('sm_saddle',), 'Without the saddle A09, its cover and its board', 'DEC'), ('Sealed body - saddle, drawer, V-ring (turn in DEC)', ('sb_saddle',), '', 'DEC')]
-m.HAUT['sealed'] = (NAME, LINES)
-m.LISEZ['sealed'] = [NAME, '', 'The sealed body is a study: drawn and checked in 3D, it has NOT been built or tested. The mount v2.0 has been built.', '',
-    'New: the ring of four plates SB-01 to SB-04, two identical doors SB-05, the GPS window SB-09, the saddle SB-10, the flange SB-11, the printed parts SB-13 to SB-18, and the parts whose name starts with SB. The saddle and the flange are those of the Saddle kit and of the Power kit, with a collar for the V-ring: 12 V comes in by the XT60 of the flange, behind its fuse F3. To see the inside, click on the eye of a line "Sealed body - door".', '',
-    'Gone from the mount v2.0: the plates A01 to A06, the corner cubes C09 and C10 and their screws, the handle C14, the viewfinder support C21, the GPS cover B02, the saddle A09 with its cover B01 and its board PCB07, the flange A11 with its 12 V inlet PCB08.',
-    'At a new place: the main board PCB01 with the USB adapter PCB09, the GPS antenna C17 and its bracket B03, the Wi-Fi antenna C19 and its cable C16.',
-    'Not drawn: the cables, the sealant and the grease. The seals are drawn squeezed. The connectors have simple shapes, their depth is estimated: measure the real ones before SB-04 is ordered.', '',
-    'Colours: natural aluminium = new parts, red = seals, black = connectors, sand = 3D prints.', '', m._tree, '', 'Names: the number of the part, then its name. SB = sealed body; SB without a number = bought part. PW and SD = parts of the Power kit and of the Saddle kit. A = machined, B = 3D printed, C = bought, S = screws, PCB = boards, all for the mount v2.0.', '',
-    *m._mouse[:3], '', 'The DEC motor is turned by 3.97° compared with the Onshape drawing, so that the 166 mm belt has the right length.']
+# ---- complete files. The line with SB-02 comes before the first line that turns in DEC
+def lines(vixen):
+    return [('Mount v2.0 - foot (fixed)', ('foot_k',), 'Output side of the RA reducer and its twelve screws', 'ground'), ('v2.1 - flange and inlets (fixed)', ('v_flange', 'v_inlet', 'hm_flag_ra'), 'With the flag of the RA home sensor', 'ground')] + ([('v2.1 - Vixen plate (fixed)', ('v_vixen',), 'Not needed on the Polar Base Light', 'ground')] if vixen else []) + [
+        ('v2.1 - drives, brake, home sensors (turn in RA)', ('v_ra', 'ra_motor', 'v_dec', 'hm_ra', 'hm_dec'), 'Drives of the mount v2.0 with printed main pulleys, sensors of the Homing kit', 'RA'), ('v2.1 - ring, handle, GPS (turn in RA)', ('v_ring', 'v_top'), '', 'RA'), ('v2.1 - electronics (turn in RA)', ('v_power', 'v_elec'), 'Fuse board, main board, link board, Wi-Fi, push button', 'RA'),
+        ('v2.1 - door +Y (turns in RA)', ('v_door_p',), 'Click on its eye to see the inside', 'RA'), ('v2.1 - door -Y (turns in RA)', ('v_door_m',), 'Click on its eye to see the inside', 'RA'), ('v2.1 - saddle, clamps, knobs (turn in DEC)', ('v_clamps', 'v_saddle'), '', 'DEC'),
+        ('Cables - fixed', ('v_cab_foot',), '', 'ground'), ('Cables - in the body (turn in RA)', ('v_cab_body',), 'Drawn at the home position', 'RA'), ('Cables - in the saddle (turn in DEC)', ('v_cab_saddle',), '', 'DEC')]
+m.HAUT.clear(); m.HAUT['v21'] = (NAME, lines(True)); m.HAUT['all'] = (ONBASE, m.PB27('q5r') + [('Cable of the Polar Base Light', ('v_cab_base',), 'From the flange to the controller box, at 48 degrees only', 'base')] + lines(False))
+_pose = m.pose27; m.pose27 = lambda *a, **k: dict(_pose(*a, **k), v_cab_base=m.UN); m.EXPR27['v_cab_base'] = m.EXPR27['q1']; m.VU27['v_cab_base'] = 'Settings.Motors ? (Settings.lat <= 48.5deg ? (Settings.lat >= 47.5deg ? 1 : 0) : 0) : 0'
+_about = ['HEMY v2.1 is a study: drawn and checked in 3D, it has NOT been built or tested. The mount v2.0 has been built.', '',
+    'New: the ring of four plates SB-01 to SB-04, two identical doors SB-05, the GPS window SB-09, the saddle SB-10 with its drawer and its cap, the flange SB-11 with its printed housing SB-13, the printed main pulleys SB-24, the link board, the bracket SB-25 of the Wi-Fi module, and the parts whose name starts with SB.', '',
+    'From the mount v2.0: motors, reducers, belts, brake, main board PCB01, GPS antenna, Wi-Fi antenna, clamps and knobs. From the kits: tube PW-02, fuse board and plugs of the Power kit; boards and stops of the Saddle kit; sensors and flags of the Homing kit. The motor of the Quiet kit fits in the place of the RA motor, it is not drawn.', '',
+    'To see the inside, click on the eye of a line "door". The cables have their own lines: fixed, in the body, in the saddle. They are drawn at the home position; the wires in the two shafts are cut there only for the drawing.',
+    'Wires: red = +, black = -, green and white = USB data, white and blue = data of the Polar Base Light. To move a wire: open parts/cables/Cables v2.1, then double-click its "Path".', '',
+    'Not drawn: the sealant, the grease, the cable ties. The seals are drawn squeezed. The push button is not chosen: simple shape.', '', 'Colours: dark gray = ring, saddle and flange; red = rear plate; natural = doors; sand = 3D prints.', '', m._tree, '',
+    'Names: the number of the part, then its name. SB = HEMY v2.1; SB without a number = bought part. PW, SD, HM = parts of the Power, Saddle and Homing kits. A = machined, B = 3D printed, C = bought, S = screws, PCB = boards, all for the mount v2.0.']
+m.LISEZ['v21'] = [NAME, '', *_about, '', *m._mouse[:3], '', 'The DEC motor is turned by 3.97° compared with the Onshape drawing, so that the 166 mm belt has the right length.']
+m.LISEZ['all'] = [ONBASE, '', 'THE POLAR BASE LIGHT', *m._b, 'Its cable is drawn for 48° and azimuth 0 only: it is hidden at the other latitudes.', '', 'THE MOUNT', 'Screwed straight on the tilt plate of the base, without the Vixen plate. RA (-105 to +90°) and DEC are also in "Settings".', f'To turn them with the mouse, open "{NAME}".', '', *_about]
 
 def run(script, **env):
     """runs a script of this folder as it is, with the additions above"""
@@ -97,13 +102,35 @@ def finish(d, comment=NEVER):
 def close():
     for n in list(App.listDocuments()): App.closeDocument(n)
 
+def paint():
+    """colours of the library "SB Bought parts" for couleurs.py: one colour for a part, one for each solid of the three boards"""
+    board = json.load(open(HERE + '/json/couleurs/parts__bought__Electronics.json'))['pcb01']; T = {}; WHITE, METAL, DARK = (.93, .91, .84), (.78, .79, .80), (.12, .12, .13)
+    def link(s):
+        a = lambda b: (b.XLength, b.YLength, b.ZLength, *b.Center); X, Y, Z, x, y, z = a(s.BoundBox); big = max(X, Y, Z)
+        if big > 60: return (.10, .42, .24)
+        if min(X, Y) < .55 and min(X, Z) < .55 or min(X, Z) < .55 and min(Y, Z) < .55: return METAL
+        if (y > 32 and x > 46 and not (big > 10.5 and Y > 6)) or y < -28: return WHITE
+        if abs(Y - 6.3) < .2: return (.16, .20, .42)
+        return (.80, .68, .46) if x < 45 and abs(Y - 2.5) < .1 else (.82, .50, .16) if big < 3.4 else DARK
+    L = {n: s for n, s, *_ in w.achetes()}; g, module = L['SB Main board PCB01 without the Wi-Fi module'], L['SB Wi-Fi module']; key = lambda s: tuple(round(v, 3) for v in (*s.BoundBox.Center, s.BoundBox.DiagonalLength, len(s.Faces)))
+    import tempfile, Part
+    with zipfile.ZipFile(m.RACINE + 'parts/bought/Electronics.FCStd') as z, tempfile.TemporaryDirectory() as D: z.extract('pcb01.Shape.brp', D); s = Part.Shape(); s.importBrep(D + '/pcb01.Shape.brp')
+    s.Placement = App.Placement(); C = {key(q): c for q, (_, c) in zip(s.Solids, board)}
+    for n, k in _names.items():
+        if n not in L: continue
+        if n == 'SB Link board': T[k] = [[len(q.Faces), link(q)] for q in L[n].Solids]
+        elif L[n] is g or L[n] is module: T[k] = [[len(q.Faces), C[key(q)]] for q in L[n].Solids]
+        else: T[k] = list(BOUGHT[n][1])
+    json.dump(T, open(HERE + '/json/couleurs/' + LIB.replace('/', '__') + '.json', 'w')); print('OK colours of', LIB, len(T))
 def build():
-    for k in os.environ.get('ONLY', ','.join(GROUPS) + ',sealed').split(','): ns = run('monter.py', **({'HAUT': k} if k == 'sealed' else {'SE': k})); finish(ns['d']); close()
+    for k in os.environ.get('ONLY', 'paint,' + ','.join(GROUPS) + ',v21,all').split(','):
+        if k == 'paint': paint(); continue
+        ns = run('monter.py', **({'HAUT': k} if k in FILES else {'SE': k})); finish(ns['d']); close()
 
-def leaves():
-    """(label, shape in the axes of the mount) of every part of the complete file"""
+def leaves(name):
+    """(label, shape) of every part of a complete file, in its own axes"""
     import Part
-    App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('NoPartialLoading', True); d = App.openDocument(m.RACINE + NAME + '.FCStd', True); asm = d.getObject('Assemblage'); have = []
+    App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('NoPartialLoading', True); d = App.openDocument(m.RACINE + name + '.FCStd', True); asm = d.getObject('Assemblage'); have = []
     def walk(o, path):
         t = o.getLinkedObject(True)
         if o.TypeId == 'Assembly::AssemblyLink' or t.TypeId == 'App::Part':
@@ -115,8 +142,8 @@ def leaves():
 def check(what):
     import Part
     if what == 'axes':
-        os.environ.update(HAUT='sealed', QUOI='axes'); os.environ.pop('CTLDONE', None); f = HERE.rstrip('/') + '/controle.py'; exec(compile(open(f, encoding='utf-8').read(), f, 'exec'), {'__name__': 'sealed', '__file__': f}); return close()
-    asm, have = leaves(); n = sum(len(s.Solids) for _, s in have)
+        os.environ.update(HAUT='v21', QUOI='axes'); os.environ.pop('CTLDONE', None); f = HERE.rstrip('/') + '/controle.py'; exec(compile(open(f, encoding='utf-8').read(), f, 'exec'), {'__name__': 'sealed', '__file__': f}); return close()
+    asm, have = leaves(ONBASE if what == 'base' else NAME); n = sum(len(s.Solids) for _, s in have); back = App.Placement(App.Matrix(*[x for l in _pose(48, 0)['mount'] for x in l], 0, 0, 0, 1)).inverse() if what == 'base' else App.Placement()
     if what == 'step':
         import Import, tempfile
         f = tempfile.mkdtemp() + '/a.step'; Import.export([asm], f); s = Part.Shape(); s.read(f); print('STEP export', 'OK ' if len(s.Solids) == n else 'KO ', len(s.Solids), 'solids, in the file', n); return close()
@@ -125,31 +152,38 @@ def check(what):
     for c in MADE:
         s = Part.Shape(); s.read(w.STEPS + codes.publie(c))
         for _, _, p in w.PLACE.get(c, [('', '', App.Placement())]): put(want, codes.label(c), s, p)
-    for n, s, _, _, P in w.achetes():
-        for _, p in P: put(want, n, s, p)
+    for n_, s, _, _, P in w.achetes():
+        if what == 'base' and n_ == 'SB Washer 9 x 1': continue      # screws of the Vixen plate
+        for _, p in P: put(want, n_, s, p)
     for l, s in have:
-        if l.startswith('SB'): put(mine, next(n for n in sorted(want, key=len, reverse=True) if l.startswith(n)), s)
-    for n in sorted(want):
-        A = Part.makeCompound(want[n]); B = Part.makeCompound(mine.get(n, [])); e = max(abs(a - b) for a, b in zip(box(A), box(B))) if n in mine else None
-        print('PLACE', 'OK ' if e is not None and e < .002 and abs(A.Volume - B.Volume) < 1e-4 * A.Volume and len(A.Solids) == len(B.Solids) else 'KO ', n, len(B.Solids), 'solids, box within', None if e is None else f'{e:.4f} mm')
-    off = [l for l, _ in have if re.match(r'A0[1-69]|A11|C09|C10|C13|C14|C21|B01|B02|PCB07|PCB08|PW-01|SD-01|SD-03|S15|S18|S19|S20|S23|.*[Cc]able of|USB cable|12 V cable', l)]; print('OFF', 'OK ' if not off else 'KO ', off); print('SOLIDS', sum(len(s.Solids) for _, s in have)); close()
+        if l.startswith('SB'): put(mine, next(n for n in sorted(want, key=len, reverse=True) if l.startswith(n)), s, back)
+    ko = 0
+    for n_ in sorted(want):
+        A = Part.makeCompound(want[n_]); B = Part.makeCompound(mine.get(n_, [])); e = max(abs(a - b) for a, b in zip(box(A), box(B))) if n_ in mine else None; good = e is not None and e < .002 and abs(A.Volume - B.Volume) < 1e-4 * A.Volume and len(A.Solids) == len(B.Solids); ko += not good
+        if not good: print('PLACE KO ', n_, len(B.Solids), 'solids, box within', None if e is None else f'{e:.4f} mm')
+    print('PLACES', 'OK ' if not ko else 'KO ', len(want) - ko, 'of', len(want), 'parts at their place'); c = [l for l, _ in have if l in {q['label'] for q in DATA.values()}]; print('CABLES', len(c), 'of', len(DATA))
+    off = [l for l, _ in have if re.match(r'A0[1-69]|A1[12]|C09|C10|C13|C14|C21|B01|B02|PCB0[1789]|PW-01|SD-0[1356]|S07|S15|S18|S19|S20|S23|SB-1[2456]|PW Fuse F3', l)]; print('OFF', 'OK ' if not off else 'KO ', off); print('SOLIDS', n); close()
 
 def colours():
-    """in a window: couleurs.py puts the icons of the joints, then the colours of the body are written in the links, because the files of its parts have none"""
+    """in a window: couleurs.py paints the library and the cables, or puts the icons of the joints; then the colours of the made parts are written in the links, because the files of the parts have none"""
     import FreeCADGui as Gui; lot = os.environ['LOT']
+    if lot == 'pieces': m.P20.clear(); m.PK.clear(); m.codes.PIECES.clear(); os.environ['FILTRE'] = 'SB Bought parts|Cables v2.1'
     if lot == 'se': new = {k: q for k, q in se().items() if k in GROUPS}; m.se = lambda: new
-    else: m.HAUT.clear(); m.HAUT['sealed'] = (NAME, LINES); os.environ['HAUT'] = 'sealed'
-    f = HERE.rstrip('/') + '/couleurs.py'; ns = {'__name__': 'sealed', '__file__': f}; exec(compile(open(f, encoding='utf-8').read(), f, 'exec'), ns); old = ns['assemblage']
+    if lot == 'haut': os.environ['HAUT'] = os.environ.get('ONLY', 'v21,all')
+    f = HERE.rstrip('/') + '/couleurs.py'; ns = {'__name__': 'sealed', '__file__': f}; text = open(f, encoding='utf-8').read()
+    if lot == 'pieces': text = text.replace("+[(m.codes.fichier('A05b'),'','plaque'),(m.codes.fichier('A13'),'','mobile')]", ''); text = text.replace("ESSAI={m.codes.fichier(c) for c in('A01','A03','A08','C10')}", 'ESSAI=set()')
+    exec(compile(text, f, 'exec'), ns); old = ns['assemblage']
     def assemblage(f):
         d = App.openDocument(m.RACINE + f + '.FCStd'); n = 0
         for o in d.Objects:
             if o.TypeId != 'App::Link': continue
             t = o
             while t.TypeId == 'App::Link': t = t.LinkedObject      # not getLinkedObject: it stops at a series
-            if not os.path.basename(t.Document.FileName).startswith('SB'): continue
-            k = ns['mat'](colour(t.Label)); o.ViewObject.OverrideMaterial = True; o.ViewObject.ShapeAppearance = (k,); n += 1
+            c = re.match(r'(SB-\d\d) ', os.path.basename(t.Document.FileName))
+            if not c: continue
+            k = ns['mat'](COLOURS.get(c[1], PRINT)); o.ViewObject.OverrideMaterial = True; o.ViewObject.ShapeAppearance = (k,); n += 1
             if o.ElementCount: o.ViewObject.OverrideMaterialList = [True] * o.ElementCount; o.ViewObject.MaterialList = [k] * o.ElementCount
-        ns['dit'](f, 'links of the body', n); d.save(); old(f)
+        ns['dit'](f, 'links of made parts', n); d.save(); old(f)
     ns['assemblage'] = assemblage
 
 if not os.environ.get('SBADONE'):

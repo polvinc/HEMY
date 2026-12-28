@@ -24,6 +24,7 @@ CXX="${CXX:-clang++}"
 BASE="-std=gnu++17 -O2 -I$HERE/shim -Wno-everything"
 # like the Teensy compiler: unsigned char, small enums
 FW="$BASE -funsigned-char -fshort-enums -fno-rtti -fno-strict-aliasing -include $HERE/sim_prefix.h -I$W/sketch -I$GPSLIB ${SANITIZE:-}"
+if grep -qE "^ *#define +HEMY_BASE_LINK +ON" "$W/sketch/Config.h"; then FW="$FW -DUSB_DUAL_SERIAL"; fi   # Tools > USB Type > Dual Serial
 cd "$W/sketch"
 find src -name '*.cpp' > "$W/files"; echo "$GPSLIB/TinyGPS++.cpp" >> "$W/files"
 export CXX FW W

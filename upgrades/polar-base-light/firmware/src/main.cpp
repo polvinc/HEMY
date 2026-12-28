@@ -65,10 +65,15 @@
 // Its own names: the board refuses the file of another base (the old large Polar Base).
 #define HEMY_BASE_NAME "HEMY polar base light"
 #define FW_IMAGE "hemy_light_e4_v"
-#if HEMY_E4_BOARD == 10
-#define FW_BOARD FW_IMAGE "10"
+#if HEMY_LINK
+#define FW_LINK "_link"  // a base behind the mount refuses an update that would cut it off
 #else
-#define FW_BOARD FW_IMAGE "13"
+#define FW_LINK ""
+#endif
+#if HEMY_E4_BOARD == 10
+#define FW_BOARD FW_IMAGE "10" FW_LINK
+#else
+#define FW_BOARD FW_IMAGE "13" FW_LINK
 #endif
 
 // Reported in the status frame (V: field). Must stay purely numeric: the
@@ -401,6 +406,46 @@ void serviceNinaTcp() {
   }
 }
 
+#if HEMY_LINK
+// HEMY: the line of the computer that comes through the mount (HEMY v2.1). Same orders and same rights as the USB
+// port, and it works beside it. The base never speaks there without a question.
+const unsigned long LINK_PAUSE_MS = 1000;  // a program sends a line in one go: what stands still for longer is a rest
+String linkLine = "";
+unsigned long lastLinkMs = 0;
+
+void beginLink() {
+  Serial2.setTxBufferSize(1024);  // as for USB: a long answer must not hold up the steps
+  Serial2.begin(115200, SERIAL_8N1, HEMY_LINK_RX, HEMY_LINK_TX);
+}
+
+// "?" prints its answer to USB inside the 1.2.2 region: the function of the TCP link answers it as a text
+String dispatchLinkLine(const String &line) {
+  return line.startsWith("?") ? dispatchTcpLine(line) : dispatchSerialLine(line, true);
+}
+
+// One character per pass of loop(), like the USB port.
+void serviceLink() {
+  if (linkLine.length() > 0 && millis() - lastLinkMs > LINK_PAUSE_MS) linkLine = "";
+  if (!Serial2.available()) return;
+  char c = Serial2.read();
+  bool end = c == '\n' || c == '\r';
+  // A mount that starts or is switched off pulls the line down: this reads as zeros, or as nonsense. It is no computer.
+  if (end ? linkLine.length() == 0 : (c < ' ' || c > '~')) return;
+  lastLinkMs = millis();
+  anySerialByte = true;
+  lastSerialMs = lastLinkMs;
+  base::hostHeard(lastLinkMs);
+  if (!end) {
+    if (linkLine.length() < USB_LINE_MAX) linkLine += c;
+    return;
+  }
+  String reply = dispatchLinkLine(linkLine);
+  noteHostMove();
+  if (reply.length() > 0) Serial2.println(reply);
+  linkLine = "";
+}
+#endif
+
 // ---------------------------------------------------------------------------
 // Arduino entry points
 // ---------------------------------------------------------------------------
@@ -432,6 +477,9 @@ void setup() {
   Serial.setTxBufferSize(1024);  // HEMY: a long answer must not hold up the steps
   Serial.begin(115200);
   DRIVER_SERIAL.begin(115200, SERIAL_8N1, HEMY_UART_RX, HEMY_UART_TX);
+#if HEMY_LINK
+  beginLink();
+#endif
   // Plain INPUT: GPIO34/35 have no internal pulls (see endstop note above) -
   // the external pull resistor defines the idle level.
   for (Axis *axis : {&xAxis, &yAxis}) {
@@ -488,6 +536,9 @@ void loop() {
   serviceWebSide();
   loopservice::notePassMicros(static_cast<uint32_t>(micros() - passStartUs));
   serviceNinaTcp();
+#if HEMY_LINK
+  serviceLink();
+#endif
 
   if (Serial.available()) {
     anySerialByte = true;

@@ -19,6 +19,10 @@ constexpr double kStopDoubt = 0.04;                 // degrees after a STOP: hal
 constexpr double kStopError = 5;                    // arcminutes, first move after a STOP: the whole dead zone, 4'
 constexpr long kFar = 90000;                        // units: a long way in azimuth from the middle
 const std::vector<double> kDeadsAz = {97, 777, 2721}, kDeadsAlt = {30, 105, 200};
+#if HEMY_LINK
+const std::string kFlash = "hemylight", kName = "hemy_light_e4_v13_link";
+#else
 const std::string kFlash = "hemylight", kName = "hemy_light_e4_v13";
+#endif
 constexpr const char *kAzLimitsText = "limits:-6.00,6.00", *kAzLimitsAfterOneDegree = "limits:-4.98,4.98";
 constexpr long kLatUnits = static_cast<long>(kLat * 18000);

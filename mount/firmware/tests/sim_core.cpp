@@ -5,6 +5,7 @@
 #include <Wire.h>
 #include <SPI.h>
 #include <TMCStepper.h>
+#include <FlexSerial.h>
 #include <arpa/inet.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -20,8 +21,8 @@ static const u64 TPS = 24000000ULL;            // ticks per virtual second (Teen
 
 // ---- options ------------------------------------------------------------------------------------------------------------
 static struct {
-  int tcp[9] = {9999, 0, 0, 0, 9998, 0, 0, 0, 0};   // index = Serial number: 0 USB, 1 remote, 2 GPS, 4 Wi-Fi module
-  const char *pty[9] = {};
+  int tcp[10] = {9999, 0, 0, 0, 9998, 0, 0, 0, 0, 0};   // index = Serial number: 0 USB, 1 remote, 2 GPS, 4 Wi-Fi module, 7 Polar Base Light, 9 second USB port
+  const char *pty[10] = {};
   int ctl = 9990; double speed = 1; bool realBoot = false, baud = false, homeSensors = false, gps = false, i2cTime = true;
   double lat = 0, lon = 0, elev = 0; bool gpsFix = true; int gpsBuffer = 0; int faultFrom = -1, faultTo = -1, faultCount = 0; const char *nv = nullptr, *log = nullptr; double utc = 0;
 } opt;
@@ -110,7 +111,8 @@ void digitalWrite(uint8_t p, uint8_t v) {
 int digitalRead(uint8_t p) {
   if (p >= 64) return 0;
   if (pinForce[p]) return pinForce[p] - 1;
-  if (opt.homeSensors) { if (p == 2) return axDeg(0) >= 0; if (p == 33) return axDeg(1) < 0; }   // Homing kit: the polarity that Config.h expects, not a proof of the wiring
+  const bool link = opt.tcp[7];    // the link of the Polar Base Light takes the pins 2 and 33: the sensors are then on 30 and 31
+  if (opt.homeSensors) { if (p == (link ? 30 : 2)) return axDeg(0) >= 0; if (p == (link ? 31 : 33)) return axDeg(1) < 0; }   // Homing kit: the polarity that Config.h expects, not a proof of the wiring
   return pinVal[p];
 }
 int analogRead(uint8_t) { return 512; }
@@ -152,24 +154,46 @@ uint8_t TwoWire::requestFrom(uint8_t a, uint8_t c, bool) {
 // ---- serial ports -------------------------------------------------------------------------------------------------------
 struct Byte { uint8_t c; u64 t; };
 struct Port { size_t cap = 0; long lost = 0; std::deque<uint8_t> fifo; int lfd = -1, fd = -1; bool pty = false; std::deque<Byte> rx, tx; u64 rxT = 0, txT = 0; uint32_t baud = 9600; bool open = false; std::string li, lo; };
-static Port ports[9];
-SimSerial Serial(0), Serial1(1), Serial2(2), Serial3(3), Serial4(4), Serial5(5), Serial6(6), Serial7(7), Serial8(8);
+static Port ports[10];
+SimSerial Serial(0), Serial1(1), Serial2(2), Serial3(3), Serial4(4), Serial5(5), Serial6(6), Serial7(7), Serial8(8), SerialUSB1(9);
 static double vsec() { return (double)simNow/TPS; }
 static void logLine(int id, char d, std::string &s) { if (logf_ && !s.empty()) { fprintf(logf_, "%10.4f S%d%c %s\n", vsec(), id, d, s.c_str()); fflush(logf_); } s.clear(); }
 static bool paced(int id) { return opt.baud && id != 0; }                                  // USB has no baud rate
+// The link of the Polar Base Light (HEMY_BASE_LINK). Its wires end on H1: pin 2 receives, pin 33 sends, always at the true speed.
+static int linkRx = -1, linkTx = -1; static long linkWaits = 0;
+// The second USB port, as in usb_serial2.c: what nobody reads fills four transfers, and comes out when a program opens the port later.
+// A write waits 0.12 s when all four are full
+static std::deque<std::string> held; static u64 heldAt = 0; static int usb2Dtr = -1; static bool usb2Stop = false;
+static bool usb2Reads() { return ports[9].fd >= 0 && !usb2Stop; }
+void SimSerial::setRX(uint8_t pin) { if (id == 7) linkRx = pin; }
+bool SimSerial::dtr() { return id != 9 ? true : usb2Dtr >= 0 ? usb2Dtr : ports[9].fd >= 0; }
+int SimSerial::availableForWrite() { return id != 9 ? 0 : usb2Reads() ? 6144 : held.size() > 3 ? 0 : 2048*(3 - (int)held.size()); }
+void FlexSerial::begin(uint32_t b, uint16_t) { ports[7].baud = b; linkTx = txPin; }
+int FlexSerial::availableForWrite() { u64 t = now(); int n = 63; for (auto &b : ports[7].tx) if (b.t > t) n--; return n < 0 ? 0 : n; }
+size_t FlexSerial::write(uint8_t c) {
+  Port &p = ports[7]; while (availableForWrite() == 0) { linkWaits++; delayMicroseconds(100); }
+  u64 t = now(); if (p.txT < t) p.txT = t; p.txT += TPS*10/p.baud; if (linkTx == 33) p.tx.push_back({c, p.txT}); return 1;
+}
 void SimSerial::begin(uint32_t b, int, int, int) { ports[id].baud = b; ports[id].open = true; }
 void SimSerial::end() { ports[id].open = false; }
 // The GPS port has the receive buffer of the Teensy core: 64 bytes, more with addMemoryForRead(). What arrives when it is full is lost.
 void SimSerial::addMemoryForRead(void *, size_t bytes) { ports[id].cap = 64 + bytes; }
-static void gpsArrive(Port &p) { u64 t = now(); size_t cap = opt.gpsBuffer ? opt.gpsBuffer : p.cap ? p.cap : 64; while (!p.rx.empty() && p.rx.front().t <= t) { if (p.fifo.size() < cap) p.fifo.push_back(p.rx.front().c); else p.lost++; p.rx.pop_front(); } }
-int SimSerial::available() { Port &p = ports[id]; if (!p.open) return 0; if (id == 2) { gpsArrive(p); return (int)p.fifo.size(); } if (!paced(id)) return (int)p.rx.size(); u64 t = now(); int n = 0; for (auto &b : p.rx) { if (b.t > t) break; n++; } return n; }
-int SimSerial::read() { if (!available()) return -1; if (id == 2) { uint8_t c = ports[2].fifo.front(); ports[2].fifo.pop_front(); return c; } uint8_t c = ports[id].rx.front().c; ports[id].rx.pop_front(); return c; }
-int SimSerial::peek() { return !available() ? -1 : id == 2 ? ports[2].fifo.front() : ports[id].rx.front().c; }
+static bool buffered(int id) { return id == 2 || id == 7; }
+static void gpsArrive(Port &p) { u64 t = now(); size_t cap = &p == &ports[2] && opt.gpsBuffer ? opt.gpsBuffer : p.cap ? p.cap : 64; while (!p.rx.empty() && p.rx.front().t <= t) { if (p.fifo.size() < cap) p.fifo.push_back(p.rx.front().c); else p.lost++; p.rx.pop_front(); } }
+int SimSerial::available() { Port &p = ports[id]; if (!p.open && id != 9) return 0; if (buffered(id)) { gpsArrive(p); return (int)p.fifo.size(); } if (!paced(id)) return (int)p.rx.size(); u64 t = now(); int n = 0; for (auto &b : p.rx) { if (b.t > t) break; n++; } return n; }
+int SimSerial::read() { if (!available()) return -1; if (buffered(id)) { uint8_t c = ports[id].fifo.front(); ports[id].fifo.pop_front(); return c; } uint8_t c = ports[id].rx.front().c; ports[id].rx.pop_front(); return c; }
+int SimSerial::peek() { return !available() ? -1 : buffered(id) ? ports[id].fifo.front() : ports[id].rx.front().c; }
 size_t SimSerial::write(uint8_t c) {
-  Port &p = ports[id]; u64 t = now(); if (p.txT < t) p.txT = t; p.txT += TPS*10/p.baud; p.tx.push_back({c, paced(id) ? p.txT : 0}); return 1;
+  Port &p = ports[id]; u64 t = now();
+  if (id == 9 && !usb2Reads()) {
+    if (held.empty() || t > heldAt + 1800) { if (held.size() > 3) { linkWaits++; delay(120); return 0; } held.push_back(""); }   // 75 us without a write: the transfer leaves
+    held.back() += (char)c; heldAt = t; return 1;
+  }
+  if (p.txT < t) p.txT = t; p.txT += TPS*10/p.baud; p.tx.push_back({c, paced(id) ? p.txT : 0}); return 1;
 }
 static void feed(int id, const uint8_t *b, size_t n) {
   Port &p = ports[id]; u64 t = simNow; if (p.rxT < t) p.rxT = t;
+  if (id == 7 && (linkRx != 2 || !p.open)) return;                // the wire ends on a pin that nobody reads
   for (size_t i = 0; i < n; i++) { p.rxT += TPS*10/p.baud; p.rx.push_back({b[i], p.rxT}); if (id == 2) continue; if (b[i] < 32) { char h[8]; snprintf(h, 8, "<%02X>", b[i]); p.li += h; } else p.li += (char)b[i]; if (b[i] == '#') { logLine(id, '<', p.lo); logLine(id, '>', p.li); } }
 }
 static int listenOn(int port) {
@@ -207,7 +231,7 @@ static std::string control(const std::string &l) {
   if (!strcmp(c, "pos")) {
     int n = snprintf(r, sizeof r, "{\"t\":%.6f,\"utc\":%.3f,\"speed\":%g,\"slips\":%u,\"slip_s\":%.3f", vsec(), bootUtc + vsec(), speedNow, slips, slipSec);
     for (int i = 0; i < 2; i++) n += snprintf(r + n, sizeof r - n, ",\"axis%d\":{\"deg\":%.7f,\"steps\":%lld,\"microsteps\":%d,\"enabled\":%s,\"lost\":%lld,\"run_mA\":%g,\"stealth\":%s}", i + 1, axDeg(i), ax[i].steps, tmc[i].microsteps, pinVal[ax[i].en] ? "false" : "true", ax[i].lost, tmc[i].runMa, tmc[i].stealth ? "true" : "false");
-    snprintf(r + n, sizeof r - n, ",\"nv_writes\":%ld,\"gps_lost\":%ld,\"loops\":%lu}", framWrites, ports[2].lost, loops); return r;
+    snprintf(r + n, sizeof r - n, ",\"nv_writes\":%ld,\"gps_lost\":%ld,\"link_lost\":%ld,\"link_waits\":%ld,\"loops\":%lu}", framWrites, ports[2].lost, ports[7].lost, linkWaits, loops); return r;
   }
   if (!strcmp(c, "speed") && sscanf(l.c_str(), "%*s %lf", &a) == 1 && a > 0) { service(); setSpeed(a); return "ok"; }
   if (!strcmp(c, "mech") && sscanf(l.c_str(), "%*s %lf %lf", &a, &b) == 2) { ax[0].pos = a*SIM_STEPS_PER_DEGREE; ax[1].pos = b*SIM_STEPS_PER_DEGREE; return "ok"; }
@@ -217,9 +241,10 @@ static std::string control(const std::string &l) {
   if (!strcmp(c, "tmc") && sscanf(l.c_str(), "%*s %lf %31s", &a, w) == 2 && a >= 1 && a <= 2) { uint32_t s = !strcmp(w, "otpw") ? 1u << 26 : !strcmp(w, "ot") ? 1u << 25 : !strcmp(w, "s2ga") ? 1u << 27 : !strcmp(w, "ola") ? 1u << 29 : 0; tmc[(int)a - 1].drvStatus = s; return "ok"; }
   if (!strcmp(c, "pinthen") && sscanf(l.c_str(), "%*s %lf %lf %lf %31s", &a, &b, &d, w) == 4 && a >= 0 && a < 64) { pinForce[(int)a] = 1 + (b != 0); later = w; laterAt = simNow + (u64)(d*24000); return "ok"; }
   if (!strcmp(c, "gpsfix") && sscanf(l.c_str(), "%*s %lf", &a) == 1) { opt.gpsFix = a != 0; return "ok"; }
+  if (!strcmp(c, "usb2") && sscanf(l.c_str(), "%*s %31s", w) == 1) { if (!strcmp(w, "stop")) usb2Stop = true; else if (!strcmp(w, "go")) usb2Stop = false; else usb2Dtr = !strcmp(w, "nodtr") ? 0 : -1; return "ok"; }
   if (!strcmp(c, "i2c") && sscanf(l.c_str(), "%*s %lf", &a) == 1) { i2cHung = a == 0; return "ok"; }
   if (!strcmp(c, "reset")) sim_reset();
-  return "commands: pos | speed N | mech DEG1 DEG2 | pin N 0/1/auto | pinthen N 0/1 MS COMMAND (the pin, then MS later this command on the USB port) | getpin N | nvget ADDRESS | tmc AXIS otpw/ot/s2ga/ola/clear | gpsfix 0/1 | i2c 0/1 (0: the bus is stuck) | reset";
+  return "commands: pos | speed N | mech DEG1 DEG2 | pin N 0/1/auto | pinthen N 0/1 MS COMMAND (the pin, then MS later this command on the USB port) | getpin N | nvget ADDRESS | tmc AXIS otpw/ot/s2ga/ola/clear | gpsfix 0/1 | i2c 0/1 (0: the bus is stuck) | usb2 stop/go/nodtr/dtr (second USB port: the program does not read, it opens the port without DTR) | reset";
 }
 
 static void saveNv() {
@@ -230,7 +255,8 @@ static void saveNv() {
 }
 static void pollIo() {
   static u64 last = 0; u64 h = hostNs(); if (h - last < 100000) return; last = h;
-  for (int i = 0; i < 9; i++) {
+  while (usb2Reads() && !held.empty()) { for (char c : held.front()) ports[9].tx.push_back({(uint8_t)c, 0}); held.pop_front(); }
+  for (int i = 0; i < 10; i++) {
     Port &p = ports[i];
     if (p.lfd >= 0) { int c = acceptOn(p.lfd); if (c >= 0) { if (p.fd >= 0) close(p.fd); p.fd = c; p.rx.clear(); p.tx.clear(); if (logf_) fprintf(logf_, "%10.4f S%d  -- client connected\n", vsec(), i); } }
     if (p.fd >= 0) {
@@ -267,6 +293,7 @@ int main(int argc, char **argv) {
   for (int i = 1; i < argc; i++) {
     std::string a = argv[i]; auto val = [&]() -> const char * { if (i + 1 >= argc) { fprintf(stderr, "sim: %s needs a value\n", a.c_str()); exit(2); } return argv[++i]; };
     if (a == "--usb") opt.tcp[0] = atoi(val()); else if (a == "--wifi") opt.tcp[4] = atoi(val()); else if (a == "--remote") opt.tcp[1] = atoi(val());
+    else if (a == "--usb2") opt.tcp[9] = atoi(val()); else if (a == "--usb2-pty") opt.pty[9] = val(); else if (a == "--base") opt.tcp[7] = atoi(val());
     else if (a == "--usb-pty") opt.pty[0] = val(); else if (a == "--ctl") opt.ctl = atoi(val());
     else if (a == "--nv") opt.nv = val(); else if (a == "--log") opt.log = val(); else if (a == "--speed") opt.speed = atof(val());
     else if (a == "--real-boot") opt.realBoot = true; else if (a == "--baud") opt.baud = true; else if (a == "--no-i2c-time") opt.i2cTime = false;
@@ -276,6 +303,7 @@ int main(int argc, char **argv) {
     else if (a == "--utc") opt.utc = atof(val());
     else if (a == "--gps") { opt.gps = true; sscanf(val(), "%lf,%lf,%lf", &opt.lat, &opt.lon, &opt.elev); }
     else { fprintf(stderr, "options: --usb PORT(9999) --usb-pty LINK --wifi PORT(9998) --remote PORT --ctl PORT(9990) --nv FILE --log FILE|- --speed N --gps LAT,LON[,ELEV] --utc UNIXTIME\n"
+                           "         --usb2 PORT, --usb2-pty LINK, --base PORT (HEMY_BASE_LINK: second USB port, wire to the Polar Base Light. The home sensors are then on pins 30 and 31)\n"
                            "         --baud (UART speed on --wifi/--remote) --real-boot --home-sensors --mech DEG1,DEG2 --no-i2c-time --gps-nofix --gps-buffer BYTES\n"
                            "         --nv-fault FROM,TO,COUNT (the next COUNT reads of these FRAM bytes fail, -1 = all)\n"
                            "         --i2c-down FROM,TO,US (ms after the start; each transfer fails after US microseconds) --corrupt N (one wrong bit in each of the next N good reads)      port 0 = off, -1 = any free port\n"); return 2; }
@@ -284,7 +312,7 @@ int main(int argc, char **argv) {
   if (opt.nv) { FILE *f = fopen(opt.nv, "rb"); if (f) { if (fread(fram, 1, sizeof fram, f)) {} fclose(f); } f = fopen((std::string(opt.nv) + ".mech").c_str(), "r"); if (f) { if (fscanf(f, "%lf %lf", &ax[0].pos, &ax[1].pos)) {} fclose(f); } }
   else if (const char *h = getenv("SIM_FRAM")) { for (int i = 0; i < 8192; i++) { unsigned v; sscanf(h + 2*i, "%2x", &v); fram[i] = v; } if (const char *m = getenv("SIM_MECH")) sscanf(m, "%lf %lf", &ax[0].pos, &ax[1].pos); unsetenv("SIM_FRAM"); unsetenv("SIM_MECH"); mech = false; }
   if (mech) { ax[0].pos = m1*SIM_STEPS_PER_DEGREE; ax[1].pos = m2*SIM_STEPS_PER_DEGREE; }
-  for (int i = 0; i < 9; i++) {
+  for (int i = 0; i < 10; i++) {
     if (opt.pty[i]) { int m = posix_openpt(O_RDWR | O_NOCTTY); grantpt(m); unlockpt(m); const char *s = ptsname(m); int k = open(s, O_RDWR | O_NOCTTY); termios t; tcgetattr(k, &t); cfmakeraw(&t); tcsetattr(k, TCSANOW, &t); fcntl(m, F_SETFL, O_NONBLOCK); fcntl(m, F_SETFD, FD_CLOEXEC); fcntl(k, F_SETFD, FD_CLOEXEC); ports[i].fd = m; ports[i].pty = true; unlink(opt.pty[i]); if (symlink(s, opt.pty[i])) perror("symlink"); printf("sim: Serial%d on %s -> %s\n", i, opt.pty[i], s); }
     else if (opt.tcp[i]) { ports[i].lfd = listenOn(opt.tcp[i]); printf("sim: Serial%d on tcp 127.0.0.1:%d\n", i, portOf(ports[i].lfd)); }
   }

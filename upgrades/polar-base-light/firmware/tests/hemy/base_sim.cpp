@@ -1,6 +1,7 @@
 // The base as a program on the PC, in real time (build/base-sim): KStars, N.I.N.A. or a test connect to it over TCP
 // or over a serial port (its name is printed at the start), as to the real board.
-//   base-sim [port of the board, 2323] [control port, 2324] [known]
+//   base-sim [port of the board, 2323] [control port, 2324] [known] [link PORT]
+// base-sim-link is the same with HEMY_LINK=1. "link PORT": it joins the simulated mount there (mount/firmware/tests, --base PORT)
 // Control port, one command per line: pos | power off | power on | restart | place <az> <alt> |
 //   deadzone <az> <alt> | switches <0|1> |
 //   json (what the page reads) | page <command> (what the page sends) | quit
@@ -36,6 +37,13 @@ int main(int argc, char **argv) {
   g_talk = true;
   g_az.place(0); g_alt.place(48);
   startBoard();
+  int mount = -1;
+  if (argc > 3 && !strcmp(argv[argc - 2], "link")) {
+    mount = socket(AF_INET, SOCK_STREAM, 0);
+    int on = 1; setsockopt(mount, IPPROTO_TCP, TCP_NODELAY, &on, sizeof on);
+    sockaddr_in a{}; a.sin_family = AF_INET; a.sin_port = htons(atoi(argv[argc - 1])); a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    if (connect(mount, (sockaddr *)&a, sizeof a)) { perror("mount"); exit(1); }
+  }
   if (argc > 3 && !strcmp(argv[3], "known")) { Serial.in += "$BASE=rod,104\n$BASE=middle,48\n"; }
   int usbPort = posix_openpt(O_RDWR | O_NOCTTY);
   grantpt(usbPort); unlockpt(usbPort);
@@ -55,6 +63,12 @@ int main(int argc, char **argv) {
     ssize_t u = read(usbPort, b, sizeof b);
     if (u > 0) Serial.in.append(b, u);
     if (!Serial.out.empty()) { u = write(usbPort, Serial.out.data(), Serial.out.size()); if (u > 0) Serial.out.erase(0, u); }
+    if (mount >= 0) {
+      ssize_t n = recv(mount, b, sizeof b, MSG_DONTWAIT);
+      if (n > 0) Serial2.in.append(b, n);
+      if (n == 0) { close(mount); mount = -1; }
+      else if (!Serial2.out.empty()) { n = write(mount, Serial2.out.data(), Serial2.out.size()); if (n > 0) Serial2.out.erase(0, n); }
+    }
     if (link >= 0) {
       ssize_t n = recv(link, b, sizeof b, MSG_DONTWAIT);
       if (n > 0) g_tcp.toBoard.append(b, n);

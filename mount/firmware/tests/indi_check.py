@@ -13,8 +13,10 @@ DEV = "LX200 OnStep"
 
 class Indi:
     """a very small INDI client"""
-    def __init__(self, port):
+    def __init__(self, port, dev=DEV, talk=True):
+        self.dev, self.talk = dev, talk
         self.s = socket.create_connection(("127.0.0.1", port), 5)
+        self.s.settimeout(None)                                # a driver may say nothing for a long time
         self.p = {}
         self.messages = []
         self.new = threading.Condition()
@@ -34,10 +36,11 @@ class Indi:
                 depth += 1 if ev == "start" else -1
                 if ev == "end" and depth == 0: self.element(e)
     def element(self, e):
+        if e.get("device", self.dev) != self.dev: return
         with self.new:
             if e.get("message"):
                 self.messages.append(e.get("message"))
-                print("      INDI:", re.sub(r"^\S+: ", "", e.get("message")))
+                if self.talk or "[ERROR]" in e.get("message"): print("      INDI:", re.sub(r"^\S+: ", "", e.get("message")))
             if e.tag[:3] in ("def", "set") and e.get("name"):
                 d = self.p.setdefault(e.get("name"), {"el": {}})
                 d["state"] = e.get("state", d.get("state"))
@@ -57,7 +60,7 @@ class Indi:
     def set(self, prop, **v):
         check(self.until(lambda: prop in self.p, 10), "the driver has no %s" % prop)
         t = self.p[prop]["type"]
-        self.s.sendall(("<new%sVector device='%s' name='%s'>%s</new%sVector>" % (t, DEV, prop, "".join("<one%s name='%s'>%s</one%s>" % (t, k, x, t) for k, x in v.items()), t)).encode())
+        self.s.sendall(("<new%sVector device='%s' name='%s'>%s</new%sVector>" % (t, self.dev, prop, "".join("<one%s name='%s'>%s</one%s>" % (t, k, x, t) for k, x in v.items()), t)).encode())
     def on(self, prop, el): return self.get(prop, el) == "On"
 
 

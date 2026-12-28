@@ -16,6 +16,7 @@ VARIANTS = {
     "default": [],                                             # as in the repository
     "homing": ["HEMY_KIT_HOMING=ON"],                          # Homing kit
     "flange": ["HEMY_KIT_POWER=ON"],                           # Power kit
+    "link": ["HEMY_BASE_LINK=ON", "HEMY_KIT_HOMING=ON", "HEMY_KIT_POWER=ON"],   # HEMY v2.1: the Polar Base Light behind the mount
     # a limit switch, that HEMY does not have: a way to make a goto fail. And the RA limits of 360 degrees that HEMY had before
     "switch": ["AXIS2_SENSE_LIMIT_MAX=HIGH", "+AXIS2_SENSE_LIMIT_MAX_PIN=6", "AXIS1_LIMIT_MIN=-360", "AXIS1_LIMIT_MAX=360"],
 }
@@ -49,7 +50,7 @@ class Mount:
             if m: port[m[1]] = int(m[2])
             if "firmware ready" in line: break
         else: raise Failed("the simulator did not start")
-        self.usb = socket.create_connection(("127.0.0.1", port["Serial0"]), 5)
+        self.usb = socket.create_connection(("127.0.0.1", port["Serial0"]), 5) if "Serial0" in port else socket.socket()   # --usb-pty: another program has the port
         self.ctl = socket.create_connection(("127.0.0.1", port["control"]), 5)
         for s in (self.usb, self.ctl): s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         time.sleep(0.02)
@@ -1090,6 +1091,191 @@ def flange_gotos(m):
     m.client()
     m.place(-30, 20)
     for ha, side in ((100, "east"), (-100, "west"), (30, "east")): check(m.goto(ha, 60) == "0" and m.settled() and m.side() == side and m.tracking(), "goto to %d: side %s, status %s" % (ha, m.side(), m.status()))
+
+# ---- 15. HEMY v2.1: the Polar Base Light on the second USB port (HEMY_BASE_LINK) ------------------------------------------
+class Wire:
+    """one end of a serial line: the program on the second USB port, or the base"""
+    def __init__(self, m, name):
+        self.s = socket.create_connection(("127.0.0.1", m.port[name]), 5)
+        self.s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        self.got = b""
+        time.sleep(0.03)
+    def send(self, b): self.s.sendall(b)
+    def read(self, n=1 << 20, quiet=0.15):
+        """what has come: until n bytes are there, or nothing more comes for the time quiet (true time)"""
+        self.s.settimeout(quiet)
+        try:
+            while len(self.got) < n and (b := self.s.recv(4096)): self.got += b
+        except socket.timeout: pass
+        r, self.got = self.got, b""
+        return r
+    def close(self): self.s.close()
+LINK = ["--usb2", "-1", "--base", "-1"]
+def link(item_text, speed=1, *options):
+    def add(f):
+        def go(m):
+            m.set_speed(speed)
+            base, pc = Wire(m, "Serial7"), Wire(m, "Serial9")
+            m.wait(0.1)
+            base.read(quiet=0.05)                              # the two empty lines of the start
+            f(m, pc, base)
+            for w in (pc, base): w.close()
+        go.__name__ = f.__name__
+        go.options = LINK + list(options)
+        CASES.append(dict(name=f.__name__, item=15, what=item_text, variant="link", guard=True, run=go))
+        return f
+    return add
+FRAME = b"<Idle|MPos:300.00,-1500.00,0.00|V:2.4.0|>\r\nok\r\n"
+@link("the second USB port and the base: every byte arrives, both ways at once")
+def link_bytes(m, pc, base):
+    down = bytes(1 + i % 255 for i in range(3000))
+    up = bytes(255 - i % 255 for i in range(3000))
+    pc.send(down)
+    base.send(up)
+    a, b = base.read(len(down), 1), pc.read(len(up), 1)
+    check(a == down, "computer to base: %d of %d bytes, or changed" % (len(a), len(down)))
+    check(b == up, "base to computer: %d of %d bytes, or changed" % (len(b), len(up)))
+    p = m.pos()
+    check(p["link_lost"] == 0 and p["link_waits"] == 0, "lost %d, waits %d" % (p["link_lost"], p["link_waits"]))
+@link("a question of KStars to the base has its answer within 30 ms (half of them at least: this Mac is in the measure), also during a slew")
+def link_answer(m, pc, base):
+    m.client()
+    for slew in (False, True):
+        if slew: check(m.goto(-30, 20) == "0", "goto refused")
+        times = []
+        for _ in range(20):
+            t = m.now()
+            pc.send(b"?\n")
+            check(base.read(2, 1) == b"?\n", "the question did not arrive")
+            base.send(FRAME)
+            check(pc.read(len(FRAME), 1) == FRAME, "wrong answer")
+            times.append(m.now() - t)
+        check(sorted(times)[10] < 0.030, "%.0f ms%s" % (sorted(times)[10]*1000, " during the slew" if slew else ""))
+@link("the busiest link disturbs neither the tracking nor a goto, and loses nothing", 8, "--no-i2c-time")   # the waits of the I2C bus are sleeps of this Mac: too long when it is busy
+def link_motors(m, pc, base):
+    m.client()
+    m.place(-30, 20)
+    m.wait(3)
+    a = m.pos()
+    base.send(b"x"*60000)                                      # 5 s of a full line, both ways
+    pc.send(b"y"*60000)
+    m.wait(5)
+    b = m.pos()
+    drift = (b["axis1"]["deg"] - a["axis1"]["deg"])*3600 - SIDEREAL*(b["t"] - a["t"])
+    check(abs(drift) < 0.5, "tracking wrong by %.2f arcsec" % drift)
+    check(m.goto(-32, 24) == "0", "goto refused")
+    base.send(b"x"*60000)
+    pc.send(b"y"*60000)
+    check(m.settled(60), "goto without end")
+    m.wait(1)
+    p = m.pos()
+    check(m.tracking() and m.error() == 0 and abs(m.ha() + 32) < 0.1 and abs(m.dec() - 24) < 0.01, "goto ended at %.3f %.3f, status %s" % (m.ha(), m.dec(), m.status()))
+    check(p["axis1"]["lost"] == p["axis2"]["lost"] == 0, "steps lost")
+    check(p["link_waits"] == 0 and p["link_lost"] == 0, "the relay made the mount wait %d times, %d bytes lost" % (p["link_waits"], p["link_lost"]))
+@link("base off or unplugged: the mount works, the program on the second port reads nothing")
+def link_no_base(m, pc, base):
+    base.close()
+    pc.send(b"?\n"*200)
+    m.wait(1)
+    check(m.ask(":GVP#") == "On-Step" and pc.read() == b"", "the mount or the second port")
+    m.client()
+    m.place(-30, 20)
+    still(m, "with a dead base", 1, True)
+    check(m.pos()["link_waits"] == 0, "the relay waited")
+    back = Wire(m, "Serial7")                                  # plugged in again: it works at once
+    pc.send(b"?\n")
+    check(back.read(2, 1) == b"?\n", "no question after the base came back")
+    back.send(FRAME)
+    check(pc.read(len(FRAME), 1) == FRAME, "no answer after the base came back")
+    back.close()
+@link("the zeros of a base that is switched off and on do not reach the computer")
+def link_break(m, pc, base):
+    pc.send(b"?\n")
+    base.read(2, 1)
+    base.send(b"\0\0" + FRAME[:20] + b"\0" + FRAME[20:])
+    check(pc.read(len(FRAME), 1) == FRAME, "zeros in the answer")
+@link("nobody reads the second port: the mount never waits, and no old answer comes out later")
+def link_closed(m, pc, base):
+    pc.send(b"?\n")
+    base.read(2, 1)
+    pc.close()
+    m.wait(0.2)
+    base.send(b"--- HEMY polar base light ready ---\r\n"*400)
+    m.wait(3)
+    check(m.pos()["link_waits"] == 0, "the relay waited %d times" % m.pos()["link_waits"])
+    pc = Wire(m, "Serial9")
+    m.wait(0.1)
+    old = pc.read()
+    check(old == b"", "old text: %r" % old[:60])
+    m.control("usb2 stop")                                     # open, but the program does not read
+    pc.send(b"?\n")
+    for _ in range(40):
+        base.send(FRAME*4)
+        m.wait(0.05)
+    check(m.pos()["link_waits"] == 0, "the relay waited for a program that does not read")
+    m.control("usb2 go")
+    pc.close()
+@link("a program that opens the port without DTR gets its answers, too")
+def link_no_dtr(m, pc, base):
+    m.control("usb2 nodtr")
+    m.wait(0.1)
+    base.send(b"boot text\r\n")
+    check(pc.read() == b"", "text before the first question")
+    pc.send(b"?\n")
+    check(base.read(2, 1) == b"?\n", "the question did not arrive")
+    base.send(FRAME)
+    check(pc.read(len(FRAME), 1) == FRAME, "no answer")
+@link("wrong port: the orders of the base sent to the mount move nothing, and the mount still answers")
+def link_wrong_port_base(m, pc, base):
+    m.client()
+    a = m.axes()
+    m.send("?\n$I\n$E?\n$J=G91X300Y-300F2000\n!\nCX1000\n$BASE=gap,17.7,middle\n")
+    m.wait(3)
+    b = m.axes()
+    check(abs(a[0] - b[0]) < 1e-6 and abs(a[1] - b[1]) < 1e-6, "an axis moved")
+    m.send("#")                                                # OnStepX takes all this text as the beginning of the next command: that one is lost
+    m.wait(0.5)
+    m.usb.settimeout(0.2)
+    try: m.usb.recv(100)
+    except socket.timeout: pass
+    check(m.ask(":GVP#") == "On-Step", "the mount does not answer any more")
+    check(base.read() == b"", "the base got something")
+@link("wrong port: the orders of the mount sent to the second port go to the base only, the mount does not obey")
+def link_wrong_port_mount(m, pc, base):
+    m.client()
+    m.place(-30, 20)
+    pc.send(b":Q#:Td#:hP#:GVP#")
+    check(base.read(16, 1) == b":Q#:Td#:hP#:GVP#", "not all of it arrived")
+    m.wait(1)
+    check(m.tracking() and pc.read() == b"", "the mount obeyed")
+@link("the mount restarts: the link works again after it, with the same settings")
+def link_restart(m, pc, base):
+    m.power_cut()
+    m.power_on(60)
+    base2, pc2 = Wire(m, "Serial7"), Wire(m, "Serial9")
+    m.wait(0.1)
+    base2.read(quiet=0.05)
+    pc2.send(b"?\n")
+    check(base2.read(2, 1) == b"?\n", "no question after the restart")
+    base2.send(FRAME)
+    check(pc2.read(len(FRAME), 1) == FRAME, "no answer after the restart")
+def link_homing(m):
+    """the sensors of the Homing kit on their new pads, H1 pins 5 and 6"""
+    m.client()
+    m.control("mech 20 -15")
+    m.send(":hF#")
+    m.wait(1)
+    m.num(":Te#")
+    m.send(":hC#")
+    m.wait(2)
+    check(m.slewing(), "no homing, status %s" % m.status())
+    check(m.settled(400), "homing without end")
+    m.wait(2)
+    a, b = m.axes()
+    check(abs(a) < 0.3 and abs(b) < 0.3, "ended %.2f and %.2f degrees from the sensors" % (a, b))
+link_homing.options = LINK + ["--home-sensors"]
+case(15, "HEMY v2.1: the homing uses the sensors on their new pins, 30 and 31", "link", guard=True)(link_homing)
+
 
 # ---- 14. Smart Web Server ------------------------------------------------------------------------------------------------
 def web_ports(sources, out):

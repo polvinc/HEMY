@@ -33,7 +33,7 @@
 
 */
 // HEMY upgrade kits -------------------------------------------------------------------------------------------------------------------
-// Set these four settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
+// Set these settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
 // Guides: upgrades/rules.md. These options compile, but they have not been tested on a mount yet.
 #define HEMY_KIT_POWER          OFF              // ON = Power kit fitted: a cable runs in the RA axis, so the RA limits are +/-180 deg, whatever is written below (hour angle; home is at +90). Keep the meridian limits at 15 deg too
 #define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness and the PCB09 adapter. Read mount/wiring.md first. Leave OFF with the link board
@@ -41,6 +41,8 @@
                                                  // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
                                                  // NEVER use 2 or 3 with a 0.9 A motor on that axis: 1.68 A would overheat it
 #define HEMY_KIT_HOMING         OFF              // ON = Homing kit fitted: one home sensor per axis, wired to H1. NEVER use ON without the sensors: after Home (Reset), "home" could turn both axes about 160 deg the same way
+#define HEMY_BASE_LINK          OFF              // ON = HEMY v2.1 only: the Polar Base Light is reached through the mount, on a second USB port. Needs Tools > USB Type > Dual Serial and the link board of v2.1.
+                                                 // The two home sensors are then on H1 pins 5 and 6, no longer on 3 and 4. Leave OFF on every v2.0 mount
 
 // HEMY Config
 #define DRIVER_TMC_STEPPER
@@ -512,8 +514,13 @@
 #endif
 
 #if HEMY_KIT_HOMING == ON
-  #define AXIS1_SENSE_HOME_PIN         2         // H1 pin 3, 3.3 V behind the divider of the main board
-  #define AXIS2_SENSE_HOME_PIN         33        // H1 pin 4
+  #if HEMY_BASE_LINK == ON
+    #define AXIS1_SENSE_HOME_PIN       30        // H1 pin 5: pins 3 and 4 are the only ones that can carry the link of the base
+    #define AXIS2_SENSE_HOME_PIN       31        // H1 pin 6
+  #else
+    #define AXIS1_SENSE_HOME_PIN       2         // H1 pin 3, 3.3 V behind the divider of the main board
+    #define AXIS2_SENSE_HOME_PIN       33        // H1 pin 4
+  #endif
   #define AXIS1_SENSE_HOME_INIT        INPUT_PULLDOWN // the board already pulls both inputs down; this also turns the hysteresis of the pin on
   #define AXIS2_SENSE_HOME_INIT        INPUT_PULLDOWN
   #undef  AXIS1_SENSE_HOME
@@ -526,6 +533,10 @@
   #define AXIS2_SENSE_HOME_DIST_LIMIT  135
 #elif HEMY_KIT_HOMING != OFF
   #error "Configuration (Config.h): HEMY_KIT_HOMING unknown, use OFF or ON."
+#endif
+
+#if HEMY_BASE_LINK != OFF && HEMY_BASE_LINK != ON
+  #error "Configuration (Config.h): HEMY_BASE_LINK unknown, use OFF or ON."
 #endif
 
 // ---------------------------------------------------------------------------------------------------------------------------------

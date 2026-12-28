@@ -16,6 +16,8 @@ $CXX $F -O1 -o $B/oapa oapa/host_tests.cpp $OAPA & pids="$pids $!"
 $CXX $F -O1 -Wall -Wextra -o $B/rules hemy/test_rules.cpp $S/net_rules.cpp $S/ota_rules.cpp & pids="$pids $!"
 $CXX $F -O2 $STUBS -o $B/board hemy/test_board.cpp $BOARD & pids="$pids $!"
 $CXX -std=c++17 -O2 $STUBS -o $B/base-sim hemy/base_sim.cpp $BOARD & pids="$pids $!"
+$CXX $F -O2 $STUBS -DHEMY_LINK=1 -o $B/link hemy/test_link.cpp $BOARD & pids="$pids $!"
+$CXX -std=c++17 -O2 $STUBS -DHEMY_LINK=1 -o $B/base-sim-link hemy/base_sim.cpp $BOARD & pids="$pids $!"
 for p in $pids; do wait $p; done
 # run <name> <command>: one line for each test, and what went wrong. Its result is 0 or 1, and it never ends this script.
 run() {
@@ -31,6 +33,7 @@ run tool python3 -B check_tool.py & pids="$pids $!"
 run rules $B/rules & pids="$pids $!"
 run geometry python3 -B check_geometry.py & pids="$pids $!"
 for i in $(seq 0 $((parts - 1))); do run "board $i" $B/board $i $parts & pids="$pids $!"; done
+for i in $(seq 0 $((parts - 1))); do run "link $i" $B/link $i $parts & pids="$pids $!"; done   # the same tests and those of test_link.cpp, with HEMY_LINK=1
 bad=0
 for p in $pids; do wait $p || bad=1; done
 # A part that never ran is a failure, too: all the tests written in the files must have been counted.
@@ -38,4 +41,6 @@ count() { cat "$@" 2>/dev/null | sed -n 's/^\([0-9][0-9]*\) tests, .*/\1/p' | aw
 written() { cat "$@" | grep -c '^TEST('; }
 ran=$(count $B/board-*.txt); all=$(written hemy/test_board.cpp hemy/test_light.h)
 if [ "$ran" = "$all" ]; then echo "ok    board: all $all tests ran"; else echo "FAIL  board: $ran tests ran, $all are written"; bad=1; fi
+ran=$(count $B/link-*.txt); all=$(written hemy/test_board.cpp hemy/test_light.h hemy/test_link.cpp)
+if [ "$ran" = "$all" ]; then echo "ok    link: all $all tests ran"; else echo "FAIL  link: $ran tests ran, $all are written"; bad=1; fi
 exit $bad

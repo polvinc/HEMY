@@ -16,7 +16,7 @@ You need a Mac with:
 ./run_tests.py
 ```
 
-It builds the firmware four times (default settings, the Power kit, the Homing kit, and one with a limit switch), runs all the tests in parallel and takes one to two minutes. The exit code is 0 only if everything is as expected.
+It builds the firmware five times (default settings, the Power kit, the Homing kit, HEMY v2.1 with the Polar Base Light behind the mount, and one with a limit switch), runs all the tests in parallel and takes one to two minutes. The exit code is 0 only if everything is as expected.
 
 | Command | What it does |
 |---|---|
@@ -35,12 +35,21 @@ Everything that is built goes to the folder `build`, which git ignores. The sour
 ./indi_check.py /Applications/kstars.app/Contents/MacOS
 ```
 
+## Test of HEMY v2.1 with two INDI drivers (optional)
+
+`indi_base_link.py` puts the simulated [Polar Base Light](../../../upgrades/polar-base-light/firmware/README.md) behind a mount built with `HEMY_BASE_LINK`, and connects the two real drivers of KStars to the two serial ports of the mount: ports exchanged, corrections of the pole while the mount tracks and during a goto, base unplugged. Run the tests of both firmwares first. It takes about two minutes:
+
+```
+./indi_base_link.py /Applications/kstars.app/Contents/MacOS
+```
+
 ## Files
 
 | File | Content |
 |---|---|
 | `run_tests.py` | the tests |
 | `indi_check.py` | the optional test with INDI |
+| `indi_base_link.py` | the optional test of HEMY v2.1 with two INDI drivers |
 | `build.sh` | builds one simulator. `NAME=VALUE` changes a setting of a copy of `Config.h`, for example `./build.sh -o build/quiet HEMY_KIT_QUIET=1` |
 | `sim_core.cpp`, `sim_prefix.h`, `shim/` | the simulator: clock, step pulses, pins, serial ports, FRAM, GPS, motor drivers, and small copies of the Teensy libraries |
 | `web/` | a small test of the command ports of the Smart Web Server |
@@ -51,5 +60,6 @@ You can also start the simulator alone and connect KStars to it: `build/new/defa
 
 - Anything mechanical or electrical: lost steps, vibrations, backlash, flexure, noise, currents, temperatures, the wiring, the polarity of a sensor.
 - The timing of the real processor. The simulated firmware runs on a much faster computer with a virtual clock, interrupts never collide, and the USB, SPI and I2C drivers of the Teensy are replaced.
+- The link to the Polar Base Light (`HEMY_BASE_LINK`): the pins, the levels, the crossbar and the FlexIO of the chip, the noise on the wires. The simulator only knows which pins the firmware asks for, the speed of the line and the size of the buffers.
 - The real GPS, the Wi-Fi module and the hand controller. The Smart Web Server is only tested for its command ports, with an imitation of the Wi-Fi library.
 - Faults that nobody thought of: each test looks at one situation.

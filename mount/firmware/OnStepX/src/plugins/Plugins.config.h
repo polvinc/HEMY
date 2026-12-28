@@ -47,3 +47,10 @@
 #define PLUGIN8                       OFF //    OFF, Specify the class instance (same as plugin directory name) to enable.    Option
 //#include "plugin8/Name.h"               //         Specify the header file to include the class.
 #define PLUGIN8_COMMAND_PROCESSING    OFF //    OFF, Set to ON for plugins that allow command processing
+
+// HEMY v2.1: the Polar Base Light on the second USB port, chosen by HEMY_BASE_LINK in Config.h
+#if HEMY_BASE_LINK == ON
+  #undef  PLUGIN8
+  #define PLUGIN8                     baseLink
+  #include "baseLink/BaseLink.h"
+#endif

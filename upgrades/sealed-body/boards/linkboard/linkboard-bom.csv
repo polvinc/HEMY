@@ -1,0 +1,27 @@
+Designator,Quantity,Comment,Maker,Maker reference,Footprint,LCSC Part #,Side,Unit price USD,Smallest order,Stock,Link,Note
+J1,1,2x2 2.54mm male,XFCN,PZ254V-12-4P,2x2 through hole,C492419,back,0.034,20,75780,https://www.lcsc.com/product-detail/C492419.html,Pins 6 mm. Goes into U13
+J2,1,TSW-102-07-G-S,Samtec,TSW-102-07-G-S,1x2 through hole,C7402729,back,0.268,5,7560,https://www.lcsc.com/product-detail/C7402729.html,"Gold-plated pins, 5.84 mm. Goes into IN1"
+K1,1,PZ254V-11-01P,XFCN,PZ254V-11-01P,1x1 through hole,C492400,back,0.018,50,205900,https://www.lcsc.com/product-detail/C492400.html,"Key pin, 6 mm: never shorter than the pins of J2. It can be broken off any 2.54 mm male header"
+J3,1,2x4 1.27mm female,SHOU HAN,PM1.27-2x4PZZ-H4.3,2x4 1.27 mm through hole,C55099237,back,0.139,5,965,https://www.lcsc.com/product-detail/C55099237.html,"Socket 4.3 mm high. Another one: C22438128, check its height"
+J4,1,S05B-PASK-2,JST,S05B-PASK-2(LF)(SN),JST PA 2.0 mm side entry,C489718,back,0.244,1,3820,https://www.lcsc.com/product-detail/C489718.html,USB cable of the saddle
+J5,1,S02B-PASK-2,JST,S02B-PASK-2(LF)(SN),JST PA 2.0 mm side entry,C265094,back,0.133,1,20135,https://www.lcsc.com/product-detail/C265094.html,Link of the base
+J6,1,S04B-PASK-2,JST,S04B-PASK-2(LF)(SN),JST PA 2.0 mm side entry,C265096,back,0.188,1,50010,https://www.lcsc.com/product-detail/C265096.html,Push button
+J7,1,S03B-PASK-2,JST,S03B-PASK-2(LF)(SN),JST PA 2.0 mm side entry,C265095,back,0.174,1,11135,https://www.lcsc.com/product-detail/C265095.html,12 V from the fuse board
+"J8,J9",2,S4B-PH-K,JST,S4B-PH-K-S(LF)(SN),JST PH 2.0 mm side entry,C265452,back,0.125,1,9415,https://www.lcsc.com/product-detail/C265452.html,Home sensors
+U1,1,SN74AHCT125N,Texas Instruments,SN74AHCT125N,DIP-14,C354152,front,0.746,1,281,https://www.lcsc.com/product-detail/C354152.html,"Soldered without a socket: no room for one. AHCT, not HC and not LS"
+"R1,R2",2,1k,CCO,MF1/4W-1K 1% T,1/4 W through hole,C119324,front,0.011,50,82050,https://www.lcsc.com/product-detail/C119324.html,Any 1/4 W resistor with a body of 6.5 mm at most
+R3,1,22k,CCO,MF1/4W-22K 1% T,1/4 W through hole,C119354,front,0.011,50,3950,https://www.lcsc.com/product-detail/C119354.html,Any 1/4 W resistor with a body of 6.5 mm at most
+C1,1,100uF 35V,Rubycon,35ZLH100MEFC6.3X11,6.3 x 11 mm through hole,C109392,back,0.065,10,170680,https://www.lcsc.com/product-detail/C109392.html,"Electrolytic, lies flat on the board. No larger: 6.3 x 11.5 mm at most. White band = minus"
+C2,1,10uF 50V,TDK,CGA5L1X7R1H106KT0Y0N,1206,C531431,back,0.657,1,10304,https://www.lcsc.com/product-detail/C531431.html,Ceramic X7R
+C3,1,100nF 50V,Samsung,CL31B104KBCNNNC,1206,C24497,back,0.015,20,462180,https://www.lcsc.com/product-detail/C24497.html,Ceramic X7R
+D1,1,SS54,MDD,SS54,SMA,C22452,front,0.044,10,1095770,https://www.lcsc.com/product-detail/C22452.html,Schottky 40 V 5 A. Band (cathode) on the side of the white line
+RT1,1,0.5A 24V,BHFUSE,BSMD1206-050-24V,1206,C883125,front,0.054,10,45270,https://www.lcsc.com/product-detail/C883125.html,Resettable fuse
+,1,2x4 1.27mm female,SHOU HAN,PM1.27-2x4PZZ-H4.3,2x4 1.27 mm through hole,C55099237,main board,0.139,5,965,https://www.lcsc.com/product-detail/C55099237.html,"Same part as J3, soldered once on H1 of the main board"
+,1,2x4 1.27mm male header,SHOU HAN,PZ1.27-2x4PZZ-L7.2,2x4 1.27 mm,C55213908,loose,0.031,10,980,https://www.lcsc.com/product-detail/C55213908.html,"Between J3 and the socket on H1: plastic 1.0 mm, pins 2.3 and 3.9 mm. The short pins go into J3. Another one: C22438119"
+,1,PAP-02V-S,JST,PAP-02V-S,plug of J5,C161863,wires,0.049,10,,https://www.lcsc.com/product-detail/C161863.html,Two wires of the base
+,1,PAP-03V-S,JST,PAP-03V-S,plug of J7,C161864,wires,0.055,10,,https://www.lcsc.com/product-detail/C161864.html,"Lead of the fuse board, 22 AWG"
+,1,PAP-04V-S,JST,PAP-04V-S,plug of J6,C161865,wires,0.056,10,,https://www.lcsc.com/product-detail/C161865.html,Lead of the push button: 22 AWG in 1 and 2
+,1,PAP-05V-S,JST,PAP-05V-S,plug of J4,C161866,wires,0.073,10,,https://www.lcsc.com/product-detail/C161866.html,"USB cable of the saddle, crimped after the cable is through the DEC tube"
+,8,SPHD-001T-P0.5,JST,SPHD-001T-P0.5,contact 26 to 22 AWG,C246755,wires,0.0104,100,,https://www.lcsc.com/product-detail/C246755.html,"12 V, button and base"
+,5,SPHD-002T-P0.5,JST,SPHD-002T-P0.5,contact 28 to 24 AWG,C111516,wires,0.0104,50,,https://www.lcsc.com/product-detail/C111516.html,"USB cable, 28 AWG"
+,2,Lead JST SH to PH 4 contacts,Adafruit,4424,200 mm,,wires,0.95,1,,https://www.adafruit.com/product/4424,Home sensors. Check the order of the wires with a multimeter: see README.md

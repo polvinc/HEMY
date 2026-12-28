@@ -184,16 +184,20 @@ class SimSerial : public Stream {
     void end();
     int available(); int read(); int peek();
     void addMemoryForRead(void *, size_t bytes);
+    void setRX(uint8_t pin);
+    size_t readBytes(char *b, size_t n) { size_t c = 0; while (c < n && available()) b[c++] = (char)read(); return c; }
+    int availableForWrite();
     void flush() {}
     size_t write(uint8_t c);
     size_t write(const uint8_t *b, size_t n) { for (size_t i = 0; i < n; i++) write(b[i]); return n; }
     using Print::write;
     operator bool() { return true; }
-    bool dtr() { return true; }
+    bool dtr();
     const int id;
 };
 typedef SimSerial HardwareSerial;
 extern SimSerial Serial, Serial1, Serial2, Serial3, Serial4, Serial5, Serial6, Serial7, Serial8;
+extern SimSerial SerialUSB1;    // HEMY_BASE_LINK: the second USB port. The wire to the base is port 7, on the pins that the firmware asks for
 
 void setup();
 void loop();

@@ -282,7 +282,7 @@ What changes in use: the mount no longer tracks at power-up, it waits for the da
 
 These are the lines of [`Config.h`](OnStepX/Config.h) that differ from a standard OnStepX, or that matter for safety. After any change, compile and flash again.
 
-The four `HEMY_...` lines at the top of the file are options. For a plain v2.0 mount, leave them as they are. `HEMY_USB_FULL_SPEED` is explained in the [wiring guide](../wiring.md#usb). The three `HEMY_KIT_...` lines are for upgrades that nobody has built: see their [rules](../../upgrades/rules.md).
+The `HEMY_...` lines at the top of the file are options. For a plain v2.0 mount, leave them as they are. `HEMY_USB_FULL_SPEED` is explained in the [wiring guide](../wiring.md#usb). The three `HEMY_KIT_...` lines are for upgrades that nobody has built: see their [rules](../../upgrades/rules.md). `HEMY_BASE_LINK` is only for HEMY v2.1, never for a v2.0 mount: it needs a link board and another USB type.
 
 ### Mechanics and motors
 
