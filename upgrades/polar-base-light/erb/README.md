@@ -10,7 +10,7 @@ A small board, the FYSETC ERB V2.0 (RP2040, two TMC2209 drivers), in place of th
 
 | | ERB V2.0 | E4 (present kit) |
 |---|---|---|
-| Place | on the east cheek of the base, 127 × 54 × 32 mm, no new hole in the metal | on a tripod leg |
+| Place | flat on the east cheek of the base, 116 × 44 × 27 mm, no new hole in the metal | on a tripod leg |
 | Cables that bend when the azimuth moves | none: box, motors and mount turn together | the leads of both motors |
 | Orders | through the saddle of the mount, or by USB-C | USB or Wi-Fi |
 | Wi-Fi | **no** | yes |
@@ -76,16 +76,16 @@ The same console is on the pins `GPIO4` (sends) and `GPIO5` (receives), 115200 b
 
 Both cheeks PL-B03 are the same part. On the west one, three M4 threads hold the azimuth motor. **On the east one the same three threads are free: they hold this box.**
 
-- South side: USB-C, and one slot for the three cables. North side: the main switch, alone. It is the emergency stop.
-- Three screws from outside: the box comes off with the board and all its cables. The back plate stays on the cheek.
+- South side: USB-C. Below: the three cables, each in its notch. On top: the main switch, alone. It is the emergency stop.
+- **One screw** from outside, at the south end; two hooks hold the north end. The box comes off with the board and all its cables. The back plate stays on the cheek.
 
 ### Will the telescope pass?
 
-The box stands 42 mm out of the cheek. From the face of the saddle on which the dovetail plate lies, to the tube, with 5 mm to spare, telescope on the **east** side:
+The box stands 27 mm out of the cheek. From the face of the saddle on which the dovetail plate lies, to the tube, with 5 mm to spare, telescope on the **east** side:
 
 | Latitude | 30.5° | 40° | 48° | 55° | 60.5° |
 |---|---|---|---|---|---|
-| Room for the box, mm | 27 | 34 | 42 | 48 | 53 |
+| Room for the box, mm | 16 | 27 | 36 | 44 | 49 |
 
 The azimuth motor already asks for 56 mm on the west side. **A telescope that has these 56 mm passes the box too.**
 
@@ -99,8 +99,8 @@ The sizes of the board come from the maker's files: the drawing for the outline 
 
 | What | At most, mm |
 |---|---|
-| Plug on GPIO 4 and 5, above the board. It is the highest part of all | 16.5 |
-| Motor plug with its bent wires, above the board | 15 |
+| Motor plug with its bent wires, above the board. It is the highest part of all | 15 |
+| Socket strip on GPIO 4 and 5 with its two wires, above the board | 14. A usual black crimp housing is higher: it does not fit |
 | End of your USB-C plug | **10.5 × 7.5.** Wider: it does not go in beside the green plug, with or without this box |
 | Main switch behind the wall, with its terminals | 18 × 13 × 8 |
 
@@ -108,21 +108,21 @@ The sizes of the board come from the maker's files: the drawing for the outline 
 
 | Ref | Qty | What | File |
 |---|---|---|---|
-| PL-P17 | 1 | Box, 51 g. Outer face on the bed | [STEP](step/PL-P17%20Controller%20box%20ERB.step?raw=true), [STL](stl/PL-P17%20Controller%20box%20ERB.stl?raw=true) |
-| PL-P18 | 1 | Back plate, 25 g. Side of the cheek on the bed | [STEP](step/PL-P18%20Controller%20back%20plate%20ERB.step?raw=true), [STL](stl/PL-P18%20Controller%20back%20plate%20ERB.stl?raw=true) |
+| PL-P17 | 1 | Box, 34 g. Outer face on the bed | [STEP](step/PL-P17%20Controller%20box%20ERB.step?raw=true), [STL](stl/PL-P17%20Controller%20box%20ERB.stl?raw=true) |
+| PL-P18 | 1 | Back plate, 20 g. Side of the cheek on the bed | [STEP](step/PL-P18%20Controller%20back%20plate%20ERB.step?raw=true), [STL](stl/PL-P18%20Controller%20back%20plate%20ERB.stl?raw=true) |
 
 PETG or ASA, 0.2 mm layers, 6 walls, no support.
 
 | Qty | What | For |
 |---|---|---|
-| 3 | Spacer for M4, 8 outside, **10 long** | between back plate and cheek |
-| 3 | Button screw **M4 × 20.** Not longer: it would come out inside the cheek | back plate on the cheek |
-| 3 | Countersunk screw M3 × 35, DIN 7991, and 3 nuts M3 | box on the back plate |
-| 3 | Self-tapping screw for plastic, 3 × 8 mm | board |
-| 1 | Toggle switch, 3 A or more at 12 V, neck M6, body 18 × 13 × 8 mm at most | main switch |
-| 1 | Cable, 4 wires, 5 mm thick at most, 0.6 m, with a GX12-4 plug | mount to box. The path is 0.38 m at 48° |
-| 2, 1 | Plugs JST-XH 4 pins; plug 2.54 mm, 1 × 2 contacts | motors; GPIO 4 and 5 |
-| 1 | Cable tie, 3.6 mm | the three cables |
+| 3 | Countersunk screw **M4 × 10,** DIN 7991. Not longer than 12: it would come out inside the cheek | back plate on the cheek |
+| 1 | Countersunk screw M3 × 25, DIN 7991, and one nut M3 | box on the back plate |
+| 3 | Self-tapping screw for plastic, **3 × 6 mm.** Not longer: it would come out of the box | board |
+| 1 | Toggle switch, 3 A or more at 12 V, neck M6, body 18 × 13 × 8 mm at most. Best with a rubber cap: it stands on top | main switch |
+| 1 | Cable, 4 wires, 5 mm thick at most, 0.6 m, with a GX12-4 plug | mount to box. The path is 0.41 m at 48° |
+| 2 | Plug JST-XH, 4 pins | motors |
+| 1 | Socket strip 2.54 mm, 1 × 2 contacts, 8.5 mm high. Solder its two wires, shrink tube over them | GPIO 4 and 5 |
+| 3 | Cable tie, 2.5 mm wide | one on each cable |
 
 ### Wiring in the box
 
@@ -137,20 +137,22 @@ If the last two are swapped, nothing breaks: both sides are at 3.3 V, with a res
 
 ### Put it together
 
-1. Pull the three nuts M3 into the back plate, from the side of the cheek.
-2. Back plate on the **east** cheek: three M4 × 20 with the spacers. Their tips stay inside the cheek.
-3. Push the green plug onto the board **first:** in the box, there is no room to push it in or to pull it out. Then board, switch and wires into the box. Shrink tube on the terminals of the switch: they stand 1 mm from the edge of the board. The three cables one above the other in the slot, one tie round all of them.
-4. Lead of the azimuth motor and cable of the mount: together round the **south** side, behind the altitude motor. Leave a loop: the mount moves with the altitude.
-5. Box on the back plate: three M3 × 35, by hand, not hard.
-6. Main switch OFF: the light of the board must be dark, also with the mount on. If it glows, current comes in through the two data wires: tell us, and do not leave it like that.
-7. Turn the base by hand from one end to the other, then the mount with the telescope, slowly, on both sides. Nothing may touch.
-
-The screw of the yoke on the east side is behind the box. Set the yoke before you fit the box.
+1. Set the yoke first: the end of its east screw goes under the dome of the back plate.
+2. Press the nut M3 into the back plate, from the side of the cheek.
+3. Back plate flat on the **east** cheek, three M4 × 10.
+4. Push the green plug onto the board **first:** in the box, there is no room to push it in or to pull it out. Board into the box, three screws. Then the switch, with shrink tube on its terminals.
+5. The three cables into their notches. From south to north: mount, altitude, azimuth. One tie on each, tight, against the inside of the wall: it keeps the cable from being pulled out.
+6. Lay the wires **over** the low parts of the board, along the side of the cables. None may lie on the motor plugs: there is less than 1 mm under the back plate.
+7. Lead of the azimuth motor and cable of the mount: together round the **south** side, behind the altitude motor. Leave a loop: the mount moves with the altitude.
+8. Box still open, cable plugged into the mount, mount on, main switch OFF: the light of the board must be dark. If it glows, current comes in through the two data wires: tell us, and do not leave it like that.
+9. Box: north end first, onto the two hooks, then turn the south end to the cheek. One screw M3 × 25, by hand, not hard.
+10. Turn the base by hand from one end to the other, then the mount with the telescope, slowly, on both sides. Nothing may touch.
 
 ## What was checked, and what was not
 
-- The box and the back plate, against the board, its plugs and the cables: no overlap. The 3D model of the maker, put in the box, stays 1 mm away from the walls at the closest point; walls of 1.2 mm at least, no support needed.
-- On the base with both motors, from 30.5 to 60.5° of latitude and at both ends of the azimuth: nothing touches, 2.4 mm at the closest point. The box stays 4 mm or more below the plane of the mount flange, and the knobs of the v2.1 saddle 6 mm above it.
+- The box and the back plate, against the board, its plugs and the cables: no overlap. The 3D model of the maker, put in the box, stays 0.9 mm away from the walls at the closest point; walls of 1.2 mm at least, no support needed.
+- On the base with both motors, from 30.5 to 60.5° of latitude and at both ends of the azimuth: nothing touches. The box stands 0.6 mm above the plate PL-B02, which turns with it, and 8 mm or more from everything else. It stays 7 mm or more below the plane of the mount flange, and the knobs of the v2.1 saddle 6 mm above it.
+- Taking the box off its hooks: free, by calculation.
 - The bench program: compiled, and run on a simulated board with two simulated drivers. **Never on a real one.**
 - Not done: the firmware that moves the base, this box in the complete 3D models, any print.
 
