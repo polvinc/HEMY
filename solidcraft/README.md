@@ -12,6 +12,7 @@ This folder lives next to the [FreeCAD one](../freecad/README.md) and does not r
 | `HEMY v2.0 mount with the 5 kits - NOT BUILT.scasm` | The mount with the five [upgrade kits](../upgrades/README.md) | No |
 | `HEMY v2.1 - NOT BUILT.scasm` | HEMY v2.1: the mount in its sealed metal body with all the kits, on its Vixen plate, with its cables and their plugs, and the counterweight. To see the inside, click on the eye of the two lines `v2.1 - door` | No |
 | `HEMY v2.1 on the Polar Base Light - NOT BUILT.scasm` | The same mount on the Polar Base Light with its motors, at latitude 48°, with the controller ERB V2.0 in its box, the cable of the mount and the leads of both motors | No |
+| `HEMY v2.1 with tripod and telescope - NOT BUILT.scasm` | The same again, on a ZWO TC40 tripod with its pier extension, with an Esprit 100ED, camera, StellarMate Pro, guide scope, heaters and cables. Only to see the room needed: these are simple shapes, not parts of HEMY | No |
 | `HEMY v2.0 in the sealed body - NOT BUILT.scasm` | The first sealed body, before v2.1. Kept as it was, with its own parts in `parts/sealed-body/` | No |
 | `HEMY Polar Base Light - NOT BUILT.scasm` | The [Polar Base Light](../upgrades/polar-base-light/README.md) alone, with its motors, at latitude 48° | No |
 | `HEMY v2.0 mount with the 5 kits, on the Polar Base Light - NOT BUILT.scasm` | Everything together | No |
