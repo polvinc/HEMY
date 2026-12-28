@@ -6,7 +6,7 @@ import json, sys, os, re, math, subprocess, glob, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE=os.path.dirname(os.path.abspath(__file__)); PARTS=os.path.join(HERE,'..','parts'); CLI=os.environ.get('SOLIDCRAFT','solidcraft-cli')
 sys.path.insert(1,os.path.join(HERE,'..','..','freecad','tools'))
-from properties import values
+from properties import values, home, opened
 NONE=-2000; TOL=1e-6
 near=lambda a,b,t=1e-5:all(abs(x-y)<t for x,y in zip(a,b))
 def num(v): r=repr(round(v,10)+0.0); return r[:-2] if r.endswith('.0') else r
@@ -21,7 +21,7 @@ KNOWN={'A10':(1e-4,1e-3,'the fillet R2.1 is made before the 0.5 mm chamfer: Soli
        'PL-P04':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.004 % apart'),
        'PW-04':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.008 % apart')}
 RESERVED={'floor':'floor_height'}                # names of FreeCAD that are functions in SolidCraft
-SEALED={'SB-09':(.93,.93,.90),**{f'SB-{i}':(.80,.70,.52) for i in range(12,19)}}   # sealed body: natural aluminium, except the window and the 3D prints (freecad/tools/sealed_body_assembly.py)
+V21=os.path.join(HERE,'hemy-v2.1.json'); V21=json.load(open(V21)) if os.path.exists(V21) else {}      # HEMY v2.1: colours of the made parts, written by fc_sealed.py
 PIECES={'Pocket 30 - bottom of the letters, Ø63.2':9}   # a tool in several pieces: how many there are when this feature comes
 MOVE={('A10','Fillet R2.1 - edges'):('Chamfer 0.5 mm - edges',[[-11.420486,-1.35,27.0]])}
 class Part:
@@ -377,21 +377,23 @@ def looks(s,B,code):
     w=next((w for x,w in (('7075-T6 only',('Aluminium 7075-T6',2.81)),('PETG',('PETG',1.27)),('6061',('Aluminium 6061-T6',2.70)),('luminium',('Aluminium',2.70)),('ASA',('ASA',1.07)),('PA12',('PA12, sintered',1.01)),('Polycarbonate',('Polycarbonate, UV grade',1.20)),('Polyester',('Polyester',1.38))) if x in t.replace('never PETG','')),None)
     if w: s.run('material.create',name=w[0],density_g_cm3=w[1]); s.run('material.assign',bodies=[n],material=w[0])
     else: s.warn.append('no material written in FreeCAD: '+t[:60])
-    s.run('appearance.assign',bodies=[n],color='#%02x%02x%02x'%tuple(round(255*x) for x in (SEALED.get(code,(.80,.82,.84)) if code.startswith('SB-') else m.C[c])))
+    s.run('appearance.assign',bodies=[n],color='#%02x%02x%02x'%tuple(round(255*x) for x in (V21['colours'].get(code,V21['print']) if code.startswith('SB-') else m.C[c])))
 def convert(f,tmp):
     J=json.load(open(f)); n=os.path.basename(f)[:-5]; B=J['bodies'][0]; s=Part(J); log=[]
-    try: s.build(B)
+    plain=any(o['type']=='FeatureBase' for o in B['features']); s.warn+=['a plain solid, as in FreeCAD: it is drawn in another program'] if plain else []
+    try: s.build(dict(B,features=[]) if plain else B)
     except Exception as x: import traceback; return n,False,['  not written: '+repr(x)+' '+traceback.format_exc().splitlines()[-3].strip()]
-    out=os.path.join(PARTS,os.path.dirname(J['file']),n+'.scprt'); s.run('document.metadata.set',values=values(out,B['note'],part_number=n.split(' ')[0]))
-    looks(s,B,n.split(' ')[0]); end=s.run('inspect.measure'); ins=s.run('document.inspect',measure=False)
+    out=os.path.normpath(os.path.join(PARTS,home(os.path.dirname(J['file'])),n+'.scprt')); s.run('document.metadata.set',values=values(out,B['note'],part_number=n.split(' ')[0]))
+    looks(s,B,n.split(' ')[0]); end=s.run('inspect.measure'); s.check+=[(end,dict(label='Solid',volume=B['volume'],com=B['com']))] if plain else []; ins=s.run('document.inspect',measure=False)
     dry=os.environ.get('DRY')
     if not dry:
         if os.path.exists(out) and not os.environ.get('FORCE'): return n,False,['  the file is there already: FORCE=1 makes it again, and loses what was changed in SolidCraft']
+        if opened(out): return n,False,['  the file is open in SolidCraft: close it there first']
         os.makedirs(os.path.dirname(out),exist_ok=True); s.run('file.save_as',path=os.path.normpath(out),compression='compact',cache_level=9)
     js=os.path.join(tmp,n+'.json'); json.dump(dict(commands=s.cmd),open(js,'w'),ensure_ascii=False)
     res=os.path.join(tmp,n+'.result.json')
     if os.path.exists(res): os.remove(res)
-    r=subprocess.run([CLI,'run',js,'--results','--quiet','--allow-errors','--json-out',res]+[],capture_output=True,text=True,timeout=300)
+    r=subprocess.run([CLI,'run',js,'--results','--quiet','--allow-errors','--json-out',res]+(['--in',f[:-5]+'.step'] if plain else []),capture_output=True,text=True,timeout=300)
     R=json.load(open(res)) if os.path.exists(res) else {}; R=dict(results=R) if isinstance(R,list) else R; T=[x.get('result',x) if isinstance(x,dict) else x for x in R.get('results',[])]; ok=r.returncode==0
     if r.stderr.strip(): log+=['  '+l[:600] for l in r.stderr.strip().splitlines()[:6]]
     if R.get('error'): e=R['error']; ok=False; log.append(f"  step {e['step']} {e['command']} {json.dumps(s.cmd[e['step']-1]['params'],ensure_ascii=False)[:500]}: {str(e['error'])[:700]}")
@@ -423,6 +425,6 @@ def convert(f,tmp):
 if __name__=='__main__':
     D=sys.argv[1]; W=sys.argv[2:]; F=[f for f in sorted(glob.glob(D+'/*.json')) if not W or any(os.path.basename(f).startswith(w+' ') or w in f.split('/')[-1] for w in W)]
     tmp=os.environ.get('TMP') or tempfile.mkdtemp(); os.makedirs(tmp,exist_ok=True); good=0
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(int(os.environ.get('JOBS',6))) as ex:
         for n,ok,log in ex.map(lambda f:convert(f,tmp),F): good+=ok; print(('OK   ' if ok else 'BAD  ')+n,*log,sep='\n',flush=True)
     print(f'{good} of {len(F)} parts the same as in FreeCAD')

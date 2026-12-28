@@ -1,6 +1,6 @@
-"""The place of every part in a complete FreeCAD file: [part file, object, 3x4 matrix]. Run with freecadcmd (compare.py does it). ASM=<file name without .FCStd>  OUT=<json>"""
+"""The place of every part in a complete FreeCAD file: [part file, object, 3x4 matrix]. ASM=<file name without .FCStd> OUT=<json> ../../freecad/tools/fc.sh $PWD/fc_places.py"""
 import FreeCAD as App, os, json
-R=os.path.normpath(os.path.join(os.environ['HERE'],'..','..','freecad'))+'/'; out=[]
+R=os.path.normpath(os.path.join(os.environ['HEMY_OUTILS'],'..'))+'/'; out=[]
 def leaf(o,P):
     L=getattr(o,'LinkedObject',None)
     if not hasattr(o,'Placement') or o.TypeId=='Assembly::AssemblyLink' and not o.Visibility: return   # a rod or a motor that is not shown at this latitude

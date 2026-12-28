@@ -10,12 +10,15 @@ The scripts read the FreeCAD models of [`freecad/`](../../freecad/README.md), wi
 | 2 | `python3 convert.py W/dump [A09 ...]` | Builds the 54 parts and compares them with FreeCAD after each feature. `DRY=1` checks without saving |
 | 3 | `./bought.sh W/bought v20,kits,light,all "PW SD HM CW PL QT"` | Writes the bought parts as STEP files, with the colour of every solid |
 | 4 | `python3 bought.py W/bought [name ...]` | Makes the bought parts and draws the cables. Also writes `bought.json`, the list that the assemblies use |
-| 5 | `python3 assemble.py v20` (or `kits`, `light`, `all`, `sealed`) | Builds the sub-assemblies and a complete file |
+| 5 | `python3 assemble.py v20` (or `kits`, `light`, `all`, `v21`, `v21base`, `sealed`) | Builds the sub-assemblies and a complete file |
 | 6 | `python3 compare.py places.json "../HEMY v2.0 mount.scasm"` | Compares the place of every part with FreeCAD. `fc_places.py` writes `places.json` |
 | 7 | `python3 properties.py` | Checks the licence and the warning "never built" in every file |
 
 - The positions, names and colours come from [`freecad/tools/monture.py`](../../freecad/tools/monture.py), the same description as for FreeCAD.
-- The sealed body has its own description, [`freecad/tools/sealed_body_assembly.py`](../../freecad/tools/sealed_body_assembly.py). Before steps 4 and 5, `OUT=W/bought ../../freecad/tools/fc.sh $PWD/fc_sealed.py` writes it as `sealed.json`, with the bought parts of the body. For step 1, use `PARTS='sealed-body/*'` with `fc_dump.py`.
+- **HEMY v2.1** has its own description, [`freecad/tools/sealed_body_assembly.py`](../../freecad/tools/sealed_body_assembly.py). `fc_sealed.py` writes it as `hemy-v2.1.json`, and `v21.sh` does all the steps: `./v21.sh W parts SB-10` after a change of a part, `./v21.sh W bought "SB Handle"` for a bought part or a cable, `./v21.sh W groups` when a part moves, comes or goes, then `./v21.sh W check`. Without a name, `parts` and `bought` make everything again. `check` also lists the files of v2.1 that nothing uses any more. It writes only the files of v2.1, never those of the mount v2.0, of the kits or of the base, unless you name one of their parts (`HM-01`). Close the files of v2.1 in SolidCraft first: the scripts leave an open file alone.
+- The FreeCAD folder `sealed-body` holds HEMY v2.1. Here its parts go in `parts/hemy-v2.1`.
+- The paths of the v2.1 cables have a few points more than in FreeCAD: the two programs do not draw the same curve through the same points. `bought.py` adds a point where they would part by more than 0.05 mm.
+- **The first sealed body** ("HEMY v2.0 in the sealed body") is not converted any more. Its parts are in `parts/sealed-body`, its description is `sealed.json`, and `assemble.py sealed` still builds it from them. Its FreeCAD parts are in the commit 956c757.
 - The parts that differ a little on purpose are in the table `KNOWN` of `convert.py`, each with the reason.
 - `fc_*.py` run inside FreeCAD, through `freecad/tools/fc.sh`.
 

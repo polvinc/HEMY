@@ -99,7 +99,9 @@ def part(f):
             J['dims']=[dict(name=p,value=val(getattr(v,p)),unit=str(getattr(getattr(v,p),'Unit','')) ,doc=v.getDocumentationOfProperty(p),e=dict((a.lstrip('.'),b) for a,b in v.ExpressionEngine).get(p)) for p in v.PropertiesList if v.getGroupOfProperty(p) not in('Base','')]
             J['varset']=[v.Name,v.Label]
         for b in d.findObjects('PartDesign::Body'):
-            g=[feature(o) for o in b.Group]; s=b.Shape; bb=s.optimalBoundingBox(False,False)
+            g=[feature(o) for o in b.Group]; s=b.Shape
+            if any(o.TypeId=='PartDesign::FeatureBase' for o in b.Group): s.exportStep(os.path.join(OUT,os.path.basename(f)[:-6]+'.step'))      # a solid drawn in another program: it has no features here either
+            bb=s.optimalBoundingBox(False,False)
             J['bodies'].append(dict(name=b.Name,label=b.Label,note=b.Label2,tip=b.Tip.Name if b.Tip else None,place=mat(b.Placement),features=g,volume=s.Volume,area=s.Area,faces=len(s.Faces),solids=len(s.Solids),com=com(s),box=[[bb.XMin,bb.YMin,bb.ZMin],[bb.XMax,bb.YMax,bb.ZMax]]))
         J['loose']=[[o.Name,o.TypeId,o.Label] for o in d.Objects if o.isDerivedFrom('Part::Feature') and not o.isDerivedFrom('PartDesign::Feature') and not o.isDerivedFrom('Sketcher::SketchObject') and o.TypeId!='PartDesign::Body']
     finally: App.closeDocument(d.Name)
