@@ -50,6 +50,14 @@ kit('quiet','QT',['foot','frame','bottom','ra','dec','saddle','qt'])
 kit('homing','HM',['foot_k',*BODY,'saddle_k','pw_flange','sd_saddle','hm_flag_ra','hm_flag_dec','hm_ra','hm_dec'],view=(1,-1.1,-.6))      # on the tubes of the Power and Saddle kits
 kit('counterweight','CW',['foot','frame','bottom_k','ra','ra_motor','dec','saddle','cw'],view=(-1,1.2,-.6))
 kit('all','(?:PW|SD|QT|HM|CW)',['foot_k','frame','bottom_k','ra','dec','saddle_k']+[k for _,subs,_,_ in m.KITS5 for k in subs]); S['all-kits']=S.pop('kit-all')
+# ---------------------------------------------------------------- pictures of the kit pages, true colours: how_it_works.py puts them in upgrades/power/pictures and upgrades/saddle/pictures
+WHITE,CAP_BLUE,FUSE_BLUE=map(RGB,('#E9E6DF','#2C62B8','#3F86DD')); real=lambda i:CAP_BLUE if 'PW-06' in i['label'] else FUSE_BLUE if 'Fuse F3,' in i['label'] else WHITE if re.search('PW-0[2345]',i['label']) else None      # the colours that the guide names
+FLANGE=['foot_k','vixen','pw_flange']; FLANGE_VIEWS=dict(a=(-1,-1.1,-.75),b=(1,.35,-.45),c=(-1,.6,.55),d=(0,0,-1))
+for k,v in FLANGE_VIEWS.items(): S['page-base-flange-'+k]=dict(subs=FLANGE,without=r'PW .*[Ww]ires',view=v,colour=real,px=2200,**(dict(up=(0,1,0)) if k=='d' else {}))
+CAP=(-33.4,-8.6)      # hinge of the cap of the inlet fuse box
+S['page-inlet-fuse']=dict(subs=['pw_flange'],without='PW-05|PW-03|M3x8|M3x20',view=(.75,1,-.95),px=3400,colour=real,turned=[('PW-06',m.autour((*CAP,0),Z,100))])
+S['page-fuse-board']=dict(subs=['foot_k','vixen','frame','ra','ra_motor','brake','dec','pw_flange','pw_fuses'],without=SCREWS+'|A0[345] |C14|C21|C09|PW-12',view=(-1,1.1,-.6),px=3400,colour=lambda i:real(i) or (WHITE if re.search('PW-(07|08|09)',i['label']) else None))      # without the plates and the insulating sheet, which hide it
+S['page-saddle']=dict(subs=['saddle_k','sd_saddle'],without='C06|SD .*cable',view=(1,1.1,-.5),px=3400)
 if __name__=='__main__':
     for k,s in S.items():
         I=engine.build(s); b=[min(i['box'][r]+i['shift'][r] for i in I) for r in range(3)]+[max(i['box'][r+3]+i['shift'][r] for i in I) for r in range(3)]; print(f'{k:22}',len(I),'parts, box',[round(v) for v in b])

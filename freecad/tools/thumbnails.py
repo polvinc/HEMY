@@ -12,7 +12,7 @@ def calm(n=8):
 log=open(os.environ.get('IMGLOG','/tmp/thumbnails.log'),'w')
 def dossier(c): d=codes.dossier(c); return OUT+('mount' if d=='mount' else 'upgrades/'+d)+'/pictures/parts/'
 def colour(c):
-    return PRINT if c[0]=='B' or c.startswith('HM-') or c in('PW-02','PW-03','PW-04','PW-05','PW-06','PW-07','PW-08','PW-09','PW-10','PW-11','PW-12','SD-03','SD-04','SD-05') else METAL
+    return PRINT if c[0]=='B' or c.startswith('HM-') or c in('PW-02','PW-03','PW-04','PW-05','PW-06','PW-07','PW-08','PW-09','PW-10','PW-11','PW-12','SD-03','SD-04','SD-05','SD-06') else METAL
 def go():
     try:
         mw=Gui.getMainWindow(); mw.resize(1200,900); P=App.ParamGet('User parameter:BaseApp/Preferences/View'); P.SetBool('ShowNaviCube',False); P.SetInt('AntiAliasing',3); P.SetBool('CornerCoordSystem',False); calm(30); L=os.environ.get('PARTS','').split('|')

@@ -31,7 +31,7 @@ Keep the whole folder together, and do not move a file inside it: the assemblies
 
 ## Differences from the FreeCAD models
 
-Every part was compared with FreeCAD after each feature, and every assembly part by part: the same 245, 337, 124 and 458 parts, at the same places. What differs:
+Every part was compared with FreeCAD after each feature, and every assembly part by part: the same 245, 332, 124 and 453 parts, at the same places. What differs:
 
 - **Polar Base Light: it does not move here.** It is drawn at latitude 48° and azimuth 0. To set another latitude, use FreeCAD. The rods 91 and 111 have their files in `assemblies/polar-base-light/`.
 - `A10 Saddle clamp`: the fillet R2.1 comes before the 0.5 mm chamfer, because SolidCraft refuses the other order. Two short edges stay sharp. The volume is the same within 0.01 %.

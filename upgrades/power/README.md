@@ -8,7 +8,7 @@
 
 This kit replaces the output flange (A11), the part that joins the RA axis to the Vixen plate. It also adds a 15 A fuse right behind the power inlet, and a small fuse board inside the mount.
 
-<img src="pictures/base-flange.png" width="560" alt="The new base flange, in red, seen from four sides: yellow XT60 inlet, arm for its cable, white fuse box with a blue cap, cable tube in the centre">
+<img src="pictures/base-flange.png" width="560" alt="The new base flange, in red, seen from four sides: yellow XT60 plug under its cover, arm for the cable, white fuse box with its blue cap, cable tube in the centre">
 
 ## Is it for me?
 
@@ -21,7 +21,7 @@ This kit replaces the output flange (A11), the part that joins the RA axis to th
 | **Needs** | No other kit. The [Homing kit](../homing/README.md) needs this one |
 | **Fits with** | All the others. Best with the [Saddle kit](../saddle/README.md), on the same day. With the [Quiet kit](../quiet/README.md): never damping patch 2, and a shorter patch 1 |
 | **Work** | Hard. 46 steps on the bench, 54 on the mount: 3 hours or more for the mount alone (estimate). You solder 12 V wires. A second person holds the top plate |
-| **Price** | No quote yet. First guess: 160 EUR, shipping and tax included |
+| **Price** | First guess: 160 EUR, shipping and tax included. Only the flange has a quote: about 50 EUR at JLCCNC, alone, on 28 December 2026 |
 | **Limits** | 11 to 15 V. 10.5 A in all with the [Saddle kit](../saddle/README.md), "the new saddle" in these pages. The v2.0 saddle stays at about 2.4 A |
 
 **Next:** [order the parts](order.md), starting with the measures. Then [build it](build.md) and [use it](use.md).
@@ -39,7 +39,7 @@ This kit replaces the output flange (A11), the part that joins the RA axis to th
 
 | | v2.0 flange | Power kit |
 |---|---|---|
-| Power inlet | 5.5 × 2.1 mm jack, 5 A, on a small board | **XT60**, screwed to the metal, wires soldered directly to it |
+| Power inlet | 5.5 × 2.1 mm jack, 5 A, on a small board | **XT60**, held between the metal of the flange and its cover, wires soldered directly to it |
 | Cable when RA turns | the inlet is on the fixed part, but its wiring was never documented | inlet on the fixed part, with an arm for a zip tie: the tie takes the pull, not the connector |
 | Wires in the RA axis | loose in a shaft that turns 100 times faster | in a fixed tube |
 | Protection | none before the main board | reversed polarity, voltage peaks, **one fuse right behind the inlet, one for the saddle and one for the mount** |
@@ -59,21 +59,21 @@ A margin of 2 means that, by calculation, the part holds twice the load. The pro
 | Part | Load | Margin |
 |---|---|---|
 | Flange | telescope of 15 kg | 7.8, and it moves by 0.013 mm |
-| Cable arm | pull of 150 N | 5.4 |
+| Cable arm | pull of 150 N | 3.0, calculated by hand |
 | Cable tube, in SLS PA12 | 20 N sideways at its end, three directions | 2.40 / 2.29 / 2.31 |
-| Inlet fuse box | fuse pulled with 50 N, box at 70 °C | 2.1 |
-| Inlet fuse box | fuse pushed in, box at 70 °C | 3.5 |
-| Inlet fuse box | mount lifted by the box with 100 N | 3.0 |
-| Inlet fuse box | box pulled outwards with 100 N | 2.04 |
+| Inlet fuse box | fuse pulled with 50 N, box at 70 °C | 2.3 |
+| Inlet fuse box | fuse pushed in, box at 70 °C | 2.1 |
+| Inlet fuse box | mount lifted by the box with 100 N | 2.5 |
+| Inlet fuse box | box pulled outwards with 100 N | 2.0 |
 | Cap of the inlet fuse box | knock of 100 N | 2.0, rough estimate |
 | Cradle of 12 mm | its nuts tightened, at 70 °C / wire pulled / fuse pulled | 2.2 / 4.6 / 2.75 |
 | Cradle of 11 mm | the same three loads | 2.1 / 4.45 / 2.36 |
 | Wire guard | wire pulled | 2.6, rough estimate |
 
 - The load of the flange is not the payload of the mount: see the limit above.
-- **A bad print changes everything.** If the layers hold badly, the calculation breaks the tube at 17 N. It breaks the fuse box at about 32 N when you pull the fuse, at 61 N when it is pulled outwards, and at 67 N for a knock on its cap. This is why SLS PA12 is the first choice for these parts. The box is not a handle: **never lift the mount by it.**
+- **A bad print changes everything.** If the layers hold badly, the calculation breaks the tube at 17 N. It breaks the fuse box at about 23 N when you pull the fuse, at 48 N when it is pulled outwards, and at 67 N for a knock on its cap. This is why SLS PA12 is the first choice for these parts. The box is not a handle: **never lift the mount by it.**
 - **The 20 N of the tube is a figure for strength, not a load to use.** With 20 N, its end moves by about 1.2 mm. It has only 1.5 mm of air around it, in a shaft that turns 100 times faster than the axis. **Never pull a wire or a cable, above all with the motors running, and never sideways at the tube.**
-- **Room for the saddle.** In the 3D model, with knobs of 32 mm, the new saddle passes 4.6 mm from the nearest part of the kit, and 5.0 mm from the fuse box with its cap shut. The v2.0 saddle, with its knobs open by 8 mm, passes only 2.6 mm away. Larger knobs could touch: stay under 28 mm, as the v2 assembly guide asks.
+- **Room for the saddle.** In the 3D model, with knobs of 32 mm, the new saddle passes 4.0 mm from the nearest part of the kit, and 5.0 mm from the fuse box with its cap shut. The v2.0 saddle, with its knobs open by 8 mm, passes only about 2 mm away. Larger knobs could touch: stay under 28 mm, as the v2 assembly guide asks.
 
 ## Not known yet
 

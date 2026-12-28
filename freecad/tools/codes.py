@@ -12,7 +12,7 @@ PIECES={
  'A09':'Saddle','A10':'Saddle clamp','A11':'Output flange','A12':'Main pulley 70 teeth','A13':'Brake shaft coupling','B01':'Saddle board cover','B02':'GPS cover','B03':'GPS antenna bracket','C10':'Corner cube M4',
  'PW-01':'Base flange','PW-02':'Cable tube','PW-03':'Connector cover','PW-04':'Inlet fuse box','PW-05':'Inlet fuse box roof','PW-06':'Inlet fuse box cap','PW-07':'Fuse board cradle 12 mm','PW-08':'Fuse board cradle 11 mm',
  'PW-09':'Wire guard','PW-10':'Upper spacer 10 mm','PW-11':'Lower spacer 10 mm','PW-12':'Insulating sheet',
- 'SD-01':'Saddle','SD-02':'Stop plate','SD-03':'Cable tube','SD-04':'Trial tube','SD-05':'Drawer',
+ 'SD-01':'Saddle','SD-02':'Stop plate','SD-03':'Cable tube','SD-04':'Trial tube','SD-05':'Drawer','SD-06':'Drawer lid',
  'HM-01':'RA flag','HM-02':'DEC flag','HM-03':'RA sensor bracket','HM-04':'DEC sensor bracket','HM-05':'Clamp bar','HM-06':'Gauge',
  'CW-01':'Counterweight plate',
  'PL-B01':'Tripod plate','PL-B02':'Azimuth plate','PL-B03':'Cheek','PL-B04':'Tilt plate','PL-B05':'Yoke','PL-B06':'Altitude bar',

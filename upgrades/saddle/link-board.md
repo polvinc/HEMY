@@ -11,7 +11,7 @@
 This small board replaces the USB adapter `PCB09`. It is for the [Saddle kit](README.md), with or without the [Homing kit](../homing/README.md).
 
 - **The USB socket of the main board works again with the saddle connected.** Without this board, the cable of the saddle silences it.
-- The USB cable of the saddle unplugs: no USB joint to unsolder. To take the drawer right off, the XT30 must still be unsoldered, or the tube slid off: see [Take the drawer out](use.md#take-the-drawer-out-with-the-power-kit).
+- The USB cable of the saddle unplugs: no USB joint to unsolder. To take the drawer right off, the XT30 must still be unsoldered, or the tube taken out with the drawer: see [Take the drawer out](use.md#take-the-drawer-out-with-the-power-kit).
 - The two sensors of the Homing kit have plugs. Four wires are left to solder on `H1`, instead of six.
 
 <img src="pictures/link-board-mounted.png" width="820" alt="3D view from below: the link board is plugged under the main board, between the motor drivers and the DEC motor. J3 and J4 look at the DEC pulley, J2 looks away from the DEC motor, J5 is on the other side of the board">
@@ -103,7 +103,7 @@ The main board must be on the table:
 
 ### Multimeter checks
 
-Nothing is plugged in. Pull the drawer out by 25 mm to reach the pads of the USB board.
+Nothing is plugged in. Take the lid of the drawer off: you see the pads of the USB board from above.
 
 6. **GH plug out of the board.** These must beep, one to one: P5 with contact 1, P4 with 2, P3 with 3, P2 with 4, P1 with 5. **No** other beep, above all between 4 and 5. **Do not skip this check:** a +5 V and a ground that are swapped can destroy your computer.
 7. **No** beep between + of the XT60 socket and any contact of the GH plug. No beep between − of the XT60 socket and contact 4.

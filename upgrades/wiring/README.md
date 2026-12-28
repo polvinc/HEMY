@@ -87,7 +87,7 @@ Letters A to D are those of the [Power kit guide](../power/build.md#tie-the-wire
 | **USB** | Body of the RA motor, one below the other | 3.6 × 300 mm | **two** long ties: both legs of the USB cable. Fit them **before** the cradle, one at mid height of the motor, the other 5 to 7 mm lower, heads in the corner between the bottom plate and lateral plate A. Tighten the upper one first |
 | **Motors** | Above the RA motor, under the Teensy | 2.5 × 100 mm | the slack of the motor cables (20 to 27), folded flat, head on the side. Close it once the top plate is screwed on, cut it before you open this plate again. Another tie holds these cables to the spacer of the USB adapter |
 | **Drawer** | Under the shelf of the saddle drawer | 2.5 × 100 mm | the jacket of the USB cable alone, tight. The 12 V wires pass in a loop, at least 5 mm below the shelf; a second tie, loose, links them to the USB cable |
-| **Arm** | Arm of the flange | 4 mm at most | supply cable: the tie takes the pull, not the inlet |
+| **Arm** | Arm of the flange, in the groove under it | 4 mm at most | supply cable: the tie takes the pull, not the inlet |
 | **No Power kit** | Front brass spacer of the brake | 2.5 × 100 mm | only without the Power kit: the 12 V pair (13 and 14), at its yellow tape, above the belt. Of the two front spacers, it is **the one nearest to the RA motor** |
 
 **To tie the wires:** join the connectors with the cradle 35 mm at most from its place. Tighten B with the cradle **10 mm** out, on its two spacers. **To take it apart:** first open the top plate, as in step 15 of the [Power kit guide](../power/build.md#prepare-the-wires-inside-the-mount): without this, a screwdriver does not reach P3. Then cut D and the small tie of the brake wires, pull the cradle out by 10 mm, then cut B and C.
@@ -549,7 +549,7 @@ Then set the multimeter to "diode": red lead on `IN` +, black lead on the right-
 
 ### New saddle, USB wires
 
-Drawer still open, adapter soldered, nothing plugged in. These are the only checks that show two swapped USB wires.
+Lid of the drawer still off, adapter soldered, nothing plugged in. These are the only checks that show two swapped USB wires.
 
 | Between | and | Expected | Remark |
 |---|---|---|---|

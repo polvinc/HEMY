@@ -32,7 +32,8 @@ Last, with every FreeCAD window closed, `python3 properties.py` writes the licen
 | `parts.py`, `build.py`, `run.sh` | Make the parts of v2.0. Example: `OUTDIR=/tmp/try ./run.sh dove gps`. Without `OUTDIR`, the files of `parts/` are replaced |
 | `pulley.py` | The pulley with 70 teeth, drawn from the GT2 profile |
 | `kitlib.py` | A small language to write a part with sketches and features |
-| `kit_power.py`, `kit_saddle.py`, `kit_homing.py`, `kit_counterweight.py` | The 24 parts of the kits. `PIECE=<name>` limits to one |
+| `kit_power.py`, `kit_saddle.py`, `kit_homing.py`, `kit_counterweight.py` | The 25 parts of the kits. `PIECE=<name>` limits to one |
+| `kit_drawings.py` | The PDF drawings of PW-01 and SD-01, from their published STEP files. In plain Python, with `build123d`: see the top of the file |
 | `base_light.py` | The 11 made parts of the Polar Base Light |
 | `verify.py` | Compares a part of v2.0 with its published STEP file |
 | `check.py` | Changes each main dimension, then puts it back |

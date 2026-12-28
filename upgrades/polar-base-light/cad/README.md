@@ -161,15 +161,15 @@ On the upper side of the mount flange, this nut and the end of the rod stand abo
 
 **With the flange PW-01 of the Power kit,** its fuse box hangs beside this nut:
 
-| Latitude | Fuse box to the bar | To the nut, one flat parallel to the long side of the bar | To the nut at any angle |
+| Latitude | Flange and fuse box to the bar | To the nut, one flat parallel to the long side of the bar | To the nut at any angle |
 |---|---|---|---|
-| 48° | 1.4 mm | 2.0 mm | 1.2 mm |
-| 55° | 1.5 | 1.4 | 0.7 |
-| 60.5° | 1.7 | 1.0 | 0.3 |
+| 48° | 3.0 mm | 2.6 mm | 1.8 mm |
+| 55° | 3.1 | 2.0 | 1.3 |
+| 60.5° | 3.0 | 1.5 | 0.8 |
 
-Further south, there is more room. So give this nut a flat parallel to the bar. A thinner nut does not help.
+These figures are for revision F of the flange. Further south, there is more room. Give this nut a flat parallel to the bar.
 
-**The cable arm of PW-01 is close to the west cheek:** 0.7 mm at every latitude, 1.2 mm to the shim ring PL-H45 and 1.8 mm to the head of the pivot screw PL-H44. All are drawn with nominal sizes: look at the gap over the whole range.
+**The cable arm of PW-01 is close to the west cheek:** 0.6 mm at every latitude, 1.1 mm to the shim ring PL-H45 and 2.2 mm to the head of the pivot screw PL-H44. All are drawn with nominal sizes: look at the gap over the whole range.
 
 ### Room for the motors
 

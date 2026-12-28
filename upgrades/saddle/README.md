@@ -8,16 +8,16 @@
 
 The saddle is the part that clamps your telescope on the mount. This one replaces the v2.0 saddle (A09), on the DEC axis. You keep your two clamps, their springs and their knobs.
 
-<img src="pictures/saddle.png" width="560" alt="3D view of the new saddle: connector drawer at the front, two red clamps, stop plates at both ends, cable tube underneath with a notch in its end">
+<img src="pictures/saddle.png" width="560" alt="3D view of the new saddle: connector drawer at the front with its lid, two clamps with their knobs, a stop plate inside the seat at both ends, cable tube underneath with a notch in its end">
 
 ## Is it for me?
 
 | | |
 |---|---|
-| **You get** | 12 V sockets with fuses beside the telescope: one XT60 (a strong connector with two pins), two 5.5 × 2.1 mm jacks. A USB-C socket in a drawer. Two stops for the telescope bar |
+| **You get** | 12 V sockets with fuses beside the telescope: one XT60 (a strong connector with two pins), two 5.5 × 2.1 mm jacks. A USB-C socket in a drawer. Two stops for a Losmandy bar |
 | **It does not** | raise the payload |
 | **You take off** | The saddle A09, its board, its printed cover and its cables. Keep all of it |
-| **You add** | 1 saddle, 2 stop plates, 1 cable tube, 1 drawer, 2 small boards, wire, connectors, screws |
+| **You add** | 1 saddle, 2 stop plates, 1 cable tube, 1 drawer and its lid, 2 small boards, wire, connectors, screws |
 | **Needs** | No other kit. The [Homing kit](../homing/README.md) needs this one |
 | **Fits with** | All the others. Best with the [Power kit](../power/README.md), [on the same day](../same-day.md) |
 | **Work** | Hard. 28 steps on the bench, 40 on the mount: about half a day for the mount alone (estimate), with a second person. You solder 12 V and USB wires |
@@ -46,9 +46,11 @@ This part holds your telescope. Print it in plastic first and try it without a t
 | USB | USB-C held by its solder joints | USB-C in a drawer, with two M2 holes for cables that lock with screws |
 | Current, continuous | about 2.4 A | **7.5 A** with the Power kit, about 2.4 A without it |
 | Cables in the axis | loose in a shaft that turns 100 times faster | in a tube fixed to the saddle, 1.3 mm away from this shaft |
-| Repair | open the mount | [free the wires inside the mount](use.md#take-the-drawer-out-with-the-power-kit), then pull out the drawer (2 screws) |
+| Repair | open the mount | [free the wires inside the mount](use.md#take-the-drawer-out-with-the-power-kit), then take off the lid (2 screws) and pull out the drawer. The tube comes out from the top, without taking the saddle off |
 | Distance between clamps | 60 mm | 72 mm |
-| Stops for the telescope bar | none | two stop plates |
+| Stops for the telescope bar | none | two stop plates, for a Losmandy bar |
+| M5 threads for accessories | on the front | four on the top, on both sides of the drawer |
+| Scale, to find the balance of the tube again | none | engraved on the lid of the drawer, 25 mm on each side of the centre |
 | Length, seat height | 100 mm, 16 mm | 120 mm, 18 mm |
 
 It takes the same Vixen and Losmandy bars as before. The knobs stop against the saddle 1.0 mm tighter than the position drawn, exactly as on the v2.0 saddle (measured on the 3D files). So it clamps Vixen bars from **41 mm** wide at the base, their widest side, and Losmandy bars from **71.5 mm**. **Measure a narrow bar first.**

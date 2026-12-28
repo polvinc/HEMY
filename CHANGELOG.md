@@ -46,7 +46,12 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - The guide of each kit is cut into four pages: is it for me, order, build, use.
   - 3D models, drawings and PDF files are in English only. The home page, "how it works" and the assembly guide also exist in French. The French copies of the guides of the upgrades are frozen in `archive/french-guides-2026-12/`.
   - HEMY v1 is in `archive/v1/`, next to the files that must not be ordered. The folders `hardware/`, `software/`, `scripts/` and `images/` no longer exist. The old addresses of the assembly guide and of the parts lists in `docs/` lead to the new pages.
-- **Base flange of the Power kit (PW-01):** the word on its rim is `DOWN`, and it has one more M6 thread, H10, for the second rim screw of the Polar Base Light. Before, this screw met no thread. Drawing revision C, volume 46 531 mm³.
+- **2026-12-28. The two metal parts of the Power and Saddle kits are easier to machine.** Their use stays the same. In the calculations, the inlet fuse box, now held by one screw, keeps a margin of 2.0 or more in every case (2.04 before); it is lower than before when the fuse is pushed in (2.1, was 3.5) and when the mount is lifted by the box (2.5, was 3.0). Nobody has built these parts. Order all the parts of a kit from the same version of the files.
+  - **Base flange PW-01, revision F, 48 979 mm³:** milled from the top, all the pockets at one depth. Below, only holes and one groove for the cable tie. Nothing in the sides, nothing engraved. It has a wider lug under the inlet fuse box, and one more M6 thread, H10, for the second rim screw of the Polar Base Light;
+  - the XT60 inlet has no screws any more: the metal and the new cover PW-03 hold it. The cover carries the marks "12 V" and "11-15 V". The inlet fuse box PW-04 and its roof PW-05 have one screw from above instead of two from the side;
+  - **Saddle SD-01, revision C, 184 256 mm³:** milled from the top, two bores and two threads from the back, flat underneath. The knobs go straight into the aluminium, without steel inserts. Still in 7075-T6 only;
+  - the cable tube SD-03 and the drawer SD-05 now go in from the top of the saddle. New part: the drawer lid SD-06, with the scale for the balance;
+  - the stop plates SD-02 are two short bars inside the lower seat, for a Losmandy bar only. The four M5 threads for accessories are on the top.
 - Five boards of the kits carry the name of their kit instead of its number, and the lid of the controller box of the Polar Base is engraved "HEMY" without a number. Their electronics and their dimensions do not change.
 - PCB09: the good production file, of March 2025, is back with the others. The faulty one, of April 2025, is in `archive/v2.0-not-to-order/`.
 - **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](mount/firmware/tests/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
@@ -70,7 +75,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - a power cut during a homing no longer spoils the position in memory;
   - homing is refused while the mount is parked, also without the kit;
   - new command `:hD#`: state of the two sensors.
-- **Power and Saddle kits: new files for the flange, the saddle, both cable tubes and several printed parts.** The earlier files do not go with them: the flange now has six holes for its cable tube instead of three, and the saddle has four instead of two. Order and print all the parts from the same version of the files.
+- **Power and Saddle kits: new files for the flange, the saddle, both cable tubes and several printed parts.** The earlier files do not go with them. Order and print all the parts from the same version of the files.
 - Guides of the Power, Saddle and Quiet kits: new order of assembly, new wire lengths and ties, and the right screws to remove before you lift the top plate.
 - v2.0 assembly guide: a 0.8 mm washer under the six M4x10 screws of main frame A, M3x5 screws instead of M3x6 in the lateral plates, and an 11 mm spacer under the USB adapter.
 - v2.0 assembly guide: calculated torques for the 28 screws of the frame, a check of the cables before you close the mount, a sleeve on the wires of the brake, and ties on the Wi-Fi cable and on the spare length of the motor cables. **If your mount has M4x8 screws on main frame B, replace them with M4x10:** an M4x8 has only 2 mm of thread there.

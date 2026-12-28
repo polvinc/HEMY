@@ -5,7 +5,7 @@ OUT=os.environ.get('OUT',os.path.dirname(os.path.dirname(H)))+'/'
 # side of the part (in its own axes) that goes on the bed. SLS and MJF: the side does not matter
 BED={'B01':(0,0,-1),'B02':(0,0,-1),'B03':(0,0,-1),
  'PW-02':(0,0,-1),'PW-03':(0,0,1),'PW-04':(0,0,-1),'PW-05':(0,0,1),'PW-06':(0,1,0),'PW-07':(0,1,0),'PW-08':(0,1,0),'PW-09':(0,1,0),'PW-10':(-1,0,0),'PW-11':(0,0,-1),
- 'SD-03':(0,0,1),'SD-04':(0,0,1),'SD-05':(0,-1,0),'HM-01':(0,0,1),'HM-02':(0,0,1),'HM-03':(0,0,-1),'HM-04':(0,0,-1),'HM-05':(0,0,-1),'HM-06':(0,0,-1)}
+ 'SD-03':(0,0,1),'SD-04':(0,0,1),'SD-05':(0,-1,0),'SD-06':(0,-1,0),'HM-01':(0,0,1),'HM-02':(0,0,1),'HM-03':(0,0,-1),'HM-04':(0,0,-1),'HM-05':(0,0,-1),'HM-06':(0,0,-1)}
 def main():
     L=tuple(os.environ.get('PARTS','').split('|')); ko=0
     for c,d in BED.items():

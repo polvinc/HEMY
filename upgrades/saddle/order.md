@@ -11,11 +11,11 @@
 | | You get | File to send |
 |---|---|---|
 | [1. Machining](#1-machining) | 2 models, 3 aluminium parts | [zip](downloads/HEMY-Saddle-kit_NOT-TESTED_1-machining.zip?raw=true) |
-| [2. Printing](#2-printing) | 2 models, 3 pieces, and 2 trial parts | [STEP](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STEP.zip?raw=true) for a service, [STL](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STL.zip?raw=true) for your printer |
+| [2. Printing](#2-printing) | 3 models, 4 pieces, and 2 trial parts | [STEP](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STEP.zip?raw=true) for a service, [STL](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STL.zip?raw=true) for your printer |
 | [3. Boards](#3-boards) | 2 boards, and their parts | [zip](downloads/HEMY-Saddle-kit_NOT-TESTED_3-boards.zip?raw=true) |
 | [4. Shops](#4-shops) | screws, wire, connectors, fuses, ties | - |
 
-No quote yet. First guess for the whole kit: 220 EUR, shipping and tax included. Some [tools](build.md#tools) are special: read their list too.
+No quote yet: the price that JLCCNC shows first for the saddle is for 6061, which must not be used. First guess for the whole kit: 220 EUR, shipping and tax included. Some [tools](build.md#tools) are special: read their list too.
 
 ## 0. Measure first
 
@@ -27,8 +27,8 @@ Do this with the **old saddle off**: follow the [rules for every kit](../rules.m
 2. Measure the inside of the hollow shaft: 19 mm expected.
 3. Measure how far the hollow shaft stands out of the ring: 8.5 mm expected, **8.7 mm at most**. If the count of step 1 is different, if the shaft is smaller inside or if it stands out more, do not order: [write to us](https://github.com/polvinc/HEMY/issues).
 4. Measure the boss of the DEC reducer, the round part that stands out: 45.0 mm expected. Measure the round body of both clamps: 23.0 mm expected. If a part is larger, ask the workshop for this bore: your measure + 0.10 mm.
-5. Compare your two clamps with note 9 of the [drawing](drawings/SD-01%20Saddle.pdf). In the 3D model, their flat is 1.35 mm below the axis of the round body, and their hole 6.45 mm below it.
-6. Print the saddle in plastic: SD-01 of the [two trial parts](#two-trial-parts). Fit it with its 12 screws, tightened by hand, then with its clamps and its knobs. In this part, the knob holes are plain (6.3 mm): hold each knob with a little tape. Turn DEC by hand through a full turn with the knobs in their tight position, then again with the knobs open by 8 mm. Nothing must touch.
+5. Compare your two clamps with the clamp bores of the [drawing](drawings/SD-01%20Saddle.pdf). In the 3D model, their flat is 1.35 mm below the axis of the round body, and their hole 6.45 mm below it.
+6. Print the saddle in plastic: SD-01 of the [two trial parts](#two-trial-parts). Fit it with its 12 screws, tightened by hand, then with its clamps and its knobs. In this part, the knob holes are plain, 5.0 mm: cut an M6 thread in the plastic. Without a tap, drill them to 6.3 mm and hold each knob with a little tape. Turn DEC by hand through a full turn with the knobs in their tight position, then again with the knobs open by 8 mm. Nothing must touch.
 7. **To use the mount while you wait for the metal,** put the old saddle back as in steps 4 to 9 of [Go back to v2.0](use.md#go-back-to-v20). Never put a telescope on the plastic saddle.
 
 ## 1. Machining
@@ -41,10 +41,12 @@ Do this with the **old saddle off**: follow the [rules for every kit](../rules.m
 <!-- zip: 1-machining -->
 | | Ref | Qty | Part | Material | Size, mm | Text for the shop | Files |
 |---|---|---|---|---|---|---|---|
-| <img src="pictures/parts/SD-01.png" width="110" alt="Saddle"> | SD-01 | 1 | Saddle | 7075-T6 ONLY, black anodised | 120 x 100 x 32.2 | **20 threads: see the drawing.** Bores of 45.1 and 23.1 mm: +0.05/0 after anodising | [STEP](step/SD-01%20Saddle.step?raw=true), [drawing](drawings/SD-01%20Saddle.pdf) |
-| <img src="pictures/parts/SD-02.png" width="110" alt="Stop plate"> | SD-02 | **2** | Stop plate | 6061-T6, 4 mm thick | 42 x 21 x 4 | Two plain holes of 5.5 mm, no thread. As machined, or black anodised | [STEP](step/SD-02%20Stop%20plate.step?raw=true) |
+| <img src="pictures/parts/SD-01.png" width="110" alt="Saddle"> | SD-01 | 1 | Saddle | 7075-T6 ONLY, anodised | 120 x 100 x 32.2 | **15 threads: see the drawing.** Bores of 45.1 and 23.1 mm: +0.05/0 after anodising | [STEP](step/SD-01%20Saddle.step?raw=true), [drawing](drawings/SD-01%20Saddle.pdf) |
+| <img src="pictures/parts/SD-02.png" width="110" alt="Stop plate"> | SD-02 | **2** | Stop plate | 6061-T6, 8 mm thick | 40 x 12 x 8 | Two holes of 5.5 mm, countersunk to 11 mm, no thread. As machined, or anodised | [STEP](step/SD-02%20Stop%20plate.step?raw=true) |
 
-**For the saddle, send the STEP file and the two-page drawing together.** The STEP file gives the shape. The drawing gives the threads, the depths and the tolerances, which the STEP file does not hold. Ask the workshop to confirm that it has read the drawing.
+**For the saddle, send the STEP file and the two-page drawing together.** The STEP file gives the shape. The drawing gives the threads, the depths and the tolerances, which the STEP file does not hold. Ask the workshop to confirm that it has read the drawing. The right file is revision C: **184 256 mm³**, and 3 small threads M3 on the floor of the round pocket. The printed parts of this page do not fit a saddle of revision A or B.
+
+**You can make the two stop plates at home:** they are two pieces of flat bar, 12 x 8 mm, with two countersunk holes 30 mm apart. You need them for a Losmandy bar only.
 
 If a measure of [section 0](#0-measure-first) asks for a larger bore, change the size in the text of SD-01 first, and tell the workshop that it replaces the one of the drawing.
 
@@ -52,31 +54,31 @@ At JLCCNC, set this on the web page, because its choices count more than the dra
 
 | Part | Material | Threads | Finish | Quantity |
 |---|---|---|---|---|
-| SD-01 | **7075** | **Yes,** with the PDF drawing | black anodising | 1 |
-| SD-02 | 6061 | No | as machined, or black anodising | **2** |
+| SD-01 | **7075** | **Yes,** with the PDF drawing | bead blasting and anodising, natural or black | 1 |
+| SD-02 | 6061 | No | as machined, or anodising | **2** |
 
 Then paste each text into the box `CNC Remark` of its part:
 
 <!-- text: 1-machining -->
 ```text
 SD-01 Saddle, 1 piece, never built before. Aluminium 7075-T6 ONLY. Not 6061, not 6082.
-Please follow the two-page drawing, revision B, for the 20 threads (H4 to H8), depths and tolerances: the STEP file shows threads as plain holes.
-H4: STI tap for M6 x 1 inserts, not an ordinary M6 tap. H8: flat bottom, 5.0 mm deep at most, tool point included.
+Please follow the two-page drawing, revision C, for the 15 threads (H4 to H8), depths and tolerances: the STEP file shows threads as plain holes.
 After anodising: bores 45.1 mm and 23.1 mm (two), +0.05/0.
-Black anodising, 10 to 20 micrometres. Plug the threads.
+Anodising, natural or black, 10 to 20 micrometres. Plug the threads.
+Right file: 184 256 mm3, nothing engraved.
 Please confirm the drawing.
 ```
 
 <!-- text: 1-machining -->
 ```text
-SD-02 Stop plate, 2 pieces: aluminium 6061-T6, 4 mm thick. Two plain holes of 5.5 mm, no thread, no drawing. As machined, or black anodised.
+SD-02 Stop plate, 2 pieces: aluminium 6061-T6, 40 x 12 x 8 mm. Two holes of 5.5 mm, countersunk to 11 mm at 90 degrees on one face, for M5 flat head screws. No thread, no drawing. As machined, or anodised.
 ```
 
 The [complete kit](step/Saddle%20kit%20complete.step?raw=true) is also there, with every part in place. The 12 M3x30 screws, the clamps and the knobs are not in it.
 
 ## 2. Printing
 
-2 models, 3 pieces: one is a spare. Download the [STEP files](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STEP.zip?raw=true) for a printing service, or the [STL files](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STL.zip?raw=true) for your own printer. **SD-03 is in both zips, but never print it with filament.**
+3 models, 4 pieces: one is a spare. Download the [STEP files](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STEP.zip?raw=true) for a printing service, or the [STL files](downloads/HEMY-Saddle-kit_NOT-TESTED_2-printing_STL.zip?raw=true) for your own printer. **SD-03 is in both zips, but never print it with filament.**
 
 **And 2 trial parts: print them first.** They are not in the zips: take their files in [their table](#two-trial-parts).
 
@@ -85,9 +87,9 @@ The [complete kit](step/Saddle%20kit%20complete.step?raw=true) is also there, wi
 <!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
-| <img src="pictures/parts/SD-03.png" width="110" alt="Cable tube"> | SD-03 | **2** | Cable tube | SLS PA12, never filament | 39.8 x 39.8 x 70.5 | One to fit, one spare. No support and no print direction to choose: by calculation, standing and lying both suit | [STL](stl/SD-03%20Cable%20tube.stl?raw=true), [STEP](step/SD-03%20Cable%20tube.step?raw=true) |
+| <img src="pictures/parts/SD-03.png" width="110" alt="Cable tube"> | SD-03 | **2** | Cable tube | SLS PA12, never filament | 62.4 x 53.5 x 70.5 | One to fit, one spare. No support and no print direction to choose: by calculation, standing and lying both suit | [STL](stl/SD-03%20Cable%20tube.stl?raw=true), [STEP](step/SD-03%20Cable%20tube.step?raw=true) |
 
-Order two, because the usual tolerance of SLS, about ±0.3 mm, is wider than what this tube accepts. In PETG, PLA or ASA, its collar would break too early if the wires were pulled.
+Order two, because the usual tolerance of SLS, about ±0.3 mm, is wider than what this tube accepts. In PETG, PLA or ASA, its foot would break too early if the wires were pulled.
 
 **On your printer, or from a service**
 
@@ -95,6 +97,7 @@ Order two, because the usual tolerance of SLS, about ±0.3 mm, is wider than wha
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
 | <img src="pictures/parts/SD-05.png" width="110" alt="Connector drawer"> | SD-05 | 1 | Drawer | PETG or PA12 | 66.4 x 24.8 x 23.7 | Front face on the bed, 4 walls, 60 % infill or more, no support | [STL](stl/SD-05%20Drawer.stl?raw=true), [STEP](step/SD-05%20Drawer.step?raw=true) |
+| <img src="pictures/parts/SD-06.png" width="110" alt="Lid of the connector drawer"> | SD-06 | 1 | Drawer lid | PETG or PA12, as the drawer | 66.4 x 25.2 x 9.5 | Front face on the bed, 4 walls, 60 % infill or more, no support. Its engraved scale is then on the side | [STL](stl/SD-06%20Drawer%20lid.stl?raw=true), [STEP](step/SD-06%20Drawer%20lid.step?raw=true) |
 
 #### Two trial parts
 
@@ -103,14 +106,14 @@ They check the fit. **Never use them with a telescope.**
 <!-- links: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
-| <img src="pictures/parts/SD-04.png" width="110" alt="Trial tube"> | SD-04 | 1 | Trial tube | PETG or PLA | 39.8 x 39.8 x 66.0 | Standing, collar on the bed, no support. It is marked `TRIAL` | [STL](stl/SD-04%20Trial%20tube.stl?raw=true), [STEP](step/SD-04%20Trial%20tube.step?raw=true) |
-| <img src="pictures/parts/SD-01.png" width="110" alt="Saddle, trial in plastic"> | SD-01 | 1 | Saddle in plastic | any plastic | 120 x 100 x 32.2 | No settings are given. About 191 cm³ if solid. No STL: open the STEP file in your slicer | [STEP](step/SD-01%20Saddle.step?raw=true) |
+| <img src="pictures/parts/SD-04.png" width="110" alt="Trial tube"> | SD-04 | 1 | Trial tube | PETG or PLA | 62.4 x 53.5 x 70.0 | Standing, its three tabs on the bed. Supports inside the rim. It is marked `TRIAL` | [STL](stl/SD-04%20Trial%20tube.stl?raw=true), [STEP](step/SD-04%20Trial%20tube.step?raw=true) |
+| <img src="pictures/parts/SD-01.png" width="110" alt="Saddle, trial in plastic"> | SD-01 | 1 | Saddle in plastic | any plastic | 120 x 100 x 32.2 | No settings are given. About 184 cm³ if solid. No STL: open the STEP file in your slicer | [STEP](step/SD-01%20Saddle.step?raw=true) |
 
 <!-- text: 2-printing -->
 ```text
 The quantity is in the name of each file: 2 pieces of SD-03.
 SD-03: nylon PA12, by SLS only, never filament. Please remove all the powder, also from the two notches at the free end.
-SD-05: nylon PA12, by SLS. Or PETG with filament: front face on the bed, 4 walls, 60 % infill or more, no support.
+SD-05 and SD-06: nylon PA12, by SLS. Or PETG with filament: front face on the bed, 4 walls, 60 % infill or more, no support.
 ```
 
 **At JLC3DP** ([its rules](../../mount/order/2-printing.md#at-jlc3dp), read in December 2026):
@@ -118,7 +121,7 @@ SD-05: nylon PA12, by SLS. Or PETG with filament: front face on the bed, 4 walls
 | Parts | What to choose |
 |---|---|
 | SD-03 | SLS nylon. Its pages do not say which of its SLS nylons is PA12: ask before you order, because the tube is calculated for PA12 |
-| SD-05 | the same nylon. There is no PETG, and ASA is refused: too small |
+| SD-05 and SD-06 | the same nylon. There is no PETG, and ASA is refused: too small |
 | SD-01 and SD-04, the trial parts | PLA |
 
 **With filament, use the STL files:** they already lie on the bed in the right direction, and the STEP files do not. Only the plastic SD-01 has no STL: use its STEP file.
@@ -191,10 +194,9 @@ No shop link is known yet, except for the fuses: search for the exact name. "Buy
 | Buy | What | Use |
 |---|---|---|
 | 12 | Socket head screw M3x30, **class 12.9** | Saddle. You already have 9 to 11 of them: reuse them only if the head is marked **12.9** |
-| 2 | Steel thread insert M6 × 1, 12 mm, without tang if possible | Knobs |
-| 2 | Countersunk screw M3x8, ISO 10642 | Drawer |
-| 4 | Countersunk screw M2.5x5, **Torx T8**, ISO 14581 | Cable tube |
-| 4 | Button head screw M5x12, ISO 7380, **steel class 8.8 or higher** | Stop plates |
+| 3 | Countersunk screw M3x8, ISO 10642 | Cable tube |
+| 2 | Button head screw M3x25, ISO 7380. A socket head also fits | Drawer and its lid |
+| 4 | Countersunk screw M5x16, ISO 10642, **steel class 8.8 or higher** | Stop plates |
 | 2 of each | Screw M2x8, head of 4 mm at most, and nut | Boards |
 | 2 | Screw for your telescope bar, standing out 3 to 8 mm under it | [Stop plates](build.md#stop-plates) |
 | 1 | Hex spacer M3, 11 mm, male-female, 6 mm male thread, 5.5 mm across flats (C23) | Holds the USB adapter. Not needed if your adapter already has its spacer |
