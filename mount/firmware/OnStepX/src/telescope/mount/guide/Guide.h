@@ -133,6 +133,10 @@ class Guide {
     unsigned long guideFinishTimeAxis1 = 0;
     unsigned long guideFinishTimeAxis2 = 0;
 
+    #if HEMY_KIT_HOMING == ON
+      bool axis2HomeWaits = false;         // HEMY: DEC stands still until RA has found its home sensor
+    #endif
+
 };
 
 extern Guide guide;

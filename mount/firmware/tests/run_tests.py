@@ -16,7 +16,7 @@ VARIANTS = {
     "default": [],                                             # as in the repository
     "homing": ["HEMY_KIT_HOMING=ON"],                          # Homing kit
     "flange": ["HEMY_KIT_POWER=ON"],                           # Power kit
-    "link": ["HEMY_BASE_LINK=ON", "HEMY_KIT_HOMING=ON", "HEMY_KIT_POWER=ON"],   # HEMY v2.1: the Polar Base Light behind the mount
+    "link": ["HEMY_V21=ON"],                                   # HEMY v2.1: both kits, and the Polar Base Light behind the mount
     # a limit switch, that HEMY does not have: a way to make a goto fail. And the RA limits of 360 degrees that HEMY had before
     "switch": ["AXIS2_SENSE_LIMIT_MAX=HIGH", "+AXIS2_SENSE_LIMIT_MAX_PIN=6", "AXIS1_LIMIT_MIN=-360", "AXIS1_LIMIT_MAX=360"],
 }
@@ -1092,7 +1092,7 @@ def flange_gotos(m):
     m.place(-30, 20)
     for ha, side in ((100, "east"), (-100, "west"), (30, "east")): check(m.goto(ha, 60) == "0" and m.settled() and m.side() == side and m.tracking(), "goto to %d: side %s, status %s" % (ha, m.side(), m.status()))
 
-# ---- 15. HEMY v2.1: the Polar Base Light on the second USB port (HEMY_BASE_LINK) ------------------------------------------
+# ---- 15. HEMY v2.1: the Polar Base Light on the second USB port (HEMY_V21) ------------------------------------------------
 class Wire:
     """one end of a serial line: the program on the second USB port, or the base"""
     def __init__(self, m, name):
@@ -1277,6 +1277,223 @@ link_homing.options = LINK + ["--home-sensors"]
 case(15, "HEMY v2.1: the homing uses the sensors on their new pins, 30 and 31", "link", guard=True)(link_homing)
 
 
+# ---- 16. guard of the homing: sensors swapped, unplugged, dead, or the wrong setting --------------------------------------
+LIMIT = 31.5                                                   # degrees: HEMY_HOME_SEARCH_LIMIT and the braking
+def homing_run(m, reset=True, during=None):
+    """Home (Reset) if wanted, then Find Home. Returns the largest way of each axis from its start, whether both turned
+    together, and the first one that turned"""
+    if reset:
+        m.send(":hF#")
+        m.wait(1)
+        check(m.num(":Te#") == "1", "tracking refused")
+    start = last = m.axes()
+    way, together, first = [0.0, 0.0], 0, None
+    m.send(":hC#")
+    m.wait(0.5)
+    check("h" in m.status(), "the homing did not start: status %s" % m.status())
+    for n in range(1200):
+        a = m.axes()
+        way = [max(way[i], abs(a[i] - start[i])) for i in (0, 1)]
+        turns = [abs(a[i] - last[i]) > 0.01 for i in (0, 1)]
+        if n > 1 and all(turns): together += 1
+        if first is None and any(turns): first = "RA" if turns[0] else "DEC"
+        last = a
+        if during: during(m, a)
+        if "h" not in m.status(): break
+        m.wait(0.5)
+    else: raise Failed("homing without end")
+    m.wait(3)
+    still(m, "after the homing")
+    if os.environ.get("WAYS"): print("      way RA %5.1f DEC %5.1f, %s" % (*way, m.status()), flush=True)
+    return way, together > 1, first                            # one step of 0.5 s can see the end of RA and the start of DEC
+def not_home(m, text):
+    s = m.status()
+    check("H" not in s and ord(s[-1]) - 48 == 3, "%s: status %s, error 3 and not at home expected" % (text, s))
+    check(m.goto(40, 60) != "0", "%s: goto after a failed homing" % text)
+    a = m.axes()
+    m.send(":hC#")                                             # and a second click does not go on
+    m.wait(3)
+    b = m.axes()
+    check(abs(a[0] - b[0]) < 0.01 and abs(a[1] - b[1]) < 0.01, "%s: it turns again without Home (Reset)" % text)
+def at_home(m, text):
+    s, (a, b) = m.status(), m.axes()
+    check("H" in s and m.error() == 0 and abs(a) < 0.05 and abs(b) < 0.05, "%s: status %s, axes %.3f and %.3f from home" % (text, s, a, b))
+def guard_case(name, what, variant, places, prepare, options=(), test=None, guard=False):
+    def go(m):
+        m.client()
+        for place in places:
+            prepare(m, place)
+            text = "from %g %g" % place
+            way, together, first = homing_run(m)
+            check(max(way) < LIMIT, "%s: RA turned by %.0f and DEC by %.0f degrees" % (text, *way))
+            check(not together, "%s: both axes turned together" % text)
+            (test or not_home)(m, text)
+    go.__name__ = name
+    go.options = list(options)
+    case(16, what, variant, guard)(go)
+FOUR = ((20, 15), (20, -15), (-20, 15), (-20, -15))
+PLUGS = LINK + ["--home-sensors"]
+def mech(m, place): m.control("mech %g %g" % place)
+def pins(*values):
+    def f(m, place):
+        mech(m, place)
+        for pin, value in values: m.control("pin %d %s" % (pin, value))
+    return f
+def swapped(m, place):
+    mech(m, place)
+    m.control("sensors swapped")
+guard_case("guard_right", "HEMY v2.1, after Home (Reset): RA goes home alone, then DEC alone", "link", FOUR, mech, PLUGS, at_home)
+guard_case("guard_swapped", "HEMY v2.1, J8 and J9 swapped, after Home (Reset): RA stops after 30 degrees with an error, DEC does not start", "link", FOUR + ((110, -100), (3, -3)), swapped, PLUGS)
+guard_case("guard_unplugged", "HEMY v2.1, no sensor plugged, after Home (Reset): the same", "link", FOUR + ((-100, 120),), pins((30, 0), (31, 0)), LINK)
+guard_case("guard_ra_dead", "HEMY v2.1, RA sensor dead at 1, DEC sensor right, after Home (Reset): the same", "link", FOUR, pins((30, 1)), PLUGS)
+guard_case("guard_dec_dead", "HEMY v2.1, DEC sensor dead at 0, RA sensor right, after Home (Reset): RA finds home, DEC stops after 30 degrees with an error", "link", FOUR, pins((31, 0)), PLUGS)
+guard_case("guard_wrong_setting", "HEMY_KIT_HOMING without HEMY_V21 on a v2.1 (it reads the link of the base instead of the sensors), after Home (Reset): stops after 30 degrees with an error", "homing", FOUR, pins((2, 1), (33, 0)))
+guard_case("guard_kit_swapped", "Homing kit on a v2.0, cables of the sensors swapped, after Home (Reset): the same", "homing", FOUR, swapped, ["--home-sensors"])
+@case(16, "HEMY v2.1, sensors swapped, without Home (Reset): never At Home, and never more than 23 degrees past home", "link")
+def guard_swapped_memory(m):
+    m.client()
+    # only near home and more than 6 hours from the meridian can swapped sensors agree with the memory. Equal ways are the worst case
+    for ha, dec, mechanical in ((110, 70, (20, -20)), (112, 69, (22, -21)), (110, 71, (20, -19)), (-110, 70, (-20, 20)), (140, 40, (50, -50)), (85, 85, (-5, -5)), (90, 90, (0.5, -0.5))):
+        m.control("sensors right")
+        m.send(":hF#")
+        m.wait(1)
+        m.num(":Te#")
+        if (ha, dec) != (90, 90): m.place(ha, dec)
+        mech(m, mechanical)
+        m.control("sensors swapped")
+        m.wait(0.5)
+        way, together, first = homing_run(m, reset=False)
+        text = "at %g %g" % mechanical
+        check(way[0] < abs(mechanical[0]) + (23 if abs(mechanical[0]) > 10 else LIMIT) and way[1] < 0.01, "%s: RA turned by %.1f, DEC by %.1f degrees" % (text, *way))
+        not_home(m, text)
+guard_swapped_memory.options = PLUGS
+@case(16, "HEMY v2.1, no sensor plugged, power-up with the mount parked at home, Find Home: an error after 33 degrees at most", "link")
+def guard_unplugged_at_home(m):
+    m.client()
+    m.num(":Te#")
+    way, together, first = homing_run(m, reset=False)
+    check(max(way) < 33 and not together, "RA turned by %.1f, DEC by %.1f degrees" % tuple(way))
+    not_home(m, "at home")
+guard_unplugged_at_home.options = LINK
+@case(16, "HEMY v2.1, right sensors, far from home after Home (Reset): it stops after 30 degrees, and each new Home (Reset) brings it 25 degrees closer", "link")
+def guard_far(m):
+    m.client()
+    mech(m, (-100, 70))
+    for n in range(8):
+        a = m.axes()
+        way, together, first = homing_run(m)
+        check(max(way) < LIMIT, "RA turned by %.0f and DEC by %.0f degrees" % tuple(way))
+        if m.error() == 0: break
+        b = m.axes()
+        check(way[0] > 25 or way[1] > 25, "try %d: only %.0f and %.0f degrees" % (n + 1, *way))
+        check(abs(b[0]) < abs(a[0]) + 0.1 and abs(b[1]) < abs(a[1]) + 0.1, "try %d: away from home" % (n + 1))
+        not_home(m, "try %d" % (n + 1))
+    check(3 <= n <= 6, "%d tries" % (n + 1))
+    at_home(m, "after %d tries" % (n + 1))
+guard_far.options = PLUGS
+@case(16, "HEMY v2.1: a sensor that dies on the way home stops the axis with an error", "link")
+def guard_dies(m):
+    m.client()
+    for pin, value, axis in ((30, 0, 0), (31, 1, 1)):          # it keeps the level that it had on the way
+        m.control("pin 30 auto")
+        m.control("pin 31 auto")
+        mech(m, (-18, -18))
+        def dies(m, a):
+            if abs(a[axis]) < 10: m.control("pin %d %d" % (pin, value))
+        way, together, first = homing_run(m, during=dies)
+        check(max(way) < LIMIT and way[axis] > 25, "RA turned by %.1f, DEC by %.1f degrees" % tuple(way))
+        not_home(m, "axis %d" % (axis + 1))
+guard_dies.options = PLUGS
+@case(16, "HEMY v2.1: Stop during the way of RA, and during the way of DEC: nothing starts again by itself", "link")
+def guard_stop(m):
+    m.client()
+    for leg in (0, 1):
+        mech(m, (-12, -20))
+        m.send(":hF#")
+        m.wait(1)
+        m.num(":Te#")
+        m.send(":hC#")
+        check(m.until(lambda: abs(m.axes()[leg] - (-12, -20)[leg]) > 4, 60), "test setup: the axis does not turn")
+        m.send(":Q#")
+        m.wait(4)
+        a = m.axes()
+        m.wait(30)
+        b = m.axes()
+        check(abs(a[0] - b[0]) < 0.01 and abs(a[1] - b[1]) < 0.01, "an axis turns again after the stop")
+        s = m.status()
+        check("h" not in s and "H" not in s and m.error() == 0, "status %s after the stop" % s)
+        if leg == 0: check(abs(b[1] + 20) < 0.01, "DEC turned")
+guard_stop.options = PLUGS
+@case(16, "normal homing: both axes turn together, when the sensors give two levels that agree with the memory, and after a first homing", "link", guard=True)
+def guard_not_longer(m):
+    m.client()
+    m.place(30, 40)
+    mech(m, (-60, -50))                                        # two different levels
+    m.wait(0.5)
+    way, together, first = homing_run(m, reset=False)
+    check(together, "one axis after the other from -60 -50")
+    at_home(m, "from -60 -50")
+    m.place(-120, 60)
+    mech(m, (-30, 30))                                         # the same level, but both sensors were found before
+    m.wait(0.5)
+    way, together, first = homing_run(m, reset=False)
+    check(together, "one axis after the other from -30 30, after a good homing")
+    at_home(m, "from -30 30")
+guard_not_longer.options = PLUGS
+@case(16, "the first homing after a power-up, when the two sensors give the same level: one axis after the other, and it finds home", "homing")
+def guard_first(m):
+    m.client()
+    m.place(-120, 60)
+    mech(m, (-30, 30))
+    m.wait(0.5)
+    way, together, first = homing_run(m, reset=False)
+    check(not together and first == "RA", "both axes together, or DEC first")
+    at_home(m, "from -30 30")
+guard_first.options = ["--home-sensors"]
+def config_mixes(sources, out):
+    """what the compiler says to the possible settings"""
+    text = open(os.path.join(sources, "OnStepX/Config.h"), newline="").read()
+    d = os.path.join(out, "config")
+    shutil.rmtree(d, ignore_errors=True)
+    shutil.copytree(os.path.join(sources, "OnStepX/src"), d + "/src")
+    shutil.copy(os.path.join(sources, "OnStepX/Extended.config.h"), d)
+    wrong = []
+    def compiled(changes, dual):
+        t = text
+        for name, value in changes.items():
+            if name.startswith("+"): t = "#define %s %s\n" % (name[1:], value) + t
+            else:
+                t, n = re.subn(r"(?m)^(#define %s +)\S+" % name, r"\g<1>" + value, t)
+                check(n == 1, "%d lines %s in Config.h" % (n, name))
+        open(d + "/Config.h", "w", newline="").write(t)
+        r = subprocess.run(["clang++", "-x", "c++", "-std=gnu++17", "-w", "-E", "-dM", "-I", os.path.join(HERE, "shim"), "-I", d] + ["-DUSB_DUAL_SERIAL"]*dual + [os.path.join(d, "src/plugins/baseLink/BaseLink.cpp")], capture_output=True, text=True)
+        return r.returncode, r.stderr, dict(re.findall(r"(?m)^#define (\w+) (.*?)\s*(?://.*)?$", r.stdout))
+    def refused(changes, dual, words):
+        code, errors, _ = compiled(changes, dual)
+        if not code or words not in errors: wrong.append("%s%s: %s" % (changes, " Dual Serial" if dual else "", "compiles" if not code else errors[:200]))
+    def accepted(changes, dual, **want):
+        code, errors, got = compiled(changes, dual)
+        bad = {k: got.get(k) for k, v in want.items() if (got.get(k) or "").split()[:1] != ([v] if v else [])}
+        if code or bad: wrong.append("%s%s: %s" % (changes, " Dual Serial" if dual else "", errors[:200] or bad))
+    accepted({}, False, HEMY_V21="OFF", HEMY_KIT_POWER="OFF", HEMY_KIT_HOMING="OFF", HEMY_BASE_LINK="OFF", AXIS1_SENSE_HOME="OFF", AXIS2_SENSE_HOME="OFF")
+    v21 = dict(HEMY_V21="ON", HEMY_KIT_POWER="ON", HEMY_KIT_HOMING="ON", HEMY_BASE_LINK="ON", AXIS1_SENSE_HOME_PIN="30", AXIS2_SENSE_HOME_PIN="31", AXIS1_LIMIT_MIN="-180", AXIS1_LIMIT_MAX="180", HEMY_HOME_SEARCH_LIMIT="30")
+    accepted({"HEMY_V21": "ON"}, True, **v21)
+    accepted({"HEMY_V21": "ON", "HEMY_KIT_HOMING": "ON", "HEMY_KIT_POWER": "ON", "HEMY_KIT_QUIET": "3"}, True, **v21)
+    accepted({"HEMY_KIT_HOMING": "ON", "HEMY_KIT_POWER": "ON"}, False, HEMY_BASE_LINK="OFF", AXIS1_SENSE_HOME_PIN="2", AXIS2_SENSE_HOME_PIN="33")
+    refused({"HEMY_V21": "ON"}, False, "choose Tools > USB Type > Dual Serial")
+    refused({}, True, "set HEMY_V21 to ON")                    # a v2.1 with its setting forgotten
+    refused({"HEMY_KIT_HOMING": "ON", "HEMY_KIT_POWER": "ON"}, True, "set HEMY_V21 to ON")
+    refused({"+HEMY_BASE_LINK": "ON"}, True, "remove the line HEMY_BASE_LINK")
+    refused({"+HEMY_BASE_LINK": "OFF", "HEMY_V21": "ON"}, True, "remove the line HEMY_BASE_LINK")
+    for value in ("1", "TRUE", "on"): refused({"HEMY_V21": value}, True, "HEMY_V21 unknown")
+    refused({"HEMY_KIT_HOMING": "YES"}, False, "HEMY_KIT_HOMING unknown")
+    # somebody gives the old pins to the sensors of a v2.1
+    text = text.replace("#define AXIS1_SENSE_HOME_PIN       30 ", "#define AXIS1_SENSE_HOME_PIN       2  ")
+    refused({"HEMY_V21": "ON"}, True, "a home sensor is on a pin of the link")
+    check(not wrong, "; ".join(wrong))
+CASES.append(dict(name="config_mixes", item=16, what="HEMY_V21 sets the kits, the link and the pins together, and the compiler refuses the wrong mixes with a clear message", variant=None, guard=False, run=config_mixes))
+
+
 # ---- 14. Smart Web Server ------------------------------------------------------------------------------------------------
 def web_ports(sources, out):
     """compiles the real CmdServer.cpp against a small imitation of the ESP libraries"""
@@ -1309,10 +1526,16 @@ def sources_of(ref):
     tar = subprocess.run(["git", "-C", top, "archive", ref, rel + "/OnStepX", rel + "/SmartWebServer/src"], capture_output=True, check=True).stdout
     tarfile.open(fileobj=io.BytesIO(tar)).extractall(d, filter="data")
     return os.path.join(d, rel)
-def build(sources, out, variants):
+def has(sources, variant):
+    """an old revision does not know all the settings"""
+    if variant != "link": return True
+    return "define HEMY_V21" in (t := open(os.path.join(sources, "OnStepX/Config.h"), newline="").read()) or "define HEMY_BASE_LINK" in t
+def build(sources, out, variants, jobs):
     os.makedirs(out, exist_ok=True)
+    several = min(len(variants), jobs) or 1
+    env = dict(os.environ, JOBS=str(max(1, jobs//several)))
     def one(v):
-        r = subprocess.run([os.path.join(HERE, "build.sh"), "-o", os.path.join(out, v), "-s", os.path.join(sources, "OnStepX")] + VARIANTS[v], capture_output=True, text=True)
+        r = subprocess.run([os.path.join(HERE, "build.sh"), "-o", os.path.join(out, v), "-s", os.path.join(sources, "OnStepX")] + VARIANTS[v], capture_output=True, text=True, env=env)
         if r.returncode == 0:                                  # a first start with an empty FRAM: the tests begin with the default settings in it
             with Mount(os.path.join(out, v)) as m:
                 m.wait(100)
@@ -1320,7 +1543,7 @@ def build(sources, out, variants):
                 m.power_cut()
                 shutil.copy(m.nv, os.path.join(out, v + ".fram"))
         return v, r
-    with concurrent.futures.ThreadPoolExecutor(len(variants) or 1) as ex:
+    with concurrent.futures.ThreadPoolExecutor(several) as ex:
         for v, r in ex.map(one, variants):
             if r.returncode: sys.exit("build of the variant '%s' failed:\n%s" % (v, r.stderr[-3000:]))
 def run(c, sources, out):
@@ -1341,7 +1564,7 @@ def main():
     a.add_argument("--compare", metavar="REF")
     a.add_argument("--list", action="store_true")
     a.add_argument("--no-build", action="store_true", help="use the programs of the last build")
-    a.add_argument("--jobs", type=int, default=max(2, (os.cpu_count() or 4) - 2))
+    a.add_argument("--jobs", type=int, default=max(2, (os.cpu_count() or 4) - 2), help="tests, or compilers, at the same time")
     o = a.parse_args()
     cases = [c for c in CASES if not o.names or any(n in c["name"] for n in o.names)]
     if not cases: sys.exit("no test has this name, see --list")
@@ -1354,17 +1577,18 @@ def main():
     bad = 0
     for tag, src in sets:
         out = os.path.join(BUILD, re.sub(r"\W", "_", tag))
-        if not o.no_build: build(src, out, variants)
+        os.makedirs(out, exist_ok=True)
+        if not o.no_build: build(src, out, [v for v in variants if has(src, v)], o.jobs)
     print("built in %.0f s" % (time.time() - t0))
     results = {}
     with concurrent.futures.ThreadPoolExecutor(o.jobs) as ex:
-        jobs = {ex.submit(run, c, src, os.path.join(BUILD, re.sub(r"\W", "_", tag))): (tag, c["name"]) for tag, src in sets for c in cases}
+        jobs = {ex.submit(run, c, src, os.path.join(BUILD, re.sub(r"\W", "_", tag))): (tag, c["name"]) for tag, src in sets for c in cases if has(src, c["variant"])}
         for j in concurrent.futures.as_completed(jobs): results[jobs[j]] = j.result()
     for c in cases:
         text, dt = results["new", c["name"]]
         bad += bool(text)
         print("%s  %-24s %5.1f s  %s%s" % ("FAIL" if text else "pass", c["name"], dt, c["what"], "\n          -> " + text if text else ""))
-        if o.compare:
+        if o.compare and (o.compare, c["name"]) in results:
             old, dt = results[o.compare, c["name"]]
             wrong = bool(old) == c["guard"]
             bad += wrong

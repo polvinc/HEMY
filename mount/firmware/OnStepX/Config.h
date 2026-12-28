@@ -35,14 +35,14 @@
 // HEMY upgrade kits -------------------------------------------------------------------------------------------------------------------
 // Set these settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
 // Guides: upgrades/rules.md. These options compile, but they have not been tested on a mount yet.
+#define HEMY_V21                OFF              // ON = HEMY v2.1, the sealed body with its link board. This one line sets all that belongs together: Power kit, Homing kit, the Polar Base Light on a second USB port,
+                                                 // and the pins of the link board. HEMY_KIT_POWER and HEMY_KIT_HOMING below then change nothing. Needs Tools > USB Type > Dual Serial. Leave OFF on every v2.0 mount
 #define HEMY_KIT_POWER          OFF              // ON = Power kit fitted: a cable runs in the RA axis, so the RA limits are +/-180 deg, whatever is written below (hour angle; home is at +90). Keep the meridian limits at 15 deg too
 #define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness and the PCB09 adapter. Read mount/wiring.md first. Leave OFF with the link board
 #define HEMY_KIT_QUIET          0                // Quiet kit. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
                                                  // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
                                                  // NEVER use 2 or 3 with a 0.9 A motor on that axis: 1.68 A would overheat it
-#define HEMY_KIT_HOMING         OFF              // ON = Homing kit fitted: one home sensor per axis, wired to H1. NEVER use ON without the sensors: after Home (Reset), "home" could turn both axes about 160 deg the same way
-#define HEMY_BASE_LINK          OFF              // ON = HEMY v2.1 only: the Polar Base Light is reached through the mount, on a second USB port. Needs Tools > USB Type > Dual Serial and the link board of v2.1.
-                                                 // The two home sensors are then on H1 pins 5 and 6, no longer on 3 and 4. Leave OFF on every v2.0 mount
+#define HEMY_KIT_HOMING         OFF              // ON = Homing kit fitted: one home sensor per axis, wired to H1. NEVER use ON without the sensors: "home" would turn an axis by about 30 deg, then stop with an error
 
 // HEMY Config
 #define DRIVER_TMC_STEPPER
@@ -460,7 +460,29 @@
 #define FEATURE8_ON_STATE            HIGH //   HIGH, LOW to invert so "ON" is 0V and "OFF" is Vcc (3.3V usually.)             Adjust
 
 // ---------------------------------------------------------------------------------------------------------------------------------
-// HEMY upgrade kits: values applied by the four HEMY_... settings at the top of this file. Nothing to change here for normal use.
+// HEMY upgrade kits: values applied by the HEMY_... settings at the top of this file. Nothing to change here for normal use.
+#if HEMY_V21 != OFF && HEMY_V21 != ON
+  #error "Configuration (Config.h): HEMY_V21 unknown, use OFF or ON."
+#endif
+#ifdef HEMY_BASE_LINK
+  #error "Configuration (Config.h): remove the line HEMY_BASE_LINK. It is no longer a setting: HEMY_V21 sets it, together with the kits and the pins of the sensors."
+#endif
+#if HEMY_V21 == ON
+  #ifndef USB_DUAL_SERIAL
+    #error "HEMY_V21 is ON: the Teensy needs two USB ports. In the Arduino IDE choose Tools > USB Type > Dual Serial."
+  #endif
+  #undef  HEMY_KIT_POWER
+  #define HEMY_KIT_POWER               ON
+  #undef  HEMY_KIT_HOMING
+  #define HEMY_KIT_HOMING              ON
+  #define HEMY_BASE_LINK               ON        // the Polar Base Light behind the mount, on H1 pins 3 and 4
+#else
+  #ifdef USB_DUAL_SERIAL
+    #error "Tools > USB Type is Dual Serial, but HEMY_V21 is OFF. For HEMY v2.1, set HEMY_V21 to ON in Config.h. For a v2.0 mount, choose USB Type > Serial."
+  #endif
+  #define HEMY_BASE_LINK               OFF
+#endif
+
 #if HEMY_KIT_POWER == ON
   #undef  AXIS1_LIMIT_MIN
   #define AXIS1_LIMIT_MIN              -180
@@ -529,14 +551,11 @@
   #define AXIS2_SENSE_HOME             HIGH|HYST(5) // HIGH = flag in the sensor = front of the tube on the west side of the pole when RA is at home
   #undef  PARK_STRICT
   #define PARK_STRICT                  ON        // Un-Park only after a real Park: otherwise it would bring back an old position after a homing
-  #define AXIS1_SENSE_HOME_DIST_LIMIT  135       // degrees. Homing is refused further than this from home. After Home (Reset), it gives up after 1.2 times this travel
+  #define AXIS1_SENSE_HOME_DIST_LIMIT  135       // degrees. Homing is refused further than this from home
   #define AXIS2_SENSE_HOME_DIST_LIMIT  135
+  #define HEMY_HOME_SEARCH_LIMIT       30        // degrees. After Home (Reset) the mount does not know where it is, and a sensor may be swapped, unplugged or dead: an axis never turns further than this without finding its own sensor
 #elif HEMY_KIT_HOMING != OFF
   #error "Configuration (Config.h): HEMY_KIT_HOMING unknown, use OFF or ON."
-#endif
-
-#if HEMY_BASE_LINK != OFF && HEMY_BASE_LINK != ON
-  #error "Configuration (Config.h): HEMY_BASE_LINK unknown, use OFF or ON."
 #endif
 
 // ---------------------------------------------------------------------------------------------------------------------------------

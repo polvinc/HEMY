@@ -10,8 +10,9 @@
 
 #if HEMY_BASE_LINK == ON
 
-#if !defined(USB_DUAL_SERIAL)
-  #error "HEMY_BASE_LINK is ON: the Teensy needs two USB ports. In the Arduino IDE choose Tools > USB Type > Dual Serial."
+// Config.h chooses the pins of the home sensors for this board. A sensor on a wire of the link would never change
+#if AXIS1_SENSE_HOME_PIN == BASE_LINK_RX_PIN || AXIS1_SENSE_HOME_PIN == BASE_LINK_TX_PIN || AXIS2_SENSE_HOME_PIN == BASE_LINK_RX_PIN || AXIS2_SENSE_HOME_PIN == BASE_LINK_TX_PIN
+  #error "Configuration (Config.h): a home sensor is on a pin of the link to the Polar Base Light. Leave the pins as HEMY_V21 sets them."
 #endif
 
 #include <FlexSerial.h>

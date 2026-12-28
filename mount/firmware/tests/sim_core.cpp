@@ -41,6 +41,7 @@ static Timer timers[4];
 static u64 ppsNext = 0; static void (*pinIsr[64])(); static int pinIsrMode[64];
 
 static uint8_t pinVal[64], pinDir[64]; static int pinForce[64];
+static bool sensorsSwapped = false;   // control command sensors: the plugs of the two home sensors are exchanged
 struct Axis { int step, dir, en, cs; double fullTurnSteps; double pos = 0; long long steps = 0; long long lost = 0; };
 // pins of Config.h: step, direction, enable (LOW = on), SPI chip select. pos is in tracking microsteps (1/64 step), + = DIR low
 static Axis ax[2] = {{22, 25, 24, 10, 0}, {40, 41, 42, 43, 0}};
@@ -112,7 +113,7 @@ int digitalRead(uint8_t p) {
   if (p >= 64) return 0;
   if (pinForce[p]) return pinForce[p] - 1;
   const bool link = opt.tcp[7];    // the link of the Polar Base Light takes the pins 2 and 33: the sensors are then on 30 and 31
-  if (opt.homeSensors) { if (p == (link ? 30 : 2)) return axDeg(0) >= 0; if (p == (link ? 31 : 33)) return axDeg(1) < 0; }   // Homing kit: the polarity that Config.h expects, not a proof of the wiring
+  if (opt.homeSensors) { const bool ra = axDeg(0) >= 0, dec = axDeg(1) < 0; if (p == (link ? 30 : 2)) return sensorsSwapped ? dec : ra; if (p == (link ? 31 : 33)) return sensorsSwapped ? ra : dec; }   // Homing kit: the polarity that Config.h expects, not a proof of the wiring
   return pinVal[p];
 }
 int analogRead(uint8_t) { return 512; }
@@ -240,11 +241,12 @@ static std::string control(const std::string &l) {
   if (!strcmp(c, "getpin") && sscanf(l.c_str(), "%*s %lf", &a) == 1 && a >= 0 && a < 64) return digitalRead((uint8_t)a) ? "1" : "0";
   if (!strcmp(c, "tmc") && sscanf(l.c_str(), "%*s %lf %31s", &a, w) == 2 && a >= 1 && a <= 2) { uint32_t s = !strcmp(w, "otpw") ? 1u << 26 : !strcmp(w, "ot") ? 1u << 25 : !strcmp(w, "s2ga") ? 1u << 27 : !strcmp(w, "ola") ? 1u << 29 : 0; tmc[(int)a - 1].drvStatus = s; return "ok"; }
   if (!strcmp(c, "pinthen") && sscanf(l.c_str(), "%*s %lf %lf %lf %31s", &a, &b, &d, w) == 4 && a >= 0 && a < 64) { pinForce[(int)a] = 1 + (b != 0); later = w; laterAt = simNow + (u64)(d*24000); return "ok"; }
+  if (!strcmp(c, "sensors") && sscanf(l.c_str(), "%*s %31s", w) == 1) { sensorsSwapped = !strcmp(w, "swapped"); return "ok"; }
   if (!strcmp(c, "gpsfix") && sscanf(l.c_str(), "%*s %lf", &a) == 1) { opt.gpsFix = a != 0; return "ok"; }
   if (!strcmp(c, "usb2") && sscanf(l.c_str(), "%*s %31s", w) == 1) { if (!strcmp(w, "stop")) usb2Stop = true; else if (!strcmp(w, "go")) usb2Stop = false; else usb2Dtr = !strcmp(w, "nodtr") ? 0 : -1; return "ok"; }
   if (!strcmp(c, "i2c") && sscanf(l.c_str(), "%*s %lf", &a) == 1) { i2cHung = a == 0; return "ok"; }
   if (!strcmp(c, "reset")) sim_reset();
-  return "commands: pos | speed N | mech DEG1 DEG2 | pin N 0/1/auto | pinthen N 0/1 MS COMMAND (the pin, then MS later this command on the USB port) | getpin N | nvget ADDRESS | tmc AXIS otpw/ot/s2ga/ola/clear | gpsfix 0/1 | i2c 0/1 (0: the bus is stuck) | usb2 stop/go/nodtr/dtr (second USB port: the program does not read, it opens the port without DTR) | reset";
+  return "commands: pos | speed N | mech DEG1 DEG2 | pin N 0/1/auto | pinthen N 0/1 MS COMMAND (the pin, then MS later this command on the USB port) | getpin N | nvget ADDRESS | tmc AXIS otpw/ot/s2ga/ola/clear | sensors swapped/right (the plugs of the home sensors) | gpsfix 0/1 | i2c 0/1 (0: the bus is stuck) | usb2 stop/go/nodtr/dtr (second USB port: the program does not read, it opens the port without DTR) | reset";
 }
 
 static void saveNv() {

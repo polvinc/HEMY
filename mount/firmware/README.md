@@ -282,7 +282,49 @@ What changes in use: the mount no longer tracks at power-up, it waits for the da
 
 These are the lines of [`Config.h`](OnStepX/Config.h) that differ from a standard OnStepX, or that matter for safety. After any change, compile and flash again.
 
-The `HEMY_...` lines at the top of the file are options. For a plain v2.0 mount, leave them as they are. `HEMY_USB_FULL_SPEED` is explained in the [wiring guide](../wiring.md#usb). The three `HEMY_KIT_...` lines are for upgrades that nobody has built: see their [rules](../../upgrades/rules.md). `HEMY_BASE_LINK` is only for HEMY v2.1, never for a v2.0 mount: it needs a link board and another USB type.
+The `HEMY_...` lines at the top of the file are options. For a plain v2.0 mount, leave them as they are. `HEMY_USB_FULL_SPEED` is explained in the [wiring guide](../wiring.md#usb). The three `HEMY_KIT_...` lines are for upgrades that nobody has built: see their [rules](../../upgrades/rules.md). `HEMY_V21` is only for HEMY v2.1.
+
+### HEMY v2.1: one setting
+
+> [!IMPORTANT]
+> **Never tried on a real mount.** It compiles, and it was tested on a simulated mount.
+
+For a HEMY v2.1, change one line and one menu:
+
+1. in `Config.h`, set `HEMY_V21` to `ON`;
+2. in the Arduino IDE, choose **Tools > USB Type > Dual Serial**.
+
+This one line sets all that belongs together. The lines `HEMY_KIT_POWER` and `HEMY_KIT_HOMING` then change nothing.
+
+| `HEMY_V21` switches on | What it means |
+|---|---|
+| Power kit | RA turns by 180° at most on each side of the meridian, because of its cables |
+| Homing kit, on the pins of the link board | RA sensor on pad 5 of `H1` (plug J8), DEC sensor on pad 6 (plug J9) |
+| Polar Base Light | on a second USB port, through pads 3 and 4 of `H1` |
+
+`HEMY_KIT_QUIET` stays your choice: it depends on your motors.
+
+If you forget the line or the menu, the program does not compile, and the message says which one. A v2.0 mount keeps `OFF`: its program is then the same as before, instruction by instruction.
+
+### Find Home with sensors: what protects the mount
+
+A sensor only says "flag" or "no flag". When the plugs of the two sensors are swapped, or when one is unplugged or dead, the firmware cannot see it at once: it only sees it when an axis turns. So it does this:
+
+| When | What the mount does |
+|---|---|
+| A sensor and the position in memory do not agree | **Nothing moves.** In the usual positions, swapped plugs are seen here |
+| After **Home (Reset)** | **RA turns alone, then DEC alone, each one by 30° at most** |
+| At the first homing after a power-up, near home or far below the pole | RA alone, then DEC alone. They stop about 20° after the place where home should be |
+| All other homings | Both axes turn together. The same 20° |
+
+A sensor only counts if its own axis, turning alone, makes it change. If it does not, the axis stops, the program shows **Limit sense** (error 3), and gotos, park and homing are refused until **Home (Reset)**.
+
+**After such an error, look before you click again.** Did the axis turn towards home?
+
+- **Yes:** the mount was perhaps too far away. Bring it nearer with the direction buttons. Then **Home (Reset)**, tracking, **Find Home**.
+- **No, or it went past home:** a sensor is unplugged, dead or swapped. Send `:hD#`: it gives the two sensors, RA first, `1` = flag. Turn one axis across home with the buttons: only its own figure may change.
+
+What it does not see: an axis that was turned by hand while the mount was off **and** a dead sensor at the same time. The homing can then be as long as a goto from a wrong position. So stay near **Stop!** when you use **Find Home**.
 
 ### Mechanics and motors
 

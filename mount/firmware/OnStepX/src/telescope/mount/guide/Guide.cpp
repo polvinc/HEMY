@@ -236,6 +236,10 @@ CommandError Guide::startHome() {
     guideFinishTimeAxis2 = millis() + (unsigned long)(GUIDE_HOME_TIME_LIMIT * 1000.0);
     guideActionAxis2 = GA_HOME;
     axis2.setFrequencySlew(goTo.rate*((float)(AXIS2_SLEW_RATE_PERCENT)/100.0F));
+    #if HEMY_KIT_HOMING == ON
+      axis2HomeWaits = home.oneByOne;                          // HEMY
+      if (!axis2HomeWaits)
+    #endif
     axis2.autoSlewHome(home.timeoutAxis2);                     // HEMY
   #endif
   return CE_NONE;
@@ -493,6 +497,14 @@ void Guide::poll() {
     if (guideActionAxis1 > GA_BREAK && guideActionAxis2 > GA_BREAK) spiralPoll(); else
     if (guideActionAxis1 > GA_BREAK || guideActionAxis2 > GA_BREAK) stop();
   }
+
+  #if HEMY_KIT_HOMING == ON
+    // HEMY: RA has found its sensor while DEC stood still, so it is really its own. Now DEC, alone
+    if (state == GU_HOME_GUIDE && axis2HomeWaits && axis1.homeFound && !mount.isSlewing()) {
+      axis2HomeWaits = false;
+      axis2.autoSlewHome(home.timeoutAxis2);
+    }
+  #endif
 
   // handle end of home guiding
   if ((state == GU_HOME_GUIDE || state == GU_HOME_GUIDE_ABORT) && !mount.isSlewing()) {

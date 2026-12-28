@@ -94,6 +94,16 @@ CommandError Home::request() {
       #if AXIS1_SECTOR_GEAR == OFF && AXIS2_TANGENT_ARM == OFF
         timeoutAxis1 = searchAll ? 0 : (abs(a1) + margin1 + degToRad(10.0 + SLEW_ACCELERATION_DIST))/goTo.rate*1000.0;
         timeoutAxis2 = searchAll ? 0 : (abs(a2) + margin2 + degToRad(10.0 + SLEW_ACCELERATION_DIST))/(goTo.rate*((AXIS2_SLEW_RATE_PERCENT)/100.0))*1000.0;
+        #if HEMY_KIT_HOMING == ON
+          // HEMY: swapped or dead sensors must show before a long move. Two different levels that both agree with the memory cannot come
+          // from swapped sensors: both axes start together. The same if a homing has already ended well. Otherwise one axis after the other
+          bool notSwapped = abs(a1) > margin1 && abs(a2) > margin2 && digitalReadEx(AXIS1_SENSE_HOME_PIN) != digitalReadEx(AXIS2_SENSE_HOME_PIN);
+          oneByOne = searchAll || !(sensorsProven || notSwapped);
+          if (searchAll) {
+            timeoutAxis1 = degToRad(HEMY_HOME_SEARCH_LIMIT)/goTo.rate*1000.0;
+            timeoutAxis2 = degToRad(HEMY_HOME_SEARCH_LIMIT)/(goTo.rate*((AXIS2_SLEW_RATE_PERCENT)/100.0))*1000.0;
+          }
+        #endif
         searchAll = false;
 
         CommandError e = reset(false);
@@ -160,6 +170,9 @@ void Home::requestAborted() {
 
 // after finding home switches displace the mount axes as specified
 void Home::guideDone(bool success) {
+  #if HEMY_KIT_HOMING == ON
+    sensorsProven = success;                                   // HEMY
+  #endif
   if (!success) {
     // HEMY: home was not found. Go back to the position believed before, and do not claim to be at home
     state = HS_NONE;
@@ -269,6 +282,9 @@ CommandError Home::reset(bool fullReset) {
   // make sure the motors are powered off
   if (fullReset) {
     failed = false;                                            // HEMY
+    #if HEMY_KIT_HOMING == ON
+      sensorsProven = false;                                   // HEMY
+    #endif
     mount.enable(MOUNT_ENABLE_IN_STANDBY == ON);
 
     #if GOTO_FEATURE == ON

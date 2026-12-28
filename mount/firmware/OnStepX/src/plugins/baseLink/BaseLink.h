@@ -1,6 +1,6 @@
 // HEMY v2.1: the Polar Base Light behind the mount. The computer sees two serial ports on its one USB cable: the mount,
 // and the base. This plugin carries the bytes of the second port to the base and back. It understands none of them.
-// Switched on by HEMY_BASE_LINK in Config.h, which chooses it as PLUGIN8. It needs Tools > USB Type > Dual Serial.
+// Switched on by HEMY_V21 in Config.h, which chooses it as PLUGIN8. It needs Tools > USB Type > Dual Serial.
 #pragma once
 
 #include "../../Common.h"

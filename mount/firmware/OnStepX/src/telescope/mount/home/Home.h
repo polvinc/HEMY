@@ -69,10 +69,14 @@ class Home {
     HomeState state;
 
     bool failed = false;                   // HEMY: a sensor was not found, or disagrees with the memory: homing, goto and park are refused until Home (Reset)
-    bool searchAll = false;                // HEMY: set by Home (Reset): the next homing trusts the sensors only, over the whole travel
+    bool searchAll = false;                // HEMY: set by Home (Reset): the next homing trusts the sensors only, over HEMY_HOME_SEARCH_LIMIT
     unsigned long timeoutAxis1 = 0;        // HEMY: longest search of each axis in ms, 0 = whole travel
     unsigned long timeoutAxis2 = 0;
     double startA1 = 0.0, startA2 = 0.0;   // HEMY: distance from home believed before the homing
+    #if HEMY_KIT_HOMING == ON
+      bool oneByOne = false;               // HEMY: this homing turns RA first, then DEC: a sensor only counts if its own axis, alone, makes it change
+      bool sensorsProven = false;          // HEMY: a homing has ended well since the power-up or Home (Reset): the sensors are neither swapped nor dead
+    #endif
 
   private:
     // HEMY: stop tracking and power the motors before a move to home
