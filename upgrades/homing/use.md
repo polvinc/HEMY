@@ -30,7 +30,7 @@ N.I.N.A. does nothing if the mount already believes that it is at home. Put thes
 
 ### With KStars
 
-Ekos has no button for this. In the INDI control panel, tab **Main Control**, choose **Home > Go**, and wait until the status says `At Home`. Then do a plate solve before the first target. More in the [KStars guide](../../mount/kstars.md).
+Ekos has no button for this. In the INDI control panel, tab **Main Control**, choose **Home > Go**, and wait until the status says `At Home`. Then do a plate solve before the first target. More in the [KStars guide](../../hemy-v2.0/kstars.md).
 
 ### From far away
 

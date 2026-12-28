@@ -140,8 +140,8 @@ La carte principale a une prise SHC, mais le dépôt n'a ni carte ni programme p
 2. **Rien n'a été fabriqué ni essayé** dans l'électronique des kits.
 3. **Aucune mesure sur la v2.0 :** courant total, impulsion du frein, pointe à l'entrée, température des drivers dans le boîtier fermé.
 4. **Aucune protection de la platine contre une tension trop élevée** (K2). Une alimentation de 19 V arrive telle quelle à la caméra, même avec les kits.
-5. **Les binaires de `mount/firmware/OnStepX/build` sont périmés :** ils associent le frein à l'autre axe. **Fait :** supprimés en décembre 2026.
-6. **Il manquait un README dans `mount/boards`.** **Fait** en décembre 2026.
+5. **Les binaires de `firmware/OnStepX/build` sont périmés :** ils associent le frein à l'autre axe. **Fait :** supprimés en décembre 2026.
+6. **Il manquait un README dans `hemy-v2.0/boards`.** **Fait** en décembre 2026.
 
 ## 6. Ordre conseillé
 

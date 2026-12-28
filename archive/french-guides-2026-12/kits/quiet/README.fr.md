@@ -31,7 +31,7 @@ Si le point 3 rend déjà la monture beaucoup plus silencieuse, la partie A vous
 
 ## A. Réglages
 
-1. Ouvrez [`Config.h`](../../../../mount/firmware/OnStepX/Config.h). Vers le début, trouvez `HEMY_KIT_QUIET` et mettez la valeur qui correspond à vos moteurs :
+1. Ouvrez [`Config.h`](../../../../firmware/OnStepX/Config.h). Vers le début, trouvez `HEMY_KIT_QUIET` et mettez la valeur qui correspond à vos moteurs :
 
    | Valeur | Moteur AD | Moteur DEC | Courant des moteurs |
    |---|---|---|---|
@@ -43,10 +43,10 @@ Si le point 3 rend déjà la monture beaucoup plus silencieuse, la partie A vous
    > [!CAUTION]
    > N'utilisez jamais `2` ou `3` si un axe réglé à 1,68 A a encore un moteur v2.0. Ce moteur est fait pour 0,9 A et surchaufferait.
 
-2. Flashez le firmware **sans télescope** : voir le [guide du firmware](../../../../mount/firmware/README.md) (en anglais).
+2. Flashez le firmware **sans télescope** : voir le [guide du firmware](../../../../firmware/README.md) (en anglais).
 3. Tenez les deux axes et allumez la monture. Les moteurs sont alimentés l'un après l'autre, pendant environ une seconde chacun, et le frein AD s'ouvre pendant environ 1,5 s.
 4. Envoyez `:GX92#`. La réponse doit être proche de `32.143` (1,25°/s). N'utilisez pas `:GX97#` pour ce contrôle : cette commande n'a qu'une décimale et affiche `1.2` ou `1.3`.
-   Envoyez ensuite `:GXA0#`. La réponse doit être `0`. Si c'est `1`, les courants des moteurs viennent de la mémoire de la carte et non de `Config.h` : suivez la partie [mettre à jour une monture qui fonctionne déjà](../../../../mount/firmware/README.md#update-a-mount-that-already-works) (en anglais), mais ignorez son contrôle `2.0#`.
+   Envoyez ensuite `:GXA0#`. La réponse doit être `0`. Si c'est `1`, les courants des moteurs viennent de la mémoire de la carte et non de `Config.h` : suivez la partie [mettre à jour une monture qui fonctionne déjà](../../../../firmware/README.md#update-a-mount-that-already-works) (en anglais), mais ignorez son contrôle `2.0#`.
 5. Enregistrez de nouveau les mêmes pointages. Le sifflement doit avoir disparu, avec une note plus faible vers 490 Hz.
 6. Faites l'[essai de décrochage](#essai-de-decrochage).
 
@@ -154,7 +154,7 @@ Outils : ceux des [règles pour tous les kits](../README.fr.md#regles), un pied
 15. Allongez le méplat du nouvel arbre avec une lime fine, jusqu'à 4,5 mm de la face du moteur et sur 0,5 mm de profondeur : il reste 4,5 mm de l'arbre. Tenez l'arbre vers le bas et couvrez le roulement de ruban : aucun copeau ne doit y entrer.
 16. Mettez la poulie sur le nouvel arbre, avec l'espace que vous avez noté. Regardez par le trou d'une vis sans tête : le méplat doit remplir le trou. Serrez cette vis sur le méplat, avec du frein-filet.
 17. Vissez les 3 entretoises sur le nouveau moteur. Son câble doit sortir du même côté qu'avant : sur la monture, vers le moteur DEC.
-18. **Mettez la courroie autour de la poulie, puis** vissez le support (3 vis M3x12, S12) : après, la courroie n'entre plus. Voir l'[étape 4 du guide d'assemblage](../../../../mount/assembly.fr.md#etape-4).
+18. **Mettez la courroie autour de la poulie, puis** vissez le support (3 vis M3x12, S12) : après, la courroie n'entre plus. Voir l'[étape 4 du guide d'assemblage](../../../../hemy-v2.0/assembly.fr.md#etape-4).
 19. Coupez les fils neufs à la longueur des anciens, dénudez 5 mm et mettez des embouts.
 20. Repérez les deux bobines du nouveau moteur au multimètre : entre les deux fils d'une même bobine, il affiche environ 1,7 Ω. Marquez chaque paire.
 
@@ -184,7 +184,7 @@ Outils : ceux des [règles pour tous les kits](../README.fr.md#regles), un pied
 31. Remettez la plaque inférieure (2 vis M4x6 et 2 vis M3x5). **Avec le kit Contrepoids,** suivez plutôt la fin de [Ouvrir la monture plus tard](../counterweight/README.fr.md#ouvrir) : vis M4x12 et M3x12, à travers les deux plaques. Ne montez la barre qu'après l'essai du frein de l'étape 34.
 32. Mettez `HEMY_KIT_QUIET` à `2` (ou à `3` si les deux moteurs sont nouveaux) et flashez **avant** de mettre une charge sur la monture.
 33. Réglez la date, l'heure et votre position, ou attendez le GPS, puis lancez le suivi : avant cela, rien ne bouge. **Vous devez entendre le frein AD se libérer.** Sinon, ne déplacez pas l'axe AD : débranchez l'alimentation et contrôlez ses deux fils sur P3. Vérifiez ensuite le sens de rotation. Si l'axe AD tourne dans le mauvais sens, changez `AXIS1_REVERSE` dans `Config.h`.
-34. **Refaites l'[essai du frein](../../../../mount/assembly.fr.md#etape-18), sans télescope.** La courroie que vous venez de tendre porte aussi le frein AD : un essai réussi avant ce travail ne compte plus.
+34. **Refaites l'[essai du frein](../../../../hemy-v2.0/assembly.fr.md#etape-18), sans télescope.** La courroie que vous venez de tendre porte aussi le frein AD : un essai réussi avant ce travail ne compte plus.
 35. Faites ensuite l'[essai de décrochage](#essai-de-decrochage).
 
 ### Aller plus vite avec de nouveaux moteurs sur les deux axes

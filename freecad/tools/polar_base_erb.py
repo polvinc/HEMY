@@ -3,7 +3,7 @@
   T=100 fc.sh polar_base_erb.py              PL-P17 and PL-P18 as FreeCAD files (from the published STEP files), the library "PL ERB parts" and its colours
   CHECK=1 T=100 fc.sh polar_base_erb.py      reads the files again: volumes, places, overlaps between the parts
 
-The box is drawn in upgrades/polar-base-light/cad/controller_box_erb.py (build123d). This script changes nothing there: it reads the numbers of that file and of params.py, so that both always agree.
+The box is drawn in polar-base/cad/controller_box_erb.py (build123d). This script changes nothing there: it reads the numbers of that file and of params.py, so that both always agree.
 The bought parts are simple shapes, as in that file: sizes [M] of the maker's drawing, [H] assumed. The 3D model of the maker is not used here: its licence was not checked.
 Axes of the library: those of the box as printed, x along the board from its USB end, z from the outer face to the cheek. PLACE puts them on the base at azimuth 0, like place() there.
 
@@ -14,9 +14,9 @@ import os, sys, math, json, ast
 HERE = os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 import FreeCAD as App, Part, codes
 V, ROOT = App.Vector, os.path.dirname(os.path.dirname(HERE.rstrip('/'))) + '/'
-CAD = ROOT + 'upgrades/polar-base-light/cad/'
+CAD = ROOT + 'polar-base/cad/'
 LIB = 'parts/polar-base-light/PL ERB parts'
-PRINTED = {'PL-P17': 'upgrades/polar-base-light/erb/step/PL-P17 Controller box ERB.step', 'PL-P18': 'upgrades/polar-base-light/erb/step/PL-P18 Controller back plate ERB.step'}
+PRINTED = {'PL-P17': 'polar-base/erb/step/PL-P17 Controller box ERB.step', 'PL-P18': 'polar-base/erb/step/PL-P18 Controller back plate ERB.step'}
 GROUP, KEYS = 'qerb', {'PL-P17': 'lp17', 'PL-P18': 'lp18'}
 
 
@@ -119,7 +119,7 @@ def close(d, f, label):
     f = os.environ.get('ERB_OUT', ROOT + 'freecad/') + f + '.FCStd'; os.makedirs(os.path.dirname(f), exist_ok=True); d.saveAs(f); App.closeDocument(d.Name); print('OK ', f)
 def build():
     for c, f in PRINTED.items():
-        s = Part.Shape(); s.read(ROOT + f); d = App.newDocument('part'); o = d.addObject('Part::Feature', 'Import'); o.Label = 'Shape from the STEP file'; o.Label2 = 'Drawn in upgrades/polar-base-light/cad/controller_box_erb.py: change it there'; o.Shape = s.Solids[0]
+        s = Part.Shape(); s.read(ROOT + f); d = App.newDocument('part'); o = d.addObject('Part::Feature', 'Import'); o.Label = 'Shape from the STEP file'; o.Label2 = 'Drawn in polar-base/cad/controller_box_erb.py: change it there'; o.Shape = s.Solids[0]
         q = d.addObject('PartDesign::Body', 'Body'); q.Label = codes.label(c); q.Label2 = '3D print, PETG or ASA. Drawn in controller_box_erb.py, never printed'; q.BaseFeature = o; d.recompute(); assert q.Shape.isValid() and len(q.Shape.Solids) == 1 and abs(q.Shape.Volume - s.Volume) < 1e-3 * s.Volume, c
         close(d, codes.fichier(c), codes.label(c))
     d = App.newDocument('lib'); x = 0; T = {}

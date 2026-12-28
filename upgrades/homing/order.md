@@ -49,7 +49,7 @@ HM-01 and HM-02 must stop infrared light: no other process, no white plastic, no
 HM-03 to HM-06: ask me before you use another process.
 ```
 
-**At JLC3DP** ([its rules](../../mount/order/2-printing.md#at-jlc3dp), read in December 2026): the MJF nylon is `PA12-HP`, grey, or black after dyeing: take the grey. **It refuses the gauge HM-06:** in nylon, a part must be at least 2 mm thick, and the gauge has 1.6 mm. Do not upload it: 5 files, 6 pieces. Take HM-06 out of the text above. Print the two gauges on your own printer, in any plastic.
+**At JLC3DP** ([its rules](../../hemy-v2.0/order/2-printing.md#at-jlc3dp), read in December 2026): the MJF nylon is `PA12-HP`, grey, or black after dyeing: take the grey. **It refuses the gauge HM-06:** in nylon, a part must be at least 2 mm thick, and the gauge has 1.6 mm. Do not upload it: 5 files, 6 pieces. Take HM-06 out of the text above. Print the two gauges on your own printer, in any plastic.
 
 The [complete kit](step/Homing%20kit%20complete.step?raw=true) is also there, with every part in place, and so is the [script](cad/homing_kit.py) that draws the parts.
 

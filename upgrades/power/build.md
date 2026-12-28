@@ -224,7 +224,7 @@ Follow the [rules for every kit](../rules.md#rules-for-every-kit). Time: 3 hours
     - remove the lead with the 3 A in-line fuse between IN1 and the saddle: unplug it as in step 4. F1 replaces it. Do not keep this lead, or any spare XT30, near the mount: an XT30 must never go on `INPUT`.
 6. Slide the spare cable tube into the RA shaft, from below. Hold its plate 2 mm away from the end of the shaft, and turn the large pulley by hand. The RA brake resists: this is normal.
     - This trial finds one thing only: a pulley set screw that sticks out. More than 1.5 mm would cut into the tube: correct it first. Take the spare tube out.
-    - **While no flange is fitted,** also check the six M4x10 screws under main frame A, each with its 0.8 mm washer: **1.0 N·m**, as explained with the table [The 28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame). Once the new flange is on, the inlet fuse box hides one of them.
+    - **While no flange is fitted,** also check the six M4x10 screws under main frame A, each with its 0.8 mm washer: **1.0 N·m**, as explained with the table [The 28 screws of the frame](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame). Once the new flange is on, the inlet fuse box hides one of them.
 
 **Bring the new flange in**
 
@@ -428,8 +428,8 @@ Without the Homing kit, the mount has no home sensor. The firmware counts the RA
 
 USB does not power the board, so you need the 12 V supply to flash. Do the first five [checks](#check-before-you-put-a-telescope-on-it) before that.
 
-1. Set `HEMY_KIT_POWER` to `ON` in [`Config.h`](../../mount/firmware/OnStepX/Config.h) and [flash](../../mount/firmware/README.md). If the saddle harness is plugged into the main board, flash from the saddle USB socket: see the [wiring guide](../../mount/wiring.md#usb).
-2. If your mount already ran with another firmware, send `:GXA0#`: the answer must be `0`, so that the limits come from `Config.h`. If it is `1`, follow [Update a mount that already works](../../mount/firmware/README.md#update-a-mount-that-already-works).
+1. Set `HEMY_KIT_POWER` to `ON` in [`Config.h`](../../firmware/OnStepX/Config.h) and [flash](../../firmware/README.md). If the saddle harness is plugged into the main board, flash from the saddle USB socket: see the [wiring guide](../../hemy-v2.0/wiring.md#usb).
+2. If your mount already ran with another firmware, send `:GXA0#`: the answer must be `0`, so that the limits come from `Config.h`. If it is `1`, follow [Update a mount that already works](../../firmware/README.md#update-a-mount-that-already-works).
 3. **Keep the meridian limits at 15° or less, never more** (15° is 60 minutes in the apps that count in minutes). A long telescope may need a smaller value.
 
 **Why the meridian limits matter here.** The firmware of December 2026 has RA limits of ±180° on every mount. This option keeps them at ±180°, whatever is written further down in the file. They are counted in hour angle, and the home position is at +90°. So they allow 90° on one side of home, but 270° on the other, which is too much for the wires. On that side, the **meridian limits** stop the axis first, about 105° from home with the standard setting of 15°.
@@ -466,12 +466,12 @@ USB does not power the board, so you need the 12 V supply to flash. Do the first
   - then let it cool, supply unplugged, and check with two fingers that the two M3x4 screws of the fuse board are still tight. Close the bottom plate again
 - [ ] The saddle, knobs open by 8 mm, passes over the flange, the inlet fuse box and the cable in every position
 - [ ] All 12 flange screws and the 4 screws of the Vixen plate marked with paint, and the untwisted mark drawn
-- [ ] [Brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) done, RA holds at least 67 N in both directions, and telescope within [the table of weights](../../mount/order/README.md#how-much-it-can-carry)
+- [ ] [Brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) done, RA holds at least 67 N in both directions, and telescope within [the table of weights](../../hemy-v2.0/order/README.md#how-much-it-can-carry)
 
 **With the telescope:**
 
 - [ ] First time with the telescope: tube held by hand at power-up. The RA brake opens for about 1.5 s, and DEC has no brake
-- [ ] With the telescope, the camera and the cables, tube held by hand: move slowly to each RA limit and turn DEC through its whole range. Keep 30 mm between the camera and the tripod. If there is less, reduce the meridian limits from 60 to 30 minutes (`:SXE9,30#` and `:SXEA,30#`). Never set them above 60 minutes (15°). Also do the last line of the [final checklist](../../mount/assembly.md#final-checklist), about the room around the RA axis
+- [ ] With the telescope, the camera and the cables, tube held by hand: move slowly to each RA limit and turn DEC through its whole range. Keep 30 mm between the camera and the tripod. If there is less, reduce the meridian limits from 60 to 30 minutes (`:SXE9,30#` and `:SXEA,30#`). Never set them above 60 minutes (15°). Also do the last line of the [final checklist](../../hemy-v2.0/assembly.md#final-checklist), about the room around the RA axis
 - [ ] After the first night, then once a year: [check of the cables](../rules.md#check-the-cables-before-you-close)
 
 **Next:** [Use the Power kit](use.md).

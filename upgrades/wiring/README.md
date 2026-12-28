@@ -8,7 +8,7 @@
 >
 > Before you connect anything, do all the multimeter checks of this page and of the guides, and have your work checked too. What is not known is marked "to be confirmed".
 
-This page shows every wire of a HEMY v2.0 mount with the Power and Saddle kits: sizes, lengths, pins and fuses. The steps are in the guides: [Power kit](../power/build.md), [Saddle kit](../saddle/build.md) and [wiring of the v2.0 mount](../../mount/wiring.md).
+This page shows every wire of a HEMY v2.0 mount with the Power and Saddle kits: sizes, lengths, pins and fuses. The steps are in the guides: [Power kit](../power/build.md), [Saddle kit](../saddle/build.md) and [wiring of the v2.0 mount](../../hemy-v2.0/wiring.md).
 
 The settings of the Quiet kit change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of the Homing kit have their own drawing, [below](#sensors).
 
@@ -21,7 +21,7 @@ The settings of the Quiet kit change no wire. Its new RA motor can have other co
 <img src="pictures/wiring-overview.svg" width="900" alt="Complete wiring diagram: saddle at the top, main board and fuse board in the middle, flange and supply cable at the bottom, with the number, colour, size and length of each wire">
 
 > [!CAUTION]
-> **Trap of the PCB09 USB adapter.** If it was made from the file of 23 April 2025, its `GND` pad is joined to nothing: the copper area of the ground is missing. The file of March 2025 is right. Check before you solder the cable: the `GND` pad (cable side) must beep with pin 3, on the back: the **round** one at the end of the board, in the same row as the square one. It is the pin that goes into contact 1 of U13. No beep: solder an insulated wire between the two, then check that `GND` does not beep with `V.USB`. **Never on pin 1, the square one: it is the +5 V.** This repair is essential with the new saddle, because its USB ground is separate from the 12 V ground. See the next drawing and the [known issues of the boards](../../mount/wiring.md#known-issues-of-the-boards).
+> **Trap of the PCB09 USB adapter.** If it was made from the file of 23 April 2025, its `GND` pad is joined to nothing: the copper area of the ground is missing. The file of March 2025 is right. Check before you solder the cable: the `GND` pad (cable side) must beep with pin 3, on the back: the **round** one at the end of the board, in the same row as the square one. It is the pin that goes into contact 1 of U13. No beep: solder an insulated wire between the two, then check that `GND` does not beep with `V.USB`. **Never on pin 1, the square one: it is the +5 V.** This repair is essential with the new saddle, because its USB ground is separate from the 12 V ground. See the next drawing and the [known issues of the boards](../../hemy-v2.0/wiring.md#known-issues-of-the-boards).
 
 > [!CAUTION]
 > **The IN1 plug has two bare pins.** With the Power kit the power arrives through them: this is the only exception to the rule "the live side is female". Never unplug it with the supply on. It has the same pitch as U13 (USB) and H2 (Wi-Fi): never put this plug there.
@@ -63,7 +63,7 @@ At full load, about 0.8 to 0.9 V is lost between the battery and the saddle (ca
 | **12 V inlet** | `DC1` jack of the main board | XT60 of the flange, then fuse board | `DC1` jack of the main board | XT60 of the flange, then fuse board |
 | **Flange wires (5, 6)** | – | white tape 40 mm from the RA tube, cut at 85 mm | – | white tape 40 mm from the RA tube, cut at 85 mm |
 | **12 V wires of the saddle** | 35 and 36, up to the IN1 plug | 35 and 36: yellow tape 47 mm from the DEC pulley, cut at 90 mm | 13 and 14: yellow tape 65 mm from the DEC tube, cut at 110 mm | 13 and 14: yellow tape 43 mm from the DEC tube, cut at 85 mm |
-| **Tie of this pair** | see the [v2.0 guide](../../mount/wiring.md) | B, slot 3 of the guard | at the tape, on the front brass spacer of the brake: the one nearest to the RA motor | B, slot 3 of the guard |
+| **Tie of this pair** | see the [v2.0 guide](../../hemy-v2.0/wiring.md) | B, slot 3 of the guard | at the tape, on the front brass spacer of the brake: the one nearest to the RA motor | B, slot 3 of the guard |
 | **Its connector** | IN1 plug | XT30, on its edge, under the guard | XT30, flat behind the DEC motor, with the F1 holder | XT30, on its edge, under the guard |
 | **Braided sleeve** | wires 35 and 36, through the whole DEC shaft | end of the RA tube; wires 35 and 36, through the whole DEC shaft | end of the DEC tube | ends of both tubes |
 | **USB cable of the saddle** | v2.0 harness, 37 to 40 | v2.0 harness, 37 to 40, behind the RA motor | 15 to 19, with its loop and the two long ties | 15 to 19, with its loop and the two long ties |
@@ -602,7 +602,7 @@ Then plug in the XT30 and the IN1 plug, without the USB adapter. The centre of t
 
 ### v2.0 saddle with its new XT30 (Power kit without the Saddle kit)
 
-Nothing is plugged in. For the v2.0 mount alone, see the [v2.0 wiring guide](../../mount/wiring.md#saddle-harness).
+Nothing is plugged in. For the v2.0 mount alone, see the [v2.0 wiring guide](../../hemy-v2.0/wiring.md#saddle-harness).
 
 | Between | and | Expected | Remark |
 |---|---|---|---|

@@ -10,7 +10,7 @@ Cette platine remplace celle de la v2.0 (A09) sur l'axe DEC. Vous gardez vos deu
 > **Conçue et calculée, jamais construite ni essayée.** Cette pièce tient votre télescope. Imprimez-la d'abord en plastique et essayez-la sans télescope. Avant d'utiliser la pièce en métal, faites vérifier la conception et votre assemblage par une personne qualifiée.
 
 > [!WARNING]
-> **Ces kits n'augmentent pas la charge que la monture peut porter.** Ne dépassez pas **10,7 kg à 48° de latitude, 9,8 kg à 43°**, tant que votre propre monture n'a pas réussi l'[essai du frein](../../../../mount/assembly.fr.md#etape-18). Un télescope de 15 kg demande plus de couple que la meilleure valeur calculée pour le frein AD : il pourrait basculer vers le bas quand le courant est coupé.
+> **Ces kits n'augmentent pas la charge que la monture peut porter.** Ne dépassez pas **10,7 kg à 48° de latitude, 9,8 kg à 43°**, tant que votre propre monture n'a pas réussi l'[essai du frein](../../../../hemy-v2.0/assembly.fr.md#etape-18). Un télescope de 15 kg demande plus de couple que la meilleure valeur calculée pour le frein AD : il pourrait basculer vers le bas quand le courant est coupé.
 
 ## Ce qui change
 
@@ -84,7 +84,7 @@ Il y a deux petites cartes, une pour le 12 V et une pour l'USB. Ainsi, le 12 V
 | Fil silicone 16 AWG, rouge et noir, isolant prévu pour 200 °C | 0,4 m de chaque | 12 V. En cuivre, pas en aluminium cuivré |
 | Connecteur de câble XT30U, mâle + femelle | 1 paire sans le kit Alimentation, **aucune avec lui** | 12 V, à l'intérieur de la monture. Avec le kit Alimentation, le connecteur femelle est déjà sur la carte à fusibles : utilisez le mâle de la paire achetée pour ce kit. S'il est sur votre ancienne platine, dessoudez-le, ou achetez un mâle seul. Ne gardez pas de XT30 en trop près de la monture : elle ne doit jamais aller sur `ENTRÉE` |
 | Câble USB 2.0 blindé marqué 28AWG/1P + 28AWG/2C, 4,7 mm d'épaisseur au plus | 0,6 m | USB. Vous en utilisez environ 0,25 m |
-| Adaptateur USB PCB09 | 1 | Reprenez le vôtre, ou commandez-en un nu avec le fichier de **mars 2025** de la [liste des pièces](../../../../mount/parts-list.md#files-to-order-the-boards) (en anglais), plus une barrette de 2 × 2 broches, au pas de 2,54 mm. Un adaptateur fabriqué avec le fichier d'avril 2025 n'a **pas de masse** : contrôlez-le au multimètre, et réparez-le comme dans les [défauts connus](../../../../mount/wiring.md#known-issues-of-the-boards) (en anglais) |
+| Adaptateur USB PCB09 | 1 | Reprenez le vôtre, ou commandez-en un nu avec le fichier de **mars 2025** de la [liste des pièces](../../../../mount/parts-list.md#files-to-order-the-boards) (en anglais), plus une barrette de 2 × 2 broches, au pas de 2,54 mm. Un adaptateur fabriqué avec le fichier d'avril 2025 n'a **pas de masse** : contrôlez-le au multimètre, et réparez-le comme dans les [défauts connus](../../../../hemy-v2.0/wiring.md#known-issues-of-the-boards) (en anglais) |
 | Entretoise hexagonale M3, 11 mm, mâle-femelle, filetage mâle de 6 mm, 5,5 mm sur plats (C23) | 1 | Tient l'adaptateur USB. Inutile si votre adaptateur a déjà son entretoise |
 | Ruban polyimide | quelques cm | Sur le moteur DEC, en face de l'adaptateur USB, et sur le bout de la gaine tressée. Sans le kit Alimentation, aussi sur la XT30, le porte-fusible et leur câble, et sur la gaine des fils du frein |
 | Gaine tressée, PET, 6 mm | 0,1 m | Fils 12 V au bout du tube. Obligatoire avec le [kit Home](../homing/README.fr.md), conseillée sans lui |
@@ -372,7 +372,7 @@ Elles retiennent le télescope si les deux molettes se desserrent, mais seulemen
 
 ## Firmware
 
-Quand un faisceau de platine est branché, la prise USB de la carte principale ne fonctionne plus. Mettre `HEMY_USB_FULL_SPEED` sur `ON` devrait rendre les deux prises utilisables : c'est calculé, pas essayé sur une monture. Lisez d'abord la [section USB du guide de câblage](../../../../mount/wiring.md#usb) (en anglais). **Un seul ordinateur à la fois, sur l'une ou l'autre prise.** Avec la [carte de liaison](link-board.fr.md), laissez cette option sur `OFF` : les deux prises marchent, et la carte mère a la priorité.
+Quand un faisceau de platine est branché, la prise USB de la carte principale ne fonctionne plus. Mettre `HEMY_USB_FULL_SPEED` sur `ON` devrait rendre les deux prises utilisables : c'est calculé, pas essayé sur une monture. Lisez d'abord la [section USB du guide de câblage](../../../../hemy-v2.0/wiring.md#usb) (en anglais). **Un seul ordinateur à la fois, sur l'une ou l'autre prise.** Avec la [carte de liaison](link-board.fr.md), laissez cette option sur `OFF` : les deux prises marchent, et la carte mère a la priorité.
 
 L'USB n'alimente pas la carte : il vous faut donc l'alimentation 12 V pour flasher. Faites d'abord les [contrôles](#controles) du 12 V. Pour flasher avec le faisceau branché, utilisez la prise de la platine.
 
@@ -397,9 +397,9 @@ L'USB n'alimente pas la carte : il vous faut donc l'alimentation 12 V pour fla
 - [ ] Tour DEC complet, molettes serrées, puis ouvertes de 8 mm : rien ne se touche
 - [ ] Les 12 vis repérées, les mâchoires bougent librement, une vis montée sous chaque bout de la queue d'aronde du télescope
 - [ ] Axe DEC équilibré : l'assise est 2 mm plus loin qu'avant
-- [ ] [Essai du frein](../../../../mount/assembly.fr.md#etape-18) réussi, ou télescope dans la limite donnée en haut de cette page
+- [ ] [Essai du frein](../../../../hemy-v2.0/assembly.fr.md#etape-18) réussi, ou télescope dans la limite donnée en haut de cette page
 - [ ] Première fois avec le télescope : tube tenu à la main à la mise sous tension. Le frein AD s'ouvre pendant environ 1,5 s, et l'axe DEC n'a pas de frein
-- [ ] Avec le télescope, la caméra et les câbles, tube tenu à la main : allez lentement à chaque limite AD et tournez l'axe DEC sur toute sa course. Gardez 30 mm entre la caméra et le trépied. S'il y a moins, réduisez les limites de méridien de 60 à 30 minutes (`:SXE9,30#` et `:SXEA,30#`). Ne les réglez jamais au-dessus de 60 minutes (15°). Faites aussi la dernière ligne de la [liste de contrôle finale](../../../../mount/assembly.fr.md#controle-final), sur la place libre autour de l'axe AD
+- [ ] Avec le télescope, la caméra et les câbles, tube tenu à la main : allez lentement à chaque limite AD et tournez l'axe DEC sur toute sa course. Gardez 30 mm entre la caméra et le trépied. S'il y a moins, réduisez les limites de méridien de 60 à 30 minutes (`:SXE9,30#` et `:SXEA,30#`). Ne les réglez jamais au-dessus de 60 minutes (15°). Faites aussi la dernière ligne de la [liste de contrôle finale](../../../../hemy-v2.0/assembly.fr.md#controle-final), sur la place libre autour de l'axe AD
 
 ## Utilisation
 
@@ -456,18 +456,18 @@ Gardez l'ancienne platine avec sa carte, ses câbles et sa fiche à 2 broches. I
 1. Ouvrez la monture comme aux [étapes 1 à 9](#ouvrir). N'oubliez pas les deux colliers longs du câble USB, à l'étape 6.
 2. Coupez les colliers de la paire 12 V s'ils y sont encore. Sans le kit Alimentation, retirez aussi le câble de IN1.
 3. Couchez la monture sur la plaque latérale B, comme à l'étape 10 du montage. Retirez les 12 vis M3x30. Sortez la nouvelle platine avec son tube et ses câbles, sans tirer dessus.
-4. Si vous aviez repris l'adaptateur USB de l'ancienne platine, dessoudez-le du câble de la nouvelle platine et ressoudez-le à l'ancien câble, d'après les **noms** des pastilles. Remontez ensuite l'ancienne platine avec ses vis M3x30 de classe 12.9, comme à l'[étape 12 du guide v2.0](../../../../mount/assembly.fr.md#etape-12) : 9 vis, 1,8 N·m.
+4. Si vous aviez repris l'adaptateur USB de l'ancienne platine, dessoudez-le du câble de la nouvelle platine et ressoudez-le à l'ancien câble, d'après les **noms** des pastilles. Remontez ensuite l'ancienne platine avec ses vis M3x30 de classe 12.9, comme à l'[étape 12 du guide v2.0](../../../../hemy-v2.0/assembly.fr.md#etape-12) : 9 vis, 1,8 N·m.
 5. L'ancienne platine n'a pas de tube : ses fils 12 V frottent, à toutes les longueurs, sur le bord de l'alésage de la poulie DEC, qui tourne 100 fois plus vite que l'axe. Avant de les souder ou de les brancher, glissez une gaine tressée dessus, dans tout l'arbre. Regardez-les régulièrement.
 6. Branchez ses fils 12 V :
    - **vous n'avez pas le kit Alimentation, ou vous le retirez aussi :** fiche à 2 broches, avec un fusible en ligne de **3 A** sur le +, puis IN1. F0 fait **5 A** ;
    - **vous gardez le kit Alimentation :** XT30 mâle, comme dans le guide du kit Alimentation : [Préparer les fils dans la monture](../power/README.fr.md#préparer-les-fils-dans-la-monture). **Remettez F1 à 3 A :** les pistes fines de l'ancienne platine surchaufferaient avant qu'un fusible de 10 A ne fonde. F0, F2 et F3 ne changent pas.
 
-   Avant de brancher quoi que ce soit sur IN1, `PLATINE` ou U13, faites les contrôles au multimètre de ce faisceau : avec la fiche à 2 broches, ceux du [guide de câblage v2.0](../../../../mount/wiring.md#saddle-harness) (en anglais) ; avec la XT30, ceux du [schéma de câblage](../wiring/README.fr.md#contrôle-au-multimètre). Contrôlez aussi qu'il n'y a aucun bip entre le + et le − de la prise jack de la platine.
+   Avant de brancher quoi que ce soit sur IN1, `PLATINE` ou U13, faites les contrôles au multimètre de ce faisceau : avec la fiche à 2 broches, ceux du [guide de câblage v2.0](../../../../hemy-v2.0/wiring.md#saddle-harness) (en anglais) ; avec la XT30, ceux du [schéma de câblage](../wiring/README.fr.md#contrôle-au-multimètre). Contrôlez aussi qu'il n'y a aucun bip entre le + et le − de la prise jack de la platine.
 7. Refermez la monture, alimentation débranchée :
    - **vous gardez le kit Alimentation :** enfilez deux colliers neufs B et C, comme à l'étape 41 de l'établi de son guide, puis faites ses étapes 17 à 46, à partir de [Attacher les fils et pousser le berceau](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau). Avant de fermer la plaque inférieure, faites ses étapes 52 et 53, puis ses [contrôles](../power/README.fr.md#controles) « Avant toute mise sous tension » ;
-   - **sans ce kit :** attachez les câbles des moteurs et branchez les fils du frein comme à l'étape 29 du montage, puis fermez comme à l'[étape 16 du guide v2.0](../../../../mount/assembly.fr.md#etape-16) ;
+   - **sans ce kit :** attachez les câbles des moteurs et branchez les fils du frein comme à l'étape 29 du montage, puis fermez comme à l'[étape 16 du guide v2.0](../../../../hemy-v2.0/assembly.fr.md#etape-16) ;
    - remettez les mâchoires, les ressorts, les rondelles et les molettes.
 8. Comparez tous vos fusibles avec le [tableau des kits](../README.fr.md#quels-fusibles-quel-courant). À la première mise sous tension, limitez l'alimentation à 1 A. Avant de déplacer l'axe AD, vous devez entendre son frein se libérer.
-9. Équilibrez de nouveau l'axe DEC : l'assise est 2 mm plus bas. Faites ensuite la [liste de contrôle finale](../../../../mount/assembly.fr.md#controle-final) du guide v2.0.
+9. Équilibrez de nouveau l'axe DEC : l'assise est 2 mm plus bas. Faites ensuite la [liste de contrôle finale](../../../../hemy-v2.0/assembly.fr.md#controle-final) du guide v2.0.
 
 Ce kit n'a pas de réglage de firmware à lui. Pour retirer aussi le kit Alimentation, suivez également [Revenir à la v2.0](../power/README.fr.md#revenir-à-la-v20) dans son guide.

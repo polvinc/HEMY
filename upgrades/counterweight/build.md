@@ -60,7 +60,7 @@ These six M4x10 are on the outside of main frame B, behind the saddle. By calcul
   | Saddle kit | **45° to the left** (32 to 57°) | the right one, on the handle side |
 
   These angles are read in the 3D model. If a head stays behind the edge of the saddle, correct with the buttons. Never put the key in at an angle.
-- **e.** Wait until the axis stops. **The first time, take out each of these screws, one at a time, and measure it: it must be an M4x10.** There, an M4x8 has only 2 mm of thread: do not tighten it to 1.0 N·m, replace it with an M4x10. Then check the screws at **1.0 N·m**, as explained with the [table of the 28 screws](../../mount/assembly.md#the-28-screws-of-the-frame). **Nobody touches the controls while a tool or a finger is behind the saddle.** Count the heads: there must be six, all sitting flat.
+- **e.** Wait until the axis stops. **The first time, take out each of these screws, one at a time, and measure it: it must be an M4x10.** There, an M4x8 has only 2 mm of thread: do not tighten it to 1.0 N·m, replace it with an M4x10. Then check the screws at **1.0 N·m**, as explained with the [table of the 28 screws](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame). **Nobody touches the controls while a tool or a finger is behind the saddle.** Count the heads: there must be six, all sitting flat.
 - **f.** Bring DEC back to the home position with the buttons.
 - **g. Only with the Power kit:** one of the six screws under main frame A is hidden by the small box of fuse F3. If you did not check it when you fitted the new flange, turn RA by 60 to 90° with the buttons, so that the saddle leans **to the right**. Unplug the supply and the cables, take the mount off the tripod and check this screw at 1.0 N·m. Put the mount back on the tripod and plug it in again. Then bring RA back to the home position: steps 3 to 6 of [Switch on](#switch-on-always-in-this-order).
 
@@ -103,7 +103,7 @@ These six M4x10 are on the outside of main frame B, behind the saddle. By calcul
    | 4 M4x6 | lateral plates, on the saddle side | 1.0 N·m |
    | 2 M4x6 | top plate, on the saddle side | **0.7 N·m**: only 3 mm of thread hold them |
 
-   These torques are calculated, not tested. If the screwdriver does not reach a screw, use an ordinary hex key, with its short arm in the screw and the forces given below the table of the [28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame). With the Power kit, one of the four M4x10 on the saddle side is hidden. Do not check it here, but with the mount closed, as in [point g](#check-the-six-screws-of-main-frame-b).
+   These torques are calculated, not tested. If the screwdriver does not reach a screw, use an ordinary hex key, with its short arm in the screw and the forces given below the table of the [28 screws of the frame](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame). With the Power kit, one of the four M4x10 on the saddle side is hidden. Do not check it here, but with the mount closed, as in [point g](#check-the-six-screws-of-main-frame-b).
 
    If your lateral plates have M3x6 screws, look at their heads: they must sit flat. If one does not, its tip stops on the screw of the top plate, inside the small cube, and it clamps nothing. Shorten it by 1 mm or use an M3x5.
 
@@ -176,7 +176,7 @@ The telescope is already off, and the power is off at the supply end.
 The switch of the mount is behind the weight, and the RA brake opens for about 1.5 s at power-up. So you switch on from the other end of the supply cable.
 
 1. With a telescope, **hold the tube now, and until the end of this list** (except in step 5): DEC has no brake.
-2. Leave the switch of the mount on. Switch on **at the battery or power supply**, never with a hand behind the weight. Choose a supply that has its own switch. If yours has none, plug the cable in at that end, but only with a 12 V supply: see "No capacitor at the input" in the [known issues of the boards](../../mount/wiring.md#known-issues-of-the-boards).
+2. Leave the switch of the mount on. Switch on **at the battery or power supply**, never with a hand behind the weight. Choose a supply that has its own switch. If yours has none, plug the cable in at that end, but only with a 12 V supply: see "No capacitor at the input" in the [known issues of the boards](../../hemy-v2.0/wiring.md#known-issues-of-the-boards).
 3. Look at the mount. The saddle must be on top, its groove parallel to the RA axis. With the Power kit, the two paint marks must face each other. The firmware does not see a movement made by hand or during power-up.
 4. Wait for the date and the time: until then, the mount refuses to move.
 5. If an axis is not in its place, start tracking: the motors now hold both axes. **Let go of the tube and of the bar,** bring the axis back with the direction buttons, then hold the tube again.
@@ -200,9 +200,9 @@ Do it without a telescope, with the weight on. Stay next to the mount the whole 
 
 - [ ] Heads of the four screws at the depth that you wrote down, 0.4 mm gauge passes everywhere except at the pads
 - [ ] Threadlocker set, then pull test done on a bench, in both directions: no click, no gap
-- [ ] The [28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame) checked and the bar tightened again after this test
+- [ ] The [28 screws of the frame](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame) checked and the bar tightened again after this test
 - [ ] Paint line across the bar and the boss
 - [ ] Weight between two collars, distances measured from the boss
 - [ ] First turn done: the bar, the weight and the cables pass everywhere
 - [ ] Label stuck on the top plate (A05)
-- [ ] Telescope alone below 20 N·m and never above 13 kg, and weight limit or [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) respected
+- [ ] Telescope alone below 20 N·m and never above 13 kg, and weight limit or [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) respected

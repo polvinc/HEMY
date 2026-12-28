@@ -1,6 +1,6 @@
 # Rules for every upgrade
 
-[All upgrades](README.md) · [Wiring diagram](wiring/README.md), [to print, A3](wiring/wiring-diagram.pdf) · [Firmware guide](../mount/firmware/README.md)
+[All upgrades](README.md) · [Wiring diagram](wiring/README.md), [to print, A3](wiring/wiring-diagram.pdf) · [Firmware guide](../firmware/README.md)
 
 > [!IMPORTANT]
 > <!-- same: untested -->
@@ -27,14 +27,14 @@ Read this page before you open the mount. Keep it open on the bench: the guides 
 4. **Never fit an M3 screw longer than 30 mm in the output ring.**
 5. **Take photos of the wiring** before you unplug anything.
 6. **With the Counterweight kit, the bottom plate is under the counterweight plate.** Bring the mount to its home position before you take off the telescope and the weight. Then follow rule 1, and take off the bar and the counterweight plate before the bottom plate. [Open the mount later](counterweight/use.md#open-the-mount-later) gives the whole order, and says what to do if the motors no longer work.
-7. **After the Power, Saddle or Counterweight kit, do the last two points of the [final checklist](../mount/assembly.md#final-checklist) again,** with the telescope, the camera and the cables, and the tube held by hand. At each RA limit, 30 mm must stay free between the camera and the tripod, and nothing fixed may stand in the path of the saddle.
-8. **After any work on the RA belt, do the [brake test](../mount/assembly.md#step-18-test-the-brake-without-a-telescope) again,** without a telescope. This belt also carries the RA brake: a test passed before this work no longer counts.
+7. **After the Power, Saddle or Counterweight kit, do the last two points of the [final checklist](../hemy-v2.0/assembly.md#final-checklist) again,** with the telescope, the camera and the cables, and the tube held by hand. At each RA limit, 30 mm must stay free between the camera and the tripod, and nothing fixed may stand in the path of the saddle.
+8. **After any work on the RA belt, do the [brake test](../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) again,** without a telescope. This belt also carries the RA brake: a test passed before this work no longer counts.
 9. **Before you put lateral plate A back to close the mount, do the [check of the cables](#check-the-cables-before-you-close).** Do it again after the first night, then once a year.
 10. **Tie the cable of the Wi-Fi antenna if it is loose.** On a mount that is already built, it can fall onto the DEC belt.
     - When: when a kit makes you rest the top plate beside the mount. With the plate open by only 6 cm, there is no room.
     - With what: one adhesive tie base, 12 × 12 mm and 5 mm high at most, and one 2.5 × 100 mm zip tie.
-    - Where: [step 15 of the assembly guide](../mount/assembly.md#step-15-fit-the-electronics-wire-them-and-test-them) says where to stick the base and where the cable goes, at least 8 mm from the DEC belt.
-11. **When you put a plate back, tighten its screws to the torques of the table [The 28 screws of the frame](../mount/assembly.md#the-28-screws-of-the-frame)** in the assembly guide. Take care with the top plate: **0.7 N·m** for its two M4x6, not 1.0. Below the table, the guide also says what to do without a torque screwdriver. These torques are calculated, not tested. Check the 28 screws after the first night, then once a year. **With the Power or Saddle kit, the new parts hide some of them:** [how to reach them](counterweight/build.md#check-the-six-screws-of-main-frame-b), points a to g. You do not need the Counterweight kit for this.
+    - Where: [step 15 of the assembly guide](../hemy-v2.0/assembly.md#step-15-fit-the-electronics-wire-them-and-test-them) says where to stick the base and where the cable goes, at least 8 mm from the DEC belt.
+11. **When you put a plate back, tighten its screws to the torques of the table [The 28 screws of the frame](../hemy-v2.0/assembly.md#the-28-screws-of-the-frame)** in the assembly guide. Take care with the top plate: **0.7 N·m** for its two M4x6, not 1.0. Below the table, the guide also says what to do without a torque screwdriver. These torques are calculated, not tested. Check the 28 screws after the first night, then once a year. **With the Power or Saddle kit, the new parts hide some of them:** [how to reach them](counterweight/build.md#check-the-six-screws-of-main-frame-b), points a to g. You do not need the Counterweight kit for this.
 12. **Polar Base Light: the base carries everything.** Telescope off, mount and base on a table, and a second person who holds the mount, before you loosen a cone screw, a pivot screw or the threaded rod.
 
 ## Which fuses, which current?
@@ -66,24 +66,24 @@ The Quiet and Homing kits change nothing in this table. The Polar Base Light doe
 - **Always unplug the supply before you open the mount.** The mount switch does not cut the saddle.
 - **Why only 3 A while one old part remains?** The old flange board and the old saddle board have 1 mm tracks, and the old saddle harness ends on a small connector. They would overheat before a 10 A fuse opens.
 - **Without the Power kit, keep the total below 5 A.** 2.4 A for the saddle and 3 A for the mount make 5.4 A, and F0 can blow.
-- **The motors of the Polar Base Light have their own 12 V cable, with their own 3 A fuse** less than 20 cm from the + of the battery. Never take this 12 V from the saddle or from the inlet of the mount. Never feed the mount through the controller box of the base: see its [wiring](polar-base-light/motors/build.md#box-and-wiring).
+- **The motors of the Polar Base Light have their own 12 V cable, with their own 3 A fuse** less than 20 cm from the + of the battery. Never take this 12 V from the saddle or from the inlet of the mount. Never feed the mount through the controller box of the base: see its [wiring](../polar-base/motors/build.md#box-and-wiring).
 
 ## Firmware options
 
-The Power, Saddle, Quiet and Homing kits use the same firmware as v2.0. Four settings at the top of [`Config.h`](../mount/firmware/OnStepX/Config.h) switch on what you need. Then flash, as explained in the [firmware guide](../mount/firmware/README.md).
+The Power, Saddle, Quiet and Homing kits use the same firmware as v2.0. Four settings at the top of [`Config.h`](../firmware/OnStepX/Config.h) switch on what you need. Then flash, as explained in the [firmware guide](../firmware/README.md).
 
 | Line | Set it to | When |
 |---|---|---|
 | `HEMY_KIT_POWER` | `ON` | The Power kit is fitted. The RA limits are then ±180° in hour angle, whatever is written further down in the file, because a cable twists in the axis. Also keep the meridian limits at **15° or less, never more**: see [Firmware](power/build.md#firmware) of the Power kit |
-| `HEMY_USB_FULL_SPEED` | `ON` | Any saddle harness is plugged into the main board, old or new. USB then runs at 12 Mbit/s, and both USB sockets should work, **one computer at a time**. Read the [USB section](../mount/wiring.md#usb) first. With the [link board](saddle/link-board.md), leave it `OFF` |
+| `HEMY_USB_FULL_SPEED` | `ON` | Any saddle harness is plugged into the main board, old or new. USB then runs at 12 Mbit/s, and both USB sockets should work, **one computer at a time**. Read the [USB section](../hemy-v2.0/wiring.md#usb) first. With the [link board](saddle/link-board.md), leave it `OFF` |
 | `HEMY_KIT_QUIET` | `1`, `2` or `3` | Quiet kit. The value depends on your motors: see [Settings](quiet/README.md#a-settings) |
 | `HEMY_KIT_HOMING` | `ON` | The Homing kit is fitted, with **both** sensors connected. Never without them: after **Home (Reset)**, both axes could turn by about 160° |
 
 With `OFF`, `OFF`, `0` and `OFF`, the firmware is the one of a v2.0 mount without kits. What has changed in it since the first v2.0 is in the [changelog](../CHANGELOG.md). All the options compile. They have not been run on a mount.
 
-The **Polar Base Light** changes nothing in the firmware of the mount. Its two [motors](polar-base-light/motors/README.md) have their own board, with [its own firmware](polar-base-light/firmware/README.md), **compiled and simulated, never run on a real board**. **They have no end switches:** [stay beside them](polar-base-light/motors/README.md#safety).
+The **Polar Base Light** changes nothing in the firmware of the mount. Its two [motors](../polar-base/motors/README.md) have their own board, with [its own firmware](../polar-base/firmware/README.md), **compiled and simulated, never run on a real board**. **They have no end switches:** [stay beside them](../polar-base/motors/README.md#safety).
 
-**KStars and Ekos** work with [the mount](../mount/kstars.md) and with [this base](polar-base-light/kstars.md).
+**KStars and Ekos** work with [the mount](../hemy-v2.0/kstars.md) and with [this base](../polar-base/kstars.md).
 
 ## Tools for any work inside the mount
 
@@ -96,7 +96,7 @@ The **Polar Base Light** changes nothing in the firmware of the mount. Its two [
 | Soldering iron of 60 W or more | Power and Saddle kits | |
 | Bench supply with an adjustable current limit | Power and Saddle kits | |
 
-The Polar Base Light needs [other tools](polar-base-light/build.md#tools), up to 12 N·m. Each guide lists the rest.
+The Polar Base Light needs [other tools](../polar-base/build.md#tools), up to 12 N·m. Each guide lists the rest.
 
 ## Check the cables before you close
 

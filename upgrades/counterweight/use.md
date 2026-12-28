@@ -22,7 +22,7 @@
 2. Put **one leg of the tripod towards the pole**, under the weight: north in the northern hemisphere, south in the southern one. Hang a heavy bag on the tripod. Below 30° of latitude, add a pier extension: the weight comes close to this leg.
 3. Put the mount on the tripod, in its home position, supply unplugged at the battery or power supply end. If the mount is not at home, first bring it back with the motors, without a weight or a telescope, then unplug the supply again.
 4. Plug in and tie the cables, then put on the inner collar, the weight and the outer collar, [in this order](build.md#put-the-weight-on-always-in-this-order).
-5. Put the telescope on **last**, straight after the weight. [Balance it in DEC](../../mount/first-night.md#before-every-session-balance-the-tube-in-dec), with the power off, then come back to the home position.
+5. Put the telescope on **last**, straight after the weight. [Balance it in DEC](../../hemy-v2.0/first-night.md#before-every-session-balance-the-tube-in-dec), with the power off, then come back to the home position.
 6. **Hold the tube.** Then switch on, reset the home position and start tracking, [in this order](build.md#switch-on-always-in-this-order).
 7. Let go of the tube only when tracking runs, and before you start a goto. **Then hands off the bar, the weight and the head of the tripod while RA moves.** Nothing detects a contact, and the motor can push with about 200 N at the end of the bar (calculated). With the Homing kit, the path of the weight must also be clear before each homing.
 
@@ -36,7 +36,7 @@
 > [!CAUTION]
 > **Never leave the mount with the weight on and the telescope off.** On a light tripod with its leg on the wrong side, a sideways push of about 7 N at the end of the bar can be enough to tip it over. This is less than the weight of 1 kg (calculated, for an assumed tripod).
 
-**After the first night,** take off the telescope and the weight, check the [28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame), those of the plate included, and tighten the bar to 15 N·m again, [never on the tripod](build.md#fit-the-bar). Check the 28 screws again once a year.
+**After the first night,** take off the telescope and the weight, check the [28 screws of the frame](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame), those of the plate included, and tighten the bar to 15 N·m again, [never on the tripod](build.md#fit-the-bar). Check the 28 screws again once a year.
 
 ### If the power fails or the motors stop
 
@@ -58,7 +58,7 @@
 
 1. Take off the telescope, then the weight, [in this order](build.md#take-the-weight-off-always-in-this-order).
 2. Replace a bent bar.
-3. Check the [28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame) and the play of the RA axis. Check that all the plates lie flat.
+3. Check the [28 screws of the frame](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame) and the play of the RA axis. Check that all the plates lie flat.
 4. If a screw is missing, or if a thread is damaged, fit **neither a telescope nor a counterweight** until it is repaired.
 5. Do the polar alignment again.
 
@@ -77,7 +77,7 @@ To close, do steps 5 and 7 to 16 of [Fit it on the mount](build.md#fit-it-on-the
 
 ### Take the kit off for good
 
-Do steps 1 to 5 above, then fit A06 again as in this box, at the torques of the [28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame).
+Do steps 1 to 5 above, then fit A06 again as in this box, at the torques of the [28 screws of the frame](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame).
 
 > [!CAUTION]
 > **Each set of screws has its plate.** The M4x12 and M3x12 go only through the new plate. Without this plate, fit A06 with its old M4x6 and M3x5 screws: the long ones would hit the other screws inside the cubes, or go too far into the mount.

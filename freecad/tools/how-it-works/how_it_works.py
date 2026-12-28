@@ -123,7 +123,7 @@ def kits():
             p.para(x+4,yy+.2,w-7,'The RA motor of the Quiet kit, if you want it: before the Power kit, or on the same day.',9.4,GREY,step=1.2)
     p.para(MARGIN,200.4,W-2*MARGIN,'**No kit lets you carry a heavier telescope** (limit: page 3), not even the counterweight. All of them are calculated, none has been built or tested.',11.2,RED)
 # ------------------------------------------------------------------ 8 the Polar Base Light. It is not in FreeCAD: its pictures come from its own folder
-LIGHT_BASE=os.path.abspath(HERE+'/../../../upgrades/polar-base-light/pictures')+'/'
+LIGHT_BASE=os.path.abspath(HERE+'/../../../polar-base/pictures')+'/'
 def light_base():
     p=Page(d,'The Polar Base Light: two wheels, two screws','It goes between the tripod and the mount, and aims the RA axis at the celestial pole.',top=22); band(p,2); c=KIT['Base']
     def picture(name,x,y,w,h): p.p.insert_image(fitz.Rect(x*MM,y*MM,(x+w)*MM,(y+h)*MM),filename=LIGHT_BASE+name+'.png')

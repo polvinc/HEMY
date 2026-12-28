@@ -270,7 +270,7 @@ They hold the telescope if both knobs loosen, but only with a **screw that stand
 
 ## Firmware
 
-With a saddle harness plugged in, the USB socket of the main board stops working. Setting `HEMY_USB_FULL_SPEED` to `ON` should make both sockets usable: this is calculated, not tried on a mount. Read the [USB section of the wiring guide](../../mount/wiring.md#usb) first. **One computer at a time, on either socket.** With the [link board](link-board.md), leave this option `OFF`: both sockets work, and the main board has priority.
+With a saddle harness plugged in, the USB socket of the main board stops working. Setting `HEMY_USB_FULL_SPEED` to `ON` should make both sockets usable: this is calculated, not tried on a mount. Read the [USB section of the wiring guide](../../hemy-v2.0/wiring.md#usb) first. **One computer at a time, on either socket.** With the [link board](link-board.md), leave this option `OFF`: both sockets work, and the main board has priority.
 
 USB does not power the board, so you need the 12 V supply to flash. Do the 12 V [checks](#check-before-you-put-a-telescope-on-it) before that. To flash with the harness plugged in, use the saddle socket.
 
@@ -293,8 +293,8 @@ USB does not power the board, so you need the 12 V supply to flash. Do the 12 V 
 - [ ] Full DEC turn, knobs tight, then open by 8 mm: nothing touches
 - [ ] All 12 screws marked, clamps move freely, screw fitted under each end of the telescope bar
 - [ ] DEC balanced: the seat is 2 mm further out than before
-- [ ] [Brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) done, RA holds at least 67 N in both directions, and telescope within [the table of weights](../../mount/order/README.md#how-much-it-can-carry)
+- [ ] [Brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) done, RA holds at least 67 N in both directions, and telescope within [the table of weights](../../hemy-v2.0/order/README.md#how-much-it-can-carry)
 - [ ] First time with the telescope: tube held by hand at power-up. The RA brake opens for about 1.5 s, and DEC has no brake
-- [ ] With the telescope, the camera and the cables, tube held by hand: move slowly to each RA limit and turn DEC through its whole range. Keep 30 mm between the camera and the tripod. If there is less, reduce the meridian limits from 60 to 30 minutes (`:SXE9,30#` and `:SXEA,30#`). Never set them above 60 minutes (15°). Also do the last line of the [final checklist](../../mount/assembly.md#final-checklist), about the room around the RA axis
+- [ ] With the telescope, the camera and the cables, tube held by hand: move slowly to each RA limit and turn DEC through its whole range. Keep 30 mm between the camera and the tripod. If there is less, reduce the meridian limits from 60 to 30 minutes (`:SXE9,30#` and `:SXEA,30#`). Never set them above 60 minutes (15°). Also do the last line of the [final checklist](../../hemy-v2.0/assembly.md#final-checklist), about the room around the RA axis
 
 All good? Read [Use the Saddle kit](use.md) before the first night.

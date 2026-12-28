@@ -13,29 +13,29 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - **Homing kit:** an optical home sensor on each axis, so that the mount finds its home position by itself. It needs the Power and Saddle kits. Tried in a simulator only.
   - **Counterweight kit:** a counterweight of 5 kg at most, on a bar held by one machined plate that is bolted from outside over the bottom plate. It halves the torque on the RA axis, but the telescope alone must still stay below 20 N·m. It needs no other kit.
   - The kits do **not** raise the payload of the mount. The Power and Saddle kits accept 15 V at most, never 19 V.
-- Design of **the Polar Base Light,** the reference base for v2.0: a small [alt/az base](upgrades/polar-base-light/README.md). 1.07 kg, seven machined parts in aluminium without any tight fit, latitude 30.5 to 60.5°, azimuth ± 6°. About 425 EUR, or 280 to 295 EUR if a monthly offer takes the machined parts (estimates). Nobody has built or tested it. A [presentation in pictures](upgrades/polar-base-light/presentation.pdf), 10 pages.
-- **Fourth issue of the Polar Base Light, another shape.** The altitude pivot is now two bought shoulder screws in dry bushes that a slit and a screw clamp. No glue any more, nothing hard to drill, and two lengths of threaded rod as the shops sell them. The altitude wheel is a bought toothed pulley whose bore you tap: it is the nut. A PTFE sheet replaces the tape. The price: latitude 30.5 to 60.5° in place of 20 to 65°, and more play when you turn the azimuth wheel back, 13 arcmin in place of 7 (calculated). The machined parts keep their numbers, but **old files and old parts do not fit:** [old and new numbers](upgrades/polar-base-light/cad/PARTS.md#old-number-new-number).
-- Design of [motors for the Polar Base Light](upgrades/polar-base-light/motors/README.md), an option: two small motors with toothed belts on the same two wheels, both from 40 to 50° of latitude, about 150 EUR (estimate). They sit on bought metal brackets.
-  - [Firmware for these two motors](upgrades/polar-base-light/firmware/README.md), a fork of OAPA 1.3.7: soft limits, moves that always end from the same side against the dead zone, no current at rest, refusal to move when the position is not known, Wi-Fi network with a key. The page of the board and a small program give it its orders. **Compiled for the boards V1.3 and V1.0, tried in a simulator, never run on a real board.** Ask for the version of the board before you buy.
+- Design of **the Polar Base Light,** the reference base for v2.0: a small [alt/az base](polar-base/README.md). 1.07 kg, seven machined parts in aluminium without any tight fit, latitude 30.5 to 60.5°, azimuth ± 6°. About 425 EUR, or 280 to 295 EUR if a monthly offer takes the machined parts (estimates). Nobody has built or tested it. A [presentation in pictures](polar-base/presentation.pdf), 10 pages.
+- **Fourth issue of the Polar Base Light, another shape.** The altitude pivot is now two bought shoulder screws in dry bushes that a slit and a screw clamp. No glue any more, nothing hard to drill, and two lengths of threaded rod as the shops sell them. The altitude wheel is a bought toothed pulley whose bore you tap: it is the nut. A PTFE sheet replaces the tape. The price: latitude 30.5 to 60.5° in place of 20 to 65°, and more play when you turn the azimuth wheel back, 13 arcmin in place of 7 (calculated). The machined parts keep their numbers, but **old files and old parts do not fit:** [old and new numbers](polar-base/cad/PARTS.md#old-number-new-number).
+- Design of [motors for the Polar Base Light](polar-base/motors/README.md), an option: two small motors with toothed belts on the same two wheels, both from 40 to 50° of latitude, about 150 EUR (estimate). They sit on bought metal brackets.
+  - [Firmware for these two motors](polar-base/firmware/README.md), a fork of OAPA 1.3.7: soft limits, moves that always end from the same side against the dead zone, no current at rest, refusal to move when the position is not known, Wi-Fi network with a key. The page of the board and a small program give it its orders. **Compiled for the boards V1.3 and V1.0, tried in a simulator, never run on a real board.** Ask for the version of the board before you buy.
 - Design of a first, larger **Polar Base,** 2.7 kg and about 630 EUR: too big and too expensive for v2.0, never made. All its files, its motor kit with end switches and its firmware are in the Git branch `polar-base`, as a study for a larger mount.
 - Design of a [link board](upgrades/saddle/link-board.md) for the Saddle and Homing kits. It replaces the USB adapter PCB09: both USB sockets stay usable, with priority to the main board, the USB cable of the saddle and the home sensors have plugs, and a small resettable fuse protects the USB ground. Schematic, board and production files made with KiCad. Calculated, never made or tested.
 - Design of an [IN1 plug board](upgrades/power/in1-plug.md) for the Power kit. It gives the lead of the fuse board a plug that cannot go into the 12 V socket of the main board the wrong way round, nor send 12 V into the USB and Wi-Fi sockets. It carries the two input capacitors, and a diode as a last resort against a lead soldered the wrong way round. The empty sockets of the motor drivers are not protected. Calculated, never made or tested.
-- Study of a **[sealed body](upgrades/sealed-body/README.md)**, to leave a mount outside all year: a ring of four aluminium plates and two identical doors in place of the six plates and the corner cubes, an O-ring or a V-ring at every opening, and the saddle and the flange of the Saddle and Power kits with a collar for the seal. For a mount that is not made yet. Seven metal parts, 1.93 kg (calculated). **331.47 EUR** for them at JLCCNC, read on 28 December 2026, before tax and shipping. Order page, 37 steps of assembly, drawings, FreeCAD and SolidCraft files. Never built or tested.
-- **A new web page for the Wi-Fi module,** made for HEMY: [what it does](mount/firmware/README.md#the-web-page). Map of the sky, search, alignment, all the usual settings, night colours, English and French, on a phone or a computer, without Internet. STOP is always on the screen, and a lost link stops a movement made with the buttons. The module can be updated by Wi-Fi. It replaces the pages of the Smart Web Server; those for focusers, rotators, encoders and the Bluetooth gamepad are gone. Tried with a simulated mount, never on a real module.
-- KStars and Ekos guides, for [the mount](mount/kstars.md) and for [the motorized base](upgrades/polar-base-light/kstars.md). It needs KStars 3.8.6 or later.
+- Study of a **[sealed body](hemy-v2.1/README.md)**, to leave a mount outside all year: a ring of four aluminium plates and two identical doors in place of the six plates and the corner cubes, an O-ring or a V-ring at every opening, and the saddle and the flange of the Saddle and Power kits with a collar for the seal. For a mount that is not made yet. Seven metal parts, 1.93 kg (calculated). **331.47 EUR** for them at JLCCNC, read on 28 December 2026, before tax and shipping. Order page, 37 steps of assembly, drawings, FreeCAD and SolidCraft files. Never built or tested.
+- **A new web page for the Wi-Fi module,** made for HEMY: [what it does](firmware/README.md#the-web-page). Map of the sky, search, alignment, all the usual settings, night colours, English and French, on a phone or a computer, without Internet. STOP is always on the screen, and a lost link stops a movement made with the buttons. The module can be updated by Wi-Fi. It replaces the pages of the Smart Web Server; those for focusers, rotators, encoders and the Bluetooth gamepad are gone. Tried with a simulated mount, never on a real module.
+- KStars and Ekos guides, for [the mount](hemy-v2.0/kstars.md) and for [the motorized base](polar-base/kstars.md). It needs KStars 3.8.6 or later.
 - [Patches for INDI and KStars](engineering/kstars-patches/README.md): corrections of faults found in their drivers. HEMY works without them. They were tried in a simulator only, and **not sent** to the two projects.
 - Four firmware options for the Power, Saddle, Quiet and Homing kits, at the top of `Config.h`: `HEMY_KIT_POWER`, `HEMY_USB_FULL_SPEED`, `HEMY_KIT_QUIET` and `HEMY_KIT_HOMING`. They are off by default. They compile, but they have not been tested on a mount.
 - The mount, the kits and the Polar Base Light [in FreeCAD](freecad/README.md): parts and assemblies whose axes turn. The base is set by typing a latitude and an azimuth. In the tree, one line belongs to one product only: the mount v2.0 and an upgrade never share a line. The complete files that show the upgrades have NOT BUILT in their names.
 - The same models [in SolidCraft](solidcraft/README.md), next to the FreeCAD ones: 53 parts with their sketches and features, the bought parts, the cables and the four complete files. RA and DEC turn. The Polar Base Light is drawn at one latitude and does not move there. A change in one program does not reach the other.
-- [How HEMY works](mount/how-it-works.md), in pictures, and as a [PDF](mount/how-it-works.pdf). The upgrades have [their own PDF](upgrades/upgrades-in-pictures.pdf).
-- **One page for each supplier, with its files to send:** [machining, printing, boards, shops](mount/order/README.md). `tools/make_downloads.py` makes these files from the tables of the pages. GitHub checks them, the links and the safety sentences on each pull request.
+- [How HEMY works](hemy-v2.0/how-it-works.md), in pictures, and as a [PDF](hemy-v2.0/how-it-works.pdf). The upgrades have [their own PDF](upgrades/upgrades-in-pictures.pdf).
+- **One page for each supplier, with its files to send:** [machining, printing, boards, shops](hemy-v2.0/order/README.md). `tools/make_downloads.py` makes these files from the tables of the pages. GitHub checks them, the links and the safety sentences on each pull request.
   - The zips hold only files to upload, with names of less than 50 characters that JLC3DP, JLCCNC and JLCPCB accept. Printed parts have two zips: STEP for a service, STL for your own printer.
 - STL files of every printed part, already lying the right way for the printer.
-- New pages: [first night](mount/first-night.md), [check an older mount](mount/older-mounts.md), [what nobody has measured yet](mount/open-points.md), [how to contribute](CONTRIBUTING.md).
+- New pages: [first night](hemy-v2.0/first-night.md), [check an older mount](hemy-v2.0/older-mounts.md), [what nobody has measured yet](hemy-v2.0/open-points.md), [how to contribute](CONTRIBUTING.md).
 - [Video](media/README.md) of the kits and of the first Polar Base.
 - Workshop drawings, in English: [base flange](upgrades/power/drawings) of the Power kit, [saddle](upgrades/saddle/drawings) of the Saddle kit and [counterweight plate](upgrades/counterweight/drawings) of the Counterweight kit.
 - [Wiring diagram](upgrades/wiring/README.md) of the Power and Saddle kits, with a PDF to print.
-- [Wiring guide](mount/wiring.md). It replaces `pcb_assembly.md`, which the assembly guide cited but which did not exist.
+- [Wiring guide](hemy-v2.0/wiring.md). It replaces `pcb_assembly.md`, which the assembly guide cited but which did not exist.
 - [Engineering notes](engineering/notes.fr.md) and [improvement notes](engineering/improvements.fr.md), in French. They are calculated, not measured.
 - This changelog.
 
@@ -56,7 +56,7 @@ This file lists the changes that matter to people who build or use HEMY. The for
   - the stop plates SD-02 are two short bars inside the lower seat, for a Losmandy bar only. The four M5 threads for accessories are on the top.
 - Five boards of the kits carry the name of their kit instead of its number, and the lid of the controller box of the Polar Base is engraved "HEMY" without a number. Their electronics and their dimensions do not change.
 - PCB09: the good production file, of March 2025, is back with the others. The faulty one, of April 2025, is in `archive/v2.0-not-to-order/`.
-- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](mount/firmware/tests/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
+- **OnStepX, for KStars and Ekos.** The changed lines are marked `HEMY`. 79 [tests on a simulated mount](firmware/tests/README.md), of which 63 fail with the firmware of before, and a short session with the real driver of KStars 3.8.6. **Never tried on a mount.**
   - **a goto to a target that has passed the meridian changes side,** as Ekos expects for its meridian flip. Before, the mount stayed on its side and stopped one hour later (`MFLIP_GOTO_PAST_MERIDIAN`);
   - after a stop at the meridian limit or at the overhead limit, a goto, a park or a move to home may leave the limit. Before, they were all stopped at once. A goto also goes around the 80° limit when its way would pass above it;
   - **RA no longer turns the wrong way round.** The RA limits are ±180° instead of ±360° on every mount. With ±360°, a sync just after the stop at the meridian limit, then a goto, could turn RA further past the meridian. The firmware now refuses such a turn even if the old limits are still in its memory. Tracking now stops 12 hours after the meridian too: send the goto again, the mount changes side;
@@ -83,29 +83,29 @@ This file lists the changes that matter to people who build or use HEMY. The for
 - v2.0 assembly guide: calculated torques for the 28 screws of the frame, a check of the cables before you close the mount, a sleeve on the wires of the brake, and ties on the Wi-Fi cable and on the spare length of the motor cables. **If your mount has M4x8 screws on main frame B, replace them with M4x10:** an M4x8 has only 2 mm of thread there.
 - Guides of the kits: a second long tie on the USB cable of the new saddle, tape on the DEC sensor cable of the Homing kit, and a check of the 28 screws of the frame with the Counterweight kit, not only 12.
 - The README, the parts list, the assembly guide and the firmware guide have been cleaned up.
-- The French assembly guide is now [assembly.fr.md](mount/assembly.fr.md), maintained by hand.
+- The French assembly guide is now [assembly.fr.md](hemy-v2.0/assembly.fr.md), maintained by hand.
 - Published values corrected in the README:
   - payload: 15 kg is a design target, with a provisional limit of 10.7 kg at 48° of latitude;
   - slew speed: 2°/s;
   - Bluetooth removed: the firmware does not use it;
   - "sensorless homing" replaced by what it really is: the last position is saved in memory.
-- **Weight that the mount can carry:** after a passed brake test, a telescope close to the saddle may weigh up to 13 kg. The [table](mount/order/README.md#how-much-it-can-carry) gives the weight for each latitude and each distance, always for 20 N·m on the RA axis. Before the test, nothing changes: 10.7 kg at 48°. The Counterweight kit now stops at 13 kg too, instead of 15 kg.
+- **Weight that the mount can carry:** after a passed brake test, a telescope close to the saddle may weigh up to 13 kg. The [table](hemy-v2.0/order/README.md#how-much-it-can-carry) gives the weight for each latitude and each distance, always for 20 N·m on the RA axis. Before the test, nothing changes: 10.7 kg at 48°. The Counterweight kit now stops at 13 kg too, instead of 15 kg.
 
 ### Fixed
 
-- **Wi-Fi antenna C19:** the lists named RS 124-8672, which is RP-SMA. The cable C16 is plain SMA, so the contacts would not touch. The list now names the antenna of the 3D model, Taoglas GW.26.0112, in plain SMA. See [the antenna pair](mount/order/4-shopping.md#the-antenna-pair).
+- **Wi-Fi antenna C19:** the lists named RS 124-8672, which is RP-SMA. The cable C16 is plain SMA, so the contacts would not touch. The list now names the antenna of the 3D model, Taoglas GW.26.0112, in plain SMA. See [the antenna pair](hemy-v2.0/order/4-shopping.md#the-antenna-pair).
 - The 74 broken links and pictures of the [v1 page](archive/v1/README.md).
 - The motor references and a lost link in the [v1 parts list](archive/v1/BOM.md).
 
 ### Removed
 
-- The machine translation of the assembly guide. Its old address leads to [assembly.fr.md](mount/assembly.fr.md).
+- The machine translation of the assembly guide. Its old address leads to [assembly.fr.md](hemy-v2.0/assembly.fr.md).
 
 ## v2.0 corrections – 2026-12-23
 
 ### Firmware
 
-These settings compile, but they have not been tested on a mount. Flash the firmware to use them: see the [firmware guide](mount/firmware/README.md).
+These settings compile, but they have not been tested on a mount. Flash the firmware to use them: see the [firmware guide](firmware/README.md).
 
 - The mount no longer starts tracking at power-up (`TRACK_AUTOSTART OFF`).
 - The limits are active as soon as the date and time are known (`LIMIT_STRICT ON`).

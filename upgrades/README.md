@@ -1,6 +1,6 @@
 # HEMY upgrades: which one for me?
 
-[The mount v2.0](../mount/README.md) · [Rules for every upgrade](rules.md) · [In pictures (PDF)](upgrades-in-pictures.pdf)
+[The mount v2.0](../hemy-v2.0/README.md) · [Rules for every upgrade](rules.md) · [In pictures (PDF)](upgrades-in-pictures.pdf)
 
 > [!IMPORTANT]
 > <!-- same: untested -->
@@ -13,12 +13,12 @@
 <!-- same: payload -->
 **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 
-A 15 kg telescope needs more torque than the best value calculated for the brake: it could swing down when the power is cut. See [your latitude](../mount/order/README.md#how-much-it-can-carry) and the [brake test](../mount/assembly.md#step-18-test-the-brake-without-a-telescope).
+A 15 kg telescope needs more torque than the best value calculated for the brake: it could swing down when the power is cut. See [your latitude](../hemy-v2.0/order/README.md#how-much-it-can-carry) and the [brake test](../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope).
 
 | [Quiet kit](quiet/README.md) | [Power kit](power/README.md) | [Saddle kit](saddle/README.md) |
 |:---:|:---:|:---:|
 | <img src="pictures/kit-quiet.png" width="260" alt="Quiet kit"> | <img src="pictures/kit-power.png" width="260" alt="Power kit"> | <img src="pictures/kit-saddle.png" width="260" alt="Saddle kit"> |
-| **[Homing kit](homing/README.md)** | **[Counterweight kit](counterweight/README.md)** | **[Polar Base Light](polar-base-light/README.md)** |
+| **[Homing kit](homing/README.md)** | **[Counterweight kit](counterweight/README.md)** | **[Polar Base Light](../polar-base/README.md)** |
 | <img src="pictures/kit-homing.png" width="260" alt="Homing kit"> | <img src="pictures/kit-counterweight.png" width="260" alt="Counterweight kit"> | <img src="pictures/polar-base-light.png" width="260" alt="Polar Base Light"> |
 
 ## Choose
@@ -32,9 +32,9 @@ RA is the axis that follows the sky, DEC is the other one.
 | 12 V and USB-C sockets beside the telescope, stops for a Losmandy bar | [Saddle](saddle/README.md) | The saddle | nothing | Hard | No quote yet, first guess 220 EUR |
 | A mount that finds its start position (home) alone, to about 0.1° (estimate) | [Homing](homing/README.md) | One optical sensor per axis | **Power and Saddle kits** | Expert | No quote yet, 60 to 90 EUR, plus the two kits |
 | About half the torque on RA: less work for motor and brake | [Counterweight](counterweight/README.md) | A plate over the bottom plate, a bar, a weight of 5 kg at most | nothing | Medium, then a fixed order every night | No quote yet, first guess 150 EUR |
-| A finer polar alignment that stays, from 30.5 to 60.5° of latitude | [Polar Base Light](polar-base-light/README.md) | The base between tripod and mount, 1.07 kg. You only take the Vixen plate off. By hand, or with [motors](polar-base-light/motors/README.md): both from 40 to 50° | nothing | Medium | About 425 EUR (estimate), or 280 to 295 EUR if a [monthly offer](polar-base-light/README.md#price) takes the machined parts. Motors: about 150 EUR more |
+| A finer polar alignment that stays, from 30.5 to 60.5° of latitude | [Polar Base Light](../polar-base/README.md) | The base between tripod and mount, 1.07 kg. You only take the Vixen plate off. By hand, or with [motors](../polar-base/motors/README.md): both from 40 to 50° | nothing | Medium | About 425 EUR (estimate), or 280 to 295 EUR if a [monthly offer](../polar-base/README.md#price) takes the machined parts. Motors: about 150 EUR more |
 | To leave a mount v2.0 outside in the rain, and follow satellites | [Weather kit](weather/README.md), **a study, not to order yet** | A white printed hood over the closed mount, one rubber seal | nothing. Not with the Power, Saddle, Homing and Counterweight kits | 15 places to seal by hand | About 190 EUR (estimate) |
-| To make a new HEMY that stays outside | [Sealed body](sealed-body/README.md), **a study** | The whole case: four thick plates and two doors in place of the six plates and the corner cubes, with the saddle and the flange | Boards, tubes and fuses of the **Power and Saddle kits** | Hard | 331.47 EUR for its seven metal parts, read on 28 December 2026, before tax and shipping. [The rest](sealed-body/README.md#price) |
+| To make a new HEMY that stays outside | [Sealed body](../hemy-v2.1/README.md), **a study** | The whole case: four thick plates and two doors in place of the six plates and the corner cubes, with the saddle and the flange | Boards, tubes and fuses of the **Power and Saddle kits** | Hard | 331.47 EUR for its seven metal parts, read on 28 December 2026, before tax and shipping. [The rest](../hemy-v2.1/README.md#price) |
 
 "Work" is our own judgement. **What you open:** nothing for the Quiet settings and the Polar Base Light. The bottom plate for the Counterweight kit. The bottom plate, the top plate and lateral plate A for the Power kit, the Saddle kit and a new RA motor; also lateral plate B for the Homing kit. One plate at a time for the damping.
 
@@ -60,7 +60,7 @@ RA is the axis that follows the sky, DEC is the other one.
 | Counterweight + any kit | Yes | Its plate goes on last and comes off first |
 | Sealed body + Power, Saddle | It contains them | Its saddle and its flange are those of these two kits, with a collar for a seal. Do not order SD-01 and PW-01 too |
 | Sealed body + Counterweight | Not as it is | It has four threads for a bar, but the plate CW-01 does not fit them |
-| Polar Base Light + any kit | Yes, one doubt | **Better with the flange of the Power kit:** two more screws, and the base is stiffer. Its fuse box is [close to a nut](polar-base-light/README.md#will-it-fit). Room for the Counterweight kit: not checked |
+| Polar Base Light + any kit | Yes, one doubt | **Better with the flange of the Power kit:** two more screws, and the base is stiffer. Its fuse box is [close to a nut](../polar-base/README.md#will-it-fit). Room for the Counterweight kit: not checked |
 
 **Two optional boards,** also prototypes. [IN1 plug](power/in1-plug.md), for the Power kit: a 12 V plug that cannot go in the wrong way. [Link board](saddle/link-board.md), for the Saddle and Homing kits: both USB sockets stay usable, and the home sensors get plugs.
 

@@ -11,8 +11,8 @@
 | [Homing kit](kits/homing/README.fr.md) | [homing](../../upgrades/homing/README.md) |
 | [Counterweight kit](kits/counterweight/README.fr.md) | [counterweight](../../upgrades/counterweight/README.md) |
 | [Wiring of the kits](kits/wiring/README.fr.md) | [wiring](../../upgrades/wiring/README.md) |
-| [KStars](kstars/README.fr.md) | [mount](../../mount/kstars.md) |
+| [KStars](kstars/README.fr.md) | [mount](../../hemy-v2.0/kstars.md) |
 | [FreeCAD](freecad/LISEZ-MOI.md), [its scripts](freecad/tools/LISEZ-MOI.md) | [freecad](../../freecad/README.md), [tools](../../freecad/tools/README.md) |
-| [The mount in pictures, PDF](freecad/HEMY%20-%20Comprendre%20la%20monture.pdf) | [How HEMY works](../../mount/how-it-works.md), [upgrades in pictures, PDF](../../upgrades/upgrades-in-pictures.pdf) |
+| [The mount in pictures, PDF](freecad/HEMY%20-%20Comprendre%20la%20monture.pdf) | [How HEMY works](../../hemy-v2.0/how-it-works.md), [upgrades in pictures, PDF](../../upgrades/upgrades-in-pictures.pdf) |
 
 Some links and pictures inside these old pages no longer work. The guides of the large Polar Base are in the Git branch `polar-base`, with all its files.

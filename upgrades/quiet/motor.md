@@ -82,7 +82,7 @@ You need to open the bottom plate, lateral plate A, and the top plate with the m
 15. Lengthen the flat of the new shaft with a fine file, up to 4.5 mm from the motor face and 0.5 mm deep: 4.5 mm of the shaft is left. Hold the shaft pointing down and cover the bearing with tape: no chip may enter it.
 16. Put the pulley on the new shaft, with the gap that you wrote down. Look through the hole of one set screw: the flat must fill the hole. Tighten this screw on the flat, with threadlocker.
 17. Screw the 3 spacers onto the new motor. Its cable must leave on the same side as before: on the mount, towards the DEC motor.
-18. **Put the belt around the pulley, then** screw the support on (3 M3x12, S12): afterwards, the belt no longer goes in. See [step 4 of the assembly guide](../../mount/assembly.md#step-4-fit-the-ra-motor-the-brake-unit-and-the-belt).
+18. **Put the belt around the pulley, then** screw the support on (3 M3x12, S12): afterwards, the belt no longer goes in. See [step 4 of the assembly guide](../../hemy-v2.0/assembly.md#step-4-fit-the-ra-motor-the-brake-unit-and-the-belt).
 19. Cut the new wires to the length of the old ones, strip 5 mm and fit ferrules.
 20. Find the two coils of the new motor with a multimeter: the two wires of one coil read about 1.7 Ω. Mark each pair.
 
@@ -112,7 +112,7 @@ You need to open the bottom plate, lateral plate A, and the top plate with the m
 31. Put the bottom plate back (2 M4x6 and 2 M3x5). **With the Counterweight kit,** follow the end of [Open the mount later](../counterweight/use.md#open-the-mount-later) instead: M4x12 and M3x12, through both plates. Fit the bar only after the brake test of step 34.
 32. Set `HEMY_KIT_QUIET` to `2` (or `3` if both motors are new) and flash **before** you put any load on the mount.
 33. Set the date, the time and your location, or wait for the GPS, then start tracking: before that, nothing moves. **You must hear the RA brake release.** If you do not, do not move RA: unplug the supply and check its two wires on P3. Then check the direction of rotation. If RA turns the wrong way, change `AXIS1_REVERSE` in `Config.h`.
-34. **Do the [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope) again, without a telescope.** The belt that you have just tensioned also carries the RA brake: a test passed before this work no longer counts.
+34. **Do the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) again, without a telescope.** The belt that you have just tensioned also carries the RA brake: a test passed before this work no longer counts.
 35. Then do the [stall test](README.md#stall-test).
 
 ## Go faster with new motors on both axes

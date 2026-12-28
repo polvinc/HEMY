@@ -47,7 +47,7 @@ Follow the [rules for every kit](../rules.md#rules-for-every-kit): telescope off
 5. Measure the hollow shaft: **19 mm** inside. If it is smaller, do not order: it turns round the tube with only 1.5 mm of air.
 6. Measure how far the hollow shaft stands out of the ring: **8.5 mm** expected. Above 8.7 mm, do not order: the shaft turns only 1 mm above the plate of the cable tube.
 7. Look at the head of each M3x30 screw. You can use it again only if it is marked **12.9**.
-8. **To use the mount while you wait for the parts,** put the old flange and the Vixen plate back as in [step 17 of the assembly guide](../../mount/assembly.md#step-17-fit-the-output-flange-and-the-vixen-plate): 12 screws marked 12.9, threadlocker, **1.8 N·m**, then the plate at 4 N·m. These screws carry the whole mount. If you unplugged a cable from IN1, plug it in again, its + as you marked it.
+8. **To use the mount while you wait for the parts,** put the old flange and the Vixen plate back as in [step 17 of the assembly guide](../../hemy-v2.0/assembly.md#step-17-fit-the-output-flange-and-the-vixen-plate): 12 screws marked 12.9, threadlocker, **1.8 N·m**, then the plate at 4 N·m. These screws carry the whole mount. If you unplugged a cable from IN1, plug it in again, its + as you marked it.
 
 ### Connectors: buy them first, and measure them
 
@@ -132,7 +132,7 @@ In ASA, solid. Print the one of [your measure](#behind-the-dec-motor-choose-the-
 | <img src="pictures/parts/PW-10.png" width="110" alt="PW-10"> | PW-10 | 1 | Upper spacer 10 mm | PETG or ASA | 38.7 x 6.9 x 28.0 | On its side, 3 walls, 40 %. No supports | [STL](stl/PW-10%20Upper%20spacer%2010%20mm.stl?raw=true), [STEP](step/PW-10%20Upper%20spacer%2010%20mm.step?raw=true) |
 | <img src="pictures/parts/PW-11.png" width="110" alt="PW-11"> | PW-11 | 1 | Lower spacer 10 mm | PETG or ASA | 17.0 x 42.0 x 7.4 | Flat, 3 walls, 40 %. No supports | [STL](stl/PW-11%20Lower%20spacer%2010%20mm.stl?raw=true), [STEP](step/PW-11%20Lower%20spacer%2010%20mm.step?raw=true) |
 
-**At JLC3DP** ([its rules](../../mount/order/2-printing.md#at-jlc3dp), read in December 2026):
+**At JLC3DP** ([its rules](../../hemy-v2.0/order/2-printing.md#at-jlc3dp), read in December 2026):
 
 | Parts | What to choose |
 |---|---|

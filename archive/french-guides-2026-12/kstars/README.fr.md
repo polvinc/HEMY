@@ -1,6 +1,6 @@
 # HEMY avec KStars et Ekos
 
-*[In English](../../../mount/kstars.md) · [Firmware de la monture](../../../mount/firmware/README.md) (en anglais) · [Firmware de la base polaire](../polar-base/firmware/README.fr.md)*
+*[In English](../../../hemy-v2.0/kstars.md) · [Firmware de la monture](../../../firmware/README.md) (en anglais) · [Firmware de la base polaire](../polar-base/firmware/README.fr.md)*
 
 KStars n'a besoin d'aucun programme en plus pour HEMY. Ses propres pilotes font le travail : **LX200 OnStep** pour la monture, **OAPA** pour la [base polaire motorisée](../polar-base/controller.fr.md).
 

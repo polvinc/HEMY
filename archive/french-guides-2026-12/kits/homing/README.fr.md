@@ -219,7 +219,7 @@ Faites-le avec la carte mère **hors de la monture**, sur une surface qui ne con
 
 L'USB n'alimente pas la carte : il faut l'alimentation 12 V pour flasher. **Faites d'abord les contrôles « Avant toute mise sous tension » du [guide du kit Alimentation](../power/README.fr.md#controles) :** vous avez débranché les deux paires et `IN1`. **Avant d'allumer, lisez l'avertissement du [chapitre 6](#drapeaux) :** la monture est ouverte, la carte à fusibles est sous tension et nue, et l'alimentation doit être limitée à **1 A**.
 
-1. Dans [`Config.h`](../../../../mount/firmware/OnStepX/Config.h), mettez `HEMY_KIT_HOMING` à `ON`, puis flashez comme dans le [guide du firmware](../../../../mount/firmware/README.md) (en anglais). Utilisez le firmware de ce dépôt : OnStepX 10.25i d'origine peut afficher « At Home » sans avoir trouvé home.
+1. Dans [`Config.h`](../../../../firmware/OnStepX/Config.h), mettez `HEMY_KIT_HOMING` à `ON`, puis flashez comme dans le [guide du firmware](../../../../firmware/README.md) (en anglais). Utilisez le firmware de ce dépôt : OnStepX 10.25i d'origine peut afficher « At Home » sans avoir trouvé home.
 2. Envoyez `:h?#`. La réponse doit être `1,0,0#`. Si elle commence par `0`, l'option n'est pas active. Si les deux derniers nombres ne sont pas 0, envoyez `:hC1,0#`, puis `:hC2,0#`.
 3. Sur la page web, laissez **Automatically home at startup** sur **Off**, ou envoyez `:hA0#`. Sur `On`, les deux axes partent seuls dès que le GPS donne l'heure, et personne ne surveille le tube.
 

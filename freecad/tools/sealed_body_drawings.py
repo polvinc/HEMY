@@ -5,7 +5,7 @@ Places and sizes of the holes come from the STEP file. Only the threads and thei
 The run stops when a hole of the part is in no row, when a row finds another number of holes than written, or when a dimension does not lie on the part. Never built, never tested."""
 import math, os, sys
 sys.dont_write_bytecode = True
-ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RACINE + "/upgrades/polar-base-light/cad"]
+ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RACINE + "/polar-base/cad"]
 import build123d as bd
 import codes, sheet
 from sheet import View, Sheet, g, iso, pdf
@@ -318,7 +318,7 @@ if __name__ == "__main__":
     bad = 0
     for c in sys.argv[1:] or PARTS:
         NOW[0] = c; S = bd.import_step(os.path.join(RACINE, codes.publie(c))).solids(); assert len(S) == 1 and S[0].is_valid
-        L = SHEETS[c](S[0]); f = os.path.join(os.environ.get("HEMY_DRAWINGS") or os.path.join(RACINE, "upgrades/sealed-body/drawings"), codes.label(c) + ".pdf")
+        L = SHEETS[c](S[0]); f = os.path.join(os.environ.get("HEMY_DRAWINGS") or os.path.join(RACINE, "hemy-v2.1/drawings"), codes.label(c) + ".pdf")
         for n, q in enumerate(L, 1):
             q.place_tags(); r = q.check(); bad += len(r); print(c, "page", n, "clean" if not r else f"{len(r)} remarks"); [print("   ", w) for w in r]
         open(f, "wb").write(pdf(L))

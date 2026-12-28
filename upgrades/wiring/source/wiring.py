@@ -482,7 +482,7 @@ TESTS = [
     ("Lead from IN1 to the XT30 (Saddle kit without the Power kit)", "Nothing is plugged in, 3 A fuse in place.", "C", _L, [], ["F1i"], [
         (("plug", "2"), ("xtf", "+"), _CUTF), (("plug", "1"), ("xtf", "-"), None), (("plug", "2"), ("plug", "1"), None)],
      "Then plug in the XT30 and the IN1 plug, without the USB adapter. The centre of the `DC1` jack must beep with the + of the XT60 outlet of the saddle, and its sleeve with the −. This centre must beep with no pad of the adapter."),
-    ("v2.0 saddle with its new XT30 (Power kit without the Saddle kit)", "Nothing is plugged in. For the v2.0 mount alone, see the [v2.0 wiring guide](../../mount/wiring.md#saddle-harness).", "B", _O, [], [], [
+    ("v2.0 saddle with its new XT30 (Power kit without the Saddle kit)", "Nothing is plugged in. For the v2.0 mount alone, see the [v2.0 wiring guide](../../hemy-v2.0/wiring.md#saddle-harness).", "B", _O, [], [], [
         (("xtm", "+"), ("js", "1"), None), (("xtm", "-"), ("js", "2"), None), (("xtm", "+"), ("xtm", "-"), None)] + _no12(("xtm", "+")) + [
         (("adp", "1"), ("js", "2"), "here, the two grounds are joined"), (("h1s", "3"), ("adp", "2"), None), (("h1s", "5"), ("adp", "3"), None), (("h1s", "6"), ("adp", "4"), None),
         (("adp", "1"), ("adpp", "3"), _PCB)] + _SHORTS, None),
@@ -2845,7 +2845,7 @@ def changes():
         ("Flange wires (5, 6)", "–", bench("white tape %(flange.mark)s mm from the RA tube, cut at %(flange.cut)s mm"), "–", bench("white tape %(flange.mark)s mm from the RA tube, cut at %(flange.cut)s mm")),
         ("12 V wires of the saddle", "35 and 36, up to the IN1 plug", bench("35 and 36: yellow tape %(old.mark)s mm from the DEC pulley, cut at %(old.cut)s mm"),
          bench("13 and 14: yellow tape %(alone.mark)s mm from the DEC tube, cut at %(alone.cut)s mm"), bench("13 and 14: yellow tape %(saddle.mark)s mm from the DEC tube, cut at %(saddle.cut)s mm")),
-        ("Tie of this pair", "see the [v2.0 guide](../../mount/wiring.md)", "B, slot 3 of the guard", "at the tape, on the front brass spacer of the brake: the one nearest to the RA motor", "B, slot 3 of the guard"),
+        ("Tie of this pair", "see the [v2.0 guide](../../hemy-v2.0/wiring.md)", "B, slot 3 of the guard", "at the tape, on the front brass spacer of the brake: the one nearest to the RA motor", "B, slot 3 of the guard"),
         ("Its connector", "IN1 plug", "XT30, on its edge, under the guard", "XT30, flat behind the DEC motor, with the F1 holder", "XT30, on its edge, under the guard"),
         ("Braided sleeve", "wires 35 and 36, through the whole DEC shaft", "end of the RA tube; wires 35 and 36, through the whole DEC shaft", "end of the DEC tube", "ends of both tubes"),
         ("USB cable of the saddle", "v2.0 harness, 37 to 40", "v2.0 harness, 37 to 40, behind the RA motor", "15 to 19, with its loop and the two long ties", "15 to 19, with its loop and the two long ties"),
@@ -2885,7 +2885,7 @@ def page():
          typo("[All upgrades](../README.md) · **Wiring diagram** · [Rules for every upgrade](../rules.md)"), "",
          "> [!IMPORTANT]", "> <!-- same: untested -->", "> " + SAME["untested"], ">",
          typo("> Before you connect anything, do all the multimeter checks of this page and of the guides, and have your work checked too. What is not known is marked \"to be confirmed\"."), "",
-         typo("This page shows every wire of a HEMY v2.0 mount with the Power and Saddle kits: sizes, lengths, pins and fuses. The steps are in the guides: [Power kit](../power/build.md), [Saddle kit](../saddle/build.md) and [wiring of the v2.0 mount](../../mount/wiring.md)."), "",
+         typo("This page shows every wire of a HEMY v2.0 mount with the Power and Saddle kits: sizes, lengths, pins and fuses. The steps are in the guides: [Power kit](../power/build.md), [Saddle kit](../saddle/build.md) and [wiring of the v2.0 mount](../../hemy-v2.0/wiring.md)."), "",
          v25(typo("The settings of the Quiet kit change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of the Homing kit are not on this diagram.")), "",
          typo("**To print for the workshop:** [all the drawings, the cutting list and the checks in one A3 PDF](wiring-diagram.pdf)."), "",
          typo("**On this page:** [overview](#overview) · [fuses and currents](#power-according-to-the-kits-fitted) · [paths and ties](#where-the-cables-go) · [lengths](#lengths-marks-and-sleeves) · [cutting list](#cutting-list) · [contacts](#contacts) · [multimeter check](#multimeter-check) · [not known](#what-is-not-known)"), ""]
@@ -2899,7 +2899,7 @@ def page():
         o += [heads[n], "", '<img src="pictures/%s.svg" width="900" alt="%s">' % (n, typo(ALT[n]).replace('"', "&quot;")), ""]
         if n == "wiring-overview":
             o += ["> [!CAUTION]",
-                  typo("> **Trap of the PCB09 USB adapter.** If it was made from the file of 23 April 2025, its `GND` pad is joined to nothing: the copper area of the ground is missing. The file of March 2025 is right. Check before you solder the cable: the `GND` pad (cable side) must beep with pin 3, on the back: the **round** one at the end of the board, in the same row as the square one. It is the pin that goes into contact 1 of U13. No beep: solder an insulated wire between the two, then check that `GND` does not beep with `V.USB`. **Never on pin 1, the square one: it is the +5 V.** This repair is essential with the new saddle, because its USB ground is separate from the 12 V ground. See the next drawing and the [known issues of the boards](../../mount/wiring.md#known-issues-of-the-boards)."), "",
+                  typo("> **Trap of the PCB09 USB adapter.** If it was made from the file of 23 April 2025, its `GND` pad is joined to nothing: the copper area of the ground is missing. The file of March 2025 is right. Check before you solder the cable: the `GND` pad (cable side) must beep with pin 3, on the back: the **round** one at the end of the board, in the same row as the square one. It is the pin that goes into contact 1 of U13. No beep: solder an insulated wire between the two, then check that `GND` does not beep with `V.USB`. **Never on pin 1, the square one: it is the +5 V.** This repair is essential with the new saddle, because its USB ground is separate from the 12 V ground. See the next drawing and the [known issues of the boards](../../hemy-v2.0/wiring.md#known-issues-of-the-boards)."), "",
                   "> [!CAUTION]",
                   typo("> **The IN1 plug has two bare pins.** With the Power kit the power arrives through them: this is the only exception to the rule \"the live side is female\". Never unplug it with the supply on. It has the same pitch as U13 (USB) and H2 (Wi-Fi): never put this plug there."), ""]
         if n == "wiring-main-board":

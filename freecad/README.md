@@ -2,7 +2,7 @@
 
 The whole mount, its five kits and the Polar Base Light as native [FreeCAD](https://www.freecad.org/) models: parts with their sketches and features, and assemblies whose axes turn. Made with FreeCAD 26.3. All the names are in English.
 
-You do not need this folder to build a mount. **To order parts, use the [order pages](../mount/order/README.md).**
+You do not need this folder to build a mount. **To order parts, use the [order pages](../hemy-v2.0/order/README.md).**
 
 ## Which file to open
 
@@ -10,10 +10,10 @@ You do not need this folder to build a mount. **To order parts, use the [order p
 |---|---|---|
 | `HEMY v2.0 mount.FCStd` | The mount, and nothing else | **Yes** |
 | `HEMY v2.0 mount with the 5 kits - NOT BUILT.FCStd` | The mount with the five [upgrade kits](../upgrades/README.md) | No |
-| `HEMY Polar Base Light - NOT BUILT.FCStd` | The [Polar Base Light](../upgrades/polar-base-light/README.md) alone, with its motors | No |
+| `HEMY Polar Base Light - NOT BUILT.FCStd` | The [Polar Base Light](../polar-base/README.md) alone, with its motors | No |
 | `HEMY v2.0 mount with the 5 kits, on the Polar Base Light - NOT BUILT.FCStd` | The mount, the five kits and the base | No |
 | `HEMY v2.0 mount with the Weather kit - NOT BUILT.FCStd` | The mount under the white hood of the [Weather kit](../upgrades/weather/README.md), a study | No |
-| `HEMY v2.0 in the sealed body - NOT BUILT.FCStd` | The mount in the closed metal case of the [sealed body](../upgrades/sealed-body/README.md), a study, with the saddle and the 12 V inlet of the Saddle and Power kits | No |
+| `HEMY v2.0 in the sealed body - NOT BUILT.FCStd` | The mount in the closed metal case of the [sealed body](../hemy-v2.1/README.md), a study, with the saddle and the 12 V inlet of the Saddle and Power kits | No |
 
 The first, large Polar Base is in the Git branch `polar-base`.
 
@@ -23,7 +23,7 @@ The first, large Polar Base is in the Git branch `polar-base`.
 2. Open one of the six files.
 3. For a short tree, use the menu View > Tree view actions > Single document. If not, FreeCAD also lists every part file that it opened.
 
-No FreeCAD? See [how the mount works](../mount/how-it-works.md), or the [3D model in your browser](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55) (Onshape, v2.0).
+No FreeCAD? See [how the mount works](../hemy-v2.0/how-it-works.md), or the [3D model in your browser](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55) (Onshape, v2.0).
 
 ## The tree
 
@@ -92,7 +92,7 @@ After a change that you want to publish, the STEP file and the drawing must chan
 
 ## Differences from the real mount
 
-- **Three sorts of screws are drawn as in the first Onshape drawing.** The [shopping list](../mount/order/4-shopping.md) is right: 9 screws M3x30 in the saddle (11 are drawn), M4x10 with a 0.8 mm washer on main frame A (M4x8 is drawn), M5x12 under the Vixen plate (M5x10 is drawn).
+- **Three sorts of screws are drawn as in the first Onshape drawing.** The [shopping list](../hemy-v2.0/order/4-shopping.md) is right: 9 screws M3x30 in the saddle (11 are drawn), M4x10 with a 0.8 mm washer on main frame A (M4x8 is drawn), M5x12 under the Vixen plate (M5x10 is drawn).
 - The DEC motor is turned by 3.97° compared with Onshape. With the Onshape drawing, the belt would be 168.3 mm long, and the real one is 166 mm.
 - The springs C22 are drawn compressed. Their number of turns and their wire are assumed.
 - The socket H1 drawn on the main board is an old model. The cables of the home sensors go to the real pads.

@@ -147,8 +147,8 @@ Do this with the main board **out of the mount**, on something that does not con
 
 USB does not power the board: you need the 12 V supply to flash. **First do the checks "Before any power" of [Build the Power kit](../power/build.md#check-before-you-put-a-telescope-on-it):** you have unplugged both pairs and `IN1`. **Before you switch on, read the warning of [chapter 6](#6-check-the-flags):** the mount is open, the fuse board is live and bare, and the supply must be limited to **1 A**.
 
-1. In [`Config.h`](../../mount/firmware/OnStepX/Config.h), set `HEMY_KIT_HOMING` to `ON`, then flash as in the [firmware guide](../../mount/firmware/README.md). Use the firmware of this repository: plain OnStepX 10.25i can say "At Home" when it has not found home.
-2. Send `:h?#` in the [Serial Monitor](../../mount/firmware/README.md#5-check), like all the commands of this page. The answer must be `1,0,0#`. If it starts with `0`, the option is not active. If the last two numbers are not 0, send `:hC1,0#`, then `:hC2,0#`.
+1. In [`Config.h`](../../firmware/OnStepX/Config.h), set `HEMY_KIT_HOMING` to `ON`, then flash as in the [firmware guide](../../firmware/README.md). Use the firmware of this repository: plain OnStepX 10.25i can say "At Home" when it has not found home.
+2. Send `:h?#` in the [Serial Monitor](../../firmware/README.md#5-check), like all the commands of this page. The answer must be `1,0,0#`. If it starts with `0`, the option is not active. If the last two numbers are not 0, send `:hC1,0#`, then `:hC2,0#`.
 3. On the web page, in **Settings > Home sensors**, leave **Look for home at each start** off, or send `:hA0#`. When it is on, both axes start by themselves as soon as the GPS gives the time, and nobody watches the tube.
 
 > [!CAUTION]

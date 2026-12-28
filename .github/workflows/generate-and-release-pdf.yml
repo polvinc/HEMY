@@ -1,6 +1,6 @@
 name: Build the assembly guide PDF
 
-# Builds mount/assembly.md as a PDF file. In English only, like every PDF of this project.
+# Builds hemy-v2.0/assembly.md as a PDF file. In English only, like every PDF of this project.
 # The result is in the "Artifacts" section of each run. Nothing is published as a release.
 
 on:
@@ -15,7 +15,7 @@ permissions:
 
 env:
   # Relative links of the guide are turned into links to this address in the PDF.
-  GUIDE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/mount/
+  GUIDE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main/hemy-v2.0/
 
 jobs:
   build:
@@ -43,8 +43,8 @@ jobs:
       - name: Convert the guide to HTML
         run: |
           mkdir -p html output
-          grip mount/assembly.md --export html/assembly.html
-          cp -r mount/pictures html/
+          grip hemy-v2.0/assembly.md --export html/assembly.html
+          cp -r hemy-v2.0/pictures html/
 
       - name: Make the relative links absolute
         run: |

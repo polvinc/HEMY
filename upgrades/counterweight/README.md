@@ -25,7 +25,7 @@ You bolt one machined plate from outside over the bottom plate (A06), which stay
 | **You take off** | Only four short screws. Keep them, to go back |
 | **You add** | 1 machined plate, 1 bar, 2 collars, 1 weight, 4 screws: about 1.2 kg, plus the weight itself. Check what your tripod and your wedge (the tilted base under the mount) can carry |
 | **Needs** | No other kit |
-| **Fits with** | All the others. Fit it after those that open the mount: its plate goes on last and comes off first. With the [Polar Base Light](../polar-base-light/README.md): not checked |
+| **Fits with** | All the others. Fit it after those that open the mount: its plate goes on last and comes off first. With the [Polar Base Light](../../polar-base/README.md): not checked |
 | **Work** | Medium, then a fixed order every night. Only the bottom plate comes off, but you check the 28 screws of the frame, and you choose four screws by measuring |
 | **Price** | No quote yet. First guess: about 150 EUR, with the weight, shipping and tax |
 | **Limits** | Weight on the bar: 5 kg at most. Telescope: the box below, never more than 13 kg, and a torque below 20 N·m that you calculate |
@@ -36,7 +36,7 @@ You bolt one machined plate from outside over the bottom plate (A06), which stay
 > <!-- same: payload -->
 > **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 >
-> **This kit does not raise this limit.** If the weight is missing or falls off, the RA brake must still hold the telescope alone: see the [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope).
+> **This kit does not raise this limit.** If the weight is missing or falls off, the RA brake must still hold the telescope alone: see the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope).
 
 ## What changes
 
@@ -57,14 +57,14 @@ The telescope must meet all three **without** the counterweight.
 1. **The weight limit of the box above,** until your mount has passed the brake test.
    - Between 43 and 48°, use 9.8 kg. Above 48°, keep 10.7 kg. Closer to the equator, use less: the same calculation gives 9.3 kg at 40° and 8.2 kg at 30°.
    - Passed means that RA holds at 87 N in both directions. Do this test **without the counterweight and without the bar**: they would give a false result. Do it again after any work on the RA belt: this belt also carries the brake.
-2. **The telescope alone stays below 20 N·m.** You calculate it below. A passed brake test removes condition 1. **It never removes this one.** The [table of the mount](../../mount/order/README.md#how-much-it-can-carry) uses the same 20 N·m, in round steps.
-3. **Never more than 13 kg,** whatever the calculation says. It is the [limit of the mount](../../mount/order/README.md#how-much-it-can-carry).
+2. **The telescope alone stays below 20 N·m.** You calculate it below. A passed brake test removes condition 1. **It never removes this one.** The [table of the mount](../../hemy-v2.0/order/README.md#how-much-it-can-carry) uses the same 20 N·m, in round steps.
+3. **Never more than 13 kg,** whatever the calculation says. It is the [limit of the mount](../../hemy-v2.0/order/README.md#how-much-it-can-carry).
 
 ### The rule
 
 Weights in kg, distances in cm.
 
-1. [Balance the tube in DEC](../../mount/first-night.md#before-every-session-balance-the-tube-in-dec).
+1. [Balance the tube in DEC](../../hemy-v2.0/first-night.md#before-every-session-balance-the-tube-in-dec).
 2. Weigh the telescope as you use it: camera, finder, rings and dovetail bar included.
 3. Measure the height of its centre of gravity above the face of the saddle on which the dovetail bar rests. On a refractor, it is about the centre line of the tube, a little higher with equipment on top. **Then add 1 cm, for safety.** The example and the table below already include it.
 4. Calculate **T = weight of the telescope × (height + 7.85) + 7**. With the new saddle (Saddle kit), use 8.05 instead of 7.85.
@@ -152,11 +152,11 @@ The plate is not the weakest part. These values are calculated too:
 
 So: **never lift the mount by the bar, never lean on it, and take the weight off before you move the tripod.**
 
-**Do you need thicker lateral plates?** No. In two calculations, 5 mm instead of 3 mm would reduce the bending of the frame by only 3 to 16 %, and would not take load off the screws. But these plates must always be there: without them, the frame would bend at least 8 times more. If a lateral plate, or even one of the [28 screws of the frame](../../mount/assembly.md#the-28-screws-of-the-frame), is missing, fit **neither a telescope nor a counterweight**.
+**Do you need thicker lateral plates?** No. In two calculations, 5 mm instead of 3 mm would reduce the bending of the frame by only 3 to 16 %, and would not take load off the screws. But these plates must always be there: without them, the frame would bend at least 8 times more. If a lateral plate, or even one of the [28 screws of the frame](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame), is missing, fit **neither a telescope nor a counterweight**.
 
 ## Not known yet
 
 - The friction in the joints of the frame, and the limit of the RA reducer.
-- The room for the bar and the weight above a motorised base, or above the [Polar Base Light](../polar-base-light/README.md).
+- The room for the bar and the weight above a motorised base, or above the [Polar Base Light](../../polar-base/README.md).
 - The side on which RA goes on to about 105°: see [First turn](build.md#first-turn).
 - The price, and the threaded end of the bars on sale.

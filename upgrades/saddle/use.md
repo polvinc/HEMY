@@ -65,18 +65,18 @@ Keep the old saddle with its board, its cables and its 2-pin plug. You also need
 1. Open the mount as in [steps 1 to 9](build.md#open-the-mount). Do not forget the two long ties of the USB cable, in step 6.
 2. Cut the ties of the 12 V pair if they are still there. Without the Power kit, also remove the lead of IN1.
 3. Lay the mount on lateral plate B, as in mount step 10. Remove the 12 M3x30 screws. Take the new saddle off with its tube and its cables, without pulling on them.
-4. If you had reused the USB adapter of the old saddle, unsolder it from the cable of the new saddle and solder it back to the old cable, following the **names** of the pads. Then put the old saddle back with its class 12.9 M3x30 screws, as in [step 12 of the v2.0 guide](../../mount/assembly.md#step-12-bolt-the-saddle-to-the-dec-reducer): 9 screws, 1.8 N·m.
+4. If you had reused the USB adapter of the old saddle, unsolder it from the cable of the new saddle and solder it back to the old cable, following the **names** of the pads. Then put the old saddle back with its class 12.9 M3x30 screws, as in [step 12 of the v2.0 guide](../../hemy-v2.0/assembly.md#step-12-bolt-the-saddle-to-the-dec-reducer): 9 screws, 1.8 N·m.
 5. The old saddle has no tube: its 12 V wires rub, at every length, on the edge of the bore of the DEC pulley, which turns 100 times faster than the axis. Before you solder or connect them, slide a braided sleeve over them, through the whole shaft. Look at them regularly.
 6. Connect its 12 V wires:
    - **you have no Power kit, or you remove it too:** 2-pin plug, with an in-line fuse of **3 A** on the +, then IN1. F0 is **5 A**;
    - **you keep the Power kit:** male XT30, as in [Build the Power kit](../power/build.md#prepare-the-wires-inside-the-mount). **Put F1 back to 3 A:** the thin tracks of the old saddle would overheat before a 10 A fuse blows. F0, F2 and F3 do not change.
 
-   Before you plug anything into IN1, `SADDLE` or U13, do the multimeter checks of this harness: with the 2-pin plug, those of the [v2.0 wiring guide](../../mount/wiring.md#saddle-harness); with the XT30, those of the [wiring diagram](../wiring/README.md#multimeter-check). Also check that the + and the − of the saddle jack do not beep.
+   Before you plug anything into IN1, `SADDLE` or U13, do the multimeter checks of this harness: with the 2-pin plug, those of the [v2.0 wiring guide](../../hemy-v2.0/wiring.md#saddle-harness); with the XT30, those of the [wiring diagram](../wiring/README.md#multimeter-check). Also check that the + and the − of the saddle jack do not beep.
 7. Close the mount, supply unplugged:
    - **you keep the Power kit:** thread two new ties B and C, as in bench step 41 of Build the Power kit, then do steps 17 to 46 of its part on the mount, from [Tie the wires and push the cradle in](../power/build.md#tie-the-wires-and-push-the-cradle-in). Before you close the bottom plate, do its steps 52 and 53, then its [checks](../power/build.md#check-before-you-put-a-telescope-on-it) "Before any power";
-   - **without this kit:** tie the motor cables and connect the brake wires as in mount step 29, then close as in [step 16 of the v2.0 guide](../../mount/assembly.md#step-16-close-the-housing);
+   - **without this kit:** tie the motor cables and connect the brake wires as in mount step 29, then close as in [step 16 of the v2.0 guide](../../hemy-v2.0/assembly.md#step-16-close-the-housing);
    - put the clamps, the springs, the washers and the knobs back.
 8. Compare all your fuses with the [table of the kits](../rules.md#which-fuses-which-current). For the first power-up, limit the supply to 1 A. Before you move RA, you must hear its brake release.
-9. Balance DEC again: the seat is 2 mm lower. Then do the [final checklist](../../mount/assembly.md#final-checklist) of the v2.0 guide.
+9. Balance DEC again: the seat is 2 mm lower. Then do the [final checklist](../../hemy-v2.0/assembly.md#final-checklist) of the v2.0 guide.
 
 This kit has no firmware setting of its own. To remove the Power kit as well, also follow its own page, [Go back to v2.0](../power/use.md#go-back-to-v20).

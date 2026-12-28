@@ -6,7 +6,7 @@
     python3 engineering/hemy_model.py --no-plots # chiffres seulement
 
 Dépendances : numpy, matplotlib. Chaque paramètre porte son origine :
-  [CAO]  mesuré dans mount/step      [CFG]  Config.h du firmware v2.0
+  [CAO]  mesuré dans hemy-v2.0/step      [CFG]  Config.h du firmware v2.0
   [SCH]  schémas / routage EasyEDA v2.0      [DOC]  README, plan, BOM du dépôt
   [CAT]  fiche constructeur                  [HYP]  hypothèse, à mesurer
 """

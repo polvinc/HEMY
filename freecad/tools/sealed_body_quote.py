@@ -94,7 +94,7 @@ def main(out):
     for r, _, F in os.walk(out):
         for f in F:
             if f.endswith((".step", ".pdf", ".csv", ".md")): os.remove(os.path.join(r, f))
-    draw = os.environ.get("HEMY_DRAWINGS") or RACINE + "/upgrades/sealed-body/drawings"; r = subprocess.run([sys.executable, ICI + "/sealed_body_drawings.py"], capture_output=True, text=True); bad += r.returncode; print(r.stdout, r.stderr)
+    draw = os.environ.get("HEMY_DRAWINGS") or RACINE + "/hemy-v2.1/drawings"; r = subprocess.run([sys.executable, ICI + "/sealed_body_drawings.py"], capture_output=True, text=True); bad += r.returncode; print(r.stdout, r.stderr)
     H = ["Part", "Name", "Quantity", "Material", "Finish", "Colour", "Threads", "Number of threads", "Size, mm", "Mass each, g", "First version, EUR before tax (read)", "Now, one piece, EUR before tax (read)", "Now, all pieces, EUR", "What to know", "Files"]; T = []; rem = []
     for c in PARTS:
         s = solid(c); m = D.MAT[c]; n = name(c, D.QTY[c], m.replace("-", "_") + ("_ONLY" if c == "SB-10" else ""), D.COLOUR[c].upper().replace(" ", "_")); p = PRICE[c]
@@ -103,8 +103,8 @@ def main(out):
         T.append([c, codes.PIECES[c], D.QTY[c], "aluminium " + m + (" ONLY" if c == "SB-10" else ""), "bead blasted, then anodised, matte", D.COLOUR[c], threads(c), nthreads(c), size(s), round(s.volume * D.RHO[m] * 1e-3), f"{p[0]:.2f}", f"{p[1]:.2f}", f"{p[1] * D.QTY[c]:.2f}", p[2], n])
         t = ("" if c == "SB-05" else "Threads and depths as on the PDF, 6H. ") + f"Whole part bead blasted, then anodised {D.COLOUR[c]}, matte. No masking. " + MORE[c] + " Places thinner than 1.5 are wanted: we accept the blasting there."
         assert len(t) <= 500 and t.isascii(), (c, len(t)); rem.append((c, t))
-    n = name("SB-28", 1, "6061_T6", "RED"); w = f"{RACINE}/upgrades/sealed-body/step/{codes.label('SB-28')} without text.step"; S = bd.import_step(w).solids(); assert len(S) == 1 and S[0].is_valid; s28 = S[0]
-    for e, f in ((".step", w), (".pdf", f"{RACINE}/upgrades/sealed-body/drawings/{codes.label('SB-28')}.pdf")): assert len(n + e) < 50; shutil.copyfile(f, f"{out}/{n}{e}")
+    n = name("SB-28", 1, "6061_T6", "RED"); w = f"{RACINE}/hemy-v2.1/step/{codes.label('SB-28')} without text.step"; S = bd.import_step(w).solids(); assert len(S) == 1 and S[0].is_valid; s28 = S[0]
+    for e, f in ((".step", w), (".pdf", f"{RACINE}/hemy-v2.1/drawings/{codes.label('SB-28')}.pdf")): assert len(n + e) < 50; shutil.copyfile(f, f"{out}/{n}{e}")
     w28 = f"{n}: {size(s28)}, {s28.volume * 2.7e-3:.0f} g"; first, now = (sum(float(r[i]) for r in T) for i in (10, 12)); T.append(["Total", "", sum(r[2] for r in T), "", "", "", "", sum(r[7] for r in T), "", sum(r[9] * r[2] for r in T), f"{first:.2f}", "", f"{now:.2f}", "with SB-10 in 6061", ""])
     write(out + "/quote-table.csv", H, T); P = []
     HP = ["Part", "Name", "Quantity", "Process", "Size, mm", "Volume each, cm3", "One piece, USD before tax (read)", "Note", "File"]

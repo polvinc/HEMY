@@ -34,7 +34,7 @@ This kit should remove the first and weaken the second. **Start with part A, on 
 
 Take a phone, a sound recorder and a spectrum application, for example the *Audio Spectrum* experiment of phyphox. Put the phone 1 m from the mount, on its own support. Always use the same place, the same room and the same settings. **No telescope on the mount.** Compare before and after only: a phone does not measure true decibels.
 
-You send a command such as `:SX93,5#` from a computer: see [Check](../../mount/firmware/README.md#5-check) in the firmware guide.
+You send a command such as `:SX93,5#` from a computer: see [Check](../../firmware/README.md#5-check) in the firmware guide.
 
 1. Record 20 s with the mount off.
 2. Record a 60° slew on each axis with your present firmware.
@@ -45,7 +45,7 @@ If step 3 already makes the mount much quieter, part A will help you.
 
 ## A. Settings
 
-1. Open [`Config.h`](../../mount/firmware/OnStepX/Config.h) in [your copy of the firmware](../../mount/firmware/README.md#2-get-the-firmware). Near the top, find `HEMY_KIT_QUIET` and set the value for your motors:
+1. Open [`Config.h`](../../firmware/OnStepX/Config.h) in [your copy of the firmware](../../firmware/README.md#2-get-the-firmware). Near the top, find `HEMY_KIT_QUIET` and set the value for your motors:
 
    | Value | RA motor | DEC motor | Motor current |
    |---|---|---|---|
@@ -56,10 +56,10 @@ If step 3 already makes the mount much quieter, part A will help you.
 
    **Never use `2` or `3` if an axis set to 1.68 A still has a v2.0 motor.** This motor is made for 0.9 A and would overheat.
 
-2. Flash the firmware **without a telescope**: see the [firmware guide](../../mount/firmware/README.md).
+2. Flash the firmware **without a telescope**: see the [firmware guide](../../firmware/README.md).
 3. Hold both axes and switch the mount on. The motors are powered one after the other for about one second each, and the RA brake opens for about 1.5 s.
 4. Send `:GX92#`. The answer must be close to `32.143` (1.25°/s). Do not use `:GX97#` for this check: it has only one decimal and shows `1.2` or `1.3`.
-   Then send `:GXA0#`. The answer must be `0`. If it is `1`, the motor currents come from the memory of the board and not from `Config.h`: follow [Update a mount that already works](../../mount/firmware/README.md#update-a-mount-that-already-works), but ignore its `2.0#` check.
+   Then send `:GXA0#`. The answer must be `0`. If it is `1`, the motor currents come from the memory of the board and not from `Config.h`: follow [Update a mount that already works](../../firmware/README.md#update-a-mount-that-already-works), but ignore its `2.0#` check.
 5. Record the same slews again. The whistle should be gone, with a weaker tone near 490 Hz.
 6. Do the [stall test](#stall-test).
 

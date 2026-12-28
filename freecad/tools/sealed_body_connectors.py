@@ -1,6 +1,6 @@
 """HEMY v2.1: all the connectors, board by board and cable by cable, and their shapes. Drawn from the data sheets of the makers, never built, never tested.
 
-  T=100 fc.sh sealed_body_connectors.py      parts/bought/Connectors v2.1.FCStd, its colours, and the list upgrades/sealed-body/boards/linkboard/connectors-v2.1.csv
+  T=100 fc.sh sealed_body_connectors.py      parts/bought/Connectors v2.1.FCStd, its colours, and the list hemy-v2.1/boards/linkboard/connectors-v2.1.csv
   LIST=1 T=60 fc.sh sealed_body_connectors.py      only the list
 
 LIST: one line for each connector of the mount, the part on the board and the part on the cable. Used for the shopping and to check that nothing is missing in 3D.
@@ -71,7 +71,7 @@ LIST = [
 ]
 HEAD = ('Where', 'Name', 'For', 'Contacts', 'On the board or on the part', 'On the cable', 'Contact', 'Wire', 'In 3D')
 def write_list():
-    f = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'upgrades/sealed-body/boards/linkboard/connectors-v2.1.csv')
+    f = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'hemy-v2.1/boards/linkboard/connectors-v2.1.csv')
     f = os.environ.get('SB_LIST') or f
     with open(f, 'w', encoding='utf-8', newline='') as h: w = csv.writer(h, lineterminator='\n'); w.writerow(HEAD); w.writerows(LIST)
     print('OK ', os.path.basename(f), len(LIST), 'lines, ', sum(1 for q in LIST if q[5]), 'with a plug on a cable'); return f

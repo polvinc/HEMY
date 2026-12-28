@@ -40,16 +40,15 @@ DATE = (2026, 1, 1, 0, 0, 0)  # the same date in every zip: a second run gives t
 
 # folder of the product: name of its files
 PRODUCTS = {
-    "mount": "HEMY-v2.0",
+    "hemy-v2.0": "HEMY-v2.0",
     "upgrades/power": "HEMY-Power-kit_NOT-TESTED",
     "upgrades/saddle": "HEMY-Saddle-kit_NOT-TESTED",
     "upgrades/homing": "HEMY-Homing-kit_NOT-TESTED",
     "upgrades/counterweight": "HEMY-Counterweight-kit_NOT-TESTED",
-    "upgrades/polar-base-light": "HEMY-Polar-Base-Light_NOT-TESTED",
-    "upgrades/weather": "HEMY-Weather-kit_NOT-TESTED",
-    "upgrades/sealed-body": "HEMY-Sealed-body_NOT-TESTED",
+    "polar-base": "HEMY-Polar-Base-Light_NOT-TESTED",
+    "hemy-v2.1": "HEMY-Sealed-body_NOT-TESTED",
 }
-FIRMWARE = ("mount/firmware/OnStepX", "mount/firmware/SmartWebServer")
+FIRMWARE = ("firmware/OnStepX", "firmware/SmartWebServer")
 # label of a file in the column Files: end of its name, words of which one must be in its name
 KINDS = {
     "STEP": (".step",), "STL": (".stl",), "drawing": (".pdf",), "PDF": (".pdf",), "gerber": (".zip", "gerber"),
@@ -63,11 +62,10 @@ REMARK = 500   # characters in the box for a remark, one box for each part, at J
 # part files that are on no order page, on purpose
 NOT_ORDERED = re.compile(r"complete|swept volume|without text|home-made|cutting pattern|A13 |PW-12 ")
 FRENCH_PAGES = {
-    "README.fr.md", "mount/how-it-works.fr.md", "mount/assembly.fr.md", "engineering/notes.fr.md",
-    "engineering/improvements.fr.md", "engineering/electronics-audit.fr.md", "engineering/weather-kit.fr.md", "media/teaser-2026-12/README.fr.md",
-    "media/polar-base-light-review/script.fr.md",
+    "README.fr.md", "hemy-v2.0/how-it-works.fr.md", "hemy-v2.0/assembly.fr.md", "engineering/notes.fr.md",
+    "engineering/improvements.fr.md", "engineering/electronics-audit.fr.md", "media/teaser-2026-12/README.fr.md",
 }
-SKIP = ("mount/firmware/OnStepX/", "mount/firmware/SmartWebServer/", "engineering/kstars-patches/", "archive/french-guides")
+SKIP = ("firmware/OnStepX/", "firmware/SmartWebServer/", "engineering/kstars-patches/", "archive/french-guides")
 INNER = ("/boards/", "/cad/", "/source/", "/firmware/")  # pages of upgrades/ for people who work on the files
 
 problems = []
@@ -290,7 +288,7 @@ class Product:
             csv.writer(f).writerows([["Shop", "Ref", "Buy", "Need", "What", "Select this", "Price each", "Link"], *self.shopping])
             out[f"{self.name}_4-shopping-list.csv"] = f.getvalue().encode("utf-8-sig")
         if self.folder == "mount":
-            out[f"{self.name}_5-firmware.zip"] = {f[len("mount/firmware/"):]: open(path(f), "rb").read() for f in FILES if f.startswith(tuple(d + "/" for d in FIRMWARE)) and "/.git" not in f}
+            out[f"{self.name}_5-firmware.zip"] = {f[len("firmware/"):]: open(path(f), "rb").read() for f in FILES if f.startswith(tuple(d + "/" for d in FIRMWARE)) and "/.git" not in f}
         return out
 
 
@@ -356,7 +354,7 @@ def totals(folder, p):
     """the numbers written in the text must be the sums of the tables"""
     pages = [f for f in FILES if f.startswith(folder + "/") and f.endswith("order.md")]
     if folder == "mount":
-        pages = [f for f in FILES if re.fullmatch(r"mount/order/[^/]+\.md", f)] + ["README.md"]
+        pages = [f for f in FILES if re.fullmatch(r"hemy-v2.0/order/[^/]+\.md", f)] + ["README.md"]
     for page in pages:
         for n, line in enumerate(read(page).split("\n"), 1):
             z = re.search(r"(\d-[a-z-]+)(?:_STEP|_STL)?\.(?:zip|md)", line) or re.search(r"/(\d-[a-z-]+)\.md$", page)
@@ -383,7 +381,7 @@ def numbers(page, n, text, p, z):
 
 def money(p):
     """prices of the mount: the sums written in the text, against the column Each. Rounded to a dollar or two"""
-    shop, home, before = "mount/order/4-shopping.md", ("mount/order/README.md", "README.md"), "mount/order/{}.md"
+    shop, home, before = "hemy-v2.0/order/4-shopping.md", ("hemy-v2.0/order/README.md", "README.md"), "hemy-v2.0/order/{}.md"
     low = high = rest = 0
     for z in ("1-machining", "2-printing", "3-boards"):
         price = p.count[z][2]
@@ -473,7 +471,7 @@ def french():
 
 def quantities(p):
     """the parts of the steps of the assembly guide, in both languages, add up to the order pages"""
-    for guide in ("mount/assembly.md", "mount/assembly.fr.md"):
+    for guide in ("hemy-v2.0/assembly.md", "hemy-v2.0/assembly.fr.md"):
         steps = Counter()
         for m in re.finditer(r"(?m)^\|\s*((?:[ABCES]|PCB)\d+b?)\s*\|[^|\n]*\|\s*(\d+)[^|\n]*\|", read(guide)):
             steps[m[1]] += int(m[2])
@@ -486,7 +484,7 @@ def quantities(p):
     for shop, ref, _, n, what, *_ in p.shopping:
         if ref.startswith("S") and n.isdigit():
             sums["nuts" if "nut" in what.lower() else "washers" if "washer" in what.lower() else "screws"] += int(n)
-    nuts, page = sums["nuts"] - p.need.get("S21", 0), "mount/order/4-shopping.md"
+    nuts, page = sums["nuts"] - p.need.get("S21", 0), "hemy-v2.0/order/4-shopping.md"
     line = next(iter(re.findall(r"(?m)^.*\d screws.*\d nuts.*\d washers.*$", read(page))), "")
     if not {sums["screws"], nuts, sums["nuts"], sums["washers"]} <= {int(x) for x in re.findall(r"\d+", line)}:
         problem(page, 0, f"the tables add up to {sums['screws']} screws, {sums['nuts']} nuts ({nuts} without S21) and {sums['washers']} washers, options included: these numbers must be on the page")

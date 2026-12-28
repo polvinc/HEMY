@@ -115,11 +115,11 @@ The catalogue covers 20 machined parts (C01 to C20) and 8 printed parts (I01 to 
 
 v1.1 uses the TeenAstro Redux board with a Teensy MicroMod, a brake driver board and an ESP-01S Wi-Fi module.
 
-The archived settings are in [archive/v1/firmware/Config.h](firmware/Config.h). The [firmware guide](../../mount/firmware/README.md) explains how to install the tools and flash the board, but it is written for v2.0: its `Config.h` does not suit v1.
+The archived settings are in [archive/v1/firmware/Config.h](firmware/Config.h). The [firmware guide](../../firmware/README.md) explains how to install the tools and flash the board, but it is written for v2.0: its `Config.h` does not suit v1.
 
 To use the archived settings:
 
-1. Copy `archive/v1/firmware/Config.h` over the `Config.h` of the [mount/firmware/OnStepX](../../mount/firmware/OnStepX) folder. This combination compiles, but it has not been tried on a v1 mount.
+1. Copy `archive/v1/firmware/Config.h` over the `Config.h` of the [mount/firmware/OnStepX](../../firmware/OnStepX) folder. This combination compiles, but it has not been tried on a v1 mount.
 2. Correct the PEC setting if you use PEC. The file has `PEC_STEPS_PER_WORM_ROTATION 76800`, but a 5:1 belt ratio and 32 microsteps give 64000 steps per turn of the reducer input.
 3. Try the mount without a telescope first. These settings start tracking at power-up, and their limits stay off until the first goto, sync or unpark.
 

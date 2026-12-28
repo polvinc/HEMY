@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Polar Base Light, first step: every shape of the Python model (upgrades/polar-base-light/cad), for base_light_library.py and base_light_check.py.
+"""Polar Base Light, first step: every shape of the Python model (polar-base/cad), for base_light_library.py and base_light_check.py.
 
     python3.12 base_light_export.py FOLDER      # needs build123d 0.13.0, as the model itself. About half a minute
 
@@ -7,7 +7,7 @@ FOLDER gets one .brep for each shape, in the axes of its moving group (index.jso
 import functools, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../upgrades/polar-base-light/cad"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../polar-base/cad"))
 import build123d as bd, controller_box as box, model as m, motors as k, params as p
 m.pulley, k.pulley, k.motor = (lambda f: lambda q: f(tuple(q.items())))(functools.lru_cache(lambda q, f=m.pulley: f(dict(q)))), functools.lru_cache(k.pulley), functools.lru_cache(k.motor)
 # latitude, azimuth, motors: both rods by hand, the three rods with motors, both ends

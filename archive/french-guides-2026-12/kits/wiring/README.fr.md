@@ -2,7 +2,7 @@
 
 *[In English](../../../../upgrades/wiring/README.md) · [Tous les kits](../README.fr.md)*
 
-Ce schéma montre tous les fils de la monture HEMY v2, avec les kits Alimentation et Platine : tailles, longueurs, broches et fusibles. Les réglages du kit Silence ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit Home ont leur propre dessin, [plus bas](#capteurs). Le montage pas à pas est dans les guides : [kit Alimentation](../power/README.fr.md), [kit Platine](../saddle/README.fr.md) et [câblage de la monture v2.0](../../../../mount/wiring.md) (en anglais).
+Ce schéma montre tous les fils de la monture HEMY v2, avec les kits Alimentation et Platine : tailles, longueurs, broches et fusibles. Les réglages du kit Silence ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit Home ont leur propre dessin, [plus bas](#capteurs). Le montage pas à pas est dans les guides : [kit Alimentation](../power/README.fr.md), [kit Platine](../saddle/README.fr.md) et [câblage de la monture v2.0](../../../../hemy-v2.0/wiring.md) (en anglais).
 
 **À imprimer pour l'atelier :** [tous les dessins, la liste de coupe et les contrôles en PDF, format A3](wiring-diagram.fr.pdf).
 
@@ -14,7 +14,7 @@ Ce schéma montre tous les fils de la monture HEMY v2, avec les kits Alimentatio
 <img src="pictures/wiring-overview.fr.svg" width="900" alt="Schéma de câblage complet : la platine en haut, la carte principale et la carte à fusibles au milieu, la bride et le câble d'alimentation en bas, avec le numéro, la couleur, la taille et la longueur de chaque fil">
 
 > [!CAUTION]
-> **Piège de l'adaptateur USB PCB09.** S'il a été fabriqué avec le fichier du 23 avril 2025, sa pastille `GND` n'est reliée à rien : il manque la surface de cuivre de la masse. Le fichier de mars 2025 est bon. Contrôlez avant de souder le câble : la pastille `GND` (côté câble) doit biper avec la broche 3, au dos : la **ronde** au bout de la carte, sur la même rangée que la carrée. C'est la broche qui entre dans le contact 1 de U13. Aucun bip : soudez un fil isolé entre les deux, puis contrôlez que `GND` ne bipe pas avec `V.USB`. **Jamais sur la broche 1, la carrée : c'est le +5 V.** Cette réparation est indispensable avec la nouvelle platine, dont la masse USB est séparée de la masse du 12 V. Voir le dessin suivant et les [défauts connus des cartes](../../../../mount/wiring.md#known-issues-of-the-boards) (en anglais).
+> **Piège de l'adaptateur USB PCB09.** S'il a été fabriqué avec le fichier du 23 avril 2025, sa pastille `GND` n'est reliée à rien : il manque la surface de cuivre de la masse. Le fichier de mars 2025 est bon. Contrôlez avant de souder le câble : la pastille `GND` (côté câble) doit biper avec la broche 3, au dos : la **ronde** au bout de la carte, sur la même rangée que la carrée. C'est la broche qui entre dans le contact 1 de U13. Aucun bip : soudez un fil isolé entre les deux, puis contrôlez que `GND` ne bipe pas avec `V.USB`. **Jamais sur la broche 1, la carrée : c'est le +5 V.** Cette réparation est indispensable avec la nouvelle platine, dont la masse USB est séparée de la masse du 12 V. Voir le dessin suivant et les [défauts connus des cartes](../../../../hemy-v2.0/wiring.md#known-issues-of-the-boards) (en anglais).
 
 > [!CAUTION]
 > **La fiche de IN1 a deux broches nues.** Avec le kit Alimentation, le courant arrive par elles : c'est la seule exception à la règle « le côté sous tension est femelle ». Ne la débranchez jamais sous tension. Elle a le même pas que U13 (USB) et H2 (Wi-Fi) : n'y mettez jamais cette fiche.
@@ -53,7 +53,7 @@ Sans le kit Alimentation, le total des deux dépasse les 5 A de F0 et de la pri
 | **Arrivée du 12 V** | jack `DC1` de la carte principale | XT60 de la bride, puis carte à fusibles | jack `DC1` de la carte principale | XT60 de la bride, puis carte à fusibles |
 | **Fils de la bride (5, 6)** | – | ruban blanc à 40 mm du tube AD, coupe à 85 mm | – | ruban blanc à 40 mm du tube AD, coupe à 85 mm |
 | **Fils 12 V de la platine** | 35 et 36, jusqu'à la fiche de IN1 | 35 et 36 : ruban jaune à 47 mm de la poulie DEC, coupe à 90 mm | 13 et 14 : ruban jaune à 65 mm du tube DEC, coupe à 110 mm | 13 et 14 : ruban jaune à 43 mm du tube DEC, coupe à 85 mm |
-| **Collier de cette paire** | voir le [guide v2.0](../../../../mount/wiring.md) (en anglais) | B, fente 3 de l'écran | au ruban, à l'entretoise avant du frein, en laiton : la plus proche du moteur AD | B, fente 3 de l'écran |
+| **Collier de cette paire** | voir le [guide v2.0](../../../../hemy-v2.0/wiring.md) (en anglais) | B, fente 3 de l'écran | au ruban, à l'entretoise avant du frein, en laiton : la plus proche du moteur AD | B, fente 3 de l'écran |
 | **Son connecteur** | fiche de IN1 | XT30, sur chant, sous l'écran | XT30, à plat derrière le moteur DEC, avec le porte-fusible F1 | XT30, sur chant, sous l'écran |
 | **Gaine tressée** | fils 35 et 36, dans tout l'arbre DEC | bout du tube AD ; fils 35 et 36, dans tout l'arbre DEC | bout du tube DEC | bouts des deux tubes |
 | **Câble USB de la platine** | faisceau v2.0, 37 à 40 | faisceau v2.0, 37 à 40, derrière le moteur AD | 15 à 19, avec sa boucle et les deux colliers longs | 15 à 19, avec sa boucle et les deux colliers longs |
@@ -592,7 +592,7 @@ Puis branchez la XT30 et la fiche de IN1, sans l'adaptateur USB. Le centre de la
 
 ### Platine v2.0 avec sa nouvelle XT30 (kit Alimentation sans le kit Platine)
 
-Rien n'est branché. Pour la monture v2.0 seule, voir le [guide de câblage v2.0](../../../../mount/wiring.md#saddle-harness) (en anglais).
+Rien n'est branché. Pour la monture v2.0 seule, voir le [guide de câblage v2.0](../../../../hemy-v2.0/wiring.md#saddle-harness) (en anglais).
 
 | Entre | et | Attendu | Remarque |
 |---|---|---|---|

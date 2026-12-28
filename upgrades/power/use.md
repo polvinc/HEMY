@@ -21,7 +21,7 @@
 <!-- same: dec -->
 **The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.
 
-This kit adds three things to [Every night](../../mount/first-night.md#every-night) of the mount:
+This kit adds three things to [Every night](../../hemy-v2.0/first-night.md#every-night) of the mount:
 
 1. Check that RA is in its home position and that its two lines face each other, without a full turn in between: [the untwisted mark](build.md#the-untwisted-mark).
 2. Look at the [tie of the supply cable](build.md#tie-the-cable) on the arm of the flange, then plug the cable in. The 15 A fuse F0 stays on this cable.
@@ -94,14 +94,14 @@ You need this before you change the saddle, a belt or a motor, and to go back to
 
 1. [Take the cradle out](#take-the-cradle-out). The top plate stays open until step 7. If you have the IN1 plug board, pull it out of IN1 too: you then need a 2-pin plug.
 2. Remove the Vixen plate, the 12 M3x30 screws and the new flange. Its wires come out with it.
-3. Fit the old flange with its 12 M3x30 screws of **class 12.9**, then the Vixen plate, as in [step 17 of the v2.0 guide](../../mount/assembly.md#step-17-fit-the-output-flange-and-the-vixen-plate).
+3. Fit the old flange with its 12 M3x30 screws of **class 12.9**, then the Vixen plate, as in [step 17 of the v2.0 guide](../../hemy-v2.0/assembly.md#step-17-fit-the-output-flange-and-the-vixen-plate).
 4. Make a lead in 18 AWG wire between IN1 and the saddle: the 2-pin plug, a **3 A** in-line fuse on the + wire, close to this plug, and the female XT30.
     - Step 22 of the [Saddle kit guide](../saddle/build.md#connect-the-12-v) gives its length, its check, its tie and its place. With the v2.0 saddle, the yellow tape is no longer the mark: tie the pair where it reaches the spacer, without pulling.
     - **IN1 takes only one plug:** if the cable of the old flange went there, insulate its end and plug the supply into the DC jack of the main board.
 5. **F0, on the supply cable, must be 5 A again.** A 15 A fuse does not protect the thin tracks of the old boards.
 6. Take the cap off the DC jack of the main board. Remove what you wrote beside this jack and inside the bottom plate.
 7. Close the mount, supply unplugged:
-    - before you plug anything into IN1 or U13, do the multimeter checks of the [saddle harness](../../mount/wiring.md#saddle-harness) of the v2.0 wiring guide. The + and the − of the saddle outlet must not beep either. With the new saddle, do the checks of its own guide instead;
+    - before you plug anything into IN1 or U13, do the multimeter checks of the [saddle harness](../../hemy-v2.0/wiring.md#saddle-harness) of the v2.0 wiring guide. The + and the − of the saddle outlet must not beep either. With the new saddle, do the checks of its own guide instead;
     - do steps 39 to 46 of [Close the top](build.md#close-the-top), without step 43 and without the tape of the cradle. The brake wires go up between the two motors, side by side: hold them there with a thin tie, with no loop on the side of the DEC pulley. The plug of IN1 is the one of the new lead, without capacitors. Before step 45, fold the slack of this lead flat behind the DEC motor and stick it there with polyimide tape;
     - do the paper strip test on the XT30 and the fuse holder, as in step 39 of the [Saddle kit guide](../saddle/build.md#close-the-mount), then close the bottom plate.
 8. Check the polarity of the supply with a multimeter: nothing protects the mount against a reversed supply any more. For the first power-up, limit the supply to 1 A and check the polarity at the saddle outlet. Only then, set `HEMY_KIT_POWER` to `OFF` and flash.

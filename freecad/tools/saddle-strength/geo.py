@@ -2,7 +2,7 @@ import sys,glob
 sys.stdout.reconfigure(encoding='utf-8'); import Part, FreeCAD as App
 V=App.Vector; H=__import__('os').path.abspath(__file__).rsplit('/freecad/',1)[0]+'/'; W=__import__('os').environ.get('HEMY_CALCUL','/tmp/hemy-calcul')+'/'
 def rd(p): s=Part.Shape(); s.read(glob.glob(H+p,recursive=True)[0]); return s.Solids[0]
-J=rd('mount/step/**/A10 Saddle clamp.step'); O=rd('mount/step/**/A09 Saddle.step'); N=rd('upgrades/saddle/step/SD-01 Saddle.step')
+J=rd('hemy-v2.0/step/**/A10 Saddle clamp.step'); O=rd('hemy-v2.0/step/**/A09 Saddle.step'); N=rd('upgrades/saddle/step/SD-01 Saddle.step')
 def mors(xc,zc): s=J.copy(); s.transformShape(App.Matrix(1,0,0,xc, 0,0,-1,53, 0,1,0,zc, 0,0,0,1)); return s
 def coupe(s,L): b=Part.makeBox(L,60,60,V(0,0,-10)); return s.common(b).removeSplitter()
 bouch=Part.makeBox(19.2,12.2,6.2,V(36-9.6,40.0,26)).common(Part.makeBox(40,8.5,20,V(16,41.5,20))).fuse(Part.makeBox(19.2,3,.5,V(26.4,40.4,26)).common(Part.makeBox(1,1,1,V(200,0,0)))) if 0 else None

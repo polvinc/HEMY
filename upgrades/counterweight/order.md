@@ -24,7 +24,7 @@ No quote yet for any of them. First guess for the whole kit: 150 EUR, with the w
 1. Your telescope meets the [three conditions](README.md#three-conditions-first), and you know the weight you need and its position.
 2. There is room for the bar and the weight: see [Volume to keep free](use.md#volume-to-keep-free).
 3. With no telescope on the mount, look at the twelve M4 screws of the two main frames. Take out one screw at a time, measure it and put it back: 1.0 N·m at most for an M4x10.
-   - The six under main frame A must be **M4x10, each with a 0.8 mm M4 washer under its head**, as in [step 2 of the assembly guide](../../mount/assembly.md#step-2-mount-the-ra-reducer-on-main-frame-a). Without this washer, the tip of the screw touches the other screws in the cube.
+   - The six under main frame A must be **M4x10, each with a 0.8 mm M4 washer under its head**, as in [step 2 of the assembly guide](../../hemy-v2.0/assembly.md#step-2-mount-the-ra-reducer-on-main-frame-a). Without this washer, the tip of the screw touches the other screws in the cube.
    - The six of main frame B must be **M4x10 without a washer**: [how to reach them](build.md#check-the-six-screws-of-main-frame-b).
    - An M4x8 has only 2 to 3 mm of thread in its cube: put it back by hand, without force. Buy a new M4x10 for each M4x8, and the washers that are missing. Fit them before you put a telescope back on.
 4. Measure your plugs. The window accepts, according to the 3D model:

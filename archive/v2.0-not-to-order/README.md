@@ -1,6 +1,6 @@
 # Do not order these files
 
-The good files of the boards are on the [boards page](../../mount/order/3-boards.md).
+The good files of the boards are on the [boards page](../../hemy-v2.0/order/3-boards.md).
 
 | File | Board | Why it is here |
 |---|---|---|

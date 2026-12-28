@@ -3,7 +3,7 @@
 It uses the drawing engine of the Polar Base Light, as kit_drawings.py. Needs build123d 0.13.0.   python sealed_body_counterweight_drawing.py   (HEMY_DRAWINGS = other output folder). Never built, never tested."""
 import os, sys
 sys.dont_write_bytecode = True
-ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RACINE + "/upgrades/polar-base-light/cad"]
+ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RACINE + "/polar-base/cad"]
 import build123d as bd
 import codes, sheet
 from sheet import View, Sheet, iso, pdf
@@ -44,6 +44,6 @@ def sb28(s, engraved):
 if __name__ == "__main__":
     rd = lambda plus="": bd.import_step(os.path.join(RACINE, codes.publie("SB-28", plus))).solids()
     S, E = rd(" without text"), rd(); assert len(S) == len(E) == 1 and S[0].is_valid and E[0].is_valid; b = S[0].bounding_box(); assert max(abs(u - w) for u, w in zip((*b.min, *b.max), (-46, -27, 0, 46, 27, 16))) < 1e-3
-    L = sb28(S[0], E[0]); f = os.path.join(os.environ.get("HEMY_DRAWINGS") or os.path.join(RACINE, "upgrades/sealed-body/drawings"), codes.label("SB-28") + ".pdf"); bad = 0
+    L = sb28(S[0], E[0]); f = os.path.join(os.environ.get("HEMY_DRAWINGS") or os.path.join(RACINE, "hemy-v2.1/drawings"), codes.label("SB-28") + ".pdf"); bad = 0
     for q in L: q.place_tags(); r = q.check(); bad += len(r); print("SB-28", "clean" if not r else f"{len(r)} remarks"); [print("   ", w) for w in r]
     open(f, "wb").write(pdf(L)); sys.exit(1 if bad else 0)

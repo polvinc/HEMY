@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Names inside the STEP files of mount/step and upgrades/*/step: what a workshop or a CAD program shows.
+"""Names inside the STEP files of hemy-v2.0/step and upgrades/*/step: what a workshop or a CAD program shows.
 
   python3 tools/step_names.py           writes the right names. Run it after each export of a STEP file
   python3 tools/step_names.py --check   only says what is wrong
@@ -38,7 +38,7 @@ def wanted(path, names):
 
 def main():
     check = "--check" in sys.argv; wrong = 0
-    for top in ("mount/step", *(f"upgrades/{k}/step" for k in KITS)):
+    for top in ("hemy-v2.0/step", *(f"upgrades/{k}/step" for k in KITS)):
         for f in sorted(os.listdir(os.path.join(ROOT, top))):
             if not f.endswith(".step"): continue
             path = os.path.join(ROOT, top, f); text = open(path, "rb").read().decode("latin1")

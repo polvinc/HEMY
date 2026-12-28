@@ -1,5 +1,5 @@
 """Polar Base Light: its parts. PIECE=... freecadcmd base_light.py
-The dimensions come from upgrades/polar-base-light/cad/params.py, which stays the source of the order files. Each part has its own axes:
+The dimensions come from polar-base/cad/params.py, which stays the source of the order files. Each part has its own axes:
 PL-B01 fixed axes of the base: X east, Y toward the pole, Z up, origin on the azimuth axis, on the tripod.   PL-B02 the same, Z = 0 on its under side.
 PL-B03 lying flat, origin on the pivot: X toward the pole, Y up.   PL-B04 origin on the pivot: Y = n across the RA axis, Z = u along it.
 PL-B05 origin on the axis of its two cone screws, Z along the threaded rod.   PL-B06 origin in the middle of the bar.
@@ -136,7 +136,7 @@ def manchon(k,c,l,t):
 def p05(): manchon('p05','PL-P05',16.3,' · on the rod 111: stops the tilt before the tip of the rod reaches the tripod')
 def p16(): manchon('p16','PL-P16',12.2,' · motor kit, on the rod 104: stops the tilt before the altitude motor comes near the telescope')
 
-# ---- controller box of the motor kit, in its own axes: corner of the board E4 = origin, floor at z = 0. Dimensions: upgrades/polar-base-light/cad/controller_box.py
+# ---- controller box of the motor kit, in its own axes: corner of the board E4 = origin, floor at z = 0. Dimensions: polar-base/cad/controller_box.py
 W_,ZT_=2.4,34.; XI,YI=(-22,97.3),(-3,81); PO_=[(x,y) for x in(-18.75,94.05) for y in(-3+3.25,81-3.25)]; ZS=ZT_-2.5-6.5-.2
 def goutte(d,c):
     """round hole with a flat 45° roof: it prints without support"""

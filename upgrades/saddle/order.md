@@ -116,7 +116,7 @@ SD-03: nylon PA12, by SLS only, never filament. Please remove all the powder, al
 SD-05 and SD-06: nylon PA12, by SLS. Or PETG with filament: front face on the bed, 4 walls, 60 % infill or more, no support.
 ```
 
-**At JLC3DP** ([its rules](../../mount/order/2-printing.md#at-jlc3dp), read in December 2026):
+**At JLC3DP** ([its rules](../../hemy-v2.0/order/2-printing.md#at-jlc3dp), read in December 2026):
 
 | Parts | What to choose |
 |---|---|
@@ -169,9 +169,9 @@ The links go to the shop LCSC. They were opened on 25 December 2026. The stock w
 
 ### USB adapter PCB09
 
-1 piece. It joins the USB cable of the saddle to the main board. Reuse yours, or order a bare one with the **March 2025** file: it is with the [options of the mount](../../mount/order/3-boards.md#options), PCB09. A new one also needs a 2 × 2 pin header, 2.54 mm pitch: [C492419](https://www.lcsc.com/product-detail/C492419.html).
+1 piece. It joins the USB cable of the saddle to the main board. Reuse yours, or order a bare one with the **March 2025** file: it is with the [options of the mount](../../hemy-v2.0/order/3-boards.md#options), PCB09. A new one also needs a 2 × 2 pin header, 2.54 mm pitch: [C492419](https://www.lcsc.com/product-detail/C492419.html).
 
-An adapter made from the April 2025 file has **no ground**: check it with the multimeter, and repair it as in the [known issues](../../mount/wiring.md#known-issues-of-the-boards).
+An adapter made from the April 2025 file has **no ground**: check it with the multimeter, and repair it as in the [known issues](../../hemy-v2.0/wiring.md#known-issues-of-the-boards).
 
 ### Option: link board
 

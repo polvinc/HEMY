@@ -48,7 +48,7 @@ Each part of a kit or of the Polar Base Light is compared with its published STE
 | Script | What it does |
 |---|---|
 | `commerce.py` | Libraries of bought parts. They need the STEP files cut by `step_decoupe.py`, in `$HEMY_STEP` |
-| `base_light_export.py`, `base_light_library.py` | Polar Base Light: its bought parts, and the place of every part, from its Python model in `upgrades/polar-base-light/cad` |
+| `base_light_export.py`, `base_light_library.py` | Polar Base Light: its bought parts, and the place of every part, from its Python model in `polar-base/cad` |
 | `cables.py` | Makes the cables from `json/cables.json`. **It replaces the paths that you moved by hand in FreeCAD** |
 | `monter.py` | Makes a group or a complete file |
 | `couleurs.py`, `noms.py` | In a window: colours, clear names of the features, icons of the joints |
@@ -68,7 +68,7 @@ The positions and the formulas of `Settings` are in `monture.py`: `pose27`, `CAL
 
 ## After a change of the Polar Base Light
 
-Its dimensions are in `upgrades/polar-base-light/cad/params.py`, and the order files come from there. **FreeCAD does not read them by itself:** change `base_light.py` too, and `pose27` and `CALCUL27` in `monture.py` if an axis moves. Then:
+Its dimensions are in `polar-base/cad/params.py`, and the order files come from there. **FreeCAD does not read them by itself:** change `base_light.py` too, and `pose27` and `CALCUL27` in `monture.py` if an axis moves. Then:
 
 ```bash
 python3.12 base_light_export.py /tmp/light                             # needs build123d 0.13.0
@@ -84,4 +84,4 @@ Before December 2026 the kits had numbers, v2.1 to v2.6. Some short names still 
 
 ## PDF files
 
-`how-it-works/` writes [How it works](../../mount/how-it-works.pdf) and [Upgrades in pictures](../../upgrades/upgrades-in-pictures.pdf): see [its page](how-it-works/README.md).
+`how-it-works/` writes [How it works](../../hemy-v2.0/how-it-works.pdf) and [Upgrades in pictures](../../upgrades/upgrades-in-pictures.pdf): see [its page](how-it-works/README.md).

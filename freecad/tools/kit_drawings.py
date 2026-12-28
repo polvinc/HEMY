@@ -3,7 +3,7 @@
 They use the drawing engine of the Polar Base Light. Needs build123d 0.13.0.   python kit_drawings.py [PW-01 SD-01]   (HEMY_DRAWINGS = other output folder)"""
 import math, os, sys
 sys.dont_write_bytecode = True
-ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RACINE + "/upgrades/polar-base-light/cad"]
+ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RACINE + "/polar-base/cad"]
 import build123d as bd
 import codes, sheet
 from sheet import View, Sheet, iso, pdf

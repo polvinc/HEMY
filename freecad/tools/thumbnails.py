@@ -1,5 +1,5 @@
 """Run in a FreeCAD window (gui.sh thumbnails.py): one small picture per part, for the order pages.
-OUT=<root of the repository>: mount/pictures/parts/A01.png, upgrades/power/pictures/parts/PW-01.png... PARTS=PW-|SD-0 limits the numbers; FROM=1,1,1 changes the side."""
+OUT=<root of the repository>: hemy-v2.0/pictures/parts/A01.png, upgrades/power/pictures/parts/PW-01.png... PARTS=PW-|SD-0 limits the numbers; FROM=1,1,1 changes the side."""
 import FreeCAD as App, FreeCADGui as Gui, os, sys, traceback
 from PySide import QtCore, QtGui
 O=os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.environ['HEMY_OUTILS']; sys.path.insert(0,O); import codes

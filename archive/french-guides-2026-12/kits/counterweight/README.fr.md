@@ -12,7 +12,7 @@ Ce kit met un contrepoids de 5 kg au plus du côté opposé au télescope. Une 
 > **Conçu et calculé, jamais construit ni essayé.** Une plaque, quatre petites vis et une barre tiennent 5 kg en l'air, près de vos mains et de vos pieds. Avant d'utiliser ce kit, faites vérifier la conception et votre travail par une personne qualifiée.
 
 > [!WARNING]
-> **Ce kit n'augmente pas la charge que la monture peut porter.** La limite de la [page des kits](../README.fr.md) reste la première condition : **10,7 kg au plus à 48° de latitude, 9,8 kg à 43°**, tant que votre propre monture n'a pas réussi l'[essai du frein](../../../../mount/assembly.fr.md#etape-18). Ne montez jamais un télescope de plus de 15 kg : ce chiffre n'est lui-même qu'un objectif de conception. Si le contrepoids manque ou tombe, le frein AD doit encore tenir le télescope seul.
+> **Ce kit n'augmente pas la charge que la monture peut porter.** La limite de la [page des kits](../README.fr.md) reste la première condition : **10,7 kg au plus à 48° de latitude, 9,8 kg à 43°**, tant que votre propre monture n'a pas réussi l'[essai du frein](../../../../hemy-v2.0/assembly.fr.md#etape-18). Ne montez jamais un télescope de plus de 15 kg : ce chiffre n'est lui-même qu'un objectif de conception. Si le contrepoids manque ou tombe, le frein AD doit encore tenir le télescope seul.
 
 ## Ce qu'il fait, et ce qu'il ne fait pas
 
@@ -57,7 +57,7 @@ La plaque n'est pas la pièce la plus faible. Toutes ces valeurs sont calculées
 
 Donc : **ne soulevez jamais la monture par la barre, ne vous appuyez jamais dessus, et retirez le contrepoids avant de déplacer le trépied.**
 
-**Faut-il des plaques latérales plus épaisses ?** Non. D'après deux calculs, passer de 3 à 5 mm ne réduirait la flexion du châssis que de 3 à 16 %, et ne soulagerait pas les vis. Mais ces plaques doivent toujours être là : sans elles, le châssis plierait au moins 8 fois plus. S'il manque une plaque latérale, ou une seule des [28 vis du châssis](../../../../mount/assembly.fr.md#vis-du-chassis), ne montez **ni télescope ni contrepoids**.
+**Faut-il des plaques latérales plus épaisses ?** Non. D'après deux calculs, passer de 3 à 5 mm ne réduirait la flexion du châssis que de 3 à 16 %, et ne soulagerait pas les vis. Mais ces plaques doivent toujours être là : sans elles, le châssis plierait au moins 8 fois plus. S'il manque une plaque latérale, ou une seule des [28 vis du châssis](../../../../hemy-v2.0/assembly.fr.md#vis-du-chassis), ne montez **ni télescope ni contrepoids**.
 
 <a name="mon-telescope"></a>
 
@@ -77,7 +77,7 @@ Le télescope doit remplir les trois **sans** le contrepoids.
 
 Masses en kg, distances en cm.
 
-1. [Équilibrez le tube en DEC](../../../../mount/assembly.fr.md#equilibrage).
+1. [Équilibrez le tube en DEC](../../../../hemy-v2.0/assembly.fr.md#equilibrage).
 2. Pesez le télescope tel que vous l'utilisez : caméra, chercheur, anneaux et queue d'aronde compris.
 3. Mesurez la hauteur de son centre de gravité au-dessus de la platine, à partir de la face où repose la queue d'aronde. Sur une lunette, il est à peu près à la hauteur de l'axe du tube, un peu plus haut s'il y a du matériel dessus. En cas de doute, prenez le plus grand chiffre : 1 cm change le résultat.
 4. Calculez **T = masse du télescope × (hauteur + 7,85) + 7**. Avec la nouvelle platine, prenez 8,05 au lieu de 7,85.
@@ -149,7 +149,7 @@ Calculées pour la platine v2.0 et un contrepoids de 40 mm de large, arrondies 
 1. Votre télescope remplit les [trois conditions](#conditions), et vous connaissez le contrepoids qu'il vous faut et sa position.
 2. Il y a la place pour la barre et le contrepoids : voir [Volume à laisser libre](#volume).
 3. Sans télescope sur la monture, regardez les douze vis M4 des deux châssis principaux. Sortez une vis à la fois, mesurez-la et remettez-la : 1,0 N·m au plus pour une M4x10.
-   - Les six sous le châssis principal A doivent être des **M4x10, chacune avec une rondelle M4 de 0,8 mm sous sa tête**, comme à l'[étape 2 du guide de montage](../../../../mount/assembly.fr.md#etape-2). Sans cette rondelle, le bout de la vis touche les autres vis du cube.
+   - Les six sous le châssis principal A doivent être des **M4x10, chacune avec une rondelle M4 de 0,8 mm sous sa tête**, comme à l'[étape 2 du guide de montage](../../../../hemy-v2.0/assembly.fr.md#etape-2). Sans cette rondelle, le bout de la vis touche les autres vis du cube.
    - Les six du châssis principal B doivent être des **M4x10 sans rondelle** : [comment les atteindre](#vis-chassis-b).
    - Une M4x8 n'a que 2 à 3 mm de filetage dans son cube : remettez-la à la main, sans forcer. Achetez une M4x10 neuve pour chaque M4x8, et les rondelles qui manquent. Mettez-les avant de remonter un télescope.
 4. Mesurez vos fiches. D'après le modèle 3D, la fenêtre accepte :
@@ -264,7 +264,7 @@ Ces six M4x10 sont à l'extérieur du châssis principal B, derrière la platine
   | Kit Platine | **45° à gauche** (32 à 57°) | celle de droite, du côté de la poignée |
 
   Ces angles sont lus dans le modèle 3D. Si une tête reste derrière le bord de la platine, corrigez avec les boutons. N'entrez jamais la clé de travers.
-- **e.** Attendez que l'axe s'arrête. **La première fois, sortez chacune de ces vis, une à la fois, et mesurez-la : ce doit être une M4x10.** Une M4x8 n'a là que 2 mm de filetage : ne la serrez pas à 1,0 N·m, remplacez-la par une M4x10. Contrôlez ensuite les vis à **1,0 N·m**, comme l'explique le [tableau des 28 vis](../../../../mount/assembly.fr.md#vis-du-chassis). **Personne ne touche aux commandes tant qu'un outil ou un doigt est derrière la platine.** Comptez les têtes : il doit y en avoir six, bien à plat.
+- **e.** Attendez que l'axe s'arrête. **La première fois, sortez chacune de ces vis, une à la fois, et mesurez-la : ce doit être une M4x10.** Une M4x8 n'a là que 2 mm de filetage : ne la serrez pas à 1,0 N·m, remplacez-la par une M4x10. Contrôlez ensuite les vis à **1,0 N·m**, comme l'explique le [tableau des 28 vis](../../../../hemy-v2.0/assembly.fr.md#vis-du-chassis). **Personne ne touche aux commandes tant qu'un outil ou un doigt est derrière la platine.** Comptez les têtes : il doit y en avoir six, bien à plat.
 - **f.** Ramenez l'axe DEC en position home avec les boutons.
 - **g. Seulement avec le kit Alimentation :** une des six vis sous le châssis principal A est cachée par le petit boîtier du fusible F3. Si vous ne l'avez pas contrôlée en montant la nouvelle bride, tournez l'axe AD de 60 à 90° avec les boutons, pour que la platine penche **à droite**. Débranchez l'alimentation et les câbles, retirez la monture du trépied et contrôlez cette vis à 1,0 N·m. Remettez la monture sur le trépied et rebranchez-la. Ramenez ensuite l'axe AD en position home : étapes 3 à 6 de [Allumer](#allumer).
 
@@ -307,7 +307,7 @@ Ces six M4x10 sont à l'extérieur du châssis principal B, derrière la platine
    | 4 M4x6 | plaques latérales, du côté de la platine | 1,0 N·m |
    | 2 M4x6 | plaque supérieure, du côté de la platine | **0,7 N·m** : elles ne tiennent que sur 3 mm de filetage |
 
-   Ces couples sont calculés, pas essayés. Si le tournevis n'atteint pas une vis, prenez une clé Allen ordinaire, son bras court dans la vis, avec les forces données sous le tableau des [28 vis du châssis](../../../../mount/assembly.fr.md#vis-du-chassis). Avec le kit Alimentation, une des quatre M4x10 du côté de la platine est cachée. Ne la contrôlez pas ici, mais monture fermée, comme au [point g](#vis-chassis-b).
+   Ces couples sont calculés, pas essayés. Si le tournevis n'atteint pas une vis, prenez une clé Allen ordinaire, son bras court dans la vis, avec les forces données sous le tableau des [28 vis du châssis](../../../../hemy-v2.0/assembly.fr.md#vis-du-chassis). Avec le kit Alimentation, une des quatre M4x10 du côté de la platine est cachée. Ne la contrôlez pas ici, mais monture fermée, comme au [point g](#vis-chassis-b).
 
    Si vos plaques latérales ont des vis M3x6, regardez leurs têtes : elles doivent être bien à plat. Sinon, le bout de la vis bute sur la vis de la plaque supérieure, dans le petit cube, et elle ne serre rien. Raccourcissez-la de 1 mm ou mettez une M3x5.
 
@@ -390,7 +390,7 @@ Le télescope est déjà retiré, et le courant est coupé du côté de l'alimen
 L'interrupteur de la monture est derrière le contrepoids, et le frein AD s'ouvre pendant environ 1,5 s à la mise sous tension. Vous allumez donc à l'autre bout du câble d'alimentation.
 
 1. Avec un télescope, **tenez le tube maintenant, et jusqu'à la fin de cette liste** (sauf à l'étape 5) : l'axe DEC n'a pas de frein.
-2. Laissez l'interrupteur de la monture sur marche. Allumez **du côté de la batterie ou de l'alimentation**, jamais avec une main derrière le contrepoids. Choisissez une alimentation qui a son propre interrupteur. Si la vôtre n'en a pas, branchez le câble à ce bout-là, mais seulement avec une alimentation de 12 V : voir « No capacitor at the input » dans les [défauts connus des cartes](../../../../mount/wiring.md#known-issues-of-the-boards) (en anglais).
+2. Laissez l'interrupteur de la monture sur marche. Allumez **du côté de la batterie ou de l'alimentation**, jamais avec une main derrière le contrepoids. Choisissez une alimentation qui a son propre interrupteur. Si la vôtre n'en a pas, branchez le câble à ce bout-là, mais seulement avec une alimentation de 12 V : voir « No capacitor at the input » dans les [défauts connus des cartes](../../../../hemy-v2.0/wiring.md#known-issues-of-the-boards) (en anglais).
 3. Regardez la monture. La platine doit être en haut, sa rainure parallèle à l'axe AD. Avec le kit Alimentation, les deux traits de peinture doivent être l'un en face de l'autre. Le firmware ne voit pas un mouvement fait à la main ou pendant la mise sous tension.
 4. Attendez que la date et l'heure soient connues : avant, la monture refuse de bouger.
 5. Si un axe n'est pas à sa place, lancez le suivi : les moteurs tiennent alors les deux axes. **Lâchez le tube et la barre,** ramenez l'axe avec les boutons de direction, puis tenez de nouveau le tube.
@@ -414,12 +414,12 @@ Faites-le sans télescope, avec le contrepoids en place. Restez à côté de la 
 
 - [ ] Têtes des quatre vis à la profondeur notée, la cale de 0,4 mm passe partout sauf aux appuis
 - [ ] Frein-filet pris, puis essai de traction fait sur un établi, dans les deux sens : aucun claquement, aucun jour
-- [ ] Les [28 vis du châssis](../../../../mount/assembly.fr.md#vis-du-chassis) contrôlées et la barre resserrée après cet essai
+- [ ] Les [28 vis du châssis](../../../../hemy-v2.0/assembly.fr.md#vis-du-chassis) contrôlées et la barre resserrée après cet essai
 - [ ] Trait de peinture en travers de la barre et du bossage
 - [ ] Contrepoids entre deux colliers, distances mesurées depuis le bossage
 - [ ] Premier tour fait : la barre, le contrepoids et les câbles passent partout
 - [ ] Étiquette collée sur la plaque supérieure (A05)
-- [ ] Télescope seul en dessous de 20 N·m, et limite de masse ou [essai du frein](../../../../mount/assembly.fr.md#etape-18) respectés
+- [ ] Télescope seul en dessous de 20 N·m, et limite de masse ou [essai du frein](../../../../hemy-v2.0/assembly.fr.md#etape-18) respectés
 
 <a name="session"></a>
 
@@ -431,7 +431,7 @@ Faites-le sans télescope, avec le contrepoids en place. Restez à côté de la 
 2. Mettez **une jambe du trépied vers le pôle**, sous le contrepoids : au nord dans l'hémisphère nord, au sud dans l'hémisphère sud. Accrochez un sac lourd au trépied. En dessous de 30° de latitude, ajoutez une rallonge de colonne : le contrepoids passe près de cette jambe.
 3. Posez la monture sur le trépied, en position home, alimentation débranchée du côté de la batterie ou de l'alimentation. Si la monture n'est pas en position home, ramenez-la d'abord avec les moteurs, sans contrepoids ni télescope, puis débranchez de nouveau l'alimentation.
 4. Branchez et attachez les câbles, puis posez le collier intérieur, le contrepoids et le collier extérieur, [dans cet ordre](#ordre).
-5. Montez le télescope **en dernier**, juste après le contrepoids. [Équilibrez-le en DEC](../../../../mount/assembly.fr.md#equilibrage), courant coupé, puis revenez en position home.
+5. Montez le télescope **en dernier**, juste après le contrepoids. [Équilibrez-le en DEC](../../../../hemy-v2.0/assembly.fr.md#equilibrage), courant coupé, puis revenez en position home.
 6. **Tenez le tube.** Ensuite, allumez, réinitialisez la position home et lancez le suivi, [dans cet ordre](#allumer).
 7. Ne lâchez le tube que lorsque le suivi fonctionne, et avant de lancer un goto. **Ensuite, pas de main sur la barre, le contrepoids ou la tête du trépied quand l'axe AD tourne.** Rien ne détecte un contact, et le moteur peut pousser avec environ 200 N au bout de la barre (valeur calculée). Avec le kit Home, la course du contrepoids doit aussi être libre avant chaque homing.
 
@@ -445,7 +445,7 @@ Faites-le sans télescope, avec le contrepoids en place. Restez à côté de la 
 > [!CAUTION]
 > **Ne laissez jamais la monture avec le contrepoids et sans le télescope.** Sur un trépied léger dont la jambe est du mauvais côté, une poussée de côté d'environ 7 N au bout de la barre peut suffire à le faire basculer. C'est moins que le poids de 1 kg (calculé, pour un trépied supposé).
 
-**Après la première nuit,** retirez le télescope et le contrepoids, contrôlez les [28 vis du châssis](../../../../mount/assembly.fr.md#vis-du-chassis), celles de la plaque comprises, et resserrez la barre à 15 N·m, [jamais sur le trépied](#barre). Contrôlez de nouveau les 28 vis une fois par an.
+**Après la première nuit,** retirez le télescope et le contrepoids, contrôlez les [28 vis du châssis](../../../../hemy-v2.0/assembly.fr.md#vis-du-chassis), celles de la plaque comprises, et resserrez la barre à 15 N·m, [jamais sur le trépied](#barre). Contrôlez de nouveau les 28 vis une fois par an.
 
 <a name="panne"></a>
 
@@ -471,7 +471,7 @@ Faites-le sans télescope, avec le contrepoids en place. Restez à côté de la 
 
 1. Retirez le télescope, puis le contrepoids, [dans cet ordre](#retirer).
 2. Remplacez une barre tordue.
-3. Contrôlez les [28 vis du châssis](../../../../mount/assembly.fr.md#vis-du-chassis) et le jeu de l'axe AD. Vérifiez que toutes les plaques sont bien à plat.
+3. Contrôlez les [28 vis du châssis](../../../../hemy-v2.0/assembly.fr.md#vis-du-chassis) et le jeu de l'axe AD. Vérifiez que toutes les plaques sont bien à plat.
 4. S'il manque une vis, ou si un filetage est abîmé, ne montez **ni télescope ni contrepoids** avant la réparation.
 5. Refaites l'alignement polaire.
 

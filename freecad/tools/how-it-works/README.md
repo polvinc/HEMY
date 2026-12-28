@@ -1,6 +1,6 @@
 # The two PDF files in pictures: how to make them again
 
-These scripts make [How it works](../../../mount/how-it-works.pdf) (the mount v2.0 alone), [Upgrades in pictures](../../../upgrades/upgrades-in-pictures.pdf) (what nobody has built yet), and the pictures of the web pages: `v2-*.png` in `mount/pictures/how-it-works/`, `kit-*.png` and `all-kits.png` in `upgrades/pictures/`. The mount and the kits come from the FreeCAD models: when a part changes, run them again. The Polar Base Light is not in FreeCAD: its page uses the pictures of `upgrades/polar-base-light/pictures/`.
+These scripts make [How it works](../../../hemy-v2.0/how-it-works.pdf) (the mount v2.0 alone), [Upgrades in pictures](../../../upgrades/upgrades-in-pictures.pdf) (what nobody has built yet), and the pictures of the web pages: `v2-*.png` in `hemy-v2.0/pictures/how-it-works/`, `kit-*.png` and `all-kits.png` in `upgrades/pictures/`. The mount and the kits come from the FreeCAD models: when a part changes, run them again. The Polar Base Light is not in FreeCAD: its page uses the pictures of `polar-base/pictures/`.
 
 You need FreeCAD (see [`fc.sh`](../fc.sh) and [`gui.sh`](../gui.sh)), and Python 3 with `pip install pymupdf pillow scipy fonttools`.
 

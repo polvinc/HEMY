@@ -30,7 +30,7 @@ This kit replaces the output flange (A11), the part that joins the RA axis to th
 > <!-- same: payload -->
 > **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 >
-> A 15 kg telescope needs more torque than the best value calculated for the RA brake: it could swing down when the power is cut. See the [brake test](../../mount/assembly.md#step-18-test-the-brake-without-a-telescope).
+> A 15 kg telescope needs more torque than the best value calculated for the RA brake: it could swing down when the power is cut. See the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope).
 
 <!-- same: supply-kits -->
 **With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply: 19 V would go into your camera.
