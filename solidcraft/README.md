@@ -10,6 +10,7 @@ This folder lives next to the [FreeCAD one](../freecad/README.md) and does not r
 |---|---|---|
 | `HEMY v2.0 mount.scasm` | The mount, and nothing else | **Yes** |
 | `HEMY v2.0 mount with the 5 kits - NOT BUILT.scasm` | The mount with the five [upgrade kits](../upgrades/README.md) | No |
+| `HEMY v2.0 in the sealed body - NOT BUILT.scasm` | The mount in the sealed metal body, a study to stay outside all year, with the saddle of the Saddle kit and the flange of the Power kit | No |
 | `HEMY Polar Base Light - NOT BUILT.scasm` | The [Polar Base Light](../upgrades/polar-base-light/README.md) alone, with its motors, at latitude 48° | No |
 | `HEMY v2.0 mount with the 5 kits, on the Polar Base Light - NOT BUILT.scasm` | Everything together | No |
 
@@ -33,6 +34,7 @@ Keep the whole folder together, and do not move a file inside it: the assemblies
 
 Every part was compared with FreeCAD after each feature, and every assembly part by part: the same 245, 332, 124 and 453 parts, at the same places. What differs:
 
+- **Sealed body:** every part has the same volume as in FreeCAD, and the 640 solids are at the same places. The cables are not drawn. The connectors, the vent and the bent plugs have simple shapes with estimated depths. The reducers, one belt and a few chips of the main board are the parts that SolidCraft measures badly, as in the other files.
 - **Polar Base Light: it does not move here.** It is drawn at latitude 48° and azimuth 0. To set another latitude, use FreeCAD. The rods 91 and 111 have their files in `assemblies/polar-base-light/`.
 - `A10 Saddle clamp`: the fillet R2.1 comes before the 0.5 mm chamfer, because SolidCraft refuses the other order. Two short edges stay sharp. The volume is the same within 0.01 %.
 - `C10 Corner cube M4` and `PW-09 Wire guard`: where three chamfers meet, FreeCAD cuts a small triangle and SolidCraft makes a point.

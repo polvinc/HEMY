@@ -1,4 +1,4 @@
-"""Builds the assemblies from the same description as the FreeCAD ones (freecad/tools/monture.py): python3 assemble.py <v20|kits|light|all> [sub-assembly ...]
+"""Builds the assemblies from the same description as the FreeCAD ones (freecad/tools/monture.py): python3 assemble.py <v20|kits|light|all|sealed> [sub-assembly ...]
 A sub-assembly is a file of its own, all its parts fixed. The complete mount links the sub-assemblies and gives them their joints.
 The files keep links, not copies: change a part, open the assembly again, it follows."""
 import json, re, sys, os, subprocess, tempfile
@@ -19,6 +19,9 @@ def ortho(M):
     X=[[M[i][j] for i in range(3)] for j in range(3)]; dot=lambda a,b:sum(p*q for p,q in zip(a,b)); u=lambda a:[p/dot(a,a)**.5 for p in a]
     x=u(X[0]); y=[p-dot(X[1],x)*q for p,q in zip(X[1],x)]; y=u(y); z=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]]; return [[x[i],y[i],z[i],M[i][3]] for i in range(3)]
 POSE=m.pose27(48,0) if m.L27 else {}      # the Polar Base Light at latitude 48 deg, azimuth 0
+SEALED=os.path.join(HERE,'sealed.json')      # written by fc_sealed.py: the mount in the sealed body, as freecad/tools/sealed_body_assembly.py describes it
+if os.path.exists(SEALED):
+    J=json.load(open(SEALED)); S.update({k:v for k,v in J['groups'].items() if k not in S}); m.HAUT['sealed']=(J['name'],J['lines']); _file=m.fichier; m.fichier=lambda k:tuple(J['files'][k]) if k in J['files'] else _file(k)
 HIDDEN=('q8a','q8b')                          # the threaded rods for the other latitudes: each has its file, none is in the complete base at 48 deg
 class Asm:
     def __init__(s): s.cmd=[]; s.n={}; s.comp={}; s.g={}
@@ -64,7 +67,8 @@ def top(h,tmp):
     if 'RA' in role: a.run('joint.as_built',type='revolute',a=first('ground'),b=first('RA'),at=dict(occurrence=first('RA'),frame=dict(origin=at([0,0,0]),z=turn([0,0,1]),x=turn([1,0,0]))),name='RA',limits=[[-105,90]])
     if 'DEC' in role: a.run('joint.as_built',type='revolute',a=first('RA'),b=first('DEC'),at=dict(occurrence=first('DEC'),frame=dict(origin=at([0,0,70]),z=turn([1,0,0]),x=turn([0,1,0]))),name='DEC',limits=[[-180,180]])
     a.run('joint.list'); return write(a,os.path.join(ROOT,m.codes.simple(name)+'.scasm'),tmp,LIRE[h])
-LIRE=dict(light='NOT BUILT: the Polar Base Light with its motors, drawn at latitude 48 deg and azimuth 0. Nothing moves in this file: to set another latitude, use the FreeCAD file.',
+LIRE=dict(sealed='NOT BUILT: the mount v2.0 in the sealed metal body, with the saddle of the Saddle kit and the flange of the Power kit, each with a collar for its V-ring. A study: drawn and checked in 3D, nobody has built or tested it. The cables are not drawn. To see the inside, hide a line Sealed body - door.',
+ light='NOT BUILT: the Polar Base Light with its motors, drawn at latitude 48 deg and azimuth 0. Nothing moves in this file: to set another latitude, use the FreeCAD file.',
  all='NOT BUILT: the mount with the five upgrade kits, on the Polar Base Light at latitude 48 deg. RA and DEC turn; the base does not move in this file.',
  kits='NOT BUILT: the mount with the five upgrade kits. The kits are designed and calculated, nobody has built them. The three lines Mount v2.0 hold the parts of v2.0 that stay.',v20='The mount alone, without any kit. It has been built. Home position: telescope at the pole. RA = Z, DEC = X at 70 mm. RA limits of the firmware: -105 to +90 deg.')
 if __name__=='__main__':

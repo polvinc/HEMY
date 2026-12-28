@@ -20,6 +20,8 @@ KNOWN={'A10':(1e-4,1e-3,'the fillet R2.1 is made before the 0.5 mm chamfer: Soli
        'PW-09':(1e-4,2e-4,'the chamfers meet in a point at the corners; FreeCAD cuts a small triangle there'),
        'PL-P04':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.004 % apart'),
        'PW-04':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.008 % apart')}
+RESERVED={'floor':'floor_height'}                # names of FreeCAD that are functions in SolidCraft
+SEALED={'SB-09':(.93,.93,.90),**{f'SB-{i}':(.80,.70,.52) for i in range(12,19)}}   # sealed body: natural aluminium, except the window and the 3D prints (freecad/tools/sealed_body_assembly.py)
 PIECES={'Pocket 30 - bottom of the letters, Ø63.2':9}   # a tool in several pieces: how many there are when this feature comes
 MOVE={('A10','Fillet R2.1 - edges'):('Chamfer 0.5 mm - edges',[[-11.420486,-1.35,27.0]])}
 class Part:
@@ -31,7 +33,7 @@ class Part:
         """expression of FreeCAD -> expression of SolidCraft"""
         def ref(m):
             o,p=m[1],m[2]
-            if s.J.get('varset') and o in s.J['varset']: return p
+            if s.J.get('varset') and o in s.J['varset']: return RESERVED.get(p,p)
             f=s.feat.get(o)
             if f and p=='Length': return '('+s.size(f,'Length')+')'
             raise ValueError(f'unknown name in {e}')
@@ -356,7 +358,7 @@ class Part:
     def build(s,B):
         for d in s.J.get('dims',[]):
             u='mm' if 'Length' in d['unit'] else 'deg' if 'Angle' in d['unit'] else ''; e=s.expr(d['e'].replace('Dimensions.','')) if d['e'] else num(d['value'])+(' '+u if u else '')
-            s.run('parameters.add',name=d['name'],expression=e,unit=u,**(dict(comment=d['doc']) if d['doc'] else {}))
+            s.run('parameters.add',name=RESERVED.get(d['name'],d['name']),expression=e,unit=u,**(dict(comment=d['doc']) if d['doc'] else {}))
         # an expression of the table may name an entry that comes later in the list
         P=[c for c in s.cmd if c['command']=='parameters.add']; names=[c['params']['name'] for c in P]; done=[]
         while P:
@@ -372,10 +374,10 @@ def looks(s,B,code):
     """material and colour, the same colours as in FreeCAD (freecad/tools/monture.py)"""
     import monture as m
     n=B['label']; t=B['note'] or ''; c=next((q[2] for k,q in m.P20.items() if k==code),None) or next((c for f,c in m.PK.values() if os.path.basename(f).startswith(code+' ')),None) or dict(A05b='plaque',A13='mobile').get(code,'v27c' if code.startswith('PL-P') else 'v27')
-    w=next((w for x,w in (('PETG',('PETG',1.27)),('6061',('Aluminium 6061-T6',2.70)),('luminium',('Aluminium',2.70)),('ASA',('ASA',1.07)),('PA12',('PA12, sintered',1.01)),('Polyester',('Polyester',1.38))) if x in t),None)
+    w=next((w for x,w in (('7075-T6 only',('Aluminium 7075-T6',2.81)),('PETG',('PETG',1.27)),('6061',('Aluminium 6061-T6',2.70)),('luminium',('Aluminium',2.70)),('ASA',('ASA',1.07)),('PA12',('PA12, sintered',1.01)),('Polycarbonate',('Polycarbonate, UV grade',1.20)),('Polyester',('Polyester',1.38))) if x in t.replace('never PETG','')),None)
     if w: s.run('material.create',name=w[0],density_g_cm3=w[1]); s.run('material.assign',bodies=[n],material=w[0])
     else: s.warn.append('no material written in FreeCAD: '+t[:60])
-    s.run('appearance.assign',bodies=[n],color='#%02x%02x%02x'%tuple(round(255*x) for x in m.C[c]))
+    s.run('appearance.assign',bodies=[n],color='#%02x%02x%02x'%tuple(round(255*x) for x in (SEALED.get(code,(.80,.82,.84)) if code.startswith('SB-') else m.C[c])))
 def convert(f,tmp):
     J=json.load(open(f)); n=os.path.basename(f)[:-5]; B=J['bodies'][0]; s=Part(J); log=[]
     try: s.build(B)
