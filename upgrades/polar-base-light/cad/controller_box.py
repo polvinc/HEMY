@@ -474,7 +474,7 @@ def free_width(face):
             r = r[(s > -1e-6) & (s < 1 + 1e-6)]
             if (r > 0).any() and (r < 0).any():
                 ways.append(r[r > 0].min() - r[r < 0].max())
-        worst = max(worst, min(ways))
+        worst = max(worst, min(ways, default=0.0))      # none: a point between a round edge and its chord
     return worst
 
 
