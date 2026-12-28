@@ -55,6 +55,8 @@ White ASA only: in the sun, a black hood would pass 80 °C (calculated).
 | WX-09 | 3 | Gauge | ASA, white | 22.8 × 14 × 2.2 | A tool. Any plastic | [STEP](step/WX-09%20Gauge.step?raw=true), [STL](stl/WX-09%20Gauge.stl?raw=true) |
 | WX-10 | 1 | Foot plug | ASA, white | 16.9 × 9.2 × 12.2 |  | [STEP](step/WX-10%20Foot%20plug.step?raw=true), [STL](stl/WX-10%20Foot%20plug.stl?raw=true) |
 
+**For a mount that you have not made yet,** there is another study: the [sealed body](../sealed-body/README.md), an all-metal case with the saddle and the inlet of the Saddle and Power kits. It costs more, and it needs no hood.
+
 ## More
 
 - The study, in French: [`engineering/weather-kit.fr.md`](../../engineering/weather-kit.fr.md). The detailed reports, in English: [`engineering/weather-kit`](../../engineering/weather-kit/README.md).

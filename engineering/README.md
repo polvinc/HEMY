@@ -20,7 +20,7 @@
 | [`notes.fr.md`](notes.fr.md) | The model of the mount, its results and its limits |
 | [`improvements.fr.md`](improvements.fr.md) | Ideas: safety, cost, performance |
 | [`electronics-audit.fr.md`](electronics-audit.fr.md) | Check of all the boards |
-| [`weather-kit.fr.md`](weather-kit.fr.md), [`weather-kit/`](weather-kit/README.md) | Study of a kit to leave the mount in the rain and follow satellites, December 2026. The reports of the folder are in English |
+| [`weather-kit.fr.md`](weather-kit.fr.md), [`weather-kit/`](weather-kit/README.md) | Study of a kit to leave the mount in the rain and follow satellites, and of a sealed metal body, December 2026. The reports of the folder are in English |
 | [`hemy_model.py`](hemy_model.py), [`out/`](out) | The model in Python, and its curves |
 | [`kstars-patches/`](kstars-patches/README.md) | Corrections for INDI and KStars, in English, for developers. HEMY works without them |
 

@@ -47,6 +47,7 @@ PRODUCTS = {
     "upgrades/counterweight": "HEMY-Counterweight-kit_NOT-TESTED",
     "upgrades/polar-base-light": "HEMY-Polar-Base-Light_NOT-TESTED",
     "upgrades/weather": "HEMY-Weather-kit_NOT-TESTED",
+    "upgrades/sealed-body": "HEMY-Sealed-body_NOT-TESTED",
 }
 FIRMWARE = ("mount/firmware/OnStepX", "mount/firmware/SmartWebServer")
 # label of a file in the column Files: end of its name, words of which one must be in its name
@@ -264,7 +265,7 @@ class Product:
             problem(page, n, f"{ref}: this file is of another part: {source}")
 
     def rules(self, page, n, ref):
-        kit = re.match(r"(PW|SD|QT|HM|CW|PB|PL)\b", ref)
+        kit = re.match(r"(PW|SD|QT|HM|CW|PB|PL|WX|SB)\b", ref)
         if self.folder == "mount" and kit:
             problem(page, n, f"{ref} belongs to an upgrade: it must not be on an order page of the mount")
         if self.folder != "mount" and re.fullmatch(r"[AB]\d+b?", ref):

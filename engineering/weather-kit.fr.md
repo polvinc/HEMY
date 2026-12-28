@@ -25,6 +25,8 @@
 - les réducteurs ont déjà un joint sur leur arbre creux, vu en photo ;
 - le frein AD se ferme seul quand le courant est coupé.
 
+**Depuis le 28 décembre, il y a aussi un corps métallique étanche,** pour une monture pas encore fabriquée : partie 11.
+
 **Ce qui reste à prouver :** la mécanique, le joint de DEC d'abord (partie 9). **Ce qui reste à écrire :** le logiciel (partie 4) et le guide de montage.
 
 ## 2. Par où l'eau entre aujourd'hui
@@ -173,11 +175,53 @@ Une soirée. Platine en place pour la première mesure et pour l'effort sur DEC,
 
 **Point faible à dire franchement :** pour des satellites seulement, un SatNOGS ou un Discovery Drive coûte moins cher. HEMY est intéressante pour celui qui veut les deux usages.
 
-## 11. Fichiers
+## 11. La suite : un corps métallique étanche
+
+Ton idée du 28 décembre : au moment de **fabriquer** une HEMY, remplacer les six plaques par quelque chose de plus solide, tout en métal avec des joints. **Tout est dessiné, calculé et contrôlé en 3D. Rien n'est fabriqué ni essayé.**
+
+![Le corps étanche fermé](../upgrades/sealed-body/pictures/closed.png)
+
+**Le principe :** un anneau de quatre plaques épaisses, qui s'emboîtent l'une dans l'autre, et deux portes identiques. Plus de cubes d'angle. Un joint torique à chaque porte, un joint V-ring sur chaque axe. La platine et l'embase sont celles des kits Platine et Alimentation, avec une collerette en plus pour le joint. Les moteurs, les réducteurs, le frein, les courroies et la carte ne changent pas.
+
+| | Monture v2.0 | Corps étanche |
+|---|---|---|
+| Taille de la boîte | 106 × 104 × 122 mm | 130 × 112 × 129 mm |
+| Boîte, platine et embase (calculé) | 1,17 kg | 1,93 kg |
+| Flexion de la boîte avec 10,7 kg de télescope (calculé) | 36 à 59″ | 25 à 37″ |
+| Paroi en plein soleil à 35 °C (calculé) | environ 65 °C | environ 52 °C, anodisé naturel neuf |
+| Sept pièces en métal, hors taxe et hors port | environ 183 € pour les pièces remplacées | **331,47 €**, lus chez JLCCNC le 28 décembre |
+
+**Le surcoût, pour une monture pas encore faite :** environ 150 € d'usinage, hors taxe et hors port. Les 183 € viennent de deux sources : A09 et A11 lus le même jour (107,83 €), les six plaques d'après ta liste de 2025 (80 $). Il faut ajouter les joints, le bouton et les prises : 60 à 75 € environ, plus la poignée, la visserie et le mastic, dont le prix n'a pas été lu.
+
+**Points forts :**
+
+- presque toute l'étanchéité se fait une seule fois, à l'établi, entre des faces usinées. Ensuite, on ouvre les portes autant qu'on veut ;
+- environ 1,5 fois plus rigide que la boîte actuelle, dans le calcul ;
+- des plaques simples à usiner, sans ajustement serré : la boîte seule coûte 169,81 € hors taxe ;
+- l'entrée XT60, ses fusibles et les prises de la platine sont compris ;
+- si de l'eau entre quand même, deux trous en bas la laissent sortir.
+
+**Face au capot imprimé :** le capot reste la réponse la moins chère pour une v2.0 déjà construite, et il écarte l'eau des joints. Le corps en métal la laisse couler dessus : chaque joint doit donc être bon. En échange, il s'ouvre sans couper de mastic (16 vis par porte) et peut se contrôler à sec, avec du savon et un peu de pression.
+
+**Ce qu'il faut savoir :**
+
+- **C'est la chaleur qui limite le courant.** En attendant l'essai d'une heure, portes fermées : 5 A à la platine la nuit, 3,5 A au soleil jusqu'à 20 °C environ dehors, 2 A au-delà (calculé). Les fils et les fusibles, eux, sont prévus pour 7,5 A.
+- **La platine SB-10 se fait en 7075-T6 seulement.**
+- La limite de poids du télescope ne change pas.
+- La prise XT60, la boîte du fusible F3 et le tiroir de la platine restent hors de la partie étanche : graisse et bouchons.
+- **Avant de commander la plaque arrière SB-04,** il faut avoir en main le bouton et le cordon USB-C, pour percer aux bons diamètres.
+
+**Ordre conseillé :** acheter un V-ring, le bouton et le cordon USB-C, les mesurer, faire un seul exemplaire, puis la même douche qu'en partie 9, avec le papier pesé.
+
+Tout est dans [`upgrades/sealed-body`](../upgrades/sealed-body/README.md) : présentation, commande, montage en 37 étapes.
+
+## 12. Fichiers
 
 | | |
 |---|---|
 | Kit : pièces à imprimer (STEP, STL), images | [`upgrades/weather`](../upgrades/weather/README.md) |
+| Corps métallique étanche : pièces, plans, commande, montage | [`upgrades/sealed-body`](../upgrades/sealed-body/README.md) |
+| Monture dans le corps étanche, FreeCAD | `freecad/HEMY v2.0 in the sealed body - NOT BUILT.FCStd` |
 | Monture complète avec le kit, FreeCAD | `freecad/HEMY v2.0 mount with the Weather kit - NOT BUILT.FCStd` |
 | Script des pièces, ordre de montage en 14 étapes, règles | [`freecad/tools/kit_weather.py`](../freecad/tools/kit_weather.py) |
 | Études détaillées, calculs, prototype du programme | [`engineering/weather-kit`](weather-kit/README.md) |

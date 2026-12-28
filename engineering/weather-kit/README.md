@@ -1,6 +1,6 @@
 # Weather kit: the studies behind it
 
-Summary, in French: [`weather-kit.fr.md`](../weather-kit.fr.md). Parts and pictures: [`upgrades/weather`](../../upgrades/weather/README.md).
+Summary, in French: [`weather-kit.fr.md`](../weather-kit.fr.md). Parts and pictures: [`upgrades/weather`](../../upgrades/weather/README.md). The metal body that came out of this study: [`upgrades/sealed-body`](../../upgrades/sealed-body/README.md).
 
 **Nothing here was built or tested.** Each report says how a figure is known: measured in the 3D model, calculated, simulated, read on a page, or estimated. The reports are working papers of 27 and 28 December 2026: they name scripts that are not all kept here.
 
