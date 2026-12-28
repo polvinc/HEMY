@@ -13,7 +13,7 @@ OWN = {"SN74AHCT125N": box("SN74AHCT125N", left=[(2, "1A", "input"), (1, "~{1OE}
                           datasheet="https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf", descr="Four buffers, 5 V supply, inputs that accept 3.3 V levels, no diode from the inputs to the supply, DIP-14"),
        "AO4485": box("AO4485", left=[(1, "S", "passive"), (2, "S", "passive"), (3, "S", "passive"), (4, "G", "input")], right=[(5, "D", "passive"), (6, "D", "passive"), (7, "D", "passive"), (8, "D", "passive")], w=12.7, ref="Q",
                      datasheet="https://www.aosmd.com/res/datasheets/AO4485.pdf", descr="P-channel MOSFET, 40 V, 10 A, 20 mohm at 4.5 V, gate 20 V at most, SO-8")}
-s = Sheet(NAME, "Link board of HEMY v2.1 (sealed body)", "B", "2026-12-28",
+s = Sheet(NAME, "Link board of HEMY v2.1 (sealed body)", "C", "2026-12-28",
           ["PROTOTYPE: never made, never tested. Calculated only.", "Plugs into U13, IN1 and H1 of the main board PCB01."], paper="A3", extra={NAME: OWN})
 CG = "Connector_Generic"
 
@@ -94,6 +94,8 @@ x, y = s.pin("U1", 2); s.wire(b, (86.36, b[1]), (x, b[1])) if abs(b[1] - y) < 0.
 s.place("Device", "R", "R3", "22k", 83.82, 160.02, 0, f"{NAME}:R_Axial_P7.62", {"LCSC": "C119354"}, refat=(87.63, 158.75), valat=(87.63, 161.29))
 s.power("+5V", *s.pin("R3", 1)); s.wire(("R3", 2), (83.82, 170.18))
 s.place("Device", "D_Zener", "D2", "BZT52C5V1", 91.44, 181.61, 270, f"{NAME}:D_SOD-123", {"LCSC": "C2117"}, refat=(95.25, 180.34), valat=(95.25, 182.88))
+s.place("Device", "R", "R7", "39k", 83.82, 181.61, 0, "Resistor_SMD:R_1206_3216Metric", {"LCSC": "C18008"}, refat=(78.74, 180.34), valat=(78.74, 182.88))
+s.wire(("R7", 1), (83.82, 170.18)); s.power("GND", *s.pin("R7", 2))
 s.wire(("D2", 1), (91.44, 170.18)); s.power("GND", *s.pin("D2", 2))
 for pins, dx, net, rot in (((1, 5, 9, 12), -5.08, "GND", 0), ((4, 10, 13), -10.16, "+5V", 180)):       # gate 1 always on; unused gates: inputs to ground, outputs off
     P = [s.pin("U1", p) for p in pins]
@@ -103,7 +105,7 @@ for p in (6, 8, 11): s.nc("U1", p)
 out("RX_H1", "U1", 3, 7.62); rail("+5V", "U1", 14, 7.62, 270); rail("GND", "U1", 7, 7.62, 90)
 s.place("Device", "C", "C3", "100nF 50V", 170.18, 187.96, 0, "Capacitor_SMD:C_1206_3216Metric", {"LCSC": "C24497"}, refat=(173.99, 186.69), valat=(173.99, 189.23)); s.power("+5V", *s.pin("C3", 1)); s.power("GND", *s.pin("C3", 2))
 s.text("J5: wires of the base, through the RA axis\n1  TXD, mount to base\n2  RXD, base to mount\nNo ground wire: the reference is the thick\nblack 12 V wire. A thin ground wire would\ncarry the current of the mount if the black\nwire came loose.", 15.24, 185.42)
-s.text("U1 lifts 3.3 V to 5 V: the divider of the main board (1.5k and 3k) would\nleave only 2.2 V of 3.3 V, and the Teensy asks for 2.31 V.\nIts inputs feed nothing back into a mount that is switched off.\nR3: an open wire reads as silence. R1 and R2 limit the current of a fault,\nand D2 holds the input of U1 at 5 V if 12 V touches the wire.", 111.76, 134.62)
+s.text("U1 lifts 3.3 V to 5 V: the divider of the main board (1.5k and 3k) would\nleave only 2.2 V of 3.3 V, and the Teensy asks for 2.31 V.\nIts inputs feed nothing back into a mount that is switched off.\nR3 and R7: an open wire reads as silence, and the base never sees\nmore than 3.3 V on it. R1 and R2 limit the current of a fault,\nand D2 holds the input of U1 at 5 V if 12 V touches the wire.", 111.76, 134.62)
 
 # ---- 4. H1 and home sensors
 s.frame(231.14, 124.46, 406.4, 226.06, "4. Plug into H1 of the main board, and home sensors")

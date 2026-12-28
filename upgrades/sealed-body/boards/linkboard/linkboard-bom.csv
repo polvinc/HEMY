@@ -13,6 +13,7 @@ U1,1,SN74AHCT125N,Texas Instruments,SN74AHCT125N,DIP-14,C354152,front,0.746,1,28
 "R1,R2",2,1k,CCO,MF1/4W-1K 1% T,1/4 W through hole,C119324,front,0.011,50,82050,https://www.lcsc.com/product-detail/C119324.html,Any 1/4 W resistor with a body of 6.5 mm at most
 R3,1,22k,CCO,MF1/4W-22K 1% T,1/4 W through hole,C119354,front,0.011,50,3950,https://www.lcsc.com/product-detail/C119354.html,Any 1/4 W resistor with a body of 6.5 mm at most
 "R4,R5,R6",3,10k,UNI-ROYAL,1206W4F1002T5E,1206,C17902,front,0.0055,100,218500,https://www.lcsc.com/product-detail/C17902.html,"Gate of Q1, lamp of the button. R6 of 1k makes the lamp brighter"
+R7,1,39k,UNI-ROYAL,1206W4F3902T5E,1206,C18008,front,,100,32278,https://www.lcsc.com/product-detail/C18008.html,"With R3: 3.2 V at rest on the wire from the base, never 5 V. Price not read"
 C1,1,100uF 35V,Rubycon,35ZLH100MEFC6.3X11,6.3 x 11 mm through hole,C109392,back,0.065,10,170680,https://www.lcsc.com/product-detail/C109392.html,"Electrolytic, lies flat on the board. No larger: 6.3 x 11.5 mm at most. White band = minus"
 C2,1,10uF 50V,TDK,CGA5L1X7R1H106KT0Y0N,1206,C531431,back,0.657,1,10304,https://www.lcsc.com/product-detail/C531431.html,Ceramic X7R
 C3,1,100nF 50V,Samsung,CL31B104KBCNNNC,1206,C24497,back,0.015,20,462180,https://www.lcsc.com/product-detail/C24497.html,Ceramic X7R

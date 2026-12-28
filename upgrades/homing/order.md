@@ -31,8 +31,8 @@ No quote yet. Rough budget: 60 to 90 EUR, mostly printing, board assembly and sh
 <!-- zip: 2-printing -->
 | | Ref | Qty | Part | Material | Size, mm | How to print | Files |
 |---|---|---|---|---|---|---|---|
-| <img src="pictures/parts/HM-01.png" width="110" alt="RA flag"> | HM-01 | 1 | RA flag | MJF PA12, black or grey | 25.8 x 22.3 x 3.4 | **MJF only.** The one with the **smaller hole** | [STL](stl/HM-01%20RA%20flag.stl?raw=true), [STEP](step/HM-01%20RA%20flag.step?raw=true) |
-| <img src="pictures/parts/HM-02.png" width="110" alt="DEC flag"> | HM-02 | 1 | DEC flag | MJF PA12, black or grey | 25.8 x 22.3 x 3.4 | **MJF only.** The one with the larger hole | [STL](stl/HM-02%20DEC%20flag.stl?raw=true), [STEP](step/HM-02%20DEC%20flag.step?raw=true) |
+| <img src="pictures/parts/HM-01.png" width="110" alt="RA flag"> | HM-01 | 1 | RA flag | MJF PA12, black or grey | 25.8 x 22.3 x 3.5 | **MJF only.** The one with the **smaller hole** | [STL](stl/HM-01%20RA%20flag.stl?raw=true), [STEP](step/HM-01%20RA%20flag.step?raw=true) |
+| <img src="pictures/parts/HM-02.png" width="110" alt="DEC flag"> | HM-02 | 1 | DEC flag | MJF PA12, black or grey | 25.8 x 22.3 x 3.5 | **MJF only.** The one with the larger hole | [STL](stl/HM-02%20DEC%20flag.stl?raw=true), [STEP](step/HM-02%20DEC%20flag.step?raw=true) |
 | <img src="pictures/parts/HM-03.png" width="110" alt="RA sensor bracket"> | HM-03 | 1 | RA sensor bracket | MJF PA12, or SLS PA12 | 31.4 x 25.9 x 7.4 | - | [STL](stl/HM-03%20RA%20sensor%20bracket.stl?raw=true), [STEP](step/HM-03%20RA%20sensor%20bracket.step?raw=true) |
 | <img src="pictures/parts/HM-04.png" width="110" alt="DEC sensor bracket"> | HM-04 | 1 | DEC sensor bracket | MJF PA12, or SLS PA12 | 32.1 x 26.6 x 7.4 | - | [STL](stl/HM-04%20DEC%20sensor%20bracket.stl?raw=true), [STEP](step/HM-04%20DEC%20sensor%20bracket.step?raw=true) |
 | <img src="pictures/parts/HM-05.png" width="110" alt="Clamp bar"> | HM-05 | **2** | Clamp bar | MJF PA12, or SLS PA12 | 5.3 x 13.8 x 7.4 | One per axis | [STL](stl/HM-05%20Clamp%20bar.stl?raw=true), [STEP](step/HM-05%20Clamp%20bar.step?raw=true) |

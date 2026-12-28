@@ -56,7 +56,7 @@ def selle():
     p.cut('end of the two bores, over the seat',PL((0,FLAT,0),(0,1,0),(-1,0,0)),two(lambda s:(rond(CL,(m*s,a))&rect(30,20,(m*s,a+10)))+rect(2*o,1.45,(m*s,a-.725))+rond(2*q,(m*s-o,a))+rond(2*q,(m*s+o,a))+fente((m*s,v-5),(m*s,a),8.4)),FLAT-25.5,why='Down to the wall of the Vixen seat, end mill 6 mm. Under the clamp two flats stay, level with the seat: the seat is 3.5 longer there, as on v2.0, and keeps the clamp from turning. The slot in the middle is for the spring; the two corners go 1.5 under the seat, so that the round edges of the clamp never touch')
     p.chanfrein('front edge of the flats',entre(plan('y',FLAT),plan('z',S)),.5,4,why='The clamp comes back on its flat by itself after it was pulled out')
     p.trous('two M6 knobs',PL((0,25.5,0),(0,1,0),(-1,0,0)),two(lambda s:(m*s,v-5)),filet='M6',h=20,filet_h=17,fond='Angled',why='Ordinary M6 thread, as on v2.0')
-    p.pad('collar of the V-ring',XY(FRAME+LIP),rond(SEAT)-rond(BORE),-FRAME-LIP,why='Seat of 79 for the V-ring V-80A (78 to 83 allowed), 0.3 clear of the output ring (64.0). Lower edge 2.7 from the frame: over the highest heads of the M3 screws. The flat back is the shoulder of the V-ring, 8.5 from the frame')
+    p.pad('collar of the V-ring',XY(FRAME+LIP),rond(SEAT)-rond(BORE),-FRAME-LIP,why='Seat of 79 for the V-ring V-80A (78 to 83 allowed), 0.3 clear of the output ring (64.0). Lower edge 2.7 from the frame: over the highest heads of the M3 screws. The heel of the V-ring is nearer: 0.38 from the button heads of the reducer (measured in 3D). The flat back is the shoulder of the V-ring, 8.5 from the frame')
     p.chanfrein('entry of the V-ring',entre(plan('z',FRAME+LIP),cyl(SEAT/2)),.5,1,why='The V-ring slides on without a cut'); livre(p,'SB-10')
 
 def tube_dec():

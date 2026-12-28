@@ -4,7 +4,7 @@ Axes: SB-01 to SB-05 are drawn in the axes of the mount (RA = Z, foot at -Z; DEC
 SB-09: Z = outward, 0 on the top plate. PLACE puts the parts on the mount.
 SB-17, printed cradle of the fuse board F1 / F2: in the axes of the mount too.
 SB-19, printed cover round a V-ring, the same part twice (DEC and RA), four screws each: Z = away from the body, 0 on the face of SB-01 or SB-02.
-The other parts have their own scripts: sealed_body_saddle.py (SB-10, SB-18, SB-21 to SB-23), sealed_body_flange.py (SB-11, SB-13), sealed_body_pulley.py (SB-24), sealed_body_wifi.py (SB-25, SB-29) and sealed_body_counterweight.py (SB-28). They come from the saddle SD-01 and the flange PW-01 of the kits, with a collar for the V-ring.
+The other parts have their own scripts: sealed_body_saddle.py (SB-10, SB-18, SB-21 to SB-23), sealed_body_flange.py (SB-11, SB-13, SB-30), sealed_body_pulley.py (SB-24), sealed_body_wifi.py (SB-25, SB-29) and sealed_body_counterweight.py (SB-28). They come from the saddle SD-01 and the flange PW-01 of the kits, with a collar for the V-ring.
 The Power kit and the Saddle kit are part of the sealed body: kits() lists what stays as it is in the kits, and where.
 SB-06 (electronics panel), SB-07 (seal carrier) and SB-08 (shaft plug) of the first issue are gone."""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -36,14 +36,14 @@ COVERD=[(y,DEC+x) for x,y in COVER]                                      # the s
 FB=(-14.0,-49.5,98.0); CRADLE=[(FB[0]-6,-44.5),(FB[0]+48,-46.5)]         # corner of the fuse board (x, y) and underside of its cradle; two screws of the cradle, in the top plate. 10 further forward than before: the heat sink of the RA driver now stands at x 40.6 to 52.7, y -21.4 to -12.4, z 93.9 to 102.9
 GPS=(20.0,-22.5); GPS_S,GPS_D=46.0,17.6; GPS_DZ=2.0; WT=4.0; GPS_O=41.0             # window: centre, side, place of its screws, WT its thickness; how much higher the antenna stands than in the mount v2.0, GPS_O the middle diameter of its O-ring groove
 _h=math.sqrt(48**2-35**2); HANDLES=[(-8-_h,-35),(-8+_h,35)]             # 96 between holes, in the diagonal: it passes 6 from the centre of mass (calculated, without cables). 4 further forward than before: the body is shorter at the back
-SHELF_DEC,SHELF_RA=8.5,9.5                                              # width of the V-ring once fitted (9.0 +/-1.2 allowed). Wider on RA: less friction
+SHELF_DEC,SHELF_RA=8.5,8.5                                              # width of the V-ring once fitted (9.0 +/-1.2 allowed), the same on both axes. The heel of the ring then passes 0.38 from the button heads of the reducer screws, on RA and on DEC (measured in 3D)
 M3=[(37,0),(32.043,18.5),(18.5,32.043),(0,37),(-18.5,32.043),(-32.043,18.5),(-32.043,-18.5),(-18.5,-32.043),(18.5,-32.043),(32.043,-18.5)]       # ten screws of a reducer, on Ø74
 M3D=[(0,107),(18.5,102.043),(32.043,88.5),(32.043,51.5),(18.5,37.957),(-18.5,37.957),(-32.043,51.5),(-37,70),(-32.043,88.5),(-18.5,102.043)]
 ALU='6061-T6, 3-axis milling'
 _ra=App.Placement(V(),App.Rotation(V(1,0,0),180)); _door2=App.Placement(V(X0+X1,0,0),App.Rotation(V(0,0,1),180))
 _sad=App.Placement(App.Matrix(0,0,-1,-62.5, 0,1,0,0, 1,0,0,70)); _foot=App.Placement(V(0,0,-8.5),App.Rotation(V(0,1,0),180))       # from the axes of the saddle and of the flange to those of the mount
 PLACE={'SB-05':[('+Y','body',App.Placement()),('-Y','body',_door2)],'SB-09':[('','body',App.Placement(V(GPS[0],GPS[1],H),App.Rotation()))],
-       **{c:[('','saddle',_sad)] for c in('SB-10','SB-18','SB-21','SB-22','SB-23')},**{c:[('','foot',_foot)] for c in('SB-11','SB-13')},
+       **{c:[('','saddle',_sad)] for c in('SB-10','SB-18','SB-21','SB-22','SB-23')},**{c:[('','foot',_foot)] for c in('SB-11','SB-13','SB-30')},
        'SB-24':[('RA','body',App.Placement(V(0,0,33.5),App.Rotation())),('DEC','body',App.Placement(App.Matrix(0,0,1,-20.5, 0,-1,0,0, 1,0,0,70)))],**{c:[('','body',App.Placement())] for c in('SB-25','SB-29')},'SB-28':[('','body',App.Placement(App.Matrix(0,0,1,X1, 1,0,0,0, 0,1,0,60)))],'SB-19':[('DEC','body',App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70))),('RA','body',_ra*App.Placement(V(),App.Rotation(V(0,0,1),180)))]}      # SB-19 is used twice; on RA turned by half a turn: its drains toward the rear plate, the low side at home
 
 def livre(p,c):
@@ -139,8 +139,8 @@ def fenetre():
 def berceau():
     """above the RA motor, under the top plate, fuses toward the door -Y. The tray is the one of PW-07: same two square nuts"""
     p=Piece('SB-17','Printed ASA, never PETG (it gets hot) · flat side down, no support but under the two ears · 4 perimeters'); U,Q,Z=FB; zb=Z+3.2; bx=lambda x0,x1,y0,y1:bte(x0,x1,y0,y1); h=zb-Z; W=(U-1.6,U+43.6,Q-1.6,Q+40.6)
-    p.pad('floor',XY(Z),bx(*W),.8,why='Insulates the solder side of the board from the RA motor, 6 below')
-    p.pad('rim that carries the board',XY(Z),bx(*W)-bx(U+1.2,U+40.8,Q+1.2,Q+39.2),h,why='Leaves 2.4 for the solder tails: cut them to 2.1 at most')
+    p.pad('floor',XY(Z),bx(*W),1.2,why='Insulates the solder side of the board from the RA motor, 6 below. 1.2 thick: with 0.8 on such a wide face a printing service warned of a risk')
+    p.pad('rim that carries the board',XY(Z),bx(*W)-bx(U+1.2,U+40.8,Q+1.2,Q+39.2),h,why='Leaves 2.0 for the solder tails: cut them to 1.7 at most')
     p.pad('two screw posts',XY(Z),[bx(U+a-3.9,U+a+3.9,Q+b-3.9,Q+b+3.9) for a,b in POSTS_FB],h,why='As PW-07')
     p.pad('low walls',XY(Z),bx(*W)-bx(U-.2,U+42.2,Q-3,Q+39.2),h+1.6,why='Flush with the board: the wires leave over the wall on the -X side')
     p.pad('front wall',XY(Z),bx(U-1.6,U+43,Q-1.6,Q-.2),h+1.6,why='The whole front edge of the board pushes on it when a fuse is pulled. It stops 1 under the fuses')
@@ -157,7 +157,7 @@ def berceau():
     p.pad('third support',XY(Z),poly([(U-1.6,Q+31),(U-.2,Q+31),(U-.2,Q+39.2),(U+3,Q+39.2),(U+3,Q+40.6),(U-1.6,Q+40.6)]),H-T-.1-Z,why='Stops 0.1 under the rib of the top plate, between its two pockets')
     p.pad('end of the third support',XY(Z),bx(U-1.6,U-.2,Q+31,Q+37),H-T+4-.1-Z,why='Stops 0.1 under the floor of the pocket of the top plate, 0.7 beside its rib: it takes the push when a fuse goes in')
     p.cut('room for the head and the screwdriver',XY(H-T-5),rond(6.8,CRADLE[0]),H-T-5-Z,why='The screw goes in straight from below: the pillar is hollowed 1.3 there'); p.cut('two screws M3x10',XY(H-T),rep(rond(3.4),CRADLE),5)
-    p.cut('four drains',XY(Z),rep(rond(4),[(U+8,-46.2),(U+37.5,-46.2),(U+17,-12.6),(U+31,-12.6)]),.8,up=True,why='One near each corner of the floor, 2.8 or more from the solder joints. Without them up to 3.4 mL would stand under the 12 V')
+    p.cut('four drains',XY(Z),rep(rond(4),[(U+8,-46.2),(U+37.5,-46.2),(U+17,-12.6),(U+31,-12.6)]),1.2,up=True,why='One near each corner of the floor, 2.8 or more from the solder joints. Without them up to 3.4 mL would stand under the 12 V')
     p.cut('seats of the M3 square nuts',XY(Z),rep(rect(5.8,5.8),[(U+a,Q+b) for a,b in POSTS_FB]),2.4,up=True,why='DIN 562 nuts (5.5 at most), fitted from below; the web stays between the nut and the board'); p.cut('two M3x4 screws of the board',XY(zb),rep(rond(3.4),[(U+a,Q+b) for a,b in POSTS_FB]),h)
     p.texte('names of the fuses',PL((0,Q-1.6,Z),(0,-1,0),(1,0,0)),[('F1 10 A',2.2,(U+14,.5)),('F2 5 A',2.2,(U+32,.5))],.3,why='Seen by the door -Y. F1 = saddle, F2 = mount'); livre(p,'SB-17')
 T3=[(1,0),(-.5,3**.5/2),(-.5,-3**.5/2)]                                                             # the three set screws of a hollow shaft
@@ -199,7 +199,7 @@ def achetes():
     add('SB O-ring 6 x 1',tour([(3.25,0),(4.45,0),(3.25,-1.2)]),'EPDM, under the nut of the Wi-Fi socket. Drawn squeezed in its cone',noir,[ax('body',(X1,SMA[0],SMA[1]),X)])
     add('SB Washer 6.4 x 12',an(3.25,6,1.0),'A2, on the O-ring of the Wi-Fi socket',inox,[ax('body',(X1,SMA[0],SMA[1]),X)])
     for n,w,pl,b_ in(('RA',SHELF_RA,_ra,'foot'),('DEC',SHELF_DEC,dec,'saddle')):
-        add(f'SB V-ring V-80A {n}',tour([(39.5,w),(45.5,w),(45.5,w-3.9),(41.5,w-4.75),(41.1,2.9),(41.05,2.45),(41.4,2.1),(46.25,.45),(45.9,0),(39.5,1.25)]),f'NBR or FKM, drawn fitted on 79 with a width of {w:g} (9.0 +/-1.2 allowed). See WX Bought parts for the source',noir,[(b_,pl)])
+        add(f'SB V-ring V-80A {n}',tour([(39.5,w),(45.5,w),(45.5,w-3.9),(41.5,w-4.75),(41.1,2.9),(41.05,2.45),(41.4,2.1),(46.25,.45),(45.9,0),(39.5,1.25)]),f'NBR or FKM, drawn fitted on 79 with a width of {w:g} (9.0 +/-1.2 allowed). Its heel passes 0.38 from the button heads of the reducer screws (measured in 3D). See WX Bought parts for the source',noir,[(b_,pl)])
     SAD12=[(25.679,8.343),(21.843,15.870),(15.870,21.843),(8.343,25.679),(-8.343,25.679),(-15.870,21.843),(-21.843,15.870),(-25.679,8.343),(-25.679,-8.343),(-21.843,-15.870),(21.843,-15.870),(25.679,-8.343)]
     add('SB Screw M3x25',cy(1.5,25,-25).fuse(cy(2.75,3)).removeSplitter(),'Socket head, class 12.9. 14 pieces: 12 for the saddle SB-10 on the DEC reducer, 2 for the drawer SB-21 and its lid SB-22',noir,[ax('saddle',(-70,y,DEC+x),(-1,0,0)) for x,y in SAD12]+[ax('saddle',(-87.7,-41.5,DEC+x),(-1,0,0)) for x in(-29.2,29.2)])
     add('SB Screw M3x10 countersunk',cy(1.5,8.3,-10).fuse(Part.makeCone(1.5,3.2,1.7,V(0,0,-1.7))).removeSplitter(),'ISO 10642, A2. 3 pieces: they hold the cap SB-23 and the tube SB-18 on the saddle',inox,[ax('saddle',(-76.8,y,DEC+x),(-1,0,0)) for x,y in((27,0),(0,27),(-27,0))])
@@ -212,7 +212,7 @@ def achetes():
     import sealed_body_connectors                                                                 # push button APEM and Wi-Fi module, shapes from the data sheet and from the picture of the maker
     for q in sealed_body_connectors.bought(): add(*q)
     add('SB Vent M12x1.5',hexa(16,6).fuse(cy(6,8,-8)).removeSplitter(),'Membrane vent with its O-ring, in the rear plate, under the counterweight support. Delock 60480: thread 8 long, IP67 / 68 (page of the maker). Head ESTIMATED: hexagon 16, 6 high; 21 across at most',noir,[ax('body',(X1,VENT[0],VENT[1]),X)])
-    import sealed_body_flange                                                                     # what is bought for the housing SB-13: GX12-4, fuse holder, fuse 3 A, two M3x10
+    import sealed_body_flange                                                                     # what is bought for the housing SB-13 and the ring SB-30: GX12-4, fuse holder, fuse 3 A, two M3x10, three M3x5 and their washers
     for q in sealed_body_flange.bought(): add(*q)
     import sealed_body_counterweight                                                              # the four M6x16 of the support SB-28
     for q in sealed_body_counterweight.bought(): add(*q)

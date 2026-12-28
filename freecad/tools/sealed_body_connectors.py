@@ -63,6 +63,11 @@ LIST = [
     ('GPS antenna C17', 'lead', 'to JP1', 1, 'lead of the antenna', 'U.FL plug', '', 'coax 1.13', 'yes'),
     ('housing SB-13', 'inlet', '12 V supply', 2, 'Amass XT60E1-M', 'Amass XT60H-F', 'soldered', '14 AWG', 'yes'),
     ('housing SB-13', 'base', 'Polar Base Light', 4, 'GX12-4 socket, male pins', 'GX12-4 plug', 'soldered', '22 and 26 AWG', 'yes'),
+    ('base, board ERB V2.0', 'GEAR', 'azimuth motor of the base', 4, 'JST B4B-XH-A', 'JST XHP-4', 'SXH-001T-P0.6', '24 AWG of the lead, cut to 0.40 m', 'yes'),
+    ('base, board ERB V2.0', 'SELECTOR', 'altitude motor of the base', 4, 'JST B4B-XH-A', 'JST XHP-4', 'SXH-001T-P0.6', '24 AWG of the lead, cut to 0.20 m', 'yes'),
+    ('base, board ERB V2.0', '24V and GND', 'cable of the mount, + through the main switch', 4, 'green socket of the board, 3.5 pitch', 'green plug of the board: 24V next to the wall of the cables, then GND, two contacts free', 'screws', '24 AWG', 'yes'),
+    ('base, board ERB V2.0', 'GPIO 4 and 5', 'RXD and TXD of the mount', 2, 'pins 2.54', 'socket strip 1 x 2, 8.5 high, wires soldered, heat-shrink tube', 'soldered', '24 AWG', 'yes'),
+    ('base, motors 17HS15-1504S-X1', 'socket at the back', 'to GEAR and SELECTOR', 6, 'socket of the motor, 16 wide, 4 of 6 contacts used', 'plug of the lead that comes with the motor, drawn as JST PHR-6 (assumed)', 'fitted', '24 AWG', 'yes'),
 ]
 HEAD = ('Where', 'Name', 'For', 'Contacts', 'On the board or on the part', 'On the cable', 'Contact', 'Wire', 'In 3D')
 def write_list():
@@ -175,6 +180,25 @@ PLUGS = [
     ('brake', 'in-line JST PALR-02VF + PAP-02V-S', inline(2), _P((-16.0, 45.4, 55.7), (0, 0, 1), (1, 0, 0)), 'PAL'),
     ('gps', 'U.FL plug on JP1', ufl(), _P((54.5, -1.25, 62.47), (0, 0, -1), (1, 0, 0)), 'U.FL'), ('wifi', 'U.FL plug on the module', ufl(), _P((wifi.X1 - wifi.MT - 2.4, wifi.YC - wifi.MW / 2 + 5.14, wifi.ZT - .11 - wifi.ML + 7.23), (0, -1, 0), (1, 0, 0)), 'U.FL'),
     ('usb_b', 'cable tie 2.5 on the link board', tie(), App.Placement(), ''), ('ribbon', 'plug of H2, pins 5 and 6 cut', ribbon_plug(), _P((45.66, 2.73, 59.42), (0, 0, 1), (1, 0, 0)), ''), ('ribbon', 'holes 5 and 6 of H2 plugged', key_plugs(), _P((45.66, 2.73, 59.42), (0, 0, 1), (1, 0, 0)), '')]
+# ---- leads of the two motors of the Polar Base Light, in the axes of the base at 48 degrees, azimuth 0. The motors and the board are in polar_base_erb.py
+def _base():
+    import polar_base_erb as erb, monture as m
+    G = lambda g: App.Placement(App.Matrix(*[v for r in m.pose27(48, 0)[g] for v in r], 0, 0, 0, 1)); L = []; hz = -14.0      # hz: the ties, from the face of the motor. The plug ends at -26
+    def loop(P, z0, z1, t):      # flat ring of the thickness t outside the polygon P
+        f = Part.Face(Part.makePolygon([V(x, y, z0) for x, y in P + P[:1]])); return Part.Face(f.OuterWire.makeOffset2D(t, 2)).cut(f).Faces[0].extrude(V(0, 0, z1 - z0))
+    sleeve = lambda x: Part.makeCylinder(2.65, 12, V(x, 34.2, 18.3), V(0, 1, 0)).cut(Part.makeCylinder(1.95, 14, V(x, 33.2, 18.3), V(0, 1, 0)))
+    for key, g, name, mot, xc, south in (('base_az', 'qm2', 'azimuth', 'GEAR', 38.0, 0), ('base_alt', 'qm1', 'altitude', 'SELECTOR', 26.0, 1.15)):
+        M = G(g) * erb.MOTORS[g]; e = 21.2
+        L += [(key, f'plug of the {name} motor, 6 ways', plug('PH', 6), M * _P((24.3, 5, -26), (0, -1, 0), (0, 0, -1)), 'PH'), (key, f'{mot} plug JST XHP-4', plug('XH', 4), erb.PLACE * _P((erb.b.MOT[mot] + 3.75, 32.63, 17.5), (-1, 0, 0), (0, 0, -1)), 'XH')]
+        ring = loop([(-e, e), (e, e), (26.25, 2.3), (26.25, -2.3), (e, -e - south), (-e, -e - south)], hz - 1.8, hz + 1.8, 1.2); head = box(-e - 6.2, -e - 1.1, -3, 3, hz - 2.6, hz + 2.6) if south else box(-3, 3, e + 1.1, e + 6.2, hz - 2.6, hz + 2.6)
+        L.append((key, f'cable tie 3.6 round the {name} motor', clean([(one(ring, head), BLACK)]), M, ''))
+        L.append((key, f'sleeve of the {name} lead in its notch', clean([(sleeve(xc), BLACK)]), erb.PLACE, ''))
+    M = G('qm1') * erb.MOTORS['qm1']; r = lambda y0, y1, w, x: box(-x, x, y0, y1, hz - w, hz + w)      # small tie, behind the altitude motor: round the tie of this motor and the azimuth lead
+    L.append(('base_az', 'cable tie 2.5 behind the altitude motor', clean([(one(r(-28.65, -21.2, 3.1, 1.25).cut(r(-27.55, -22.3, 2.0, 3)), box(-2.4, 2.4, -27.5, -23.4, hz + 3.0, hz + 7.0)), BLACK)]), M, ''))
+    tube = lambda l, p, u: Part.makeCylinder(1.1, l, V(*p), V(*u)).cut(Part.makeCylinder(.75, l + 2, V(*p) - V(*u), V(*u)))      # heat-shrink tubes on the soldered ends of the cable of the mount, in the axes of the box
+    L += [('base', 'heat-shrink tube ' + n, clean([(tube(l, p, u), BLACK)]), erb.PLACE, '') for n, l, p, u in (('on the main switch, from the cable', 2.4, (24.8, 17.4, 14.7), (0, 1, 0)), ('on the main switch, to the green plug', 2.4, (20.1, 17.4, 14.7), (0, 1, 0)),
+          ('on the socket strip, GPIO 4', 2.4, (63.15, 8.23, 20.0), (-1, 0, 0)), ('on the socket strip, GPIO 5', 1.5, (67.02, 6.93, 20.0), (0, -1, 0)))]; return L
+PLUGS += _base()
 def bought():
     """push button and Wi-Fi module, in the axes of the mount, ready for add(*q) of sealed_body.achetes(): name, shape, note, colour, [(moves with, place)]"""
     c = lambda O: Part.makeCompound([s for s, _ in O])

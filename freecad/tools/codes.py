@@ -26,6 +26,7 @@ PIECES.update({'SB-24':'Main pulley 70 teeth PA12'})      # HEMY v2.1, printed, 
 PIECES.update({'SB-25':'Wi-Fi bracket'})      # HEMY v2.1, printed: holds the Wi-Fi module on the rear plate
 PIECES.update({'SB-28':'Counterweight support'})      # HEMY v2.1, machined: carries the bar of the Counterweight kit, in place of CW-01
 PIECES.update({'SB-29':'Wi-Fi clamp'})      # HEMY v2.1, printed: presses the Wi-Fi module on SB-25, under its lower screw
+PIECES.update({'SB-30':'Flange ring'})      # HEMY v2.1, printed: round the metal disc of the flange SB-11, roof of the housing SB-13
 PIECES.update({'PL-P17':'Controller box ERB','PL-P18':'Controller back plate ERB'})      # Polar Base Light with HEMY v2.1: box of the board FYSETC ERB V2.0, on the east cheek
 KITS['SB']=('29','sealed-body','Sealed body')
 ONSHAPE={'A01': 'Main frame A', 'A02': 'Main frame B', 'A03': 'Lateral A', 'A04': 'Lateral B', 'A05': 'Top plate', 'A05b': 'Top plate without antennas', 'A06': 'Bottom plate', 'A07': 'Brake support', 'A08': 'Motor Support', 'A09': 'Dovetail', 'A10': 'Dovetail Fix', 'A11': 'Output DC base', 'A12': 'Pulley 70Ts CNC', 'A13': 'SWB-003-shaft coupling', 'B01': 'I3D - Dovetail PCB cover', 'B02': 'I3D - GPS cover', 'B03': 'I3D - Antenna Support', 'C10': 'Cube M4 12x12x12'}      # names of the v2.0 parts in Onshape, used by parts.py, pulley.py and noms.py

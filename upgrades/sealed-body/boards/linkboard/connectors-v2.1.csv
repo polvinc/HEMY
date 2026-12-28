@@ -44,3 +44,8 @@ rear plate SB-04,button,to J6,4,"APEM IRR1S422L0G, two lugs, two leads of the la
 GPS antenna C17,lead,to JP1,1,lead of the antenna,U.FL plug,,coax 1.13,yes
 housing SB-13,inlet,12 V supply,2,Amass XT60E1-M,Amass XT60H-F,soldered,14 AWG,yes
 housing SB-13,base,Polar Base Light,4,"GX12-4 socket, male pins",GX12-4 plug,soldered,22 and 26 AWG,yes
+"base, board ERB V2.0",GEAR,azimuth motor of the base,4,JST B4B-XH-A,JST XHP-4,SXH-001T-P0.6,"24 AWG of the lead, cut to 0.40 m",yes
+"base, board ERB V2.0",SELECTOR,altitude motor of the base,4,JST B4B-XH-A,JST XHP-4,SXH-001T-P0.6,"24 AWG of the lead, cut to 0.20 m",yes
+"base, board ERB V2.0",24V and GND,"cable of the mount, + through the main switch",4,"green socket of the board, 3.5 pitch","green plug of the board: 24V next to the wall of the cables, then GND, two contacts free",screws,24 AWG,yes
+"base, board ERB V2.0",GPIO 4 and 5,RXD and TXD of the mount,2,pins 2.54,"socket strip 1 x 2, 8.5 high, wires soldered, heat-shrink tube",soldered,24 AWG,yes
+"base, motors 17HS15-1504S-X1",socket at the back,to GEAR and SELECTOR,6,"socket of the motor, 16 wide, 4 of 6 contacts used","plug of the lead that comes with the motor, drawn as JST PHR-6 (assumed)",fitted,24 AWG,yes

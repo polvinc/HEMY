@@ -1,13 +1,14 @@
 """Homing kit: home sensors. Local axes of each pulley: z = 0 on its outer face, x from the axis to the sensor. PIECE=... freecadcmd kit_homing.py"""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kitlib import *
+NUMBER={n:c for c,n in codes.PIECES.items() if c.startswith('HM-')}      # name of a part of this kit -> its number
 CALE=.6; TIGE_RA,TIGE_DEC=16.0,16.4
 def drapeau(nom,titre,tube,fente,cote):
-    p=Piece(codes.par_nom('homing',nom),'Black sintered PA12 · placed on the end of the cable tube'); T=p.cote('tube_diameter',tube,'Outer diameter of the cable tube'); al=T+.3; Z=3.1
-    p.pad('hub',XY(.8),[rond(18.8),rond(al)],3.2,why='Bore 0.3 mm wider than the tube: the three ribs do the clamping')
-    p.chanfrein('edge of the hub',entre(plan('z',4),cyl(9.4)),.25,1)
-    demi=Contour((rond(25.8)&rect(60,30,(0,15*cote))).f.cut(rond(tube+1).face())); p.pad('half disc of the sensor',XY(Z),demi,.8,why='Its straight edge, on the axis of the sensor, is the home position: it stays sharp')
-    p.chanfrein('round edge of the disc',entre(plan('z',3.9),cyl(12.9)),.3,1,why='Edge broken on the side of the wires, so that it does not wear them')
+    p=Piece(NUMBER[nom],'Black sintered PA12 · placed on the end of the cable tube'); T=p.cote('tube_diameter',tube,'Outer diameter of the cable tube'); al=T+.3; Z=3.1
+    p.pad('hub',XY(.8),[rond(18.8),rond(al)],3.3,why='Bore 0.3 mm wider than the tube: the three ribs do the clamping')
+    p.chanfrein('edge of the hub',entre(plan('z',4.1),cyl(9.4)),.25,1)
+    demi=Contour((rond(25.8)&rect(60,30,(0,15*cote))).f.cut(rond(tube+1).face())); p.pad('half disc of the sensor',XY(Z),demi,1.0,why='1.0 thick: with 0.8 a printing service warned of a risk. Its straight edge, on the axis of the sensor, is the home position: it stays sharp')
+    p.chanfrein('round edge of the disc',entre(plan('z',4.1),cyl(12.9)),.2,1,why='Edge broken on the side of the wires, so that it does not wear them')
     r=tube/2; c=lambda a,d:(d*math.cos(math.radians(a)),d*math.sin(math.radians(a)))
     p.pad('tab',XY(CALE),rect(1.4,1.5,c(fente,r-.1),turn=fente),3.4,why='It goes into the notch of the cable tube: only one position is possible')
     p.pad('three clamping ribs',XY(1.4),[rect(.75,1,c(fente+k,r+.225),turn=fente+k) for k in(60,160,300)],2.6,why='0.15 mm of clamping on the radius; none facing the second notch of the DEC tube')
@@ -18,7 +19,7 @@ def tourne(point,pivot,deg):
     a=math.radians(deg); x,y=point[0]-pivot[0],point[1]-pivot[1]; return (pivot[0]+x*math.cos(a)-y*math.sin(a),pivot[1]+x*math.sin(a)+y*math.cos(a))
 E_AD=(16.33,42.09); E_DEC=tourne((10.88,42.11),(9.58,35.74),-4.07)
 def support(nom,titre,a,e,bras):
-    p=Piece(codes.par_nom('homing',nom),'Sintered PA12 · clamped on a brass spacer by the clamp bar'); sx,sy=e; t=math.radians(a); X,Y=(math.cos(t),-math.sin(t),0),(math.sin(t),math.cos(t),0)
+    p=Piece(NUMBER[nom],'Sintered PA12 · clamped on a brass spacer by the clamp bar'); sx,sy=e; t=math.radians(a); X,Y=(math.cos(t),-math.sin(t),0),(math.sin(t),math.cos(t),0)
     haut=p.cote('height',8,'Top of the bracket, above the pulley'); W=lambda z:PL((0,0,z),(0,0,1),X)                      # drawing axes = axes of the mount
     at=lambda x:PL((X[0]*x,X[1]*x,0),(-X[0],-X[1],0),(-Y[0],-Y[1],0)); S=lambda y:(-(sy+y),4.2)                                 # planes across the clamp screws, seen from the heads
     k='Drawn in the axes of the mount'

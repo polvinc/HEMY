@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Prototype: never made, never tested.** Everything here was calculated or checked on the files and on the 3D model.
 
-One board that takes the loose wires away. It is for HEMY v2.1 only: the link board of the Saddle and Homing kits of v2.0 is another board. It stands on two 11 mm spacers in front of the main board and plugs into `U13` (USB), `IN1` (12 V) and `H1` (home sensors and serial link). It also switches the 12 V of the mount for the push button. Of its 25 parts, 15 go through the board; the others are large enough for an iron.
+One board that takes the loose wires away. It is for HEMY v2.1 only: the link board of the Saddle and Homing kits of v2.0 is another board. It stands on two 11 mm spacers in front of the main board and plugs into `U13` (USB), `IN1` (12 V) and `H1` (home sensors and serial link). It also switches the 12 V of the mount for the push button. Of its 26 parts, 15 go through the board; the others are large enough for an iron.
 
 <img src="linkboard-back.png" width="720" alt="Back of the board, the side of the main board: J9 and J8 on the left, J3 and J1 at the top, J5, J4, J6 and J7 on the right edge, J2 and the key pin K1 beside the capacitor C1">
 <img src="linkboard-front.png" width="720" alt="Front of the board, the side of the motors: U1, the resistors, Q1, D1, RT1 and the solder joints of the connectors">
@@ -27,7 +27,6 @@ J1, J2 and J3 have the numbers of `U13`, `IN1` and `H1` on the main board. All t
 - **J6 and J7 are of the same family.** The 2-contact plug in the 3-contact connector would only meet two resistors: nothing burns, and the mount stays off.
 - **J8 and J9 are not the same,** and that matters: with its sensor swapped, "home" turns an axis by 161°. But the small SH plugs at the two sensors are the same. **Mark the two leads RA and DEC,** and before the first homing, pass a card in each sensor by hand and read which axis answers.
 - **The shield of the USB cable never touches its ground wire** in the plug of J4.
-- **RXD rests at about 5 V, through 23 kΩ (R3 and R2), when nothing drives it.** The ERB V2.0 board of the Polar Base Light is made for 3.3 V. Proposed, not decided and not tried: solder **39 kΩ between contacts 2 (ground) and 4 (RXD) of the GX12 socket** in the housing SB-13. RXD then rests at 3.1 V, and U1 still reads it as 1 (calculated: 3.2 V, it asks for 2.0). The board does not change. Do not connect the base before this is settled.
 - **J5 has no ground.** The thick black 12 V wire is the reference. A thin ground wire would carry the current of the whole mount if the black one came loose.
 
 ## Push button
@@ -42,7 +41,7 @@ Its contact is made for 100 mA. The mount takes up to 3 A, so **the button does 
 
 ## Order
 
-2 layers, 1.6 mm, 81.6 × 60.4 mm, copper 1 oz, smallest hole 0.3 mm, revision B: send [linkboard-gerbers.zip](linkboard-gerbers.zip). Parts: [linkboard-bom.csv](linkboard-bom.csv), with links, prices and stocks read on 28 December 2026.
+2 layers, 1.6 mm, 81.6 × 60.4 mm, copper 1 oz, smallest hole 0.3 mm, revision C: send [linkboard-gerbers.zip](linkboard-gerbers.zip). Parts: [linkboard-bom.csv](linkboard-bom.csv), with links, prices and stocks read on 28 December 2026.
 
 ## Solder it
 
@@ -54,7 +53,7 @@ Its contact is made for 100 mA. The mount takes up to 3 A, so **the button does 
 
 **Then the link board,** in this order. Cut every tail to 1 mm.
 
-4. On the front: **Q1**, its dot at the corner of the board, then **R4, R5, R6** (10k), **C4** (1 µF), **RT1**, **D1**. On the back: **C2** (10 µF), **C3** (100 nF), **D2**. The bands of D1 and D2 are on the side of the white line.
+4. On the front: **Q1**, its dot at the corner of the board, then **R4, R5, R6** (10k), **R7** (39k), **C4** (1 µF), **RT1**, **D1**. On the back: **C2** (10 µF), **C3** (100 nF), **D2**. The bands of D1 and D2 are on the side of the white line.
 5. **R1, R2** (1k), **R3** (22k), then **U1**, flat on the board, notch at the top. **No socket for U1:** there is no room for one.
 6. **J4 to J9**, on the back. The tails of J6 and J7 are 0.65 mm from the brake: 1 mm long at most, never more.
 7. **C1**, flat on the board, + in the square pad. Cut its tails to **0.5 mm**: the brake is about 1 mm in front of them. Polyimide tape on them.
@@ -89,7 +88,7 @@ Its contact is made for 100 mA. The mount takes up to 3 A, so **the button does 
 | Between | Expected |
 |---|---|
 | J8-2 and J8-1, J9-2 and J9-1 | 5 V |
-| J5-2 and J7-1 | about 5 V, open; 3.1 V with the 39 kΩ and the plug of J5 in |
+| J5-2 and J7-1 | about 5 V, open |
 | J5-1 and J7-1 | 0 V while the mount starts, then 3.3 V |
 
 **Leads of the sensors.** Cut the PH plug off, 120 mm of wire stay. RA: three contacts in a ZHR-3, the fourth wire is cut short at the sensor. DEC: four contacts in a PHR-4. Ready-made leads do not all have the same colours: find the ground, the + 5 V and the signal of the sensor board with the multimeter first.
@@ -105,7 +104,7 @@ Its contact is made for 100 mA. The mount takes up to 3 A, so **the button does 
 ## Why these parts
 
 - **U1** lifts the 3.3 V of the base to 5 V. The main board divides what enters `H1` by 1.5, and the Teensy would see 2.2 V when it asks for 2.31 V. U1 also feeds nothing back into a mount that is off.
-- **R1, R2** limit the current of a fault on the thin wires. **R3** keeps the line quiet when the base is not there.
+- **R1, R2** limit the current of a fault on the thin wires. **R3** and **R7** keep the line quiet when the base is not there: it rests at 3.2 V (calculated). The board of the base takes 3.3 V at most on this wire, so **never fit R3 without R7.** Before the first connection, measure contact 4 of the round plug against ground, base unplugged, mount on: 3.0 to 3.4 V.
 - **C1, C2** stop the voltage peak when the supply is connected, as on the IN1 plug board. Never C2 without C1.
 - **Q1** switches the 12 V. **R4** keeps it open when no button is there, **R5** and **C4** close it in about 10 ms, so that the capacitors of the mount do not wear anything: 5 to 9 A for half a millisecond, calculated.
 - **D2** keeps the input of U1 under 5.1 V if a base wire touches 12 V. R2 then takes 7 mA.

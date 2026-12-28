@@ -16,8 +16,8 @@ def ok(cond, msg):
 # by hand. D1.1 and D2.1 = cathode, C1.1 = +, Q1: 1 2 3 source, 4 gate, 5 6 7 8 drain
 WANT = {"+12V_F2": "J7.2 Q1.1 Q1.2 Q1.3 R4.1 C4.1 D1.1", "+12V_SW": "Q1.5 Q1.6 Q1.7 Q1.8 R6.1 C1.1 C2.1 J2.2", "GATE": "Q1.4 R4.2 C4.2 R5.1", "BUTTON": "R5.2 J6.3", "LAMP": "R6.2 J6.2",
         "VUSB_IN": "J4.1 J1.3", "D-": "J4.2 J1.4", "D+": "J4.3 J1.2", "GND_CABLE": "J4.4 RT1.1",
-        "GND": "J7.1 J6.1 D1.2 C1.2 C2.2 J2.1 J4.5 RT1.2 J1.1 J3.1 J3.2 J8.1 J9.1 C3.2 U1.1 U1.5 U1.7 U1.9 U1.12 D2.2", "+5V": "J3.7 J3.8 J8.2 J9.2 R3.1 C3.1 U1.4 U1.10 U1.13 U1.14",
-        "TXD_BASE": "J5.1 R1.1", "TX_H1": "R1.2 J3.4", "RXD_BASE": "J5.2 R2.1", "RX_IN": "R2.2 R3.2 U1.2 D2.1", "RX_H1": "U1.3 J3.3", "RA_HOME": "J8.3 J3.5", "DEC_HOME": "J9.4 J3.6"}
+        "GND": "J7.1 J6.1 D1.2 C1.2 C2.2 J2.1 J4.5 RT1.2 J1.1 J3.1 J3.2 J8.1 J9.1 C3.2 U1.1 U1.5 U1.7 U1.9 U1.12 D2.2 R7.2", "+5V": "J3.7 J3.8 J8.2 J9.2 R3.1 C3.1 U1.4 U1.10 U1.13 U1.14",
+        "TXD_BASE": "J5.1 R1.1", "TX_H1": "R1.2 J3.4", "RXD_BASE": "J5.2 R2.1", "RX_IN": "R2.2 R3.2 U1.2 D2.1 R7.1", "RX_H1": "U1.3 J3.3", "RA_HOME": "J8.3 J3.5", "DEC_HOME": "J9.4 J3.6"}
 got = {}
 for f in b.GetFootprints():
     for p in f.Pads():
@@ -32,7 +32,7 @@ MAIN = {"J1": {"1": (2.48, 111.50), "2": (2.48, 108.96), "3": (5.02, 111.50), "4
         "J3": {str(2 * i + j + 1): (-1.35 - 1.27 * i, 107.72 + 1.27 * j) for i in range(4) for j in (0, 1)}}
 H2 = [(y, 59.42 + 2.54 * i) for y in (2.73, 5.27) for i in range(4)]
 for r, c in MAIN.items(): ok(F[r].IsFlipped() and all(math.dist(at(F[r].FindPadByNumber(k).GetPosition()), v) < 0.005 for k, v in c.items()), f"{r}: each contact is over the contact of the same number of the main board, on the side that faces it")
-FRONT = {"U1", "Q1", "D1", "RT1", "C4", "R1", "R2", "R3", "R4", "R5", "R6", "H1", "H2", "H3"}
+FRONT = {"U1", "Q1", "D1", "RT1", "C4", "R1", "R2", "R3", "R4", "R5", "R6", "R7", "H1", "H2", "H3"}
 ok({r for r in F if not F[r].IsFlipped()} == FRONT, "connectors, C1, C2, C3 and D2 face the main board, the other parts face the motors")
 for r, c in (("H1", (23.0, 109.23)), ("H2", (-23.0, 109.23))): ok(math.dist(at(F[r].GetPosition()), c) < 0.001, f"{r} is over the post of the main board")
 # board shifted by whole contacts: wherever the + 12 V pin meets a contact, K1 must land on the plastic of IN1 (y 19.18..21.72, z 62.65..67.74), clear of its two holes

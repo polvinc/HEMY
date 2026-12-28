@@ -124,7 +124,7 @@ Do this with the main board **out of the mount**, on something that does not con
 ### Both axes
 
 17. Check the flags by hand, then glue them. **100 turns of the large pulley make one turn of the axis.** RA resists: its brake is closed.
-    - **RA only:** first turn it about 12 turns further away from home. The belt of the DEC axis then passes over the flag, only 0.8 mm away (calculated). Look with the lamp through the opening of lateral plate B. If the belt touches, press the flag down again and do steps 6, 11 and 12 once more;
+    - **RA only:** first turn it about 12 turns further away from home. The belt of the DEC axis then passes over the flag, only 0.6 mm away (measured in the 3D model). Look with the lamp through the opening of lateral plate B. If the belt touches, press the flag down again and do steps 6, 11 and 12 once more;
     - turn each axis back to home and a little past it: about 32 turns for RA, 20 for DEC. **The slot of the sensor must be empty before home, and hold the half disc after home.** If it is the other way round on DEC, the flag is on the wrong notch: turn it by half a turn. The half disc must not touch the sensor, and its rim must go about 2 mm into the slot;
     - put a drop of glue between the hub of each flag and its tube. No glue on the disc, in the slot or on the wires: they must stay free in the tube. Let it dry;
     - bring both axes back to home by eye, before you tie the wires.
@@ -177,7 +177,7 @@ No telescope, no counterweight, bottom plate still off. Both lateral plates are 
 
 This table is the same in both hemispheres. If a figure is the opposite, or if it never changes, stop and look at [the table of faults](use.md#if-something-goes-wrong).
 
-5. With the second highest speed of the buttons, turn RA to about 90° on each side of home, then DEC. Listen, and look through the opening of the bottom plate with the lamp. Nothing may rub: the belt of the DEC axis passes only 0.8 mm above the RA flag (calculated). If something rubs, stop and unplug the supply. The flag must then come off its tube and go back on straight, as in steps 5 and 6 of [chapter 4](#4-fit-the-parts-on-the-mount).
+5. With the second highest speed of the buttons, turn RA to about 90° on each side of home, then DEC. Listen, and look through the opening of the bottom plate with the lamp. Nothing may rub: the belt of the DEC axis passes only 0.6 mm above the RA flag (measured in the 3D model). If something rubs, stop and unplug the supply. The flag must then come off its tube and go back on straight, as in steps 5 and 6 of [chapter 4](#4-fit-the-parts-on-the-mount).
 6. Bring both axes back to home.
 
 ## 7. First homing

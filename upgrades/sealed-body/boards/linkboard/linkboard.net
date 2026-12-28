@@ -9,7 +9,7 @@
 			(title_block
 				(title "Link board of HEMY v2.1 (sealed body)")
 				(company "HEMY, open hardware")
-				(rev "B")
+				(rev "C")
 				(date "2026-12-28")
 				(source "linkboard.kicad_sch")
 				(comment
@@ -217,7 +217,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "720ce7d4-f31d-5f20-8367-2c45cf92327f")
+			(tstamps "359230f8-c8c1-5c39-96ba-570195d24244")
 			(units
 				(unit
 					(name "A")
@@ -454,7 +454,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4065aa4a-6ea7-517b-8709-30646088e43a")
+			(tstamps "778cb8be-e880-5f79-bd12-ff567e52deed")
 			(units
 				(unit
 					(name "A")
@@ -504,7 +504,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8906392b-d3d1-58d2-b6e0-ad28a979a4b0")
+			(tstamps "fb40daba-de00-562b-b993-7d817670d196")
 			(units
 				(unit
 					(name "A")
@@ -554,7 +554,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8b7478eb-949f-59a5-ac81-0fdce4a64557")
+			(tstamps "a4e11476-eb54-53a9-93fa-c61e5883467f")
 			(units
 				(unit
 					(name "A")
@@ -733,7 +733,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2b3bb879-08b1-5fe6-9113-39912ff54a72")
+			(tstamps "8c3135bf-5208-570b-93b7-c02dfb7f3135")
 			(units
 				(unit
 					(name "A")
@@ -1063,7 +1063,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "eb1af863-531d-5dcd-ae81-d5f5c8949e75")
+			(tstamps "8e95218d-2346-5e68-b739-6793543e448c")
 			(units
 				(unit
 					(name "A")
@@ -1126,7 +1126,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7b5638ac-7e35-5a19-a63f-94fe3d38d862")
+			(tstamps "0674a109-3f18-51c3-8003-54f7fd07be64")
 			(units
 				(unit
 					(name "A")
@@ -1620,6 +1620,66 @@
 				(tstamps "/")
 			)
 			(tstamps "92f85453-8f45-53fc-8436-fa040d5941bf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "39k")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C18008")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C18008")
+			)
+			(property
+				(name "Sheetname")
+				(value "linkboard")
+			)
+			(property
+				(name "Sheetfile")
+				(value "linkboard.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d4321e3a-8ca0-52a7-911e-0d7dca7f103f")
 			(units
 				(unit
 					(name "A")
@@ -2848,6 +2908,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
 				(pin "2")
 				(pinfunction "1A_2")
@@ -2986,6 +3051,11 @@
 				(ref "J9")
 				(pin "1")
 				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node

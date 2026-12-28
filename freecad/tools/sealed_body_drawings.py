@@ -35,10 +35,9 @@ ROWS = {
  "SB-10": [("H1", 12, "Z", [(3.4, 0, 7.5)], None, None, "Ø3.4 +0.1/0", "ledge Z 7.5"), ("H3", 2, "Y", [(5.0, 5.5, 25.5)], True, 17, None, "bottom of H2"), ("H4", 4, "Z", [(4.2, 0, 16)], True, None, None, "plane Z 16"),
     ("H5", 2, "Z", [(2.5, 0, 3)], True, None, None, "pocket floor Z 3"), ("H6", 3, "Z", [(2.5, 2, 7.5)], True, 3.5, None, "ledge Z 7.5"), ("H7", 1, "Z", [(4.2, 0, 30.2)], None, None, "Ø4.2, NO THREAD, both edges broken 0.5", "top")],
  "SB-11": [("H1", 12, "Z", [(3.4, 0, 12.8), (6.5, 12.8, 22)], None, None, "Ø3.4 +0.1/0 through, counterbore Ø6.5, floor at Z 12.8 ±0.1", "foot side"), ("H2", 8, "Z", [(4.2, 14, 22)], True, 6.5, None, "foot side"),
-    ("H3", 3, "Z", [(5.0, 11.5, 22)], True, 8.5, None, "foot side"), ("H4", 1, "Z", [(5.0, 14.2, 22)], True, 6.5, None, "foot side"), ("H5", 6, "Z", [(2.5, 11.5, 18.5)], True, 5, None, "REDUCER side, recess"),
-    ("H6", 2, "Z", [(2.5, 0, 5)], True, None, None, "plate"), ("H7", 2, "Z", [(4.2, 0, 5)], None, None, "Ø4.2, NO THREAD", "plate, ends of the slot")]}
+    ("H3", 3, "Z", [(5.0, 11.5, 22)], True, 8.5, None, "foot side"), ("H4", 1, "Z", [(5.0, 14.2, 22)], True, 6.5, None, "foot side"), ("H5", 6, "Z", [(2.5, 11.5, 18.5)], True, 5, None, "REDUCER side, recess")]}
 SKIP = {"SB-01": 1, "SB-02": 1, "SB-03": 1, "SB-04": 0, "SB-05": 0, "SB-10": 1, "SB-11": 1}    # round shapes that are not in the table: bores and seats, they have their own dimensions
-PLAIN = {"SB-10": [(54, -41)], "SB-11": [(-37.2, 34), (-31.7, 41.2)]}                             # plain holes with the diameter of a tap drill: no thread circle
+PLAIN = {"SB-10": [(54, -41)]}                                                                    # plain holes with the diameter of a tap drill: no thread circle
 _holes = sheet.holes; NOW = [""]
 def holes(shape, d):
     r = _holes(shape, d)
@@ -286,25 +285,26 @@ def sb11(s):
     t = View(a, s, "top", (120, 178), k, "FOOT SIDE, Z = 22", taps=TAPS, label_at=(120, 282)); b = View(a, s, "bottom", (298, 178), k, "REDUCER SIDE, Z = 0", taps=TAPS, label_at=(296, 282))
     x = View(a, s, "front", (120, 48), k, "SECTION A-A (Y = 0), FOOT ABOVE", cut=("Y", 0, -1), taps=TAPS, label_at=(120, 28)); t.plane("Y", 0, "A", (0, 1, 0), ext=4)
     B = s.bounding_box(); lo, hi = tuple(B.min), tuple(B.max)
-    t.dim((lo[0], 0, 3), (hi[0], 0, 3), "T", 0); t.dim((0, lo[1], 3), (0, hi[1], 3), "L", 1); t.dim((0, 0, 22), (0, 24.6, 22), "L", 0)
-    marks(t, pl, c, ["H1", "H2", "H3", "H4", "H6", "H7"]); marks(b, pl, c, ["H5"]); b.note((22.55 * math.cos(-.8), 22.55 * math.sin(-.8), 0), (-34, -46), "Ø45.1 +0.05/0 AFTER THE FINISH")
-    W = cross_flat(D, 24.6, 7.2); q = t.pt((W[1], 24.6, 14)); t.note(q, (26, 34), "W", "7.2 × 8 deep"); t.radius((0, 0, 5), 55.5, 30, (14, 8)); t.radius((0, 0, 5), 51, -40, (12, -8))
+    t.dim((lo[0], 0, 3), (hi[0], 0, 3), "T", 0, pre="Ø", tol=" ±0.1"); t.dim((0, 0, 22), (0, 24.6, 22), "L", 0)
+    marks(t, pl, c, ["H1", "H2", "H3", "H4"]); marks(b, pl, c, ["H5"]); b.note((22.55 * math.cos(-.8), 22.55 * math.sin(-.8), 0), (-34, -46), "Ø45.1 +0.05/0 AFTER THE FINISH")
+    W = cross_flat(D, 24.6, 7.2); q = t.pt((W[1], 24.6, 14)); t.note(q, (44, 30), "W", "7.2 × 8 deep")
     x.dim((-32, 0, 0), (-32, 0, 22), "L", 0, tol=" ±0.1"); x.dim((22.55, 0, 0), (22.55, 0, 11.5), "R", 0, tol=" ±0.05"); x.dim((hi[0], 0, 0), (hi[0], 0, 5), "R", 1); x.dim((-39.5, 0, -5.8), (-39.5, 0, 0), "L", 1, tol=" ±0.1"); x.dim((-32, 0, 22), (32, 0, 22), "T", 0, pre="Ø")
-    a.text(300, 72, "HOLES H1 TO H7, FITS, EDGES: SHEET 2", 2.6, "l", bold=True)
+    a.text(300, 72, "HOLES H1 TO H5, FITS, EDGES: SHEET 2", 2.6, "l", bold=True)
     notes = common(c, s, "1.2 behind the drill point of H2 and H4, 1.2 between the threads H2 and the well or the groove of the wires, 1.3 behind the drill point of H5", "the collar, the face Z 0 and the foot face") + [
         "AFTER THE FINISH: recess Ø45.1 +0.05/0, 11.5 ±0.05 deep, radius at its floor 0.3 at most.",
-        "First side, from the reducer: the face Z 0, the recess, the collar, the round place behind it (Ø92.8, 1 ±0.05 deep, corner at the foot of the collar R0.3 at most), the slot 4.2 wide and 2 deep from one H7 to the other, H5. Second side, from the foot: everything else. Nothing on the edges.",
-        "Collar: Ø79 ±0.1, on the axis of the recess within 0.1; Ø64.6 ±0.1 inside; 5.8 ±0.1 high from Z 0; edge 0.5 × 45°. A rubber ring sits there and in the round place behind it: no scratch and no contact mark there.",
+        "First side, from the reducer: the face Z 0, the recess, the collar (corner at its foot R0.3 at most), the step on the edge of the disc, H5. Second side, from the foot: everything else. Nothing on the edges.",
+        "Collar: Ø79 ±0.1, on the axis of the recess within 0.1; Ø64.6 ±0.1 inside; 5.8 ±0.1 high from Z 0; edge 0.5 × 45°. A rubber ring sits there and on the flat face Z 0 round it: no scratch and no contact mark there.",
+        "Disc: Ø87 ±0.1, 5 thick, with a step Ø83 ±0.1, 2 ±0.05 deep, on its edge at Z 0. A printed ring lies in this step.",
         "H2 to H5 are blind and must not come through: the only hole through the middle is the well Ø12.6. H2 and H4: 9.3 deep in all at most, full thread over 6.5, so 1.3 to 1.5 of run-out only: finish with a bottoming tap.",
         "Face Z 0 inside the collar flat within 0.03. Foot face Z 22 parallel to it within 0.05.",
         "Edges W, all round the mouth of the groove of the wires in the flat side, its floor included: rounded 0.5 to 0.8. All the other edges of the groove and of the well, both ends: rounded 0.5. No burr: wires press there.",
-        "Position of H1 to H5: Ø0.2 to the axis of the recess. Outside shape: STEP file. Corner between the foot and the plate, on the foot side: R0.5 at most, a printed housing lies there.",
+        "Position of H1 to H5: Ø0.2 to the axis of the recess. Outside shape: STEP file. Corner between the foot and the disc, on the foot side: R0.5 at most, a printed housing lies there.",
         "Edges broken 0.3 elsewhere. Ra 3.2 or better everywhere, blasting included. Other sizes: ISO 2768-m. Zero: axis of the recess, contact face Z 0, as in the STEP file."]
     z = page(c, s, name, "1.5:1", 2, 2, notes); R = rows(c, pl, {q: XY for q in pl}); R[0][3] = ring(pl["H1"])
     z.table(20, 284, "HOLES", HEAD, R, h=2.1, pitch=5.4); z.write_notes(20, 232, 205, h=2.5, pitch=4.3)
     m = s.rotate(bd.Axis.Z, -63); v = View(z, m, "front", (312, 172), k, "SECTION ALONG THE GROOVE OF THE WIRES (1.5:1), FOOT ABOVE", cut=("Y", 0, -1), taps=TAPS, label_at=(318, 229), thin=.01)
     L = 24.6 / D[1]; v.dim((-6.3, 0, 22), (6.3, 0, 14), "T", 0, pre="Ø"); v.dim((0, 0, 14), (L, 0, 22), "R", 0); v.note((L, 0, 14), (22, -3), "W")
-    v.dim((-32.3, 0, 0), (32.3, 0, 0), "B", 0, pre="Ø", tol=" ±0.1"); v.dim((-39.5, 0, -3), (39.5, 0, -3), "B", 1, pre="Ø", tol=" ±0.1"); v.dim((-46.4, 0, 0), (46.4, 0, 0), "B", 2, pre="Ø")
+    v.dim((-32.3, 0, 0), (32.3, 0, 0), "B", 0, pre="Ø", tol=" ±0.1"); v.dim((-39.5, 0, -3), (39.5, 0, -3), "B", 1, pre="Ø", tol=" ±0.1"); v.dim((-43.5, 0, 2), (-41.5, 0, 0), "L", 0, tol=" ±0.05"); v.dim((-41.5, 0, 0), (41.5, 0, 0), "B", 2, pre="Ø", tol=" ±0.1"); v.dim((-43.5, 0, 5), (43.5, 0, 5), "B", 3, pre="Ø", tol=" ±0.1")
     iso(z, s, (285, 101), .66, (.5, 1.2, 1.1), "FOOT SIDE"); iso(z, s, (368, 101), .66, (-.7, -1.2, -1.1), "REDUCER SIDE"); return [a, z]
 
 

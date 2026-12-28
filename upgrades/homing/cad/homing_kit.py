@@ -4,7 +4,7 @@ PROTOTYPE: calculated and checked in the 3D model only, never made, never tested
 
 Run:    cad run homing_kit.py
 Check:  cad model dfm "$ID" --process printing --technology sls --material pa12
-        Two errors are normal: the broken rim of the flags (0.5 mm, on the last 0.3 mm only) and the thin end of the gauge (0.6 mm).
+        One error is normal: the thin end of the gauge (0.6 mm).
 Axes:   the RA axis is Z. The DEC axis is parallel to X, at y = 0, z = 70.
         Each axis has a LOCAL frame: local z = 0 on the outer face of its 70-tooth pulley, z grows
         away from the pulley, local x points from the axis to the sensor.
@@ -25,13 +25,13 @@ from cad import model
 # ---- heights above the pulley face, common to both axes -------------------------------------------
 SHIM, GAUGE = 0.6, 1.6     # printed gauge: thin end = height of the brackets, thick end = distance from the sensor to the hub
 CENTRE = SHIM + 3.2        # middle of the slot of the sensor (3.8)
-DISC_T = 0.8               # thickness of the flag
-FLAG = CENTRE - 0.3        # middle of the flag: a little low, to stay 0.8 mm below the DEC belt (3.5)
-HUB_Z0, HUB_TOP = 0.8, FLAG + DISC_T / 2 + 0.1       # hub 0.8 to 4.0
+DISC_T = 1.0               # thickness of the flag: with 0.8 a printing service warned of a risk
+FLAG = CENTRE - 0.2        # middle of the flag: a little low, to stay clear of the DEC belt (3.6)
+HUB_Z0, HUB_TOP = 0.8, FLAG + DISC_T / 2             # hub 0.8 to 4.1
 TUBE_END, NOTCH_W, NOTCH_D = 4.0, 1.9, 3.4           # cable tubes of the Power and Saddle kits
 PLATE_TOP, CLAMP_TOP = 8.0, 8.0  # under the brake support (8.5) and the boss of the DEC motor (8.5)
 # ---- radii, common to both axes -------------------------------------------------------------------
-TIP_R, HUB_R, FLAG_R, EDGE = 11.0, 9.4, 12.9, 0.3    # tips of the sensor, hub (1.6 = the gauge), flag (1.9 in the slot); edges broken on the side of the wires
+TIP_R, HUB_R, FLAG_R, EDGE = 11.0, 9.4, 12.9, 0.2    # tips of the sensor, hub (1.6 = the gauge), flag (1.9 in the slot); edges broken on the side of the wires
 # ---- Vishay TCPT1300X01: 5.5 across the slot, 4 wide, 4 high, slot 3 x 2.8, optical axis 1.0 below the tips
 FORK_L, FORK_W, FORK_H, SLOT, SLOT_D = 5.5, 4.0, 4.0, 3.0, 2.8
 BOARD_R = TIP_R + FORK_H                             # front face of the board
@@ -97,10 +97,10 @@ def flag_body(ax, name):
     r = ax.tube_od / 2
     body -= cyl(r + 0.15, -1, 30)
     t = ax.notch - ax.a                                               # local angle of the tongue
-    tongue = box(r - 0.8, r + 0.6, -NOTCH_W / 2 + 0.2, NOTCH_W / 2 - 0.2, TUBE_END - NOTCH_D, HUB_TOP)
+    tongue = box(r - 0.8, r + 0.6, -NOTCH_W / 2 + 0.2, NOTCH_W / 2 - 0.2, TUBE_END - NOTCH_D, TUBE_END)
     body += bd.Rot(0, 0, t) * tongue
     for k in (60, 160, 300):                                          # crush ribs: 0.15 mm of interference on the radius, none in front of the second notch of the DEC tube
-        body += bd.Rot(0, 0, t + k) * (box(r - 0.15, r + 0.6, -0.5, 0.5, HUB_Z0 + 0.6, HUB_TOP))
+        body += bd.Rot(0, 0, t + k) * (box(r - 0.15, r + 0.6, -0.5, 0.5, HUB_Z0 + 0.6, TUBE_END))
     assert len(body.solids()) == 1, "the flag must be one piece"
     body = body.solids()[0]
     body.label, body.color = name, BLACK

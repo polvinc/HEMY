@@ -4,7 +4,7 @@ python sealed_body_quote.py <folder>     Needs build123d 0.13.0, and FreeCAD for
 1. FreeCAD reads the threads in the native files (this same script, run by fc.sh) and each one is compared with the tables of the drawings.
 2. sealed_body_drawings.py draws the seven PDF files again.
 3. The files are copied under short names: 49 characters at most, no accent, quantity, metal and colour in the name, as tools/make_downloads.py does.
-The prices are those the owner read at JLCCNC on 28 December 2026 for the FIRST version; the expected ones are estimates. Never built, never tested."""
+The prices were read by the owner on 28 December 2026, at JLCCNC and at JLC3DP. Never built, never tested."""
 import os, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); PARTS = ["SB-01", "SB-02", "SB-03", "SB-04", "SB-05", "SB-10", "SB-11"]
 
@@ -29,25 +29,29 @@ import csv, json, math, re, shutil, subprocess, tempfile
 sys.dont_write_bytecode = True; sys.path.insert(0, ICI)
 import sealed_body_drawings as D, codes, build123d as bd
 
-# price read for the first version, before tax; expected now: low, high [ESTIMATES]; why
-PRICE = {"SB-01": (26.69, 26, 28, "9 shorter, no vent hole, four blind M3 more, on a sixth side"), "SB-02": (27.07, 27, 29, "same size, two bevels and four blind M3 more"),
-    "SB-03": (27.68, 26, 28, "9 shorter, the same work"), "SB-04": (43.66, 42, 45, "two blind M3, the M12 x 1.5 of the vent and two bevels more"),
-    "SB-05": (44.71, 48, 53, "now worked on two sides: frame, countersinks, two lines. Price of the two doors"), "SB-10": (84.88, 79, 88, "76 g lighter, 11 threads in place of 15, one pocket at one depth; the ends of the two bores H2 are milled in a second step, 1 to 3 EUR (ESTIMATE)"),
-    "SB-11": (76.78, 60, 75, "22 thick in place of 26, no inlet pocket, a larger plate (106.5 in place of 101). QUOTE AGAIN: 72.12 was read for the first shape at 22 thick, with its pockets")}
+# prices read at JLCCNC on 28 December 2026, before tax: first version (for all its pieces); now, for ONE piece; what to know
+PRICE = {"SB-01": (26.69, 25.96, "9 shorter, no vent hole, four blind M3 more, on a sixth side"), "SB-02": (27.07, 27.44, "same size, two bevels and four blind M3 more"),
+    "SB-03": (27.68, 26.25, "9 shorter, the same work"), "SB-04": (43.66, 43.67, "two blind M3, the M12 x 1.5 of the vent and two bevels more"),
+    "SB-05": (44.71, 25.94, "worked on two sides: frame, countersinks, two lines. Read for one door; the first price was for the two"), "SB-10": (84.88, 71.65, "READ IN 6061, but it must be 7075: the price in 7075 is STILL TO BE READ"),
+    "SB-11": (76.78, 65.29, "third shape: metal disc of 87, the wide ring round it is the printed part SB-30. The plate of 111 before it went to a manual quote")}
+SB28 = 20.54      # the counterweight support, one piece, 6061
+OTHERS = [("SD-02 Stop plate, one of two", 10.87), ("PL-B01 Tripod plate", 42.76), ("PL-B02 Azimuth plate", 21.59), ("PL-B03 Cheek, one of two", 20.63), ("PL-B04 Tilt plate", 32.96), ("PL-B05 Yoke", 24.54), ("PL-B06 Altitude bar", 12.95)]      # read on the same day, the same way: other metal parts of v2.1 and of its base
 MORE = {"SB-01": "After the finish: seat 80.5 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF.",
     "SB-02": "After the finish: seat 80.5 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF.",
     "SB-03": "Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Round groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Edges K sharp, see PDF.",
     "SB-04": "Blind threads must not come through: the part must stay watertight. 109 between the rebates, width 104: +-0.05. Machine the rebates with those of SB-02: equal within 0.03, corners R0.5 at most. Edges K sharp, see PDF.",
     "SB-05": "QUANTITY 2, identical. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Inside face flat within 0.1 after the finish: blast the two faces alike.",
     "SB-10": "7075-T6 ONLY, not 6061. AFTER the finish: bore 45.1 +0.05/0 and two bores 23.1 +0.05/0, other parts slide there. End pocket E of these two bores, with its two flats: see PDF. Collar 79 +-0.1. No burr: cables pass there.",
-    "SB-11": "AFTER the finish: bore 45.1 +0.05/0. H2 to H5 are blind and must not come through; bottoming tap for H2 and H4. Collar 79 +-0.1. Round the edges W of the wire groove 0.5 to 0.8, no burr."}
+    "SB-11": "AFTER the finish: bore 45.1 +0.05/0. H2 to H5 are blind and must not come through; bottoming tap for H2 and H4. Collar 79 +-0.1. Step 83 +-0.1, 2 +-0.05 deep: a printed ring lies there. Round the edges W of the wire groove 0.5 to 0.8, no burr."}
 # printed parts: file, pieces to order, process, note
 SLS, MJF = "SLS PA12", "MJF PA12"
-PRINTS = [("SB-13", 1, SLS, "Housing of the inlets, under the flange"), ("SB-17", 1, SLS, "Cradle of the fuse board. ASA is possible, never PETG: it sits beside the fuses"), ("SB-18", 2, SLS, "Cable tube in the DEC shaft: one to fit, one spare. Never filament"),
+PRINTS = [("SB-13", 1, SLS, "Housing of the inlets, under the flange"), ("SB-30", 1, SLS, "Ring round the metal disc of the flange: roof of the housing. Five holes of 2.5 to tap M3 by hand"), ("SB-17", 1, SLS, "Cradle of the fuse board, floor of 1.2. ASA is possible, never PETG: it sits beside the fuses"), ("SB-18", 2, SLS, "Cable tube in the DEC shaft: one to fit, one spare. Never filament"),
     ("PW-02", 2, SLS, "Cable tube in the RA shaft, part of the Power kit, unchanged: one to fit, one spare. Never filament"), ("SB-19", 2, SLS, "Cover of the V-ring: one on DEC, one on RA. ASA is possible, flat side down"), ("SB-21", 1, SLS, "Drawer of the saddle"), ("SB-22", 1, SLS, "Lid of the drawer, it also covers the edge of the cap"),
     ("SB-23", 1, SLS, "Cap of the saddle"), ("SB-24", 2, SLS, "Main pulley: one on RA, one on DEC. Print ONE first and lay the belt on it: outside diameter wanted 43.9 to 44.15 (estimate)"), ("SB-25", 1, SLS, "Bracket of the Wi-Fi module. ASA is possible"), ("SB-29", 1, SLS, "Clamp of the Wi-Fi module, with SB-25. ASA is possible"),
-    ("HM-01", 1, MJF, "RA flag, Homing kit, unchanged. MJF only: it must stop infrared light"), ("HM-02", 1, MJF, "DEC flag, Homing kit, unchanged. MJF only"), ("HM-03", 1, MJF, "RA sensor bracket, Homing kit, unchanged. SLS is possible"), ("HM-04", 1, MJF, "DEC sensor bracket, Homing kit, unchanged. SLS is possible"),
+    ("HM-01", 1, MJF, "RA flag, Homing kit, half disc of 1.0 since 28 December 2026. MJF only: it must stop infrared light"), ("HM-02", 1, MJF, "DEC flag, Homing kit, half disc of 1.0 since 28 December 2026. MJF only"), ("HM-03", 1, MJF, "RA sensor bracket, Homing kit, unchanged. SLS is possible"), ("HM-04", 1, MJF, "DEC sensor bracket, Homing kit, unchanged. SLS is possible"),
     ("HM-05", 2, MJF, "Clamp bar, Homing kit, unchanged. SLS is possible"), ("HM-06", 2, "any plastic, at home", "Gauge, a tool of the Homing kit. 1.6 thick: too thin for JLC3DP")]
+# read at JLC3DP on 28 December 2026, for one piece, nylon 3201PA-F, no finish, US dollars before tax. "old": read for a shape that has changed since
+PRINT_PRICE = {"HM-01": "1.05", "HM-02": "1.05", "HM-03": "1.05", "HM-04": "1.05", "HM-05": "1.05", "PW-02": "1.73", "SB-18": "2.68", "SB-17": "1.68", "SB-30": "3.77", "SB-13": "3.31, old shape: read again"}
 
 
 def compare():
@@ -91,22 +95,22 @@ def main(out):
         for f in F:
             if f.endswith((".step", ".pdf", ".csv", ".md")): os.remove(os.path.join(r, f))
     draw = os.environ.get("HEMY_DRAWINGS") or RACINE + "/upgrades/sealed-body/drawings"; r = subprocess.run([sys.executable, ICI + "/sealed_body_drawings.py"], capture_output=True, text=True); bad += r.returncode; print(r.stdout, r.stderr)
-    H = ["Part", "Name", "Quantity", "Material", "Finish", "Colour", "Threads", "Number of threads", "Size, mm", "Mass each, g", "First version, EUR before tax (read)", "Now, EUR before tax: low (ESTIMATE)", "high (ESTIMATE)", "Why", "Files"]; T = []; rem = []
+    H = ["Part", "Name", "Quantity", "Material", "Finish", "Colour", "Threads", "Number of threads", "Size, mm", "Mass each, g", "First version, EUR before tax (read)", "Now, one piece, EUR before tax (read)", "Now, all pieces, EUR", "What to know", "Files"]; T = []; rem = []
     for c in PARTS:
         s = solid(c); m = D.MAT[c]; n = name(c, D.QTY[c], m.replace("-", "_") + ("_ONLY" if c == "SB-10" else ""), D.COLOUR[c].upper().replace(" ", "_")); p = PRICE[c]
         for e, f in ((".step", os.path.join(RACINE, codes.publie(c))), (".pdf", f"{draw}/{codes.label(c)}.pdf")):
             assert len(n + e) < 50 and (n + e).isascii(), n; shutil.copyfile(f, f"{out}/{n}{e}")
-        T.append([c, codes.PIECES[c], D.QTY[c], "aluminium " + m + (" ONLY" if c == "SB-10" else ""), "bead blasted, then anodised, matte", D.COLOUR[c], threads(c), nthreads(c), size(s), round(s.volume * D.RHO[m] * 1e-3), f"{p[0]:.2f}", p[1], p[2], p[3], n])
+        T.append([c, codes.PIECES[c], D.QTY[c], "aluminium " + m + (" ONLY" if c == "SB-10" else ""), "bead blasted, then anodised, matte", D.COLOUR[c], threads(c), nthreads(c), size(s), round(s.volume * D.RHO[m] * 1e-3), f"{p[0]:.2f}", f"{p[1]:.2f}", f"{p[1] * D.QTY[c]:.2f}", p[2], n])
         t = ("" if c == "SB-05" else "Threads and depths as on the PDF, 6H. ") + f"Whole part bead blasted, then anodised {D.COLOUR[c]}, matte. No masking. " + MORE[c] + " Places thinner than 1.5 are wanted: we accept the blasting there."
         assert len(t) <= 500 and t.isascii(), (c, len(t)); rem.append((c, t))
     n = name("SB-28", 1, "6061_T6", "RED"); w = f"{RACINE}/upgrades/sealed-body/step/{codes.label('SB-28')} without text.step"; S = bd.import_step(w).solids(); assert len(S) == 1 and S[0].is_valid; s28 = S[0]
     for e, f in ((".step", w), (".pdf", f"{RACINE}/upgrades/sealed-body/drawings/{codes.label('SB-28')}.pdf")): assert len(n + e) < 50; shutil.copyfile(f, f"{out}/{n}{e}")
-    w28 = f"{n}: {size(s28)}, {s28.volume * 2.7e-3:.0f} g"; first, lo, hi = (sum(float(r[i]) for r in T) for i in (10, 11, 12)); T.append(["Total", "", sum(r[2] for r in T), "", "", "", "", sum(r[7] for r in T), "", sum(r[9] * r[2] for r in T), f"{first:.2f}", lo, hi, "", ""])
+    w28 = f"{n}: {size(s28)}, {s28.volume * 2.7e-3:.0f} g"; first, now = (sum(float(r[i]) for r in T) for i in (10, 12)); T.append(["Total", "", sum(r[2] for r in T), "", "", "", "", sum(r[7] for r in T), "", sum(r[9] * r[2] for r in T), f"{first:.2f}", "", f"{now:.2f}", "with SB-10 in 6061", ""])
     write(out + "/quote-table.csv", H, T); P = []
-    HP = ["Part", "Name", "Quantity", "Process", "Size, mm", "Volume each, cm3", "Note", "File"]
+    HP = ["Part", "Name", "Quantity", "Process", "Size, mm", "Volume each, cm3", "One piece, USD before tax (read)", "Note", "File"]
     for c, q, pr, note in PRINTS:
         s = solid(c); n = name(c, q, *(pr.split(" ") if pr in (SLS, MJF) else ["AT_HOME"])) + ".step"; assert len(n) < 50 and n.isascii(), n
-        shutil.copyfile(os.path.join(RACINE, codes.publie(c)), f"{out}/prints/{n}"); P.append([c, codes.PIECES[c], q, pr, size(s), round(s.volume / 1000, 1), note, n])
+        shutil.copyfile(os.path.join(RACINE, codes.publie(c)), f"{out}/prints/{n}"); P.append([c, codes.PIECES[c], q, pr, size(s), round(s.volume / 1000, 1), PRINT_PRICE.get(c, "not read"), note, n])
     write(out + "/prints/print-table.csv", HP, P)
     md = lambda H, R: "| " + " | ".join(H) + " |\n|" + "---|" * len(H) + "\n" + "".join("| " + " | ".join(str(v) for v in r) + " |\n" for r in R)
     open(out + "/quote.md", "w").write(f"""# HEMY v2.1: files to ask for a price
@@ -115,9 +119,13 @@ Drawn and calculated only: never built, never tested. One STEP file and one PDF 
 
 ## Machined parts
 
-{md([H[i] for i in (0, 1, 2, 3, 5, 6, 8, 9, 10)] + ["Now, ESTIMATE", "Why"], [[r[i] for i in (0, 1, 2, 3, 5, 6, 8, 9, 10)] + [f"{r[11]:g} to {r[12]:g}", r[13]] for r in T])}
+{md([H[i] for i in (0, 1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13)], [[r[i] for i in (0, 1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13)] for r in T])}
 - Finish of all the parts: the whole part bead blasted, then anodised, matte. No surface to mask.
-- First version: prices read by the owner at JLCCNC on 28 December 2026, natural anodising, WITHOUT blasting, except SB-10, read with blasting. The price of dark gray, red and of the blasting was never read: it is not in the estimate.
+- Prices of now: read by the owner at JLCCNC on 28 December 2026, quantity 1, aluminium 6061, bead blasting + NATURAL matte anodising, ISO 2768 medium, before tax and shipping. All of them came at once, without a manual quote.
+- **SB-10 was read in 6061. It must be made in 7075: that price is still to be read,** so the total will rise.
+- Dark gray and red were never read. Two pieces of SB-05 in one order may cost less than twice one piece.
+- First version: read on the same day, natural anodising, WITHOUT blasting, except SB-10, read with blasting.
+- Read on the same day, the same way, one piece: {"; ".join(f"{a} {b:.2f}" for a, b in OTHERS)}. Not read: A07, A08, A10.
 - On the web page of the shop choose the metal (7075 for SB-10), "Threads: yes" (no for SB-05), bead blasting + anodising, the colour, and the quantity 2 for SB-05. These choices count more than the drawing.
 - If the shop asks more for the pairs equal within 0.03, or for the +-0.05, ask once without these lines: the ring can still be set square on its two diagonals.
 - Thin places: JLCCNC recommends more than 1.5 mm for bead blasting (page read on 28 December 2026: https://jlccnc.com/help/article/appearance-standard-guidelines). It is advice against bending, not a rule to refuse. Below 1.5 we only have small ribs and hole ends, each held by thick metal; the doors are the only thin part as a whole.
@@ -125,7 +133,7 @@ Drawn and calculated only: never built, never tested. One STEP file and one PDF 
 
 ### Counterweight support SB-28, only for heavy tubes
 
-File {w28}. Aluminium 6061-T6, quantity 1, bead blasted then anodised red. One thread M12, 6H; its drawing is the PDF of the same name. The STEP file is the one without the engraved text: the text would cost more and can be done by laser. ESTIMATE: 15 to 22 EUR before tax, on top of the total. Never asked at a shop.
+File {w28}. Aluminium 6061-T6, quantity 1, bead blasted then anodised red. One thread M12, 6H; its drawing is the PDF of the same name. The STEP file is the one without the engraved text: the text would cost more and can be done by laser. Read at JLCCNC on 28 December 2026: {SB28:.2f} EUR before tax, natural anodising, on top of the total.
 ```text
 One thread M12 x 1.75, 6H, through: a plain hole of 10.2 in the STEP file. The four other holes are plain. The part rests on two pads 17 wide: in one plane within 0.03. Foot of the band: radius 1, not smaller. Whole part bead blasted, then anodised red, matte. No masking.
 ```
@@ -136,6 +144,8 @@ One thread M12 x 1.75, 6H, through: a plain hole of 10.2 in the STEP file. The f
 ## Printed parts (folder prints)
 
 {md(HP, P)}
+Prices: JLC3DP, nylon 3201PA-F, grayish black, no finish. It gave no "Printing risk" for SB-17, SB-30, HM-01 and HM-02 in their present shape. This nylon is not the MJF nylon (PA12-HP) that the Homing kit asks for: before the flags are glued, check with the LED of the sensor board that they stop the light. If not, aluminium tape on one face of the half disc.
+
 Not in this list: the window SB-09 (cut from a sheet of plastic), and the prints of the mount v2.0 that stay in use. Colour of the prints: not decided.
 """); print("written", out, "faults:", bad); return bad
 def write(f, H, R): w = csv.writer(open(f, "w", newline="", encoding="utf-8")); w.writerow(H); w.writerows(R)

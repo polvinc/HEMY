@@ -6,7 +6,7 @@
 Each cable ends in its plug: the shapes and their places are in sealed_body_connectors.py, the headers of the link board in its own STEP file.
 
 Each wire = a path (Draft curve through points), a circle attached to its start, a sweep. Each cable = one compound, used by sealed_body_assembly.py. The same tree as in the files
-of cables.py. Everything is drawn in the axes of the mount, at home; the cable of the Polar Base Light in the axes of the base, at 48 degrees and azimuth 0: it turns in azimuth with the cheeks.
+of cables.py. Everything is drawn in the axes of the mount, at home; the cable of the Polar Base Light in the axes of the base, at 48 degrees and azimuth 0: it turns in azimuth with the cheeks. So do the leads of its two motors, base_az and base_alt.
 The wires that go through the RA shaft and through the DEC shaft are in one piece in reality: they are cut here at the end of the tube of the RA shaft and in the tube of the DEC shaft, so that each piece turns with its body.
 The motors and the brake have in-line plugs (JST PAL, 2 mm pitch): with the case closed, no driver reaches the terminals of the main board.
 Home sensors: the 200 mm leads are cut to 120. Wi-Fi antenna: lead of 100 in coax 1.13. INPUT and SADDLE have 12 mm more than the shortest way, to be plugged by hand.
