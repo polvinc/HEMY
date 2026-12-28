@@ -24,7 +24,7 @@ G=$WORK/g; mkdir "$G"
 "$CLI" pcb export drill --format excellon --drill-origin plot --excellon-separate-th --excellon-units mm -o "$G/" $B > /dev/null 2>&1
 rm -f "$G"/*.gbrjob
 cat > "$G/fabrication.txt" <<T
-Link board of HEMY v2.1, rev A. PROTOTYPE: never made, never tested.
+Link board of HEMY v2.1, rev B. PROTOTYPE: never made, never tested.
 81.6 x 60.4 mm, one piece with a cut-out. 2 layers, 1.6 mm, FR-4, 35 um copper (1 oz).
 USB pair on F.Cu: 0.50 mm tracks, 0.20 mm gap, ground 0.20 mm beside: about 92 ohm differential by calculation. No impedance test needed.
 Smallest track 0.20 mm, smallest gap 0.15 mm, smallest hole 0.30 mm, vias 0.60 mm, tented.

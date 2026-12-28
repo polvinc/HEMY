@@ -1,16 +1,17 @@
 """Sealed body of HEMY v2.1: a ring of four plates and two identical doors, in place of the six plates and the ten corner cubes of the mount v2.0. 9 shorter than the third issue, main board 4 higher.
-PIECE=... fc.sh sealed_body.py. Study: drawn and checked in 3D, never built, never tested.
+PIECE=... fc.sh sealed_body.py. Study: drawn and checked in 3D, never built, never tested. SB_OUT=<folder> writes the parts there instead of the repository, for a trial.
 Axes: SB-01 to SB-05 are drawn in the axes of the mount (RA = Z, foot at -Z; DEC = X at z = 70, saddle at -X; home position), SB-05 as the door of the +Y side.
 SB-09: Z = outward, 0 on the top plate. PLACE puts the parts on the mount.
 SB-17, printed cradle of the fuse board F1 / F2: in the axes of the mount too.
-SB-19, printed cover against dust round a V-ring, the same part twice (DEC and RA): Z = away from the body, 0 on the face of SB-01 or SB-02.
-The other parts have their own scripts: sealed_body_saddle.py (SB-10, SB-18, SB-21 to SB-23) and sealed_body_flange.py (SB-11, SB-13). They come from the saddle SD-01 and the flange PW-01 of the kits, with a collar for the V-ring.
+SB-19, printed cover round a V-ring, the same part twice (DEC and RA), four screws each: Z = away from the body, 0 on the face of SB-01 or SB-02.
+The other parts have their own scripts: sealed_body_saddle.py (SB-10, SB-18, SB-21 to SB-23), sealed_body_flange.py (SB-11, SB-13), sealed_body_pulley.py (SB-24), sealed_body_wifi.py (SB-25, SB-29) and sealed_body_counterweight.py (SB-28). They come from the saddle SD-01 and the flange PW-01 of the kits, with a collar for the V-ring.
 The Power kit and the Saddle kit are part of the sealed body: kits() lists what stays as it is in the kits, and where.
 SB-06 (electronics panel), SB-07 (seal carrier) and SB-08 (shaft plug) of the first issue are gone."""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 _done=os.environ.get('KIT_DONE'); os.environ['KIT_DONE']='1'
 from kit_weather import *
 if _done is None: del os.environ['KIT_DONE']
+OUT=os.environ.get('SB_OUT')
 X0,X1=-54.0,67.0; YR,YD=52.0,56.0; H=129.0; T=10.0; TR=12.0; R=5.0      # outside of the body in X; half width of the ring, of the doors; height; thickness of the ring plates, of the rear plate; metal left behind the rebates, 5 at both ends
 XA,XB=X0+R,X1-R                                                         # ends of the RA plate and of the top plate: -49 and 62. The front joint is at 49 from the RA axis, outside the track of the V-ring (48.5). At 5 from the outside the corner of each joint is also outside the groove of the doors
 DEC=70.0                                                                # height of the DEC axis
@@ -28,11 +29,12 @@ XP=111+BX                                                               # back f
 POSTS=[(BY,BZ+3.5),(BY-46,BZ+3.5),(BY-21.5,BZ-22.5)]
 SW,SMA=(38,98.5),(-34,108); SWN=23.0                                    # rear plate (y, z): push button, Wi-Fi; SWN = round room for the nut of the button. No USB here: the only one is on the saddle. No 12 V here: it comes in by the XT60 of the flange SB-11
 WB=[(-46.5,64.5),(-46.5,96.5)]                                          # two blind M3 inside the rear plate (y, z): bracket SB-25 of the Wi-Fi module, away from the main board
-VENT=(49.4,35); DRAIN=[(44.9,46.9),(51.5,-37)]                          # in the RA plate (x, y): the one face that never looks at the sky. Outside the cover SB-19; one drain near the +Y corner, one near the rear edge
-COVER=[(s*38.184,q*38.184) for s,q in((-1,1),(-1,-1),(1,-1))]           # three blind M3 of a cover SB-19, at 54 from the axis: (x, y) in the RA plate. The vent is in the fourth corner
-COVERD=[(38.184,DEC+38.184),(38.184,DEC-38.184),(-38.184,DEC-38.184)]   # the same in the DEC plate (y, z)
+VENT=(36.0,21.0)                                                        # in the rear plate (y, z), in the full thickness under the counterweight support SB-28 and in line with its screws. This face looks 90 deg minus the latitude under the horizon at home, and at the horizon with the DEC axis level; it looks at the sky only with RA more than 90 deg from home
+DRAIN=[(44.9,46.9),(51.5,-37)]                                          # in the RA plate (x, y): the one face that never looks at the sky. Outside the cover SB-19; one drain near the +Y corner, one near the rear edge
+COVER=[(s*38.184,q*38.184) for s,q in((1,1),(-1,1),(-1,-1),(1,-1))]     # four blind M3 of a cover SB-19, at 54 from the axis: (x, y) in the RA plate
+COVERD=[(y,DEC+x) for x,y in COVER]                                      # the same in the DEC plate (y, z)
 FB=(-14.0,-49.5,98.0); CRADLE=[(FB[0]-6,-44.5),(FB[0]+48,-46.5)]         # corner of the fuse board (x, y) and underside of its cradle; two screws of the cradle, in the top plate. 10 further forward than before: the heat sink of the RA driver now stands at x 40.6 to 52.7, y -21.4 to -12.4, z 93.9 to 102.9
-GPS=(20.0,-22.5); GPS_S,GPS_D=46.0,17.6; GPS_DZ=2.0; WT=4.0             # window: centre, side, place of its screws, WT its thickness; how much higher the antenna stands than in the mount v2.0
+GPS=(20.0,-22.5); GPS_S,GPS_D=46.0,17.6; GPS_DZ=2.0; WT=4.0; GPS_O=41.0             # window: centre, side, place of its screws, WT its thickness; how much higher the antenna stands than in the mount v2.0, GPS_O the middle diameter of its O-ring groove
 _h=math.sqrt(48**2-35**2); HANDLES=[(-8-_h,-35),(-8+_h,35)]             # 96 between holes, in the diagonal: it passes 6 from the centre of mass (calculated, without cables). 4 further forward than before: the body is shorter at the back
 SHELF_DEC,SHELF_RA=8.5,9.5                                              # width of the V-ring once fitted (9.0 +/-1.2 allowed). Wider on RA: less friction
 M3=[(37,0),(32.043,18.5),(18.5,32.043),(0,37),(-18.5,32.043),(-32.043,18.5),(-32.043,-18.5),(-18.5,-32.043),(18.5,-32.043),(32.043,-18.5)]       # ten screws of a reducer, on Ø74
@@ -42,26 +44,27 @@ _ra=App.Placement(V(),App.Rotation(V(1,0,0),180)); _door2=App.Placement(V(X0+X1,
 _sad=App.Placement(App.Matrix(0,0,-1,-62.5, 0,1,0,0, 1,0,0,70)); _foot=App.Placement(V(0,0,-8.5),App.Rotation(V(0,1,0),180))       # from the axes of the saddle and of the flange to those of the mount
 PLACE={'SB-05':[('+Y','body',App.Placement()),('-Y','body',_door2)],'SB-09':[('','body',App.Placement(V(GPS[0],GPS[1],H),App.Rotation()))],
        **{c:[('','saddle',_sad)] for c in('SB-10','SB-18','SB-21','SB-22','SB-23')},**{c:[('','foot',_foot)] for c in('SB-11','SB-13')},
-       'SB-24':[('RA','body',App.Placement(V(0,0,33.5),App.Rotation())),('DEC','body',App.Placement(App.Matrix(0,0,1,-20.5, 0,-1,0,0, 1,0,0,70)))],'SB-25':[('','body',App.Placement())],'SB-19':[('DEC','body',App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70))),('RA','body',_ra)]}      # SB-19 is used twice
+       'SB-24':[('RA','body',App.Placement(V(0,0,33.5),App.Rotation())),('DEC','body',App.Placement(App.Matrix(0,0,1,-20.5, 0,-1,0,0, 1,0,0,70)))],**{c:[('','body',App.Placement())] for c in('SB-25','SB-29')},'SB-28':[('','body',App.Placement(App.Matrix(0,0,1,X1, 1,0,0,0, 0,1,0,60)))],'SB-19':[('DEC','body',App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70))),('RA','body',_ra*App.Placement(V(),App.Rotation(V(0,0,1),180)))]}      # SB-19 is used twice; on RA turned by half a turn: its drains toward the rear plate, the low side at home
 
 def livre(p,c):
     """save the part, then its STEP file"""
     p.doc.License='GPL-3.0'; p.doc.LicenseURL='https://www.gnu.org/licenses/gpl-3.0.html'; p.doc.Comment='HEMY upgrade: study, drawn and checked in 3D, never built or tested'; p.doc.CreatedBy=''; p.doc.LastModifiedBy=''
+    if OUT: p.out=f'{OUT.rstrip("/")}/{codes.simple(codes.label(c))}.FCStd'
     s=p.body.Shape; n=len(s.Solids); p.bad+=[f'{n} solids'] if n!=1 else []; p.bad+=[] if s.isValid() else ['not valid']; p.fin(); step(p.doc,p.body.Shape.copy(),c); b=s.optimalBoundingBox(False,False)
     print(f'    {b.XLength:.2f} x {b.YLength:.2f} x {b.ZLength:.2f} | {s.Volume/1000:.2f} cm3, {s.Volume/1000*{"SB-09":1.20,"SB-17":1.07,"SB-19":1.07}.get(c,2.70):.0f} g',flush=True)
 def step(doc,s,c):
-    nom=codes.simple(codes.label(c)); f=STEPS+codes.publie(c); os.makedirs(os.path.dirname(f),exist_ok=True)
+    nom=codes.simple(codes.label(c)); f=f'{OUT.rstrip("/")}/{nom}.step' if OUT else STEPS+codes.publie(c); os.makedirs(os.path.dirname(f),exist_ok=True)
     o=doc.addObject('Part::Feature','x'); o.Label=nom; o.Shape=s.Solids[0] if len(s.Solids)==1 else s; import Import; Import.export([o],f); doc.removeObject(o.Name); entete(f,nom)
 def rainure(x0,x1,z0,z1,g0,g1,r): return bte(x0+g0,x1-g0,z0+g0,z1-g0,round(r+(g1-g0)/2,4))-bte(x0+g1,x1-g1,z0+g1,z1-g1,round(r-(g1-g0)/2,4))
-def portes(p,pts):
+def portes(p,pts,h=8,use=6,w='Blind, 2 of run-out for the tap. Countersunk screw M3x8: 5 of thread'):
     """blind threads for the door screws, on the two edges of a ring plate"""
-    for n,d,up in(('-Y',YR,False),('+Y',-YR,True)): p.trous(f'door screws, side {n}',XZ(d),pts,filet='M3',h=8,filet_h=6,up=up,why='Blind, 2 of run-out for the tap. Countersunk screw M3x8: 5 of thread')
+    for n,d,up in(('-Y',YR,False),('+Y',-YR,True)): p.trous(f'door screws, side {n}',XZ(d),pts,filet='M3',h=h,filet_h=use,up=up,why=w)
 def bouts(p,z):
     """blind threads for the ring screws, in the two ends of the RA plate and of the top plate; small chamfer where these ends meet the inside corner of a rebate"""
-    W='Blind, 2 of run-out for the tap. One screw for the whole ring, M4x12 with a low head: 9.9 of thread. 6.8 from the outside face, 3.2 from the inside one'
+    W='Blind, 2 of run-out for the tap. One screw for the whole ring, M4x10 with a low head: 7.9 of thread, twice its diameter; the tip stops 2.1 before the end of the full thread, so the head always clamps the joint. 6.8 from the outside face, 3.2 from the inside one'
     p.trous('ring screws, side of the DEC plate',YZ(XA),[(y,z) for y in(RING_LOW if z<DEC else RING_Y)],filet='M4',h=12,filet_h=10,up=True,why=W+('. None in the middle: the seat of the reducer is 8.7 from this end' if z<DEC else ''))
     p.trous('ring screws, side of the rear plate',YZ(XB),[(y,z) for y in RING_Y],filet='M4',h=12,filet_h=10,why=W)
-def rebords(p,zi): p.chanfrein('two inside edges of the ends',droites('y',(XA,zi),(XB,zi)),.3,2,why='The tool leaves a small radius in the corner of the rebates: without this the plate would not touch its seat. Filled with sealant')
+def rebords(p,zi): p.chanfrein('two inside edges of the ends',droites('y',(XA,zi),(XB,zi)),.4,2,why='The tool leaves a small radius in the corner of the rebates of SB-02 and SB-04: 0.65 at most passes here, 0.5 is asked. Without this chamfer the plate would not touch its two seats. Filled with sealant')
 
 def biseaux(p,x,s):
     """bevels of the two long outside edges: s = direction from the outside face x to the inside"""
@@ -72,12 +75,11 @@ def plaque_ra():
     p=Piece('SB-01',ALU); t=p.cote('thickness',T,'The width 104 is common to the four plates of the ring: +-0.05')
     p.pad('plate',XY(),bte(XA,XB,-YR,YR),t,why='Same outline as the top plate SB-03. Its two ends enter the rebates of SB-02 and SB-04')
     rebords(p,T); p.cut('bore of the reducer',XY(),rond(65),why='As the main frame A01'); p.cut('seat of the reducer',XY(t),rond(80.5),T-4,why='As A01: seat at z = 4')
-    p.trous('screws of the reducer',XY(t),[q for i,q in enumerate(M3) if i not in(0,1,2)],d=3,why='As A01. All of them inside the V-ring')
+    p.trous('screws of the reducer',XY(t),[q for i,q in enumerate(M3) if i not in(0,1,2)],d=3.2,why='3.0 on A01: an anodised hole of 3.0 stops an M3. They centre nothing: the seat does. All of them inside the V-ring')
     p.trous('three long screws of the reducer and of the brake',XY(4),[M3[i] for i in(0,1,2)],filet='M3',why='M3x35 cut to 32, put in from inside: washer and head inside, tip in this thread, 3.5 held. No nut. The tip stops 0.5 under the outside face: sealant on it')
     bouts(p,RING_Z); portes(p,[(x,E) for x in DX])
-    f=p.trous('M12 x 1.5 - vent',XY(t),[VENT],d=10.5,why='Through, tapped in the plate: no nut. Under the box, never toward the sky, outside the cover SB-19. Not needed if the two drains stay open'); f.ThreadType='ISOMetricFineProfile'; f.Threaded=True; f.ThreadSize='M12x1.5'; p.doc.recompute(); print('    vent',f.ThreadSize,f.Diameter.Value,f.State)
     p.trous('two drains',XY(t),DRAIN,filet='M6',why='Through, near the low corner on the side +Y and near the low rear edge. Open with a short tube and a mesh, or closed by a screw M6 with a sealing washer')
-    p.trous('cover SB-19 of the V-ring',XY(0),COVER,filet='M3',h=6,filet_h=4.5,up=True,why='Blind, from the outside face, at 54 from the axis. Countersunk M3x6: 4 of thread')
+    p.trous('cover SB-19 of the V-ring',XY(0),COVER,filet='M3',h=6,filet_h=4.5,up=True,why='Blind, from the outside face, at 54 from the axis, one at each corner. Countersunk M3x6: 4 of thread')
     p.chanfrein('entry of the seat',entre(plan('z',t),cyl(40.25)),.5,1); livre(p,'SB-01')
 def plaque_dec():
     p=Piece('SB-02',ALU); t=p.cote('thickness',T,'As the RA plate'); xi=X0+T
@@ -85,8 +87,8 @@ def plaque_dec():
     p.cut('two rebates',YZ(xi),[bte(-YR,YR,0,T),bte(-YR,YR,H-T,H)],T-R,why='They locate the RA plate and the top plate, square them and carry the load: the screws only hold. 10 + 5 of land')
     biseaux(p,X0,1)
     p.cut('bore of the reducer',YZ(xi),rond(65,(0,DEC)),why='As the main frame A02'); p.cut('seat of the reducer',YZ(xi),rond(80.5,(0,DEC)),T-4,why='As A02: seat at x = -50')
-    p.trous('screws of the reducer',YZ(xi),M3D[1:],d=3,why='As A02. All of them inside the V-ring'); p.trous('long screw of the reducer',YZ(X0+4),M3D[:1],filet='M3',why='M3x35 cut to 32, put in from inside, as in the RA plate')
-    p.trous('ring screws',YZ(X0),[(y,RING_Z) for y in RING_LOW]+[(y,H-RING_Z) for y in RING_Y],d=4.3,h=t,lamage=RH,prof_lamage=RD,up=True,why='M4x12 low head, flush: the knobs of the saddle pass 3.5 in front. 2.1 of metal under the head')
+    p.trous('screws of the reducer',YZ(xi),M3D[1:],d=3.2,why='3.0 on A02, 3.2 here as in the RA plate. They centre nothing: the seat does. All of them inside the V-ring'); p.trous('long screw of the reducer',YZ(X0+4),M3D[:1],filet='M3',why='M3x35 cut to 32, put in from inside, as in the RA plate')
+    p.trous('ring screws',YZ(X0),[(y,RING_Z) for y in RING_LOW]+[(y,H-RING_Z) for y in RING_Y],d=4.3,h=t,lamage=RH,prof_lamage=RD,up=True,why='M4x10 low head, flush: the knobs of the saddle pass 3.5 in front. 2.1 of metal under the head')
     p.trous('cover SB-19 of the V-ring',YZ(X0),COVERD,filet='M3',h=6,filet_h=4.5,up=True,why='Blind, at 54 from the axis, as in the RA plate')
     portes(p,[(X0+E,z) for z in DZ]); p.chanfrein('entry of the seat',entre(plan('x',xi),cyl(40.25,ax='x')),.5,1); livre(p,'SB-02')
 def arriere():
@@ -96,23 +98,24 @@ def arriere():
     biseaux(p,X1,-1); zs=SW[1]-SWN/2
     p.cut('pocket of the electronics',YZ(xi),poly([(-28.5,13.5),(28.5,13.5),(28.5,zs),(SW[0],zs),(SW[0],116),(-40,116),(-40,zs),(-28.5,zs)],[8,8,4,0,8,8,7,4])+rond(SWN,SW),TR-F,up=True,why='3 of metal stays, for the nuts of the push button and of the Wi-Fi socket. The two sides keep the full thickness: they carry the counterweight straight into the edges of the ring')
     p.pad('three posts of the board PCB01',YZ(XP),[rond(6.4,q) for q in POSTS],XF-XP,why='In place of the three spacers C13. 5.5 behind the board: 1.4 clear of its tallest part on the solder side')
-    p.trous('screws of the board',YZ(XP),POSTS,filet='M3',h=6.5,filet_h=4.5,up=True,why='Blind, 2 of run-out. Screw M3x5: 3.4 of thread')
-    p.trous('ring screws',YZ(X1),[(y,z) for z in(RING_Z,H-RING_Z) for y in RING_Y],d=4.3,h=t,lamage=RH,prof_lamage=RD,why='M4x12 low head, flush')
+    p.trous('screws of the board',YZ(XP),POSTS,filet='M3',h=6.5,filet_h=5,up=True,why='Blind, 1.5 of run-out. The studs of the two spacers C23 go 4.4 in: 0.6 stays before the end of the thread. Screw M3x5: 3.4 of thread')
+    p.trous('ring screws',YZ(X1),[(y,z) for z in(RING_Z,H-RING_Z) for y in RING_Y],d=4.3,h=t,lamage=RH,prof_lamage=RD,why='M4x10 low head, flush')
     portes(p,[(X1-E,z) for z in DZ])
-    p.trous('power switch, sealed push button 16',YZ(X1),[SW],d=16.2,h=t,why='To be set on the real button before the order: 13.6 for the APEM IPR1SAD2. 26 free behind the 3 of metal')
+    p.trous('power switch, sealed push button 16',YZ(X1),[SW],d=16.2,h=t,why='Sealed button APEM IRR1S422L0G, 16.2 with a flat on its neck: a round hole is enough, the nut holds it. 17.7 behind the 3 of metal, 26 are free. Measure the real button before the order')
     p.trous('bracket of the Wi-Fi module',YZ(xi),WB,filet='M3',h=6.5,filet_h=4.5,up=True,why='Blind, from inside: printed bracket SB-25')
     p.trous('Wi-Fi antenna SMA',YZ(X1),[SMA],d=6.5,h=t,fraise=9.1,why='O-ring 6 x 1 in the cone of 90 deg, under a flat washer and the nut')
-    p.trous('counterweight interface',YZ(X1),CW,filet='M6',h=9,filet_h=7,why='Blind, 72 x 45, centre at z = 60, 10 under the DEC axis, in the full thickness: 1.5 of metal stays under the point of the drill, 2 of run-out for the tap'); livre(p,'SB-04')
+    p.trous('counterweight interface',YZ(X1),CW,filet='M6',h=9,filet_h=7,why='Blind, 72 x 45, centre at z = 60, 10 under the DEC axis, in the full thickness: 1.5 of metal stays under the point of the drill, 2 of run-out for the tap')
+    f=p.trous('M12 x 1.5 - vent',YZ(X1),[VENT],d=10.5,why='Through the full thickness, tapped in the plate: no nut. 1.5 of metal beside the pocket, 1.5 or more under the support SB-28. It looks down at home. Not needed if the two drains stay open'); f.ThreadType='ISOMetricFineProfile'; f.Threaded=True; f.ThreadSize='M12x1.5'; p.doc.recompute(); print('    vent',f.ThreadSize,f.Diameter.Value,f.State); livre(p,'SB-04')
 def dessus():
     p=Piece('SB-03',ALU); t=p.cote('thickness',T,'As the RA plate'); z=H-T; x,y=GPS; g=GPS_S/2; r=lambda s,o:(HANDLES[0][0]+s*(HANDLES[1][0]-HANDLES[0][0])/96-o*(HANDLES[1][1]-HANDLES[0][1])/96,HANDLES[0][1]+s*(HANDLES[1][1]-HANDLES[0][1])/96+o*(HANDLES[1][0]-HANDLES[0][0])/96)      # point at s along the line of the handle, o beside it
     p.pad('plate',XY(z),bte(XA,XB,-YR,YR),t,why='Same outline as the RA plate SB-01'); rebords(p,z)
     cote=lambda o,ax,v:next(q for q in[r(s/1000,o) for s in range(0,96001,5)] if q[ax]>=v)      # where the side of the rib meets a line
     A=[(-33,39),(-33,cote(2.5,0,-33)[1]),r(76,2.5),(r(76,2.5)[0],39)]; B=[(-20,-39),(x-g-2,-39),(x-g-2,y+g+2),(44,y+g+2),(44,25),(cote(-2.5,1,25)[0],25),(-20,cote(-2.5,0,-20)[1])]
     p.cut('two pockets',XY(z),[poly(A,8),poly(B,[7,7,8,8,8,8,8])],4,up=True,why='4 deep and not 7: read at JLCCNC in December 2026, 27.68 EUR instead of 41.06, for 40 g more. 6 of metal stays. Full thickness round the window and under the feet of the handle, with a rib of 5 from one foot to the other, and 2 beside the seat of the GPS bracket')
-    bouts(p,H-RING_Z); portes(p,[(q,H-E) for q in DX])
+    bouts(p,H-RING_Z); portes(p,[(q,H-E) for q in DX],7,5.5,'Blind, 7 deep and not 8 as in the other plates: one of them ends beside the groove of the GPS window. 1.5 of run-out. Countersunk screw M3x8: 5 of thread')
     p.trous('handle, 96 between holes',XY(z),HANDLES,d=4.5,h=t,lamage=11,prof_lamage=4,up=True,why='M4x12 from inside with a sealing washer under the head: 5 of thread in the handle')
-    p.cut('groove for an O-ring 38 x 2',XY(H),rond(42.7,GPS)-rond(37.3,GPS),1.5,why='Squeeze 25 %. The window stays a plain flat plate')
-    p.cut('opening of the GPS antenna',XY(H),bte(x-13.5,x+13.5,y-13.5,y+13.5,3),why='The patch C17, 25.5 x 25, stands 1.6 under the outside')
+    p.cut('groove for an O-ring 38 x 2',XY(H),rond(GPS_O+2.7,GPS)-rond(GPS_O-2.7,GPS),1.5,why='Squeeze 25 %, the ring is stretched by 2.5 % to leave room for the corners of the antenna. The window stays a plain flat plate')
+    p.cut('opening of the GPS antenna',XY(H),bte(x-13.5,x+13.5,y-13.5,y+13.5,2),why='The patch C17, 25.5 x 25 with sharp corners, stands 1.6 under the outside. Corners of 2 and not 3: 0.4 beside its corners, 0.85 of metal to the groove, end mill of 4')
     p.trous('GPS window',XY(H),[(x+i*GPS_D,y+j*GPS_D) for i in(1,-1) for j in(1,-1)],filet='M3',h=7.5,filet_h=5.5,why='Blind, 2 of run-out. Screw M3x8 with a washer of 0.5: 3.5 of thread. The window is 16 further forward than before: clear of the ring screws of the rear plate, and the screws of the bracket B03 pass in front of the link board')
     p.cut('seat of the GPS bracket B03',XY(z),bte(x-23,x+23,y-6.5,y+6.5,3),GPS_DZ,up=True,why='It lifts the antenna by 2')
     p.trous('GPS bracket B03',XY(z+GPS_DZ),[(x+17.6,y-.2),(x-17.9,y-.2)],filet='M3',h=4.4,filet_h=3.2,up=True,why='Blind, from inside: M3x10 with a washer through the printed bracket B03. Only 1.2 of run-out: the groove of the window is above')
@@ -155,18 +158,21 @@ def berceau():
     p.pad('end of the third support',XY(Z),bx(U-1.6,U-.2,Q+31,Q+37),H-T+4-.1-Z,why='Stops 0.1 under the floor of the pocket of the top plate, 0.7 beside its rib: it takes the push when a fuse goes in')
     p.cut('room for the head and the screwdriver',XY(H-T-5),rond(6.8,CRADLE[0]),H-T-5-Z,why='The screw goes in straight from below: the pillar is hollowed 1.3 there'); p.cut('two screws M3x10',XY(H-T),rep(rond(3.4),CRADLE),5)
     p.cut('four drains',XY(Z),rep(rond(4),[(U+8,-46.2),(U+37.5,-46.2),(U+17,-12.6),(U+31,-12.6)]),.8,up=True,why='One near each corner of the floor, 2.8 or more from the solder joints. Without them up to 3.4 mL would stand under the 12 V')
-    p.cut('seats of the M3 square nuts',XY(Z),rep(rect(5.7,5.7),[(U+a,Q+b) for a,b in POSTS_FB]),2.4,up=True,why='DIN 562 nuts, fitted from below; the web stays between the nut and the board'); p.cut('two M3x4 screws of the board',XY(zb),rep(rond(3.4),[(U+a,Q+b) for a,b in POSTS_FB]),h)
+    p.cut('seats of the M3 square nuts',XY(Z),rep(rect(5.8,5.8),[(U+a,Q+b) for a,b in POSTS_FB]),2.4,up=True,why='DIN 562 nuts (5.5 at most), fitted from below; the web stays between the nut and the board'); p.cut('two M3x4 screws of the board',XY(zb),rep(rond(3.4),[(U+a,Q+b) for a,b in POSTS_FB]),h)
     p.texte('names of the fuses',PL((0,Q-1.6,Z),(0,-1,0),(1,0,0)),[('F1 10 A',2.2,(U+14,.5)),('F2 5 A',2.2,(U+32,.5))],.3,why='Seen by the door -Y. F1 = saddle, F2 = mount'); livre(p,'SB-17')
 T3=[(1,0),(-.5,3**.5/2),(-.5,-3**.5/2)]                                                             # the three set screws of a hollow shaft
 POSTS_FB=[(4.2,34.4),(38,33.4)]; LIPS=[(1.5,7.6),(20.4,25.8),(38.6,42.2)]                                   # in the plane of the board, from its corner FB
 # ---- printed cover against dust round a V-ring
+CV=dict(ro=51.0,rw=49.0,ri=46.8,h=7.5,cone=(2.2,6.4),land=48.6,fall=.6)                              # section of the cover: outside, inside of the wall, inside of the return, height, start and end of the slope under the return, end of the flat top, how much the top falls outside it
 def cache():
-    """one part, used twice: on SB-02 round the V-ring of DEC, on SB-01 round the V-ring of RA. It turns with the body and touches neither the V-ring nor the collar"""
-    p=Piece('SB-19','Printed ASA, black · flat side down, no support · print two'); h=p.cote('height',7,'1.5 from the back of the saddle, 2.5 from the shoulder of the flange'); r=54; A=[(r*math.cos(math.radians(a)),r*math.sin(math.radians(a))) for a in(45,135,225)]; f=rond(102)
+    """one part, used twice: on SB-02 round the V-ring of DEC, on SB-01 round the V-ring of RA. It is fixed on the body; the V-ring turns inside it with the saddle or the flange, and touches nothing.
+    Maker of the V-ring V-80A (Trelleborg, 2007) on a seat of 79: width 9.0 +/-1.2, body 91 outside, at least 97 free round the lip on its running face. Here 98 at the lip, 93.6 round the body: 1.3 all round"""
+    p=Piece('SB-19','Printed SLS PA12, black; or ASA, flat side down, no support: the return leans 28 deg · print two'); h=p.cote('height',CV['h'],'1.0 from the back of the saddle and from the rim of the flange'); r=54; A=[(r*math.cos(math.radians(a)),r*math.sin(math.radians(a))) for a in(45,135,225,315)]; f=rond(102); q=CV; z0,z1=q['cone']
     for x,y in A: f=f+fente((x*.9,y*.9),(x,y),8.4)
-    p.pad('foot with three ears',XY(),f-rond(98),2,why='The knobs of the saddle pass 3.5 in front of SB-02, outside a radius of 53.9: 1.5 left above the ears'); p.pad('wall',XY(),rond(102)-rond(98),h,why='Inside radius 49: the lip of the V-ring V-80A stays inside 48.5. Outside radius 51: clear of the knobs, of the vent and of the drains')
-    p.cut('five drains',XY(),[rect(8,5,(50*math.cos(math.radians(a)),50*math.sin(math.radians(a))),0,a) for a in(120,150,180,210,240)],2,up=True,why='Against the plate, on the low side of the cover of DEC, for latitudes from 30 deg up with RA turned by a quarter of a turn either way. On RA the open side looks down: the water falls out by itself')
-    p.trous('three countersunk screws M3x6',XY(2),A,d=3.2,h=2,fraise=5.6,why='Blind threads in SB-01 and SB-02. The fourth corner stays free: the vent is there under the RA plate'); livre(p,'SB-19')
+    p.pad('foot with four ears',XY(),f-rond(98),2,why='The knobs of the saddle pass 3.5 in front of SB-02, outside a radius of 53.9: 1.5 left above the ears')
+    p.tour('wall and return',XZ(),poly([(q['rw'],0),(q['ro'],0),(q['ro'],h-q['fall']),(q['land'],h),(q['ri'],h),(q['ri'],z1),(q['rw'],z0)]),why='The return is parallel to the ears and covers the edge of the V-ring. Under it a slope, no gutter: the water falls out on RA from 30 deg of latitude up, and goes to the drains on DEC. The top falls 0.6 outside: a thin film of water between two flat faces would freeze')
+    p.cut('five drains',XY(),[rect(8,5,(50*math.cos(math.radians(a)),50*math.sin(math.radians(a))),0,a) for a in(120,150,180,210,240)],2,up=True,why='Against the plate, on the low side of the cover of DEC, for latitudes from 30 deg up with RA turned by a quarter of a turn either way. On RA the open side looks down, the water falls out by itself; the drains go toward the rear plate')
+    p.trous('four countersunk screws M3x6',XY(2),A,d=3.2,h=2,fraise=5.6,why='Blind threads in SB-01 and SB-02, at the four corners'); livre(p,'SB-19')
 # ---- bought parts: simple shapes for the assembly, not drawings of the makers
 def achetes():
     """(name, shape in its own axes, note, colour, [(moves with, place on the mount)]). Screws: 0 under the head, head toward +Z"""
@@ -175,10 +181,11 @@ def achetes():
     hexa=lambda s,h,z=0:Part.Face(Part.makePolygon([V(s/math.sqrt(3)*math.cos(math.radians(60*i+30)),s/math.sqrt(3)*math.sin(math.radians(60*i+30)),z) for i in range(7)])).extrude(V(0,0,h))
     ax=lambda b,p,d:(b,P(V(*p),RR(Z,V(*d)))); vis=lambda d,l,dk,k:cy(d/2,l,-l).fuse(cy(dk/2,k)).removeSplitter()
     noir=(.12,.12,.13); inox=(.75,.76,.78); O=[]; add=lambda *a:O.append(a); X=(1,0,0); cadre_=lambda f,h:f.face().extrude(V(0,0,h)); dec=App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70)); zh=H-T+4
-    add('SB Screw M4x12',vis(4,12,7,2.8),'A2-70, low head 7 x 2.8, DIN 7984 (hex key) or ISO 14580 (Torx). 15 pieces: 13 for the ring, 2 for the handle',inox,[ax('body',(X0+RD,y,RING_Z),(-1,0,0)) for y in RING_LOW]+[ax('body',(X0+RD,y,H-RING_Z),(-1,0,0)) for y in RING_Y]+[ax('body',(X1-RD,y,z),X) for y in RING_Y for z in(RING_Z,H-RING_Z)]+[ax('body',(x,y,zh-1),(0,0,-1)) for x,y in HANDLES])
+    add('SB Screw M4x10',vis(4,10,7,2.8),'A2-70, low head 7 x 2.8, DIN 7984 (hex key) or ISO 14580 (Torx). 13 pieces for the ring: 7.9 of thread',inox,[ax('body',(X0+RD,y,RING_Z),(-1,0,0)) for y in RING_LOW]+[ax('body',(X0+RD,y,H-RING_Z),(-1,0,0)) for y in RING_Y]+[ax('body',(X1-RD,y,z),X) for y in RING_Y for z in(RING_Z,H-RING_Z)])
+    add('SB Screw M4x12',vis(4,12,7,2.8),'A2-70, low head 7 x 2.8, as those of the ring but 12 long. 2 pieces for the handle, from inside',inox,[ax('body',(x,y,zh-1),(0,0,-1)) for x,y in HANDLES])
     csk=lambda l:cy(1.5,l,-l).fuse(Part.makeCone(1.5,2.75,1.25,V(0,0,-1.25))).removeSplitter(); s_=YD-DF-.05
     add('SB Screw M3x8 countersunk',csk(8),'A2-70, ISO 14581 (Torx) or DIN 965, head 5.5 at most. Not ISO 10642: its head can be 6 or more and would stand out. 16 for each door, flush',inox,[ax('body',(x,s*s_,z),(0,s,0)) for s in(1,-1) for x,z in [(x,z) for x in(X0+E,X1-E) for z in DZ]+[(x,z) for x in DX for z in(E,H-E)]])
-    add('SB Screw M3x6 countersunk',csk(6),'A2-70, as the screws of the doors, shorter. 3 for each cover SB-19',inox,[ax('body',(x,y,-1.95),(0,0,-1)) for x,y in COVER]+[ax('body',(X0-1.95,y,z),(-1,0,0)) for y,z in COVERD])
+    add('SB Screw M3x6 countersunk',csk(6),'A2-70, as the screws of the doors, shorter. 4 for each cover SB-19',inox,[ax('body',(x,y,-1.95),(0,0,-1)) for x,y in COVER]+[ax('body',(X0-1.95,y,z),(-1,0,0)) for y,z in COVERD])
     add('SB Screw M3x10',vis(3,10,5.7,1.65),'A2-70, button head. 4 pieces: 2 for the GPS bracket B03, 2 for the cradle SB-17',inox,[ax('body',(GPS[0]+a,GPS[1]-.2,112.4+GPS_DZ-.5),(0,0,-1)) for a in(17.6,-17.9)]+[ax('body',(x,y,H-T-5.5),(0,0,-1)) for x,y in CRADLE])
     add('SB Screw M3x8',vis(3,8,5.7,1.65),'A2, button head. GPS window',inox,[ax('body',(GPS[0]+i*GPS_D,GPS[1]+j*GPS_D,H+WT+.5),(0,0,1)) for i in(1,-1) for j in(1,-1)])
     add('SB Washer M3',an(1.6,3,.5),'A2, 3.2 x 6 x 0.5, as S02. Under the screws of the GPS window: they press on plastic',inox,[ax('body',(GPS[0]+i*GPS_D,GPS[1]+j*GPS_D,H+WT),(0,0,1)) for i in(1,-1) for j in(1,-1)])
@@ -188,7 +195,7 @@ def achetes():
     b=48.0; barre=cy(5,27).cut(cy(1.65,12)); q=barre.copy(); q.translate(V(2*b,0,0)); m=Part.makeCylinder(5,2*b,V(0,0,27),V(1,0,0)); bar=barre.fuse([q,m,Part.makeSphere(5,V(0,0,27)),Part.makeSphere(5,V(2*b,0,27))]).removeSplitter()
     add('SB Handle 96',bar,'Furniture handle, 96 between holes, M4, solid stainless 304, about 32 high. Simple shape: bar of 10 to 12',inox,[('body',P(V(*HANDLES[0],H),RR(Z,math.degrees(math.atan2(HANDLES[1][1]-HANDLES[0][1],HANDLES[1][0]-HANDLES[0][0])))))])
     m=(G0+G1)/2; add('SB O-ring 135 x 2',cadre_(rainure(X0,X1,0,H,m-1.045,m+1.045,GR),1.5),'EPDM, one for each door. Drawn squeezed in its groove',noir,[('body',P(V(0,YR,0),RR(V(1,0,0),90))*P(V(0,0,-1.5),RR())),('body',_door2*P(V(0,YR,0),RR(V(1,0,0),90))*P(V(0,0,-1.5),RR()))])
-    add('SB O-ring 38 x 2',an(18.95,21.05,1.5),'EPDM, GPS window. Drawn squeezed',noir,[ax('body',(GPS[0],GPS[1],H-1.5),(0,0,1))])
+    add('SB O-ring 38 x 2',an(GPS_O/2-1.05,GPS_O/2+1.05,1.5),'EPDM, GPS window. Drawn squeezed, stretched by 2.5 %',noir,[ax('body',(GPS[0],GPS[1],H-1.5),(0,0,1))])
     add('SB O-ring 6 x 1',tour([(3.25,0),(4.45,0),(3.25,-1.2)]),'EPDM, under the nut of the Wi-Fi socket. Drawn squeezed in its cone',noir,[ax('body',(X1,SMA[0],SMA[1]),X)])
     add('SB Washer 6.4 x 12',an(3.25,6,1.0),'A2, on the O-ring of the Wi-Fi socket',inox,[ax('body',(X1,SMA[0],SMA[1]),X)])
     for n,w,pl,b_ in(('RA',SHELF_RA,_ra,'foot'),('DEC',SHELF_DEC,dec,'saddle')):
@@ -202,15 +209,18 @@ def achetes():
     add('SB Silicone cork RA',cy(6.2,2.4,11.6),'In the well of the flange SB-11, round the wires. More of it in the foot of the tube PW-02, with foam rod. A film of sealant under the foot of the tube. Nothing may reach the hollow shaft: it turns round the tube',caout,[('foot',_foot)])
     add('SB Washer M3 cradle',an(1.6,3,.5),'A2, 3.2 x 6 x 0.5, as S02. Under the two screws of the cradle SB-17: without it the tip would touch the end of the thread',inox,[ax('body',(x,y,H-T-5),(0,0,-1)) for x,y in CRADLE])
     add('SB Insulating sheet',Part.makeBox(42,38.5,.25),'Polyester 0.25, cut to 42 x 38.5, as PW-12. Over the fuse board, taped under the GPS bracket B03: a lost screw must not touch the 12 V',caout,[('body',P(V(FB[0],FB[1],111.8),RR()))])
-    add('SB Power switch 16',cy(9.5,2).fuse([cy(5.6,3.2),cy(7.9,25,-25),cy(11,2.5,-5.5)]).removeSplitter(),'Sealed push button that stays pressed, stainless, hole 16, with a 12 V lamp. In series on the + of the mount only, 3 A, after the fuse F2, on the link board: never in the line of the saddle. 26 free behind the 3 mm of the plate, wires included. The choice is open: hole 16.2 here, 13.6 for the APEM IPR1SAD2. Simple shape',inox,[ax('body',(X1,SW[0],SW[1]),X)])
-    add('SB Vent M12x1.5',hexa(16,6).fuse(cy(6,9,-9)).removeSplitter(),'Membrane vent with its O-ring, under the box. Simple shape, length of the thread ESTIMATED',noir,[ax('body',(VENT[0],VENT[1],0),(0,0,-1))])
+    import sealed_body_connectors                                                                 # push button APEM and Wi-Fi module, shapes from the data sheet and from the picture of the maker
+    for q in sealed_body_connectors.bought(): add(*q)
+    add('SB Vent M12x1.5',hexa(16,6).fuse(cy(6,8,-8)).removeSplitter(),'Membrane vent with its O-ring, in the rear plate, under the counterweight support. Delock 60480: thread 8 long, IP67 / 68 (page of the maker). Head ESTIMATED: hexagon 16, 6 high; 21 across at most',noir,[ax('body',(X1,VENT[0],VENT[1]),X)])
     import sealed_body_flange                                                                     # what is bought for the housing SB-13: GX12-4, fuse holder, fuse 3 A, two M3x10
     for q in sealed_body_flange.bought(): add(*q)
+    import sealed_body_counterweight                                                              # the four M6x16 of the support SB-28
+    for q in sealed_body_counterweight.bought(): add(*q)
     add('SB Washer 9 x 1',an(2.65,4.5,1),'A2, 5.3 x 9 x 1, ISO 7092: the counterbore of the Vixen plate is 10. Under the four M5x12: without it the screw touches the end of the thread',inox,[ax('foot',(x,0,-36.5),(0,0,1)) for x in(20,10,-10,-20)])
     add('SB Set screw M3x4 flat point',cy(1.5,4),'ISO 4026, steel. 6 pieces, in the hollow shafts of the reducers in place of the M3x3 with a cone: they enter the slots of the pulleys SB-24',noir,[ax('body',(10.5*c,10.5*s,37),(c,s,0)) for c,s in T3]+[ax('body',(-17,-10.5*s,DEC+10.5*c),(0,-s,c)) for c,s in T3])
-    add('SB Screw M3x6',vis(3,6,5.7,1.65),'A2, button head, as S17. 2 pieces: bracket SB-25 of the Wi-Fi module',inox,[ax('body',(52.6,y,z),(-1,0,0)) for y,z in WB])
+    add('SB Screw M3x8 button head - Wi-Fi',vis(3,8,5.7,1.65),'A2, button head. 2 pieces: bracket SB-25 of the Wi-Fi module, the lower one through the clamp SB-29. 4 of thread',inox,[ax('body',(51.0,y,z),(-1,0,0)) for y,z in WB])
     s=Part.Shape(); s.read(STEPS+'upgrades/sealed-body/boards/linkboard/linkboard-in-mount.step'); add('SB Link board',s,'Its own board, soldered by hand: upgrades/sealed-body/boards/linkboard. With the socket on H1 of the main board and the small header between the two sockets',(.10,.35,.20),[('body',P())])
-    m,q,m0=main_board(); add('SB Main board PCB01 without the Wi-Fi module',m,'PCB01 of the mount v2.0, moved to the rear plate. The Wi-Fi module LilyGO T-01 C3 is no longer in H2: it is on the bracket SB-25',(.10,.42,.24),[('body',BOARD*m0)]); add('SB Wi-Fi module',q,'LilyGO T-01 C3 of the mount v2.0, in the bracket SB-25: its pins are in the pocket of the rear plate, six wires go back to H2',(.10,.42,.24),[('body',WIFI_MODULE*m0)])
+    m,q,m0=main_board(); add('SB Main board PCB01 without the Wi-Fi module',m,'PCB01 of the mount v2.0, moved to the rear plate. The Wi-Fi module LilyGO T-01 C3 is no longer in H2: it is on the bracket SB-25',(.10,.42,.24),[('body',BOARD*m0)])
     add('SB Drain M6',cy(3,13).cut(cy(2,13)).removeSplitter(),'Short tube screwed or bonded in the M6 thread, 5 outside, its outside end cut at 45 deg, mesh of 1 mm or coarser: a fine one holds the water back. Or a screw M6x8 with a sealing washer',inox,[ax('body',(x,y,8),(0,0,-1)) for x,y in DRAIN])
     return O
 def commerce():

@@ -5,23 +5,35 @@ K1,1,PZ254V-11-01P,XFCN,PZ254V-11-01P,1x1 through hole,C492400,back,0.018,50,205
 J3,1,2x4 1.27mm female,SHOU HAN,PM1.27-2x4PZZ-H4.3,2x4 1.27 mm through hole,C55099237,back,0.139,5,965,https://www.lcsc.com/product-detail/C55099237.html,"Socket 4.3 mm high. Another one: C22438128, check its height"
 J4,1,S05B-PASK-2,JST,S05B-PASK-2(LF)(SN),JST PA 2.0 mm side entry,C489718,back,0.244,1,3820,https://www.lcsc.com/product-detail/C489718.html,USB cable of the saddle
 J5,1,S02B-PASK-2,JST,S02B-PASK-2(LF)(SN),JST PA 2.0 mm side entry,C265094,back,0.133,1,20135,https://www.lcsc.com/product-detail/C265094.html,Link of the base
-J6,1,S04B-PASK-2,JST,S04B-PASK-2(LF)(SN),JST PA 2.0 mm side entry,C265096,back,0.188,1,50010,https://www.lcsc.com/product-detail/C265096.html,Push button
-J7,1,S03B-PASK-2,JST,S03B-PASK-2(LF)(SN),JST PA 2.0 mm side entry,C265095,back,0.174,1,11135,https://www.lcsc.com/product-detail/C265095.html,12 V from the fuse board
-"J8,J9",2,S4B-PH-K,JST,S4B-PH-K-S(LF)(SN),JST PH 2.0 mm side entry,C265452,back,0.125,1,9415,https://www.lcsc.com/product-detail/C265452.html,Home sensors
+J6,1,S3B-XH-A,JST,S3B-XH-A(LF)(SN),JST XH 2.5 mm side entry,C157928,back,0.081,5,57894,https://www.lcsc.com/product-detail/C157928.html,Push button
+J7,1,S2B-XH-A,JST,S2B-XH-A(LF)(SN),JST XH 2.5 mm side entry,C157931,back,0.078,5,82324,https://www.lcsc.com/product-detail/C157931.html,12 V from the fuse board
+J8,1,S3B-ZR-3.4,JST,S3B-ZR-3.4(LF)(SN),JST ZH 1.5 mm side entry,C160730,back,0.122,5,200,https://www.lcsc.com/product-detail/C160730.html,RA home sensor. The one with legs of 3.4 mm: those of S3B-ZR are too short for this board
+J9,1,S4B-PH-K,JST,S4B-PH-K-S(LF)(SN),JST PH 2.0 mm side entry,C265452,back,0.125,1,9415,https://www.lcsc.com/product-detail/C265452.html,DEC home sensor
 U1,1,SN74AHCT125N,Texas Instruments,SN74AHCT125N,DIP-14,C354152,front,0.746,1,281,https://www.lcsc.com/product-detail/C354152.html,"Soldered without a socket: no room for one. AHCT, not HC and not LS"
 "R1,R2",2,1k,CCO,MF1/4W-1K 1% T,1/4 W through hole,C119324,front,0.011,50,82050,https://www.lcsc.com/product-detail/C119324.html,Any 1/4 W resistor with a body of 6.5 mm at most
 R3,1,22k,CCO,MF1/4W-22K 1% T,1/4 W through hole,C119354,front,0.011,50,3950,https://www.lcsc.com/product-detail/C119354.html,Any 1/4 W resistor with a body of 6.5 mm at most
+"R4,R5,R6",3,10k,UNI-ROYAL,1206W4F1002T5E,1206,C17902,front,0.0055,100,218500,https://www.lcsc.com/product-detail/C17902.html,"Gate of Q1, lamp of the button. R6 of 1k makes the lamp brighter"
 C1,1,100uF 35V,Rubycon,35ZLH100MEFC6.3X11,6.3 x 11 mm through hole,C109392,back,0.065,10,170680,https://www.lcsc.com/product-detail/C109392.html,"Electrolytic, lies flat on the board. No larger: 6.3 x 11.5 mm at most. White band = minus"
 C2,1,10uF 50V,TDK,CGA5L1X7R1H106KT0Y0N,1206,C531431,back,0.657,1,10304,https://www.lcsc.com/product-detail/C531431.html,Ceramic X7R
 C3,1,100nF 50V,Samsung,CL31B104KBCNNNC,1206,C24497,back,0.015,20,462180,https://www.lcsc.com/product-detail/C24497.html,Ceramic X7R
+C4,1,1uF 50V,Samsung,CL31B105KBHNNNE,1206,C1848,front,0.041,10,295090,https://www.lcsc.com/product-detail/C1848.html,Ceramic X7R
+Q1,1,AO4485,Alpha & Omega,AO4485,SO-8,C51499,front,0.31,5,25675,https://www.lcsc.com/product-detail/C51499.html,"P-channel MOSFET, 40 V, 10 A. Pin 1 (dot) at the corner of the board"
 D1,1,SS54,MDD,SS54,SMA,C22452,front,0.044,10,1095770,https://www.lcsc.com/product-detail/C22452.html,Schottky 40 V 5 A. Band (cathode) on the side of the white line
+D2,1,BZT52C5V1,JSCJ,BZT52C5V1,SOD-123,C2117,back,0.02,50,92550,https://www.lcsc.com/product-detail/C2117.html,Zener 5.1 V. Band (cathode) on the side of the white line
 RT1,1,0.5A 24V,BHFUSE,BSMD1206-050-24V,1206,C883125,front,0.054,10,45270,https://www.lcsc.com/product-detail/C883125.html,Resettable fuse
 ,1,2x4 1.27mm female,SHOU HAN,PM1.27-2x4PZZ-H4.3,2x4 1.27 mm through hole,C55099237,main board,0.139,5,965,https://www.lcsc.com/product-detail/C55099237.html,"Same part as J3, soldered once on H1 of the main board"
 ,1,2x4 1.27mm male header,SHOU HAN,PZ1.27-2x4PZZ-L7.2,2x4 1.27 mm,C55213908,loose,0.031,10,980,https://www.lcsc.com/product-detail/C55213908.html,"Between J3 and the socket on H1: plastic 1.0 mm, pins 2.3 and 3.9 mm. The short pins go into J3. Another one: C22438119"
 ,1,PAP-02V-S,JST,PAP-02V-S,plug of J5,C161863,wires,0.049,10,,https://www.lcsc.com/product-detail/C161863.html,Two wires of the base
-,1,PAP-03V-S,JST,PAP-03V-S,plug of J7,C161864,wires,0.055,10,,https://www.lcsc.com/product-detail/C161864.html,"Lead of the fuse board, 22 AWG"
-,1,PAP-04V-S,JST,PAP-04V-S,plug of J6,C161865,wires,0.056,10,,https://www.lcsc.com/product-detail/C161865.html,Lead of the push button: 22 AWG in 1 and 2
 ,1,PAP-05V-S,JST,PAP-05V-S,plug of J4,C161866,wires,0.073,10,,https://www.lcsc.com/product-detail/C161866.html,"USB cable of the saddle, crimped after the cable is through the DEC tube"
-,8,SPHD-001T-P0.5,JST,SPHD-001T-P0.5,contact 26 to 22 AWG,C246755,wires,0.0104,100,,https://www.lcsc.com/product-detail/C246755.html,"12 V, button and base"
+,2,SPHD-001T-P0.5,JST,SPHD-001T-P0.5,contact 26 to 22 AWG,C246755,wires,0.0104,100,,https://www.lcsc.com/product-detail/C246755.html,Base
 ,5,SPHD-002T-P0.5,JST,SPHD-002T-P0.5,contact 28 to 24 AWG,C111516,wires,0.0104,50,,https://www.lcsc.com/product-detail/C111516.html,"USB cable, 28 AWG"
-,2,Lead JST SH to PH 4 contacts,Adafruit,4424,200 mm,,wires,0.95,1,,https://www.adafruit.com/product/4424,Home sensors. Check the order of the wires with a multimeter: see README.md
+,1,XHP-2-R,JST,XHP-2-R,"plug of J7, red",C493088,wires,0.049,20,17609,https://www.lcsc.com/product-detail/C493088.html,"Lead of the fuse board, 22 AWG. Red: 12 V. XHP-2 (C144401) is the same in white"
+,1,XHP-3-BK,JST,XHP-3-BK,"plug of J6, black",C493087,wires,0.043,20,13391,https://www.lcsc.com/product-detail/C493087.html,"Lead of the push button, 26 AWG. XHP-3 (C144402) is the same in white"
+,5,SXH-001T-P0.6,JST,SXH-001T-P0.6,"contact 28 to 22 AWG, insulation 0.9 to 1.9 mm",C140573,wires,0.0116,100,891600,https://www.lcsc.com/product-detail/C140573.html,12 V and button
+,1,ZHR-3,JST,ZHR-3,plug of J8,C160376,wires,0.019,50,5350,https://www.lcsc.com/product-detail/C160376.html,RA home sensor
+,3,SZH-002T-P0.5,JST,SZH-002T-P0.5,"contact 28 to 26 AWG, insulation 0.8 to 1.1 mm",C246761,wires,0.008,100,289300,https://www.lcsc.com/product-detail/C246761.html,RA home sensor
+,2,Lead JST SH to PH 4 contacts,Adafruit,4424,200 mm,,wires,0.95,1,,https://www.adafruit.com/product/4424,"Home sensors. Cut the PH plug off, 120 mm of wire stay: RA in the ZHR-3, DEC in the PHR-4. Check the order of the wires with a multimeter: see README.md"
+,1,PHR-4,JST,PHR-4,plug of J9,C111514,wires,,,,https://www.lcsc.com/product-detail/C111514.html,DEC home sensor. Price not read
+,4,SPH-002T-P0.5L,JST,SPH-002T-P0.5L,"contact 28 to 24 AWG, insulation 0.8 to 1.5 mm",C265456,wires,,,,https://www.lcsc.com/product-detail/C265456.html,"DEC home sensor. SPH-002T-P0.5S fits too. Price not read"
+,1,2x4 2.54mm male header,any,,"2x4, 2.54 mm",,wires,,,,,"Plug of H2, ribbon of the Wi-Fi module. Pins 5 and 6 cut"
+,1,Push button,APEM,IRR1S422L0G,"16.2 mm hole, solder lugs",,rear plate,,,,https://apem.com/idec-apem/en_US/Panel-switches/IR---latching/p/IRR1S422L0G,"Latching, green lamp, IP67 in front. Price not read"

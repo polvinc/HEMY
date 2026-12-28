@@ -24,6 +24,9 @@ PIECES.update({'SB-12':'Blind foot','SB-13':'Inlet housing','SB-14':'Inlet fuse 
 PIECES.update({'SB-21':'Saddle drawer','SB-22':'Saddle drawer lid','SB-23':'Saddle cap'})      # HEMY v2.1, printed parts of the saddle SB-10
 PIECES.update({'SB-24':'Main pulley 70 teeth PA12'})      # HEMY v2.1, printed, used twice. The aluminium pulley A12 stays as a spare
 PIECES.update({'SB-25':'Wi-Fi bracket'})      # HEMY v2.1, printed: holds the Wi-Fi module on the rear plate
+PIECES.update({'SB-28':'Counterweight support'})      # HEMY v2.1, machined: carries the bar of the Counterweight kit, in place of CW-01
+PIECES.update({'SB-29':'Wi-Fi clamp'})      # HEMY v2.1, printed: presses the Wi-Fi module on SB-25, under its lower screw
+PIECES.update({'PL-P17':'Controller box ERB','PL-P18':'Controller back plate ERB'})      # Polar Base Light with HEMY v2.1: box of the board FYSETC ERB V2.0, on the east cheek
 KITS['SB']=('29','sealed-body','Sealed body')
 ONSHAPE={'A01': 'Main frame A', 'A02': 'Main frame B', 'A03': 'Lateral A', 'A04': 'Lateral B', 'A05': 'Top plate', 'A05b': 'Top plate without antennas', 'A06': 'Bottom plate', 'A07': 'Brake support', 'A08': 'Motor Support', 'A09': 'Dovetail', 'A10': 'Dovetail Fix', 'A11': 'Output DC base', 'A12': 'Pulley 70Ts CNC', 'A13': 'SWB-003-shaft coupling', 'B01': 'I3D - Dovetail PCB cover', 'B02': 'I3D - GPS cover', 'B03': 'I3D - Antenna Support', 'C10': 'Cube M4 12x12x12'}      # names of the v2.0 parts in Onshape, used by parts.py, pulley.py and noms.py
 STEP={'mount':'mount/step','power':'upgrades/power/step','saddle':'upgrades/saddle/step','homing':'upgrades/homing/step','counterweight':'upgrades/counterweight/step','polar-base-light':'upgrades/polar-base-light/step'}      # folders of the published STEP files

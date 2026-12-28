@@ -6,7 +6,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "74527a70-316e-441c-90bd-f61ecac78847")
+		(uuid "cefd607f-7eab-4730-bf92-f9894e04e879")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16,7 +16,7 @@
 	(property "Value" "CP_Radial_lying_D6.3_L11"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "4434da79-c15a-4652-9f49-ac0711429318")
+		(uuid "861b9f05-e7c4-4db7-a4b7-a036e8fd33ec")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27,7 +27,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "76e614d5-4126-449a-9d6f-100589d8d68f")
+		(uuid "9cc0db4d-a715-4b1d-9c74-aef818953490")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38,7 +38,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "2854c2d2-5ae2-4dc0-8ed9-071529fe69e6")
+		(uuid "35689e6f-a990-420a-b54b-a99cf46e1d46")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -55,7 +55,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "a8958099-f134-4e96-934b-07557b3dbb9a")
+		(uuid "ad2096f6-57b9-4a56-85cb-84fab30f399e")
 	)
 	(fp_line
 		(start -1 1)
@@ -65,7 +65,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "12db0507-3ee2-455e-a356-6f58016edce9")
+		(uuid "dabacb92-e100-4835-b94e-bfa05992fdc4")
 	)
 	(fp_line
 		(start -2 1.4)
@@ -75,7 +75,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "ef95a8c8-2b24-488c-9315-a15727b7250f")
+		(uuid "6db4f00e-882e-4712-8175-d40415807032")
 	)
 	(fp_line
 		(start -2 13)
@@ -85,7 +85,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "769c0369-9c18-41f1-8daf-e988b17b4f84")
+		(uuid "ad0c3d06-10d8-4cad-97d3-a05dc2173de3")
 	)
 	(fp_line
 		(start -0.85 -0.85)
@@ -95,7 +95,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "82bcb541-da3c-4b6a-a73f-8f5fb06b43c0")
+		(uuid "e20dd4e2-2658-4ec6-8bf2-a8d441a4e86e")
 	)
 	(fp_line
 		(start -0.85 1.4)
@@ -105,7 +105,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "2e1eacbb-9f95-4c65-ac8e-3bb200003909")
+		(uuid "80a832c8-810c-48bd-8c67-ea0019f1c2bf")
 	)
 	(fp_line
 		(start 3.35 -0.85)
@@ -115,7 +115,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "58da316e-2099-4fc8-a47c-32445e349709")
+		(uuid "92f7eba1-e390-4c70-8812-ad08bd5f9aea")
 	)
 	(fp_line
 		(start 3.35 1.4)
@@ -125,7 +125,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "17ad493b-bc2b-4922-ac16-a00e13c2f76a")
+		(uuid "dcf3006a-25ac-4af0-9662-6d45c8a2ac4f")
 	)
 	(fp_line
 		(start 4.5 1.4)
@@ -135,7 +135,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "99e451c0-ff0d-42b3-b0ae-7760046d3afe")
+		(uuid "05625ab7-0737-44c1-b53c-eea3833f1958")
 	)
 	(fp_line
 		(start 4.5 13)
@@ -145,7 +145,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "a276dd63-0407-4aff-b48e-acabc3295399")
+		(uuid "b06fd0d6-c694-4c41-81b9-156405fa5b5b")
 	)
 	(fp_line
 		(start -1.95 1.5)
@@ -155,7 +155,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "9cc8128f-f1ca-4865-b77f-82b62537568e")
+		(uuid "e5a91d27-5070-43e2-9f1a-5b9fa3e0cd7a")
 	)
 	(fp_line
 		(start -1.95 12.9)
@@ -165,7 +165,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "976f8406-0cfb-4ef7-8322-6aaaba7edbda")
+		(uuid "2fc46d37-aacc-4a21-9de9-46909c03fe3a")
 	)
 	(fp_line
 		(start 4.45 1.5)
@@ -175,7 +175,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "45d03b5d-29f3-4f2c-809b-fbed2c9add07")
+		(uuid "7afc6808-9183-4a32-8796-d1f29d69910c")
 	)
 	(fp_line
 		(start 4.45 12.9)
@@ -185,7 +185,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "8e96f8e2-66b3-40ed-9618-9fc256b64e1f")
+		(uuid "398a29b0-63eb-432e-b698-94c4f8569d43")
 	)
 	(pad "1" thru_hole rect
 		(at 0 0)
@@ -194,7 +194,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "8f72b9d1-22f7-416f-89a4-c0b77443f2a0")
+		(uuid "5f43bc3a-e843-42ee-9e27-b6e38042bc12")
 	)
 	(pad "2" thru_hole circle
 		(at 2.5 0)
@@ -202,7 +202,7 @@
 		(drill 0.8)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "4a986318-a2b5-4d8e-9597-34095c13bc74")
+		(uuid "88603f37-3dd1-4926-ac97-f1589543fdea")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/3d/cap_6.3x11.step"

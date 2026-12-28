@@ -2,6 +2,11 @@
 
 [All upgrades](../README.md) · **Sealed body** · [Order](order.md) · [Build](build.md)
 
+> [!CAUTION]
+> **DO NOT ORDER AND DO NOT BUILD FROM THIS PAGE.** It still describes the first body, of the morning of 28 December 2026: 9 mm longer, a flange 26 thick, the parts SB-14 to SB-16 that no longer exist, and prices of these old parts.
+> **HEMY v2.1 has replaced it.** Its STEP files and its drawings are in the folders [step](step) and [drawings](drawings); the two zips of the folder downloads are still the old ones. The limits of current in the sun are too high too: v2.1 is dark gray and red, and gets about 8 °C hotter than the natural aluminium of this page (calculated).
+> This page will be written again. HEMY v2.1 is drawn and calculated only: nobody has built or tested it.
+
 > [!IMPORTANT]
 > <!-- same: untested -->
 > **Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.

@@ -76,12 +76,12 @@ def make_own():
     white, metal, dark = (.93, .92, .88), (.75, .75, .72), (.13, .13, .14)
     new = lambda: pcbnew.FOOTPRINT(None)
     # JST PA, side entry (data sheet of JST, pages 3 and 6): pin 1 at 0, mouth 8.2 below the pins, two pegs, two legs up to 3.5 behind
-    for n in (2, 3, 4, 5):
+    for n in (2, 5):
         name = f"JST_PA_S{n:02d}B-PASK-2"; fp = new(); fp.SetAttributes(pcbnew.FP_THROUGH_HOLE); a = 2.0 * (n - 1)
         for i in range(n): hole(fp, str(i + 1), 2.0 * i, 0, (1.4, 1.7), 0.8, i == 0)
         for x in (-1.5, a + 1.5): hole(fp, "", x, 2.1, 1.1, 1.1)
         x0, x1 = -2.0, a + 2.0; body = [(x0, -3.5), (x0 + .9, -3.5), (x0 + .9, .5), (x1 - .9, .5), (x1 - .9, -3.5), (x1, -3.5), (x1, 8.2), (x0, 8.2)]
-        line(fp, body, F_Fab, 0.1); line(fp, rect(x0 - .1, -3.6, x1 + .1, 8.3), F_CrtYd, 0.05)
+        line(fp, body, F_Fab, 0.1); line(fp, rect(x0 - .02, -3.6, x1 + .02, 8.3), F_CrtYd, 0.05)
         line(fp, [(x0 + .1, 1.2), (x0 + .1, -3.3)], F_SilkS, 0.15, False); line(fp, [(x1 - .1, 1.2), (x1 - .1, -3.3)], F_SilkS, 0.15, False)
         # 3D: y up. Legs, back wall, floor, roof with its lock window, side walls, contacts
         R = lambda xa, ya, xb, yb: sb.rect(xa, ya, xb, yb)
@@ -92,6 +92,17 @@ def make_own():
     # JST PH, side entry, 4 contacts: KiCad footprint
     fp = pcbnew.FootprintLoad(os.path.join(LIB, "Connector_JST.pretty"), "JST_PH_S4B-PH-K_1x04_P2.00mm_Horizontal"); strip(fp, F_CrtYd, F_SilkS)
     line(fp, rect(-2.0, -1.45, 8.0, 6.35), F_CrtYd, 0.05); out["JST_PH_S4B-PH-K"] = fp
+    # JST XH, side entry (data sheet of JST): KiCad footprint. Pin 1 at 0, mouth 9.2 below the pins
+    for n in (2, 3):
+        fp = pcbnew.FootprintLoad(os.path.join(LIB, "Connector_JST.pretty"), f"JST_XH_S{n}B-XH-A_1x{n:02d}_P2.50mm_Horizontal"); strip(fp, F_CrtYd, F_SilkS)
+        line(fp, rect(-2.47, -2.4, 2.5 * n - .03, 9.3), F_CrtYd, 0.05); out[f"JST_XH_S{n}B-XH-A"] = fp
+    # JST ZH, side entry through the board, 3 contacts (data sheet of JST, pages 2 and 4): pin 1 at 0, mouth 4.6 below the pins, 1.4 behind them, 3.7 high
+    fp = new(); fp.SetAttributes(pcbnew.FP_THROUGH_HOLE)
+    for i in range(3): hole(fp, str(i + 1), 1.5 * i, 0, (1.15, 1.6), 0.7, i == 0)
+    line(fp, rect(-1.5, -1.4, 4.5, 4.6), F_Fab, 0.1); line(fp, rect(-1.6, -1.5, 4.6, 4.7), F_CrtYd, 0.05)
+    R = sb.rect; S = [(R(-1.5, -.6, 4.5, 1.4), 0, 3.7, white), (R(-1.5, -4.6, 4.5, -.6), 0, .6, white), (R(-1.5, -4.6, -1.0, -.6), .6, 3.7, white), (R(4.0, -4.6, 4.5, -.6), .6, 3.7, white), (R(-1.0, -4.0, 4.0, -.6), 3.2, 3.7, white)]
+    for i in range(3): S += [(R(1.5 * i - .25, -3.6, 1.5 * i + .25, -.6), 1.6, 2.1, metal), (R(1.5 * i - .25, -.25, 1.5 * i + .25, .25), -3.4, 0, metal)]
+    sb.write(os.path.join(HERE, "3d", "jst-zh_s3b-zr-3.4.step"), "JST-ZH-S3B-ZR", S); model(fp, "jst-zh_s3b-zr-3.4.step"); out["JST_ZH_S3B-ZR"] = fp
     # plugs into the main board, drawn for the BACK: local x = y of the mount, local y = - z. Same numbers as on the main board
     for name, C, pad, drill, half, mod in (("Header_2x2_to_U13", U13, 1.6, 1.0, 1.27, "Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x02_P2.54mm_Vertical.step"),
                                           ("Header_1x2_to_IN1", IN1, 1.7, 1.0, 1.27, "Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"),
@@ -122,8 +133,12 @@ def make_own():
     fp = pcbnew.FootprintLoad(os.path.join(LIB, "Diode_SMD.pretty"), "D_SMA"); strip(fp, F_CrtYd, F_SilkS)
     for p in fp.Pads(): p.SetSize(O(2.0, 1.8)); p.SetPosition(O(math.copysign(2.15, p.GetPosition().x), 0))
     line(fp, rect(-3.2, -1.4, 3.2, 1.4), F_CrtYd, 0.05); line(fp, [(-3.4, -1.0), (-3.4, 1.0)], F_SilkS, 0.15, False); out["D_SMA"] = fp      # white line: cathode
+    fp = pcbnew.FootprintLoad(os.path.join(LIB, "Diode_SMD.pretty"), "D_SOD-123"); strip(fp, F_SilkS); line(fp, [(-2.45, -0.6), (-2.45, 0.6)], F_SilkS, 0.15, False); out["D_SOD-123"] = fp
     fp = new(); fp.SetAttributes(pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_EXCLUDE_FROM_BOM); hole(fp, "", 0, 0, 3.2, 3.2)
     s = pcbnew.PCB_SHAPE(fp, pcbnew.SHAPE_T_CIRCLE); s.SetCenter(O(0, 0)); s.SetEnd(O(2.95, 0)); s.SetLayer(F_CrtYd); s.SetWidth(mm(0.05)); fp.Add(s); out["M3_hole"] = fp
+    # hole for the cable tie of the USB cable
+    fp = new(); fp.SetAttributes(pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_EXCLUDE_FROM_BOM); hole(fp, "", 0, 0, 2.8, 2.8)
+    s = pcbnew.PCB_SHAPE(fp, pcbnew.SHAPE_T_CIRCLE); s.SetCenter(O(0, 0)); s.SetEnd(O(1.4, 0)); s.SetLayer(F_CrtYd); s.SetWidth(mm(0.05)); fp.Add(s); out["Tie_hole"] = fp
     io = pcbnew.PCB_IO_KICAD_SEXPR()
     for n, fp in out.items(): fp.SetFPID(pcbnew.LIB_ID(NAME, n)); fp.SetReference("REF**"); fp.SetValue(n); io.FootprintSave(OWN, fp)
 
@@ -204,7 +219,7 @@ def copper(b, nets):
 
 def text(b, s, y, z, side="F", size=1.0, angle=0):
     t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(K(y, z)); t.SetLayer(F_SilkS if side == "F" else B_SilkS); t.SetMirrored(side == "B")
-    t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(max(0.15, 0.15 * size))); t.SetTextAngleDegrees(angle); b.Add(t)
+    w, h = size if isinstance(size, tuple) else (size, size); t.SetTextSize(pcbnew.VECTOR2I(mm(w), mm(h))); t.SetTextThickness(mm(max(0.15, 0.15 * h))); t.SetTextAngleDegrees(angle); b.Add(t)
 
 
 if __name__ == "__main__":
@@ -213,7 +228,7 @@ if __name__ == "__main__":
     for r in sorted(COMP): put(board, nets, r)
     copper(board, nets)
     for s in TEXTS: text(board, *s)
-    t = board.GetTitleBlock(); t.SetTitle("Link board of HEMY v2.1 (sealed body)"); t.SetDate("2026-12-28"); t.SetRevision("A"); t.SetCompany("HEMY, open hardware")
+    t = board.GetTitleBlock(); t.SetTitle("Link board of HEMY v2.1 (sealed body)"); t.SetDate("2026-12-28"); t.SetRevision("B"); t.SetCompany("HEMY, open hardware")
     t.SetComment(0, "PROTOTYPE: never made, never tested. Calculated only.")
     board.BuildConnectivity(); pcbnew.SaveBoard(PCB, board)
     # Turn on the checks that KiCad ignores by default, so that "all severities" means every check

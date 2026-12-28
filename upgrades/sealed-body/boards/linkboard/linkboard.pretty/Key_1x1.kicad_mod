@@ -6,7 +6,7 @@
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "b08f7238-877f-4152-a87d-10b7ba5acaf7")
+		(uuid "07a2dea2-ab2e-48b3-8133-df137cd7f784")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16,7 +16,7 @@
 	(property "Value" "Key_1x1"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "b1ae2cf7-fb6f-41d1-8a79-2077304922f6")
+		(uuid "d11ded3f-e263-43ad-8c13-9ec952898dee")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27,7 +27,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c0b7ce0f-4862-433b-89f2-82e7f1cc0c82")
+		(uuid "5c5dc135-8be9-4403-a153-ffe2a90e3508")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38,7 +38,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0bf1b6fd-261b-43d5-9830-58398fe15778")
+		(uuid "ea20f863-7df3-4d75-afcb-fe01ff35fd48")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -55,7 +55,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "6e90ed94-2bdf-4b35-afc0-d10d5701a67f")
+		(uuid "869826df-1f66-4d55-a3bb-28aaea414c7d")
 	)
 	(fp_line
 		(start -1.32 1.32)
@@ -65,7 +65,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "0a3e3450-d764-4501-b78a-95c15501fa51")
+		(uuid "0a3f5765-57dd-4f6d-88db-96f0a1aede6d")
 	)
 	(fp_line
 		(start 1.32 -1.32)
@@ -75,7 +75,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "0a8e8f5f-0681-409c-b760-d83700b187d8")
+		(uuid "a777aa50-c10b-41ed-9e26-0c1069da814e")
 	)
 	(fp_line
 		(start 1.32 1.32)
@@ -85,7 +85,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "904d3987-cacb-4b75-a894-d101aeb74a87")
+		(uuid "c7486749-d0cb-4d4d-bf7c-b15a750f3ecc")
 	)
 	(fp_line
 		(start -1.27 -1.27)
@@ -95,7 +95,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "4ad547ee-7287-47db-9e12-519582dfe4c7")
+		(uuid "0ed6c7d9-7b69-491a-b8d0-bf092b927949")
 	)
 	(fp_line
 		(start -1.27 1.27)
@@ -105,7 +105,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "2a495823-5ecf-4b1b-bb51-30519d5714f7")
+		(uuid "a7d41595-7c05-40ff-abaf-d685b7803f75")
 	)
 	(fp_line
 		(start 1.27 -1.27)
@@ -115,7 +115,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "c94f2dbf-cac7-4ff4-a4d4-82cb7ec250ed")
+		(uuid "b0e8d615-383c-4f8c-af8d-e32873cdf681")
 	)
 	(fp_line
 		(start 1.27 1.27)
@@ -125,7 +125,7 @@
 			(type default)
 		)
 		(layer "F.Fab")
-		(uuid "b86e3db9-1201-464e-881f-b4df7a109694")
+		(uuid "e3e3b6bb-1a83-4aa4-96d7-44c12639b505")
 	)
 	(pad "1" thru_hole circle
 		(at 0 0)
@@ -133,7 +133,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "1a2e21eb-587a-4453-8913-c9378914e828")
+		(uuid "3726cacb-833d-4919-b14c-451d04d783ee")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x01_P2.54mm_Vertical.step"
