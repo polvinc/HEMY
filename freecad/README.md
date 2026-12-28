@@ -11,14 +11,15 @@ You do not need this folder to build a mount. **To order parts, use the [order p
 | `HEMY v2.0 mount.FCStd` | The mount, and nothing else | **Yes** |
 | `HEMY v2.0 mount with the 5 kits - NOT BUILT.FCStd` | The mount with the five [upgrade kits](../upgrades/README.md) | No |
 | `HEMY Polar Base Light - NOT BUILT.FCStd` | The [Polar Base Light](../upgrades/polar-base-light/README.md) alone, with its motors | No |
-| `HEMY v2.0 mount with the 5 kits, on the Polar Base Light - NOT BUILT.FCStd` | Everything together | No |
+| `HEMY v2.0 mount with the 5 kits, on the Polar Base Light - NOT BUILT.FCStd` | The mount, the five kits and the base | No |
+| `HEMY v2.0 mount with the Weather kit - NOT BUILT.FCStd` | The mount under the white hood of the [Weather kit](../upgrades/weather/README.md), a study | No |
 
 The first, large Polar Base is in the Git branch `polar-base`.
 
 <img src="pictures/two-files.png" width="560" alt="The first two files: the mount v2.0, built, and the mount with the five kits in colour, not built">
 
 1. Download the whole project, or the whole `freecad` folder. Do not move a file inside it: the assemblies look for their parts at their place.
-2. Open one of the four files.
+2. Open one of the five files.
 3. For a short tree, use the menu View > Tree view actions > Single document. If not, FreeCAD also lists every part file that it opened.
 
 No FreeCAD? See [how the mount works](../mount/how-it-works.md), or the [3D model in your browser](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55) (Onshape, v2.0).
@@ -33,6 +34,7 @@ Only the lines `Mount v2.0` show something that exists: nobody has built the kit
 |---|---|
 | `Mount v2.0 - foot`, `- body`, `- saddle` | The mount. The foot does not move, the body turns in RA, the saddle turns in DEC |
 | `Power kit - ...`, `Saddle kit - ...`, `Quiet kit - ...`, `Homing kit - ...`, `Counterweight kit` | One or more lines per kit, each with what it turns with |
+| `Weather kit - ...` | Only in the file with the Weather kit |
 | `Polar Base Light`, `Polar Base Light - motors (option)` | The base between the tripod and the mount |
 
 - Click the eye of a line to hide or show all of it.
@@ -65,6 +67,7 @@ A part has one name everywhere: its number, then what it is. `A09 Saddle` is the
 | `QT` | Quiet kit | green |
 | `HM-..` | Homing kit | purple |
 | `CW-..` | Counterweight kit | yellow |
+| `WX-..` | Weather kit, a study: only in its own complete file | white |
 | `PL-..` | Polar Base Light: `B` machined, `P` printed, `H` bought, `K` bought for the motors | turquoise, bought parts in their real colour |
 
 For the kits, dark = metal and light = 3D printed. A bought part of a kit has the letters of the kit and no number.

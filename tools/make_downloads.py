@@ -46,6 +46,7 @@ PRODUCTS = {
     "upgrades/homing": "HEMY-Homing-kit_NOT-TESTED",
     "upgrades/counterweight": "HEMY-Counterweight-kit_NOT-TESTED",
     "upgrades/polar-base-light": "HEMY-Polar-Base-Light_NOT-TESTED",
+    "upgrades/weather": "HEMY-Weather-kit_NOT-TESTED",
 }
 FIRMWARE = ("mount/firmware/OnStepX", "mount/firmware/SmartWebServer")
 # label of a file in the column Files: end of its name, words of which one must be in its name
@@ -62,7 +63,7 @@ REMARK = 500   # characters in the box for a remark, one box for each part, at J
 NOT_ORDERED = re.compile(r"complete|swept volume|without text|home-made|cutting pattern|A13 |PW-12 ")
 FRENCH_PAGES = {
     "README.fr.md", "mount/how-it-works.fr.md", "mount/assembly.fr.md", "engineering/notes.fr.md",
-    "engineering/improvements.fr.md", "engineering/electronics-audit.fr.md", "media/teaser-2026-12/README.fr.md",
+    "engineering/improvements.fr.md", "engineering/electronics-audit.fr.md", "engineering/weather-kit.fr.md", "media/teaser-2026-12/README.fr.md",
     "media/polar-base-light-review/script.fr.md",
 }
 SKIP = ("mount/firmware/OnStepX/", "mount/firmware/SmartWebServer/", "engineering/kstars-patches/", "archive/french-guides")

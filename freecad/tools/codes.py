@@ -17,8 +17,11 @@ PIECES={
  'CW-01':'Counterweight plate',
  'PL-B01':'Tripod plate','PL-B02':'Azimuth plate','PL-B03':'Cheek','PL-B04':'Tilt plate','PL-B05':'Yoke','PL-B06':'Altitude bar',
  'PL-P04':'Nut clip','PL-P05':'Stop sleeve','PL-P13':'Controller box','PL-P14':'Controller lid','PL-P16':'Motor stop sleeve'}
+PIECES.update({'WX-01':'Hood','WX-02':'V-ring carrier','WX-03':'RA collar half','WX-04a':'RA umbrella jack half','WX-04b':'RA umbrella plain half','WX-05':'Saddle plug','WX-06':'Shaft plug','WX-07':'Drip strip','WX-08':'Tail grid','WX-09':'Gauge','WX-10':'Foot plug'})      # Weather kit, never built
+KITS['WX']=('28','weather','Weather kit')
 ONSHAPE={'A01': 'Main frame A', 'A02': 'Main frame B', 'A03': 'Lateral A', 'A04': 'Lateral B', 'A05': 'Top plate', 'A05b': 'Top plate without antennas', 'A06': 'Bottom plate', 'A07': 'Brake support', 'A08': 'Motor Support', 'A09': 'Dovetail', 'A10': 'Dovetail Fix', 'A11': 'Output DC base', 'A12': 'Pulley 70Ts CNC', 'A13': 'SWB-003-shaft coupling', 'B01': 'I3D - Dovetail PCB cover', 'B02': 'I3D - GPS cover', 'B03': 'I3D - Antenna Support', 'C10': 'Cube M4 12x12x12'}      # names of the v2.0 parts in Onshape, used by parts.py, pulley.py and noms.py
 STEP={'mount':'mount/step','power':'upgrades/power/step','saddle':'upgrades/saddle/step','homing':'upgrades/homing/step','counterweight':'upgrades/counterweight/step','polar-base-light':'upgrades/polar-base-light/step'}      # folders of the published STEP files
+STEP['weather']='upgrades/weather/step'
 def simple(t): return unicodedata.normalize('NFD',t.replace('’',"'").replace('–','-').replace('Ø','').replace('/','-')).encode('ascii','ignore').decode()      # name of a file: no accents
 def dossier(code): return KITS[code[:2]][1] if code[:2] in KITS else 'mount'
 def label(code): return f'{code} {PIECES[code]}'                                           # name in the tree of FreeCAD, and name of the published files
@@ -32,6 +35,7 @@ def titre(f):
 def code(f): return re.split(r'[/ ]',re.sub(r'^.*/parts/|^parts/','',f))[1]                # file -> number of the part
 def nom(code): return KITS[code][2]
 REFERENCE=r'(?:(?:PW|SD|QT|HM|CW)-\d+|PL-[BPHK]\d+|PCB\d+|[ABCS]\d+b?)'             # number of a part
+REFERENCE=REFERENCE.replace('(?:',r'(?:WX-\d+[ab]?|',1)                       # Weather kit
 def coupe(t):
     """label in the tree -> (number, name); a bought part of a kit has only the letters of the kit: no number"""
     t=re.sub(r' - series$','',re.sub(r' ?\(×\d+\)','',t)); m=re.match(f'^({REFERENCE}) (.*)$',t); return (m[1],m[2]) if m else ('',re.sub(r'^(?:PW|SD|QT|HM|CW|PL) ','',t))
