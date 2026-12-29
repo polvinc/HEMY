@@ -86,6 +86,14 @@ LIP = 29.6                   # opening of B02 above the bearing: its outer ring 
 CLAMP_B = dict(r=18.2, a=(90.0, 210.0, 330.0), d=7.6, more=0.1)   # three M3 from below hold its outer ring: circle, angles, pocket for the washer
 D_PLAIN = 7.0                # plain hole for M6. Never 6.8: the shop reads 6.8 as a thread M8
 W_SLOT = 7.6
+# with the motors the base stands on four columns, so that nothing hangs below the top of the tripod. Each column is right under a sliding pad of B01.
+# One screw M6 x 45 for each, from below: through the riser plate PL-B08 and the column PL-B09, into a thread of B01. Its tip stays below the pad.
+# The electronics box lies between the columns
+COL = ((40.0, 27.0), (-40.0, 27.0), (-40.0, -20.5), (40.0, -20.5))
+D_COL, BORE_COL, H_COL = 16.0, 6.6, 35.0               # outside, bore, length. The box and the altitude motor at 60.5 deg need this length
+T_B08, C_B08, L_COL = 10.0, 6.6, 45.0                  # riser plate, depth of its counterbores for heads M6 of 10 x 6, length of the screws
+Z_HEAD = -(H_COL + T_B08)                              # top of the tripod with the motors. By hand the tripod touches B01, at 0
+B08_M3 = ((40.0, 3.0), (-40.0, 3.0))                   # two threads M3 in B08 for the box
 # openings, half of them: the other half is the mirror image
 WINDOWS_B01 = (((10.0, 33.0), (10.0, 17.0), (17.0, 17.0), (31.5, 26.6), (31.5, 33.0)), ((9.5, -24.5), (9.5, -16.5), (17.0, -10.8), (31.0, -10.8), (31.0, -24.5)))
 WINDOW_B02 = ((13.0, 33.0), (13.0, 21.0), (23.5, 8.8), (31.0, 8.8), (31.0, 33.0))

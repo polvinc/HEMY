@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Workshop drawings of the six machined parts, one PDF each, from the same model as the STEP files.
+"""Workshop drawings of the machined parts, one PDF each, from the same model as the STEP files. PL-B07 has no thread: it needs none.
 Designed and calculated only, never built or tested.   python drawings.py [B01 ...]   (HEMY_DRAWINGS = other output folder)"""
 import math
 import os
@@ -9,6 +9,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import model as M
+import motors as K
 import params as p
 from sheet import ALU, FULL, TH, View, Sheet, g, holes, iso, outline_table, pdf
 
@@ -67,9 +68,9 @@ def b01():
     for n, q in enumerate(hs, 1):
         v.mark((q.at[0], q.at[1], b["top"]), str(n), min(q.steps)[0] / 2, 45)
     use = lambda q: {g(p.D_BN + p.FIT): "PLAIN, azimuth nut", g(p.TAP["3/8"]): "screw of the tripod", g(p.TAP["M3"]): "in the top of the boss, 6 of thread"}.get(
-        g(min(q.steps)[0]), "tripod, on R30" if abs(math.hypot(*q.at[:2]) - 30) < 0.05 else "hold-down")
-    sh.table(165, 283, "HOLES FROM ABOVE", HEAD, table_rows(hs, 0, 1, low, extra=use))
-    outline_table(sh, s, "Z", 1.0, "OUTLINE", (335, 215), 0.5, (165, 216))
+        g(min(q.steps)[0]), "tripod, on R30" if abs(math.hypot(*q.at[:2]) - 30) < 0.05 else "column, in a pad" if any(math.dist(q.at[:2], c) < 0.1 for c in p.COL) else "hold-down")
+    tx, ty = sh.table(165, 283, "HOLES FROM ABOVE", HEAD, table_rows(hs, 0, 1, low, extra=use))
+    outline_table(sh, s, "Z", 1.0, "OUTLINE", (335, 215), 0.5, (165, ty - 3))
     iso(sh, s, (345, 125), 0.7, (-1, -1.4, 1.2))
     sh.write_notes(20, 108, 141)
     return sh
@@ -242,8 +243,53 @@ def b06():
     return sh
 
 
+def b08():
+    s = K.b08()
+    z0, z1, x = p.Z_HEAD, -p.H_COL, p.X_PLATE
+    sh = Sheet("B08", "Riser plate", ALU, "A3", "1:1", FIN, notes=[
+        STEPN, EDGE, POS, "Zero of all positions: centre of the thread 3/8-16.",
+        "Thread 3/8-16 UNC right through: the screw of a tripod. If you do not have this tap: leave the plain hole of 8.0 and tell us.",
+        f"Four holes Ø{g(p.BORE_COL)} through, with a counterbore Ø11, {g(p.C_B08)} ± 0.1 deep from below, for heads of screws M6. {g(p.T_B08 - p.C_B08)} of metal stays under them.",
+        "The two large faces: flat and parallel within 0.05. Four columns of the same length stand on the upper one."])
+    v = View(sh, s, "bottom", (88, 222), 1.0, "VIEW FROM BELOW (COUNTERBORES)", label_at=(88, 281), taps=TH)
+    a = View(sh, s, "back", (88, 140), 1.0, "SECTION A-A", cut=("Y", p.COL[0][1], 1), label_at=(88, 124), thin=0.01, origin=(0, 0, z0), taps=TH)
+    v.plane("Y", p.COL[0][1], "A", (0, -1, 0), ext=2)
+    v.dim((-x, 0, z0), (x, 0, z0), "B", 0, check=False)
+    v.dim((0, p.Y_EAR, z0), (0, 0, z0), "R", 1, check=False)
+    v.dim((0, p.Y_EAR, z0), (0, p.Y_N, z0), "R", 2, check=False)
+    a.dim((-x, 0, z0), (-x, 0, z1), "R", 0, check=False)
+    hs = sorted(holes(s, (0, 0, 1)), key=lambda q: (-min(q.steps)[0], q.at[0], q.at[1]))
+    for n, q in enumerate(hs, 1):
+        v.mark((q.at[0], q.at[1], z0), str(n), max(k[0] for k in q.steps) / 2, 45)
+    ex = lambda q: {g(p.BORE_COL): f"counterbore Ø11 × {g(p.C_B08)} from below", g(p.TAP["3/8"]): "screw of the tripod", g(p.TAP["M3"]): "electronics box"}.get(g(min(q.steps)[0]), "tripod, on R30")
+    sh.table(175, 283, "HOLES", HEAD, table_rows(hs, 0, 1, p.T_B08, extra=ex))
+    iso(sh, s, (345, 170), 0.75, (-1, -1.4, 1.2))
+    sh.write_notes(20, 108, 190)
+    return sh
+
+
+def b09():
+    s = K.b09()
+    r, z = p.D_COL / 2, -p.H_COL
+    sh = Sheet("B09", "Column", ALU, "A3", "2:1", FIN, notes=[
+        "Quantity: FOUR for one base. " + STEPN, EDGE,
+        f"Length {g(p.H_COL)} ± 0.1, but all four equal within 0.02: cut and face them in one setup, or in one stack. The base stands on the four together.",
+        "Both ends flat, and square to the bore within 0.02. Turned from a bar of 16: the outside may stay as drawn.",
+        f"Bore Ø{g(p.BORE_COL)} right through, plain: a long screw M6 passes. No thread."])
+    a = View(sh, s, "front", (90, 200), 2.0, "SECTION A-A", cut=("Y", 0, 1), label_at=(90, 246), taps={})
+    t = View(sh, s, "top", (190, 200), 2.0, "TOP VIEW", label_at=(190, 170), taps={})
+    t.plane("Y", 0, "A", (0, 1, 0), ext=2)
+    a.dim((r, 0, z), (r, 0, 0), "R", 0, check=False)
+    a.dim((-r, 0, 0), (r, 0, 0), "T", 0, pre="Ø", check=False)
+    t.note((p.BORE_COL / 2 * 0.707, p.BORE_COL / 2 * 0.707, 0), (22, 16), f"Ø{g(p.BORE_COL)}, through", check=False)
+    iso(sh, s, (320, 205), 2.0, (-1, -1.4, 0.9))
+    sh.write_notes(20, 118, 190)
+    return sh
+
+
 ALL = dict(B01=(b01, "PL-B01 Tripod plate"), B02=(b02, "PL-B02 Azimuth plate"), B03=(b03, "PL-B03 Cheek"), B04=(b04, "PL-B04 Tilt plate"),
-           B05=(b05, "PL-B05 Yoke"), B06=(b06, "PL-B06 Altitude bar"))
+           B05=(b05, "PL-B05 Yoke"), B06=(b06, "PL-B06 Altitude bar"),
+           B08=(b08, "PL-B08 Riser plate"), B09=(b09, "PL-B09 Column"))
 
 if __name__ == "__main__":
     OUT = os.environ.get("HEMY_DRAWINGS") or os.path.join(HERE, "..", "drawings")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes the files of the order page: step/, stl/ (printed parts, lying as they are printed) and the complete base.
-The seven machined parts lie flat with one corner at zero, as they are sent to the shop. The two M5 threads of PL-B05 for the altitude motor are made at
+The machined parts lie flat with one corner at zero, as they are sent to the shop. PL-B09 is needed four times. The two M5 threads of PL-B05 for the altitude motor are made at
 home and are not in it. The complete base shows them.
     python export.py [b05 p04 complete ...]     then: python3 tools/step_names.py and python drawings.py"""
 import os
@@ -19,11 +19,8 @@ LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0)}      # how a printed pa
 if __name__ == "__main__":
     for d in ("step", "stl"):
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
-    flat = k.b07().rotate(bd.Axis.Y, -90)
-    b = flat.bounding_box()
-    flat = bd.Pos(-b.min.X, -b.min.Y, -b.min.Z) * flat
-    flat.label = "PL-B07 Motor plate"
-    shop, asked = {**m.shop(), "b07": flat}, sys.argv[1:] or [*m.shop(), "b07", *PRINTED, "complete"]
+    shop = {**m.shop(), **k.shop()}
+    asked = sys.argv[1:] or [*shop, *PRINTED, "complete"]
     for ref in asked:
         if ref == "complete":
             continue

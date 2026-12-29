@@ -9,8 +9,9 @@ The two motors stand side by side on the south side of the base, so they leave t
 Altitude (east): 16 on 60 teeth. The motor hangs on a bought L bracket on the south face of the yoke, so it leans with the yoke. Two spacers of 5 mm
 between bracket and yoke set the belt.
 Azimuth (west): 16 on 48 teeth. The motor sits on the inner side of the plate PL-B07, its shaft to the west. The plate stands on three spacers of
-3 mm on the outer face of the west cheek, and its slots set the belt. The electronics box hangs on the same plate, under both motors
-(electronics_box.py).
+3 mm on the outer face of the west cheek, and its slots set the belt.
+With the motors the base stands on four columns PL-B09 and the riser plate PL-B08. The electronics box lies between them (electronics_box.py), and nothing
+hangs below the top of the tripod.
 Frames: see params.py. Marked "assumed": not read on a drawing of the seller, measure your part."""
 import math
 
@@ -57,7 +58,6 @@ C_AZ = belt_centre(BELT, p.WHEEL_AZ["z"], Z_PUL) + 0.23            # 0.23: tensi
 Y_AZM = p.Y_AZ - math.sqrt(C_AZ**2 - (Z_AZM - p.Z_AZ) ** 2)
 TILT_AZM, TRAVEL = -10.0, 2.0                                      # the motor is turned by this: most room to the yoke and to the nut at the tip of the rod. Slots: +- this along the belt
 X_BELT = -p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["hh"] - p.WHEEL_AZ["h"] / 2                # middle of the belt
-BOX_M4 = ((-79.15, -26.0), (-107.15, -26.0))                       # two screws M4 of the electronics box, Y and Z. electronics_box.py checks them
 
 
 # ---------------------------------------------------------------- helpers
@@ -125,8 +125,8 @@ def motor_screws():
 
 
 # outline of PL-B07, Y and Z, with the radius of each corner
-OUT_B07 = (((-4.5, 53.0), 5), ((-62.0, 56.5), 6), ((-84.0, 47.0), 8), ((-109.0, 40.5), 7), ((-116.0, 24.0), 8), ((-111.0, -38.0), 5), ((-73.0, -38.0), 5), ((-73.0, -10.0), 6),
-           ((-65.0, 0.0), 6), ((-65.0, 34.0), 1), ((-44.5, 34.0), 1), ((-38.5, 34.0), 3), ((-26.0, 34.0), 3), ((-23.5, 21.5), 5), ((-9.5, 21.5), 5))
+OUT_B07 = (((-4.5, 53.0), 5), ((-62.0, 56.5), 6), ((-84.0, 47.0), 8), ((-109.0, 40.5), 7), ((-116.0, 24.0), 8), ((-113.5, -4.5), 6), ((-71.0, -4.5), 6),
+           ((-65.0, 1.5), 5), ((-65.0, 34.0), 1), ((-44.5, 34.0), 1), ((-38.5, 34.0), 3), ((-26.0, 34.0), 3), ((-23.5, 21.5), 5), ((-9.5, 21.5), 5))
 
 
 def b07():
@@ -143,10 +143,38 @@ def b07():
     sk -= slot(23.0, 2 * TRAVEL, Y_AZM, Z_AZM, a)
     for y, z in motor_screws():
         sk -= slot(3.4, 2 * TRAVEL, y, z, a)
-    for y, z in (*p.CHEEK_M4, *BOX_M4):
+    for y, z in p.CHEEK_M4:
         sk -= slot(4.5, 0, y, z, 0)
     s = bd.extrude(bd.Plane(origin=(X_A, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * sk, T_B07)
     return m.one(s, "PL-B07 Motor plate")
+
+
+def b08():
+    """riser plate, on the tripod. Same outline as the azimuth plate. Everything from below, the threads go through"""
+    s = m.prism([(p.X_PLATE, p.Y_N), (-p.X_PLATE, p.Y_N), (-p.X_PLATE, p.Y_EAR), (p.X_PLATE, p.Y_EAR)], p.Z_HEAD, -p.H_COL, p.R_PLATE)
+    s -= m.cyl(p.TAP["3/8"], -99, 0)
+    for a in p.A_TRI:
+        s -= m.cyl(p.TAP["M6"], -99, 0, p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)))
+    for x, y in p.COL:
+        s -= m.cyl(p.BORE_COL, -99, 0, x, y) + m.cyl(11.0, -99, p.Z_HEAD + p.C_B08, x, y)
+    for x, y in p.B08_M3:
+        s -= m.cyl(p.TAP["M3"], -99, 0, x, y)
+    return m.one(s, "PL-B08 Riser plate")
+
+
+def b09():
+    """column, one of four: a plain tube. All four must have the same length"""
+    return m.one(m.cyl(p.D_COL, -p.H_COL, 0) - m.cyl(p.BORE_COL, -99, 9), "PL-B09 Column")
+
+
+def shop():
+    """the machined parts of the motor kit, lying flat with one corner at zero"""
+    out = {}
+    for ref, s in (("b07", b07().rotate(bd.Axis.Y, -90)), ("b08", b08().rotate(bd.Axis.X, 180)), ("b09", b09())):
+        name, b = {"b07": "PL-B07 Motor plate", "b08": "PL-B08 Riser plate", "b09": "PL-B09 Column"}[ref], s.bounding_box()
+        out[ref] = bd.Pos(-b.min.X, -b.min.Y, -b.min.Z) * s
+        out[ref].label = name
+    return out
 
 
 def l_bracket():
@@ -170,11 +198,16 @@ def assembly(lat=48.0, az=0.0):
     D, ST, BR, K, AL = "#33383f", "#9aa0a6", "#d8b24a", "#17191c", "#5a616b"
 
     def add(s, name, col, grp):
-        q = rot * s
+        q = s if grp == "fixed" else rot * s
         q.label, q.color = name, bd.Color(col)
         out.append((q, grp))
 
     mo = motor()
+    t = lambda s, name, col: add(s, name, col, "fixed")            # below the base: does not turn
+    t(b08(), "PL-B08 Riser plate", "#8fb0d6")
+    for i, (x, y) in enumerate(p.COL):
+        t(bd.Pos(x, y, 0) * b09(), f"PL-B09 Column {i + 1}", "#c9d6e2")
+        t(socket(6, p.L_COL, 10, 6, x, y, p.Z_HEAD + p.C_B08, (0, 0, 1), 5), f"PL-H49 Socket screw M6 x 45 column {i + 1}", ST)
     t = lambda s, name, col: add(S * s, name, col, "alt")
     o, v = bd.Pos(p.DX_ALT, -V_ALT, W_FACE), -p.YK["v"]
     t(o * mo, "PL-K01 Altitude motor NEMA 17", D)

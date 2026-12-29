@@ -120,7 +120,7 @@ def b01():
         s -= cyl(p.TAP["M3"], b["top"] - 8, 30, b["r"] * math.cos(math.radians(a)), b["r"] * math.sin(math.radians(a)))
     for a in p.A_TRI:
         s -= cyl(p.TAP["M6"], -1, 11, p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)))
-    for x, y in p.HOLD:
+    for x, y in (*p.HOLD, *p.COL):
         s -= cyl(p.TAP["M6"], -1, 11, x, y)
     s -= cyl(p.D_BN + p.FIT, -1, 20, p.X_PIN, p.Y_NUT)
     for w in p.WINDOWS_B01:

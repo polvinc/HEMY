@@ -42,7 +42,7 @@ if __name__ == "__main__":
     # the shop reads a plain hole of a tap-drill size as a thread, but not a pocket less deep than 1.5 times its diameter
     taps = (2.5, 3.3, 4.2, 5.0, 6.8, 8.5, 10.2, 12.0, 14.0, 15.5, 17.5)       # M3 to M20, coarse
     plain = {}
-    for ref, shape in m.shop().items():
+    for ref, shape in {**m.shop(), **k.shop()}.items():
         for q in (q for axis in ((1, 0, 0), (0, 1, 0), (0, 0, 1)) for q in holes(shape, axis)):
             for d, lo, hi in q.steps:
                 if d not in p.TAP.values():
@@ -55,7 +55,7 @@ if __name__ == "__main__":
         else:
             ok(f"plain hole {d:g} in {where}: distance to the next tap drill, mm", near, 0.099)
     # inside corners of the outlines and openings that a cutter must make: none sharp, 0.75 at least
-    for ref, shape in m.shop().items():
+    for ref, shape in {**m.shop(), **k.shop()}.items():
         ok(f"PL-{ref.upper()}: sharp inside corners across the plate", sharp(shape), 0, False)
     # screws in blind or short threads
     inn = p.L_FOOT - (p.T_B02 - p.C_FOOT)
@@ -84,6 +84,21 @@ if __name__ == "__main__":
     ok("... holes of the motor, drawn 4.5 deep: left behind the screw, mm", 4.5 - (8 - k.T_B07), 0.4)
     ok("tension of the altitude belt with the spacers of 5 mm: longer than free by, mm", k.C_ALT - k.belt_centre(k.BELT, p.WHEEL_ALT["z"], k.Z_PUL), 0.1)
     ok("... and not more than", k.C_ALT - k.belt_centre(k.BELT, p.WHEEL_ALT["z"], k.Z_PUL), 0.35, False)
+    # the four columns under the base with the motors
+    grip = p.T_B08 - p.C_B08 + p.H_COL
+    ok("column screws M6 x 45: mm in the tripod plate, at least the diameter", p.L_COL - grip, 6.0)
+    ok("... with a column too long and a counterbore not deep enough by 0.2 mm each", p.L_COL - grip - 0.4, 6.0)
+    ok("... and their tip stays below the pads by, mm", p.T_B01 - (p.L_COL - grip), 1.5)
+    ok("... force that would shear this thread / pull of an M6 tightened to 5 N.m", c.thread_shear(p.L_COL - grip) / (5000 / (0.2 * 6)), 2.0)
+    ok("... this pull / pull of the accident, 150 N.m, in one screw", (5000 / (0.2 * 6)) / (150000 / (2 * (p.COL[0][1] - p.COL[3][1]))), 2.5)
+    ok("... metal under their heads, mm", p.T_B08 - p.C_B08, 3.0)
+    ok("... heads below the face of the riser plate, mm", p.C_B08 - 6.0, 0.3)
+    for x, y in p.COL[::3]:
+        out = min(p.X_PLATE - abs(x), p.Y_N - y, y - p.Y_S)
+        ok(f"column at ({x:g}, {y:g}): its foot stands inside the outline of both plates, mm", out - p.D_COL / 2, 0.0)
+        ok(f"... metal between its thread and the outside of the tripod plate, mm", out - 3.0, 3.6)
+    ok("screw M3 x 8 of the box in the riser plate, mm", 8 - 3.0, 4.0)
+    ok("... and it does not come out below, mm", p.T_B08 - 5.0, 1.0)
     # altitude pivot
     ok("pivot: thread M8 in the tilt plate below the shoulder screw, mm", p.H_PIV - p.PIV["b"], 3.0)
     ok("pivot: metal of the cheek round the bush, mm", p.R_P - (p.PIV["bush"] + p.FIT) / 2, 2.0)
@@ -137,7 +152,8 @@ if __name__ == "__main__":
     ok("azimuth: friction of both faces at 0.06 / gust", 0.06 * (low + up) / c.GUST, 1.25)
     ok("azimuth: springs of the screw / force of a gust without any friction", p.spring_force("16x8.2x0.9", p.S_SPR_AZ) / (1000 * c.GUST / abs(p.Y_AZ)), 1.25)
     # hole to edge in the two plates
-    for name, plate, pts in (("tripod plate", m.b01(), [(p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)), p.TAP["M6"]) for a in p.A_TRI] + [(*q, p.TAP["M6"]) for q in p.HOLD]),
+    for name, plate, pts in (("tripod plate", m.b01(), [(p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)), p.TAP["M6"]) for a in p.A_TRI] + [(*q, p.TAP["M6"]) for q in (*p.HOLD, *p.COL)]),
+                             ("riser plate", k.b08(), [(*q, 11.0) for q in p.COL]),
                              ("azimuth plate", m.b02(), [(p.X_FOOT, y, 11.0) for y in p.Y_FOOT])):
         s = m.one(plate, name)
         top = s.faces().filter_by(bd.Axis.Z).sort_by(bd.Axis.Z)

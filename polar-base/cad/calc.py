@@ -117,6 +117,8 @@ def ring_points(step=1.0):
                     continue
                 if any(math.hypot(x - hx, y - hy) < 6.0 for hx, hy in p.HOLD) or any(math.hypot(ax - p.X_FOOT, y - fy) < 5.5 for fy in p.Y_FOOT):
                     continue
+                if any(math.hypot(x - hx, y - hy) < 3.0 for hx, hy in p.COL):
+                    continue
                 if math.hypot(ax - p.R_TRI * math.cos(math.radians(30)), y - p.R_TRI / 2) < 2.5:
                     continue
                 pts.append((x, y))

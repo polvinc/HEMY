@@ -18,7 +18,8 @@ from OCP.TopExp import TopExp_Explorer
 from build123d.topology import downcast
 import model as M, params as p
 
-DATE, REV = "2026-12-26", "Polar Base, fourth issue"      # raise the issue when a sheet changes
+FOURTH, FIFTH = ("2026-12-26", "Polar Base, fourth issue"), ("2026-12-29", "Polar Base, fifth issue")
+ISSUE = {"B01": FIFTH, "B08": FIFTH, "B09": FIFTH}             # raise the issue of a sheet when it changes. The others: fourth
 PREFIX = "HEMY-PL-"               # start of the drawing numbers; freecad/tools/kit_drawings.py uses its own
 THICK, THIN, HEAVY = .5, .18, .7  # line widths, mm
 SIZES = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}
@@ -223,8 +224,8 @@ class Sheet:
         s.line((cx+11.5, cy), (cx+20.5, cy), .13, CHAIN)
         s.line((cx+16, cy-4.2), (cx+16, cy+4.2), .13, CHAIN)
         B(x, y, x+50, y+12, "PROJECT", "HEMY telescope mount", 2.4)
-        B(x+50, y, x+100, y+12, "ISSUE", REV, 2.4)
-        B(x+100, y, x+126, y+12, "DATE", DATE, 2.4)
+        B(x+50, y, x+100, y+12, "ISSUE", ISSUE.get(s.key, FOURTH)[1], 2.4)
+        B(x+100, y, x+126, y+12, "DATE", ISSUE.get(s.key, FOURTH)[0], 2.4)
         B(x+126, y, x+158, y+12, "GENERAL TOLERANCES", "ISO 2768-m", 2.6)
         B(x+158, y, x+w, y+12, "SHEET, mm", s.sheet, 2.6)
 
@@ -356,7 +357,7 @@ def pdf(sheets):
     font = lambda n: f"<< /Type /Font /Subtype /Type1 /BaseFont /{n} /Encoding /WinAnsiEncoding >>".encode()
     kids = " ".join(f"{5+2*i} 0 R" for i in range(len(sheets)))
     ob = [b"<< /Type /Catalog /Pages 2 0 R >>", f"<< /Type /Pages /Kids [{kids}] /Count {len(sheets)} >>".encode(),
-        font("Helvetica"), f"<< /Title ({esc(f'HEMY {REV}: {s.name}, drawing {PREFIX}{s.key}')}) /Creator "
+        font("Helvetica"), f"<< /Title ({esc(f'HEMY {ISSUE.get(s.key, FOURTH)[1]}: {s.name}, drawing {PREFIX}{s.key}')}) /Creator "
         f"(drawings.py) >>".encode("latin-1")]
     for i, q in enumerate(sheets):
         body = zlib.compress((f"1 J 1 j {k:.6f} 0 0 {k:.6f} 0 0 cm\n"+"\n".join(q.ops)).encode("latin-1"), 9)

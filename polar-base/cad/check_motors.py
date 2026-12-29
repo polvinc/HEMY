@@ -13,20 +13,19 @@ import params as p
 from check_collision import THREADS, pairs
 
 ALL_THREADS = THREADS + [("PL-K19", "PL-B03"), ("PL-K22", "PL-B05"), ("PL-K07", "PL-K01"), ("PL-K26", "PL-K01"),
-                         ("PL-K03", "PL-H41"), ("PL-K03", "PL-H37"), ("PL-K03", "PL-K02")]
+                         ("PL-K03", "PL-H41"), ("PL-K03", "PL-H37"), ("PL-K03", "PL-K02"), ("PL-H49", "PL-B01"), ("PL-E08", "PL-B08")]
 
 FACE = {"HEMY v2.1": 87.0, "HEMY v2.0": 78.5}      # saddle face from the RA axis
 RA_END = 105                                       # deg to each side
 ROOM = 5.0                                         # mm between a motor and the telescope, our choice
 WALL = {"HEMY v2.1": 20.0, "HEMY v2.0": 30.0}      # what the page asks: saddle face to tube
-R_HEAD = 68.0                                      # radius of a tripod head that the box and the motors clear, for what hangs below its top
 
 
 def zone(lat, az, shapes):
-    """flange: largest radius above the flange plane. head: nearest point to the azimuth axis below the top of the tripod. far: how far a part stands from
+    """flange: largest radius above the flange plane. low: lowest point, the top of the tripod is at params.Z_HEAD. far: how far a part stands from
     the RA axis on the side of the telescope, for RA up to 105 deg"""
     a, r = math.radians(lat), math.radians(az)
-    flange, head, far = (0, ""), (999, ""), (0, "")
+    flange, low, far = (0, ""), (999, ""), (0, "")
     for s in shapes:
         for v in s.tessellate(0.15, 0.2)[0]:
             x, y = v.X * math.cos(r) - v.Y * math.sin(r), v.X * math.sin(r) + v.Y * math.cos(r)
@@ -35,11 +34,10 @@ def zone(lat, az, shapes):
             d = math.hypot(x, n)
             if u > 0.1:
                 flange = max(flange, (d, s.label))
-            if v.Z < 0.3:
-                head = min(head, (math.hypot(v.X, v.Y), s.label))
+            low = min(low, (v.Z, s.label))
             q = abs(math.degrees(math.atan2(x, n)))
             far = max(far, (d * math.cos(math.radians(max(q - RA_END, 0.0))), s.label))
-    return flange, head, far
+    return flange, low, far
 
 
 def kit(lat, az, box=True):
@@ -56,18 +54,18 @@ if __name__ == "__main__":
     rod = next((float(q) for q in sys.argv[3:] if q[0].isdigit()), None) or p.rod_length(lat)
     base, mot = m.assembly(lat, az, mount=True, rod=rod), kit(lat, az, "nobox" not in sys.argv)
     bad, thr, gaps = pairs(mot + base, ALL_THREADS)
-    mine = ("PL-K01", "PL-K02", "PL-K21", "PL-B07", "PL-P17", "PL-P18")
+    mine = ("PL-K01", "PL-K02", "PL-K21", "PL-B07", "PL-B08", "PL-B09", "PL-P17", "PL-P18")
     ours = [(s, s.bounding_box()) for s, g in mot + base if s.label != "mount flange"]
     apart = lambda a, b: math.sqrt(sum(max(u - v, w - x, 0) ** 2 for u, v, w, x in ((a.min.X, b.max.X, b.min.X, a.max.X), (a.min.Y, b.max.Y, b.min.Y, a.max.Y), (a.min.Z, b.max.Z, b.min.Z, a.max.Z))))
     near = sorted((round(s.distance_to(q), 1), s.label, q.label) for i, (s, a) in enumerate(ours) for q, b in ours[i + 1:] if s.label.startswith(mine) and apart(a, b) < 6)
-    near = [q for q in near if q[0] > 0.05 and not (q[1][:6] in ("PL-K21", "PL-B07", "PL-P17", "PL-P18") and q[2][:6] in ("PL-K22", "PL-K26", "PL-K27", "PL-K25", "PL-K07", "PL-K18", "PL-K19", "PL-E08", "PL-E09", "PL-E02", "PL-E10", "PL-E11"))]
-    flange, head, far = zone(lat, az, [s for s, g in mot])
+    near = [q for q in near if q[0] > 0.05 and not (q[1][:6] in ("PL-K21", "PL-B07", "PL-B08", "PL-B09", "PL-P17", "PL-P18") and q[2][:6] in ("PL-K22", "PL-K26", "PL-K27", "PL-K25", "PL-K07", "PL-K18", "PL-K19", "PL-E08", "PL-E02", "PL-E10", "PL-E11", "PL-H49"))]
+    flange, low, far = zone(lat, az, [s for s, g in mot])
     print(f"lat {lat:g} az {az:g}, rod {rod:g}: {len(mot) + len(base) - 1} parts, {thr} threads and belts, {len(bad)} overlaps")
     for b in bad:
         print("   ", *b)
     print("    smallest gaps:", "; ".join(f"{d} {a[3:28]} / {b[3:28]}" for d, a, b in near[:6]))
-    print(f"    above the flange plane r {flange[0]:.1f} (limit 57) {flange[1]}; below the top of the tripod: nothing nearer than {head[0]:.1f} mm to the axis (a head of {R_HEAD:g} passes) {head[1]}")
-    fail = bool(bad) or flange[0] > 57 or head[0] < R_HEAD
+    print(f"    above the flange plane r {flange[0]:.1f} (limit 57) {flange[1]}; lowest point {low[0] - p.Z_HEAD:+.1f} mm from the top of the tripod, {low[1]}")
+    fail = bool(bad) or flange[0] > 57 or low[0] < p.Z_HEAD - 0.01
     for name, f in FACE.items():
         out = far[0] - f
         print(f"    {name}: {out:+.1f} mm beyond the saddle face, {far[1]}. Saddle face to tube, asked on the page: {WALL[name]:g}")
