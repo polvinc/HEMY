@@ -123,7 +123,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Azimuth unit, already assembled | | 1 |
+| **+** | Azimuth unit (already assembled) | | 1 |
 | **1** | Tripod plate | PL-B01 | 1 |
 | **2** | Bush 12 × 14 × 10 | PL-H43 | 1 |
 | **3** | PTFE sheet, cut by hand | PL-H13 | 1 |
@@ -255,7 +255,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Altitude unit, already assembled | | 1 |
+| **+** | Altitude unit (already assembled) | | 1 |
 | **1** | Cone point screw M8 × 20 | PL-H07 | 1 |
 | **2** | Thin nut M8 | PL-H08 | 1 |
 
@@ -303,7 +303,7 @@ Do the load test before this chapter. HEMY v2.1 with motors: then do chapter D, 
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Mount, already assembled | | 1 |
+| **+** | Mount (already assembled) | | 1 |
 | **1** | Shim ring 10 × 16 × 1 | PL-H45 | 2 |
 | **2** | Shoulder screw 10 × 12, thread M8 | PL-H44 | 2 |
 | **3** | Cone point screw M8 × 20 | PL-H07 | 2 |
@@ -415,7 +415,7 @@ Telescope off, main switch OFF, a second person holds the mount. The box hangs 4
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Altitude motor, already assembled | | 1 |
+| **+** | Altitude motor (already assembled) | | 1 |
 | **1** | Spacer M5, 5 mm | PL-K25 | 2 |
 | **2** | Small washer M5, 9 × 1 | PL-K27 | 4 |
 | **3** | Button screw M5 × 16 | PL-K22 | 2 |
@@ -463,7 +463,7 @@ Telescope off, main switch OFF, a second person holds the mount. The box hangs 4
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Azimuth motor, already assembled | | 1 |
+| **+** | Azimuth motor (already assembled) | | 1 |
 | **1** | Spacer M4, 3 mm | PL-K18 | 3 |
 | **2** | Button screw M4 × 16 | PL-K19 | 3 |
 | **3** | Closed GT2 belt, 160 mm | PL-K03 | 1 |
@@ -488,12 +488,12 @@ Telescope off, main switch OFF, a second person holds the mount. The box hangs 4
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Box, already assembled | | 1 |
+| **+** | Box (already assembled) | | 1 |
 | **1** | Button screw M4 × 10 | PL-E08 | 2 |
 
 1. Main switch OFF. Box under the motors, cables to the south, thick wall against the motor plate. Two screws.
-2. Plug the lead of each motor in, one tie round the motor.
-3. Leave a loop in the cable of the mount.
+2. Plug the lead of each motor in, one long tie round the motor.
+3. HEMY v2.1: mark the cable of the mount 140 mm from its round plug. At this mark, tie it to the body of the altitude motor, on the east face, just under the bracket. Not shorter: the mount tilts.
 4. Mount off: both wheels and DEC by hand, whole range. Mount on: RA with the direction buttons, slowly.
 
 *Screws: 2 × M4 × 10 button: snug, no threadlocker: the nuts sit in plastic.*
@@ -503,7 +503,7 @@ Telescope off, main switch OFF, a second person holds the mount. The box hangs 4
 **Check:** No cable pulls, none comes near a belt, a wheel or the tripod.
 
 > [!WARNING]
-> Never turn RA by hand: its brake is closed without power. The mount moves with the altitude: that is why its cable needs the loop.
+> Never turn RA by hand: its brake is closed without power. The mount moves with the altitude: that is why its cable must keep some slack.
 
 
 ## Settings

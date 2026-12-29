@@ -1,0 +1,2634 @@
+{
+ "chapters": [
+  {
+   "id": "A",
+   "en": "Azimuth",
+   "fr": "Azimut",
+   "note": {
+    "en": "Do the small jobs at home first. North is the side of the pole. Clean and dry every thread that gets threadlocker.",
+    "fr": "Faites d’abord les petites préparations. Le nord est le côté du pôle. Dégraissez chaque filet qui reçoit du frein-filet."
+   }
+  },
+  {
+   "id": "B",
+   "en": "Altitude, on the bench",
+   "fr": "Altitude, sur l’établi"
+  },
+  {
+   "id": "C",
+   "en": "The mount goes on. The base now works by hand",
+   "fr": "La monture se pose. La base marche déjà à la main",
+   "note": {
+    "en": "Do the load test before this chapter. HEMY v2.1 with motors: then do chapter D, and come back here. The box stays on its cable: tie it to the mount until step 18.",
+    "fr": "Faites l’essai de charge avant ce chapitre. HEMY v2.1 avec moteurs : faites ensuite le chapitre D, puis revenez ici. Le boîtier reste au bout de son câble : attachez-le à la monture jusqu’à l’étape 18."
+   }
+  },
+  {
+   "id": "D",
+   "en": "With motors: the electronics box, on the bench",
+   "fr": "Avec moteurs : le boîtier électronique, sur l’établi",
+   "note": {
+    "en": "HEMY v2.1: do this chapter before chapter C. 12 V off, except where a step asks for it. The steps suppose a lead that unplugs from the motor. Lead fixed to your motor? Do the first power-up with the motors on the table and their leads not tied, then steps 14 to 17. Then hold the box below the motors, leads cut to about 0.25 m with their JST plugs: tie them, plug them in, close the lid, push the box up.",
+    "fr": "HEMY v2.1 : faites ce chapitre avant le chapitre C. 12 V coupé, sauf quand une étape le demande. Les étapes supposent un câble qui se débranche du moteur. Câble fixé au moteur ? Faites la première mise sous tension moteurs sur la table, câbles pas encore attachés, puis les étapes 14 à 17. Tenez ensuite le boîtier sous les moteurs, câbles coupés à 0,25 m environ avec leur connecteur JST : attachez-les, branchez-les, fermez le couvercle, montez le boîtier."
+   }
+  },
+  {
+   "id": "E",
+   "en": "With motors: motors and box on the base",
+   "fr": "Avec moteurs : les moteurs et le boîtier sur la base",
+   "note": {
+    "en": "Telescope off, main switch OFF, a second person holds the mount. The box hangs 41 mm below the base: work on the tripod, or with the south side over the edge of a table. Look at your tripod first: its hinges and legs must leave this place free, on the south side.",
+    "fr": "Télescope déposé, interrupteur sur OFF, une deuxième personne tient la monture. Le boîtier descend 41 mm sous la base : travaillez sur le trépied, ou côté sud au bord d’une table. Regardez d’abord votre trépied : ses charnières et ses pieds doivent laisser cette place libre, côté sud."
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": 1,
+   "chapter": "A",
+   "title": {
+    "en": "The two cheeks on the azimuth plate",
+    "fr": "Les deux joues sur le plateau d’azimut"
+   },
+   "group": "azimuth unit",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-B02 Azimuth plate",
+     "qty": 1,
+     "item": "PL-B02",
+     "apart": 0
+    },
+    {
+     "name": "PL-B03 Cheek west",
+     "qty": 1,
+     "item": "PL-B03",
+     "apart": 26
+    },
+    {
+     "name": "PL-B03 Cheek east",
+     "qty": 1,
+     "item": "PL-B03",
+     "apart": 26
+    },
+    {
+     "name": "PL-H46 Bush SF-1 10 x 12 x 10 pivot W",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H46",
+     "apart": 26
+    },
+    {
+     "name": "PL-H46 Bush SF-1 10 x 12 x 10 pivot E",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H46",
+     "apart": 26
+    },
+    {
+     "name": "PL-H28 Clamp screw M4 x 16 pivot W",
+     "qty": 1,
+     "from": [
+      0,
+      1,
+      0
+     ],
+     "item": "PL-H28",
+     "apart": 24
+    },
+    {
+     "name": "PL-H28 Clamp screw M4 x 16 pivot E",
+     "qty": 1,
+     "from": [
+      0,
+      1,
+      0
+     ],
+     "item": "PL-H28",
+     "apart": 24
+    },
+    {
+     "name": "PL-H06 Foot screw M6 x 12 W1",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      -1
+     ],
+     "item": "PL-H06",
+     "apart": 24
+    },
+    {
+     "name": "PL-H06 Foot screw M6 x 12 W2",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      -1
+     ],
+     "item": "PL-H06",
+     "apart": 24
+    },
+    {
+     "name": "PL-H06 Foot screw M6 x 12 W3",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      -1
+     ],
+     "item": "PL-H06",
+     "apart": 24
+    },
+    {
+     "name": "PL-H06 Foot screw M6 x 12 E1",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      -1
+     ],
+     "item": "PL-H06",
+     "apart": 24
+    },
+    {
+     "name": "PL-H06 Foot screw M6 x 12 E2",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      -1
+     ],
+     "item": "PL-H06",
+     "apart": 24
+    },
+    {
+     "name": "PL-H06 Foot screw M6 x 12 E3",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      -1
+     ],
+     "item": "PL-H06",
+     "apart": 24
+    }
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": 38,
+    "el": 20
+   },
+   "do": {
+    "en": [
+     "Cheeks on the plate, long legs to the south. Six screws from below, by hand.",
+     "One bush in each cheek. Its clamp screw only keeps it in.",
+     "Gauge: tilt plate, shim rings and pivot screws between the cheeks. Press the cheeks against it, tighten the six screws.",
+     "Threadlocker on one screw after the other. Then take the gauge out."
+    ],
+    "fr": [
+     "Les joues sur le plateau, grande patte au sud. Six vis par-dessous, à la main.",
+     "Une bague dans chaque joue. Sa vis de serrage la retient, sans plus.",
+     "Gabarit : plateau basculant, rondelles de calage et vis épaulées. Plaquez les joues contre lui, serrez les six vis.",
+     "Freinez les vis une par une. Retirez ensuite le gabarit."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M6 × 12 low head, 10.9",
+     "fr": "M6 × 12 tête basse, 10.9",
+     "qty": 6,
+     "torque": "8 N·m",
+     "thread": "medium threadlocker"
+    }
+   ],
+   "tools": [
+    "hex 4",
+    "hex 3",
+    "hex 5",
+    "torque wrench"
+   ],
+   "check": {
+    "en": "The shoulders of the pivot screws touch the tilt plate. 1 mm stays free under their heads.",
+    "fr": "Les épaulements touchent le plateau basculant. Il reste 1 mm sous les têtes."
+   },
+   "warn": {
+    "en": "You cannot reach these six screws later.",
+    "fr": "Ces six vis ne sont plus accessibles ensuite."
+   },
+   "temp": [
+    "PL-B04 Tilt plate",
+    "PL-H45 Shim ring 10 x 16 x 1 W",
+    "PL-H45 Shim ring 10 x 16 x 1 E",
+    "PL-H44 Shoulder screw 10 x 12, M8 W",
+    "PL-H44 Shoulder screw 10 x 12, M8 E"
+   ]
+  },
+  {
+   "id": 2,
+   "chapter": "A",
+   "title": {
+    "en": "The centre bearing, and the west cone screw",
+    "fr": "Le roulement central, et la vis conique ouest"
+   },
+   "group": "azimuth unit",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-H23 Ball bearing 6705 outer ring",
+     "qty": 1,
+     "item": "PL-H23"
+    },
+    {
+     "name": "PL-H23 Ball bearing 6705 inner ring",
+     "qty": 0,
+     "item": "PL-H23",
+     "part_of": "PL-H23"
+    },
+    {
+     "name": "PL-H42 Washer M3 outer 1",
+     "qty": 1,
+     "item": "PL-H42"
+    },
+    {
+     "name": "PL-H42 Washer M3 outer 2",
+     "qty": 1,
+     "item": "PL-H42"
+    },
+    {
+     "name": "PL-H42 Washer M3 outer 3",
+     "qty": 1,
+     "item": "PL-H42"
+    },
+    {
+     "name": "PL-H47 Button screw M3 x 6 outer 1",
+     "qty": 1,
+     "item": "PL-H47"
+    },
+    {
+     "name": "PL-H47 Button screw M3 x 6 outer 2",
+     "qty": 1,
+     "item": "PL-H47"
+    },
+    {
+     "name": "PL-H47 Button screw M3 x 6 outer 3",
+     "qty": 1,
+     "item": "PL-H47"
+    },
+    {
+     "name": "PL-H08 Thin nut M8 W yoke",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H08"
+    },
+    {
+     "name": "PL-H07 Cone screw M8 W yoke",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H07"
+    }
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -122,
+    "el": -34
+   },
+   "do": {
+    "en": [
+     "Turn the unit over. Push the bearing into the azimuth plate, against the edge.",
+     "Three washers and three small screws in the pockets hold its outer ring.",
+     "West cheek: fit the cone screw with its thin nut now, point flush with the inner face. Leave it loose."
+    ],
+    "fr": [
+     "Retournez l’ensemble. Enfoncez le roulement dans le plateau d’azimut, jusqu’au rebord.",
+     "Trois rondelles et trois petites vis, dans les lamages, tiennent sa bague extérieure.",
+     "Joue ouest : posez dès maintenant la vis à pointe conique et son écrou bas, pointe à ras de la face intérieure. Ne serrez pas."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M3 × 6 button",
+     "fr": "M3 × 6 bombée",
+     "qty": 3,
+     "torque": "0.8 N·m",
+     "thread": "medium threadlocker"
+    }
+   ],
+   "tools": [
+    "hex 2",
+    "hex 4"
+   ],
+   "check": {
+    "en": "The bearing turns freely.",
+    "fr": "Le roulement tourne librement."
+   },
+   "warn": {
+    "en": "Do not forget this cone screw: once the azimuth wheel is on, there is no room to bring it in.",
+    "fr": "N’oubliez pas cette vis conique : une fois la molette d’azimut montée, la place manque."
+   }
+  },
+  {
+   "id": 3,
+   "chapter": "A",
+   "title": {
+    "en": "The azimuth screw and its wheel",
+    "fr": "La vis d’azimut et sa molette"
+   },
+   "group": "azimuth unit",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-H18 Azimuth screw M8 x 90",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H18",
+     "order": 1000
+    },
+    {
+     "name": "PL-H41 Azimuth wheel, GT2 pulley 48 teeth",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H41"
+    },
+    {
+     "name": "PL-H36 Needle bearing AXK0821",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H36"
+    },
+    {
+     "name": "PL-H24 Bush SF-1 8 x 10 x 5 cheek 1",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H24"
+    },
+    {
+     "name": "PL-H24 Bush SF-1 8 x 10 x 5 cheek 2",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H24"
+    },
+    {
+     "name": "PL-H30 Thrust bearing F8-16M",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H30"
+    },
+    {
+     "name": "PL-H25 Disc springs 16 azimuth",
+     "qty": 2,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H25"
+    },
+    {
+     "name": "PL-H31 Lock nut M8 azimuth",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H31"
+    },
+    {
+     "name": "PL-H26 Barrel nut M8",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H26"
+    }
+   ],
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "see": [],
+   "hide": [
+    "PL-B03 Cheek east",
+    "PL-H46 Bush SF-1 10 x 12 x 10 pivot E",
+    "PL-H28 Clamp screw M4 x 16 pivot E",
+    "PL-H06 Foot screw M6 x 12 E1",
+    "PL-H06 Foot screw M6 x 12 E2",
+    "PL-H06 Foot screw M6 x 12 E3"
+   ],
+   "view": {
+    "az": -112,
+    "el": 18
+   },
+   "do": {
+    "en": [
+     "From the head of the screw: wheel, hub toward the cheek, needle bearing, double washer on the wheel side, west cheek with its two loose bushes.",
+     "Inside: thrust bearing, two springs, small edges outward, lock nut. From the first touch, a quarter turn.",
+     "Tighten the two set screws of the wheel.",
+     "Then the barrel nut, long end down."
+    ],
+    "fr": [
+     "Depuis la tête de vis : molette, moyeu vers la joue, butée à aiguilles, rondelle double côté molette, joue ouest et ses deux bagues, libres.",
+     "Dedans : butée à billes, deux rondelles ressorts, petits bords dehors, écrou-frein. Au contact, un quart de tour.",
+     "Serrez les deux vis sans tête de la molette.",
+     "Puis l’écrou cylindrique, grand bout en bas."
+    ]
+   },
+   "screws": [
+    {
+     "en": "Set screws of the wheel",
+     "fr": "Vis sans tête de la molette",
+     "qty": 2,
+     "torque": "1.5 N·m",
+     "thread": "medium threadlocker"
+    },
+    {
+     "en": "M8 self-locking nut",
+     "fr": "Écrou-frein M8",
+     "qty": 1,
+     "turn": {
+      "en": "a quarter turn after the first touch",
+      "fr": "un quart de tour après le contact"
+     }
+    }
+   ],
+   "tools": [
+    "2 spanners 13",
+    "hex 2",
+    "caliper"
+   ],
+   "check": {
+    "en": "The screw turns easily by hand, without play along its axis. Middle of the barrel nut: 35.5 mm from the inner face of the west cheek.",
+    "fr": "La vis tourne facilement à la main, sans jeu dans son axe. Milieu de l’écrou cylindrique : à 35,5 mm de la face intérieure de la joue ouest."
+   },
+   "warn": {
+    "en": "Grease both bearings and the thread. The bushes stay dry.",
+    "fr": "Graissez les deux butées et le filet. Les bagues restent sèches."
+   }
+  },
+  {
+   "id": 4,
+   "chapter": "A",
+   "title": {
+    "en": "The unit on the tripod plate",
+    "fr": "L’ensemble sur la plaque de trépied"
+   },
+   "group": "base",
+   "join": "azimuth unit",
+   "new": [
+    {
+     "name": "PL-B01 Tripod plate",
+     "qty": 1,
+     "item": "PL-B01",
+     "apart": 0
+    },
+    {
+     "name": "PL-H43 Bush SF-1 12 x 14 x 10 azimuth nut",
+     "qty": 1,
+     "item": "PL-H43",
+     "apart": 14
+    },
+    {
+     "name": "PL-H13 PTFE sheet",
+     "qty": 1,
+     "item": "PL-H13",
+     "apart": 8
+    },
+    {
+     "name": "PL-H42 Washer M3 inner 1",
+     "qty": 1,
+     "item": "PL-H42"
+    },
+    {
+     "name": "PL-H42 Washer M3 inner 2",
+     "qty": 1,
+     "item": "PL-H42"
+    },
+    {
+     "name": "PL-H42 Washer M3 inner 3",
+     "qty": 1,
+     "item": "PL-H42"
+    },
+    {
+     "name": "PL-H47 Button screw M3 x 6 inner 1",
+     "qty": 1,
+     "item": "PL-H47"
+    },
+    {
+     "name": "PL-H47 Button screw M3 x 6 inner 2",
+     "qty": 1,
+     "item": "PL-H47"
+    },
+    {
+     "name": "PL-H47 Button screw M3 x 6 inner 3",
+     "qty": 1,
+     "item": "PL-H47"
+    },
+    {
+     "name": "PL-H28 Clamp screw M4 x 16 azimuth nut",
+     "qty": 1,
+     "from": [
+      0,
+      -1,
+      0
+     ],
+     "item": "PL-H28"
+    }
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "see": [
+    "PL-H26 Barrel nut M8",
+    "PL-H23 Ball bearing 6705 inner ring"
+   ],
+   "hide": [],
+   "view": {
+    "az": -62,
+    "el": 24
+   },
+   "do": {
+    "en": [
+     "Bush in the hole of the tongue. PTFE sheet on the plate, dry, without glue.",
+     "Lower the unit straight: barrel nut into its bush, bearing over the boss, down to the ledge.",
+     "Three washers and three small screws on the boss.",
+     "Close the clamp screw of the tongue slowly, until pushing and pulling the south end gives no click."
+    ],
+    "fr": [
+     "La bague dans le trou de la languette. La feuille de PTFE sur la plaque, à sec, sans colle.",
+     "Descendez l’ensemble bien droit : l’écrou cylindrique dans sa bague, le roulement sur le bossage, jusqu’à l’épaulement.",
+     "Trois rondelles et trois petites vis sur le bossage.",
+     "Fermez doucement le serrage de la languette, jusqu’à ne plus sentir de jeu au sud."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M3 × 6 button",
+     "fr": "M3 × 6 bombée",
+     "qty": 3,
+     "torque": "0.8 N·m",
+     "thread": "medium threadlocker"
+    },
+    {
+     "en": "M4 × 16 socket, clamp",
+     "fr": "M4 × 16 CHC, de serrage",
+     "qty": 1,
+     "torque": "~0.5 N·m",
+     "thread": "medium threadlocker",
+     "note": {
+      "en": "no more than needed; one drop on the head at the end",
+      "fr": "pas plus que nécessaire ; une goutte sur la tête à la fin"
+     }
+    }
+   ],
+   "tools": [
+    "hex 2",
+    "hex 3"
+   ],
+   "check": {
+    "en": "The wheel still turns easily. The barrel nut does not stick out below the plate.",
+    "fr": "La molette reste douce. L’écrou cylindrique ne dépasse pas sous la plaque."
+   }
+  },
+  {
+   "id": 5,
+   "chapter": "A",
+   "title": {
+    "en": "The three hold-down screws",
+    "fr": "Les trois vis de maintien"
+   },
+   "group": "base",
+   "new": [
+    {
+     "name": "PL-H13 PTFE disc hold-down no 1",
+     "qty": 1,
+     "item": "PL-H13"
+    },
+    {
+     "name": "PL-H13 PTFE disc hold-down no 2",
+     "qty": 1,
+     "item": "PL-H13"
+    },
+    {
+     "name": "PL-H13 PTFE disc hold-down no 3",
+     "qty": 1,
+     "item": "PL-H13"
+    },
+    {
+     "name": "PL-H04 Washer 18 x 1.2 no 1",
+     "qty": 1,
+     "item": "PL-H04"
+    },
+    {
+     "name": "PL-H04 Washer 18 x 1.2 no 2",
+     "qty": 1,
+     "item": "PL-H04"
+    },
+    {
+     "name": "PL-H04 Washer 18 x 1.2 no 3",
+     "qty": 1,
+     "item": "PL-H04"
+    },
+    {
+     "name": "PL-H12 Disc springs hold-down no 1",
+     "qty": 3,
+     "item": "PL-H12"
+    },
+    {
+     "name": "PL-H12 Disc springs hold-down no 2",
+     "qty": 3,
+     "item": "PL-H12"
+    },
+    {
+     "name": "PL-H12 Disc springs hold-down no 3",
+     "qty": 3,
+     "item": "PL-H12"
+    },
+    {
+     "name": "PL-H11 Washer M6 hold-down no 1",
+     "qty": 1,
+     "item": "PL-H11"
+    },
+    {
+     "name": "PL-H11 Washer M6 hold-down no 2",
+     "qty": 1,
+     "item": "PL-H11"
+    },
+    {
+     "name": "PL-H11 Washer M6 hold-down no 3",
+     "qty": 1,
+     "item": "PL-H11"
+    },
+    {
+     "name": "PL-H19 Hold-down screw M6 x 20 no 1",
+     "qty": 1,
+     "item": "PL-H19"
+    },
+    {
+     "name": "PL-H03 Hold-down screw M6 x 20 no 2",
+     "qty": 1,
+     "item": "PL-H03"
+    },
+    {
+     "name": "PL-H03 Hold-down screw M6 x 20 no 3",
+     "qty": 1,
+     "item": "PL-H03"
+    }
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -75,
+    "el": 38
+   },
+   "do": {
+    "en": [
+     "From the plate up: PTFE disc, large washer, three springs, each turned over, small washer, screw. Hexagon head at the north.",
+     "Turn until the springs just touch, then 4 flats: two thirds of a turn.",
+     "Turn the wheel from stop to stop 20 times. Loosen and set again.",
+     "One screw at a time: threadlocker, same 4 flats. Paint lines."
+    ],
+    "fr": [
+     "De bas en haut : disque de PTFE, rondelle large, trois rondelles ressorts tête-bêche, petite rondelle, vis. La tête hexagonale au nord.",
+     "Vissez jusqu’au contact, puis 4 pans de plus : deux tiers de tour.",
+     "Allez 20 fois d’une butée à l’autre. Desserrez et réglez à nouveau.",
+     "Freinez les vis une par une, toujours à 4 pans. Traits de peinture."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M6 × 20 socket, 12.9",
+     "fr": "M6 × 20 CHC, 12.9",
+     "qty": 2,
+     "thread": "medium threadlocker",
+     "turn": {
+      "en": "4 flats after the first touch",
+      "fr": "4 pans après le contact"
+     }
+    },
+    {
+     "en": "M6 × 20 hexagon, 8.8",
+     "fr": "M6 × 20 H, 8.8",
+     "qty": 1,
+     "thread": "medium threadlocker",
+     "turn": {
+      "en": "4 flats after the first touch",
+      "fr": "4 pans après le contact"
+     }
+    }
+   ],
+   "tools": [
+    "hex 5",
+    "spanner 10",
+    "paint pen"
+   ],
+   "check": {
+    "en": "6° each way, without a hard spot.",
+    "fr": "6° de chaque côté, sans point dur."
+   },
+   "warn": {
+    "en": "First spring: large edge down. Half a flat too much changes the force by 11 %.",
+    "fr": "Premier ressort : grand bord en bas. Un demi-pan de trop change l’effort de 11 %."
+   }
+  },
+  {
+   "id": 6,
+   "chapter": "B",
+   "title": {
+    "en": "The threaded rod in its bar",
+    "fr": "La tige filetée dans sa barre"
+   },
+   "group": "altitude unit",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-B06 Altitude bar",
+     "qty": 1,
+     "item": "PL-B06",
+     "apart": 0
+    },
+    {
+     "name": "PL-H14 Threaded rod M6 x 100, name 91",
+     "qty": 1,
+     "item": "PL-H14",
+     "apart": 30
+    },
+    {
+     "name": "PL-H11 Washer M6 on top of the bar",
+     "qty": 1,
+     "item": "PL-H11",
+     "apart": 30
+    },
+    {
+     "name": "PL-H16 Lock nut M6 on top of the bar",
+     "qty": 1,
+     "item": "PL-H16",
+     "apart": 40
+    },
+    {
+     "name": "PL-H10 Nut M6 under the bar",
+     "qty": 1,
+     "from": [
+      0,
+      -0.3,
+      -0.954
+     ],
+     "item": "PL-H10",
+     "apart": 25
+    }
+   ],
+   "from": [
+    0,
+    0.3,
+    0.954
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -50,
+    "el": 34
+   },
+   "do": {
+    "en": [
+     "Threadlocker in the bar. Screw the rod through until 9.0 mm stand above it.",
+     "One nut from below, tight against the bar. Two spare nuts, locked together, hold the rod.",
+     "On top: washer and self-locking nut.",
+     "Rod of 120 mm only: a washer, then the stop sleeve, under the lower nut."
+    ],
+    "fr": [
+     "Frein-filet dans la barre. Vissez la tige jusqu’à ce qu’elle dépasse de 9,0 mm au-dessus.",
+     "Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige.",
+     "Au-dessus : une rondelle et un écrou-frein.",
+     "Tige de 120 mm seulement : une rondelle, puis la douille de butée, sous l’écrou du bas."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M6 nut, under the bar",
+     "fr": "Écrou M6, sous la barre",
+     "qty": 1,
+     "torque": "4 N·m",
+     "thread": "medium threadlocker"
+    },
+    {
+     "en": "M6 self-locking nut, on top",
+     "fr": "Écrou-frein M6, au-dessus",
+     "qty": 1,
+     "torque": "4 N·m",
+     "thread": "medium threadlocker"
+    }
+   ],
+   "tools": [
+    "2 spanners 10",
+    "caliper",
+    "paint pen"
+   ],
+   "check": {
+    "en": "9.0 mm, measured again. 1 to 2 mm of rod show above the top nut.",
+    "fr": "9,0 mm, mesurés à nouveau. La tige dépasse l’écrou du haut de 1 à 2 mm."
+   },
+   "warn": {
+    "en": "The telescope hangs on this rod. Never more than 4 N·m. One paint line across rod, nuts and bar.",
+    "fr": "Le télescope est suspendu à cette tige. Jamais plus de 4 N·m. Un trait de peinture sur la tige, les écrous et la barre."
+   },
+   "extra": [
+    {
+     "item": "PL-P05",
+     "qty": 1,
+     "when": {
+      "en": "only with the rod of 120 mm",
+      "fr": "seulement avec la tige de 120 mm"
+     }
+    },
+    {
+     "item": "PL-H11",
+     "qty": 1,
+     "when": {
+      "en": "only with the rod of 120 mm",
+      "fr": "seulement avec la tige de 120 mm"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "chapter": "B",
+   "title": {
+    "en": "The altitude wheel in the yoke",
+    "fr": "La molette d’altitude dans l’étrier"
+   },
+   "group": "altitude unit",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-B05 Yoke",
+     "qty": 1,
+     "from": [
+      0,
+      -0.3,
+      -0.954
+     ],
+     "item": "PL-B05",
+     "apart": 0
+    },
+    {
+     "name": "PL-H15 Needle bearing AXK0619 upper",
+     "qty": 1,
+     "item": "PL-H15"
+    },
+    {
+     "name": "PL-H12 Disc springs altitude",
+     "qty": 3,
+     "item": "PL-H12"
+    },
+    {
+     "name": "PL-H21 Thin nut M6",
+     "qty": 1,
+     "item": "PL-H21"
+    },
+    {
+     "name": "PL-H37 Altitude wheel, GT2 pulley 60 teeth",
+     "qty": 1,
+     "item": "PL-H37"
+    },
+    {
+     "name": "PL-K03 Belt GT2 160 altitude",
+     "qty": 1,
+     "item": "PL-K03"
+    },
+    {
+     "name": "PL-H15 Needle bearing AXK0619 lower",
+     "qty": 1,
+     "item": "PL-H15"
+    },
+    {
+     "name": "PL-H16 Stop nut M6",
+     "qty": 1,
+     "from": [
+      0,
+      -0.3,
+      -0.954
+     ],
+     "item": "PL-H16"
+    }
+   ],
+   "from": [
+    0,
+    -0.954,
+    0.3
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -32,
+    "el": 40
+   },
+   "do": {
+    "en": [
+     "Yoke, thick side down. Greased rod in from the top.",
+     "On its tip: needle bearing, three springs, each turned over, thin nut, flush with the end. Hold them up.",
+     "From the side: lower needle bearing, then the wheel, hub up, in its belt.",
+     "Turn wheel and nut together, anticlockwise from above: 10 mm of rod come out below. Stop nut."
+    ],
+    "fr": [
+     "Étrier, côté épais en bas. Tige graissée par le haut.",
+     "Sur son bout : butée à aiguilles, trois rondelles ressorts tête-bêche, écrou bas à ras du bout. Tenez-les en haut.",
+     "Par le côté : butée du bas, puis molette, moyeu en haut, avec sa courroie.",
+     "Tournez molette et écrou ensemble, antihoraire vu de dessus : 10 mm de tige sortent. Écrou de butée."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M6 self-locking nut, stop",
+     "fr": "Écrou-frein M6, de butée",
+     "qty": 1,
+     "turn": {
+      "en": "until the end of the rod shows",
+      "fr": "jusqu’à voir le bout de la tige"
+     }
+    }
+   ],
+   "tools": [
+    "spanner 10"
+   ],
+   "check": {
+    "en": "Springs: small edge on the thin nut. Both needle bearings greased, each between its two washers. The wheel does not go in? The rod stands out below the thin nut: there is only 0.8 mm of room.",
+    "fr": "Rondelles ressorts : petit bord sur l’écrou bas. Les deux butées graissées, chacune entre ses deux rondelles. La molette n’entre pas ? La tige dépasse sous l’écrou bas : il n’y a que 0,8 mm de libre."
+   },
+   "warn": {
+    "en": "Motors now or one day? The belt goes in here: later, the yoke must come out again. Never any motor: leave the belt out.",
+    "fr": "Des moteurs, maintenant ou un jour ? La courroie se met ici : après, il faut ressortir l’étrier. Jamais de moteur : ne la mettez pas."
+   }
+  },
+  {
+   "id": 8,
+   "chapter": "B",
+   "title": {
+    "en": "Set the springs, lock them with the clip",
+    "fr": "Régler les ressorts, les bloquer avec le clip"
+   },
+   "group": "altitude unit",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-P04 Nut clip",
+     "qty": 1,
+     "item": "PL-P04"
+    },
+    {
+     "name": "PL-H48 Button screw M4 x 10 clip 1",
+     "qty": 1,
+     "from": [
+      0.707,
+      0.675,
+      -0.212
+     ],
+     "item": "PL-H48"
+    },
+    {
+     "name": "PL-H48 Button screw M4 x 10 clip 2",
+     "qty": 1,
+     "from": [
+      -0.707,
+      0.675,
+      -0.212
+     ],
+     "item": "PL-H48"
+    }
+   ],
+   "from": [
+    0,
+    0.954,
+    -0.3
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": 110,
+    "el": 24,
+    "zoom": 1.0
+   },
+   "do": {
+    "en": [
+     "The clip is your spanner: over hub and thin nut, slot on two flats.",
+     "Hold the wheel, turn the clip anticlockwise from above until the springs touch. Paint a dot on nut and wheel.",
+     "3 flats more: half a turn.",
+     "Holes not facing the threads of the hub? Clip on the nearest flats, then turn a little.",
+     "Two screws, lightly."
+    ],
+    "fr": [
+     "Le clip sert de clé : sur le moyeu et l’écrou bas, fente sur deux pans.",
+     "Tenez la molette, tournez le clip, sens antihoraire vu de dessus, jusqu’au contact. Un point sur l’écrou, un sur la molette.",
+     "3 pans de plus.",
+     "Trous décalés des taraudages du moyeu ? Clip sur les pans les plus proches, puis ajustez.",
+     "Deux vis, à peine serrées."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M4 × 10 button",
+     "fr": "M4 × 10 bombée",
+     "qty": 2,
+     "turn": {
+      "en": "lightly, no threadlocker",
+      "fr": "à peine, sans frein-filet"
+     }
+    }
+   ],
+   "tools": [
+    "hex 2.5",
+    "paint pen"
+   ],
+   "check": {
+    "en": "From the first touch to the last setting, 2½ to 3½ flats are good. The wheel turns on the rod as before.",
+    "fr": "Du contact au réglage final, de 2½ à 3½ pans, c’est bon. La molette tourne sur la tige comme avant."
+   },
+   "warn": {
+    "en": "If the nut can turn against the wheel, the springs are wrong: start again.",
+    "fr": "Si l’écrou tourne par rapport à la molette, le réglage est perdu : recommencez."
+   }
+  },
+  {
+   "id": 9,
+   "chapter": "B",
+   "title": {
+    "en": "The yoke between the cheeks",
+    "fr": "L’étrier entre les joues"
+   },
+   "group": "base",
+   "join": "altitude unit",
+   "new": [
+    {
+     "name": "PL-H07 Cone screw M8 E yoke",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H07"
+    },
+    {
+     "name": "PL-H08 Thin nut M8 E yoke",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H08"
+    }
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -55,
+    "el": 24
+   },
+   "do": {
+    "en": [
+     "Bring the unit in from the south, bar on top.",
+     "Grease the points of both cone screws. Turn them in evenly: the same gap left and right.",
+     "Hold each screw with the key and lock its thin nut.",
+     "Paint lines. Motors later: tie the belt to the yoke."
+    ],
+    "fr": [
+     "Entrez l’ensemble par le sud, barre en haut.",
+     "Graissez la pointe des deux vis coniques. Vissez-les à tour de rôle : même espace à gauche et à droite.",
+     "Retenez chaque vis avec la clé et bloquez son écrou.",
+     "Traits de peinture. Moteurs plus tard : attachez la courroie à l’étrier."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M8 × 20 cone point, west one from step 2",
+     "fr": "M8 × 20 à pointe conique, celle de l’ouest vient de l’étape 2",
+     "qty": 2,
+     "torque": "1.0 N·m"
+    },
+    {
+     "en": "M8 thin nut",
+     "fr": "Écrou bas M8",
+     "qty": 2,
+     "torque": "6 N·m"
+    }
+   ],
+   "tools": [
+    "hex 4",
+    "spanner 13",
+    "paint pen"
+   ],
+   "check": {
+    "en": "The yoke swings freely, without play.",
+    "fr": "L’étrier bascule librement, sans jeu."
+   }
+  },
+  {
+   "id": 10,
+   "chapter": "C",
+   "title": {
+    "en": "The tilt plate on the mount",
+    "fr": "Le plateau basculant sur la monture"
+   },
+   "group": "mount",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-B04 Tilt plate",
+     "qty": 1,
+     "item": "PL-B04",
+     "apart": 0
+    },
+    {
+     "name": "PL-H05 Flange screw M5 x 20 no 1",
+     "qty": 1,
+     "item": "PL-H05",
+     "apart": 32
+    },
+    {
+     "name": "PL-H05 Flange screw M5 x 20 no 2",
+     "qty": 1,
+     "item": "PL-H05",
+     "apart": 32
+    },
+    {
+     "name": "PL-H05 Flange screw M5 x 20 no 3",
+     "qty": 1,
+     "item": "PL-H05",
+     "apart": 32
+    },
+    {
+     "name": "PL-H05 Flange screw M5 x 20 no 4",
+     "qty": 1,
+     "item": "PL-H05",
+     "apart": 32
+    },
+    {
+     "name": "PL-H05 Flange screw M5 x 20 no 5",
+     "qty": 1,
+     "item": "PL-H05",
+     "apart": 32
+    },
+    {
+     "name": "PL-H05 Flange screw M5 x 20 no 6",
+     "qty": 1,
+     "item": "PL-H05",
+     "apart": 32
+    },
+    {
+     "name": "PL-H35 Rim screw M6 x 20 E",
+     "qty": 1,
+     "item": "PL-H35",
+     "apart": 32
+    },
+    {
+     "name": "PL-H35 Rim screw M6 x 20 W",
+     "qty": 1,
+     "item": "PL-H35",
+     "apart": 32
+    }
+   ],
+   "from": [
+    0,
+    -0.669,
+    -0.743
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -68,
+    "el": -28
+   },
+   "do": {
+    "en": [
+     "Mount on something soft, unplugged, telescope off. HEMY v2.0: take the Vixen plate off its flange.",
+     "Rubbed face of the tilt plate on the flange, its fork toward the saddle side.",
+     "Six screws, crosswise. Then the two M6 screws near the rim."
+    ],
+    "fr": [
+     "Monture posée sur du mou, débranchée, sans télescope. HEMY v2.0 : retirez la plaque Vixen de sa bride.",
+     "La face dressée du plateau basculant sur la bride, sa fourche côté platine (celle qui tient le télescope).",
+     "Six vis, serrées en croix. Puis les deux vis M6 près du bord."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M5 × 20 socket, 12.9",
+     "fr": "M5 × 20 CHC, 12.9",
+     "qty": 6,
+     "torque": "5.5 N·m",
+     "thread": "medium threadlocker"
+    },
+    {
+     "en": "M6 × 20 socket, 12.9",
+     "fr": "M6 × 20 CHC, 12.9",
+     "qty": 2,
+     "torque": "5.5 N·m",
+     "thread": "medium threadlocker",
+     "note": {
+      "en": "HEMY v2.1, or v2.0 with the flange of the Power kit",
+      "fr": "HEMY v2.1, ou v2.0 avec la bride du kit Alimentation"
+     }
+    }
+   ],
+   "tools": [
+    "hex 4",
+    "hex 5",
+    "torque wrench",
+    "paint pen"
+   ],
+   "check": {
+    "en": "HEMY v2.1: all eight holes line up. Only six? Turn the plate by half a turn. HEMY v2.0: pivot end toward the bottom plate of the mount.",
+    "fr": "HEMY v2.1 : les huit trous tombent en face. Six seulement ? Tournez le plateau d’un demi-tour. HEMY v2.0 : côté pivot vers la plaque inférieure de la monture."
+   },
+   "warn": {
+    "en": "Never longer screws. HEMY v2.1 with motors: before this step, put the 3 A fuse in and screw the round plug of the base cable on the mount. Later, no finger reaches it.",
+    "fr": "Jamais de vis plus longues. HEMY v2.1 avec moteurs : avant cette étape, mettez le fusible de 3 A et vissez la fiche ronde du câble de la base sur la monture. Après, les doigts n’y passent plus."
+   }
+  },
+  {
+   "id": 11,
+   "chapter": "C",
+   "title": {
+    "en": "The mount on the base",
+    "fr": "La monture sur la base"
+   },
+   "group": "base",
+   "join": "mount",
+   "new": [
+    {
+     "name": "PL-H45 Shim ring 10 x 16 x 1 W",
+     "qty": 1,
+     "item": "PL-H45"
+    },
+    {
+     "name": "PL-H45 Shim ring 10 x 16 x 1 E",
+     "qty": 1,
+     "item": "PL-H45"
+    },
+    {
+     "name": "PL-H44 Shoulder screw 10 x 12, M8 W",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H44"
+    },
+    {
+     "name": "PL-H44 Shoulder screw 10 x 12, M8 E",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H44"
+    },
+    {
+     "name": "PL-H07 Cone screw M8 bar 1",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H07"
+    },
+    {
+     "name": "PL-H07 Cone screw M8 bar -1",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H07"
+    },
+    {
+     "name": "PL-H08 Thin nut M8 bar 1",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-H08"
+    },
+    {
+     "name": "PL-H08 Thin nut M8 bar -1",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H08"
+    }
+   ],
+   "from": [
+    0,
+    0.669,
+    0.743
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -150,
+    "el": 22
+   },
+   "do": {
+    "en": [
+     "Somebody holds the mount until the last nut is tight.",
+     "Grease holds a shim ring on each side. Lower the plate between the cheeks.",
+     "Both pivot screws through the bushes, by hand, then 8 N·m. Only then the two clamps, until the play is gone.",
+     "Bar into the fork: two cone screws, evenly, then their nuts. Paint lines."
+    ],
+    "fr": [
+     "À deux : quelqu’un tient la monture jusqu’au dernier écrou.",
+     "Une rondelle de calage de chaque côté, à la graisse. Descendez le plateau entre les joues.",
+     "Les deux vis épaulées, à la main, puis 8 N·m. Ensuite, les deux serrages, jusqu’à supprimer le jeu.",
+     "Barre dans la fourche : deux vis coniques, à tour de rôle, puis leurs écrous. Traits de peinture."
+    ]
+   },
+   "screws": [
+    {
+     "en": "Shoulder screw 10 × 12, M8, 12.9",
+     "fr": "Vis épaulée 10 × 12, M8, 12.9",
+     "qty": 2,
+     "torque": "8 N·m",
+     "thread": "medium threadlocker"
+    },
+    {
+     "en": "M4 × 16 clamps of the cheeks",
+     "fr": "M4 × 16, serrage des joues",
+     "qty": 2,
+     "torque": "0.8 N·m max",
+     "from_step": 1
+    },
+    {
+     "en": "M8 × 20 cone point",
+     "fr": "M8 × 20 à pointe conique",
+     "qty": 2,
+     "torque": "1.5 N·m"
+    },
+    {
+     "en": "M8 thin nut",
+     "fr": "Écrou bas M8",
+     "qty": 2,
+     "torque": "6 N·m"
+    }
+   ],
+   "tools": [
+    "hex 5",
+    "hex 3",
+    "hex 4",
+    "spanner 13",
+    "torque wrench",
+    "paint pen"
+   ],
+   "check": {
+    "en": "1 mm free under both pivot heads. No play when you push and pull. The rod stands in the middle of its hole in the yoke.",
+    "fr": "1 mm sous la tête des deux vis épaulées. Aucun jeu à la main. La tige est au milieu de son trou, dans l’étrier."
+   },
+   "warn": {
+    "en": "Fingers out: only 1 mm on each side of the plate. Wait 24 hours before the telescope goes on.",
+    "fr": "Attention aux doigts : 1 mm de chaque côté du plateau. Attendez 24 heures avant de poser le télescope."
+   }
+  },
+  {
+   "id": 12,
+   "chapter": "D",
+   "title": {
+    "en": "The board in its box",
+    "fr": "La carte dans son boîtier"
+   },
+   "group": "box",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-P17 Electronics box",
+     "qty": 1,
+     "item": "PL-P17",
+     "apart": 0
+    },
+    {
+     "name": "PL-E09 Nut M4 no 1",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-E09",
+     "apart": 16
+    },
+    {
+     "name": "PL-E09 Nut M4 no 2",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-E09",
+     "apart": 16
+    },
+    {
+     "name": "PL-E01 ERB board",
+     "qty": 1,
+     "item": "PL-E01",
+     "apart": 48
+    },
+    {
+     "name": "Box: green plug",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "item": "green plug",
+     "apart": 48,
+     "model": "green plug"
+    },
+    {
+     "name": "Box: cable of the mount",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "item": "mount cable",
+     "apart": 48,
+     "model": "cable of the mount"
+    },
+    {
+     "name": "Box: screw 3 x 6",
+     "qty": 3,
+     "item": "screw 3 x 6",
+     "apart": 66,
+     "model": "screw 3 x 6"
+    },
+    {
+     "name": "PL-E02 Main switch",
+     "qty": 1,
+     "item": "PL-E02",
+     "apart": 48
+    }
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -60,
+    "el": 38
+   },
+   "do": {
+    "en": [
+     "Two nuts M4 into the thick wall: pull them in with a screw.",
+     "Wire 1 of the mount cable to the main switch, then to `24V` of the green plug. Wire 2 to `GND`.",
+     "Measure. Then push this plug on the board: in the box there is no room.",
+     "Board in, three self-tapping screws. Switch into its hole, from inside."
+    ],
+    "fr": [
+     "Deux écrous M4 dans la paroi épaisse : tirez-les avec une vis.",
+     "Fil 1 du câble de la monture sur l’interrupteur, puis sur `24V` du connecteur vert. Fil 2 sur `GND`.",
+     "Mesurez. Puis enfichez ce connecteur sur la carte : dans le boîtier, la place manque.",
+     "La carte dans le boîtier, trois vis autotaraudeuses. L’interrupteur dans son trou, par l’intérieur."
+    ]
+   },
+   "screws": [
+    {
+     "en": "3 × 6 self-tapping, for plastic",
+     "fr": "3 × 6 autotaraudeuse, pour plastique",
+     "qty": 3,
+     "turn": {
+      "en": "by hand, stop when it holds; never longer than 6 mm",
+      "fr": "à la main, sans forcer ; jamais plus longues que 6 mm"
+     }
+    }
+   ],
+   "tools": [
+    "screwdriver",
+    "hex 2.5",
+    "multimeter"
+   ],
+   "check": {
+    "en": "Through the opening in the end wall you see the USB-C socket, 18 mm inside, in the middle. Heat-shrink covers the terminals of the switch.",
+    "fr": "Par l’ouverture du bout, vous voyez la prise USB-C, 18 mm à l’intérieur, bien au milieu. De la gaine thermo couvre les cosses de l’interrupteur."
+   },
+   "warn": {
+    "en": "The board has no protection against swapped wires. Before the green plug goes on it: 12 V on, switch ON, and you must read +12 V on `24V`, against `GND`. Then all off. No threadlocker on printed parts: it can crack them.",
+    "fr": "La carte n’a aucune protection contre deux fils inversés. Avant d’enficher le connecteur vert : 12 V branché, interrupteur sur ON, vous devez lire +12 V sur `24V`, par rapport à `GND`. Puis coupez tout. Pas de frein-filet sur les pièces imprimées : il peut les fendre."
+   }
+  },
+  {
+   "id": 13,
+   "chapter": "D",
+   "title": {
+    "en": "Cables, first test, lid",
+    "fr": "Les câbles, le premier essai, le couvercle"
+   },
+   "group": "box",
+   "alone": true,
+   "new": [
+    {
+     "name": "Box: altitude lead",
+     "qty": 1,
+     "item": "altitude lead",
+     "model": "altitude lead"
+    },
+    {
+     "name": "Box: azimuth lead",
+     "qty": 1,
+     "item": "azimuth lead",
+     "model": "azimuth lead"
+    },
+    {
+     "name": "Box: tie of the cable of the mount",
+     "qty": 1,
+     "item": "tie",
+     "model": "tie of the cable of the mount"
+    },
+    {
+     "name": "Box: tie of the altitude lead",
+     "qty": 1,
+     "item": "tie",
+     "model": "tie of the altitude lead"
+    },
+    {
+     "name": "Box: tie of the azimuth lead",
+     "qty": 1,
+     "item": "tie",
+     "model": "tie of the azimuth lead"
+    },
+    {
+     "name": "Box: motor plug SELECTOR",
+     "qty": 1,
+     "item": "motor plug",
+     "model": "motor plug SELECTOR"
+    },
+    {
+     "name": "Box: motor plug GEAR",
+     "qty": 1,
+     "item": "motor plug",
+     "model": "motor plug GEAR"
+    },
+    {
+     "name": "Box: bent wires SELECTOR",
+     "qty": 0,
+     "item": "motor plug",
+     "part_of": "altitude lead",
+     "model": "bent wires SELECTOR"
+    },
+    {
+     "name": "Box: bent wires GEAR",
+     "qty": 0,
+     "item": "motor plug",
+     "part_of": "azimuth lead",
+     "model": "bent wires GEAR"
+    },
+    {
+     "name": "Box: link plug",
+     "qty": 1,
+     "item": "link plug",
+     "model": "link plug"
+    },
+    {
+     "name": "PL-P18 Electronics lid",
+     "qty": 1,
+     "item": "PL-P18",
+     "apart": 75
+    },
+    {
+     "name": "PL-E11 Nut M3",
+     "qty": 1,
+     "item": "PL-E11",
+     "apart": 95
+    },
+    {
+     "name": "PL-E10 Countersunk screw M3 x 25",
+     "qty": 1,
+     "from": [
+      0,
+      0,
+      -1
+     ],
+     "item": "PL-E10",
+     "apart": 30
+    }
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "see": [
+    "PL-E01 ERB board",
+    "PL-E02 Main switch"
+   ],
+   "hide": [
+    "PL-P18 Electronics lid"
+   ],
+   "view": {
+    "az": -72,
+    "el": 34
+   },
+   "do": {
+    "en": [
+     "Cables into their notches. From the USB end: mount, altitude, azimuth.",
+     "One tie on each, behind the wall, head away from the USB end, never on top.",
+     "Connect as in the wiring table. No wire over the motor plugs: the lid would not close.",
+     "Motors on the table: first power-up.",
+     "Nut into the lid, hooks first, long screw from below."
+    ],
+    "fr": [
+     "Les câbles dans leurs encoches. Depuis le côté USB : monture, altitude, azimut.",
+     "Un collier sur chacun, derrière la paroi, tête à l’opposé de l’USB, jamais dessus.",
+     "Branchez selon le tableau de câblage. Aucun fil par-dessus les connecteurs des moteurs : le couvercle ne fermerait pas.",
+     "Moteurs sur la table : première mise sous tension.",
+     "Écrou dans le couvercle, crochets d’abord, vis par-dessous."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M3 × 25 countersunk",
+     "fr": "M3 × 25 fraisée",
+     "qty": 1,
+     "turn": {
+      "en": "by hand, not hard",
+      "fr": "à la main, sans forcer"
+     }
+    }
+   ],
+   "tools": [
+    "hex 2",
+    "screwdriver",
+    "multimeter"
+   ],
+   "check": {
+    "en": "Pull each cable: it does not move.",
+    "fr": "Tirez sur chaque câble : rien ne bouge."
+   },
+   "warn": {
+    "en": "Never plug or unplug a motor with the 12 V on: it kills the driver. The + and − were not measured in step 12? Take the green plug off the board and do it first.",
+    "fr": "Ne branchez ni ne débranchez jamais un moteur sous tension : cela détruit son pilote. Le + et le − n’ont pas été mesurés à l’étape 12 ? Retirez le connecteur vert de la carte et faites-le d’abord."
+   }
+  },
+  {
+   "id": 14,
+   "chapter": "E",
+   "title": {
+    "en": "The altitude motor on its bracket",
+    "fr": "Le moteur d’altitude sur son équerre"
+   },
+   "group": "altitude motor",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-K01 Altitude motor NEMA 17",
+     "qty": 1,
+     "item": "PL-K01",
+     "apart": 0
+    },
+    {
+     "name": "PL-K21 L bracket altitude",
+     "qty": 1,
+     "item": "PL-K21",
+     "apart": 22
+    },
+    {
+     "name": "PL-K26 Motor screw M3 x 6 altitude 1",
+     "qty": 1,
+     "item": "PL-K26",
+     "apart": 40
+    },
+    {
+     "name": "PL-K26 Motor screw M3 x 6 altitude 2",
+     "qty": 1,
+     "item": "PL-K26",
+     "apart": 40
+    },
+    {
+     "name": "PL-K26 Motor screw M3 x 6 altitude 3",
+     "qty": 1,
+     "item": "PL-K26",
+     "apart": 40
+    },
+    {
+     "name": "PL-K26 Motor screw M3 x 6 altitude 4",
+     "qty": 1,
+     "item": "PL-K26",
+     "apart": 40
+    },
+    {
+     "name": "PL-K02 Pulley GT2 16 teeth altitude",
+     "qty": 1,
+     "item": "PL-K02",
+     "apart": 34
+    }
+   ],
+   "from": [
+    0,
+    0.3,
+    0.954
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -55,
+    "el": 26
+   },
+   "do": {
+    "en": [
+     "Shaft up. Bracket on the motor, its foot away from you, the lead side of the motor on your right.",
+     "Four small screws.",
+     "Pulley, set screws toward the motor: its end stands 27.4 mm above the face of the motor.",
+     "One set screw on the flat of the shaft. Tighten both."
+    ],
+    "fr": [
+     "Axe en haut. L’équerre sur le moteur, son talon à l’opposé de vous, le côté câble du moteur à votre droite.",
+     "Quatre petites vis.",
+     "La poulie, vis de blocage côté moteur : son bout est à 27,4 mm de la face du moteur.",
+     "Une vis sur le méplat de l’axe. Serrez les deux."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M3 × 6 button",
+     "fr": "M3 × 6 bombée",
+     "qty": 4,
+     "torque": "0.6 N·m"
+    }
+   ],
+   "tools": [
+    "hex 2",
+    "hex 1.5",
+    "caliper"
+   ]
+  },
+  {
+   "id": 15,
+   "chapter": "E",
+   "title": {
+    "en": "The altitude motor on the yoke",
+    "fr": "Le moteur d’altitude sur l’étrier"
+   },
+   "group": "base",
+   "join": "altitude motor",
+   "new": [
+    {
+     "name": "PL-K25 Spacer M5, 10 x 5, yoke 1",
+     "qty": 1,
+     "from": [
+      0,
+      -0.954,
+      0.3
+     ],
+     "item": "PL-K25"
+    },
+    {
+     "name": "PL-K25 Spacer M5, 10 x 5, yoke 2",
+     "qty": 1,
+     "from": [
+      0,
+      -0.954,
+      0.3
+     ],
+     "item": "PL-K25"
+    },
+    {
+     "name": "PL-K27 Two washers M5 yoke 1",
+     "qty": 2,
+     "from": [
+      0,
+      -0.954,
+      0.3
+     ],
+     "item": "PL-K27"
+    },
+    {
+     "name": "PL-K27 Two washers M5 yoke 2",
+     "qty": 2,
+     "from": [
+      0,
+      -0.954,
+      0.3
+     ],
+     "item": "PL-K27"
+    },
+    {
+     "name": "PL-K22 Button screw M5 x 16 yoke 1",
+     "qty": 1,
+     "from": [
+      0,
+      -0.954,
+      0.3
+     ],
+     "item": "PL-K22"
+    },
+    {
+     "name": "PL-K22 Button screw M5 x 16 yoke 2",
+     "qty": 1,
+     "from": [
+      0,
+      -0.954,
+      0.3
+     ],
+     "item": "PL-K22"
+    }
+   ],
+   "from": [
+    0,
+    -0.3,
+    -0.954
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -52,
+    "el": 20
+   },
+   "do": {
+    "en": [
+     "Bring the motor up from below, bracket against the yoke, pulley inside the belt.",
+     "Pull the motor to the south. From below, slide one spacer behind each hole.",
+     "Each screw, with two small washers, through bracket and spacer, into the yoke.",
+     "One full turn of the altitude wheel by hand: the belt stays tight, the wheel does not get hard."
+    ],
+    "fr": [
+     "Montez le moteur par-dessous, équerre contre l’étrier, la poulie dans la courroie.",
+     "Tirez le moteur vers le sud. Par-dessous, glissez une entretoise derrière chaque trou.",
+     "Chaque vis, avec deux petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.",
+     "Un tour complet de la molette, à la main : la courroie reste tendue, sans point dur."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M5 × 16 button",
+     "fr": "M5 × 16 bombée",
+     "qty": 2,
+     "torque": "3 N·m"
+    }
+   ],
+   "tools": [
+    "hex 3",
+    "paint pen"
+   ],
+   "check": {
+    "en": "Under a finger, the belt gives about 1 mm. Paint line across both screws.",
+    "fr": "Sous le doigt, la courroie cède d’environ 1 mm. Trait de peinture sur les deux vis."
+   },
+   "warn": {
+    "en": "Never forget the washers: the screws would hit the bottom of their holes.",
+    "fr": "N’oubliez pas les rondelles : sans elles, les vis talonnent au fond des trous."
+   }
+  },
+  {
+   "id": 16,
+   "chapter": "E",
+   "title": {
+    "en": "The azimuth motor on its plate",
+    "fr": "Le moteur d’azimut sur sa plaque"
+   },
+   "group": "azimuth motor",
+   "alone": true,
+   "new": [
+    {
+     "name": "PL-K01 Azimuth motor NEMA 17",
+     "qty": 1,
+     "item": "PL-K01",
+     "apart": 0
+    },
+    {
+     "name": "PL-K02 Pulley GT2 16 teeth azimuth",
+     "qty": 1,
+     "item": "PL-K02",
+     "apart": 48
+    },
+    {
+     "name": "PL-B07 Motor plate",
+     "qty": 1,
+     "item": "PL-B07",
+     "apart": 24
+    },
+    {
+     "name": "PL-K07 Motor screw M3 x 8 azimuth 1",
+     "qty": 1,
+     "item": "PL-K07",
+     "apart": 42
+    },
+    {
+     "name": "PL-K07 Motor screw M3 x 8 azimuth 2",
+     "qty": 1,
+     "item": "PL-K07",
+     "apart": 42
+    },
+    {
+     "name": "PL-K07 Motor screw M3 x 8 azimuth 3",
+     "qty": 1,
+     "item": "PL-K07",
+     "apart": 42
+    },
+    {
+     "name": "PL-K07 Motor screw M3 x 8 azimuth 4",
+     "qty": 1,
+     "item": "PL-K07",
+     "apart": 42
+    }
+   ],
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -150,
+    "el": 20
+   },
+   "do": {
+    "en": [
+     "Pulley with its set screws away from the motor, its outer end 24.5 mm from the motor face.",
+     "One set screw on the flat of the shaft. Tighten both.",
+     "Plate on the motor. The lead side of the motor looks away from the notch of the plate.",
+     "Four screws through the slots, loose: the motor must slide."
+    ],
+    "fr": [
+     "La poulie, vis de blocage à l’opposé du moteur, son bout extérieur à 24,5 mm de la face du moteur.",
+     "Une vis sur le méplat de l’axe. Serrez les deux.",
+     "La plaque sur le moteur. Le côté câble du moteur est à l’opposé de l’échancrure.",
+     "Quatre vis dans les lumières, sans serrer : le moteur doit coulisser."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M3 × 8 button",
+     "fr": "M3 × 8 bombée",
+     "qty": 4,
+     "turn": {
+      "en": "loose, tightened in the next step",
+      "fr": "sans serrer, on les serre à l’étape suivante"
+     }
+    }
+   ],
+   "tools": [
+    "hex 1.5",
+    "hex 2",
+    "caliper"
+   ],
+   "warn": {
+    "en": "Not like the altitude pulley: with its set screws toward the motor, this one would rub on it.",
+    "fr": "Pas comme la poulie d’altitude : vis de blocage côté moteur, celle-ci frotterait dessus."
+   }
+  },
+  {
+   "id": 17,
+   "chapter": "E",
+   "title": {
+    "en": "The azimuth motor on the west cheek",
+    "fr": "Le moteur d’azimut sur la joue ouest"
+   },
+   "group": "base",
+   "join": "azimuth motor",
+   "new": [
+    {
+     "name": "PL-K18 Spacer M4, 8 x 3, no 1",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-K18"
+    },
+    {
+     "name": "PL-K18 Spacer M4, 8 x 3, no 2",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-K18"
+    },
+    {
+     "name": "PL-K18 Spacer M4, 8 x 3, no 3",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-K18"
+    },
+    {
+     "name": "PL-K19 Button screw M4 x 16 no 1",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-K19"
+    },
+    {
+     "name": "PL-K19 Button screw M4 x 16 no 2",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-K19"
+    },
+    {
+     "name": "PL-K19 Button screw M4 x 16 no 3",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-K19"
+    },
+    {
+     "name": "PL-K03 Belt GT2 160 azimuth",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-K03"
+    }
+   ],
+   "from": [
+    0,
+    -0.196,
+    0.981
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -155,
+    "el": 24
+   },
+   "do": {
+    "en": [
+     "Grease holds the three spacers on the cheek.",
+     "Plate 30 mm too high, 6 mm too far south: lower it on a slant, notch over the azimuth screw. Three screws.",
+     "Motor pushed north. Belt on the wheel, then roll it over the edge of the pulley.",
+     "Pull the motor south, 2.5 kg on the scale. Tighten its four screws."
+    ],
+    "fr": [
+     "Un peu de graisse tient les trois entretoises sur la joue.",
+     "La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.",
+     "Moteur poussé au nord. Courroie sur la molette, puis faites-la monter sur la poulie.",
+     "Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M4 × 16 button",
+     "fr": "M4 × 16 bombée",
+     "qty": 3,
+     "torque": "1.5 N·m"
+    },
+    {
+     "en": "M3 × 8 button, of the motor",
+     "fr": "M3 × 8 bombée, du moteur",
+     "qty": 4,
+     "torque": "0.6 N·m",
+     "from_step": 16
+    }
+   ],
+   "tools": [
+    "hex 2.5",
+    "hex 2",
+    "luggage scale",
+    "paint pen"
+   ],
+   "check": {
+    "en": "Five times from stop to stop by hand: easy, and the belt stays in the middle of the pulley.",
+    "fr": "Cinq fois d’une butée à l’autre, à la main : c’est doux, et la courroie reste au milieu de la poulie."
+   },
+   "warn": {
+    "en": "Straight down, the motor scrapes the altitude wheel: it comes north little by little. Screws never longer than 16 mm: they would come out inside the cheek.",
+    "fr": "Tout droit, le moteur racle la molette d’altitude : il revient au nord peu à peu. Jamais de vis de plus de 16 mm : elles sortiraient à l’intérieur de la joue."
+   }
+  },
+  {
+   "id": 18,
+   "chapter": "E",
+   "title": {
+    "en": "The box under the motors",
+    "fr": "Le boîtier sous les moteurs"
+   },
+   "group": "base",
+   "join": "box",
+   "new": [
+    {
+     "name": "PL-E08 Button screw M4 x 10 no 1",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-E08"
+    },
+    {
+     "name": "PL-E08 Button screw M4 x 10 no 2",
+     "qty": 1,
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "item": "PL-E08"
+    }
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "see": [],
+   "hide": [],
+   "view": {
+    "az": -128,
+    "el": 14
+   },
+   "do": {
+    "en": [
+     "Main switch OFF. Box under the motors, cables to the south, thick wall against the motor plate. Two screws.",
+     "Plug the lead of each motor in, one long tie round the motor.",
+     "HEMY v2.1: mark the cable of the mount 140 mm from its round plug. At this mark, tie it to the body of the altitude motor, on the east face, just under the bracket. Not shorter: the mount tilts.",
+     "Mount off: both wheels and DEC by hand, whole range. Mount on: RA with the direction buttons, slowly."
+    ],
+    "fr": [
+     "Interrupteur sur OFF. Le boîtier sous les moteurs, câbles au sud, paroi épaisse contre la plaque moteur. Deux vis.",
+     "Branchez le câble de chaque moteur, un collier long autour du moteur.",
+     "HEMY v2.1 : marquez le câble de la monture à 140 mm de sa prise ronde. À ce repère, attachez-le au corps du moteur d’altitude, face est, juste sous l’équerre. Pas plus court : la monture s’incline.",
+     "Monture éteinte : les deux molettes et DEC à la main, toute la course. Allumée : AD aux boutons de direction, lentement."
+    ]
+   },
+   "screws": [
+    {
+     "en": "M4 × 10 button",
+     "fr": "M4 × 10 bombée",
+     "qty": 2,
+     "turn": {
+      "en": "snug, no threadlocker: the nuts sit in plastic",
+      "fr": "sans forcer ni frein-filet : les écrous sont dans du plastique"
+     }
+    }
+   ],
+   "tools": [
+    "hex 2.5"
+   ],
+   "check": {
+    "en": "No cable pulls, none comes near a belt, a wheel or the tripod.",
+    "fr": "Aucun câble ne tire, ni ne s’approche d’une courroie, d’une molette ou du trépied."
+   },
+   "warn": {
+    "en": "Never turn RA by hand: its brake is closed without power. The mount moves with the altitude: that is why its cable must keep some slack.",
+    "fr": "Ne tournez jamais AD (RA en anglais) à la main : sans courant, son frein est serré. La monture bouge avec l’altitude : son câble doit garder du mou."
+   }
+  }
+ ],
+ "parts": {
+  "PL-B01": {
+   "en": "Tripod plate",
+   "fr": "Plaque de trépied"
+  },
+  "PL-B02": {
+   "en": "Azimuth plate",
+   "fr": "Plateau d’azimut"
+  },
+  "PL-B03": {
+   "en": "Cheek",
+   "fr": "Joue"
+  },
+  "PL-B04": {
+   "en": "Tilt plate",
+   "fr": "Plateau basculant"
+  },
+  "PL-B05": {
+   "en": "Yoke",
+   "fr": "Étrier"
+  },
+  "PL-B06": {
+   "en": "Altitude bar",
+   "fr": "Barre d’altitude"
+  },
+  "PL-B07": {
+   "en": "Motor plate",
+   "fr": "Plaque moteur"
+  },
+  "PL-P04": {
+   "en": "Nut clip, printed",
+   "fr": "Clip d’écrou, imprimé"
+  },
+  "PL-P05": {
+   "en": "Stop sleeve, printed",
+   "fr": "Douille de butée, imprimée"
+  },
+  "PL-P17": {
+   "en": "Electronics box, printed",
+   "fr": "Boîtier électronique, imprimé"
+  },
+  "PL-P18": {
+   "en": "Lid, printed",
+   "fr": "Couvercle, imprimé"
+  },
+  "PL-H03": {
+   "en": "Socket screw M6 × 20",
+   "fr": "Vis CHC M6 × 20"
+  },
+  "PL-H04": {
+   "en": "Large washer M6, 18 × 1.2",
+   "fr": "Rondelle large M6, 18 × 1,2"
+  },
+  "PL-H05": {
+   "en": "Socket screw M5 × 20, class 12.9",
+   "fr": "Vis CHC M5 × 20, classe 12.9"
+  },
+  "PL-H06": {
+   "en": "Low head screw M6 × 12",
+   "fr": "Vis à tête basse M6 × 12"
+  },
+  "PL-H07": {
+   "en": "Cone point screw M8 × 20",
+   "fr": "Vis à pointe conique M8 × 20"
+  },
+  "PL-H08": {
+   "en": "Thin nut M8",
+   "fr": "Écrou bas M8"
+  },
+  "PL-H10": {
+   "en": "Nut M6",
+   "fr": "Écrou M6"
+  },
+  "PL-H11": {
+   "en": "Washer M6, 12 × 1.2",
+   "fr": "Rondelle M6, 12 × 1,2"
+  },
+  "PL-H12": {
+   "en": "Disc spring 12.5 × 6.2 × 0.7",
+   "fr": "Rondelle ressort 12,5 × 6,2 × 0,7"
+  },
+  "PL-H13": {
+   "en": "PTFE sheet, cut by hand",
+   "fr": "Feuille de PTFE, découpée à la main"
+  },
+  "PL-H14": {
+   "en": "Threaded rod M6",
+   "fr": "Tige filetée M6"
+  },
+  "PL-H15": {
+   "en": "Needle bearing AXK0619 with two washers",
+   "fr": "Butée à aiguilles AXK0619 et ses deux rondelles"
+  },
+  "PL-H16": {
+   "en": "Self-locking nut M6",
+   "fr": "Écrou-frein M6"
+  },
+  "PL-H18": {
+   "en": "Hexagon screw M8 × 90, the azimuth screw",
+   "fr": "Vis H M8 × 90, la vis d’azimut"
+  },
+  "PL-H19": {
+   "en": "Hexagon screw M6 × 20",
+   "fr": "Vis H M6 × 20"
+  },
+  "PL-H21": {
+   "en": "Thin nut M6",
+   "fr": "Écrou bas M6"
+  },
+  "PL-H23": {
+   "en": "Ball bearing 6705-2RS",
+   "fr": "Roulement à billes 6705-2RS"
+  },
+  "PL-H24": {
+   "en": "Bush 8 × 10 × 5",
+   "fr": "Bague lisse 8 × 10 × 5"
+  },
+  "PL-H25": {
+   "en": "Disc spring 16 × 8.2 × 0.9",
+   "fr": "Rondelle ressort 16 × 8,2 × 0,9"
+  },
+  "PL-H26": {
+   "en": "Barrel nut M8, sawn",
+   "fr": "Écrou cylindrique M8 (taraudage en travers), scié"
+  },
+  "PL-H28": {
+   "en": "Socket screw M4 × 16, clamp",
+   "fr": "Vis CHC M4 × 16, de serrage"
+  },
+  "PL-H30": {
+   "en": "Thrust ball bearing F8-16M",
+   "fr": "Butée à billes F8-16M"
+  },
+  "PL-H31": {
+   "en": "Self-locking nut M8",
+   "fr": "Écrou-frein M8"
+  },
+  "PL-H35": {
+   "en": "Socket screw M6 × 20",
+   "fr": "Vis CHC M6 × 20"
+  },
+  "PL-H36": {
+   "en": "Needle bearing AXK0821 with three washers",
+   "fr": "Butée à aiguilles AXK0821 et ses trois rondelles"
+  },
+  "PL-H37": {
+   "en": "Altitude wheel, 60 teeth",
+   "fr": "Molette d’altitude, 60 dents"
+  },
+  "PL-H41": {
+   "en": "Azimuth wheel, 48 teeth",
+   "fr": "Molette d’azimut, 48 dents"
+  },
+  "PL-H42": {
+   "en": "Washer M3, 7 × 0.5",
+   "fr": "Rondelle M3, 7 × 0,5"
+  },
+  "PL-H43": {
+   "en": "Bush 12 × 14 × 10",
+   "fr": "Bague lisse 12 × 14 × 10"
+  },
+  "PL-H44": {
+   "en": "Shoulder screw 10 × 12, thread M8",
+   "fr": "Vis épaulée 10 × 12, filetage M8"
+  },
+  "PL-H45": {
+   "en": "Shim ring 10 × 16 × 1",
+   "fr": "Rondelle de calage 10 × 16 × 1"
+  },
+  "PL-H46": {
+   "en": "Bush 10 × 12 × 10",
+   "fr": "Bague lisse 10 × 12 × 10"
+  },
+  "PL-H47": {
+   "en": "Button screw M3 × 6",
+   "fr": "Vis à tête bombée M3 × 6"
+  },
+  "PL-H48": {
+   "en": "Button screw M4 × 10",
+   "fr": "Vis à tête bombée M4 × 10"
+  },
+  "PL-K01": {
+   "en": "Motor NEMA 17",
+   "fr": "Moteur NEMA 17"
+  },
+  "PL-K02": {
+   "en": "GT2 pulley, 16 teeth",
+   "fr": "Poulie GT2, 16 dents"
+  },
+  "PL-K03": {
+   "en": "Closed GT2 belt, 160 mm",
+   "fr": "Courroie GT2 fermée, 160 mm"
+  },
+  "PL-K07": {
+   "en": "Button screw M3 × 8",
+   "fr": "Vis à tête bombée M3 × 8"
+  },
+  "PL-K18": {
+   "en": "Spacer M4, 3 mm",
+   "fr": "Entretoise M4, 3 mm"
+  },
+  "PL-K19": {
+   "en": "Button screw M4 × 16",
+   "fr": "Vis à tête bombée M4 × 16"
+  },
+  "PL-K21": {
+   "en": "L bracket for a NEMA 17 motor",
+   "fr": "Équerre pour moteur NEMA 17"
+  },
+  "PL-K22": {
+   "en": "Button screw M5 × 16",
+   "fr": "Vis à tête bombée M5 × 16"
+  },
+  "PL-K25": {
+   "en": "Spacer M5, 5 mm",
+   "fr": "Entretoise M5, 5 mm"
+  },
+  "PL-K26": {
+   "en": "Button screw M3 × 6",
+   "fr": "Vis à tête bombée M3 × 6"
+  },
+  "PL-K27": {
+   "en": "Small washer M5, 9 × 1",
+   "fr": "Petite rondelle M5, 9 × 1"
+  },
+  "PL-E01": {
+   "en": "Board FYSETC ERB V2.0",
+   "fr": "Carte FYSETC ERB V2.0"
+  },
+  "PL-E02": {
+   "en": "Main switch",
+   "fr": "Interrupteur"
+  },
+  "PL-E08": {
+   "en": "Button screw M4 × 10",
+   "fr": "Vis à tête bombée M4 × 10"
+  },
+  "PL-E09": {
+   "en": "Nut M4",
+   "fr": "Écrou M4"
+  },
+  "PL-E10": {
+   "en": "Countersunk screw M3 × 25",
+   "fr": "Vis à tête fraisée M3 × 25"
+  },
+  "PL-E11": {
+   "en": "Nut M3",
+   "fr": "Écrou M3"
+  },
+  "green plug": {
+   "en": "Green 12 V plug of the board",
+   "fr": "Connecteur vert 12 V de la carte"
+  },
+  "screw 3 x 6": {
+   "en": "Self-tapping screw 3 × 6",
+   "fr": "Vis autotaraudeuse 3 × 6"
+  },
+  "mount cable": {
+   "en": "Cable of the mount, 4 wires",
+   "fr": "Câble de la monture, 4 fils"
+  },
+  "altitude lead": {
+   "en": "Lead of the altitude motor",
+   "fr": "Câble du moteur d’altitude"
+  },
+  "azimuth lead": {
+   "en": "Lead of the azimuth motor",
+   "fr": "Câble du moteur d’azimut"
+  },
+  "link plug": {
+   "en": "Two-contact plug for GPIO 4 and 5",
+   "fr": "Connecteur à deux contacts, pour GPIO 4 et 5"
+  },
+  "motor plug": {
+   "en": "Motor plug JST-XH, 4 contacts",
+   "fr": "Connecteur moteur JST-XH, 4 contacts"
+  },
+  "tie": {
+   "en": "Cable tie, 2.5 mm wide",
+   "fr": "Collier de câblage, 2,5 mm de large"
+  }
+ },
+ "tools": {
+  "hex 1.5": {
+   "en": "hex key 1.5 mm",
+   "fr": "clé Allen de 1,5"
+  },
+  "hex 2": {
+   "en": "hex key 2 mm",
+   "fr": "clé Allen de 2"
+  },
+  "hex 2.5": {
+   "en": "hex key 2.5 mm",
+   "fr": "clé Allen de 2,5"
+  },
+  "hex 3": {
+   "en": "hex key 3 mm",
+   "fr": "clé Allen de 3"
+  },
+  "hex 4": {
+   "en": "hex key 4 mm",
+   "fr": "clé Allen de 4"
+  },
+  "hex 5": {
+   "en": "hex key 5 mm",
+   "fr": "clé Allen de 5"
+  },
+  "spanner 10": {
+   "en": "spanner 10 mm",
+   "fr": "clé plate de 10"
+  },
+  "2 spanners 10": {
+   "en": "two spanners 10 mm",
+   "fr": "deux clés plates de 10"
+  },
+  "spanner 13": {
+   "en": "spanner 13 mm",
+   "fr": "clé plate de 13"
+  },
+  "2 spanners 13": {
+   "en": "two spanners 13 mm",
+   "fr": "deux clés plates de 13"
+  },
+  "torque wrench": {
+   "en": "torque wrench",
+   "fr": "clé dynamométrique"
+  },
+  "caliper": {
+   "en": "caliper",
+   "fr": "pied à coulisse"
+  },
+  "paint pen": {
+   "en": "paint pen",
+   "fr": "marqueur peinture"
+  },
+  "luggage scale": {
+   "en": "luggage scale",
+   "fr": "peson"
+  },
+  "screwdriver": {
+   "en": "screwdriver",
+   "fr": "tournevis"
+  },
+  "multimeter": {
+   "en": "multimeter",
+   "fr": "multimètre"
+  }
+ },
+ "not_fitted": [
+  {
+   "name": "USB plug",
+   "why": "cable plugged only to load the program, not a part of the base"
+  },
+  {
+   "name": "neck of the main switch",
+   "why": "the same solid as PL-E02 Main switch"
+  }
+ ]
+}

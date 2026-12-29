@@ -225,7 +225,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 and PL-P18 with 6 walls.
 | PL-K25 | 21 | 10 | Rondelle de réglage 5 × 10 × 1 : cinq font une entretoise | DIN 988 | 0,064 EUR | [RONCAL05/10/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
 | PL-K18 | 21 | 9 | Rondelle de réglage 4 × 8 × 1 : trois font une entretoise | DIN 988 | 0,043 EUR | [RONCAL04/08/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
 | - | 21 | 3 | Collier 2,5 × 98 · **M** | nylon noir | 0,028 EUR | [COLSER02.5/98NYLNO](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
-| - | 2 | 2 | Collier 3,6 × 200 | nylon noir | 0,413 EUR | [COLSER03.6/200NYLN](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
+| - | 3 | 3 | Collier 3,6 × 290, autour des moteurs | nylon noir | 0,431 EUR | [COLSER03.6/290NYLN](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
 
 </details>
 

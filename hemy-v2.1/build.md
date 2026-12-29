@@ -189,8 +189,8 @@
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | RA motor, already assembled | | 1 |
-| **+** | Brake unit, already assembled | | 1 |
+| **+** | RA motor (already assembled) | | 1 |
+| **+** | Brake unit (already assembled) | | 1 |
 | **1** | Button head screw M3x16 | S13 | 2 |
 | **2** | Socket head screw M3x10 | S05 | 3 |
 
@@ -408,7 +408,7 @@
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Top plate, already assembled | | 1 |
+| **+** | Top plate (already assembled) | | 1 |
 | **1** | Screw M4x10 |  | 3 |
 | **2** | Link board |  | 1 |
 | **3** | Button head screw M3x6 | S17 | 2 |
@@ -436,7 +436,7 @@
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | DEC module, already assembled | | 1 |
+| **+** | DEC module (already assembled) | | 1 |
 | **1** | Screw M4x10 |  | 4 |
 
 1. Dry trial first: no burr, clean joints.
@@ -456,7 +456,7 @@
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Rear plate, already assembled | | 1 |
+| **+** | Rear plate (already assembled) | | 1 |
 | **1** | Screw M4x10 |  | 6 |
 
 1. Sealant on the last two joints. Slide both plates on together, straight along the DEC axis. Six M4x10.
@@ -533,7 +533,7 @@
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Flange, already assembled | | 1 |
+| **+** | Flange (already assembled) | | 1 |
 | **1** | V-ring cover | SB-19 | 1 |
 | **2** | Screw M3x6 countersunk |  | 4 |
 | **3** | Socket head screw M3x30 | S06 | 12 |
@@ -611,7 +611,7 @@
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Drawer, already assembled | | 1 |
+| **+** | Drawer (already assembled) | | 1 |
 | **1** | Silicone ring |  | 1 |
 | **2** | Saddle cap | SB-23 | 1 |
 | **3** | Screw M3x10 countersunk |  | 3 |
@@ -683,7 +683,7 @@
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Fuse board, already assembled | | 1 |
+| **+** | Fuse board (already assembled) | | 1 |
 | **1** | Washer M3 cradle |  | 2 |
 | **2** | Screw M3x10 |  | 2 |
 
@@ -837,7 +837,6 @@
 *Tools: hex 3.*
 
 ### 33. Brake test, before the first telescope
-
 
 <img src="pictures/brake-test.svg" width="760" alt="Brake test seen from above: a bar in the saddle, a luggage scale at 0.30 m">
 

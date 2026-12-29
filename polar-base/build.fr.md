@@ -123,7 +123,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Azimuth unit, déjà assemblé | | 1 |
+| **+** | Ensemble azimut (assemblage déjà fait) | | 1 |
 | **1** | Plaque de trépied | PL-B01 | 1 |
 | **2** | Bague lisse 12 × 14 × 10 | PL-H43 | 1 |
 | **3** | Feuille de PTFE, découpée à la main | PL-H13 | 1 |
@@ -255,7 +255,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Altitude unit, déjà assemblé | | 1 |
+| **+** | Ensemble altitude (assemblage déjà fait) | | 1 |
 | **1** | Vis à pointe conique M8 × 20 | PL-H07 | 1 |
 | **2** | Écrou bas M8 | PL-H08 | 1 |
 
@@ -303,7 +303,7 @@ Faites l’essai de charge avant ce chapitre. HEMY v2.1 avec moteurs : faites en
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Mount, déjà assemblé | | 1 |
+| **+** | Monture (assemblage déjà fait) | | 1 |
 | **1** | Rondelle de calage 10 × 16 × 1 | PL-H45 | 2 |
 | **2** | Vis épaulée 10 × 12, filetage M8 | PL-H44 | 2 |
 | **3** | Vis à pointe conique M8 × 20 | PL-H07 | 2 |
@@ -415,7 +415,7 @@ Télescope déposé, interrupteur sur OFF, une deuxième personne tient la montu
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Altitude motor, déjà assemblé | | 1 |
+| **+** | Moteur d'altitude (assemblage déjà fait) | | 1 |
 | **1** | Entretoise M5, 5 mm | PL-K25 | 2 |
 | **2** | Petite rondelle M5, 9 × 1 | PL-K27 | 4 |
 | **3** | Vis à tête bombée M5 × 16 | PL-K22 | 2 |
@@ -463,7 +463,7 @@ Télescope déposé, interrupteur sur OFF, une deuxième personne tient la montu
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Azimuth motor, déjà assemblé | | 1 |
+| **+** | Moteur d'azimut (assemblage déjà fait) | | 1 |
 | **1** | Entretoise M4, 3 mm | PL-K18 | 3 |
 | **2** | Vis à tête bombée M4 × 16 | PL-K19 | 3 |
 | **3** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
@@ -488,12 +488,12 @@ Télescope déposé, interrupteur sur OFF, une deuxième personne tient la montu
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Box, déjà assemblé | | 1 |
+| **+** | Boîtier électronique (assemblage déjà fait) | | 1 |
 | **1** | Vis à tête bombée M4 × 10 | PL-E08 | 2 |
 
 1. Interrupteur sur OFF. Le boîtier sous les moteurs, câbles au sud, paroi épaisse contre la plaque moteur. Deux vis.
-2. Branchez le câble de chaque moteur, un collier autour du moteur.
-3. Laissez une boucle au câble de la monture.
+2. Branchez le câble de chaque moteur, un collier long autour du moteur.
+3. HEMY v2.1 : marquez le câble de la monture à 140 mm de sa prise ronde. À ce repère, attachez-le au corps du moteur d’altitude, face est, juste sous l’équerre. Pas plus court : la monture s’incline.
 4. Monture éteinte : les deux molettes et DEC à la main, toute la course. Allumée : AD aux boutons de direction, lentement.
 
 *Vis : 2 × M4 × 10 bombée : sans forcer ni frein-filet : les écrous sont dans du plastique.*
@@ -503,7 +503,7 @@ Télescope déposé, interrupteur sur OFF, une deuxième personne tient la montu
 **Vérifiez :** Aucun câble ne tire, ni ne s’approche d’une courroie, d’une molette ou du trépied.
 
 > [!WARNING]
-> Ne tournez jamais AD (RA en anglais) à la main : sans courant, son frein est serré. La monture bouge avec l’altitude : d’où la boucle de son câble.
+> Ne tournez jamais AD (RA en anglais) à la main : sans courant, son frein est serré. La monture bouge avec l’altitude : son câble doit garder du mou.
 
 
 ## Les réglages

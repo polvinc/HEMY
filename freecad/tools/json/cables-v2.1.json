@@ -11067,7 +11067,7 @@
 "key": "base",
 "moves": "base",
 "label": "Cable of the Polar Base, flange to electronics box",
-"note": "Drawn at 48 deg of latitude only, in the axes of the base at azimuth 0; it turns in azimuth with the box. 5.0 thick at most, 4 wires: +12 V, ground, TXD, RXD. 246 from the plug to the end of the sheath, which stops 6.8 behind the wall; cut it at 0.34 m, plug included. The same length fits from 30.5 to 60.5 deg. Keep its loop close to the base with a tie: held, it stands 13 beyond the saddle face at most; hanging free, about 19 at 48 deg and 37 at 60.5 deg. Red: + 12 V to the main switch, a short piece from the switch to 24V of the green plug. Black: ground. White: TXD of the mount to GPIO 5. Blue: RXD of the mount to GPIO 4",
+"note": "Drawn at 48 deg of latitude only, in the axes of the base at azimuth 0; it turns in azimuth with the box. 5.0 thick at most, 4 wires: +12 V, ground, TXD, RXD. 246 from the plug to the end of the sheath, which stops 6.8 behind the wall; cut it at 0.34 m, plug included. The same length fits from 30.5 to 60.5 deg. Tie it to the altitude motor, 140 from the plug: it then stands 15 beyond the saddle face at most; hanging free, about 19 at 48 deg and 37 at 60.5 deg. Red: + 12 V to the main switch, a short piece from the switch to 24V of the green plug. Black: ground. White: TXD of the mount to GPIO 5. Blue: RXD of the mount to GPIO 4",
 "wires": [
 {
 "name": "cable",

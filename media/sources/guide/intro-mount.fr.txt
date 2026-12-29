@@ -1,0 +1,46 @@
+[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Acheter](buy.fr.md) · **Construire** · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](build.md)*
+
+# Construire la HEMY v2.1
+
+34 étapes courtes, chacune avec son image. Prenez votre temps : comptez quelques soirées, et deux nuits d'attente.
+
+**Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Une flèche montre où va la pièce. Un numéro renvoie à une ligne du tableau sous l'image.
+
+*Cet ordre a été vérifié sur le modèle 3D. Personne ne l'a encore suivi avec de vraies pièces. Quelque chose ne va pas ? Arrêtez-vous, et [demandez-nous](https://discord.gg/SYYkTSaXZt).*
+
+## Avant de commencer
+
+- **Lisez une fois toutes les étapes.**
+- **Préparez tous les fils et toutes les cartes sur votre table,** avec la liste des [câbles](wiring.fr.md#les-câbles). Rien ne se soude dans la monture.
+- **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale avant l'étape 28.
+- **Deux nuits :** la pâte à joint repose après l'étape 17, le silicone sèche à l'étape 29.
+- **Le 12 V reste débranché,** sauf quand un essai le demande.
+
+**AD** (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, **DEC** celui qui choisit la cible. **L'avant** est le côté de la platine, **l'arrière** la plaque rouge, **le pied** le côté de la bride, en bas. La porte **−Y** est du côté du moteur AD, la porte **+Y** du côté du frein. **Home** est la position de départ : platine vers le pôle, fils au repos.
+
+<details>
+<summary><b>Outils et consommables</b></summary>
+
+| | |
+|---|---|
+| Clés | Allen de 1,5 (bout sphérique), 2 (et une courte, 16 mm au plus), 2,5 (et un embout long), 3, 5 ; clés plates 4, 5,5, 8, et une pour le bouton-poussoir |
+| Couple | un tournevis de 0,1 à 1 N·m, un autre outil de 1,8 à 4 N·m |
+| Mesure | pied à coulisse, multimètre, peson de 10 kg, carton de 0,5 mm, les deux cales imprimées HM-06 |
+| Fils | fer à souder, pince à sertir pour contacts JST, air chaud, alimentation de labo à courant limité |
+| Main | pince fine, pince, taraud M3, lime douce, lampe ; une clé à sangle pour le contrepoids |
+| Consommables | frein-filet moyen, colle cyanoacrylate épaisse, pâte à joint qui ne durcit pas, silicone neutre, graisse silicone, cordon de mousse, vernis pour cartes, gaine thermo, gaine tressée, ruban polyimide, ruban blanc et jaune, colliers |
+
+« À la main » dans une étape : aucun couple n'a été calculé pour cette vis. Serrez comme pour une petite pièce en aluminium, sans forcer. **Pas de frein-filet sur le plastique :** il peut le fissurer.
+
+</details>
+
+<!-- steps -->
+
+## Votre monture est fermée
+
+1. Faites l'[essai du frein](use.fr.md#lessai-du-frein) : l'étape 33 montre la barre et le peson. **Pas de télescope avant.**
+2. Puis l'[essai d'une heure](use.fr.md#lessai-dune-heure) de l'électronique.
+3. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 10 et 11.
+4. [Votre première nuit](use.fr.md#chaque-nuit).
+
+**Montrez-nous votre monture** sur [Discord](https://discord.gg/SYYkTSaXZt) : une photo, une masse, un couple qui n'allait pas. Le prochain constructeur vous dira merci.

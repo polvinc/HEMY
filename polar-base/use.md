@@ -87,7 +87,7 @@ Single moves in KStars: fill in both axes, 10° at most. Else it repeats the las
 
 ## A large telescope
 
-Above 50° of latitude, keep **20 mm** between the tube and the face of the saddle: the motors come up to 14 mm beyond it. With HEMY v2.0, **30 mm** everywhere. By day, turn the mount slowly to both sides and look.
+Above 50° of latitude, keep **20 mm** between the tube and the face of the saddle: the motors, and the cable tied as in [step 18](build.md#18-the-box-under-the-motors), come up to 15 mm beyond it. With HEMY v2.0, **30 mm** everywhere. By day, turn the mount slowly to both sides and look.
 
 ## Transport and care
 

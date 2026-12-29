@@ -8,6 +8,8 @@
 | **The web page of the mount,** nine pictures. See [what it does](../firmware/README.md#the-web-page) | [all in one picture](web-page-2026-12/0-overview.png), [folder](web-page-2026-12) |
 | **Teaser of the upgrades,** December 2026, 1 min 23, 1280 x 720 | [video, 14 MB](teaser-2026-12/HEMY-teaser.mp4), [the same below 10 MB](teaser-2026-12/HEMY-teaser-below-10-MB.mp4), [how it was made](teaser-2026-12/README.md) |
 
+How the film, the pictures and the build guides were made: [sources](sources/README.md).
+
 Everything in the films is a 3D drawing: nobody has built a HEMY v2.1, a Polar Base or an upgrade yet.
 
 **The teaser shows early drawings.** Shapes, prices and names have changed since: for today's, see [HEMY v2.1](../hemy-v2.1/README.md), the [Polar Base](../polar-base/README.md) and the [upgrades](../upgrades/README.md). The numbers "v2.1" to "v2.6" that it gives are Power, Saddle, Quiet, Polar Base, Homing and Counterweight.

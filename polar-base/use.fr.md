@@ -87,7 +87,7 @@ Mouvement isolé dans KStars : remplissez les deux axes, 10° au plus. Sinon, il
 
 ## Un gros tube
 
-Au-dessus de 50° de latitude, laissez **20 mm** entre le tube et la face de la platine : les moteurs la dépassent de 14 mm au plus. Avec HEMY v2.0, **30 mm** partout. De jour, tournez doucement la monture des deux côtés et regardez.
+Au-dessus de 50° de latitude, laissez **20 mm** entre le tube et la face de la platine : les moteurs, et le câble attaché comme à [l'étape 18](build.fr.md#18-le-boîtier-sous-les-moteurs), la dépassent de 15 mm au plus. Avec HEMY v2.0, **30 mm** partout. De jour, tournez doucement la monture des deux côtés et regardez.
 
 ## Transport et entretien
 

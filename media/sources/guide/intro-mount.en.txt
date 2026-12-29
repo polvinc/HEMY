@@ -1,0 +1,46 @@
+[Home](../README.md) · [HEMY v2.1](README.md) · [Buy](buy.md) · **Build** · [Wiring](wiring.md) · [Use](use.md) · *[En français](build.fr.md)*
+
+# Build HEMY v2.1
+
+34 short steps, each with its picture. Take your time: count a few evenings, and two nights of waiting.
+
+**How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. An arrow shows where a part goes. A number is a line of the table under the picture.
+
+*This order was checked on the 3D model. Nobody has followed it with real parts yet. Something does not fit? Stop, and [ask us](https://discord.gg/SYYkTSaXZt).*
+
+## Before you start
+
+- **Read all the steps once.**
+- **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
+- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board before step 28.
+- **Two nights:** the sealant dries after step 17, the silicone in step 29.
+- **The 12 V stays unplugged,** except where a test asks for it.
+
+**RA** is the axis that follows the sky, **DEC** the one that chooses the target. **Front** is the side of the saddle, **rear** the red plate, **foot** the flange below. The door **−Y** is beside the RA motor, the door **+Y** beside the brake. **Home** is the start position: saddle toward the pole, wires at rest.
+
+<details>
+<summary><b>Tools and consumables</b></summary>
+
+| | |
+|---|---|
+| Keys | hex 1.5 (ball end), 2 (and a short one, 16 mm at most), 2.5 (and a long bit), 3, 5; spanners 4, 5.5, 8, and one for the push button |
+| Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.8 to 4 N·m |
+| Measure | caliper, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
+| Wires | soldering iron, crimping tool for JST contacts, hot air, bench supply with a current limit |
+| Hands | tweezers, pliers, M3 tap, fine file, lamp; a strap wrench for the counterweight |
+| Consumables | medium threadlocker, thick cyanoacrylate, sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, white and yellow tape, cable ties |
+
+"By hand" in a step: no torque was calculated for this screw. Tighten it as for a small aluminium part, without force. **No threadlocker on plastic:** it can crack it.
+
+</details>
+
+<!-- steps -->
+
+## Your mount is closed
+
+1. Do the [brake test](use.md#the-brake-test): step 33 shows the bar and the scale. **No telescope before it.**
+2. Then the [one-hour test](use.md#the-one-hour-test) of the electronics.
+3. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 10 and 11.
+4. [Your first night](use.md#every-night).
+
+**Show us your mount** on [Discord](https://discord.gg/SYYkTSaXZt): a photo, a weight, a torque that was wrong. The next builder will thank you.

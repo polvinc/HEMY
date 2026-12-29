@@ -1,0 +1,22 @@
+{
+"open.0":"Voici HEMY, version deux point un : une monture de télescope à construire soi-même.",
+"axes.0":"Un axe suit le ciel, l'autre choisit la cible.",
+"axes.1":"Le télescope reste pointé pendant toute la nuit, même pour de longues poses.",
+"drive.0":"Dans chaque axe, un moteur, une courroie, et un réducteur harmonique : beaucoup de couple dans peu de place.",
+"drive.1":"Un frein tient l'axe principal quand le courant s'arrête.",
+"body.0":"Le boîtier est entièrement en métal. Quatre plaques épaisses, deux portes, et un joint à chaque ouverture.",
+"body.1":"Selon le calcul, il est une fois et demie plus rigide que celui de la version précédente.",
+"cable.0":"Un seul câble arrive en bas de la monture.",
+"cable.1":"Le courant et l'ordinateur ressortent dans la platine, juste à côté du télescope : plus aucun câble ne pend.",
+"cable.2":"Et à l'allumage, deux capteurs retrouvent la position de départ.",
+"polar.0":"Sous la monture se place la base polaire. C'est elle qui vise le pôle à votre place.",
+"polar.1":"Un moteur règle la hauteur. L'autre, juste à côté, tourne la monture à gauche ou à droite.",
+"polar.2":"L'ordinateur regarde les étoiles, et la base corrige. Des ressorts suppriment le jeu : il n'y a rien à bloquer.",
+"polar.3":"Les moteurs et leur électronique restent sous la monture : même un gros tube passe.",
+"web.0":"Le cerveau est OnStep, un logiciel libre de Howard Dutton, réglé pour HEMY.",
+"web.1":"Une page web, sur le téléphone, montre le ciel et commande la monture.",
+"build.0":"Pour la construire, tout est prêt : les fichiers à envoyer, la liste des achats, et un guide avec une image pour chaque étape.",
+"own.0":"Vous avez déjà une HEMY ? Quatre kits, et la base polaire, s'ajoutent à votre monture.",
+"end.0":"HEMY est libre et ouverte. Elle est dessinée, calculée, et vérifiée en trois dimensions.",
+"end.1":"Il reste le plus beau : construire la première."
+}

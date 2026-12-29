@@ -189,8 +189,8 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Ensemble du moteur AD, déjà assemblé | | 1 |
-| **+** | Ensemble du frein, déjà assemblé | | 1 |
+| **+** | Ensemble du moteur AD (assemblage déjà fait) | | 1 |
+| **+** | Ensemble du frein (assemblage déjà fait) | | 1 |
 | **1** | Vis à tête bombée M3x16 | S13 | 2 |
 | **2** | Vis à tête cylindrique M3x10 | S05 | 3 |
 
@@ -408,7 +408,7 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Plaque du dessus garnie, déjà assemblé | | 1 |
+| **+** | Plaque du dessus garnie (assemblage déjà fait) | | 1 |
 | **1** | Vis M4x10 |  | 3 |
 | **2** | Carte de liaison |  | 1 |
 | **3** | Vis à tête bombée M3x6 | S17 | 2 |
@@ -436,7 +436,7 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Module DEC, déjà assemblé | | 1 |
+| **+** | Module DEC (assemblage déjà fait) | | 1 |
 | **1** | Vis M4x10 |  | 4 |
 
 1. Montage à blanc d’abord : aucune bavure, portées propres.
@@ -456,7 +456,7 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Plaque arrière garnie, déjà assemblé | | 1 |
+| **+** | Plaque arrière garnie (assemblage déjà fait) | | 1 |
 | **1** | Vis M4x10 |  | 6 |
 
 1. Pâte à joint sur les deux derniers joints. Enfilez les deux plaques bien droit, dans l’axe DEC. Six M4x10.
@@ -533,7 +533,7 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Bride garnie, déjà assemblé | | 1 |
+| **+** | Bride garnie (assemblage déjà fait) | | 1 |
 | **1** | Cache du joint V-ring | SB-19 | 1 |
 | **2** | Vis à tête fraisée M3x6 |  | 4 |
 | **3** | Vis à tête cylindrique M3x30 | S06 | 12 |
@@ -611,7 +611,7 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Tiroir garni, déjà assemblé | | 1 |
+| **+** | Tiroir garni (assemblage déjà fait) | | 1 |
 | **1** | Anneau de silicone |  | 1 |
 | **2** | Cache de la selle | SB-23 | 1 |
 | **3** | Vis à tête fraisée M3x10 |  | 3 |
@@ -683,7 +683,7 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Carte des fusibles dans son berceau, déjà assemblé | | 1 |
+| **+** | Carte des fusibles dans son berceau (assemblage déjà fait) | | 1 |
 | **1** | Rondelle M3 |  | 2 |
 | **2** | Vis M3x10 |  | 2 |
 
@@ -837,7 +837,6 @@
 *Outils : clé Allen 3.*
 
 ### 33. Essai du frein, avant le premier télescope
-
 
 <img src="pictures/brake-test.svg" width="760" alt="Essai du frein, vu de dessus : une barre dans la platine, un peson à 0,30 m">
 

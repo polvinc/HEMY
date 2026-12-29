@@ -238,7 +238,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 and PL-P18 with 6 walls.
 | PL-K25 | 21 | 10 | Shim 5 × 10 × 1: five make one spacer | DIN 988 | 0.064 EUR | [RONCAL05/10/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
 | PL-K18 | 21 | 9 | Shim 4 × 8 × 1: three make one spacer | DIN 988 | 0.043 EUR | [RONCAL04/08/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
 | - | 21 | 3 | Cable tie 2.5 × 98 · **M** | black nylon | 0.028 EUR | [COLSER02.5/98NYLNO](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
-| - | 2 | 2 | Cable tie 3.6 × 200 | black nylon | 0.413 EUR | [COLSER03.6/200NYLN](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
+| - | 3 | 3 | Cable tie 3.6 × 290, round the motors | black nylon | 0.431 EUR | [COLSER03.6/290NYLN](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
 
 </details>
 

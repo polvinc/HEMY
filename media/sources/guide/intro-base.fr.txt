@@ -1,0 +1,83 @@
+[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · [Acheter](buy.fr.md) · **Construire** · [Utiliser](use.fr.md) · *[In English](build.md)*
+
+# Construire la Polar Base
+
+18 étapes. **À la main seulement ? Faites les chapitres A à C :** la base marche. Les moteurs, chapitres D et E, peuvent venir maintenant ou l'an prochain. **Avec HEMY v2.1 et les moteurs, faites le chapitre D avant l'étape 10 :** la prise ronde se branche sur la monture tant que vous y avez accès.
+
+**Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Un numéro renvoie à une ligne du tableau sous l'image.
+
+*Cet ordre a été vérifié sur le modèle 3D. Personne ne l'a encore suivi avec de vraies pièces. Quelque chose ne va pas ? Arrêtez-vous, et [demandez-nous](https://discord.gg/SYYkTSaXZt).*
+
+## D'abord, les petites préparations
+
+| | |
+|---|---|
+| 1. **Filetage de la molette d'altitude** | Retirez ses deux vis sans tête. Moyeu en haut, mordaches douces : taraudez M6 de part en part dans l'alésage de 5 mm, bien droit, à l'huile. Lavez, puis passez toute la tige : aucun point dur. **Ce filet porte le télescope.** |
+| 2. **Écrou cylindrique** | Sciez un bout, à 6,2 mm au-dessus du milieu du taraudage : il reste 26,2 mm. Ébavurez |
+| 3. **Deux faces planes** | Frottez le dessous du plateau d'azimut (côté lamages) et la grande face lisse du plateau basculant sur un abrasif de 240 posé sur une vitre, jusqu'à les marquer partout. Lavez |
+| 4. **Toile PTFE** | Découpez 97 × 67 mm, le contour du plateau d'azimut, avec un trou de 45 mm au milieu et trois de 7 mm. Puis trois disques de 18 mm percés à 7 mm |
+| 5. **Tige filetée** | Vissez un écrou, sciez à la longueur de votre latitude, limez les bouts, dévissez l'écrou : il nettoie le filet |
+| 6. **Pour les moteurs : deux taraudages M5 dans l'étrier** | Côté épais en bas, face sud vers vous : les deux à droite du milieu, à 8,3 et 28,3 mm, et 2,9 mm sous la ligne des deux logements coniques. Pointez à travers les trous de la vraie équerre. Percez à 4,2 mm, 6,5 mm de profondeur à plein diamètre : **butée à 7,8 mm de la pointe du foret, jamais plus.** Celui de droite passe tout près du logement conique. Finissez au taraud finisseur |
+
+| Votre latitude | Tige | Douille de butée PL-P05 |
+|---|---|---|
+| 46,4 à 60,5° | **100 mm** (nommée 91) | non |
+| 30,5 à 47,8° | **120 mm** (nommée 111) | oui, avec une rondelle PL-H11 au-dessus |
+
+Jamais plus long. Les images montrent 48° et la tige de 100 mm.
+
+<details>
+<summary><b>Outils et consommables</b></summary>
+
+Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+
+</details>
+
+<!-- steps -->
+
+## Les réglages
+
+| Rondelles ressorts | Comment les poser | À partir du contact |
+|---|---|---|
+| Vis de maintien, 3 sur chacune | tête-bêche, la première grand bord en bas | 4 pans de la tête : 2/3 de tour |
+| Molette d'altitude, 3 | tête-bêche, petit bord sur l'écrou bas | 3 pans : 1/2 tour |
+| Vis d'azimut, 2 | opposées, petits bords dehors | 1/4 de tour |
+
+**Courroies.** Altitude : les deux entretoises de 5 mm la règlent ; sous le doigt, elle cède d'environ 1 mm. Azimut : tirez la plaque moteur vers le sud avec 2,5 kg au peson, puis serrez.
+
+## Contrôles avant le télescope
+
+Attendez 24 heures après la dernière goutte de frein-filet.
+
+| Contrôle | Bon |
+|---|---|
+| Les deux molettes à la main, sur toute la course | aucun point dur |
+| Tirez au bout libre du plateau basculant | aucun jeu |
+| Un fil autour d'une molette, le peson, rien sur la base | altitude 21 à 26 N, azimut 17 à 35 N ; 30 N au plus pour un moteur |
+| Jeu d'azimut au changement de sens | environ 7 dents de la molette, de 5 à 10 |
+
+**Essai de charge, sur un établi lourd, personne dessous.** Vissez une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, et tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé.
+
+**HEMY v2.0 avec la bride du kit Alimentation :** son bras de câble passe à 0,6 mm de la joue ouest. Attachez le câble au trou intérieur du bras.
+
+Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le-trépied), avec son essai de basculement.
+
+## Les fils de la carte
+
+<img src="pictures/wiring.svg" width="900" alt="La carte ERB V2.0, les deux moteurs et les quatre fils de la monture">
+
+| Fil | Vers |
+|---|---|
+| 1, + 12 V (fusible de 3 A dans la monture) | interrupteur, puis `24V` du connecteur vert |
+| 2, masse | `GND` du connecteur vert |
+| 3, données venant de la monture | `GPIO5` |
+| 4, données vers la monture | `GPIO4` |
+| moteur d'azimut | `GEAR MOTOR` |
+| moteur d'altitude | `SELECTOR MOTOR` |
+
+- **+ et − inversés détruisent la carte.** Mesurez avant d'allumer. 3 et 4 inversés : rien ne casse, la base ne répond pas.
+- **Retirez le cavalier du 5 V de l'USB** quand le 12 V est branché.
+- Ne vous fiez pas aux couleurs d'un moteur : 2 à 3 Ω dans une bobine, aucun contact entre les deux.
+- **Avant de brancher la base sur la monture,** monture allumée : 3,0 à 3,4 V entre le contact 4 et la masse.
+
+**Première mise sous tension : moteurs sur la table, pas sur la base.** Le programme d'essai ne connaît pas les butées. Il est dans [erb](erb/README.md). Le programme qui vise le pôle avec cette carte est en cours d'écriture ; en attendant, la base marche à la main, interrupteur coupé.
