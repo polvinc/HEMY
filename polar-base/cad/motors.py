@@ -125,17 +125,22 @@ def motor_screws():
 
 
 # outline of PL-B07, Y and Z, with the radius of each corner
-OUT_B07 = (((-4.5, 53.0), 5), ((-62.0, 56.5), 6), ((-84.0, 47.0), 8), ((-109.0, 40.5), 7), ((-116.0, 24.0), 8), ((-113.5, -4.5), 6), ((-71.0, -4.5), 6),
+OUT_B07 = (((-4.5, 53.0), 5), ((-62.0, 56.5), 6), ((-84.0, 47.0), 8), ((-109.0, 40.5), 5), ((-114.1, 35.3), 4), ((-117.0, 29.4), 8), ((-113.5, -4.5), 6), ((-71.0, -4.5), 6),
            ((-65.0, 1.5), 5), ((-65.0, 34.0), 1), ((-44.5, 34.0), 1), ((-38.5, 34.0), 3), ((-26.0, 34.0), 3), ((-23.5, 21.5), 5), ((-9.5, 21.5), 5))
 
 
-def b07():
-    """motor plate of the azimuth, flat, frame of the azimuth plate: X_A to X_FACE"""
+def outline_b07():
     sk = bd.Polygon(*[q for q, r in OUT_B07], align=None)
     for q, r in OUT_B07:
         v = min(sk.vertices(), key=lambda k: math.dist((k.X, k.Y), q))
         if math.dist((v.X, v.Y), q) < 0.01:
             sk = bd.fillet(v, r)
+    return sk
+
+
+def b07():
+    """motor plate of the azimuth, flat, frame of the azimuth plate: X_A to X_FACE"""
+    sk = outline_b07()
     slot = lambda d, l, y, z, a: bd.Pos(y, z) * bd.Rot(0, 0, a) * (bd.SlotCenterToCenter(l, d) if l else bd.Circle(d / 2))
     a = math.degrees(math.atan2(Z_AZM - p.Z_AZ, Y_AZM - p.Y_AZ))
     sk -= bd.Pos(p.Y_B, p.Z_B) * bd.Circle(9.0)                    # thin nut and end of the cone screw of the yoke
@@ -145,6 +150,8 @@ def b07():
         sk -= slot(3.4, 2 * TRAVEL, y, z, a)
     for y, z in p.CHEEK_M4:
         sk -= slot(4.5, 0, y, z, 0)
+    for y, z in p.HOOD_M3:
+        sk -= slot(p.TAP["M3"], 0, y, z, 0)                         # the hood
     s = bd.extrude(bd.Plane(origin=(X_A, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * sk, T_B07)
     return m.one(s, "PL-B07 Motor plate")
 

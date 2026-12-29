@@ -347,6 +347,9 @@ class Part:
             if not p['Reversed']: s.warn.append(f['label']+': draft that is not reversed, never tried')
             q=dict(faces=[x['face'] for x in f['picks']],angle=s.size(f,'Angle',' deg'),neutral=dict(origin=clean(f['neutral']['p']),normal=clean(f['neutral']['n'])),body=s.body,**name)
             return s.solidf('solid.draft',f,q)
+        if t=='Thickness':
+            if p['Mode']!='Skin' or not p['Reversed']: s.warn.append(f['label']+': shell that is not a skin toward the inside, never tried')
+            return s.solidf('solid.shell',f,dict(faces=[x['face'] for x in f['picks']],thickness=s.size(f,'Value'),direction='inside',body=s.body,**name))
         if t=='Boolean': return s.boolean(f)
         raise ValueError('feature '+t)
     def boolean(s,f):

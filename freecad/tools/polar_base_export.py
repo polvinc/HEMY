@@ -8,7 +8,7 @@ import functools, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../polar-base/cad"))
-import build123d as bd, electronics_box as box, model as m, motors as k, params as p
+import build123d as bd, electronics_box as box, hood, model as m, motors as k, params as p
 m.pulley, k.pulley, k.motor = (lambda f: lambda q: f(tuple(q.items())))(functools.lru_cache(lambda q, f=m.pulley: f(dict(q)))), functools.lru_cache(k.pulley), functools.lru_cache(k.motor)
 # latitude, azimuth, motors: both rods, with and without motors, both ends
 POSES = ((48, 0, False), (48, 0, True), (30.5, -6.5, True), (40, 3, True), (44, 0, True), (47.8, 6.5, False), (55, 6.5, True), (60.5, -3, True))
@@ -20,7 +20,7 @@ def electronics(lat, az):
     s = box.place() * sum((q for q, n in box.bought() if "main switch" in n and "cable" not in n), bd.Part()); s.label = "PL-E02 Main switch"
     return [q for q in box.assembly(lat, az) if not q[0].label.startswith("PL-E02")] + [(s, "box")]
 
-def shapes(lat, az, motors): return m.assembly(lat, az, rod=p.rod_length(lat)) + (k.assembly(lat, az) + electronics(lat, az) if motors else [])
+def shapes(lat, az, motors): return m.assembly(lat, az, rod=p.rod_length(lat)) + (k.assembly(lat, az) + electronics(lat, az) + [(s, "hood") for s, _ in hood.assembly(lat, az)] if motors else [])
 
 def places(q):
     out = []
@@ -32,7 +32,7 @@ def places(q):
 def frames():
     """group -> its axes at 48 degrees, azimuth 0. The names are those of monture.py"""
     S, T, L = m.frame_s(48), m.frame_t(48), p.strut(48)[0]; x, y, _, ang, _ = p.az_screw(0); one = bd.Location()
-    return dict(q1=one, q2=bd.Pos(p.X_PIN, p.Y_NUT, 0) * bd.Rot(0, 0, ang), q3=one, q4=bd.Pos(x, y, p.Z_AZ) * bd.Rot(0, 0, ang), q5=T, q5r=T, q6=S, q7=S, q8=S * bd.Pos(0, 0, L), qm0=one, qm1=S, qm2=one, qm3=one)
+    return dict(q1=one, q2=bd.Pos(p.X_PIN, p.Y_NUT, 0) * bd.Rot(0, 0, ang), q3=one, q4=bd.Pos(x, y, p.Z_AZ) * bd.Rot(0, 0, ang), q5=T, q5r=T, q6=S, q7=S, q8=S * bd.Pos(0, 0, L), qm0=one, qm1=S, qm2=one, qm3=one, qm5=one)
 
 def group(n, g):
     if g == "strut": return "q6" if n.startswith(("PL-B05", "PL-H15")) else "q7" if n.startswith(WHEEL_ALT) else "q8"
@@ -51,8 +51,9 @@ def main(out):
             elif rod == 91.0: add(s, group(s.label, g))
     for s, g in k.assembly(48, 0): add(s, group(s.label, g))
     for s, g in electronics(48, 0): add(s, "qm3")
+    for s, g in hood.assembly(48, 0): add(s, "qm5")
     json.dump(index, open(os.path.join(out, "index.json"), "w"), indent=0)
-    for n, f in {**m.PARTS, "b03": m.cheek_flat, "b07": k.b07, "b08": k.b08, "p17": box.p17, "p18": box.p18}.items(): bd.export_brep(f(), os.path.join(out, n + ".brep"))      # the made parts, for REF
+    for n, f in {**m.PARTS, "b03": m.cheek_flat, "b07": k.b07, "b08": k.b08, "p17": box.p17, "p18": box.p18, "p19": hood.p19, "p19plain": lambda: hood.p19(False)}.items(): bd.export_brep(f(), os.path.join(out, n + ".brep"))      # the made parts, for REF
     with ProcessPoolExecutor(4) as e: json.dump(list(e.map(places, POSES)), open(os.path.join(out, "poses.json"), "w"))
     print(len(index), "shapes,", len(POSES), "poses")
 

@@ -120,12 +120,13 @@ def b06():
 
 def b07():
     p=Piece('PL-B07',AL+' · on three spacers of 3 mm, on the outer face of the west cheek. Carries the azimuth motor'); e=p.cote('thickness',4,'Thickness of the plate'); y,z=MOT_; f=math.radians(-10); u,v=(math.cos(f),-math.sin(f)),(math.sin(f),math.cos(f))
-    p.pad('plate',XY(),poly([(-31.5,6),(-89,9.5),(-111,0),(-136,-6.5),(-143,-23),(-140.5,-51.5),(-98,-51.5),(-92,-45.5),(-92,-13),(-53,-13),(-50.5,-25.5),(-36.5,-25.5)],[5,6,8,7,8,6,6,5,1,3,5,5]),e,why='Leaves the room to the needle bearing of the azimuth screw and to the wheel')
+    p.pad('plate',XY(),poly([(-31.5,6),(-89,9.5),(-111,0),(-136,-6.5),(-141.1,-11.7),(-144,-17.6),(-140.5,-51.5),(-98,-51.5),(-92,-45.5),(-92,-13),(-53,-13),(-50.5,-25.5),(-36.5,-25.5)],[5,6,8,5,4,8,6,6,5,1,3,5,5]),e,why='Leaves the room to the needle bearing of the azimuth screw and to the wheel')
     p.cut('clearance for the cone screw of the yoke',XY(e),rond(18,(-82,-9)),why='End of PL-H07 and its thin nut PL-H08')
     l=lambda q,d:fente((round(q[0]-2,6),q[1]),(round(q[0]+2,6),q[1]),d); p.cut('centre of the azimuth motor',XY(e),l((y,z),23),why='Collar of 22 of the motor. 2 mm to each side: the slots set the tension of the belt')
     p.cut('four slots of the motor screws',XY(e),[l((round(y+15.5*(i*u[0]+j*v[0]),6),round(z+15.5*(i*u[1]+j*v[1]),6)),3.4) for i,j in((1,1),(1,-1),(-1,-1),(-1,1))],why='PL-K07, M3 x 8. The motor is turned by 10°: most room to the yoke and to the rod')
     p.trous('screws on the cheek',XY(e),M4_,d=4.5,why='PL-K19, M4 x 16, through the spacers PL-K18')
-    ref(p,'b07','finished',T_(-27,-47,0)*B07_); p.fin(App.Placement(V(-142.856293,9.424108,0),App.Rotation(V(0,0,1),-90)))
+    p.trous('hood',XY(e),[(-89.5,3.5),(-72,3.5)],filet='M3',why='PL-K29, M3 x 8, hold the printed hood PL-P19. 3.4 mm of metal or more round the threads')
+    ref(p,'b07','finished',T_(-27,-47,0)*B07_); p.fin(App.Placement(V(-143.80617,9.424108,0),App.Rotation(V(0,0,1),-90)))
 def b08():
     p=Piece('PL-B08',AL+' · on the tripod, under the four columns. Only with the motors'); e=p.cote('thickness',10,'Thickness of the plate'); q=p.cote('head_counterbore',4.6,'Depth of the counterbores for the heads of PL-H06')
     p.pad('plate',XY(),sym([(48.5,37.2),(48.5,-32.8)],5),e,why='Same outline as PL-B02'); D=PL((0,0,0),(0,0,-1),(1,0,0))
@@ -143,4 +144,18 @@ def p04():
     ref(p,'p04','finished'); p.fin()
 def p05():
     p=Piece('PL-P05',PRT+' · on the rod 111: stops the tilt before the tip of the rod reaches the tripod'); h=p.cote('length',16.3,'Length. It sets the stop of the altitude'); p.pad('sleeve',XY(),[rond(13),rond(6.8)],h,why='Between the nut under the bar and the yoke, with one washer PL-H11 on top'); ref(p,'p05','finished'); p.fin()
-lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p05])
+def p19():
+    p=Piece('PL-P19',PRT+' · over both motors, their belts and their pulleys. Turns in azimuth, does not lean. Print it roof down'); t=p.cote('wall',2,'Thickness of the walls'); un=lambda n:V(*n).normalize()
+    p.pad('block',XY(-8),poly([(50.4,-21),(50.4,-119.701607),(37.531607,-132.57),(-42.339933,-132.57),(-76.5,-98.409933),(-76.5,-21)]),82.42,why='Axes of the azimuth plate PL-B02: X east, Y toward the pole, origin on the azimuth axis, Z = 0 under the tripod plate')
+    for nom,n,d in(('south slope',(0,-1,1),120.77),('south face, leaning',(0,-37,18.3),126.65),('east',(1,0,1),70.31),('west',(-1,0,1),80.51),('south-east corner',(1,-1,1),119.86),('south-west corner',(-1,-1,1),119.48),('small face, south-east',(1,-2,1),130.48),('small face, south-west',(-1,-2,1),131.97),('west, above the azimuth motor',(-2.4,-1.1,1),111.42)):
+        u=un(n); p.cut(nom,PL(tuple(u*d),tuple(u),(-u.y,u.x,0)),rect(320,320),70,up=True,why='3.5 to 4 mm from what the motors sweep from 30.5 to 60.5°: 2 mm of wall, the rest is air')
+    p.coque('open below and to the north',[plan('z',-8),plan('y',-21)],t,why='The altitude motor leans inside it')
+    p.cut('north edge, over the motors',XY(-8),poly([(-52.7,-69.5),(60,-69.5),(60,-10),(-52.7,-10)]),120,up=True,why='Only the bay of the azimuth belt goes further north, west of PL-B07')
+    p.pad('pad on PL-B07',XZ(38.5),poly([(-52.7,44.8),(-52.7,60),(-55.7,57),(-55.7,44.8)]),30.5,why='Stands on the outer face of the motor plate, 0.2 mm away'); G=[(-62.5,50.5),(-45,50.5)]
+    p.cut('way of the two screws M3',YZ(-55.7),rep(rond(6.8),G),40,why='For the heads of PL-K29 and the key of 2'); p.cut('two screws M3',YZ(-52),rep(rond(3.4),G),5,why='PL-K29, M3 x 8, in the threads of PL-B07'); p.cut('way of a socket spanner of 13',YZ(-64.5),rond(22,(-43.35,20.3)),30,why='Head of the azimuth screw PL-H18')
+    p.pad('tongue',YZ(47.8),poly([(-72,-8),(-72,28),(-66,28),(-26,33),(-17.6,33.6),(-11.6,31.5),(-10.1,27),(-12.6,21.5),(-54,21),(-60,14),(-60,-8)]),2.6,why='Beside the east cheek, below the cone screw of the yoke. Push its end out by a few mm to pass the thin nut PL-H08')
+    p.pad('boss of the tongue',YZ(45.6),rond(8,(-16.6171,27.5484)),4.8,why='Stands on the cheek, 0.1 mm away'); p.cut('screw M4',YZ(55),rond(4.5,(-16.6171,27.5484)),14.5,why='PL-K30, M4 x 10, in the third thread M4 of the east cheek')
+    p.cut('six slots for the air',XZ(137.57),[rect(4,14,(x,7)) for x in(-34,-22,-10,2,14,26)],13)
+    p.cut('two slots for a cable tie',YZ(56.4),[rect(1.8,3.4,(y,25.6)) for y in(-55.4,-44.6)],12,why='Tie of the cable of the mount, which comes down here at 45°')
+    p.avant_gravure(); n=un((0,-37,18.3)); p.texte('HEMY',PL((-12,(126.65-37*n.z)/n.y,37),tuple(n),(1,0,0)),[('HEMY',12.2,(0,-6.1))],.8); ref(p,'p19','finished'); p.fin()
+lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p05,p19])

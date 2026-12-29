@@ -9,12 +9,13 @@ import sys
 import build123d as bd
 
 import electronics_box as box
+import hood
 import model as m
 import motors as k
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PRINTED = {**{n: f for n, f in m.PARTS.items() if n[0] == "p"}, "p17": box.p17, "p18": box.p18}
-LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0)}      # how a printed part lies on the bed of the printer, if not as it is drawn
+PRINTED = {**{n: f for n, f in m.PARTS.items() if n[0] == "p"}, "p17": box.p17, "p18": box.p18, "p19": hood.p19}
+LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0), "PL-P19": (180, 0, 0)}      # how a printed part lies on the bed of the printer, if not as it is drawn
 
 if __name__ == "__main__":
     for d in ("step", "stl"):
@@ -38,7 +39,7 @@ if __name__ == "__main__":
     if "complete" in asked:
         m.TEETH = False      # plain cylinders in place of the teeth: a file five times smaller
         name = "HEMY Polar Base complete at 48 deg"
-        c = bd.Compound(children=[s for s, g in m.assembly(48.0, 0.0) + k.assembly(48.0, 0.0) + box.assembly(48.0, 0.0)])
+        c = bd.Compound(children=[s for s, g in m.assembly(48.0, 0.0) + k.assembly(48.0, 0.0) + box.assembly(48.0, 0.0) + hood.assembly(48.0, 0.0)])
         c.label = "HEMY Polar Base"
         bd.export_step(c, os.path.join(ROOT, "step", name + ".step"))
         print(name)

@@ -2,7 +2,7 @@
 v21 = HEMY v2.1; v21base = HEMY v2.1 on the Polar Base: from hemy-v2.1.json, and they write only the files of v2.1. Run kits and base first: v2.1 uses some of their groups.
 A sub-assembly is a file of its own, all its parts fixed. The complete mount links the sub-assemblies and gives them their joints.
 The files keep links, not copies: change a part, open the assembly again, it follows."""
-import json, re, sys, os, subprocess, tempfile
+import json, math, re, sys, os, subprocess, tempfile, zipfile
 from concurrent.futures import ThreadPoolExecutor
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.normpath(os.path.join(HERE,'..')); CLI=os.environ.get('SOLIDCRAFT','solidcraft-cli')
 from properties import values, opened, is21, home
@@ -24,7 +24,24 @@ TARGET=sys.argv[1] if len(sys.argv)>1 else ''; NEW=TARGET in ('v21','v21base')
 if NEW:                                      # a description of its own, written by fc_sealed.py from freecad/tools/sealed_body_assembly.py
     J=json.load(open(os.path.join(HERE,'hemy-v2.1.json'))); S.update(J['groups']); m.HAUT.update({k:tuple(v) for k,v in J['tops'].items()}); _file=m.fichier; m.fichier=lambda k:tuple(J['files'][k]) if k in J['files'] else _file(k)
     POSE=J['pose']                           # with the cable of the base
-HIDDEN=('q8b',)                               # the threaded rod 111, for the lower latitudes: it has its file, but it is not in the complete base at 48 deg
+LAT=48.0
+# The Polar Base in a complete file: one line = one rigid body, and joints between them. (name, groups, note, role)
+BODIES=[('Polar Base - fixed parts and electronics',('q1','qm0','qm3'),'Fixed: tripod plate, riser plate and its four columns, electronics box','fixed'),
+ ('Polar Base - azimuth plate, cheeks and azimuth motor',('q3','qm2'),'Turns in azimuth: joint Azimuth, + toward the east, stops at 6.5 deg to each side','az'),
+ ('Polar Base - motor hood',('qm5',),'Turns with the azimuth plate. Hide it to see the motors, the belts and the pulleys','hood'),
+ ('Polar Base - azimuth nut',('q2',),'Turns a little in the tongue of the tripod plate when the azimuth moves','nut'),
+ ('Polar Base - azimuth screw and its wheel',('q4',),'Turns a little in the west cheek and slides through the nut: in reality it is screwed in it, 1.25 mm per turn','screw'),
+ ('Polar Base - yoke, altitude wheel and altitude motor',('q6','q7','qm1'),'Leans between the two cheeks when the latitude changes','yoke'),
+ ('Polar Base - altitude bar with rod 91',('q8','q8a'),'Turns in the ears of the tilt plate, and slides through the yoke: in reality the wheel is its nut, 1 mm per turn. Rod 91 is for 46.4 to 60.5 deg','bar'),
+ ('Polar Base - rod 111, for 30.5 to 47.8 deg',('q8b',),'Hidden. Moves with the altitude bar. Below 46.4 deg, show it and hide the rod 91, which is then too short','rod'),
+ ('Polar Base - tilt plate',('q5','q5r'),'Carries the mount: joint Latitude, 30.5 to 60.5 deg','tilt'),
+ ('Polar Base - motor leads, drawn at 48 deg only',('qm4',),'They do not bend in this file: hide this line to move the base','leads'),
+ ('Polar Base - cable of the mount, drawn at 48 deg only',('v_cab_base',),'From the flange to the electronics box, tied to the tongue of the hood. It does not bend in this file: hide this line to move the base','leads')]
+PIVOT,AXIS_YOKE,NUT=(0,27,47),(0,-55,38),(0,-43.5,20.3)      # altitude pivot, cone screws of the yoke, azimuth nut: params.py of the base
+def split(L):
+    """lines of monture.py -> the Polar Base line by line, one for each body that moves"""
+    have={k for q in L if q[3]=='base' for k in q[1]}; B=[[n,[k for k in g if k in have or k=='q8b'],t,r] for n,g,t,r in BODIES]; B=[q for q in B if q[1]]; known={k for q in B for k in q[1]}; assert all(set(q[1])<=known or not set(q[1])&known for q in L if q[3]=='base')
+    return B+[q for q in L if q[3]!='base' or not set(q[1])&known] if have else L
 class Asm:
     def __init__(s): s.cmd=[]; s.n={}; s.comp={}; s.g={}
     def run(s,c,**p): s.cmd.append(dict(command=c,params=p))
@@ -57,27 +74,43 @@ def sub(k,tmp):
 def line(h,q): return os.path.join(ROOT,'assemblies',m.codes.simple(m.HAUT[h][0]),m.codes.simple(re.sub(r' \(.*\)$','',q[0]))+'.scasm')
 def body(h,q,tmp):
     """a line of the tree made of several sub-assemblies: a file of its own, so that it turns in one piece"""
-    a=Asm(); [a.insert(path(k),S[k]['label'],POSE.get(k,I),structure=True) for k in q[1] if k not in HIDDEN]
+    a=Asm(); [a.insert(path(k),S[k]['label'],POSE.get(k,I),structure=True) for k in q[1]]
     return write(a,line(h,q),tmp,q[2])
 def top(h,tmp):
-    """the complete mount: one rigid sub-assembly per line of the tree, and the two axes"""
-    name,L=m.HAUT[h]; a=Asm(); role={}; F=ortho(POSE['mount']) if any(q[3]=='base' for q in L) else I
+    """the complete mount: one rigid sub-assembly per line of the tree, the two axes, and the joints of the Polar Base"""
+    name,L=m.HAUT[h]; L=split(L); a=Asm(); role={}; onbase=any(q[3]=='tilt' for q in L); F=ortho(POSE['mount']) if onbase else I; own={q[3] for q in L}-{'ground','RA','DEC'}
     for q in L:
-        p=path(q[1][0]) if len(q[1])==1 else line(h,q); a.run('component.insert_design',path=p,name=q[0],matrix=[x for r in ((ortho(POSE.get(q[1][0],I)) if len(q[1])==1 else I) if q[3]=='base' else F) for x in r],structure=True); o=a.occ(q[0]); role.setdefault(q[3],[]).append(o)
-        a.run('occurrence.ground',occurrence=o,grounded=q[3] in('ground','base'))
+        p=path(q[1][0]) if len(q[1])==1 else line(h,q); a.run('component.insert_design',path=p,name=q[0],matrix=[x for r in ((ortho(POSE.get(q[1][0],I)) if len(q[1])==1 else I) if q[3] in own else F) for x in r],structure=True); o=a.occ(q[0]); role.setdefault(q[3],[]).append(o)
+        a.run('occurrence.ground',occurrence=o,grounded=q[3] in('fixed','leads','base') or q[3]=='ground' and not onbase)
     first=lambda r:role[r][0]; turn=lambda v:[sum(F[i][j]*v[j] for j in range(3)) for i in range(3)]; at=lambda v:[x+F[i][3] for i,x in enumerate(turn(v))]
+    if onbase: joints(a,role)
     for r in ('RA','DEC'):
         if len(role.get(r,[]))>1: a.run('joint.rigid_group',occurrences=role[r])
     if 'RA' in role: a.run('joint.as_built',type='revolute',a=first('ground'),b=first('RA'),at=dict(occurrence=first('RA'),frame=dict(origin=at([0,0,0]),z=turn([0,0,1]),x=turn([1,0,0]))),name='RA',limits=[[-105,90]])
     if 'DEC' in role: a.run('joint.as_built',type='revolute',a=first('RA'),b=first('DEC'),at=dict(occurrence=first('DEC'),frame=dict(origin=at([0,0,70]),z=turn([1,0,0]),x=turn([0,1,0]))),name='DEC',limits=[[-180,180]])
-    a.run('joint.list'); return write(a,os.path.join(ROOT,m.codes.simple(name)+'.scasm'),tmp,LIRE[h])
+    a.run('joint.list'); out=os.path.join(ROOT,m.codes.simple(name)+'.scasm'); t=write(a,out,tmp,LIRE[h]); return t+(hide(out,role['rod'],tmp) if 'rod' in role and t.startswith('OK') else '')
+def hide(out,O,tmp):
+    """hides these lines of the tree in a file that is just written: the command wants their numbers"""
+    d=json.loads(zipfile.ZipFile(out).read('document.json')); names={c['id']:c['name'] for c in d['components']}; P=[[o['id']] for o in d['occurrences'] if o['parent']==0 and names[o['component']]+':1' in O]; js=os.path.join(tmp,'hide.json'); assert len(P)==len(O),O
+    json.dump(dict(commands=[dict(command='browser.visibility',params=dict(paths=P,visible=False)),dict(command='file.save_as',params=dict(path=out,linked_bodies=False))]),open(js,'w')); r=subprocess.run([CLI,'run',js,'--in',out,'--quiet'],capture_output=True,text=True); return f', {len(P)} line hidden' if r.returncode==0 else '\nBAD  hidden line: '+r.stderr[:400]
+def joints(a,role):
+    """the joints of the Polar Base. Two loops: altitude (cheeks, tilt plate, bar, yoke) and azimuth (tripod plate, azimuth plate, screw, nut). Drive Latitude and Azimuth, the others follow"""
+    first=lambda r:role[r][0]; X=[1,0,0]; col=lambda k,j:[POSE[k][i][j] for i in range(3)]; t=math.radians(LAT); fr=lambda o,z,x:dict(origin=list(o),z=z,x=x)
+    for r,L in (('az',role['az']+role['hood']),('bar',role['bar']+role['rod']),('tilt',role['tilt']+role.get('ground',[]))):
+        if len(L)>1: a.run('joint.rigid_group',occurrences=L)
+    def built(kind,p,q,o,z,x,name,**k): a.run('joint.as_built',type=kind,a=first(p),b=first(q),at=dict(occurrence=first(q),frame=fr(o,z,x)),name=name,**k)
+    built('revolute','fixed','az',(0,0,0),[0,0,-1],X,'Azimuth',limits=[[-6.5,6.5]])
+    a.run('joint.create',type='revolute',name='Latitude',flip=True,values=[LAT],limits=[[30.5,60.5]],a=dict(occurrence=first('az'),frame=fr(PIVOT,X,[0,1,0])),b=dict(occurrence=first('tilt'),frame=fr(PIVOT,X,[0,math.cos(t),math.sin(t)])))      # its value is the latitude
+    built('revolute','az','yoke',AXIS_YOKE,X,[0,1,0],'Yoke in the cheeks'); built('revolute','tilt','bar',col('q8',3),X,[0,1,0],'Bar in the ears of the tilt plate'); built('slider','yoke','bar',AXIS_YOKE,col('q8',2),X,'Rod through the yoke')
+    built('revolute','fixed','nut',NUT,[0,0,1],X,'Nut in the tripod plate'); built('revolute','az','screw',col('q4',3),[0,0,1],X,'Screw in the west cheek'); built('slider','nut','screw',NUT,col('q4',0),[0,0,1],'Screw through the nut')
+MOVE='The base moves: in Assemble mode, drag the tilt plate for the latitude (30.5 to 60.5 deg) or a cheek for the azimuth (6.5 deg to each side), or give a value to the joints Latitude and Azimuth. The yoke, the bar with its rod, the nut and the screw follow. The wheels, the pulleys and the belts do not turn. First hide the lines that say drawn at 48 deg only: the cables do not bend. Below 46.4 deg, show the rod 111 and hide the rod 91.'
 LIRE=dict(v21='NOT BUILT: HEMY v2.1, drawn and checked in 3D, nobody has built or tested it. Home position. RA = Z, DEC = X at 70 mm; RA stops at -105 and +90 deg. The cables are drawn at the home position: when an axis turns, the wires in its shaft do not twist. To see the inside, hide the two lines v2.1 - door. The counterweight has a line of its own too.',
- v21base='NOT BUILT: HEMY v2.1 on the Polar Base with its motors, at latitude 48 deg and azimuth 0, with the electronics box under the motors, the cable of the mount and the leads of both motors. RA and DEC turn; the base does not move in this file. To see the inside, hide the two lines v2.1 - door.',
- base='NOT BUILT: the Polar Base with its motors and its electronics box, drawn at latitude 48 deg and azimuth 0. Nothing moves in this file: to set another latitude, use the FreeCAD file.',
+ v21base='NOT BUILT: HEMY v2.1 on the Polar Base with its motors, at latitude 48 deg and azimuth 0, with the electronics box under the motors, the cable of the mount and the leads of both motors. RA and DEC turn. '+MOVE+' To see the inside, hide the two lines v2.1 - door.',
+ base='NOT BUILT: the Polar Base with its motors and its electronics box, drawn at latitude 48 deg and azimuth 0. '+MOVE,
  kits='NOT BUILT: the mount with the four upgrade kits. The kits are designed and calculated, nobody has built them. The three lines Mount v2.0 hold the parts of v2.0 that stay.',v20='The mount alone, without any kit. It has been built. Home position: telescope at the pole. RA = Z, DEC = X at 70 mm. RA limits of the firmware: -105 to +90 deg.')
 if __name__=='__main__':
     H=sys.argv[1]; tmp=os.environ.get('TMP') or tempfile.mkdtemp(); os.makedirs(tmp,exist_ok=True); K=[k for k,_ in m.cles(H)]+(['q5r'] if H=='base' else []); inner=list(dict.fromkeys(x for k in K for x,_ in S[k]['sub'])); W=sys.argv[2:]
     with ThreadPoolExecutor(int(os.environ.get('JOBS',6))) as ex:
         for L in (inner,K):
             for t in ex.map(lambda k:sub(k,tmp),[k for k in L if not W or k in W]): print(t,flush=True)
-    if not W or 'top' in W: [print(body(H,q,tmp)) for q in m.HAUT[H][1] if len(q[1])>1]; print(top(H,tmp))
+    if not W or 'top' in W: [print(body(H,q,tmp)) for q in split(m.HAUT[H][1]) if len(q[1])>1]; print(top(H,tmp))

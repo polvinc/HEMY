@@ -6,6 +6,7 @@ import sys
 import build123d as bd
 
 import calc as c
+import hood
 import model as m
 import motors as k
 import params as p
@@ -108,6 +109,17 @@ if __name__ == "__main__":
     ok("plate PL-B07 to the flange of the azimuth wheel, mm", k.X_A - (-p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["hh"]), 2.0)
     ok("screws M3 x 8 in the azimuth motor, mm", 8 - k.T_B07, 3.0)
     ok("... holes of the motor, drawn 4.5 deep: left behind the screw, mm", 4.5 - (8 - k.T_B07), 0.4)
+    # the hood, and the metal round the slots and the threads of PL-B07
+    edges = k.outline_b07().edges()
+    rim = lambda y, z: min(e.distance_to(bd.Vertex(y, z, 0)) for e in edges)
+    for y, z in k.motor_screws():
+        ok(f"PL-B07 slot at ({y:.1f}, {z:.1f}): metal between its ends and the edge, mm", min(rim(y + s * k.TRAVEL, z) for s in (-1, 0, 1)) - 1.7, 2.4)
+    for y, z in p.HOOD_M3:
+        ok(f"PL-B07 thread M3 at ({y:g}, {z:g}): metal outside the thread, mm", min([rim(y, z)] + [math.dist((y, z), q) - r for q, r in [((p.Y_AZ, p.Z_AZ), 12.0), ((p.Y_B, p.Z_B), 9.0), ((k.Y_AZM, k.Z_AZM), 13.5)] + [(q, 2.25) for q in p.CHEEK_M4]]) - 1.5, 2.4)
+    ok("hood: screws M3 x 8 in PL-B07, mm: at least the diameter", min(k.T_B07, 8 - hood.PAD["t"] - hood.PLAY), 3.0)
+    ok("... they stop before the cheek by, mm", k.GAP_B07 + k.T_B07 - (8 - hood.PAD["t"] - hood.PLAY), 1.5)
+    ok("hood: screw M4 x 10 in the east cheek, mm: at least the diameter", 10 - (hood.X_EAST - p.X_OUT), 4.0)
+    ok("... and it stays inside it, mm", p.T_CHEEK - (10 - (hood.X_EAST - p.X_OUT)), 1.0)
     ok("tension of the altitude belt with the spacers of 5 mm: longer than free by, mm", k.C_ALT - k.belt_centre(k.BELT, p.WHEEL_ALT["z"], k.Z_PUL), 0.1)
     ok("... and not more than", k.C_ALT - k.belt_centre(k.BELT, p.WHEEL_ALT["z"], k.Z_PUL), 0.35, False)
     # the four columns under the base with the motors

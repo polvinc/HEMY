@@ -8,7 +8,7 @@ v3=lambda v:[v.x,v.y,v.z]
 def mat(p): m=p.toMatrix(); return [[m.A[4*i+j] for j in range(4)] for i in range(4)]
 def com(s):
     V=sum(x.Volume for x in s.Solids); return [sum(x.Volume*x.CenterOfMass[i] for x in s.Solids)/V for i in range(3)] if V else None
-def val(x): return getattr(x,'Value',x)
+def val(x): return x if hasattr(x,'TypeId') else getattr(x,'Value',x)      # an object is not a number, even if it has a size named Value (a shell)
 def geom(g):
     t=g.TypeId.split('::')[-1]
     if t=='GeomLineSegment': return dict(t='line',a=v3(g.StartPoint)[:2],b=v3(g.EndPoint)[:2])
@@ -46,7 +46,7 @@ SKIP={'Shape','AddSubShape','PreviewShape','SuppressedShape','Label','Label2','V
 def link(v):
     if v is None: return None
     if isinstance(v,(int,float,str,bool)): return v
-    if hasattr(v,'Value'): return v.Value
+    if hasattr(v,'Value') and not hasattr(v,'TypeId'): return v.Value
     if isinstance(v,App.Vector): return v3(v)
     if hasattr(v,'Name') and hasattr(v,'TypeId'): return {'obj':v.Name}
     if isinstance(v,(list,tuple)): return [link(x) for x in v]

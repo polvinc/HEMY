@@ -9,14 +9,14 @@ def mul(a,b): return [[sum(a[i][k]*b[k][j] for k in range(3))+(a[i][3] if j==3 e
 def doc(p): return json.loads(zipfile.ZipFile(p).read('document.json'))
 def rows(t): return [[t[j][i] for j in range(4)] for i in range(3)]
 def places(p,M=I,top=True):
-    """every part file below an assembly file, with its place, read from the links of each file"""
-    d=doc(p); L={int(k):l for k,l in d['links'].items()}; out=[]
+    """every part file below an assembly file, with its place, read from the links of each file. The hidden lines of the complete file are left out, as in FreeCAD: the rod 111 of the Polar Base"""
+    d=doc(p); off={q[0] for q in d.get('visibility',{}).get('hidden_occurrences',[]) if len(q)==1} if top else set(); L={int(k):l for k,l in d['links'].items()}; out=[]
     def go(cid,M):
         for o in d['occurrences']:
-            if o['parent']!=cid: continue
+            if o['parent']!=cid or o['id'] in off: continue
             Q=mul(M,rows(o['transform'])); k=o['component']
             if k in L:
-                f=os.path.normpath(os.path.join(os.path.dirname(p),L[k]['path'])); out.extend(places(f,Q) if f.endswith('.scasm') else [(os.path.relpath(f,ROOT),Q)])
+                f=os.path.normpath(os.path.join(os.path.dirname(p),L[k]['path'])); out.extend(places(f,Q,False) if f.endswith('.scasm') else [(os.path.relpath(f,ROOT),Q)])
             else: go(o['component'],Q)
     go(0,M); return out
 def unused():

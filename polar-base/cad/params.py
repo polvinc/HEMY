@@ -154,8 +154,10 @@ NOTCH = (7.0, -48.8, 2.0)                # corner of the tongue cut away for the
 # stop nut of the rod touches the head near 60 deg of latitude, with the base turned to the end
 N_SPR_AZ, S_SPR_AZ = 2, 0.167            # disc springs 16 in series, each pressed by this: 1.6 flats of the lock nut
 L_AZ, K8 = 90.0, 5.3                     # hexagon screw M8 x 90, full thread; height of its head
-# three threads M4 in each cheek (Y, Z). On the west one they hold the plate PL-B07 of the azimuth motor (motors.py), on the east one they stay free
+# three threads M4 in each cheek (Y, Z). On the west one they hold the plate PL-B07 of the azimuth motor (motors.py), on the east one
+# the third one holds the hood (hood.py), the two others stay free
 CHEEK_M4 = ((-10.4368, 46.5695), (-32.5479, 43.2389), (-16.6171, 27.5484))
+HOOD_M3 = ((-62.5, 50.5), (-45.0, 50.5))        # two threads M3 in PL-B07 (Y, Z), for the hood (hood.py). At least 3.7 of metal round them
 
 
 # ================================================================ kinematics

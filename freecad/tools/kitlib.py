@@ -306,6 +306,13 @@ class Piece:
         return p._check(f,v)
     def conge(p,label,sel,r,n=None,why=''): return p._dress('Fillet',f'Fillet R{float(r):g} - {label}',sel,r,n,why)
     def chanfrein(p,label,sel,c,n=None,why=''): return p._dress('Chamfer',f'Chamfer {float(c):g} - {label}',sel,c,n,why)
+    def coque(p,label,faces,t,why=''):
+        """hollows the part: walls of t inside the outer faces, open on the flat faces chosen by the functions of faces"""
+        v=p._vol(); base=p.body.Tip; names=[f'Face{i}' for i,q in enumerate(base.Shape.Faces,1) if any(g(q) for g in faces)]
+        if len(names)!=len(faces): p.bad.append(f'{label}: {len(names)} faces instead of {len(faces)}')
+        f=p.body.newObject('PartDesign::Thickness','Coque'); f.Label=f'Shell {float(t):g} - {label}'; f.Label2=why; f.Base=(base,names); f.Value=float(t); f.Reversed=True; f.Mode='Skin'; f.Join='Intersection'
+        if expr(t): f.setExpression('Value',expr(t))
+        return p._check(f,v)
     def avant_gravure(p,place=None):
         """compare before the engravings: what is too much must be the letters only"""
         if not os.environ.get('RAPIDE'): p.compare(p.step,'before engraving',place)

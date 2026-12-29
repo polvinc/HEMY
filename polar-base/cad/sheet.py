@@ -19,7 +19,7 @@ from build123d.topology import downcast
 import model as M, params as p
 
 FOURTH, FIFTH = ("2026-12-26", "Polar Base, fourth issue"), ("2026-12-29", "Polar Base, fifth issue")
-ISSUE = {"B01": FIFTH, "B08": FIFTH}             # raise the issue of a sheet when it changes. The others: fourth
+ISSUE = {"B01": FIFTH, "B07": FIFTH, "B08": FIFTH}             # raise the issue of a sheet when it changes. The others: fourth
 PREFIX = "HEMY-PL-"               # start of the drawing numbers; freecad/tools/kit_drawings.py uses its own
 THICK, THIN, HEAVY = .5, .18, .7  # line widths, mm
 SIZES = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}

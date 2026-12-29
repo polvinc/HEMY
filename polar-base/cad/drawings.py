@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Workshop drawings of the machined parts, one PDF each, from the same model as the STEP files. PL-B07 has no thread: it needs none.
+"""Workshop drawings of the machined parts, one PDF each, from the same model as the STEP files.
 Designed and calculated only, never built or tested.   python drawings.py [B01 ...]   (HEMY_DRAWINGS = other output folder)"""
 import math
 import os
@@ -243,6 +243,37 @@ def b06():
     return sh
 
 
+def b07():
+    s = K.b07()
+    ys, zs = [q[0][0] for q in K.OUT_B07], [q[0][1] for q in K.OUT_B07]
+    b = s.bounding_box()
+    sh = Sheet("B07", "Motor plate", ALU, "A3", "1:1", FIN, notes=[
+        STEPN, EDGE, POS, "Zero of all positions: the azimuth axis (Y) and the under side of the tripod plate (Z), not the corner of the part.",
+        f"Two threads M3 × 0.5, right through the {g(K.T_B07)}: holes 4 and 5. They hold a printed hood. The five other round holes are plain.",
+        f"Five slots, all {g(2 * K.TRAVEL)} longer than wide, along Y: one of {g(23)} and four of {g(3.4)}. The table gives the middle of each one. They let the motor slide, to set its belt.",
+        "Flat within 0.2. The two large faces: no other work than the holes."])
+    Q = lambda y, z: (K.X_A, y, z)
+    v = View(sh, s, "west", (30, 200), 1.0, "VIEW ON THE OUTER FACE", taps=TH, label_at=(92, 183))
+    e = View(sh, s, "front", (175, 200), 1.0, "EDGE", taps=TH, label_at=(175, 183), origin=(K.X_A + K.T_B07 / 2, 0, 0), centres=False)
+    v.dim(Q(b.max.Y, b.max.Z), Q(b.min.Y, b.max.Z), "T", 0, check=False)
+    v.dim(Q(b.max.Y, b.min.Z), Q(b.max.Y, b.max.Z), "L", 0, check=False)
+    e.dim((K.X_A, b.min.Y, b.max.Z), (K.X_FACE, b.min.Y, b.max.Z), "T", 0, check=False)
+    use = {g(4.5): "screw M4, on the cheek", g(p.TAP["M3"]): "hood", g(18): "clear of the yoke screw", g(24): "clear of the azimuth screw"}
+    hs = sorted((q for q in holes(s, (1, 0, 0)) if g(min(q.steps)[0]) in use), key=lambda q: ({4.5: 0, 2.5: 1, 18.0: 2, 24.0: 3}[min(q.steps)[0]], -q.at[1]))
+    rows = [[str(n), g(q.at[1]), g(q.at[2]), "Ø" + g(min(q.steps)[0]), "through", FULL.get(TH.get(min(q.steps)[0]), "–"), use[g(min(q.steps)[0])]] for n, q in enumerate(hs, 1)]
+    for n, q in enumerate(hs, 1):
+        v.mark(Q(q.at[1], q.at[2]), str(n), min(q.steps)[0] / 2, 60)
+    x, y = sh.table(215, 283, "ROUND HOLES", ["No.", "Y", "Z", "drill", "depth", "thread", "for"], rows)
+    ms = [(K.Y_AZM, K.Z_AZM, 23.0, "collar of the motor")] + [(*q, 3.4, "screw M3 of the motor") for q in sorted(K.motor_screws())]
+    for n, (cy, cz, d, _) in enumerate(ms, 1):
+        v.mark(Q(cy, cz), "s" + str(n), d / 2, 60 if n > 1 else 200)
+    x, y = sh.table(215, y - 4, "SLOTS, ALONG Y, THROUGH", ["No.", "Y", "Z", "width", "length", "for"], [["s" + str(n), g(cy), g(cz), g(d), g(d + 2 * K.TRAVEL), w] for n, (cy, cz, d, w) in enumerate(ms, 1)])
+    outline_table(sh, s, "X", K.X_A + K.T_B07 / 2, "OUTLINE", (398, 95), 0.45, (215, y - 6), ax=("Y", "Z"), off=(0, 0))
+    iso(sh, s, (95, 134), 0.8, (-1, -1.0, 0.8))
+    sh.write_notes(20, 82, 190)
+    return sh
+
+
 def b08():
     s = K.b08()
     z0, z1, x = p.Z_HEAD, -p.H_COL, p.X_PLATE
@@ -270,7 +301,7 @@ def b08():
 
 ALL = dict(B01=(b01, "PL-B01 Tripod plate"), B02=(b02, "PL-B02 Azimuth plate"), B03=(b03, "PL-B03 Cheek"), B04=(b04, "PL-B04 Tilt plate"),
            B05=(b05, "PL-B05 Yoke"), B06=(b06, "PL-B06 Altitude bar"),
-           B08=(b08, "PL-B08 Riser plate"))
+           B07=(b07, "PL-B07 Motor plate"), B08=(b08, "PL-B08 Riser plate"))
 
 if __name__ == "__main__":
     OUT = os.environ.get("HEMY_DRAWINGS") or os.path.join(HERE, "..", "drawings")

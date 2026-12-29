@@ -25,7 +25,7 @@ def make(n,D,tmp):
     if len(B)!=len(J['solids']): bad.append(f"{len(B)} bodies, FreeCAD {len(J['solids'])}")
     return '\n  '.join([f"{'BAD ' if bad else 'OK  '} {b}: {len(B)} solids, {os.path.getsize(out)/1e6:.2f} MB"]+bad)
 def assembly(tmp):
-    at=lambda z:[[1,0,0,0],[0,1,0,0],[0,0,1,z]]; L=copy.deepcopy(m.HAUT['v21base'][1]); old={q[0]:(A.path(q[1][0]) if len(q[1])==1 else A.line('v21base',q)) for q in L}; S=A.S
+    at=lambda z:[[1,0,0,0],[0,1,0,0],[0,0,1,z]]; L=[list(q) for q in A.split(copy.deepcopy(m.HAUT['v21base'][1]))]; old={q[0]:(A.path(q[1][0]) if len(q[1])==1 else A.line('v21base',q)) for q in L}; S=A.S
     FILES.update({'obs '+n:file(n) for n in GROUND+TEL})
     S['obs_ground']=dict(file=FOLDER+'Tripod and pier extension',label='Tripod and pier extension',note='Only to see the room needed. Fixed. Pier extension on the tripod, the riser plate of the base on the pier',parts=[['obs '+n,n,[at(-RISE-(PIER if 'tripod' in n else 0))]] for n in GROUND],vis=[],sub=[])
     S['obs_tel']=dict(file=FOLDER+'Telescope and its equipment',label='Telescope and its equipment',note='Only to see the room needed. Turns in DEC with the saddle',parts=[['obs '+n,n,[at(0)]] for n in TEL],vis=[],sub=[])
@@ -39,7 +39,7 @@ def assembly(tmp):
     m.HAUT[H]=(NAME,L); line=A.line; A.line=lambda h,q:old.get(q[0]) or line(h,q)
     path=A.path; A.path=lambda k:old.get(next((q[0] for q in L if q[1]==[k]),None)) or path(k)
     part=A.part; A.part=lambda k:FILES.get(k) or part(k)
-    A.LIRE[H]='NOT BUILT: HEMY v2.1 on the Polar Base at latitude 48 deg, with a tripod, a telescope of 100 mm and its equipment, only to see how much room they need. None of these bought parts is made or sold by the project: simple shapes, drawn from public sizes and photographs. RA and DEC turn, and the telescope with DEC; the base does not move in this file. To see the mount alone, hide the line Telescope and its equipment. The clamps are open for a bar of 75 mm.'
+    A.LIRE[H]='NOT BUILT: HEMY v2.1 on the Polar Base at latitude 48 deg, with a tripod, a telescope of 100 mm and its equipment, only to see how much room they need. None of these bought parts is made or sold by the project: simple shapes, drawn from public sizes and photographs. RA and DEC turn, and the telescope with DEC. '+A.MOVE+' To see the mount alone, hide the line Telescope and its equipment. The clamps are open for a bar of 75 mm.'
     for k in ('obs_ground','obs_tel','v_clamps_75'): print(A.sub(k,tmp),flush=True)
     print(A.body(H,own,tmp),flush=True); print(A.top(H,tmp),flush=True)
 FILES={}
