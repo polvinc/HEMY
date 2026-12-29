@@ -62,9 +62,9 @@ def make(f,tmp,out_points={},native=True):
     col={}
     for n,s in zip(N,J['solids']): col.setdefault(hexa(s['color']),[]).append(n)
     for h,L in col.items(): run('appearance.assign',bodies=L,color=h)
-    q=m.codes.coupe(lab)[1]; mat='Steel' if (any(x in lab for x in('Screw','screw','Washer','Handle','Drain')) if lab.startswith('SB ') else lab[0]=='S') or key=='c22' else 'Brass' if q.startswith('Spacer') else 'Copper' if 0 else None
+    q=m.codes.coupe(lab)[1]; mat='Steel' if (any(x in lab for x in('Screw','screw','Washer','Handle','Drain')) if lab.startswith('SB ') else lab[0]=='S') or key=='c22' else ('Steel' if lab.startswith('PL-') else 'Brass') if q.startswith('Spacer') else None
     if mat: run('material.assign',bodies=N,material=mat)
-    num=m.codes.coupe(lab)[0]; v=dict(description=(J['note']+'. ' if J['note'] else '')+'Bought part'+('' if J['file'].startswith('parts/cables') else ', simple shape or shape from the maker' if lab.startswith('SB ') or J['file'].endswith('PL ERB parts') else ', shape from the maker or from Onshape')); v.update(part_number=num) if num else None
+    num=m.codes.coupe(lab)[0]; v=dict(description=(J['note']+'. ' if J['note'] else '')+'Bought part'+('' if J['file'].startswith('parts/cables') else ', simple shape or shape from the maker' if lab.startswith('SB ') or J['file'].endswith('PL Electronics') else ', shape from the maker or from Onshape')); v.update(part_number=num) if num else None
     out=os.path.normpath(os.path.join(PARTS,place(J))); run('document.metadata.set',values=values(out,v.pop('description'),**v)); slow=key in SLOW and not os.environ.get('ALL')
     if not slow: run('inspect.measure')
     out=os.path.normpath(os.path.join(PARTS,place(J))); os.makedirs(os.path.dirname(out),exist_ok=True)

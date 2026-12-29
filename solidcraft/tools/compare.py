@@ -31,9 +31,8 @@ if __name__=='__main__' and sys.argv[1]=='unused':
     L=unused(); print(len(L),'files of v2.1 that nothing uses'); [print('  ',f) for f in L]; sys.exit()
 if __name__=='__main__':
     A=collections.defaultdict(list); B=collections.defaultdict(list); J=json.load(open(sys.argv[1]))
-    new=is21(os.path.basename(sys.argv[2]))
     for f,n,M in J:
-        f=home(f) if new else f; A[FILES[f+'#'+n] if n else f+'.scprt'].append(M)
+        f=home(f); A[FILES[f+'#'+n] if n else f+'.scprt'].append(M)
     S=places(sys.argv[2])
     for f,M in S: B[f].append(M)
     worst=0; bad=[]

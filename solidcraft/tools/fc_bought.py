@@ -1,5 +1,5 @@
 """Writes the bought parts and the cables of the FreeCAD libraries as STEP files, one per part, with the colour of every solid. Run with freecadcmd (bought.sh does it).
-OUT=<folder>  SETS=v20,kits,light: the complete mounts whose parts are wanted  LIB=<text>: only the libraries with this text in their name"""
+OUT=<folder>  SETS=v20,kits,base: the complete mounts whose parts are wanted  LIB=<text>: only the libraries with this text in their name"""
 import os, sys, json
 if not os.environ.get('BOUGHTDONE'):
     os.environ['BOUGHTDONE']='1'; H=os.environ['HERE']; sys.path.insert(0,H+'/../../freecad/tools'); import monture as m, FreeCAD as App, Part
@@ -9,6 +9,7 @@ if not os.environ.get('BOUGHTDONE'):
         for q in S[k]['sub']: walk(q[0])
     for h in os.environ.get('SETS','v20').split(','):
         for k,_ in m.cles(h): walk(k)
+        if h=='base': walk('q5r')      # rim screws: only with a mount on the base
     D={}
     for k in dict.fromkeys(K):
         f,n=m.fichier(k)

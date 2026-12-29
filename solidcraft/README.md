@@ -1,59 +1,49 @@
 # HEMY in SolidCraft
 
-The whole mount, its five kits and the Polar Base Light as native [SolidCraft](https://github.com/tangency-labs/solidcraft) models: parts with their sketches, dimensions and features, and assemblies whose axes turn. Made with SolidCraft 0.75.0. All the names are in English, and they are the same as in FreeCAD.
+*[Home](../README.md) · [HEMY v2.1](../hemy-v2.1/README.md) · [Polar Base](../polar-base/README.md) · [The same in FreeCAD](../freecad/README.md)*
 
-This folder lives next to the [FreeCAD one](../freecad/README.md) and does not replace it. **Nothing links the two: a part changed here does not change in FreeCAD, and the other way round.** You do not need this folder to build a mount. To order parts, use the [order pages](../hemy-v2.0/order/README.md).
+All of HEMY as native [SolidCraft](https://github.com/tangency-labs/solidcraft) models: parts with their sketches, dimensions and features, and assemblies whose axes turn. It works like SolidWorks. Made with SolidCraft 0.75.0.
+
+You do not need this folder to build a mount. **Nothing links it to the [FreeCAD models](../freecad/README.md):** a part changed here does not change there.
 
 ## Which file to open
 
-| File | What it shows | Built? |
-|---|---|---|
-| `HEMY v2.0 mount.scasm` | The mount, and nothing else | **Yes** |
-| `HEMY v2.0 mount with the 5 kits - NOT BUILT.scasm` | The mount with the five [upgrade kits](../upgrades/README.md) | No |
-| `HEMY v2.1 - NOT BUILT.scasm` | HEMY v2.1: the mount in its sealed metal body with all the kits, on its Vixen plate, with its cables and their plugs, and the counterweight. To see the inside, click on the eye of the two lines `v2.1 - door` | No |
-| `HEMY v2.1 on the Polar Base Light - NOT BUILT.scasm` | The same mount on the Polar Base Light with its motors, at latitude 48°, with the controller ERB V2.0 in its box, the cable of the mount and the leads of both motors | No |
-| `HEMY v2.1 with tripod and telescope - NOT BUILT.scasm` | The same again, on a ZWO TC40 tripod with its pier extension, with an Esprit 100ED, camera, StellarMate Pro, guide scope, heaters and cables. Only to see the room needed: these are simple shapes, not parts of HEMY | No |
-| `HEMY v2.0 in the sealed body - NOT BUILT.scasm` | The first sealed body, before v2.1. Kept as it was, with its own parts in `parts/sealed-body/` | No |
-| `HEMY Polar Base Light - NOT BUILT.scasm` | The [Polar Base Light](../polar-base/README.md) alone, with its motors, at latitude 48° | No |
-| `HEMY v2.0 mount with the 5 kits, on the Polar Base Light - NOT BUILT.scasm` | Everything together | No |
-
-Keep the whole folder together, and do not move a file inside it: the assemblies look for their parts at their place. The first opening is slower than the next ones, because SolidCraft reads every part again.
-
-## It works like SolidWorks
-
-| File | What it is |
+| File | What it shows |
 |---|---|
-| `.scprt` | A part |
-| `.scasm` | An assembly. It holds links to the parts, not copies |
+| `HEMY v2.1 - NOT BUILT.scasm` | [HEMY v2.1](../hemy-v2.1/README.md) with its cables and its counterweight |
+| `HEMY v2.1 on the Polar Base - NOT BUILT.scasm` | the same on the Polar Base, at 48° of latitude |
+| `HEMY v2.1 with tripod and telescope - NOT BUILT.scasm` | the same with a tripod, a telescope and its equipment, as simple shapes, to see the room they need |
+| `HEMY Polar Base - NOT BUILT.scasm` | the [Polar Base](../polar-base/README.md) alone, at 48° |
+| `HEMY v2.0 mount.scasm` | the mount of 2025. **This one is built** |
+| `HEMY v2.0 mount with the kits - NOT BUILT.scasm` | the same with the [upgrades](../upgrades/README.md) Quiet, Power, Saddle and Homing |
 
-- One line of the tree = one product, and what it turns with: `Mount v2.0 - foot (fixed)`, `- body (turns in RA)`, `- saddle (turns in DEC)`, then the lines of the kits. Each line is a rigid sub-assembly with a file of its own.
-- **To turn the axes:** an assembly opens in Assemble Mode (if not, use Assemble > Start). Drag a main frame (RA) or the saddle (DEC) with the mouse. RA stops at -105° and +90°, like the firmware. The button Cancel puts everything back at the home position.
-- **To change a part:** open its file in `parts/`. The main sizes are parameters with a name (`thickness`, `bore`, `screw_spacing`...). The other dimensions are in the sketches. Save the part, then open the assembly again.
-- The yellow triangles in the history come from a few bought parts whose files are not perfect. They change nothing for the assembly.
-- When the mouse first goes over the foot or the saddle, the window may freeze for about ten seconds, once: SolidCraft works out the edges of the reducer.
-- The colours and the numbers are those of the [FreeCAD page](../freecad/README.md#names-numbers-and-colours).
+Keep the whole folder together: the assemblies (`.scasm`) look for their parts (`.scprt`) at their place. The first opening is slow.
 
-## Differences from the FreeCAD models
+## Move it, change it
 
-Every part was compared with FreeCAD after each feature, and every assembly part by part: the same 245, 332, 124 and 453 parts, at the same places. What differs:
+- **To see the inside of HEMY v2.1,** click the eye of the two lines `v2.1 - door`.
+- **To turn the axes,** drag the body (RA) or the saddle (DEC) in Assemble Mode. RA stops at -105° and +90°, like the firmware. **Cancel** puts everything back.
+- **The Polar Base does not move here.** To set a latitude, use FreeCAD.
+- **To change a part,** open its file in `parts/`. The main sizes are parameters with a name (`thickness`, `bore`...), the others are in the sketches. Save it, then open the assembly again.
+- To move a wire, edit its sketch `Path`.
 
-- **HEMY v2.1:** 372 parts alone and 509 on the base, at the same places as in FreeCAD. The 20 made parts have their sketches and features, in `parts/hemy-v2.1/`, with the volume of FreeCAD. The cables turn with the mount, the saddle or the foot, but the wires in the shafts do not twist. Each wire has a path that you can edit, within 0.15 mm of the FreeCAD one. The plugs at its ends are plain solids: they do not follow the path.
-- **Controller box ERB:** `PL-P17` and `PL-P18` are plain solids here and in FreeCAD. They are drawn in `polar-base/cad/controller_box_erb.py`.
-- **First sealed body:** every part has the same volume as in FreeCAD, and the 640 solids are at the same places. The cables are not drawn. The connectors, the vent and the bent plugs have simple shapes with estimated depths. The reducers, one belt and a few chips of the main board are the parts that SolidCraft measures badly, as in the other files.
-- **Polar Base Light: it does not move here.** It is drawn at latitude 48° and azimuth 0. To set another latitude, use FreeCAD. The rods 91 and 111 have their files in `assemblies/polar-base-light/`.
-- `A10 Saddle clamp`: the fillet R2.1 comes before the 0.5 mm chamfer, because SolidCraft refuses the other order. Two short edges stay sharp. The volume is the same within 0.01 %.
-- `C10 Corner cube M4` and `PW-09 Wire guard`: where three chamfers meet, FreeCAD cuts a small triangle and SolidCraft makes a point.
-- `A08 Motor support`: its first sketch can still move in two ways, as in FreeCAD.
-- The engraved letters are outlines that do not move. To change a text, delete its sketch and use the Text tool.
-- The bought parts are plain solids, without features. SolidCraft cannot measure one very small component of the main board PCB01.
-- The cables are drawn again with a path of their own, up to 0.7 mm away from the FreeCAD ones. To move a wire, edit its sketch `Path`. Four wires have one or two points less, because the bend was too sharp. `PW Flange wires` is a plain solid.
-- The masses are right for the parts made for HEMY, the screws and the spacers only. The other bought parts have no material.
-- Everything in [Differences from the real mount](../freecad/README.md#differences-from-the-real-mount) is true here too.
+Numbers and colours: as [in FreeCAD](../freecad/README.md#names-and-colours).
+
+## What differs from FreeCAD
+
+The made parts were compared with FreeCAD after each feature: same volumes, same places. A few details:
+
+- Bought parts and the electronics box of the base are plain solids, without features. The masses are right for the parts made for HEMY, the screws and the spacers only.
+- Cables follow a path of their own, at most 0.7 mm away from the FreeCAD one. They do not twist in the shafts.
+- Engraved letters are outlines: to change a text, delete its sketch and use the Text tool.
+- `A10 Saddle clamp`: two short edges stay sharp.
+
+What differs [from a real mount](../freecad/README.md#what-differs-from-a-real-mount) is the same in both.
 
 ## The folders
 
 | Folder | Contents |
 |---|---|
-| `parts/` | One file per part, one folder per product. `bought/` = screws, bearings, motors, boards. `cables/` = all the cables |
-| `assemblies/` | The sub-assemblies, one folder per product. The files above put them together |
-| `tools/` | The [Python scripts](tools/README.md) that made all this from FreeCAD. You do not need them to open or change a model |
+| `parts/` | One file per part, one folder per product |
+| `assemblies/` | The groups of parts. The files above put them together |
+| `tools/` | The [scripts](tools/README.md) that made all this from FreeCAD |

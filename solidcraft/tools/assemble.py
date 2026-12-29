@@ -1,17 +1,17 @@
-"""Builds the assemblies from the same description as the FreeCAD ones (freecad/tools/monture.py): python3 assemble.py <v20|kits|light|all|sealed|v21|v21base> [sub-assembly ...]
-v21 = HEMY v2.1; v21base = HEMY v2.1 on the Polar Base Light: from hemy-v2.1.json, and they write only the files of v2.1. sealed = the first sealed body, "HEMY v2.0 in the sealed body": from sealed.json, which no longer changes.
+"""Builds the assemblies from the same description as the FreeCAD ones (freecad/tools/monture.py): python3 assemble.py <v20|kits|base|v21|v21base> [sub-assembly ...]
+v21 = HEMY v2.1; v21base = HEMY v2.1 on the Polar Base: from hemy-v2.1.json, and they write only the files of v2.1. Run kits and base first: v2.1 uses some of their groups.
 A sub-assembly is a file of its own, all its parts fixed. The complete mount links the sub-assemblies and gives them their joints.
 The files keep links, not copies: change a part, open the assembly again, it follows."""
 import json, re, sys, os, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.normpath(os.path.join(HERE,'..')); CLI=os.environ.get('SOLIDCRAFT','solidcraft-cli')
-from properties import values, opened, is21
+from properties import values, opened, is21, home
 sys.path.insert(1,os.path.join(HERE,'..','..','freecad','tools')); import monture as m
 S=m.se(); I=[[1,0,0,0],[0,1,0,0],[0,0,1,0]]
 FILES=json.load(open(os.path.join(HERE,'bought.json')))   # written by bought.py: part of a FreeCAD library -> file
 def part(k):
     """key of monture.py -> file of the part"""
-    f,n=m.fichier(k)
+    f,n=m.fichier(k); f=home(f)
     if n is None: return os.path.join(ROOT,f+'.scprt')
     return os.path.join(ROOT,'parts',FILES[f+'#'+n])
 base=lambda p:os.path.basename(p).rsplit('.',1)[0]
@@ -19,12 +19,12 @@ def ortho(M):
     """the rotation of the drawing, made exactly square"""
     X=[[M[i][j] for i in range(3)] for j in range(3)]; dot=lambda a,b:sum(p*q for p,q in zip(a,b)); u=lambda a:[p/dot(a,a)**.5 for p in a]
     x=u(X[0]); y=[p-dot(X[1],x)*q for p,q in zip(X[1],x)]; y=u(y); z=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]]; return [[x[i],y[i],z[i],M[i][3]] for i in range(3)]
-POSE=m.pose27(48,0) if m.L27 else {}      # the Polar Base Light at latitude 48 deg, azimuth 0
+POSE=m.pose27(48,0) if m.L27 else {}      # the Polar Base at latitude 48 deg, azimuth 0
 TARGET=sys.argv[1] if len(sys.argv)>1 else ''; NEW=TARGET in ('v21','v21base')
-if NEW or TARGET=='sealed':                  # a description of its own, written by fc_sealed.py from freecad/tools/sealed_body_assembly.py
-    J=json.load(open(os.path.join(HERE,'hemy-v2.1.json' if NEW else 'sealed.json'))); S.update({k:v for k,v in J['groups'].items() if NEW or k not in S}); m.HAUT.update({k:tuple(v) for k,v in J['tops'].items()} if NEW else dict(sealed=(J['name'],J['lines']))); _file=m.fichier; m.fichier=lambda k:tuple(J['files'][k]) if k in J['files'] else _file(k)
-    if NEW: POSE=J['pose']                   # with the controller ERB and the cables of the base
-HIDDEN=('q8a','q8b')                          # the threaded rods for the other latitudes: each has its file, none is in the complete base at 48 deg
+if NEW:                                      # a description of its own, written by fc_sealed.py from freecad/tools/sealed_body_assembly.py
+    J=json.load(open(os.path.join(HERE,'hemy-v2.1.json'))); S.update(J['groups']); m.HAUT.update({k:tuple(v) for k,v in J['tops'].items()}); _file=m.fichier; m.fichier=lambda k:tuple(J['files'][k]) if k in J['files'] else _file(k)
+    POSE=J['pose']                           # with the cable of the base
+HIDDEN=('q8b',)                               # the threaded rod 111, for the lower latitudes: it has its file, but it is not in the complete base at 48 deg
 class Asm:
     def __init__(s): s.cmd=[]; s.n={}; s.comp={}; s.g={}
     def run(s,c,**p): s.cmd.append(dict(command=c,params=p))
@@ -72,13 +72,11 @@ def top(h,tmp):
     if 'DEC' in role: a.run('joint.as_built',type='revolute',a=first('RA'),b=first('DEC'),at=dict(occurrence=first('DEC'),frame=dict(origin=at([0,0,70]),z=turn([1,0,0]),x=turn([0,1,0]))),name='DEC',limits=[[-180,180]])
     a.run('joint.list'); return write(a,os.path.join(ROOT,m.codes.simple(name)+'.scasm'),tmp,LIRE[h])
 LIRE=dict(v21='NOT BUILT: HEMY v2.1, drawn and checked in 3D, nobody has built or tested it. Home position. RA = Z, DEC = X at 70 mm; RA stops at -105 and +90 deg. The cables are drawn at the home position: when an axis turns, the wires in its shaft do not twist. To see the inside, hide the two lines v2.1 - door. The counterweight has a line of its own too.',
- v21base='NOT BUILT: HEMY v2.1 on the Polar Base Light with its motors, at latitude 48 deg and azimuth 0, with the controller ERB V2.0 in its box on the east cheek, the cable of the mount and the leads of both motors. RA and DEC turn; the base does not move in this file. To see the inside, hide the two lines v2.1 - door.',
- sealed='NOT BUILT: the mount v2.0 in the sealed metal body, with the saddle of the Saddle kit and the flange of the Power kit, each with a collar for its V-ring. A study: drawn and checked in 3D, nobody has built or tested it. The cables are not drawn. To see the inside, hide a line Sealed body - door.',
- light='NOT BUILT: the Polar Base Light with its motors, drawn at latitude 48 deg and azimuth 0. Nothing moves in this file: to set another latitude, use the FreeCAD file.',
- all='NOT BUILT: the mount with the five upgrade kits, on the Polar Base Light at latitude 48 deg. RA and DEC turn; the base does not move in this file.',
- kits='NOT BUILT: the mount with the five upgrade kits. The kits are designed and calculated, nobody has built them. The three lines Mount v2.0 hold the parts of v2.0 that stay.',v20='The mount alone, without any kit. It has been built. Home position: telescope at the pole. RA = Z, DEC = X at 70 mm. RA limits of the firmware: -105 to +90 deg.')
+ v21base='NOT BUILT: HEMY v2.1 on the Polar Base with its motors, at latitude 48 deg and azimuth 0, with the electronics box under the motors, the cable of the mount and the leads of both motors. RA and DEC turn; the base does not move in this file. To see the inside, hide the two lines v2.1 - door.',
+ base='NOT BUILT: the Polar Base with its motors and its electronics box, drawn at latitude 48 deg and azimuth 0. Nothing moves in this file: to set another latitude, use the FreeCAD file.',
+ kits='NOT BUILT: the mount with the four upgrade kits. The kits are designed and calculated, nobody has built them. The three lines Mount v2.0 hold the parts of v2.0 that stay.',v20='The mount alone, without any kit. It has been built. Home position: telescope at the pole. RA = Z, DEC = X at 70 mm. RA limits of the firmware: -105 to +90 deg.')
 if __name__=='__main__':
-    H=sys.argv[1]; tmp=os.environ.get('TMP') or tempfile.mkdtemp(); os.makedirs(tmp,exist_ok=True); K=[k for k,_ in m.cles(H)]; inner=list(dict.fromkeys(x for k in K for x,_ in S[k]['sub'])); W=sys.argv[2:]
+    H=sys.argv[1]; tmp=os.environ.get('TMP') or tempfile.mkdtemp(); os.makedirs(tmp,exist_ok=True); K=[k for k,_ in m.cles(H)]+(['q5r'] if H=='base' else []); inner=list(dict.fromkeys(x for k in K for x,_ in S[k]['sub'])); W=sys.argv[2:]
     with ThreadPoolExecutor(int(os.environ.get('JOBS',6))) as ex:
         for L in (inner,K):
             for t in ex.map(lambda k:sub(k,tmp),[k for k in L if not W or k in W]): print(t,flush=True)

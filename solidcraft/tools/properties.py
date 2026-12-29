@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.normpath(os.path.j
 _s=importlib.util.spec_from_file_location('freecad_properties',os.path.join(HERE,'..','..','freecad','tools','properties.py')); _p=importlib.util.module_from_spec(_s); _s.loader.exec_module(_p)
 NEVER21='HEMY v2.1: study, drawn and checked in 3D, never built or tested'
 def home(f):
-    """file or folder of a FreeCAD part -> its place here. The FreeCAD folder sealed-body now holds HEMY v2.1. Here sealed-body stays as it was for "HEMY v2.0 in the sealed body", and v2.1 has its own folder"""
+    """file or folder of a FreeCAD part -> its place here. The parts of HEMY v2.1 are in the FreeCAD folder sealed-body, here in hemy-v2.1"""
     return re.sub(r'(^|parts/)sealed-body(?=/|$)',r'\1hemy-v2.1',f.replace('parts/cables/Cables v2.1','parts/hemy-v2.1/Cables'))
 is21=lambda p:'hemy-v2.1' in p or 'HEMY v2.1' in p
 def opened(p):

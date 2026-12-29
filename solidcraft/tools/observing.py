@@ -1,7 +1,7 @@
-"""HEMY v2.1 on the Polar Base Light with a tripod, a telescope and its equipment, only to see how much room they need: "HEMY v2.1 with tripod and telescope - NOT BUILT.scasm".
+"""HEMY v2.1 on the Polar Base with a tripod, a telescope and its equipment, only to see how much room they need: "HEMY v2.1 with tripod and telescope - NOT BUILT.scasm".
 OUT=<folder> ../../freecad/tools/fc.sh $PWD/fc_observing.py      the nine sets of freecad/parts/bought/Observing set.FCStd as STEP files
 python3 observing.py <folder> [parts] [assembly]                  their files in parts/bought/Observing set, then the assembly. FORCE=1 makes files again that are there already
-All the lines of the mount and of the base are links to the files of "HEMY v2.1 on the Polar Base Light": this script only reads them. Only the line of the saddle has a file of its own, because the clamps are open by OPEN mm for a bar of 75 mm."""
+All the lines of the mount and of the base are links to the files of "HEMY v2.1 on the Polar Base": this script only reads them. Only the line of the saddle has a file of its own, because the clamps are open by OPEN mm for a bar of 75 mm."""
 import copy, glob, json, os, subprocess, sys, tempfile
 W=sys.argv[1:]; sys.argv=[sys.argv[0],'v21base']; import assemble as A
 from concurrent.futures import ThreadPoolExecutor
@@ -39,7 +39,7 @@ def assembly(tmp):
     m.HAUT[H]=(NAME,L); line=A.line; A.line=lambda h,q:old.get(q[0]) or line(h,q)
     path=A.path; A.path=lambda k:old.get(next((q[0] for q in L if q[1]==[k]),None)) or path(k)
     part=A.part; A.part=lambda k:FILES.get(k) or part(k)
-    A.LIRE[H]='NOT BUILT: HEMY v2.1 on the Polar Base Light at latitude 48 deg, with a tripod, a telescope of 100 mm and its equipment, only to see how much room they need. None of these bought parts is made or sold by the project: simple shapes, drawn from public sizes and photographs. RA and DEC turn, and the telescope with DEC; the base does not move in this file. To see the mount alone, hide the line Telescope and its equipment. The clamps are open for a bar of 75 mm.'
+    A.LIRE[H]='NOT BUILT: HEMY v2.1 on the Polar Base at latitude 48 deg, with a tripod, a telescope of 100 mm and its equipment, only to see how much room they need. None of these bought parts is made or sold by the project: simple shapes, drawn from public sizes and photographs. RA and DEC turn, and the telescope with DEC; the base does not move in this file. To see the mount alone, hide the line Telescope and its equipment. The clamps are open for a bar of 75 mm.'
     for k in ('obs_ground','obs_tel','v_clamps_75'): print(A.sub(k,tmp),flush=True)
     print(A.body(H,own,tmp),flush=True); print(A.top(H,tmp),flush=True)
 FILES={}
