@@ -1,0 +1,139 @@
+"""Polar Base: its parts. PIECE=... freecadcmd polar_base.py
+The dimensions come from polar-base/cad/params.py, which stays the source of the order files. Each part has its own axes:
+PL-B01 fixed axes of the base: X east, Y toward the pole, Z up, origin on the azimuth axis, on the tripod.   PL-B02 the same, Z = 0 on its under side.
+PL-B03 lying flat, origin on the pivot: X toward the pole, Y up.   PL-B04 origin on the pivot: Y = n across the RA axis, Z = u along it.
+PL-B05 origin on the axis of its two cone screws, Z along the threaded rod.   PL-B06 origin in the middle of the bar.
+PL-B07 the same axes as PL-B03, Z = 0 on its outer face, away from the cheek.
+The electronics box PL-P17 and its lid PL-P18 come from their STEP files: polar_base_box.py.
+Each part is compared with its published STEP file. REF=<folder with b01.brep...> also compares it with the shape of the Python model, before it is laid flat for the order."""
+import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from kitlib import *
+AL='Aluminium 6061-T6, machined'; PRT='3D printed, PETG or ASA'
+pol=lambda R,a:(round(R*math.cos(math.radians(a)),6),round(R*math.sin(math.radians(a)),6))
+T_=lambda x,y,z:App.Placement(V(x,y,z),App.Rotation())
+class sym(Forme):
+    """closed outline, the same on both sides of the vertical axis: only the right half is dimensioned, the left half is held by symmetry. pts = right half, x > 0"""
+    def __init__(s,pts,r=0): s.h=list(pts); s.r=r; s.q=poly(s.h+[(-x,y) for x,y in s.h[::-1]],r)
+    def face(s): return s.q.face()
+    def draw(s,k,like=None):
+        P,o=s.q.loop(); n=len(o); m=len(s.h); L=[k.geo(Part.LineSegment(o[i][1],o[(i+1)%n][0])) for i in range(n)]; A={}
+        for i in range(n):
+            if o[i][2]:
+                j=k.geo(Part.Arc(o[i][0],o[i][2][1],o[i][1])); st=1 if k.o.getPoint(j,1).distanceToPoint(o[i][0])<1e-6 else 2; A[i]=j
+                k.add(C('Tangent',L[i-1],2,j,st)); k.add(C('Tangent',j,3-st,L[i],1))
+            else: k.add(C('Coincident',L[i-1],2,L[i],1))
+        ref=[]
+        for i in range(n):
+            if i in A: q=k.geo(Part.Point(P[i]),True); k.add(C('PointOnObject',q,1,L[i-1])); k.add(C('PointOnObject',q,1,L[i])); ref.append((q,1))
+            else: ref.append((L[i],1))
+        for i in range(m,n): k.add(C('Symmetric',*ref[n-1-i],*ref[i],-2))
+        for i in range(m-1):
+            d=P[i+1]-P[i]
+            if abs(d.y)<EPS: k.add(C('Horizontal',L[i]))
+            elif abs(d.x)<EPS: k.add(C('Vertical',L[i]))
+        a=[A[i] for i in sorted(A)]
+        for j in a[1:]: k.add(C('Equal',a[0],j))
+        if a: k.dim('Radius',(a[0],),s.r)
+        for i in range(m): k.at(ref[i],s.h[i])
+        return L
+def bord(z,aire=0):
+    """outer outline of the flat face at this height"""
+    def f(sh):
+        F=[q for q in sh.Faces if plan('z',z,1e-3)(q) and q.Area>aire]; return [f'Edge{i}' for i,e in enumerate(sh.Edges,1) if any(e.isSame(g) for q in F for g in q.OuterWire.Edges)]
+    return f
+def ref(p,k,quand,place=None):
+    if os.environ.get('REF'): p.compare(os.environ['REF']+f'/{k}.brep',quand+', against the Python model',place)
+
+# ---- machined parts
+FIT='0.1 mm wider than the bought part: no tight fit anywhere, no glue'
+def b01():
+    p=Piece('PL-B01',AL+' · fixed, screwed on the tripod')
+    e=p.cote('thickness',10,'Thickness of the plate'); rel=p.cote('relief',.3,'The plate PL-B02 slides only on four raised pads; the rest is this much lower'); zb=p.cote('bearing_height',12.64,'Height of the ledge that carries the ball bearing PL-H23'); zh=p.cote('boss_height',16.4,'Height of the boss: thread length for the tripod screw')
+    p.pad('plate with its tongue',XY(),sym([(48.5,37.2),(48.5,14.5),(35,14.5),(35,-11),(48.5,-11),(48.5,-29),(18,-29),(18,-52.8)],5),e,why='Same outline as PL-B02 at the four pads. The tongue carries the azimuth nut')
+    p.cut('four raised pads',XY(e),[bte(-60,60,-65,55)]+[bte(*sorted((s*28.5,s*56)),a,b) for a,b in((18,46),(-34,-14)) for s in(1,-1)],rel,why='PTFE sheet PL-H13 between these pads and PL-B02')
+    p.pad('ledge of the ball bearing',XY(e-rel),rond(27.4),zb-e+rel,why='The inner ring of PL-H23 sits on it'); p.pad('boss',XY(zb),rond(24.9),zh-zb,why='Goes through the bore of PL-H23, 25 mm. '+FIT)
+    p.trous('screw of the tripod, to be tapped 3/8-16 UNC',XY(zh),[(0,0)],d=8,why='Thread of the photo tripods. The shop taps it: 3/8-16 UNC, drill 8.0')
+    p.trous('screws of the inner ring',XY(zh),[pol(9.9,a) for a in(30,150,270)],filet='M3',h=8,why='Three PL-H47 with their washers hold the inner ring of PL-H23')
+    p.trous('fixing on the tripod, radius 30',XY(e-rel),[pol(30,a) for a in(30,150,270)],filet='M6',why='For a tripod head with three M6 on a circle of 60 mm'); p.trous('hold-down screws',XY(e-rel),[(0,31),(-26,-3),(26,-3)],filet='M6',why='PL-H03 and PL-H19: they press PL-B02 on the pads through disc springs, and stop the azimuth at the ends of its slots')
+    f=p.cut('two openings, east side',XY(e),[poly([(10,33),(10,17),(17,17),(31.5,26.6),(31.5,33)],4),poly([(9.5,-24.5),(9.5,-16.5),(17,-10.8),(31,-10.8),(31,-24.5)],4)],why='Weight'); p.miroir('Mirrored - two openings, west side',[f],'YZ_Plane')
+    p.cut('hole of the azimuth nut',XY(e),rond(14.1,(0,-43.5)),why='Bush PL-H43, 14 outside. '+FIT+': the slit and its screw close it'); p.cut('slit of the clamp',XY(e),bte(5,30,-44.5,-42.5),why='The screw PL-H28 closes the hole round the bush: no play')
+    p.cut('notch for the head of the clamp screw',XY(e),poly([(7,-60),(30,-60),(30,-48.8),(7,-48.8)],[0,0,0,2]),why='Without it, the stop nut of the rod touches this head near 60° of latitude, with the azimuth at its end')
+    p.trous('clamp screw, passage',XZ(48.8),[(12.5,4.8)],d=4.5,h=4.3); p.trous('clamp screw',XZ(42.5),[(12.5,4.8)],filet='M4',h=11,why='PL-H28, M4 x 16')
+    ref(p,'b01','finished'); p.fin(T_(-48.5,-52.8,0))
+
+def b02():
+    p=Piece('PL-B02',AL+' · turns by ±6° on the tripod plate'); e=p.cote('thickness',8,'Thickness of the plate'); q=p.cote('foot_counterbore',4.6,'Depth of the six counterbores for the heads of PL-H06')
+    p.pad('plate',XY(),sym([(48.5,37.2),(48.5,-32.8),(31,-32.8),(31,-22.5)],5),e,why='Same outline as PL-B01 where they slide on each other'); D=PL((0,0,0),(0,0,-1),(1,0,0))
+    p.cut('opening above the ball bearing',XY(e),rond(29.6),why='The outer ring of PL-H23 lies against this edge'); p.cut('seat of the ball bearing, from below',XY(),rond(32.1),6.5,up=True,why='PL-H23, 32 outside. '+FIT)
+    C3=[pol(18.2,a) for a in(90,210,330)]; p.trous('screws of the outer ring',XY(e),C3,filet='M3',why='Three PL-H47 from below, with their washers'); p.cut('recesses for their washers, from below',XY(),rep(rond(7.6),C3),2.6,up=True,why='The washers PL-H42 lie on the bearing')
+    H=[]
+    for x,y in((0,31),(-26,-3),(26,-3)):
+        l=7.6-1+2*math.hypot(x,y)*math.sin(math.radians(6)); a=math.atan2(y,x)+math.pi/2; u=((l-7.6)/2*math.cos(a),(l-7.6)/2*math.sin(a)); H.append(fente((round(x-u[0],6),round(y-u[1],6)),(round(x+u[0],6),round(y+u[1],6)),7.6))
+    p.cut('three slots of the hold-down screws',XY(e),H,why='Their ends are the azimuth stops: ±6.5° in metal, for ±6° in use')
+    p.trous('feet of the cheeks, screws from below',D,[(s*40.5,-y) for s in(1,-1) for y in(-26,3,18)],d=6.6,lamage=11,prof_lamage=q,why='Low head screws PL-H06, M6 x 12')
+    f=p.cut('opening, east side',XY(e),poly([(13,33),(13,21),(23.5,8.8),(31,8.8),(31,33)],4),why='Weight'); p.miroir('Mirrored - opening, west side',[f],'YZ_Plane')
+    ref(p,'b02','finished',T_(0,0,-10.14)); p.fin(T_(-48.5,-32.8,0))
+
+def tangente(q,c,r):
+    """where the line from q touches the circle"""
+    d=math.dist(q,c); a,l=math.atan2(c[1]-q[1],c[0]-q[0])+math.asin(r/d),math.sqrt(d*d-r*r); return q[0]+l*math.cos(a),q[1]+l*math.sin(a)
+M4_=[(-37.4368,-.4305),(-59.5479,-3.7611),(-43.6171,-19.4516)]      # three threads M4 of the cheek, for the motor plate PL-B07
+def b03():
+    p=Piece('PL-B03',AL+' · two identical parts, the east one is turned over'); e=p.cote('thickness',10,'Thickness of the cheek'); m=e/2; bas=-28.86
+    B,rp,rb=(-82.,-9.),8.5,8.; a=math.atan2(-B[1],-B[0])+math.acos((rp-rb)/math.hypot(*B)); u,v=(rp*math.cos(a),rp*math.sin(a)),(B[0]+rb*math.cos(a),B[1]+rb*math.sin(a)); toe=(-80,-38.1)
+    p.pad('cheek',XY(),poly([u,v,B,tangente(toe,B,rb),toe,(-63.1,-38.1),(-63.1,bas),(8.5,bas),(8.5,0),(0,0)])+rond(17)+rond(16,B),e,why='From the pivot (origin) to the axis of the yoke. The leg goes down beside PL-B02')
+    p.conge('inside corner between the leg and the foot',droites('z',(-63.1,bas)),2,1,why='Radius of the milling cutter; clear of the edge of PL-B02')
+    p.cut('hole of the altitude pivot',XY(e),rond(12.1),why='Bush PL-H46, 12 outside. '+FIT+': the slit and its screw close it')
+    p.cut('slit of the clamp, open below',XY(e),poly([(-1.5,0),(-1.5,-40),(20,-40),(20,-14),(1.5,-14),(1.5,0)]),why='Nothing under the finger: a slit with a closed end would not clamp')
+    p.trous('clamp screw of the pivot, passage',YZ(8.5),[(-9.1,m)],d=4.5,h=7); p.trous('clamp screw of the pivot',YZ(-1.5),[(-9.1,m)],filet='M4',h=11.5,why='PL-H28, M4 x 16')
+    p.trous('cone screw of the yoke',XY(e),[B],filet='M8',why='PL-H07 with its thin nut PL-H08'); p.cut('hole of the azimuth screw',XY(e),rond(10.1,(-70.35,-26.7)),why='Two bushes PL-H24 on the west side. On the east side nothing goes through')
+    p.trous('motor plate PL-B07',XY(e),M4_,filet='M4',why='West cheek: three screws PL-K19 through the plate and the spacers PL-K18, 9 mm in. East cheek: they stay free')
+    p.trous('foot, screws from below',XZ(-bas),[(x,m) for x in(-53,-24,-9)],filet='M6',h=13.2,filet_h=10.2,why='Low head screws PL-H06 through PL-B02, 8.6 mm of thread')
+    ref(p,'b03','finished',T_(-27,-47,0)); p.fin(T_(-90,-38.1,0))
+
+def b04():
+    p=Piece('PL-B04',AL+' · tilts between the two cheeks and carries the mount'); e=p.cote('thickness',14,'Thickness, the pivot axis is in its middle')
+    p.pad('plate',XY(),sym([(34.5,-8.5),(34.5,39),(26,48),(26,91),(13.8,91),(13.8,63)],4),e,both=True,why='Origin = altitude pivot. The two ears on top hold the bar PL-B06')
+    p.cut('opening on the east side',XY(e/2),poly([(15,27),(28.5,27),(28.5,36.5),(15,50)],4),why='Weight. Only here: the other side has the rim screw of PW-01'); p.trous('passage of the RA axis',XY(e/2),[(0,29)],d=13)
+    p.trous('six screws of the mount',XY(e/2),[(x,29+n) for x,n in((0,20),(0,-20),(6.75,11.69),(-6.75,11.69),(6.75,-11.69),(-6.75,-11.69))],d=5.5,why='PL-H05, M5 x 20, from below into the base flange of the mount')
+    p.trous('two rim screws, only for the flange PW-01',XY(e/2),[(-26.87,29),(19.5,16)],d=6.6,why='PL-H35: they make the joint twice as stiff to the side. Not used with the flange A11 of v2.0')
+    for s,n in((1,'west'),(-1,'east')):
+        P=lambda x:PL((s*x,0,0),(s,0,0),(0,s,0)); p.trous(f'pivot, {n}',P(34.5),[(0,0)],filet='M8',h=17,why='Shoulder screw PL-H44, tight'); p.trous(f'cone screw of the bar, {n}',P(26),[(s*83,0)],filet='M8',h=13,why='PL-H07 with its thin nut PL-H08')
+    ref(p,'b04','finished'); p.fin(T_(-34.5,-8.5,-7))
+
+def siege(p,x,n,why): p.trous(f'cone seat, {n}',PL((x,0,0),(1 if x>0 else -1,0,0),(0,1 if x>0 else -1,0)),[(0,0)],d=4.5,h=5,fraise=7.2,why=why)
+def b05():
+    p=Piece('PL-B05',AL+' · pivots between the two cheeks and holds the altitude wheel'); e=p.cote('thickness',18,'Thickness of the bar'); h=p.cote('window',32,'Height of the window: wheel, its two needle bearings, thin nut and springs'); X=34.7; r=9.5
+    p.pad('frame',XZ(),[rect(2*X,h+14.5,(0,(h-.5)/2)),rect(50,h,(0,h/2+2),5)],e,both=True,why='Origin = axis of the two cone screws. The window is open on both faces')
+    p.chanfrein('four outer edges',droites('y',*[(x,z) for x in(-X,X) for z in(-7.5,39)]),2,4)
+    p.trous('passage of the rod, top',XY(39),[(0,0)],d=7,h=6,why='Plain hole of 7, never 6.8: the shop reads 6.8 as a thread M8'); p.trous('passage of the rod, floor',PL((0,0,-7.5),(0,0,-1),(1,0,0)),[(0,0)],d=6.6,h=r+.5)
+    siege(p,X,'east','The cone point of PL-H07 sits in it: no play'); siege(p,-X,'west','The cone point of PL-H07 sits in it: no play')
+    p.compare(p.step,'without the two threads made at home',App.Placement(V(),App.Rotation(V(1,0,0),-90))*T_(-X,-39,-9)); p.grave=True
+    p.trous('two screws of the altitude motor, made at home',XZ(9),[(8.3,-2.9),(28.3,-2.9)],filet='M5',h=6.5,why='Not in the order file: drill them with the bracket PL-K21 as a template, 6.5 deep, never more than 7. The rod and the cone seat are behind them')
+    ref(p,'b05','finished'); p.fin()
+def b06():
+    p=Piece('PL-B06',AL+' · the threaded rod is screwed through it; pivots between the ears of PL-B04'); L=p.cote('length',26,'Length, between the points of the two cone screws'); a=p.cote('side',12,'Side of the square')
+    p.pad('bar',XY(),rect(L,a),a,both=True); p.trous('threaded rod',XY(a/2),[(0,0)],filet='M6',why='PL-H14, with a nut under the bar and a self-locking nut on top')
+    for x,n in((13,'east'),(-13,'west')): siege(p,x,n,'The cone point of PL-H07 sits in it: no play')
+    ref(p,'b06','finished'); p.fin(T_(-13,-6,-6))
+
+def b07():
+    p=Piece('PL-B07',AL+' · on three spacers of 3 mm, on the outer face of the west cheek. Carries the azimuth motor and the electronics box'); e=p.cote('thickness',4,'Thickness of the plate'); y,z=MOT_; f=math.radians(-10); u,v=(math.cos(f),-math.sin(f)),(math.sin(f),math.cos(f))
+    p.pad('plate',XY(),poly([(-31.5,6),(-89,9.5),(-111,0),(-136,-6.5),(-143,-23),(-138,-85),(-100,-85),(-100,-57),(-92,-47),(-92,-13),(-53,-13),(-50.5,-25.5),(-36.5,-25.5)],[5,6,8,7,8,5,5,6,6,1,3,5,5]),e,why='Leaves the room to the needle bearing of the azimuth screw and to the wheel, then goes down to the electronics box')
+    p.cut('clearance for the cone screw of the yoke',XY(e),rond(18,(-82,-9)),why='End of PL-H07 and its thin nut PL-H08')
+    l=lambda q,d:fente((round(q[0]-2,6),q[1]),(round(q[0]+2,6),q[1]),d); p.cut('centre of the azimuth motor',XY(e),l((y,z),23),why='Collar of 22 of the motor. 2 mm to each side: the slots set the tension of the belt')
+    p.cut('four slots of the motor screws',XY(e),[l((round(y+15.5*(i*u[0]+j*v[0]),6),round(z+15.5*(i*u[1]+j*v[1]),6)),3.4) for i,j in((1,1),(1,-1),(-1,-1),(-1,1))],why='PL-K07, M3 x 8. The motor is turned by 10°: most room to the yoke and to the rod')
+    p.trous('screws on the cheek',XY(e),M4_,d=4.5,why='PL-K19, M4 x 16, through the spacers PL-K18'); p.trous('screws of the electronics box',XY(e),[(-106.15,-73),(-134.15,-73)],d=4.5,why='PL-E08, M4 x 10, into nuts in the west wall of the box PL-P17')
+    ref(p,'b07','finished',T_(-27,-47,0)*B07_); p.fin(App.Placement(V(-142.867938,9.424108,0),App.Rotation(V(0,0,1),-90)))
+MOT_=(-117.469224,-26.7)      # axis of the azimuth motor in the axes of PL-B07, belt at its middle tension: Y_AZM of motors.py, minus 27
+B07_=App.Placement(App.Matrix(0,1,0,0, 0,0,1,0, 1,0,0,52.5))      # from the axes of the base, where the Python model draws it
+
+# ---- printed parts
+def p04():
+    p=Piece('PL-P04',PRT+' · on the hub of the altitude wheel PL-H37'); h=p.cote('height',11.2,'Top of the clip; Z = 0 on the toothed part of the wheel'); hh=p.cote('hub',7,'Height of the hub of the wheel. Measure your wheel before you print')
+    p.pad('body',XY(.3),rond(28.2),h-.3); p.cut('bore for the hub, from below',XY(.3),rond(20.2),hh-.2,up=True); p.cut('slot for the thin nut',XY(h),bte(-5.1,5.1,-20,5.8),why='Its two flats hold the nut PL-H21: wheel and nut turn together'); p.cut('open on one side, below',XY(.3),bte(-9.494,9.494,-20,0),hh-.2,up=True,why='The clip slides on from the side')
+    for a in(45,135): p.cut(f'passage of the screw at {a}°',PL((0,0,3.5),(*pol(1,a),0),(0,0,1)),rond(4.4),20,up=True,why='PL-H48, M4 x 10, in the threads of the hub')
+    ref(p,'p04','finished'); p.fin()
+def p05():
+    p=Piece('PL-P05',PRT+' · on the rod 111: stops the tilt before the tip of the rod reaches the tripod'); h=p.cote('length',16.3,'Length. It sets the stop of the altitude'); p.pad('sleeve',XY(),[rond(13),rond(6.8)],h,why='Between the nut under the bar and the yoke, with one washer PL-H11 on top'); ref(p,'p05','finished'); p.fin()
+lance([b01,b02,b03,b04,b05,b06,b07,p04,p05])

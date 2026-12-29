@@ -9,7 +9,8 @@ The Power kit and the Saddle kit are part of the sealed body: kits() lists what 
 SB-06 (electronics panel), SB-07 (seal carrier) and SB-08 (shaft plug) of the first issue are gone."""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 _done=os.environ.get('KIT_DONE'); os.environ['KIT_DONE']='1'
-from kit_weather import *
+from kitlib import *
+import struct, MeshPart
 if _done is None: del os.environ['KIT_DONE']
 OUT=os.environ.get('SB_OUT')
 X0,X1=-54.0,67.0; YR,YD=52.0,56.0; H=129.0; T=10.0; TR=12.0; R=5.0      # outside of the body in X; half width of the ring, of the doors; height; thickness of the ring plates, of the rear plate; metal left behind the rebates, 5 at both ends

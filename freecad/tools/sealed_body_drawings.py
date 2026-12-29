@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Workshop drawings of the seven metal parts of HEMY v2.1, read from the published STEP files: SB-01 to SB-05, SB-10, SB-11.
-They use the drawing engine of the Polar Base Light, as kit_drawings.py. Needs build123d 0.13.0.   python sealed_body_drawings.py [SB-01 ...]   (HEMY_DRAWINGS = other output folder)
+They use the drawing engine of the Polar Base, as kit_drawings.py. Needs build123d 0.13.0.   python sealed_body_drawings.py [SB-01 ...]   (HEMY_DRAWINGS = other output folder)
 Places and sizes of the holes come from the STEP file. Only the threads and their useful depths are written here (ROWS), because a STEP file does not hold them; sealed_body_quote.py compares them with the native files.
 The run stops when a hole of the part is in no row, when a row finds another number of holes than written, or when a dimension does not lie on the part. Never built, never tested."""
 import math, os, sys

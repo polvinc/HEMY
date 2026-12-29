@@ -1,4 +1,4 @@
-"""Flange of HEMY v2.1, SB-11, 22 thick, the printed ring SB-30 round it, and the printed housing SB-13 that hangs under them: 12 V inlet XT60, 4-contact connector of the Polar Base Light (GX12-4) and its 3 A fuse.
+"""Flange of HEMY v2.1, SB-11, 22 thick, the printed ring SB-30 round it, and the printed housing SB-13 that hangs under them: 12 V inlet XT60, 4-contact connector of the Polar Base (GX12-4) and its 3 A fuse.
 PIECE=bride | anneau | logement   T=100 fc.sh sealed_body_flange.py     Study: drawn and checked in 3D, never built, never tested.
 Axes of the three parts: z = 0 is the face against the output ring of the RA reducer, +z goes to the foot. sealed_body.py (PLACE) puts them on the mount: x_mount = -x, y_mount = y, z_mount = -8.5 - z.
 The outlines below are written with x as on the mount, then M() turns x over.
@@ -8,8 +8,8 @@ What is gone since the first sealed flange (26 thick): the fuse F3 and its box (
 Why the ring is printed: a metal plate of 111 across went to a manual quote. The metal disc is now 87 across; what carries nothing, the roof of the housing and the screen in front of the V-ring, is SB-30."""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 _done=os.environ.get('KIT_DONE'); os.environ['KIT_DONE']='1'
-import kitlib, kit_weather, codes
-from kitlib import *; from kit_weather import entete
+import kitlib, codes
+from kitlib import *
 if _done is None: del os.environ['KIT_DONE']
 OUT=os.environ.get('SB_OUT') or os.environ.get('OUT')
 # ---- the flange
@@ -29,7 +29,7 @@ HOLD=[(46.0*math.cos(math.radians(a)),46.0*math.sin(math.radians(a))) for a in(-
 VIS=[(-14.5,50.6),(-47.0,23.8)]                                         # two M3x10 of the housing, in threads of the ring SB-30, outside the metal disc
 # ---- the inlet housing
 XF,YC,AXE,CADRE=4.0,38.4,11.2,2.5                                       # CADRE: the front of the housing stands so far in front of the inlet, round the plug. XT60: its front plane, its axis (y, z). The metal of the flange is 0.15 above its flange
-GX,GY,GZ,GA,GB=-39.75,10.0,13.1,3.0,5.0                                   # GX12-4: centre of the outside face of its wall. It looks to -y (east on the Polar Base Light), 5 deg away from the foot of the flange and 3 deg toward the foot face: the straight plug lies between the plate and the foot face, inside a radius of 50. Its wall is 4 thick
+GX,GY,GZ,GA,GB=-39.75,10.0,13.1,3.0,5.0                                   # GX12-4: centre of the outside face of its wall. It looks to -y (east on the Polar Base), 5 deg away from the foot of the flange and 3 deg toward the foot face: the straight plug lies between the plate and the foot face, inside a radius of 50. Its wall is 4 thick
 FA,FD,FF,FZ=126.0,53.0,57.7,9.7                                          # fuse holder Keystone 3568 (16.0 x 6.73 x 7.37): direction in which the fuse comes out, distance from the RA axis to the front of the holder and to the front face of the housing, middle
 BAS,SOL=21.7,19.4                                                       # underside of the housing, 0.3 above the foot face, and its floor
 def M(s):
@@ -78,11 +78,11 @@ def bride():
     # from the foot side
     p.cut('groove for the wires',XY(e),M(RAINURE),e-FIL,why='7.2 wide: 1.25 of metal beside the thread of the nearby M5. One straight slot, open at the flat')
     p.cut('well of the wires',XY(e),rond(PUITS),e-REC,why='THE ONLY HOLE through the sealed part of the flange. The soldered MR30 plug (11.9) passes from below. Closed by the foot of the tube on a film of sealant, and by a plug of silicone round the wires')
-    p.trous('eight M5 of the Vixen plate',XY(e),ici(PW_M5),filet='M5',h=8,filet_h=6.5,fond='Angled',why='Same places as PW-01, blind: 1.2 of metal stays, no water toward the reducer. Screws go in 6 at most: M5x12 with a washer of 1, or the M5x20 of the Polar Base Light')
+    p.trous('eight M5 of the Vixen plate',XY(e),ici(PW_M5),filet='M5',h=8,filet_h=6.5,fond='Angled',why='Same places as PW-01, blind: 1.2 of metal stays, no water toward the reducer. Screws go in 6 at most: M5x12 with a washer of 1, or the M5x20 of the Polar Base')
     A=[(round(27*math.cos(math.radians(a)),6),round(27*math.sin(math.radians(a)),6)) for a in PW_M3]
     p.trous('twelve M3x30 screws of the reducer',XY(e),ici(A),d=3.4,lamage=6.5,prof_lamage=e-SEAT_M3,why='The 12 screws of v2.0, at the same places')
     p.trous('three M6 for a head or a wedge',XY(e),ici(PW_M6),filet='M6',h=10.5,filet_h=8.5,fond='Angled',why='As PW-01, on a 38 mm square')
-    p.trous('M6 for the Polar Base Light',XY(e),ici(PW_M6_PL),filet='M6',h=7.8,filet_h=6.5,fond='Angled',why='As PW-01: rim screw PL-H35, which goes in 6')
+    p.trous('M6 for the Polar Base',XY(e),ici(PW_M6_PL),filet='M6',h=7.8,filet_h=6.5,fond='Angled',why='As PW-01: rim screw PL-H35, which goes in 6')
     p.chanfrein('entry of the V-ring',lambda sh:[f'Edge{i}' for i,q in enumerate(sh.Edges,1) if not q.Degenerated and type(q.Curve).__name__=='Circle' and abs(q.Curve.Radius-SEAT/2)<1e-4 and abs(q.Curve.Center.z+LOW)<1e-4],.5,1)
     livre(p,'SB-11',2.70)
 
@@ -106,7 +106,7 @@ def dedans():
     """inside of the housing, under the metal plate everywhere: inlet, fuse, wires behind the GX12"""
     q=uni(poly([(XF-7.4,24),(XF-7.4,46.35),(-8.5,46.35),(-9.5,45.9),(-12.5,45.9),FU(-8.2,48),(-21.5,24)]),FP([(-8.2,37.5),(-8.2,FD+.1),(8.2,FD+.1),(8.2,40),(4,33),(-6,30)]),poly([(-19,24),(-19,34),FU(7.9,46),(-41.9,29),(-41.9,18.72),(-32.34,17.89),(-30,19.5)])); return (q&rond(2*(GROW-.6)))-pied(1.5)
 def logement():
-    p=Piece('SB-13','Printed SLS PA12, one piece, open toward the ring SB-30 and the disc of the flange SB-11 that close it · carries the 12 V inlet XT60, the connector GX12-4 of the Polar Base Light and its 3 A fuse')
+    p=Piece('SB-13','Printed SLS PA12, one piece, open toward the ring SB-30 and the disc of the flange SB-11 that close it · carries the 12 V inlet XT60, the connector GX12-4 of the Polar Base and its 3 A fuse')
     a,b=math.radians(GA),math.radians(GB); H=BAS-ROOF; n=(math.sin(b)*math.cos(a),-math.cos(b)*math.cos(a),math.sin(a))
     DEV=lambda s:PL((-GX+s*n[0],GY+s*n[1],GZ+s*n[2]),n,(-math.cos(b),-math.sin(b),0))        # planes across the axis of the GX12, s from the outside face of its wall. Upward in the sketch = toward the plate
     p.pad('block',XY(ROOF),M(dehors()),H,why='Lies under the ring SB-30 and the disc of the flange, against the flat side of its foot')
@@ -144,9 +144,9 @@ def bought():
     fil=[Part.makeCylinder(.6,17.1,V(x,y,-14.1)) for x in(-1.6,1.6) for y in(-1.6,1.6)]; hexa=Part.Face(Part.makePolygon([V(15/math.sqrt(3)*math.cos(math.radians(60*i)),15/math.sqrt(3)*math.sin(math.radians(60*i)),-7.2) for i in range(7)])).extrude(V(0,0,2.5)).cut(cy(6,-9,0))
     sock=cy(6.5,1.5,6.5).fuse([cy(7.5,0,1.5),cy(6,-9.1,0)]).cut(cy(4.65,-4,7)).fuse(cy(4.6,-9.1,-6)).removeSplitter()
     add('SB GX12-4 socket',Part.makeCompound([sock,hexa,cy(7.4,-4.7,-4).cut(cy(6.1,-9,0))]+fil),'Male pins, on the housing SB-13, with its nut and lock washer. 1 = +12 V after the 3 A fuse, 2 = ground, 3 = TXD, 4 = RXD',(.7,.71,.73),p=ax)
-    add('SB GX12-4 plug',cy(7.75,2,8.5).fuse([cy(5.75,8.5,26),cy(5.9,26,32.5)]).cut(cy(6.5,0,7)).removeSplitter(),'On the cable of the Polar Base Light, 5 thick at most. Screw ring: it cannot fall out',(.7,.71,.73),p=ax)
+    add('SB GX12-4 plug',cy(7.75,2,8.5).fuse([cy(5.75,8.5,26),cy(5.9,26,32.5)]).cut(cy(6.5,0,7)).removeSplitter(),'On the cable of the Polar Base, 5 thick at most. Screw ring: it cannot fall out',(.7,.71,.73),p=ax)
     add('SB Fuse holder MINI',Part.makeBox(16,7.37,6.73,V(-8,0,-3.365)).fuse([Part.makeBox(1,2.79,.6,V(x-.5,7.37,y-.3)) for x in(-4.95,4.95) for y in(-1.7,1.7)]).removeSplitter(),'Keystone 3568, as on the fuse board. In the housing SB-13',(.16,.16,.17),p=hold)
-    add('SB Fuse MINI 3 A',Part.makeBox(10.9,8.8,3.8,V(-5.45,-8.8,-1.9)),'Only for the Polar Base Light. It comes out away from the RA axis, toward +Y and -X, nothing to open',(.59,.24,.67),p=hold)
+    add('SB Fuse MINI 3 A',Part.makeBox(10.9,8.8,3.8,V(-5.45,-8.8,-1.9)),'Only for the Polar Base. It comes out away from the RA axis, toward +Y and -X, nothing to open',(.59,.24,.67),p=hold)
     add('SB Screw M3x10 button head',cy(1.5,0,10).fuse(cy(2.85,-1.65,0)).removeSplitter(),'2 pieces: housing SB-13 under the ring SB-30, 4 of thread in the nylon',(.7,.71,.73),pl=[App.Placement(V(x,y,-19.5),App.Rotation()) for x,y in VIS])
     add('SB Screw M3x5 button head - flange ring',cy(1.5,0,5).fuse(cy(2.85,-1.65,0)).removeSplitter(),'A2. 3 pieces, from below, through the large washers into the ring SB-30: 4.2 of thread in the nylon, the tip stops 0.8 under its face',(.7,.71,.73),pl=[App.Placement(V(x,y,-8.5-ROOF-.8),App.Rotation()) for x,y in HOLD])
     add('SB Washer 9 x 0.8',cy(4.5,0,.8).cut(cy(1.6,-1,2)),'A2, 3.2 x 9 x 0.8, DIN 9021. 3 pieces, under the ring SB-30 and 2.0 over the edge of the metal disc of SB-11: the ring cannot rise',(.75,.76,.78),pl=[App.Placement(V(x,y,-8.5-ROOF-.8),App.Rotation()) for x,y in HOLD]); return L

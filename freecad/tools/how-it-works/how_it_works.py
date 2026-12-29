@@ -1,5 +1,5 @@
 """Two short picture documents, for readers who do not know mechanics:
-how-it-works.pdf = the mount v2.0 alone, which has been built. upgrades-in-pictures.pdf = its upgrades, which have not. They are never mixed.
+how-it-works.pdf = the mount v2.0 alone, which has been built. The web pictures of the kits are made here too.
 python3 how_it_works.py <folder of the pictures> <folder for the results>  ->  the two PDF files, and the pictures for the web pages. See README.md."""
 import math, os, random, sys, numpy as np
 sys.dont_write_bytecode=True
@@ -104,54 +104,20 @@ def inside():
     for n,t in(('A','machined in metal'),('B','3D printed'),('C','bought'),('PCB','electronic boards')): p.text(x,28,n,12.5,TONE(n),'b'); x+=width(n,12.5,'b')+1.5; x+=p.text(x,28,t,12.5,GREY)+6
     print('  exploded view, price of the labels:',round(numbered(p,'v2-exploded',f,[(WHERE.get(n,'/'+n+' '),n,t,TONE(n)) for n,t in V2],MARGIN,W-MARGIN-43,34,195,43),1))
     p.text(MARGIN,201,'Drawn standing up; in use, it is tilted. ×2: two in the mount, but only one has its number here. Screws, spacers and cables are not shown. Optional: C19, C21, PCB07, PCB08.',10.2,GREY)
-# ------------------------------------------------------------------ 7 the kits
-CARDS=[('Power','flange and fuses','kit-power','The power socket of v2.0 is small, and nothing protects the electronics at the inlet.','A new metal flange, a stronger socket and three fuses. The wires go through a fixed tube.','Alone or with the others'),
- ('Saddle','12 V and USB-C sockets','kit-saddle','There is only one 12 V socket for the camera and the accessories, and some wires rub.','A longer saddle, with three 12 V sockets and one USB-C socket.','Best with the Power kit'),
- ('Quiet','less noise','kit-quiet','The mount whistles when it moves fast from one target to another.','Free settings: the whistle should stop, but the mount is slower (1.25° per second, not 2°). Options: another motor, and a sheet that damps the noise.','Alone or with the others'),
- ('Homing','back to the start','kit-homing','When you switch on, you set the start position by eye.','One small light sensor on each axis: the mount finds this position by itself.','**Needs the Power and Saddle kits**'),
- ('Counterweight','less effort','kit-counterweight','The telescope hangs on one side: the motor and the brake must hold it.','A weight on the other side, like on a seesaw, 5 kg at most. Well set, it cuts the effort on RA by about half.','Check that it does not touch the base')]
-def kits():
-    p=Page(d,'Five kits, each for one problem','You keep your v2.0 mount and change only a few parts. Take only the kits that you need.',top=22); band(p,2); w,h=(W-2*MARGIN-8)/3,77
-    for i in range(6):
-        x,y=MARGIN+i%3*(w+4),35+i//3*(h+3.4)
-        if i<5:
-            k,t,im,a,b,q=CARDS[i]; c=KIT[k]; p.rect(x,y,w,h,WHITE,LINE,.35); p.rect(x,y,w,11,light(c,.86)); u=p.text(x+4,y+7.6,k,14,c,'b'); p.text(x+4+u+3,y+7.6,t,11.5); p.image(im,x+2,y+13,37,53); xx=x+41; l=w-43.5
-            p.text(xx,y+17,'The problem',9.8,c,'b'); yy=p.para(xx,y+21.4,l,a,10.3,step=1.2); p.text(xx,yy+2.2,'The solution',9.8,c,'b'); p.para(xx,yy+6.6,l,b,10.3,step=1.2); p.line([(x+4,y+h-9),(x+w-4,y+h-9)],LINE,.3); p.para(x+4,y+h-3.4,w-8,q,10.5,c)
-        else:
-            p.rect(x,y,w,h,WHITE,LINE,.35); p.rect(x,y,w,11,PALE); p.text(x+4,y+7.6,'All five: in which order?',14,INK,'b'); p.image('all-kits',x+3,y+12.5,w-6,28); yy=y+46
-            for n,(t,c) in enumerate(((' **Quiet**: the settings. Free, you can go back',KIT['Quiet']),('**Power** and **Saddle**, on the same day',KIT['Power']),('**Homing**',KIT['Homing']),('**Counterweight**, last',KIT['Counterweight']))): p.number(x+6.4,yy-1.3,n+1,c,2.5); p.para(x+11,yy,w-13,t.strip(),10.5); yy+=6
-            p.para(x+4,yy+.2,w-7,'The RA motor of the Quiet kit, if you want it: before the Power kit, or on the same day.',9.4,GREY,step=1.2)
-    p.para(MARGIN,200.4,W-2*MARGIN,'**No kit lets you carry a heavier telescope** (limit: page 3), not even the counterweight. All of them are calculated, none has been built or tested.',11.2,RED)
-# ------------------------------------------------------------------ 8 the Polar Base Light. It is not in FreeCAD: its pictures come from its own folder
-LIGHT_BASE=os.path.abspath(HERE+'/../../../polar-base/pictures')+'/'
-def light_base():
-    p=Page(d,'The Polar Base Light: two wheels, two screws','It goes between the tripod and the mount, and aims the RA axis at the celestial pole.',top=22); band(p,2); c=KIT['Base']
-    def picture(name,x,y,w,h): p.p.insert_image(fitz.Rect(x*MM,y*MM,(x+w)*MM,(y+h)*MM),filename=LIGHT_BASE+name+'.png')
-    picture('overview',MARGIN,36,146,110); picture('on-the-mount',MARGIN,148,60,46)
-    x=172; w=W-MARGIN-x; y=44
-    for t,s in (('Latitude','You turn one wheel. It is the nut of a threaded rod that tilts the mount, from 30.5 to 60.5°. One turn is 44 to 50 arcmin.'),
-                ('Azimuth','You turn the other wheel. Its screw turns the mount by 6° at most to each side. One turn is 99 arcmin.'),
-                ('It stays in place','Springs press the parts together all the time. There is nothing to lock when the alignment is good.'),
-                ('Small and light','1.08 kg, about 12 x 12 x 12 cm. Seven parts from a machining shop, without any tight fit. The rest is bought in shops.'),
-                ('With motors, if you want','Two small motors with toothed belts turn the same two wheels, from 40 to 50° of latitude. KStars or N.I.N.A. then does the alignment.')):
-        p.text(x,y,t,14,c,'b'); y=p.para(x,y+6.2,w,s,11.8)+5.5
-    p.para(80,160,84,'The base under the mount v2.0. The telescope is not drawn. You take the Vixen plate off, and nothing else.',10.5,GREY)
-    p.text(MARGIN,200.4,'All these figures are calculated. The guide of the base says how it is made, what it costs and what is still open.',10.6,INK,'b')
-# ------------------------------------------------------------------ last page, one for each document
+# ------------------------------------------------------------------ last page
 WEIGHT='**The weight** of the telescope and its accessories%s: **10.7 kg at most at 48° of latitude, 9.8 kg at 43°, 8.2 kg at 30°, 7.5 kg at 20°.** It is a calculation, for a centre of gravity 20 cm from the saddle at most. Keep to it until your own mount has passed the brake test, without a telescope: step 18 of the assembly guide. After that, see the table in "Before you order".%s'
 HAND='**A hand on the telescope** when you switch off, and from switch-on until the mount tracks. DEC has no brake, and the RA brake opens for a moment at switch-on.'
 FIXED='**The telescope well fixed:** tighten both knobs of the saddle, and put a stop screw at each end of the bar of the telescope.'
 TRIPOD='**A wide and heavy tripod.** The telescope hangs on one side: a light tripod can tip over.'
 WORDS={'RA':'**RA** (right ascension): the axis that points at the pole and follows the stars.','DEC':'**DEC** (declination): the axis that carries the telescope.','pole':'**Celestial pole**: the point of the sky that does not move.','tracking':'**Tracking**: to turn slowly, to follow a star.',
  'latitude':'**Latitude**: from 0° at the equator to 90° at the poles.','azimuth':'**Azimuth**: the direction on the horizon, to the left or to the right.','altaz':'**Alt/az base**: the support that tilts and turns the whole mount.','flange':'**Flange**: the round part that joins the mount to its base.','saddle':'**Saddle**: the part that holds the bar fixed under the telescope.','reducer':'**Reducer**: it makes the rotation slower and stronger.',
- 'home':'**Home position**: the start position: telescope above the mount, pointing at the pole.','kit':'**Kit**: a set of parts that changes or adds something to the mount.','base':'**Polar Base Light**: an alt/az base made for HEMY v2.0.'}
+ 'home':'**Home position**: the start position: telescope above the mount, pointing at the pole.'}
 def before(rules,words,part):
     p=Page(d,'Before you start',top=22 if part==2 else 20); band(p,part); w=143; y0=32 if part==2 else 28
     p.box(MARGIN,y0,w,'Never forget',rules,RED,12.6,6); x=MARGIN+w+8; p.text(x,y0+8.8,'Words to know',15,BLUE,'b'); y=y0+17.5
     for k in words: y=p.para(x,y,W-MARGIN-x,WORDS[k],12.4,step=1.24)+2.9
     p.text(MARGIN,200,'To go further: the guides, the order pages, the drawings and the 3D models are at github.com/polvinc/HEMY',11,GREY)
 def last_mount(): before([WEIGHT%('',''),HAND,FIXED,TRIPOD,'**12 V only, never 24 V,** plus in the centre of the plug, with a 5 A fuse on the cable. Check plus and minus first: the mount has no protection if they are swapped.'],('RA','DEC','pole','tracking','latitude','altaz','flange','saddle','reducer','home'),1)
-def last_upgrades(): before(['**None of this has been built.** Have the 12 V wiring and the parts that carry the load checked by a qualified person, before you make them and before you use them.',WEIGHT%(' (do not count the counterweight)',' **No upgrade raises this limit.**'),HAND,FIXED,'**The counterweight first, then the telescope.** To take them off, the telescope first.',TRIPOD,'**12 V, with the fuses of the guide. With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply.'],('kit','base','RA','DEC','latitude','azimuth','flange','saddle','home'),2)
 # ------------------------------------------------------------------ pictures for the web pages: white background, short labels at most
 def few_colours(s):
     """256 colours, mixed point by point: no bands in the shadows. White stays really white, or the picture would show as a grey box on a web page"""
@@ -170,7 +136,7 @@ def drawn(name,size,draw,**k):
     """a picture with lines and labels: drawn on a page of its own"""
     t=fitz.open(); p=Page(t,size=size); draw(p); x=p.p.get_pixmap(dpi=int(1.32*k.get('wide',1600)/size[0]*25.4),alpha=False); save(Image.frombytes('RGB',(x.width,x.height),x.samples),name,**k)
 def web():
-    for n in('v2-telescope','v2-front','kit-power','kit-saddle','kit-quiet','kit-homing','kit-counterweight','all-kits'): save(layout.picture(n)[0],n,high=1500)
+    for n in('v2-telescope','v2-front','kit-power','kit-saddle','kit-quiet','kit-homing'): save(layout.picture(n)[0],n,high=1500)
     for n in('inlet-fuse','fuse-board','saddle'): save(layout.picture('page-'+n)[0],n,wide=1280,high=1280)      # upgrades/power/pictures and upgrades/saddle/pictures
     F=[layout.picture('page-base-flange-'+k)[0].convert('RGB') for k in 'abcd']; F=[f.resize((round(f.width*1000/max(f.size)),round(f.height*1000/max(f.size)))) for f in F]; O=Image.new('RGB',(2100,2100),'white')      # four sides in one picture
     for i,f in enumerate(F): O.paste(f,(i%2*1050+(1050-f.width)//2,i//2*1050+(1050-f.height)//2))
@@ -187,8 +153,7 @@ def web():
     drawn('v2-drive',(200,106),parts_of_drive,wide=1400)
     def parts_of_mount(p): f=p.image('v2-exploded',22,4,186,166); numbered(p,'v2-exploded',f,[(WHERE.get(n,'/'+n+' '),n,'',TONE(n)) for n,t in V2],0,212,6,170,18,14,8.2)
     drawn('v2-exploded',(230,176),parts_of_mount)
-DOCS=(('how-it-works','HEMY · How it works','The mount HEMY v2.0: its movements and its parts',((title,'HEMY at a glance'),(sky,'The sky turns'),(three,'Three blocks, two movements'),(two_axes,'Two axes, two motors'),(drive,'From the motor to the telescope'),(inside,'Inside the mount'),(last_mount,'Before you start'))),
-      ('upgrades-in-pictures','HEMY · The upgrades, never built','The five kits and the Polar Base Light: designed and calculated, never built or tested',((kits,'Five kits'),(light_base,'The Polar Base Light: two wheels, two screws'),(last_upgrades,'Before you start'))))
+DOCS=(('how-it-works','HEMY · How it works','The mount HEMY v2.0: its movements and its parts',((title,'HEMY at a glance'),(sky,'The sky turns'),(three,'Three blocks, two movements'),(two_axes,'Two axes, two motors'),(drive,'From the motor to the telescope'),(inside,'Inside the mount'),(last_mount,'Before you start'))),)
 if __name__=='__main__':
     only=os.environ.get('ONLY','')      # ONLY=web: the web pictures alone. ONLY=how-it-works: one document alone
     for name,foot,subject,pages in DOCS:

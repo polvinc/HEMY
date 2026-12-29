@@ -12,7 +12,7 @@ def bride():
     e=p.cote('thickness',22,'Thickness of the part'); c=p.cote('centring',45.1,'Centring on the reducer, as on v2.0'); y=p.cote('socket_y',37,'Distance from the inlet to the axis'); f=p.cote('pockets',17,'Depth of all the pockets, of the arm and of the lug'); rec=11.5; bas=PL((0,0,-22),(0,0,-1),(1,0,0))
     p.pad('disc',XY(),rond(64),e,down=True,why='Same height as before: 10.5 mm of metal under the recess for the reducer')
     p.pad('inlet housing',XY(),poly([(-32,0),(FRONT,0),(FRONT,LOBE_FIN),(-32,LOBE_FIN)],[0,0,2.5,LOBE_R]),e,down=True,why='Same top and same underside as the disc: one outline, milled once. Outside Ø64 nothing rests on it: 5.5 mm of air up to the mount')
-    p.pad('arm for the cable',XY(),poly([(8,15),(28,11),(23.2,31),(22.9,y+10),(13.9,y+10)],[0,0,10,4.4,4.4]),e,down=True,why='A cable tie holds the cable on it: the inlet does not take the load. It stays 0.6 mm away from the west cheek of the Polar Base Light')
+    p.pad('arm for the cable',XY(),poly([(8,15),(28,11),(23.2,31),(22.9,y+10),(13.9,y+10)],[0,0,10,4.4,4.4]),e,down=True,why='A cable tie holds the cable on it: the inlet does not take the load. It stays 0.6 mm away from the west cheek of the Polar Base')
     p.pad('lug for the fuse box',XY(),poly([(-46.8,7.4),(-24,7.4),(-24,23.5),(-46.8,23.5)],[5.5,0,0,5.5]),e,down=True,why='It carries the whole box: a hand under the box pushes on metal. One screw from above, no more threads in the side of the flange')
     ext=lambda m:abs(m.z+11)<.1 and math.hypot(m.x,m.y)>31.9
     coin=lambda q:type(q.Surface).__name__=='Plane' and mur(q)
@@ -35,7 +35,7 @@ def bride():
     A=[18,36,144,162,198,216,234,252,288,306,324,342]
     p.trous('twelve M3x30 screws of the reducer',bas,[(round(27*math.cos(math.radians(a)),6),round(-27*math.sin(math.radians(a)),6)) for a in A],d=3.4,lamage=6.5,prof_lamage=e-12.8,why='The 12 screws of v2.0, at the same places. Their heads are the only reason to turn the part over')
     p.trous('three M6 for a head or a wedge',bas,[(26.87,0),(0,26.87),(-26.87,0)],filet='M6',h=10,filet_h=8.5,fond='Angled',why='On a 38 mm square. No fourth one: only 5 mm of metal is left under the bay')
-    p.trous('M6 for the Polar Base Light',bas,[(13,-19.5)],filet='M6',h=8,filet_h=7,fond='Angled',why='Second rim screw PL-H35, which goes in 6 mm')
+    p.trous('M6 for the Polar Base',bas,[(13,-19.5)],filet='M6',h=8,filet_h=7,fond='Angled',why='Second rim screw PL-H35, which goes in 6 mm')
     p.fin()
 
 def passe_cable():

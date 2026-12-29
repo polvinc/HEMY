@@ -10,7 +10,7 @@ SIDE={}
 def calm(n=8):
     for _ in range(n): QtCore.QCoreApplication.processEvents(QtCore.QEventLoop.AllEvents,20)
 log=open(os.environ.get('IMGLOG','/tmp/thumbnails.log'),'w')
-def dossier(c): d=codes.dossier(c); return OUT+('mount' if d=='mount' else 'upgrades/'+d)+'/pictures/parts/'
+def dossier(c): d=codes.dossier(c); return OUT+{'mount':'hemy-v2.0','polar-base':'polar-base','sealed-body':'hemy-v2.1'}.get(d,'upgrades/'+d)+'/pictures/parts/'
 def colour(c):
     return PRINT if c[0]=='B' or c.startswith('HM-') or c in('PW-02','PW-03','PW-04','PW-05','PW-06','PW-07','PW-08','PW-09','PW-10','PW-11','PW-12','SD-03','SD-04','SD-05','SD-06') else METAL
 def go():

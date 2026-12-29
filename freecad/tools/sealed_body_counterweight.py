@@ -1,4 +1,4 @@
-"""HEMY v2.1, sealed body: SB-28, support of the counterweight bar, on the four blind M6 of the rear plate SB-04. It takes the place of the plate CW-01 of the Counterweight kit.
+"""HEMY v2.1, sealed body: SB-28, support of the counterweight bar, on the four blind M6 of the rear plate SB-04.
 T=100 fc.sh sealed_body_counterweight.py     Study: drawn and checked in 3D, calculated, never built, never tested.     SB_OUT=<folder> writes there instead of the repository, for a trial.
 Axes of the part: Z = away from the body, 0 on the rear plate; X and Y = Y and Z of the mount; origin on the axis of the bar (z = 60 on the mount, 10 lower than the DEC axis).
 From the kit, unchanged: bar of 20 x 230 with its stud M12 x 1.75, weight of 5 kg at most, the two collars DIN 705 A20 (the outer one is the safety stop), label, rules of use.
@@ -7,7 +7,7 @@ Rule of the kit, unchanged: the counterweight does not raise the weight allowed.
 bought() and kit(): the four new screws, and the parts of the kit at their place, in the form of achetes() and kits() of sealed_body.py."""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 _done=os.environ.get('KIT_DONE'); os.environ['KIT_DONE']='1'
-from kitlib import *; from kit_weather import entete
+from kitlib import *
 if _done is None: del os.environ['KIT_DONE']
 OUT=os.environ.get('SB_OUT')
 X1,ZB=67.0,60.0                                                          # on the mount: outside face of SB-04 (x), axis of the bar (z). X1 of sealed_body.py, middle of its CW
@@ -25,7 +25,7 @@ def support():
     p.cut('hollow in the back',XY(),rect(RW,HT+2),REL,up=True,why='The part rests only on two pads of 17 x 54, over the two thick sides of SB-04, never on the 3 of metal behind the board. Open at both ends: water runs out')
     p.trous('M12 x 1.75 - bar',XY(t),[(0,0)],filet='M12',why='Through: no flat bottom to cut, and a stud of 10 to 15 never reaches SB-04. 13 of full thread')
     p.trous('four screws M6x16',XY(s),[(i*AX,j*AY) for i in(-1,1) for j in(-1,1)],d=6.4,why='6.4 and not 6.6: 1.3 of metal stays beside the hole')
-    p.chanfrein('entry of the M12',lambda sh:[f'Edge{i}' for i,q in enumerate(sh.Edges,1) if type(q.Curve).__name__=='Circle' and abs(q.Curve.Radius-5.1)<.15 and abs(q.BoundBox.ZMax-T)<1e-4 and abs(q.BoundBox.ZMin-T)<1e-4],1.4,1,why='As CW-01')
+    p.chanfrein('entry of the M12',lambda sh:[f'Edge{i}' for i,q in enumerate(sh.Edges,1) if type(q.Curve).__name__=='Circle' and abs(q.Curve.Radius-5.1)<.15 and abs(q.BoundBox.ZMax-T)<1e-4 and abs(q.BoundBox.ZMin-T)<1e-4],1.4,1,why='Four M6 of the rear plate, 72 x 45')
     p.chanfrein('exit of the M12',lambda sh:[f'Edge{i}' for i,q in enumerate(sh.Edges,1) if type(q.Curve).__name__=='Circle' and abs(q.Curve.Radius-5.1)<.15 and abs(q.BoundBox.ZMax-REL)<1e-4 and abs(q.BoundBox.ZMin-REL)<1e-4],.5,1)
     p.chanfrein('edge of the band',entre(plan('z',t),mur,lambda m:max(abs(m.x)-W/2,abs(m.y)-BAR/2)>-.01),.3,4,why='The other outside edges have none: 1.3 of metal beside the holes must stay. Broken by hand, 0.1')
     s0=p.body.Shape.copy()
@@ -43,7 +43,7 @@ def bought():
     s=Part.makeCylinder(3,16,V(0,0,-16)).fuse(Part.makeCylinder(5,6)).removeSplitter().cut(Part.Face(Part.makePolygon([V(5/math.sqrt(3)*math.cos(math.radians(60*i)),5/math.sqrt(3)*math.sin(math.radians(60*i)),3) for i in range(7)])).extrude(V(0,0,4)))
     return [('SB Screw M6x16 socket head',s,'ISO 4762, A2-70. 4 pieces: support SB-28 of the counterweight on SB-04. 4 N.m, medium threadlocker. No washer: 6.5 in the 7 of thread, a longer or a shorter screw does not fit',(.75,.76,.78),[('body',PLACE*App.Placement(V(i*AX,j*AY,TS),App.Rotation())) for i in(1,-1) for j in(1,-1)])]
 def kit(centre=180.0,width=40.0):
-    """parts of the Counterweight kit: {key of monture.py: [places on the mount]}. centre = middle of the weight from the face of SB-28; width = of the weight drawn in the library"""
+    """bar, weight and collars: {key of monture.py: [places on the mount]}. centre = middle of the weight from the face of SB-28; width = of the weight drawn in the library"""
     M=lambda *r:App.Placement(App.Matrix(*r,0,0,0,1)); x=X1+T; a,b=x+centre-width/2,x+centre+width/2
     return {'barre':[M(0,0,1,x, 1,0,0,0, 0,1,0,ZB)],'poids':[M(0,0,1,x+centre, -1,0,0,0, 0,-1,0,ZB)],'bague':[M(0,0,1,a-14, 0,-1,0,0, 1,0,0,ZB),M(0,0,1,b, 0,-1,0,0, 1,0,0,ZB)]}
 if __name__=='__main__' or not os.environ.get('KIT_DONE'): lance([support])

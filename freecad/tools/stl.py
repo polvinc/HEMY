@@ -1,5 +1,5 @@
 """STL files of the printed parts, laid on the bed as they must be printed. fc.sh stl.py. OUT=<root of the repository>, PARTS=PW-|B0 limits the numbers.
-The Polar Base Light has its own script: polar-base/cad/export.py."""
+The Polar Base has its own script: polar-base/cad/export.py."""
 import sys,os,math,struct; sys.stdout.reconfigure(encoding='utf-8'); sys.dont_write_bytecode=True; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); import FreeCAD as App, Part, MeshPart, codes; V=App.Vector
 OUT=os.environ.get('OUT',os.path.dirname(os.path.dirname(H)))+'/'
 # side of the part (in its own axes) that goes on the bed. SLS and MJF: the side does not matter

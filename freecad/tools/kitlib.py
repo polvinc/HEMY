@@ -1,6 +1,6 @@
 """Small language to write the parts of the kits as native FreeCAD features: constrained sketches, pads, pockets, holes, fillets.
 Every feature gets a clear French name, its reason in the "Description" column, and the main dimensions live in the table "Cotes".
-Used by kit_power.py, kit_saddle.py, kit_homing.py, kit_counterweight.py, base_light.py. The result is compared with the published STEP file."""
+Used by kit_power.py, kit_saddle.py, kit_homing.py, polar_base.py and sealed_body*.py. The result is compared with the published STEP file."""
 import math, os, re, sys, traceback; import codes
 import FreeCAD as App, Part, Sketcher
 V=App.Vector; C=Sketcher.Constraint; EPS=1e-6
@@ -357,6 +357,30 @@ class Piece:
         if os.environ.get('LOGS'): print('   ',p.log)
         if save: os.makedirs(os.path.dirname(p.out),exist_ok=True); p.doc.saveAs(p.out)
         return p
+# ---- helpers of polar_base.py and of sealed_body*.py
+bte=lambda a,b,c,d,r=0:rect(round(b-a,6),round(d-c,6),(round((a+b)/2,6),round((c+d)/2,6)),r)      # rectangle given by its four sides
+def droites(ax,*xy):
+    """straight edges parallel to an axis, through the given points of the plane across it"""
+    def f(sh):
+        out=[]
+        for i,e in enumerate(sh.Edges,1):
+            if e.Curve.TypeId=='Part::GeomLine' and abs(abs(getattr(e.Curve.Direction,ax))-1)<1e-6:
+                c=e.CenterOfMass; q=tuple(getattr(c,a) for a in 'xyz' if a!=ax)
+                if any(math.dist(q,w)<2e-3 for w in xy): out.append(f'Edge{i}')
+        return out
+    return f
+def contour(ax,val,where=lambda m:True):
+    """edges that lie in the plane ax = val"""
+    def f(sh):
+        out=[]
+        for i,e in enumerate(sh.Edges,1):
+            if all(abs(getattr(q,ax)-float(val))<1e-4 for q in e.discretize(5)) and where(e.valueAt((e.FirstParameter+e.LastParameter)/2)): out.append(f'Edge{i}')
+        return out
+    return f
+def entete(f,nom):
+    """neutral header: no date, no name of a person or of a folder"""
+    t=open(f,encoding='utf-8').read(); t=re.sub(r"FILE_NAME\(.*?\);",f"FILE_NAME('{nom}.step','2000-01-01T00:00:00',('Author'),(\n    'Open CASCADE'),'Open CASCADE STEP processor','Open CASCADE','Unknown');",t,count=1,flags=re.S); open(f,'w',encoding='utf-8').write(t)
+
 def lance(parts):
     """run the functions of the list; PIECE=<part of the name> limits the list"""
     if os.environ.get('KIT_DONE'): return

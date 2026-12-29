@@ -8,7 +8,7 @@ C=dict(cube=(.80,.722,.349),chassis=(.56,.61,.68),plaque=(.80,.83,.87),mobile=(.
        v21=(.78,.13,.17),v21c=(.95,.50,.46),v22=(.13,.34,.72),v22c=(.47,.68,.95),v23=(.15,.60,.33),v23c=(.47,.80,.55),v25=(.46,.22,.66),v25c=(.74,.58,.88),v26=(.95,.68,.08),v26c=(.98,.84,.45),v27=(.03,.42,.46),v27c=(.42,.80,.80),bronze=(.80,.62,.36),connecteur=(.93,.76,.20),
        bleu=(.10,.32,.85),rouge=(.85,.08,.10),vert=(.10,.60,.22),jaune=(.98,.83,.05),blanc=(.95,.95,.93),gris=(.55,.56,.58),beige=(.80,.66,.45))  # last line: wires
 LEGENDE=[('Parts of v2.0',None),('Main frames A and B','chassis'),('Corner cubes','cube'),('Plates','plaque'),('Machined parts that move','mobile'),('3D prints','imprime'),('Reducers, bearings','acier'),('Motors','moteur'),('Brass spacers','laiton'),('Screws, nuts, washers','visserie'),('Electronic boards','carte'),
-         ('Kits (dark = metal, light = 3D printed)',None),('Power kit','v21'),('Saddle kit','v22'),('Quiet kit','v23'),('Homing kit','v25'),('Counterweight kit','v26'),('Polar Base Light','v27')]
+         ('Kits (dark = metal, light = 3D printed)',None),('Power kit','v21'),('Saddle kit','v22'),('Quiet kit','v23'),('Homing kit','v25'),('Counterweight of HEMY v2.1','v26'),('Polar Base','v27')]
 # ---- small matrix tools (3x4 rows)
 def M(o=(0,0,0),z=(0,0,1),x=(1,0,0)):
     n=math.sqrt(sum(c*c for c in z)); z=[c/n for c in z]; d=sum(a*b for a,b in zip(x,z)); x=[a-d*b for a,b in zip(x,z)]; n=math.sqrt(sum(c*c for c in x)); x=[c/n for c in x]
@@ -95,16 +95,17 @@ def kcomp(d):
 def dans(c,n): return c['id']==n[1:] if n[0]=='#' else any(q==n or (q.startswith(n+' ') and q[len(n)+1:].isdigit()) for q in c['path'])
 
 # ---- cables, made by cables.py from json/cables.json: (file, key) -> label
-CAB='parts/cables/Cables v2.0','parts/cables/Cables with the kits','parts/bought/Spring'
+CAB='parts/cables/Cables v2.0','parts/cables/Cables with the kits','parts/bought/Spring','parts/cables/Cables v2.1'
 _cb=json.load(open(ICI+'/json/cables.json')) if os.path.exists(ICI+'/json/cables.json') else {}
-CABLE={('20:' if f==CAB[0] else '2k:' if f==CAB[1] else '')+c['cle']:(f,c['cle'],c['label'],c['note']) for f,L in _cb.items() for c in L}
+_c21=json.load(open(ICI+'/json/cables-v2.1.json',encoding='utf-8')) if os.path.exists(ICI+'/json/cables-v2.1.json') else []      # HEMY v2.1 and the leads of the Polar Base, made by sealed_body_cables.py
+CABLE={('20:' if f==CAB[0] else '2k:' if f==CAB[1] else '')+c['cle']:(f,c['cle'],c['label'],c['note']) for f,L in _cb.items() for c in L}|{'21:'+c['key']:(CAB[3],'cable_'+c['key'],c['label'],c['note']) for c in _c21}
 def cab(p,*k): return [(p+q,CABLE[p+q][2],[UN]) for q in k]
 # ---- native parts of the kits: key -> (file, colour)
 PK={k:(codes.fichier(c),coul) for k,c,coul in (('bride','PW-01','v21'),('passe','PW-02','v21c'),('couvercle','PW-03','v21c'),('boitier','PW-04','v21c'),('toit','PW-05','v21c'),('capot','PW-06','v21'),('berceau','PW-07','v21c'),('berceau11','PW-08','v21c'),('garde','PW-09','v21c'),('isolant','PW-12','v21c'),('cale_b','PW-11','v21c'),('cale_h','PW-10','v21c'),
  ('platine22','SD-01','v22'),('cheminee','SD-03','v22c'),('tiroir','SD-05','v22c'),('tiroir_c','SD-06','v22c'),('arret','SD-02','v22'),('essai','SD-04','v22c'),
- ('drap_ad','HM-01','v25'),('drap_dec','HM-02','v25'),('sup_ad','HM-03','v25c'),('sup_dec','HM-04','v25c'),('contre','HM-05','v25c'),('jauge','HM-06','v25c'),('contrepoids','CW-01','v26'))}
+ ('drap_ad','HM-01','v25'),('drap_dec','HM-02','v25'),('sup_ad','HM-03','v25c'),('sup_dec','HM-04','v25c'),('contre','HM-05','v25c'),('jauge','HM-06','v25c'))}
 # ---- sub-assemblies. A part = (source key, label, [matrices]); the first one is the fixed base. Everything is in the axes of the mount: RA = Z, DEC along X at z = 70.
-# RULE: a sub-assembly belongs to one product only: the mount v2.0, one kit or the Polar Base Light. Parts of a kit are never mixed with parts of the mount.
+# RULE: a sub-assembly belongs to one product only: the mount v2.0, one kit or the Polar Base. Parts of a kit are never mixed with parts of the mount.
 def at(*n): return [comp()[i]['m'] for i in n]
 def un(k,top=None): return [next(c['m'] for c in comp() if BIB[k][4](c) and (top is None or c['top']==top))]
 def red(top,g):
@@ -152,7 +153,6 @@ def se():
     k1=lambda *n,**o:kp('power',*n,**o); k2=lambda *n:fois(PLAT,kp('saddle',*n)); STAY='Parts of the mount v2.0 that you keep. '
     add('foot_k','mount','Foot, parts that stay',STAY+'The flange of the reducer is turned by 18°',[('red_sortie','C06 RA reducer, output flange',fois(T18((0,0,0),(0,0,1)),red(AD,'sortie')))],[s6('base flange on RA reducer',fois(M((0,0,.2)),at(*AD12)))])
     add('vixen','mount','Vixen plate','Not needed on the Polar Base',[('vixen','C18 Vixen plate 80 mm',[mul(M((0,0,-3)),at(186)[0])])],[('m5x12','S25 Button head screw M5x12 - Vixen plate (×4)',k1('Screw M5x12, button head'))])
-    add('bottom_k','mount','Bottom plate, without its screws','The four screws come with the Counterweight kit: they are longer',[A06])
     add('cables_k','mount','Cables, parts that stay',HOME+'. New paths, because of the kits',cab('2k:','cab_motad','cab_motdec','cab_frein','cab_gps','cab_wifi','col_mot'))
     rel=mul(inv(at(153)[0]),at(164)[0]); MORS=[M((x,53,19.5),(0,-1,0),(1,0,0)) for x in(-36,36)]
     add('saddle_k','mount','Saddle, parts that stay',STAY+'The flange of the reducer is turned by 18°',[('red_sortie','C06 DEC reducer, output flange',fois(T18((0,0,70),(1,0,0)),red(DEC,'sortie'))),mor(fois(PLAT,MORS)),mol([mul(PLAT,mul(q,rel)) for q in MORS]),res([M((-75.5,26.4,z),(0,1,0),(1,0,0)) for z in(34,106)])],[s6('new saddle on DEC reducer',fois(PLAT,VIS22))])
@@ -173,21 +173,19 @@ def se():
         q=lambda *n,b=b:kp('homing',*n,d=b+' homing'); add(k,'homing',f'Homing kit - {b} sensor','Clamped on a spacer of the '+('brake' if b=='RA' else 'DEC motor'),[(s,codes.label(n),q(b+' sensor bracket')),('contre',f'HM-05 Clamp bar, {b}',[mul(q('Clamp bar')[0],M(dx))]),('capt',f'HM Sensor board, {b}',q('Sensor board')),('tcpt',f'HM Optical sensor, {b}',q('Sensor TCPT1300X01')),('jst',f'HM JST connector, {b}',q('Connector JST SH'))],
             [(v,f'Screw M2x10 - {b} sensor bracket (×2)',q('Clamp bar')),('m2x5',f'Screw M2x5 - {b} sensor board (×2)',q('Sensor board'))])
     add('hm_cables','homing','Homing kit - cables',HOME,cab('2k:','cab_capad','cab_capdec'))
-    kc=lambda *n:kp('counterweight',*n)
-    add('cw','counterweight','Counterweight kit','The plate goes over the bottom plate A06, with four longer screws. Always both collars',[('contrepoids','CW-01 Counterweight plate',kc('Counterweight plate')),('barre','CW Counterweight bar Ø20',kc('Counterweight bar, 20 mm')),('poids','CW Counterweight, 5 kg at most',kc('Counterweight 5 kg')),('bague','CW Shaft collar Ø20 (×2)',kc('Shaft collar DIN 705 A20'))],
-        [('m4x12','Socket head screw M4x12 - counterweight plate (×2)',kc('Screw M4x12, socket head')),('m3x12','Socket head screw M3x12 - counterweight plate (×2)',kc('Screw M3x12, socket head'))])
     se27(add)
     return S
 def inv(a): return [[a[j][i] for j in range(3)]+[-sum(a[j][i]*a[j][3] for j in range(3))] for i in range(3)]
-# ---- Polar Base Light. The made parts are in base_light.py, the bought ones come from json/positions/light.json (base_light_export.py, base_light_library.py). Each group has its own axes: pose27
-LIB27=codes.commerce('PL'); L27=charge('light') if os.path.exists(ICI+'/json/positions/light.json') else {}
+# ---- Polar Base. The made parts are in polar_base.py, the bought ones come from json/positions/polar-base.json (polar_base_export.py, polar_base_library.py), the electronics box from json/positions/electronics.json (polar_base_box.py). Each group has its own axes: pose27
+_p27=lambda n:charge(n) if os.path.exists(ICI+f'/json/positions/{n}.json') else {}
+LIB27=codes.commerce('PL'); L27=_p27('polar-base'); LIBE='parts/polar-base/PL Electronics'; E27=_p27('electronics')
 # key -> (label, note, colour)
 V27={k:('PL-'+l,n,c) for k,c,l,n in (
  ('lh03','visserie','H03 Socket head screw M6x20 - hold-down',''),('lh04','visserie','H04 Large washer M6, 18x1.2 - hold-down',''),('lh05','visserie','H05 Socket head screw M5x20 - mount on the tilt plate','Class 12.9'),('lh06','visserie','H06 Low head screw M6x12 - feet of the cheeks',''),
  ('lh07','visserie','H07 Cone point set screw M8x20','Yoke: 2. Altitude bar: 2'),('lh08','visserie','H08 Thin nut M8','On the cone point screws'),('lh10','visserie','H10 Nut M6 - under the altitude bar',''),('lh11','visserie','H11 Washer M6, 12x1.2',''),
  ('lh12','acier_fonce','H12 Three disc springs 12.5x6.2x0.7 - hold-down','In series, pressed by 4 flats of the screw: about 650 N'),('lh12b','acier_fonce','H12 Three disc springs 12.5x6.2x0.7 - altitude wheel','In series, pressed by 3 flats of the thin nut: about 500 N'),
  ('lh13','blanc','H13 PTFE sheet 0.14 mm','Glass cloth with PTFE, cut with scissors, no glue'),('lh13b','blanc','H13 PTFE disc - hold-down','Cut from the same sheet'),
- ('lh14','visserie','H14 Threaded rod M6x100, named 91','For 46.4 to 60.5°'),('lh14b','visserie','H14 Threaded rod M6x120, named 111','For 30.5 to 47.8°'),('lh14c','visserie','H14 Threaded rod M6x113, named 104','For 36.1 to 50.9°, only with the altitude motor'),
+ ('lh14','visserie','H14 Threaded rod M6x100, named 91','For 46.4 to 60.5°'),('lh14b','visserie','H14 Threaded rod M6x120, named 111','For 30.5 to 47.8°'),
  ('lh15','acier','H15 Needle bearing AXK0619 with two washers',''),('lh16','visserie','H16 Self-locking nut M6','On top of the bar: tight, about 4 N·m. On the tip of the rod: low stop'),('lh18','visserie','H18 Hexagon screw M8x90 - azimuth','Threaded over its full length: 1.25 mm per turn'),('lh19','visserie','H19 Hexagon screw M6x20 - hold-down, north','No room there for a key'),
  ('lh21','visserie','H21 Thin nut M6 - second nut of the rod','Turns with the wheel, held by the clip PL-P04'),('lh23','acier','H23 Ball bearing 6705-2RS, inner ring','Held on the boss of the tripod plate'),('lh23b','acier','H23 Ball bearing 6705-2RS, outer ring','Turns with the azimuth plate'),('lh24','bronze','H24 Bush SF-1 8x10x5 - azimuth screw','Loose in the cheek'),
  ('lh25','acier_fonce','H25 Two disc springs 16x8.2x0.9 - azimuth screw',''),('lh26','laiton','H26 Barrel nut M8, 12x40, sawn to 26.2','Turns in its bush when the azimuth moves'),('lh28','visserie','H28 Socket head screw M4x16 - clamp','Three clamps: azimuth nut, two pivots'),
@@ -195,14 +193,14 @@ V27={k:('PL-'+l,n,c) for k,c,l,n in (
  ('lh37','plaque','H37 Altitude wheel, GT2 pulley 60 teeth','Its bore is tapped M6 at home: it is the first nut of the rod. Shape simplified: measure yours, 17.3 mm high at most'),('lh41','plaque','H41 Azimuth wheel, GT2 pulley 48 teeth','Shape simplified'),
  ('lh42','visserie','H42 Washer M3, 7x0.5 - rings of the ball bearing',''),('lh43','bronze','H43 Bush SF-1 12x14x10 - azimuth nut',''),('lh44','acier_fonce','H44 Shoulder screw 10x12, M8 - altitude pivot','ISO 7379, class 12.9. Tight in the tilt plate, turns with it'),('lh45','acier','H45 Shim ring 10x16x1 - altitude pivot',''),
  ('lh46','bronze','H46 Bush SF-1 10x12x10 - altitude pivot',''),('lh47','visserie','H47 Button head screw M3x6 - rings of the ball bearing',''),('lh48','visserie','H48 Button head screw M4x10 - nut clip','In the threads of the hub of the wheel'),
- ('lk01','moteur','K01 Motor NEMA 17, 40 mm','StepperOnline 17HS15-1504S-X1. The place of the lead is assumed'),('lk02','laiton','K02 GT2 pulley 16 teeth, bore 5',''),('lk03','courroie','K03 Belt GT2 188 mm - azimuth',''),('lk07','visserie','K07 Button head screw M3x8 - azimuth motor',''),
- ('lk18','plaque','K18 Spacer M4, 8x25 - azimuth motor',''),('lk19','visserie','K19 Button head screw M4x35 - azimuth motor',''),('lk20','visserie','K20 Three washers M4 - azimuth motor','They keep the plate off the head of the azimuth screw'),('lk21','acier','K21 L bracket for NEMA 17 - altitude motor','Shape simplified: measure yours'),
- ('lk22','visserie','K22 Button head screw M5x16 - altitude motor',''),('lk23','acier','K23 Flat motor plate for NEMA 17 - azimuth motor','Its slots set the tension of the belt'),('lk24','courroie','K24 Belt GT2 144 mm - altitude',''),('lk25','laiton','K25 Shims 5x10, 0.73 thick - altitude motor','They set the tension of the belt'),
+ ('lk01','moteur','K01 Motor NEMA 17 with its socket','StepperOnline 17HS15-1504S-X1. The lead is plugged in, 1 m, UL1007 AWG 24. Altitude: socket to the east. Azimuth: socket to the south'),('lk02','laiton','K02 GT2 pulley 16 teeth, bore 5',''),('lk03','courroie','K03 Belt GT2 160 mm - altitude','The same belt on both axes'),('lk03b','courroie','K03 Belt GT2 160 mm - azimuth','The same belt on both axes'),('lk07','visserie','K07 Button head screw M3x8 - azimuth motor',''),
+ ('lk18','plaque','K18 Spacer M4, 8x3 - motor plate','Between the cheek and PL-B07'),('lk19','visserie','K19 Button head screw M4x16 - motor plate','9 mm in the west cheek'),('lk21','acier','K21 L bracket for NEMA 17 - altitude motor','Shape simplified: measure yours'),
+ ('lk22','visserie','K22 Button head screw M5x16 - altitude motor',''),('lk25','plaque','K25 Spacer M5, 10x5 - altitude motor','Between the bracket and the yoke: they set the tension of the belt'),
  ('lk26','visserie','K26 Button head screw M3x6 - altitude motor',''),('lk27','visserie','K27 Two small washers M5, 9 outside - altitude motor',''))}
-PK.update({'l'+k:(codes.fichier('PL-'+k.upper()),'v27' if k[0]=='b' else 'v27c') for k in 'b01 b02 b03 b04 b05 b06 p04 p05 p13 p14 p16'.split()})
+PK.update({'l'+k:(codes.fichier('PL-'+k.upper()),'v27' if k[0]=='b' else 'v27c') for k in 'b01 b02 b03 b04 b05 b06 b07 p04 p05 p17 p18'.split()})
 def se27(add):
     if not L27: return
-    D='polar-base-light'; W_=10+6    # top of the toothed part of the altitude wheel, from the axis of the yoke
+    D='polar-base'; W_=10+6    # top of the toothed part of the altitude wheel, from the axis of the yoke
     def q(g,*K): return [(k,V27[k][0]+(f' (×{len(L)})' if len(L)>1 else ''),L) for k in K for L in [L27[k][2][g]]]
     def n(c,*L): return ('l'+c.lower(),codes.label('PL-'+c)+(f' (×{len(L)})' if len(L)>1 else ''),list(L or [UN]))
     J=lambda x:M((x,27,47),(1,0,0),(0,1,0))
@@ -217,20 +215,21 @@ def se27(add):
     add('q8',D,'Altitude bar','Pivots between the ears of the tilt plate. The rod is screwed in it and does not turn',[n('B06')],q('q8','lh10','lh11','lh16'))
     add('q8a',D,'Rod 91 (46.4 to 60.5 deg)','Threaded rod of 100 mm. Shown by itself above 47.8°',q('q8a','lh14'),q('q8a','lh16'))
     add('q8b',D,'Rod 111 with its sleeve (30.5 to 47.8 deg)','Threaded rod of 120 mm. Shown by itself up to 47.8°',q('q8b','lh14b')+[n('P05',M((0,0,-28.5)))],q('q8b','lh11','lh16'))
-    add('q8c',D,'Rod 104 with its sleeve (motors, 36.1 to 50.9 deg)','Threaded rod of 113 mm. Shown by itself with the motors, from 47.8 to 50.9°',q('q8c','lh14c')+[n('P16',M((0,0,-24.4)))],q('q8c','lh11','lh16'))
-    add('qm1',D,'Altitude motor','Leans with the yoke. Up to 50.9° only: higher, the telescope would come near',q('qm1','lk01','lk21','lk02','lk24','lk25'),q('qm1','lk22','lk27','lk26'))
-    add('qm2',D,'Azimuth motor','Turns with the azimuth plate. From 40° only: lower, the knobs of the saddle would touch it',q('qm2','lk23','lk01','lk02','lk03','lk18'),q('qm2','lk19','lk20','lk07'))
-    add('qm3',D,'Controller box','Its place is only an example: two straps hold it on a leg of the tripod, which is not drawn. Board, switch and cables are not drawn',[n('P13'),n('P14')])
-BOITIER=M((-60,-105,-110),(0,-1,0),(0,0,-1))   # beside the base, cable slots at the top
+    add('qm1',D,'Altitude motor','Leans with the yoke. On two spacers of 5 mm, 18.3 mm east of the rod',q('qm1','lk01','lk21','lk02','lk03','lk25'),q('qm1','lk22','lk27','lk26'))
+    add('qm2',D,'Azimuth motor and its plate','Turns with the azimuth plate. Beside the altitude motor, its shaft to the west',[n('B07',J(-52.5))]+q('qm2','lk01','lk02','lk03b','lk18'),q('qm2','lk19','lk07'))
+    if not E27: return
+    e=lambda small:[(k,l+(f' (×{len(L)})' if len(L)>1 else ''),L) for k,(l,_,L,t) in E27.items() if t==small]
+    add('qm3',D,'Electronics box','Under the two motors, two screws on the motor plate. With the board ERB V2.0, the main switch and the lead of the azimuth motor',e(0)+cab('21:','base_az'),e(1))
+    add('qm4',D,'Lead of the altitude motor','Drawn for 48° of latitude, hidden at the other ones: it bends a little when the yoke leans',cab('21:','base_alt'))
 def pose27(lat=48,az=0):
     """matrix of every group of the base, and of the mount (RA = Z) screwed on the tilt plate. mm, degrees. The same as params.py of the base; + azimuth = toward the east"""
     l,a=math.radians(lat),math.radians(az); Z=autour((0,0,0),(0,0,1),-az); T=mul(Z,mul(M((0,27,47)),mul(autour((0,0,0),(1,0,0),lat-90),autour((0,0,0),(0,0,1),180))))
     y,z=27-83*math.sin(l),47+83*math.cos(l); L=math.hypot(y+55,z-38); S=mul(Z,mul(M((0,-55,38)),autour((0,0,0),(1,0,0),-math.degrees(math.atan2(y+55,z-38)))))
     hx,hy=-40.5*math.cos(a)-43.35*math.sin(a),40.5*math.sin(a)-43.35*math.cos(a); g=math.degrees(math.atan2(-43.5-hy,-hx)); N=lambda o:mul(M(o),autour((0,0,0),(0,0,1),g)); R=mul(S,M((0,0,L)))
-    return dict(q1=UN,q2=N((0,-43.5,0)),q3=Z,q4=N((hx,hy,20.3)),q5=T,q5r=T,q6=S,q7=S,q8=R,q8a=R,q8b=R,q8c=R,qm1=S,qm2=Z,qm3=BOITIER,mount=mul(T,mul(M((0,29,37.5)),autour((0,0,0),(0,0,1),-90))))
+    return dict(q1=UN,q2=N((0,-43.5,0)),q3=Z,q4=N((hx,hy,20.3)),q5=T,q5r=T,q6=S,q7=S,q8=R,q8a=R,q8b=R,qm1=S,qm2=Z,qm3=Z,qm4=Z,mount=mul(T,mul(M((0,29,37.5)),autour((0,0,0),(0,0,1),-90))))
 # the same poses as formulas of FreeCAD, for the table "Settings": (name, type, formula, note)
 CALCUL27=[('lat','Angle','min(max(Latitude; 30.5deg); 60.5deg)','Latitude, kept between the stops'),('az','Angle','min(max(Azimuth; -6.5deg); 6.5deg)','Azimuth, kept between the stops'),
- ('rod','Float','lat <= 47.81deg ? 111 : (Motors ? (lat <= 50.91deg ? 104 : 91) : 91)','Threaded rod for this latitude: 91, 104 or 111. The right one is shown'),
+ ('rod','Float','lat <= 47.81deg ? 111 : 91','Threaded rod for this latitude: 91 or 111. The right one is shown'),
  ('bar_y','Length','27mm - 83mm * sin(lat)','Altitude bar, distance from the azimuth axis'),('bar_z','Length','47mm + 83mm * cos(lat)','Altitude bar, height'),
  ('rod_length','Length','sqrt((bar_y + 55mm)^2 + (bar_z - 38mm)^2)','From the axis of the yoke to the axis of the bar'),('rod_lean','Angle','atan2(bar_y + 55mm; bar_z - 38mm)','Lean of the rod toward the pole'),
  ('hole_x','Length','-40.5mm * cos(az) - 43.35mm * sin(az)','Hole of the azimuth screw in the west cheek'),('hole_y','Length','40.5mm * sin(az) - 43.35mm * cos(az)','The same, toward the pole'),
@@ -239,23 +238,24 @@ CALCUL27=[('lat','Angle','min(max(Latitude; 30.5deg); 60.5deg)','Latitude, kept 
 def _pl(v,a,g): return f'create(<<placement>>; create(<<vector>>; {v[0]}; {v[1]}; {v[2]}); create(<<rotation>>; create(<<vector>>; {a[0]}; {a[1]}; {a[2]}); {g}))'
 _X,_Z=(1,0,0),(0,0,1); _az=_pl((0,0,0),_Z,'-1 * Settings.az'); _s=_az+' * '+_pl((0,-55,38),_X,'-1 * Settings.rod_lean'); _r=_s+' * '+_pl((0,0,'Settings.rod_length / 1mm'),_Z,'0deg')
 EXPR27={'q1':_pl((0,0,0),_Z,'0deg'),'q2':_pl((0,'-43.5',0),_Z,'Settings.screw_angle'),'q3':_az,'q4':_pl(('Settings.hole_x / 1mm','Settings.hole_y / 1mm','20.3'),_Z,'Settings.screw_angle')+' * '+_pl((0,0,0),_X,'Settings.azimuth_turns * 360deg'),
- 'q5':_az+' * '+_pl((0,27,47),_X,'Settings.lat - 90deg')+' * '+_pl((0,0,0),_Z,'180deg'),'q6':_s,'q7':_s+' * '+_pl((0,0,0),_Z,'Settings.altitude_turns * 360deg'),'q8':_r,'q8a':_r,'q8b':_r,'q8c':_r,'qm1':_s,'qm2':_az,'qm3':_pl((-60,-105,-110),(1,1,-1),'120deg')}
+ 'q5':_az+' * '+_pl((0,27,47),_X,'Settings.lat - 90deg')+' * '+_pl((0,0,0),_Z,'180deg'),'q6':_s,'q7':_s+' * '+_pl((0,0,0),_Z,'Settings.altitude_turns * 360deg'),'q8':_r,'q8a':_r,'q8b':_r,'qm1':_s,'qm2':_az,'qm3':_az,'qm4':_az}
 EXPR27['q5r']=EXPR27['q5']
-VU27={'q8a':'Settings.rod == 91 ? 1 : 0','q8b':'Settings.rod == 111 ? 1 : 0','q8c':'Settings.rod == 104 ? 1 : 0','qm1':'Settings.Motors ? (Settings.lat <= 50.91deg ? 1 : 0) : 0','qm2':'Settings.Motors ? (Settings.lat >= 39.99deg ? 1 : 0) : 0','qm3':'Settings.Motors ? 1 : 0'}      # shown only when they are used
+LEAD27='Settings.Motors ? (Settings.lat <= 48.5deg ? (Settings.lat >= 47.5deg ? 1 : 0) : 0) : 0'      # the cables that bend with the altitude are drawn for 48 degrees only
+VU27={'q8a':'Settings.rod == 91 ? 1 : 0','q8b':'Settings.rod == 111 ? 1 : 0','qm1':'Settings.Motors ? 1 : 0','qm2':'Settings.Motors ? 1 : 0','qm3':'Settings.Motors ? 1 : 0','qm4':LEAD27}      # shown only when they are used
 def place27(P): a=P.Rotation.Axis; return _pl([round(x,9) for x in P.Base],[round(x,12) for x in a],f'{math.degrees(P.Rotation.Angle):.10f}deg')
 CALCUL27_AXES=[('ra','Angle','min(max(RA; -105deg); 90deg)','RA, within the limits of the firmware'),('dec','Angle','min(max(DEC; -180deg); 180deg)','DEC')]
 EXPR27_RA=' * '+_pl((0,0,0),_Z,'Settings.ra'); EXPR27_DEC=' * '+_pl((0,0,70),_X,'Settings.dec')+' * '+_pl((0,0,-70),_X,'0deg')
-# ---- complete files. The tree is read from the ground up. One line of the tree = one product (mount v2.0, one kit or the Polar Base Light) and one moving body:
+# ---- complete files. The tree is read from the ground up. One line of the tree = one product (mount v2.0, one kit or the Polar Base) and one moving body:
 # (name, sub-assemblies, note, how it moves): 'ground' = fixed, 'RA' = turns with the body, 'DEC' = turns with the saddle, 'base' = placed by the table Settings.
 # A line with several sub-assemblies is an App::Part ("Block"), not a simple folder: with a folder, FreeCAD 26.3 counts its parts twice in a STEP export
 _body=lambda *k:('Mount v2.0 - body (turns in RA)',k,'The box: frame, drives, brake, electronics','RA')
 V20=[('Mount v2.0 - foot (fixed)',('foot',),'','ground'),_body('frame','bottom','ra','ra_motor','dec','elec','usb','cables'),('Mount v2.0 - saddle (turns in DEC)',('saddle',),'','DEC')]
-K20=lambda *foot:[('Mount v2.0 - foot, parts that stay (fixed)',foot,'The Power kit replaces the flange A11','ground'),_body('frame','bottom_k','ra','dec','elec','usb','cables_k'),('Mount v2.0 - saddle, parts that stay (turns in DEC)',('saddle_k',),'','DEC')]
-KITS5=[('Power kit - base flange (fixed)',('pw_flange',),'','ground'),('Power kit - fuse board and wires (turns in RA)',('pw_fuses',),'','RA'),('Saddle kit - saddle (turns in DEC)',('sd_saddle',),'','DEC'),('Saddle kit - cables in the body (turn in RA)',('sd_cables',),'','RA'),('Quiet kit - RA motor and butyl sheet (turn in RA)',('qt',),'','RA'),
- ('Homing kit - RA flag (fixed)',('hm_flag_ra',),'','ground'),('Homing kit - two sensors (turn in RA)',('hm_ra','hm_dec','hm_cables'),'Optical sensors that see the flags at the home position','RA'),('Homing kit - DEC flag (turns in DEC)',('hm_flag_dec',),'','DEC'),('Counterweight kit (turns in RA)',('cw',),'','RA')]
-PB27=lambda *rim:[('Polar Base Light',('q1','q2','q3','q4','q6','q7','q8','q8a','q8b','q8c','q5')+rim,'Between the tripod and the mount. Latitude 30.5 to 60.5°, azimuth ±6°','base'),('Polar Base Light - motors (option)',('qm1','qm2','qm3'),'Shown when "Motors" is true in Settings, each motor only at the latitudes where it may stay','base')]
-HAUT={'v20':('HEMY v2.0 mount',V20),'kits':('HEMY v2.0 mount with the 5 kits - NOT BUILT',K20('foot_k','vixen')+KITS5)}
-if L27: HAUT['light']=('HEMY Polar Base Light - NOT BUILT',PB27()); HAUT['all']=('HEMY v2.0 mount with the 5 kits, on the Polar Base Light - NOT BUILT',PB27('q5r')+K20('foot_k')+KITS5)
+K20=lambda *foot:[('Mount v2.0 - foot, parts that stay (fixed)',foot,'The Power kit replaces the flange A11','ground'),_body('frame','bottom','ra','dec','elec','usb','cables_k'),('Mount v2.0 - saddle, parts that stay (turns in DEC)',('saddle_k',),'','DEC')]
+KITS4=[('Power kit - base flange (fixed)',('pw_flange',),'','ground'),('Power kit - fuse board and wires (turns in RA)',('pw_fuses',),'','RA'),('Saddle kit - saddle (turns in DEC)',('sd_saddle',),'','DEC'),('Saddle kit - cables in the body (turn in RA)',('sd_cables',),'','RA'),('Quiet kit - RA motor and butyl sheet (turn in RA)',('qt',),'','RA'),
+ ('Homing kit - RA flag (fixed)',('hm_flag_ra',),'','ground'),('Homing kit - two sensors (turn in RA)',('hm_ra','hm_dec','hm_cables'),'Optical sensors that see the flags at the home position','RA'),('Homing kit - DEC flag (turns in DEC)',('hm_flag_dec',),'','DEC')]
+PB27=lambda *rim:[('Polar Base',('q1','q2','q3','q4','q6','q7','q8','q8a','q8b','q5')+rim,'Between the tripod and the mount. Latitude 30.5 to 60.5°, azimuth ±6°','base'),('Polar Base - motors and electronics',('qm1','qm2','qm3','qm4'),'Shown when "Motors" is true in Settings','base')]
+HAUT={'v20':('HEMY v2.0 mount',V20),'kits':('HEMY v2.0 mount with the kits - NOT BUILT',K20('foot_k','vixen')+KITS4)}
+if L27: HAUT['base']=('HEMY Polar Base - NOT BUILT',PB27())      # sealed_body_assembly.py adds the two files of HEMY v2.1: 'v21', and 'all' = on the Polar Base
 def cles(h): return [(k,q[3]) for q in HAUT[h][1] for k in q[1]]                       # (sub-assembly, how it moves)
 def tete(asm):
     """first level of the tree of a complete file: (object, line of HAUT)"""
@@ -266,7 +266,7 @@ def liens(asm):
         if o.TypeId=='Assembly::AssemblyLink': yield o.Name+'.',o
         elif o.Name.startswith('Block'): yield from((o.Name+'.'+q.Name+'.',q) for q in o.Group if q.TypeId=='Assembly::AssemblyLink')
 def ligne(h,k): return next(q for q in HAUT[h][1] if k in q[1])
-BASE27=[k for q in PB27('q5r') for k in q[1]]; ROLE=dict(cles('all')) if L27 else {}        # groups of the Polar Base Light; sub-assembly -> how it moves
+BASE27=[k for q in PB27('q5r') for k in q[1]]        # groups of the Polar Base
 def fichier(k):
     """key -> (file, object name in it or None for the body)"""
     if k=='gt16': return MECA,'p16'      # the 16-tooth pulley of the brake
@@ -276,14 +276,15 @@ def fichier(k):
     if k in KIT: return KIT[k][0],k
     if k in CABLE: return CABLE[k][:2]
     if k in V27: return LIB27,k
+    if k in E27: return LIBE,k
     return {'courroie166':MECA,'c23':VIS,'pcb09':ELEC}.get(k,codes.commerce('QT')),k
-_tree='The tree goes from the ground up to the telescope. One line = one product (the mount v2.0, one kit or the Polar Base Light) and what it turns with. A click on the eye of a line hides everything in it.'
-_names='Names: the number of the part, then its name, as on the order pages. A = machined, B = 3D printed, C = bought, S = screws, PCB = boards, all for the mount v2.0. PW, SD, QT, HM and CW = Power, Saddle, Quiet, Homing and Counterweight kits. PL = Polar Base Light.'
+_tree='The tree goes from the ground up to the telescope. One line = one product (the mount v2.0, one kit or the Polar Base) and what it turns with. A click on the eye of a line hides everything in it.'
+_names='Names: the number of the part, then its name, as on the order pages. A = machined, B = 3D printed, C = bought, S = screws, PCB = boards, all for the mount v2.0. PW, SD, QT and HM = Power, Saddle, Quiet and Homing kits. PL = Polar Base.'
 _mouse=['To turn the axes: double-click the assembly in the tree, then drag the saddle (DEC) or a main frame (RA) with the mouse.','To go back to the home position: close without saving.','Drawn at the home position. RA limits of the firmware: -105° to +90°. The direction is still to be checked on the mount.','','The DEC motor is turned by 3.97° compared with the Onshape drawing, so that the 166 mm belt has the right length.','','The cables are drawn at the home position, without slack. They are cut in the middle of the DEC shaft: one part turns with the saddle, the other stays in the body.','To move a cable: open its file in parts/cables/, then double-click its "Path".','','The order pages are right, and three things are still drawn as in the first Onshape drawing: 11 screws M3x30 in the saddle (fit 9), screws M4x8 on main frame A (fit M4x10 with a 0.8 mm washer), screws M5x10 under the Vixen plate (fit M5x12).']
 LISEZ={'v20':['HEMY v2.0 mount','','The mount alone, without any kit. It has been built.','',_tree,'',_names,'','Colours: main frames grey-blue, corner cubes gold, plates light grey, moving parts dark grey, 3D prints sand, brass, screws almost black, boards green, motors and belts black.','']+_mouse}
-_kits=['The kits are designed and calculated, but they have NOT been built or tested.','','The parts of the mount v2.0 that stay are in the three lines "Mount v2.0", in their own colours. Each kit has its own lines and its own colour (dark = metal, light = 3D printed):','  red = Power kit','  blue = Saddle kit','  green = Quiet kit','  purple = Homing kit','  yellow = Counterweight kit','','Wires: red = +, black = -.','']
-LISEZ['kits']=['HEMY v2.0 mount with the 5 kits - NOT BUILT','']+_kits+[_tree,'',_names,'']+_mouse
-_b=['The Polar Base Light goes between the tripod and the mount. Dark turquoise = machined, light turquoise = 3D printed.','Designed and calculated, NOT built or tested. The tripod, the controller board, the switch and all cables are not drawn.','',
- 'To change the latitude or the azimuth: click "Settings" in the tree, then type the angle in the Data tab. Everything moves to its place, the two wheels turn by the right number of turns, and the right threaded rod is shown: 91, 104 or 111.','To see the base without motors: in "Settings", set "Motors" to false. The rod changes too: with motors, a shorter stop keeps the altitude motor away from the telescope.','Range: 30.5 to 60.5°, and ±6° in use. The table stops at ±6.5°, where the metal touches. The mouse moves nothing in this file: FreeCAD cannot drag a mechanism in a closed loop.','Altitude motor: up to 50.9° only. Azimuth motor: from 40° only. Outside, the file hides them: take them off.','Controller box: its place is only an example. Two straps hold it on a leg of the tripod.','To go back to 48°: close without saving.','']
-LISEZ['light']=['HEMY Polar Base Light - NOT BUILT','']+_b+['Numbers: PL-B = machined parts, PL-P = 3D printed parts, PL-H = bought parts, PL-K = motor kit.']
-LISEZ['all']=['HEMY v2.0 mount with the 5 kits, on the Polar Base Light - NOT BUILT','','THE POLAR BASE LIGHT']+_b+['THE MOUNT','It is screwed straight on the tilt plate of the base, without the Vixen plate C18. The two rim screws PL-H35 go with the flange PW-01 of the Power kit only. RA (-105 to +90°) and DEC are also in "Settings".','To turn them with the mouse, open "HEMY v2.0 mount with the 5 kits - NOT BUILT".','']+_kits+[_tree,'',_names]
+_kits=['The kits are designed and calculated, but they have NOT been built or tested.','','The parts of the mount v2.0 that stay are in the three lines "Mount v2.0", in their own colours. Each kit has its own lines and its own colour (dark = metal, light = 3D printed):','  red = Power kit','  blue = Saddle kit','  green = Quiet kit','  purple = Homing kit','','Wires: red = +, black = -.','']
+LISEZ['kits']=[HAUT['kits'][0],'']+_kits+[_tree,'',_names,'']+_mouse
+_b=['The Polar Base goes between the tripod and the mount. Dark turquoise = machined, light turquoise = 3D printed.','Designed and calculated, NOT built or tested. The tripod is not drawn.','',
+ 'To change the latitude or the azimuth: click "Settings" in the tree, then type the angle in the Data tab. Everything moves to its place, the two wheels turn by the right number of turns, and the right threaded rod is shown: 91 or 111.','To see the base without its motors: in "Settings", set "Motors" to false. The electronics box goes with them.','Range: 30.5 to 60.5°, and ±6° in use. The table stops at ±6.5°, where the metal touches. The motors may stay on over the whole range. The mouse moves nothing in this file: FreeCAD cannot drag a mechanism in a closed loop.',
+ 'The electronics box PL-P17 hangs on the motor plate PL-B07, under the two motors: board FYSETC ERB V2.0. The lead of the altitude motor is drawn for 48° only: it is hidden at the other latitudes. Socket of the altitude motor to the EAST, socket of the azimuth motor to the SOUTH.','To go back to 48°: close without saving.','']
+if L27: LISEZ['base']=[HAUT['base'][0],'']+_b+['Numbers: PL-B = machined parts, PL-P = 3D printed parts, PL-H = bought parts, PL-K = bought parts of the motors, PL-E = bought parts of the electronics.']

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Workshop drawing of the counterweight support SB-28 of HEMY v2.1, one A3 page, read from the published STEP file without text.
-It uses the drawing engine of the Polar Base Light, as kit_drawings.py. Needs build123d 0.13.0.   python sealed_body_counterweight_drawing.py   (HEMY_DRAWINGS = other output folder). Never built, never tested."""
+It uses the drawing engine of the Polar Base, as kit_drawings.py. Needs build123d 0.13.0.   python sealed_body_counterweight_drawing.py   (HEMY_DRAWINGS = other output folder). Never built, never tested."""
 import os, sys
 sys.dont_write_bytecode = True
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RACINE + "/polar-base/cad"]

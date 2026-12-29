@@ -7,7 +7,7 @@
 The files of the upgrades also get a comment: never built. Only these texts change, never the shapes or the colours. Python 3 only: FreeCAD must be closed."""
 import glob, os, re, sys, zipfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KITS = ("power", "saddle", "quiet", "homing", "counterweight", "polar-base-light")
+KITS = ("power", "saddle", "quiet", "homing", "counterweight", "polar-base")
 LICENCE = {"License": "GPL-3.0", "LicenseURL": "https://www.gnu.org/licenses/gpl-3.0.html"}
 NEVER = "HEMY upgrade: designed and calculated, never built or tested"
 

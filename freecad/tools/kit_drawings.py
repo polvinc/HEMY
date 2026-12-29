@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Workshop drawings of the flange PW-01 and of the saddle SD-01, two pages each, read from the published STEP files.
-They use the drawing engine of the Polar Base Light. Needs build123d 0.13.0.   python kit_drawings.py [PW-01 SD-01]   (HEMY_DRAWINGS = other output folder)"""
+They use the drawing engine of the Polar Base. Needs build123d 0.13.0.   python kit_drawings.py [PW-01 SD-01]   (HEMY_DRAWINGS = other output folder)"""
 import math, os, sys
 sys.dont_write_bytecode = True
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path[:0] = [ICI, RACINE + "/polar-base/cad"]

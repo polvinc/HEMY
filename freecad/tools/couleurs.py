@@ -1,7 +1,15 @@
-"""Run in a FreeCAD window (freecad couleurs.py): puts the colours in every file, hides sketches and axes, saves. LOT=pieces|se|haut (HAUT=v20,kits,light,all)."""
+"""Run in a FreeCAD window (freecad couleurs.py): puts the colours in every file, hides sketches and axes, saves. LOT=pieces|se|haut (HAUT=v20,kits,base)."""
 import FreeCAD as App, FreeCADGui as Gui, os, sys, json, glob, traceback
 from PySide import QtCore
 O=os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); O+='/'; sys.path.insert(0,O); import monture as m, noms, re; sys.path.append(App.getHomePath()+'Mod/Assembly'); import JointObject
+def awake():
+    """macOS slows down a window that is behind the others: tell it that this one is working"""
+    if sys.platform!='darwin': return
+    from ctypes import cdll,c_void_p,c_char_p,c_uint64
+    o=cdll.LoadLibrary('/usr/lib/libobjc.A.dylib'); o.objc_getClass.restype=o.sel_registerName.restype=c_void_p; o.objc_getClass.argtypes=o.sel_registerName.argtypes=[c_char_p]
+    def call(t,name,*a,k=()): f=o.objc_msgSend; f.restype=c_void_p; f.argtypes=[c_void_p,c_void_p,*k]; return f(t,o.sel_registerName(name),*a)
+    why=call(o.objc_getClass(b'NSString'),b'stringWithUTF8String:',b'colours of the HEMY files',k=(c_char_p,)); return call(call(call(o.objc_getClass(b'NSProcessInfo'),b'processInfo'),b'beginActivityWithOptions:reason:',0xFF00EFFFFF,why,k=(c_uint64,c_void_p)),b'retain')
+awake()
 log=open(os.environ.get('IMGLOG','/tmp/couleurs.log'),'w'); dit=lambda *a:(log.write(' '.join(map(str,a))+'\n'),log.flush())
 ESSAI={m.codes.fichier(c) for c in('A01','A03','A08','C10')}  # the first four parts: their features already have clear names
 class Filtre(str):
@@ -65,7 +73,7 @@ def go():
                 if FI.ok(s['file']): assemblage(s['file'])
         if L=='haut':
             for h,(f,_) in m.HAUT.items():
-                if h in os.environ.get('HAUT','v20,kits,light,all').split(','): assemblage(f)
+                if h in os.environ.get('HAUT','v20,kits,base,v21,all').split(','): assemblage(f)
         dit('done')
     except Exception: dit(traceback.format_exc())
     for n in list(App.listDocuments()): App.closeDocument(n)

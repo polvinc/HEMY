@@ -7,8 +7,8 @@ What is different: the three M3 set screws of the hollow shaft no longer press o
 the tooth gaps are 0.05 larger on every side, because sintered nylon comes out a little thick; the wide side stands 0.5 further from the cover of the reducer that turns under it."""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 _done=os.environ.get('KIT_DONE'); os.environ['KIT_DONE']='1'
-import kitlib, kit_weather
-from kitlib import *; from kit_weather import entete
+import kitlib
+from kitlib import *
 if _done is None: del os.environ['KIT_DONE']
 OUT=os.environ.get('OUT')
 N,PITCH,PLD=70,2.0,.254                                                  # GT2 belt, 2 mm

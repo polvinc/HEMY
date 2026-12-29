@@ -43,7 +43,7 @@ if not os.environ.get('CTLDONE'):
                     for x in s.Solids: cherche(' / '.join(c['path'])[-60:],x.Volume,P.multVec(x.CenterOfMass),.05)
             if h=='v20': step('comp',[c for c in m.comp() if not(c['top']=='3D_PCB_Module_2' and c['defn']['vol']<1.5)])
             else:
-                for k in('power','saddle','homing','counterweight'): step('kit_'+k,m.kcomp('kit_'+k),m.PLAT if k=='saddle' else None)
+                for k in('power','saddle','homing'): step('kit_'+k,m.kcomp('kit_'+k),m.PLAT if k=='saddle' else None)
             print(h,'solids of the STEP found',n,'max difference',f'{pire:.4f} mm','| not found',len(loin)); [print('   ',x) for x in loin]
             reste={}
             for i,x in enumerate(mine):

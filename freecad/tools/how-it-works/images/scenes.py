@@ -48,8 +48,6 @@ kit('power','PW',['foot_k',*BODY,'saddle','pw_flange','pw_fuses'])
 kit('saddle','SD',['foot',*BODY,'saddle_k','sd_saddle'])
 kit('quiet','QT',['foot','frame','bottom','ra','dec','saddle','qt'])
 kit('homing','HM',['foot_k',*BODY,'saddle_k','pw_flange','sd_saddle','hm_flag_ra','hm_flag_dec','hm_ra','hm_dec'],view=(1,-1.1,-.6))      # on the tubes of the Power and Saddle kits
-kit('counterweight','CW',['foot','frame','bottom_k','ra','ra_motor','dec','saddle','cw'],view=(-1,1.2,-.6))
-kit('all','(?:PW|SD|QT|HM|CW)',['foot_k','frame','bottom_k','ra','dec','saddle_k']+[k for _,subs,_,_ in m.KITS5 for k in subs]); S['all-kits']=S.pop('kit-all')
 # ---------------------------------------------------------------- pictures of the kit pages, true colours: how_it_works.py puts them in upgrades/power/pictures and upgrades/saddle/pictures
 WHITE,CAP_BLUE,FUSE_BLUE=map(RGB,('#E9E6DF','#2C62B8','#3F86DD')); real=lambda i:CAP_BLUE if 'PW-06' in i['label'] else FUSE_BLUE if 'Fuse F3,' in i['label'] else WHITE if re.search('PW-0[2345]',i['label']) else None      # the colours that the guide names
 FLANGE=['foot_k','vixen','pw_flange']; FLANGE_VIEWS=dict(a=(-1,-1.1,-.75),b=(1,.35,-.45),c=(-1,.6,.55),d=(0,0,-1))

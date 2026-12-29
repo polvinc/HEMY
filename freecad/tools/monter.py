@@ -1,4 +1,4 @@
-"""Builds one sub-assembly (SE=<key of monture.se()>) or one complete mount (HAUT=v20|kits|light|all). Run with freecadcmd."""
+"""Builds one sub-assembly (SE=<key of monture.se()>) or one complete mount (HAUT=v20|kits|base). Run with freecadcmd."""
 import os,sys,json,math,traceback
 if not os.environ.get('MONDONE'):
     os.environ['MONDONE']='1'; sys.stdout.reconfigure(encoding='utf-8')
@@ -59,7 +59,7 @@ if not os.environ.get('MONDONE'):
         return o,src
     def nouveau(f,lab,note):
         p=m.RACINE+f+'.FCStd'; os.makedirs(os.path.dirname(p),exist_ok=True); d=App.newDocument('Assemblage'); d.saveAs(p); d.Label=lab
-        if os.environ.get('HAUT') in('light','all'): d.addObject('App::VarSet','Settings')   # made first: it is then at the top of the tree
+        if BASE: d.addObject('App::VarSet','Settings')   # made first: it is then at the top of the tree
         a=d.addObject('Assembly::AssemblyObject','Assemblage'); a.Type='Assembly'; a.Label=lab; a.Label2=note; jg=UtilsAssembly.getJointGroup(a); jg.Label='Joints'; return d,a,jg
     def lien_se(asm,k,S):
         f=S[k]['file']; DOCS.setdefault(f,None)
@@ -75,7 +75,7 @@ if not os.environ.get('MONDONE'):
             if getattr(o.LinkedObject,'ElementCount',0): continue
             R.append(Piece(bloc or l,(l.Name+'.' if bloc else '')+o.Name+'.',t,(bloc.Placement if bloc else P0)*l.Placement*o.Placement))
         return R
-    S=m.se(); NOM={}
+    S=m.se(); NOM={}; BASE=any(q[3]=='base' for q in m.HAUT[os.environ['HAUT']][1]) if os.environ.get('HAUT') else False      # a file with the Polar Base has the table Settings
     def remet():
         for n,q in NOM.items():
             if d.getObject(n).Placement!=q: d.getObject(n).Placement=q
@@ -99,7 +99,7 @@ if not os.environ.get('MONDONE'):
             for o,q in PC[1:]: liaison(jg,0,o.Label,pose,q); pose+=q
             if vis: liaison(jg,0,vis.Label,pose,VP)
         else:
-            haut=os.environ['HAUT']; lab,LI=m.HAUT[haut]; pose=m.pose27(48,0) if haut in('light','all') else {}; Fm=mat(pose['mount']) if pose else P0
+            haut=os.environ['HAUT']; lab,LI=m.HAUT[haut]; pose=m.pose27(48,0) if BASE else {}; AXES=any(q[3]!='base' for q in LI); Fm=mat(pose['mount']) if pose else P0      # AXES: with a mount on the base
             d,asm,jg=nouveau(lab,lab,'Set at 48° of latitude. X = east, Y = towards the pole, Z = up' if pose else 'Home position: telescope at the pole. Drawn in the axes of the mount: RA = Z, DEC = X at 70 mm'); K={}; BL={}; tete=[]
             for n,ks,note,role in LI:      # one line of the tree = one product and one moving body
                 b=asm.newObject('App::Part','Block') if len(ks)>1 else None
@@ -117,13 +117,14 @@ if not os.environ.get('MONDONE'):
                     else: o.Placement=Fm
             nominal(); i=Fm.inverse(); ref={k:[Piece(q.comp,q.sub,q.src,i*q.pl) for q in pieces_se(l,BL.get(k))] for k,l in K.items() if k not in pose}   # the parts, in the axes of the mount
             if pose:   # the base is a closed loop (tilt plate, bar, rod, yoke): FreeCAD cannot drag it with the mouse. A table of angles places every sub-assembly
-                R=d.getObject('Settings'); R.Label='Settings - '+('latitude, azimuth, motors, RA and DEC' if haut=='all' else 'latitude, azimuth and motors'); R.Label2='Type an angle: everything moves to its place, wheels included'
-                for n,ty,v,t in(('Latitude','Angle','48 deg','From 30.5° to 60.5°'),('Azimuth','Angle','0 deg','From -6° to +6° in use, stops at 6.5°; + = towards the east'),('Motors','Bool',True,'true = with the motor kit, false = by hand. The threaded rod is not the same'))+((('RA','Angle','0 deg','From -105° to +90° (limits of the firmware); 0 = home position'),('DEC','Angle','0 deg','From -180° to +180°; 0 = home position')) if haut=='all' else ()): R.addProperty('App::Property'+ty,n,'1 To set',t); setattr(R,n,v)
-                for n,ty,e,t in m.CALCUL27+(m.CALCUL27_AXES if haut=='all' else []): R.addProperty('App::Property'+ty,n,'2 Calculated',t); R.setExpression(n,e); R.setEditorMode(n,1)
+                R=d.getObject('Settings'); R.Label='Settings - '+('latitude, azimuth, motors, RA and DEC' if AXES else 'latitude, azimuth and motors'); R.Label2='Type an angle: everything moves to its place, wheels included'
+                for n,ty,v,t in(('Latitude','Angle','48 deg','From 30.5° to 60.5°'),('Azimuth','Angle','0 deg','From -6° to +6° in use, stops at 6.5°; + = towards the east'),('Motors','Bool',True,'true = with the motors and the electronics box, false = without'))+((('RA','Angle','0 deg','From -105° to +90° (limits of the firmware); 0 = home position'),('DEC','Angle','0 deg','From -180° to +180°; 0 = home position')) if AXES else ()): R.addProperty('App::Property'+ty,n,'1 To set',t); setattr(R,n,v)
+                for n,ty,e,t in m.CALCUL27+(m.CALCUL27_AXES if AXES else []): R.addProperty('App::Property'+ty,n,'2 Calculated',t); R.setExpression(n,e); R.setEditorMode(n,1)
                 d.recompute(); mont=m.EXPR27['q5']+' * '+m.place27(mat(m.inv(pose['q5']))*Fm)
                 for l,e in [(K[k],m.EXPR27[k]) for _,ks,_,role in LI if role=='base' for k in ks]+[(o,mont+('' if role=='ground' else m.EXPR27_RA+(m.EXPR27_DEC if role=='DEC' else ''))) for o,_,role in tete if role!='base']:
                     q=App.Placement(l.Placement); l.setExpression('Placement',e); d.recompute(); x=(q.inverse()*l.Placement); assert x.Base.Length<1e-6 and min(x.Rotation.Angle,2*math.pi-x.Rotation.Angle)<1e-8,(l.Label,x)
-                for k,e in m.VU27.items(): K[k].setExpression('Visibility',e)
+                for k,e in m.VU27.items():
+                    if k in K: K[k].setExpression('Visibility',e)
                 for l,_,_ in tete:
                     g=jg.newObject('App::FeaturePython','Ground'); JointObject.GroundedJoint(g,l); g.Label='Placed by Settings - '+l.Label
                 nominal()
