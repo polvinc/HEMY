@@ -5,6 +5,7 @@
 | What | Where |
 |---|---|
 | **Film of HEMY v2.1,** 2 min, in French | [HEMY-v2.1-film-fr.mp4](hemy-v2.1-film/HEMY-v2.1-film-fr.mp4) |
+| **How HEMY v2.1 and its base are designed,** six pictures: whole, exploded, sections, x-ray. The hood over the motors of the base is still a study | [folder](hemy-v2.1-design) |
 | **The web page of the mount,** nine pictures. See [what it does](../firmware/README.md#the-web-page) | [all in one picture](web-page-2026-12/0-overview.png), [folder](web-page-2026-12) |
 | **Teaser of the upgrades,** December 2026, 1 min 23, 1280 x 720 | [video, 14 MB](teaser-2026-12/HEMY-teaser.mp4), [the same below 10 MB](teaser-2026-12/HEMY-teaser-below-10-MB.mp4), [how it was made](teaser-2026-12/README.md) |
 
