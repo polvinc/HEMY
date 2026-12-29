@@ -34,7 +34,7 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 - **Altitude, up and down:** the wheel is the nut of a threaded rod. It turns, the rod goes up or down, and the mount tilts.
 - **Azimuth, left and right:** the wheel turns a screw that pushes the upper part round a ball bearing.
 
-Each motor turns its wheel with a toothed belt. **See the wheels, the belts and the pivots move:** [film](../media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4), from 2 min 01 (voice in French).
+Each motor turns its wheel with a toothed belt. **See the wheels, the belts and the pivots move:** [film](../media/hemy-v2.1-film/HEMY-v2.1-film-en.mp4), from 2 min 01. **By hand, with one finger:** from 3 min 07.
 
 <img src="pictures/overview.jpg" width="900" alt="The base with numbers from 1 to 12, on the left with its hood drawn as glass">
 

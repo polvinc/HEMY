@@ -10,7 +10,7 @@ TM=json.load(open(D+os.environ.get('TIMES','times.json'))); FPS=24; STEP=int(os.
 _r=open(ROOT+'repo/pic/rp.py').read(); a_=_r.index("WHEEL=("); b_=_r.index("DROP='Box:"); exec(compile(_r[a_:b_],'paint','exec'))
 S01=lambda x:max(0.,min(1.,x)); ease=lambda x:(lambda u:u*u*(3-2*u))(S01(x)); mix=lambda a,b,u:a+(b-a)*u
 MX=lambda a:Matrix([list(map(float,r)) for r in a])
-LIGHTW=((.42,.46,.52),(.070,.076,.088)); LATS=np.linspace(46.4,60.5,3000); TRN=np.array([MK.turns(q)[0] for q in LATS]); AZS=np.linspace(-6.5,6.5,2000); TRA=np.array([MK.turns(48.,q)[1] for q in AZS])
+LIGHTW=((.42,.46,.52),(.070,.076,.088)); LATS=np.linspace(36.1,52.6,3000); TRN=np.array([MK.turns(q)[0] for q in LATS]); AZS=np.linspace(-6.5,6.5,2000); TRA=np.array([MK.turns(48.,q)[1] for q in AZS])
 lat_of=lambda n:float(np.interp(n,TRN,LATS) if TRN[-1]>TRN[0] else np.interp(-n,-TRN,LATS)); az_of=lambda n:float(np.interp(n,TRA,AZS) if TRA[-1]>TRA[0] else np.interp(-n,-TRA,AZS))
 def keys(t,K):
     """smooth path through (time, value or tuple)"""
@@ -99,7 +99,7 @@ class Rig:
         s.world=empty('all',s.root); s.B={}; s.P={}; s.base=base; s.cab=[]; s.belts=[]; s.G={g:empty('g '+g,s.world) for g in('fixed','az','tilt','yoke','rod','nut','screw')}; s.info={}; s.fades={}
         if base:
             G=s.G; s.sp=dict(aw=Spin(G['yoke'],OB,EW),ap=Spin(G['yoke'],OB+np.array((DXA,0,0))-V_ALT*EV,EW),zw=Spin(G['screw'],(0,p_.Y_AZ,p_.Z_AZ),(1,0,0)),zp=Spin(G['az'],(0,YPUL,p_.Z_AZ),(1,0,0)))
-            for n,me in PT(zb,paintb,lambda n:not re.search('named 111|PL-P05|PL-K03|^Lead of|^Cable of|Box: .*(lead|cable of|tie of the c)',n)):
+            for n,me in PT(zb,paintb,lambda n:not re.search('PL-P05|PL-K03|^Lead of|^Cable of|Box: .*(lead|cable of|tie of the c)',n)):
                 g=GRP.get(n,'fixed'); q=G[g]
                 if re.search('PL-H37|PL-H21|PL-P04|PL-H48|Disc springs altitude',n): q=s.sp['aw'].ob
                 elif 'PL-K02' in n: q=s.sp['ap' if 'altitude' in n else 'zp'].ob
@@ -109,9 +109,9 @@ class Rig:
                 s.B.setdefault(n,[]).append(put(me,q,None,n))
             s.belts=[Belt([(0,0,60),(DXA,-V_ALT,16)] if False else [(0,0,60),(DXA,-V_ALT,16)],OB+p_.W_BELT*EW,(1,0,0),EV,G['yoke']),Belt([(p_.Y_AZ,p_.Z_AZ,48),(YPUL,p_.Z_AZ,16)],(XBELT,0,0),(0,1,0),(0,0,1),G['az'])]
             a,b=s.sp['aw'].ob,s.sp['ap'].ob; top=p_.W_PUL+10.; rad=lambda r,w,f=0.:OB+np.array((math.sin(f)*r,0,0))-math.cos(f)*r*EV+w*EW; E1=(1,0,0)
-            strip3(rad(10.3,top+.12),rad(22.05,top+.12),2.2,.1,a,E1); strip3(rad(22.1,top-1.4),rad(22.1,top+.1),2.2,.1,a,E1); strip3(rad(22.1,p_.W_PUL),rad(22.1,p_.W_PUL+1.5),2.2,.1,a,E1)
+            f0=math.radians(150); E0=math.cos(f0)*np.array((1.,0,0))+math.sin(f0)*EV; strip3(rad(8.5,29.6,f0),rad(21.6,29.6,f0),2.2,.1,a,E0); strip3(rad(22.02,23.9,f0),rad(22.02,29.4,f0),2.2,.1,a,E0); strip3(rad(22.1,top-1.4,f0),rad(22.1,top+.1,f0),2.2,.1,a,E0); strip3(rad(22.1,p_.W_PUL,f0),rad(22.1,p_.W_PUL+1.5,f0),2.2,.1,a,E0)
             c=OB+np.array((DXA,0,0))-V_ALT*EV+p_.W_BELT*EW; f=lambda r,w:c-r*EV+w*EW; strip3(f(2.6,4.62),f(6.55,4.62),1.5,.1,b,E1); strip3(f(6.55,3.6),f(6.55,4.65),1.5,.1,b,E1); strip3(f(6.55,-11.4),f(6.55,-3.6),1.5,.1,b,E1)
-            c=np.array((XBELT,p_.Y_AZ,p_.Z_AZ)); f=lambda r,x:c+np.array((x,0,r)); a=s.sp['zw'].ob; E2=(0,1,0); strip3(f(8.,-5.15),f(17.5,-5.15),2.2,.1,a,E2); [strip3(f(17.6,x),f(17.6,x+1.5),2.2,.1,a,E2) for x in(-5.1,3.6)]
+            c=np.array((XBELT,p_.Y_AZ,p_.Z_AZ)); f=lambda r,x:c+np.array((x,0,r)); a=s.sp['zw'].ob; E2=(0,1,0); strip3(f(8.6,-72.9-XBELT),f(16.9,-72.9-XBELT),2.2,.1,a,E2); [strip3(f(17.6,x),f(17.6,x+1.5),2.2,.1,a,E2) for x in(-5.1,3.6)]
             c=np.array((XBELT,YPUL,p_.Z_AZ)); a=s.sp['zp'].ob; strip3(f(2.6,XEND[0]-.12),f(6.55,XEND[0]-.12),1.5,.1,a,E2); strip3(f(6.55,XEND[0]),f(6.55,XEND[0]+(XEND[1]-XEND[0])*.4),1.5,.1,a,E2)
             if cable:
                 for c in CAB:
@@ -124,7 +124,7 @@ class Rig:
                         else:
                             m0='yoke' if c['key']=='base_alt' else 'az'; l=sum(math.dist(x,y) for x,y in zip(P,P[1:])); near=lambda q:math.dist(q,MOTS[c['key']]); K=[(0,m0),(12,m0),(l*.62,'fixed'),(l,'fixed')] if near(P[0])<near(P[-1]) else [(0,'fixed'),(l*.38,'fixed'),(l-12,m0),(l,m0)]
                         s.cab.append(Cable(P,w['d'],s.world,mat('wire '+w['colour'],W[w['colour']],0.,.42),K))
-            s.hood=[o for n,L in s.B.items() if re.search('PL-P19|PL-K29|PL-K30|PL-K31',n) for o in L]; s.show(s.hood,hood)
+            s.hood=[o for n,L in s.B.items() if re.search('PL-P19|PL-K29.*hood|PL-K30|PL-K31',n) for o in L]; s.show(s.hood,hood); s.cream()
         s.M=empty('M',s.G['tilt'] if base else s.world); s.mb=Matrix([list(MB[0]),list(MB[1]),list(MB[2]),[0,0,0,1]]) if base else Matrix(); s.M.matrix_basis=s.mb; F=s.F=dict(fix=s.M); F['RA']=empty('RA',s.M); F['DEC']=empty('DEC',F['RA']); s.drive=None
         if mount:
             hid=HIDE+('' if weight else '|CW |SB-28|M6x16')+(('|'+drop) if drop else '')+('|C03 DEC|C04 RA' if drive else ''); full={}
@@ -149,11 +149,21 @@ class Rig:
             for f in ('Sky-Watcher_Esprit_100ED','ZWO_ASI2600MC_Pro_camera','Bar_on_top_of_the_rings','StellarMate_Pro','ZWO_30F4_guide_scope_with_ASI120MM_Mini','Dew_heaters_and_temperature_sensor','Cables'): s.O[f]=[(f,put(setmesh(f),F['DEC']))]
             for n,c in json.load(open(S+'mesh/cables.json')).items(): s.O.setdefault('leads',[]).append((n,line(c['line'],c['d'],F['DEC'],X('lead'))))
         s.cam=None; s.shift=0.; s.last=None; s.up=0.
+    def cream(s):
+        """white paint in the marks of the latitude scale, as the page of the base advises"""
+        for n,L in s.B.items():
+            if 'PL-P21' not in n: continue
+            for o in L:
+                me=o.data; Q=[(p.normal@Vector(EV),p.normal@(p.center-Vector(OB)),p) for p in me.polygons if p.normal@Vector(EV)<-.9]; me.materials.append(mat('white paint',(.93,.94,.95),0.,.6,0,.25)); lv={}
+                for a,d,p in Q: k=a<-.98; lv[k]=max(lv.get(k,-1e9),d)
+                for a,d,p in Q:
+                    if d<lv[a<-.98]-.25 and d>lv[a<-.98]-.7: p.material_index=len(me.materials)-1
     def show(s,L,v):
         for o in L: o.hide_render=not v
     def get(s,rx): return [o for D_ in(s.B,s.P) for n,L in D_.items() if re.search(rx,n) for o in L]
     def fade(s,key,L,a):
-        """parts L more or less see-through: a = 1 solid, 0 gone"""
+        """parts L more or less see-through: a = 1 solid, 0 gone. SOLID=1 keeps them solid: dissolve.py mixes both"""
+        if os.environ.get('SOLID'): a=1
         if key not in s.fades:
             M_={}; K=[]
             for o in L:
@@ -334,7 +344,7 @@ def axisline(q,l0=195,l1=1500):
 def polar():
     q=Rig(tripod='ZWO_TC40_tripod'); at=(0,-5,60); az=-124; wall(az,3000,at[2]+60,*LIGHTW,at,1600); lit((0,0,60),az,1.25,1000,1.15); mt=[o for X_ in q.P.values() for o in X_]; ln=axisline(q,195,620)
     def f(t,T,S):
-        a=S[1]; lat=keys(t,[(a+.1,48.),(a+1.5,57.),(a+2.6,48.)]); z_=keys(t,[(a+2.5,0.),(a+3.4,6.),(a+4.9,-6.),(a+5.9,0.)]); e=T-1.7; up=420*ease((t-e)/1.3)
+        a=S[1]; lat=keys(t,[(a+.1,48.),(a+1.5,38.),(a+2.6,48.)]); z_=keys(t,[(a+2.5,0.),(a+3.4,6.),(a+4.9,-6.),(a+5.9,0.)]); e=T-1.7; up=420*ease((t-e)/1.3)
         q.pose(0,0,lat,z_,up); q.show(mt,up<405); ln.hide_render=not(S[0]+2.6<t<e)
         c=keys(t,[(0,(0,10,30,-118,8,2300,100)),(S[0]+3.6,(0,70,85,-158,7,2700,104)),(a+2.4,(0,70,85,-162,7,2700,104)),(a+3.6,(0,60,60,-140,38,2700,104)),(e-.1,(0,60,60,-136,38,2700,104)),(T,(0,-35,10,-128,18,1500,118))]); q.look(c[:3],*c[3:]); q.mark(pole=((0,0,262),q.F['fix']))
         q.cab and q.show([c_.ob for c_ in q.cab],up<1)
@@ -342,22 +352,22 @@ def polar():
 @scene
 def alt():
     q=Rig(mount=False,tripod='ZWO_TC40_tripod'); at=(0,-35,10); az=-128; wall(az,2600,at[2]+60,*LIGHTW,at,1500); lit((0,-20,40),az,1.2,900,1.)
-    n_=integral([(0,0),(2.6,0),(3.8,.5),(7.0,.7),(7.9,-1.),(9.2,-1.),(10.3,1.7),(13.4,1.7),(14.5,-1.2),(20.8,-1.25),(21.9,0.),(22.6,0.)]); yk=q.get('PL-B05'); ch=q.get('PL-B03 Cheek east|PL-H46.*E|PL-H45.*E'); b7=q.get('PL-B07|PL-K19|PL-K18')
+    n_=integral([(0,0),(2.6,0),(3.8,.5),(7.0,.7),(7.9,-1.),(9.2,-1.),(10.3,1.7),(13.4,1.7),(14.5,-1.2),(20.8,-1.25),(21.9,0.),(22.6,0.)]); yk=q.get('PL-B05'); cw=q.get('PL-P04|PL-P21|PL-H47.*scale'); ch=q.get('PL-B03 Cheek east|PL-H46.*E|PL-H45.*E'); b7=q.get('PL-B07|PL-K19|PL-K18')
     def turns(t,S):
-        a=S[3]+.55; return n_(min(t,22.6))+ease((t-a)/2.6)
+        a=S[3]+.55; return -n_(min(t,22.6))-ease((t-a)/2.6)
     f0=None
     def f(t,T,S):
         h=ease((t-.5)/1.5); [setattr(o,'matrix_basis',Matrix.Translation((0,-190*h,26*h))) for o in q.hood]; q.fade('hood',q.hood,1-ease((t-1.3)/.7))
-        n=turns(t,S); q.pose(0,0,min(60.4,max(46.45,lat_of(n)))); q.info['n0']=turns(S[3]+.55,S); q.info['l0']=lat_of(q.info['n0'])
-        q.fade('yoke',yk,mix(1,.30,ease((t-S[1]+.3)/.9))*(1 if t<S[2] else 1)+(.70*ease((t-S[2]+.2)/.9))); q.fade('cheek',ch,mix(1,.32,ease((t-S[2]+.1)/.9)))
+        n=turns(t,S); q.pose(0,0,min(52.5,max(36.2,lat_of(n)))); q.info['n0']=turns(S[3]+.55,S); q.info['l0']=lat_of(q.info['n0'])
+        q.fade('crown',cw,mix(1,.30,ease((t-S[1]+.3)/.9)*(1-ease((t-S[2]+.2)/.9)))); q.fade('yoke',yk,mix(1,.30,ease((t-S[1]+.3)/.9))*(1 if t<S[2] else 1)+(.70*ease((t-S[2]+.2)/.9))); q.fade('cheek',ch,mix(1,.32,ease((t-S[2]+.1)/.9)))
         c=keys(t,[(0,(0,-35,10,-128,18,1500,118)),(2.4,(2,-58,40,-100,27,1400,165)),(S[1]-.7,(4,-62,46,-80,32,1400,205)),(S[1]+1.4,(0,-55,58,-96,13,1400,190)),(S[2]-.6,(0,-52,62,-88,13,1400,190)),(S[2]+1.5,(0,-34,56,-24,10,1500,150)),(S[3]-.4,(0,-32,58,-10,9,1500,150)),(S[3]+1.0,(2,-56,56,-70,26,1450,175)),(T,(2,-56,56,-66,26,1450,175))]); q.look(c[:3],*c[3:])
-        B=lambda x,v,w:tuple(OB+np.array((x,0,0))+v*EV+w*EW); Y=q.G['yoke']; q.mark(motor=(B(DXA+12,-V_ALT-21,-28),Y),belt=(B(DXA*.5+9.5,-V_ALT*.5-4,p_.W_BELT+2),Y),wheel=(B(-13,-15,p_.W_PUL+10),Y),nut=(B(-8,-8,p_.W_PUL+14),Y),rod=(B(0,-3,p_.W_CEIL+13),Y),plate=((-20,-20,86) if t<S[2] else (34.5,-14,80),q.G['tilt']),pivot=((53.5,p_.Y_P,p_.Z_P),None),ypiv=((52,p_.Y_B,p_.Z_B),None),A=((34.5,*MK.p.tilt(48.,p_.N_A,0.)),q.G['tilt']),P0=((34.5,p_.Y_P,p_.Z_P),None))
+        B=lambda x,v,w:tuple(OB+np.array((x,0,0))+v*EV+w*EW); Y=q.G['yoke']; q.mark(motor=(B(DXA+12,-V_ALT-21,-28),Y),belt=(B(DXA*.5+9.5,-V_ALT*.5-4,p_.W_BELT+2),Y),wheel=(B(-13,-15,p_.W_PUL+10),Y),nut=(B(-13,-9,p_.W_PUL+10),Y),rod=(B(0,-3,p_.W_CEIL+13),Y),plate=((-20,-20,86) if t<S[2] else (34.5,-14,80),q.G['tilt']),pivot=((53.5,p_.Y_P,p_.Z_P),None),ypiv=((52,p_.Y_B,p_.Z_B),None),A=((34.5,*MK.p.tilt(48.,p_.N_A,0.)),q.G['tilt']),P0=((34.5,p_.Y_P,p_.Z_P),None))
     f.q=q; return f
 @scene
 def azi():
     q=Rig(mount=False,tripod='ZWO_TC40_tripod',hood=False); at=(-20,-50,20); az=-160; wall(az,2600,at[2]+60,*LIGHTW,at,1500); lit((0,-20,40),az,.95,900,1.); n_=None
     n_=integral([(0,0),(.9,0),(2.2,-.55),(6.4,-.72),(7.4,0.),(8.6,0),(9.8,.95),(15.6,1.0),(16.6,0.),(17.3,0),(18.2,-.9),(20.6,-.9),(21.8,0.)])
-    see=re.compile('PL-B01|PL-H26|PL-H18|PL-H23|PL-H43|PL-H4[27].*|PL-H41|PL-B08|PL-K28|PL-H11.*col|PL-H06.*col|PL-P1[78]|PL-H28.*nut|PL-H36|PL-H30|PL-H25|PL-H31|PL-H24'); g1=[o for n,L in q.B.items() if not see.search(n) and n not in('PL-B02 Azimuth plate','PL-B03 Cheek west','PL-B03 Cheek east') and 'PL-P19' not in n and not re.search('PL-K29|PL-K30|PL-K31|PL-K02|PL-H13 PTFE sheet',n) for o in L]; g2=q.get('PL-B02|PL-B03'); extra=[b.ob for b in q.belts[:1]]+[c.ob for c in q.cab]+[o for n,L in q.B.items() if 'PL-K02' in n and 'altitude' in n for o in L]; s_nut=q.get('PL-H26'); gold=mat('nut lit',(.95,.62,.10),.6,.35)
+    see=re.compile('PL-B01|PL-H26|PL-H18|PL-H23|PL-H43|PL-H4[27].*|PL-H41|PL-B08|PL-K28|PL-H11.*col|PL-H06.*col|PL-P1[78]|PL-H28.*nut|PL-P20|PL-K29.*crown|PL-K32|PL-H36|PL-H30|PL-H25|PL-H31|PL-H24'); g1=[o for n,L in q.B.items() if not see.search(n) and n not in('PL-B02 Azimuth plate','PL-B03 Cheek west','PL-B03 Cheek east') and 'PL-P19' not in n and not re.search('PL-K29.*hood|PL-K30|PL-K31|PL-K02|PL-H13 PTFE sheet',n) for o in L]; g2=q.get('PL-B02|PL-B03'); extra=[b.ob for b in q.belts[:1]]+[c.ob for c in q.cab]+[o for n,L in q.B.items() if 'PL-K02' in n and 'altitude' in n for o in L]; s_nut=q.get('PL-H26'); gold=mat('nut lit',(.95,.62,.10),.6,.35)
     strip((0,-20,20),-105,82,1000,700,700,330); extra+=[o for o,p in MARKS if p in(q.sp['aw'].ob,q.sp['ap'].ob)]; ball=q.get('PL-H23')
     strip3((-5.,p_.Y_NUT,26.62),(5.,p_.Y_NUT,26.62),1.3,.1,q.G['nut'],(0,1,0))
     for o in s_nut+ball:
@@ -373,9 +383,49 @@ def both():
     for o in spr:
         for sl in o.material_slots: sl.link='OBJECT'; sl.material=gold
     def f(t,T,S):
-        a=S[0]+1.6; u=keys(t,[(0,1.),(a,1.),(a+1.5,.30),(a+2.0,.28),(a+3.1,.06),(a+3.5,.055),(a+4.3,0.)]); q.pose(0,0,48+5.5*u,-4.6*u); q.info['err']=[-4.6*u*math.cos(math.radians(48)),5.5*u]
+        a=S[0]+1.6; u=keys(t,[(0,1.),(a,1.),(a+1.5,.30),(a+2.0,.28),(a+3.1,.06),(a+3.5,.055),(a+4.3,0.)]); q.pose(0,0,48-5.5*u,-4.6*u); q.info['err']=[-4.6*u*math.cos(math.radians(48)),-5.5*u]
         q.fade('hood',q.hood,mix(.22,1,ease((t-S[1]+.2)/1.)))
         c=keys(t,[(0,(20,55,80,-146,12,2700,104)),(a+4.2,(20,55,80,-138,14,2650,104)),(S[1]-.9,(0,0,34,-126,20,1700,128)),(S[1]+.4,(0,0,34,-126,20,1700,128)),(T,(0,20,60,-122,12,2400,108))]); q.look(c[:3],*c[3:]); q.mark(pole=((0,0,262),q.F['fix']),spr=((26,-3,24),None),spa=(tuple(OB+(p_.W_CEIL-6)*EW),q.G['yoke']))
+    f.q=q; return f
+def finger(parent,side=1):
+    """a hand in a blue glove that points: the tip of the first finger is a ball of 13 mm at the origin, the finger goes away along +Z, the back of the hand is on +X"""
+    import bmesh; bm=bmesh.new()
+    def cap(p,q,r,r2=None):
+        p,q=Vector(p),Vector(q); r2=r2 or r; d=(q-p).normalized(); M=d.to_track_quat('Z','Y').to_matrix().to_4x4()
+        for c,k in((p,r),(q,r2)): bmesh.ops.create_uvsphere(bm,u_segments=28,v_segments=18,radius=k,matrix=Matrix.Translation(c))
+        bmesh.ops.create_cone(bm,cap_ends=True,segments=28,radius1=r,radius2=r2,depth=(q-p).length,matrix=Matrix.Translation((p+q)/2)@M)
+    y=side; cap((0,0,0),(1.5,0,24),6.5,7.4); cap((1.5,0,24),(0,0,50),7.6,8.4); cap((0,0,50),(-2,0,90),8.6,10)                               # first finger
+    for i in(1,2,3): o=-19.*i*y; cap((-2,o,90+2*i),(-24,o,72+4*i),9.6,8.8); cap((-24,o,72+4*i),(-36,o,92+3*i),8.8,8.); cap((-36,o,92+3*i),(-24,o,104),8.,7.6)      # three fingers closed
+    for i in(0,1,2,3): o=-19.*i*y; cap((-3,o,92+2*i),(-6,o*.78-4*y,160),11.,13.)                                                       # back of the hand
+    cap((-10,10*y,142),(-26,15*y,112),11.,9.2); cap((-26,15*y,112),(-33,-4*y,96),9.,7.6)                                                # thumb
+    cap((-7,-26*y,160),(-8,-26*y,260),25.,27.); me=bpy.data.meshes.new('finger'); bm.to_mesh(me); bm.free(); me.materials.append(mat('glove',(.07,.22,.50),0.,.62)); o=put(me,parent)
+    m=o.modifiers.new('r','REMESH'); m.mode='VOXEL'; m.voxel_size=1.3; m.use_smooth_shade=True; m=o.modifiers.new('s','SMOOTH'); m.factor=.5; m.iterations=9; return o
+def push(t,t0,k,du=.86):
+    """k pushes from t0: turn done (1 = one push), and for the finger: place along the push -.5 to .5, lifted 0 to 1"""
+    x=(t-t0)/du
+    if x<=0: return 0.,-.5,1-ease(1+x)
+    if x>=k-.45: return float(k),.5,0.          # the last push stays at its end: away() takes the hand out
+    i=int(x); u=x-i; a=ease(u/.55); return i+a,(-.5+a if u<.55 else .5-ease((u-.55)/.45)),(0. if u<.55 else math.sin(math.pi*(u-.55)/.45) if i<k-1 else ease((u-.55)/.45)*.6)
+def away(t,t0,k,du=.86):
+    """distance of the hand from the crown, in millimetres along the finger: it comes from outside the picture before the first push and leaves after the last one; None = not there"""
+    e=t0+(k-.45)*du
+    return None if not t0-.8<t<e+.8 else 280*max(1-ease((t-t0+.8)/.8),ease((t-e)/.8))
+TPA,TPZ=.21,.155          # turns of the crowns for one push of the finger: 0.15 and 0.25 degrees
+@scene
+def hand():
+    """by hand with the motors in place: two crowns behind the notches of the hood, and the latitude scale"""
+    q=Rig(mount=False,tripod='ZWO_TC40_tripod'); at=(0,-35,20); az=-122; wall(az,2600,at[2]+60,*LIGHTW,at,1500); lit((0,-20,40),az,1.2,900,1.); gold=mat('crown lit',(1.,.42,.04),.0,.45)
+    for o in q.get('PL-P04|PL-P20'):
+        for sl in o.material_slots: sl.link='OBJECT'; sl.material=gold
+    fa,fz=finger(q.G['yoke'],-1),finger(q.G['az']); sw=q.get('PL-E02 Main switch'); c_=[o.matrix_world@Vector(v) for o in sw for v in o.bound_box]; swp=min((v for v in c_),key=lambda v:v.y)/U if c_ else Vector((0,-70,-15))
+    def place(o,c,d,up,l): d=Vector(d).normalized(); x=Vector(up); x=(x-d*x.dot(d)).normalized(); y=d.cross(x); o.matrix_basis=Matrix.Translation(Vector(c)+d*l)@Matrix((x,y,d)).transposed().to_4x4()
+    def f(t,T,S):
+        a,b,c3=S[1]+.25,S[1]+4.95,S[2]; ka,ua,la=push(t,a,4); kz,uz,lz=push(t,b,4); n=ka*TPA; l1=lat_of(4*TPA); lat=lat_of(n) if t<c3+.3 else mix(l1,44.,ease((t-c3-.3)/3.6)); az_=az_of(kz*TPZ); q.pose(0,0,lat,az_)
+        g=math.radians(-2+75*ua); place(fa,OB+27.4*(math.sin(g)*np.array((1.,0,0))-math.cos(g)*EV)+25.5*EW,(.52,-.44,.70),(.1,.5,.8),13*la+(away(t,a,4) or 0)); q.show([fa],away(t,a,4) is not None)
+        h=math.radians(56*uz); place(fz,np.array((-69.6,p_.Y_AZ+27.6*math.cos(h),p_.Z_AZ+27.6*math.sin(h))),(-.62,.66,.40),(-.3,-.1,.9),13*lz+(away(t,b,4) or 0)); q.show([fz],away(t,b,4) is not None)
+        q.info.update(ka=round(ka+.02) if ka<4 else 4,kz=round(kz+.02) if kz<4 else 4)
+        c=keys(t,[(0,(0,-32,24,-124,15,1500,116)),(3.0,(0,-34,24,-120,16,1500,124)),(a-.5,(-4,-76,66,-104,38,1450,215)),(b-1.5,(-4,-76,66,-108,37,1450,220)),(b-.1,(-68,-32,24,-164,14,1450,225)),(c3-.6,(-68,-32,24,-168,13,1450,230)),(c3+.9,(0,-50,85,-97,17,1450,290)),(T-1.,(0,-50,85,-93,17,1450,300)),(T,(0,-50,84,-93,17,1450,290))]); q.look(c[:3],*c[3:])
+        B=lambda x,v,w:tuple(OB+np.array((x,0,0))+v*EV+w*EW); Y=q.G['yoke']; q.mark(sw=(tuple(swp),None),na=((-33,-84,69),q.G['az']),ca=(B(-13,-17,29.5),Y),nz=((-76,-12,34),q.G['az']),cz=((-72.8,p_.Y_AZ+12,p_.Z_AZ+9),q.G['az']),edge=(B(-21.6,-9,39.),Y),lat=(B(-27,-11.3,33.),q.G['rod']))
     f.q=q; return f
 R0=119.
 @scene

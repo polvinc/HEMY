@@ -34,7 +34,7 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 - **Altitude, de haut en bas :** la molette est l'écrou d'une tige filetée. Elle tourne, la tige monte ou descend, la monture s'incline.
 - **Azimut, de gauche à droite :** la molette tourne une vis, qui pousse la partie haute autour d'un roulement à billes.
 
-Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les molettes, les courroies et les pivots :** [film](../media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4), à partir de 2 min 01.
+Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les molettes, les courroies et les pivots :** [film](../media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4), à partir de 2 min 01. **À la main, avec un doigt :** à partir de 3 min 07.
 
 <img src="pictures/overview.jpg" width="900" alt="La base avec des repères de 1 à 12, à gauche avec son capot dessiné en verre">
 

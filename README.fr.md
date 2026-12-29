@@ -32,7 +32,7 @@
 
 **Quelle est cette pièce, et où va-t-elle ?** Des vues éclatées avec le numéro de chaque pièce : [HEMY v2.1](hemy-v2.1/parts.fr.md), [Polar Base](polar-base/parts.fr.md).
 
-▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min) : elle s'assemble pièce par pièce, puis on voit comment elle bouge.
+▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min) : elle s'assemble pièce par pièce, puis on voit comment elle bouge. Aussi [en anglais](media/hemy-v2.1-film/HEMY-v2.1-film-en.mp4).
 
 ## La Polar Base
 

@@ -30,7 +30,7 @@
 
 **Which part is it, and where does it go?** Exploded views with the number of every part: [HEMY v2.1](hemy-v2.1/parts.md), [Polar Base](polar-base/parts.md).
 
-▶ **[Watch the film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min, in French): it is put together piece by piece, then you see how it moves. Or the [teaser](media/hemy-v2.1-film/HEMY-v2.1-teaser.mp4), 1 min, in English.
+▶ **[Watch the film](media/hemy-v2.1-film/HEMY-v2.1-film-en.mp4)** (4 min): it is put together piece by piece, then you see how it moves. Also [in French](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4). Or the [teaser](media/hemy-v2.1-film/HEMY-v2.1-teaser.mp4), 1 min.
 
 ## The Polar Base
 

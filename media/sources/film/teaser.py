@@ -1,29 +1,28 @@
 """teaser.py OUT.mp4   one minute in English, music only, cut from the pictures of the film. STILL=n,n.. writes only these pictures"""
 import sys, os, subprocess, json, math
-os.environ.pop('X',None); S_=os.environ.pop('STILL',None)
+os.environ['FILM']='en'; S_=os.environ.pop('STILL',None)
 import numpy as np
 from PIL import Image
 from scipy.io import wavfile
 import join as J
 from join import *
 SEG=[ # scene, first second, last second, seconds on the screen
- ('open',.9,5.9,3.6),('asm',.6,27.5,20.5),('shoot',.3,7.9,6.0),('drive',2.9,8.7,4.6),('alt',14.2,21.6,5.4),('azi',8.9,16.6,5.4),('both',.4,6.6,5.0),('end',3.2,14.9,7.5)]
+ ('open',.9,5.9,3.6),('asm',.6,27.5,20.5),('shoot',.3,7.9,6.0),('drive',2.9,8.7,4.6),('alt',14.2,21.6,5.4),('azi',8.9,16.6,5.4),('both',.4,6.6,4.6),('hand',8.7,12.3,4.4),('end',3.2,14.9,7.5)]
 L=lambda t,n=28,i=2,c=(255,255,255,255): label(t,n,i,c)
 W1,W2=L('HEMY v2.1',92,0),L('A telescope mount you build yourself',30,5,(232,236,242,255)); E=[L('HEMY v2.1',80,0),L('github.com/polvinc/HEMY',32,2),L('Designed, drawn and calculated. The first one is still to be built.',24,5,(232,236,242,255))]; CRE=[L(t,17,7,(205,212,222,255)) for t in ('Music: "Rynos Theme", Kevin MacLeod, incompetech.com (CC BY 4.0)     Pictures: Blender','Firmware: OnStepX and Smart Web Server, Howard Dutton (GPL v3)')]
-CAPS={'asm':[(L('From nothing'),.6,3.4),(L('A motorized polar base'),4.2,4.2),(L('A sealed metal body, two harmonic drives'),8.8,6.6),(L('Telescope, camera, computer'),15.6,4.2)],'shoot':[(L('The sky turns. HEMY follows.'),.8,4.6)],'drive':[(L('Motor, belt, harmonic drive: 350 turns for one'),.3,4.0)],'alt':[(L('Polar base: a turning nut lifts the mount'),.3,4.8)],'azi':[(L('A long screw turns it toward the pole'),.3,4.8)],'both':[(L('The camera sees the stars, the base corrects'),.3,4.4)]}
+CAPS={'asm':[(L('From nothing'),.6,3.4),(L('A motorized polar base'),4.2,4.2),(L('A sealed metal body, two harmonic drives'),8.8,6.6),(L('Telescope, camera, computer'),15.6,4.2)],'shoot':[(L('The sky turns. HEMY follows.'),.8,4.6)],'drive':[(L('Motor, belt, harmonic drive: 350 turns for one'),.3,4.0)],'alt':[(L('Polar base: a turning nut lifts the mount'),.3,4.8)],'azi':[(L('A long screw turns it toward the pole'),.3,4.8)],'both':[(L('The camera sees the stars, the base corrects'),.3,4.0)],'hand':[(L('No power? One finger is enough'),.3,3.8)]}
 def over_(im,k,u,t,T):
     """u: second in the scene of the film, t: second in this cut"""
     I_=INFO[k]; I=I_.get(round(u*FPS)) or I_[min(I_,key=lambda q:abs(q-u*FPS))]
     for o,a,l in CAPS.get(k,()): over(im,o,64,Y-64,ease(env(t,a,l)),True)
     if k=='open': over(im,W1,330,250,ease(env(t,.5,9,.6))); over(im,W2,330,322,ease(env(t,1.1,9,.6)))
-    if k=='asm': panel(im,[('parts in place',str(I['n']))],ease(env(t,1.6,15.)))
-    if k=='shoot': a=ease(env(t,.8,4.8)); panel(im,[('5 min pictures',str(int(28*I['h'])))],a); J.field(im,I['h'],a)
-    if k=='alt': panel(im,[('altitude',f"{I['lat']:.1f}°")],ease(env(t,.4,4.6)))
-    if k=='azi': panel(im,[('azimuth',f"{abs(I['az']):.1f}°"+(' E' if I['az']>.04 else ' W' if I['az']<-.04 else ''))],ease(env(t,.4,4.6)))
-    if k=='both': J.sky(im,I['err'],ease(env(t,.4,4.3)))
+    if k=='asm': panel(im,[('pièces posées',str(I['n']))],ease(env(t,1.6,15.)))
+    if k=='shoot': a=ease(env(t,.8,4.8)); panel(im,[('photos de 5 min',str(int(28*I['h'])))],a); J.field(im,I['h'],a)
+    if k=='alt': panel(im,[('hauteur',f"{I['lat']:.1f}°")],ease(env(t,.4,4.6)))
+    if k=='azi': panel(im,[('direction',f"{abs(I['az']):.1f}°"+(' E' if I['az']>.04 else ' W' if I['az']<-.04 else ''))],ease(env(t,.4,4.6)))
+    if k=='both': J.sky(im,I['err'],ease(env(t,.4,3.9)))
+    if k=='hand': panel(im,[('latitude',f"{I['lat']:.1f}°")],ease(env(t,.4,3.7)))
     if k=='end': over(im,E[0],330,212,ease((t-.8)/.8)); over(im,E[1],330,278,ease((t-1.3)/.8)); over(im,E[2],X/2,Y-116,ease((t-1.9)/.8)); [over(im,c,X/2,Y-60+26*i,ease((t-2.3)/.8)) for i,c in enumerate(CRE)]
-_txt=J.txt
-J.txt=lambda s,*a:_txt({'le ciel dans la caméra':'the sky in the camera','ce que voit la caméra':'what the camera sees','pôle':'pole'}.get(s,s),*a)
 def raw(k,i):
     while i>=0:
         p=pic(k,i)

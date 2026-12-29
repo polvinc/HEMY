@@ -3,7 +3,7 @@ import sys, json, os, glob, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 D='HEMY_WORK/film2/'; R=D+'../repo/'; W='HEMY_REPO/'
-TM=json.load(open(D+'times.json')); FPS=24; X,Y=1280,720
+EN=os.environ.get('FILM')=='en'; TM=json.load(open(D+'times.json')); FPS=24; X,Y=1280,720
 S01=lambda x:max(0.,min(1.,x)); ease=lambda x:(lambda u:u*u*(3-2*u))(S01(x)); mix=lambda a,b,u:a+(b-a)*u
 F=lambda s,i=0:ImageFont.truetype('/System/Library/Fonts/Avenir Next.ttc',s,index=i)   # 0 bold, 2 demi, 5 medium, 7 regular
 def back():
@@ -21,7 +21,7 @@ def put(im,o,cx,cy,a=1.):
 def label(t,s=26,i=2,col=(255,255,255,255)):
     f=F(s,i); b=f.getbbox(t); o=Image.new('RGBA',(b[2]+8,sum(f.getmetrics())+4),(0,0,0,0)); ImageDraw.Draw(o).text((4,2),t,font=f,fill=col); return o
 def web():
-    P=[shadow(Image.open(f'{W}media/web-page-2026-12/{n}.png').convert('RGBA').resize((287,600),Image.LANCZOS)) for n in ('3-sky-object','1-move','2-objects','5-sky-on-target','8-sky-red')]; big=label('OnStepX',74,0); sub=label('logiciel libre de Howard Dutton',28,5,(225,232,240,255)); s2=label('réglé pour HEMY',28,5,(225,232,240,255))
+    P=[shadow(Image.open(f'{W}media/web-page-2026-12/{n}.png').convert('RGBA').resize((287,600),Image.LANCZOS)) for n in ('3-sky-object','1-move','2-objects','5-sky-on-target','8-sky-red')]; big=label('OnStepX',74,0); sub=label('free software by Howard Dutton' if EN else 'logiciel libre de Howard Dutton',28,5,(225,232,240,255)); s2=label('set up for HEMY' if EN else 'réglé pour HEMY',28,5,(225,232,240,255))
     def f(t,T,S):
         im=BG.copy(); u=ease((t-S[1]+.7)/1.1); a=ease((t-.4)/.8)*(1-u); put(im,big,X/2,300-26*u,a); put(im,sub,X/2,372-26*u,ease((t-1.4)/.8)*(1-u)); put(im,s2,X/2,412-26*u,ease((t-2.6)/.8)*(1-u))
         for k,(o,x) in enumerate(zip(P,(640,346,934,52,1228))):
@@ -29,7 +29,7 @@ def web():
         return im
     return f
 def build():
-    G=sorted(glob.glob(W+'hemy-v2.1/build/[0-9]*.jpg'))+sorted(glob.glob(W+'polar-base/build/[0-9]*.jpg')); pick=[G[i] for i in np.linspace(0,len(G)-1,17).astype(int)]; C=[card(Image.open(p),560,14) for p in pick]; n=len(C); L=[label(t,30,2) for t in ('Fichiers à envoyer','Liste des achats','Une image par étape')]
+    G=sorted(glob.glob(W+'hemy-v2.1/build/[0-9]*.jpg'))+sorted(glob.glob(W+'polar-base/build/[0-9]*.jpg')); pick=[G[i] for i in np.linspace(0,len(G)-1,17).astype(int)]; C=[card(Image.open(p),560,14) for p in pick]; n=len(C); L=[label(t,30,2) for t in (('Files to send out','Shopping list','A picture for every step') if EN else ('Fichiers à envoyer','Liste des achats','Une image par étape'))]
     def f(t,T,S):
         im=BG.copy(); s=-.6+(n-.55-.35*T)*ease(t/(T-.8))+.35*min(t,T-.25)
         for k,o in enumerate(C):
@@ -40,7 +40,8 @@ def build():
     return f
 def own():
     P=[card(Image.open(W+f'upgrades/pictures/kit-{k}.png'),216) for k in ('quiet','power','saddle','homing')]; b=D+'base-card.png'; P.append(card(Image.open(b),216)); hh=max(p.height for p in P); L=['Silence','Alimentation','Platine','Home','Polar Base']; M=['plus silencieuse','courant par le pied','prises sur la platine','retour au départ','vise le pôle']
-    A=[label(t,27,0) for t in L]; B=[label(t,20,5,(222,230,238,255)) for t in M]; q=label('Vous avez déjà une HEMY ?',40,0)
+    if EN: L=['Quiet','Power','Saddle','Homing','Polar Base']; M=['less noise','power through the foot','sockets at the saddle','back to home','aims at the pole']
+    A=[label(t,27,0) for t in L]; B=[label(t,20,5,(222,230,238,255)) for t in M]; q=label('Already have a HEMY?' if EN else 'Vous avez déjà une HEMY ?',40,0)
     def f(t,T,S):
         im=BG.copy(); put(im,q,X/2,112,ease((t-.3)/.7))
         for k in range(5):
@@ -48,6 +49,6 @@ def own():
         return im
     return f
 if __name__=='__main__':
-    k=sys.argv[1]; I=TM[k]; f=globals()[k](); os.makedirs(D+'fr/'+k,exist_ok=True); n=round(I['T']*FPS)
-    for i in ([int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(n)): f(i/FPS,I['T'],I['S']).convert('RGB').save(D+f'fr/{k}/{i:04d}.png',compress_level=1)
+    k=sys.argv[1]; I=TM[k]; f=globals()[k](); O=D+('en/' if EN else 'fr/')+k; os.makedirs(O,exist_ok=True); n=round(I['T']*FPS)
+    for i in ([int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(n)): f(i/FPS,I['T'],I['S']).convert('RGB').save(f'{O}/{i:04d}.png',compress_level=1)
     print(k,n)

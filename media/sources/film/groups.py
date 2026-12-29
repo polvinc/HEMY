@@ -4,11 +4,11 @@ import numpy as np, model as m, motors as k, electronics_box as e, hood as h, me
 m.TEETH=False
 def pts(lat,az):
     D=[]
-    for f in (m.assembly(lat,az,rod=91),k.assembly(lat,az),e.assembly(lat,az),h.assembly(lat,az)):
+    for f in (m.assembly(lat,az,rod=None),k.assembly(lat,az),e.assembly(lat,az),h.assembly(lat,az)):
         for x in f: v,_=x[0].tessellate(.3,.5); D.append((x[0].label,np.array([tuple(q) for q in v]),x[1]))
     return D
 A=pts(48.,0.); out={}
-for lat,az in ((56.,5.),(47.,-6.)):
+for lat,az in ((52.,5.),(37.,-6.)):
     G=M.groups(lat,az)
     for (n,a,g),(n2,b,_) in zip(A,pts(lat,az)):
         assert n==n2; r={}
