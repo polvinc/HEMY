@@ -41,7 +41,7 @@ Chaque moteur entraîne sa molette par une courroie crantée.
 | **2** | plateau d'azimut | **7** | moteur d'altitude |
 | **3** | joues | **8** | moteur d'azimut |
 | **4** | plateau basculant, porte la monture | **9** | boîtier électronique |
-| **5** | molette d'altitude | **10** | ressorts sous le plateau |
+| **5** | molette d'altitude | **10** | ressorts des vis de maintien |
 
 ## Les chiffres, calculés
 
@@ -66,10 +66,10 @@ Chaque moteur entraîne sa molette par une courroie crantée.
 | Vous avez | |
 |---|---|
 | **HEMY v2.1** | Faite pour elle. Un seul câble, aucun autre fil sur le trépied |
-| **HEMY v2.0** | Oui, à la place de la plaque Vixen. Ordres par USB, 12 V par un câble séparé avec un fusible de 3 A. Avec la bride du [kit Alimentation](../upgrades/power/README.fr.md), deux vis de plus : environ 1,6 fois plus rigide sur le côté. Son bras de câble passe à 0,6 mm de la joue ouest : attachez le câble à son trou intérieur |
+| **HEMY v2.0** | Oui, à la place de la plaque Vixen. Ordres par USB, 12 V par un câble séparé avec un fusible de 3 A. Avec la bride du [kit Alimentation](../upgrades/power/README.fr.md), deux vis de plus : environ 1,6 fois plus rigide sur le côté. |
 | **Une autre monture** | Si vous redessinez le plateau PL-B04, avec les trous de son pied |
 | **Un trépied** | Trois M6 sur un cercle de 60 mm, ou une vis 3/8". Tête de Ø 136 mm au plus |
-| **Un gros tube** | Oui. Au-dessus de 50° de latitude, laissez [20 mm](use.fr.md#un-gros-tube) entre le tube et la platine |
+| **Un gros tube** | Oui. HEMY v2.1, au-dessus de 50° de latitude : laissez [20 mm](use.fr.md#un-gros-tube) entre le tube et la platine. **HEMY v2.0 : 30 mm à toutes les latitudes** |
 
 La base n'est pas étanche : sortez-la pour la nuit, pas pour la saison.
 

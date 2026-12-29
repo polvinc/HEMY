@@ -37,4 +37,4 @@ RT1,1,0.5A 24V,BHFUSE,BSMD1206-050-24V,1206,C883125,front,0.054,10,45270,https:/
 ,1,PHR-4,JST,PHR-4,plug of J9,C111514,wires,,,,https://www.lcsc.com/product-detail/C111514.html,DEC home sensor. Price not read
 ,4,SPH-002T-P0.5L,JST,SPH-002T-P0.5L,"contact 28 to 24 AWG, insulation 0.8 to 1.5 mm",C265456,wires,,,,https://www.lcsc.com/product-detail/C265456.html,"DEC home sensor. SPH-002T-P0.5S fits too. Price not read"
 ,1,2x4 2.54mm male header,any,,"2x4, 2.54 mm",,wires,,,,,"Plug of H2, ribbon of the Wi-Fi module. Pins 5 and 6 cut"
-,1,Push button,APEM,IRR1S422L0G,"16.2 mm hole, solder lugs",,rear plate,,,,https://apem.com/idec-apem/en_US/Panel-switches/IR---latching/p/IRR1S422L0G,"Latching, green lamp, IP67 in front. Price not read"
+,1,Push button,APEM,IRR1S422L0S,"16.2 mm hole, solder lugs",,rear plate,,,,https://www.digikey.fr/en/products/result?keywords=IRR1S422,"Latching, red lamp, IP67 in front. Price not read"

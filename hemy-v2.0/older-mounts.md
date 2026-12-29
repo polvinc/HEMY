@@ -1,6 +1,6 @@
 # What to check on a HEMY v2.0 that is already built
 
-*[Assembly guide](assembly.md) · [First night](first-night.md) · [What nobody has measured yet](open-points.md)*
+*[En français](older-mounts.fr.md) · [Assembly guide](assembly.md) · [First night](first-night.md) · [What nobody has measured yet](open-points.md)*
 
 The guide and some parts have changed since HEMY v2.0 was published in April 2025. **Take the telescope off, unplug the supply, then follow the four tables in order,** the most urgent first. This order is our advice. The values are calculated or read in the 3D model.
 

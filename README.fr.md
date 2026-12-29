@@ -15,18 +15,20 @@
 > <!-- same: state -->
 > **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
 
-*Cela concerne la v2.1, sa base et les améliorations. HEMY v2.0, la monture de 2025, est construite et utilisée par plusieurs personnes.*
+*Cela concerne la v2.1, sa base et les améliorations. HEMY v2.0, la monture de 2025, a été construite par une trentaine de personnes.*
 
 ## Ce que HEMY v2.1 fait pour vous
 
-- **Elle suit le ciel toute la nuit :** vos étoiles restent rondes, même en longue pose. Deux réducteurs harmoniques, les petits réducteurs très forts des robots industriels, la gardent compacte. La plupart des télescopes se passent de contrepoids.
+- **Elle suit le ciel toute la nuit.** Pour les longues poses, une petite caméra de guidage corrige le suivi. Ses deux réducteurs harmoniques, petits et très robustes, sont ceux des robots industriels : elle reste compacte. La plupart des télescopes se passent de contrepoids.
 - **Un seul câble, en bas.** Le 12 V et l'USB-C ressortent à côté du télescope : rien ne pend, rien ne s'enroule.
-- **Elle vise le pôle à votre place.** Sa [base motorisée](polar-base/README.fr.md) incline et tourne la monture.
+- **Elle vise le pôle à votre place.** Sa [base motorisée](polar-base/README.fr.md) incline et tourne la monture (son programme est en cours d'écriture).
 - **Elle retrouve seule sa position de départ** à l'allumage.
 - **Vous la commandez depuis votre téléphone,** par une [page web](firmware/README.fr.md) qui marche sans Internet, ou depuis un ordinateur avec KStars, N.I.N.A. et d'autres logiciels d'astronomie.
 - **Un boîtier fermé, en métal,** avec un joint à chaque ouverture, environ 1,5 fois plus rigide que la v2.0 (calculé).
 
 <img src="hemy-v2.1/pictures/exploded.jpg" width="100%" alt="Toutes les pièces de HEMY v2.1 écartées : plaques de métal, deux portes, réducteurs, moteurs, cartes">
+
+*Sur l'image : saddle = platine, la pince du télescope ; plate = plaque ; door = porte ; reducer = réducteur ; brake = frein ; flange = bride, le pied ; link board, main board = cartes ; counterweight support = support du contrepoids, en option.*
 
 ▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (2 min) : comment elle marche, dehors et dedans.
 
@@ -34,18 +36,18 @@
 
 <img src="polar-base/pictures/hero.jpg" width="100%" alt="La Polar Base : une petite base inclinable, deux moteurs côte à côte et un boîtier électronique plat dessous">
 
-Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À la main, il faut de la patience. La [Polar Base](polar-base/README.fr.md) se place entre le trépied et la monture. L'ordinateur regarde les étoiles, et deux moteurs corrigent la visée. Des ressorts la gardent : rien à bloquer. Elle pèse 1,85 kg avec ses moteurs, se monte aussi sous une v2.0, et marche à la main si vous voulez commencer sans moteurs.
+Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À la main, il faut de la patience. La [Polar Base](polar-base/README.fr.md) se place entre le trépied et la monture. L'ordinateur regarde les étoiles, et deux moteurs corrigent la visée. Des ressorts la gardent : rien à bloquer. Elle pèse 1,85 kg avec ses moteurs et se monte aussi sous une v2.0. Il lui faut une caméra et un ordinateur. Le programme de ses moteurs est en cours d'écriture ; en attendant, elle se règle à la main.
 
 ## De la commande à la première étoile
 
 | | Vous faites | Il vous faut |
 |---|---|---|
-| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | six commandes et environ 1400 EUR pour la monture, hors port et taxes (décembre 2026). Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
+| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | six commandes et environ 1400 EUR pour la monture, environ 330 de plus pour la Polar Base avec ses moteurs, hors port et taxes (décembre 2026). Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
 | 2 | **[Construire](hemy-v2.1/build.fr.md)** | des clés six pans, un fer à souder, un multimètre. Une image 3D pour chaque étape |
-| 3 | **[Charger le programme](firmware/README.fr.md)** | un câble USB |
+| 3 | **[Charger le programme](firmware/README.fr.md)** | un ordinateur, un câble USB, et un petit adaptateur pour le module Wi-Fi, à programmer **avant** de le monter |
 | 4 | **[Essayer, puis observer](hemy-v2.1/use.fr.md)** | un peson pour le frein, puis une nuit claire |
 
-Vous n'avez jamais rien construit de ce genre ? Lisez le [guide](hemy-v2.1/build.fr.md) une fois avant de commander. Si vous suivez ses images et savez souder une prise, vous pouvez construire HEMY. Les questions sont les bienvenues sur [Discord](https://discord.gg/SYYkTSaXZt).
+Vous n'avez jamais rien construit de ce genre ? Lisez le [guide](hemy-v2.1/build.fr.md) une fois avant de commander. Si vous suivez ses images, vous pouvez construire HEMY. Le plus délicat est de souder une petite carte de 26 composants. Jamais fait ? Entraînez-vous d'abord sur une vieille carte, ou faites-vous aider. Le reste se visse et se branche. Les questions sont les bienvenues sur [Discord](https://discord.gg/SYYkTSaXZt).
 
 > [!WARNING]
 > <!-- same: payload -->
@@ -65,7 +67,7 @@ HEMY marche avec **[OnStepX](https://github.com/hjd1964/OnStepX)** de Howard Dut
 <img src="media/web-page-2026-12/8-sky-red.png" width="23%" alt="La même carte en rouge pour la nuit">
 </p>
 
-## Qu'y a-t-il où ?
+## Où trouver quoi
 
 | | |
 |---|---|
@@ -73,7 +75,7 @@ HEMY marche avec **[OnStepX](https://github.com/hjd1964/OnStepX)** de Howard Dut
 | [polar-base](polar-base/README.fr.md) | sa base motorisée |
 | [firmware](firmware/README.fr.md) | programme et page web |
 | [upgrades](upgrades/README.fr.md) | les améliorations d'une v2.0 |
-| [hemy-v2.0](hemy-v2.0/README.md) | la monture de 2025, avec son guide en photos |
+| [hemy-v2.0](hemy-v2.0/README.fr.md) | la monture de 2025, avec son guide en photos |
 | [freecad](freecad/README.md), [solidcraft](solidcraft/README.md) | les modèles 3D, pour changer la conception (en anglais) |
 | [engineering](engineering/README.md), [archive](archive/README.md) | calculs, anciennes versions |
 

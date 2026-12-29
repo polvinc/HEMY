@@ -4,13 +4,13 @@
 
 Soudez à l'établi. Dans la monture, il ne reste qu'à emboîter des connecteurs : le [guide de montage](build.fr.md) dit quand.
 
-<img src="pictures/wiring.svg" width="900" alt="Tous les câbles de la monture : alimentation, pied, carte des fusibles, carte de liaison, carte principale, moteurs, capteurs, antennes et platine">
+<img src="pictures/wiring.svg" width="900" alt="Tous les câbles de la monture : alimentation, pied, carte à fusibles, carte de liaison, carte principale, moteurs, capteurs, antennes et platine">
 
-*Sur le schéma : supply = alimentation, fuse board = carte des fusibles, link board = carte de liaison, main board = carte principale, saddle = platine, brake = frein. RA = AD, l'ascension droite : c'est le nom anglais, gravé et imprimé.*
+*Sur le schéma : supply = alimentation, fuse board = carte à fusibles, link board = carte de liaison, main board = carte principale, saddle = platine, brake = frein. RA = AD, l'ascension droite : c'est le nom anglais, gravé et imprimé.*
 
 > [!CAUTION]
 > - **12 V seulement, de 11 à 15 V. Contrôlez le + et le − au multimètre avant le premier branchement.** La platine donne à votre caméra la tension de votre alimentation. Une batterie LiPo de quatre éléments, pleine, donne 16,8 V : c'est trop.
-> - **Une inversion du + et du − peut détruire la Polar Base.** La carte des fusibles ne protège que la monture et la platine.
+> - **Une inversion du + et du − peut détruire la Polar Base.** La carte à fusibles ne protège que la monture et la platine.
 > - **Débranchez l'alimentation avant d'ouvrir une porte.** Le bouton-poussoir ne coupe ni la platine, ni la Polar Base. Un moteur branché ou débranché sous tension peut détruire son circuit de commande.
 
 ## Les fusibles
@@ -19,8 +19,8 @@ Fusibles à lame, format MINI. **Jamais une valeur plus forte.** Si un fusible s
 
 | Fusible | Valeur | Où | Protège |
 |---|---|---|---|
-| **F0** | **15 A** | câble d'alimentation, à moins de 20 cm du + de la batterie. **Obligatoire** | le câble, et les fils jusqu'à la carte des fusibles |
-| **F1** | **10 A** | carte des fusibles, derrière la porte du côté des prises | la platine, 7,5 A au plus en service |
+| **F0** | **15 A** | câble d'alimentation, à moins de 20 cm du + de la batterie. **Obligatoire** | le câble, et les fils jusqu'à la carte à fusibles |
+| **F1** | **10 A** | carte à fusibles, derrière la porte du côté des prises | la platine, 7,5 A au plus en service |
 | **F2** | **5 A** | à côté de F1 | la monture |
 | Base | **3 A** | boîtier sous la monture, par l'extérieur | la Polar Base |
 
@@ -35,9 +35,9 @@ Du fil de cuivre, jamais d'aluminium cuivré. Pour le 12 V, le rouge est le +, l
 | Câble | De | À | Fil | Longueur, mm | Connecteurs |
 |---|---|---|---|---|---|
 | Alimentation | batterie | pied de la monture | 14 AWG | **1500 au plus** | XT60, femelle côté câble |
-| INPUT | XT60 du pied | carte des fusibles `IN`, par l'axe AD | 16 AWG | 170 + 45 | MR30, femelle côté pied |
-| SADDLE | carte des fusibles `SADDLE` | carte 12 V de la platine, par l'axe DEC | 16 AWG | 45 + 150 | XT30, femelle côté fusibles |
-| Monture | carte des fusibles `IN1` | carte de liaison J7 | 22 AWG | 140 | XH 2, rouge |
+| INPUT | XT60 du pied | carte à fusibles `IN`, par l'axe AD | 16 AWG | 170 + 45 | MR30, femelle côté pied |
+| SADDLE | carte à fusibles `SADDLE` | carte 12 V de la platine, par l'axe DEC | 16 AWG | 45 + 150 | XT30, femelle côté fusibles |
+| Monture | carte à fusibles `IN1` | carte de liaison J7 | 22 AWG | 140 | XH 2, rouge |
 | USB | carte USB de la platine | carte de liaison J4, par l'axe DEC | USB 2.0 blindé, 3,5 mm de diamètre au plus | 175 + les fils dénudés | PA 5 |
 | Base, 12 V | XT60 du pied, fusible 3 A | prise GX12, 1 et 2 | 16 AWG jusqu'au fusible, puis 22 | 10 à 30 | GX12-4, broches mâles |
 | Base, données | prise GX12, 3 et 4 | carte de liaison J5, par l'axe AD | 26 AWG, blanc et bleu | 240 | PA 2 |
@@ -99,16 +99,16 @@ Alimentation débranchée. « Bip » veut dire que les deux points sont reliés.
 | + de la XT60, contact 1 de la prise GX12 | bip. Aucun sans le fusible de 3 A |
 | Contact 1 de la prise GX12, contacts 2, 3 et 4 | **pas de bip** |
 | + de la XT60, puis son − et le métal nu | pas de bip |
-| **Carte des fusibles** sans F1 ni F2 : + de `IN`, contact droit de F1 | pas de bip, jamais 0 Ω |
+| **Carte à fusibles** sans F1 ni F2 : + de `IN`, contact droit de F1 | pas de bip, jamais 0 Ω |
 | Les mêmes en position « diode », pointe rouge sur `IN` | 0,4 à 0,7 V. Rien avec les pointes inversées |
 | **Platine :** + de la XT30, + des trois sorties. De même pour le − | bip |
 | + de la XT30, chaque contact du connecteur J4 | **pas de bip :** du 12 V entrerait dans l'USB |
 | − de la XT30, contact 4 du connecteur J4 | pas de bip |
-| **Monture complète,** F1 et F2 en place : chaque fusible, puis − de la XT60 et métal nu | pas de bip qui dure. Depuis la XT60 seule, un court-circuit après la carte des fusibles ne se voit pas |
+| **Monture complète,** F1 et F2 en place : chaque fusible, puis − de la XT60 et métal nu | pas de bip qui dure. Depuis la XT60 seule, un court-circuit après la carte à fusibles ne se voit pas |
 
 « Droit » : composants de la carte vers vous, ses six pastilles à gauche.
 
-**Première mise sous tension,** sans télescope, alimentation réglée à 13 V et 0,5 A. Débranchez-la avant de toucher à un fusible :
+**Première mise sous tension,** sans télescope, sur une alimentation de laboratoire réglable, achetée ou prêtée : 13 V, limitée à 0,5 A. Pas sur une batterie : elle ne limite pas le courant. Débranchez-la avant de toucher à un fusible :
 
 1. F1 et F2 enlevés : 13 V sur le contact droit des deux porte-fusibles, moins de 5 mA.
 2. F2 en place, bouton enfoncé : le bouton s'allume et la carte démarre.

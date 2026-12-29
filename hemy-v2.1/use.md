@@ -10,8 +10,10 @@
 
 With the power off, a brake holds RA, the axis that follows the sky. This test tells how much your own mount may carry.
 
+<img src="pictures/brake-test.svg" width="760" alt="The brake test seen from above: a bar in the saddle, a luggage scale 0.30 m from its middle">
+
 1. Doors closed, mount fixed to a bench, power off. No telescope, no counterweight.
-2. Clamp a stiff bar in the saddle. Turn DEC until the bar is at a right angle to the RA axis.
+2. Clamp in the saddle a stiff dovetail bar, like the one under a telescope, that reaches more than 30 cm from the middle on one side. Turn DEC until the bar is at a right angle to the RA axis.
 3. Hook a luggage scale on the bar, **0.30 m** from the middle of the saddle.
 4. Stand clear. Pull slowly, square to the bar, to turn RA: up to **87 N, 8.9 kg on the scale** (26 N·m). Then the other way.
 

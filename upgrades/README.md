@@ -18,8 +18,8 @@ RA is the axis that follows the sky, DEC the one that chooses the target. A goto
 
 | I would like... | Upgrade | What it brings | Price | Work | It needs |
 |---|---|---|---|---|---|
-| **easier nights with KStars** | [New firmware](../firmware/README.md#update-a-mount-that-already-works) | Target past the north-south line: a goto changes the side of the telescope by itself | **free** | easy | computer, USB-C cable |
-| **my phone as hand controller** | [New web page](../firmware/README.md#the-web-page) | Map of the sky, search, alignment, night colours, STOP always visible | **free**, or 18 USD without the module | easy, mount open once | Wi-Fi module, 3.3 V USB adapter |
+| **easier nights with KStars** | [New firmware](../firmware/README.md#update-a-mount-that-already-works) | Once a target has crossed the north-south line, the next goto moves the telescope to the other side by itself | **free** | easy | computer, USB-C cable |
+| **my phone as hand controller** | [New web page](../firmware/README.md#the-web-page) | Map of the sky, search, alignment, night colours, STOP always visible | **free**, or 18 USD if you do not have the module yet | easy, mount open once | Wi-Fi module, 3.3 V USB adapter |
 | **less noise, now** | [Quiet: the setting](quiet/README.md#1-the-setting-free) | No more whistle, a lower hum. Gotos at 1.25°/s, not 2 | **free** | easy | the new firmware |
 | **even less noise** | Quiet: [damping](quiet/README.md#2-damp-the-panels), [softer motor](quiet/README.md#3-a-softer-motor) | Quieter panels. More torque in reserve on RA | 5 EUR, motor 10 EUR | easy to medium; motor: medium to hard, 2 to 4 h | - |
 | **one strong 12 V plug** | [Power](power/README.md) | At the foot, where nothing turns. Three fuses, protection against a reversed supply | 160 EUR | hard: solder, then 3 h or more, two people | best with Saddle |
@@ -27,7 +27,7 @@ RA is the axis that follows the sky, DEC the one that chooses the target. A goto
 | **a mount that finds its start position alone** | [Homing](homing/README.md) | One click, even after a power cut. To about 0.1° (estimate) | 60 to 90 EUR | expert: very thin wires | **Power and Saddle** |
 | **the pole, without nudging the tripod** | [Polar Base](../polar-base/README.md) | Two wheels aim RA. With motors, the computer does it (program in progress) | 264 EUR by hand, motors 64 more | medium | motors: USB, 12 V with a 3 A fuse |
 
-*Kits: first guesses, December 2026. [Polar Base](../polar-base/buy.md) and [v2.1](../hemy-v2.1/buy.md): 29 December 2026, without shipping and part of the tax.*
+*Kits: first guesses, December 2026. [Polar Base](../polar-base/buy.md) and [v2.1](../hemy-v2.1/buy.md): 29 December 2026, without shipping, part of the tax and the parts not priced yet (for the motors: one metal plate, two prints).*
 
 **Firmware and web page:** tried with a simulated mount. First test without a telescope.
 
@@ -45,18 +45,14 @@ Under a v2.0, it replaces the Vixen plate. With the flange of the Power kit: abo
 
 ## In which order?
 
+**First, [check your mount](../hemy-v2.0/older-mounts.md), telescope off.** The guide of 2025 was corrected: the saddle needs 9 screws, not 2.
+
 1. **What is free:** firmware and quiet setting in one go, then web page.
 2. **The softer motor,** if you want it: later, the wires of the next kits are in the way.
 3. **Power and Saddle,** together if you can: you tie the wires once.
 4. **Homing:** it sits on their cable tubes.
 
 The Polar Base: at any time. Before a kit, the [rules](rules.md). After it, its [line in the firmware](../firmware/settings.md#options-of-your-mount).
-
-### Power and Saddle on the same day
-
-- **Before:** the bench work of both, [Power](power/build.md#on-the-bench) and [Saddle](saddle/build.md#1-on-the-bench).
-- **That day:** the [Power guide](power/build.md#on-the-mount) says when to change.
-- **Then:** the tests of both. Homing comes another day.
 
 ## Or go to v2.1
 
@@ -65,9 +61,9 @@ The Polar Base: at any time. Before a kit, the [rules](rules.md). After it, its 
 | You use again | You buy or make |
 |---|---|
 | reducers, motors, brake, belts, small pulleys | the case: four plates, two doors, seals |
-| main board, brake driver, Teensy, motor drivers | fuse board, link board, saddle boards, home sensors |
+| main board, brake driver, Teensy, motor drivers | fuse board, link board (not the one of the Saddle kit), saddle boards, home sensors |
 | GPS antenna, Wi-Fi module | cables with plugs, push button |
 | supports of motors and brake | saddle, flange, large pulleys, printed parts |
 | clamps, knobs and springs of the saddle, Vixen plate | handle, some screws |
 
-**You hesitate?** Begin with what is free and the Polar Base: v2.1 uses them too. The four kits cost about 470 EUR; v2.1 takes only their boards (fuses, saddle, sensors) and the RA cable tube.
+**You hesitate?** Begin with what is free and the Polar Base: v2.1 uses them too. The four kits cost about 470 EUR; v2.1 takes the sensors and printed parts of Homing again, but of Power and Saddle only three boards (fuses, 12 V, USB), the RA cable tube and the stop plates.

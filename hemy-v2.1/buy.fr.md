@@ -22,7 +22,7 @@ Six commandes et deux petits colis, dans cet ordre. Chaque ligne donne la quanti
 
 ## Acheter, mesurer, puis commander le métal
 
-1. Lisez [À regarder d'abord](#à-regarder-dabord) : une puce de la carte principale est épuisée. Puis passez les commandes 1 à 5 et les petites.
+1. **Commencez par la carte principale :** une de ses puces est épuisée. Demandez à JLCPCB s'il peut la trouver ([quoi demander](#à-regarder-dabord)), et n'achetez rien avant sa réponse. Un doute sur une puce ? [Demandez-nous](https://discord.gg/SYYkTSaXZt). Puis passez les commandes 1 à 5 et les petites.
 2. Mesurez ce qui arrive, avec ce tableau : le métal est dessiné autour de ces pièces.
 3. Tout est bon ? Passez la commande 6. **Un seul jeu, pas cinq.**
 
@@ -36,6 +36,23 @@ Six commandes et deux petits colis, dans cet ordre. Chaque ligne donne la quanti
 | Prise XT60, ses deux oreilles | 3,8 à 4,2 mm d'épaisseur, 27 mm d'un bout à l'autre au plus | prenez une autre XT60E1-M |
 
 Quelque chose ne va pas ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
+
+## À regarder d'abord
+
+| Pièce | Ce que nous avons trouvé | Que faire |
+|---|---|---|
+| **Carte principale PCB01,** puce DPS1135 | **Rupture de stock** chez JLCPCB, LCSC et DigiKey. DigiKey en attend 4000 le 22 février 2027 | Demandez à JLCPCB le *global sourcing* de C2150216 (il achète la puce ailleurs pour vous), ou attendez. **Réglez ce point avant d'acheter le reste** |
+| Carte du frein PCB05, puces SDB628 et DRV103H | Aucune chez JLCPCB | La même question. DigiKey a la [DRV103H](https://www.digikey.fr/en/products/detail/texas-instruments/DRV103H/390444), 7,65 EUR. [MT3608](https://jlcpcb.com/partdetail/C84817) semble équivalente à SDB628 : comparez les broches dans les deux fiches techniques |
+| HM-sensor, puce SN74LVC1G17 | JLCPCB en a 3, deux panneaux en demandent 4 | C19829662 a le même numéro, chez un autre fabricant : comparez les fiches techniques |
+| Antenne GPS C17 | RS annonce la fin de cette antenne. Celle de DigiKey, large de 27,2 mm, n'entre pas dans l'ouverture de 27,0 mm | Une autre : active, 25 × 25 mm, cordon de 100 mm ou plus, fiche U.FL |
+| Réducteurs, moteurs, entretoises C11, C12, C23 | Nous n'avons pas pu ouvrir ces pages | Contrôlez le rapport, la référence et la longueur dans le panier. Le moteur est aussi chez [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10,78 USD |
+| Interrupteur E01 | Celui de LCSC n'est pas l'original, 4US1R102M7RN | Comparez ses broches avec la carte, ou prenez [l'original chez Farnell](https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227) |
+| Fusibles F4, F5 | Ils remplacent JB12S5001R, épuisé. Il faut un fusible temporisé : la page ne le dit pas | Lisez la fiche technique |
+| Poignée | La page ne dit ni si elle est pleine, ni son filetage | Pesez-la, essayez une vis M4. Dans le doute, prenez-en une autre |
+| Câble USB de la platine | Pas de source sûre | Mesurez un câble fin tout fait, puis coupez ses fiches |
+| Deux drains M6 pour SB-01 | Pas de tube percé à 4 mm trouvé | Deux vis M6x8 avec des rondelles étanches ferment les trous : elles sont dans les listes. L'air passe alors par l'évent de SB-04 |
+| Embouts à sertir pour fil 26 AWG | Trouvés seulement avec une collerette en plastique | Retirez les collerettes |
+| Radiateurs des deux circuits de commande | Nécessaires ou non : pas décidé | Rien à acheter pour l'instant |
 
 ## 1. AliExpress
 
@@ -65,7 +82,7 @@ AliExpress affiche le prix le plus bas de la page : le réducteur de rapport 100
 | C22 | 2 | 2 | Ressort, un par molette | 8 mm extérieur, fil 0,8 mm, long 25 mm | - | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
 | - | 2 | 2 | Rondelle étanche M4, poignée | acier et caoutchouc, 10 mm extérieur au plus | - | chercher : M4 bonded sealing washer |
 | - | 2 | 2 | Rondelle étanche M6, les deux trous de drain de SB-01 | acier et caoutchouc | - | chercher : M6 bonded sealing washer |
-| - | 1 | 1 | Film isolant, carte des fusibles | polyester, épaisseur 0,25 mm, 42 × 38,5 mm ou plus | - | chercher : polyester sheet 0.25 mm |
+| - | 1 | 1 | Film isolant, carte à fusibles | polyester, épaisseur 0,25 mm, 42 × 38,5 mm ou plus | - | chercher : polyester sheet 0.25 mm |
 | - | 1 | 1 | Gaine tressée | PET, 6 mm, 0,2 m ou plus | - | chercher : PET braided sleeve 6 mm |
 | - | 1 | 1 | Ruban polyimide | toute largeur | - | chercher : polyimide tape |
 | - | 1 | 1 | Ruban auto-amalgamant, antenne Wi-Fi | toute largeur | - | chercher : self-fusing silicone tape |
@@ -88,7 +105,7 @@ AliExpress affiche le prix le plus bas de la page : le réducteur de rapport 100
 | - | 2 | 2 | Cordon d'un capteur de départ, 200 mm | Adafruit **4424** | 0,87 EUR | [1528-4424-ND](https://www.digikey.fr/en/products/result?keywords=Adafruit%204424) |
 | - | 2 | 2 | Jack 12 V de la platine | Same Sky **PJ-063AH** | 1,59 EUR | [CP-063AH-ND](https://www.digikey.fr/en/products/result?keywords=PJ-063AH) |
 | E11 | 1 | 1 | Petite embase 2 × 2, pas de 2,00 mm | Würth **62100421821,** haute de 2,1 mm | 1,07 EUR | [732-62100421821-ND](https://www.digikey.fr/en/products/result?keywords=62100421821) |
-| - | 2 | 2 | Porte-fusible de la carte des fusibles | Keystone **3549-2** | 1,46 EUR | [36-3549-2-ND](https://www.digikey.fr/en/products/result?keywords=36-3549-2-ND) |
+| - | 2 | 2 | Porte-fusible de la carte à fusibles | Keystone **3549-2** | 1,46 EUR | [36-3549-2-ND](https://www.digikey.fr/en/products/result?keywords=36-3549-2-ND) |
 | - | 1 | 1 | Porte-fusible du câble d'alimentation | Littelfuse **0FHM0001ZXJ** | 9,66 EUR | [0FHM0001ZXJ](https://www.digikey.fr/en/products/result?keywords=0FHM0001ZXJ) |
 | - | 2 | 2 | Fil silicone 14 AWG, 1 m rouge + 1 m noir | DFRobot **FIT0583** | 5,62 EUR | [FIT0583](https://www.digikey.fr/en/products/result?keywords=DFRobot%20silicone%20wire%2014AWG) |
 | - | 1 | 1 | Fil silicone 16 AWG, 1 m rouge + 1 m noir | DFRobot **FIT0584** | 3,11 EUR | [FIT0584](https://www.digikey.fr/en/products/result?keywords=silicone%20hook-up%20wire%2016AWG%20red) |
@@ -106,14 +123,14 @@ AliExpress affiche le prix le plus bas de la page : le réducteur de rapport 100
 | PCB05 | 1 | Carte du frein | 2 couches - **0,8 mm** - 1 oz - vert, HASL | 23 x 17,5 | 5, dont 2 assemblées | 2,10 + environ 43 | [gerber](../hemy-v2.0/boards/PCB05-brake-driver/Gerber_HEMY_Brake_Driver_1.1_2025-04-23.zip?raw=true), [composants](../hemy-v2.0/boards/PCB05-brake-driver/BOM_HEMY_Brake_Driver_1.1_2025-04-23.xlsx?raw=true), [positions](../hemy-v2.0/boards/PCB05-brake-driver/PickAndPlace_HEMY_Brake_Driver_2025-04-23.xlsx?raw=true) |
 | SD-USB | 1 | Carte USB-C de la platine | 2 couches - **1,0 mm** - 1 oz | 24 x 17,6 | 5, dont 2 assemblées | 2,10 + environ 23 | [gerber](../upgrades/saddle/boards/saddleusb/saddleusb-gerbers.zip?raw=true), [composants](../upgrades/saddle/boards/saddleusb/saddleusb-bom.csv?raw=true), [positions](../upgrades/saddle/boards/saddleusb/saddleusb-pos.csv?raw=true) |
 | HM-sensor | 1 | Panneau des deux capteurs de départ | 2 couches - 1,6 mm - 1 oz - vert ou noir | 24 x 19,2 | 5 panneaux, dont 2 assemblés | non lu + environ 25 | [gerber](../upgrades/homing/boards/homesensor/homesensor-gerbers.zip?raw=true), [composants](../upgrades/homing/boards/homesensor/homesensor-bom.csv?raw=true), [positions](../upgrades/homing/boards/homesensor/homesensor-pos.csv?raw=true) |
-| PW-fuse | 1 | Carte des fusibles, nue | 2 couches - 1,6 mm - **2 oz** | 42 x 39 | 5 nues | 35,70 | [gerber](../upgrades/power/boards/fuse/fuse-gerbers.zip?raw=true) |
+| PW-fuse | 1 | Carte à fusibles, nue | 2 couches - 1,6 mm - **2 oz** | 42 x 39 | 5 nues | 35,70 | [gerber](../upgrades/power/boards/fuse/fuse-gerbers.zip?raw=true) |
 | SD-12V | 1 | Carte 12 V de la platine, nue | 2 couches - 1,6 mm - **2 oz** | 47,4 x 17,6 | 5 nues | 35,50 | [gerber](../upgrades/saddle/boards/saddle12v/saddle12v-gerbers.zip?raw=true) |
 | SB-link | 1 | Carte de liaison, nue | 2 couches - 1,6 mm - 1 oz | 81,6 x 60,4 | 5 nues | 2,00 | [gerber](boards/linkboard/linkboard-gerbers.zip?raw=true) |
 
 Chez [jlcpcb.com](https://jlcpcb.com/), un envoi par carte :
 
 1. Décompressez notre zip, mais pas le fichier `Gerber` qu'il contient : envoyez-le tel quel. Choisissez les couches, l'épaisseur et le cuivre du tableau.
-2. Pour les quatre cartes assemblées, activez l'assemblage : face du dessus (*top side*), 2 pièces, `Standard` pour PCB01, `Economic` pour les autres. Envoyez `Parts`, puis `Positions`.
+2. Pour les quatre cartes assemblées, activez l'assemblage : face du dessus (*top side*), 2 pièces, `Standard` pour PCB01, `Economic` pour les autres. Envoyez le fichier `Parts` dans la case *BOM* (les composants), puis `Positions` dans la case *CPL* (leur place).
 3. Collez la remarque, et comparez l'aperçu : [ce qu'il faut regarder sur HM-sensor](../upgrades/homing/buy.fr.md#2-cartes).
 
 **Cuivre 2 oz** (70 µm) pour PW-fuse et SD-12V : un cuivre plus mince chaufferait trop.
@@ -158,7 +175,7 @@ Chez [jlcpcb.com](https://jlcpcb.com/), un envoi par carte :
 | - | 5 | 1 | Fusible MINI 3 A, violet : Polar Base | 0297003.WXNV | 0,1136 USD | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
 | - | 1 | 1 | Porte-fusible du 3 A | 3568 | 1,6742 USD | [C5249699](https://www.lcsc.com/product-detail/C5249699.html) |
 | SD-12V F4, F5 | 4 | 2 | Fusible 5 A, 1206, carte 12 V de la platine | SF-1206SA500M-2 | 1,5188 USD | [C3177555](https://www.lcsc.com/product-detail/C3177555.html) |
-| PW-fuse D1 | 10 | 1 | Écrêteur, carte des fusibles. Pas SMBJ18CA | SMBJ18A | 0,0593 USD | [C168805](https://www.lcsc.com/product-detail/C168805.html) |
+| PW-fuse D1 | 10 | 1 | Écrêteur, carte à fusibles. Pas SMBJ18CA | SMBJ18A | 0,0593 USD | [C168805](https://www.lcsc.com/product-detail/C168805.html) |
 | - | 1 | 1 | Cordon 22 AWG, 0,5 m, rouge et noir : coupez la fiche | X3025T-PSN-A22RB-L500-T3 | 0,2961 USD | [C5190096](https://www.lcsc.com/product-detail/C5190096.html) |
 | - | 2 | 2 | Cordon 26 AWG, 0,3 m, 11 fils : coupez la fiche | S108510010 | 0,6849 USD | [C385821](https://www.lcsc.com/product-detail/C385821.html) |
 | - | 1 | 1 | Cordon 28 AWG, 0,3 m, 10 couleurs : coupez les fiches | X9821TF-PSN-A28RBYWGLPEN(YR)-L300-X9821TF-F | 0,7631 USD | [C5832271](https://www.lcsc.com/product-detail/C5832271.html) |
@@ -309,7 +326,7 @@ Go Tronic :
 
 | Ref | Acheter | Besoin | Quoi | Choisir | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
-| - | 1 | 1 | Module contre l'inversion du + et du −, carte des fusibles | **Pololu 5388** | 6,95 EUR | [39792](https://www.gotronic.fr/art-protection-inv-polarite-50075.htm) |
+| - | 1 | 1 | Module contre l'inversion du + et du −, carte à fusibles | **Pololu 5388** | 6,95 EUR | [39792](https://www.gotronic.fr/art-protection-inv-polarite-50075.htm) |
 | - | 1 | 1 | Gaine thermorétractable, assortiment | **FTK02,** et du 4 mm avec colle | ~4,60 EUR | [FTK02](https://www.gotronic.fr/cat-gaine-thermoretractable-1029.htm?page=2) |
 
 RS :
@@ -387,7 +404,7 @@ Chez [jlc3dp.com](https://jlc3dp.com/), choisissez **SLS, nylon `3201PA-F`,** sa
 | Ref | Qté | Pièce | Matière | Taille, mm | Note | Prix pièce, USD | Fichiers |
 |---|---|---|---|---|---|---|---|
 | SB-13 | 1 | Boîtier des prises, sous la bride | SLS PA12 | 58,1 x 61,3 x 16,7 |  | 3,31, ancienne forme | [STEP](step/SB-13%20Inlet%20housing.step?raw=true), [STL](stl/SB-13%20Inlet%20housing.stl?raw=true) |
-| SB-17 | 1 | Berceau de la carte des fusibles | SLS PA12 | 66 x 42,2 x 24,9 |  | 1,68 | [STEP](step/SB-17%20Fuse%20board%20cradle.step?raw=true), [STL](stl/SB-17%20Fuse%20board%20cradle.stl?raw=true) |
+| SB-17 | 1 | Berceau de la carte à fusibles | SLS PA12 | 66 x 42,2 x 24,9 |  | 1,68 | [STEP](step/SB-17%20Fuse%20board%20cradle.step?raw=true), [STL](stl/SB-17%20Fuse%20board%20cradle.stl?raw=true) |
 | SB-18 | 1 | Tube des câbles DEC | SLS PA12 | 61,8 x 53,2 x 69,4 | jamais en filament | 2,68 | [STEP](step/SB-18%20DEC%20cable%20tube.step?raw=true), [STL](stl/SB-18%20DEC%20cable%20tube.stl?raw=true) |
 | SB-19 | **2** | Cache du V-ring | SLS PA12 | 102 x 102 x 7,5 |  | - | [STEP](step/SB-19%20V-ring%20cover.step?raw=true), [STL](stl/SB-19%20V-ring%20cover.stl?raw=true) |
 | SB-21 | 1 | Tiroir de la platine | SLS PA12 | 72,4 x 24,8 x 22,8 |  | - | [STEP](step/SB-21%20Saddle%20drawer.step?raw=true), [STL](stl/SB-21%20Saddle%20drawer.stl?raw=true) |
@@ -416,7 +433,7 @@ Please remove all the powder, also from the two tubes SB-18 and PW-02 and from t
 Thin places are wanted, please print them: half discs of 1.0 mm on HM-01 and HM-02, walls of 0.7 to 1.0 mm in SB-13, SB-17 and SB-21.
 ```
 
-Trop minces pour cette boutique, à imprimer ailleurs :
+Trop minces pour cette boutique. Votre imprimante à filament suffit pour ces deux cales, mais pas pour les 18 modèles du dessus :
 
 | Ref | Qté | Pièce | Matière | Taille, mm | Fichiers |
 |---|---|---|---|---|---|
@@ -465,23 +482,6 @@ Pour le contrepoids. La barre n'était pas en stock le 29 décembre 2026 :
 | - | 2 | 2 | Bague d'arrêt, de chaque côté du poids | DIN 705 **A20** | - | chercher : shaft collar 20 mm DIN 705 |
 
 
-## À regarder d'abord
-
-| Pièce | Ce que nous avons trouvé | Que faire |
-|---|---|---|
-| **Carte principale PCB01,** puce DPS1135 | **Rupture de stock** chez JLCPCB, LCSC et DigiKey. DigiKey en attend 4000 le 22 février 2027 | Demandez à JLCPCB le *global sourcing* de C2150216 (il achète la puce ailleurs pour vous), ou attendez. **Réglez ce point avant d'acheter le reste** |
-| Carte du frein PCB05, puces SDB628 et DRV103H | Aucune chez JLCPCB | La même question. DigiKey a la [DRV103H](https://www.digikey.fr/en/products/detail/texas-instruments/DRV103H/390444), 7,65 EUR. [MT3608](https://jlcpcb.com/partdetail/C84817) semble équivalente à SDB628 : comparez les broches dans les deux fiches techniques |
-| HM-sensor, puce SN74LVC1G17 | JLCPCB en a 3, deux panneaux en demandent 4 | C19829662 a le même numéro, chez un autre fabricant : comparez les fiches techniques |
-| Antenne GPS C17 | RS annonce la fin de cette antenne. Celle de DigiKey, large de 27,2 mm, n'entre pas dans l'ouverture de 27,0 mm | Une autre : active, 25 × 25 mm, cordon de 100 mm ou plus, fiche U.FL |
-| Réducteurs, moteurs, entretoises C11, C12, C23 | Nous n'avons pas pu ouvrir ces pages | Contrôlez le rapport, la référence et la longueur dans le panier. Le moteur est aussi chez [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10,78 USD |
-| Interrupteur E01 | Celui de LCSC n'est pas l'original, 4US1R102M7RN | Comparez ses broches avec la carte, ou prenez [l'original chez Farnell](https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227) |
-| Fusibles F4, F5 | Ils remplacent JB12S5001R, épuisé. Il faut un fusible temporisé : la page ne le dit pas | Lisez la fiche technique |
-| Poignée | La page ne dit ni si elle est pleine, ni son filetage | Pesez-la, essayez une vis M4. Dans le doute, prenez-en une autre |
-| Câble USB de la platine | Pas de source sûre | Mesurez un câble fin tout fait, puis coupez ses fiches |
-| Deux drains M6 pour SB-01 | Pas de tube percé à 4 mm trouvé | Deux vis M6x8 avec des rondelles étanches ferment les trous : elles sont dans les listes. L'air passe alors par l'évent de SB-04 |
-| Embouts à sertir pour fil 26 AWG | Trouvés seulement avec une collerette en plastique | Retirez les collerettes |
-| Radiateurs des deux circuits de commande | Nécessaires ou non : pas décidé | Rien à acheter pour l'instant |
-
 ## Quand les colis arrivent
 
 - **Métal :** essayez une vis dans chaque taraudage. Un réducteur entre à la main dans les deux logements de 80,5 mm, une mâchoire A10 dans la platine.
@@ -489,7 +489,7 @@ Pour le contrepoids. La barre n'était pas en stock le 29 décembre 2026 :
 - **SB-13 et SB-21** entrent juste : gardez une lime fine à portée de main.
 - **Circuits PCB06 :** DigiKey ne donne pas la version. 1.3 ? Voir le [guide de câblage](../hemy-v2.0/wiring.md#fit-the-modules).
 - **GX12-4 :** la moitié qui reste sur la monture doit être celle avec les broches.
-- **HM-01 et HM-02 :** l'infrarouge passe ? Du ruban d'aluminium sur une face du demi-disque.
+- **HM-01 et HM-02 :** le nylon SLS peut laisser passer l'infrarouge. Collez du ruban aluminium sur une face du demi-disque, jusqu'aux bords.
 
 ## Hors de France
 

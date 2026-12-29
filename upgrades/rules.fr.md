@@ -19,10 +19,6 @@
 - **Jamais de pack de batterie directement sur la monture :** quatre éléments chargés donnent 16,8 V.
 - Sans le kit Alimentation, restez sous 5 A en tout.
 
-## Quels kits vont ensemble
-
-Tous. Alimentation et Platine : de préférence le même jour. Le kit Home a besoin des deux. Dans l'ordre : Silence (réglages, puis moteur), Alimentation et Platine, Home. Pour chaque kit, réglez les [options du firmware](../firmware/settings.md#options-of-your-mount), en anglais.
-
 ## Avant d'ouvrir la monture
 
 1. Télescope retiré. Amenez la monture à sa position de départ avec les moteurs : platine (la pièce qui tient le télescope) en haut, sa rainure parallèle à AD (RA en anglais, le nom gravé et imprimé), l'axe qui suit le ciel.

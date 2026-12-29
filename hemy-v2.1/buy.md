@@ -22,7 +22,7 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 
 ## Buy first, measure, then order the metal
 
-1. Read [Look at these first](#look-at-these-first): a chip of the main board is out of stock. Then place orders 1 to 5 and the small ones.
+1. **Begin with the main board:** one of its chips is out of stock. Ask JLCPCB if it can find it ([what to ask](#look-at-these-first)), and buy nothing before the answer. In doubt about a chip? [Ask us](https://discord.gg/SYYkTSaXZt). Then place orders 1 to 5 and the small ones.
 2. Measure what arrives, with this table: the metal is drawn round these parts.
 3. All good? Place order 6. **One set, not five.**
 
@@ -36,6 +36,23 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 | XT60 inlet, its two ears | 3.8 to 4.2 mm thick, 27 mm from end to end at most | take another XT60E1-M |
 
 Something does not fit? [Write to us](https://github.com/polvinc/HEMY/issues).
+
+## Look at these first
+
+| Part | What we found | What to do |
+|---|---|---|
+| **Main board PCB01,** chip DPS1135 | **None in stock** at JLCPCB, LCSC and DigiKey. DigiKey expects 4000 on 22 February 2027 | Ask JLCPCB for *global sourcing* of C2150216 (it buys the chip elsewhere for you), or wait. **Settle this before you buy the rest** |
+| Brake driver PCB05, chips SDB628 and DRV103H | None at JLCPCB | The same question. DigiKey has the [DRV103H](https://www.digikey.fr/en/products/detail/texas-instruments/DRV103H/390444), 7.65 EUR. [MT3608](https://jlcpcb.com/partdetail/C84817) looks equal to SDB628: compare the pins in both data sheets |
+| HM-sensor, chip SN74LVC1G17 | JLCPCB has 3, two panels take 4 | C19829662 has the same number, from another maker: compare the data sheets |
+| GPS antenna C17 | RS announces its end. The one of DigiKey, 27.2 mm wide, does not go into the opening of 27.0 mm | Another one: active, 25 × 25 mm, lead of 100 mm or more, U.FL plug |
+| Reducers, motors, spacers C11, C12, C23 | We could not open these pages | Check ratio, number and length in the cart. The motor is also at [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10.78 USD |
+| Switch E01 | The one of LCSC is not the original, 4US1R102M7RN | Compare its pins with the board, or take [the original at Farnell](https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227) |
+| Fuses F4, F5 | They replace JB12S5001R, out of stock. It must be a slow fuse: the page does not say it | Read the data sheet |
+| Handle | The page does not say if it is solid, nor its thread | Weigh it, try an M4 screw. In doubt, take another one |
+| USB cable of the saddle | No sure source | Measure a thin ready-made one, then cut its plugs off |
+| Two drains M6 for SB-01 | No tube with a hole of 4 mm found | Two screws M6x8 with sealing washers close the holes: they are in the lists. The air then passes through the vent of SB-04 |
+| Ferrules for 26 AWG wires | Found with a plastic collar only | Pull the collars off |
+| Heat sinks of the two motor drivers | Needed or not: not decided | Nothing to buy for now |
 
 ## 1. AliExpress
 
@@ -117,7 +134,7 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 At [jlcpcb.com](https://jlcpcb.com/), one upload for each board:
 
 1. Unpack our zip, but not the `Gerber` file inside: upload it as it is. Choose layers, thickness and copper as in the table.
-2. For the four assembled boards, turn on the assembly: top side, 2 pieces, `Standard` for PCB01, `Economic` for the others. Send `Parts`, then `Positions`.
+2. For the four assembled boards, turn on the assembly: top side, 2 pieces, `Standard` for PCB01, `Economic` for the others. Send the file `Parts` in the *BOM* field, then `Positions` in the *CPL* field.
 3. Paste the remark, and compare the preview: [what to look at on HM-sensor](../upgrades/homing/buy.md#2-boards).
 
 **2 oz copper** (70 µm) for PW-fuse and SD-12V: thinner copper would heat too much.
@@ -487,23 +504,6 @@ For the counterweight. The bar was not in stock on 29 December 2026:
 | - | 2 | 2 | Shaft collar, both sides of the weight | DIN 705 **A20** | - | search for: shaft collar 20 mm DIN 705 |
 
 
-## Look at these first
-
-| Part | What we found | What to do |
-|---|---|---|
-| **Main board PCB01,** chip DPS1135 | **None in stock** at JLCPCB, LCSC and DigiKey. DigiKey expects 4000 on 22 February 2027 | Ask JLCPCB for *global sourcing* of C2150216 (it buys the chip elsewhere for you), or wait. **Settle this before you buy the rest** |
-| Brake driver PCB05, chips SDB628 and DRV103H | None at JLCPCB | The same question. DigiKey has the [DRV103H](https://www.digikey.fr/en/products/detail/texas-instruments/DRV103H/390444), 7.65 EUR. [MT3608](https://jlcpcb.com/partdetail/C84817) looks equal to SDB628: compare the pins in both data sheets |
-| HM-sensor, chip SN74LVC1G17 | JLCPCB has 3, two panels take 4 | C19829662 has the same number, from another maker: compare the data sheets |
-| GPS antenna C17 | RS announces its end. The one of DigiKey, 27.2 mm wide, does not go into the opening of 27.0 mm | Another one: active, 25 × 25 mm, lead of 100 mm or more, U.FL plug |
-| Reducers, motors, spacers C11, C12, C23 | We could not open these pages | Check ratio, number and length in the cart. The motor is also at [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10.78 USD |
-| Switch E01 | The one of LCSC is not the original, 4US1R102M7RN | Compare its pins with the board, or take [the original at Farnell](https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227) |
-| Fuses F4, F5 | They replace JB12S5001R, out of stock. It must be a slow fuse: the page does not say it | Read the data sheet |
-| Handle | The page does not say if it is solid, nor its thread | Weigh it, try an M4 screw. In doubt, take another one |
-| USB cable of the saddle | No sure source | Measure a thin ready-made one, then cut its plugs off |
-| Two drains M6 for SB-01 | No tube with a hole of 4 mm found | Two screws M6x8 with sealing washers close the holes: they are in the lists. The air then passes through the vent of SB-04 |
-| Ferrules for 26 AWG wires | Found with a plastic collar only | Pull the collars off |
-| Heat sinks of the two motor drivers | Needed or not: not decided | Nothing to buy for now |
-
 ## When the parcels arrive
 
 - **Metal:** try one screw in every thread. A reducer goes by hand into both seats of 80.5 mm, a clamp A10 into the saddle.
@@ -511,7 +511,7 @@ For the counterweight. The bar was not in stock on 29 December 2026:
 - **SB-13 and SB-21** fit closely: keep a fine file at hand.
 - **Motor drivers PCB06:** DigiKey does not give the version. 1.3? See the [wiring guide](../hemy-v2.0/wiring.md#fit-the-modules).
 - **GX12-4:** the half that stays on the mount must be the one with the pins.
-- **HM-01 and HM-02:** infrared light comes through? Aluminium tape on one face of the half disc.
+- **HM-01 and HM-02:** SLS nylon may let infrared light through. Stick aluminium tape on one face of the half disc, up to its edges.
 
 ## Builder outside France
 

@@ -19,12 +19,12 @@ Télescope démonté. La monture et la base restent ensemble. **Une deuxième pe
 3. Tracez un trait à cheval sur la plaque du bas et la tête : il montre si la base tourne. Attachez le câble de sécurité entre la monture et la tête.
 4. **Essai de basculement,** à chaque nouveau télescope. Une personne le tient, tourné sur le côté. L'autre le tire doucement vers l'extérieur, entre deux pieds, avec un peson. Un pied s'allège avant 3 kg ? Suspendez un poids sous le trépied.
 
-HEMY v2.0 bascule plus tôt ainsi. Pas de boîtier ? Tournez vers le nord l'espace entre deux pieds.
+Sous une HEMY v2.0, un trépied avec un pied au nord bascule plus tôt : ne sautez jamais l'étape 4. Base à la main, sans boîtier : tournez plutôt vers le nord l'espace entre deux pieds.
 
 ## Première visée
 
 1. **Azimut au milieu :** les côtés des joues et de la plaque du bas sont alignés.
-2. **Altitude :** tournez la molette jusqu'à la bonne cote. Mesurez-la au pied à coulisse le long de la tige filetée, de l'écrou sous la barre PL-B06 jusqu'au métal de l'étrier PL-B05.
+2. **Altitude :** tournez la molette jusqu'à la bonne cote. Mesurez-la au pied à coulisse le long de la tige filetée, de l'écrou sous la barre PL-B06 jusqu'au métal de l'étrier PL-B05 ([vue en coupe](pictures/section.png) : *altitude bar* = barre, *yoke* = étrier).
 
    | Latitude | 31° | 33° | 35° | 38° | 40° | 43° | 45° | 48° | 50° | 55° | 60° |
    |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes. Avec les moteurs 
 > [!CAUTION]
 > **Pas de fin de course : la base ne voit pas le trépied.** Gardez une main sur l'interrupteur du boîtier, votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
 
-Le programme de la carte est en cours. **D'abord, dites à la base où elle est,** KStars fermé, avec [hemy_base.py](firmware/tools/hemy_base.py) (il faut Python 3) :
+Le programme de la carte est en cours : cette partie servira quand il sera prêt. **D'abord, dites à la base où elle est,** KStars fermé, avec [hemy_base.py](firmware/tools/hemy_base.py), dans un terminal (il faut Python 3). NOM est le port USB de la base, `COM5` par exemple. Sous Windows, tapez une fois `python -m pip install pyserial` :
 
 | Quand | `python3 hemy_base.py --port NOM` et |
 |---|---|

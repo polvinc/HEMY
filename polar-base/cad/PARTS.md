@@ -53,7 +53,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H28 | 3 | Socket screw M4 × 16 | clamps: tongue of PL-B01 1, pivot in the cheeks 2 |
 | PL-H30 | 1 | Thrust ball bearing F8-16M, 8 × 16 × 5 | azimuth screw, inner side of the west cheek |
 | PL-H31 | 1 | Self-locking nut M8 | azimuth screw |
-| PL-H35 | 2 | Socket screw M6 × 20 | **only with the output flange PW-01:** rim of the flange on PL-B04 |
+| PL-H35 | 2 | Socket screw M6 × 20 | **only with the output flange PW-01 or the flange SB-11 of HEMY v2.1:** rim of the flange on PL-B04 |
 | PL-H36 | 1 set | Needle bearing AXK0821 with three washers 8 × 21 × 1 | azimuth screw, outer side of the west cheek |
 | PL-H37 | 1 | GT2 pulley with hub, 60 teeth, bore 5 tapped M6, 17 high in all | altitude wheel, and first nut of the altitude rod |
 | PL-H41 | 1 | GT2 pulley with hub, 48 teeth, bore 8, 17 high in all | azimuth wheel, its own two set screws on PL-H18 |

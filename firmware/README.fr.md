@@ -93,8 +93,8 @@ Un souci ? [Dépannage](settings.md#troubleshooting).
 
 ## Mettre à jour une monture qui marche déjà
 
-- **Monture :** refaites les étapes 5 à 9, avec vos propres changements de `Config.h`, puis les [quatre contrôles](settings.md#after-an-update).
-- **Module Wi-Fi, ancienne page web :** encore une fois l'adaptateur, comme ci-dessus.
+- **Monture :** refaites les étapes 5 à 9, avec vos propres changements de `Config.h`, puis les [quatre contrôles](settings.md#after-an-update). Firmware d'avant décembre 2026 : le suivi ne démarre plus tout seul. D'avant novembre 2025 : AD et DEC peuvent être échangés, [moteur AD sur MOT1](../hemy-v2.0/older-mounts.fr.md#4-firmware).
+- **Module Wi-Fi, ancienne page web :** encore une fois l'adaptateur, comme ci-dessus. Le module est sous la plaque supérieure : alimentation débranchée, [ouvrez la monture](../hemy-v2.0/older-mounts.fr.md#3-la-prochaine-fois-que-le-boîtier-est-ouvert).
 - **Module Wi-Fi, cette page web :** sans adaptateur. Choisissez la carte comme à l'étape 3, puis **Sketch > Export Compiled Binary**. Dans **Réglages > Mise à jour du module**, prenez `SmartWebServer.ino.bin` dans le dossier `build`. Gardez le 12 V. Si le nouveau programme ne démarre pas, l'ancien revient.
 
 ## Pour modifier quelque chose

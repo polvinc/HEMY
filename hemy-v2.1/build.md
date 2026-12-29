@@ -1,196 +1,889 @@
-# Build the sealed body
+[Home](../README.md) · [HEMY v2.1](README.md) · [Buy](buy.md) · **Build** · [Wiring](wiring.md) · [Use](use.md) · *[En français](build.fr.md)*
 
-[All upgrades](../upgrades/README.md) · [Sealed body](README.md) · [Order](order.md) · **Build**
+# Build HEMY v2.1
 
-> [!CAUTION]
-> **DO NOT ORDER AND DO NOT BUILD FROM THIS PAGE.** It still describes the first body, of the morning of 28 December 2026: 9 mm longer, a flange 26 thick, the parts SB-14 to SB-16 that no longer exist, and prices of these old parts.
-> **HEMY v2.1 has replaced it.** Its STEP files and its drawings are in the folders [step](step) and [drawings](drawings); the two zips of the folder downloads are still the old ones. The order of the steps has changed too: with the case closed, no tool reaches the motor terminals and the GPS plug, and the DEC sensor bracket does not go in.
-> This page will be written again. HEMY v2.1 is drawn and calculated only: nobody has built or tested it.
+34 short steps, each with its picture. Take your time: count a few evenings, and two nights of waiting.
 
-> [!IMPORTANT]
-> <!-- same: untested -->
-> **Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.
->
-> Nobody has followed these 37 steps yet. They come from the 3D model.
+**How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. An arrow shows where a part goes. A number is a line of the table under the picture.
 
-**The whole order in one line:** solder and test on the bench, close the ring, fit the two axes, plug, test, let it cure for a night, tighten again, close the doors.
+*This order was checked on the 3D model. Nobody has followed it with real parts yet. Something does not fit? Stop, and [ask us](https://discord.gg/SYYkTSaXZt).*
 
-<!-- same: supply-kits -->
-**With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply: 19 V would go into your camera.
+## Before you start
 
-> [!CAUTION]
-> - **The supply stays unplugged until step 31.**
-> - **Never a telescope or a counterweight on the mount when a door is off or not tightened.** Without its doors, the body is 6 to 9 times softer (calculated).
-> - **The fuse box under the flange is not a handle.** Never lift or turn the mount by it.
+- **Read all the steps once.**
+- **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
+- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board before step 28.
+- **Two nights:** the sealant dries after step 17, the silicone in step 29.
+- **The 12 V stays unplugged,** except where a test asks for it.
 
-| | What you do | Steps |
-|---|---|---|
-| A | [Bench: metal](#a-bench-metal) | 1 to 6 |
-| B | [Bench: solder everything](#b-bench-solder-everything) | 7 to 14 |
-| C | [The ring](#c-the-ring) | 15 to 21 |
-| D | [The two axes, doors still off](#d-the-two-axes-doors-still-off) | 22 to 26 |
-| E | [Plug, test, close](#e-plug-test-close) | 27 to 37, with a night of waiting |
-| | [Open it later](#open-it-later), [rain and upkeep](#rain-and-upkeep) | |
+**RA** is the axis that follows the sky, **DEC** the one that chooses the target. **Front** is the side of the saddle, **rear** the red plate, **foot** the flange below. The door **−Y** is beside the RA motor, the door **+Y** beside the brake. **Home** is the start position: saddle toward the pole, wires at rest.
 
-**Words of this page.** The two doors have names: the door **-Y** is beside the RA motor, with the fuses and the strong plugs; the door **+Y** is beside the brake. **"Foot"** is the side of the Vixen plate. The codes A, B, C, S are parts of the mount v2.0, PW of the Power kit, SD of the Saddle kit.
+<details>
+<summary><b>Tools and consumables</b></summary>
 
-**Where the figures come from:** torques and forces are calculated, clearances are read in the 3D model. A length marked "estimate" must be tried first with a scrap of wire.
+| | |
+|---|---|
+| Keys | hex 1.5 (ball end), 2 (and a short one, 16 mm at most), 2.5 (and a long bit), 3, 5; spanners 4, 5.5, 8, and one for the push button |
+| Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.8 to 4 N·m |
+| Measure | caliper, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
+| Wires | soldering iron, crimping tool for JST contacts, hot air, bench supply with a current limit |
+| Hands | tweezers, pliers, M3 tap, fine file, lamp; a strap wrench for the counterweight |
+| Consumables | medium threadlocker, thick cyanoacrylate, sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, white and yellow tape, cable ties |
 
-## Tools and torques
+"By hand" in a step: no torque was calculated for this screw. Tighten it as for a small aluminium part, without force. **No threadlocker on plastic:** it can crack it.
 
-The tools of [all the kits](../upgrades/rules.md#tools-for-any-work-inside-the-mount), a caliper of 200 mm, and **a second hex key of 2 mm with its short arm cut to 13 mm, only for the screw of the USB adapter.** The slot screws of the two motors take the ordinary key of 2 mm, arm of 16 mm, or a ball-end key.
+</details>
 
-| Screw | Where | Torque | On the thread |
+## A. The RA axis
+
+### 1. RA reducer: fit the large pulley
+
+<img src="build/01.jpg" width="760" alt="Step 1: RA reducer: fit the large pulley">
+
+| | Part | Ref | Qty |
 |---|---|---|---|
-| M4x12 button head, A2-70 | ring, 13 | 1.8 N·m | sealant that does not set |
-| M4x12 button head | handle, 2 | 1.5 N·m | dry, sealing washer |
-| M3x10 button head, A2-70 | doors, 16 each | **0.8 N·m** | **a trace of grease** |
-| M3x30, class **12.9** | saddle 12, flange 12 | 1.8 N·m, as in the kits | threadlocker, a trace of sealant under the heads |
-| M3x35 cut to 32, with a washer S02 | slots of the motors 2, brake 2 | 0.8 N·m | medium threadlocker, sealant on the tip |
-| M3x5 | main board, 2 | 0.5 N·m | dry |
-| M3x8 with a washer | GPS window, 4 | 0.25 N·m | dry |
-| M3x10 with a washer | GPS bracket B03, 2. Cradle SB-17, 2 | 0.25 N·m | dry |
-| M3x4 | fuse board, 2 | 0.1 N·m, key between two fingers | dry |
-| M3x6 countersunk | tube PW-02, 6 | 0.3 N·m | dry |
-| M3x8 countersunk; M3x16 with a washer S02; M3x25 | cover SB-13, 2, and tube SB-18, 3; fuse box, 1; drawer, 2 | 0.3 N·m at most | dry: threadlocker attacks ASA |
+| **1** | RA reducer | C06 | 1 |
+| **2** | Main pulley 70 teeth PA12, RA | SB-24 | 1 |
+| **3** | Set screw M3x4 flat point |  | 3 |
 
-## A. Bench: metal
+1. Take the three set screws out of the hollow shaft.
+2. Put the three M3x4 in from inside, tips level with the outside of the shaft.
+3. Push the pulley down to its stop, marks over the screws. Four full turns each.
+4. Turn the pulley: 100 or 101 turns for one turn of the output? Write it down for the firmware.
 
-The motors, the reducers and the brake go together as in the [guide of the mount](../hemy-v2.0/assembly.md#ra-axis), steps 1 to 5 and 7 to 9, with SB-01 in place of A01 and SB-02 in place of A02. No corner cubes. What changes is here.
+*Screws: 3 × M3x4 set screw, flat point: four turns.*
 
-1. **Cut four screws M3x35 to 32 mm** (31.5 to 32.5). They go in from the inside: washer and head inside, tip in the M3 thread of SB-01 or SB-02, no nut. The tip then stops 0.5 mm under the outside face.
-2. **RA module on SB-01.** Seven M3x30 as on the mount, heads bedded in sealant.
-   - Brake: open the unit (three upper M3x10). Fit its lower half on the reducer with two of the cut screws, straight driver from above. Then close it, with the belt round its pulley.
-   - Motor: put the third cut screw, with its washer, in the short slot of A08 **before** you screw the motor on A08.
-   - Tension the belt. **Put the two long ties (3.6 × 300 mm) round the RA motor now,** 5 to 7 mm apart, the upper one at mid height. Close them by a few teeth only.
-3. **DEC module on SB-02.** Nine M3x30, and the last cut screw in the short slot. Tension the belt.
-4. A little sealant over the four tips, outside, wiped level. No plug in the shafts: the two cable tubes pass there.
-5. **SB-01:** the vent M12 × 1.5 from below, then the two drains M6. Their tube stands 5 mm out, its outside end cut at 45°, with a mesh of 1 mm or coarser: a fine one holds the water back. Or close them with two M6x8 and sealing washers.
-6. **SB-03:** the GPS antenna C17 on its bracket B03, two M3x10 with washers. Then the O-ring 38 × 2, the window SB-09 and its four M3x8 with washers. Then the handle: two M4x12 from inside, a sealing washer under each head.
+*Tools: hex 1.5, ball end, caliper.*
 
-## B. Bench: solder everything
-
-No soldering in the mount, only plugs. Slide the heat-shrink on before each joint. **Glue-lined for every joint outside the body** (XT60, F3, drawer): water can creep along the strands inside a wire.
-
-7. **Short leads on the main board PCB01:** 4-pin plugs for the two motors, 2 pins for the brake, a small coaxial plug for the GPS. Leave out the cell ML1220. Varnish the board.
-8. **Fuse board.** Build it as in the [Power kit](../upgrades/power/boards/README.md). Then solder its three leads, tails of 2.1 mm at most at the back:
-
-   | Pads | Wire | Cut (estimate) | Ends on |
-   |---|---|---|---|
-   | `IN` | 16 AWG | 80 mm | **male MR30**, marked `INPUT`, white tape |
-   | `SADDLE` | 16 AWG | 80 mm | **female XT30**, marked `SADDLE`, yellow tape |
-   | `IN1`, to the mount | 18 AWG | 170 mm | **Micro-Fit plug, 2 ways,** the half with the sockets, marked `MOUNT` |
-
-   Test the board [as in the kit](../upgrades/power/build.md#check-the-fuse-board-without-f1-and-f2), without F1 and F2: 13 V, 0.5 A, then the supply reversed: no current.
-9. **Cradle SB-17.** Varnish the back of the board first: a drop can fall from the GPS window, and the four holes in the floor let it out. Two square nuts from below. The board goes in tilted, its front edge under the three lips, then two M3x4. The leads leave over the low wall, on the side of the pillar. F1 = 10 A, saddle. F2 = 5 A, mount. Both names are on its edge. **Leave the two fuses out for now.**
-10. **Cradle under SB-03.** First the insulating sheet, 42 × 38.5 mm, taped under the bracket B03. Then the cradle, fuses toward the door -Y: **two M3x10, each with a washer.** Without the washer the tip touches the end of the thread. The left screw goes in straight from below, through the hollow of the pillar.
-11. **Rear plate SB-04.**
-    - The USB-C lead, 0.2 m or less, in the hole under the USB-C socket of the board.
-    - The push button, **only on the + of the mount:** `MOUNT` plug (the half with the pins), button, bent plug 5.5 × 2.1. 18 AWG wire, 90 mm each (estimate). The − goes straight through. The two capacitors, 100 µF and 10 µF, sit at the `MOUNT` plug, before the button.
-    - The Wi-Fi socket: O-ring 6 × 1 in the cone, flat washer, nut. Self-fusing tape over the thread of the antenna.
-    - Insulating film on the floor of the pocket. The board on its three posts: **two M3x5, and the spacer C23 on the post near the door +Y,** for the USB adapter. The stud of C23 goes 4.4 mm into a thread of 4.5: if it stops before the board is held, shorten it by 0.5 mm.
-    - The bent 12 V plug in DC1, the bent USB-C plug, the Wi-Fi lead. **The switch PS1 stays on ON. IN1 stays empty, with tape on it:** it is joined to DC1 on the board, so its pins are live.
-12. **Flange SB-11: tube, then wires.** Work with the foot side up.
-    - A thin coat of varnish or neutral silicone on the foot of PW-02, because printed nylon is slightly porous. Let it dry. Then a film of sealant under it, and six M3x6 from the reducer side. It fits in one position only.
-    - Fuse box SB-14 under the plate. Make the small board of F3 [as in the Power kit](../upgrades/power/build.md#flange-and-inlet-fuse), with its two red wires: **`IN` 42 mm, never longer,** and `OUT` 0.28 m. In the box, `IN` is the deep hole, near the outside wall: its wire goes straight back between the block and that wall. The `OUT` wire passes over the block. Black wire: 0.26 m (estimate). Solder them to the XT60, **square end = +**, turned toward the centre.
-    - Lower the XT60 and the small board together, from the foot side. The wires go in the groove, through the well of 12.6 mm and up the tube.
-    - Lid SB-15: **one M3x16 on a washer S02.** Without the washer, the screw could stop before it holds. Try it by hand first. Do not fit the cover yet.
-    - Braided sleeve, 20 mm in the tube and 20 mm outside. Cut both wires **85 mm from the end of the tube.** Solder the **female MR30,** + on the contact that stands alone, marked `INPUT`.
-    - Multimeter, without F3: no beep between + and −, none from the + of the XT60 to the + of `INPUT`, none to bare metal.
-    - **RA cork:** 10 mm of foam rod, slit for the wires, pushed from below into the foot of the tube. Then neutral silicone over it, **until it stands 6.5 mm above the bottom of the wire groove,** which is 5.5 mm below the foot face. No water then stays on the cork when the axis is tilted. No silicone may pass to the reducer side: the shaft turns there.
-    - Cover SB-13, two countersunk M3x8. Its tongue closes the groove. Nothing may press on the wires. Then F3 = 15 A, and the blue cap SB-16, its M2x12 not tight.
-    - Push an XT60 plug in and out five times: the inlet must not move.
-13. **Drawer of the saddle, with its tube SB-18.** Two 16 AWG wires on the 12 V board first, then the USB cable on the USB board, through the tube and the drawer. Tie the wires in the drawer as in the [Saddle kit](../upgrades/saddle/build.md#tube-boards-and-drawer), steps 9 to 13.
-    - Lay tube and drawer in SB-10 to set the lengths. 12 V wires: cut **85 mm** past the end of the tube, sleeve, **male XT30** marked `SADDLE`. USB cable: from **150 mm** past the tube (estimate), then the [adapter PCB09](../upgrades/saddle/build.md#usb-cable-and-adapter), with the checks of that page.
-    - Close the cut end of the USB jacket with a dab of neutral silicone. Varnish the two boards, not their contacts.
-    - Take tube, drawer and cables out of the saddle again, in one piece.
-14. **Try all the plugs with no supply.** `INPUT` (MR30), `SADDLE` (XT30) and `MOUNT` (Micro-Fit) must not go into one another, either way round.
-
-## C. The ring
-
-15. A dry trial first. No burr round the recesses of the ring screws. Then degrease. Do not break the edges of the joints near the four corners.
-16. A thin film of the sealant that does not set on the two ends of SB-01 and SB-03. None on the side faces, where the doors sit. A little on the thread and under the head of each ring screw.
-17. SB-01 into the lower step of SB-02: four M4x12, finger tight.
-18. **SB-03, with the cradle and the fuse board under it, straight down** on its step: three M4x12. Hold the three leads toward the door -Y.
-19. SB-04 last, with its board, straight along the DEC axis: six M4x12, finger tight.
-20. **Square the ring.** Lay it on a flat surface, on one side. Measure the two outside diagonals with the 200 mm caliper, jaws on the chamfers, near both sides: **182.0 mm each** (calculated). Push on the longer one until they are equal within 0.1 mm. Tighten the 13 screws in a cross, then measure again.
-21. Wipe the sealant off the two side faces. Put a small dab where the O-ring will cross each of the four joints, level with the metal.
-
-## D. The two axes, doors still off
-
-22. **Flange.** V-ring V-80A on its collar, against the shoulder, lip toward the case. Silicone grease on the lip and in the small gap behind it. A film of sealant on the bolted face. Pass `INPUT`, then the tube, through the RA shaft. Twelve M3x30: with the inlet complete, you can still reach them all from below.
-23. **Saddle SB-10 alone.** V-ring the same way, film of sealant on the bolted face, twelve M3x30. Look through the holes first: each must show an empty thread, never the head of a recessed screw.
-24. **Tube, drawer and cables, from above.** The first try is dry, without silicone.
-    - Pass the USB adapter, then the XT30, through the DEC shaft. Lower the tube and the drawer. Three countersunk M3x8, the same gap all round.
-    - **Card test, on both axes:** a strip of 0.5 mm card between each tube and its large pulley, in four positions of the pulley. **Do not run a motor if it does not pass.**
-    - Once only: a thin coat of varnish or silicone on the foot of SB-18, left to dry. It is part of the seal.
-    - Lift the tube a little. **A bead of 2 mm of neutral silicone on the end of the reducer, 20 mm from the axis, not nearer the shaft.** Thin grease under the foot of the tube, so that it comes off again. Lower it and tighten the three M3x8. The small dam of SB-18 keeps the silicone away from the shaft.
-    - **DEC cork,** from above, with the cables at their final place: 10 mm of foam rod, slit for the three cables, then 7 mm of neutral silicone.
-    - Lid SD-06, two M3x25.
-25. Clamps A10, springs, knobs. **Knobs of 28 mm at most:** they pass about 2.9 mm from the arm of the cable tie (calculated). With 32 mm, only 0.94 mm would stay, knobs open and RA far outside its usual limits. The stop plates SD-02 are for a Losmandy bar only.
-    - **The safety cord has no hole here,** because it would open behind the seal. Tie it to an M5 eye screw in one of the four accessory threads, 12 mm deep.
-26. Turn each axis by hand first: no jerks. **String test:** a string wound on the V-ring, 91 mm across, should pull at 6.6 N at most (calculated). More friction would disturb the tracking on RA.
-
-## E. Plug, test, close
-
-27. **By the door -Y: `SADDLE` first, then `INPUT`,** because `SADDLE` stands behind. Both stand on end against the side of the RA motor.
-28. **By the door +Y:** the two motors, the brake, the GPS, `MOUNT`. Tie `MOUNT` beside the brake.
-29. The USB cable of the saddle goes under the two long ties, makes one loop, then the adapter PCB09 goes on U13 and on the spacer C23: M3x6, with the key cut to 13. Tighten the two long ties: they hold `INPUT`, `SADDLE` and the USB cable. **No wire toward the pulleys, except the two pairs on their way to the tubes.**
-30. **Turn DEC, then RA, by hand over the whole range.** The `SADDLE` pair bends tightly where it leaves its tube: the two wires one above the other, sleeve on. Do the [check of the cables](../upgrades/rules.md#check-the-cables-before-you-close).
-31. **First power, nothing on the mount.** F1 and F2 out, 13 V limited to 0.5 A on the XT60. Then F2 and the push button: the board starts. Then F1: check + and − at the sockets of the drawer. Then both motors.
-32. **Earth.** Anodising insulates. Scrape it under the head of one inside screw of the handle, and put a ring terminal there. Under 1 ohm to each plate.
-33. **Leave the body open for a night.** The silicone cures with the moisture of the air, and its vapour must go out.
-34. **The next day, tighten the 13 ring screws again,** same torque: as the joints settle, a short screw loses much of its pull. Measure the diagonals again.
-35. **Two doors SB-05,** each with its O-ring. Silicone grease on the O-ring only: the metal faces stay dry and clean. Sixteen M3x10 each, in a cross, in two rounds. Under 1 ohm to each door. **Tighten the 32 screws again the next day,** before any telescope.
-36. Vixen plate: four M5x12, threadlocker, 4 N·m. **A longer screw may go in 9 mm at most: the threads are blind.**
-    - **Cable of the XT60:** one tie, **3.6 mm wide at most,** through the two holes of the arm of SB-11. Strap on top, **head under the arm or on its side,** the opposite of the Power kit: only 3.5 mm is free above the arm, under the vent. The cable then goes down.
-37. Set the [firmware options](../upgrades/rules.md#firmware-options) of the Power and Saddle kits, do the [brake test](../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope), then the one-hour test.
-
-### The one-hour test
-
-Doors closed, insulating sheet in place, both motors on. Probes on the fuse board, on F1, on the `INPUT` plug, in the air beside the board, on the wall, and in the air outside.
-
-1. 2 A at the saddle, then 3.5, 5 and 7.5 A. Note the temperatures every 5 minutes, until they rise by less than 1 °C in 10 minutes. The body is heavy: it can take two hours.
-2. **Stop at 60 °C on the fuse board, or at 80 °C on the holder of F3.**
-3. Keep the **rise above the outside air** for each current. Outside air + rise must stay below 60 °C. Add 8 to 9 °C for the sun (calculated).
+**Check:** The teeth run true within 0.2 mm. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.8: stop, ask us.
 
 > [!WARNING]
-> **Until this test, at the saddle: 5 A at night, 3.5 A in the sun up to about 20 °C outside, 2 A above** (calculated). By the same calculation, 7.5 A would put the fuse board at 60 to 75 °C in a night at 15 °C.
+> Never touch the four recessed screws of the output ring: they hold the reducer closed.
 
-## Open it later
+### 2. RA reducer on its plate SB-01
 
-Telescope off, supply unplugged.
+<img src="build/02.jpg" width="760" alt="Step 2: RA reducer on its plate SB-01">
 
-| To do | Take off or unplug |
-|---|---|
-| Change F1 or F2 | door -Y. **Hold the board with a finger while you pull the fuse** |
-| Change F3 | nothing: the blue cap under the flange, XT60 unplugged first |
-| Tension the RA belt | door -Y. Push the wires aside |
-| Tension the DEC belt | both doors |
-| Cradle SB-17 | door -Y: `INPUT` and `SADDLE`. Door +Y: `MOUNT`. Two screws, 4.5 mm down, then straight out |
-| Rear plate with its board | both doors; the two motors, the brake, the GPS, `MOUNT` and the adapter PCB09. **`INPUT` and `SADDLE` stay.** Then its six ring screws. To close: new film of sealant, diagonals, second tightening |
-| Drawer and tube SB-18 | `SADDLE` and PCB09, then the lid and three M3x8. Cut round the DEC cork with a thin blade. The greased foot should let go of the silicone (never tried) |
-| Flange | `INPUT`, by the door -Y. The MR30 goes through the shaft |
-| V-ring of DEC or RA | saddle or flange off |
-| RA motor | door -Y; the two long ties, `INPUT` and `SADDLE`; **then the cradle SB-17:** only 6 mm are free above the motor, it needs 9. Two M3x16 out, motor 9 mm up, then out |
-| DEC motor | both doors, `MOUNT` aside. 9 mm along its shaft, then out by the door +Y |
-| Brake | DEC motor out, three upper M3x10, belt loose, upper half 9 mm up and out by the door +Y |
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | RA plate | SB-01 | 1 |
+| **2** | Button head screw M3x30 | S14 | 7 |
+| **3** | Washer M3 | S02 | 7 |
+| **4** | Thin nut M3 | S10 | 7 |
+| **5** | Screw M6x8 with its sealing washer, closes a drain hole |  | 2 |
 
-- The ways out of the motors and of the brake were checked in the 3D model, without the wires.
-- After any work on the RA belt, do the [brake test](../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) again.
-- Three screws have little room at the end of their thread: M3x16 of the fuse box (0.6 mm), M3x8 of its cover (0.3), spacer C23 (0.1). Try each one by hand before the final assembly.
+1. Close the two drain holes from outside: an M6x8 in each, on its sealing washer.
+2. Centre the reducer in the plate with a strip of paper, its four body screws (pulley side) as in the picture.
+3. Seven M3x30 from outside, washer and nut inside. The three tapped holes stay empty.
+4. Only then, take two body screws out: beside the middle rear hole, and on the side -Y.
 
-## Rain and upkeep
+*Screws: 7 × M3x30 button head: by hand, sealant under the head; 2 × M6x8 button head: by hand, until the rubber of the washer is pressed.*
 
-- **When it rains:** DEC axis level, drawer down, its sockets empty with their caps on, 12 V off. **Never park with RA near 180°.**
-- **A mount that always stays tilted** (option): one hole of 4 mm in the 3 mm floor of SB-04 lets the last few millilitres out, 37 mm to the +Y side of the middle and 16 mm above the bottom edge. Check it with the real button and lead first.
-- **First month:** open a door once and look for drops. A mist on the walls is normal, drops mean a leak.
-- **Twice a year:** lips of the V-rings, vent, the two corks, the inlet cover.
-- **Once a year:** wax or grease on the heads of the outside screws, floor dry, drains open.
-- After a knock, or a hard push on the counterweight bar, look at the four joints of the ring for water.
+*Tools: hex 2, spanner 5.5.*
 
-**Before you say that it keeps the rain out,** test it: soap on the joints and a little air pressure through the vent hole, drains closed for this test. Then a shower of 5 minutes in each position, upright and tilted, with weighed dry paper inside. It should weigh the same after.
+**Check:** The three empty holes: middle of the rear edge and the next two toward +Y. The motor support takes the place of the two body screws in step 7.
 
-**A saddle without drawer and without any cable:** SB-12 in place of SB-18, with the same bead of silicone and the same three M3x8. No cork.
+> [!WARNING]
+> Never before the M3x30 are tight, and never more than these two: the body screws hold the reducer closed.
 
-[Tell us](https://github.com/polvinc/HEMY/issues) which step was not clear.
+### 3. Brake: longer screws, sleeve and plug
+
+<img src="build/03.jpg" width="760" alt="Step 3: Brake: longer screws, sleeve and plug">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Brake SWB-003 | C15 | 1 |
+| **2** | Socket head screw M2x10 | S04 | 3 |
+| **3** | Cable of the brake (2 yellow wires, in-line plug) |  | 1 |
+
+1. Open the brake: three Phillips screws, very tight. Keep it flat, the springs stay in their holes.
+2. Replace the three captive M2 screws by M2x10. Close the brake.
+3. Heat-shrink sleeve of 15 mm over both wires, right up to the brake. Very little heat.
+4. Crimp the in-line plug.
+
+*Screws: 3 × M2x10 socket head.*
+
+*Tools: Phillips screwdriver, hot air, crimping tool.*
+
+**Check:** No chip and no glue in the slot of the disc.
+
+### 4. Brake: shaft, pulley and upper support
+
+<img src="build/04.jpg" width="760" alt="Step 4: Brake: shaft, pulley and upper support">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Brake support, brake side | A07 | 1 |
+| **2** | Washer M2 | S01 | 3 |
+| **3** | Thin nut M2 | S09 | 3 |
+| **4** | Ball bearing 625ZZ | C05 | 1 |
+| **5** | Brake shaft Ø5x40 | C08 | 1 |
+| **6** | Washer M5 | S03 | 2 |
+| **7** | GT2 pulley 16 teeth | C01 | 1 |
+
+1. Grind the flat of the shaft 0.5 mm deeper, for the square hub.
+2. Bearing in the support, shaft through it. Pulley between its two washers, teeth away from the brake.
+3. Hub on the long end, 1 mm from the support, set screw on the flat.
+4. Brake over the hub, wires at the corner without a spacer. M2 washers and nuts.
+
+*Screws: 1 × set screw of the hub: medium threadlocker; 3 × M2 thin nut: by hand.*
+
+*Tools: file or grinder, caliper, spanner 4, hex 1.5.*
+
+**Check:** Turned by hand, the pulley resists: without power the brake is closed.
+
+### 5. Brake: lower support on the reducer
+
+<img src="build/05.jpg" width="760" alt="Step 5: Brake: lower support on the reducer">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Brake support, frame side | A07 | 1 |
+| **2** | Socket head screw M3x10 | S05 | 3 |
+| **3** | Spacer M3x19 | C12 | 3 |
+| **4** | Ball bearing 625ZZ | C05 | 1 |
+| **5** | Washer M3 | S02 | 2 |
+| **6** | Screw M3x35 cut to 32 |  | 2 |
+
+1. On the bench: three spacers on the support, screws from below. Bearing in its pocket.
+2. Try the brake unit on it: the shaft ends just inside the support and turns freely. Tighten the pulley on the flat.
+3. Set the support alone on the reducer. Two M3x35 cut to 32 mm, heads inside, go into the thread of SB-01.
+
+*Screws: 3 × M3x10 socket head: by hand; 2 × set screw of the 16-tooth pulley, one on the flat: by hand, medium threadlocker; 2 × M3x35 cut to 32 mm: 0.8 N·m, medium threadlocker, sealant on the tip.*
+
+*Tools: hex 2.5, hex 2, hex 1.5.*
+
+**Check:** The tips stay 0.5 mm under the outside face of SB-01.
+
+### 6. RA motor on its support, with its belt
+
+<img src="build/06.jpg" width="760" alt="Step 6: RA motor on its support, with its belt">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | RA motor 17HM15-0904S | C07 | 1 |
+| **2** | Cable of the RA motor (4 wires, in-line plug) |  | 1 |
+| **3** | RA motor pulley 20 teeth | C02 | 1 |
+| **4** | Spacer M3x21 | C11 | 3 |
+| **5** | RA belt GT2 200 mm | C04 | 1 |
+| **6** | RA motor support | A08 | 1 |
+| **7** | Screw M3x35 cut to 32 |  | 1 |
+| **8** | Washer M3 | S02 | 1 |
+| **9** | Button head screw M3x12 | S12 | 3 |
+
+1. Pulley on the shaft, 2.5 mm from the motor, teeth toward the end of the shaft.
+2. Turn the motor: cable on the side of the round hole and the short slot.
+3. Three spacers: the corner at the large cut-out stays free. The belt leaves by it.
+4. Cut screw and washer in the short slot now, then the support.
+
+*Screws: 3 × M3x12 button head: by hand.*
+
+*Tools: hex 2, hex 1.5.*
+
+> [!WARNING]
+> Forget the cut screw or the belt, and the support comes off again.
+
+### 7. RA motor, belt and brake together
+
+<img src="build/07.jpg" width="760" alt="Step 7: RA motor, belt and brake together">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | RA motor, already assembled | | 1 |
+| **+** | Brake unit, already assembled | | 1 |
+| **1** | Button head screw M3x16 | S13 | 2 |
+| **2** | Socket head screw M3x10 | S05 | 3 |
+
+1. Motor on the reducer, belt round the large pulley. Two M3x16 with washers, cut screw, not tight.
+2. Belt round the brake pulley, brake closed on its spacers, three M3x10.
+3. Set the motor pulley to the height of the two others. Tighten it.
+4. Swing the motor outwards until the belt is straight. Tighten its screws. Two long ties, loose, round it.
+
+*Screws: 2 × M3x16 button head, with washer: by hand; 3 × M3x10 socket head: by hand; 1 × cut M3x35 of step 6: 0.8 N·m, medium threadlocker, sealant on the tip; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
+
+*Tools: hex 2, short arm, hex 2.5, hex 1.5, two ties 3.6 x 290.*
+
+**Check:** Hold the motor pulley and turn the large one: no tooth jumps. Nothing rubs over a full turn.
+
+> [!WARNING]
+> This belt carries the brake. After any work on it, do step 33 again.
+
+## B. The DEC axis
+
+### 8. DEC reducer on its plate SB-02
+
+<img src="build/08.jpg" width="760" alt="Step 8: DEC reducer on its plate SB-02">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | DEC reducer | C06 | 1 |
+| **2** | Main pulley 70 teeth PA12, DEC | SB-24 | 1 |
+| **3** | Set screw M3x4 flat point |  | 3 |
+| **4** | DEC plate | SB-02 | 1 |
+| **5** | Button head screw M3x30 | S14 | 9 |
+| **6** | Washer M3 | S02 | 9 |
+| **7** | Thin nut M3 | S10 | 9 |
+
+1. Fit the pulley, count and measure, as in step 1.
+2. Centre the reducer in SB-02 with paper, its four body screws as in the picture.
+3. Nine M3x30 from outside, washer and nut inside. The tapped hole, middle of the top, stays empty.
+4. Only then, take two body screws out: beside the empty hole, and on the side +Y.
+
+*Screws: 3 × M3x4 set screw, flat point: four turns; 9 × M3x30 button head: by hand, sealant under the head.*
+
+*Tools: hex 1.5, ball end, hex 2, spanner 5.5, caliper.*
+
+> [!WARNING]
+> As in step 2: only these two, and only once the M3x30 are tight.
+
+### 9. DEC motor and its belt
+
+<img src="build/09.jpg" width="760" alt="Step 9: DEC motor and its belt">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | DEC motor support | A08 | 1 |
+| **2** | Button head screw M3x12 | S12 | 3 |
+| **3** | Washer M3 | S02 | 1 |
+| **4** | Screw M3x35 cut to 32 |  | 1 |
+| **5** | Button head screw M3x16 | S13 | 2 |
+| **6** | DEC belt GT2 166 mm | C03 | 1 |
+| **7** | DEC motor pulley 20 teeth | C02 | 1 |
+| **8** | Spacer M3x21 | C11 | 3 |
+| **9** | DEC motor 17HM15-0904S | C07 | 1 |
+| **10** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
+
+1. Motor prepared as in step 6, cut screw included, 166 mm belt. Its cable leaves toward the RA motor.
+2. Belt over the large pulley. Two M3x16 with washers, then the cut screw into the plate: not tight.
+3. Line up the pulleys, swing the motor outwards, tighten its three screws.
+4. Polyimide tape on the motor face, where the sensor comes.
+
+*Screws: 3 × M3x12 button head: by hand; 2 × M3x16 button head, with washer: by hand; 1 × M3x35 cut to 32 mm: 0.8 N·m, medium threadlocker, sealant on the tip; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
+
+*Tools: hex 2, short arm, hex 1.5.*
+
+**Check:** The belt stays centred on both pulleys over a few turns.
+
+### 10. Home sensor of DEC
+
+<img src="build/10.jpg" width="760" alt="Step 10: Home sensor of DEC">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | DEC sensor bracket | HM-04 | 1 |
+| **2** | Sensor board, DEC |  | 1 |
+| **3** | Optical sensor, DEC |  | 1 |
+| **4** | JST connector, DEC |  | 1 |
+| **5** | Screw M2x5 |  | 2 |
+| **6** | Lead of the DEC home sensor, cut to 120 |  | 1 |
+| **7** | Clamp bar, DEC | HM-05 | 1 |
+| **8** | Screw M2x10 |  | 2 |
+
+1. Glue two M2 nuts in each bar HM-05, centred with an M2x10. Once dry, take the screws out.
+2. Board on its bracket, gently. Plug in its lead, marked DEC, tape it flat to the arm.
+3. Bracket from the side away from the motor, onto the spacer beside the round hole. Bar down along the motor, then against it. Two M2x10.
+
+*Screws: 2 × M2x5: two fingers; 4 × M2 nut, glued in the bars HM-05 (two for RA, step 25): thick cyanoacrylate, none in the thread; 2 × M2x10, into the glued nuts: loose until step 25.*
+
+*Tools: hex 1.5, pliers.*
+
+**Check:** The plug of the lead is fully in: later, against the motor, it no longer goes in.
+
+## C. Electronics, on the bench
+
+### 11. Fuse board in its cradle
+
+<img src="build/11.jpg" width="760" alt="Step 11: Fuse board in its cradle">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Fuse board cradle | SB-17 | 1 |
+| **2** | Square nut M3 |  | 2 |
+| **3** | Fuse board (F1, F2) |  | 1 |
+| **4** | Button head screw M3x4 |  | 2 |
+| **5** | Wires of the fuse board |  | 1 |
+| **6** | Connector INPUT, MR30 |  | 1 |
+| **7** | Connector SADDLE, XT30U |  | 1 |
+| **8** | 12 V wires, fuse F2 to J7 of the link board |  | 1 |
+
+1. Solder the board and its three pairs of wires. Cut the tails at the back to 1.7 mm. Varnish the back.
+2. Two square nuts from below. Slide the front edge under the three lips, then two M3x4.
+3. Mark the plugs: male MR30 INPUT, female XT30 SADDLE. The thin pair keeps its two contacts, without housing.
+
+*Screws: 2 × M3x4 button head: 0.1 N·m, two fingers, dry.*
+
+*Tools: soldering iron, hex 2, multimeter.*
+
+**Check:** Without fuses, 13 V limited to 0.5 A on INPUT: 13 V on the feed side of both fuse holders. Supply reversed: no current.
+
+> [!WARNING]
+> F1 and F2 stay out until step 28.
+
+### 12. Rear plate: vent, antenna and push button
+
+<img src="build/12.jpg" width="760" alt="Step 12: Rear plate: vent, antenna and push button">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Rear plate | SB-04 | 1 |
+| **2** | Vent M12x1.5 |  | 1 |
+| **3** | O-ring 6 x 1 |  | 1 |
+| **4** | Washer 6.4 x 12 |  | 1 |
+| **5** | Wi-Fi antenna | C19 | 1 |
+| **6** | Antenna cable SMA to U.FL | C16 | 1 |
+| **7** | Lead of the Wi-Fi antenna, SMA to U.FL, 100 long |  | 1 |
+| **8** | Push button APEM IRR1S422L0G |  | 1 |
+| **9** | Wires of the push button |  | 1 |
+
+1. Screw the vent in by hand with its seal.
+2. Antenna socket from inside. Outside: O-ring in its cone, flat washer, nut. Then the antenna, pointing up.
+3. Push button from outside, nut inside. Its three wires are already soldered and end in the black plug.
+
+*Screws: 1 × nut of the push button: 0.8 N·m at most.*
+
+*Tools: spanner 8, spanner for the button.*
+
+**Check:** Button pressed: its two contact lugs beep.
+
+### 13. Rear plate: Wi-Fi module and main board
+
+<img src="build/13.jpg" width="760" alt="Step 13: Rear plate: Wi-Fi module and main board">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Wi-Fi bracket | SB-25 | 1 |
+| **2** | Wi-Fi module LilyGO T-01 C3 |  | 1 |
+| **3** | Wi-Fi clamp | SB-29 | 1 |
+| **4** | Screw M3x8 button head |  | 2 |
+| **5** | Ribbon of the Wi-Fi module (6 wires) |  | 1 |
+| **6** | Main board PCB01 without the Wi-Fi module |  | 1 |
+| **7** | Spacer M3x11 | C23 | 2 |
+| **8** | Screw M3x5 |  | 1 |
+| **9** | Cable of the RA motor (4 wires, in-line plug) |  | 1 |
+| **10** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
+| **11** | Cable of the brake (2 yellow wires, in-line plug) |  | 1 |
+
+1. Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp. Plug the antenna in.
+2. Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.
+3. Board on its posts: two spacers at the top, one M3x5 below. Ribbon under its edge, then into H2.
+
+*Screws: 2 × M3x8 button head: by hand, gently, dry; 2 × spacer C23, M3x11: by hand, dry; 1 × M3x5 button head: 0.5 N·m, dry.*
+
+*Tools: hex 2, spanner 5.5, small flat screwdriver.*
+
+**Check:** Insulating film lies between the board and the metal. The rocker switch PS1 is on ON: it stays there.
+
+### 14. Top plate: handle and GPS
+
+<img src="build/14.jpg" width="760" alt="Step 14: Top plate: handle and GPS">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Top plate | SB-03 | 1 |
+| **2** | Handle 96 |  | 1 |
+| **3** | Sealing washer M4 |  | 2 |
+| **4** | Screw M4x12 |  | 2 |
+| **5** | GPS antenna | C17 | 1 |
+| **6** | Lead of the GPS antenna, 100 long |  | 1 |
+| **7** | GPS antenna bracket | B03 | 1 |
+| **8** | Screw M3x10 |  | 1 |
+| **9** | Insulating sheet |  | 1 |
+| **10** | O-ring 38 x 2 |  | 1 |
+| **11** | GPS window | SB-09 | 1 |
+| **12** | Washer M3 |  | 4 |
+| **13** | Screw M3x8 |  | 4 |
+
+1. Handle: two M4x12 from inside, a sealing washer under each head.
+2. GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x10 only, the rear one waits for the link board.
+3. O-ring in its groove, window on top: four M3x8 with washers, crosswise, until the window touches.
+4. Tape the insulating sheet under the bracket.
+
+*Screws: 2 × M4x12, low head: 1.5 N·m, dry; 1 × M3x10, bracket B03, front: 0.25 N·m, dry; 4 × M3x8 with washer, window: 0.25 N·m, dry.*
+
+*Tools: hex 2, hex 2.5.*
+
+### 15. Join both plates, fit the link board, first test
+
+<img src="build/15.jpg" width="760" alt="Step 15: Join both plates, fit the link board, first test">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | Top plate, already assembled | | 1 |
+| **1** | Screw M4x10 |  | 3 |
+| **2** | Link board |  | 1 |
+| **3** | Button head screw M3x6 | S17 | 2 |
+| **4** | Screw M3x10 |  | 1 |
+
+1. Film of non-setting sealant in the joint. Three M4x10, finger tight.
+2. GPS plug on JP1, lead downwards.
+3. Link board up from below, then press it on level, down to its spacers. Two M3x6, then the rear M3x10 of bracket B03. Black plug in J6.
+4. Test: 12 V limited to 0.5 A on J7, contact 2 = +. Button pressed: its lamp lights.
+
+*Screws: 3 × M4x10, low head: finger tight for now, sealant; 2 × M3x6 button head: by hand, dry; 1 × M3x10, bracket B03, rear: 0.25 N·m, dry.*
+
+*Tools: hex 2, hex 2.5, bench supply, multimeter.*
+
+**Check:** 5 V between contacts 1 and 2 of J8, and of J9. Then unplug the supply.
+
+> [!WARNING]
+> Never a motor plugged or unplugged with the power on.
+
+## D. The body
+
+### 16. Stand the DEC plate on the RA plate
+
+<img src="build/16.jpg" width="760" alt="Step 16: Stand the DEC plate on the RA plate">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | DEC module, already assembled | | 1 |
+| **1** | Screw M4x10 |  | 4 |
+
+1. Dry trial first: no burr, clean joints.
+2. Thin film of non-setting sealant on the front end of SB-01, none on the sides where the doors sit.
+3. SB-01 goes into the lower step of SB-02. The DEC motor passes over the brake.
+4. Four M4x10, finger tight.
+
+*Screws: 4 × M4x10, low head: finger tight for now, sealant.*
+
+*Tools: hex 2.5.*
+
+**Check:** The brake does not touch the DEC motor. Its lead comes out on the side +Y.
+
+### 17. Close the ring and square it
+
+<img src="build/17.jpg" width="760" alt="Step 17: Close the ring and square it">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | Rear plate, already assembled | | 1 |
+| **1** | Screw M4x10 |  | 6 |
+
+1. Sealant on the last two joints. Slide both plates on together, straight along the DEC axis. Six M4x10.
+2. Lay the body on a flat table. Measure both diagonals, jaws flat on the bevels: 169.3 mm, equal within 0.1.
+3. Tighten the 13 screws crosswise. Measure again. Wipe the sides.
+4. One night later, tighten the 13 again.
+
+*Screws: 6 × M4x10, low head: 1.8 N·m, all 13, sealant.*
+
+*Tools: hex 2.5, torque screwdriver, caliper 200 mm.*
+
+**Check:** All plugs hang free through the two openings: RA motor, DEC motor and sensor on the side -Y, brake on the side +Y.
+
+> [!WARNING]
+> The upper front screws must be tight before step 21: the saddle hides them.
+
+## E. Flange and saddle
+
+### 18. Flange: cable tube, ring and V-ring
+
+<img src="build/18.jpg" width="760" alt="Step 18: Flange: cable tube, ring and V-ring">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Output flange | SB-11 | 1 |
+| **2** | Cable tube | PW-02 | 1 |
+| **3** | Countersunk screw M3x6 |  | 6 |
+| **4** | Flange ring | SB-30 | 1 |
+| **5** | V-ring V-80A RA |  | 1 |
+
+1. Varnish the foot of the tube, let it dry. Film of sealant under it.
+2. Tube in its recess, one position only. Six countersunk M3x6, the same gap all round.
+3. Tap the five holes of the ring SB-30 to M3 by hand. Lay it on the metal.
+4. Stretch the V-ring over the collar, lip up, down to the shoulder.
+
+*Screws: 6 × M3x6 countersunk: 0.3 N·m, dry.*
+
+*Tools: hex 2, M3 tap.*
+
+### 19. Inlet housing: 12 V in, connector of the Polar Base
+
+<img src="build/19.jpg" width="760" alt="Step 19: Inlet housing: 12 V in, connector of the Polar Base">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | XT60 inlet of the flange |  | 1 |
+| **2** | Fuse holder MINI |  | 1 |
+| **3** | GX12-4 socket |  | 1 |
+| **4** | Wires of the flange |  | 1 |
+| **5** | 12 V wires, RA tube to the plug INPUT |  | 1 |
+| **6** | Data wires of the base, RA tube to J5 |  | 1 |
+| **7** | Inlet housing | SB-13 | 1 |
+| **8** | Washer 9 x 0.8 |  | 3 |
+| **9** | Screw M3x5 button head |  | 3 |
+| **10** | Screw M3x10 button head |  | 2 |
+
+1. Solder everything first. XT60: square end = +. Round socket: 1 = +12 V after the 3 A fuse.
+2. Nut of the round socket in its slot. XT60 and fuse holder go in from above.
+3. Wires through the groove and the tube, slit foam in its foot. Two M3x10, then three M3x5 with large washers.
+4. Solder the female MR30, marked INPUT.
+
+*Screws: 2 × M3x10 button head: by hand, gently, dry; 3 × M3x5 button head, washer 9 x 0.8: by hand, gently, dry.*
+
+*Tools: soldering iron, hex 2, multimeter.*
+
+**Check:** Without the 3 A fuse: no beep between + and -, nor between bare metal and either of them.
+
+> [!WARNING]
+> Nothing printed may stand out under the metal foot: lay a ruler on it.
+
+### 20. Flange on the RA reducer
+
+<img src="build/20.jpg" width="760" alt="Step 20: Flange on the RA reducer">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | Flange, already assembled | | 1 |
+| **1** | V-ring cover | SB-19 | 1 |
+| **2** | Screw M3x6 countersunk |  | 4 |
+| **3** | Socket head screw M3x30 | S06 | 12 |
+
+1. Cover SB-19 first, drains toward the rear plate, four M3x6.
+2. Lip of the V-ring greased, film of sealant on the metal face. Plug and wires up through the shaft.
+3. Four positions fit, one is right: mouth of the XT60 toward the rear plate, housing SB-13 on the side +Y. Free threads behind all 12 holes.
+4. Twelve M3x30, crosswise. Paint marks.
+
+*Screws: 4 × M3x6 countersunk: by hand, gently, dry; 12 × M3x30 socket head, class 12.9: 1.8 N·m, medium threadlocker, sealant under the head.*
+
+*Tools: hex 2, hex 2.5, long bit, torque screwdriver, card 0.5 mm.*
+
+**Check:** Card test: a strip of 0.5 mm card passes all round between the tube and the large pulley, in four positions. If not, do not run the motor.
+
+> [!WARNING]
+> Never longer than 30 mm, and never remove a recessed screw of the output ring to free a hole.
+
+### 21. Saddle on the DEC reducer
+
+<img src="build/21.jpg" width="760" alt="Step 21: Saddle on the DEC reducer">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | V-ring cover | SB-19 | 1 |
+| **2** | Screw M3x6 countersunk |  | 4 |
+| **3** | V-ring V-80A DEC |  | 1 |
+| **4** | Saddle | SB-10 | 1 |
+| **5** | Screw M3x25 |  | 12 |
+
+1. Are the 13 ring screws tightened again? The saddle hides three of them.
+2. Cover SB-19, drains toward the foot, four M3x6.
+3. V-ring on the collar of the saddle, lip toward the body, greased. Film of sealant on the metal face.
+4. Groove parallel to the RA axis, pocket of the drawer on the side -Y. Twelve M3x25, crosswise. Paint.
+
+*Screws: 4 × M3x6 countersunk: by hand, gently, dry; 12 × M3x25 socket head, class 12.9: 1.8 N·m, medium threadlocker, sealant under the head.*
+
+*Tools: hex 2, hex 2.5, torque screwdriver.*
+
+**Check:** Turned by hand with the large pulley, DEC runs without a jerk.
+
+> [!WARNING]
+> This joint carries the telescope: class 12.9 only, and SB-10 in 7075-T6 only.
+
+### 22. Drawer of the saddle, with its cable tube
+
+<img src="build/22.jpg" width="760" alt="Step 22: Drawer of the saddle, with its cable tube">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Saddle drawer | SB-21 | 1 |
+| **2** | 12 V board |  | 1 |
+| **3** | USB-C board |  | 1 |
+| **4** | Nut M2 |  | 2 |
+| **5** | Screw M2x8 |  | 2 |
+| **6** | 12 V wires of the saddle, board to the DEC tube |  | 1 |
+| **7** | USB cable, board of the saddle to the DEC tube |  | 1 |
+| **8** | DEC cable tube | SB-18 | 1 |
+| **9** | 12 V wires of the saddle, DEC tube to the plug SADDLE |  | 1 |
+| **10** | USB cable, DEC tube to J4 |  | 1 |
+
+1. Both boards are soldered to their cables. 12 V board under the shelf, USB board on top: two M2x8, no washer.
+2. Tie the USB cable alone under the shelf. The two 12 V wires make a loose loop below it.
+3. Pass everything through the tube. Male XT30 on the 12 V wires, marked SADDLE. Leave 300 mm of USB cable.
+
+*Screws: 2 × M2x8 with nut: by hand, dry.*
+
+*Tools: soldering iron, spanner 4, hex 1.5, multimeter.*
+
+**Check:** No beep between +12 V, +5 V, D+, D- and the ground, in any combination. Solder bridge JP1 of the USB board stays open.
+
+### 23. Drawer and tube into the saddle
+
+<img src="build/23.jpg" width="760" alt="Step 23: Drawer and tube into the saddle">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | Drawer, already assembled | | 1 |
+| **1** | Silicone ring |  | 1 |
+| **2** | Saddle cap | SB-23 | 1 |
+| **3** | Screw M3x10 countersunk |  | 3 |
+
+1. Dry trial: USB cable, then SADDLE through the shaft, tube and drawer in place. Card test, as in step 20.
+2. Lift a little. Bead of neutral silicone of 2 mm on the reducer, 20 mm from the axis, never nearer. Thin grease under the foot of the tube.
+3. Lower. Cap SB-23 and three M3x10 hold the tube.
+
+*Screws: 3 × M3x10 countersunk: 0.3 N·m, dry.*
+
+*Tools: hex 2, card 0.5 mm, neutral silicone.*
+
+**Check:** Try the three M3x10 by hand first: they stop 0.3 mm before the end of the thread.
+
+> [!WARNING]
+> No silicone on the shaft: it turns 100 times faster than the axis.
+
+### 24. Home flags
+
+<img src="build/24.jpg" width="760" alt="Step 24: Home flags">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | RA flag | HM-01 | 1 |
+| **2** | DEC flag | HM-02 | 1 |
+
+1. Turn each large pulley by about 14 turns: the axis moves by 50°, and the flags pass beside the sensors.
+2. Right direction: the mouth of the XT60 and the upper end of the saddle groove go toward the door -Y.
+3. Slide each flag over the wires and press it on its tube, tongue in the notch.
+
+*Tools: wooden stick.*
+
+**Check:** Each flag sits right down on its tube, and does not rub on the large pulley.
+
+> [!WARNING]
+> To take the flange off later, pull the RA flag off its tube first.
+
+### 25. RA home sensor, then set both
+
+<img src="build/25.jpg" width="760" alt="Step 25: RA home sensor, then set both">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | RA sensor bracket | HM-03 | 1 |
+| **2** | Sensor board, RA |  | 1 |
+| **3** | Optical sensor, RA |  | 1 |
+| **4** | JST connector, RA |  | 1 |
+| **5** | Screw M2x5 |  | 2 |
+| **6** | Lead of the RA home sensor, cut to 120 |  | 1 |
+| **7** | Clamp bar, RA | HM-05 | 1 |
+| **8** | Screw M2x10 |  | 2 |
+
+1. Board on its bracket, gently. Lead plugged in, marked RA, under the DEC motor to the door -Y.
+2. By the door +Y, slide the bracket in, 3 mm beside the brake spacer nearest the saddle, then sideways onto it.
+3. Bar HM-05 on the other side, two M2x10.
+4. Set both sensors with the gauges HM-06, tighten. Turn both axes back home.
+
+*Screws: 2 × M2x5: two fingers; 4 × M2x10, into the glued nuts, RA and DEC: two fingers.*
+
+*Tools: hex 1.5, gauges HM-06, pliers.*
+
+**Check:** Thin end of the gauge flat between bracket and pulley, thick end between sensor and hub of the flag. About 1 mm stays open between bracket and bar. Nothing rubs over a full turn of each pulley.
+
+## F. Plug, test, seal
+
+### 26. Door -Y: motors, sensors, then the fuse board
+
+<img src="build/26.jpg" width="760" alt="Step 26: Door -Y: motors, sensors, then the fuse board">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | Fuse board, already assembled | | 1 |
+| **1** | Washer M3 cradle |  | 2 |
+| **2** | Screw M3x10 |  | 2 |
+
+1. Join the plugs of the DEC motor, then of the RA motor. Sensors: DEC in J9, RA in J8.
+2. Lay the leads flat on the RA motor. Thin pair of the fuse board between the motors, to the door +Y.
+3. Cradle in, lift it, two M3x10 with washers.
+4. SADDLE first, then INPUT: tighten the two long ties on them.
+
+*Screws: 2 × M3x10 button head, with washer: 0.25 N·m, dry.*
+
+*Tools: hex 2, short arm, pliers.*
+
+**Check:** With a lamp: no wire crosses another between the cradle and the motor. Only 1.5 mm is free while the cradle goes in.
+
+### 27. Door +Y: 12 V, brake, base and USB
+
+<img src="build/27.jpg" width="760" alt="Step 27: Door +Y: 12 V, brake, base and USB">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | 12 V wires, fuse F2 to J7 of the link board |  | 1 |
+| **2** | Data wires of the base, RA tube to J5 |  | 1 |
+| **3** | USB cable, DEC tube to J4 |  | 1 |
+
+1. Both axes at home. Red housing on the thin pair, contact 1 = black, 2 = red: into J7.
+2. Cut the two data wires, white plug: into J5. Join the plug of the brake.
+3. Lay the USB cable without pulling, mark it, cut it. Strip 16 mm, crimp its five contacts: into J4. One small tie beside it.
+
+*Tools: crimping tool for JST, multimeter, tie 2.5 x 100.*
+
+**Check:** J4: 1 = red, 2 = white, 3 = green, 4 = black, 5 = shield, which never touches the black wire. J5: 1 = white (contact 3 of the round socket), 2 = blue (contact 4).
+
+> [!WARNING]
+> Check + and - on the red plug with the multimeter before you push it in.
+
+### 28. Turn by hand, then first power-up
+
+<img src="build/28.jpg" width="760" alt="Step 28: Turn by hand, then first power-up">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | XT60 plug of the cable |  | 1 |
+| **2** | Supply cable 12 V, first 13 cm |  | 1 |
+| **3** | Fuse F2 (mount) |  | 1 |
+| **4** | Fuse F1 (saddle) |  | 1 |
+
+1. Turn both axes by hand over their whole range: no wire touches a belt or flag.
+2. Fuses out, 13 V limited to 0.5 A on the XT60. Unplug before you fit each fuse.
+3. F2 (5 A), button: the mount starts. F1 (10 A): check + and - at the sockets of the saddle.
+4. Limit at 5 A. Web page: move each motor.
+
+*Tools: bench supply, multimeter.*
+
+**Check:** You hear the brake open before RA moves. Each home sensor answers for its own axis.
+
+> [!WARNING]
+> 11 to 15 V only, + on the square end. The supply cable has its own 15 A fuse near the battery: never without it.
+
+### 29. Silicone corks, a night of rest, then the lid
+
+<img src="build/29.jpg" width="760" alt="Step 29: Silicone corks, a night of rest, then the lid">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Silicone cork DEC |  | 1 |
+| **2** | Silicone cork RA |  | 1 |
+| **3** | Saddle drawer lid | SB-22 | 1 |
+| **4** | Screw M3x25 |  | 2 |
+
+1. Supply unplugged, both axes at home, wires at rest. Take the cap SB-23 off again.
+2. DEC: slit foam round the cables, then neutral silicone, below the mouth of the tube. RA: silicone from below, through the hole in the housing SB-13.
+3. One night, doors open.
+4. Next day: cap back on, then the lid and two M3x25.
+
+*Screws: 3 × M3x10 countersunk, cap SB-23: 0.3 N·m, dry; 2 × M3x25 socket head, lid SB-22: 0.3 N·m, dry.*
+
+*Tools: neutral silicone, foam rod, hex 2, hex 2.5.*
+
+**Check:** No silicone reached a shaft: each large pulley turns as freely as before.
+
+## G. Close and check
+
+### 30. The two doors
+
+<img src="build/30.jpg" width="760" alt="Step 30: The two doors">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | O-ring 135 x 2 |  | 1 |
+| **2** | Door, side -Y | SB-05 | 1 |
+| **3** | Screw M3x8 countersunk |  | 16 |
+| **4** | O-ring 135 x 2 |  | 1 |
+| **5** | Door, side +Y | SB-05 | 1 |
+| **6** | Screw M3x8 countersunk |  | 16 |
+
+1. Look inside with a lamp: no tool, no cut end of a tie, no wire near a belt.
+2. Grease the O-rings and press them into their grooves: start at the four corners.
+3. Doors on clean, dry metal. Sixteen M3x8 each, crosswise, in two rounds.
+4. Tighten the 32 screws again the next day, before any telescope.
+
+*Screws: 32 × M3x8 countersunk, A2-70: 0.8 N·m, trace of grease.*
+
+*Tools: hex 2, torque screwdriver, silicone grease.*
+
+> [!WARNING]
+> Never a telescope with a door off or loose: the doors carry the load.
+
+### 31. The foot: Vixen plate, or the Polar Base
+
+<img src="build/31.jpg" width="760" alt="Step 31: The foot: Vixen plate, or the Polar Base">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Vixen plate 80 mm | C18 | 1 |
+| **2** | Washer 9 x 1 |  | 4 |
+| **3** | Button head screw M5x12 | S25 | 4 |
+| **4** | Fuse MINI 3 A |  | 1 |
+| **5** | GX12-4 plug |  | 1 |
+
+1. Head with a Vixen clamp: Vixen plate, four M5x12, each on its small washer 9 x 1.
+2. Polar Base: no Vixen plate. First the 3 A fuse, then screw the round plug on, power off. Then follow the guide of the base.
+3. Lead the supply cable down along the foot. One tie through the two holes of the ring SB-30 takes the pull.
+
+*Screws: 4 × M5x12 button head, washer 9 x 1: 4 N·m, medium threadlocker.*
+
+*Tools: hex 3, torque wrench, tie 3.6.*
+
+**Check:** Hold the plate and pull on the mount: no play.
+
+> [!WARNING]
+> Without these washers, the screws touch the end of their threads and hold nothing. No base: cap on the round socket, 3 A fuse out.
+
+### 32. Clamps and knobs
+
+<img src="build/32.jpg" width="760" alt="Step 32: Clamps and knobs">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Spring Ø8 x 25 | C22 | 2 |
+| **2** | Saddle clamp | A10 | 2 |
+| **3** | Clamping knob M6 | C20 | 2 |
+| **4** | Stop plate | SD-02 | 2 |
+| **5** | Countersunk screw M5x16 |  | 4 |
+
+1. Spring, clamp, knob: jaw toward the groove.
+2. Turn the knobs in by hand, never with a tool.
+3. Losmandy bar only: the two stop plates, four M5x16.
+
+*Screws: 4 × M5x16 countersunk: 3 N·m, medium threadlocker.*
+
+*Tools: hex 3.*
+
+### 33. Brake test, before the first telescope
+
+
+<img src="pictures/brake-test.svg" width="760" alt="Brake test seen from above: a bar in the saddle, a luggage scale at 0.30 m">
+
+1. Mount held firmly, power off, no telescope, no counterweight. Stiff dovetail bar in the saddle. Turn DEC: bar square to the RA axis.
+2. Luggage scale on the bar, 0.30 m from the middle of the saddle. Stand clear.
+3. Pull slowly, square to the face of the saddle, up to 87 N (8.9 kg), in both directions.
+4. RA must not slip.
+
+*Tools: luggage scale 10 kg, stiff dovetail bar.*
+
+**Check:** Holds 67 N (6.8 kg): 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together. Holds 87 N: up to 13 kg at 48°, only if their centre of gravity is 15 cm or less from the saddle. Slips below 67 N: no telescope, look at the hub, the set screws and the belt.
+
+> [!WARNING]
+> DEC has no brake: balance the telescope, and hold it when you switch on and off.
+
+### 34. Option: the counterweight
+
+<img src="build/34.jpg" width="760" alt="Step 34: Option: the counterweight">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Counterweight support | SB-28 | 1 |
+| **2** | Screw M6x16 socket head |  | 4 |
+| **3** | Counterweight bar Ø20 |  | 1 |
+| **4** | Shaft collar Ø20 |  | 2 |
+| **5** | Counterweight, 5 kg at most |  | 1 |
+
+1. Only if your telescope needs one. Mount fixed to a bench: support SB-28, four M6x16.
+2. Bar: shoulder flat on the support, all round. 15 N·m with the strap wrench, then a paint line across the joint.
+3. On the tripod: inner collar, weight with its knob on the handle side, outer collar. Hold the weight until both collars are tight.
+
+*Screws: 4 × M6x16 socket head: 4 N·m, medium threadlocker; 1 × counterweight bar, thread M12: 15 N·m, 18 at most, clean, a little grease; 2 × set screw M6 of the collars: about 4 N·m, dry.*
+
+*Tools: hex 5, hex 3, strap wrench, luggage scale 10 kg.*
+
+**Check:** 15 N·m: the scale reads 7.5 kg, hooked to the wrench 20 cm from the middle of the bar. The page Use says where the weight goes.
+
+> [!WARNING]
+> 5 kg at most, its middle 180 mm at most from the support, outer collar always on. Never tighten the bar on a tripod, never lift the mount by it.
+
+
+## Your mount is closed
+
+1. Do the [brake test](use.md#the-brake-test): step 33 shows the bar and the scale. **No telescope before it.**
+2. Then the [one-hour test](use.md#the-one-hour-test) of the electronics.
+3. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 10 and 11.
+4. [Your first night](use.md#every-night).
+
+**Show us your mount** on [Discord](https://discord.gg/SYYkTSaXZt): a photo, a weight, a torque that was wrong. The next builder will thank you.

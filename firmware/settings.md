@@ -12,7 +12,7 @@ They are at the top of [`Config.h`](OnStepX/Config.h). After a change, flash aga
 
 | Line | Value | For |
 |---|---|---|
-| `HEMY_V21` | `ON` | HEMY v2.1. Choose also **Tools > USB Type > Dual Serial**. If you forget one of the two, the program does not compile and says which |
+| `HEMY_V21` | `ON` | HEMY v2.1 only. **Never a v2.0, even with every kit:** the pads of `H1` are used differently. Choose also **Tools > USB Type > Dual Serial**. If you forget one of the two, the program does not compile and says which |
 | `HEMY_KIT_POWER` | `ON` | v2.0 with the Power kit: RA stays within ±180°, because a cable twists in the axis. Keep the meridian limits at 15° or less |
 | `HEMY_KIT_HOMING` | `ON` | v2.0 with the Homing kit. **Never without both sensors** |
 | `HEMY_KIT_QUIET` | `1`, `2`, `3` | Quiet kit, see below. Also possible on v2.1 |

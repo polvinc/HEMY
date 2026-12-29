@@ -31,6 +31,18 @@ D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteu
 
 Chaque numéro et sa place : [liste des pièces](cad/PARTS.md) (en anglais). Cotes en mm.
 
+## À regarder d'abord
+
+| Quoi | Pourquoi | Que faire |
+|---|---|---|
+| Carte PL-E01 | Nous n'avons vu que le titre de l'annonce. 11,90 USD est le prix de la boutique du fabricant, qui semblait en rupture | La photo doit montrer le connecteur vert et le radiateur. [Essayez la carte](erb/README.md) (en anglais) avant d'imprimer son boîtier |
+| Moteurs PL-K01 | L'annonce ne montre pas la référence 17HS15-1504S-X1 | Comparez couple, courant et arbre. Sinon [StepperOnline](https://www.omc-stepperonline.com/fr/nema-17-bipolaire-45ncm-63-74oz-in-1-5a-42x42x39mm-4fils-17hs15-1504s-x1), 11,30 EUR pièce |
+| DigiKey, pour la base seule | 18 EUR de port sous 50 EUR (vu dans un résultat de recherche) | Prenez les mêmes cotes près de chez vous : [interrupteur](#mesurer-les-pièces-du-commerce) pour 3 A sous 12 V, câble 4 × 0,25 mm², Ø 5 au plus |
+| Vis de pivot PL-H44 | Le nom dit 10 × 12, M8. Le tableau du vendeur dit autre chose | Mesurez-les. Autre source : [AliExpress](https://www.aliexpress.com/item/1005012680441481.html), 2,79 EUR les deux (27 déc.) |
+| Entretoises PL-K25, PL-K18 | Aucun vendeur trouvé en longueur 5 et 3 | Notre proposition : des empilages de rondelles de réglage, cinq et trois de 1 mm |
+| Taraudage 3/8-16 UNC de PL-B01 | JLCCNC ne le cite pas sur sa page | La remarque le demande. S'il manque, taraudez chez vous : le trou est au bon diamètre |
+| Vis de votre trépied | Elles dépendent de sa tête | Une vis 3/8", ou trois M6 qui entrent de 6 à 9 dans PL-B01, **jamais plus** |
+
 ## La base à la main
 
 ### AliExpress
@@ -162,6 +174,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 and PL-P18 with 6 walls.
 | | |
 |---|---|
 | **Deux taraudages M5** dans l'étrier PL-B05 | À faire vous-même : ils ne sont pas dans le fichier de l'atelier. Pointez-les à travers la vraie équerre PL-K21. **Profondeur 6,5, jamais plus de 7.** [Comment faire](build.fr.md) |
+| **Leur programme** | En cours d'écriture : avant lui, les moteurs ne visent pas le pôle. Vous pouvez commencer à la main |
 | **Les moteurs plus tard ?** | Achetez dès maintenant une courroie PL-K03 et l'équerre PL-K21 : la courroie se met en place pendant le montage de l'étrier |
 | **Sous une HEMY v2.0** | Laissez de côté le câble à 4 fils, la barrette et la fiche ronde. Prenez un câble 12 V, Ø 5,4 au plus, avec un fusible de **3 A** près de la batterie |
 
@@ -260,7 +273,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 and PL-P18 with 6 walls.
 
 | | Contrôle |
 |---|---|
-| 1 | Sept pièces à la main, huit avec la platine des moteurs |
+| 1 | Sept pièces à la main, huit avec la plaque moteur |
 | 2 | Vissez une vis à la main dans chaque taraudage. Trop serré après anodisation : repassez un taraud |
 | 3 | PL-B03 : une PL-H06 directement dans chaque taraudage du pied. Il reste au plus 3 mm entre tête et joue. Plus : reprenez au taraud finisseur M6 |
 | 4 | PL-B04 : dans les deux taraudages borgnes, l'épaulement d'une PL-H44 doit toucher le plateau |
@@ -268,18 +281,6 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 and PL-P18 with 6 walls.
 | 6 | PL-B01 et PL-B03 : une PL-H28 serrée légèrement referme un peu la fente. Si rien ne bouge, il y a un copeau dedans |
 
 </details>
-
-## À regarder d'abord
-
-| Quoi | Pourquoi | Que faire |
-|---|---|---|
-| Carte PL-E01 | Nous n'avons vu que le titre de l'annonce. 11,90 USD est le prix de la boutique du fabricant, qui semblait en rupture | La photo doit montrer le connecteur vert et le radiateur. [Essayez la carte](erb/README.md) (en anglais) avant d'imprimer son boîtier |
-| Moteurs PL-K01 | L'annonce ne montre pas la référence 17HS15-1504S-X1 | Comparez couple, courant et arbre. Sinon [StepperOnline](https://www.omc-stepperonline.com/fr/nema-17-bipolaire-45ncm-63-74oz-in-1-5a-42x42x39mm-4fils-17hs15-1504s-x1), 11,30 EUR pièce |
-| DigiKey, pour la base seule | 18 EUR de port sous 50 EUR (vu dans un résultat de recherche) | Prenez les mêmes cotes près de chez vous : [interrupteur](#mesurer-les-pièces-du-commerce) pour 3 A sous 12 V, câble 4 × 0,25 mm², Ø 5 au plus |
-| Vis de pivot PL-H44 | Le nom dit 10 × 12, M8. Le tableau du vendeur dit autre chose | Mesurez-les. Autre source : [AliExpress](https://www.aliexpress.com/item/1005012680441481.html), 2,79 EUR les deux (27 déc.) |
-| Entretoises PL-K25, PL-K18 | Aucun vendeur trouvé en longueur 5 et 3 | Notre proposition : des empilages de rondelles de réglage, cinq et trois de 1 mm |
-| Taraudage 3/8-16 UNC de PL-B01 | JLCCNC ne le cite pas sur sa page | La remarque le demande. S'il manque, taraudez chez vous : le trou est au bon diamètre |
-| Vis de votre trépied | Elles dépendent de sa tête | Une vis 3/8", ou trois M6 qui entrent de 6 à 9 dans PL-B01, **jamais plus** |
 
 ## Hors de France
 

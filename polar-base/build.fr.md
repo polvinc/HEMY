@@ -1,0 +1,554 @@
+[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · [Acheter](buy.fr.md) · **Construire** · [Utiliser](use.fr.md) · *[In English](build.md)*
+
+# Construire la Polar Base
+
+18 étapes. **À la main seulement ? Faites les chapitres A à C :** la base marche. Les moteurs, chapitres D et E, peuvent venir maintenant ou l'an prochain. **Avec HEMY v2.1 et les moteurs, faites le chapitre D avant l'étape 10 :** la prise ronde se branche sur la monture tant que vous y avez accès.
+
+**Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Un numéro renvoie à une ligne du tableau sous l'image.
+
+*Cet ordre a été vérifié sur le modèle 3D. Personne ne l'a encore suivi avec de vraies pièces. Quelque chose ne va pas ? Arrêtez-vous, et [demandez-nous](https://discord.gg/SYYkTSaXZt).*
+
+## D'abord, les petites préparations
+
+| | |
+|---|---|
+| 1. **Filetage de la molette d'altitude** | Retirez ses deux vis sans tête. Moyeu en haut, mordaches douces : taraudez M6 de part en part dans l'alésage de 5 mm, bien droit, à l'huile. Lavez, puis passez toute la tige : aucun point dur. **Ce filet porte le télescope.** |
+| 2. **Écrou cylindrique** | Sciez un bout, à 6,2 mm au-dessus du milieu du taraudage : il reste 26,2 mm. Ébavurez |
+| 3. **Deux faces planes** | Frottez le dessous du plateau d'azimut (côté lamages) et la grande face lisse du plateau basculant sur un abrasif de 240 posé sur une vitre, jusqu'à les marquer partout. Lavez |
+| 4. **Toile PTFE** | Découpez 97 × 67 mm, le contour du plateau d'azimut, avec un trou de 45 mm au milieu et trois de 7 mm. Puis trois disques de 18 mm percés à 7 mm |
+| 5. **Tige filetée** | Vissez un écrou, sciez à la longueur de votre latitude, limez les bouts, dévissez l'écrou : il nettoie le filet |
+| 6. **Pour les moteurs : deux taraudages M5 dans l'étrier** | Côté épais en bas, face sud vers vous : les deux à droite du milieu, à 8,3 et 28,3 mm, et 2,9 mm sous la ligne des deux logements coniques. Pointez à travers les trous de la vraie équerre. Percez à 4,2 mm, 6,5 mm de profondeur à plein diamètre : **butée à 7,8 mm de la pointe du foret, jamais plus.** Celui de droite passe tout près du logement conique. Finissez au taraud finisseur |
+
+| Votre latitude | Tige | Douille de butée PL-P05 |
+|---|---|---|
+| 46,4 à 60,5° | **100 mm** (nommée 91) | non |
+| 30,5 à 47,8° | **120 mm** (nommée 111) | oui, avec une rondelle PL-H11 au-dessus |
+
+Jamais plus long. Les images montrent 48° et la tige de 100 mm.
+
+<details>
+<summary><b>Outils et consommables</b></summary>
+
+Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+
+</details>
+
+## A. Azimut
+
+Faites d’abord les petites préparations. Le nord est le côté du pôle. Dégraissez chaque filet qui reçoit du frein-filet.
+
+### 1. Les deux joues sur le plateau d’azimut
+
+<img src="build/01.jpg" width="760" alt="Étape 1 : Les deux joues sur le plateau d’azimut">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Plateau d’azimut | PL-B02 | 1 |
+| **2** | Joue | PL-B03 | 2 |
+| **3** | Bague lisse 10 × 12 × 10 | PL-H46 | 2 |
+| **4** | Vis CHC M4 × 16, de serrage | PL-H28 | 2 |
+| **5** | Vis à tête basse M6 × 12 | PL-H06 | 6 |
+
+1. Les joues sur le plateau, grande patte au sud. Six vis par-dessous, à la main.
+2. Une bague dans chaque joue. Sa vis de serrage la retient, sans plus.
+3. Gabarit : plateau basculant, rondelles de calage et vis épaulées. Plaquez les joues contre lui, serrez les six vis.
+4. Freinez les vis une par une. Retirez ensuite le gabarit.
+
+*Vis : 6 × M6 × 12 tête basse, 10.9 : 8 N·m, frein-filet moyen.*
+
+*Outils : clé Allen de 4, clé Allen de 3, clé Allen de 5, clé dynamométrique.*
+
+**Vérifiez :** Les épaulements touchent le plateau basculant. Il reste 1 mm sous les têtes.
+
+> [!WARNING]
+> Ces six vis ne sont plus accessibles ensuite.
+
+### 2. Le roulement central, et la vis conique ouest
+
+<img src="build/02.jpg" width="760" alt="Étape 2 : Le roulement central, et la vis conique ouest">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Roulement à billes 6705-2RS | PL-H23 | 1 |
+| **2** | Rondelle M3, 7 × 0,5 | PL-H42 | 3 |
+| **3** | Vis à tête bombée M3 × 6 | PL-H47 | 3 |
+| **4** | Écrou bas M8 | PL-H08 | 1 |
+| **5** | Vis à pointe conique M8 × 20 | PL-H07 | 1 |
+
+1. Retournez l’ensemble. Enfoncez le roulement dans le plateau d’azimut, jusqu’au rebord.
+2. Trois rondelles et trois petites vis, dans les lamages, tiennent sa bague extérieure.
+3. Joue ouest : posez dès maintenant la vis à pointe conique et son écrou bas, pointe à ras de la face intérieure. Ne serrez pas.
+
+*Vis : 3 × M3 × 6 bombée : 0,8 N·m, frein-filet moyen.*
+
+*Outils : clé Allen de 2, clé Allen de 4.*
+
+**Vérifiez :** Le roulement tourne librement.
+
+> [!WARNING]
+> N’oubliez pas cette vis conique : une fois la molette d’azimut montée, la place manque.
+
+### 3. La vis d’azimut et sa molette
+
+<img src="build/03.jpg" width="760" alt="Étape 3 : La vis d’azimut et sa molette">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Vis H M8 × 90, la vis d’azimut | PL-H18 | 1 |
+| **2** | Molette d’azimut, 48 dents | PL-H41 | 1 |
+| **3** | Butée à aiguilles AXK0821 et ses trois rondelles | PL-H36 | 1 |
+| **4** | Bague lisse 8 × 10 × 5 | PL-H24 | 2 |
+| **5** | Butée à billes F8-16M | PL-H30 | 1 |
+| **6** | Rondelle ressort 16 × 8,2 × 0,9 | PL-H25 | 2 |
+| **7** | Écrou-frein M8 | PL-H31 | 1 |
+| **8** | Écrou cylindrique M8 (taraudage en travers), scié | PL-H26 | 1 |
+
+1. Depuis la tête de vis : molette, moyeu vers la joue, butée à aiguilles, rondelle double côté molette, joue ouest et ses deux bagues, libres.
+2. Dedans : butée à billes, deux rondelles ressorts, petits bords dehors, écrou-frein. Au contact, un quart de tour.
+3. Serrez les deux vis sans tête de la molette.
+4. Puis l’écrou cylindrique, grand bout en bas.
+
+*Vis : 2 × Vis sans tête de la molette : 1,5 N·m, frein-filet moyen ; 1 × Écrou-frein M8 : un quart de tour après le contact.*
+
+*Outils : deux clés plates de 13, clé Allen de 2, pied à coulisse.*
+
+**Vérifiez :** La vis tourne facilement à la main, sans jeu dans son axe. Milieu de l’écrou cylindrique : à 35,5 mm de la face intérieure de la joue ouest.
+
+> [!WARNING]
+> Graissez les deux butées et le filet. Les bagues restent sèches.
+
+### 4. L’ensemble sur la plaque de trépied
+
+<img src="build/04.jpg" width="760" alt="Étape 4 : L’ensemble sur la plaque de trépied">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Azimuth unit, déjà assemblé | | 1 |
+| **1** | Plaque de trépied | PL-B01 | 1 |
+| **2** | Bague lisse 12 × 14 × 10 | PL-H43 | 1 |
+| **3** | Feuille de PTFE, découpée à la main | PL-H13 | 1 |
+| **4** | Rondelle M3, 7 × 0,5 | PL-H42 | 3 |
+| **5** | Vis à tête bombée M3 × 6 | PL-H47 | 3 |
+| **6** | Vis CHC M4 × 16, de serrage | PL-H28 | 1 |
+
+1. La bague dans le trou de la languette. La feuille de PTFE sur la plaque, à sec, sans colle.
+2. Descendez l’ensemble bien droit : l’écrou cylindrique dans sa bague, le roulement sur le bossage, jusqu’à l’épaulement.
+3. Trois rondelles et trois petites vis sur le bossage.
+4. Fermez doucement le serrage de la languette, jusqu’à ne plus sentir de jeu au sud.
+
+*Vis : 3 × M3 × 6 bombée : 0,8 N·m, frein-filet moyen ; 1 × M4 × 16 CHC, de serrage : ~0,5 N·m, frein-filet moyen.*
+
+*Outils : clé Allen de 2, clé Allen de 3.*
+
+**Vérifiez :** La molette reste douce. L’écrou cylindrique ne dépasse pas sous la plaque.
+
+### 5. Les trois vis de maintien
+
+<img src="build/05.jpg" width="760" alt="Étape 5 : Les trois vis de maintien">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Feuille de PTFE, découpée à la main | PL-H13 | 3 |
+| **2** | Rondelle large M6, 18 × 1,2 | PL-H04 | 3 |
+| **3** | Rondelle ressort 12,5 × 6,2 × 0,7 | PL-H12 | 9 |
+| **4** | Rondelle M6, 12 × 1,2 | PL-H11 | 3 |
+| **5** | Vis H M6 × 20 | PL-H19 | 1 |
+| **6** | Vis CHC M6 × 20 | PL-H03 | 2 |
+
+1. De bas en haut : disque de PTFE, rondelle large, trois rondelles ressorts tête-bêche, petite rondelle, vis. La tête hexagonale au nord.
+2. Vissez jusqu’au contact, puis 4 pans de plus : deux tiers de tour.
+3. Allez 20 fois d’une butée à l’autre. Desserrez et réglez à nouveau.
+4. Freinez les vis une par une, toujours à 4 pans. Traits de peinture.
+
+*Vis : 2 × M6 × 20 CHC, 12.9 : 4 pans après le contact, frein-filet moyen ; 1 × M6 × 20 H, 8.8 : 4 pans après le contact, frein-filet moyen.*
+
+*Outils : clé Allen de 5, clé plate de 10, marqueur peinture.*
+
+**Vérifiez :** 6° de chaque côté, sans point dur.
+
+> [!WARNING]
+> Premier ressort : grand bord en bas. Un demi-pan de trop change l’effort de 11 %.
+
+## B. Altitude, sur l’établi
+
+### 6. La tige filetée dans sa barre
+
+<img src="build/06.jpg" width="760" alt="Étape 6 : La tige filetée dans sa barre">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Barre d’altitude | PL-B06 | 1 |
+| **2** | Tige filetée M6 | PL-H14 | 1 |
+| **3** | Rondelle M6, 12 × 1,2 | PL-H11 | 1 |
+| **4** | Écrou-frein M6 | PL-H16 | 1 |
+| **5** | Écrou M6 | PL-H10 | 1 |
+
+1. Frein-filet dans la barre. Vissez la tige jusqu’à ce qu’elle dépasse de 9,0 mm au-dessus.
+2. Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige.
+3. Au-dessus : une rondelle et un écrou-frein.
+4. Tige de 120 mm seulement : une rondelle, puis la douille de butée, sous l’écrou du bas.
+
+*Vis : 1 × Écrou M6, sous la barre : 4 N·m, frein-filet moyen ; 1 × Écrou-frein M6, au-dessus : 4 N·m, frein-filet moyen.*
+
+*Outils : deux clés plates de 10, pied à coulisse, marqueur peinture.*
+
+**Vérifiez :** 9,0 mm, mesurés à nouveau. La tige dépasse l’écrou du haut de 1 à 2 mm.
+
+> [!WARNING]
+> Le télescope est suspendu à cette tige. Jamais plus de 4 N·m. Un trait de peinture sur la tige, les écrous et la barre.
+
+### 7. La molette d’altitude dans l’étrier
+
+<img src="build/07.jpg" width="760" alt="Étape 7 : La molette d’altitude dans l’étrier">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Étrier | PL-B05 | 1 |
+| **2** | Butée à aiguilles AXK0619 et ses deux rondelles | PL-H15 | 2 |
+| **3** | Rondelle ressort 12,5 × 6,2 × 0,7 | PL-H12 | 3 |
+| **4** | Écrou bas M6 | PL-H21 | 1 |
+| **5** | Molette d’altitude, 60 dents | PL-H37 | 1 |
+| **6** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
+| **7** | Écrou-frein M6 | PL-H16 | 1 |
+
+1. Étrier, côté épais en bas. Tige graissée par le haut.
+2. Sur son bout : butée à aiguilles, trois rondelles ressorts tête-bêche, écrou bas à ras du bout. Tenez-les en haut.
+3. Par le côté : butée du bas, puis molette, moyeu en haut, avec sa courroie.
+4. Tournez molette et écrou ensemble, antihoraire vu de dessus : 10 mm de tige sortent. Écrou de butée.
+
+*Vis : 1 × Écrou-frein M6, de butée : jusqu’à voir le bout de la tige.*
+
+*Outils : clé plate de 10.*
+
+**Vérifiez :** Rondelles ressorts : petit bord sur l’écrou bas. Les deux butées graissées, chacune entre ses deux rondelles. La molette n’entre pas ? La tige dépasse sous l’écrou bas : il n’y a que 0,8 mm de libre.
+
+> [!WARNING]
+> Des moteurs, maintenant ou un jour ? La courroie se met ici : après, il faut ressortir l’étrier. Jamais de moteur : ne la mettez pas.
+
+### 8. Régler les ressorts, les bloquer avec le clip
+
+<img src="build/08.jpg" width="760" alt="Étape 8 : Régler les ressorts, les bloquer avec le clip">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Clip d’écrou, imprimé | PL-P04 | 1 |
+| **2** | Vis à tête bombée M4 × 10 | PL-H48 | 2 |
+
+1. Le clip sert de clé : sur le moyeu et l’écrou bas, fente sur deux pans.
+2. Tenez la molette, tournez le clip, sens antihoraire vu de dessus, jusqu’au contact. Un point sur l’écrou, un sur la molette.
+3. 3 pans de plus.
+4. Trous décalés des taraudages du moyeu ? Clip sur les pans les plus proches, puis ajustez.
+5. Deux vis, à peine serrées.
+
+*Vis : 2 × M4 × 10 bombée : à peine, sans frein-filet.*
+
+*Outils : clé Allen de 2,5, marqueur peinture.*
+
+**Vérifiez :** Du contact au réglage final, de 2½ à 3½ pans, c’est bon. La molette tourne sur la tige comme avant.
+
+> [!WARNING]
+> Si l’écrou tourne par rapport à la molette, le réglage est perdu : recommencez.
+
+### 9. L’étrier entre les joues
+
+<img src="build/09.jpg" width="760" alt="Étape 9 : L’étrier entre les joues">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Altitude unit, déjà assemblé | | 1 |
+| **1** | Vis à pointe conique M8 × 20 | PL-H07 | 1 |
+| **2** | Écrou bas M8 | PL-H08 | 1 |
+
+1. Entrez l’ensemble par le sud, barre en haut.
+2. Graissez la pointe des deux vis coniques. Vissez-les à tour de rôle : même espace à gauche et à droite.
+3. Retenez chaque vis avec la clé et bloquez son écrou.
+4. Traits de peinture. Moteurs plus tard : attachez la courroie à l’étrier.
+
+*Vis : 2 × M8 × 20 à pointe conique, celle de l’ouest vient de l’étape 2 : 1,0 N·m ; 2 × Écrou bas M8 : 6 N·m.*
+
+*Outils : clé Allen de 4, clé plate de 13, marqueur peinture.*
+
+**Vérifiez :** L’étrier bascule librement, sans jeu.
+
+## C. La monture se pose. La base marche déjà à la main
+
+Faites l’essai de charge avant ce chapitre. HEMY v2.1 avec moteurs : faites ensuite le chapitre D, puis revenez ici. Le boîtier reste au bout de son câble : attachez-le à la monture jusqu’à l’étape 18.
+
+### 10. Le plateau basculant sur la monture
+
+<img src="build/10.jpg" width="760" alt="Étape 10 : Le plateau basculant sur la monture">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Plateau basculant | PL-B04 | 1 |
+| **2** | Vis CHC M5 × 20, classe 12.9 | PL-H05 | 6 |
+| **3** | Vis CHC M6 × 20 | PL-H35 | 2 |
+
+1. Monture posée sur du mou, débranchée, sans télescope. HEMY v2.0 : retirez la plaque Vixen de sa bride.
+2. La face dressée du plateau basculant sur la bride, sa fourche côté platine (celle qui tient le télescope).
+3. Six vis, serrées en croix. Puis les deux vis M6 près du bord.
+
+*Vis : 6 × M5 × 20 CHC, 12.9 : 5,5 N·m, frein-filet moyen ; 2 × M6 × 20 CHC, 12.9 : 5,5 N·m, frein-filet moyen.*
+
+*Outils : clé Allen de 4, clé Allen de 5, clé dynamométrique, marqueur peinture.*
+
+**Vérifiez :** HEMY v2.1 : les huit trous tombent en face. Six seulement ? Tournez le plateau d’un demi-tour. HEMY v2.0 : côté pivot vers la plaque inférieure de la monture.
+
+> [!WARNING]
+> Jamais de vis plus longues. HEMY v2.1 avec moteurs : avant cette étape, mettez le fusible de 3 A et vissez la fiche ronde du câble de la base sur la monture. Après, les doigts n’y passent plus.
+
+### 11. La monture sur la base
+
+<img src="build/11.jpg" width="760" alt="Étape 11 : La monture sur la base">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Mount, déjà assemblé | | 1 |
+| **1** | Rondelle de calage 10 × 16 × 1 | PL-H45 | 2 |
+| **2** | Vis épaulée 10 × 12, filetage M8 | PL-H44 | 2 |
+| **3** | Vis à pointe conique M8 × 20 | PL-H07 | 2 |
+| **4** | Écrou bas M8 | PL-H08 | 2 |
+
+1. À deux : quelqu’un tient la monture jusqu’au dernier écrou.
+2. Une rondelle de calage de chaque côté, à la graisse. Descendez le plateau entre les joues.
+3. Les deux vis épaulées, à la main, puis 8 N·m. Ensuite, les deux serrages, jusqu’à supprimer le jeu.
+4. Barre dans la fourche : deux vis coniques, à tour de rôle, puis leurs écrous. Traits de peinture.
+
+*Vis : 2 × Vis épaulée 10 × 12, M8, 12.9 : 8 N·m, frein-filet moyen ; 2 × M4 × 16, serrage des joues : 0,8 N·m au plus ; 2 × M8 × 20 à pointe conique : 1,5 N·m ; 2 × Écrou bas M8 : 6 N·m.*
+
+*Outils : clé Allen de 5, clé Allen de 3, clé Allen de 4, clé plate de 13, clé dynamométrique, marqueur peinture.*
+
+**Vérifiez :** 1 mm sous la tête des deux vis épaulées. Aucun jeu à la main. La tige est au milieu de son trou, dans l’étrier.
+
+> [!WARNING]
+> Attention aux doigts : 1 mm de chaque côté du plateau. Attendez 24 heures avant de poser le télescope.
+
+## D. Avec moteurs : le boîtier électronique, sur l’établi
+
+HEMY v2.1 : faites ce chapitre avant le chapitre C. 12 V coupé, sauf quand une étape le demande. Les étapes supposent un câble qui se débranche du moteur. Câble fixé au moteur ? Faites la première mise sous tension moteurs sur la table, câbles pas encore attachés, puis les étapes 14 à 17. Tenez ensuite le boîtier sous les moteurs, câbles coupés à 0,25 m environ avec leur connecteur JST : attachez-les, branchez-les, fermez le couvercle, montez le boîtier.
+
+### 12. La carte dans son boîtier
+
+<img src="build/12.jpg" width="760" alt="Étape 12 : La carte dans son boîtier">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Boîtier électronique, imprimé | PL-P17 | 1 |
+| **2** | Écrou M4 | PL-E09 | 2 |
+| **3** | Carte FYSETC ERB V2.0 | PL-E01 | 1 |
+| **4** | Connecteur vert 12 V de la carte |  | 1 |
+| **5** | Câble de la monture, 4 fils |  | 1 |
+| **6** | Vis autotaraudeuse 3 × 6 |  | 3 |
+| **7** | Interrupteur | PL-E02 | 1 |
+
+1. Deux écrous M4 dans la paroi épaisse : tirez-les avec une vis.
+2. Fil 1 du câble de la monture sur l’interrupteur, puis sur `24V` du connecteur vert. Fil 2 sur `GND`.
+3. Mesurez. Puis enfichez ce connecteur sur la carte : dans le boîtier, la place manque.
+4. La carte dans le boîtier, trois vis autotaraudeuses. L’interrupteur dans son trou, par l’intérieur.
+
+*Vis : 3 × 3 × 6 autotaraudeuse, pour plastique : à la main, sans forcer ; jamais plus longues que 6 mm.*
+
+*Outils : tournevis, clé Allen de 2,5, multimètre.*
+
+**Vérifiez :** Par l’ouverture du bout, vous voyez la prise USB-C, 18 mm à l’intérieur, bien au milieu. De la gaine thermo couvre les cosses de l’interrupteur.
+
+> [!WARNING]
+> La carte n’a aucune protection contre deux fils inversés. Avant d’enficher le connecteur vert : 12 V branché, interrupteur sur ON, vous devez lire +12 V sur `24V`, par rapport à `GND`. Puis coupez tout. Pas de frein-filet sur les pièces imprimées : il peut les fendre.
+
+### 13. Les câbles, le premier essai, le couvercle
+
+<img src="build/13.jpg" width="760" alt="Étape 13 : Les câbles, le premier essai, le couvercle">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Câble du moteur d’altitude |  | 1 |
+| **2** | Câble du moteur d’azimut |  | 1 |
+| **3** | Collier de câblage, 2,5 mm de large |  | 3 |
+| **4** | Connecteur moteur JST-XH, 4 contacts |  | 2 |
+| **5** | Connecteur à deux contacts, pour GPIO 4 et 5 |  | 1 |
+| **6** | Couvercle, imprimé | PL-P18 | 1 |
+| **7** | Écrou M3 | PL-E11 | 1 |
+| **8** | Vis à tête fraisée M3 × 25 | PL-E10 | 1 |
+
+1. Les câbles dans leurs encoches. Depuis le côté USB : monture, altitude, azimut.
+2. Un collier sur chacun, derrière la paroi, tête à l’opposé de l’USB, jamais dessus.
+3. Branchez selon le tableau de câblage. Aucun fil par-dessus les connecteurs des moteurs : le couvercle ne fermerait pas.
+4. Moteurs sur la table : première mise sous tension.
+5. Écrou dans le couvercle, crochets d’abord, vis par-dessous.
+
+*Vis : 1 × M3 × 25 fraisée : à la main, sans forcer.*
+
+*Outils : clé Allen de 2, tournevis, multimètre.*
+
+**Vérifiez :** Tirez sur chaque câble : rien ne bouge.
+
+> [!WARNING]
+> Ne branchez ni ne débranchez jamais un moteur sous tension : cela détruit son pilote. Le + et le − n’ont pas été mesurés à l’étape 12 ? Retirez le connecteur vert de la carte et faites-le d’abord.
+
+## E. Avec moteurs : les moteurs et le boîtier sur la base
+
+Télescope déposé, interrupteur sur OFF, une deuxième personne tient la monture. Le boîtier descend 41 mm sous la base : travaillez sur le trépied, ou côté sud au bord d’une table. Regardez d’abord votre trépied : ses charnières et ses pieds doivent laisser cette place libre, côté sud.
+
+### 14. Le moteur d’altitude sur son équerre
+
+<img src="build/14.jpg" width="760" alt="Étape 14 : Le moteur d’altitude sur son équerre">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Moteur NEMA 17 | PL-K01 | 1 |
+| **2** | Équerre pour moteur NEMA 17 | PL-K21 | 1 |
+| **3** | Vis à tête bombée M3 × 6 | PL-K26 | 4 |
+| **4** | Poulie GT2, 16 dents | PL-K02 | 1 |
+
+1. Axe en haut. L’équerre sur le moteur, son talon à l’opposé de vous, le côté câble du moteur à votre droite.
+2. Quatre petites vis.
+3. La poulie, vis de blocage côté moteur : son bout est à 27,4 mm de la face du moteur.
+4. Une vis sur le méplat de l’axe. Serrez les deux.
+
+*Vis : 4 × M3 × 6 bombée : 0,6 N·m.*
+
+*Outils : clé Allen de 2, clé Allen de 1,5, pied à coulisse.*
+
+### 15. Le moteur d’altitude sur l’étrier
+
+<img src="build/15.jpg" width="760" alt="Étape 15 : Le moteur d’altitude sur l’étrier">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Altitude motor, déjà assemblé | | 1 |
+| **1** | Entretoise M5, 5 mm | PL-K25 | 2 |
+| **2** | Petite rondelle M5, 9 × 1 | PL-K27 | 4 |
+| **3** | Vis à tête bombée M5 × 16 | PL-K22 | 2 |
+
+1. Montez le moteur par-dessous, équerre contre l’étrier, la poulie dans la courroie.
+2. Tirez le moteur vers le sud. Par-dessous, glissez une entretoise derrière chaque trou.
+3. Chaque vis, avec deux petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.
+4. Un tour complet de la molette, à la main : la courroie reste tendue, sans point dur.
+
+*Vis : 2 × M5 × 16 bombée : 3 N·m.*
+
+*Outils : clé Allen de 3, marqueur peinture.*
+
+**Vérifiez :** Sous le doigt, la courroie cède d’environ 1 mm. Trait de peinture sur les deux vis.
+
+> [!WARNING]
+> N’oubliez pas les rondelles : sans elles, les vis talonnent au fond des trous.
+
+### 16. Le moteur d’azimut sur sa plaque
+
+<img src="build/16.jpg" width="760" alt="Étape 16 : Le moteur d’azimut sur sa plaque">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Moteur NEMA 17 | PL-K01 | 1 |
+| **2** | Poulie GT2, 16 dents | PL-K02 | 1 |
+| **3** | Plaque moteur | PL-B07 | 1 |
+| **4** | Vis à tête bombée M3 × 8 | PL-K07 | 4 |
+
+1. La poulie, vis de blocage à l’opposé du moteur, son bout extérieur à 24,5 mm de la face du moteur.
+2. Une vis sur le méplat de l’axe. Serrez les deux.
+3. La plaque sur le moteur. Le côté câble du moteur est à l’opposé de l’échancrure.
+4. Quatre vis dans les lumières, sans serrer : le moteur doit coulisser.
+
+*Vis : 4 × M3 × 8 bombée : sans serrer, on les serre à l’étape suivante.*
+
+*Outils : clé Allen de 1,5, clé Allen de 2, pied à coulisse.*
+
+> [!WARNING]
+> Pas comme la poulie d’altitude : vis de blocage côté moteur, celle-ci frotterait dessus.
+
+### 17. Le moteur d’azimut sur la joue ouest
+
+<img src="build/17.jpg" width="760" alt="Étape 17 : Le moteur d’azimut sur la joue ouest">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Azimuth motor, déjà assemblé | | 1 |
+| **1** | Entretoise M4, 3 mm | PL-K18 | 3 |
+| **2** | Vis à tête bombée M4 × 16 | PL-K19 | 3 |
+| **3** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
+
+1. Un peu de graisse tient les trois entretoises sur la joue.
+2. La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.
+3. Moteur poussé au nord. Courroie sur la molette, puis faites-la monter sur la poulie.
+4. Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis.
+
+*Vis : 3 × M4 × 16 bombée : 1,5 N·m ; 4 × M3 × 8 bombée, du moteur : 0,6 N·m.*
+
+*Outils : clé Allen de 2,5, clé Allen de 2, peson, marqueur peinture.*
+
+**Vérifiez :** Cinq fois d’une butée à l’autre, à la main : c’est doux, et la courroie reste au milieu de la poulie.
+
+> [!WARNING]
+> Tout droit, le moteur racle la molette d’altitude : il revient au nord peu à peu. Jamais de vis de plus de 16 mm : elles sortiraient à l’intérieur de la joue.
+
+### 18. Le boîtier sous les moteurs
+
+<img src="build/18.jpg" width="760" alt="Étape 18 : Le boîtier sous les moteurs">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Box, déjà assemblé | | 1 |
+| **1** | Vis à tête bombée M4 × 10 | PL-E08 | 2 |
+
+1. Interrupteur sur OFF. Le boîtier sous les moteurs, câbles au sud, paroi épaisse contre la plaque moteur. Deux vis.
+2. Branchez le câble de chaque moteur, un collier autour du moteur.
+3. Laissez une boucle au câble de la monture.
+4. Monture éteinte : les deux molettes et DEC à la main, toute la course. Allumée : AD aux boutons de direction, lentement.
+
+*Vis : 2 × M4 × 10 bombée : sans forcer ni frein-filet : les écrous sont dans du plastique.*
+
+*Outils : clé Allen de 2,5.*
+
+**Vérifiez :** Aucun câble ne tire, ni ne s’approche d’une courroie, d’une molette ou du trépied.
+
+> [!WARNING]
+> Ne tournez jamais AD (RA en anglais) à la main : sans courant, son frein est serré. La monture bouge avec l’altitude : d’où la boucle de son câble.
+
+
+## Les réglages
+
+| Rondelles ressorts | Comment les poser | À partir du contact |
+|---|---|---|
+| Vis de maintien, 3 sur chacune | tête-bêche, la première grand bord en bas | 4 pans de la tête : 2/3 de tour |
+| Molette d'altitude, 3 | tête-bêche, petit bord sur l'écrou bas | 3 pans : 1/2 tour |
+| Vis d'azimut, 2 | opposées, petits bords dehors | 1/4 de tour |
+
+**Courroies.** Altitude : les deux entretoises de 5 mm la règlent ; sous le doigt, elle cède d'environ 1 mm. Azimut : tirez la plaque moteur vers le sud avec 2,5 kg au peson, puis serrez.
+
+## Contrôles avant le télescope
+
+Attendez 24 heures après la dernière goutte de frein-filet.
+
+| Contrôle | Bon |
+|---|---|
+| Les deux molettes à la main, sur toute la course | aucun point dur |
+| Tirez au bout libre du plateau basculant | aucun jeu |
+| Un fil autour d'une molette, le peson, rien sur la base | altitude 21 à 26 N, azimut 17 à 35 N ; 30 N au plus pour un moteur |
+| Jeu d'azimut au changement de sens | environ 7 dents de la molette, de 5 à 10 |
+
+**Essai de charge, sur un établi lourd, personne dessous.** Vissez une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, et tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé.
+
+**HEMY v2.0 avec la bride du kit Alimentation :** son bras de câble passe à 0,6 mm de la joue ouest. Attachez le câble au trou intérieur du bras.
+
+Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le-trépied), avec son essai de basculement.
+
+## Les fils de la carte
+
+<img src="pictures/wiring.svg" width="900" alt="La carte ERB V2.0, les deux moteurs et les quatre fils de la monture">
+
+| Fil | Vers |
+|---|---|
+| 1, + 12 V (fusible de 3 A dans la monture) | interrupteur, puis `24V` du connecteur vert |
+| 2, masse | `GND` du connecteur vert |
+| 3, données venant de la monture | `GPIO5` |
+| 4, données vers la monture | `GPIO4` |
+| moteur d'azimut | `GEAR MOTOR` |
+| moteur d'altitude | `SELECTOR MOTOR` |
+
+- **+ et − inversés détruisent la carte.** Mesurez avant d'allumer. 3 et 4 inversés : rien ne casse, la base ne répond pas.
+- **Retirez le cavalier du 5 V de l'USB** quand le 12 V est branché.
+- Ne vous fiez pas aux couleurs d'un moteur : 2 à 3 Ω dans une bobine, aucun contact entre les deux.
+- **Avant de brancher la base sur la monture,** monture allumée : 3,0 à 3,4 V entre le contact 4 et la masse.
+
+**Première mise sous tension : moteurs sur la table, pas sur la base.** Le programme d'essai ne connaît pas les butées. Il est dans [erb](erb/README.md). Le programme qui vise le pôle avec cette carte est en cours d'écriture ; en attendant, la base marche à la main, interrupteur coupé.

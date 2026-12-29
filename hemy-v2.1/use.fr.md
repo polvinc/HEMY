@@ -10,8 +10,10 @@
 
 Courant coupé, un frein retient l'axe AD (RA en anglais, le nom gravé et imprimé), celui qui suit le ciel. Cet essai dit ce que votre propre monture peut porter.
 
+<img src="pictures/brake-test.svg" width="760" alt="L'essai du frein vu de dessus : une barre dans la platine, un peson à 0,30 m de son milieu">
+
 1. Portes fermées, monture fixée à un établi, courant coupé. Ni télescope ni contrepoids.
-2. Serrez une barre rigide dans la platine. Tournez DEC jusqu'à ce que la barre soit d'équerre avec l'axe AD.
+2. Serrez dans la platine une queue d'aronde rigide, le même rail que sous un télescope, qui dépasse 30 cm d'un côté, depuis le milieu. Tournez DEC jusqu'à ce que la barre soit d'équerre avec l'axe AD.
 3. Accrochez un peson à la barre, à **0,30 m** du milieu de la platine.
 4. Écartez-vous. Tirez doucement, d'équerre avec la barre, pour faire tourner AD : jusqu'à **87 N, soit 8,9 kg au peson** (26 N·m). Puis dans l'autre sens.
 
@@ -35,7 +37,7 @@ De 15 à 20 cm : toujours la première ligne. Au-delà de 20 cm : ne le montez p
 
 Le boîtier fermé garde sa chaleur : quel courant la platine peut-elle donner ? **Avant cet essai : 5 A en tout, et pas en plein soleil.**
 
-1. Alimentation débranchée, collez une sonde de thermomètre isolée sur la carte des fusibles. Sortez son fil par l'un des deux trous de purge (retirez sa vis), loin des courroies. Fermez les portes.
+1. Alimentation débranchée, collez une sonde de thermomètre isolée sur la carte à fusibles. Sortez son fil par l'un des deux trous de purge (retirez sa vis), loin des courroies. Fermez les portes.
 2. Lancez le suivi. Chargez la prise XT60 de la platine, par exemple avec des lampes 12 V : 2 A, puis 3,5, 5 et 7,5 A (90 W). À chaque fois, attendez que la température monte de moins de 1 °C en 10 minutes.
 3. **Arrêtez à 60 °C.** Pour chaque courant, notez l'écart entre la carte et l'air du dehors.
 4. L'air du dehors + cet écart doit rester sous 60 °C. En plein soleil, ajoutez 17 °C (calculé).

@@ -19,12 +19,12 @@ Telescope off. Mount and base stay together. **A second person holds them until 
 3. Draw a line across lower plate and tripod head: it shows if the base turns. Tie the safety cable from mount to head.
 4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod.
 
-HEMY v2.0 tips sooner this way. No box? Turn a gap between two legs to the north.
+Under HEMY v2.0, a tripod with one leg to the north tips over sooner: never skip step 4. Base by hand, without the box: turn the gap between two legs to the north instead.
 
 ## First aim
 
 1. **Azimuth in its middle:** the sides of the cheeks and of the lower plate are flush.
-2. **Altitude:** turn the wheel until the gap is right. Measure it with a caliper along the threaded rod, from the nut under the bar PL-B06 to the metal of the yoke PL-B05.
+2. **Altitude:** turn the wheel until the gap is right. Measure it with a caliper along the threaded rod, from the nut under the bar PL-B06 to the metal of the yoke PL-B05 ([section view](pictures/section.png)).
 
    | Latitude | 31° | 33° | 35° | 38° | 40° | 43° | 45° | 48° | 50° | 55° | 60° |
    |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ KStars or N.I.N.A. measures the error, you turn the wheels. With motors: main sw
 > [!CAUTION]
 > **No end switches: the base does not see the tripod.** Keep a hand on the main switch of the box, the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
 
-The program of the board is in progress. **First, tell the base where it stands,** with KStars closed and [hemy_base.py](firmware/tools/hemy_base.py) (needs Python 3):
+The program of the board is in progress: this part is for the day when it is ready. **First, tell the base where it stands,** with KStars closed and [hemy_base.py](firmware/tools/hemy_base.py), in a terminal (needs Python 3). NAME is the USB port of the base, `COM5` for example. On Windows, type once `python -m pip install pyserial`:
 
 | When | `python3 hemy_base.py --port NAME` and |
 |---|---|

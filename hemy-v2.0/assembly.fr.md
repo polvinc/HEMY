@@ -12,7 +12,7 @@ Ce guide vous mène d'une boîte de pièces à une monture qui fonctionne, en 18
 
 Chaque étape donne les pièces, les outils, les photos, puis les actions. **Bon à savoir**, à la fin, donne les raisons et les cas rares. Les étapes ont été comparées au modèle 3D de la v2.0 (la « CAO ») et aux photos de l'auteur. **À confirmer** signale ce que ni l'un ni les autres ne permettent de trancher. Vous avez la réponse, ou une étape n'est pas claire ? Dites-le-nous dans les [Discussions](https://github.com/polvinc/HEMY/discussions).
 
-AD, DEC, home, platine, bride, réducteur : voir les [dix mots](how-it-works.fr.md#10-dix-mots). Votre monture est déjà construite ? Lisez [cette page](older-mounts.md) (en anglais).
+AD, DEC, home, platine, bride, réducteur : voir les [dix mots](how-it-works.fr.md#10-dix-mots). Votre monture est déjà construite ? Lisez [cette page](older-mounts.fr.md).
 
 ## Sommaire
 

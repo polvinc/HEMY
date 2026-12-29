@@ -106,7 +106,7 @@ Supply unplugged. "Beep" means that the two points are joined.
 
 "Right" = parts of the board toward you, its six pads on the left.
 
-**First power-up,** without a telescope, supply set to 13 V and 0.5 A. Unplug it before you touch a fuse:
+**First power-up,** without a telescope, on an adjustable bench supply, bought or borrowed: 13 V, limited to 0.5 A. Not on a battery: it does not limit the current. Unplug it before you touch a fuse:
 
 1. F1 and F2 out: 13 V on the right contact of both fuse holders, less than 5 mA.
 2. F2 in, button pressed: the button lights and the board starts.

@@ -25,7 +25,7 @@ main board PCB01,PS1,power switch of the board: it stays ON for good,3,rocker Mu
 brake driver PCB05,P3,RA brake,2,screw terminal MX128-2.54-02P,ferrules without a plastic collar,,26 AWG of the brake,"yes, the ferrules are inside"
 fuse board PCB1,"IN, SADDLE, IN1",12 V,6,"wires soldered, no connector",,,16 and 22 AWG,yes
 fuse board PCB1,"F1, F2",fuses,4,Keystone 3549-2,MINI fuses 10 A and 5 A,,,yes
-cradle SB-17,INPUT,12 V from the flange. The cable from the flange is live: it has the female half,2,Amass MR30-M,Amass MR30-F,soldered,16 AWG,"yes, the pair as one block"
+cradle SB-17,INPUT,12 V from the flange. The cable from the flange is live: it has the female half,2,Amass MR30-M,Amass MR30-FB,soldered,16 AWG,"yes, the pair as one block"
 cradle SB-17,SADDLE,12 V to the saddle,2,Amass XT30U-F,Amass XT30U-M,soldered,16 AWG,yes
 saddle 12 V board,J2,12 V out,2,Amass XT60PW-F,of the user,,,yes
 saddle 12 V board,"J3, J4",12 V out,2,"Same Sky PJ-063AH, 5.5 x 2.1",of the user,,,yes
@@ -40,7 +40,7 @@ RA brake SWB-003,in line,to P3,2,brake half: JST PALR-02VF,board half: JST PAP-0
 Wi-Fi module T-01 C3,header,ribbon to H2,8,"male header 2 x 4, 2.54","six wires soldered, sleeved",,28 AWG,yes
 Wi-Fi module T-01 C3,U.FL,antenna C19,1,U.FL,U.FL plug of the lead C16,,coax 1.13,yes
 rear plate SB-04,antenna,Wi-Fi stick C19,1,"SMA socket of the lead, Siretta ASMG010XD113S11, 100 mm","stick C19, plain SMA",,coax 1.13,yes
-rear plate SB-04,button,to J6,4,"APEM IRR1S422L0G, two lugs, two leads of the lamp","three wires soldered, sleeved",,26 AWG,yes
+rear plate SB-04,button,to J6,4,"APEM IRR1S422L0S, two lugs, two leads of the lamp","three wires soldered, sleeved",,26 AWG,yes
 GPS antenna C17,lead,to JP1,1,lead of the antenna,U.FL plug,,coax 1.13,yes
 housing SB-13,inlet,12 V supply,2,Amass XT60E1-M,Amass XT60H-F,soldered,14 AWG,yes
 housing SB-13,base,Polar Base,4,"GX12-4 socket, male pins",GX12-4 plug,soldered,22 and 26 AWG,yes

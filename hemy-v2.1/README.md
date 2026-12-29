@@ -51,7 +51,7 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 | Current at the saddle | 5 A in all at first, 7.5 A at most after the [one-hour test](use.md#the-one-hour-test) |
 | Counterweight, for heavy tubes | 5 kg at most, bar of 20 mm |
 
-<img src="pictures/sizes.png" width="900" alt="The mount from three sides, with its sizes in millimetres">
+<img src="pictures/sizes.png" width="900" alt="The mount from two sides, with its sizes in millimetres">
 
 > [!WARNING]
 > <!-- same: payload -->
@@ -60,7 +60,7 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 > <!-- same: dec -->
 > **The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.
 
-After a passed [brake test](use.md#the-brake-test), up to 13 kg if the centre of gravity of the telescope is close to the saddle.
+After a passed [brake test](use.md#the-brake-test), up to 13 kg at 48° if the centre of gravity of the telescope is close to the saddle. Nearer to the equator, less, before and after the test: 8.2 kg at 30° before it.
 
 ## One cable
 

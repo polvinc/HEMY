@@ -31,6 +31,18 @@ First the base by hand, then [what the motors add](#what-the-motors-add).
 
 Every number with its place: [parts list](cad/PARTS.md). Sizes in mm.
 
+## Look at these first
+
+| What | Why | Do |
+|---|---|---|
+| Board PL-E01 | We saw only the title of the listing. 11.90 USD is the price in the maker's own shop, which looked sold out | The photo must show the green plug and the heat sink. [Test the board](erb/README.md) before you print its box |
+| Motors PL-K01 | The listing does not show the number 17HS15-1504S-X1 | Compare torque, current and shaft. Else [StepperOnline](https://www.omc-stepperonline.com/fr/nema-17-bipolaire-45ncm-63-74oz-in-1-5a-42x42x39mm-4fils-17hs15-1504s-x1), 11.30 EUR each |
+| DigiKey, for the base alone | 18 EUR of delivery below 50 EUR (seen in a search result) | Buy the same sizes near you: [switch](#measure-the-bought-parts) for 3 A at 12 V, cable of 4 × 0.25 mm², 5 thick at most |
+| Pivot screws PL-H44 | The name says 10 × 12, M8. The table of the shop says something else | Measure them. Second source: [AliExpress](https://www.aliexpress.com/item/1005012680441481.html), 2.79 EUR for two (27 Dec) |
+| Spacers PL-K25, PL-K18 | No shop found for 5 and 3 long | Our proposal: stacks of shims, five and three of 1 mm |
+| 3/8-16 UNC thread of PL-B01 | JLCCNC does not name it on its page | The remark asks for it. If it is missing, tap it at home: the hole has the right size |
+| Screws of your tripod | They depend on its head | A 3/8" screw, or three M6 that go 6 to 9 into PL-B01, **never more** |
+
 ## The base by hand
 
 ### AliExpress
@@ -171,6 +183,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 and PL-P18 with 6 walls.
 | | |
 |---|---|
 | **Two M5 threads** in the yoke PL-B05 | Yours to make: they are not in the file for the shop. Mark them through the real bracket PL-K21. **6.5 deep, never deeper than 7.** [How to](build.md) |
+| **Their program** | In progress: before it, the motors do not aim at the pole. You can start by hand |
 | **Motors later?** | Buy one belt PL-K03 and the bracket PL-K21 now: the belt goes in while you build the yoke |
 | **Under a HEMY v2.0** | Leave out the 4-wire cable, the socket strip and the round plug. Take a 12 V lead, 5.4 thick at most, with a **3 A** fuse near the battery |
 
@@ -285,18 +298,6 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 and PL-P18 with 6 walls.
 | 6 | PL-B01 and PL-B03: a PL-H28, lightly tightened, closes the slit a little. If nothing moves, there is a chip in it |
 
 </details>
-
-## Look at these first
-
-| What | Why | Do |
-|---|---|---|
-| Board PL-E01 | We saw only the title of the listing. 11.90 USD is the price in the maker's own shop, which looked sold out | The photo must show the green plug and the heat sink. [Test the board](erb/README.md) before you print its box |
-| Motors PL-K01 | The listing does not show the number 17HS15-1504S-X1 | Compare torque, current and shaft. Else [StepperOnline](https://www.omc-stepperonline.com/fr/nema-17-bipolaire-45ncm-63-74oz-in-1-5a-42x42x39mm-4fils-17hs15-1504s-x1), 11.30 EUR each |
-| DigiKey, for the base alone | 18 EUR of delivery below 50 EUR (seen in a search result) | Buy the same sizes near you: [switch](#measure-the-bought-parts) for 3 A at 12 V, cable of 4 × 0.25 mm², 5 thick at most |
-| Pivot screws PL-H44 | The name says 10 × 12, M8. The table of the shop says something else | Measure them. Second source: [AliExpress](https://www.aliexpress.com/item/1005012680441481.html), 2.79 EUR for two (27 Dec) |
-| Spacers PL-K25, PL-K18 | No shop found for 5 and 3 long | Our proposal: stacks of shims, five and three of 1 mm |
-| 3/8-16 UNC thread of PL-B01 | JLCCNC does not name it on its page | The remark asks for it. If it is missing, tap it at home: the hole has the right size |
-| Screws of your tripod | They depend on its head | A 3/8" screw, or three M6 that go 6 to 9 into PL-B01, **never more** |
 
 ## Builder outside France
 

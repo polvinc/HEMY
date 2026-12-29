@@ -375,7 +375,7 @@ def numbers(page, n, text, p, z):
 
 def money(p):
     """prices of the mount: the sums written in the text, against the column Each. Rounded to a dollar or two"""
-    shop, home, before = "hemy-v2.0/order/4-shopping.md", ("hemy-v2.0/order/README.md", "README.md"), "hemy-v2.0/order/{}.md"
+    shop, home, before = "hemy-v2.0/order/4-shopping.md", ("hemy-v2.0/order/README.md",), "hemy-v2.0/order/{}.md"
     low = high = rest = 0
     for z in ("1-machining", "2-printing", "3-boards"):
         price = p.count[z][2]

@@ -25,11 +25,11 @@ Tried with a [simulated mount](tests/README.md), not yet with a real one: make t
 
 Your phone becomes the hand controller, without application or Internet: 2049 stars and 1743 objects are in the module.
 
-| <img src="../media/web-page-2026-12/3-sky-object.png" width="185" alt="Map of the sky around Orion, card of M 42 with its height during the night and a yellow goto button"> | <img src="../media/web-page-2026-12/2-objects.png" width="185" alt="List of the objects that are well placed now, with a search field"> | <img src="../media/web-page-2026-12/1-move.png" width="185" alt="Four direction buttons in a circle, speed, tracking switch, park and home"> | <img src="../media/web-page-2026-12/8-sky-red.png" width="185" alt="The map of the sky, all in red on black"> |
+| <img src="../media/web-page-2026-12/en/3-sky-object.png" width="185" alt="Map of the sky around Orion, card of M 42 with its height during the night and a yellow goto button"> | <img src="../media/web-page-2026-12/en/2-objects.png" width="185" alt="List of the objects that are well placed now, with a search field"> | <img src="../media/web-page-2026-12/en/1-move.png" width="185" alt="Four direction buttons in a circle, speed, tracking switch, park and home"> | <img src="../media/web-page-2026-12/en/8-sky-red.png" width="185" alt="The map of the sky, all in red on black"> |
 |---|---|---|---|
 | **Sky.** Touch an object, see its height tonight, go there | **Objects.** Search, or see what is well placed now | **Move.** Directions, speed, tracking, park, home | **Red colours** for the dark |
 
-In English and in French (shown here). Two more tabs: **Settings**, and **Align** on 1 to 9 stars, which also measures the error of the polar axis.
+In English and in French. Two more tabs: **Settings**, and **Align** on 1 to 9 stars, which also measures the error of the polar axis.
 
 **STOP is always on the screen.** A direction button works only while you hold it. If the phone loses the Wi-Fi, this movement stops after about one second.
 
@@ -93,8 +93,8 @@ A problem? [Troubleshooting](settings.md#troubleshooting).
 
 ## Update a mount that already works
 
-- **Mount:** steps 5 to 9 again, with your own changes of `Config.h`, then [four checks](settings.md#after-an-update).
-- **Wi-Fi module, older web page:** once more with the adapter, as above.
+- **Mount:** steps 5 to 9 again, with your own changes of `Config.h`, then [four checks](settings.md#after-an-update). Older than December 2026? Tracking no longer starts by itself. Older than November 2025? RA and DEC may be exchanged: [RA motor on MOT1](../hemy-v2.0/older-mounts.md#4-firmware).
+- **Wi-Fi module, older web page:** once more with the adapter, as above. The module is under the top plate: supply unplugged, [open the mount](../hemy-v2.0/older-mounts.md#3-the-next-time-the-housing-is-open).
 - **Wi-Fi module, this web page:** no adapter. Choose the board as in step 3, then **Sketch > Export Compiled Binary**. In **Settings > Update of the module**, choose `SmartWebServer.ino.bin` from the folder `build`. Keep the 12 V on. If the new program does not start, the old one comes back.
 
 ## To change something

@@ -15,13 +15,13 @@
 > <!-- same: state -->
 > **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
 
-*This is about v2.1, its base and the upgrades. HEMY v2.0, the mount of 2025, is built and in use by several people.*
+*This is about v2.1, its base and the upgrades. HEMY v2.0, the mount of 2025, was built by about thirty people.*
 
 ## What HEMY v2.1 does for you
 
-- **It follows the sky all night,** so that your stars stay round on long exposures. Two harmonic reducers, the small and strong gears of industrial robots, keep it small. Most telescopes need no counterweight.
+- **It follows the sky all night.** For long exposures, a small guide camera corrects the tracking. Two harmonic reducers, the small and strong gears of industrial robots, keep it small. Most telescopes need no counterweight.
 - **One cable at the bottom.** 12 V and USB-C come out beside the telescope: nothing hangs, nothing winds up.
-- **It aims itself at the pole.** Its [motorised base](polar-base/README.md) tilts and turns the mount for you.
+- **It aims itself at the pole.** Its [motorised base](polar-base/README.md) tilts and turns the mount for you (its program is in progress).
 - **It finds its start position alone** when you switch it on.
 - **You control it from your phone,** by a [web page](firmware/README.md) that needs no Internet, or from your computer with KStars, N.I.N.A. and other astronomy programs.
 - **A closed metal case,** with a seal at every opening, about 1.5 times stiffer than v2.0 (calculated).
@@ -34,18 +34,18 @@
 
 <img src="polar-base/pictures/hero.jpg" width="100%" alt="The Polar Base: a small tilting base with two motors side by side and a flat electronics box under them">
 
-Before a night of photos, the mount must point exactly at the celestial pole. By hand, this takes patience. The [Polar Base](polar-base/README.md) sits between tripod and mount. The computer looks at the stars, and two motors correct the aim. Springs hold it: nothing to lock. It weighs 1.85 kg with its motors, works under a v2.0 too, and by hand if you want to start without motors.
+Before a night of photos, the mount must point exactly at the celestial pole. By hand, this takes patience. The [Polar Base](polar-base/README.md) sits between tripod and mount. The computer looks at the stars, and two motors correct the aim. Springs hold it: nothing to lock. It weighs 1.85 kg with its motors and fits under a v2.0 too. It needs a camera and a computer. The program of its motors is in progress; until then, you set it by hand.
 
 ## From the order to the first star
 
 | | You do | You need |
 |---|---|---|
-| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders and about 1400 EUR for the mount, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
+| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders and about 1400 EUR for the mount, about 330 more for the Polar Base with its motors, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
 | 2 | **[Build](hemy-v2.1/build.md)** | hex keys, a soldering iron, a multimeter. One 3D picture for each step |
-| 3 | **[Load the program](firmware/README.md)** | a USB cable |
+| 3 | **[Load the program](firmware/README.md)** | a computer, a USB cable, and a small adapter for the Wi-Fi module, to program **before** you fit it |
 | 4 | **[Test, then observe](hemy-v2.1/use.md)** | a luggage scale for the brake, then a clear night |
 
-Never built anything like this? Read the [guide](hemy-v2.1/build.md) once before you order. If you can follow its pictures and solder a plug, you can build HEMY. Questions are welcome on [Discord](https://discord.gg/SYYkTSaXZt).
+Never built anything like this? Read the [guide](hemy-v2.1/build.md) once before you order. If you can follow its pictures, you can build HEMY. The hardest part is to solder one small board of 26 parts. Never done it? Practise on an old board first, or ask for help. The rest is screws and plugs. Questions are welcome on [Discord](https://discord.gg/SYYkTSaXZt).
 
 > [!WARNING]
 > <!-- same: payload -->
@@ -59,10 +59,10 @@ Never built anything like this? Read the [guide](hemy-v2.1/build.md) once before
 HEMY runs on **[OnStepX](https://github.com/hjd1964/OnStepX)** by Howard Dutton, a free program for telescope mounts, set for HEMY. The [web page](firmware/README.md#the-web-page) is made for it: map of the sky, search, alignment, red colours for the night.
 
 <p>
-<img src="media/web-page-2026-12/3-sky-object.png" width="23%" alt="Web page on a phone: map of the sky with the card of M 42">
-<img src="media/web-page-2026-12/2-objects.png" width="23%" alt="List of the objects that are high in the sky now">
-<img src="media/web-page-2026-12/1-move.png" width="23%" alt="Direction buttons and speed">
-<img src="media/web-page-2026-12/8-sky-red.png" width="23%" alt="The same map in red for the night">
+<img src="media/web-page-2026-12/en/3-sky-object.png" width="23%" alt="Web page on a phone: map of the sky with the card of M 42">
+<img src="media/web-page-2026-12/en/2-objects.png" width="23%" alt="List of the objects that are high in the sky now">
+<img src="media/web-page-2026-12/en/1-move.png" width="23%" alt="Direction buttons and speed">
+<img src="media/web-page-2026-12/en/8-sky-red.png" width="23%" alt="The same map in red for the night">
 </p>
 
 ## Where is what

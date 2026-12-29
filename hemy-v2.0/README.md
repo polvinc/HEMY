@@ -2,7 +2,7 @@
 
 *[Home](../README.md) · [En français](README.fr.md)*
 
-This is the mount of 2025, built by about thirty people. To build one today: [HEMY v2.1](../hemy-v2.1/README.md). To improve yours: [the upgrades](../upgrades/README.md).
+This is the mount of 2025, built by about thirty people. To build one today: [HEMY v2.1](../hemy-v2.1/README.md). You own one? [Check it](older-mounts.md) first, then see [the upgrades](../upgrades/README.md).
 
 Everything about it is in this folder. Read the [safety rules](assembly.md#safety) first.
 

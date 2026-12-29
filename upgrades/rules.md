@@ -20,10 +20,6 @@ Read this page before you open the mount.
 - **Never plug a battery pack straight into the mount.** A charged four-cell pack gives 16.8 V.
 - Without the Power kit, stay below 5 A in all.
 
-## Which kits go together
-
-All of them. Power and Saddle: best on the same day. Homing needs both. Order: Quiet (settings, then motor), Power and Saddle, Homing. Set the [options of the firmware](../firmware/settings.md#options-of-your-mount) for each kit.
-
 ## Before you open the mount
 
 1. Telescope off. Go to the home position with the motors: saddle (the part that holds the telescope) on top, its groove parallel to RA, the axis that follows the sky.

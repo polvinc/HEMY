@@ -43,7 +43,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 |---|---|
 | Masse de la monture, sans télescope, base ni contrepoids | environ 4,6 kg |
 | Taille du boîtier | 121 × 112 × 129 mm |
-| Queue d'aronde du télescope | les deux types courants, Vixen et Losmandy |
+| Queue d'aronde, le rail vissé sous le télescope | les deux types courants, Vixen et Losmandy |
 | Réducteurs | taille 17, 1:100, 31 N·m nominal (donnée du vendeur) |
 | Moteurs | NEMA 17, avec courroies crantées |
 | Vitesse maximale | 2° par seconde |
@@ -53,7 +53,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 | Courant à la platine | 5 A en tout au début, 7,5 A au plus après l'[essai d'une heure](use.fr.md#lessai-dune-heure) |
 | Contrepoids, pour les tubes lourds | 5 kg au plus, barre de 20 mm |
 
-<img src="pictures/sizes.png" width="900" alt="La monture vue de trois côtés, cotes en millimètres">
+<img src="pictures/sizes.png" width="900" alt="La monture vue de deux côtés, cotes en millimètres">
 
 > [!WARNING]
 > <!-- same: payload -->
@@ -62,7 +62,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 > <!-- same: dec -->
 > **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de la mise sous tension jusqu'au début du suivi, et quand vous coupez le courant.
 
-Une fois l'[essai du frein](use.fr.md#lessai-du-frein) réussi : jusqu'à 13 kg, si le centre de gravité du télescope est proche de la platine.
+Une fois l'[essai du frein](use.fr.md#lessai-du-frein) réussi : jusqu'à 13 kg à 48°, si le centre de gravité du télescope est proche de la platine. Plus près de l'équateur, c'est moins, avant comme après l'essai : 8,2 kg à 30° avant l'essai.
 
 ## Un seul câble
 

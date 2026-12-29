@@ -41,7 +41,7 @@ Each motor turns its wheel with a toothed belt.
 | **2** | azimuth plate | **7** | altitude motor |
 | **3** | cheeks | **8** | azimuth motor |
 | **4** | tilt plate, carries the mount | **9** | electronics box |
-| **5** | altitude wheel | **10** | springs under the plate |
+| **5** | altitude wheel | **10** | springs of the hold-down screws |
 
 ## Figures, calculated
 
@@ -66,10 +66,10 @@ Each motor turns its wheel with a toothed belt.
 | You have | |
 |---|---|
 | **HEMY v2.1** | Made for it. Its own cable, no other wire on the tripod |
-| **HEMY v2.0** | Yes, in place of the Vixen plate. Orders by USB, 12 V by a separate cable with a 3 A fuse. With the flange of the [Power kit](../upgrades/power/README.md), two more screws: about 1.6 times stiffer to the side. The cable arm of this flange passes 0.6 mm from the west cheek: tie the cable to its inner hole |
+| **HEMY v2.0** | Yes, in place of the Vixen plate. Orders by USB, 12 V by a separate cable with a 3 A fuse. With the flange of the [Power kit](../upgrades/power/README.md), two more screws: about 1.6 times stiffer to the side. |
 | **Another mount** | If you draw the plate PL-B04 again, with the holes of its foot |
 | **Tripod** | Three M6 on a circle of 60 mm, or a 3/8" screw. Head 136 mm across at most |
-| **A large tube** | Yes. Above 50° of latitude, keep [20 mm](use.md#a-large-telescope) between the tube and the saddle |
+| **A large tube** | Yes. HEMY v2.1, above 50° of latitude: keep [20 mm](use.md#a-large-telescope) between the tube and the saddle. **HEMY v2.0: 30 mm at every latitude** |
 
 The base is not waterproof: put it out for the night, not for the season.
 
