@@ -74,7 +74,8 @@ R_P, R_B = 8.5, 8.0          # outline of the cheek round the pivot and round th
 R_LEG = 2.0                  # inside corner between the leg of the cheek and its foot: 1.3 mm clear of the edge of B02
 
 # ---------------------------------------------------------------- 5. tripod side
-R_TRI, A_TRI = 30.0, (30.0, 150.0, 270.0)              # 3 x M6 for the tripod
+R_TRI, A_TRI = 30.0, (30.0, 150.0, 270.0)              # 3 x M6 for the tripod, in PL-B01
+A_TRI8 = (90.0, 210.0, 330.0)                        # the same in PL-B08, turned by half a turn: the south edge is only 32.8 from the axis
 HOLD = ((0.0, 31.0), (-26.0, -3.0), (26.0, -3.0))      # 3 x M6 hold-down screws with springs
 Y_N, Y_S = 37.2, -29.0                                 # north edge of B01 and B02, south edge of B01
 X_TONGUE, Y_TONGUE, R_PLATE = 18.0, -52.8, 5.0         # its tongue for the azimuth nut; outside corners
@@ -86,12 +87,15 @@ LIP = 29.6                   # opening of B02 above the bearing: its outer ring 
 CLAMP_B = dict(r=18.2, a=(90.0, 210.0, 330.0), d=7.6, more=0.1)   # three M3 from below hold its outer ring: circle, angles, pocket for the washer
 D_PLAIN = 7.0                # plain hole for M6. Never 6.8: the shop reads 6.8 as a thread M8
 W_SLOT = 7.6
+H_WASH = 1.2                             # washers M6, narrow (12) and large (18), as French shops sell them: NF E 25-513. DIN 125 and DIN 9021 are 1.6
 # with the motors the base stands on four columns, so that nothing hangs below the top of the tripod. Each column is right under a sliding pad of B01.
-# One screw M6 x 45 for each, from below: through the riser plate PL-B08 and the column PL-B09, into a thread of B01. Its tip stays below the pad.
+# A column is a bought hexagon spacer M6, PL-K28: its stud goes up into a thread of B01, with a washer PL-H11 below the plate, so that the tip stays
+# below the pad. A low head screw PL-H06 holds its foot, from below, through the riser plate PL-B08.
 # The electronics box lies between the columns
 COL = ((40.0, 27.0), (-40.0, 27.0), (-40.0, -20.5), (40.0, -20.5))
-D_COL, BORE_COL, H_COL = 16.0, 6.6, 35.0               # outside, bore, length. The box and the altitude motor at 60.5 deg need this length
-T_B08, C_B08, L_COL = 10.0, 6.6, 45.0                  # riser plate, depth of its counterbores for heads M6 of 10 x 6, length of the screws
+SPACER = dict(af=10.0, l=35.0, stud=10.0, deep=11.0)   # Bricovis ENTH06/035MFZN, sheet BN 3318: across flats, length, stud (8 is good too), thread at its foot
+H_COL = SPACER["l"] + H_WASH                            # from PL-B08 to PL-B01. The box and the altitude motor at 60.5 deg need this
+T_B08, C_B08, BORE_COL = 10.0, C_FOOT, 6.6             # riser plate, depth of its counterbores and holes for the screws PL-H06
 Z_HEAD = -(H_COL + T_B08)                              # top of the tripod with the motors. By hand the tripod touches B01, at 0
 B08_M3 = ((40.0, 3.0), (-40.0, 3.0))                   # two threads M3 in B08 for the box
 # openings, half of them: the other half is the mirror image
@@ -105,7 +109,6 @@ AXK = (6.0, 19.0, 4.0)                   # AXK0619 + 2 AS0619: bore, outside, he
 AXK8 = (8.0, 21.0, 4.0)                  # AXK0821 + THREE AS0821: the azimuth wheel stays clear of the nut of the yoke screw
 F816 = (8.0, 16.0, 5.0)                  # ball thrust bearing F8-16M
 SPR = {"12.5x6.2x0.7": (12.5, 6.2, 0.7, 0.30), "16x8.2x0.9": (16.0, 8.2, 0.9, 0.35)}     # disc springs: outside, bore, thickness, free cone height
-H_WASH = 1.2                             # washers M6, narrow (12) and large (18), as French shops sell them: NF E 25-513. DIN 125 and DIN 9021 are 1.6
 N_SPR_HOLD, FLATS_HOLD = 3, 4            # hold-down: disc springs 12.5 in series on each screw; the screw turned by this many flats past the first touch
 S_SPR_HOLD = FLATS_HOLD / 6 / N_SPR_HOLD # one flat is a sixth of a turn, the thread M6 has 1 mm: about 650 N
 L_HOLD, N_WASH_HOLD = 20.0, 1            # length of these screws M6; one washer M6 between the springs and the head: the bore of a spring, 6.2, would sit on the round corner under it

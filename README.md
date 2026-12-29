@@ -40,7 +40,7 @@ Before a night of photos, the mount must point exactly at the celestial pole. By
 
 | | You do | You need |
 |---|---|---|
-| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders and about 1400 EUR for the mount, about 330 more for the Polar Base with its motors, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
+| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders and about 1370 EUR for the mount, about 330 more for the Polar Base with its motors, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
 | 2 | **[Build](hemy-v2.1/build.md)** | hex keys, a soldering iron, a multimeter. One 3D picture for each step |
 | 3 | **[Load the program](firmware/README.md)** | a computer, a USB cable, and a small adapter for the Wi-Fi module, to program **before** you fit it |
 | 4 | **[Test, then observe](hemy-v2.1/use.md)** | a luggage scale for the brake, then a clear night |

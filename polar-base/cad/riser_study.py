@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""HEMY Polar Base: how much stiffness do the four columns PL-B09 and the riser plate PL-B08 cost?
+"""HEMY Polar Base: how much stiffness do the four columns PL-K28 and the riser plate PL-B08 cost?
 
     python riser_study.py DIR           # writes the models and the studies in DIR, solves them (CalculiX, about half a minute) and gives the result
 
 Two models: the tripod plate PL-B01 on the head of the tripod, then PL-B01 on its four columns and the riser plate. A stiff block on the four pads takes
 70 N.m round each axis. The difference between the two is what the columns add: it goes on top of realistic.py, which knows nothing of them.
-Simplified: PL-B01 without its small holes, everything that touches is glued, the head of the tripod is a rigid disc of 74. No preload, no play.
+Simplified: PL-B01 without its small holes, the spacers are plain tubes without stud and washer, everything that touches is glued, the head of the tripod is a rigid disc of 74. No preload, no play.
 Needs build123d, numpy, meshio and the program `cad` (pip install cad, 0.11 or later)."""
 import json
 import math
@@ -16,7 +16,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import params as p
 
-ALU, STIFF = dict(name="6061-T6", E_MPa=69000, nu=0.33, yield_MPa=240), dict(name="stiff", E_MPa=2060000, nu=0.3, yield_MPa=640)
+ALU, STEEL = dict(name="6061-T6", E_MPa=69000, nu=0.33, yield_MPa=240), dict(name="steel", E_MPa=206000, nu=0.3, yield_MPa=350)
+STIFF = dict(name="stiff", E_MPa=2060000, nu=0.3, yield_MPa=640)
 AXES = {"x": (1, 66.2), "y": (0, 97.0), "z": (0, 97.0)}            # axis of the moment: the pair of side faces that is pushed, and their distance
 PER = {"altitude": 206265 / 35800, "side": 206265 / 51400}         # arcsec for 1 N.m without the columns: realistic.py, middle, mount with eight screws
 LAT = 48.0
@@ -46,7 +47,7 @@ def make(name, out):
     if name == "riser":
         z = p.Z_HEAD
         for i, (cx, cy) in enumerate(p.COL):
-            add(bd.Pos(cx, cy, 0) * k.b09(), f"B09{i + 1}")
+            add(bd.Pos(cx, cy, 0) * (m.hexa(p.SPACER["af"], z + p.T_B08, 0) - m.cyl(p.BORE_COL, -99, 9)), f"K28{i + 1}")
         s = m.prism([(x, p.Y_N), (-x, p.Y_N), (-x, p.Y_EAR), (x, p.Y_EAR)], z, -p.H_COL, p.R_PLATE) - m.cyl(p.TAP["3/8"], -99, 0)
         for q in p.COL:
             s -= m.cyl(p.BORE_COL, -99, 0, *q) + m.cyl(11.0, -99, z + p.C_B08, *q)
@@ -67,7 +68,7 @@ def make(name, out):
     for a, (i, arm) in AXES.items():
         ends = [max(sides, key=lambda f: s * f["center_mm"][i])["ref"] for s in (1, -1)]
         loads = [{"faces": [f], "type": "force", "vector_N": [s * v * 70000 / arm for v in push[a]]} for f, s in zip(ends, (1, -1))]
-        mats = {q.label: {"material": STIFF if q.label in ("post", "foot") else ALU} for q in parts}
+        mats = {q.label: {"material": STIFF if q.label in ("post", "foot") else STEEL if q.label.startswith("K28") else ALU} for q in parts}
         json.dump({"fixtures": [{"faces": held, "type": "fixed"}], "loads": loads, "parts": mats, "mesh": {"size_mm": 5.0}, "margin": 1.01},
                   open(os.path.join(out, f"{name}_{a}.json"), "w"), indent=1)
 
@@ -95,7 +96,7 @@ def turn(name, a, out):
         A[j::3, j] = 1
     A[0::3, 4], A[0::3, 5], A[1::3, 3], A[1::3, 5], A[2::3, 3], A[2::3, 4] = q[:, 2], -q[:, 1], -q[:, 2], q[:, 0], q[:, 1], -q[:, 0]
     s = np.linalg.lstsq(A, m.point_data["displacement"][i].ravel(), rcond=None)[0]
-    return abs(s[3 + "xyz".index(a)]) / 70, {q["name"]: round(q["peak_MPa"]) for q in r["parts"] if q["name"][0] == "B"}
+    return abs(s[3 + "xyz".index(a)]) / 70, {q["name"]: round(q["peak_MPa"]) for q in r["parts"] if q["name"][0] in "BK"}
 
 
 if __name__ == "__main__":

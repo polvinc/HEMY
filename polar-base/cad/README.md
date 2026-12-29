@@ -18,12 +18,13 @@ All figures are calculated, none is measured. Before a telescope goes above peop
 | `export.py`, `drawings.py` | write `step/`, `stl/` and `drawings/` |
 | `check_design.py` | threads, springs, stops, metal round the holes |
 | `check_collision.py LAT AZ` | base alone: does any part touch another? |
-| `check_motors.py LAT AZ` | the same with motors and box, and the room for telescope and tripod head |
+| `check_motors.py LAT AZ` | the same with motors and box, and that nothing hangs below the top of the tripod |
 | `check_envelope.py LAT AZ [motors]` | room to the turning mount and to the flange of the Power kit |
 | `calc.py`, `calc_motors.py` | forces, torque of wheels and motors, accident |
 | `realistic.py` | play and stiffness of 20 000 bases, each with other clearances |
 | `mass.py [motors]` | mass and size |
 | `fe_study.py` | finite elements, solved with CalculiX |
+| `riser_study.py FOLDER` | what the four columns and the riser plate cost in stiffness |
 | `box_tools.py`, `sheet.py` | helpers |
 
 ## Run the checks
@@ -46,14 +47,14 @@ After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azim
 
 | Check | Result |
 |---|---|
-| Threads, springs, stops, edges | 100 checks, all good |
+| Threads, springs, stops, edges, metal round every upright hole | all good |
 | Overlaps, base by hand: 30.5, 48 and 60.5°, azimuth at one end | none |
-| Overlaps, with motors and box: 30.5, 40, 48 and 60.5° | none |
-| Box and lid with board, plugs and cables | all good. Thinnest wall 1.3 mm, no support to print |
+| Overlaps, with motors, columns and box: 30.5, 48 and 60.5° | none |
+| Cover and drawer with board, plugs and cables | all good |
 | Parts beyond the face of the saddle, HEMY v2.1 | none at 30.5 and 48°, 13.6 mm at 60.5° |
 | The same, HEMY v2.0 | 3.8 mm at 30.5°, 6.6 at 48°, 22.1 at 60.5° |
-| Tripod head that passes between motors and box | 136 mm across |
-| Mass | by hand 1.07 kg. With motors and box 1.80 kg, plus the board and its cables |
+| Lowest point, with motors and box | the riser plate, on the tripod: any head passes |
+| Mass | by hand 1.07 kg. With motors, columns and box 2.08 kg, plus the board and its cables. The base then stands 46.2 mm higher |
 
 ### Loads
 
@@ -80,6 +81,8 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 | To the side, flange of v2.0, six screws | 28 300 | 31 300 | 33 100 |
 | Azimuth, lost when the wheel turns back, arcmin | 11 | 15 | 20 |
 | Aim, 10.7 kg at 20 cm on one side, six screws, arcmin | 2.3 | 2.5 | 2.7 |
+
+**On its four columns, with the motors** (`riser_study.py`, 48°): 1 N·m moves the aim by 6.3″ in altitude and 5.2″ to the side, against 5.8″ and 4.0″ on the tripod itself. A simplified study: the columns are glued to the plates.
 
 **Finite elements,** in use, telescope and gust: 105 MPa at most, in PL-B02. With 70 N·m, almost twice the largest moment in use: 228 MPa at one point of PL-B01. Limit of the alloy: 240. Not run again today: the parts that carry the load have kept their shape.
 

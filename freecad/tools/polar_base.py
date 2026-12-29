@@ -3,8 +3,8 @@ The dimensions come from polar-base/cad/params.py, which stays the source of the
 PL-B01 fixed axes of the base: X east, Y toward the pole, Z up, origin on the azimuth axis, on the tripod.   PL-B02 the same, Z = 0 on its under side.
 PL-B03 lying flat, origin on the pivot: X toward the pole, Y up.   PL-B04 origin on the pivot: Y = n across the RA axis, Z = u along it.
 PL-B05 origin on the axis of its two cone screws, Z along the threaded rod.   PL-B06 origin in the middle of the bar.
-PL-B07 the same axes as PL-B03, Z = 0 on its outer face, away from the cheek.
-The electronics box PL-P17 and its lid PL-P18 come from their STEP files: polar_base_box.py.
+PL-B07 the same axes as PL-B03, Z = 0 on its outer face, away from the cheek.   PL-B08 the axes of PL-B01, Z = 0 on its under side, on the tripod.
+The electronics cover PL-P17 and its drawer PL-P18 come from their STEP files: polar_base_box.py.
 Each part is compared with its published STEP file. REF=<folder with b01.brep...> also compares it with the shape of the Python model, before it is laid flat for the order."""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kitlib import *
@@ -55,6 +55,7 @@ def b01():
     p.trous('screw of the tripod, to be tapped 3/8-16 UNC',XY(zh),[(0,0)],d=8,why='Thread of the photo tripods. The shop taps it: 3/8-16 UNC, drill 8.0')
     p.trous('screws of the inner ring',XY(zh),[pol(9.9,a) for a in(30,150,270)],filet='M3',h=8,why='Three PL-H47 with their washers hold the inner ring of PL-H23')
     p.trous('fixing on the tripod, radius 30',XY(e-rel),[pol(30,a) for a in(30,150,270)],filet='M6',why='For a tripod head with three M6 on a circle of 60 mm'); p.trous('hold-down screws',XY(e-rel),[(0,31),(-26,-3),(26,-3)],filet='M6',why='PL-H03 and PL-H19: they press PL-B02 on the pads through disc springs, and stop the azimuth at the ends of its slots')
+    p.trous('columns, in the four pads',XY(e),[(x,y) for x in(40,-40) for y in(27,-20.5)],filet='M6',why='Studs of the hexagon spacers PL-K28, 10 long, with a washer PL-H11 below the plate: 8.8 mm of thread, the tip stays below the pad. Only used with the motors')
     f=p.cut('two openings, east side',XY(e),[poly([(10,33),(10,17),(17,17),(31.5,26.6),(31.5,33)],4),poly([(9.5,-24.5),(9.5,-16.5),(17,-10.8),(31,-10.8),(31,-24.5)],4)],why='Weight'); p.miroir('Mirrored - two openings, west side',[f],'YZ_Plane')
     p.cut('hole of the azimuth nut',XY(e),rond(14.1,(0,-43.5)),why='Bush PL-H43, 14 outside. '+FIT+': the slit and its screw close it'); p.cut('slit of the clamp',XY(e),bte(5,30,-44.5,-42.5),why='The screw PL-H28 closes the hole round the bush: no play')
     p.cut('notch for the head of the clamp screw',XY(e),poly([(7,-60),(30,-60),(30,-48.8),(7,-48.8)],[0,0,0,2]),why='Without it, the stop nut of the rod touches this head near 60° of latitude, with the azimuth at its end')
@@ -118,13 +119,19 @@ def b06():
     ref(p,'b06','finished'); p.fin(T_(-13,-6,-6))
 
 def b07():
-    p=Piece('PL-B07',AL+' · on three spacers of 3 mm, on the outer face of the west cheek. Carries the azimuth motor and the electronics box'); e=p.cote('thickness',4,'Thickness of the plate'); y,z=MOT_; f=math.radians(-10); u,v=(math.cos(f),-math.sin(f)),(math.sin(f),math.cos(f))
-    p.pad('plate',XY(),poly([(-31.5,6),(-89,9.5),(-111,0),(-136,-6.5),(-143,-23),(-138,-85),(-100,-85),(-100,-57),(-92,-47),(-92,-13),(-53,-13),(-50.5,-25.5),(-36.5,-25.5)],[5,6,8,7,8,5,5,6,6,1,3,5,5]),e,why='Leaves the room to the needle bearing of the azimuth screw and to the wheel, then goes down to the electronics box')
+    p=Piece('PL-B07',AL+' · on three spacers of 3 mm, on the outer face of the west cheek. Carries the azimuth motor'); e=p.cote('thickness',4,'Thickness of the plate'); y,z=MOT_; f=math.radians(-10); u,v=(math.cos(f),-math.sin(f)),(math.sin(f),math.cos(f))
+    p.pad('plate',XY(),poly([(-31.5,6),(-89,9.5),(-111,0),(-136,-6.5),(-143,-23),(-140.5,-51.5),(-98,-51.5),(-92,-45.5),(-92,-13),(-53,-13),(-50.5,-25.5),(-36.5,-25.5)],[5,6,8,7,8,6,6,5,1,3,5,5]),e,why='Leaves the room to the needle bearing of the azimuth screw and to the wheel')
     p.cut('clearance for the cone screw of the yoke',XY(e),rond(18,(-82,-9)),why='End of PL-H07 and its thin nut PL-H08')
     l=lambda q,d:fente((round(q[0]-2,6),q[1]),(round(q[0]+2,6),q[1]),d); p.cut('centre of the azimuth motor',XY(e),l((y,z),23),why='Collar of 22 of the motor. 2 mm to each side: the slots set the tension of the belt')
     p.cut('four slots of the motor screws',XY(e),[l((round(y+15.5*(i*u[0]+j*v[0]),6),round(z+15.5*(i*u[1]+j*v[1]),6)),3.4) for i,j in((1,1),(1,-1),(-1,-1),(-1,1))],why='PL-K07, M3 x 8. The motor is turned by 10°: most room to the yoke and to the rod')
-    p.trous('screws on the cheek',XY(e),M4_,d=4.5,why='PL-K19, M4 x 16, through the spacers PL-K18'); p.trous('screws of the electronics box',XY(e),[(-106.15,-73),(-134.15,-73)],d=4.5,why='PL-E08, M4 x 10, into nuts in the west wall of the box PL-P17')
-    ref(p,'b07','finished',T_(-27,-47,0)*B07_); p.fin(App.Placement(V(-142.867938,9.424108,0),App.Rotation(V(0,0,1),-90)))
+    p.trous('screws on the cheek',XY(e),M4_,d=4.5,why='PL-K19, M4 x 16, through the spacers PL-K18')
+    ref(p,'b07','finished',T_(-27,-47,0)*B07_); p.fin(App.Placement(V(-142.856293,9.424108,0),App.Rotation(V(0,0,1),-90)))
+def b08():
+    p=Piece('PL-B08',AL+' · on the tripod, under the four columns. Only with the motors'); e=p.cote('thickness',10,'Thickness of the plate'); q=p.cote('head_counterbore',4.6,'Depth of the counterbores for the heads of PL-H06')
+    p.pad('plate',XY(),sym([(48.5,37.2),(48.5,-32.8)],5),e,why='Same outline as PL-B02'); D=PL((0,0,0),(0,0,-1),(1,0,0))
+    p.trous('screw of the tripod, to be tapped 3/8-16 UNC',XY(e),[(0,0)],d=8,why='Thread of the photo tripods. The shop taps it: 3/8-16 UNC, drill 8.0'); p.trous('fixing on the tripod, radius 30',XY(e),[pol(30,a) for a in(90,210,330)],filet='M6',why='For a tripod head with three M6 on a circle of 60 mm. None on the south side: the edge is too near')
+    p.trous('screws of the columns, from below',D,[(x,-y) for x in(40,-40) for y in(27,-20.5)],d=6.6,lamage=11,prof_lamage=q,why='PL-H06, M6 x 12, up into the foot of the spacers PL-K28'); p.trous('screws of the electronics cover',XY(e),[(40,3),(-40,3)],filet='M3',why='PL-E08, M3 x 8, through the feet of PL-P17')
+    ref(p,'b08','finished',T_(0,0,46.2)); p.fin(App.Placement(V(-48.5,37.2,10),App.Rotation(V(1,0,0),180)))
 MOT_=(-117.469224,-26.7)      # axis of the azimuth motor in the axes of PL-B07, belt at its middle tension: Y_AZM of motors.py, minus 27
 B07_=App.Placement(App.Matrix(0,1,0,0, 0,0,1,0, 1,0,0,52.5))      # from the axes of the base, where the Python model draws it
 
@@ -136,4 +143,4 @@ def p04():
     ref(p,'p04','finished'); p.fin()
 def p05():
     p=Piece('PL-P05',PRT+' · on the rod 111: stops the tilt before the tip of the rod reaches the tripod'); h=p.cote('length',16.3,'Length. It sets the stop of the altitude'); p.pad('sleeve',XY(),[rond(13),rond(6.8)],h,why='Between the nut under the bar and the yoke, with one washer PL-H11 on top'); ref(p,'p05','finished'); p.fin()
-lance([b01,b02,b03,b04,b05,b06,b07,p04,p05])
+lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p05])

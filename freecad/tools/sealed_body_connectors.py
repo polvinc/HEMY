@@ -12,7 +12,7 @@ import os, sys, csv, math
 HERE = os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 JST = 'https://www.jst-mfg.com/product/pdf/eng/'
 SHEETS = {'XH': JST + 'eXH.pdf', 'PA': JST + 'ePA-F.pdf', 'PAL': JST + 'ePA-F.pdf', 'PH': JST + 'ePH.pdf', 'ZH': JST + 'eZH.pdf', 'SH': JST + 'eSH.pdf', 'U.FL': 'https://www.hirose.com/en/product/series/U.FL',
-          'BUTTON': 'https://apem.com/idec-apem/en_US/Panel-switches/IR---latching/p/IRR1S422L0G', 'WIFI': 'https://github.com/Xinyuan-LilyGO/T-01C3'}
+          'BUTTON': 'https://configured-product-images.s3.amazonaws.com/Datasheets/PVA6.pdf', 'WIFI': 'https://github.com/Xinyuan-LilyGO/T-01C3'}
 WHITE, RED, BLACK, METAL, GOLD, YELLOW = (.93, .91, .84), (.75, .10, .08), (.12, .12, .13), (.78, .79, .80), (.80, .66, .32), (.95, .78, .10)
 
 # ---- the list. where, name, for, contacts, on the board: maker and reference, on the cable: maker and reference, contact, wire, in 3D
@@ -59,7 +59,7 @@ LIST = [
     ('Wi-Fi module T-01 C3', 'header', 'ribbon to H2', 8, 'male header 2 x 4, 2.54', 'six wires soldered, sleeved', '', '28 AWG', 'yes'),
     ('Wi-Fi module T-01 C3', 'U.FL', 'antenna C19', 1, 'U.FL', 'U.FL plug of the lead C16', '', 'coax 1.13', 'yes'),
     ('rear plate SB-04', 'antenna', 'Wi-Fi stick C19', 1, 'SMA socket of the lead, Siretta ASMG010XD113S11, 100 mm', 'stick C19, plain SMA', '', 'coax 1.13', 'yes'),
-    ('rear plate SB-04', 'button', 'to J6', 4, 'APEM IRR1S422L0G, two lugs, two leads of the lamp', 'three wires soldered, sleeved', '', '26 AWG', 'yes'),
+    ('rear plate SB-04', 'button', 'to J6', 4, 'E-Switch PVA6LRE21211, four solder lugs', 'three wires soldered, sleeved', '', '26 AWG', 'yes'),
     ('GPS antenna C17', 'lead', 'to JP1', 1, 'lead of the antenna', 'U.FL plug', '', 'coax 1.13', 'yes'),
     ('housing SB-13', 'inlet', '12 V supply', 2, 'Amass XT60E1-M', 'Amass XT60H-F', 'soldered', '14 AWG', 'yes'),
     ('housing SB-13', 'base', 'Polar Base', 4, 'GX12-4 socket, male pins', 'GX12-4 plug', 'soldered', '22 and 26 AWG', 'yes'),
@@ -132,14 +132,14 @@ def key_plugs():
 
 # ---- button: axis z toward the outside, 0 = outside face of the plate
 def button():
-    """APEM IRR1S422L0G: sealed IP67 in front, latching, 16.2 hole with a flat, 100 mA 24 V DC, green lamp. Sizes: page 52 of the IR catalogue. Places of the lugs and of the lamp leads read on its sketch"""
-    flat = box(-7.3, 9, -9, 9, -30, 0); bez = Part.makeCone(9.9, 8.6, 5).fuse(cyl(9.9, 0, .01)).removeSplitter()
-    head = Part.makeCylinder(8, .4, V(0, 0, 5)).fuse(Part.makeCone(8, 6, 1.6, V(0, 0, 5.4))).removeSplitter(); ring = cyl(9.4, -.0, .6)
-    body = cyl(8, -13, 0).common(flat).fuse([cyl(7.2, -15.5, -13), cyl(5.6, -17.5, -15.5)]).removeSplitter()
+    """E-Switch PVA6LRE21211: sealed IP67, latching, 16 mm hole, M16 x 1, 2 A 36 V DC, red ring. Sizes: page 5 of the PVA6 data sheet. Assumed: the nut, 19 across flats and 3 thick, and the O-ring. Terminals: 1 and 2 = contact, on y; + and - = lamp, on x. The - is joined to terminal 1 with a bit of bare wire"""
+    flat = box(-7.3, 9, -9, 9, -30, 0); head = Part.makeCylinder(9.25, .8).fuse(Part.makeCone(9.25, 6.2, 1.2, V(0, 0, .8))).removeSplitter().cut(cyl(6.0, -1, 3)); lamp = cyl(6.0, .5, 2.0).cut(cyl(5.2, -1, 3)); cap = cyl(5.2, .5, 2.2)
+    body = cyl(8, -8.5, .5).common(flat.fuse(box(-9, 9, -9, 9, 0, 1))).fuse([cyl(7.4, -12.3, -8.5), cyl(6.6, -19.6, -12.3)]).removeSplitter()
     h = 19 / math.sqrt(3); nut = Part.Face(Part.makePolygon([V(h * math.cos(math.radians(60 * i)), h * math.sin(math.radians(60 * i)), -6) for i in range(7)])).extrude(V(0, 0, 3)).cut(cyl(8.02, -7, 0))
-    O = [(one(bez.cut(cyl(8.05, 4.2, 6)).cut(ring)), BLACK), (ring.cut(cyl(8.0, -1, 1)), (.25, .25, .27)), (one(head), (.16, .42, .20)), (cyl(1.6, 6.99, 7.25), (.35, .95, .45)), (one(body), BLACK), (nut.Solids[0], METAL)]
-    for y in (-2.8, 2.8): O.append((one(box(-1.4, 1.4, y - .25, y + .25, -20.7, -17.5).cut(Part.makeCylinder(.7, 2, V(0, y - 1, -19.3), V(0, 1, 0)))), GOLD))
-    O += [(one(box(-.25, .25, -.95, -.45, -21, -17.5), box(-.25, .25, -2.56, -.5, -20.5, -20.0)), METAL), (box(-.25, .25, .45, .95, -21, -17.5), METAL)]      # minus of the lamp: bent and soldered on the lug of the ground
+    O = [(one(head), METAL), (lamp, (.85, .12, .10)), (one(cap), METAL), (one(body), BLACK), (nut.Solids[0], METAL)]
+    for y in (-4.7, 4.7): O.append((one(box(-1, 1, y - .25, y + .25, -24.1, -19.6).cut(Part.makeCylinder(.6, 2, V(0, y - 1, -22.4), V(0, 1, 0)))), GOLD))
+    for x in (-4.375, 4.375): O.append((one(box(x - .2, x + .2, -1, 1, -24.1, -19.6).cut(Part.makeCylinder(.6, 2, V(x - 1, 0, -22.4), V(1, 0, 0)))), GOLD))
+    a, b = V(4.375, -1.0, -20.4), V(1.0, -4.7, -20.4); O.append((Part.makeCylinder(.3, (b - a).Length, a, b - a), METAL))      # bare wire from - to terminal 1: both go to the ground
     return clean(O)
 
 # ---- Wi-Fi module LilyGO T-01 C3, read on the picture of the maker (31.1 points for 1 mm, about 0.2 mm). x from the right edge of the picture, y from the end of its antenna, z = height above the side of the parts
@@ -183,19 +183,19 @@ PLUGS = [
 # ---- plugs of the leads of the two motors of the Polar Base and ends of the mount cable, in the axes of the base at 48 degrees, azimuth 0. The motors and the board are in polar_base_box.py
 def _base():
     import polar_base_box as x, monture as m
-    b = x.b; G = lambda g: App.Placement(App.Matrix(*[v for r in m.pose27(48, 0)[g] for v in r], 0, 0, 0, 1)); L = []; zc = b.Z_SEAT + b.CABLE / 2
-    sleeve = lambda c: Part.makeCylinder(2.65, 12, V(c, 34.2, zc), V(0, 1, 0)).cut(Part.makeCylinder(2.05, 14, V(c, 33.2, zc), V(0, 1, 0)))
+    b = x.b; G = lambda g: App.Placement(App.Matrix(*[v for r in m.pose27(48, 0)[g] for v in r], 0, 0, 0, 1)); L = []; zc = b.Z_CAB
+    sleeve = lambda c: Part.makeCylinder(2.65, 12, V(-30.4, c, zc), V(1, 0, 0)).cut(Part.makeCylinder(2.05, 14, V(-31.4, c, zc), V(1, 0, 0)))
     for key, g, name, mot in (('base_az', 'qm2', 'azimuth', 'GEAR'), ('base_alt', 'qm1', 'altitude', 'SELECTOR')):
         L += [(key, f'plug of the {name} motor, 6 ways', plug('PH', 6), G(g) * x.MOTORS[g] * _P((24.3, 5, -26), (0, -1, 0), (0, 0, -1)), 'PH'), (key, f'{mot} plug JST XHP-4', plug('XH', 4), x.PLACE * _P((b.MOT[mot] + 3.75, 32.63, b.Z_TOP + 9.8), (-1, 0, 0), (0, 0, -1)), 'XH')]
-        L.append((key, f'sleeve of the {name} lead in its notch', clean([(sleeve(b.X_CABLE[name + ' lead']), BLACK)]), x.PLACE, ''))
-    tube = lambda l, p, u: Part.makeCylinder(1.1, l, V(*p), V(*u)).cut(Part.makeCylinder(.75, l + 2, V(*p) - V(*u), V(*u))); ye = b.YI1 - b.SW_BODY[0]; lx, ly = b.LINK      # heat-shrink tubes on the soldered ends of the cable of the mount, in the axes of the box
-    L += [('base', 'heat-shrink tube ' + n, clean([(tube(l, p, u), BLACK)]), x.PLACE, '') for n, l, p, u in (('on the main switch, from the cable', 2.4, (b.X_SW, ye - 2.4, b.Z_SW), (0, 1, 0)), ('on the main switch, to the green plug', 2.4, (b.X_SW - 4.7, ye - 2.4, b.Z_SW), (0, 1, 0)),
-          ('on the socket strip, GPIO 4', 2.4, (lx - 2.6, ly, 20.0), (-1, 0, 0)), ('on the socket strip, GPIO 5', 1.5, (lx + 1.27, ly - 1.3, 20.0), (0, -1, 0)))]; return L
+        L.append((key, f'sleeve of the {name} lead in its hole', clean([(sleeve(b.Y_CABLE[name + ' lead']), BLACK)]), x.PLACE, ''))
+    tube = lambda l, p, u: Part.makeCylinder(1.1, l, V(*p), V(*u)).cut(Part.makeCylinder(.75, l + 2, V(*p) - V(*u), V(*u))); xe = b.XI0 + b.SW_BODY[0]; lx, ly = b.LINK      # heat-shrink tubes on the soldered ends of the cable of the mount, in the axes of the box
+    L += [('base', 'heat-shrink tube ' + n, clean([(tube(l, p, u), BLACK)]), x.PLACE, '') for n, l, p, u in (('on the main switch, from the cable', 1.6, (xe, b.Y_SW, b.Z_SW), (1, 0, 0)), ('on the main switch, to the green plug', 1.6, (xe, b.Y_SW - 4.7, b.Z_SW), (1, 0, 0)),
+          ('on the socket strip, GPIO 4', 1.5, (lx - 2.6, ly, 20.0), (-1, 0, 0)), ('on the socket strip, GPIO 5', 1.5, (lx + 1.27, ly - 1.3, 20.0), (0, -1, 0)))]; return L
 PLUGS += _base()
 def bought():
     """push button and Wi-Fi module, in the axes of the mount, ready for add(*q) of sealed_body.achetes(): name, shape, note, colour, [(moves with, place)]"""
     c = lambda O: Part.makeCompound([s for s, _ in O])
-    return [('SB Push button APEM IRR1S422L0G', c(button()), 'Sealed IP67, stays pressed, green lamp, hole 16.2 with a flat, 17.7 behind the 3 mm of the plate, terminals included. It only drives the switch Q1 of the link board: 0.6 mA through its contact, 100 mA allowed, 0.9 mA in its lamp', BLACK, [('body', App.Placement(V(67, 38, 98.5), App.Rotation(V(0, 1, 0), 90)))]),
+    return [('SB Push button E-Switch PVA6L', c(button()), 'PVA6LRE21211. Sealed IP67, stays pressed, red ring, hole 16.2, 21.1 behind the 3 mm of the plate, terminals included. It only drives the switch Q1 of the link board: 0.6 mA through its gold contact, 2 A allowed, 0.9 mA in its lamp', METAL, [('body', App.Placement(V(67, 38, 98.5), App.Rotation(V(0, 1, 0), 90)))]),
             ('SB Wi-Fi module LilyGO T-01 C3', c(module()), 'ESP32-C3. Parts and places read on the picture of the maker, about 0.2 mm. Held by the bracket SB-25 and the clamp SB-29. Its pins are in the pocket of the rear plate, six wires go to H2', (.07, .07, .08), [('body', MODULE)])]
 def colours(name):
     """[[faces, colour], ...], one for each solid, for a part of bought() or for a plug of PLUGS"""
@@ -204,7 +204,7 @@ def colours(name):
 def library():
     import json, monture as m
     d = App.newDocument('lib'); d.Label = 'Connectors v2.1'; x = 0.; col = {}; bad = []; seen = set()
-    S = [(l, o, SHEETS.get(f, '')) for _, l, o, _, f in PLUGS] + [('Push button APEM IRR1S422L0G', button(), SHEETS['BUTTON']), ('Wi-Fi module LilyGO T-01 C3', module(), SHEETS['WIFI'])]
+    S = [(l, o, SHEETS.get(f, '')) for _, l, o, _, f in PLUGS] + [('Push button E-Switch PVA6L', button(), SHEETS['BUTTON']), ('Wi-Fi module LilyGO T-01 C3', module(), SHEETS['WIFI'])]
     for l, o, link in S:
         if l in seen: continue
         seen.add(l); c = Part.makeCompound([s for s, _ in o]); b = c.BoundBox; f = d.addObject('Part::Feature', 'Connector'); f.Label = l; f.Label2 = ('Simple shape, sizes of the data sheet: ' + link) if link else 'Simple shape'; f.Shape = c

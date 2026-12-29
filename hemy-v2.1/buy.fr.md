@@ -7,14 +7,14 @@ Six commandes et deux petits colis, dans cet ordre. Chaque ligne donne la quanti
 | Ordre | Boutique | Quoi | Lignes | Environ |
 |---|---|---|---|---|
 | 1 | [AliExpress](#1-aliexpress) | réducteurs, moteurs, frein, courroies, module Wi-Fi | 24 | 324 EUR + 21 USD, 17 petites lignes sans prix |
-| 2 | [DigiKey](#2-digikey) | processeur, commande des moteurs, bouton-poussoir, fils | 13 | 166 EUR hors TVA |
+| 2 | [DigiKey](#2-digikey) | processeur, commande des moteurs, bouton-poussoir, fils | 13 | 125 EUR hors TVA |
 | 3 | [JLCPCB](#3-jlcpcb-et-lcsc), et sa boutique sœur LCSC | sept cartes, petite électronique | 7 + 64 | 85 USD les cartes, 207 USD pour les assembler (calculé), 55 USD chez LCSC |
 | 4 | [Bricovis](#4-bricovis) | vis, écrous, rondelles, colle | 41 | 56 EUR |
 | 5 | [123roulement](#5-123roulement) | roulements, joints | 5 | 17 EUR |
 | 6, **en dernier** | [JLCCNC et JLC3DP](#6-jlccnc-et-jlc3dp-en-dernier) | pièces en métal et pièces imprimées | 11 + 18 | 325 EUR + 109 USD hors TVA, 9 pièces imprimées sans prix |
 | + | [Deux petits colis](#deux-petits-colis), un [magasin près de chez vous](#près-de-chez-vous) | un module, une antenne ; poignée, silicone | 3 + 14 | 26 EUR + 19 GBP |
 
-**En tout, environ 1400 EUR,** 1 USD ou 1 GBP compté pour 1 EUR. Non compris : le port, les droits de douane, la TVA de DigiKey et de JLC, les lignes sans prix, un [contrepoids](#options).
+**En tout, environ 1370 EUR,** 1 USD ou 1 GBP compté pour 1 EUR. Non compris : le port, les droits de douane, la TVA de DigiKey et de JLC, les lignes sans prix, un [contrepoids](#options).
 
 **Prix lus le 29 décembre 2026,** pour la France. **~** = vu seulement dans une page de recherche. Un tiret = pas lu. Toutes les petites pièces en une liste : [tableur](downloads/HEMY-v2.1_4-shopping-list.csv?raw=true) (en anglais).
 
@@ -99,7 +99,7 @@ AliExpress affiche le prix le plus bas de la page : le réducteur de rapport 100
 |---|---|---|---|---|---|---|
 | PCB04 | 1 | 1 | Processeur MicroMod Teensy | SparkFun **DEV-16402** | 22,93 EUR | [1568-16402-ND](https://www.digikey.fr/fr/products/detail/sparkfun-electronics/16402/13282889) |
 | PCB06 | 2 | 2 | Circuit de commande des moteurs TMC5160 | SilentStepStick, **version 1.4 ou 1.5,** pas 1.3 | 17,73 EUR | [505-TMC5160SILENTSTEPSTICK-ND](https://www.digikey.fr/en/products/detail/analog-devices-inc-maxim-integrated/TMC5160SILENTSTEPSTICK/9990281) |
-| - | 1 | 1 | Bouton-poussoir étanche à accrochage | APEM **IRR1S422L0S,** voyant rouge | 56,48 EUR | [679-2338-ND](https://www.digikey.fr/en/products/result?keywords=IRR1S422) |
+| - | 1 | 1 | Bouton-poussoir étanche à accrochage | E-Switch **PVA6LRE21211,** anneau rouge. Le **L** compte : le PVA6 sans L ne reste pas enfoncé | ~16 USD | [EG5507-ND](https://www.digikey.fr/en/products/detail/e-switch/PVA6LRE21211/7423420) |
 | C19 | 1 | 1 | Antenne Wi-Fi | Taoglas **GW.26.0112,** SMA normale | 10,68 EUR | [931-1119-ND](https://www.digikey.fr/en/products/detail/taoglas-limited/GW-26-0112/2690255) |
 | C16 | 1 | 1 | Cordon de l'antenne Wi-Fi, 100 mm | Siretta **ASMG010XD113S11** | 4,53 EUR | [1679-ASMG010XD113S11-ND](https://www.digikey.fr/en/products/result?keywords=ASMG010XD113S11) |
 | - | 2 | 2 | Cordon d'un capteur de départ, 200 mm | Adafruit **4424** | 0,87 EUR | [1528-4424-ND](https://www.digikey.fr/en/products/result?keywords=Adafruit%204424) |

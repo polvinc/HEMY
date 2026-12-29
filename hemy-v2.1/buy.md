@@ -7,14 +7,14 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 | Order | Shop | What | Lines | About |
 |---|---|---|---|---|
 | 1 | [AliExpress](#1-aliexpress) | reducers, motors, brake, belts, Wi-Fi module | 24 | 324 EUR + 21 USD, 17 small lines without a price |
-| 2 | [DigiKey](#2-digikey) | processor, motor drivers, push button, wires | 13 | 166 EUR before VAT |
+| 2 | [DigiKey](#2-digikey) | processor, motor drivers, push button, wires | 13 | 125 EUR before VAT |
 | 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | seven boards, small electronics | 7 + 64 | 85 USD the boards, 207 USD to assemble them (calculated), 55 USD at LCSC |
 | 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, glue | 41 | 56 EUR |
 | 5 | [123roulement](#5-123roulement) | bearings, seals | 5 | 17 EUR |
 | 6, **last** | [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 11 + 18 | 325 EUR + 109 USD before VAT, 9 printed pieces without a price |
 | + | [Two small parcels](#two-small-parcels), a [shop near you](#a-shop-near-you) | one module, one antenna; handle, silicone | 3 + 14 | 26 EUR + 19 GBP |
 
-**In all, about 1400 EUR,** 1 USD or 1 GBP counted as 1 EUR. Not included: shipping, customs duty, the VAT of DigiKey and JLC, the lines without a price, a [counterweight](#options).
+**In all, about 1370 EUR,** 1 USD or 1 GBP counted as 1 EUR. Not included: shipping, customs duty, the VAT of DigiKey and JLC, the lines without a price, a [counterweight](#options).
 
 **Prices read on 29 December 2026,** builder in France. **~** = seen in a search page only. A dash = not read. All small parts in one list: [spreadsheet](downloads/HEMY-v2.1_4-shopping-list.csv?raw=true).
 
@@ -102,7 +102,7 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 |---|---|---|---|---|---|---|
 | PCB04 | 1 | 1 | Processor MicroMod Teensy | SparkFun **DEV-16402** | 22.93 EUR | [1568-16402-ND](https://www.digikey.fr/fr/products/detail/sparkfun-electronics/16402/13282889) |
 | PCB06 | 2 | 2 | Motor driver TMC5160 | SilentStepStick, **version 1.4 or 1.5,** not 1.3 | 17.73 EUR | [505-TMC5160SILENTSTEPSTICK-ND](https://www.digikey.fr/en/products/detail/analog-devices-inc-maxim-integrated/TMC5160SILENTSTEPSTICK/9990281) |
-| - | 1 | 1 | Sealed push button that stays pressed | APEM **IRR1S422L0S,** red lamp | 56.48 EUR | [679-2338-ND](https://www.digikey.fr/en/products/result?keywords=IRR1S422) |
+| - | 1 | 1 | Sealed push button that stays pressed | E-Switch **PVA6LRE21211,** red ring. The **L** matters: the PVA6 without it does not stay pressed | ~16 USD | [EG5507-ND](https://www.digikey.fr/en/products/detail/e-switch/PVA6LRE21211/7423420) |
 | C19 | 1 | 1 | Wi-Fi antenna | Taoglas **GW.26.0112,** plain SMA | 10.68 EUR | [931-1119-ND](https://www.digikey.fr/en/products/detail/taoglas-limited/GW-26-0112/2690255) |
 | C16 | 1 | 1 | Lead of the Wi-Fi antenna, 100 mm | Siretta **ASMG010XD113S11** | 4.53 EUR | [1679-ASMG010XD113S11-ND](https://www.digikey.fr/en/products/result?keywords=ASMG010XD113S11) |
 | - | 2 | 2 | Lead of a home sensor, 200 mm | Adafruit **4424** | 0.87 EUR | [1528-4424-ND](https://www.digikey.fr/en/products/result?keywords=Adafruit%204424) |

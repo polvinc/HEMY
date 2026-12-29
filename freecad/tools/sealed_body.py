@@ -102,7 +102,7 @@ def arriere():
     p.trous('screws of the board',YZ(XP),POSTS,filet='M3',h=6.5,filet_h=5,up=True,why='Blind, 1.5 of run-out. The studs of the two spacers C23 go 4.4 in: 0.6 stays before the end of the thread. Screw M3x5: 3.4 of thread')
     p.trous('ring screws',YZ(X1),[(y,z) for z in(RING_Z,H-RING_Z) for y in RING_Y],d=4.3,h=t,lamage=RH,prof_lamage=RD,why='M4x10 low head, flush')
     portes(p,[(X1-E,z) for z in DZ])
-    p.trous('power switch, sealed push button 16',YZ(X1),[SW],d=16.2,h=t,why='Sealed button APEM IRR1S422L0G, 16.2 with a flat on its neck: a round hole is enough, the nut holds it. 17.7 behind the 3 of metal, 26 are free. Measure the real button before the order')
+    p.trous('power switch, sealed push button 16',YZ(X1),[SW],d=16.2,h=t,why='Sealed button E-Switch PVA6L, M16 with a flat on its neck: a round hole is enough, the nut holds it. 21.1 behind the 3 of metal, 26 are free. Measure the real button before the order')
     p.trous('bracket of the Wi-Fi module',YZ(xi),WB,filet='M3',h=6.5,filet_h=4.5,up=True,why='Blind, from inside: printed bracket SB-25')
     p.trous('Wi-Fi antenna SMA',YZ(X1),[SMA],d=6.5,h=t,fraise=9.1,why='O-ring 6 x 1 in the cone of 90 deg, under a flat washer and the nut')
     p.trous('counterweight interface',YZ(X1),CW,filet='M6',h=9,filet_h=7,why='Blind, 72 x 45, centre at z = 60, 10 under the DEC axis, in the full thickness: 1.5 of metal stays under the point of the drill, 2 of run-out for the tap')
@@ -210,7 +210,7 @@ def achetes():
     add('SB Silicone cork RA',cy(6.2,2.4,11.6),'In the well of the flange SB-11, round the wires. More of it in the foot of the tube PW-02, with foam rod. A film of sealant under the foot of the tube. Nothing may reach the hollow shaft: it turns round the tube',caout,[('foot',_foot)])
     add('SB Washer M3 cradle',an(1.6,3,.5),'A2, 3.2 x 6 x 0.5, as S02. Under the two screws of the cradle SB-17: without it the tip would touch the end of the thread',inox,[ax('body',(x,y,H-T-5),(0,0,-1)) for x,y in CRADLE])
     add('SB Insulating sheet',Part.makeBox(42,38.5,.25),'Polyester 0.25, cut to 42 x 38.5, as PW-12. Over the fuse board, taped under the GPS bracket B03: a lost screw must not touch the 12 V',caout,[('body',P(V(FB[0],FB[1],111.8),RR()))])
-    import sealed_body_connectors                                                                 # push button APEM and Wi-Fi module, shapes from the data sheet and from the picture of the maker
+    import sealed_body_connectors                                                                 # push button and Wi-Fi module, shapes from the data sheet and from the picture of the maker
     for q in sealed_body_connectors.bought(): add(*q)
     add('SB Vent M12x1.5',hexa(16,6).fuse(cy(6,8,-8)).removeSplitter(),'Membrane vent with its O-ring, in the rear plate, under the counterweight support. Delock 60480: thread 8 long, IP67 / 68 (page of the maker). Head ESTIMATED: hexagon 16, 6 high; 21 across at most',noir,[ax('body',(X1,VENT[0],VENT[1]),X)])
     import sealed_body_flange                                                                     # what is bought for the housing SB-13 and the ring SB-30: GX12-4, fuse holder, fuse 3 A, two M3x10, three M3x5 and their washers

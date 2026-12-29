@@ -332,7 +332,7 @@
 | **5** | Wi-Fi antenna | C19 | 1 |
 | **6** | Antenna cable SMA to U.FL | C16 | 1 |
 | **7** | Lead of the Wi-Fi antenna, SMA to U.FL, 100 long |  | 1 |
-| **8** | Push button APEM IRR1S422L0G |  | 1 |
+| **8** | Push button E-Switch PVA6L |  | 1 |
 | **9** | Wires of the push button |  | 1 |
 
 1. Screw the vent in by hand with its seal.

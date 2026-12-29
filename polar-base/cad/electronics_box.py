@@ -265,7 +265,7 @@ def on_base(lat, az, rod=None):
                 continue                                        # its thread
             if (v := overlap(s, q)) > 0.02:
                 bad.append((s.label, q.label, round(v, 1)))
-            elif s.label.startswith("PL-P1") and not q.label.startswith(("PL-B08", "PL-B09")):
+            elif s.label.startswith("PL-P1") and not q.label.startswith(("PL-B08", "PL-K28")):
                 near.append((round(s.distance_to(q), 1), s.label, q.label))
     check("overlaps with the base and both motors", not bad, str(bad or "none"))
     check("nearest parts", min(near)[0] >= 0.8, str(sorted(near)[:3]))

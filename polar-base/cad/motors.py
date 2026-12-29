@@ -10,7 +10,7 @@ Altitude (east): 16 on 60 teeth. The motor hangs on a bought L bracket on the so
 between bracket and yoke set the belt.
 Azimuth (west): 16 on 48 teeth. The motor sits on the inner side of the plate PL-B07, its shaft to the west. The plate stands on three spacers of
 3 mm on the outer face of the west cheek, and its slots set the belt.
-With the motors the base stands on four columns PL-B09 and the riser plate PL-B08. The electronics box lies between them (electronics_box.py), and nothing
+With the motors the base stands on four bought spacers PL-K28 and the riser plate PL-B08. The electronics box lies between them (electronics_box.py), and nothing
 hangs below the top of the tripod.
 Frames: see params.py. Marked "assumed": not read on a drawing of the seller, measure your part."""
 import math
@@ -153,7 +153,7 @@ def b08():
     """riser plate, on the tripod. Same outline as the azimuth plate. Everything from below, the threads go through"""
     s = m.prism([(p.X_PLATE, p.Y_N), (-p.X_PLATE, p.Y_N), (-p.X_PLATE, p.Y_EAR), (p.X_PLATE, p.Y_EAR)], p.Z_HEAD, -p.H_COL, p.R_PLATE)
     s -= m.cyl(p.TAP["3/8"], -99, 0)
-    for a in p.A_TRI:
+    for a in p.A_TRI8:
         s -= m.cyl(p.TAP["M6"], -99, 0, p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)))
     for x, y in p.COL:
         s -= m.cyl(p.BORE_COL, -99, 0, x, y) + m.cyl(11.0, -99, p.Z_HEAD + p.C_B08, x, y)
@@ -162,16 +162,18 @@ def b08():
     return m.one(s, "PL-B08 Riser plate")
 
 
-def b09():
-    """column, one of four: a plain tube. All four must have the same length"""
-    return m.one(m.cyl(p.D_COL, -p.H_COL, 0) - m.cyl(p.BORE_COL, -99, 9), "PL-B09 Column")
+def spacer():
+    """PL-K28 bought hexagon spacer M6, on the axis of a column: stud up into PL-B01, thread at the foot"""
+    q, z = p.SPACER, -p.H_COL
+    s = m.hexa(q["af"], z, -p.H_WASH) + m.cyl(6, -p.H_WASH - 1, q["stud"] - p.H_WASH) - m.cyl(p.TAP["M6"], z - 1, z + q["deep"])
+    return s.chamfer(0.5, None, [e for e in s.edges() if abs(e.center().Z - q["stud"] + p.H_WASH) < 0.01])
 
 
 def shop():
     """the machined parts of the motor kit, lying flat with one corner at zero"""
     out = {}
-    for ref, s in (("b07", b07().rotate(bd.Axis.Y, -90)), ("b08", b08().rotate(bd.Axis.X, 180)), ("b09", b09())):
-        name, b = {"b07": "PL-B07 Motor plate", "b08": "PL-B08 Riser plate", "b09": "PL-B09 Column"}[ref], s.bounding_box()
+    for ref, s in (("b07", b07().rotate(bd.Axis.Y, -90)), ("b08", b08().rotate(bd.Axis.X, 180))):
+        name, b = {"b07": "PL-B07 Motor plate", "b08": "PL-B08 Riser plate"}[ref], s.bounding_box()
         out[ref] = bd.Pos(-b.min.X, -b.min.Y, -b.min.Z) * s
         out[ref].label = name
     return out
@@ -206,8 +208,9 @@ def assembly(lat=48.0, az=0.0):
     t = lambda s, name, col: add(s, name, col, "fixed")            # below the base: does not turn
     t(b08(), "PL-B08 Riser plate", "#8fb0d6")
     for i, (x, y) in enumerate(p.COL):
-        t(bd.Pos(x, y, 0) * b09(), f"PL-B09 Column {i + 1}", "#c9d6e2")
-        t(socket(6, p.L_COL, 10, 6, x, y, p.Z_HEAD + p.C_B08, (0, 0, 1), 5), f"PL-H49 Socket screw M6 x 45 column {i + 1}", ST)
+        t(bd.Pos(x, y, 0) * spacer(), f"PL-K28 Hexagon spacer M6 x 35 column {i + 1}", ST)
+        t(bd.Pos(x, y, 0) * m.ring(12, 6.4, -p.H_WASH, 0), f"PL-H11 Washer M6 column {i + 1}", ST)
+        t(bd.Pos(x, y, p.Z_HEAD + p.C_B08) * bd.Rot(180, 0, 0) * m.lowhead(6, p.L_FOOT, 10, 4), f"PL-H06 Low head screw M6 x 12 column {i + 1}", ST)
     t = lambda s, name, col: add(S * s, name, col, "alt")
     o, v = bd.Pos(p.DX_ALT, -V_ALT, W_FACE), -p.YK["v"]
     t(o * mo, "PL-K01 Altitude motor NEMA 17", D)

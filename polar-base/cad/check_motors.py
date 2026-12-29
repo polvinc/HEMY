@@ -13,7 +13,7 @@ import params as p
 from check_collision import THREADS, pairs
 
 ALL_THREADS = THREADS + [("PL-K19", "PL-B03"), ("PL-K22", "PL-B05"), ("PL-K07", "PL-K01"), ("PL-K26", "PL-K01"),
-                         ("PL-K03", "PL-H41"), ("PL-K03", "PL-H37"), ("PL-K03", "PL-K02"), ("PL-H49", "PL-B01"), ("PL-E08", "PL-B08")]
+                         ("PL-K03", "PL-H41"), ("PL-K03", "PL-H37"), ("PL-K03", "PL-K02"), ("PL-K28", "PL-B01"), ("PL-H06", "PL-K28"), ("PL-E08", "PL-B08")]
 
 FACE = {"HEMY v2.1": 87.0, "HEMY v2.0": 78.5}      # saddle face from the RA axis
 RA_END = 105                                       # deg to each side
@@ -54,11 +54,11 @@ if __name__ == "__main__":
     rod = next((float(q) for q in sys.argv[3:] if q[0].isdigit()), None) or p.rod_length(lat)
     base, mot = m.assembly(lat, az, mount=True, rod=rod), kit(lat, az, "nobox" not in sys.argv)
     bad, thr, gaps = pairs(mot + base, ALL_THREADS)
-    mine = ("PL-K01", "PL-K02", "PL-K21", "PL-B07", "PL-B08", "PL-B09", "PL-P17", "PL-P18")
+    mine = ("PL-K01", "PL-K02", "PL-K21", "PL-B07", "PL-B08", "PL-K28", "PL-P17", "PL-P18")
     ours = [(s, s.bounding_box()) for s, g in mot + base if s.label != "mount flange"]
     apart = lambda a, b: math.sqrt(sum(max(u - v, w - x, 0) ** 2 for u, v, w, x in ((a.min.X, b.max.X, b.min.X, a.max.X), (a.min.Y, b.max.Y, b.min.Y, a.max.Y), (a.min.Z, b.max.Z, b.min.Z, a.max.Z))))
     near = sorted((round(s.distance_to(q), 1), s.label, q.label) for i, (s, a) in enumerate(ours) for q, b in ours[i + 1:] if s.label.startswith(mine) and apart(a, b) < 6)
-    near = [q for q in near if q[0] > 0.05 and not (q[1][:6] in ("PL-K21", "PL-B07", "PL-B08", "PL-B09", "PL-P17", "PL-P18") and q[2][:6] in ("PL-K22", "PL-K26", "PL-K27", "PL-K25", "PL-K07", "PL-K18", "PL-K19", "PL-E08", "PL-E02", "PL-E10", "PL-E11", "PL-H49"))]
+    near = [q for q in near if q[0] > 0.05 and not (q[1][:6] in ("PL-K21", "PL-B07", "PL-B08", "PL-K28", "PL-P17", "PL-P18") and q[2][:6] in ("PL-K22", "PL-K26", "PL-K27", "PL-K25", "PL-K07", "PL-K18", "PL-K19", "PL-E08", "PL-E02", "PL-E10", "PL-E11", "PL-H06", "PL-H11"))]
     flange, low, far = zone(lat, az, [s for s, g in mot])
     print(f"lat {lat:g} az {az:g}, rod {rod:g}: {len(mot) + len(base) - 1} parts, {thr} threads and belts, {len(bad)} overlaps")
     for b in bad:

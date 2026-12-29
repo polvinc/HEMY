@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes the files of the order page: step/, stl/ (printed parts, lying as they are printed) and the complete base.
-The machined parts lie flat with one corner at zero, as they are sent to the shop. PL-B09 is needed four times. The two M5 threads of PL-B05 for the altitude motor are made at
+The machined parts lie flat with one corner at zero, as they are sent to the shop. The two M5 threads of PL-B05 for the altitude motor are made at
 home and are not in it. The complete base shows them.
     python export.py [b05 p04 complete ...]     then: python3 tools/step_names.py and python drawings.py"""
 import os

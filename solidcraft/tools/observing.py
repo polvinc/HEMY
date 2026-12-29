@@ -6,7 +6,7 @@ import copy, glob, json, os, subprocess, sys, tempfile
 W=sys.argv[1:]; sys.argv=[sys.argv[0],'v21base']; import assemble as A
 from concurrent.futures import ThreadPoolExecutor
 m=A.m; NAME='HEMY v2.1 with tripod and telescope - NOT BUILT'; LIB='parts/bought/Observing set'; OPEN=2.4; H='observing'; FOLDER='assemblies/'+NAME+'/'
-GROUND=['ZWO TC40 tripod','ZWO PE200 pier extension']; PIER=200.      # z = 0 on the top of the head: with the pier the tripod is this much lower
+GROUND=['ZWO TC40 tripod','ZWO PE200 pier extension']; PIER,RISE=200.,46.2      # z = 0 on the top of the head: with the pier the tripod is this much lower, and with the riser plate PL-B08 and its columns both are RISE lower
 TEL=['Sky-Watcher Esprit 100ED, with flattener','ZWO ASI2600MC Pro camera','Bar on top of the rings','StellarMate Pro','ZWO 30F4 guide scope with ASI120MM Mini','Dew heaters and temperature sensor','Cables of the telescope']
 file=lambda n:os.path.join(A.ROOT,LIB,m.codes.simple(n)+'.scprt')
 def make(n,D,tmp):
@@ -27,7 +27,7 @@ def make(n,D,tmp):
 def assembly(tmp):
     at=lambda z:[[1,0,0,0],[0,1,0,0],[0,0,1,z]]; L=copy.deepcopy(m.HAUT['v21base'][1]); old={q[0]:(A.path(q[1][0]) if len(q[1])==1 else A.line('v21base',q)) for q in L}; S=A.S
     FILES.update({'obs '+n:file(n) for n in GROUND+TEL})
-    S['obs_ground']=dict(file=FOLDER+'Tripod and pier extension',label='Tripod and pier extension',note='Only to see the room needed. Fixed. Pier extension on the tripod, the base on the pier',parts=[['obs '+n,n,[at(-PIER if 'tripod' in n else 0)]] for n in GROUND],vis=[],sub=[])
+    S['obs_ground']=dict(file=FOLDER+'Tripod and pier extension',label='Tripod and pier extension',note='Only to see the room needed. Fixed. Pier extension on the tripod, the riser plate of the base on the pier',parts=[['obs '+n,n,[at(-RISE-(PIER if 'tripod' in n else 0))]] for n in GROUND],vis=[],sub=[])
     S['obs_tel']=dict(file=FOLDER+'Telescope and its equipment',label='Telescope and its equipment',note='Only to see the room needed. Turns in DEC with the saddle',parts=[['obs '+n,n,[at(0)]] for n in TEL],vis=[],sub=[])
     c=S['v_clamps_75']=copy.deepcopy(S['v_clamps']); c.update(file=FOLDER+'v2.1 - clamps, knobs and stops, open for 75 mm',label=c['label']+', open for 75 mm',note=f'As "v2.1 - clamps, knobs and stops", but the two clamps, their knobs and their springs are {OPEN} mm further out, for a bar of 75 mm')
     for k,_,X in c['parts']:

@@ -268,28 +268,9 @@ def b08():
     return sh
 
 
-def b09():
-    s = K.b09()
-    r, z = p.D_COL / 2, -p.H_COL
-    sh = Sheet("B09", "Column", ALU, "A3", "2:1", FIN, notes=[
-        "Quantity: FOUR for one base. " + STEPN, EDGE,
-        f"Length {g(p.H_COL)} ± 0.1, but all four equal within 0.02: cut and face them in one setup, or in one stack. The base stands on the four together.",
-        "Both ends flat, and square to the bore within 0.02. Turned from a bar of 16: the outside may stay as drawn.",
-        f"Bore Ø{g(p.BORE_COL)} right through, plain: a long screw M6 passes. No thread."])
-    a = View(sh, s, "front", (90, 200), 2.0, "SECTION A-A", cut=("Y", 0, 1), label_at=(90, 246), taps={})
-    t = View(sh, s, "top", (190, 200), 2.0, "TOP VIEW", label_at=(190, 170), taps={})
-    t.plane("Y", 0, "A", (0, 1, 0), ext=2)
-    a.dim((r, 0, z), (r, 0, 0), "R", 0, check=False)
-    a.dim((-r, 0, 0), (r, 0, 0), "T", 0, pre="Ø", check=False)
-    t.note((p.BORE_COL / 2 * 0.707, p.BORE_COL / 2 * 0.707, 0), (22, 16), f"Ø{g(p.BORE_COL)}, through", check=False)
-    iso(sh, s, (320, 205), 2.0, (-1, -1.4, 0.9))
-    sh.write_notes(20, 118, 190)
-    return sh
-
-
 ALL = dict(B01=(b01, "PL-B01 Tripod plate"), B02=(b02, "PL-B02 Azimuth plate"), B03=(b03, "PL-B03 Cheek"), B04=(b04, "PL-B04 Tilt plate"),
            B05=(b05, "PL-B05 Yoke"), B06=(b06, "PL-B06 Altitude bar"),
-           B08=(b08, "PL-B08 Riser plate"), B09=(b09, "PL-B09 Column"))
+           B08=(b08, "PL-B08 Riser plate"))
 
 if __name__ == "__main__":
     OUT = os.environ.get("HEMY_DRAWINGS") or os.path.join(HERE, "..", "drawings")

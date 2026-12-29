@@ -332,7 +332,7 @@
 | **5** | Antenne Wi-Fi | C19 | 1 |
 | **6** | Câble d'antenne SMA vers U.FL | C16 | 1 |
 | **7** | Câble de l'antenne Wi-Fi |  | 1 |
-| **8** | Bouton poussoir APEM IRR1S422L0G |  | 1 |
+| **8** | Bouton poussoir E-Switch PVA6L |  | 1 |
 | **9** | Fils du bouton poussoir |  | 1 |
 
 1. Vissez l’évent à la main, avec son joint.

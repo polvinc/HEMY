@@ -40,7 +40,7 @@ RA brake SWB-003,in line,to P3,2,brake half: JST PALR-02VF,board half: JST PAP-0
 Wi-Fi module T-01 C3,header,ribbon to H2,8,"male header 2 x 4, 2.54","six wires soldered, sleeved",,28 AWG,yes
 Wi-Fi module T-01 C3,U.FL,antenna C19,1,U.FL,U.FL plug of the lead C16,,coax 1.13,yes
 rear plate SB-04,antenna,Wi-Fi stick C19,1,"SMA socket of the lead, Siretta ASMG010XD113S11, 100 mm","stick C19, plain SMA",,coax 1.13,yes
-rear plate SB-04,button,to J6,4,"APEM IRR1S422L0S, two lugs, two leads of the lamp","three wires soldered, sleeved",,26 AWG,yes
+rear plate SB-04,button,to J6,4,"E-Switch PVA6LRE21211, four solder lugs","three wires soldered, sleeved",,26 AWG,yes
 GPS antenna C17,lead,to JP1,1,lead of the antenna,U.FL plug,,coax 1.13,yes
 housing SB-13,inlet,12 V supply,2,Amass XT60E1-M,Amass XT60H-F,soldered,14 AWG,yes
 housing SB-13,base,Polar Base,4,"GX12-4 socket, male pins",GX12-4 plug,soldered,22 and 26 AWG,yes

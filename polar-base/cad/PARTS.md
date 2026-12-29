@@ -15,6 +15,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-B05 | 1 | Yoke | 69.4 × 46.5 × 18 |
 | PL-B06 | 1 | Altitude bar | 26 × 12 × 12 |
 | PL-B07 | 1 | Motor plate. Only with the motors | 110.6 × 94.4 × 4 |
+| PL-B08 | 1 | Riser plate, on the tripod. Only with the motors | 97 × 70 × 10 |
 
 ## Printed
 
@@ -22,8 +23,8 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 |---|---|---|---|
 | PL-P04 | 1 | Nut clip, holds the nut PL-H21 on the hub of the altitude wheel | base |
 | PL-P05 | 1 | Stop sleeve, 16.3 long | base, rod 111 |
-| PL-P17 | 1 | Electronics box, 119.8 × 43.7 × 25 | motors |
-| PL-P18 | 1 | Electronics lid | motors |
+| PL-P17 | 1 | Electronics cover, 124.5 × 92 × 25.6 | motors |
+| PL-P18 | 1 | Electronics drawer, carries the board, 121.8 × 58 × 21.9 | motors |
 
 ## Bought, base by hand
 
@@ -82,7 +83,10 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 | PL-K07 | 4 | Button screw M3 × 8 | azimuth motor on PL-B07 |
 | PL-K18 | 3 | Spacer M4, 8 × 3 | between PL-B07 and the west cheek |
 | PL-K19 | 3 | Button screw M4 × 16 | PL-B07 on the west cheek, 9 of thread |
-| PL-E01 | 1 | Board FYSETC ERB V2.0 | in PL-P17 |
-| PL-E02 | 1 | Round switch, hole of 6 | in PL-P17 |
-| PL-E08, PL-E09 | 2 | Button screw M4 × 10 with its nut | PL-P17 on PL-B07 |
-| PL-E10, PL-E11 | 1 | Countersunk screw M3 × 25 with its nut | PL-P18 on PL-P17 |
+| PL-K28 | 4 | Hexagon spacer M6 × 35, male-female, steel, 10 across flats, stud of 10 at most (Bricovis ENTH06/035MFZN) | columns between PL-B08 and PL-B01. All four equal within 0.05 |
+| PL-H06 | 4 more | Low head screw M6 × 12 | from below through PL-B08 into the foot of each PL-K28, 6.6 of thread |
+| PL-H11 | 4 more | Washer M6, 12 × 1.2 | between each PL-K28 and PL-B01: without it the stud comes out of the pad |
+| PL-E01 | 1 | Board FYSETC ERB V2.0 | in PL-P18 |
+| PL-E02 | 1 | Round switch, hole of 6 | in PL-P18 |
+| PL-E08 | 2 | Button screw M3 × 8 | PL-P17 on PL-B08 |
+| PL-E10, PL-E11 | 1 | Button screw M3 × 6 with its nut | PL-P18 in PL-P17 |
