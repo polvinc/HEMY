@@ -10,20 +10,20 @@
 
 ## Sur le trépied
 
-<img src="pictures/tripod.jpg" width="700" alt="La base sur un trépied : un pied vers le pôle, le boîtier électronique entre les deux autres pieds">
+<img src="pictures/tripod.jpg" width="700" alt="La base sur un trépied, vue de dessus : un pied au sud, sous les moteurs">
 
 Télescope démonté. La monture et la base restent ensemble. **Une deuxième personne les tient jusqu'au serrage de la vis :** elles peuvent basculer.
 
-1. **Un pied vers le nord,** du côté du pôle : le boîtier pend entre les deux autres. Un levier de blocage sur la tête va d'un autre côté : il toucherait le boîtier. Mettez la tête de niveau.
-2. Serrez la vis 3/8" **à la clé,** 12 N·m, 10 à 16 mm de prise. Ou bien, si votre trépied les a entre ses pieds, trois M6 : 5 N·m, 6 à 9 mm de prise, **jamais plus,** une vis plus longue soulève la plaque du haut.
+1. **Un pied vers le sud,** sous les moteurs, à l'opposé du pôle. Mettez la tête de niveau.
+2. Serrez la vis 3/8" **à la clé,** 12 N·m. Avec les moteurs, 10 à 12 mm de prise, **jamais plus :** une vis plus longue touche la carte. À la main : 10 à 16 mm. Ou bien, si votre trépied les a, trois M6 : 5 N·m, 6 à 9 mm de prise, jamais plus.
 3. Tracez un trait à cheval sur la plaque du bas et la tête : il montre si la base tourne. Attachez le câble de sécurité entre la monture et la tête.
 4. **Essai de basculement,** à chaque nouveau télescope. Une personne le tient, tourné sur le côté. L'autre le tire doucement vers l'extérieur, entre deux pieds, avec un peson. Un pied s'allège avant 3 kg ? Suspendez un poids sous le trépied.
 
-Sous une HEMY v2.0, un trépied avec un pied au nord bascule plus tôt : ne sautez jamais l'étape 4. Base à la main, sans boîtier : tournez plutôt vers le nord l'espace entre deux pieds.
+Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 46 mm plus haut.
 
 ## Première visée
 
-1. **Azimut au milieu :** les côtés des joues et de la plaque du bas sont alignés.
+1. **Azimut au milieu :** les côtés des deux plaques sous les joues, PL-B02 et PL-B01, sont alignés.
 2. **Altitude :** tournez la molette jusqu'à la bonne cote. Mesurez-la au pied à coulisse le long de la tige filetée, de l'écrou sous la barre PL-B06 jusqu'au métal de l'étrier PL-B05 ([vue en coupe](pictures/section.png) : *altitude bar* = barre, *yoke* = étrier).
 
    | Latitude | 31° | 33° | 35° | 38° | 40° | 43° | 45° | 48° | 50° | 55° | 60° |
@@ -41,7 +41,7 @@ Sous une HEMY v2.0, un trépied avec un pied au nord bascule plus tôt : ne saut
 
 ## À la main
 
-KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes. Avec les moteurs : interrupteur coupé, tournez doucement.
+KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes. Avec les moteurs : interrupteur coupé, tournez doucement. Le capot reste en place : la molette d'altitude est libre derrière lui, et une douille de 13 atteint la tête de la vis d'azimut par le trou rond du côté ouest.
 
 | Molette | Un tour | Une dent | Dans le sens horaire |
 |---|---|---|---|
@@ -53,7 +53,7 @@ KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes. Avec les moteurs 
 ## Avec les moteurs
 
 > [!CAUTION]
-> **Pas de fin de course : la base ne voit pas le trépied.** Gardez une main sur l'interrupteur du boîtier, votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
+> **Pas de fin de course : la base ne sait que ce que vous lui dites.** Gardez une main sur l'interrupteur, côté sud : c'est votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
 
 Le programme de la carte est en cours : cette partie servira quand il sera prêt. **D'abord, dites à la base où elle est,** KStars fermé, avec [hemy_base.py](firmware/tools/hemy_base.py), dans un terminal (il faut Python 3). NOM est le port USB de la base, `COM5` par exemple. Sous Windows, tapez une fois `python -m pip install pyserial` :
 
@@ -87,7 +87,15 @@ Mouvement isolé dans KStars : remplissez les deux axes, 10° au plus. Sinon, il
 
 ## Un gros tube
 
-Au-dessus de 50° de latitude, laissez **20 mm** entre le tube et la face de la platine : les moteurs, et le câble attaché comme à [l'étape 18](build.fr.md#18-le-boîtier-sous-les-moteurs), la dépassent de 15 mm au plus. Avec HEMY v2.0, **30 mm** partout. De jour, tournez doucement la monture des deux côtés et regardez.
+Le capot des moteurs dépasse un peu la face de la platine, de plus en plus vers le nord. Laissez cette place entre le tube et cette face :
+
+| Latitude | HEMY v2.1 | HEMY v2.0 |
+|---|---|---|
+| jusqu'à 48° | **10 mm** | **20 mm** |
+| de 48 à 57° | **20 mm** | **30 mm** |
+| au-dessus de 57° | **25 mm** | **35 mm** |
+
+5 mm de marge sont compris. La queue d'aronde et les colliers d'un télescope donnent souvent assez de place. Attachez le câble comme à [l'étape 21](build.fr.md#21-le-capot-sur-les-moteurs). De jour, tournez doucement la monture des deux côtés et regardez.
 
 ## Transport et entretien
 

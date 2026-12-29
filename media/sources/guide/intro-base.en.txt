@@ -2,7 +2,7 @@
 
 # Build the Polar Base
 
-18 steps. **By hand only? Do chapters A to C:** the base works. The motors, chapters D and E, can come now or next year. **With HEMY v2.1 and the motors, do chapter D before step 10:** the round plug goes on the mount while you can still reach it.
+21 steps. **With the motors: all of them, in this order. By hand only: chapters A, B and E,** and the base works. The motors can come next year: take the mount off again, then do chapters C to F.
 
 **How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. A number is a line of the table under the picture.
 
@@ -29,7 +29,7 @@ Never longer than this. The pictures show 48° and the rod of 100 mm.
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, two spanners 10, two spanners 13, a 13 socket with its extension, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 

@@ -72,7 +72,7 @@ Through one USB cable, the computer sees two devices: the mount and the Polar Ba
 
 Before a night of pictures, the RA axis must point exactly at the celestial pole, the point round which the sky seems to turn. The [Polar Base](../polar-base/README.md) sits between the tripod and the mount, and aims with two motors: KStars or N.I.N.A. takes pictures of the sky, then drives them. Springs hold the aim.
 
-It weighs 1.85 kg with its motors, and one short cable joins it to HEMY v2.1. The program of its board is in progress. You prefer another base? The mount also takes a Vixen plate under its foot.
+It weighs about 2.2 kg with its motors, and one short cable joins it to HEMY v2.1. The program of its board is in progress. You prefer another base? The mount also takes a Vixen plate under its foot.
 
 ## Where to begin
 

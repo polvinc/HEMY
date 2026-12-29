@@ -65,7 +65,7 @@ Question 3 uses StallGuard4, a function of the driver. It needs about 1300 steps
 
 ## The cable of the mount
 
-HEMY v2.1 feeds and drives the board through one cable: four wires, 5 mm thick at most, a GX12-4 plug on the side of the mount. Its path is about 0.4 m, by the south side: measure yours with a string. Leave a loop: the mount moves with the altitude.
+HEMY v2.1 feeds and drives the board through one cable: four wires, 5 mm thick at most, a GX12-4 plug on the side of the mount. Cut it at 0.44 m. It goes down on the east side, tied to the hood 128 mm from the round plug: this leaves the slack that the mount needs when it tilts.
 
 | Contact | From the mount | To |
 |---|---|---|
@@ -78,13 +78,12 @@ The same console answers on these two pins: 115200 baud, 3.3 V. **Before you con
 
 Under a HEMY v2.0, the 12 V come from the battery by a cable of their own, with its 3 A fuse close to the battery. Never take them from the mount or from the saddle.
 
-## In the box
+## In the drawer
 
-The box PL-P17 with its lid PL-P18 hangs under the two motors, on the motor plate PL-B07: two screws M4. It turns with the base. Only the lead of the altitude motor and the cable of the mount bend a little. Assembly: [build guide](../build.md).
+The board lies in the drawer PL-P18. It slides from the south into the cover PL-P17, on the riser plate PL-B08, between the four spacers. One screw holds it. It does not turn with the base: the three cables bend a little. Assembly: [build guide](../build.md).
 
-- **East wall:** USB-C.
-- **South wall,** from east to west: cable of the mount, main switch, altitude motor, azimuth motor. A small tie behind the wall holds each cable.
-- **Push the green plug in first:** there is no room for it later.
+- **South wall,** from east to west: USB-C, cable of the mount, altitude motor, azimuth motor. The main switch is above the two motor leads. Two small ties in the floor hold the cables.
+- **Measure first, then push the green plug in.**
 - Main switch off, cable of the mount plugged in: the light of the board must be dark. If it glows, current comes in through the data wires: stop there and [tell us](https://github.com/polvinc/HEMY/issues).
 
 **Measure before you print.** The board was drawn from the files of its maker. What you add is assumed:

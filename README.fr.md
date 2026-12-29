@@ -34,9 +34,9 @@
 
 ## La Polar Base
 
-<img src="polar-base/pictures/hero.jpg" width="100%" alt="La Polar Base : une petite base inclinable, deux moteurs côte à côte et un boîtier électronique plat dessous">
+<img src="polar-base/pictures/hero.jpg" width="100%" alt="La Polar Base : une petite base inclinable, un capot sur ses deux moteurs et l'électronique entre ses quatre entretoises">
 
-Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À la main, il faut de la patience. La [Polar Base](polar-base/README.fr.md) se place entre le trépied et la monture. L'ordinateur regarde les étoiles, et deux moteurs corrigent la visée. Des ressorts la gardent : rien à bloquer. Elle pèse 1,85 kg avec ses moteurs et se monte aussi sous une v2.0. Il lui faut une caméra et un ordinateur. Le programme de ses moteurs est en cours d'écriture ; en attendant, elle se règle à la main.
+Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À la main, il faut de la patience. La [Polar Base](polar-base/README.fr.md) se place entre le trépied et la monture. L'ordinateur regarde les étoiles, et deux moteurs corrigent la visée. Des ressorts la gardent : rien à bloquer. Elle pèse environ 2,2 kg avec ses moteurs et se monte aussi sous une v2.0. Il lui faut une caméra et un ordinateur. Le programme de ses moteurs est en cours d'écriture ; en attendant, elle se règle à la main.
 
 ## De la commande à la première étoile
 

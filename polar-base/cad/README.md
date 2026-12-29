@@ -14,11 +14,11 @@ All figures are calculated, none is measured. Before a telescope goes above peop
 |---|---|
 | [`PARTS.md`](PARTS.md) | every part: number, quantity, place |
 | `params.py` | every dimension, and how the base moves. Start here |
-| `model.py`, `motors.py`, `electronics_box.py` | the shapes: base, motors, box of the board |
+| `model.py`, `motors.py`, `electronics_box.py`, `hood.py` | the shapes: base, motors, drawer of the board, hood of the motors |
 | `export.py`, `drawings.py` | write `step/`, `stl/` and `drawings/` |
 | `check_design.py` | threads, springs, stops, metal round the holes |
 | `check_collision.py LAT AZ` | base alone: does any part touch another? |
-| `check_motors.py LAT AZ` | the same with motors and box, and that nothing hangs below the top of the tripod |
+| `check_motors.py LAT AZ` | the same with motors, hood and electronics, room to the telescope, and that nothing hangs below the top of the tripod |
 | `check_envelope.py LAT AZ [motors]` | room to the turning mount and to the flange of the Power kit |
 | `calc.py`, `calc_motors.py` | forces, torque of wheels and motors, accident |
 | `realistic.py` | play and stiffness of 20 000 bases, each with other clearances |
@@ -47,14 +47,14 @@ After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azim
 
 | Check | Result |
 |---|---|
-| Threads, springs, stops, edges, metal round every upright hole | all good |
+| Threads, springs, stops, edges, metal round every upright hole and every slot | all good |
 | Overlaps, base by hand: 30.5, 48 and 60.5°, azimuth at one end | none |
-| Overlaps, with motors, columns and box: 30.5, 48 and 60.5° | none |
+| Overlaps, with motors, hood, columns and electronics: 30.5, 48 and 60.5° | none |
 | Cover and drawer with board, plugs and cables | all good |
-| Parts beyond the face of the saddle, HEMY v2.1 | none at 30.5 and 48°, 13.6 mm at 60.5° |
-| The same, HEMY v2.0 | 3.8 mm at 30.5°, 6.6 at 48°, 22.1 at 60.5° |
+| Hood beyond the face of the saddle, HEMY v2.1 | 0.4 mm at 30.5°, 4.4 at 48°, 14.6 at 57°, 19.0 at 60.5° |
+| The same, HEMY v2.0 | 8.9 mm at 30.5°, 12.9 at 48°, 23.1 at 57°, 27.5 at 60.5° |
 | Lowest point, with motors and box | the riser plate, on the tripod: any head passes |
-| Mass | by hand 1.07 kg. With motors, columns and box 2.08 kg, plus the board and its cables. The base then stands 46.2 mm higher |
+| Mass | by hand 1.07 kg. With motors, columns, hood and printed box 2.14 kg, plus the board and its cables. The base then stands 46.2 mm higher |
 
 ### Loads
 

@@ -39,7 +39,7 @@ RA is the axis that follows the sky, DEC the one that chooses the target. A goto
 
 ## The Polar Base goes with you
 
-<img src="../polar-base/pictures/hero.jpg" width="600" alt="The Polar Base with its two motors and its electronics box">
+<img src="../polar-base/pictures/hero.jpg" width="600" alt="The Polar Base with the hood over its two motors">
 
 Under a v2.0, it replaces the Vixen plate. With the flange of the Power kit: about 1.6 times stiffer to the side. The same base goes under a v2.1.
 

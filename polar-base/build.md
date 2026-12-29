@@ -2,7 +2,7 @@
 
 # Build the Polar Base
 
-18 steps. **By hand only? Do chapters A to C:** the base works. The motors, chapters D and E, can come now or next year. **With HEMY v2.1 and the motors, do chapter D before step 10:** the round plug goes on the mount while you can still reach it.
+21 steps. **With the motors: all of them, in this order. By hand only: chapters A, B and E,** and the base works. The motors can come next year: take the mount off again, then do chapters C to F.
 
 **How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. A number is a line of the table under the picture.
 
@@ -29,7 +29,7 @@ Never longer than this. The pictures show 48° and the rod of 100 mm.
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, two spanners 10, two spanners 13, a 13 socket with its extension, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 
@@ -270,13 +270,213 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 
 **Check:** The yoke swings freely, without play.
 
-## C. The mount goes on. The base now works by hand
+## C. With motors: the electronics, on the bench
 
-Do the load test before this chapter. HEMY v2.1 with motors: then do chapter D, and come back here. The box stays on its cable: tie it to the mount until step 18.
+By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step asks for it. The steps suppose a lead that unplugs from the motor. Lead fixed to your motor? Test it on the table with its full length. Pass it through the wall, cut it and fit its plug in step 20, with the drawer beside the base.
 
-### 10. The tilt plate on the mount
+### 10. The board in its drawer
 
-<img src="build/10.jpg" width="760" alt="Step 10: The tilt plate on the mount">
+<img src="build/10.jpg" width="760" alt="Step 10: The board in its drawer">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Electronics drawer, printed | PL-P18 | 1 |
+| **2** | Nut M3 | PL-E11 | 1 |
+| **3** | Main switch | PL-E02 | 1 |
+| **4** | Board FYSETC ERB V2.0 | PL-E01 | 1 |
+| **5** | Self-tapping screw 3 × 6 |  | 3 |
+
+1. Nut into its slot, in the west side of the drawer, from above.
+2. Solder two wires of 10 cm to the main switch, heat-shrink on its terminals. Then into its hole, from inside.
+3. Board in, its USB-C socket toward the wall with the holes. Three self-tapping screws.
+
+*Screws: 3 × 3 × 6 self-tapping, for plastic: by hand, stop when it holds; never longer than 6 mm.*
+
+*Tools: screwdriver.*
+
+**Check:** Through the opening in the wall you see the USB-C socket, right in the middle.
+
+> [!WARNING]
+> No threadlocker on printed parts: it can crack them.
+
+### 11. Cables, and first test
+
+<img src="build/11.jpg" width="760" alt="Step 11: Cables, and first test">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Cable of the mount, 4 wires |  | 1 |
+| **2** | Lead of the altitude motor |  | 1 |
+| **3** | Lead of the azimuth motor |  | 1 |
+| **4** | Cable tie, 2.5 mm wide |  | 2 |
+| **5** | Green 12 V plug of the board |  | 1 |
+| **6** | Motor plug JST-XH, 4 contacts |  | 2 |
+| **7** | Two-contact plug for GPIO 4 and 5 |  | 1 |
+
+1. Cut the cables: mount 0.44 m, altitude 0.25 m, azimuth 0.22 m. Push them through the wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth.
+2. One tie on the mount cable, one round both motor leads, through the slots of the floor. Heads below, short ends cut.
+3. Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug.
+4. Measure, see below. Then green plug on the board.
+5. Motors on the table: first power-up.
+
+*Tools: screwdriver, multimeter.*
+
+**Check:** Pull each cable: it does not move. No wire stands more than 15 mm above the board: the cover would touch it.
+
+> [!WARNING]
+> The board has no protection against swapped wires. Before the green plug goes on it: 12 V on, switch ON, and you must read +12 V on `24V`, against `GND`. Then all off. Never plug or unplug a motor with the 12 V on: it kills the driver.
+
+## D. With motors: the motors, and the base on its spacers
+
+The motors come a little lower than the tripod plate: work with the south side over the edge of a table, until step 17.
+
+### 12. The altitude motor on its bracket
+
+<img src="build/12.jpg" width="760" alt="Step 12: The altitude motor on its bracket">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Motor NEMA 17 | PL-K01 | 1 |
+| **2** | L bracket for a NEMA 17 motor | PL-K21 | 1 |
+| **3** | Button screw M3 × 6 | PL-K26 | 4 |
+| **4** | GT2 pulley, 16 teeth | PL-K02 | 1 |
+
+1. Shaft up. Bracket on the motor, its foot away from you, the lead side of the motor on your right.
+2. Four small screws.
+3. Pulley, set screws toward the motor: its end stands 27.4 mm above the face of the motor.
+4. One set screw on the flat of the shaft. Tighten both.
+
+*Screws: 4 × M3 × 6 button: 0.6 N·m.*
+
+*Tools: hex key 2 mm, hex key 1.5 mm, caliper.*
+
+### 13. The altitude motor on the yoke
+
+<img src="build/13.jpg" width="760" alt="Step 13: The altitude motor on the yoke">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | Altitude motor (already assembled) | | 1 |
+| **1** | Spacer M5, 5 mm | PL-K25 | 2 |
+| **2** | Small washer M5, 9 × 1 | PL-K27 | 4 |
+| **3** | Button screw M5 × 16 | PL-K22 | 2 |
+
+1. Bring the motor up from below, bracket against the yoke, pulley inside the belt.
+2. Pull the motor to the south. From below, slide one spacer behind each hole.
+3. Each screw, with two small washers, through bracket and spacer, into the yoke.
+4. One full turn of the altitude wheel by hand: the belt stays tight, the wheel does not get hard.
+
+*Screws: 2 × M5 × 16 button: 3 N·m.*
+
+*Tools: hex key 3 mm, paint pen.*
+
+**Check:** Under a finger, the belt gives about 1 mm. Paint line across both screws.
+
+> [!WARNING]
+> Never forget the washers: the screws would hit the bottom of their holes.
+
+### 14. The azimuth motor on its plate
+
+<img src="build/14.jpg" width="760" alt="Step 14: The azimuth motor on its plate">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Motor NEMA 17 | PL-K01 | 1 |
+| **2** | GT2 pulley, 16 teeth | PL-K02 | 1 |
+| **3** | Motor plate | PL-B07 | 1 |
+| **4** | Button screw M3 × 8 | PL-K07 | 4 |
+
+1. Pulley with its set screws away from the motor, its outer end 24.5 mm from the motor face.
+2. One set screw on the flat of the shaft. Tighten both.
+3. Plate on the motor. The lead side of the motor looks away from the notch of the plate.
+4. Four screws through the slots, loose: the motor must slide.
+
+*Screws: 4 × M3 × 8 button: loose, tightened in the next step.*
+
+*Tools: hex key 1.5 mm, hex key 2 mm, caliper.*
+
+> [!WARNING]
+> Not like the altitude pulley: with its set screws toward the motor, this one would rub on it.
+
+### 15. The azimuth motor on the west cheek
+
+<img src="build/15.jpg" width="760" alt="Step 15: The azimuth motor on the west cheek">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | Azimuth motor (already assembled) | | 1 |
+| **1** | Spacer M4, 3 mm | PL-K18 | 3 |
+| **2** | Button screw M4 × 16 | PL-K19 | 3 |
+| **3** | Closed GT2 belt, 160 mm | PL-K03 | 1 |
+
+1. Grease holds the three spacers on the cheek.
+2. Plate 30 mm too high, 6 mm too far south: lower it on a slant, notch over the azimuth screw. Three screws.
+3. Motor pushed north. Belt on the wheel, then roll it over the edge of the pulley.
+4. Pull the motor south, 2.5 kg on the scale. Tighten its four screws.
+
+*Screws: 3 × M4 × 16 button: 1.5 N·m; 4 × M3 × 8 button, of the motor: 0.6 N·m.*
+
+*Tools: hex key 2.5 mm, hex key 2 mm, luggage scale, paint pen.*
+
+**Check:** Five times from stop to stop by hand: easy, and the belt stays in the middle of the pulley.
+
+> [!WARNING]
+> Straight down, the motor scrapes the altitude wheel: it comes north little by little. Screws never longer than 16 mm: they would come out inside the cheek.
+
+### 16. The cover on the riser plate
+
+<img src="build/16.jpg" width="760" alt="Step 16: The cover on the riser plate">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **1** | Riser plate | PL-B08 | 1 |
+| **2** | Electronics cover, printed | PL-P17 | 1 |
+| **3** | Button screw M3 × 8 | PL-E08 | 2 |
+
+1. Riser plate flat, its four counterbores below.
+2. Cover on it, open side toward you: this is the south.
+3. Two screws, one in each foot.
+
+*Screws: 2 × M3 × 8 button: snug, no threadlocker: the feet are plastic.*
+
+*Tools: hex key 2 mm.*
+
+**Check:** At the north, the wall with the name HEMY is level with the edge of the plate. If not, turn the plate by half a turn.
+
+> [!WARNING]
+> Do this now: once the spacers are in, no key reaches these two screws.
+
+### 17. The base on its four spacers
+
+<img src="build/17.jpg" width="760" alt="Step 17: The base on its four spacers">
+
+| | Part | Ref | Qty |
+|---|---|---|---|
+| **+** | Riser unit (already assembled) | | 1 |
+| **1** | Washer M6, 12 × 1.2 | PL-H11 | 4 |
+| **2** | Hexagon spacer M6 × 35 | PL-K28 | 4 |
+| **3** | Low head screw M6 × 12 | PL-H06 | 4 |
+
+1. Lay the base on its back, on something soft. A washer on the stud of each spacer, then screw it into the tripod plate.
+2. Riser plate over the four spacers, open side of the cover toward the motors.
+3. Four low head screws from below: by hand first, then crosswise.
+
+*Screws: 4 × M6 hexagon spacer: 5 N·m, medium threadlocker; 4 × M6 × 12 low head, 10.9: 5 N·m, medium threadlocker.*
+
+*Tools: spanner 10 mm, hex key 4 mm, torque wrench, caliper.*
+
+**Check:** Before you start: the four spacers are equal within 0.05 mm. After: the base stands flat on a table.
+
+> [!WARNING]
+> Never leave a washer out: the stud would come out on top and touch the azimuth plate.
+
+## E. The mount goes on
+
+Do the [load test](#checks-before-the-telescope) before this chapter. After it, the base works by hand.
+
+### 18. The tilt plate on the mount
+
+<img src="build/18.jpg" width="760" alt="Step 18: The tilt plate on the mount">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -295,11 +495,11 @@ Do the load test before this chapter. HEMY v2.1 with motors: then do chapter D, 
 **Check:** HEMY v2.1: all eight holes line up. Only six? Turn the plate by half a turn. HEMY v2.0: pivot end toward the bottom plate of the mount.
 
 > [!WARNING]
-> Never longer screws. HEMY v2.1 with motors: before this step, put the 3 A fuse in and screw the round plug of the base cable on the mount. Later, no finger reaches it.
+> Never longer screws. **HEMY v2.1 with motors: before this step,** put the 3 A fuse in and screw the round plug of the base cable on the mount. Later, no finger reaches it. Tie the drawer to the mount until step 20.
 
-### 11. The mount on the base
+### 19. The mount on the base
 
-<img src="build/11.jpg" width="760" alt="Step 11: The mount on the base">
+<img src="build/19.jpg" width="760" alt="Step 19: The mount on the base">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -323,187 +523,58 @@ Do the load test before this chapter. HEMY v2.1 with motors: then do chapter D, 
 > [!WARNING]
 > Fingers out: only 1 mm on each side of the plate. Wait 24 hours before the telescope goes on.
 
-## D. With motors: the electronics box, on the bench
+## F. With motors: the drawer and the hood
 
-HEMY v2.1: do this chapter before chapter C. 12 V off, except where a step asks for it. The steps suppose a lead that unplugs from the motor. Lead fixed to your motor? Do the first power-up with the motors on the table and their leads not tied, then steps 14 to 17. Then hold the box below the motors, leads cut to about 0.25 m with their JST plugs: tie them, plug them in, close the lid, push the box up.
+Telescope off, main switch OFF, tripod level. Everything goes in from the south.
 
-### 12. The board in its box
+### 20. The drawer under the motors
 
-<img src="build/12.jpg" width="760" alt="Step 12: The board in its box">
+<img src="build/20.jpg" width="760" alt="Step 20: The drawer under the motors">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **1** | Electronics box, printed | PL-P17 | 1 |
-| **2** | Nut M4 | PL-E09 | 2 |
-| **3** | Board FYSETC ERB V2.0 | PL-E01 | 1 |
-| **4** | Green 12 V plug of the board |  | 1 |
-| **5** | Cable of the mount, 4 wires |  | 1 |
-| **6** | Self-tapping screw 3 × 6 |  | 3 |
-| **7** | Main switch | PL-E02 | 1 |
+| **+** | Drawer (already assembled) | | 1 |
+| **1** | Button screw M3 × 6 | PL-E10 | 1 |
 
-1. Two nuts M4 into the thick wall: pull them in with a screw.
-2. Wire 1 of the mount cable to the main switch, then to `24V` of the green plug. Wire 2 to `GND`.
-3. Measure. Then push this plug on the board: in the box there is no room.
-4. Board in, three self-tapping screws. Switch into its hole, from inside.
+1. Main switch OFF. From the south, slide the drawer into its cover, cables toward you.
+2. One screw on the west side: it finds its nut in the drawer.
+3. Plug the lead of each motor in.
+4. Mount switched off: both wheels and DEC by hand, over the whole range.
 
-*Screws: 3 × 3 × 6 self-tapping, for plastic: by hand, stop when it holds; never longer than 6 mm.*
+*Screws: 1 × M3 × 6 button: snug, no threadlocker.*
 
-*Tools: screwdriver, hex key 2.5 mm, multimeter.*
+*Tools: hex key 2 mm.*
 
-**Check:** Through the opening in the end wall you see the USB-C socket, 18 mm inside, in the middle. Heat-shrink covers the terminals of the switch.
+**Check:** No lead pulls, none comes near a belt or a wheel.
 
 > [!WARNING]
-> The board has no protection against swapped wires. Before the green plug goes on it: 12 V on, switch ON, and you must read +12 V on `24V`, against `GND`. Then all off. No threadlocker on printed parts: it can crack them.
+> To take the board out later: main switch OFF, hood off, unplug both motors, one screw, and the drawer comes out.
 
-### 13. Cables, first test, lid
+### 21. The hood over the motors
 
-<img src="build/13.jpg" width="760" alt="Step 13: Cables, first test, lid">
+<img src="build/21.jpg" width="760" alt="Step 21: The hood over the motors">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **1** | Lead of the altitude motor |  | 1 |
-| **2** | Lead of the azimuth motor |  | 1 |
-| **3** | Cable tie, 2.5 mm wide |  | 3 |
-| **4** | Motor plug JST-XH, 4 contacts |  | 2 |
-| **5** | Two-contact plug for GPIO 4 and 5 |  | 1 |
-| **6** | Lid, printed | PL-P18 | 1 |
-| **7** | Nut M3 | PL-E11 | 1 |
-| **8** | Countersunk screw M3 × 25 | PL-E10 | 1 |
+| **1** | Motor hood, printed | PL-P19 | 1 |
+| **2** | Cable tie, 2.5 mm wide | PL-K31 | 1 |
+| **3** | Button screw M3 × 8 | PL-K29 | 2 |
+| **4** | Button screw M4 × 10 | PL-K30 | 1 |
 
-1. Cables into their notches. From the USB end: mount, altitude, azimuth.
-2. One tie on each, behind the wall, head away from the USB end, never on top.
-3. Connect as in the wiring table. No wire over the motor plugs: the lid would not close.
-4. Motors on the table: first power-up.
-5. Nut into the lid, hooks first, long screw from below.
+1. First thread the tie through the two slots of the east tongue, loop outside. Later, there is no room behind.
+2. Slide the hood on from the south. Push the end of the tongue out by a few millimetres: it must pass the nut of the cone screw.
+3. Two screws from the west, into the motor plate. One from the east, into the cheek.
+4. HEMY v2.1: mark the cable of the mount 128 mm from its round plug. Close the tie on this mark. The cable goes down along the east side.
+5. Mount on: RA with the direction buttons, slowly, over the whole range.
 
-*Screws: 1 × M3 × 25 countersunk: by hand, not hard.*
+*Screws: 2 × M3 × 8 button: snug, no threadlocker; 1 × M4 × 10 button: snug, no threadlocker.*
 
-*Tools: hex key 2 mm, screwdriver, multimeter.*
+*Tools: hex key 2 mm, hex key 2.5 mm.*
 
-**Check:** Pull each cable: it does not move.
+**Check:** Nothing rubs inside, from one end of both ranges to the other. The cable never gets tight.
 
 > [!WARNING]
-> Never plug or unplug a motor with the 12 V on: it kills the driver. The + and − were not measured in step 12? Take the green plug off the board and do it first.
-
-## E. With motors: motors and box on the base
-
-Telescope off, main switch OFF, a second person holds the mount. The box hangs 41 mm below the base: work on the tripod, or with the south side over the edge of a table. Look at your tripod first: its hinges and legs must leave this place free, on the south side.
-
-### 14. The altitude motor on its bracket
-
-<img src="build/14.jpg" width="760" alt="Step 14: The altitude motor on its bracket">
-
-| | Part | Ref | Qty |
-|---|---|---|---|
-| **1** | Motor NEMA 17 | PL-K01 | 1 |
-| **2** | L bracket for a NEMA 17 motor | PL-K21 | 1 |
-| **3** | Button screw M3 × 6 | PL-K26 | 4 |
-| **4** | GT2 pulley, 16 teeth | PL-K02 | 1 |
-
-1. Shaft up. Bracket on the motor, its foot away from you, the lead side of the motor on your right.
-2. Four small screws.
-3. Pulley, set screws toward the motor: its end stands 27.4 mm above the face of the motor.
-4. One set screw on the flat of the shaft. Tighten both.
-
-*Screws: 4 × M3 × 6 button: 0.6 N·m.*
-
-*Tools: hex key 2 mm, hex key 1.5 mm, caliper.*
-
-### 15. The altitude motor on the yoke
-
-<img src="build/15.jpg" width="760" alt="Step 15: The altitude motor on the yoke">
-
-| | Part | Ref | Qty |
-|---|---|---|---|
-| **+** | Altitude motor (already assembled) | | 1 |
-| **1** | Spacer M5, 5 mm | PL-K25 | 2 |
-| **2** | Small washer M5, 9 × 1 | PL-K27 | 4 |
-| **3** | Button screw M5 × 16 | PL-K22 | 2 |
-
-1. Bring the motor up from below, bracket against the yoke, pulley inside the belt.
-2. Pull the motor to the south. From below, slide one spacer behind each hole.
-3. Each screw, with two small washers, through bracket and spacer, into the yoke.
-4. One full turn of the altitude wheel by hand: the belt stays tight, the wheel does not get hard.
-
-*Screws: 2 × M5 × 16 button: 3 N·m.*
-
-*Tools: hex key 3 mm, paint pen.*
-
-**Check:** Under a finger, the belt gives about 1 mm. Paint line across both screws.
-
-> [!WARNING]
-> Never forget the washers: the screws would hit the bottom of their holes.
-
-### 16. The azimuth motor on its plate
-
-<img src="build/16.jpg" width="760" alt="Step 16: The azimuth motor on its plate">
-
-| | Part | Ref | Qty |
-|---|---|---|---|
-| **1** | Motor NEMA 17 | PL-K01 | 1 |
-| **2** | GT2 pulley, 16 teeth | PL-K02 | 1 |
-| **3** | Motor plate | PL-B07 | 1 |
-| **4** | Button screw M3 × 8 | PL-K07 | 4 |
-
-1. Pulley with its set screws away from the motor, its outer end 24.5 mm from the motor face.
-2. One set screw on the flat of the shaft. Tighten both.
-3. Plate on the motor. The lead side of the motor looks away from the notch of the plate.
-4. Four screws through the slots, loose: the motor must slide.
-
-*Screws: 4 × M3 × 8 button: loose, tightened in the next step.*
-
-*Tools: hex key 1.5 mm, hex key 2 mm, caliper.*
-
-> [!WARNING]
-> Not like the altitude pulley: with its set screws toward the motor, this one would rub on it.
-
-### 17. The azimuth motor on the west cheek
-
-<img src="build/17.jpg" width="760" alt="Step 17: The azimuth motor on the west cheek">
-
-| | Part | Ref | Qty |
-|---|---|---|---|
-| **+** | Azimuth motor (already assembled) | | 1 |
-| **1** | Spacer M4, 3 mm | PL-K18 | 3 |
-| **2** | Button screw M4 × 16 | PL-K19 | 3 |
-| **3** | Closed GT2 belt, 160 mm | PL-K03 | 1 |
-
-1. Grease holds the three spacers on the cheek.
-2. Plate 30 mm too high, 6 mm too far south: lower it on a slant, notch over the azimuth screw. Three screws.
-3. Motor pushed north. Belt on the wheel, then roll it over the edge of the pulley.
-4. Pull the motor south, 2.5 kg on the scale. Tighten its four screws.
-
-*Screws: 3 × M4 × 16 button: 1.5 N·m; 4 × M3 × 8 button, of the motor: 0.6 N·m.*
-
-*Tools: hex key 2.5 mm, hex key 2 mm, luggage scale, paint pen.*
-
-**Check:** Five times from stop to stop by hand: easy, and the belt stays in the middle of the pulley.
-
-> [!WARNING]
-> Straight down, the motor scrapes the altitude wheel: it comes north little by little. Screws never longer than 16 mm: they would come out inside the cheek.
-
-### 18. The box under the motors
-
-<img src="build/18.jpg" width="760" alt="Step 18: The box under the motors">
-
-| | Part | Ref | Qty |
-|---|---|---|---|
-| **+** | Box (already assembled) | | 1 |
-| **1** | Button screw M4 × 10 | PL-E08 | 2 |
-
-1. Main switch OFF. Box under the motors, cables to the south, thick wall against the motor plate. Two screws.
-2. Plug the lead of each motor in, one long tie round the motor.
-3. HEMY v2.1: mark the cable of the mount 140 mm from its round plug. At this mark, tie it to the body of the altitude motor, on the east face, just under the bracket. Not shorter: the mount tilts.
-4. Mount off: both wheels and DEC by hand, whole range. Mount on: RA with the direction buttons, slowly.
-
-*Screws: 2 × M4 × 10 button: snug, no threadlocker: the nuts sit in plastic.*
-
-*Tools: hex key 2.5 mm.*
-
-**Check:** No cable pulls, none comes near a belt, a wheel or the tripod.
-
-> [!WARNING]
-> Never turn RA by hand: its brake is closed without power. The mount moves with the altitude: that is why its cable must keep some slack.
+> Never turn RA by hand: its brake is closed without power. The mount moves with the altitude: tie the cable at 128 mm, not shorter.
 
 
 ## Settings

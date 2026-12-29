@@ -2,7 +2,7 @@
 
 # Construire la Polar Base
 
-18 étapes. **À la main seulement ? Faites les chapitres A à C :** la base marche. Les moteurs, chapitres D et E, peuvent venir maintenant ou l'an prochain. **Avec HEMY v2.1 et les moteurs, faites le chapitre D avant l'étape 10 :** la prise ronde se branche sur la monture tant que vous y avez accès.
+21 étapes. **Avec les moteurs : toutes, dans cet ordre. À la main seulement : les chapitres A, B et E,** et la base marche. Les moteurs peuvent venir l'an prochain : redéposez la monture, puis faites les chapitres C à F.
 
 **Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Un numéro renvoie à une ligne du tableau sous l'image.
 
@@ -29,7 +29,7 @@ Jamais plus long. Les images montrent 48° et la tige de 100 mm.
 <details>
 <summary><b>Outils et consommables</b></summary>
 
-Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, une douille de 13 et sa rallonge, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
 
 </details>
 

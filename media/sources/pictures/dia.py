@@ -40,7 +40,7 @@ def one_cable():
     d.save('hemy-v2.1/pictures/one-cable.svg')
 def base_wiring():
     d=S(1200,620); d.text(40,50,'Electronics of the Polar Base',26,INK,w=700)
-    d.box(440,110,330,400,'',(),'#1f5a3c','#1f5a3c'); d.text(605,150,'FYSETC ERB V2.0',21,'#fff','middle',700); d.text(605,174,'in the box PL-P17',15.5,'#d6e8dd','middle')
+    d.box(440,110,330,400,'',(),'#1f5a3c','#1f5a3c'); d.text(605,150,'FYSETC ERB V2.0',21,'#fff','middle',700); d.text(605,174,'in the drawer PL-P18',15.5,'#d6e8dd','middle')
     g=lambda x,y,w,t: d.box(x,y,w,42,t,(),'#2c7350','#2c7350','#fff',15.5,rx=8)
     g(452,200,146,'24V  (12 V here)'); g(452,252,146,'GND'); g(452,304,146,'GPIO 5'); g(452,356,146,'GPIO 4'); g(452,440,146,'USB-C'); g(616,226,142,'SELECTOR'); g(616,330,142,'GEAR')
     # motors

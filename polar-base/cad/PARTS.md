@@ -14,7 +14,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-B04 | 1 | Tilt plate | 99.5 × 69 × 14 |
 | PL-B05 | 1 | Yoke | 69.4 × 46.5 × 18 |
 | PL-B06 | 1 | Altitude bar | 26 × 12 × 12 |
-| PL-B07 | 1 | Motor plate. Only with the motors | 110.6 × 94.4 × 4 |
+| PL-B07 | 1 | Motor plate. Only with the motors | 111.5 × 60.9 × 4 |
 | PL-B08 | 1 | Riser plate, on the tripod. Only with the motors | 97 × 70 × 10 |
 
 ## Printed
@@ -25,6 +25,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-P05 | 1 | Stop sleeve, 16.3 long | base, rod 111 |
 | PL-P17 | 1 | Electronics cover, 124.5 × 92 × 25.6 | motors |
 | PL-P18 | 1 | Electronics drawer, carries the board, 121.8 × 58 × 21.9 | motors |
+| PL-P19 | 1 | Motor hood, over both motors, belts and pulleys, 126.9 × 122.5 × 82.4 | motors |
 
 ## Bought, base by hand
 
@@ -90,3 +91,6 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 | PL-E02 | 1 | Round switch, hole of 6 | in PL-P18 |
 | PL-E08 | 2 | Button screw M3 × 8 | PL-P17 on PL-B08 |
 | PL-E10, PL-E11 | 1 | Button screw M3 × 6 with its nut | PL-P18 in PL-P17 |
+| PL-K29 | 2 | Button screw M3 × 8 | PL-P19 on PL-B07, 4 of thread |
+| PL-K30 | 1 | Button screw M4 × 10 | PL-P19 on the east cheek, 5.1 of thread |
+| PL-K31 | 1 | Cable tie 2.5 | cable of the mount on the east tongue of PL-P19 |

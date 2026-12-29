@@ -11,7 +11,7 @@ You do not need this folder to build a mount. It is for looking inside, measurin
 | File | What it shows |
 |---|---|
 | `HEMY v2.1 - NOT BUILT.FCStd` | [HEMY v2.1](../hemy-v2.1/README.md) with its cables and its counterweight |
-| `HEMY v2.1 on the Polar Base - NOT BUILT.FCStd` | the same on the base, with motors |
+| `HEMY v2.1 on the Polar Base - NOT BUILT.FCStd` | the same on the base, with its motors and their hood |
 | `HEMY Polar Base - NOT BUILT.FCStd` | the [Polar Base](../polar-base/README.md) alone |
 | `HEMY v2.0 mount.FCStd` | the mount of 2025. **This one is built** |
 | `HEMY v2.0 mount with the kits - NOT BUILT.FCStd` | the same with the four [upgrades](../upgrades/README.md): Quiet, Power, Saddle, Homing |

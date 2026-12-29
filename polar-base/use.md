@@ -10,20 +10,20 @@
 
 ## On the tripod
 
-<img src="pictures/tripod.jpg" width="700" alt="The base on a tripod: one leg toward the pole, the electronics box between the two other legs">
+<img src="pictures/tripod.jpg" width="700" alt="The base on a tripod, seen from above: one leg to the south, under the motors">
 
 Telescope off. Mount and base stay together. **A second person holds them until the screw is tight:** they can tip over.
 
-1. **One leg to the north,** toward the pole: the box hangs between the two others. A lock lever on the head goes to another side: it would touch the box. Level the head.
-2. Tighten the 3/8" screw **with a key,** 12 N·m, 10 to 16 mm deep. Or, if your tripod has them between its legs, three M6: 5 N·m, 6 to 9 mm deep, **never more,** a longer one lifts the upper plate.
-3. Draw a line across lower plate and tripod head: it shows if the base turns. Tie the safety cable from mount to head.
+1. **One leg to the south,** under the motors, away from the pole. Level the head.
+2. Tighten the 3/8" screw **with a key,** 12 N·m. It goes 10 to 12 mm deep with the motors, **never more:** a longer one touches the board. By hand: 10 to 16 mm. Or, if your tripod has them, three M6: 5 N·m, 6 to 9 mm deep, never more.
+3. Draw a line across the lowest plate and the tripod head: it shows if the base turns. Tie the safety cable from mount to head.
 4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod.
 
-Under HEMY v2.0, a tripod with one leg to the north tips over sooner: never skip step 4. Base by hand, without the box: turn the gap between two legs to the north instead.
+Never skip step 4: with the motors, the mount stands 46 mm higher.
 
 ## First aim
 
-1. **Azimuth in its middle:** the sides of the cheeks and of the lower plate are flush.
+1. **Azimuth in its middle:** the sides of the two plates under the cheeks, PL-B02 and PL-B01, are flush.
 2. **Altitude:** turn the wheel until the gap is right. Measure it with a caliper along the threaded rod, from the nut under the bar PL-B06 to the metal of the yoke PL-B05 ([section view](pictures/section.png)).
 
    | Latitude | 31° | 33° | 35° | 38° | 40° | 43° | 45° | 48° | 50° | 55° | 60° |
@@ -41,7 +41,7 @@ Under HEMY v2.0, a tripod with one leg to the north tips over sooner: never skip
 
 ## By hand
 
-KStars or N.I.N.A. measures the error, you turn the wheels. With motors: main switch off, turn slowly.
+KStars or N.I.N.A. measures the error, you turn the wheels. With motors: main switch off, turn slowly. The hood stays on: the altitude wheel is free behind it, and a 13 mm socket reaches the head of the azimuth screw through the round hole on the west side.
 
 | Wheel | One turn | One tooth | Clockwise |
 |---|---|---|---|
@@ -53,7 +53,7 @@ KStars or N.I.N.A. measures the error, you turn the wheels. With motors: main sw
 ## With the motors
 
 > [!CAUTION]
-> **No end switches: the base does not see the tripod.** Keep a hand on the main switch of the box, the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
+> **No end switches: the base only knows what you tell it.** Keep a hand on the main switch, on the south side: it is the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
 
 The program of the board is in progress: this part is for the day when it is ready. **First, tell the base where it stands,** with KStars closed and [hemy_base.py](firmware/tools/hemy_base.py), in a terminal (needs Python 3). NAME is the USB port of the base, `COM5` for example. On Windows, type once `python -m pip install pyserial`:
 
@@ -87,7 +87,15 @@ Single moves in KStars: fill in both axes, 10° at most. Else it repeats the las
 
 ## A large telescope
 
-Above 50° of latitude, keep **20 mm** between the tube and the face of the saddle: the motors, and the cable tied as in [step 18](build.md#18-the-box-under-the-motors), come up to 15 mm beyond it. With HEMY v2.0, **30 mm** everywhere. By day, turn the mount slowly to both sides and look.
+The hood of the motors goes a little beyond the face of the saddle, more and more toward the north. Keep this room between the tube and that face:
+
+| Latitude | HEMY v2.1 | HEMY v2.0 |
+|---|---|---|
+| up to 48° | **10 mm** | **20 mm** |
+| 48 to 57° | **20 mm** | **30 mm** |
+| above 57° | **25 mm** | **35 mm** |
+
+5 mm of margin are counted in. The bar and the rings of a telescope often give enough. Tie the cable as in [step 21](build.md#21-the-hood-over-the-motors). By day, turn the mount slowly to both sides and look.
 
 ## Transport and care
 

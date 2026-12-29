@@ -1,11 +1,11 @@
 """meshes of the Polar Base for the guide: names = labels of the build123d model. base_mesh.py [lat]"""
 import sys, collections
 sys.path.insert(0, 'HEMY_REPO/polar-base/cad')
-import numpy as np, build123d as bd, model as m, motors as k, electronics_box as e
+import numpy as np, build123d as bd, model as m, motors as k, electronics_box as e, hood as h
 lat = float(sys.argv[1]) if len(sys.argv) > 1 else 48.
 P, T, K, N, C, np0 = [], [], [], [], [], 0
 def items():
-    for f in (m.assembly(lat, 0), k.assembly(lat, 0), e.assembly(lat, 0)):
+    for f in (m.assembly(lat, 0), k.assembly(lat, 0), e.assembly(lat, 0), h.assembly(lat, 0)):
         for x in f: yield x[0]
     for q, n in e.bought():
         if n in ('neck of the main switch', 'USB plug'): continue

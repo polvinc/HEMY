@@ -39,7 +39,7 @@ AD (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, DEC ce
 
 ## La Polar Base vous suivra
 
-<img src="../polar-base/pictures/hero.jpg" width="600" alt="La Polar Base, avec ses deux moteurs et son boîtier électronique">
+<img src="../polar-base/pictures/hero.jpg" width="600" alt="La Polar Base, avec le capot sur ses deux moteurs">
 
 Sous une v2.0, elle remplace la plaque Vixen. Avec la bride du kit Alimentation : environ 1,6 fois plus rigide de côté. La même base ira sous une v2.1.
 

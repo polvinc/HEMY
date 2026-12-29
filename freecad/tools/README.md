@@ -70,16 +70,16 @@ The positions and the formulas of `Settings` are in `monture.py`: `pose27`, `CAL
 
 ## After a change of the Polar Base
 
-Its dimensions are in `polar-base/cad/params.py`, `motors.py` and `electronics_box.py`, and the order files come from there. **FreeCAD does not read all of them by itself:** change `polar_base.py` too, and `pose27` and `CALCUL27` in `monture.py` if an axis moves. Then:
+Its dimensions are in `polar-base/cad/params.py`, `motors.py`, `electronics_box.py` and `hood.py`, and the order files come from there. **FreeCAD does not read all of them by itself:** change `polar_base.py` too, and `pose27` and `CALCUL27` in `monture.py` if an axis moves. Then:
 
 ```bash
 python3.12 polar_base_export.py /tmp/base                              # needs build123d 0.13.0
 REF=/tmp/base ./fc.sh $PWD/polar_base.py                               # says which part is not the same
-./fc.sh $PWD/polar_base_box.py                                         # electronics box and board
+./fc.sh $PWD/polar_base_box.py                                         # electronics: cover, drawer and board
 HEMY_BASE=/tmp/base ./fc.sh $PWD/polar_base_library.py
 ```
 
-Then the groups `q1` to `qm4`, the file `base`, the two files of HEMY v2.1, the colours and the licence, as above. Last, the check of the table.
+Then the groups `q1` to `qm5`, the file `base`, the two files of HEMY v2.1, the colours and the licence, as above. Last, the check of the table.
 
 ## Old numbers inside the scripts
 

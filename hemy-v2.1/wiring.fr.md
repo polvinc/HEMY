@@ -54,7 +54,7 @@ Du fil de cuivre, jamais d'aluminium cuivré. Pour le 12 V, le rouge est le +, l
 - Les moteurs et le frein ont un connecteur au milieu de leur câble. Côté carte, les fils vont dans un bornier à vis, avec des embouts sertis.
 - Les deux moteurs ont des connecteurs opposés : impossible de les échanger.
 - Les deux capteurs ont le même petit connecteur : **marquez les cordons AD et DEC.**
-- Le câble de la monture à la Polar Base est sur [sa page](../polar-base/build.fr.md) : 4 fils, 5 mm de diamètre au plus.
+- Le câble de la monture à la Polar Base est sur [sa page](../polar-base/build.fr.md) : 4 fils, 5 mm de diamètre au plus, 0,44 m de long.
 
 La plupart des connecteurs vont sur la [carte de liaison](boards/linkboard/README.md) (page en anglais). Références : [connectors-v2.1.csv](boards/linkboard/connectors-v2.1.csv).
 

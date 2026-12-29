@@ -40,7 +40,7 @@
 
 1. Faites l'[essai du frein](use.fr.md#lessai-du-frein) : l'étape 33 montre la barre et le peson. **Pas de télescope avant.**
 2. Puis l'[essai d'une heure](use.fr.md#lessai-dune-heure) de l'électronique.
-3. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 10 et 11.
+3. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 18 et 19.
 4. [Votre première nuit](use.fr.md#chaque-nuit).
 
 **Montrez-nous votre monture** sur [Discord](https://discord.gg/SYYkTSaXZt) : une photo, une masse, un couple qui n'allait pas. Le prochain constructeur vous dira merci.

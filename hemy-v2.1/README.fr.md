@@ -76,7 +76,7 @@ Par un seul câble USB, l'ordinateur voit deux appareils : la monture et la Pola
 
 Avant une nuit de photos, l'axe AD doit viser exactement le pôle céleste, le point autour duquel le ciel semble tourner. La [Polar Base](../polar-base/README.fr.md) se place entre le trépied et la monture, et vise avec deux moteurs : KStars ou N.I.N.A. photographie le ciel, puis les commande. Des ressorts gardent la visée.
 
-Elle pèse 1,85 kg avec ses moteurs, et un seul câble court la relie à HEMY v2.1. Le programme de sa carte est en cours d'écriture. Vous préférez une autre base ? La monture accepte aussi une queue d'aronde Vixen sous son pied.
+Elle pèse environ 2,2 kg avec ses moteurs, et un seul câble court la relie à HEMY v2.1. Le programme de sa carte est en cours d'écriture. Vous préférez une autre base ? La monture accepte aussi une queue d'aronde Vixen sous son pied.
 
 ## Par où commencer
 

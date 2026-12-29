@@ -52,7 +52,7 @@ Copper wire only. For the 12 V, red is + and black is ground. AWG is the size of
 - The motors and the brake have a plug in the middle of their cable. The lead on the board side ends in a screw terminal, with ferrules (small metal sleeves).
 - The two motors have opposite plugs: you cannot swap them.
 - The two sensors have the same small plug: **mark the leads RA and DEC.**
-- The cable from the mount to the Polar Base is on [its page](../polar-base/build.md): 4 wires, 5 mm thick at most.
+- The cable from the mount to the Polar Base is on [its page](../polar-base/build.md): 4 wires, 5 mm thick at most, 0.44 m long.
 
 Most plugs go to the [link board](boards/linkboard/README.md). References: [connectors-v2.1.csv](boards/linkboard/connectors-v2.1.csv).
 

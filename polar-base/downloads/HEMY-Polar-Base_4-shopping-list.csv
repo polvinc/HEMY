@@ -10,7 +10,7 @@ Bricovis,PL-H18,1,1,"Hexagon screw M8 × 90, class 8.8",DIN 933: thread over the
 Bricovis,PL-H19,1,1,"Hexagon screw M6 × 20, class 8.8",DIN 933,0.375 EUR,https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/
 Bricovis,PL-H44,2,2,"Shoulder screw, class 12.9","ISO 7379, shoulder 10 × 12, thread M8",1.55 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-a-epaulement-acier-12-9-noir-iso-7379-tchcepano/
 Bricovis,PL-H28,3,3,Socket screw M4 × 16,"DIN 912, stainless",0.259 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/
-Bricovis,"PL-H47, PL-K26",21,10,Button screw M3 × 6 · M,"ISO 7380, stainless. Four are for the altitude motor",0.04 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
+Bricovis,"PL-H47, PL-K26, PL-E10",21,11,Button screw M3 × 6 · M,"ISO 7380, stainless. Five are for the motors",0.04 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
 Bricovis,PL-H48,2,2,Button screw M4 × 10,"ISO 7380, stainless",0.233 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
 Bricovis,PL-H08,4,4,Thin nut M8,"DIN 439, 4 high",0.227 EUR,https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/
 Bricovis,PL-H21,1,1,Thin nut M6,"DIN 439, 3.2 high",0.111 EUR,https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/
@@ -21,10 +21,10 @@ Bricovis,PL-H12,21,12,Disc spring,"DIN 2093, 12.5 × 6.2 × 0.7. The shop writes
 Bricovis,PL-H25,2,2,Disc spring,"DIN 2093, 16 × 8.2 × 0.9",0.268 EUR,https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/
 Bricovis,PL-H45,2,2,Shim ring 10 × 16 × 1,DIN 988. Plain steel: a drop of oil,0.347 EUR,https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/
 Bricovis,PL-H04,3,3,"Large washer M6, 18 × 1.2","NFE 25513, series L",0.23 EUR,https://www.bricovis.fr/produit-rondelle-l-acier-zingue-blanc-nfe-25513-ronlzn/
-Bricovis,PL-H11,21,5,"Washer M6, 12 × 1.2 · M","NFE 25513, series Z",0.018 EUR,https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/
+Bricovis,PL-H11,21,9,"Washer M6, 12 × 1.2 · M","NFE 25513, series Z. Four are for the motors",0.018 EUR,https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/
 Bricovis,PL-H42,21,6,"Washer M3, 7 × 0.5",DIN 125 A,0.007 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/
 Bricovis,PL-H20,1,1,"Medium threadlocker, 5 ml · M",Loctite 243,9.93 EUR,https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/
-Vis Express,PL-H06,10,6,"Low head screw M6 × 12, class 10.9","DIN 7984, head 10 across and 4 high",1.014 EUR (27 Dec),https://www.vis-express.fr/vis-metaux-chc-btr-hexagonal-creux-filetage-total-classe-109-tete-basse-din-7984/31790-2465817-vis-metaux-chc-btr-cle-de-4-hc4-m6x12-filetage-total-classe-109-tete-basse-acier-brut.html
+Vis Express,PL-H06,10,10,"Low head screw M6 × 12, class 10.9","DIN 7984, head 10 across and 4 high. By hand: 6",1.014 EUR (27 Dec),https://www.vis-express.fr/vis-metaux-chc-btr-hexagonal-creux-filetage-total-classe-109-tete-basse-din-7984/31790-2465817-vis-metaux-chc-btr-cle-de-4-hc4-m6x12-filetage-total-classe-109-tete-basse-acier-brut.html
 Vis Express,PL-H14,1,1,"Threaded rod M6, 1 m, class 4.8",DIN 975. You saw it to 100 or 120 mm,1.62 EUR (27 Dec),https://www.vis-express.fr/tige-filetee-longueur-1-metre-classe-48-din-975-din-975vs3347vs0104/4225-2418618-tige-filetee-m6-longueur-1-metre-classe-48-acier-zingue.html
 Vis Express,-,1,1,Hand taps M6,set with a bottoming tap. For the altitude wheel,-,https://www.vis-express.fr/
 Vis Express,-,1,1,Hand taps M5,set with a bottoming tap. Only for the motors,-,https://www.vis-express.fr/
@@ -55,16 +55,14 @@ LCSC,-,20,1,"Socket strip 1 × 2, 8.5 high · M",22850102ANG1SYA02,0.0432 USD,ht
 LCSC,-,1,1,"Round plug GX12, 4 contacts · M","KH-GX12-4P, both halves",1.8334 USD,https://www.lcsc.com/product-detail/C18203262.html
 Bricovis,PL-K19,3,3,Button screw M4 × 16,ISO 7380,0.243 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
 Bricovis,PL-K22,2,2,Button screw M5 × 16,ISO 7380,0.288 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
-Bricovis,PL-K07,21,4,Button screw M3 × 8 · M,ISO 7380,0.044 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
-Bricovis,PL-E08,2,2,Button screw M4 × 10,ISO 7380,0.233 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
-Bricovis,PL-E09,2,2,Nut M4,DIN 934,0.113 EUR,https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/
-Bricovis,PL-E10,1,1,Countersunk screw M3 × 25,DIN 7991,0.249 EUR,https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-inox-a2-din-7991-tfhca2/
+Bricovis,"PL-K07, PL-E08, PL-K29",21,8,Button screw M3 × 8 · M,"ISO 7380. Azimuth motor 4, cover 2, hood 2",0.044 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
+Bricovis,PL-K30,1,1,"Button screw M4 × 10, for the hood",ISO 7380,0.233 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/
+Bricovis,PL-K28,4,4,"Hexagon spacer M6 × 35, male and female","zinc plated steel, 10 across flats, stud of 10",1.42 EUR,https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-acier-zingue-entmzn/
 Bricovis,PL-E11,1,1,Nut M3,DIN 934,0.107 EUR,https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/
 Bricovis,-,3,3,"Screw for plastic 3 × 6, for the board","WN 1412, never longer",0.464 EUR,https://www.bricovis.fr/produit-plastite-tcb-phillips-wn-1412-acier-zingue-blanc-pttcbzn/
 Bricovis,PL-K27,21,4,"Small washer M5, 9 across, 1 thick",DIN 433,0.012 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/
 Bricovis,PL-K25,21,10,Shim 5 × 10 × 1: five make one spacer,DIN 988,0.064 EUR,https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/
 Bricovis,PL-K18,21,9,Shim 4 × 8 × 1: three make one spacer,DIN 988,0.043 EUR,https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/
-Bricovis,-,21,3,Cable tie 2.5 × 98 · M,black nylon,0.028 EUR,https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/
-Bricovis,-,3,3,"Cable tie 3.6 × 290, round the motors",black nylon,0.431 EUR,https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/
+Bricovis,PL-K31,21,3,Cable tie 2.5 × 98 · M,"black nylon. Two in the drawer, one on the hood",0.028 EUR,https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/
 Local shop,-,1,1,"Heat-shrink tube, a set · M",2 to 6 mm,-,any shop
 Local shop,-,1,1,Drill,4.2 mm,-,any shop

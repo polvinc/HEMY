@@ -2,7 +2,7 @@
 
 # Construire la Polar Base
 
-18 étapes. **À la main seulement ? Faites les chapitres A à C :** la base marche. Les moteurs, chapitres D et E, peuvent venir maintenant ou l'an prochain. **Avec HEMY v2.1 et les moteurs, faites le chapitre D avant l'étape 10 :** la prise ronde se branche sur la monture tant que vous y avez accès.
+21 étapes. **Avec les moteurs : toutes, dans cet ordre. À la main seulement : les chapitres A, B et E,** et la base marche. Les moteurs peuvent venir l'an prochain : redéposez la monture, puis faites les chapitres C à F.
 
 **Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Un numéro renvoie à une ligne du tableau sous l'image.
 
@@ -29,7 +29,7 @@ Jamais plus long. Les images montrent 48° et la tige de 100 mm.
 <details>
 <summary><b>Outils et consommables</b></summary>
 
-Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, une douille de 13 et sa rallonge, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
 
 </details>
 
@@ -270,13 +270,213 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 **Vérifiez :** L’étrier bascule librement, sans jeu.
 
-## C. La monture se pose. La base marche déjà à la main
+## C. Avec moteurs : l’électronique, sur l’établi
 
-Faites l’essai de charge avant ce chapitre. HEMY v2.1 avec moteurs : faites ensuite le chapitre D, puis revenez ici. Le boîtier reste au bout de son câble : attachez-le à la monture jusqu’à l’étape 18.
+À la main ? Allez au [chapitre E](#e-la-monture-se-pose). 12 V coupé, sauf quand une étape le demande. Les étapes supposent un câble qui se débranche du moteur. Câble fixé au moteur ? Essayez-le sur la table dans toute sa longueur. Passez-le dans la paroi, coupez-le et posez son connecteur à l’étape 20, tiroir à côté de la base.
 
-### 10. Le plateau basculant sur la monture
+### 10. La carte dans son tiroir
 
-<img src="build/10.jpg" width="760" alt="Étape 10 : Le plateau basculant sur la monture">
+<img src="build/10.jpg" width="760" alt="Étape 10 : La carte dans son tiroir">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Tiroir électronique, imprimé | PL-P18 | 1 |
+| **2** | Écrou M3 | PL-E11 | 1 |
+| **3** | Interrupteur | PL-E02 | 1 |
+| **4** | Carte FYSETC ERB V2.0 | PL-E01 | 1 |
+| **5** | Vis autotaraudeuse 3 × 6 |  | 3 |
+
+1. L’écrou dans sa fente, dans le bord ouest du tiroir, par le dessus.
+2. Soudez deux fils de 10 cm à l’interrupteur, gaine thermo sur ses cosses. Puis dans son trou, par l’intérieur.
+3. La carte en place, prise USB-C vers la paroi percée. Trois vis autotaraudeuses.
+
+*Vis : 3 × 3 × 6 autotaraudeuse, pour plastique : à la main, sans forcer ; jamais plus longues que 6 mm.*
+
+*Outils : tournevis.*
+
+**Vérifiez :** Par l’ouverture de la paroi, vous voyez la prise USB-C, bien au milieu.
+
+> [!WARNING]
+> Pas de frein-filet sur les pièces imprimées : il peut les fendre.
+
+### 11. Les câbles et le premier essai
+
+<img src="build/11.jpg" width="760" alt="Étape 11 : Les câbles et le premier essai">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Câble de la monture, 4 fils |  | 1 |
+| **2** | Câble du moteur d’altitude |  | 1 |
+| **3** | Câble du moteur d’azimut |  | 1 |
+| **4** | Collier de câblage, 2,5 mm de large |  | 2 |
+| **5** | Connecteur vert 12 V de la carte |  | 1 |
+| **6** | Connecteur moteur JST-XH, 4 contacts |  | 2 |
+| **7** | Connecteur à deux contacts, pour GPIO 4 et 5 |  | 1 |
+
+1. Coupez les câbles : monture 0,44 m, altitude 0,25 m, azimut 0,22 m. Passez-les dans la paroi, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut.
+2. Un collier sur le câble de la monture, un autour des deux câbles moteur, dans les fentes du fond. Têtes dessous, bouts coupés.
+3. Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert.
+4. Mesurez, voir plus bas. Puis le connecteur vert sur la carte.
+5. Moteurs sur la table : première mise sous tension.
+
+*Outils : tournevis, multimètre.*
+
+**Vérifiez :** Tirez sur chaque câble : rien ne bouge. Aucun fil à plus de 15 mm au-dessus de la carte : le capot le toucherait.
+
+> [!WARNING]
+> La carte n’a aucune protection contre deux fils inversés. Avant d’enficher le connecteur vert : 12 V branché, interrupteur sur ON, vous devez lire +12 V sur `24V`, par rapport à `GND`. Puis coupez tout. Ne branchez ni ne débranchez jamais un moteur sous tension : cela détruit son pilote.
+
+## D. Avec moteurs : les moteurs, puis la base sur ses entretoises
+
+Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez côté sud au bord d’une table, jusqu’à l’étape 17.
+
+### 12. Le moteur d’altitude sur son équerre
+
+<img src="build/12.jpg" width="760" alt="Étape 12 : Le moteur d’altitude sur son équerre">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Moteur NEMA 17 | PL-K01 | 1 |
+| **2** | Équerre pour moteur NEMA 17 | PL-K21 | 1 |
+| **3** | Vis à tête bombée M3 × 6 | PL-K26 | 4 |
+| **4** | Poulie GT2, 16 dents | PL-K02 | 1 |
+
+1. Axe en haut. L’équerre sur le moteur, son talon à l’opposé de vous, le côté câble du moteur à votre droite.
+2. Quatre petites vis.
+3. La poulie, vis de blocage côté moteur : son bout est à 27,4 mm de la face du moteur.
+4. Une vis sur le méplat de l’axe. Serrez les deux.
+
+*Vis : 4 × M3 × 6 bombée : 0,6 N·m.*
+
+*Outils : clé Allen de 2, clé Allen de 1,5, pied à coulisse.*
+
+### 13. Le moteur d’altitude sur l’étrier
+
+<img src="build/13.jpg" width="760" alt="Étape 13 : Le moteur d’altitude sur l’étrier">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Moteur d'altitude (assemblage déjà fait) | | 1 |
+| **1** | Entretoise M5, 5 mm | PL-K25 | 2 |
+| **2** | Petite rondelle M5, 9 × 1 | PL-K27 | 4 |
+| **3** | Vis à tête bombée M5 × 16 | PL-K22 | 2 |
+
+1. Montez le moteur par-dessous, équerre contre l’étrier, la poulie dans la courroie.
+2. Tirez le moteur vers le sud. Par-dessous, glissez une entretoise derrière chaque trou.
+3. Chaque vis, avec deux petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.
+4. Un tour complet de la molette, à la main : la courroie reste tendue, sans point dur.
+
+*Vis : 2 × M5 × 16 bombée : 3 N·m.*
+
+*Outils : clé Allen de 3, marqueur peinture.*
+
+**Vérifiez :** Sous le doigt, la courroie cède d’environ 1 mm. Trait de peinture sur les deux vis.
+
+> [!WARNING]
+> N’oubliez pas les rondelles : sans elles, les vis talonnent au fond des trous.
+
+### 14. Le moteur d’azimut sur sa plaque
+
+<img src="build/14.jpg" width="760" alt="Étape 14 : Le moteur d’azimut sur sa plaque">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Moteur NEMA 17 | PL-K01 | 1 |
+| **2** | Poulie GT2, 16 dents | PL-K02 | 1 |
+| **3** | Plaque moteur | PL-B07 | 1 |
+| **4** | Vis à tête bombée M3 × 8 | PL-K07 | 4 |
+
+1. La poulie, vis de blocage à l’opposé du moteur, son bout extérieur à 24,5 mm de la face du moteur.
+2. Une vis sur le méplat de l’axe. Serrez les deux.
+3. La plaque sur le moteur. Le côté câble du moteur est à l’opposé de l’échancrure.
+4. Quatre vis dans les lumières, sans serrer : le moteur doit coulisser.
+
+*Vis : 4 × M3 × 8 bombée : sans serrer, on les serre à l’étape suivante.*
+
+*Outils : clé Allen de 1,5, clé Allen de 2, pied à coulisse.*
+
+> [!WARNING]
+> Pas comme la poulie d’altitude : vis de blocage côté moteur, celle-ci frotterait dessus.
+
+### 15. Le moteur d’azimut sur la joue ouest
+
+<img src="build/15.jpg" width="760" alt="Étape 15 : Le moteur d’azimut sur la joue ouest">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Moteur d'azimut (assemblage déjà fait) | | 1 |
+| **1** | Entretoise M4, 3 mm | PL-K18 | 3 |
+| **2** | Vis à tête bombée M4 × 16 | PL-K19 | 3 |
+| **3** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
+
+1. Un peu de graisse tient les trois entretoises sur la joue.
+2. La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.
+3. Moteur poussé au nord. Courroie sur la molette, puis faites-la monter sur la poulie.
+4. Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis.
+
+*Vis : 3 × M4 × 16 bombée : 1,5 N·m ; 4 × M3 × 8 bombée, du moteur : 0,6 N·m.*
+
+*Outils : clé Allen de 2,5, clé Allen de 2, peson, marqueur peinture.*
+
+**Vérifiez :** Cinq fois d’une butée à l’autre, à la main : c’est doux, et la courroie reste au milieu de la poulie.
+
+> [!WARNING]
+> Tout droit, le moteur racle la molette d’altitude : il revient au nord peu à peu. Jamais de vis de plus de 16 mm : elles sortiraient à l’intérieur de la joue.
+
+### 16. Le capot électronique sur la plaque rehausse
+
+<img src="build/16.jpg" width="760" alt="Étape 16 : Le capot électronique sur la plaque rehausse">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **1** | Plaque rehausse | PL-B08 | 1 |
+| **2** | Capot électronique, imprimé | PL-P17 | 1 |
+| **3** | Vis à tête bombée M3 × 8 | PL-E08 | 2 |
+
+1. La plaque rehausse à plat, ses quatre lamages dessous.
+2. Le capot dessus, côté ouvert vers vous : c’est le sud.
+3. Deux vis, une dans chaque patte.
+
+*Vis : 2 × M3 × 8 bombée : sans forcer ni frein-filet : les pattes sont en plastique.*
+
+*Outils : clé Allen de 2.*
+
+**Vérifiez :** Au nord, la paroi qui porte le nom HEMY affleure le bord de la plaque. Sinon, tournez la plaque d’un demi-tour.
+
+> [!WARNING]
+> À faire maintenant : une fois les entretoises en place, aucune clé n’atteint ces deux vis.
+
+### 17. La base sur ses quatre entretoises
+
+<img src="build/17.jpg" width="760" alt="Étape 17 : La base sur ses quatre entretoises">
+
+| | Pièce | Réf. | Qté |
+|---|---|---|---|
+| **+** | Plaque rehausse avec son capot (assemblage déjà fait) | | 1 |
+| **1** | Rondelle M6, 12 × 1,2 | PL-H11 | 4 |
+| **2** | Entretoise hexagonale M6 × 35 | PL-K28 | 4 |
+| **3** | Vis à tête basse M6 × 12 | PL-H06 | 4 |
+
+1. Couchez la base sur le dos, sur du mou. Une rondelle sur le goujon de chaque entretoise, puis vissez-la dans la plaque de trépied.
+2. La plaque rehausse sur les quatre entretoises, côté ouvert du capot vers les moteurs.
+3. Quatre vis à tête basse par-dessous : d’abord à la main, puis en croix.
+
+*Vis : 4 × Entretoise M6 : 5 N·m, frein-filet moyen ; 4 × M6 × 12 à tête basse, 10.9 : 5 N·m, frein-filet moyen.*
+
+*Outils : clé plate de 10, clé Allen de 4, clé dynamométrique, pied à coulisse.*
+
+**Vérifiez :** Avant de commencer : les quatre entretoises sont égales à 0,05 mm près. Après : la base est stable sur une table.
+
+> [!WARNING]
+> N’oubliez aucune rondelle : le goujon dépasserait dessus et toucherait le plateau d’azimut.
+
+## E. La monture se pose
+
+Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre. Après lui, la base marche à la main.
+
+### 18. Le plateau basculant sur la monture
+
+<img src="build/18.jpg" width="760" alt="Étape 18 : Le plateau basculant sur la monture">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -295,11 +495,11 @@ Faites l’essai de charge avant ce chapitre. HEMY v2.1 avec moteurs : faites en
 **Vérifiez :** HEMY v2.1 : les huit trous tombent en face. Six seulement ? Tournez le plateau d’un demi-tour. HEMY v2.0 : côté pivot vers la plaque inférieure de la monture.
 
 > [!WARNING]
-> Jamais de vis plus longues. HEMY v2.1 avec moteurs : avant cette étape, mettez le fusible de 3 A et vissez la fiche ronde du câble de la base sur la monture. Après, les doigts n’y passent plus.
+> Jamais de vis plus longues. **HEMY v2.1 avec moteurs : avant cette étape,** mettez le fusible de 3 A et vissez la fiche ronde du câble de la base sur la monture. Après, les doigts n’y passent plus. Attachez le tiroir à la monture jusqu’à l’étape 20.
 
-### 11. La monture sur la base
+### 19. La monture sur la base
 
-<img src="build/11.jpg" width="760" alt="Étape 11 : La monture sur la base">
+<img src="build/19.jpg" width="760" alt="Étape 19 : La monture sur la base">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -323,187 +523,58 @@ Faites l’essai de charge avant ce chapitre. HEMY v2.1 avec moteurs : faites en
 > [!WARNING]
 > Attention aux doigts : 1 mm de chaque côté du plateau. Attendez 24 heures avant de poser le télescope.
 
-## D. Avec moteurs : le boîtier électronique, sur l’établi
+## F. Avec moteurs : le tiroir et le capot
 
-HEMY v2.1 : faites ce chapitre avant le chapitre C. 12 V coupé, sauf quand une étape le demande. Les étapes supposent un câble qui se débranche du moteur. Câble fixé au moteur ? Faites la première mise sous tension moteurs sur la table, câbles pas encore attachés, puis les étapes 14 à 17. Tenez ensuite le boîtier sous les moteurs, câbles coupés à 0,25 m environ avec leur connecteur JST : attachez-les, branchez-les, fermez le couvercle, montez le boîtier.
+Télescope déposé, interrupteur sur OFF, trépied de niveau. Tout s’enfile par le sud.
 
-### 12. La carte dans son boîtier
+### 20. Le tiroir sous les moteurs
 
-<img src="build/12.jpg" width="760" alt="Étape 12 : La carte dans son boîtier">
+<img src="build/20.jpg" width="760" alt="Étape 20 : Le tiroir sous les moteurs">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **1** | Boîtier électronique, imprimé | PL-P17 | 1 |
-| **2** | Écrou M4 | PL-E09 | 2 |
-| **3** | Carte FYSETC ERB V2.0 | PL-E01 | 1 |
-| **4** | Connecteur vert 12 V de la carte |  | 1 |
-| **5** | Câble de la monture, 4 fils |  | 1 |
-| **6** | Vis autotaraudeuse 3 × 6 |  | 3 |
-| **7** | Interrupteur | PL-E02 | 1 |
+| **+** | Tiroir garni (assemblage déjà fait) | | 1 |
+| **1** | Vis à tête bombée M3 × 6 | PL-E10 | 1 |
 
-1. Deux écrous M4 dans la paroi épaisse : tirez-les avec une vis.
-2. Fil 1 du câble de la monture sur l’interrupteur, puis sur `24V` du connecteur vert. Fil 2 sur `GND`.
-3. Mesurez. Puis enfichez ce connecteur sur la carte : dans le boîtier, la place manque.
-4. La carte dans le boîtier, trois vis autotaraudeuses. L’interrupteur dans son trou, par l’intérieur.
+1. Interrupteur sur OFF. Par le sud, glissez le tiroir dans son capot, câbles vers vous.
+2. Une vis côté ouest : elle trouve son écrou dans le tiroir.
+3. Branchez le câble de chaque moteur.
+4. Monture éteinte : les deux molettes et DEC à la main, sur toute la course.
 
-*Vis : 3 × 3 × 6 autotaraudeuse, pour plastique : à la main, sans forcer ; jamais plus longues que 6 mm.*
+*Vis : 1 × M3 × 6 bombée : sans forcer ni frein-filet.*
 
-*Outils : tournevis, clé Allen de 2,5, multimètre.*
+*Outils : clé Allen de 2.*
 
-**Vérifiez :** Par l’ouverture du bout, vous voyez la prise USB-C, 18 mm à l’intérieur, bien au milieu. De la gaine thermo couvre les cosses de l’interrupteur.
+**Vérifiez :** Aucun câble ne tire, ni ne s’approche d’une courroie ou d’une molette.
 
 > [!WARNING]
-> La carte n’a aucune protection contre deux fils inversés. Avant d’enficher le connecteur vert : 12 V branché, interrupteur sur ON, vous devez lire +12 V sur `24V`, par rapport à `GND`. Puis coupez tout. Pas de frein-filet sur les pièces imprimées : il peut les fendre.
+> Pour ressortir la carte un jour : interrupteur sur OFF, capot déposé, moteurs débranchés, une vis, et le tiroir sort.
 
-### 13. Les câbles, le premier essai, le couvercle
+### 21. Le capot sur les moteurs
 
-<img src="build/13.jpg" width="760" alt="Étape 13 : Les câbles, le premier essai, le couvercle">
+<img src="build/21.jpg" width="760" alt="Étape 21 : Le capot sur les moteurs">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **1** | Câble du moteur d’altitude |  | 1 |
-| **2** | Câble du moteur d’azimut |  | 1 |
-| **3** | Collier de câblage, 2,5 mm de large |  | 3 |
-| **4** | Connecteur moteur JST-XH, 4 contacts |  | 2 |
-| **5** | Connecteur à deux contacts, pour GPIO 4 et 5 |  | 1 |
-| **6** | Couvercle, imprimé | PL-P18 | 1 |
-| **7** | Écrou M3 | PL-E11 | 1 |
-| **8** | Vis à tête fraisée M3 × 25 | PL-E10 | 1 |
+| **1** | Capot des moteurs, imprimé | PL-P19 | 1 |
+| **2** | Collier de câblage, 2,5 mm de large | PL-K31 | 1 |
+| **3** | Vis à tête bombée M3 × 8 | PL-K29 | 2 |
+| **4** | Vis à tête bombée M4 × 10 | PL-K30 | 1 |
 
-1. Les câbles dans leurs encoches. Depuis le côté USB : monture, altitude, azimut.
-2. Un collier sur chacun, derrière la paroi, tête à l’opposé de l’USB, jamais dessus.
-3. Branchez selon le tableau de câblage. Aucun fil par-dessus les connecteurs des moteurs : le couvercle ne fermerait pas.
-4. Moteurs sur la table : première mise sous tension.
-5. Écrou dans le couvercle, crochets d’abord, vis par-dessous.
+1. Passez d’abord le collier dans les deux fentes de la languette est, boucle dehors. Après, la place manque derrière.
+2. Glissez le capot par le sud. Écartez le bout de la languette de quelques millimètres : il doit passer l’écrou de la vis conique.
+3. Deux vis par l’ouest, dans la plaque moteur. Une par l’est, dans la joue.
+4. HEMY v2.1 : marquez le câble de la monture à 128 mm de sa prise ronde. Serrez le collier sur ce repère. Le câble descend le long du côté est.
+5. Monture allumée : AD aux boutons de direction, lentement, sur toute la course.
 
-*Vis : 1 × M3 × 25 fraisée : à la main, sans forcer.*
+*Vis : 2 × M3 × 8 bombée : sans forcer ni frein-filet ; 1 × M4 × 10 bombée : sans forcer ni frein-filet.*
 
-*Outils : clé Allen de 2, tournevis, multimètre.*
+*Outils : clé Allen de 2, clé Allen de 2,5.*
 
-**Vérifiez :** Tirez sur chaque câble : rien ne bouge.
+**Vérifiez :** Rien ne frotte à l’intérieur, d’un bout à l’autre des deux courses. Le câble ne se tend jamais.
 
 > [!WARNING]
-> Ne branchez ni ne débranchez jamais un moteur sous tension : cela détruit son pilote. Le + et le − n’ont pas été mesurés à l’étape 12 ? Retirez le connecteur vert de la carte et faites-le d’abord.
-
-## E. Avec moteurs : les moteurs et le boîtier sur la base
-
-Télescope déposé, interrupteur sur OFF, une deuxième personne tient la monture. Le boîtier descend 41 mm sous la base : travaillez sur le trépied, ou côté sud au bord d’une table. Regardez d’abord votre trépied : ses charnières et ses pieds doivent laisser cette place libre, côté sud.
-
-### 14. Le moteur d’altitude sur son équerre
-
-<img src="build/14.jpg" width="760" alt="Étape 14 : Le moteur d’altitude sur son équerre">
-
-| | Pièce | Réf. | Qté |
-|---|---|---|---|
-| **1** | Moteur NEMA 17 | PL-K01 | 1 |
-| **2** | Équerre pour moteur NEMA 17 | PL-K21 | 1 |
-| **3** | Vis à tête bombée M3 × 6 | PL-K26 | 4 |
-| **4** | Poulie GT2, 16 dents | PL-K02 | 1 |
-
-1. Axe en haut. L’équerre sur le moteur, son talon à l’opposé de vous, le côté câble du moteur à votre droite.
-2. Quatre petites vis.
-3. La poulie, vis de blocage côté moteur : son bout est à 27,4 mm de la face du moteur.
-4. Une vis sur le méplat de l’axe. Serrez les deux.
-
-*Vis : 4 × M3 × 6 bombée : 0,6 N·m.*
-
-*Outils : clé Allen de 2, clé Allen de 1,5, pied à coulisse.*
-
-### 15. Le moteur d’altitude sur l’étrier
-
-<img src="build/15.jpg" width="760" alt="Étape 15 : Le moteur d’altitude sur l’étrier">
-
-| | Pièce | Réf. | Qté |
-|---|---|---|---|
-| **+** | Moteur d'altitude (assemblage déjà fait) | | 1 |
-| **1** | Entretoise M5, 5 mm | PL-K25 | 2 |
-| **2** | Petite rondelle M5, 9 × 1 | PL-K27 | 4 |
-| **3** | Vis à tête bombée M5 × 16 | PL-K22 | 2 |
-
-1. Montez le moteur par-dessous, équerre contre l’étrier, la poulie dans la courroie.
-2. Tirez le moteur vers le sud. Par-dessous, glissez une entretoise derrière chaque trou.
-3. Chaque vis, avec deux petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.
-4. Un tour complet de la molette, à la main : la courroie reste tendue, sans point dur.
-
-*Vis : 2 × M5 × 16 bombée : 3 N·m.*
-
-*Outils : clé Allen de 3, marqueur peinture.*
-
-**Vérifiez :** Sous le doigt, la courroie cède d’environ 1 mm. Trait de peinture sur les deux vis.
-
-> [!WARNING]
-> N’oubliez pas les rondelles : sans elles, les vis talonnent au fond des trous.
-
-### 16. Le moteur d’azimut sur sa plaque
-
-<img src="build/16.jpg" width="760" alt="Étape 16 : Le moteur d’azimut sur sa plaque">
-
-| | Pièce | Réf. | Qté |
-|---|---|---|---|
-| **1** | Moteur NEMA 17 | PL-K01 | 1 |
-| **2** | Poulie GT2, 16 dents | PL-K02 | 1 |
-| **3** | Plaque moteur | PL-B07 | 1 |
-| **4** | Vis à tête bombée M3 × 8 | PL-K07 | 4 |
-
-1. La poulie, vis de blocage à l’opposé du moteur, son bout extérieur à 24,5 mm de la face du moteur.
-2. Une vis sur le méplat de l’axe. Serrez les deux.
-3. La plaque sur le moteur. Le côté câble du moteur est à l’opposé de l’échancrure.
-4. Quatre vis dans les lumières, sans serrer : le moteur doit coulisser.
-
-*Vis : 4 × M3 × 8 bombée : sans serrer, on les serre à l’étape suivante.*
-
-*Outils : clé Allen de 1,5, clé Allen de 2, pied à coulisse.*
-
-> [!WARNING]
-> Pas comme la poulie d’altitude : vis de blocage côté moteur, celle-ci frotterait dessus.
-
-### 17. Le moteur d’azimut sur la joue ouest
-
-<img src="build/17.jpg" width="760" alt="Étape 17 : Le moteur d’azimut sur la joue ouest">
-
-| | Pièce | Réf. | Qté |
-|---|---|---|---|
-| **+** | Moteur d'azimut (assemblage déjà fait) | | 1 |
-| **1** | Entretoise M4, 3 mm | PL-K18 | 3 |
-| **2** | Vis à tête bombée M4 × 16 | PL-K19 | 3 |
-| **3** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
-
-1. Un peu de graisse tient les trois entretoises sur la joue.
-2. La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.
-3. Moteur poussé au nord. Courroie sur la molette, puis faites-la monter sur la poulie.
-4. Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis.
-
-*Vis : 3 × M4 × 16 bombée : 1,5 N·m ; 4 × M3 × 8 bombée, du moteur : 0,6 N·m.*
-
-*Outils : clé Allen de 2,5, clé Allen de 2, peson, marqueur peinture.*
-
-**Vérifiez :** Cinq fois d’une butée à l’autre, à la main : c’est doux, et la courroie reste au milieu de la poulie.
-
-> [!WARNING]
-> Tout droit, le moteur racle la molette d’altitude : il revient au nord peu à peu. Jamais de vis de plus de 16 mm : elles sortiraient à l’intérieur de la joue.
-
-### 18. Le boîtier sous les moteurs
-
-<img src="build/18.jpg" width="760" alt="Étape 18 : Le boîtier sous les moteurs">
-
-| | Pièce | Réf. | Qté |
-|---|---|---|---|
-| **+** | Boîtier électronique (assemblage déjà fait) | | 1 |
-| **1** | Vis à tête bombée M4 × 10 | PL-E08 | 2 |
-
-1. Interrupteur sur OFF. Le boîtier sous les moteurs, câbles au sud, paroi épaisse contre la plaque moteur. Deux vis.
-2. Branchez le câble de chaque moteur, un collier long autour du moteur.
-3. HEMY v2.1 : marquez le câble de la monture à 140 mm de sa prise ronde. À ce repère, attachez-le au corps du moteur d’altitude, face est, juste sous l’équerre. Pas plus court : la monture s’incline.
-4. Monture éteinte : les deux molettes et DEC à la main, toute la course. Allumée : AD aux boutons de direction, lentement.
-
-*Vis : 2 × M4 × 10 bombée : sans forcer ni frein-filet : les écrous sont dans du plastique.*
-
-*Outils : clé Allen de 2,5.*
-
-**Vérifiez :** Aucun câble ne tire, ni ne s’approche d’une courroie, d’une molette ou du trépied.
-
-> [!WARNING]
-> Ne tournez jamais AD (RA en anglais) à la main : sans courant, son frein est serré. La monture bouge avec l’altitude : son câble doit garder du mou.
+> Ne tournez jamais AD (RA en anglais) à la main : sans courant, son frein est serré. La monture bouge avec l’altitude : attachez le câble à 128 mm, pas plus court.
 
 
 ## Les réglages

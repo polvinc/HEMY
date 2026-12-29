@@ -40,7 +40,7 @@
 
 1. Do the [brake test](use.md#the-brake-test): step 33 shows the bar and the scale. **No telescope before it.**
 2. Then the [one-hour test](use.md#the-one-hour-test) of the electronics.
-3. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 10 and 11.
+3. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 18 and 19.
 4. [Your first night](use.md#every-night).
 
 **Show us your mount** on [Discord](https://discord.gg/SYYkTSaXZt): a photo, a weight, a torque that was wrong. The next builder will thank you.
