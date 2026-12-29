@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HEMY Polar Base Light: the finite element study of cad/README.md, to do it again.
+"""HEMY Polar Base: the finite element study of cad/README.md, to do it again.
 
     python fe_study.py make 48 m5 DIR          # writes DIR/fe_48_m5.step and one study for each load: alt, side, twist, weight
     cd DIR && cad step solve fe_48_m5.step --study st_48_m5_alt.json --out out_48_m5_alt        # CalculiX, about half a minute

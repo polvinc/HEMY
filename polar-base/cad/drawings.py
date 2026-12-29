@@ -195,8 +195,8 @@ def b05():
         STEPN, EDGE, POS, "Zero of all positions: on the line of the two cone seats, middle of the length and of the width.", SEATN,
         f"Window {g(p.WIN)} ± 0.15 high. A needle bearing runs on its lower and on its upper face: flat, and parallel within 0.1.",
         f"Hole Ø{g(d)} in the floor, on one line with the hole Ø{g(p.D_PLAIN)} above. No threads in this part.",
-        HOME + f"two threads M5 × 0.8 from the south face, only for the altitude motor: on X ±{g(p.YOKE_M5['x'])}, {g(-p.YOKE_M5['w'])} below the line of the seats, drill Ø{g(p.TAP['M5'])}, "
-        f"{g(p.YOKE_M5['l'])} deep. Mark them through the holes of the real bracket."])
+        HOME + f"two threads M5 × 0.8 from the south face, only for the altitude motor: on X {g(p.YOKE_M5['x'][0])} and {g(p.YOKE_M5['x'][1])} toward the east, {g(-p.YOKE_M5['w'])} below the line of the seats, drill Ø{g(p.TAP['M5'])}, "
+        f"{g(p.YOKE_M5['l'])} deep, never more than 7. Mark them through the holes of the real bracket."])
     a = View(sh, s, "front", (80, 215), 1.0, "FRONT VIEW", taps={}, label_at=(80, 270), first=14.0)
     t = View(sh, s, "top", (80, 158), 1.0, "TOP VIEW", taps={}, label_at=(80, 143))
     e = View(sh, s, "east", (205, 215), 1.0, "SIDE VIEW", taps={}, label_at=(205, 270))

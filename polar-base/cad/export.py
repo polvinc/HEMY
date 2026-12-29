@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
-"""Writes the files of the order page: step/, stl/ (printed parts, lying as they are printed) and the two complete bases.
-The six machined parts lie flat with one corner at zero, as they are sent to the shop. The two M5 threads of PL-B05 for the altitude motor are made at
-home and are not in them. The complete bases show them.
+"""Writes the files of the order page: step/, stl/ (printed parts, lying as they are printed) and the complete base.
+The seven machined parts lie flat with one corner at zero, as they are sent to the shop. The two M5 threads of PL-B05 for the altitude motor are made at
+home and are not in it. The complete base shows them.
     python export.py [b05 p04 complete ...]     then: python3 tools/step_names.py and python drawings.py"""
 import os
 import sys
 
 import build123d as bd
 
-import controller_box as box
+import electronics_box as box
 import model as m
 import motors as k
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PRINTED = {**{n: f for n, f in m.PARTS.items() if n[0] == "p"}, "p13": box.p13, "p14": box.p14}
+PRINTED = {**{n: f for n, f in m.PARTS.items() if n[0] == "p"}, "p17": box.p17, "p18": box.p18}
 LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0)}      # how a printed part lies on the bed of the printer, if not as it is drawn
 
 if __name__ == "__main__":
     for d in ("step", "stl"):
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
-    shop, asked = m.shop(), sys.argv[1:] or [*m.shop(), *PRINTED, "complete"]
+    flat = k.b07().rotate(bd.Axis.Y, -90)
+    b = flat.bounding_box()
+    flat = bd.Pos(-b.min.X, -b.min.Y, -b.min.Z) * flat
+    flat.label = "PL-B07 Motor plate"
+    shop, asked = {**m.shop(), "b07": flat}, sys.argv[1:] or [*m.shop(), "b07", *PRINTED, "complete"]
     for ref in asked:
         if ref == "complete":
             continue
@@ -36,8 +40,8 @@ if __name__ == "__main__":
         print(name)
     if "complete" in asked:
         m.TEETH = False      # plain cylinders in place of the teeth: a file five times smaller
-        for name, motors in (("HEMY Polar Base Light complete at 48 deg", False), ("HEMY Polar Base Light with motors complete at 48 deg", True)):
-            c = bd.Compound(children=[s for s, g in m.assembly(48.0, 0.0, rod=m.p.rod_motor(48.0) if motors else None) + (k.assembly(48.0, 0.0) if motors else [])])
-            c.label = name.split(" complete")[0].split(" at ")[0]
-            bd.export_step(c, os.path.join(ROOT, "step", name + ".step"))
-            print(name)
+        name = "HEMY Polar Base complete at 48 deg"
+        c = bd.Compound(children=[s for s, g in m.assembly(48.0, 0.0) + k.assembly(48.0, 0.0) + box.assembly(48.0, 0.0)])
+        c.label = "HEMY Polar Base"
+        bd.export_step(c, os.path.join(ROOT, "step", name + ".step"))
+        print(name)

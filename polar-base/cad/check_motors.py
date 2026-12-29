@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""The motor kit on the base: python check_motors.py LAT AZ [ROD]
-Overlaps between all parts of the base and of the kit, room for the telescope and the mount, tripod plane. Each motor stands on the base only
-where it may: altitude up to 51.3 deg, azimuth from 40 deg on (motors.py). Teeth are plain cylinders here.
-Telescope: its saddle face is 78.5 mm from the RA axis and turns 105 deg to each side. The tube can point anywhere, so it clears a part when its
-wall is further from the saddle face than this part. Everything but the azimuth motor must stay behind the saddle face. The azimuth motor does not,
-on the west side: the script gives the distance that the telescope must have, and compares it with the figures below, which are those of the page."""
+"""The two motors and the electronics box on the base: python check_motors.py LAT AZ [ROD]
+Overlaps between all parts, room for the mount and the telescope, tripod plane. Teeth are plain cylinders here.
+Telescope: the face of the saddle that carries its bar is 87 mm from the RA axis on HEMY v2.1 and 78.5 mm on v2.0. It turns 105 deg to each side. The tube
+can point anywhere, so it clears a part when its wall is further from the saddle face than this part. The script gives how far the motors and the box
+stand beyond this face: a tube needs that, plus ROOM, between the saddle face and its wall. The bar and the rings of a telescope take more than that."""
 import math
 import sys
 
@@ -14,24 +13,21 @@ import params as p
 from check_collision import THREADS, pairs
 
 ALL_THREADS = THREADS + [("PL-K19", "PL-B03"), ("PL-K22", "PL-B05"), ("PL-K07", "PL-K01"), ("PL-K26", "PL-K01"), ("PL-K02", "PL-K01"),
-                         ("PL-K03", "PL-H41"), ("PL-K03", "PL-K02"), ("PL-K24", "PL-H37"), ("PL-K24", "PL-K02")]
+                         ("PL-K03", "PL-H41"), ("PL-K03", "PL-H37"), ("PL-K03", "PL-K02")]
 
-R_SADDLE, H_SADDLE, RA_END = 78.5, 100.5, 105      # saddle face from the RA axis, its middle above the flange plane, deg to each side
-ROOM = 5.0                                         # mm between motor and telescope, our choice
-WALL, WALL_70, REAR = 56.0, 34.0, 95.0             # what the page asks: saddle face to tube, the same if RA stays within 70 deg, plate and rings from the middle of the saddle
-OUTSIDE = ("PL-K01 Az", "PL-K23", "PL-K18", "PL-K19", "PL-K20", "PL-K07", "PL-K02 Pulley GT2 16 teeth azimuth", "PL-K03")    # the azimuth motor and what holds it
+FACE = {"HEMY v2.1": 87.0, "HEMY v2.0": 78.5}      # saddle face from the RA axis
+RA_END = 105                                       # deg to each side
+ROOM = 5.0                                         # mm between a motor and the telescope, our choice
+WALL = {"HEMY v2.1": 20.0, "HEMY v2.0": 30.0}      # what the page asks: saddle face to tube
+R_HEAD = 68.0                                      # radius of a tripod head that the box and the motors clear, for what hangs below its top
 
 
 def zone(lat, az, shapes):
-    """flange: largest radius above the flange plane. low: lowest point near the middle of the tripod. rest: how far a part stands beyond the
-    saddle face, without the azimuth motor. east, wall: the same for the azimuth motor, telescope on the east side, and on the west side for RA up
-    to 70, 90 and 105 deg. rear: its nearest point beyond the saddle face, from the middle of the saddle. west: distances from the centre where it
-    is less than 2 mm above the tripod plane"""
+    """flange: largest radius above the flange plane. head: nearest point to the azimuth axis below the top of the tripod. far: how far a part stands from
+    the RA axis on the side of the telescope, for RA up to 105 deg"""
     a, r = math.radians(lat), math.radians(az)
-    flange, low, rest, east, wall, rear, west = (0, ""), (99, ""), (-99, ""), -99, {70: -99, 90: -99, RA_END: -99}, 999, []
-    turn = [(math.sin(math.radians(q)), math.cos(math.radians(q))) for q in range(-RA_END, 1)]      # deg of RA, - = west
+    flange, head, far = (0, ""), (999, ""), (0, "")
     for s in shapes:
-        out = s.label.startswith(OUTSIDE)
         for v in s.tessellate(0.15, 0.2)[0]:
             x, y = v.X * math.cos(r) - v.Y * math.sin(r), v.X * math.sin(r) + v.Y * math.cos(r)
             dy, dz = y - p.Y_P, v.Z - p.Z_P
@@ -39,45 +35,41 @@ def zone(lat, az, shapes):
             d = math.hypot(x, n)
             if u > 0.1:
                 flange = max(flange, (d, s.label))
-            if math.hypot(v.X, v.Y) < 75:
-                low = min(low, (v.Z, s.label))
-            if out and v.Z < 2:
-                west.append(math.hypot(v.X, v.Y))
-            q = math.degrees(math.atan2(x, n))
-            beyond = lambda a0, a1: d * math.cos(math.radians(max(a0 - q, q - a1, 0.0))) - R_SADDLE      # most, for RA from a0 to a1. + = beyond the face
-            if not out:
-                rest = max(rest, (beyond(-RA_END, RA_END), s.label))
-                continue
-            east = max(east, beyond(0, RA_END))
-            for e in wall:
-                wall[e] = max(wall[e], beyond(-e, 0))
-            if d > R_SADDLE:
-                for sn, cs in turn:
-                    if x * sn + n * cs > R_SADDLE:
-                        rear = min(rear, math.hypot(u - H_SADDLE, x * cs - n * sn))
-    return flange, low, rest, east, wall, rear, (min(west), max(west)) if west else None
+            if v.Z < 0.3:
+                head = min(head, (math.hypot(v.X, v.Y), s.label))
+            q = abs(math.degrees(math.atan2(x, n)))
+            far = max(far, (d * math.cos(math.radians(max(q - RA_END, 0.0))), s.label))
+    return flange, head, far
+
+
+def kit(lat, az, box=True):
+    q = k.assembly(lat, az)
+    if box:
+        import electronics_box as e
+        q = q + e.assembly(lat, az)
+    return q
 
 
 if __name__ == "__main__":
     lat, az = float(sys.argv[1]), float(sys.argv[2])
     m.TEETH = False
-    rod = float(sys.argv[3]) if len(sys.argv) > 3 else p.rod_motor(lat)
-    base, kit = m.assembly(lat, az, mount=True, rod=rod), k.assembly(lat, az)
-    names = " and ".join(n for n, g in (("altitude", "alt"), ("azimuth", "az")) if any(q[1] == g for q in kit))
-    bad, thr, gaps = pairs(kit + base, ALL_THREADS)
-    flange, low, rest, east, wall, rear, west = zone(lat, az, [s for s, g in kit])
-    print(f"lat {lat:g} az {az:g}, motors: {names}; rod {rod:g}: {len(kit) + len(base) - 1} parts, {thr} threads and belts, {len(bad)} overlaps")
+    rod = next((float(q) for q in sys.argv[3:] if q[0].isdigit()), None) or p.rod_length(lat)
+    base, mot = m.assembly(lat, az, mount=True, rod=rod), kit(lat, az, "nobox" not in sys.argv)
+    bad, thr, gaps = pairs(mot + base, ALL_THREADS)
+    mine = ("PL-K01", "PL-K02", "PL-K21", "PL-B07", "PL-P17", "PL-P18")
+    ours = [(s, s.bounding_box()) for s, g in mot + base if s.label != "mount flange"]
+    apart = lambda a, b: math.sqrt(sum(max(u - v, w - x, 0) ** 2 for u, v, w, x in ((a.min.X, b.max.X, b.min.X, a.max.X), (a.min.Y, b.max.Y, b.min.Y, a.max.Y), (a.min.Z, b.max.Z, b.min.Z, a.max.Z))))
+    near = sorted((round(s.distance_to(q), 1), s.label, q.label) for i, (s, a) in enumerate(ours) for q, b in ours[i + 1:] if s.label.startswith(mine) and apart(a, b) < 6)
+    near = [q for q in near if q[0] > 0.05 and not (q[1][:6] in ("PL-K21", "PL-B07", "PL-P17", "PL-P18") and q[2][:6] in ("PL-K22", "PL-K26", "PL-K27", "PL-K25", "PL-K07", "PL-K18", "PL-K19", "PL-E08", "PL-E09", "PL-E02", "PL-E10", "PL-E11"))]
+    flange, head, far = zone(lat, az, [s for s, g in mot])
+    print(f"lat {lat:g} az {az:g}, rod {rod:g}: {len(mot) + len(base) - 1} parts, {thr} threads and belts, {len(bad)} overlaps")
     for b in bad:
         print("   ", *b)
-    print("    smallest gaps of the kit:", "; ".join(f"{d} {a[3:28]} / {b[3:28]}" for d, a, b in [q for q in gaps if q[1].startswith("PL-K")][:6]))
-    print(f"    above the flange plane r {flange[0]:.1f} (limit 57) {flange[1]}; lowest inside r 75: z {low[0]:.2f} {low[1]}")
-    fail = bool(bad) or flange[0] > 57 or low[0] < 0
-    if rest[0] > -99:
-        print(f"    telescope: the altitude motor and its parts stay {-rest[0]:.1f} mm behind the saddle face, {rest[1]}")
-        fail |= rest[0] > 0
-    if "azimuth" in names:
-        print(f"    telescope on the east side: the azimuth motor stays {-east:.1f} mm behind the saddle face")
-        print(f"    on the west side it stands {wall[70]:.1f} mm beyond the saddle face for RA within 70 deg (page {WALL_70:g} with {ROOM:g} mm of room), {wall[90]:.1f} at 90, {wall[RA_END]:.1f} at {RA_END} (page {WALL:g})")
-        print(f"    its nearest point beyond the saddle face: {rear:.1f} mm from the middle of the saddle (page {REAR:g} with {ROOM:g} mm of room)." + (f" Less than 2 mm above the tripod plane from {west[0]:.0f} to {west[1]:.0f} mm from the centre" if west else ""))
-        fail |= east > 0 or wall[70] + ROOM > WALL_70 or wall[RA_END] + ROOM > WALL or rear < REAR + ROOM
+    print("    smallest gaps:", "; ".join(f"{d} {a[3:28]} / {b[3:28]}" for d, a, b in near[:6]))
+    print(f"    above the flange plane r {flange[0]:.1f} (limit 57) {flange[1]}; below the top of the tripod: nothing nearer than {head[0]:.1f} mm to the axis (a head of {R_HEAD:g} passes) {head[1]}")
+    fail = bool(bad) or flange[0] > 57 or head[0] < R_HEAD
+    for name, f in FACE.items():
+        out = far[0] - f
+        print(f"    {name}: {out:+.1f} mm beyond the saddle face, {far[1]}. Saddle face to tube, asked on the page: {WALL[name]:g}")
+        fail |= out + ROOM > WALL[name]
     sys.exit(fail)

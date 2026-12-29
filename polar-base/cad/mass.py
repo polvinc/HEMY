@@ -4,12 +4,13 @@ import collections
 import sys
 
 import model as m
+import electronics_box as e
 import motors as k
 from check_collision import volume
 
 MOTOR = 280.0
 # g/mm3: first match wins. The pulleys, the L bracket, the motor plate and the spacers are aluminium
-RHO = ((("PL-B", "PL-H37", "PL-H41", "PL-K02", "PL-K18", "PL-K21", "PL-K23"), 2.70e-3), (("PL-P",), 1.27e-3), (("PL-H13",), 2.2e-3), (("PL-K03", "PL-K24"), 1.2e-3), (("PL-",), 7.85e-3))
+RHO = ((("PL-B", "PL-H37", "PL-H41", "PL-K02", "PL-K18", "PL-K21", "PL-B07"), 2.70e-3), (("PL-P",), 1.27e-3), (("PL-H13",), 2.2e-3), (("PL-K03",), 1.2e-3), (("PL-",), 7.85e-3))
 
 
 def grams(s):
@@ -18,7 +19,7 @@ def grams(s):
 
 if __name__ == "__main__":
     motors = "motors" in sys.argv
-    parts = m.assembly(48.0, 0.0, rod=m.p.rod_motor(48.0) if motors else None) + (k.assembly(48.0, 0.0) if motors else [])
+    parts = m.assembly(48.0, 0.0) + (k.assembly(48.0, 0.0) + e.assembly(48.0, 0.0) if motors else [])
     tot, lo, hi = collections.Counter(), [1e9] * 3, [-1e9] * 3
     for s, g in parts:
         n, w = s.label, grams(s)

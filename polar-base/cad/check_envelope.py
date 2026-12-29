@@ -99,7 +99,7 @@ if __name__ == "__main__":
         if q[2] and q[2][0] > 20:
             bad += 1
             print(f"   TOO HIGH, h {q[2][0]:.1f} at r {q[2][1]:.1f}: {q[0]}")
-        if q[3] and q[3][0] > 78.5:
+        if q[3] and q[3][0] > 78.5 and not q[0].startswith(("PL-K", "PL-B07")):      # for the motors: check_motors.py
             bad += 1
             print(f"   TELESCOPE, r {q[3][0]:.1f} at h {q[3][1]:.1f} x {q[3][2]:.0f} n {q[3][3]:.0f}: {q[0]}")
     if A:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HEMY Polar Base Light: loads, rod, pivot, azimuth plate on its pads, wheel torque, accident. numpy only.  python calc.py
+"""HEMY Polar Base: loads, rod, pivot, azimuth plate on its pads, wheel torque, accident. numpy only.  python calc.py
 Calculated, never measured. Frame: X east, Y toward the pole, Z up, origin on the tripod plane at the azimuth axis. N, mm, N.m where said."""
 import math
 

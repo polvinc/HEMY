@@ -1,4 +1,4 @@
-# HEMY Polar Base Light: CAD sources
+# HEMY Polar Base: CAD sources
 
 > [!IMPORTANT]
 > **Designed and calculated only, never built or tested.** This base carries a telescope above people and equipment. A qualified person must check the load-bearing design before anybody makes it or uses it.

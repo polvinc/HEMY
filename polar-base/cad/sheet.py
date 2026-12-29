@@ -18,7 +18,7 @@ from OCP.TopExp import TopExp_Explorer
 from build123d.topology import downcast
 import model as M, params as p
 
-DATE, REV = "2026-12-26", "Polar Base Light, fourth issue"      # raise the issue when a sheet changes
+DATE, REV = "2026-12-26", "Polar Base, fourth issue"      # raise the issue when a sheet changes
 PREFIX = "HEMY-PL-"               # start of the drawing numbers; freecad/tools/kit_drawings.py uses its own
 THICK, THIN, HEAVY = .5, .18, .7  # line widths, mm
 SIZES = {"A3": (420.0, 297.0), "A2": (594.0, 420.0)}

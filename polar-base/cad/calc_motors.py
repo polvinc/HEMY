@@ -15,7 +15,7 @@ I_MAX_ALT, I_MAX_AZ = 1.35, 1.1                # A: the most that the firmware t
 FRICTION = c.MU_THREAD, c.MU_HIGH
 R_ALT, R_AZ = p.WHEEL_ALT["z"] / k.Z_PUL, p.WHEEL_AZ["z"] / k.Z_PUL
 RAW = 3200                                     # steps of 1/16 per motor turn
-LATS_ALT = 30, 35, 43, 48
+LATS_ALT = 30, 43, 48, 55, 60
 
 
 def screw_force(torque, mu, r, lead, pre=0.0, second=0.0):
@@ -66,7 +66,7 @@ if __name__ == "__main__":
     top = 3000
     a48, a0 = arcmin_per_turn("alt", 48), arcmin_per_turn("az", 0)
     print("STEPS")
-    print(f"  altitude: {RAW * R_ALT / p.PITCH:.0f} steps of 1/16 per mm of rod = per turn of the wheel; one turn " + ", ".join(f"{arcmin_per_turn('alt', q):.2f} arcmin at {q} deg" for q in (20, 36, 48, 50.9)))
+    print(f"  altitude: {RAW * R_ALT / p.PITCH:.0f} steps of 1/16 per mm of rod = per turn of the wheel; one turn " + ", ".join(f"{arcmin_per_turn('alt', q):.2f} arcmin at {q} deg" for q in (20, 36, 48, 60)))
     print(f"  azimuth: {RAW * R_AZ / p.PITCH_AZ:.0f} steps of 1/16 per mm of screw, {RAW * R_AZ:.0f} per turn of the wheel; one turn " + ", ".join(f"{arcmin_per_turn('az', q):.2f} arcmin at {q} deg" for q in (-6, 0, 6)))
     for name, a, r in (("altitude at 48 deg", a48, R_ALT), ("azimuth at 0 deg", a0, R_AZ)):
         print(f"  {name}: one full step {a * 60 / (200 * r):.2f} arcsec, one step of 1/16 {a * 60 / (RAW * r):.3f} arcsec = {RAW * r / (a * 60):.3f} steps per arcsec; at {top} steps/s {top / RAW / r:.2f} turn/s of the wheel = {top / RAW / r * a:.0f} arcmin/s")

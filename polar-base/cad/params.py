@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HEMY Polar Base Light: every dimension and the kinematics.
+"""HEMY Polar Base: every dimension and the kinematics.
 
 DESIGNED AND CALCULATED ONLY, NEVER BUILT OR TESTED. This base carries a telescope above people and equipment:
 a qualified person must check the design before anybody makes or uses it.
@@ -118,7 +118,8 @@ W_BELT = W_PUL + WHEEL_ALT["h"] / 2
 W_CEIL = YK["floor"][1] + WIN
 W_HUB = W_PUL + WHEEL_ALT["h"] + WHEEL_ALT["hh"]
 W_THIN = W_CEIL - AXK[2] - N_SPR_ALT * (1.0 - S_SPR_ALT) - H_THIN       # under side of the thin nut when the springs are set
-YOKE_M5 = dict(x=10.0, w=-2.9, l=12.0)   # two threads M5 through the south face into the floor, made at home with the motor bracket as a template
+DX_ALT = 18.3                            # the altitude motor stands this much east of the rod: it leaves the room on its west side to the azimuth motor
+YOKE_M5 = dict(x=(DX_ALT - 10, DX_ALT + 10), w=-2.9, l=6.5)   # two threads M5 in the south face, made at home with the motor bracket as a template. Never deeper than 7: rod and cone seat behind them
 # bar B06 at joint A: half x, half v, half w. The threaded rod M6 is screwed through it, with a nut below and a self-locking nut on top
 BAR = dict(x=13.0, v=6.0, w=6.0)
 N_FORK, X_FORK = 63.0, 13.8              # bottom of the fork of the tilt plate, half width of its slot
@@ -142,17 +143,8 @@ NOTCH = (7.0, -48.8, 2.0)                # corner of the tongue cut away for the
 # stop nut of the rod touches the head near 60 deg of latitude, with the base turned to the end
 N_SPR_AZ, S_SPR_AZ = 2, 0.167            # disc springs 16 in series, each pressed by this: 1.6 flats of the lock nut
 L_AZ, K8 = 90.0, 5.3                     # hexagon screw M8 x 90, full thread; height of its head
-# three threads M4 in each cheek for the plate of the azimuth motor (motors.py): a bought plate, 32.55 and 52.55 mm from the motor axis
-AZM = dict(y=17.43, z=27.0, phi=72.0, holes=((10.0, 32.55), (0.0, 52.55), (-10.0, 32.55)))
-
-
-def azm_point(a, b):
-    """Y, Z of a point of the motor plate. a across it, b along it, from the motor axis"""
-    f = math.radians(AZM["phi"])
-    return AZM["y"] + a * math.cos(f) - b * math.sin(f), AZM["z"] + a * math.sin(f) + b * math.cos(f)
-
-
-CHEEK_M4 = tuple(azm_point(*q) for q in AZM["holes"])
+# three threads M4 in each cheek (Y, Z). On the west one they hold the plate PL-B07 of the azimuth motor (motors.py), on the east one they stay free
+CHEEK_M4 = ((-10.4368, 46.5695), (-32.5479, 43.2389), (-16.6171, 27.5484))
 
 
 # ================================================================ kinematics
@@ -191,9 +183,6 @@ def slot_length(x, y):
 # name of the rod; the rod is ROD_TOP longer: 100 and 120 mm, as bought. Without the sleeve P05, the tip of the longer rod would reach the tripod
 # before the nut under the bar reaches the yoke
 RODS = ((91.0, 46.4, 60.5, 0.0), (111.0, 30.5, 47.8, 17.5))
-# only for the altitude motor above 47.8 deg: a rod of 120 sawn to 113. Its sleeve P16 stops the plate at 51.2 deg, before this motor can come near
-# the telescope
-ROD_MOTOR = (104.0, 36.1, 50.9, 13.4)
 ROD_TOP = 9.0       # the rod above the bar: one washer M6 and one self-locking nut, tight against the bar. 1 to 1.5 mm of rod shows above the nut
 H_LOCK = 6.0        # self-locking nut M6 DIN 985
 STOP_LOW = 6.5      # height of the stop nut on the tip of the rod, with the 0.5 mm of rod below it
@@ -204,14 +193,9 @@ def rod_length(lat):
     return next(l for l, a, b, c in RODS[::-1] if a - 0.01 <= lat <= b + 0.01)
 
 
-def rod_motor(lat):
-    """the rod for this latitude with the altitude motor: the usual one if it stops the plate early enough"""
-    return RODS[1][0] if lat <= RODS[1][2] + 0.01 else ROD_MOTOR[0] if lat <= ROD_MOTOR[2] + 0.01 else rod_length(lat)
-
-
 def sleeve(rod):
     """height of the stop sleeve of this rod with its washer, 0 = none"""
-    return next(c for l, a, b, c in (*RODS, ROD_MOTOR) if l == rod)
+    return next(c for l, a, b, c in RODS if l == rod)
 
 
 def sleeve_length(lat):
@@ -226,7 +210,7 @@ def strut_point(lat, v, w):
 def rod_stops():
     """for each rod: name, sleeve, from, to, latitude at its low stop, at its high stop, height of its tip above the tripod plane at the high stop"""
     out, lats, length = [], [x / 50 for x in range(500, 3750)], lambda a: strut(a)[0]
-    for l, a, b, s in (*RODS, ROD_MOTOR):
+    for l, a, b, s in RODS:
         lo = next(x for x in lats if length(x) + BAR["w"] - l + STOP_LOW <= YK["floor"][0])
         hi = next(x for x in lats if length(x) - BAR["w"] - H6 - s <= YK_TOP)
         tip = strut_point(hi, 0, length(hi) + BAR["w"] - l)[1] - 3 * math.sin(math.radians(abs(strut(hi)[2])))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HEMY Polar Base Light: shape of every part and the assembly (build123d 0.13.0). Dimensions: params.py.
+"""HEMY Polar Base: shape of every part and the assembly (build123d 0.13.0). Dimensions: params.py.
 Designed and calculated only, never built or tested."""
 import math
 
@@ -207,8 +207,8 @@ def b05(home=True):
     s -= bd.fillet(w.edges().filter_by(bd.Axis.Y), p.YK["r"])
     s -= cyl(p.D_PLAIN, 12, 60) + cyl(p.D_FLOOR, -30, 12)
     if home:
-        for sx in (-1, 1):
-            s -= along(p.TAP["M5"], p.YOKE_M5["l"], sx * p.YOKE_M5["x"], -v, p.YOKE_M5["w"], (0, 1, 0))
+        for x5 in p.YOKE_M5["x"]:
+            s -= along(p.TAP["M5"], p.YOKE_M5["l"], x5, -v, p.YOKE_M5["w"], (0, 1, 0))
     return one(seat(s, x, p.SEAT_M), "PL-B05 Yoke")
 
 
@@ -258,7 +258,7 @@ def p05(l):
     """Stop sleeve on the threaded rod. l: the whole stop, with one washer PL-H11 between the nut under the bar and the sleeve: the bare nut would
     crush the plastic when a motor runs into this stop"""
     s = cyl(13.0, 0, l - p.H_WASH) - cyl(6.8, -1, 60)
-    s.label = "PL-P16 Motor stop sleeve" if l == p.ROD_MOTOR[3] else "PL-P05 Stop sleeve"
+    s.label = "PL-P05 Stop sleeve"
     return s
 
 
@@ -450,7 +450,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     return out
 
 
-PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p04=p04, p05=lambda: p05(p.RODS[1][3]), p16=lambda: p05(p.ROD_MOTOR[3]))
+PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p04=p04, p05=lambda: p05(p.RODS[1][3]))
 
 if __name__ == "__main__":
     tot = 0

@@ -75,9 +75,15 @@ if __name__ == "__main__":
     strip = math.pi * 4 * 0.8 * (k.IN_CHEEK - 1.2) * 0.577 * 276          # N: thread of the cheek at the yield of 6061-T6, 1.2 mm of the length left out
     ok("... strength of this thread / pull of an M4 tightened to 1.5 N.m", strip / (1500 / (0.2 * 4)), 2.0)
     ok("... and they stay inside it, mm", p.T_CHEEK - k.IN_CHEEK, 0.2)
-    ok("motor kit, screws M5 in the yoke, mm", k.IN_YOKE, 7.0)
-    ok("... and the tap drill goes deeper by, mm", p.YOKE_M5["l"] - k.IN_YOKE, 2.0)
-    ok("azimuth screw head to the plate of the motor, mm", -p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["h"] - p.WHEEL_AZ["hh"] - p.K8 - k.X_A, 0.8)
+    ok("motor kit, screws M5 in the yoke, mm: at least the diameter", k.IN_YOKE, 5.0)
+    ok("... and the tap drill goes deeper by, mm", p.YOKE_M5["l"] - k.IN_YOKE, 1.0)
+    ok("... metal between the west one and the hole of the rod, mm", p.YOKE_M5["x"][0] - 2.5 - p.D_FLOOR / 2, 2.0)
+    ok("... metal between the east one and the cone seat, mm", math.hypot(p.YK["v"] - p.YOKE_M5["l"] - 1.2, 0) , 1.2)
+    ok("plate PL-B07 to the flange of the azimuth wheel, mm", k.X_A - (-p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["hh"]), 2.0)
+    ok("screws M3 x 8 in the azimuth motor, mm", 8 - k.T_B07, 3.0)
+    ok("... holes of the motor, drawn 4.5 deep: left behind the screw, mm", 4.5 - (8 - k.T_B07), 0.4)
+    ok("tension of the altitude belt with the spacers of 5 mm: longer than free by, mm", k.C_ALT - k.belt_centre(k.BELT, p.WHEEL_ALT["z"], k.Z_PUL), 0.1)
+    ok("... and not more than", k.C_ALT - k.belt_centre(k.BELT, p.WHEEL_ALT["z"], k.Z_PUL), 0.35, False)
     # altitude pivot
     ok("pivot: thread M8 in the tilt plate below the shoulder screw, mm", p.H_PIV - p.PIV["b"], 3.0)
     ok("pivot: metal of the cheek round the bush, mm", p.R_P - (p.PIV["bush"] + p.FIT) / 2, 2.0)
@@ -120,7 +126,6 @@ if __name__ == "__main__":
         ok(f"rod {l:g}: low stop below its range by, deg", a - lo, 0.8)
         ok(f"rod {l:g}: high stop above its range by, deg", hi - b, 0.3)      # 0.4 mm of rod
         ok(f"rod {l:g}: tip above the tripod plane at the high stop, mm", tip, 0.5)
-    ok("the altitude motor may stay up to the high stop of its rods, deg", k.LAT_ALT, max(q[5] for q in p.rod_stops() if q[0] != p.RODS[0][0]))
     ok("tongue: metal south of the hole of the azimuth nut, mm", p.Y_NUT - (p.D_BN + p.FIT) / 2 - p.Y_TONGUE, 2.0)
     # preload against the largest pull with a gust, also while the wheel turns against the friction of the pivot
     for lat in c.LATS:

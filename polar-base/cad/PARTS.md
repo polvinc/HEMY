@@ -1,6 +1,6 @@
-# Parts of the Polar Base Light
+# Parts of the Polar Base
 
-[Polar Base Light](../README.md) · [Order](../order.md) · [Motors](../motors/README.md) · [Drawings and checks](README.md) · **Parts**
+[Polar Base](../README.md) · [Order](../order.md) · [Motors](../motors/README.md) · [Drawings and checks](README.md) · **Parts**
 
 **Designed and calculated, never built or tested.** The numbers are those of the 3D files, the drawings and the pictures. Quantities are for one base. A number that is gone is never used again for another part.
 

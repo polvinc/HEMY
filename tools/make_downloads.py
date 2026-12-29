@@ -264,9 +264,9 @@ class Product:
 
     def rules(self, page, n, ref):
         kit = re.match(r"(PW|SD|QT|HM|CW|PB|PL|WX|SB)\b", ref)
-        if self.folder == "mount" and kit:
+        if self.folder == "hemy-v2.0" and kit:
             problem(page, n, f"{ref} belongs to an upgrade: it must not be on an order page of the mount")
-        if self.folder != "mount" and re.fullmatch(r"[AB]\d+b?", ref):
+        if self.folder != "hemy-v2.0" and re.fullmatch(r"[AB]\d+b?", ref):
             problem(page, n, f"{ref} is a part of the mount, not of this upgrade")
 
     def shop(self, page, shop, rows):
@@ -287,7 +287,7 @@ class Product:
             f = io.StringIO(newline="")
             csv.writer(f).writerows([["Shop", "Ref", "Buy", "Need", "What", "Select this", "Price each", "Link"], *self.shopping])
             out[f"{self.name}_4-shopping-list.csv"] = f.getvalue().encode("utf-8-sig")
-        if self.folder == "mount":
+        if self.folder == "hemy-v2.0":
             out[f"{self.name}_5-firmware.zip"] = {f[len("firmware/"):]: open(path(f), "rb").read() for f in FILES if f.startswith(tuple(d + "/" for d in FIRMWARE)) and "/.git" not in f}
         return out
 
@@ -342,7 +342,7 @@ def downloads(check):
             for z, (models, pieces, dollars) in sorted(p.count.items()):
                 print(f"          {p.name} {z}: {models} models, {pieces} pieces" + (f", ${dollars:g}" if dollars else ""))
         totals(folder, p)
-        if folder == "mount":
+        if folder == "hemy-v2.0":
             money(p)
             quantities(p)
     for f in FILES:
@@ -353,7 +353,7 @@ def downloads(check):
 def totals(folder, p):
     """the numbers written in the text must be the sums of the tables"""
     pages = [f for f in FILES if f.startswith(folder + "/") and f.endswith("order.md")]
-    if folder == "mount":
+    if folder == "hemy-v2.0":
         pages = [f for f in FILES if re.fullmatch(r"hemy-v2.0/order/[^/]+\.md", f)] + ["README.md"]
     for page in pages:
         for n, line in enumerate(read(page).split("\n"), 1):
