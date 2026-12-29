@@ -84,4 +84,4 @@ For developers: the [KStars patches](../engineering/kstars-patches/README.md) co
 
 ---
 
-[Upgrades](../upgrades/README.md) are in another folder and nobody has built them. The motors of the Polar Base Light have [their own KStars page](../polar-base/kstars.md).
+[Upgrades](../upgrades/README.md) are in another folder and nobody has built them. The motors of the Polar Base with KStars: [use the Polar Base](../polar-base/use.md#with-the-motors).

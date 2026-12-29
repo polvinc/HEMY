@@ -395,7 +395,7 @@ No new part here, only a pen for the marks.
 
 1. In `Config.h`, set `AXIS1_STEPS_PER_DEGREE` and `AXIS2_STEPS_PER_DEGREE` to `25137.778`, in place of `24888.889`. Both axes have the same reducer.
 2. Do not change `PEC_STEPS_PER_WORM_ROTATION`.
-3. After flashing, [send](../firmware/README.md#5-check) `:GXE4#` and `:GXE5#`. Both must answer `25138#`. If the old value (24889) is still there, send `:SXAC,1#`, then `:ERESET#`, and ask again.
+3. After flashing, [send](../firmware/settings.md#send-a-command) `:GXE4#` and `:GXE5#`. Both must answer `25138#`. If the old value (24889) is still there, send `:SXAC,1#`, then `:ERESET#`, and ask again.
 
 **Good to know:** do not skip this count. It is easy now, because nothing else is connected to the pulley. The author's notes call 101 very probable, because of the way the reducer is mounted. With 101 turns and the values for 100, the stars drift in RA by about 9 arcmin per hour, and a goto of 90° is wrong by 0.89° (calculated).
 
@@ -908,7 +908,7 @@ To get the holding torque in N·m, multiply the force in newtons by 0.30. Please
 
 - [ ] Weight and distance from the saddle within [the table](order/README.md#how-much-it-can-carry)
 - [ ] A stop screw at each end of the telescope's own dovetail bar, so that it cannot slide out if both knobs loosen
-- [ ] With the telescope, the camera and the cables, tube held by hand: move slowly to each RA limit and turn DEC through its whole range. Keep 30 mm between the camera and the tripod. If not, reduce the meridian limit from 60 to 30 minutes (`:SXE9,30#` and `:SXEA,30#`, see the [firmware guide](../firmware/README.md#limits))
+- [ ] With the telescope, the camera and the cables, tube held by hand: move slowly to each RA limit and turn DEC through its whole range. Keep 30 mm between the camera and the tripod. If not, reduce the meridian limit from 60 to 30 minutes (`:SXE9,30#` and `:SXEA,30#`, see the [firmware guide](../firmware/settings.md#limits))
 - [ ] Everything that does not turn with RA stays within 55 mm of the RA axis above the Vixen plate. With a 330 mm bar: also within 75 mm, down to 70 mm below the plate. Turn the knobs of the base out of the way
 
 ### Before every session: balance the tube in DEC

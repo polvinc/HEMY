@@ -1,6 +1,6 @@
 # Patches for INDI and KStars
 
-*[HEMY with KStars and Ekos](../../hemy-v2.0/kstars.md) · [Polar alignment with the motors of the Polar Base Light](../../polar-base/kstars.md) · [Firmware of the mount](../../firmware/README.md) · [Firmware of the Polar Base Light](../../polar-base/firmware/README.md)*
+*[HEMY with KStars and Ekos](../../hemy-v2.0/kstars.md) · [Polar alignment with the Polar Base](../../polar-base/use.md) · [Firmware of the mount](../../firmware/README.md) · [Firmware of the Polar Base](../../polar-base/firmware/README.md)*
 
 > [!IMPORTANT]
 > **You do not need these patches.** HEMY works with KStars as it is. The patches only correct messages and states that the drivers show, and a few rare cases.
@@ -67,7 +67,7 @@ Patch 0011 / 0010 is in the code that all polar bases share: Avalon UPAS and MLA
 
 ### Name in the lists
 
-Patch 0014 / 0014 adds `HEMY` (LX200 OnStep) and `HEMY Polar Base` (OAPA) to `drivers.xml`. They are only names for the two drivers, as INDI already does for the other mounts that run OnStep. Without the patch, make such names by hand: see the page of [the mount](../../hemy-v2.0/kstars.md#prepare-the-driver-once) and the one of [the Polar Base](../../upgrades/polar-base/kstars.md#prepare-the-driver-once).
+Patch 0014 / 0014 adds `HEMY` (LX200 OnStep) and `HEMY Polar Base` (OAPA) to `drivers.xml`. They are only names for the two drivers, as INDI already does for the other mounts that run OnStep. Without the patch, make such names by hand: see the page of [the mount](../../hemy-v2.0/kstars.md#prepare-the-driver-once). For the base, do the same with the driver `OAPA`.
 
 ### Left out on purpose
 

@@ -1,8 +1,10 @@
 # HEMY v2.0, the mount
 
-*[Home](../README.md)*
+*[Home](../README.md) · [En français](README.fr.md)*
 
-**Built.** This folder holds everything you need to make it. Read the [safety box](../README.md#hemy-v20-in-short) of the home page first.
+This is the mount of 2025, built by about thirty people. To build one today: [HEMY v2.1](../hemy-v2.1/README.md). To improve yours: [the upgrades](../upgrades/README.md).
+
+Everything about it is in this folder. Read the [safety rules](assembly.md#safety) first.
 
 <img src="pictures/how-it-works/v2-front.png" width="300" alt="3D view of HEMY v2.0 alone, the saddle in front">
 

@@ -1,93 +1,103 @@
-# Use the Polar Base Light
+# Use the Polar Base
 
-[All upgrades](../upgrades/README.md) · [Polar Base Light](README.md) · [Order](order.md) · [Build](build.md) · **Use** · [Motors](motors/README.md)
-
-> [!IMPORTANT]
-> <!-- same: untested -->
-> **Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.
-
-<!-- same: dec -->
-**The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.
+[Home](../README.md) · [Polar Base](README.md) · [Buy](buy.md) · [Build](build.md) · **Use** · *[En français](use.fr.md)*
 
 > [!WARNING]
-> **Telescope off, and mount and base off the tripod, on a table, before you loosen a cone screw, a pivot screw or the threaded rod. A second person holds the mount all the time.** Both stops of the altitude are on this rod. Without it, nothing holds the mount.
+> <!-- same: dec -->
+> **The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.
+>
+> **Never lift, drag or turn the tripod with the telescope on it.** On the tripod, never loosen the threaded rod, a cone screw or a pivot screw: nothing else holds the mount.
 
-<img src="pictures/overview.png" width="760" alt="The base with the names of the altitude wheel, the azimuth wheel, the altitude pivot and the place of the mount">
+## On the tripod
 
-## Polar alignment
+<img src="pictures/tripod.jpg" width="700" alt="The base on a tripod: one leg toward the pole, the electronics box between the two other legs">
 
-You need a way to measure the error: a camera with the polar alignment of KStars/Ekos or the Three Point Polar Alignment of N.I.N.A., or any other tool that shows the error in arcmin.
+Telescope off. Mount and base stay together. **A second person holds them until the screw is tight:** they can tip over.
 
-> [!WARNING]
-> **Never turn, lift or drag the tripod with the telescope on it:** it tips over before it slides (calculated). Do steps 1 to 3 without the telescope.
+1. **One leg to the north,** toward the pole: the box hangs between the two others. A lock lever on the head goes to another side: it would touch the box. Level the head.
+2. Tighten the 3/8" screw **with a key,** 12 N·m, 10 to 16 mm deep. Or, if your tripod has them between its legs, three M6: 5 N·m, 6 to 9 mm deep, **never more,** a longer one lifts the upper plate.
+3. Draw a line across lower plate and tripod head: it shows if the base turns. Tie the safety cable from mount to head.
+4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod.
 
-1. **Azimuth to the middle:** the sides of the cheeks and of the lower plate are flush. You then have 6° each way.
-2. Turn the tripod until the base points roughly north, **one tripod leg away from the pole**. The tripod head must be level.
-3. **Altitude:** set the gap between the nut under the bar and the top of the yoke, with a caliper or a ruler.
+HEMY v2.0 tips sooner this way. No box? Turn a gap between two legs to the north.
+
+## First aim
+
+1. **Azimuth in its middle:** the sides of the cheeks and of the lower plate are flush.
+2. **Altitude:** turn the wheel until the gap is right. Measure it with a caliper along the threaded rod, from the nut under the bar PL-B06 to the metal of the yoke PL-B05.
 
    | Latitude | 31° | 33° | 35° | 38° | 40° | 43° | 45° | 48° | 50° | 55° | 60° |
    |---|---|---|---|---|---|---|---|---|---|---|---|
    | Gap, mm | 39.2 | 36.8 | 34.3 | 30.6 | 28.0 | 24.2 | 21.6 | 17.7 | 15.0 | 8.3 | 1.5 |
 
-   The gap goes from the nut to the metal of the yoke, also where the sleeve is on the rod.
-4. **Telescope on,** balanced in DEC, tube held when you switch the mount on. Measure the error. More than 5° in azimuth? Telescope down first, then turn the tripod.
-5. **Turn the wheels.**
+3. **North:** turn the tripod until the RA axis points to the pole, within 1°. Then the telescope goes on.
 
-   | | One turn | One tooth | Which way |
-   |---|---|---|---|
-   | Altitude wheel, 60 teeth | 44 to 50 arcmin, 45.5 at 48° | less than 1 arcmin | Clockwise, seen from above: the pole end goes **down** |
-   | Azimuth wheel, 48 teeth | 99 arcmin | about 2 arcmin | Clockwise, seen from the wheel: the pole end goes **west** |
+| Rod, to change [on the bench](build.md) | Latitude |
+|---|---|
+| **91,** 100 mm long | 46.4 to 60.5° |
+| **111,** 120 mm long, with the sleeve PL-P05 | 30.5 to 47.8° |
 
-   The azimuth figures are angles round the vertical axis. On the sky, multiply by the cosine of your latitude: 66 arcmin for one turn at 48°.
+**Weight at most:** 10.7 kg from 48° of latitude, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°, until the brake test.
 
-6. **Altitude:** from any side. Its springs take out the play.
-7. **Azimuth: always finish in the same direction,** best clockwise. If you go too far, turn back by **a third of a turn** and come again: we expect about 15 arcmin of play at each change of direction, 11 to 20 (calculated). In the last direction there is no play left.
-8. Measure again. There is nothing to tighten. Look at the line across PL-B01 and the tripod head: if it has moved, the base has turned on the tripod. [Tighten it again](build.md#on-the-tripod).
+## By hand
 
-**Measure with the telescope on the side of the sky that you will photograph.** The mount has no counterweight, so the base bends a little when the telescope changes sides: with 10.7 kg at 48°, the pole end moves by about 2.5 arcmin to each side; with 11 kg at 12 cm, such as a refractor of 100 mm, 1.8 (calculated). Do not look for a smaller error than that. It is slow, and the autoguiding corrects it.
+KStars or N.I.N.A. measures the error, you turn the wheels. With motors: main switch off, turn slowly.
 
-**You reach the altitude wheel better** when RA is turned by 30 to 60° away from the home position. The hand comes from the south, from below or from the side.
+| Wheel | One turn | One tooth | Clockwise |
+|---|---|---|---|
+| **Altitude** | 44 to 50 arcmin | less than 1 | seen from above: the axis goes **down** |
+| **Azimuth** | 99 arcmin | 2 | seen from the wheel: the axis goes **west** |
 
-Do not adjust in strong wind. The base is calculated for 7 N·m: our design gust, about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm. A light tripod can tip over earlier, at 40 to 50 km/h: see the [tipping check](build.md#tipping-check).
+**Azimuth: always finish clockwise.** Too far? Go back a third of a turn and come again: this hides the play. Stop at 2 or 3 arcmin: the autoguiding does the rest.
 
-## Another latitude
+## With the motors
 
-**The weight that you may put on falls nearer to the equator:** see the [table of the mount](../hemy-v2.0/order/README.md#how-much-it-can-carry).
+> [!CAUTION]
+> **No end switches: the base does not see the tripod.** Keep a hand on the main switch of the box, the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
 
-**One rod covers 14 to 17°.** Outside, you need the other rod, with its sleeve or without: see [the rod for your latitude](build.md#the-rod-for-your-latitude). Take two new nuts PL-H16.
+The program of the board is in progress. **First, tell the base where it stands,** with KStars closed and [hemy_base.py](firmware/tools/hemy_base.py) (needs Python 3):
 
-1. Telescope off, mount and base off the tripod, on a table. With the motor kit, take the [altitude motor](motors/build.md#take-the-motors-off) off. **Look at the top of the rod first:** the nut PL-H16 is tight on the bar PL-B06, and 1 to 2 mm of the rod show above it.
-2. A second person holds the mount **until step 5 is finished.** Take out the two cone screws of the bar. Swing the bar toward the south, out of the fork and clear of the mount. Above 55° of latitude, the second person also lets the mount lean toward the pole. Then take out the two cone screws of the yoke, and lift the whole unit out: yoke, wheel, rod and bar.
-3. On the bench: take the clip PL-P04 off and turn the thin nut down until the springs are loose. Take the nut PL-H16 off the tip, and turn the rod out of the wheel. **The springs and bearings are then loose:** hold them. With the motors, the belt stays round the wheel.
-4. Take the two nuts and the washer off the bar PL-B06, and turn the old rod out. Clean the old thread lock out of the bar.
-5. Go on with steps 7 to 11 of the [guide](build.md#altitude), then the [bar in the fork](build.md#the-bar-in-the-fork). Wait 24 hours after the last thread lock before the telescope goes on.
+| When | `python3 hemy_base.py --port NAME` and |
+|---|---|
+| Once, and with a new rod | `rod 91` or `rod 111` |
+| Each evening | `gap 17.7 middle`, with **your** gap, to 0.3 mm |
+| Wheels not touched | `confirm` |
 
-## Care
+Then the settings. Those of KStars were tried with a simulated base:
 
-After the first night, after a long drive, then once per season, telescope off:
+| | KStars, module Align | N.I.N.A., Three Point Polar Alignment |
+|---|---|---|
+| Version | **3.8.6 or later:** 3.8.2 to 3.8.5 correct the wrong way round. On Linux, INDI 2.2.6 or later | – |
+| Device | auxiliary `OAPA`, 115200 baud, `Auto Search` off | panel OAPA, mount connected first |
+| Calibration, speed | **300** and **300**, 2000 | **300** twice, `Steps/arcmin`, 2000 |
+| Correction | automatic, `Auto Change Direction` **off**, `Success Threshold` **2**, timeout 300 s | backlash `Off`, move cap 30 |
 
-- [ ] **Every paint line** is still straight: four cone screws of yoke and bar, the three clamp screws PL-H28, the top of the rod, six mount screws, three hold-down screws, and the line across PL-B01 and the tripod head. **The line on the head of each pivot screw PL-H44 points to the bar PL-B06**
-- [ ] **The nut PL-H16 on top of the bar PL-B06** is tight, and 1 to 2 mm of the rod show above it. If it has moved, stop: take the rod out and lock it again, as in [step 7](build.md#altitude)
-- [ ] A feeler gauge of 0.05 mm does not go under the feet of the cheeks, on their inner side. It finds only a cheek that is very loose
-- [ ] Push and pull the tilt plate at the pivot, then at its free end: no play. Play at the pivot: close the two clamps PL-H28 [a little more](build.md#the-altitude-pivot). **If the play stays, the hidden foot screws PL-H06 may be loose:** take the base apart
-- [ ] Both wheels turn as on the first day
-- [ ] **Play of the azimuth** as on the first day. More: the clamp PL-H28 of PL-B01 is loose: [set it again](build.md#azimuth), step 6
-- [ ] The clip PL-P04 and its two screws are there, and not cracked
-- [ ] A thin film of grease on the threaded rod and on the azimuth screw. None on the PTFE sheet or in the bushes
-- [ ] The safety cable is on, and its loops are not worn
+Port: the second one of HEMY v2.1, else the USB of the base.
 
-Keep the base dry: steel screws in aluminium corrode with dew, and black screws rust. Do not leave it outside without a cover.
+**In KStars:** Polar Alignment, method Plate Solve, **Start.** After the three images, **Refresh:** the base corrects down to 2 arcmin. It moved by more than 1°? Start again.
 
-**After a shock** (tripod down, somebody ran into the telescope): telescope and mount off, and take the base apart. Look at the threaded rod, the two pivot screws, the azimuth screw, the four cone screws and their seats, the yoke round the hole of the rod, and the screws of the cheeks. A bent screw, a crack or a loose cheek means: do not use the base.
+Single moves in KStars: fill in both axes, 10° at most. Else it repeats the last move.
 
-## What to report after you have built one
+| You see | Do |
+|---|---|
+| more than 3° of error, `beyond the soft limits` | telescope off, turn the tripod |
+| `rod not known`, `position unknown` | tell the base where it stands |
+| `the drivers do not answer` | look at the main switch and the fuse |
+| **a motor buzzes** | **main switch off at once.** Turn the wheel back by hand, find what touches, measure the gap again |
 
-The first base is the test of this design. Please open an [issue](https://github.com/polvinc/HEMY/issues) with:
+## A large telescope
 
-- what the shop said: which parts it refused, at which price, and the total that you paid;
-- the **real sizes** of the bought wheels, bearings, bushes and pivot screws;
-- the **torque of both wheels** that you measured;
-- the **play** of the azimuth: come from one side, reverse, and count the teeth of the wheel until the image moves;
-- how far the aim moves when you push the tube lightly, and the drift over one night;
-- the parts that did not fit, with the measured size;
-- photos, and every step of these pages that was wrong or not clear.
+Above 50° of latitude, keep **20 mm** between the tube and the face of the saddle: the motors come up to 14 mm beyond it. With HEMY v2.0, **30 mm** everywhere. By day, turn the mount slowly to both sides and look.
+
+## Transport and care
+
+Telescope off, 12 V off. Two people take mount and base off together, and lay them down. On arrival, measure the gap again.
+
+Each season, and after a shock:
+
+- [ ] paint lines straight, clip of the altitude wheel and safety cable whole
+- [ ] no play when you push the tilt plate
+- [ ] belts tight and whole, plugs dry
+- [ ] grease on both threads, none on the PTFE sheet
+
+**After a fall,** take the base apart. Never use a bent or cracked part again.

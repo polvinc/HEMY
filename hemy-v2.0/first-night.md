@@ -20,7 +20,7 @@ Do it twice, **without a telescope**:
 
 1. Check your supply with a multimeter: 12 V, correct polarity. Keep the wires, your sleeves and your fingers away from the belts and pulleys.
 2. Switch the mount on. If you have just flashed it, switch it off, then on again. The white LED of the main board must light up.
-3. Connect by Wi-Fi or by USB, one USB socket at a time. Send `:GVP#` ([how to send a command](../firmware/README.md#5-check)). The mount must answer `On-Step#`.
+3. Connect by Wi-Fi or by USB, one USB socket at a time. Send `:GVP#` ([how to send a command](../firmware/settings.md#send-a-command)). The mount must answer `On-Step#`.
 4. Set the date, the time and your location from your application, or wait for the GPS, outside. **Nothing moves until the date and time are known.** This is a safety setting, not a fault.
 5. Send `:GX97#` to read the slew speed. The answer must be `2.0#` (degrees per second). If not, an older value is still in memory: send `:SX93,3#`, then check again.
 6. Put the mount in its **home position:** saddle above the mount, its groove pointing at the celestial pole.
@@ -35,7 +35,7 @@ Do it twice, **without a telescope**:
 9. Slew each axis at full speed and watch the cables.
 10. Switch the mount off. The RA brake must close: try to turn the RA output by hand, it must resist firmly. DEC has no brake: only friction holds it.
 
-**Watch the cables.** Never set the two meridian limits above **60 minutes** (15°). With 60 minutes, RA stops about 105° from home. Without these limits, it could turn by 270° on one side and pull the cables. How to read and change them: [limits](../firmware/README.md#limits).
+**Watch the cables.** Never set the two meridian limits above **60 minutes** (15°). With 60 minutes, RA stops about 105° from home. Without these limits, it could turn by 270° on one side and pull the cables. How to read and change them: [limits](../firmware/settings.md#limits).
 
 **The RA brake can open for a moment when you switch on.** The calculation gives about 1.5 s: 0.3 to 0.5 s without motor power, then about 1 s while the motor driver calibrates. With a telescope, always switch on in the home position and hold the tube.
 
@@ -100,13 +100,13 @@ Repeat the [brake test](assembly.md#step-18-test-the-brake-without-a-telescope) 
 
 | You see | Probable reason | What to do |
 |---|---|---|
-| Nothing moves, and the mount answers | The date and time are not known: `:GX89#` answers `1` | Wait for the GPS outside, or [set them by hand](../firmware/README.md#date-time-and-place) |
+| Nothing moves, and the mount answers | The date and time are not known: `:GX89#` answers `1` | Wait for the GPS outside, or [set them by hand](../firmware/settings.md#date-time-and-place) |
 | Nothing moves, and `:GX89#` answers `0` | The motors are off, or the mount is parked | Start tracking. If it is parked, send `:hR#` |
 | The GPS never finds the time | No view of the sky, or it stopped searching, 10 minutes after power-up | Go outside, switch off and on again, or set the time by hand |
 | Without guiding, the stars drift steadily in RA by about 9 arcmin per hour | The true ratio of your reducers may be 101:1 | Count the turns and change two values: [step 5](assembly.md#step-5-check-the-dec-reducer) |
-| Tracking stops by itself | A limit: 60 minutes (15°) past the meridian, 80° of altitude, or 10° below the horizon | Send the goto again: past the meridian, the mount changes side. See the [limits](../firmware/README.md#limits) |
+| Tracking stops by itself | A limit: 60 minutes (15°) past the meridian, 80° of altitude, or 10° below the horizon | Send the goto again: past the meridian, the mount changes side. See the [limits](../firmware/settings.md#limits) |
 | No Wi-Fi network `HEMY-SWS` | It needs about 30 s after switch-on. Later: the module was not flashed, or is the wrong way round | See the [Wi-Fi module](../firmware/README.md#wi-fi-module) |
 | A motor stalls during a slew | Too much load for the speed | Send `:SX93,4#` (about 1.3 deg/s). Check the belt tension, the balance and the load |
 | You do not hear the RA brake release | It has no power | Do not move RA. Unplug the supply and check the [two brake wires](wiring.md#brake) |
 
-More faults, and the red LED of the main board: [troubleshooting](../firmware/README.md#troubleshooting). Still stuck? Ask on the [Discord server](https://discord.gg/SYYkTSaXZt) or in the [Discussions](https://github.com/polvinc/HEMY/discussions).
+More faults, and the red LED of the main board: [troubleshooting](../firmware/settings.md#troubleshooting). Still stuck? Ask on the [Discord server](https://discord.gg/SYYkTSaXZt) or in the [Discussions](https://github.com/polvinc/HEMY/discussions).

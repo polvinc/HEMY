@@ -228,7 +228,7 @@ if __name__ == "__main__":
     for r in sorted(COMP): put(board, nets, r)
     copper(board, nets)
     for s in TEXTS: text(board, *s)
-    t = board.GetTitleBlock(); t.SetTitle("Link board of HEMY v2.1 (sealed body)"); t.SetDate("2026-12-28"); t.SetRevision("C"); t.SetCompany("HEMY, open hardware")
+    t = board.GetTitleBlock(); t.SetTitle("Link board of HEMY v2.1"); t.SetDate("2026-12-28"); t.SetRevision("C"); t.SetCompany("HEMY, open hardware")
     t.SetComment(0, "PROTOTYPE: never made, never tested. Calculated only.")
     board.BuildConnectivity(); pcbnew.SaveBoard(PCB, board)
     # Turn on the checks that KiCad ignores by default, so that "all severities" means every check

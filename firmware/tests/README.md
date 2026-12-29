@@ -16,7 +16,7 @@ You need a Mac with:
 ./run_tests.py
 ```
 
-It builds the firmware five times (default settings, the Power kit, the Homing kit, HEMY v2.1 with the Polar Base Light behind the mount, and one with a limit switch), runs all the tests in parallel and takes one to two minutes. The exit code is 0 only if everything is as expected.
+It builds the firmware five times (default settings, the Power kit, the Homing kit, HEMY v2.1 with the Polar Base behind the mount, and one with a limit switch), runs all the tests in parallel and takes one to two minutes. The exit code is 0 only if everything is as expected.
 
 | Command | What it does |
 |---|---|
@@ -38,7 +38,7 @@ Everything that is built goes to the folder `build`, which git ignores. The sour
 
 ## Test of HEMY v2.1 with two INDI drivers (optional)
 
-`indi_base_link.py` puts the simulated [Polar Base Light](../../polar-base/firmware/README.md) behind a mount built with `HEMY_V21`, and connects the two real drivers of KStars to the two serial ports of the mount: ports exchanged, corrections of the pole while the mount tracks and during a goto, base unplugged. Run the tests of both firmwares first. It takes about two minutes:
+`indi_base_link.py` puts the simulated [Polar Base](../../polar-base/firmware/README.md) behind a mount built with `HEMY_V21`, and connects the two real drivers of KStars to the two serial ports of the mount: ports exchanged, corrections of the pole while the mount tracks and during a goto, base unplugged. Run the tests of both firmwares first. It takes about two minutes:
 
 ```
 ./indi_base_link.py /Applications/kstars.app/Contents/MacOS
@@ -74,6 +74,6 @@ build/new/web-module/module 8088 9998 build/module.nv
 - Anything mechanical or electrical: lost steps, vibrations, backlash, flexure, noise, currents, temperatures, the wiring, the polarity of a sensor.
 - The timing of the real processor. The simulated firmware runs on a much faster computer with a virtual clock, interrupts never collide, and the USB, SPI and I2C drivers of the Teensy are replaced.
 - Real home sensors. The simulated ones are perfect, or swapped, or dead: a loose contact that comes and goes, or a slipping flag, is not tested.
-- The link to the Polar Base Light (`HEMY_V21`): the pins, the levels, the crossbar and the FlexIO of the chip, the noise on the wires. The simulator only knows which pins the firmware asks for, the speed of the line and the size of the buffers.
+- The link to the Polar Base (`HEMY_V21`): the pins, the levels, the crossbar and the FlexIO of the chip, the noise on the wires. The simulator only knows which pins the firmware asks for, the speed of the line and the size of the buffers.
 - The real GPS, the Wi-Fi module and the hand controller. The program of the module runs with an imitation of its libraries: neither the radio, nor its memory, nor its speed are tested. The tests send the same messages as the page, but they do not open a browser.
 - Faults that nobody thought of: each test looks at one situation.

@@ -2,127 +2,83 @@
 
 *[En français](README.fr.md)*
 
-**HEMY carries a telescope, points it at a star, then turns slowly to follow the sky.** It is open source. You need no machine tools: you order the parts, then you put them together with hand tools and a soldering iron.
+<img src="hemy-v2.1/pictures/hero.jpg" width="100%" alt="HEMY v2.1 at dusk: a small metal mount on a tripod, with its motorised base, a telescope, a camera and a counterweight">
 
-<p align="center">
-  <img src="hemy-v2.0/pictures/how-it-works/v2-telescope.png" width="28%" alt="3D view of HEMY v2.0: a metal box with a handle, on a tilted foot, with a long telescope on its side">
-  <img src="hemy-v2.0/pictures/2025-HEMY2-ASM-STEP16-04.jpg" width="43%" alt="Photo of a finished HEMY v2.0: black box, black saddle with two red clamps, handle and Wi-Fi antenna, on a tilting base">
-  <br>
-  <sub>Left: the 3D model, with a telescope. Right: a real HEMY v2.0.</sub>
-</p>
+**HEMY carries a telescope, points it at a star, then turns slowly to follow the sky.** You order the parts, then put them together at home with hand tools and a soldering iron. No machine tools. Everything is open: drawings, 3D models, boards, program.
 
-| | HEMY v2.0, the mount | The upgrades |
-|---|---|---|
-| **State** | **Built.** This is the one to make | **Never built, never tested.** Drawings and calculations |
-| **Do you need it?** | Yes, start here | No. HEMY v2.0 works without them |
-| **Everything about it** | [`mount/`](hemy-v2.0/README.md) | [`upgrades/`](upgrades/README.md) |
-
-**Go to:** [How it works](hemy-v2.0/how-it-works.md) · [Build it](#build-it-in-six-steps) · [What to order](#what-to-order) · [Files](#files-and-documents) · [Upgrades](#upgrades-designed-never-built) · [Help](#help-and-help-us)
-
-## HEMY v2.0 in short
-
-HEMY means *Harmonic Equatorial Mount Yourself*. Inside are two harmonic reducers, the small and strong gearboxes of industrial robots. Thanks to them, the mount stays small and needs no counterweight. It has two axes: **RA** follows the sky, **DEC** chooses the target.
-
-| | HEMY v2.0 |
+| I want to build a mount | I own a HEMY v2.0 |
 |---|---|
-| **Carries** | **10.7 kg at most** at 48° of latitude, less if you live nearer the equator. After a passed brake test, up to 13 kg if the centre of gravity of the telescope is close to the saddle: [the table](hemy-v2.0/order/README.md#how-much-it-can-carry) |
-| **Weighs** | about 4 kg without its base (calculated) |
-| **Parts cost** | about $820 to $850, or about $1000 if you build only one. Shipping, tax, screws, tools and base are extra |
-| **Stands on** | a tilting base and a tripod, not included: [which base](hemy-v2.0/order/README.md#the-base-under-the-mount) |
-| **Holds** | the two usual bars under a telescope: Vixen and Losmandy |
-| **You control it with** | a computer over USB, with the usual drivers of astronomy programs: ASCOM on Windows, INDI on Linux and macOS. Or a web page over Wi-Fi (option). GPS inside |
-| **You must be able to** | follow a long guide with care, solder, install a program on a computer |
-| **Not known yet** | no measurement of a v2.0 is published, and the firmware settings of December 2026 have only run in a simulator: [open points](hemy-v2.0/open-points.md) |
+| **[HEMY v2.1](hemy-v2.1/README.md)** is the one to build today. | **[The upgrades](upgrades/README.md)** say what you can add, what it brings, and what it costs. |
+| [Buy](hemy-v2.1/buy.md) · [Build](hemy-v2.1/build.md) · [Use](hemy-v2.1/use.md) | [Your guide with photos](hemy-v2.0/README.md) · [New program and web page](firmware/README.md) |
+
+> [!NOTE]
+> <!-- same: state -->
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
+
+*This is about v2.1, its base and the upgrades. HEMY v2.0, the mount of 2025, is built and in use by several people.*
+
+## What HEMY v2.1 does for you
+
+- **It follows the sky all night,** so that your stars stay round on long exposures. Two harmonic reducers, the small and strong gears of industrial robots, keep it small. Most telescopes need no counterweight.
+- **One cable at the bottom.** 12 V and USB-C come out beside the telescope: nothing hangs, nothing winds up.
+- **It aims itself at the pole.** Its [motorised base](polar-base/README.md) tilts and turns the mount for you.
+- **It finds its start position alone** when you switch it on.
+- **You control it from your phone,** by a [web page](firmware/README.md) that needs no Internet, or from your computer with KStars, N.I.N.A. and other astronomy programs.
+- **A closed metal case,** with a seal at every opening, about 1.5 times stiffer than v2.0 (calculated).
+
+<img src="hemy-v2.1/pictures/exploded.jpg" width="100%" alt="All parts of HEMY v2.1 apart: metal plates, two doors, reducers, motors, boards">
+
+▶ **[Watch the film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (2 min, in French): how it works, inside and outside.
+
+## The Polar Base
+
+<img src="polar-base/pictures/hero.jpg" width="100%" alt="The Polar Base: a small tilting base with two motors side by side and a flat electronics box under them">
+
+Before a night of photos, the mount must point exactly at the celestial pole. By hand, this takes patience. The [Polar Base](polar-base/README.md) sits between tripod and mount. The computer looks at the stars, and two motors correct the aim. Springs hold it: nothing to lock. It weighs 1.85 kg with its motors, works under a v2.0 too, and by hand if you want to start without motors.
+
+## From the order to the first star
+
+| | You do | You need |
+|---|---|---|
+| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders and about 1400 EUR for the mount, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
+| 2 | **[Build](hemy-v2.1/build.md)** | hex keys, a soldering iron, a multimeter. One 3D picture for each step |
+| 3 | **[Load the program](firmware/README.md)** | a USB cable |
+| 4 | **[Test, then observe](hemy-v2.1/use.md)** | a luggage scale for the brake, then a clear night |
+
+Never built anything like this? Read the [guide](hemy-v2.1/build.md) once before you order. If you can follow its pictures and solder a plug, you can build HEMY. Questions are welcome on [Discord](https://discord.gg/SYYkTSaXZt).
 
 > [!WARNING]
-> **A telescope that falls can hurt somebody.**
->
 > <!-- same: payload -->
-> **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the [brake test](hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope). Calculated.
+> **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
 >
 > <!-- same: dec -->
 > **The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.
->
-> **Secure the telescope.** Tighten both knobs of the saddle, and fit a stop screw at each end of the telescope's bar.
->
-> <!-- same: supply -->
-> **12 V only, plus in the centre of the plug, with a 5 A fuse on the cable.** Never more than 19 V, never 24 V. A reversed supply can destroy the electronics.
 
-## Build it in six steps
+## The program
 
-You do steps 4 and 5 during step 3: the assembly guide tells you when.
+HEMY runs on **[OnStepX](https://github.com/hjd1964/OnStepX)** by Howard Dutton, a free program for telescope mounts, set for HEMY. The [web page](firmware/README.md#the-web-page) is made for it: map of the sky, search, alignment, red colours for the night.
 
-| | Step | You are ready for the next one when |
-|---|---|---|
-| <img src="hemy-v2.0/pictures/how-it-works/v2-blocks.png" width="60" alt="The three blocks of the mount in three colours"> | **1. [Understand how it works](hemy-v2.0/how-it-works.md)** | you know which axis follows the sky, and which one has a brake |
-| <img src="hemy-v2.0/pictures/2025-HEMY_disassembled-01_small.jpg" width="110" alt="All the parts on a table"> | **2. [Order the parts](hemy-v2.0/order/README.md)** | every part is on your table, and counted |
-| <img src="hemy-v2.0/pictures/2025-HEMY2-ASM-STEP04-04.jpg" width="110" alt="Motor, brake and pulley on a frame"> | **3. [Assemble](hemy-v2.0/assembly.md)**: 18 steps with photos ([en français](hemy-v2.0/assembly.fr.md)) | the mount is closed, and nothing rubs |
-| <img src="hemy-v2.0/pictures/2025-HEMY2-ASM-STEP16-01.jpg" width="110" alt="Main board with its wires"> | **4. [Wire](hemy-v2.0/wiring.md)** | the checks with the multimeter are good |
-| <img src="hemy-v2.0/pictures/2025-HEMY2-WIRING-01.jpg" width="110" alt="Main board with its processor"> | **5. [Flash the firmware](firmware/README.md)**: put the program into the mount | both motors turn, **without a telescope** |
-| <img src="hemy-v2.0/pictures/how-it-works/v2-telescope.png" width="60" alt="Mount with a telescope"> | **6. [Test the brake, then spend your first night](hemy-v2.0/first-night.md)** | the brake holds, and your star stays in the picture |
+<p>
+<img src="media/web-page-2026-12/3-sky-object.png" width="23%" alt="Web page on a phone: map of the sky with the card of M 42">
+<img src="media/web-page-2026-12/2-objects.png" width="23%" alt="List of the objects that are high in the sky now">
+<img src="media/web-page-2026-12/1-move.png" width="23%" alt="Direction buttons and speed">
+<img src="media/web-page-2026-12/8-sky-red.png" width="23%" alt="The same map in red for the night">
+</p>
 
-## What to order
+## Where is what
 
-Four suppliers. **One page for each, with its files.** Nobody sells a ready-made kit of parts for now.
-
-| Supplier | You get | About | How to order | File |
-|---|---|---|---|---|
-| **1. Machining service** | 16 aluminium parts (12 models) | $313 | [Machining](hemy-v2.0/order/1-machining.md) | [zip](hemy-v2.0/downloads/HEMY-v2.0_1-machining.zip?raw=true) |
-| **2. 3D printer,** yours or a service | 3 small plastic parts | $3 | [Printing](hemy-v2.0/order/2-printing.md) | [STL](hemy-v2.0/downloads/HEMY-v2.0_2-printing_STL.zip?raw=true) for your printer, [STEP](hemy-v2.0/downloads/HEMY-v2.0_2-printing_STEP.zip?raw=true) for a service |
-| **3. Board maker** | 2 circuit boards, small parts already soldered | $41 | [Boards](hemy-v2.0/order/3-boards.md) | [zip](hemy-v2.0/downloads/HEMY-v2.0_3-boards.zip?raw=true) |
-| **4. Online shops** | motors, reducers, brake, belts, modules, screws | $464 to $492, plus screws | [Shopping list with links](hemy-v2.0/order/4-shopping.md) | [list](hemy-v2.0/downloads/HEMY-v2.0_4-shopping-list.csv?raw=true) |
-
-**Pay nothing before you have read [Before you order](hemy-v2.0/order/README.md).** It says which base you need, what this price leaves out, and which chips were out of stock in December 2026.
-
-## Files and documents
-
-You do not need to download the whole project. Each link gives you one thing.
-
-| You want | Open |
+| | |
 |---|---|
-| How it works, to print | [PDF](hemy-v2.0/how-it-works.pdf) |
-| The 3D model | [in your browser (Onshape)](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), [in FreeCAD](freecad/README.md), [in SolidCraft](solidcraft/README.md), [as one STEP file](hemy-v2.0/step/HEMY%20v2.0%20mount%20complete.step.zip?raw=true) |
-| One part | [STEP](hemy-v2.0/step), [STL](hemy-v2.0/stl), [drawings](hemy-v2.0/drawings) |
-| Schematics and board files | [boards](hemy-v2.0/boards/README.md), also on [OSHWLab](https://oshwlab.com/pololamag/hemy-2-0) |
-| The firmware | [zip](hemy-v2.0/downloads/HEMY-v2.0_5-firmware.zip?raw=true), [guide and settings](firmware/README.md) |
-| To control the mount from a computer | [guide for KStars and Ekos](hemy-v2.0/kstars.md), free programs |
-| To check a HEMY v2.0 that is already built | [what to check](hemy-v2.0/older-mounts.md) |
-| What nobody has measured yet | [open points](hemy-v2.0/open-points.md), [calculations](engineering/README.md) |
+| [hemy-v2.1](hemy-v2.1/README.md) | the mount to build today |
+| [polar-base](polar-base/README.md) | its motorised base |
+| [firmware](firmware/README.md) | program and web page |
+| [upgrades](upgrades/README.md) | for owners of a v2.0 |
+| [hemy-v2.0](hemy-v2.0/README.md) | the mount of 2025, with its photo guide |
+| [freecad](freecad/README.md), [solidcraft](solidcraft/README.md) | the 3D models, to change the design |
+| [engineering](engineering/README.md), [archive](archive/README.md) | calculations, older versions |
 
----
+## Help, licence, thanks
 
-## Upgrades: designed, never built
+Questions and photos: [Discord](https://discord.gg/SYYkTSaXZt), [discussions](https://github.com/polvinc/HEMY/discussions). A mistake: [issues](https://github.com/polvinc/HEMY/issues), [how to contribute](CONTRIBUTING.md). HEMY is free; if it helped you, you can [buy me a coffee](https://www.buymeacoffee.com/polvinc).
 
-> [!IMPORTANT]
-> **Nobody has built or tested these upgrades yet.** They are drawings and calculations. You do not need them to build a HEMY, and none of them lets the mount carry more weight.
-
-<img src="upgrades/pictures/all-kits.png" width="380" alt="3D view of the mount, transparent, with the parts of the five kits in five colours">
-
-| You would like | Upgrade | In the picture |
-|---|---|---|
-| Less noise | [Quiet kit](upgrades/quiet/README.md): starts with a free setting | green |
-| A stronger 12 V inlet, with fuses | [Power kit](upgrades/power/README.md) | red |
-| 12 V and USB-C sockets beside the telescope | [Saddle kit](upgrades/saddle/README.md) | blue |
-| A mount that finds its start position alone | [Homing kit](upgrades/homing/README.md): needs the Power and Saddle kits | purple |
-| Less work for the RA motor and brake | [Counterweight kit](upgrades/counterweight/README.md) | yellow, and the black weight |
-| An easier polar alignment | [Polar Base Light](polar-base/README.md): 1.07 kg, between the tripod and the mount | not shown |
-
-Not sure? [Which upgrade for me?](upgrades/README.md)
-
----
-
-## Help, and help us
-
-- To ask a question, show your build or share an order with other builders: [Discord](https://discord.gg/SYYkTSaXZt) or [Discussions](https://github.com/polvinc/HEMY/discussions).
-- A mistake or a dead link: [open an issue](https://github.com/polvinc/HEMY/issues), or read [how to contribute](CONTRIBUTING.md).
-- The most useful gift is a measurement on a real v2.0: brake test, weight, guiding.
-- What changed: [changelog](CHANGELOG.md). The first mount: [HEMY v1](archive/v1/README.md).
-- Related project: [AstrAlim](https://github.com/dgedgedge/AstraDIY), an open-source hub for astrophotography, around a Raspberry Pi: power, dew heaters, GPS time, INDI.
-
-HEMY is free. If it helped you, you can [buy me a coffee](https://www.buymeacoffee.com/polvinc).
-
-## Licence and thanks
-
-[GNU GPL v3.0](LICENSE): use it, change it, share it, and keep it open.
-
-Made by [@polvinc](https://github.com/polvinc). Thanks to [dgedgedge](https://github.com/dgedgedge), [nicomor2](https://github.com/nicomor2) and [danb35](https://github.com/danb35) for the guides, the parts lists and the firmware settings, to lordzurp for the [TeenAstro Redux](https://oshwlab.com/lordzurp/teenastro-redux) board, and to the [OnStepX](https://github.com/hjd1964/OnStepX) project.
+[GNU GPL v3.0](LICENSE): use it, change it, share it, keep it open. Made by [@polvinc](https://github.com/polvinc). Thanks to Howard Dutton for OnStepX, to Michele Bergo for [OAPA](https://github.com/michelebergo/oapa-firmware), the origin of the program of the base, to [dgedgedge](https://github.com/dgedgedge), [nicomor2](https://github.com/nicomor2) and [danb35](https://github.com/danb35) for the guides, the lists and the settings, and to lordzurp for the [TeenAstro Redux](https://oshwlab.com/lordzurp/teenastro-redux) board.

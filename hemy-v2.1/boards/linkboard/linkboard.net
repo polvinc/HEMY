@@ -7,7 +7,7 @@
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "Link board of HEMY v2.1 (sealed body)")
+				(title "Link board of HEMY v2.1")
 				(company "HEMY, open hardware")
 				(rev "C")
 				(date "2026-12-28")

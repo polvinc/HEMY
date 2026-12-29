@@ -437,5 +437,5 @@
 <text x="262" y="2737" font-size="13" fill="#1a1a1a">130 mm at most, out of 150, along main frame B, then between the terminals of the two motors. Tie it</text>
 <text x="262" y="2754" font-size="13" fill="#1a1a1a">under the top plate, at least 8 mm from the DEC belt, which turns just below.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Where the cables go in the mount</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Simplified section of the 3D model, home position, the Power and Saddle kits.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Calculated, not built yet. Simplified section of the 3D model, home position, the Power and Saddle kits.</text>
 </svg>

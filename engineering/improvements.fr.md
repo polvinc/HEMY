@@ -1,6 +1,6 @@
 # HEMY v2 : améliorations, coûts, robustesse
 
-> **Ce qui est devenu un kit :** la nouvelle bride de base et ses fusibles ([kit Alimentation](../upgrades/power/README.md)), la nouvelle platine ([kit Platine](../upgrades/saddle/README.md)) et la monture plus silencieuse ([kit Silence](../upgrades/quiet/README.md)). Ces kits sont calculés, ni fabriqués ni essayés.
+> **Ce qui est devenu un kit :** la nouvelle bride de base et ses fusibles ([kit Alimentation](../upgrades/power/README.fr.md)), la nouvelle platine ([kit Platine](../upgrades/saddle/README.fr.md)) et la monture plus silencieuse ([kit Silence](../upgrades/quiet/README.fr.md)). Ces kits sont calculés, ni fabriqués ni essayés.
 
 Étude du 23/12/2026, à partir de la CAO, des schémas, des fichiers de fabrication, du code et de pages web lues le même jour. Chaque proposition a été recalculée par un second relecteur ; seuls les chiffres corrigés figurent ici. **Rien n'a été mesuré sur une monture.** Les propositions sur la structure, le frein ou l'alimentation sont à faire valider par une personne qualifiée, puis à essayer en charge sans télescope.
 
@@ -48,7 +48,7 @@ Les prix du BOM sont **par pièce** : le total réel est de **819 à 847 $** par
 | P2 | Sans changer de moteur : 2°/s et `IRUN` 800 | 28,9 N·m en pointage, 34,2 en suivi. Pour 15 kg dans le sud de la France, 1,8°/s | 0 |
 | P3 | Contrepoids de 5 kg au plus : une plaque de 14 mm vissée par-dessus A06, et une barre de 20 mm à bout M12 | Avec 5 kg à 25 cm de l'axe AD, un tube de 13 kg (centre de gravité à 12 cm de la platine) passe de 18,4 à 8,7 N·m à 45°. Soulage le moteur, le frein et le réducteur en AD, rien en DEC. **Ne relève pas la charge permise :** le télescope seul doit rester sous 20 N·m, et un tube de 15 kg (centre de gravité à 18 cm) en demande déjà 27,4. **Étudié :** [kit Contrepoids](../archive/french-guides-2026-12/kits/counterweight/README.fr.md), jamais construit ni essayé | ~45-60 $ + poids (estimé pour l'ancienne idée d'une plaque de 8 mm, sans devis) |
 | P4 | Chien de garde matériel, lié au contrôle des limites | Redémarrage après 4 s de blocage. Seulement **après** S5, sinon le frein s'ouvre à chaque redémarrage | 0 |
-| P5 | Capteurs de home sur les deux axes | Retour au home. Les limites sont ignorées pendant la recherche : réduire la distance maximale et essayer sans tube. **Étudié :** [kit Home](../archive/french-guides-2026-12/kits/homing/README.fr.md), distance limitée à 135°, jamais essayé | ~60-90 € (estimé, sans devis) |
+| P5 | Capteurs de home sur les deux axes | Retour au home. Les limites sont ignorées pendant la recherche : réduire la distance maximale et essayer sans tube. **Étudié :** [kit Home](../upgrades/homing/README.fr.md), distance limitée à 135°, jamais essayé | ~60-90 € (estimé, sans devis) |
 | P6 | Prochaine série : poulies 80 dents | Rapport 4:1, PEC sur un tour, frein à 30 N·m. Jeux serrés (1 mm) | ~0 en neuf |
 | P7 | V3 : réducteur AD taille 20 | 40 N·m nominaux au lieu de 24 ; nouveau châssis | non chiffré |
 

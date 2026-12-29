@@ -12,7 +12,7 @@ import motors as k
 import params as p
 from check_collision import THREADS, pairs
 
-ALL_THREADS = THREADS + [("PL-K19", "PL-B03"), ("PL-K22", "PL-B05"), ("PL-K07", "PL-K01"), ("PL-K26", "PL-K01"), ("PL-K02", "PL-K01"),
+ALL_THREADS = THREADS + [("PL-K19", "PL-B03"), ("PL-K22", "PL-B05"), ("PL-K07", "PL-K01"), ("PL-K26", "PL-K01"),
                          ("PL-K03", "PL-H41"), ("PL-K03", "PL-H37"), ("PL-K03", "PL-K02")]
 
 FACE = {"HEMY v2.1": 87.0, "HEMY v2.0": 78.5}      # saddle face from the RA axis

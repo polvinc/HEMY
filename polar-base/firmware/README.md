@@ -1,17 +1,17 @@
 # Firmware of the motorized Polar Base Light
 
-[Polar Base Light](../README.md) · [Motors](../motors/README.md) · [Build](../motors/build.md) · [Use](../motors/use.md) · **Firmware** · [KStars](../kstars.md)
+[Polar Base](../README.md) · [Build](../build.md) · [Use](../use.md) · **Firmware** · [KStars](../use.md#with-the-motors)
 
 This firmware turns the two motors of the [Polar Base Light](../README.md). It runs on a FYSETC E4 board (ESP32, two TMC2209 drivers). KStars and N.I.N.A. talk to it by USB or Wi-Fi.
 
 > [!IMPORTANT]
-> **Compiled and simulated, never run on a real board.** It was tried on a computer, with the real driver of KStars 3.8.6. Do the [first power-up](../motors/build.md#first-power-up-motors-on-the-table) with the motors on the table.
+> **Compiled and simulated, never run on a real board.** It was tried on a computer, with the real driver of KStars 3.8.6. Do the [first power-up](../build.md) with the motors on the table.
 
 It is a fork of the [OAPA firmware](https://github.com/michelebergo/oapa-firmware) 1.3.7 by Michele Bergo, under the MIT licence ([LICENSE-OAPA](LICENSE-OAPA)). The library AccelStepper, which is compiled in, is under the GPL version 3. So the compiled program follows the GPL version 3.
 
 ## Compile and load
 
-**When?** At step 6 of the [first power-up](../motors/build.md#first-power-up-motors-on-the-table), not before.
+**When?** At step 6 of the [first power-up](../build.md), not before.
 
 You need [PlatformIO](https://platformio.org/install/cli) and a USB-B cable. **Read the version printed on your board first: V1.3 or V1.0.**
 

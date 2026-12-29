@@ -14,7 +14,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('SB-17 Fuse board cradle001','SB-17 Fuse board cradle001',
+#7 = PRODUCT('SB-17 Fuse board cradle','SB-17 Fuse board cradle',
   '',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');

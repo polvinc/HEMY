@@ -1,114 +1,81 @@
-# Quiet kit: a quieter mount
+[Home](../../README.md) · [All upgrades](../README.md) · **Quiet kit** · *[En français](README.fr.md)*
 
-[All upgrades](../README.md) · [Rules](../rules.md) · Options: [new RA motor](motor.md), [damping](damping.md)
+# Quiet kit: less noise when the mount moves
 
-> [!IMPORTANT]
-> <!-- same: untested -->
-> **Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.
+> [!NOTE]
+> <!-- same: state -->
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
 
-<img src="../pictures/kit-quiet.png" width="380" align="right" alt="Quiet kit on the mount">
+<img src="../pictures/kit-quiet.png" width="320" align="right" alt="HEMY v2.0 seen through. In green: the RA motor, and two damping sheets inside the case">
 
-With the v2.0 settings, a fast move to another target (a slew, or goto) makes two sounds:
+During a goto (a fast move to a target), a HEMY v2.0 whistles and hums. A free setting works on both: start there. Two ideas go further: **damp the panels**, or fit **a softer motor** on RA, the axis that follows the sky.
 
-- a **whistle** around 7 to 14 kHz, from the way the motor drivers switch the current;
-- a **tone** near 780 Hz, from the steps of the motors.
+| | It should bring (calculated) | Price | Work |
+|---|---|---|---|
+| [1. Setting](#1-the-setting-free) | No more whistle, a lower and weaker hum | free | Easy |
+| [2. Damping](#2-damp-the-panels) | A panel that sings calms down | about 5 EUR | Easy to medium |
+| [3. Softer motor](#3-a-softer-motor) | More torque in reserve | about 10 EUR | Medium to hard, 2 to 4 h |
 
-This kit should remove the first and weaken the second. **Start with part A, on this page: it is free, and it may be enough.**
+**The price of silence:** 1.25°/s instead of 2.0: a goto of 90° takes 76 s, not 48. Tracking and [payload](../README.md) do not change.
 
 <br clear="right">
 
-| Part | What you do | Cost | Work |
-|---|---|---|---|
-| **[A. Settings](#a-settings)** | Change one line of the firmware, the program inside the mount, and flash it. It compiles. Not tested on a mount | 0 | Easy |
-| [B. Motors](motor.md), option | Replace the motor of RA, the axis that follows the sky. For the motor of DEC, the other axis, no procedure exists yet | about 10 EUR per motor | Medium to hard |
-| [C. Damping](damping.md), option | Stick butyl sheet inside three panels at most | about 5 EUR | Easy to medium |
+## 1. The setting, free
 
-**The price of silence:** slews go from 2.0 to **1.25°/s**. A 90° goto takes about 76 s instead of 48 s. Tracking does not change. The settings work with every other kit: they change no part.
+> [!CAUTION]
+> **Never `2` with the v2.0 motor on RA, never `3`:** 1.68 A would overheat a v2.0 motor, made for 0.9 A.
 
-<!-- same: payload -->
-**Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
+1. In [`Config.h`](../../firmware/OnStepX/Config.h), set `HEMY_KIT_QUIET` to `1` (`2` with the softer motor on RA).
+2. Take the telescope off and [flash](../../firmware/README.md).
+3. In the Serial Monitor, `:GX92#` must answer about `32.143` (1.25°/s), and `:GXA0#` must answer `0`. If `1`, send `:SXAC,1#`, then `:ERESET#`.
+4. Do the [stall test](#stall-test).
 
-15 kg is not approved with these settings, any more than with v2.0. All torque and noise figures are calculated. Do not expect total silence, and do the [stall test](#stall-test) before you put a telescope on the mount.
-
-## Listen first
-
-Take a phone, a sound recorder and a spectrum application, for example the *Audio Spectrum* experiment of phyphox. Put the phone 1 m from the mount, on its own support. Always use the same place, the same room and the same settings. **No telescope on the mount.** Compare before and after only: a phone does not measure true decibels.
-
-You send a command such as `:SX93,5#` from a computer: see [Check](../../firmware/README.md#5-check) in the firmware guide.
-
-1. Record 20 s with the mount off.
-2. Record a 60° slew on each axis with your present firmware.
-3. Send `:SX93,5#` (half speed, 1.0°/s) and record the same slews. The tone should become weaker; the whistle should stay.
-4. Send `:SX93,3#` to go back to normal speed.
-
-If step 3 already makes the mount much quieter, part A will help you.
-
-## A. Settings
-
-1. Open [`Config.h`](../../firmware/OnStepX/Config.h) in [your copy of the firmware](../../firmware/README.md#2-get-the-firmware). Near the top, find `HEMY_KIT_QUIET` and set the value for your motors:
-
-   | Value | RA motor | DEC motor | Motor current |
-   |---|---|---|---|
-   | `0` | - | - | Kit off, v2.0 settings |
-   | **`1`** | 17HM15-0904S (v2.0) | 17HM15-0904S (v2.0) | 0.8 A |
-   | `2` | 17HM15-1684S | 17HM15-0904S (v2.0) | 1.68 A on RA, 0.8 A on DEC |
-   | `3` | 17HM15-1684S | 17HM15-1684S | 1.68 A |
-
-   **Never use `2` or `3` if an axis set to 1.68 A still has a v2.0 motor.** This motor is made for 0.9 A and would overheat.
-
-2. Flash the firmware **without a telescope**: see the [firmware guide](../../firmware/README.md).
-3. Hold both axes and switch the mount on. The motors are powered one after the other for about one second each, and the RA brake opens for about 1.5 s.
-4. Send `:GX92#`. The answer must be close to `32.143` (1.25°/s). Do not use `:GX97#` for this check: it has only one decimal and shows `1.2` or `1.3`.
-   Then send `:GXA0#`. The answer must be `0`. If it is `1`, the motor currents come from the memory of the board and not from `Config.h`: follow [Update a mount that already works](../../firmware/README.md#update-a-mount-that-already-works), but ignore its `2.0#` check.
-5. Record the same slews again. The whistle should be gone, with a weaker tone near 490 Hz.
-6. Do the [stall test](#stall-test).
-
-What the option changes, on both axes:
-
-| Setting | v2.0 | Quiet kit |
-|---|---|---|
-| Driver mode in slews | SpreadCycle | StealthChop, as in tracking |
-| Microsteps in slews | 4 | 16 |
-| Current in slews | 1000 mA | 800 mA (1680 mA with the new motor) |
-| `SLEW_RATE_BASE_DESIRED` | 2.0 | 1.25 |
-| `SLEW_RATE_MEMORY` | ON | OFF |
-
-Calculated torque at the output is 44 to 45 N·m, against 20 N·m for the present payload limit.
+*Why: the motor drivers stay in their silent mode (StealthChop), with finer steps. Torque: 44 N·m, for 20 N·m at the payload limit (calculated).*
 
 ### Stall test
 
-A motor that stalls loses its position without any warning, and **the RA brake stays open**. This test checks that you have enough margin.
+A motor that stalls loses its position without a warning, **and the RA brake stays open**.
 
-1. Fix a weight on the saddle that gives 1.3 times the torque of your telescope: for example, 1.3 times its mass at the same distance from the RA axis.
-2. Clear the space around the mount. Put a solid prop under the arm: the brake may slip with this load.
-3. Tape a laser pointer to the saddle, below eye level, and mark the spot on a wall 10 m away.
-4. With cold motors, do 10 gotos of 60° in each direction, through the horizontal position. Come back to the mark each time.
-5. Any lasting shift is a failure. One lost motor cycle moves the spot by only 1.8 mm: look closely.
-6. Repeat on DEC, with its normal imbalance.
+1. On the saddle, fix 1.3 times the mass of your telescope, at the same distance from RA. Clear its path, with a solid prop below: the brake may slip.
+2. Tape a laser pointer to the saddle, below eye level. Mark its spot on a wall 10 m away.
+3. Motors cold, do 10 gotos of 60° each way, through the horizontal position. The spot must come back exactly: a lost motor cycle moves it 1.8 mm. Then the same on DEC.
 
-**If an axis stalls:** send `:Q#`, then **switch the power off**: the RA brake then locks. Hold the tube, because DEC has no brake. Align the mount again.
+If an axis stalls, hold the load, send `:Q#`, then **switch off** to lock the brake. Go back to `0`.
 
-**If the test fails:** set `HEMY_KIT_QUIET` back to `0`, or use the fallback below.
+## 2. Damp the panels
 
-<details>
-<summary>Fallback: more torque, but the whistle is only reduced</summary>
+During a goto, press some putty on one panel at a time. If one clearly sings, stick foil-backed butyl sheet inside it, 2 mm thick at most. **Buy:** 20 × 20 cm ([example](https://www.carinsulation.co.uk/products/sound-deadening-black-butyl-2mm-peacemat-for-car-or-camper-van-10-sheets), £3.99) and polyimide tape.
 
-In the `HEMY upgrade kits` section at the end of `Config.h`, with `HEMY_KIT_QUIET` set to `1`:
+| Inside of | Patch | Above the outer face of main frame A | Side |
+|---|---|---|---|
+| Lateral plate B, first | 68 × 50 mm | 20 to 70 mm | 2 to 70 mm from the bottom plate |
+| Bottom plate | 44 × 64 mm | 20 to 84 mm | 3 to 47 mm from lateral plate B |
+| Lateral plate A | 40 × 34 mm | 20 to 54 mm | 3 to 43 mm from main frame B |
 
-- set `AXIS1_DRIVER_DECAY_GOTO` and `AXIS2_DRIVER_DECAY_GOTO` to `SPREADCYCLE`;
-- set `AXIS1_DRIVER_IGOTO` and `AXIS2_DRIVER_IGOTO` to `1000`. Each one is defined twice there: change the lines that read `800`, never those that read `1680`;
-- set `SLEW_RATE_BASE_DESIRED` to `1.0`.
+**With the Power kit:** nothing on the bottom plate, 56 × 50 mm on lateral plate B, 14 mm from the bottom plate. **With the Homing kit too:** 56 × 20 mm, 20 to 40 mm high.
 
-In `src/lib/axis/motor/stepDir/tmcStepper/StepperSPI.cpp`, in the TMC5160 part, add this line just after `((TMC5160Stepper*)driver)->begin();`:
+> [!CAUTION]
+> **Keep 35 mm bare next to the top plate:** the boards almost touch the panels, and the foil conducts. Tape its cut edges.
 
-```cpp
-((TMC5160Stepper*)driver)->toff(3);
-```
+Telescope off, supply unplugged, one plate at a time. No rubber under the motors: it softens the mount.
 
-Flash. `:GX92#` must then answer about `40.179` (1.0°/s). Do the stall test again. This version compiles; it has not been tested on a mount either.
+## 3. A softer motor
 
-</details>
+The [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32ncm-45-32-oz-in-1-68a-42x42x39mm-4-wires-17hm15-1684s) (9.79 EUR before shipping) has the size and the 0.9° step of the v2.0 motor, but needs much less voltage. Add four ferrules and zip ties. RA only, for now.
 
-## Go back to v2.0
+**Fit it before the Power and Saddle kits:** later, their wires are in the way.
 
-Set `HEMY_KIT_QUIET` to `0` and flash. Then send `:SX93,3#` and `:GX97#`: the answer must be `2.0#`. This is meant for the v2.0 motors. A 17HM15-1684S would then get only about half of its current, so it would be much weaker: use it without a telescope only, or [put the old motor back](motor.md#replace-the-ra-motor), with the same steps and the same tests.
+1. Telescope off, supply unplugged, mount lying on its saddle side.
+2. Take off the bottom plate and lateral plate A. Cut the tie of the motor cables. Remove the two M4x6 of the top plate, **not its two M3x5**, and the small M3 on top of lateral plate B. A second person opens the top plate like a door, hinge on the saddle side, **6 cm at most**.
+3. Take photos, mark the + of `IN1`. Unplug it, the USB adapter, the brake (`P3`) and the motors. Rest the plate beside the mount.
+4. Take the nut off the M3x35 of the motor support, pull this screw out by 10 mm. Remove the two M3x16. **They also close the reducer:** leave its other screws tight, refit these two the same day.
+5. File the flat of the new shaft longer: up to **4.5 mm from the motor, 0.5 mm deep**. Shaft down, bearing covered.
+6. Follow [step 4 of the v2.0 guide](../../hemy-v2.0/assembly.md#step-4-fit-the-ra-motor-the-brake-unit-and-the-belt), without points 9 and 10: the brake stays in place.
+7. Cut the wires to the old length, fit ferrules. Two wires with 1.7 Ω between them are one coil: contacts 1 and 2 of the RA terminal. The other coil: 3 and 4.
+8. Plug the rest in as on your photos. **Check the + of `IN1` first:** reversed, it can destroy the board. No cable may reach a belt. Close to the [right torques](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame).
+9. Set `2` and flash. Start tracking: you must hear the brake release. If RA turns the wrong way, change `AXIS1_REVERSE`.
+10. This belt also carries the brake: do the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) again, then the [stall test](#stall-test).
+
+## Go back
+
+Set `0`, flash, send `:SX93,3#`: `:GX97#` must answer `2.0#`. With the new motor, first put the old one back.

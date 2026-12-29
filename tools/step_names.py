@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Names inside the STEP files of hemy-v2.0/step and upgrades/*/step: what a workshop or a CAD program shows.
+"""Names inside the STEP files of hemy-v2.1, polar-base, upgrades and hemy-v2.0: what a workshop or a CAD program shows.
 
   python3 tools/step_names.py           writes the right names. Run it after each export of a STEP file
   python3 tools/step_names.py --check   only says what is wrong
@@ -10,7 +10,7 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "freecad", "tools")); sys.dont_write_bytecode = True
 import codes
-KITS = {"power": "PW", "saddle": "SD", "homing": "HM", "counterweight": "CW", "polar-base-light": "PL"}
+FOLDERS = {"hemy-v2.0": "", "hemy-v2.1": "SB", "polar-base": "PL", "upgrades/power": "PW", "upgrades/saddle": "SD", "upgrades/homing": "HM"}      # folder: letters of its parts
 OTHER = {"Cable tube, fixed": "PW-02 Cable tube, fixed", "Fuse board cradle": "PW-07 Fuse board cradle",
          "INLET pair, MR30": "INPUT pair, MR30", "Flange wires, from the RA tube to INLET": "Flange wires, from the RA tube to INPUT"}
 HEADER = re.compile(r"(FILE_NAME\s*\(\s*')((?:[^']|'')*)(')")      # the name of the file is also in its header
@@ -30,15 +30,14 @@ def in_kit(name, prefix):
     return name
 
 def wanted(path, names):
-    base = os.path.basename(path)[:-5]; folder = os.path.relpath(path, ROOT).split(os.sep)
-    prefix = KITS.get(folder[1], "") if folder[0] == "upgrades" else ""
+    base = os.path.basename(path)[:-5]; prefix = FOLDERS[os.path.relpath(os.path.dirname(os.path.dirname(path)), ROOT).replace(os.sep, "/")]
     if "complete" in base: return {n: in_kit(n, prefix) for n in names}
     if len(names) == 1 or "COMPOUND" in names: return {names[0]: base}
     return {}
 
 def main():
     check = "--check" in sys.argv; wrong = 0
-    for top in ("hemy-v2.0/step", *(f"upgrades/{k}/step" for k in KITS)):
+    for top in (f"{k}/step" for k in FOLDERS):
         for f in sorted(os.listdir(os.path.join(ROOT, top))):
             if not f.endswith(".step"): continue
             path = os.path.join(ROOT, top, f); text = open(path, "rb").read().decode("latin1")

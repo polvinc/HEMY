@@ -287,5 +287,5 @@
 <text x="816" y="1536" font-size="13" text-anchor="middle" fill="#1a1a1a">about 23 V</text>
 <text x="616" y="1556" font-size="13" fill="#1a1a1a">Simple coil: either way round</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Main board and USB adapter</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Places read in the production files of the boards. Colours of the Power and Saddle kits.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Calculated, not built yet. Places read in the production files of the boards. Colours of the Power and Saddle kits.</text>
 </svg>

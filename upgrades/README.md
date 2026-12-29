@@ -1,89 +1,73 @@
-# HEMY upgrades: which one for me?
+[Home](../README.md) · [HEMY v2.0](../hemy-v2.0/README.md) · **Upgrades** · [Rules](rules.md) · [Wiring](wiring/README.md) · *[En français](README.fr.md)*
 
-[The mount v2.0](../hemy-v2.0/README.md) · [Rules for every upgrade](rules.md) · [In pictures (PDF)](upgrades-in-pictures.pdf)
+# Upgrades for your HEMY v2.0
 
-> [!IMPORTANT]
-> <!-- same: untested -->
-> **Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.
+Your mount works well without them. Take what helps you, keep the old parts.
 
-**You need none of them to build a HEMY.** Each one changes a few parts of a mount v2.0 that already works. Not sure? Start with the [settings of the Quiet kit](quiet/README.md#a-settings): they are free.
+> [!NOTE]
+> <!-- same: state -->
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
 
-**No upgrade lets the mount carry more:**
+| [Quiet](quiet/README.md) | [Power](power/README.md) | [Saddle](saddle/README.md) | [Homing](homing/README.md) |
+|:---:|:---:|:---:|:---:|
+| <img src="pictures/kit-quiet.png" width="200" alt="HEMY v2.0 seen through. In green: a motor and two damping sheets"> | <img src="pictures/kit-power.png" width="200" alt="In red: the new flange under the mount, its cable tube and the fuse board"> | <img src="pictures/kit-saddle.png" width="200" alt="In blue: the new saddle, with its sockets in green"> | <img src="pictures/kit-homing.png" width="200" alt="In violet: the two small sensors, one on each axis"> |
 
-<!-- same: payload -->
-**Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
+## What would you like?
 
-A 15 kg telescope needs more torque than the best value calculated for the brake: it could swing down when the power is cut. See [your latitude](../hemy-v2.0/order/README.md#how-much-it-can-carry) and the [brake test](../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope).
+RA is the axis that follows the sky, DEC the one that chooses the target. A goto is a fast move to a target.
 
-| [Quiet kit](quiet/README.md) | [Power kit](power/README.md) | [Saddle kit](saddle/README.md) |
-|:---:|:---:|:---:|
-| <img src="pictures/kit-quiet.png" width="260" alt="Quiet kit"> | <img src="pictures/kit-power.png" width="260" alt="Power kit"> | <img src="pictures/kit-saddle.png" width="260" alt="Saddle kit"> |
-| **[Homing kit](homing/README.md)** | **[Counterweight kit](counterweight/README.md)** | **[Polar Base Light](../polar-base/README.md)** |
-| <img src="pictures/kit-homing.png" width="260" alt="Homing kit"> | <img src="pictures/kit-counterweight.png" width="260" alt="Counterweight kit"> | <img src="pictures/polar-base-light.png" width="260" alt="Polar Base Light"> |
-
-## Choose
-
-RA is the axis that follows the sky, DEC is the other one.
-
-| You would like | Upgrade | What you change | Needs | Work | Price |
+| I would like... | Upgrade | What it brings | Price | Work | It needs |
 |---|---|---|---|---|---|
-| Less noise in fast moves | [Quiet](quiet/README.md) | One line of the firmware. Then, if you want, the RA motor and damping sheet | nothing | Settings: easy. Motor: medium to hard. Damping: easy to medium | **0.** Motor about 10 EUR, damping about 5 EUR |
-| A strong 12 V inlet, with fuses | [Power](power/README.md) | The flange under the mount, and a small fuse board inside | nothing | Hard | First guess 160 EUR (the flange alone: about 50 EUR, quoted) |
-| 12 V and USB-C sockets beside the telescope, stops for a Losmandy bar | [Saddle](saddle/README.md) | The saddle | nothing | Hard | No quote yet, first guess 220 EUR |
-| A mount that finds its start position (home) alone, to about 0.1° (estimate) | [Homing](homing/README.md) | One optical sensor per axis | **Power and Saddle kits** | Expert | No quote yet, 60 to 90 EUR, plus the two kits |
-| About half the torque on RA: less work for motor and brake | [Counterweight](counterweight/README.md) | A plate over the bottom plate, a bar, a weight of 5 kg at most | nothing | Medium, then a fixed order every night | No quote yet, first guess 150 EUR |
-| A finer polar alignment that stays, from 30.5 to 60.5° of latitude | [Polar Base Light](../polar-base/README.md) | The base between tripod and mount, 1.07 kg. You only take the Vixen plate off. By hand, or with [motors](../polar-base/motors/README.md): both from 40 to 50° | nothing | Medium | About 425 EUR (estimate), or 280 to 295 EUR if a [monthly offer](../polar-base/README.md#price) takes the machined parts. Motors: about 150 EUR more |
-| To leave a mount v2.0 outside in the rain, and follow satellites | [Weather kit](weather/README.md), **a study, not to order yet** | A white printed hood over the closed mount, one rubber seal | nothing. Not with the Power, Saddle, Homing and Counterweight kits | 15 places to seal by hand | About 190 EUR (estimate) |
-| To make a new HEMY that stays outside | [Sealed body](../hemy-v2.1/README.md), **a study** | The whole case: four thick plates and two doors in place of the six plates and the corner cubes, with the saddle and the flange | Boards, tubes and fuses of the **Power and Saddle kits** | Hard | 331.47 EUR for its seven metal parts, read on 28 December 2026, before tax and shipping. [The rest](../hemy-v2.1/README.md#price) |
+| **easier nights with KStars** | [New firmware](../firmware/README.md#update-a-mount-that-already-works) | Target past the north-south line: a goto changes the side of the telescope by itself | **free** | easy | computer, USB-C cable |
+| **my phone as hand controller** | [New web page](../firmware/README.md#the-web-page) | Map of the sky, search, alignment, night colours, STOP always visible | **free**, or 18 USD without the module | easy, mount open once | Wi-Fi module, 3.3 V USB adapter |
+| **less noise, now** | [Quiet: the setting](quiet/README.md#1-the-setting-free) | No more whistle, a lower hum. Gotos at 1.25°/s, not 2 | **free** | easy | the new firmware |
+| **even less noise** | Quiet: [damping](quiet/README.md#2-damp-the-panels), [softer motor](quiet/README.md#3-a-softer-motor) | Quieter panels. More torque in reserve on RA | 5 EUR, motor 10 EUR | easy to medium; motor: medium to hard, 2 to 4 h | - |
+| **one strong 12 V plug** | [Power](power/README.md) | At the foot, where nothing turns. Three fuses, protection against a reversed supply | 160 EUR | hard: solder, then 3 h or more, two people | best with Saddle |
+| **12 V and USB-C beside the telescope** | [Saddle](saddle/README.md) | Three 12 V outlets, one USB-C socket, cables protected in the axis | 220 EUR | hard: solder, then half a day, two people | best with Power: up to 3 times more current |
+| **a mount that finds its start position alone** | [Homing](homing/README.md) | One click, even after a power cut. To about 0.1° (estimate) | 60 to 90 EUR | expert: very thin wires | **Power and Saddle** |
+| **the pole, without nudging the tripod** | [Polar Base](../polar-base/README.md) | Two wheels aim RA. With motors, the computer does it (program in progress) | 264 EUR by hand, motors 64 more | medium | motors: USB, 12 V with a 3 A fuse |
 
-"Work" is our own judgement. **What you open:** nothing for the Quiet settings and the Polar Base Light. The bottom plate for the Counterweight kit. The bottom plate, the top plate and lateral plate A for the Power kit, the Saddle kit and a new RA motor; also lateral plate B for the Homing kit. One plate at a time for the damping.
+*Kits: first guesses, December 2026. [Polar Base](../polar-base/buy.md) and [v2.1](../hemy-v2.1/buy.md): 29 December 2026, without shipping and part of the tax.*
 
-## Which kit first?
+**Firmware and web page:** tried with a simulated mount. First test without a telescope.
 
-1. **Settings of the Quiet kit.** You can go back in two minutes.
-2. **New RA motor,** if you want one: before the Power kit or at the same time. Later, a cable of the Power kit runs through the belt, and its fuse board must come out first.
-3. **Power and Saddle kits, [on the same day](same-day.md) if you can:** you tie the wires only once. On two days, either one can go first.
-4. **Homing kit** last, or together with these two. Its sensors sit next to the motors and the belts: change the motor and tension the belts first.
-5. **Counterweight kit** after the kits that open the mount: its plate, its bar and the weight come off each time you open it.
-6. **Polar Base Light** at any time.
+> [!WARNING]
+> <!-- same: payload -->
+> **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
+>
+> No upgrade raises this limit.
 
-### Which kits work together?
+## The Polar Base goes with you
 
-| Together | Does it work? | What to know |
-|---|---|---|
-| Power + Saddle | **Yes, the best pair** | 7.5 A at the saddle, [about 2.4 A](rules.md#which-fuses-which-current) with only one of them |
-| Power + v2.0 saddle | Yes, but the Saddle kit is better | Its wires rub on the DEC pulley, as on every v2.0 (calculated): [what to do](power/build.md#prepare-the-wires-inside-the-mount) |
-| Saddle + v2.0 flange | Yes | The 12 V wires have [another length and another tie](saddle/build.md#fit-it-on-the-mount) |
-| Quiet settings + any kit | Yes | They change no part |
-| New RA motor + Power or Saddle | Yes | Wires of these kits are tied to [this motor](quiet/motor.md#replace-the-ra-motor) |
-| Damping + Power or Homing | In part | [Smaller patches](quiet/damping.md#c-damping-option), none on the bottom plate |
-| Counterweight + any kit | Yes | Its plate goes on last and comes off first |
-| Sealed body + Power, Saddle | It contains them | Its saddle and its flange are those of these two kits, with a collar for a seal. Do not order SD-01 and PW-01 too |
-| Sealed body + Counterweight | Not as it is | It has four threads for a bar, but the plate CW-01 does not fit them |
-| Polar Base Light + any kit | Yes, one doubt | **Better with the flange of the Power kit:** two more screws, and the base is stiffer. Its fuse box is [close to a nut](../polar-base/README.md#will-it-fit). Room for the Counterweight kit: not checked |
+<img src="../polar-base/pictures/hero.jpg" width="600" alt="The Polar Base with its two motors and its electronics box">
 
-**Two optional boards,** also prototypes. [IN1 plug](power/in1-plug.md), for the Power kit: a 12 V plug that cannot go in the wrong way. [Link board](saddle/link-board.md), for the Saddle and Homing kits: both USB sockets stay usable, and the home sensors get plugs.
+Under a v2.0, it replaces the Vixen plate. With the flange of the Power kit: about 1.6 times stiffer to the side. The same base goes under a v2.1.
 
-All the wires: [wiring diagram](wiring/README.md). All the parts: [FreeCAD](../freecad/README.md).
+## In which order?
 
-## For a larger mount, one day
+1. **What is free:** firmware and quiet setting in one go, then web page.
+2. **The softer motor,** if you want it: later, the wires of the next kits are in the way.
+3. **Power and Saddle,** together if you can: you tie the wires once.
+4. **Homing:** it sits on their cable tubes.
 
-The first Polar Base weighs 2.7 kg and costs about 630 EUR by hand, 810 EUR with motors (estimates). That is too much for a light mount like v2.0, and it was never made. All its files are in the Git branch `polar-base`, as a study for a larger HEMY v3. No such mount exists.
+The Polar Base: at any time. Before a kit, the [rules](rules.md). After it, its [line in the firmware](../firmware/settings.md#options-of-your-mount).
 
-## If you want to be the first
+### Power and Saddle on the same day
 
-Strength, clearances, currents, temperatures and noise are calculated or read in the 3D model. Nobody has measured them.
+- **Before:** the bench work of both, [Power](power/build.md#on-the-bench) and [Saddle](saddle/build.md#1-on-the-bench).
+- **That day:** the [Power guide](power/build.md#on-the-mount) says when to change.
+- **Then:** the tests of both. Homing comes another day.
 
-1. Read the whole guide. Do its measurements **before** you order. Make one set, not five.
-2. For a machined part, send the STEP file **and** the drawing. Only the drawing gives the threads and the tolerances.
-3. Have the design and your work checked by a qualified person.
-4. Do every check without a telescope. Keep the old parts, to go back.
-5. [Tell us](https://github.com/polvinc/HEMY/issues) what you measured, what did not fit, what you paid, and which step was not clear.
+## Or go to v2.1
 
-## Old numbers of the kits
+[HEMY v2.1](../hemy-v2.1/README.md) has all this in a closed metal case with seals, about 1.5 times stiffer (calculated). A complete one costs about 1400 EUR. Your v2.0 already holds about half of that.
 
-Used until December 2026, in the video and in old messages. They were never versions of the mount.
+| You use again | You buy or make |
+|---|---|
+| reducers, motors, brake, belts, small pulleys | the case: four plates, two doors, seals |
+| main board, brake driver, Teensy, motor drivers | fuse board, link board, saddle boards, home sensors |
+| GPS antenna, Wi-Fi module | cables with plugs, push button |
+| supports of motors and brake | saddle, flange, large pulleys, printed parts |
+| clamps, knobs and springs of the saddle, Vixen plate | handle, some screws |
 
-| v2.1 | v2.2 | v2.3 | v2.4 | v2.5 | v2.6 |
-|---|---|---|---|---|---|
-| Power | Saddle | Quiet | Polar Base | Homing | Counterweight |
+**You hesitate?** Begin with what is free and the Polar Base: v2.1 uses them too. The four kits cost about 470 EUR; v2.1 takes only their boards (fuses, saddle, sensors) and the RA cable tube.

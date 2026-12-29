@@ -1,0 +1,308 @@
+[Home](../README.md) · [Polar Base](README.md) · **Buy** · [Build](build.md) · [Use](use.md) · *[En français](buy.fr.md)*
+
+# Buy the Polar Base
+
+**You build HEMY v2.1 too? Put both lists into the same baskets:** the shops are the same, plus Vis Express. **M** = already in the [list of the mount](../hemy-v2.1/buy.md), buy it once.
+
+First the base by hand, then [what the motors add](#what-the-motors-add).
+
+| Order | Basket | What | By hand | The motors add |
+|---|---|---|---|---|
+| 1 | AliExpress | toothed wheels, motors, board | [4 lines](#aliexpress), 8 EUR | [7 lines](#aliexpress-motors), 31 EUR and 12 USD |
+| 2 | DigiKey | switch, cable | - | [2 lines](#digikey), 8 EUR |
+| 3 | LCSC, of the JLC group | small plugs | - | [4 lines](#lcsc), 4 USD |
+| 4 | Bricovis | screws, springs, washers | [21 lines](#bricovis), 29 EUR | [13 lines](#bricovis-motors), 9 EUR |
+| 5 | Vis Express | two parts of a higher class, taps | [4 lines](#vis-express), 12 EUR | - |
+| 6 | 123roulement | bearings, bushes | [9 lines](#123roulement), 39 EUR | - |
+| 7 | A shop near you | baking sheet, grease | [3 lines](#a-shop-near-you) | [2 lines](#a-shop-near-you-motors) |
+| 8, last | JLCCNC and JLC3DP | metal and printed parts | [7 in metal](#jlc-last-metal-and-prints), 176 EUR, 2 printed | [1 in metal](#jlc-motors), 2 printed, not priced |
+
+**About 264 EUR by hand, 64 more with the motors** (1 USD counted as 1 EUR). Shipping, duty, VAT at DigiKey, LCSC and JLC, and lines without a price come on top. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods (read on 26 December 2026).
+
+**Prices read on 29 December 2026;** another date stands beside its price. "From": lowest price of the listing. "About": seen in a search result. [List for a spreadsheet](downloads/HEMY-Polar-Base_4-shopping-list.csv?raw=true).
+
+## Buy first, measure, then order the metal
+
+1. [Look at these first](#look-at-these-first), then order baskets 1 to 7.
+2. [Measure](#measure-the-bought-parts) what arrives: the metal is drawn round these parts.
+3. All good? Order the metal and the prints, **one set.** Another size? Do not order, [write to us](https://github.com/polvinc/HEMY/issues).
+
+<img src="pictures/exploded.jpg" width="900" alt="Exploded view of the Polar Base with the numbers of the parts">
+
+Every number with its place: [parts list](cad/PARTS.md). Sizes in mm.
+
+## The base by hand
+
+### AliExpress
+
+<!-- csv: AliExpress -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| PL-H37 | 1 | 1 | Altitude wheel, GT2 pulley with hub | **60 teeth, bore 5**, belt 6 | 3.29 EUR (27 Dec) | [1005007829058925](https://www.aliexpress.com/item/1005007829058925.html) |
+| PL-H41 | 1 | 1 | Azimuth wheel, the same page | **48 teeth, bore 8**, belt 6 | 2.96 EUR (27 Dec) | [1005007829058925](https://www.aliexpress.com/item/1005007829058925.html) |
+| PL-H26 | 1 | 1 | Barrel nut M8, stainless | 12 across, **40 long**, thread across the middle | 2.12 EUR (27 Dec) | [1005012641139560](https://www.aliexpress.com/item/1005012641139560.html) |
+| - | 1 | 1 | Safety cable, base to tripod | steel, 2 mm, a loop at each end, 0.75 to 1 m | - | any listing |
+
+### Bricovis
+
+21 pieces cost less than a few. On the page, look for the article number of the link. Free delivery from 60 EUR.
+
+<details>
+<summary><b>Screws, nuts, springs and washers: 21 lines, 29 EUR</b></summary>
+
+<!-- csv: Bricovis -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| PL-H03, PL-H35 | 4 | 4 | Socket screw M6 × 20, class 12.9 | DIN 912. Two hold the base down, two hold the flange of HEMY v2.1 or of the Power kit | 0.472 EUR | [TCHC06/020A12NOEF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-total-din-912-tchca12noef/) |
+| PL-H05 | 21 | 6 | Socket screw M5 × 20, class 12.9 | DIN 912, thread over the full length | 0.118 EUR | [TCHC05/020A12NOEF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-total-din-912-tchca12noef/) |
+| PL-H07 | 4 | 4 | Set screw M8 × 20, cone point | DIN 914, black | 0.701 EUR | [STHCPTO08/020NO](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/) |
+| PL-H18 | 1 | 1 | Hexagon screw M8 × 90, class 8.8 | DIN 933: **thread over the full length** | 0.597 EUR | [TH08/090A8ZNEF](https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/) |
+| PL-H19 | 1 | 1 | Hexagon screw M6 × 20, class 8.8 | DIN 933 | 0.375 EUR | [TH06/020A8ZNEF](https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/) |
+| PL-H44 | 2 | 2 | Shoulder screw, class 12.9 | ISO 7379, **shoulder 10 × 12, thread M8** | 1.55 EUR | [TCHCEPA10/012M8A12](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-a-epaulement-acier-12-9-noir-iso-7379-tchcepano/) |
+| PL-H28 | 3 | 3 | Socket screw M4 × 16 | DIN 912, stainless | 0.259 EUR | [TCHC04/016A2EF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/) |
+| PL-H47, PL-K26 | 21 | 10 | Button screw M3 × 6 · **M** | ISO 7380, stainless. Four are for the altitude motor | 0.04 EUR | [TBHC03/006A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
+| PL-H48 | 2 | 2 | Button screw M4 × 10 | ISO 7380, stainless | 0.233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
+| PL-H08 | 4 | 4 | Thin nut M8 | DIN 439, 4 high | 0.227 EUR | [ECRHM08ZN](https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/) |
+| PL-H21 | 1 | 1 | Thin nut M6 | DIN 439, 3.2 high | 0.111 EUR | [ECRHM06ZN](https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/) |
+| PL-H10 | 3 | 1 | Nut M6, class 8 | DIN 934. Two serve as a tool | 0.142 EUR | [ECRHU06ZN](https://www.bricovis.fr/produit-ecrou-hu-acier-zingue-blanc-classe-8-din-934-ecrhua8zn/) |
+| PL-H16 | 2 | 2 | Self-locking nut M6 | DIN 985 | 0.212 EUR | [ECRNYL06A8ZN](https://www.bricovis.fr/produit-ecrou-nylstop-acier-zingue-classe-8-din-985-ecrnyla8zn/) |
+| PL-H31 | 1 | 1 | Self-locking nut M8 | DIN 985 | 0.334 EUR | [ECRNYL08A8ZNDIN](https://www.bricovis.fr/produit-ecrou-nylstop-acier-zingue-classe-8-din-985-ecrnyla8zn/) |
+| PL-H12 | 21 | 12 | Disc spring | DIN 2093, **12.5 × 6.2 × 0.7.** The shop writes the bore first | 0.049 EUR | [RONBEL06.2/12/0.7N](https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/) |
+| PL-H25 | 2 | 2 | Disc spring | DIN 2093, **16 × 8.2 × 0.9** | 0.268 EUR | [RONBEL08.2/16/0.9N](https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/) |
+| PL-H45 | 2 | 2 | Shim ring 10 × 16 × **1** | DIN 988. Plain steel: a drop of oil | 0.347 EUR | [RONCAL10/16/1](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
+| PL-H04 | 3 | 3 | Large washer M6, 18 × **1.2** | NFE 25513, series L | 0.23 EUR | [RONL06ZN](https://www.bricovis.fr/produit-rondelle-l-acier-zingue-blanc-nfe-25513-ronlzn/) |
+| PL-H11 | 21 | 5 | Washer M6, 12 × **1.2** · **M** | NFE 25513, series Z | 0.018 EUR | [RONZ06A2](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/) |
+| PL-H42 | 21 | 6 | Washer M3, **7 × 0.5** | DIN 125 A | 0.007 EUR | [RON03.2/007/0.5A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/) |
+| PL-H20 | 1 | 1 | Medium threadlocker, 5 ml · **M** | Loctite 243 | 9.93 EUR | [LOC243/5ML](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/) |
+
+</details>
+
+### Vis Express
+
+The screw PL-H06 and the rod PL-H14 carry the telescope. Bricovis has them only in a lower class.
+
+<!-- csv: Vis Express -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| PL-H06 | 10 | 6 | **Low head** screw M6 × 12, class **10.9** | DIN 7984, head 10 across and 4 high | 1.014 EUR (27 Dec) | [page of the screw](https://www.vis-express.fr/vis-metaux-chc-btr-hexagonal-creux-filetage-total-classe-109-tete-basse-din-7984/31790-2465817-vis-metaux-chc-btr-cle-de-4-hc4-m6x12-filetage-total-classe-109-tete-basse-acier-brut.html) |
+| PL-H14 | 1 | 1 | Threaded rod M6, 1 m, class **4.8** | DIN 975. You saw it to 100 or 120 mm | 1.62 EUR (27 Dec) | [page of the rod](https://www.vis-express.fr/tige-filetee-longueur-1-metre-classe-48-din-975-din-975vs3347vs0104/4225-2418618-tige-filetee-m6-longueur-1-metre-classe-48-acier-zingue.html) |
+| - | 1 | 1 | Hand taps M6 | set **with a bottoming tap.** For the altitude wheel | - | [search: M6](https://www.vis-express.fr/) |
+| - | 1 | 1 | Hand taps M5 | set **with a bottoming tap.** Only for the motors | - | [search: M5](https://www.vis-express.fr/) |
+
+### 123roulement
+
+<!-- csv: 123roulement -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| PL-H15 | 2 | 2 | Needle bearing 6 × 19 × 2 | **AXK0619** | about 2.86 EUR | [AXK0619](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0619) |
+| PL-H15 | 4 | 4 | Its washers, 1 thick | **AS0619** | about 1.02 EUR | [AXK0619](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0619) |
+| PL-H36 | 1 | 1 | Needle bearing 8 × 21 × 2 | **AXK0821** | about 2.22 EUR | [AXK0821](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0821) |
+| PL-H36 | 3 | 3 | Its washers, 1 thick. **Three** | **AS0821** | about 0.95 EUR | [AXK0821](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0821) |
+| PL-H30 | 1 | 1 | Ball thrust bearing 8 × 16 × 5 | **F8-16M** | about 7.07 EUR | [F8-16M](https://www.123roulement.com/roulement-palier/roulement-bille/butee/f8-16m) |
+| PL-H23 | 1 | 1 | Ball bearing 25 × 32 × 4 | **61705-2RS**, the same as 6705-2RS | 7.73 EUR (27 Dec) | [61705-2RS](https://www.123roulement.com/roulement-palier/roulement-bille/simple-rangee/61705-2rs) |
+| PL-H46 | 2 | 2 | Bush 10 × 12 × 10 | **PAP1010-P10.** P10 runs dry, not P20 | about 1.04 EUR | [PAP1010-P10](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1010-p10) |
+| PL-H43 | 1 | 1 | Bush 12 × 14 × 10 | **PAP1210-P10**, 8 to 10 days | about 4.81 EUR | [PAP1210-P10](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1210-p10) |
+| PL-H24 | 2 | 2 | Bush 8 × 10 × 5 | **PAP0805-P10** | about 0.98 EUR | [PAP0805-P10](https://www.123roulement.com/accessoire-bagues-PAP-PAP0805-P10.php) |
+
+### A shop near you
+
+<!-- csv: Local shop -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| PL-H13 | 1 | 1 | Baking sheet, glass cloth with PTFE | **0.13 to 0.14 thick:** measure it | - | supermarket |
+| PL-H20 | 1 | 1 | Ordinary grease | without PTFE or molybdenum: friction holds the altitude | - | any shop |
+| - | 1 | 1 | Paint pen | lines across screws and nuts | - | any shop |
+
+### JLC, last: metal and prints
+
+| On the page | Choose |
+|---|---|
+| [JLCCNC](https://jlccnc.com/) | Material `Aluminum 6061`. Pieces: `QTY2` in the name of a file means 2. Bead blasting, then anodising: natural, or a colour you like. Tolerance ISO 2768 medium. Add the PDF drawing of the same name (PL-B07 has none). *Threads*: **Yes** for PL-B01 to PL-B04 and PL-B06, **No** for PL-B05 and PL-B07. `CNC Remark`: the texts below |
+| JLCCNC, perhaps cheaper | The [monthly offer](https://jlccnc.com/events/monthly-cnc-prototyping-subsidy): 2 or 7 USD a piece (read on 26 December 2026). It takes no drawing and may refuse PL-B01 |
+| [JLC3DP](https://jlc3dp.com/) | SLS nylon `3201PA-F` for all four, as for HEMY v2.1. Its ASA takes no part under 30 × 30 × 10 (read on 25 December 2026) |
+
+**Metal: [download the zip](downloads/HEMY-Polar-Base_1-machining.zip?raw=true),** 7 models, 8 pieces. **By hand? Leave PL-B07 out.** Unpack it, upload ten files at a time.
+
+<!-- zip: 1-machining -->
+| Ref | Qty | Part | Picture | Material | Finish | Size | Each | Files |
+|---|---|---|---|---|---|---|---|---|
+| PL-B01 | 1 | Tripod plate | <img src="pictures/parts/PL-B01.png" width="110" alt="Tripod plate"> | 6061-T6 | blasted, anodised | 97 × 90 × 16.4 | 42.76 EUR | [STEP](step/PL-B01%20Tripod%20plate.step?raw=true), [drawing](drawings/PL-B01%20Tripod%20plate.pdf) |
+| PL-B02 | 1 | Azimuth plate | <img src="pictures/parts/PL-B02.png" width="110" alt="Azimuth plate"> | 6061-T6 | blasted, anodised | 97 × 70 × 8 | 21.59 EUR | [STEP](step/PL-B02%20Azimuth%20plate.step?raw=true), [drawing](drawings/PL-B02%20Azimuth%20plate.pdf) |
+| PL-B03 | 2 | Cheek | <img src="pictures/parts/PL-B03.png" width="110" alt="Cheek"> | 6061-T6 | blasted, anodised | 98.5 × 46.6 × 10 | 20.63 EUR | [STEP](step/PL-B03%20Cheek.step?raw=true), [drawing](drawings/PL-B03%20Cheek.pdf) |
+| PL-B04 | 1 | Tilt plate | <img src="pictures/parts/PL-B04.png" width="110" alt="Tilt plate"> | 6061-T6 | blasted, anodised | 99.5 × 69 × 14 | 32.96 EUR | [STEP](step/PL-B04%20Tilt%20plate.step?raw=true), [drawing](drawings/PL-B04%20Tilt%20plate.pdf) |
+| PL-B05 | 1 | Yoke | <img src="pictures/parts/PL-B05.png" width="110" alt="Yoke"> | 6061-T6 | blasted, anodised | 69.4 × 46.5 × 18 | 24.54 EUR | [STEP](step/PL-B05%20Yoke.step?raw=true), [drawing](drawings/PL-B05%20Yoke.pdf) |
+| PL-B06 | 1 | Altitude bar | <img src="pictures/parts/PL-B06.png" width="110" alt="Altitude bar"> | 6061-T6 | blasted, anodised, or as machined | 26 × 12 × 12 | 12.95 EUR | [STEP](step/PL-B06%20Altitude%20bar.step?raw=true), [drawing](drawings/PL-B06%20Altitude%20bar.pdf) |
+
+Prices of 28 December 2026, natural anodising, before VAT and shipping.
+
+<details>
+<summary><b>Remarks to paste, one for each part</b></summary>
+
+<!-- remarks: 1-machining -->
+| Ref | Copy this into the remark |
+|---|---|
+| PL-B01 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 6 holes of 5.0 mm = M6 through; 3 holes of 2.5 mm in the top of the boss = M3, hole 8 deep, thread 6; 1 hole of 3.3 mm in the narrow side = M4; the hole of 8.0 mm in the middle = 3/8-16 UNC through. No 3/8-16 tap? Leave this hole plain and tell me. The hole of 14.1 mm stays plain. Break sharp edges, no burrs. |
+| PL-B02 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 3 holes of 2.5 mm in the small pockets = M3 through. All other holes stay plain. Break sharp edges, no burrs. |
+| PL-B03 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 1 hole of 6.8 mm = M8 through; 3 holes of 3.3 mm = M4 through; 1 hole of 3.3 mm in the narrow side = M4; 3 holes of 5.0 mm in the foot = M6, hole 13.2 deep, at least 10.2 of full thread. The holes of 12.1 and 10.1 mm stay plain. Both pieces are the same. Break sharp edges, no burrs. |
+| PL-B04 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 4 holes of 6.8 mm in the narrow sides = M8: 2 through the arms of the fork, 2 blind, 17 deep, at least 14 of full thread. All other holes stay plain. Break sharp edges, no burrs. |
+| PL-B05 | Aluminium 6061-T6. No thread in this part: the two threads M5 of note 8 on the drawing are not for the shop. All holes stay plain. Break sharp edges, no burrs. |
+| PL-B06 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 1 hole of 5.0 mm = M6 through. The hole of 4.5 mm in each end stays plain, with its chamfer. Break sharp edges, no burrs. |
+
+</details>
+
+**Prints: [STL](downloads/HEMY-Polar-Base_2-printing_STL.zip?raw=true) for your printer, [STEP](downloads/HEMY-Polar-Base_2-printing_STEP.zip?raw=true) for a service,** 4 models, 4 pieces. By hand: PL-P04 and PL-P05 only. The STL files already lie the right way.
+
+<!-- zip: 2-printing -->
+| Ref | Qty | Part | Picture | Material | Size | How | Files |
+|---|---|---|---|---|---|---|---|
+| PL-P04 | 1 | Nut clip | <img src="pictures/parts/PL-P04.png" width="110" alt="Nut clip"> | PETG or ASA | 28.2 × 27.2 × 10.9 | solid. Another colour helps: you must see that it is there | [STL](stl/PL-P04%20Nut%20clip.stl?raw=true), [STEP](step/PL-P04%20Nut%20clip.step?raw=true) |
+| PL-P05 | 1 | Stop sleeve | <img src="pictures/parts/PL-P05.png" width="110" alt="Stop sleeve"> | PETG or ASA | 13 × 13 × 16.3 | solid. Only for latitudes of 30.5 to 47.8° | [STL](stl/PL-P05%20Stop%20sleeve.stl?raw=true), [STEP](step/PL-P05%20Stop%20sleeve.step?raw=true) |
+
+Text for a printing service:
+
+<!-- text: 2-printing -->
+```text
+One piece of each file, without support, in the plastic that I chose on your page.
+Printed with filament: PL-P04 and PL-P05 solid, PL-P17 and PL-P18 with 6 walls.
+```
+
+## What the motors add
+
+| | |
+|---|---|
+| **Two M5 threads** in the yoke PL-B05 | Yours to make: they are not in the file for the shop. Mark them through the real bracket PL-K21. **6.5 deep, never deeper than 7.** [How to](build.md) |
+| **Motors later?** | Buy one belt PL-K03 and the bracket PL-K21 now: the belt goes in while you build the yoke |
+| **Under a HEMY v2.0** | Leave out the 4-wire cable, the socket strip and the round plug. Take a 12 V lead, 5.4 thick at most, with a **3 A** fuse near the battery |
+
+### AliExpress, motors
+
+<!-- csv: AliExpress -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| PL-E01 | 1 | 1 | Board **FYSETC ERB V2.0** | two TMC2209 on it, green 12 V plug, heat sink | about 11.90 USD | [1005007210910993](https://fr.aliexpress.com/item/1005007210910993.html) |
+| PL-K01 | 2 | 2 | Motor NEMA 17, StepperOnline | **17HS15-1504S-X1**: 45 N·cm, 1.5 A, 1.8° | from 10.69 EUR | [33006897376](https://fr.aliexpress.com/item/33006897376.html) |
+| PL-K02 | 2 | 2 | Small GT2 pulley | **16 teeth, bore 5**, belt 6, 16 long, 13 outside | 1.00 EUR (26 Dec) | [1005008534249669](https://www.aliexpress.com/item/1005008534249669.html) |
+| PL-K03 | 2 | 2 | Closed GT2 belt | **160 mm**, 6 wide: the same on both axes | from 1.51 EUR | [1005007003281579](https://fr.aliexpress.com/item/1005007003281579.html) |
+| PL-K21 | 1 | 1 | L bracket for a NEMA 17 motor | machined aluminium, 42.5 × 42.5, two screws 20 apart in its foot | 4.50 EUR (26 Dec) | [1005006692606173](https://www.aliexpress.com/item/1005006692606173.html) |
+| - | 1 | 1 | Crimping tool for JST contacts · **M** | family XH, wires 22 to 28 AWG | - | search for: JST crimping tool 28-22 AWG |
+| - | 1 | 1 | USB-C data cable | end of the plug 10.5 × 7.5 at most | - | any listing |
+
+### DigiKey
+
+<!-- csv: DigiKey -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| PL-E02 | 1 | 1 | Main switch, neck M6 | **NKK MN11SS4W01** | 5.74 EUR | [MN11SS4W01](https://www.digikey.fr/en/products/result?keywords=MN11SS4W01) |
+| - | 1 | 1 | Cable, 4 wires, 4.5 thick. 1 = 1 m | **Tensility 30-00389** | 2.45 EUR | [30-00389](https://www.digikey.fr/en/products/detail/tensility-international-corp/30-00389/5023171) |
+
+### LCSC
+
+<!-- csv: LCSC -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| - | 20 | 2 | Plug housing for the motors, 4 ways | **XHP-4** | 0.0241 USD | [C144403](https://www.lcsc.com/product-detail/C144403.html) |
+| - | 100 | 8 | Contact of these plugs · **M** | **SXH-001T-P0.6** | 0.0116 USD | [C140573](https://www.lcsc.com/product-detail/C140573.html) |
+| - | 20 | 1 | Socket strip 1 × 2, 8.5 high · **M** | **22850102ANG1SYA02** | 0.0432 USD | [C429966](https://www.lcsc.com/product-detail/C429966.html) |
+| - | 1 | 1 | Round plug GX12, 4 contacts · **M** | **KH-GX12-4P**, both halves | 1.8334 USD | [C18203262](https://www.lcsc.com/product-detail/C18203262.html) |
+
+### Bricovis, motors
+
+<details>
+<summary><b>Small screws, shims and ties: 13 lines, 9 EUR</b></summary>
+
+<!-- csv: Bricovis -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| PL-K19 | 3 | 3 | Button screw M4 × 16 | ISO 7380 | 0.243 EUR | [TBHC04/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
+| PL-K22 | 2 | 2 | Button screw M5 × 16 | ISO 7380 | 0.288 EUR | [TBHC05/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
+| PL-K07 | 21 | 4 | Button screw M3 × 8 · **M** | ISO 7380 | 0.044 EUR | [TBHC03/008A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
+| PL-E08 | 2 | 2 | Button screw M4 × 10 | ISO 7380 | 0.233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
+| PL-E09 | 2 | 2 | Nut M4 | DIN 934 | 0.113 EUR | [ECRHU04A2](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
+| PL-E10 | 1 | 1 | Countersunk screw M3 × 25 | DIN 7991 | 0.249 EUR | [TFHC03/025A2EF](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-inox-a2-din-7991-tfhca2/) |
+| PL-E11 | 1 | 1 | Nut M3 | DIN 934 | 0.107 EUR | [ECRHU03A2](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
+| - | 3 | 3 | Screw for plastic 3 × **6**, for the board | WN 1412, never longer | 0.464 EUR | [PLATCBH03/006ZN](https://www.bricovis.fr/produit-plastite-tcb-phillips-wn-1412-acier-zingue-blanc-pttcbzn/) |
+| PL-K27 | 21 | 4 | Small washer M5, **9** across, 1 thick | DIN 433 | 0.012 EUR | [RON05.3/09/01A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
+| PL-K25 | 21 | 10 | Shim 5 × 10 × 1: five make one spacer | DIN 988 | 0.064 EUR | [RONCAL05/10/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
+| PL-K18 | 21 | 9 | Shim 4 × 8 × 1: three make one spacer | DIN 988 | 0.043 EUR | [RONCAL04/08/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
+| - | 21 | 3 | Cable tie 2.5 × 98 · **M** | black nylon | 0.028 EUR | [COLSER02.5/98NYLNO](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
+| - | 2 | 2 | Cable tie 3.6 × 200 | black nylon | 0.413 EUR | [COLSER03.6/200NYLN](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
+
+</details>
+
+### A shop near you, motors
+
+<!-- csv: Local shop -->
+| Ref | Buy | Need | What | Select this | Each | Link |
+|---|---|---|---|---|---|---|
+| - | 1 | 1 | Heat-shrink tube, a set · **M** | 2 to 6 mm | - | any shop |
+| - | 1 | 1 | Drill | 4.2 mm | - | any shop |
+
+### JLC, motors
+
+<!-- zip: 1-machining -->
+| Ref | Qty | Part | Picture | Material | Finish | Size | Each | Files |
+|---|---|---|---|---|---|---|---|---|
+| PL-B07 | 1 | Motor plate | <img src="pictures/parts/PL-B07.png" width="110" alt="Motor plate"> | 6061-T6 | blasted, anodised | 110.6 × 94.4 × 4 | - | [STEP](step/PL-B07%20Motor%20plate.step?raw=true) |
+
+<!-- remarks: 1-machining -->
+| Ref | Copy this into the remark |
+|---|---|
+| PL-B07 | Aluminium 6061-T6, flat plate, 4 mm thick. No thread and no drawing: all holes and slots stay as in the STEP file. Break sharp edges, no burrs. |
+
+<!-- zip: 2-printing -->
+| Ref | Qty | Part | Picture | Material | Size | How | Files |
+|---|---|---|---|---|---|---|---|
+| PL-P17 | 1 | Electronics box | <img src="pictures/parts/PL-P17.png" width="110" alt="Electronics box"> | PETG or ASA | 119.8 × 43.7 × 25 | 6 walls | [STL](stl/PL-P17%20Electronics%20box.stl?raw=true), [STEP](step/PL-P17%20Electronics%20box.step?raw=true) |
+| PL-P18 | 1 | Electronics lid | <img src="pictures/parts/PL-P18.png" width="110" alt="Electronics lid"> | PETG or ASA | 119.8 × 43.7 × 9 | 6 walls | [STL](stl/PL-P18%20Electronics%20lid.stl?raw=true), [STEP](step/PL-P18%20Electronics%20lid.step?raw=true) |
+
+## Measure the bought parts
+
+| Ref | Must be | If not |
+|---|---|---|
+| PL-H37 | **16 to 17.3 high in all,** hub 20 across with two M4 threads at a quarter turn, flanges 44 at most, bore 5.0 | Higher: the window of PL-B05 must grow by the same. Another hub: the clip PL-P04 must change |
+| PL-H41 | 16 to 18 high in all, **flanges 35 at most,** bore 8 | Wider flanges come near the tripod |
+| PL-H23 | 25 inside, 32 outside, 4 high | The seat in PL-B02 is 32.1, the boss of PL-B01 24.9 |
+| PL-H44 | shoulder 10 across and 12.0 long, head 16 across, thread M8 | It must turn in PL-H46 without play that you can feel |
+| PL-H46, PL-H43 | 12 and 14 outside, 10 long | The holes are 12.1 and 14.1 |
+| PL-H26 | 12 across, thread 20 from each end | You saw one end off: measure from the thread |
+| PL-H07 | cone of 90° | Another angle does not sit in PL-B05 and PL-B06 |
+| PL-H05, PL-H06 | heads 8.5 × 5 and 10 × 4 | A wider head does not go in |
+| PL-H04, PL-H11 | 1.2 thick | 1.6, as in DIN: print the sleeve PL-P05 0.4 shorter |
+| PL-K01 | body 40 long at most, shaft 24 long with a flat of 15 | Write to us |
+| PL-K21 | middle of the motor to the face of the foot 21.25, face of the motor to the screws of the foot 9 | Change the stack PL-K25: the belt decides. More than 1 mm: write to us |
+| PL-E02 | neck M6, body 18 × 13 × 8 at most, terminals included | Write to us before you print the box |
+
+<details>
+<summary><b>When the metal arrives: six checks</b></summary>
+
+| | Check |
+|---|---|
+| 1 | Seven pieces by hand, eight with the motor plate |
+| 2 | Turn a screw into every thread by hand. Tight after anodising: run a tap through |
+| 3 | PL-B03: a PL-H06 straight into each foot thread. At most 3 mm may stay between head and cheek. More: cut deeper with a bottoming tap M6 |
+| 4 | PL-B04: in both blind threads, the shoulder of a PL-H44 must touch the plate |
+| 5 | PL-B02 and PL-B04 on a glass plate: a feeler gauge of 0.1 mm must not go under |
+| 6 | PL-B01 and PL-B03: a PL-H28, lightly tightened, closes the slit a little. If nothing moves, there is a chip in it |
+
+</details>
+
+## Look at these first
+
+| What | Why | Do |
+|---|---|---|
+| Board PL-E01 | We saw only the title of the listing. 11.90 USD is the price in the maker's own shop, which looked sold out | The photo must show the green plug and the heat sink. [Test the board](erb/README.md) before you print its box |
+| Motors PL-K01 | The listing does not show the number 17HS15-1504S-X1 | Compare torque, current and shaft. Else [StepperOnline](https://www.omc-stepperonline.com/fr/nema-17-bipolaire-45ncm-63-74oz-in-1-5a-42x42x39mm-4fils-17hs15-1504s-x1), 11.30 EUR each |
+| DigiKey, for the base alone | 18 EUR of delivery below 50 EUR (seen in a search result) | Buy the same sizes near you: [switch](#measure-the-bought-parts) for 3 A at 12 V, cable of 4 × 0.25 mm², 5 thick at most |
+| Pivot screws PL-H44 | The name says 10 × 12, M8. The table of the shop says something else | Measure them. Second source: [AliExpress](https://www.aliexpress.com/item/1005012680441481.html), 2.79 EUR for two (27 Dec) |
+| Spacers PL-K25, PL-K18 | No shop found for 5 and 3 long | Our proposal: stacks of shims, five and three of 1 mm |
+| 3/8-16 UNC thread of PL-B01 | JLCCNC does not name it on its page | The remark asks for it. If it is missing, tap it at home: the hole has the right size |
+| Screws of your tripod | They depend on its head | A 3/8" screw, or three M6 that go 6 to 9 into PL-B01, **never more** |
+
+## Builder outside France
+
+- AliExpress, DigiKey, LCSC and JLC stay the same.
+- Bricovis and Vis Express become any screw shop: search the DIN or ISO number.
+- 123roulement becomes any bearing shop: search the bold number.
+- Washers M6 of 1.2 are French. DIN ones are 1.6: see [the measures](#measure-the-bought-parts).
+
+**Next:** [Build](build.md)

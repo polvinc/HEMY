@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="620" rx="16" fill="#f6f8fa"/>
+<text x="40" y="50" font-size="26" fill="#20262e" text-anchor="start" font-weight="700">Electronics of the Polar Base</text>
+<rect x="440" y="110" width="330" height="400" rx="12" fill="#1f5a3c" stroke="#1f5a3c" stroke-width="2"/>
+<text x="605.0" y="317.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="605" y="150" font-size="21" fill="#fff" text-anchor="middle" font-weight="700">FYSETC ERB V2.0</text>
+<text x="605" y="174" font-size="15.5" fill="#d6e8dd" text-anchor="middle" font-weight="400">in the box PL-P17</text>
+<rect x="452" y="200" width="146" height="42" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="525.0" y="226.58" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">24V  (12 V here)</text>
+<rect x="452" y="252" width="146" height="42" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="525.0" y="278.58" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<rect x="452" y="304" width="146" height="42" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="525.0" y="330.58" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">GPIO 5</text>
+<rect x="452" y="356" width="146" height="42" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="525.0" y="382.58" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">GPIO 4</text>
+<rect x="452" y="440" width="146" height="42" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="525.0" y="466.58" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">USB-C</text>
+<rect x="616" y="226" width="142" height="42" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="687.0" y="252.58" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">SELECTOR</text>
+<rect x="616" y="330" width="142" height="42" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="687.0" y="356.58" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">GEAR</text>
+<rect x="950" y="196" width="210" height="102" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="1055.0" y="233.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Altitude motor</text>
+<text x="1055.0" y="255.2" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">raises and lowers</text>
+<text x="1055.0" y="276.2" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">the axis</text>
+<rect x="950" y="308" width="210" height="102" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="1055.0" y="345.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Azimuth motor</text>
+<text x="1055.0" y="367.2" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">turns the mount</text>
+<text x="1055.0" y="388.2" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">left and right</text>
+<path d="M758,247 L950,247" fill="none" stroke="#20262e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M758,351 L950,351" fill="none" stroke="#20262e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="800" y="440" width="360" height="70" rx="12" fill="#fff4e5" stroke="#e8b56a" stroke-width="2"/>
+<text x="980.0" y="470.26" font-size="16" fill="#20262e" text-anchor="middle" font-weight="700">Never unplug a motor with the 12 V on</text>
+<text x="980.0" y="492.26" font-size="15.5" fill="#20262e" text-anchor="middle" font-weight="400">it kills its driver</text>
+<rect x="40" y="150" width="250" height="250" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="165.0" y="282.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="165" y="176" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">HEMY v2.1</text>
+<text x="165" y="197" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">round plug, 4 wires</text>
+<text x="60" y="227" font-size="16" fill="#5c6773" text-anchor="start" font-weight="700">1</text>
+<text x="84" y="227" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">+12 V, fuse 3 A</text>
+<path d="M290,221 L452,221" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="279" font-size="16" fill="#5c6773" text-anchor="start" font-weight="700">2</text>
+<text x="84" y="279" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">ground</text>
+<path d="M290,273 L452,273" fill="none" stroke="#20262e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="331" font-size="16" fill="#5c6773" text-anchor="start" font-weight="700">3</text>
+<text x="84" y="331" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">data out</text>
+<path d="M290,325 L452,325" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60" y="383" font-size="16" fill="#5c6773" text-anchor="start" font-weight="700">4</text>
+<text x="84" y="383" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">data in</text>
+<path d="M290,377 L452,377" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="322" y="203" width="86" height="36" rx="8" fill="#ffffff" stroke="#c8202c" stroke-width="2"/>
+<text x="365.0" y="226.4" font-size="15" fill="#c8202c" text-anchor="middle" font-weight="700">switch</text>
+<rect x="40" y="440" width="250" height="70" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="165.0" y="471.7" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Other mounts</text>
+<text x="165.0" y="493.7" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">12 V with a 3 A fuse, and USB</text>
+<path d="M290,461 L452,461" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 9"/>
+<text x="40" y="560" font-size="15.5" fill="#5c6773" text-anchor="start" font-weight="400">With HEMY v2.1: its own cable only, no USB.   With another mount: 12 V on 24V and GND, through the switch, and a USB-C cable to the computer.</text>
+<text x="40" y="586" font-size="15.5" fill="#c8202c" text-anchor="start" font-weight="700">The board has no protection against a wrong polarity: measure + and - before the first plug.</text>
+</svg>

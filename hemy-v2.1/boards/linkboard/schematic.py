@@ -13,7 +13,7 @@ OWN = {"SN74AHCT125N": box("SN74AHCT125N", left=[(2, "1A", "input"), (1, "~{1OE}
                           datasheet="https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf", descr="Four buffers, 5 V supply, inputs that accept 3.3 V levels, no diode from the inputs to the supply, DIP-14"),
        "AO4485": box("AO4485", left=[(1, "S", "passive"), (2, "S", "passive"), (3, "S", "passive"), (4, "G", "input")], right=[(5, "D", "passive"), (6, "D", "passive"), (7, "D", "passive"), (8, "D", "passive")], w=12.7, ref="Q",
                      datasheet="https://www.aosmd.com/res/datasheets/AO4485.pdf", descr="P-channel MOSFET, 40 V, 10 A, 20 mohm at 4.5 V, gate 20 V at most, SO-8")}
-s = Sheet(NAME, "Link board of HEMY v2.1 (sealed body)", "C", "2026-12-28",
+s = Sheet(NAME, "Link board of HEMY v2.1", "C", "2026-12-28",
           ["PROTOTYPE: never made, never tested. Calculated only.", "Plugs into U13, IN1 and H1 of the main board PCB01."], paper="A3", extra={NAME: OWN})
 CG = "Connector_Generic"
 
@@ -83,7 +83,7 @@ s.text("J1: same numbers as U13 of the main board\n1 GND, 2 D+, 3 VUSB_IN, 4 D-"
 s.text("RT1: if the thick 12 V ground wire of the saddle breaks, its current looks for a way\nthrough the thin USB wire. RT1 then opens: no hot wire, but the USB of the mount and of\nthe computer may be damaged. It does not replace the check of the ground wires.\nJP1 of the USB board of the saddle stays OPEN.", 233.68, 97.79)
 
 # ---- 3. link of the base
-s.frame(12.7, 124.46, 226.06, 226.06, "3. Serial link of the Polar Base Light: 115200 baud, 3.3 V, idle = high")
+s.frame(12.7, 124.46, 226.06, 226.06, "3. Serial link of the Polar Base: 115200 baud, 3.3 V, idle = high")
 conn("J5", 2, "S02B-PASK-2", 30.48, 152.4, "JST_PA_S02B-PASK-2", "C265094", "y", refat=(38.1, 144.78), valat=(38.1, 147.32))
 s.place("Device", "R", "R1", "1k", 60.96, 152.4, 90, f"{NAME}:R_Axial_P7.62", {"LCSC": "C119324"}, refat=(58.42, 147.32), valat=(58.42, 149.86))
 a, b = sorted((s.pin("R1", 1), s.pin("R1", 2))); s.wire(("J5", 1), a); s.wire(b, (76.2, b[1])); s.label("TX_H1", (76.2, b[1])); s.label("TXD_BASE", (39.37, a[1]))

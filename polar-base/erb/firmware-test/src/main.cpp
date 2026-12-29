@@ -1,4 +1,4 @@
-// HEMY - bench test of the FYSETC ERB V2.0 board: is it good for the Polar Base Light?
+// HEMY - bench test of the FYSETC ERB V2.0 board: is it good for the Polar Base?
 //
 // NEVER RUN ON A REAL BOARD YET. Motors on the table, not on the base: this program knows no limits of travel.
 // It answers four questions: can both drivers be read, does the board start on a low battery, does StallGuard4 see a brake

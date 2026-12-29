@@ -119,7 +119,7 @@ W_CEIL = YK["floor"][1] + WIN
 W_HUB = W_PUL + WHEEL_ALT["h"] + WHEEL_ALT["hh"]
 W_THIN = W_CEIL - AXK[2] - N_SPR_ALT * (1.0 - S_SPR_ALT) - H_THIN       # under side of the thin nut when the springs are set
 DX_ALT = 18.3                            # the altitude motor stands this much east of the rod: it leaves the room on its west side to the azimuth motor
-YOKE_M5 = dict(x=(DX_ALT - 10, DX_ALT + 10), w=-2.9, l=6.5)   # two threads M5 in the south face, made at home with the motor bracket as a template. Never deeper than 7: rod and cone seat behind them
+YOKE_M5 = dict(x=(DX_ALT - 10, DX_ALT + 10), w=-2.9, l=6.5)   # two threads M5 in the south face, made at home with the motor bracket as a template. 6.5 at full diameter and not deeper: rod and cone seat behind them
 # bar B06 at joint A: half x, half v, half w. The threaded rod M6 is screwed through it, with a nut below and a self-locking nut on top
 BAR = dict(x=13.0, v=6.0, w=6.0)
 N_FORK, X_FORK = 63.0, 13.8              # bottom of the fork of the tilt plate, half width of its slot

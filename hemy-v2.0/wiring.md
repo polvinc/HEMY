@@ -49,7 +49,7 @@ In the rest of this guide, "the photo" is this view: motor terminals on the left
 | 12 | PS1 | Power switch | – |
 | 13 | JP1 | U.FL socket, under the Wi-Fi module | GPS antenna |
 | 14 | CN2 | USB-C socket | Computer |
-| – | CN1 | 3.5 mm socket marked "SHC", under the Wi-Fi module, between the DC jack and the USB-C socket | Nothing: there is no [hand controller](../firmware/README.md#hand-controller) for v2.0 yet |
+| – | CN1 | 3.5 mm socket marked "SHC", under the Wi-Fi module, between the DC jack and the USB-C socket | Nothing: there is no [hand controller](../firmware/settings.md#hand-controller) for v2.0 yet |
 | – | H1 | 8 small pads between the two motor terminals | Nothing. These are the encoder inputs |
 | – | B1 | Battery holder, on the back | **ML1220 rechargeable** cell |
 
@@ -75,7 +75,7 @@ In the photo, pin 1 is at the **bottom** of each terminal. From bottom to top: b
 2. Connect the RA motor to MOT1 and the DEC motor to MOT2. The RA motor is the one next to the brake.
 3. Pull gently on each wire to check that it holds.
 
-If an axis turns the wrong way ([how to see it](first-night.md#first-power-up), point 8), do not change the wires. Change `AXIS1_REVERSE` or `AXIS2_REVERSE` in the [firmware settings](../firmware/README.md#settings-made-for-hemy).
+If an axis turns the wrong way ([how to see it](first-night.md#first-power-up), point 8), do not change the wires. Change `AXIS1_REVERSE` or `AXIS2_REVERSE` in the [firmware settings](../firmware/settings.md#settings-made-for-hemy).
 
 <img src="pictures/2025-HEMY2-ASM-STEP16-01.jpg" width="500" alt="Wired main board: motor wires in the order blue, red, black, green from left to right">
 
@@ -292,7 +292,7 @@ These points were read in the schematics and production files of the main board 
 | **No capacitor at the input** (S9) | A voltage peak can occur when you plug in the supply, mainly with 19 V | Stay at 12 V. Plug the supply in with the switch off. If you add capacitors near U8, use 100 µF / 35 V electrolytic **and** 10 µF ceramic, never the ceramic one alone |
 | **The saddle outlet has no fuse** and ignores the switch (S10) | Only your supply limits a short circuit in the harness | 3 A fuse on the harness, 5 A fuse on the supply |
 | **USB adapter PCB09 without ground.** In the file `Gerber_PCB2_1_2025-04-23.zip`, the ground area is missing: the `GND` pad of the cable goes nowhere. The file of March 2025 is right (both read in the files) | The USB ground returns through the 12 V wires | The `GND` pad must beep with pin 3 of the adapter: the round one at the end of the board, which goes into U13 pin 1. No beep: solder a short insulated wire between the two. Never use pin 1, the square one: it is the +5 V of the USB. Then check that `GND` does not beep with `V.USB` |
-| **No program button** for the Teensy: that pin is not wired | A Teensy that does not answer cannot be forced into programming mode on this board | See the [troubleshooting](../firmware/README.md#troubleshooting) section |
+| **No program button** for the Teensy: that pin is not wired | A Teensy that does not answer cannot be forced into programming mode on this board | See the [troubleshooting](../firmware/settings.md#troubleshooting) section |
 
 ## Pin tables
 

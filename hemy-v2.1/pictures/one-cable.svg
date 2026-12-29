@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="640" rx="16" fill="#f6f8fa"/>
+<text x="40" y="50" font-size="26" fill="#20262e" text-anchor="start" font-weight="700">One cable to the mount, everything else on the telescope</text>
+<rect x="330" y="86" width="560" height="150" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="610.0" y="168.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="350" y="116" font-size="17" fill="#5c6773" text-anchor="start" font-weight="700">On the telescope</text>
+<rect x="352" y="134" width="160" height="82" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="432.0" y="171.7" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Camera</text>
+<text x="432.0" y="193.7" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">focuser, heaters</text>
+<rect x="530" y="134" width="160" height="82" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="610.0" y="171.7" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Mini computer</text>
+<text x="610.0" y="193.7" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">KStars, N.I.N.A.</text>
+<rect x="708" y="134" width="160" height="82" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="788.0" y="182.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Guide camera</text>
+<path d="M512,190 L530,190" fill="none" stroke="#1868c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M690,190 L708,190" fill="none" stroke="#1868c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="330" y="290" width="560" height="176" rx="12" fill="#2b3038" stroke="#2b3038" stroke-width="2"/>
+<text x="610.0" y="385.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="610" y="322" font-size="22" fill="#fff" text-anchor="middle" font-weight="700">HEMY v2.1</text>
+<rect x="352" y="340" width="240" height="46" rx="12" fill="#404751" stroke="#404751" stroke-width="2"/>
+<text x="472.0" y="369.12" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Saddle: 12 V sockets</text>
+<rect x="628" y="340" width="240" height="46" rx="12" fill="#404751" stroke="#404751" stroke-width="2"/>
+<text x="748.0" y="369.12" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Saddle: USB-C</text>
+<rect x="352" y="404" width="240" height="46" rx="12" fill="#404751" stroke="#404751" stroke-width="2"/>
+<text x="472.0" y="433.12" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Fuses F1 and F2 inside</text>
+<rect x="628" y="404" width="240" height="46" rx="12" fill="#404751" stroke="#404751" stroke-width="2"/>
+<text x="748.0" y="433.12" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Motors, GPS, Wi-Fi</text>
+<path d="M472,404 L472,392" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M592,427 L628,427" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M432,340 L432,250" fill="none" stroke="#c8202c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M432.0,238.2 L441.4,252.0 L422.6,252.0 Z" fill="#c8202c"/>
+<path d="M748,340 L748,250" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M748.0,239.5 L756.4,252.0 L739.6,252.0 Z" fill="#1868c4"/>
+<rect x="330" y="540" width="560" height="64" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="610.0" y="568.7" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Polar Base</text>
+<text x="610.0" y="590.7" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">two motors and their electronics</text>
+<path d="M472,466 L472,530" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M472.0,540.5 L463.6,528.0 L480.4,528.0 Z" fill="#c8202c"/>
+<path d="M748,466 L748,530" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M748.0,540.5 L739.6,528.0 L756.4,528.0 Z" fill="#1868c4"/>
+<rect x="485.0" y="486" width="250" height="28" rx="7" fill="#5c6773"/>
+<text x="610" y="505.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">one round plug: 12 V and data</text>
+<rect x="40" y="404" width="150" height="92" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="115.0" y="446.7" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Battery</text>
+<text x="115.0" y="468.7" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">12 V</text>
+<path d="M190,427 L342,427" fill="none" stroke="#c8202c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M356.4,427.0 L340.0,438.5 L340.0,415.5 Z" fill="#c8202c"/>
+<rect x="204.0" y="413" width="96" height="28" rx="7" fill="#c8202c"/>
+<text x="252" y="432.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">fuse 15 A</text>
+<text x="252" y="462" font-size="15" fill="#5c6773" text-anchor="middle" font-weight="400">XT60 plug</text>
+<rect x="1000" y="290" width="160" height="92" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="1080.0" y="332.7" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">Phone</text>
+<text x="1080.0" y="354.7" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">web page of HEMY</text>
+<path d="M1000,336 L900,336" fill="none" stroke="#1f8a4c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 10"/>
+<text x="945" y="320" font-size="15" fill="#1f8a4c" text-anchor="middle" font-weight="700">Wi-Fi</text>
+<path d="M1000,500 L1036,500" fill="none" stroke="#c8202c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="506" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">12 V</text>
+<path d="M1000,530 L1036,530" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="536" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">USB, data</text>
+<path d="M1000,560 L1036,560" fill="none" stroke="#1f8a4c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 10"/>
+<text x="1048" y="566" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">Wi-Fi</text>
+</svg>

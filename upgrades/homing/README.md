@@ -1,76 +1,54 @@
-# Homing kit – the mount finds its home position by itself
+[Home](../../README.md) · [All upgrades](../README.md) · **Homing kit** · [Buy](buy.md) · [Build](build.md) · [Use](use.md) · *[En français](README.fr.md)*
 
-[All upgrades](../README.md) · **Homing kit** · [Order](order.md) · [Build](build.md) · [Use](use.md)
+# Homing kit: the mount finds its start position alone
 
-> [!IMPORTANT]
-> <!-- same: untested -->
-> **Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.
+You click **Find Home** on the web page. The mount turns, finds its start position ("home") and stops there, even after a power cut. Home is: saddle on top, its groove parallel to the RA axis.
 
-Two small optical sensors, one per axis. When you click **Find Home** on its web page, the mount goes to its home position on its own and stops there, even after a power cut. Home position: saddle on top, its groove parallel to the RA axis.
+> [!NOTE]
+> <!-- same: state -->
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
 
-<img src="pictures/homing.png" width="760" alt="3D view of the homing kit. Left: RA axis, right: DEC axis. On each axis: the orange end of the cable tube with its notch, the black flag, the green sensor board, the white bracket and its clamp bar on a brass spacer">
+<img src="pictures/homing.png" width="760" alt="The Homing kit in 3D, on the RA axis on the left and on the DEC axis on the right. A black half disc sits on the end of the orange cable tube. A white bracket, clamped on a brass spacer, holds the green sensor board at the edge of this disc">
 
-*Left: RA. Right: DEC. 1: cable tube of the Power or Saddle kit. 2: half disc, the "flag". 3: sensor board. 4: bracket. 5: clamp bar.*
+*Left: RA, the axis that follows the sky. Right: DEC, the axis that chooses the target. 1: cable tube. 2: half disc, called the flag. 3: sensor board. 4: bracket. 5: clamp bar.*
 
-## Is it for me?
+## What it brings
+
+- **No more setting by eye** at the start of the night.
+- **A power cut is no longer a problem:** one click, and the mount knows again where it is.
+- **Remote use:** with a camera that shows the mount, you can start the night from indoors.
+- **Untwisted cables:** the mount turns back the right way, up to 135° from home.
+- **It checks itself:** if a sensor and the memory of the mount disagree, nothing moves.
+
+Homing brings the target near the centre of the camera. Plate solving, which finds the position from a picture of the stars, does the rest. The precision of the gotos and of the guiding does not change.
+
+## What it needs
 
 | | |
 |---|---|
-| **You get** | A home position that the mount finds alone, in about 1 minute, to about 0.1° (estimate) |
-| **It does not** | make gotos more precise, improve guiding, or raise the payload |
-| **You take off** | Nothing. But the kit uses the pads `H1` of the main board: no encoder can be connected |
-| **You add** | 6 small printed pieces, 2 sensor boards, 2 cables. And 2 printed gauges, which are tools |
-| **Needs** | **The [Power kit](../power/README.md) and the [Saddle kit](../saddle/README.md)** |
-| **Fits with** | The [Quiet kit](../quiet/README.md) and the [Counterweight kit](../counterweight/README.md): see [Before you start](#before-you-start) |
-| **Work** | Expert. You open the mount on four sides, solder six thin wires 1.27 mm apart, and set small gaps with two gauges |
-| **Price** | No quote yet. Rough budget: 60 to 90 EUR, on top of the two other kits |
-| **Limits** | 11 to 15 V only, as with the Power and Saddle kits. With a telescope, before a homing: tube above the horizon, RA less than about 60° from home. It does not count turns |
+| Your mount | a HEMY v2.0 with the [Power kit](../power/README.md) **and** the [Saddle kit](../saddle/README.md): the flags sit on their cable tubes |
+| Goes with | the [Quiet kit](../quiet/README.md). Change a motor or a belt before this kit, not after |
+| You give up | the encoder inputs of the main board (pads `H1`) |
+| Work | expert: six thin wires to solder, 1.27 mm apart, and small gaps to set with two printed gauges |
+| Price | 60 to 90 EUR, first guess, on top of the two other kits |
 
-**Next:** [order the parts](order.md). Then [build it](build.md) and [use it](use.md).
+## Figures
 
-> [!WARNING]
-> **Homing turns both axes at the same time, and the firmware ignores the limits while it does so.** Before each homing, look at the path of the tube, and keep a finger on **STOP**.
-
-<!-- same: payload -->
-**Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
-
-## Before you start
-
-- **The [Power](../power/README.md) and [Saddle](../saddle/README.md) kits are required.** The flags sit on their cable tubes. Two measures come first: see [Measure first](order.md#0-measure-first).
-- You solder six thin wires on pads that are 1.27 mm apart. If you have never done this, ask somebody who has.
-- The motors and the belts must already be in place and tight. To change a motor or a belt later, take the brackets off first.
-- If you stuck damping patch 1 of the [Quiet kit](../quiet/damping.md) inside lateral plate B, cut it at **40 mm high** and keep only the lower part (20 to 40 mm): the RA bracket comes within 0.5 mm of this lateral plate.
-- With the [Counterweight kit](../counterweight/README.md), take off the telescope, then the weight, the bar and the plate, before you open the mount. Run the first homings without them.
-
-## What it does, and what it does not do
-
-| | v2.0 | With the Homing kit |
-|---|---|---|
-| Home position | you set it by eye, then **Home (Reset)** | the mount finds it |
-| After a power cut in mid-session | the mount trusts its memory | one homing, about 1 minute, and you are sure |
-| Remote use | somebody must set the mount | possible, with a camera that shows the mount |
-| Twist of the cables | you must remember which way you turned | homing turns back the right way, if the axis is less than about 160° from home |
-| Repeatability | your eye | **about 0.1°** (estimate) |
-
-- **It does not make gotos more precise.** The mount already counts its motor steps, which is much finer. Homing puts the target near the centre of the camera; plate solving then does the rest.
-- **It does not improve guiding.** The sensors are read only during homing.
-- **It does not count turns.** If somebody turned an axis by hand by more than half a turn, homing stops at the right place, but with the cables twisted by one full turn. Look at the wires if you are not sure.
-
-The 0.1° is for one homing after another at the same temperature. Between a summer night and a winter night, expect about 0.1° more.
+| Calculated | |
+|---|---|
+| Precision, from one homing to the next | about 0.1° (estimate). About 0.1° more between summer and winter |
+| Time for one axis | about 25 s from 20°, 1 minute from 90° |
+| Search after **Home (Reset)** | RA, then DEC, 30° each at most |
+| Parts in the mount | 6 small printed parts, 2 sensor boards, 2 cables |
+| Supply of the sensors | 5 V from the main board, 15 mA each |
 
 ## How it works
 
-A half disc sits on the end of each cable tube. It does not turn with the motors. The sensor turns around it with the mount. On one side of home the disc blocks the light, on the other side it does not. So the mount always knows which way to turn. It then crosses the edge of the disc three times, slower each time.
+On one side of home, the half disc blocks the light of the sensor. On the other side, the light passes. So the mount always knows which way to turn. It crosses the edge three times, slower each time.
 
-The firmware compares the sensors with its memory before it moves:
+> [!WARNING]
+> **While it looks for home, the mount ignores its limits, and both axes can turn together.** Look at the path of the tube before each homing, and keep a finger on **STOP**.
 
-- **They agree:** the mount goes home. If an axis does not find home 20° after the expected place, it stops and tells you.
-- **They disagree:** nothing moves. A sensor is broken, or somebody turned an axis by hand.
-- **The memory says that the mount is less than 10° from home**, for example after a park at home: there is nothing to compare. With a broken sensor, an axis can then turn by 20 to 30° before it gives up, and stop up to 40° from home.
-- **You clicked Home (Reset) just before:** the mount forgets its memory and trusts the sensors only. It can then turn up to 160° to find home.
+The payload does not change: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, until your own mount has passed the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope).
 
-After a homing that failed, or that was refused because the sensors and the memory disagree, the mount is no longer sure of its position. It then refuses homings, gotos and parks until you click **Home (Reset)**.
-
-## Not known yet
-
-The gaps are read in the 3D model and the precision is an estimate. The firmware was tried in a simulator on a computer, not on a mount. You built one? [Tell us what you found](https://github.com/polvinc/HEMY/issues).
+**Next:** [buy the parts](buy.md), [build it](build.md), [use it](use.md). To change the design: [boards](boards/README.md) and [FreeCAD](../../freecad/README.md).

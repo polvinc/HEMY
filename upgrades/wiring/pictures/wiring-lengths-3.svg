@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="238.1mm" height="199mm" viewBox="0 0 900 752" font-family="Arial, Helvetica, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img">
-<title>Lengths 3: marks and cuts, at true size</title>
+<title>Marks and cuts of the wires, at true size</title>
 <rect x="-5000" y="-5000" width="20000" height="20000" fill="#ffffff"/>
 <path d="M284 106 L662 106" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
 <path d="M284 101 L284 111" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
@@ -218,6 +218,6 @@
 <rect x="14" y="725" width="34" height="14" rx="3" fill="none" stroke="#4d545b" stroke-width="1.8" stroke-dasharray="3 2"/>
 <text x="56" y="736" font-size="13" fill="#1a1a1a">braided sleeve, from 20 mm before to 20 mm after the end of the tube</text>
 <text x="500" y="736" font-size="13" fill="#1a1a1a">Ends to strip included. Wires straight.</text>
-<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Lengths 3: marks and cuts, at true size</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. Print at 100 %, do not fit to the page. Measure from the end of the tube.</text>
+<text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Marks and cuts of the wires, at true size</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Calculated, not built yet. Print at 100 %, do not fit to the page. Measure from the end of the tube.</text>
 </svg>

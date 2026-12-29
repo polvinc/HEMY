@@ -1,6 +1,6 @@
 # HEMY v1 – Bill of Materials (archived)
 
-This is the parts list of HEMY v1.1. Prices date from early 2025. To build a mount today, see [what to order for HEMY v2.0](../../hemy-v2.0/order/README.md).
+This is the parts list of HEMY v1.1. Prices date from early 2025. To build a mount today, take [HEMY v2.1](../../hemy-v2.1/README.md).
 
 Standard hardware parts are listed below without links; these can be ordered from any hardware supplier. A hardware assortment from Amazon, Aliexpress, or some other source is recommended.
 ## Mount

@@ -2,23 +2,83 @@
 
 *[In English](README.md)*
 
-<img src="hemy-v2.0/pictures/2025-HEMY2-ASM-STEP16-04.jpg" width="320" alt="Une HEMY v2.0 terminée">
+<img src="hemy-v2.1/pictures/hero.jpg" width="100%" alt="HEMY v2.1 au crépuscule : une petite monture en métal sur un trépied, avec sa base motorisée, un télescope, une caméra et un contrepoids">
 
-HEMY porte un télescope, le dirige vers une étoile, puis le tourne lentement pour suivre le ciel. Vous commandez les pièces, puis vous les assemblez avec des outils à main et un fer à souder. Il faut aussi une base inclinable et un trépied, non compris. Le projet est libre (GPL-3.0).
+**HEMY porte un télescope, le pointe vers une étoile, puis tourne lentement pour suivre le ciel.** Vous commandez les pièces, puis vous les assemblez chez vous avec des outils à main et un fer à souder. Pas besoin de machine-outil. Tout est ouvert : plans, modèles 3D, cartes, programme.
 
-- **HEMY v2.0 est construite.** C'est la version à fabriquer.
-- **Les améliorations** (`upgrades/`) n'ont jamais été fabriquées ni essayées. Vous n'en avez pas besoin.
+| Je veux construire une monture | J'ai déjà une HEMY v2.0 |
+|---|---|
+| **[HEMY v2.1](hemy-v2.1/README.fr.md)** est celle à construire aujourd'hui. | **[Les améliorations](upgrades/README.fr.md)** : ce que vous pouvez ajouter, ce que cela apporte, ce que cela coûte. |
+| [Acheter](hemy-v2.1/buy.fr.md) · [Construire](hemy-v2.1/build.fr.md) · [Utiliser](hemy-v2.1/use.fr.md) | [Votre guide avec photos](hemy-v2.0/assembly.fr.md) · [Nouveau programme et page web](firmware/README.fr.md) |
+
+> [!NOTE]
+> <!-- same: state -->
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+
+*Cela concerne la v2.1, sa base et les améliorations. HEMY v2.0, la monture de 2025, est construite et utilisée par plusieurs personnes.*
+
+## Ce que HEMY v2.1 fait pour vous
+
+- **Elle suit le ciel toute la nuit :** vos étoiles restent rondes, même en longue pose. Deux réducteurs harmoniques, les petits réducteurs très forts des robots industriels, la gardent compacte. La plupart des télescopes se passent de contrepoids.
+- **Un seul câble, en bas.** Le 12 V et l'USB-C ressortent à côté du télescope : rien ne pend, rien ne s'enroule.
+- **Elle vise le pôle à votre place.** Sa [base motorisée](polar-base/README.fr.md) incline et tourne la monture.
+- **Elle retrouve seule sa position de départ** à l'allumage.
+- **Vous la commandez depuis votre téléphone,** par une [page web](firmware/README.fr.md) qui marche sans Internet, ou depuis un ordinateur avec KStars, N.I.N.A. et d'autres logiciels d'astronomie.
+- **Un boîtier fermé, en métal,** avec un joint à chaque ouverture, environ 1,5 fois plus rigide que la v2.0 (calculé).
+
+<img src="hemy-v2.1/pictures/exploded.jpg" width="100%" alt="Toutes les pièces de HEMY v2.1 écartées : plaques de métal, deux portes, réducteurs, moteurs, cartes">
+
+▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (2 min) : comment elle marche, dehors et dedans.
+
+## La Polar Base
+
+<img src="polar-base/pictures/hero.jpg" width="100%" alt="La Polar Base : une petite base inclinable, deux moteurs côte à côte et un boîtier électronique plat dessous">
+
+Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À la main, il faut de la patience. La [Polar Base](polar-base/README.fr.md) se place entre le trépied et la monture. L'ordinateur regarde les étoiles, et deux moteurs corrigent la visée. Des ressorts la gardent : rien à bloquer. Elle pèse 1,85 kg avec ses moteurs, se monte aussi sous une v2.0, et marche à la main si vous voulez commencer sans moteurs.
+
+## De la commande à la première étoile
+
+| | Vous faites | Il vous faut |
+|---|---|---|
+| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | six commandes et environ 1400 EUR pour la monture, hors port et taxes (décembre 2026). Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
+| 2 | **[Construire](hemy-v2.1/build.fr.md)** | des clés six pans, un fer à souder, un multimètre. Une image 3D pour chaque étape |
+| 3 | **[Charger le programme](firmware/README.fr.md)** | un câble USB |
+| 4 | **[Essayer, puis observer](hemy-v2.1/use.fr.md)** | un peson pour le frein, puis une nuit claire |
+
+Vous n'avez jamais rien construit de ce genre ? Lisez le [guide](hemy-v2.1/build.fr.md) une fois avant de commander. Si vous suivez ses images et savez souder une prise, vous pouvez construire HEMY. Les questions sont les bienvenues sur [Discord](https://discord.gg/SYYkTSaXZt).
 
 > [!WARNING]
-> - **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas réussi l'essai du frein. Calculé. Ensuite, le poids permis dépend du télescope : [étape 18 du guide](hemy-v2.0/assembly.fr.md#etape-18).
-> - **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de l'allumage jusqu'au départ du suivi, et quand vous éteignez.
-> - **Bloquez le télescope.** Serrez les deux molettes de la platine, et mettez une vis d'arrêt à chaque bout de la barre du télescope.
-> - **12 V seulement, le plus au centre de la fiche, avec un fusible de 5 A sur le câble.** Jamais plus de 19 V, jamais 24 V. Une alimentation inversée peut détruire l'électronique.
+> <!-- same: payload -->
+> **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'essai du frein. Valeur calculée.
+>
+> <!-- same: dec -->
+> **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de la mise sous tension jusqu'au début du suivi, et quand vous coupez le courant.
 
-## Par où commencer
+## Le programme
 
-1. [Comment fonctionne HEMY](hemy-v2.0/how-it-works.fr.md), en images.
-2. [Commander les pièces](hemy-v2.0/order/README.md), en anglais. Les tableaux donnent la référence, la quantité, la matière et le fichier.
-3. [Guide d'assemblage](hemy-v2.0/assembly.fr.md), 18 étapes avec photos.
+HEMY marche avec **[OnStepX](https://github.com/hjd1964/OnStepX)** de Howard Dutton, un programme libre pour les montures de télescope, réglé pour HEMY. La [page web](firmware/README.fr.md#la-page-web) est faite pour elle : carte du ciel, recherche, alignement, couleurs rouges pour la nuit.
 
-Les autres pages sont en anglais : voir [la page d'accueil complète](README.md#build-it-in-six-steps). Une question ? [Discord](https://discord.gg/SYYkTSaXZt).
+<p>
+<img src="media/web-page-2026-12/3-sky-object.png" width="23%" alt="La page web sur un téléphone : carte du ciel et fiche de M 42">
+<img src="media/web-page-2026-12/2-objects.png" width="23%" alt="Liste des objets hauts dans le ciel en ce moment">
+<img src="media/web-page-2026-12/1-move.png" width="23%" alt="Boutons de direction et vitesse">
+<img src="media/web-page-2026-12/8-sky-red.png" width="23%" alt="La même carte en rouge pour la nuit">
+</p>
+
+## Qu'y a-t-il où ?
+
+| | |
+|---|---|
+| [hemy-v2.1](hemy-v2.1/README.fr.md) | la monture à construire aujourd'hui |
+| [polar-base](polar-base/README.fr.md) | sa base motorisée |
+| [firmware](firmware/README.fr.md) | programme et page web |
+| [upgrades](upgrades/README.fr.md) | les améliorations d'une v2.0 |
+| [hemy-v2.0](hemy-v2.0/README.md) | la monture de 2025, avec son guide en photos |
+| [freecad](freecad/README.md), [solidcraft](solidcraft/README.md) | les modèles 3D, pour changer la conception (en anglais) |
+| [engineering](engineering/README.md), [archive](archive/README.md) | calculs, anciennes versions |
+
+## Aide, licence, remerciements
+
+Questions et photos : [Discord](https://discord.gg/SYYkTSaXZt), [discussions](https://github.com/polvinc/HEMY/discussions). Une erreur : [issues](https://github.com/polvinc/HEMY/issues), [comment contribuer](CONTRIBUTING.md). HEMY est gratuite ; si elle vous a aidé, vous pouvez [m'offrir un café](https://www.buymeacoffee.com/polvinc).
+
+[GNU GPL v3.0](LICENSE) : utilisez, modifiez, partagez, et gardez ouvert. Créée par [@polvinc](https://github.com/polvinc). Merci à Howard Dutton pour OnStepX, à Michele Bergo pour [OAPA](https://github.com/michelebergo/oapa-firmware), l'origine du programme de la base, à [dgedgedge](https://github.com/dgedgedge), [nicomor2](https://github.com/nicomor2) et [danb35](https://github.com/danb35) pour les guides, les listes et les réglages, et à lordzurp pour la carte [TeenAstro Redux](https://oshwlab.com/lordzurp/teenastro-redux).

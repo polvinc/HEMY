@@ -5,7 +5,7 @@
     python3 tools/make_downloads.py --check    writes nothing, prints what is wrong and stops with an error
 
 The check covers: the links; the files (right part, right kind); the numbers of models and pieces, the prices and the
-sums written in the text; the quantities of the assembly guide; the safety sentences.
+sums written in the text; the quantities of the assembly guide; the safety sentences; the French pages beside the English ones.
 
 Python 3 only, nothing to install. The tables of the order pages are the only source: to change a quantity,
 a material or a file, change the page, run this script, then commit the page and the zips together.
@@ -44,9 +44,8 @@ PRODUCTS = {
     "upgrades/power": "HEMY-Power-kit_NOT-TESTED",
     "upgrades/saddle": "HEMY-Saddle-kit_NOT-TESTED",
     "upgrades/homing": "HEMY-Homing-kit_NOT-TESTED",
-    "upgrades/counterweight": "HEMY-Counterweight-kit_NOT-TESTED",
-    "polar-base": "HEMY-Polar-Base-Light_NOT-TESTED",
-    "hemy-v2.1": "HEMY-Sealed-body_NOT-TESTED",
+    "polar-base": "HEMY-Polar-Base",
+    "hemy-v2.1": "HEMY-v2.1",
 }
 FIRMWARE = ("firmware/OnStepX", "firmware/SmartWebServer")
 # label of a file in the column Files: end of its name, words of which one must be in its name
@@ -55,18 +54,13 @@ KINDS = {
     "parts": ((".xlsx", ".csv"), "bom", "parts"), "positions": ((".xlsx", ".csv"), "pickandplace", "pos"),
 }
 BOARD_FILES = {"gerber": "Gerber", "parts": "Parts", "positions": "Positions"}
-BOARD_FOLDERS = {"PW-fuse": "fuse", "PW-inlet": "inlet-fuse", "PW-IN1": "in1-plug", "SD-12V": "saddle12v", "SD-USB": "saddleusb", "SD-link": "linkboard", "HM-sensor": "homesensor"}
+BOARD_FOLDERS = {"PW-fuse": "fuse", "PW-inlet": "inlet-fuse", "PW-IN1": "in1-plug", "SD-12V": "saddle12v", "SD-USB": "saddleusb", "SD-link": "linkboard", "SB-link": "linkboard", "HM-sensor": "homesensor"}
 LONGEST = 49   # characters in the name of a file, its end included. JLC3DP: "less than 50"
 REMARK = 500   # characters in the box for a remark, one box for each part, at JLC3DP and JLCCNC
 
 # part files that are on no order page, on purpose
 NOT_ORDERED = re.compile(r"complete|swept volume|without text|home-made|cutting pattern|A13 |PW-12 ")
-FRENCH_PAGES = {
-    "README.fr.md", "hemy-v2.0/how-it-works.fr.md", "hemy-v2.0/assembly.fr.md", "engineering/notes.fr.md",
-    "engineering/improvements.fr.md", "engineering/electronics-audit.fr.md", "media/teaser-2026-12/README.fr.md",
-}
 SKIP = ("firmware/OnStepX/", "firmware/SmartWebServer/", "engineering/kstars-patches/", "archive/french-guides")
-INNER = ("/boards/", "/cad/", "/source/", "/firmware/")  # pages of upgrades/ for people who work on the files
 
 problems = []
 
@@ -164,7 +158,7 @@ class Product:
         self.shopping = []
         self.used = set()
         seen, remarks = defaultdict(set), defaultdict(list)
-        for page in [f for f in FILES if f.startswith(folder + "/") and f.endswith(".md") and not f.startswith(SKIP)]:
+        for page in [f for f in FILES if f.startswith(folder + "/") and f.endswith(".md") and not f.endswith(".fr.md") and not f.startswith(SKIP)]:
             for kind, where, rows in tables(page):
                 if kind == "csv":
                     self.shop(page, where, rows)
@@ -263,10 +257,10 @@ class Product:
             problem(page, n, f"{ref}: this file is of another part: {source}")
 
     def rules(self, page, n, ref):
-        kit = re.match(r"(PW|SD|QT|HM|CW|PB|PL|WX|SB)\b", ref)
+        kit = re.match(r"(PW|SD|QT|HM|PL|SB)\b", ref)
         if self.folder == "hemy-v2.0" and kit:
             problem(page, n, f"{ref} belongs to an upgrade: it must not be on an order page of the mount")
-        if self.folder != "hemy-v2.0" and re.fullmatch(r"[AB]\d+b?", ref):
+        if self.folder not in ("hemy-v2.0", "hemy-v2.1") and re.fullmatch(r"[AB]\d+b?", ref):
             problem(page, n, f"{ref} is a part of the mount, not of this upgrade")
 
     def shop(self, page, shop, rows):
@@ -346,13 +340,13 @@ def downloads(check):
             money(p)
             quantities(p)
     for f in FILES:
-        if re.match(r"(mount|upgrades/[\w-]+)/(step|stl|drawings)/", f) and f not in used and not NOT_ORDERED.search(f):
+        if re.match(r"(hemy-v2\.\d|polar-base|upgrades/[\w-]+)/(step|stl|drawings)/", f) and f not in used and not NOT_ORDERED.search(f):
             problem(f, 0, "this file is on no order page")
 
 
 def totals(folder, p):
     """the numbers written in the text must be the sums of the tables"""
-    pages = [f for f in FILES if f.startswith(folder + "/") and f.endswith("order.md")]
+    pages = [f for f in FILES if f.startswith(folder + "/") and f.endswith(("order.md", "buy.md"))]
     if folder == "hemy-v2.0":
         pages = [f for f in FILES if re.fullmatch(r"hemy-v2.0/order/[^/]+\.md", f)] + ["README.md"]
     for page in pages:
@@ -450,11 +444,10 @@ def sentences():
     for page in PAGES:
         body = read(page)
         for m in re.finditer(r"<!--\s*same:\s*([\w-]+)\s*-->((?:[ \t>]*\n)*[^\n]*)", body):
-            if not page.endswith(".fr.md"):
-                text = plain(re.sub(r"^[\s>*-]*(?:\[!\w+\][\s>]*)?", "", m[2]))
-                texts[m[1]].setdefault(text, []).append(page)
-        if page.startswith("upgrades/") and not any(x in page for x in INNER) and not re.search(r"<!--\s*same:\s*untested", body[:2500]):
-            problem(page, 0, "the sentence 'untested' is missing at the top of the page")
+            text = plain(re.sub(r"^[\s>*-]*(?:\[!\w+\][\s>]*)?", "", m[2]))
+            texts[m[1] + (" (French)" if page.endswith(".fr.md") else "")].setdefault(text, []).append(page)
+        if re.fullmatch(r"(hemy-v2\.1|polar-base|upgrades(/(power|saddle|quiet|homing))?)/README\.(fr\.)?md", page) and not re.search(r"<!--\s*same:\s*state", body[:3500]):
+            problem(page, 0, "the sentence 'state' (drawn, not built yet) is missing at the top of the page")
     for mark, found in texts.items():
         if len(found) > 1:
             best = max(found, key=lambda t: len(found[t]))
@@ -464,9 +457,18 @@ def sentences():
 
 
 def french():
+    """each French page stands beside its English page, and its buying tables hold the same parts in the same quantities"""
+    def parts(page):
+        return Counter((plain(c[0]), plain(c[1])) for c in (line.strip().strip("|").split("|") for line in read(page).split("\n") if line.startswith("|")) if len(c) > 2 and re.fullmatch(r"[A-Z]{1,3}-?\w*\d+\w*", plain(c[0])) and re.fullmatch(r"\d+", plain(c[1])))
     for f in FILES:
-        if ".fr." in f and f not in FRENCH_PAGES and not f.startswith("archive/"):
-            problem(f, 0, "French file outside the list of tools/make_downloads.py")
+        if not f.endswith(".fr.md") or f.startswith("archive/"):
+            continue
+        other = f[:-6] + ".md"
+        if not os.path.exists(path(other)):
+            if not f.startswith("engineering/"):
+                problem(f, 0, "no English page beside this French page")
+        elif re.search(r"/(buy|order)\.fr\.md$", f) and parts(f) != parts(other):
+            problem(f, 0, "not the same parts or quantities as the English page: " + ", ".join(sorted(f"{a} x{b}" for a, b in (parts(f) - parts(other)) + (parts(other) - parts(f)))[:12]))
 
 
 def quantities(p):

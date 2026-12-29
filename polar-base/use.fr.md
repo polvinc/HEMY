@@ -1,0 +1,103 @@
+# Utiliser la Polar Base
+
+[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · **Utiliser** · *[In English](use.md)*
+
+> [!WARNING]
+> <!-- same: dec -->
+> **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de la mise sous tension jusqu'au début du suivi, et quand vous coupez le courant.
+>
+> **Télescope monté, ne soulevez, ne traînez et ne tournez jamais le trépied.** Sur le trépied, ne desserrez jamais la tige filetée, une vis conique ou une vis du pivot : rien d'autre ne tient la monture.
+
+## Sur le trépied
+
+<img src="pictures/tripod.jpg" width="700" alt="La base sur un trépied : un pied vers le pôle, le boîtier électronique entre les deux autres pieds">
+
+Télescope démonté. La monture et la base restent ensemble. **Une deuxième personne les tient jusqu'au serrage de la vis :** elles peuvent basculer.
+
+1. **Un pied vers le nord,** du côté du pôle : le boîtier pend entre les deux autres. Un levier de blocage sur la tête va d'un autre côté : il toucherait le boîtier. Mettez la tête de niveau.
+2. Serrez la vis 3/8" **à la clé,** 12 N·m, 10 à 16 mm de prise. Ou bien, si votre trépied les a entre ses pieds, trois M6 : 5 N·m, 6 à 9 mm de prise, **jamais plus,** une vis plus longue soulève la plaque du haut.
+3. Tracez un trait à cheval sur la plaque du bas et la tête : il montre si la base tourne. Attachez le câble de sécurité entre la monture et la tête.
+4. **Essai de basculement,** à chaque nouveau télescope. Une personne le tient, tourné sur le côté. L'autre le tire doucement vers l'extérieur, entre deux pieds, avec un peson. Un pied s'allège avant 3 kg ? Suspendez un poids sous le trépied.
+
+HEMY v2.0 bascule plus tôt ainsi. Pas de boîtier ? Tournez vers le nord l'espace entre deux pieds.
+
+## Première visée
+
+1. **Azimut au milieu :** les côtés des joues et de la plaque du bas sont alignés.
+2. **Altitude :** tournez la molette jusqu'à la bonne cote. Mesurez-la au pied à coulisse le long de la tige filetée, de l'écrou sous la barre PL-B06 jusqu'au métal de l'étrier PL-B05.
+
+   | Latitude | 31° | 33° | 35° | 38° | 40° | 43° | 45° | 48° | 50° | 55° | 60° |
+   |---|---|---|---|---|---|---|---|---|---|---|---|
+   | Cote, mm | 39,2 | 36,8 | 34,3 | 30,6 | 28,0 | 24,2 | 21,6 | 17,7 | 15,0 | 8,3 | 1,5 |
+
+3. **Nord :** tournez le trépied jusqu'à ce que l'axe AD (RA en anglais, le nom gravé et imprimé) vise le pôle, à 1° près. Ensuite, montez le télescope.
+
+| Tige, à changer [sur l'établi](build.fr.md) | Latitude |
+|---|---|
+| **91,** 100 mm de long | 46,4 à 60,5° |
+| **111,** 120 mm de long, avec la douille PL-P05 | 30,5 à 47,8° |
+
+**Poids au plus :** 10,7 kg à partir de 48° de latitude, 9,8 kg à 43°, 8,7 kg à 35°, 8,2 kg à 30°, avant l'essai du frein.
+
+## À la main
+
+KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes. Avec les moteurs : interrupteur coupé, tournez doucement.
+
+| Molette | Un tour | Une dent | Dans le sens horaire |
+|---|---|---|---|
+| **Altitude** | 44 à 50 minutes d'arc | moins de 1 | vue de dessus : l'axe **descend** |
+| **Azimut** | 99 minutes d'arc | 2 | vue du côté de la molette : l'axe va vers l'**ouest** |
+
+**Azimut : finissez toujours dans le sens horaire.** Trop loin ? Reculez d'un tiers de tour et revenez : le jeu disparaît. Arrêtez-vous à 2 ou 3 minutes d'arc : l'autoguidage fait le reste.
+
+## Avec les moteurs
+
+> [!CAUTION]
+> **Pas de fin de course : la base ne voit pas le trépied.** Gardez une main sur l'interrupteur du boîtier, votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
+
+Le programme de la carte est en cours. **D'abord, dites à la base où elle est,** KStars fermé, avec [hemy_base.py](firmware/tools/hemy_base.py) (il faut Python 3) :
+
+| Quand | `python3 hemy_base.py --port NOM` et |
+|---|---|
+| Une fois, et à chaque nouvelle tige | `rod 91` ou `rod 111` |
+| Chaque soir | `gap 17.7 middle`, avec **votre** cote, à 0,3 mm près, un point à la place de la virgule |
+| Molettes pas touchées | `confirm` |
+
+Puis les réglages. Ceux de KStars ont été essayés avec une base simulée :
+
+| | KStars, module Align | N.I.N.A., Three Point Polar Alignment |
+|---|---|---|
+| Version | **3.8.6 ou plus :** de 3.8.2 à 3.8.5, la correction part à l'envers. Sous Linux, INDI 2.2.6 ou plus | – |
+| Appareil | auxiliaire `OAPA`, 115200 bauds, `Auto Search` désactivé | panneau OAPA, monture connectée d'abord |
+| Calibration, vitesse | **300** et **300**, 2000 | **300** deux fois, `Steps/arcmin`, 2000 |
+| Correction | automatique, `Auto Change Direction` **désactivé**, `Success Threshold` **2**, délai 300 s | backlash `Off`, move cap 30 |
+
+Port : le deuxième de HEMY v2.1, sinon l'USB de la base.
+
+**Dans KStars :** Polar Alignment, méthode Plate Solve, **Start.** Après les trois images, **Refresh :** la base corrige jusqu'à 2 minutes d'arc. Elle a bougé de plus de 1° ? Recommencez.
+
+Mouvement isolé dans KStars : remplissez les deux axes, 10° au plus. Sinon, il répète le dernier.
+
+| Vous voyez | À faire |
+|---|---|
+| plus de 3° d'erreur, `beyond the soft limits` | télescope démonté, tournez le trépied |
+| `rod not known`, `position unknown` | dites à la base où elle est |
+| `the drivers do not answer` | regardez l'interrupteur et le fusible |
+| **un moteur bourdonne** | **coupez tout de suite l'interrupteur.** Ramenez la molette à la main, cherchez ce qui touche, mesurez de nouveau la cote |
+
+## Un gros tube
+
+Au-dessus de 50° de latitude, laissez **20 mm** entre le tube et la face de la platine : les moteurs la dépassent de 14 mm au plus. Avec HEMY v2.0, **30 mm** partout. De jour, tournez doucement la monture des deux côtés et regardez.
+
+## Transport et entretien
+
+Télescope démonté, 12 V coupé. À deux, retirez la monture et la base ensemble, et couchez-les. À l'arrivée, mesurez de nouveau la cote.
+
+À chaque saison, et après un choc :
+
+- [ ] traits de peinture alignés, clip de la molette d'altitude et câble de sécurité intacts
+- [ ] aucun jeu quand vous poussez le plateau basculant
+- [ ] courroies tendues et entières, connecteurs secs
+- [ ] graisse sur les deux filetages, pas sur la feuille de PTFE
+
+**Après une chute,** démontez la base. Ne réutilisez jamais une pièce tordue ou fendue.

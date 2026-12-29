@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('SB-10 Saddle','2000-01-01T00:00:00',('Author'),('Open CASCADE'),'Open CASCADE STEP processor','Open CASCADE','Unknown');
+FILE_NAME('SB-10 Saddle.step','2000-01-01T00:00:00',('Author'),('Open CASCADE'),'Open CASCADE STEP processor','Open CASCADE','Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;
@@ -13,7 +13,7 @@ DATA;
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('SB-10 Saddle001','SB-10 Saddle001','',(#8));
+#7 = PRODUCT('SB-10 Saddle','SB-10 Saddle','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#15),#3745);

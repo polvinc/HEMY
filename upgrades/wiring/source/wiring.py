@@ -31,13 +31,11 @@ TBC = "to be confirmed"
 
 # The same words on every page of the repository, compared by a script: no no-break space inside them.
 SAME = {
-    "untested": "**Designed and calculated, never built or tested.** Have the parts that hold the telescope and the 12 V wiring checked by a qualified person before you use them.",
     "supply-kits": "**With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply: 19 V would go into your camera.",
 }
 
 # ---------------------------------------------------------------- the one switch
-# Sensor cables of the Homing kit: one more drawing and one more section of the page, and nothing else.
-# False: they are not drawn and the page has no link to the Homing kit. True: only once upgrades/homing/README.md is published.
+# Sensor cables of the Homing kit: one more drawing, one more section of the page and wires 41 to 46, and nothing else.
 KIT_HOMING = True
 
 # ---------------------------------------------------------------- configurations
@@ -48,7 +46,7 @@ CONFIGS = {
     "C": "Saddle kit without the Power kit",
     "D": "The Power and Saddle kits together",
 }
-BUILT = {"A": " (built)"}    # added to the name in the tables of the page: the others were never built
+BUILT = {"A": " (built)"}    # added to the name in the table of the PDF: nobody has built the others yet
 
 # Fuse ratings in A, per configuration
 FUSES = {
@@ -487,7 +485,7 @@ TESTS = [
         (("adp", "1"), ("js", "2"), "here, the two grounds are joined"), (("h1s", "3"), ("adp", "2"), None), (("h1s", "5"), ("adp", "3"), None), (("h1s", "6"), ("adp", "4"), None),
         (("adp", "1"), ("adpp", "3"), _PCB)] + _SHORTS, None),
     ("Whole harness, the Power and Saddle kits",
-     "F1, F2 and F3 are in place. Everything is plugged in, except the USB adapter, which stays out of U13. The supply stays unplugged. Do it again after you turn DEC from −180° to +180°, and just before you plug the adapter in: in the Saddle kit guide, between steps 29 and 30.",
+     "F1, F2 and F3 are in place. Everything is plugged in, except the USB adapter, which stays out of U13. The supply stays unplugged. Do it again after you turn DEC from −180° to +180°, and just before you plug the adapter in.",
      "D", _F + _B + _S, ["INPUT", "SADDLE", "IN1"], ["F1", "F2", "F3", "F4", "F5"], [
         (("xt60i", "-"), ("o60", "-"), None), (("fb", "F1R"), ("o60", "+"), None), (("fb", "F2R"), ("dc1", "1"), None),
         (("xt60i", "+"), ("o60", "+"), "normal: the Pololu module is between them"),
@@ -1076,7 +1074,7 @@ class Dwg:
 
 # ---------------------------------------------------------------- drawing 1: the whole mount
 PW = 900                 # width of a panel, in px: the width of a page on GitHub
-NEVER = "Designed and calculated, never built or tested."
+NEVER = "Calculated, not built yet."
 
 
 H1_IS = "H1: sensors of the Homing kit, see their drawing." if KIT_HOMING else "H1: empty, except with the Homing kit."
@@ -2591,13 +2589,6 @@ def hm_rules(d):
         y = d.para(32, y, t, 850, 14) + 8
 
 
-def homing_text():
-    """Text of the section, under its drawing."""
-    return [typo("These two cables are only for the [Homing kit](../homing/README.md). Without it, leave H1 empty: nothing else changes on this page."), "",
-            "> [!CAUTION]",
-            typo("> **These cables carry 5 V.** Never plug a 3.3 V \"Qwiic\" module into them. Trust the contacts, not the colours: some cables use other colours."), ""]
-
-
 FINAL_H = 752 if KIT_HOMING else 704        # one more distance to give with the Homing kit
 SHEETS = {
     "wiring-overview": dict(
@@ -2615,27 +2606,15 @@ SHEETS = {
     "wiring-power-variants": dict(
         title="Power: the four possible arrangements",
         sub=NEVER[:-1] + " (except the v2.0 mount alone). One line stands for both wires, + and −.",
-        panels=[(256, var(c)) for c in "ABCD"], cols=2),
+        panels=[(256, var(c)) for c in "ABCD"], cols=2, web=False),
     "wiring-paths": dict(
         title="Where the cables go in the mount",
         sub=NEVER + " Simplified section of the 3D model, home position, the Power and Saddle kits.",
         panels=[(756, pt_section), (474, pt_detail), (440, pt_front), (300, pt_tables), (640, pt_strips)], cols=2, place=[0, 1, 1, 1, 0]),
-    "wiring-lengths-1": dict(
-        title="Lengths 1: the slack of the wires and tie B",
-        sub=NEVER + " Seen from lateral plate A, to scale. Shapes calculated for 3 mm wires, the Power and Saddle kits.",
-        panels=[(504, ln_slack)], cols=1, pdf=False),
-    "wiring-lengths-2": dict(
-        title="Lengths 2: the eight wires in place",
-        sub=NEVER + " Cradle fully in, axes in the home position. To scale, calculated shapes, the Power and Saddle kits.",
-        panels=[(FINAL_H, ln_final)], cols=1, pdf=False),
     "wiring-lengths-3": dict(
-        title="Lengths 3: marks and cuts, at true size",
+        title="Marks and cuts of the wires, at true size",
         sub=NEVER + " Print at 100 %, do not fit to the page. Measure from the end of the tube.",
         panels=[(640, ln_cut)], cols=1, exact=True),
-    "wiring-lengths-4": dict(
-        title="Lengths 4: the loop of the USB cable",
-        sub=NEVER + " To scale, shape calculated for a cable of 4.7 mm.",
-        panels=[(530, ln_usb)], cols=1, pdf=False),
     "wiring-lengths": dict(
         title="Lengths and ties: the slack, the eight wires in place, the USB loop",
         sub=NEVER + " To the scale of the 10 mm bar. Calculated shapes, the Power and Saddle kits.",
@@ -2750,34 +2729,6 @@ def group_rows(g):
     return rows
 
 
-def group_table(g):
-    return table([typo(x) for x in CUT_HEAD], group_rows(g))
-
-
-def pin_table(cid):
-    rows = []
-    for p in C[cid]["pins"]:
-        c, q = cid, p         # IN1 and U13 receive a plug: show the wires of this plug
-        if c == "in1":
-            c = "plug"
-        if c == "u13":
-            c, q = "adpp", {b: a for a, b in MATES["U13"][2].items()}[p]
-        if c == "adpp":
-            c, q = next(a for a, b in COPPER if b == ("adpp", q))
-        ws = [w for w in W.values() if (c, q) in (w["a"], w["b"])]
-        ws = [w for w in ws if w["group"] != "old"] or ws
-        txt = []
-        for w in ws:
-            txt.append("%d, %s" % (w["n"], typo(COLOURS[w["col"]][0]) if w["col"] != "?" else typo(TBC)))
-        rows.append([pin_name(cid, p), typo(C[cid]["pins"][p][1]), "; ".join(txt) if txt else "–"])
-    name = "**%s**" % typo(C[cid]["name"])
-    kind, view = C[cid]["kind"], C[cid]["view"]
-    desc = [typo(kind)] if kind else []
-    if view:
-        desc.append("Seen: " + typo(view))
-    return [name + ("<br>" + ". ".join(desc) + "." if desc else ""), ""] + table([typo(x) for x in ("Contact", "Signal", "Wire")], rows)
-
-
 UNKNOWN = [
     ("Shape of the wires in the mount",
      bench("Calculated for silicone wires of 3 mm. Yours may be stiffer or softer. Do the checks: strip of 1 mm above the large RA pulley, strip of paper in front of the bottom plate, and about %s mm between a wire and a pulley." % GAP["pulley"])),
@@ -2790,7 +2741,7 @@ UNKNOWN = [
     ("IN1 and its plug", "Reference and allowed current. They carry up to 3 A behind a 5 A fuse. Measure their temperature after one hour at 3 A."),
     ("+ and − marks of the XT60 and XT30", "A moulded + was seen only on the XT30U-F. On the others, check with a multimeter, both halves joined."),
     ("MR30", "Amass marks no polarity: + on the contact alone is a choice of this project. On a real pair, check that the groove faces the same contact on both halves, and that a 16 AWG wire enters the cup."),
-    ("Lengths to strip and heat-shrink", "Marked \"to be confirmed\" in the list. The diameter of the heat-shrink depends on the cups: try it on the part before you solder."),
+    ("Lengths to strip and heat-shrink", "Marked \"to be confirmed\" in the cutting list. The diameter of the heat-shrink depends on the cups: try it on the part before you solder."),
     ("Diameter of the 14 and 18 AWG wires", "3.5 mm and 2.3 mm are assumed. Measure your wires."),
     ("Wires of the motors and of the brake", "Real size and length, and resistance of the brake coil (between the two yellow wires)."),
     ("Harness of the v2.0 saddle, wires 35 to 40", "Size, length, and which of the white and black wires is +. Measure from the IN1 plug to the centre of the saddle jack."),
@@ -2802,17 +2753,15 @@ UNKNOWN = [
     ("Tight bends", "Calculated radii: about 4 mm for wire 6 behind the XT60 inlet (bend it before you solder it, and do not pull it afterwards), 7 mm for wire 4, 6 to 8 mm for the USB cable in its loop. At the ends of INPUT and SADDLE, the wires turn tighter than 4 times their diameter: keep the heat-shrink short, and check that the bottom plate does not press on them."),
 ]
 ALT = {
-    "wiring-overview": "Complete wiring diagram: saddle at the top, main board and fuse board in the middle, flange and supply cable at the bottom, with the number, colour, size and length of each wire",
-    "wiring-main-board": "Map of the main board with the place of each connector and of the USB adapter, both faces of this adapter, and the pins of IN1, U13, MOT1, MOT2 and P3",
-    "wiring-connectors": "Twelve connectors of the kits and of the saddles, drawn as you see them when you wire them, with their pins, signals and colours",
-    "wiring-power-variants": "The four ways to feed the mount, with their fuses and currents",
+    "wiring-overview": "Complete wiring diagram: saddle at the top, main board and fuse board in the middle, flange and supply cable at the bottom",
+    "wiring-main-board": "Map of the main board, both faces of the USB adapter, and the pins of IN1, U13, MOT1, MOT2 and P3",
+    "wiring-connectors": "Twelve connectors, front face and solder side, with their pins, signals and colours",
     "wiring-paths": "Section of the mount with the path of the cables, the passages, the zip ties and the lengths",
-    "wiring-lengths-1": "The wires under the guard, seen from lateral plate A: on the left, cradle 10 mm out and tie B at slot 3; on the right, cradle fully in",
-    "wiring-lengths-2": "The eight wires in place, seen from lateral plate A, from the bottom plate and from above, with the ties and the connectors",
-    "wiring-lengths-3": bench("Marks and cuts of each wire: flange %(flange.mark)s and %(flange.cut)s mm, saddle %(saddle.mark)s and %(saddle.cut)s mm, USB cable %(usb.cut)s mm, leads of the fuse board %(in.cut)s, %(sad.cut)s and %(in1.cut)s mm"),
-    "wiring-lengths-4": "The USB cable against the RA motor: it leaves the DEC tube, passes under the two long ties, makes a loop at the bottom, passes under both ties again and goes up to the adapter",
+    "wiring-lengths-3": bench("Marks and cuts: flange %(flange.mark)s and %(flange.cut)s mm, saddle %(saddle.mark)s and %(saddle.cut)s mm, USB cable %(usb.cut)s mm, leads of the fuse board %(in.cut)s, %(sad.cut)s and %(in1.cut)s mm"),
     "wiring-homing": "Pads H1 of the main board and sensor board of the Homing kit, with the wires of the RA and DEC cables",
 }
+
+
 PIN_ORDER = ["in1", "u13", "adp", "adpp", "mot1", "mot2", "p3", "xt60c", "xt60i", "f3b", "inf", "inm", "fb", "xtf", "xtm", "s12", "o60", "j3", "j4", "usbb", "h1s"] + ["h1", "sra", "sde"] * KIT_HOMING
 
 
@@ -2820,145 +2769,156 @@ GROUP_NOTE = {     # sentences under the tables of the cutting list
     "old": ["**These wires rub** on the edge of the bore of the DEC pulley, at every length (calculated). We recommend the Saddle kit. If not, put a braided sleeve on wires 35 and 36 through the whole shaft, and look at them regularly.",
             "With the Power kit, wires 35 and 36 no longer go to the IN1 plug: they end on the XT30U-M of the SADDLE pair, and F1 is on the fuse board."],
     "home": ["Cut the plug off one end of each cable and keep 250 mm for RA, 200 mm for DEC. The fourth wire, often blue, is not used: cut it short and insulate it."],
-    "motor": ["With the new RA motor of the Quiet kit, the colours of wires 20 to 23 can differ. Find its two coils with a multimeter, as in [its guide](../quiet/motor.md#replace-the-ra-motor): one goes to contacts 1 and 2 of MOT1, the other to contacts 3 and 4."],
+    "motor": ["With the new RA motor of the Quiet kit, the colours of wires 20 to 23 can differ. Find its two coils with a multimeter, as in the guide of this kit: one goes to contacts 1 and 2 of MOT1, the other to contacts 3 and 4."],
     "flange": ["Wire 4 is the only + wire behind the inlet that F3 does not protect: do not make it longer than 44 mm.",
                "**Before you solder the MR30,** pass wires 5 and 6 through the RA tube. Slide 40 mm of braided sleeve on, half of it inside the tube. Stick the white tape, cut the wires, then slide the black cap and the heat-shrink on. Keep the other half of the pair plugged in while you solder: it holds the contacts straight."],
     "fuse": ["**Before you solder the MR30,** put the black cap and the heat-shrink on wires 7 and 8, the other half plugged in. Between wires 11 and 12, at the plug: 100 µF 35 V (striped leg on the −) and 10 µF 50 V.",
              "With wires 11 and 12 plugged in, open the top plate by **%d mm** at most, like a door with its hinge on the saddle side (calculated). To open it more, first unplug the supply, free the wires from their clip, under the screw of the Teensy, then unplug the IN1 plug." % DOOR,
-             "**With the [IN1 plug board](../power/in1-plug.md)** (option, prototype), wires 11 and 12 are another lead: 20 AWG, 110 mm, without capacitors, because they are on the board. Follow its page."],
+             "**With the IN1 plug board** (option), wires 11 and 12 are another lead: 20 AWG, 110 mm, without capacitors, because they are on the board. Follow its page."],
     "saddle": ["**In this order:** solder the wires to the 12 V board, pass them through the DEC tube, slide 40 mm of braided sleeve on, half of it inside the tube, stick the yellow tape, cut the wires, slide the heat-shrink on, then solder the XT30. The boards do not go through the tube.",
-               "**Before you pull the drawer out,** unplug the supply and free the wires: it needs 25 mm of travel, and the tied wires do not give it. See [Take the drawer out](../saddle/use.md#take-the-drawer-out-with-the-power-kit), in the Saddle kit guide."],
+               "**Before you pull the drawer out,** unplug the supply and free the wires: it needs 25 mm of travel, and the tied wires do not give it. See the guide of the Saddle kit."],
     "usb": ["**First check the colours of your cable with a multimeter:** some cables do not follow the standard. Pass the cable through the DEC tube before you solder its second end.",
             "Between the long ties and the adapter, the cable has no slack: cut both ties before you open the top plate.",
             "At the USB board, remove about 20 mm of jacket (calculated), then trim each wire to its pad. For the shield, use the bare drain wire if there is one. If not, solder a short insulated 28 AWG wire to the braid: twisted, it is about 1 mm thick, and the hole is only 0.9 mm. At the adapter (1.1 mm holes), join it to the black wire before the hole."],
 }
 
 
-# With KIT_HOMING, one sentence at the head of the page changes. page() checks that it is there.
-V25_LINE = ("The sensors of the Homing kit are not on this diagram.", "The sensors of the Homing kit have their own drawing, [below](#sensors).")
-
-
 def changes():
-    """What changes with each kit: rows of the table, one column for each arrangement."""
+    """What changes with each kit: head and rows of a table of the PDF, one column for each arrangement."""
     rows = [
         ("12 V inlet", "`DC1` jack of the main board", "XT60 of the flange, then fuse board", "`DC1` jack of the main board", "XT60 of the flange, then fuse board"),
         ("Flange wires (5, 6)", "–", bench("white tape %(flange.mark)s mm from the RA tube, cut at %(flange.cut)s mm"), "–", bench("white tape %(flange.mark)s mm from the RA tube, cut at %(flange.cut)s mm")),
         ("12 V wires of the saddle", "35 and 36, up to the IN1 plug", bench("35 and 36: yellow tape %(old.mark)s mm from the DEC pulley, cut at %(old.cut)s mm"),
          bench("13 and 14: yellow tape %(alone.mark)s mm from the DEC tube, cut at %(alone.cut)s mm"), bench("13 and 14: yellow tape %(saddle.mark)s mm from the DEC tube, cut at %(saddle.cut)s mm")),
-        ("Tie of this pair", "see the [v2.0 guide](../../hemy-v2.0/wiring.md)", "B, slot 3 of the guard", "at the tape, on the front brass spacer of the brake: the one nearest to the RA motor", "B, slot 3 of the guard"),
+        ("Tie of this pair", "see the v2.0 guide", "B, slot 3 of the guard", "at the tape, on the front brass spacer of the brake: the one nearest to the RA motor", "B, slot 3 of the guard"),
         ("Its connector", "IN1 plug", "XT30, on its edge, under the guard", "XT30, flat behind the DEC motor, with the F1 holder", "XT30, on its edge, under the guard"),
         ("Braided sleeve", "wires 35 and 36, through the whole DEC shaft", "end of the RA tube; wires 35 and 36, through the whole DEC shaft", "end of the DEC tube", "ends of both tubes"),
         ("USB cable of the saddle", "v2.0 harness, 37 to 40", "v2.0 harness, 37 to 40, behind the RA motor", "15 to 19, with its loop and the two long ties", "15 to 19, with its loop and the two long ties"),
         ("Brake wires (28, 29)", "up, between the two motors, with a thin tie", "through the window of the cradle, with a small tie", "up, between the two motors, with a thin tie", "through the window of the cradle, with a small tie"),
     ]
-    return table([typo("Point")] + [typo(CONFIGS[c] + BUILT.get(c, "")) for c in CONFIGS], [["**%s**" % typo(r[0])] + [typo(x) for x in r[1:]] for r in rows])
+    return [typo("Point")] + [typo(CONFIGS[c] + BUILT.get(c, "")) for c in CONFIGS], [["**%s**" % typo(r[0])] + [typo(x) for x in r[1:]] for r in rows]
 
 
-def lengths():
-    """Marks, cuts and accepted ranges, from BENCH."""
-    both = lambda b: "mark %d to %d, cut %d to %d mm" % (*b["mark_ok"], *b["cut_ok"])
-    no = "no calculated range"
-    B, F1 = BENCH, "**%s mm**"
-    rows = [
-        ("5 and 6, flange", "end of the RA tube", "white, %d mm", "flange", both(B["flange"]), "B, slot 3"),
-        ("13 and 14, new saddle with the Power kit", "end of the DEC tube", "yellow, %d mm", "saddle", both(B["saddle"]), "B, slot 3"),
-        ("13 and 14, new saddle without the Power kit", "end of the DEC tube", "yellow, %d mm", "alone", no, "front spacer of the brake, the one nearest to the RA motor"),
-        ("35 and 36, v2.0 saddle with the Power kit", "face of the DEC pulley", "yellow, %d mm", "old", "the wires rub, at every length", "B, slot 3"),
-        ("15 to 19, USB cable", "end of the DEC tube", "%d mm from the end of the jacket" % B["usb"]["up"], "usb", "from the upper long tie to the end of the jacket: %d to %d mm" % B["usb"]["up_ok"], "two long ties, round the RA motor"),
-        ("7 and 8, fuse board to INPUT", "pad of the board", "–", "in", span(B["in"]["cut_ok"]), "A, slot 2: %d mm visible after it" % B["in"]["seen"]),
-        ("9 and 10, fuse board to SADDLE", "pad of the board", "–", "sad", span(B["sad"]["cut_ok"]), "A, slot 2: %d mm visible after it" % B["sad"]["seen"]),
-        ("11 and 12, fuse board to IN1", "pad of the board", "–", "in1", "shape not calculated", "–"),
-    ]
-    out = []
-    for a, ref, tape, k, ok, tie in rows:
-        tape = typo(tape)
-        cut_at = F1 % B[k]["cut"] + (typo(", %d mm of it stripped" % B[k]["bare"]) if "bare" in B[k] else "")
-        out.append([typo(a), typo(ref), tape % B[k]["mark"] if "%" in tape else tape, cut_at, typo(ok), typo(tie)])
-    return table([typo(x) for x in ("Wires", "Measure from", "Tape, middle", "Cut at", "Accepted", "Tie")], out)
+# Wires in the order of the page. Wires that differ only by their contact share one row.
+ROWS = [(1,), (2,), (3,), (4,), (5,), (6,), (7, 8), (9, 10), (11, 12), (13, 14), (15,), (16,), (17,), (18,), (19,), (20, 24), (21, 25), (22, 26), (23, 27), (28, 29), (30,), (31,),
+        (32,), (33,), (34,), (35, 36), (37,), (38,), (39,), (40,)] + [(41, 44), (42, 45), (43, 46)] * KIT_HOMING
+HEADS = {1: "Supply cable, Power kit", 4: "Flange, Power kit", 7: "Fuse board, Power kit", 13: "Saddle kit", 20: "Every mount", 32: "Lead to IN1, Saddle kit without the Power kit",
+         35: "Harness of the v2.0 saddle", 41: "Homing kit"}
+CUTS = {     # what to cut, in a few words. The PDF has the rest
+    1: "200 mm at most", 2: "1.5 m at most, wire 1 included", 3: "1.5 m at most", 4: "42 mm, 44 at most",
+    5: bench("260 mm, then tape %(flange.mark)s, cut %(flange.cut)s"), 6: bench("240 mm, then tape %(flange.mark)s, cut %(flange.cut)s"),
+    7: bench("%(in.cut)s mm (%(in.cut_ok)s)"), 9: bench("%(sad.cut)s mm (%(sad.cut_ok)s)"), 11: bench("%(in1.cut)s mm"),
+    13: bench("300 mm, then tape %(saddle.mark)s, cut %(saddle.cut)s. Without Power kit: 350 mm, tape %(alone.mark)s, cut %(alone.cut)s"),
+    15: bench("one shielded cable: 300 mm, then cut %(usb.cut)s"), 16: "same cable", 20: "supplied, 150 mm at least", 28: "supplied, do not shorten", 30: "supplied", 31: "supplied, 150 mm",
+    32: "short", 33: "measure in the mount", 35: bench("existing. With Power kit: tape %(old.mark)s, cut %(old.cut)s, then XT30"), 37: "existing", 41: "250 mm RA, 200 mm DEC", 42: "same cables",
+}
+
+
+def contacts(ends_):
+    """'F3 board `IN`', 'IN1 plug 2 / 1', 'RA motor / DEC motor A+': short names for the table of the wires."""
+    names, pins = [], []
+    for c, p in ends_:
+        n = SHORT[c].replace(", J1", "").replace(", main board", "")
+        q = p
+        if c in ("xt60c", "xt60i", "xtf", "xtm", "bat"):
+            q = SIGN[p]
+        elif c == "f3b":
+            q = "`%s`" % C[c]["pins"][p][0]
+        elif c == "fb":
+            q = "`%s` %s" % tuple(C[c]["pins"][p][0].split())
+        elif c in ("usbb", "adp"):
+            q = "`%s`" % C[c]["pins"][p][0]
+        elif c in ("m1", "m2"):
+            q = C[c]["pins"][p][1]
+        elif c in ("brk", "gps", "jp1", "sma", "wifi"):
+            q = ""
+        for x, y in ((names, n), (pins, q)):
+            if y not in x:
+                x.append(y)
+    return typo(("%s %s" % (" / ".join(names), " / ".join(pins))).strip())
+
+
+def wire_table():
+    """Every wire of the table W, once."""
+    assert sorted(n for r in ROWS for n in r) == sorted(W), "ROWS: a wire is missing or is there twice"
+    rows, last = [], ""
+    for r in ROWS:
+        w = [W[n] for n in r]
+        last = CUTS.get(r[0], last)
+        if r[0] in HEADS:
+            rows.append(["", "**%s**" % HEADS[r[0]], "", "", "", ""])
+        cols = [COLOURS[x["col"]][0] if x["col"] != "?" else "?" for x in w]
+        name = " / ".join(dict.fromkeys(cols)) + (" %d AWG" % w[0]["awg"] if w[0]["awg"] else "")
+        rows.append(["%s" % ", ".join(map(str, r)), typo(name), contacts([x["a"] for x in w]), contacts([x["b"] for x in w]), typo(last), (w[0]["prot"] or ["–"])[0]])
+    return table(["No.", "Wire", "From", "To", "Cut", "Fuse"], rows)
+
+
+def contact_table():
+    """Every connector, one row each. Twins share a row."""
+    twins = {"inf": ("inm", "INPUT, both halves"), "xtf": ("xtm", "SADDLE, both halves"), "mot1": ("mot2", "MOT1 (RA) and MOT2 (DEC)"), "j3": ("j4", "Jacks J3 and J4 of the new saddle"), "sra": ("sde", "RA and DEC sensor boards, J1")}
+    second = {t[0] for t in twins.values()}
+    bare = lambda p: p[0].split(", moulded")[0]
+    rows = []
+    for c in PIN_ORDER:
+        if c in second:
+            assert [bare(p) for p in C[c]["pins"].values()] == [bare(p) for p in C[next(k for k, t in twins.items() if t[0] == c)]["pins"].values()]
+            continue
+        pins = "; ".join(p[1] if p[0].replace("-", "−") == p[1] else "%s: %s" % (bare(p).replace("**", ""), "**%s**" % p[1] if p[1].startswith(("+12", "+5")) else p[1]) for p in C[c]["pins"].values())
+        kind = C[c]["kind"].split(", 2.54")[0].split(", 2.0 mm")[0].replace(", soldered wires", "").replace(" mm holes (SADDLE, IN) and 1.5 mm holes (IN1)", " and 1.5 mm holes")
+        if c in ("inf", "xtf"):
+            kind = "%s on the battery side, %s" % (C[c]["kind"].split(",")[0], C[twins[c][0]]["kind"].split(",")[0])
+        rows.append(["**%s**, %s" % (typo(twins[c][1] if c in twins else C[c]["name"]), typo(kind)), typo(pins)])
+    return table(["Connector", "Contacts"], rows)
+
+
+def picture(n):
+    return ['<img src="pictures/%s.svg" width="900" alt="%s">' % (n, typo(ALT[n]).replace('"', "&quot;")), ""]
 
 
 def page():
-    def v25(s):
-        assert V25_LINE[0] in s, "V25_LINE: this sentence is no longer on the page"
-        return s.replace(*V25_LINE) if KIT_HOMING else s
-    o = [typo("# Wiring diagram"), "",
-         typo("[All upgrades](../README.md) · **Wiring diagram** · [Rules for every upgrade](../rules.md)"), "",
-         "> [!IMPORTANT]", "> <!-- same: untested -->", "> " + SAME["untested"], ">",
-         typo("> Before you connect anything, do all the multimeter checks of this page and of the guides, and have your work checked too. What is not known is marked \"to be confirmed\"."), "",
-         typo("This page shows every wire of a HEMY v2.0 mount with the Power and Saddle kits: sizes, lengths, pins and fuses. The steps are in the guides: [Power kit](../power/build.md), [Saddle kit](../saddle/build.md) and [wiring of the v2.0 mount](../../hemy-v2.0/wiring.md)."), "",
-         v25(typo("The settings of the Quiet kit change no wire. Its new RA motor can have other colours: see the note below the table of the [motors](#motors). The sensors of the Homing kit are not on this diagram.")), "",
-         typo("**To print for the workshop:** [all the drawings, the cutting list and the checks in one A3 PDF](wiring-diagram.pdf)."), "",
-         typo("**On this page:** [overview](#overview) · [fuses and currents](#power-according-to-the-kits-fitted) · [paths and ties](#where-the-cables-go) · [lengths](#lengths-marks-and-sleeves) · [cutting list](#cutting-list) · [contacts](#contacts) · [multimeter check](#multimeter-check) · [not known](#what-is-not-known)"), ""]
-    heads = {"wiring-overview": typo("## Overview"), "wiring-main-board": typo("## Main board and USB adapter"),
-             "wiring-connectors": typo("## Connectors of the kits and of the saddles"),
-             "wiring-power-variants": typo("## Power, according to the kits fitted"), "wiring-paths": typo("## Where the cables go"),
-             "wiring-homing": '<a name="sensors"></a>\n\n' + typo("## Sensors of the Homing kit (optional)")}
-    for n in SHEETS:
-        if n.startswith("wiring-lengths"):
-            continue
-        o += [heads[n], "", '<img src="pictures/%s.svg" width="900" alt="%s">' % (n, typo(ALT[n]).replace('"', "&quot;")), ""]
-        if n == "wiring-overview":
-            o += ["> [!CAUTION]",
-                  typo("> **Trap of the PCB09 USB adapter.** If it was made from the file of 23 April 2025, its `GND` pad is joined to nothing: the copper area of the ground is missing. The file of March 2025 is right. Check before you solder the cable: the `GND` pad (cable side) must beep with pin 3, on the back: the **round** one at the end of the board, in the same row as the square one. It is the pin that goes into contact 1 of U13. No beep: solder an insulated wire between the two, then check that `GND` does not beep with `V.USB`. **Never on pin 1, the square one: it is the +5 V.** This repair is essential with the new saddle, because its USB ground is separate from the 12 V ground. See the next drawing and the [known issues of the boards](../../hemy-v2.0/wiring.md#known-issues-of-the-boards)."), "",
-                  "> [!CAUTION]",
-                  typo("> **The IN1 plug has two bare pins.** With the Power kit the power arrives through them: this is the only exception to the rule \"the live side is female\". Never unplug it with the supply on. It has the same pitch as U13 (USB) and H2 (Wi-Fi): never put this plug there."), ""]
-        if n == "wiring-main-board":
-            o += [typo("The adapter goes into `U13` both ways round. The right way round, its pads are above `MOT2` and its hole faces the 11 mm spacer (C23), fitted in the corner of the board in place of the screw. If the hole does not face it, the adapter is the wrong way round: connect nothing. The edge of the adapter passes about 0.1 mm from the DEC motor (calculated): stick polyimide tape on the motor. If it touches, file this edge by 0.2 mm at most."), ""]
-        if n == "wiring-connectors":
-            o += [typo("The full list of contacts is [below](#contacts). Take care, a square pad does not mean the same thing everywhere: it is − on the fuse board and on IN1, but + on the outlets of the saddle (XT60 and jacks), and +5 V on the pins of the USB adapter. Fuses `F4` and `F5` are soldered on the 12 V board of the new saddle: %d A each, `F4` for jack J3 and `F5` for jack J4.") % JACK_FUSE, ""]
-        if n == "wiring-power-variants":
-            o += ["<!-- same: supply-kits -->", SAME["supply-kits"], ""]
-            rows = []
-            for c in CONFIGS:
-                def a(f):
-                    v = FUSES[f].get(c)
-                    return "–" if v is None else "**%d A**" % v + (typo(", in line") if f == "F1" and c in "AC" else "")
-                rows.append([typo(CONFIGS[c] + BUILT.get(c, "")), a("F0"), a("F3"), a("F1"), a("F2"), typo("%s A" % AMPS["saddle"][c]), typo("%s A" % total(c))])
-            o += table([typo("Arrangement"), typo("F0, cable"), typo("F3, inlet"), typo("F1, saddle"), typo("F2, mount"), typo("Saddle, continuous"), typo("Total")], rows)
-            o += [typo("Without the Power kit, the total of both is above the 5 A of F0 and of the jack: stay below 5 A in all. The role of each fuse is explained in [the rules](../rules.md#which-fuses-which-current)."), "",
-                  typo("At full load, about 0.8 to 0.9 V is lost between the battery and the saddle (calculated, %s A in all, cable of 1.5 m). With an 11 V supply, a device can draw more current: the limits of the table stay the same." % total("D")), "",
-                  typo("### What changes with each kit"), ""] + changes()
-        if n == "wiring-paths":
-            o += [typo("### Zip ties"), "",
-                  typo("Letters A to D are those of the [Power kit guide](../power/build.md#tie-the-wires-and-push-the-cradle-in). The guides give no letter to the other ties. Slot 1, the nearest to the shafts, stays empty."), ""]
-            o += table([typo("Tie"), typo("Place"), typo("Size"), typo("Use")], [["**%s**" % typo(a), typo(b), typo(c), typo(e)] for a, b, c, e in TIES])
-            o += [typo("**To tie the wires:** join the connectors with the cradle 35 mm at most from its place. Tighten B with the cradle **10 mm** out, on its two spacers. **To take it apart:** first open the top plate, as in step 15 of the [Power kit guide](../power/build.md#prepare-the-wires-inside-the-mount): without this, a screwdriver does not reach P3. Then cut D and the small tie of the brake wires, pull the cradle out by 10 mm, then cut B and C."), "",
-                  typo("## Lengths, marks and sleeves"), "",
-                  typo("For the wires that come out of a tube, two lengths count: the tape, which goes to slot 3 of the guard, and the cut. Measure with the wires straight. The ends to strip are included."), ""] + lengths()
-            o += [typo("**Braided sleeve,** PET, 6 mm: one for each 12 V pair, from %d mm before to %d mm after the end of the tube. It is compulsory with the Homing kit, and advised without it. Do not put one on the USB cable." % (SLEEVE, SLEEVE)), "",
-                  "> [!WARNING]",
-                  typo("> **With the v2.0 saddle, wires 35 and 36 rub.** This saddle has no tube. At every length calculated, its wires lie on the edge of the bore of the DEC pulley, which turns 100 times faster than the axis. This is already so on the original v2.0 mount. We recommend the Saddle kit. If not, put a braided sleeve on these wires through the whole shaft, and look at them regularly."), ""]
-            o += [typo("The third of the next four drawings is at true size in the PDF. Print that sheet at 100 %, check the 100 mm line with a ruler, then lay your wires on it."), ""]
-            for m in SHEETS:
-                if m.startswith("wiring-lengths-"):
-                    o += ['<img src="pictures/%s.svg" width="900" alt="%s">' % (m, typo(ALT[m]).replace('"', "&quot;")), ""]
-        if n == "wiring-homing":
-            o += homing_text()
-    o += [typo("## Cutting list"), "",
-          typo("The numbers are those of the drawings. Strip, slide the heat-shrink on, then solder, in this order. Copper wire with silicone insulation rated %d °C, never copper-clad aluminium." % INSULATION), "",
-          typo("Why %d °C: inside the mount, eight wires pass together at the foot of the guard. There, an ordinary 16 AWG wire (105 °C) may carry only %s A, less than F3 (%d A). Rated %d °C, it may carry %s A ([33 CFR 183.425](https://www.law.cornell.edu/cfr/text/33/183.425), table 5 and note 2). F3 protects against a short circuit, not against a small overload: a 15 A fuse does not open at 16.5 A. **Never go above %s A in all**: the printed parts are made for this current.")
-          % (INSULATION, *(typo("%s A" % v)[:-2] for v in allowed(W[5])[:1]), FUSES["F3"]["D"], INSULATION, typo("%s A" % allowed(W[5])[1])[:-2], typo("%s A" % total("D"))[:-2]), ""]
-    for g, title in GROUPS:
-        o += ['<a name="motors"></a>', ""] * (g == "motor") + ["### " + typo(title), ""] + group_table(g)
-        o += [typo(x) for x in GROUP_NOTE.get(g, ()) for x in (x, "")]
-    bB, bC, bD = totals("B"), totals("C"), totals("D")
-    rows = []
-    for k in ((14, "red"), (14, "black"), (16, "red"), (16, "black"), (18, "red"), (18, "black"), "usb"):
-        rows.append([typo("shielded USB cable") if k == "usb" else "%d AWG, %s" % (k[0], typo(COLOURS[k[1]][0]))]
-                    + [(typo("%s at most") if k[0] == 14 else "%s") % typo(mm(v[k])) if k in v else "–" for v in (bB, bC, bD)])
-    o += [typo("**Total of the lengths to cut,** with no spare. The 14 AWG wires are for the supply cable:"), ""] + table([typo("Wire"), typo("Power kit alone"), typo("Saddle kit alone, without wires 32 to 34"), typo("Power + Saddle")], rows)
-    o += ['<a name="contacts"></a>', "", typo("## All the contacts"), ""]
-    for c in PIN_ORDER:
-        o += pin_table(c)
-    o += [typo("## Multimeter check"), "",
-          typo("Supply unplugged, multimeter on \"continuity\". The expected answers are worked out from the cutting list. The guides also give the checks with the power on."), ""]
-    for title, state, head, rows, foot in test_tables():
-        o += ["### " + title.replace("new saddle", "New saddle", title.startswith("new")), "", state, ""] + table(head, rows) + ([foot, ""] if foot else [])
-    o += [typo("## What is not known"), ""] + table([typo("Point"), typo("What to measure or check")], [[typo(a), typo(b)] for a, b in UNKNOWN])
-    o += [typo("The drawings and the tables of this page come from one data table: [upgrades/wiring/source](source/README.md). To correct a value, change it there."), ""]
+    """The page, 2000 words at most: what one looks for with the soldering iron in the hand. The PDF has everything."""
+    o = ["[Home](../../README.md) · [All upgrades](../README.md) · [Power kit](../power/README.md) · [Saddle kit](../saddle/README.md) · [Homing kit](../homing/README.md) · [Rules](../rules.md) · **Wiring**", "",
+         "# Wiring of the upgrades", "",
+         "Every wire and every pin of a HEMY v2.0 with its kits. The lengths are calculated: nobody has built these kits yet. The steps are in the guide of each kit. Mount without a kit: [wiring of v2.0](../../hemy-v2.0/wiring.md).", "",
+         "RA is the axis that follows the sky, DEC the one that chooses the target. XT60, XT30 and MR30 are plugs. AWG is the size of a wire: 14 is thicker than 18.", "",
+         "**For the workshop: [everything in one A3 PDF](wiring-diagram.pdf),** with the lengths to strip, the heat-shrink, the zip ties and every check with the multimeter.", "",
+         "<!-- same: supply-kits -->", SAME["supply-kits"], ""]
+    o += ["## The whole diagram", ""] + picture("wiring-overview")
+    o += ["## Before you connect", "",
+          "- **IN1 has no key.** Contact 1, square pad, on the side of the switch, is ground. Contact 2 is +12 V. Reversed, it can destroy the main board. Its plug also fits `U13` (USB) and `H2` (Wi-Fi): never put it there.",
+          "- **The bare pins of the IN1 plug are live** with the Power kit. Unplug the supply first, always.",
+          "- **On `INPUT` and `SADDLE`, the female half is on the side of the battery.** Never swap the halves.",
+          "- **A square pad is not always ground.** It is − on the fuse board and on IN1, but + on the outlets of the new saddle, and +5 V on the pins of the USB adapter.",
+          "- **USB adapter PCB09:** `GND` must beep with the round pin at the end of the other face. No beep (file of 23 April 2025): join them with an insulated wire. Never to the square pin: it is +5 V.",
+          "- **Never more than %s A in all.** Fuses protect against a short circuit, not against a small overload. The value of each fuse is in the [rules](../rules.md#which-fuses-which-current)." % total("D"), ""]
+    o += ["## All the wires", "",
+          "Copper wire, silicone insulation rated %d °C, because eight wires run together. \"Tape %d, cut %d\" means: pass the wires through their tube, pull them straight, put the middle of a strip of tape %d mm from the end of the tube, and cut at %d mm. The ends to strip are included." % (INSULATION, *[BENCH["flange"][k] for k in ("mark", "cut")] * 2), ""]
+    o += wire_table()
+    o += ["- **Tape and cut:** good to 1 mm. With the Power kit, the two strips of tape go to slot 3 of the wire guard.",
+          "- **Wires 11 and 12:** at the plug, 100 µF 35 V (striped leg on −) and 10 µF 50 V between + and −. With the [IN1 plug board](../power/in1-plug.md): another lead, 110 mm.",
+          "- **Wires 15 to 19:** first check the colours of your cable with the multimeter. Some do not follow the standard.",
+          "- **Wires 20 to 23:** the RA motor of the Quiet kit can have other colours. One coil goes to contacts 1 and 2, the other to 3 and 4.",
+          "- **Wires 35 and 36** have no tube: they rub on the DEC pulley (calculated). Put a braided sleeve on them through the whole shaft, and look at them every year.",
+          "- **\"?\":** the colour is not known. Find the wire with the multimeter.", "",
+          "At true size in the PDF, to lay your wires on it:", ""] + picture("wiring-lengths-3")
+    o += ["## Where the cables go", ""] + picture("wiring-paths")
+    o += ['<a name="contacts"></a>', "", "## Connectors and pins", ""] + picture("wiring-main-board") + picture("wiring-connectors")
+    o += contact_table()
+    if KIT_HOMING:
+        o += ['<a name="sensors"></a>', "", "## Home sensors", ""] + picture("wiring-homing")
+        o += ["**These cables carry 5 V.** Never plug a 3.3 V \"Qwiic\" module into them. Trust the contacts, not the colours.", ""]
+    o += ["## Multimeter check", "",
+          "Supply unplugged, before the first power-up. All the pairs are in the PDF. These five protect your equipment:", ""]
+    o += table(["Between", "And", "Expected"], [
+        ["+ of the XT60 inlet", "its −", "no beep"],
+        ["each fuse, F1 and F2 in place", "− of the inlet", "no lasting beep. A short one is normal: the capacitors charge"],
+        ["`IN` + of the fuse board", "right-hand contact of F1, fuse out", "**not 0 Ω**: otherwise the Pololu module is the wrong way round"],
+        ["+ of the saddle outlet", "each of the four pads of the USB adapter", "no beep: 12 V would go into the Teensy"],
+        ["+ of the inlet, F1, F2", "bare metal: a thread or a brass spacer, never anodised metal", "no beep"]])
+    o += ["The drawings, the tables and the PDF come from one file: [source](source/README.md). To correct a value, change it there.", ""]
     text = re.sub(r"(\d) (?=(?:A|V|AWG|mm|m)\b)", "\\1\u00a0", "\n".join(o))
     for t in SAME.values():
-        text = text.replace(typo(t), t)
+        text = text.replace(typo(t), t).replace(re.sub(r"(\d) (?=V\b)", "\\1\u00a0", t), t)
     return text
 
 
@@ -3013,6 +2973,9 @@ TEST_COLS = (270, 270, 90, 256)
 def table_sheets():
     """The cutting list and the multimeter tables on A3 sheets of two columns, from the same rows as the page."""
     blocks = [(typo("Cutting list: ") + typo(title), None, [typo(x) for x in CUT_HEAD], group_rows(g), CUT_COLS, [typo(x) for x in GROUP_NOTE.get(g, ())]) for g, title in GROUPS]
+    head, rows = changes()
+    blocks += [("What changes with each kit", None, head, rows, (130, 189, 189, 189, 189), []),
+               ("Points to measure on your mount", None, [typo("Point"), typo("What to measure or check")], [["**%s**" % typo(a), typo(b)] for a, b in UNKNOWN], (230, 656), [])]
     blocks += [(typo("Multimeter: ") + title, state, head, rows, TEST_COLS, [foot] if foot else []) for title, state, head, rows, foot in test_tables()]
     x0, wide, foot_y, size, lh = 10, 886, 1262, 13, 16
     names = ("Cutting list and multimeter checks",

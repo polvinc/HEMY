@@ -8,7 +8,7 @@ Ce guide vous mène d'une boîte de pièces à une monture qui fonctionne, en 18
 
 1. Lisez la partie [Sécurité](#securite), puis posez les [outils](#outils) sur la table.
 2. Suivez les étapes dans l'ordre. Certaines pièces ne sont plus accessibles une fois les suivantes en place.
-3. L'étape 15 vous envoie au [câblage](wiring.md), au [firmware](../firmware/README.md) et à la [première mise sous tension](first-night.md#first-power-up), puis vous revenez ici.
+3. L'étape 15 vous envoie au [câblage](wiring.md), au [firmware](../firmware/README.fr.md) et à la [première mise sous tension](first-night.md#first-power-up), puis vous revenez ici.
 
 Chaque étape donne les pièces, les outils, les photos, puis les actions. **Bon à savoir**, à la fin, donne les raisons et les cas rares. Les étapes ont été comparées au modèle 3D de la v2.0 (la « CAO ») et aux photos de l'auteur. **À confirmer** signale ce que ni l'un ni les autres ne permettent de trancher. Vous avez la réponse, ou une étape n'est pas claire ? Dites-le-nous dans les [Discussions](https://github.com/polvinc/HEMY/discussions).
 
@@ -415,7 +415,7 @@ Aucune pièce nouvelle ici, seulement un feutre pour les repères.
 
 1. Dans `Config.h`, mettez `AXIS1_STEPS_PER_DEGREE` et `AXIS2_STEPS_PER_DEGREE` à `25137.778`, à la place de `24888.889`. Les deux axes ont le même réducteur.
 2. Ne changez pas `PEC_STEPS_PER_WORM_ROTATION`.
-3. Après avoir flashé, [envoyez](../firmware/README.md#5-check) `:GXE4#` et `:GXE5#`. Les deux doivent répondre `25138#`. Si l'ancienne valeur (24889) est encore là, envoyez `:SXAC,1#`, puis `:ERESET#`, et redemandez.
+3. Après avoir flashé, [envoyez](../firmware/settings.md#send-a-command) `:GXE4#` et `:GXE5#`. Les deux doivent répondre `25138#`. Si l'ancienne valeur (24889) est encore là, envoyez `:SXAC,1#`, puis `:ERESET#`, et redemandez.
 
 **Bon à savoir :** ne sautez pas ce comptage. C'est facile maintenant, car rien d'autre n'est relié à la poulie. Les notes de l'auteur jugent le rapport de 101 très probable, à cause de la façon dont le réducteur est monté. Avec 101 tours et les valeurs prévues pour 100, les étoiles dérivent en AD d'environ 9 minutes d'arc par heure, et un goto de 90° est faux de 0,89° (calculé).
 
@@ -742,7 +742,7 @@ Faites le câblage alimentation débranchée. Le détail de chaque branchement e
    - Tournez la poulie 70 dents de DEC à la main sur un tour complet : elle ne doit pas toucher les fils. Le passage exact est à confirmer sur une monture.
 6. Branchez les antennes, dans cet ordre (sans Wi-Fi, seulement la première) :
    - l'antenne GPS **avant** le module Wi-Fi (PCB02) : la prise GPS est sous ce module ;
-   - le module Wi-Fi. [Flashez-le d'abord](../firmware/README.md#wi-fi-module) ;
+   - le module Wi-Fi. [Flashez-le d'abord](../firmware/README.fr.md#module-wi-fi) ;
    - le câble de l'antenne Wi-Fi (C16), sur le module.
 
    Attachez ce dernier câble sous la plaque supérieure : libre, il peut tomber sur la courroie DEC. Les photos le montrent libre : ne copiez pas ce point.
@@ -766,7 +766,7 @@ Faites-le avant de fermer le boîtier, **sans télescope**.
 2. Tenez les fils, vos manches et vos doigts loin des courroies et des poulies.
 3. Contrôlez encore une fois la polarité et la tension de votre alimentation au multimètre : l'entrée n'est pas protégée contre l'inversion de polarité. Son fusible de 5 A doit être en place.
 4. Si vous avez compté 101 tours à l'[étape 5](#etape-5), changez d'abord les deux valeurs de `Config.h`. Vérifiez-les après avoir flashé.
-5. Flashez le firmware de ce dépôt avec le [guide du firmware](../firmware/README.md). Il dit aussi quand allumer la carte.
+5. Flashez le firmware de ce dépôt avec le [guide du firmware](../firmware/README.fr.md). Il dit aussi quand allumer la carte.
 6. Faites la [première mise sous tension](first-night.md#first-power-up), sans ses points 6 et 9. Passez ensuite à l'étape 16.
 
 <a name="etape-16"></a>
@@ -966,7 +966,7 @@ Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0
 
 - [ ] Poids et distance à la platine dans les limites du [tableau](order/README.md#how-much-it-can-carry)
 - [ ] Une vis d'arrêt à chaque bout de la queue d'aronde du télescope, pour qu'il ne puisse pas glisser hors de la platine si les deux molettes se desserrent
-- [ ] Avec le télescope, la caméra et les câbles, tube tenu à la main : allez lentement à chaque limite AD et tournez l'axe DEC sur toute sa course. Gardez 30 mm entre la caméra et le trépied. Sinon, réduisez la limite de méridien de 60 à 30 minutes (`:SXE9,30#` et `:SXEA,30#`, voir le [guide du firmware](../firmware/README.md#limits))
+- [ ] Avec le télescope, la caméra et les câbles, tube tenu à la main : allez lentement à chaque limite AD et tournez l'axe DEC sur toute sa course. Gardez 30 mm entre la caméra et le trépied. Sinon, réduisez la limite de méridien de 60 à 30 minutes (`:SXE9,30#` et `:SXEA,30#`, voir le [guide du firmware](../firmware/settings.md#limits))
 - [ ] Tout ce qui ne tourne pas avec l'axe AD reste à moins de 55 mm de cet axe au-dessus de la plaque Vixen. Avec une queue d'aronde de 330 mm : aussi à moins de 75 mm, jusqu'à 70 mm sous la plaque. Tournez les molettes de la base hors du passage
 
 <a name="equilibrage"></a>
@@ -984,4 +984,4 @@ L'axe DEC n'a **pas de frein**. Les neuf points à faire avant chaque session so
 - **Calculs** cités ici : [notes techniques](../engineering/notes.fr.md).
 - **Aide et retours :** partagez votre montage, vos questions et vos corrections dans les [Discussions](https://github.com/polvinc/HEMY/discussions).
 
-Les améliorations sont dans [un autre dossier](../upgrades/README.md), et personne ne les a construites.
+Les améliorations sont dans [un autre dossier](../upgrades/README.fr.md), et personne ne les a construites.

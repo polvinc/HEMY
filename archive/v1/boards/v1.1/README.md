@@ -4,4 +4,4 @@ The board files of v1.1 are published on OSHWLab: [TeenAstro Redux](https://oshw
 
 **Do not order the files of the `obsolete` folder.** They have the same footprint error, and a wrong resistor value on a transistor.
 
-For the current boards, see [mount/boards](../../../../hemy-v2.0/boards).
+For the current boards, see [hemy-v2.0/boards](../../../../hemy-v2.0/boards).

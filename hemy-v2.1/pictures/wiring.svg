@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 830" width="1460" height="830" font-family="Helvetica, Arial, sans-serif">
+<rect width="1460" height="830" rx="16" fill="#f6f8fa"/>
+<text x="40" y="48" font-size="26" fill="#20262e" text-anchor="start" font-weight="700">Wiring of HEMY v2.1</text>
+<text x="40" y="76" font-size="16" fill="#5c6773" text-anchor="start" font-weight="400">Solder on the bench, then only plugs in the mount.</text>
+<rect x="40" y="104" width="300" height="228" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="190.0" y="225.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="58" y="132" font-size="16" fill="#5c6773" text-anchor="start" font-weight="700">Saddle</text>
+<rect x="60" y="144" width="260" height="76" rx="12" fill="#1f5a3c" stroke="#1f5a3c" stroke-width="2"/>
+<text x="190.0" y="189.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="190.0" y="176" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">12 V board</text>
+<text x="190.0" y="197" font-size="14.5" fill="#d6e8dd" text-anchor="middle" font-weight="400">XT60 and two 5.5 x 2.1 mm jacks</text>
+<rect x="60" y="236" width="260" height="76" rx="12" fill="#1f5a3c" stroke="#1f5a3c" stroke-width="2"/>
+<text x="190.0" y="281.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="190.0" y="268" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">USB-C board</text>
+<text x="190.0" y="289" font-size="14.5" fill="#d6e8dd" text-anchor="middle" font-weight="400">to the computer</text>
+<rect x="40" y="420" width="300" height="340" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="190.0" y="597.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="58" y="448" font-size="16" fill="#5c6773" text-anchor="start" font-weight="700">Foot of the mount</text>
+<rect x="60" y="462" width="260" height="72" rx="12" fill="#fdecec" stroke="#c8202c" stroke-width="2"/>
+<text x="190.0" y="493.98" font-size="18" fill="#20262e" text-anchor="middle" font-weight="700">XT60 plug</text>
+<text x="190.0" y="515.98" font-size="15.5" fill="#20262e" text-anchor="middle" font-weight="400">supply cable with its 15 A fuse</text>
+<rect x="100" y="572" width="180" height="44" rx="12" fill="#fdecec" stroke="#c8202c" stroke-width="2"/>
+<text x="190.0" y="600.12" font-size="17" fill="#20262e" text-anchor="middle" font-weight="700">Fuse 3 A</text>
+<rect x="60" y="662" width="260" height="78" rx="12" fill="#ffffff" stroke="#20262e" stroke-width="2"/>
+<text x="190.0" y="696.98" font-size="18" fill="#20262e" text-anchor="middle" font-weight="700">Round plug</text>
+<text x="190.0" y="718.98" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">Polar Base: 12 V and data</text>
+<path d="M190,534 L190,572" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190,616 L190,662" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="470" y="352" width="210" height="216" rx="12" fill="#1f5a3c" stroke="#1f5a3c" stroke-width="2"/>
+<text x="575.0" y="467.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="575.0" y="384" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">Fuse board</text>
+<rect x="484" y="401" width="182" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="575.0" y="425.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">F1  10 A, saddle</text>
+<rect x="484" y="453" width="182" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="575.0" y="477.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">F2  5 A, mount</text>
+<rect x="484" y="505" width="182" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="575.0" y="529.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">INPUT</text>
+<rect x="800" y="104" width="190" height="532" rx="12" fill="#1f5a3c" stroke="#1f5a3c" stroke-width="2"/>
+<text x="895.0" y="377.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="895.0" y="136" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">Link board</text>
+<rect x="812" y="293" width="166" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="895.0" y="317.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">J4  USB</text>
+<rect x="812" y="453" width="166" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="895.0" y="477.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">J7  12 V, red</text>
+<rect x="812" y="585" width="166" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="895.0" y="609.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">J5  base</text>
+<rect x="812" y="161" width="166" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="895.0" y="185.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">J6  button, black</text>
+<rect x="812" y="203" width="166" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="895.0" y="227.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">J8  RA sensor</text>
+<rect x="812" y="245" width="166" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="895.0" y="269.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">J9  DEC sensor</text>
+<rect x="1040" y="104" width="180" height="532" rx="12" fill="#1f5a3c" stroke="#1f5a3c" stroke-width="2"/>
+<text x="1130.0" y="377.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
+<text x="1130.0" y="136" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">Main board</text>
+<text x="1130.0" y="157" font-size="14.5" fill="#d6e8dd" text-anchor="middle" font-weight="400">Teensy MicroMod, OnStepX</text>
+<rect x="1052" y="187" width="156" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="1130.0" y="211.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">MOT1</text>
+<rect x="1052" y="257" width="156" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="1130.0" y="281.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">MOT2</text>
+<rect x="1052" y="327" width="156" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="1130.0" y="351.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">P3</text>
+<rect x="1052" y="417" width="156" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="1130.0" y="441.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">GPS</text>
+<rect x="1052" y="507" width="156" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
+<text x="1130.0" y="531.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">H2</text>
+<path d="M990,590 L1040,590" fill="none" stroke="#8a94a0" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1130" y="584" font-size="14.5" fill="#d6e8dd" text-anchor="middle" font-weight="400">U13, IN1, H1:</text>
+<text x="1130" y="604" font-size="13.2" fill="#d6e8dd" text-anchor="middle" font-weight="400">the boards plug together</text>
+<path d="M320,182 L400,182 L400,420 L484,420" fill="none" stroke="#c8202c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320,498 L400,498 L400,524 L484,524" fill="none" stroke="#c8202c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M666,472 L812,472" fill="none" stroke="#c8202c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="346.0" y="358" width="108" height="28" rx="7" fill="#5c6773"/>
+<text x="400" y="377.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">through DEC</text>
+<path d="M320,288 L420,288 L420,312 L812,312" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320,701 L740,701 L740,604 L812,604" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="512.0" y="298" width="196" height="28" rx="7" fill="#5c6773"/>
+<text x="610" y="317.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">USB cable, through DEC</text>
+<rect x="412.0" y="687" width="216" height="28" rx="7" fill="#5c6773"/>
+<text x="520" y="706.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">two thin wires, through RA</text>
+<rect x="560" y="116" width="150" height="48" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="635.0" y="145.76" font-size="16" fill="#20262e" text-anchor="middle" font-weight="700">Push button</text>
+<path d="M710,140 L760,140 L760,180 L812,180" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1290" y="182" width="140" height="48" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="1360.0" y="211.76" font-size="16" fill="#20262e" text-anchor="middle" font-weight="700">RA motor</text>
+<path d="M1208,206 L1290,206" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1290" y="252" width="140" height="48" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="1360.0" y="281.76" font-size="16" fill="#20262e" text-anchor="middle" font-weight="700">DEC motor</text>
+<path d="M1208,276 L1290,276" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1290" y="322" width="140" height="48" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="1360.0" y="351.76" font-size="16" fill="#20262e" text-anchor="middle" font-weight="700">Brake, RA</text>
+<path d="M1208,346 L1290,346" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1290" y="412" width="140" height="48" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="1360.0" y="441.76" font-size="16" fill="#20262e" text-anchor="middle" font-weight="700">GPS antenna</text>
+<path d="M1208,436 L1290,436" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1290" y="502" width="140" height="48" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="1360.0" y="531.76" font-size="16" fill="#20262e" text-anchor="middle" font-weight="700">Wi-Fi module</text>
+<path d="M1208,526 L1290,526" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="560" y="206" width="150" height="60" rx="12" fill="#ffffff" stroke="#c9d2db" stroke-width="2"/>
+<text x="635.0" y="231.26" font-size="16" fill="#20262e" text-anchor="middle" font-weight="700">Start sensors</text>
+<text x="635.0" y="253.26" font-size="14.5" fill="#5c6773" text-anchor="middle" font-weight="400">RA and DEC</text>
+<path d="M710,222 L812,222" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M710,252 L760,252 L760,264 L812,264" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1040,706 L1076,706" fill="none" stroke="#c8202c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1088" y="712" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">12 V</text>
+<path d="M1040,736 L1076,736" fill="none" stroke="#1868c4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1088" y="742" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">USB, data</text>
+<path d="M1200,706 L1236,706" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1248" y="712" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">motors, sensors</text>
+<text x="40" y="800" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">The push button switches the mount off. It does not switch off the sockets of the saddle nor the Polar Base.</text>
+</svg>

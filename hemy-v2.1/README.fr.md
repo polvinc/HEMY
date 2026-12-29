@@ -1,0 +1,91 @@
+# HEMY v2.1 : la monture à construire aujourd'hui
+
+[Accueil](../README.fr.md) · **HEMY v2.1** · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](README.md)*
+
+<img src="pictures/hero.jpg" width="900" alt="HEMY v2.1 sur sa Polar Base et un trépied, avec un télescope, de nuit">
+
+> [!NOTE]
+> <!-- same: state -->
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+
+Une **monture équatoriale** porte un télescope et le fait tourner lentement autour d'un axe parallèle à celui de la Terre : l'étoile reste dans l'image. HEMY entraîne ses deux axes avec des **réducteurs harmoniques**, les petits réducteurs très forts des robots industriels : la monture reste légère, et la plupart des télescopes se passent de contrepoids.
+
+L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, le nom gravé et imprimé). Celui qui choisit la cible s'appelle **DEC**, pour déclinaison.
+
+## Ce qu'elle fait pour vous
+
+- **Un seul câble.** Il apporte le 12 V au pied de la monture et ne bouge pas de la nuit. Tout le reste passe dans les axes creux.
+- **Du 12 V et de l'USB-C à côté du télescope.** La caméra et un petit ordinateur se fixent sur le tube et se branchent là.
+- **Elle trouve seule sa position de départ :** un capteur par axe.
+- **Elle marche avec ce que vous avez :** un téléphone, par sa [page web](../firmware/README.fr.md) et sans Internet, ou un ordinateur avec KStars, N.I.N.A. ou un autre logiciel d'astronomie.
+- **Elle connaît l'heure et le lieu :** le GPS est dedans.
+- **Elle vise le pôle à votre place,** avec la [Polar Base](#la-polar-base).
+
+<img src="pictures/overview.jpg" width="900" alt="La monture fermée, avec dix numéros">
+
+**1** platine, la pince qui tient le télescope, et ses deux molettes · **2** prises 12 V et USB-C · **3** poignée · **4** fenêtre du GPS · **5** porte · **6** plaque arrière avec le bouton-poussoir · **7** antenne Wi-Fi · **8** contrepoids (en option) · **9** prise du 12 V, type XT60 · **10** prise de la Polar Base
+
+## Ses atouts
+
+- **Un boîtier fermé, en métal,** avec un joint à chaque ouverture.
+- **Rigide.** Sous le même télescope, son bâti fléchit environ 1,5 fois moins que celui de la HEMY v2.0.
+- **Facile d'accès.** Derrière les deux portes : courroies, connecteurs et fusibles. Aucune soudure dans la monture.
+- **Protégée.** Trois fusibles dans la monture, un sur le câble d'alimentation.
+- **Simple à fabriquer.** Vous commandez le métal et le plastique en ligne. Des outils à main et un fer à souder suffisent ensuite.
+
+<img src="pictures/inside.jpg" width="900" alt="La monture, portes ouvertes des deux côtés, avec le nom de ce que l'on voit">
+
+*Sur l'image : fuses = fusibles, reducer = réducteur, belt = courroie, brake = frein, link board = carte de liaison, plug = prise.*
+
+## Les chiffres
+
+| Calculés, ou lus dans le modèle 3D | |
+|---|---|
+| Masse de la monture, sans télescope, base ni contrepoids | environ 4,6 kg |
+| Taille du boîtier | 121 × 112 × 129 mm |
+| Queue d'aronde du télescope | les deux types courants, Vixen et Losmandy |
+| Réducteurs | taille 17, 1:100, 31 N·m nominal (donnée du vendeur) |
+| Moteurs | NEMA 17, avec courroies crantées |
+| Vitesse maximale | 2° par seconde |
+| Position de départ | retrouvée à environ 0,1° (estimation) |
+| Flexion du bâti, télescope de 10,7 kg | 25 à 37 secondes d'arc (1 seconde = 1/3600°). HEMY v2.0 : 36 à 59 |
+| Alimentation | 12 V : **de 11 à 15 V seulement** |
+| Courant à la platine | 5 A en tout au début, 7,5 A au plus après l'[essai d'une heure](use.fr.md#lessai-dune-heure) |
+| Contrepoids, pour les tubes lourds | 5 kg au plus, barre de 20 mm |
+
+<img src="pictures/sizes.png" width="900" alt="La monture vue de trois côtés, cotes en millimètres">
+
+> [!WARNING]
+> <!-- same: payload -->
+> **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'essai du frein. Valeur calculée.
+>
+> <!-- same: dec -->
+> **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de la mise sous tension jusqu'au début du suivi, et quand vous coupez le courant.
+
+Une fois l'[essai du frein](use.fr.md#lessai-du-frein) réussi : jusqu'à 13 kg, si le centre de gravité du télescope est proche de la platine.
+
+## Un seul câble
+
+<img src="pictures/one-cable.svg" width="900" alt="Schéma : une batterie alimente la monture par un seul câble avec un fusible de 15 A. La platine donne le 12 V et l'USB à la caméra et à l'ordinateur posés sur le télescope. Une prise ronde alimente et commande la Polar Base">
+
+*En rouge le 12 V, en bleu les données. En haut le télescope, en bas la Polar Base.*
+
+Par un seul câble USB, l'ordinateur voit deux appareils : la monture et la Polar Base.
+
+## La Polar Base
+
+Avant une nuit de photos, l'axe AD doit viser exactement le pôle céleste, le point autour duquel le ciel semble tourner. La [Polar Base](../polar-base/README.fr.md) se place entre le trépied et la monture, et vise avec deux moteurs : KStars ou N.I.N.A. photographie le ciel, puis les commande. Des ressorts gardent la visée.
+
+Elle pèse 1,85 kg avec ses moteurs, et un seul câble court la relie à HEMY v2.1. Le programme de sa carte est en cours d'écriture. Vous préférez une autre base ? La monture accepte aussi une queue d'aronde Vixen sous son pied.
+
+## Par où commencer
+
+| | Vous obtenez |
+|---|---|
+| 1. [**Acheter**](buy.fr.md) | les pièces, boutique par boutique, avec les fichiers à envoyer et le prix |
+| 2. [**Construire**](build.fr.md) | la monture, étape par étape, en images 3D, avec ses [câbles](wiring.fr.md) et son [programme](../firmware/README.fr.md) |
+| 3. [**Utiliser**](use.fr.md) | les essais avant le télescope, puis votre première nuit |
+
+Vous avez une HEMY v2.0 ? Voyez ses [améliorations](../upgrades/README.fr.md).
+
+En 3D : [FreeCAD](../freecad/README.md), [SolidCraft](../solidcraft/README.md), [fichiers STEP](step). Sur papier : [plans](drawings). Une question : [Discord](https://discord.gg/SYYkTSaXZt).

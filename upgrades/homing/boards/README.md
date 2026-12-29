@@ -1,11 +1,11 @@
 # Boards of the Homing kit – home sensors
 
-**To order this board, use the [order page](../order.md#3-boards):** files, settings, and what to check before you pay. This page is for people who check the board or change it.
+**To order this board, use the [buying page](../buy.md#2-boards):** files, settings, and what to check before you pay. This page is for people who check the board or change it.
 
 One small panel for the [Homing kit](../README.md). It holds **two identical boards**, one per axis, that you break apart. One panel is enough for a mount.
 
 > [!IMPORTANT]
-> **Prototype: never made, never tested.** The wiring, the design rules and the voltage levels were checked on the files only.
+> **Prototype:** the wiring, the design rules and the voltage levels were checked on the files. Nobody has made one yet.
 
 <img src="homesensor/homesensor-top.png" width="560" alt="Panel of two sensor boards, the second one turned by half a turn, joined by two bridges with break-off holes. On the lower board: connector on the right, small chip on the left, red LED in the lower left corner. The sensor itself is not drawn">
 

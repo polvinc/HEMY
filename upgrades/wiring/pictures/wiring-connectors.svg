@@ -348,5 +348,5 @@
 <text x="616" y="1379.5" font-size="13" fill="#1a1a1a">+12 V (4) is right beside the USB. White and</text>
 <text x="616" y="1396.5" font-size="13" fill="#1a1a1a">black wires: which one is +, to be confirmed.</text>
 <text x="14" y="34" font-size="23" font-weight="bold" fill="#1a1a1a">Connectors of the kits and of the saddles: pins, signals and colours</text>
-<text x="14" y="58" font-size="14" fill="#4a4f55">Designed and calculated, never built or tested. The drawings are not to scale. Colours of the Power and Saddle kits.</text>
+<text x="14" y="58" font-size="14" fill="#4a4f55">Calculated, not built yet. The drawings are not to scale. Colours of the Power and Saddle kits.</text>
 </svg>

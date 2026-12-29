@@ -1,6 +1,6 @@
 # HEMY v1 (archived)
 
-> **v1 is archived.** This page keeps the drawings, the parts list and the settings of v1.0 and v1.1 for the people who built one. To build a mount today, go to [HEMY v2](../../README.md).
+> **v1 is archived.** This page keeps the drawings, the parts list and the settings of v1.0 and v1.1 for the people who built one. To build a mount today, go to [HEMY v2.1](../../hemy-v2.1/README.md).
 
 HEMY v1 is the first generation of the Harmonic Equatorial Mount *Yourself*: an open-source mount for observation and astrophotography, made of CNC aluminium plates, aluminium profiles, belts and two harmonic reducers.
 
@@ -119,7 +119,7 @@ The archived settings are in [archive/v1/firmware/Config.h](firmware/Config.h). 
 
 To use the archived settings:
 
-1. Copy `archive/v1/firmware/Config.h` over the `Config.h` of the [mount/firmware/OnStepX](../../firmware/OnStepX) folder. This combination compiles, but it has not been tried on a v1 mount.
+1. Copy `archive/v1/firmware/Config.h` over the `Config.h` of the [firmware/OnStepX](../../firmware/OnStepX) folder. This combination compiles, but it has not been tried on a v1 mount.
 2. Correct the PEC setting if you use PEC. The file has `PEC_STEPS_PER_WORM_ROTATION 76800`, but a 5:1 belt ratio and 32 microsteps give 64000 steps per turn of the reducer input.
 3. Try the mount without a telescope first. These settings start tracking at power-up, and their limits stay off until the first goto, sync or unpark.
 
@@ -137,4 +137,4 @@ A belt and a pair of pulleys between the motor and the reducer bring the resolut
 
 ## Questions and support
 
-Ask on the [Discord server](https://discord.gg/SYYkTSaXZt) or in the [Discussions](https://github.com/polvinc/HEMY/discussions). To support the project, see the [project page](../../README.md#help-and-help-us).
+Ask on the [Discord server](https://discord.gg/SYYkTSaXZt) or in the [Discussions](https://github.com/polvinc/HEMY/discussions). To support the project, see the [home page](../../README.md).

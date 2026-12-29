@@ -1,4 +1,4 @@
-# All positions in mm, in the axes of the mount with the sealed body (y, z), main board PCB01 at its place of v2.1.
+# All positions in mm, in the axes of HEMY v2.1 (y, z), main board PCB01 at its place of v2.1.
 # FRONT = the side that faces the motors (x 44.3). BACK = the side that faces the main board and the rear plate (x 45.9).
 # Holes of the main board, read in its Gerber files: y = x of the Gerber, z = 104.23 - y of the Gerber.
 U13 = {"1": (2.48, 111.50), "2": (2.48, 108.96), "3": (5.02, 111.50), "4": (5.02, 108.96)}      # GND, D+, VUSB_IN, D-

@@ -1,8 +1,8 @@
 # Schéma de câblage
 
-*[In English](../../../../upgrades/wiring/README.md) · [Tous les kits](../README.fr.md)*
+*[In English](../../../../upgrades/wiring/README.md) · [Tous les kits](../../../../upgrades/README.fr.md)*
 
-Ce schéma montre tous les fils de la monture HEMY v2, avec les kits Alimentation et Platine : tailles, longueurs, broches et fusibles. Les réglages du kit Silence ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit Home ont leur propre dessin, [plus bas](#capteurs). Le montage pas à pas est dans les guides : [kit Alimentation](../power/README.fr.md), [kit Platine](../saddle/README.fr.md) et [câblage de la monture v2.0](../../../../hemy-v2.0/wiring.md) (en anglais).
+Ce schéma montre tous les fils de la monture HEMY v2, avec les kits Alimentation et Platine : tailles, longueurs, broches et fusibles. Les réglages du kit Silence ne changent aucun fil. Son nouveau moteur AD peut avoir d'autres couleurs : voir la note sous le tableau des [moteurs](#moteurs). Les capteurs du kit Home ont leur propre dessin, [plus bas](#capteurs). Le montage pas à pas est dans les guides : [kit Alimentation](../../../../upgrades/power/README.fr.md), [kit Platine](../../../../upgrades/saddle/README.fr.md) et [câblage de la monture v2.0](../../../../hemy-v2.0/wiring.md) (en anglais).
 
 **À imprimer pour l'atelier :** [tous les dessins, la liste de coupe et les contrôles en PDF, format A3](wiring-diagram.fr.pdf).
 
@@ -42,7 +42,7 @@ La liste complète des contacts est [plus bas](#contacts). Attention, une pastil
 | Kit Platine sans le kit Alimentation | **5 A** | – | **3 A**, en ligne | – | 2,4 A | 5,4 A |
 | Kits Alimentation et Platine ensemble | **15 A** | **15 A** | **10 A** | **5 A** | 7,5 A | 10,5 A |
 
-Sans le kit Alimentation, le total des deux dépasse les 5 A de F0 et de la prise jack : restez en dessous de 5 A en tout. Le rôle de chaque fusible est expliqué dans [la page des kits](../README.fr.md).
+Sans le kit Alimentation, le total des deux dépasse les 5 A de F0 et de la prise jack : restez en dessous de 5 A en tout. Le rôle de chaque fusible est expliqué dans [les règles des kits](../../../../upgrades/rules.fr.md#quels-fusibles-quel-courant).
 
 À pleine charge, il se perd environ 0,8 à 0,9 V entre la batterie et la platine (calculé, 10,5 A en tout, câble de 1,5 m). Avec une alimentation de 11 V, un appareil peut tirer plus de courant : les limites du tableau restent les mêmes.
 
@@ -65,7 +65,7 @@ Sans le kit Alimentation, le total des deux dépasse les 5 A de F0 et de la pri
 
 ### Colliers
 
-Les lettres A à D sont celles du [guide du kit Alimentation](../power/README.fr.md#attacher-les-fils-et-pousser-le-berceau). Les guides ne donnent pas de lettre aux autres colliers. La fente 1, la plus proche des arbres, reste vide.
+Les lettres A à D sont celles du [guide du kit Alimentation](../../../../upgrades/power/build.fr.md). Les guides ne donnent pas de lettre aux autres colliers. La fente 1, la plus proche des arbres, reste vide.
 
 | Collier | Place | Taille | Rôle |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Les lettres A à D sont celles du [guide du kit Alimentation](../power/README.fr
 | **Bras** | Bras de la bride | 4 mm au plus | câble d'alimentation : le collier retient le câble, pas la prise |
 | **Sans le kit** | Entretoise avant du frein, en laiton | 2,5 × 100 mm | seulement sans le kit Alimentation : la paire 12 V (13 et 14), à son ruban jaune, au-dessus de la courroie. Des deux entretoises avant, c'est **la plus proche du moteur AD** |
 
-**Pour attacher les fils :** reliez les connecteurs avec le berceau à 35 mm au plus de sa place. Serrez B avec le berceau à **10 mm**, sur ses deux cales. **Pour démonter :** ouvrez d'abord la plaque supérieure, comme à l'étape 15 du [guide du kit Alimentation](../power/README.fr.md#préparer-les-fils-dans-la-monture) : sans cela, un tournevis n'atteint pas P3. Coupez ensuite D et le petit collier du frein, sortez le berceau de 10 mm, puis coupez B et C.
+**Pour attacher les fils :** reliez les connecteurs avec le berceau à 35 mm au plus de sa place. Serrez B avec le berceau à **10 mm**, sur ses deux cales. **Pour démonter :** ouvrez d'abord la plaque supérieure, comme à l'étape 15 du [guide du kit Alimentation](../../../../upgrades/power/build.fr.md) : sans cela, un tournevis n'atteint pas P3. Coupez ensuite D et le petit collier du frein, sortez le berceau de 10 mm, puis coupez B et C.
 
 ## Longueurs, repères et gaines
 
@@ -118,7 +118,7 @@ Le troisième des quatre dessins suivants est à la taille réelle dans le PDF. 
 
 <img src="pictures/wiring-homing.fr.svg" width="900" alt="Pastilles H1 de la carte principale et carte capteur du kit Home, avec les fils des câbles AD et DEC">
 
-Ces deux câbles ne servent qu'avec le [kit Home](../homing/README.fr.md). Sans lui, laissez H1 vide : rien d'autre ne change sur cette page.
+Ces deux câbles ne servent qu'avec le [kit Home](../../../../upgrades/homing/README.fr.md). Sans lui, laissez H1 vide : rien d'autre ne change sur cette page.
 
 > [!CAUTION]
 > **Ces câbles portent du 5 V.** N'y branchez jamais un module « Qwiic » de 3,3 V. Fiez-vous aux contacts, pas aux couleurs : certains câbles en ont d'autres.
@@ -164,7 +164,7 @@ Le fil 4 est le seul fil + derrière la prise que F3 ne protège pas : ne le fa
 
 Avec les fils 11 et 12 branchés, ouvrez la plaque supérieure de **60 mm** au plus, comme une porte, charnière du côté platine (calculé). Pour l'ouvrir plus, débranchez d'abord l'alimentation, sortez les fils de leur attache, sous la vis du Teensy, puis débranchez la fiche de IN1.
 
-**Avec la [carte-fiche IN1](../power/in1-plug.fr.md)** (option, prototype), les fils 11 et 12 sont un autre câble : 20 AWG, 110 mm, sans condensateurs, car ils sont sur la carte. Suivez sa page.
+**Avec la [carte-fiche IN1](../../../../upgrades/power/in1-plug.fr.md)** (option, prototype), les fils 11 et 12 sont un autre câble : 20 AWG, 110 mm, sans condensateurs, car ils sont sur la carte. Suivez sa page.
 
 ### Platine, 12 V (kit Platine)
 
@@ -175,7 +175,7 @@ Avec les fils 11 et 12 branchés, ouvrez la plaque supérieure de **60 mm** au 
 
 **Dans cet ordre :** souder les fils sur la carte 12 V, les passer dans le tube DEC, enfiler 40 mm de gaine tressée, la moitié dans le tube, poser le ruban jaune, couper les fils, enfiler la gaine thermorétractable, puis souder la XT30. Les cartes ne passent pas dans le tube.
 
-**Avant de tirer le tiroir,** débranchez l'alimentation et libérez les fils : il faut 25 mm de course, et les fils attachés ne la donnent pas. Voir [Sortir le tiroir](../saddle/README.fr.md#sortir-le-tiroir-avec-le-kit-alimentation), dans le guide du kit Platine.
+**Avant de tirer le tiroir,** débranchez l'alimentation et libérez les fils : il faut 25 mm de course, et les fils attachés ne la donnent pas. Voir [Sortir le tiroir](../../../../upgrades/saddle/build.fr.md), dans le guide du kit Platine.
 
 ### Platine, USB (kit Platine)
 
@@ -212,7 +212,7 @@ Entre les colliers longs et l'adaptateur, le câble n'a aucun mou : coupez les 
 | 30 | coaxial, fourni | antenne GPS : fixé à l'antenne | JP1 : clipser U.FL avant le module Wi-Fi | câble de l'antenne : 100 mm selon le distributeur | aucun | signal |
 | 31 | coaxial, fourni | prise SMA : écrou SMA | module Wi-Fi : clipser U.FL sur le module, pas sur JP1 | câble C16 : 150 mm, tout fait | aucun | signal |
 
-Avec le nouveau moteur AD du kit Silence, les couleurs des fils 20 à 23 peuvent être différentes. Repérez ses deux bobines au multimètre, comme dans [son guide](../quiet/README.fr.md#remplacer-le-moteur-ad) : l'une va sur les contacts 1 et 2 de MOT1, l'autre sur les contacts 3 et 4.
+Avec le nouveau moteur AD du kit Silence, les couleurs des fils 20 à 23 peuvent être différentes. Repérez ses deux bobines au multimètre, comme dans [son guide](../../../../upgrades/quiet/README.fr.md) : l'une va sur les contacts 1 et 2 de MOT1, l'autre sur les contacts 3 et 4.
 
 ### Câble de IN1 vers la XT30 (kit Platine sans le kit Alimentation)
 

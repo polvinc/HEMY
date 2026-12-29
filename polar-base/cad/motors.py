@@ -193,7 +193,7 @@ def assembly(lat=48.0, az=0.0):
     P = lambda x: bd.Plane(origin=(x, Y_AZM, Z_AZM), x_dir=(0, -a, -b), z_dir=(-1, 0, 0)).location
     t(P(X_FACE) * mo, "PL-K01 Azimuth motor NEMA 17", D)
     t(b07(), "PL-B07 Motor plate", "#c3c8ce")
-    t(P(X_BELT) * pulley(), "PL-K02 Pulley GT2 16 teeth azimuth", BR)
+    t(P(X_BELT) * bd.Rot(180, 0, 0) * pulley(), "PL-K02 Pulley GT2 16 teeth azimuth", BR)      # turned round: its hub would touch the round boss of the motor
     t(bd.Plane(origin=(0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location * band((p.Y_AZ, p.Z_AZ), land(p.WHEEL_AZ["z"]), (Y_AZM, Z_AZM), land(Z_PUL), BELT_BACK, X_BELT - BELT_W / 2, X_BELT + BELT_W / 2), "PL-K03 Belt GT2 160 azimuth", K)
     for i, (y, z) in enumerate(p.CHEEK_M4):
         t(m.ring_x(8.0, 4.3, X_FACE, -p.X_OUT, y, z), f"PL-K18 Spacer M4, 8 x 3, no {i + 1}", ST)

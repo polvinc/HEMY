@@ -1,18 +1,12 @@
-# French guides of the upgrades, frozen
+# French pages of December 2026, frozen
 
-**Frozen on 25 December 2026. Nobody updates these pages: the English page is right.** They describe upgrades that nobody has built or tested.
+*[Archive](../README.md) · [Home](../../README.md)*
 
-| French page | English page |
+Kept only because no newer French page says the same. **Nobody updates them: the English page is right.** Some of their links and pictures no longer work.
+
+| French page | Page of today |
 |---|---|
-| [Kits](kits/README.fr.md) | [upgrades](../../upgrades/README.md) |
-| [Power kit](kits/power/README.fr.md), [IN1 plug board](kits/power/in1-plug.fr.md) | [power](../../upgrades/power/README.md), [in1-plug](../../upgrades/power/in1-plug.md) |
-| [Saddle kit](kits/saddle/README.fr.md), [link board](kits/saddle/link-board.fr.md) | [saddle](../../upgrades/saddle/README.md), [link-board](../../upgrades/saddle/link-board.md) |
-| [Quiet kit](kits/quiet/README.fr.md) | [quiet](../../upgrades/quiet/README.md) |
-| [Homing kit](kits/homing/README.fr.md) | [homing](../../upgrades/homing/README.md) |
-| [Counterweight kit](kits/counterweight/README.fr.md) | [counterweight](../../upgrades/counterweight/README.md) |
-| [Wiring of the kits](kits/wiring/README.fr.md) | [wiring](../../upgrades/wiring/README.md) |
-| [KStars](kstars/README.fr.md) | [mount](../../hemy-v2.0/kstars.md) |
-| [FreeCAD](freecad/LISEZ-MOI.md), [its scripts](freecad/tools/LISEZ-MOI.md) | [freecad](../../freecad/README.md), [tools](../../freecad/tools/README.md) |
-| [The mount in pictures, PDF](freecad/HEMY%20-%20Comprendre%20la%20monture.pdf) | [How HEMY works](../../hemy-v2.0/how-it-works.md), [upgrades in pictures, PDF](../../upgrades/upgrades-in-pictures.pdf) |
+| [KStars et Ekos](kstars/README.fr.md) | [mount](../../hemy-v2.0/kstars.md), [Polar Base](../../polar-base/use.fr.md) (in French) |
+| [Schéma de câblage des kits](kits/wiring/README.fr.md), [PDF](kits/wiring/wiring-diagram.fr.pdf) | [wiring of the upgrades](../../upgrades/wiring/README.md) |
 
-Some links and pictures inside these old pages no longer work. The guides of the large Polar Base are in the Git branch `polar-base`, with all its files.
+The French pages of the [upgrades](../../upgrades/README.fr.md), of the [Polar Base](../../polar-base/README.fr.md) and of [how HEMY works](../../hemy-v2.0/how-it-works.fr.md) are beside the English ones. The older ones are in the history of Git, before 29 December 2026.

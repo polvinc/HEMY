@@ -5,7 +5,7 @@
 	(uuid "8e4276a9-6ec3-5f47-846d-47e8653a3760")
 	(paper "A3")
 	(title_block
-		(title "Link board of HEMY v2.1 (sealed body)")
+		(title "Link board of HEMY v2.1")
 		(date "2026-12-28")
 		(rev "C")
 		(company "HEMY, open hardware")
@@ -4313,7 +4313,7 @@
 		(fill (type none))
 		(uuid "56c26d93-1ceb-5b5a-b9c3-826b78773085")
 	)
-	(text "3. Serial link of the Polar Base Light: 115200 baud, 3.3 V, idle = high"
+	(text "3. Serial link of the Polar Base: 115200 baud, 3.3 V, idle = high"
 		(exclude_from_sim no)
 		(at 13.7 125.46 0)
 		(effects
