@@ -1,4 +1,4 @@
-[Home](../README.md) · [HEMY v2.1](README.md) · [Buy](buy.md) · **Build** · [Wiring](wiring.md) · [Use](use.md) · *[En français](build.fr.md)*
+[Home](../README.md) · [HEMY v2.1](README.md) · [Parts](parts.md) · [Buy](buy.md) · **Build** · [Wiring](wiring.md) · [Use](use.md) · *[En français](build.fr.md)*
 
 # Build HEMY v2.1
 

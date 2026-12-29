@@ -14,8 +14,8 @@ import model as m
 import motors as k
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PRINTED = {**{n: f for n, f in m.PARTS.items() if n[0] == "p"}, "p17": box.p17, "p18": box.p18, "p19": hood.p19}
-LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0), "PL-P19": (180, 0, 0)}      # how a printed part lies on the bed of the printer, if not as it is drawn
+PRINTED = {**{n: f for n, f in m.PARTS.items() if n[0] == "p"}, "p17": box.p17, "p18": box.p18, "p19": hood.p19, "p20": m.p20}
+LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0), "PL-P19": (180, 0, 0), "PL-P21": (90, 0, 0)}      # how a printed part lies on the bed of the printer, if not as it is drawn
 
 if __name__ == "__main__":
     for d in ("step", "stl"):
@@ -37,7 +37,7 @@ if __name__ == "__main__":
             bd.export_stl(bd.Pos(-c.X, -c.Y, -b.min.Z) * q, os.path.join(ROOT, "stl", name + ".stl"), tolerance=0.01, angular_tolerance=0.1)
         print(name)
     if "complete" in asked:
-        m.TEETH = False      # plain cylinders in place of the teeth: a file five times smaller
+        m.TEETH = m.MARKS = False      # plain cylinders in place of the teeth, a scale without its marks: a file five times smaller
         name = "HEMY Polar Base complete at 48 deg"
         c = bd.Compound(children=[s for s, g in m.assembly(48.0, 0.0) + k.assembly(48.0, 0.0) + box.assembly(48.0, 0.0) + hood.assembly(48.0, 0.0)])
         c.label = "HEMY Polar Base"

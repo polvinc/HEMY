@@ -1,6 +1,6 @@
 # Polar Base
 
-[Accueil](../README.fr.md) · **Polar Base** · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Utiliser](use.fr.md) · *[In English](README.md)*
+[Accueil](../README.fr.md) · **Polar Base** · [Pièces](parts.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Utiliser](use.fr.md) · *[In English](README.md)*
 
 **L'ordinateur pointe votre monture vers le pôle. Fini, les petits coups dans le trépied.**
 
@@ -20,9 +20,10 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 - **Rien ne pend sous la tête du trépied.** Avec les moteurs, la base repose sur quatre entretoises en acier, et l'électronique est logée entre elles.
 - **De la place pour un gros tube.** Les deux moteurs sont côte à côte, au sud. Avec HEMY v2.1, à 48° de latitude, où que tourne la monture, le capot dépasse de moins de 5 mm la face de la platine, la pince qui tient le télescope.
 - **Un seul câble** de HEMY v2.1 apporte le 12 V et les ordres.
-- **Petite et légère :** 1,07 kg à la main, environ 2,2 kg avec moteurs, électronique et capot.
+- **Petite et légère :** 1,09 kg à la main, environ 2,2 kg avec moteurs, électronique et capot.
 - **Facile à fabriquer.** Ni colle ni ajustement serré, roues dentées du commerce, même courroie sur les deux axes. Tout se redémonte.
-- **Elle marche aussi à la main,** une molette par axe. Les moteurs peuvent venir plus tard.
+- **Elle marche aussi à la main,** même avec ses moteurs : coupez l'interrupteur, et un doigt tourne les deux couronnes par les encoches du capot. Aucun outil. Une réglette montre la latitude.
+- **Les moteurs peuvent venir plus tard.**
 
 <img src="pictures/clearance.jpg" width="700" alt="Vue du sud, avec un gros tube sur la monture : le capot des moteurs reste à distance du tube">
 
@@ -52,14 +53,14 @@ Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les
 
 | | |
 |---|---|
-| Latitude | 30,5 à 60,5°, avec deux tiges filetées sciées dans une barre |
+| Latitude | 30,5 à 60,5°. Une tige filetée fait 36,1 à 52,6°, toute la France ; deux autres, sciées dans la même barre, font le reste |
 | Azimut | ± 6° |
 | Un tour de molette | altitude 44 à 49 minutes d'arc, azimut 99 |
 | Un pas entier de moteur | altitude 3,6 secondes d'arc, azimut 9,9 |
 | Jeu quand on repart en arrière | altitude 0 à 0,5 minute d'arc, azimut 11 à 20 : finissez toujours dans le même sens |
 | 1 N·m sur le télescope déplace la visée de | avec moteurs 6,3 secondes d'arc en altitude, 5,2 sur le côté ; à la main 5,8 et 4,0. Sous HEMY v2.1 (huit vis) |
-| Taille à 48° | avec moteurs 134 × 173 × 164 mm, à la main 125 × 114 × 118 |
-| Pièces à faire | avec moteurs 9 en aluminium et 4 ou 5 imprimées, à la main 7 et 1 ou 2 |
+| Taille à 48° | avec moteurs 134 × 185 × 159 mm, à la main 125 × 114 × 118 |
+| Pièces à faire | avec moteurs 9 en aluminium et 7 imprimées, à la main 7 et 3 |
 
 > [!WARNING]
 > **La base porte ce que porte la monture : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas passé l'essai du frein. Plus près de l'équateur, c'est [moins](use.fr.md#première-visée).
@@ -84,6 +85,6 @@ Une carte commande les deux moteurs : la **FYSETC ERB V2.0**. Son programme vien
 
 ## La suite
 
-**[Acheter](buy.fr.md)** → **[Construire](build.fr.md)** → **[Utiliser](use.fr.md)**
+**[Voir chaque pièce avec son numéro](parts.fr.md)** → **[Acheter](buy.fr.md)** → **[Construire](build.fr.md)** → **[Utiliser](use.fr.md)**
 
 De plus près : [base complète, STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true) · [FreeCAD](../freecad/README.md) · [calculs et vérifications](cad/README.md) (en anglais)

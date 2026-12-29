@@ -9,7 +9,7 @@ def mul(a,b): return [[sum(a[i][k]*b[k][j] for k in range(3))+(a[i][3] if j==3 e
 def doc(p): return json.loads(zipfile.ZipFile(p).read('document.json'))
 def rows(t): return [[t[j][i] for j in range(4)] for i in range(3)]
 def places(p,M=I,top=True):
-    """every part file below an assembly file, with its place, read from the links of each file. The hidden lines of the complete file are left out, as in FreeCAD: the rod 111 of the Polar Base"""
+    """every part file below an assembly file, with its place, read from the links of each file. The hidden lines of the complete file are left out, as in FreeCAD: the rods 91 and 111 of the Polar Base"""
     d=doc(p); off={q[0] for q in d.get('visibility',{}).get('hidden_occurrences',[]) if len(q)==1} if top else set(); L={int(k):l for k,l in d['links'].items()}; out=[]
     def go(cid,M):
         for o in d['occurrences']:

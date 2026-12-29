@@ -1,4 +1,4 @@
-[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · **Acheter** · [Construire](build.fr.md) · [Utiliser](use.fr.md) · *[In English](buy.md)*
+[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · [Pièces](parts.fr.md) · **Acheter** · [Construire](build.fr.md) · [Utiliser](use.fr.md) · *[In English](buy.md)*
 
 # Acheter la Polar Base
 
@@ -29,7 +29,7 @@ D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteu
 
 <img src="pictures/exploded.jpg" width="900" alt="Vue éclatée de la Polar Base avec les numéros des pièces">
 
-Chaque numéro et sa place : [liste des pièces](cad/PARTS.md) (en anglais). Cotes en mm.
+**Où va tel numéro ?** Six vues éclatées montrent chaque pièce : [Pièces](parts.fr.md). Cotes en mm.
 
 ## À regarder d'abord
 
@@ -71,7 +71,7 @@ Chaque numéro et sa place : [liste des pièces](cad/PARTS.md) (en anglais). Cot
 | PL-H19 | 1 | 1 | Vis H M6 × 20, classe 8.8 | DIN 933 | 0,375 EUR | [TH06/020A8ZNEF](https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/) |
 | PL-H44 | 2 | 2 | Vis à épaulement, classe 12.9 | ISO 7379, **épaulement 10 × 12, filetage M8** | 1,55 EUR | [TCHCEPA10/012M8A12](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-a-epaulement-acier-12-9-noir-iso-7379-tchcepano/) |
 | PL-H28 | 3 | 3 | Vis CHC M4 × 16 | DIN 912, inox | 0,259 EUR | [TCHC04/016A2EF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/) |
-| PL-H47, PL-K26, PL-E10 | 21 | 11 | Vis BHC M3 × 6 · **M** | ISO 7380, inox. Cinq servent aux moteurs | 0,04 EUR | [TBHC03/006A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
+| PL-H47, PL-K26, PL-E10 | 21 | 13 | Vis BHC M3 × 6 · **M** | ISO 7380, inox. Deux tiennent la réglette de latitude, cinq servent aux moteurs | 0,04 EUR | [TBHC03/006A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-H48 | 2 | 2 | Vis BHC M4 × 10 | ISO 7380, inox | 0,233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-H08 | 4 | 4 | Écrou bas M8 | DIN 439, hauteur 4 | 0,227 EUR | [ECRHM08ZN](https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/) |
 | PL-H21 | 1 | 1 | Écrou bas M6 | DIN 439, hauteur 3,2 | 0,111 EUR | [ECRHM06ZN](https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/) |
@@ -95,7 +95,7 @@ La vis PL-H06 et la tige PL-H14 portent le télescope. Bricovis ne les a que dan
 | Réf. | Acheter | Besoin | Quoi | Choix exact | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
 | PL-H06 | 10 | 10 | Vis CHC à **tête basse** M6 × 12, classe **10.9** | DIN 7984, tête Ø 10, hauteur 4. À la main : 6 | 1,014 EUR (27 déc.) | [page de la vis](https://www.vis-express.fr/vis-metaux-chc-btr-hexagonal-creux-filetage-total-classe-109-tete-basse-din-7984/31790-2465817-vis-metaux-chc-btr-cle-de-4-hc4-m6x12-filetage-total-classe-109-tete-basse-acier-brut.html) |
-| PL-H14 | 1 | 1 | Tige filetée M6, 1 m, classe **4.8** | DIN 975. À scier à 100 ou 120 mm | 1,62 EUR (27 déc.) | [page de la tige](https://www.vis-express.fr/tige-filetee-longueur-1-metre-classe-48-din-975-din-975vs3347vs0104/4225-2418618-tige-filetee-m6-longueur-1-metre-classe-48-acier-zingue.html) |
+| PL-H14 | 1 | 1 | Tige filetée M6, 1 m, classe **4.8** | DIN 975. À scier à 113 mm de 36,1 à 52,6°, sinon à 100 ou 120. Une barre donne les trois | 1,62 EUR (27 déc.) | [page de la tige](https://www.vis-express.fr/tige-filetee-longueur-1-metre-classe-48-din-975-din-975vs3347vs0104/4225-2418618-tige-filetee-m6-longueur-1-metre-classe-48-acier-zingue.html) |
 | - | 1 | 1 | Tarauds à main M6 | jeu **avec taraud finisseur.** Pour la molette d'altitude | - | [chercher : M6](https://www.vis-express.fr/) |
 | - | 1 | 1 | Tarauds à main M5 | jeu **avec taraud finisseur.** Seulement pour les moteurs | - | [chercher : M5](https://www.vis-express.fr/) |
 
@@ -127,7 +127,7 @@ La vis PL-H06 et la tige PL-H14 portent le télescope. Bricovis ne les a que dan
 |---|---|
 | [JLCCNC](https://jlccnc.com/) | Matière `Aluminum 6061`. Quantité : `QTY2` dans le nom du fichier veut dire 2. Sablage (*bead blasting*) puis anodisation, naturelle ou d'une couleur à votre goût. Tolérance ISO 2768 *medium*. Joignez le plan PDF du même nom. *Threads* (taraudages) : **Yes**, sauf PL-B05 : **No**. `CNC Remark` : les textes ci-dessous |
 | JLCCNC, peut-être moins cher | L'[offre du mois](https://jlccnc.com/events/monthly-cnc-prototyping-subsidy) : 2 ou 7 USD la pièce (lu le 26 décembre 2026). Elle n'accepte pas de plan et peut refuser PL-B01 |
-| [JLC3DP](https://jlc3dp.com/) | Nylon SLS `3201PA-F` pour les cinq, comme pour HEMY v2.1. Son ASA n'accepte aucune pièce de moins de 30 × 30 × 10 (lu le 25 décembre 2026) |
+| [JLC3DP](https://jlc3dp.com/) | Nylon SLS `3201PA-F` pour toutes, comme pour HEMY v2.1. Son ASA n'accepte aucune pièce de moins de 30 × 30 × 10 (lu le 25 décembre 2026) |
 
 **Métal : [téléchargez le zip](downloads/HEMY-Polar-Base_1-machining.zip?raw=true),** 8 modèles, 9 pièces. **Base à la main ? Laissez PL-B07 et PL-B08 de côté.** Décompressez le zip, envoyez dix fichiers à la fois.
 
@@ -140,7 +140,7 @@ La vis PL-H06 et la tige PL-H14 portent le télescope. Bricovis ne les a que dan
 | PL-B05 | 1 | Étrier | <img src="pictures/parts/PL-B05.png" width="110" alt="Étrier"> | 6061-T6 | sablée, anodisée | 69,4 × 46,5 × 18 | 24,54 EUR | [STEP](step/PL-B05%20Yoke.step?raw=true), [plan](drawings/PL-B05%20Yoke.pdf) |
 | PL-B06 | 1 | Barre d'altitude | <img src="pictures/parts/PL-B06.png" width="110" alt="Barre d'altitude"> | 6061-T6 | sablée, anodisée, ou brute | 26 × 12 × 12 | 12,95 EUR | [STEP](step/PL-B06%20Altitude%20bar.step?raw=true), [plan](drawings/PL-B06%20Altitude%20bar.pdf) |
 
-Prix du 28 décembre 2026, anodisation naturelle, hors TVA et hors port. PL-B01 a quatre taraudages de plus depuis : son prix peut bouger un peu.
+Prix du 28 décembre 2026, anodisation naturelle, hors TVA et hors port. PL-B01 a quatre taraudages de plus depuis, et PL-B06 deux : leur prix peut bouger un peu.
 
 <details>
 <summary><b>Remarques à coller, une par pièce</b></summary>
@@ -152,22 +152,24 @@ Prix du 28 décembre 2026, anodisation naturelle, hors TVA et hors port. PL-B01 
 | PL-B03 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 1 hole of 6.8 mm = M8 through; 3 holes of 3.3 mm = M4 through; 1 hole of 3.3 mm in the narrow side = M4; 3 holes of 5.0 mm in the foot = M6, hole 13.2 deep, at least 10.2 of full thread. The holes of 12.1 and 10.1 mm stay plain. Both pieces are the same. Break sharp edges, no burrs. |
 | PL-B04 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 4 holes of 6.8 mm in the narrow sides = M8: 2 through the arms of the fork, 2 blind, 17 deep, at least 14 of full thread. All other holes stay plain. Break sharp edges, no burrs. |
 | PL-B05 | Aluminium 6061-T6. No thread in this part: the two threads M5 of note 8 on the drawing are not for the shop. All holes stay plain. Break sharp edges, no burrs. |
-| PL-B06 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 1 hole of 5.0 mm = M6 through. The hole of 4.5 mm in each end stays plain, with its chamfer. Break sharp edges, no burrs. |
+| PL-B06 | Aluminium 6061-T6. The STEP file shows threads as plain holes, the PDF drawing gives them: 1 hole of 5.0 mm = M6 through; 2 holes of 2.5 mm in one side = M3, hole 4.5 deep, never deeper, thread 3.3. The hole of 4.5 mm in each end stays plain, with its chamfer. Break sharp edges, no burrs. |
 
 </details>
 
-**Impression : [STL](downloads/HEMY-Polar-Base_2-printing_STL.zip?raw=true) pour votre imprimante, [STEP](downloads/HEMY-Polar-Base_2-printing_STEP.zip?raw=true) pour un service,** 5 modèles, 5 pièces. À la main : PL-P04 et PL-P05 seulement. Les STL sont déjà dans le bon sens.
+**Impression : [STL](downloads/HEMY-Polar-Base_2-printing_STL.zip?raw=true) pour votre imprimante, [STEP](downloads/HEMY-Polar-Base_2-printing_STEP.zip?raw=true) pour un service,** 8 modèles, 8 pièces. À la main : PL-P04, PL-P21 et la douille de votre tige seulement. Les STL sont déjà dans le bon sens.
 
 | Réf. | Qté | Pièce | Image | Matière | Cotes | Comment | Fichiers |
 |---|---|---|---|---|---|---|---|
-| PL-P04 | 1 | Clip d'écrou | <img src="pictures/parts/PL-P04.png" width="110" alt="Clip d'écrou"> | PETG ou ASA | 28,2 × 27,2 × 10,9 | plein. Une autre couleur aide : on doit voir qu'il est là | [STL](stl/PL-P04%20Nut%20clip.stl?raw=true), [STEP](step/PL-P04%20Nut%20clip.step?raw=true) |
-| PL-P05 | 1 | Douille de butée | <img src="pictures/parts/PL-P05.png" width="110" alt="Douille de butée"> | PETG ou ASA | 13 × 13 × 16,3 | pleine. Seulement pour les latitudes de 30,5 à 47,8° | [STL](stl/PL-P05%20Stop%20sleeve.stl?raw=true), [STEP](step/PL-P05%20Stop%20sleeve.step?raw=true) |
+| PL-P04 | 1 | Couronne d'altitude | <img src="pictures/parts/PL-P04.png" width="110" alt="Couronne d'altitude"> | PETG ou ASA | Ø 44, hauteur 13,2 | pleine. Sur la molette d'altitude : elle bloque le réglage, et un doigt la tourne | [STL](stl/PL-P04%20Altitude%20crown.stl?raw=true), [STEP](step/PL-P04%20Altitude%20crown.step?raw=true) |
+| PL-P16 | 1 | Douille de butée de la tige 104 | <img src="pictures/parts/PL-P16.png" width="110" alt="Douille de butée de la tige 104"> | PETG ou ASA | 13 × 13 × 9,8 | pleine. Pour la tige de 113 mm, de 36,1 à 52,6° | [STL](stl/PL-P16%20Stop%20sleeve%20of%20rod%20104.stl?raw=true), [STEP](step/PL-P16%20Stop%20sleeve%20of%20rod%20104.step?raw=true) |
+| PL-P05 | 1 | Douille de butée de la tige 111 | <img src="pictures/parts/PL-P05.png" width="110" alt="Douille de butée de la tige 111"> | PETG ou ASA | 13 × 13 × 16,3 | pleine. Pour la tige de 120 mm, de 30,5 à 47,8° | [STL](stl/PL-P05%20Stop%20sleeve.stl?raw=true), [STEP](step/PL-P05%20Stop%20sleeve.step?raw=true) |
+| PL-P21 | 1 | Réglette de latitude | <img src="pictures/parts/PL-P21.png" width="110" alt="Réglette de latitude"> | PETG ou ASA | 60,4 × 58,5 × 5,2 | pleine, face contre le plateau. Un peu de peinture ou de crayon blanc dans les traits les rend faciles à lire | [STL](stl/PL-P21%20Latitude%20scale.stl?raw=true), [STEP](step/PL-P21%20Latitude%20scale.step?raw=true) |
 
 Texte pour un service (sans support ; en filament, pièces pleines ou 6 parois) :
 
 ```text
 One piece of each file, without support, in the plastic that I chose on your page.
-Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
+Printed with filament: PL-P04, PL-P05, PL-P16, PL-P20 and PL-P21 solid, PL-P17 to PL-P19 with 6 walls.
 ```
 
 ## Ce que les moteurs ajoutent
@@ -216,10 +218,10 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 |---|---|---|---|---|---|---|
 | PL-K19 | 3 | 3 | Vis BHC M4 × 16 | ISO 7380 | 0,243 EUR | [TBHC04/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-K22 | 2 | 2 | Vis BHC M5 × 16 | ISO 7380 | 0,288 EUR | [TBHC05/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-K07, PL-E08, PL-K29 | 21 | 8 | Vis BHC M3 × 8 · **M** | ISO 7380. Moteur d'azimut 4, capot électronique 2, capot des moteurs 2 | 0,044 EUR | [TBHC03/008A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
+| PL-K07, PL-E08, PL-K29 | 21 | 9 | Vis BHC M3 × 8 · **M** | ISO 7380. Moteur d'azimut 4, capot électronique 2, capot des moteurs 2, couronne d'azimut 1 | 0,044 EUR | [TBHC03/008A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-K30 | 1 | 1 | Vis BHC M4 × 10, pour le capot | ISO 7380 | 0,233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-K28 | 4 | 4 | Entretoise hexagonale M6 × **30**, mâle-femelle | acier zingué, 10 sur plats, goujon de 10 | 1,22 EUR | [ENTH06/030MFZN](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-acier-zingue-entmzn/) |
-| PL-E11 | 1 | 1 | Écrou H M3 | DIN 934 | 0,107 EUR | [ECRHU03A2](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
+| PL-E11, PL-K32 | 2 | 2 | Écrou H M3 | DIN 934. Tiroir 1, couronne d'azimut 1 | 0,107 EUR | [ECRHU03A2](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
 | - | 3 | 3 | Vis pour plastique 3 × **6**, pour la carte | WN 1412, jamais plus longue | 0,464 EUR | [PLATCBH03/006ZN](https://www.bricovis.fr/produit-plastite-tcb-phillips-wn-1412-acier-zingue-blanc-pttcbzn/) |
 | PL-K27 | 21 | 4 | Petite rondelle M5, Ø **9**, épaisseur 1 | DIN 433 | 0,012 EUR | [RON05.3/09/01A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
 | PL-K25 | 21 | 10 | Rondelle de réglage 5 × 10 × 1 : cinq font une entretoise | DIN 988 | 0,064 EUR | [RONCAL05/10/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
@@ -252,12 +254,13 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 | PL-P17 | 1 | Capot électronique | <img src="pictures/parts/PL-P17.png" width="110" alt="Capot électronique"> | PETG ou ASA | 124,5 × 92 × 25,6 | 6 parois, toit sur le plateau | [STL](stl/PL-P17%20Electronics%20cover.stl?raw=true), [STEP](step/PL-P17%20Electronics%20cover.step?raw=true) |
 | PL-P18 | 1 | Tiroir électronique | <img src="pictures/parts/PL-P18.png" width="110" alt="Tiroir électronique"> | PETG ou ASA | 121,8 × 58 × 21,9 | 6 parois | [STL](stl/PL-P18%20Electronics%20drawer.stl?raw=true), [STEP](step/PL-P18%20Electronics%20drawer.step?raw=true) |
 | PL-P19 | 1 | Capot des moteurs | <img src="pictures/parts/PL-P19.png" width="110" alt="Capot des moteurs"> | PETG ou ASA | 126,9 × 122,5 × 82,4 | 6 parois, 48 cm³, toit sur le plateau. L'ASA résiste mieux au soleil | [STL](stl/PL-P19%20Motor%20hood.stl?raw=true), [STEP](step/PL-P19%20Motor%20hood.step?raw=true) |
+| PL-P20 | 1 | Couronne d'azimut | <img src="pictures/parts/PL-P20.png" width="110" alt="Couronne d'azimut"> | PETG ou ASA | Ø 44, hauteur 6 | pleine. Sur la tête de la vis d'azimut, pour un doigt | [STL](stl/PL-P20%20Azimuth%20crown.stl?raw=true), [STEP](step/PL-P20%20Azimuth%20crown.step?raw=true) |
 
 ## Mesurer les pièces du commerce
 
 | Réf. | Il faut | Sinon |
 |---|---|---|
-| PL-H37 | **16 à 17,3 de haut en tout,** moyeu Ø 20 avec deux taraudages M4 à 90°, flasques Ø 44 au plus, alésage 5,0 | Plus haute : la fenêtre de PL-B05 doit grandir d'autant. Autre moyeu : le clip PL-P04 change |
+| PL-H37 | **16 à 17,3 de haut en tout,** moyeu Ø 20 avec deux taraudages M4 à 90°, flasques Ø 44 au plus, alésage 5,0 | Plus haute : la fenêtre de PL-B05 doit grandir d'autant. Autre moyeu : la couronne PL-P04 change |
 | PL-H41 | 16 à 18 de haut en tout, **flasques Ø 35 au plus,** alésage 8 | Des flasques plus larges s'approchent du trépied |
 | PL-H23 | Ø 25 intérieur, Ø 32 extérieur, hauteur 4 | Le logement de PL-B02 fait 32,1, le bossage de PL-B01 24,9 |
 | PL-H44 | épaulement Ø 10, longueur 12,0, tête Ø 16, filetage M8 | Elle doit tourner dans PL-H46 sans jeu sensible |
@@ -265,7 +268,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 | PL-H26 | Ø 12, taraudage à 20 de chaque bout | Vous en sciez un bout : mesurez depuis le taraudage |
 | PL-H07 | cône à 90° | Un autre angle ne porte pas dans PL-B05 et PL-B06 |
 | PL-H05, PL-H06 | têtes 8,5 × 5 et 10 × 4 | Une tête plus large n'entre pas |
-| PL-H04, PL-H11 | épaisseur 1,2 | 1,6, comme en DIN : imprimez la douille PL-P05 plus courte de 0,4 |
+| PL-H04, PL-H11 | épaisseur 1,2 | 1,6, comme en DIN : imprimez votre douille, PL-P16 ou PL-P05, plus courte de 0,4 |
 | PL-K01 | corps de 40 de long au plus, arbre de 24 de long avec un méplat de 15 | Écrivez-nous |
 | PL-K28 | longueur 30, **les quatre égales à 0,05 près,** goujon de 10 au plus | Frottez la plus longue sur un abrasif posé sur une vitre |
 | PL-K21 | du centre du moteur à la face du pied 21,25, de la face du moteur aux vis du pied 9 | Changez l'empilage PL-K25 : c'est la courroie qui décide. Plus de 1 mm : écrivez-nous |

@@ -1,6 +1,6 @@
 # The board of the Polar Base: wiring and bench test
 
-[Home](../../README.md) · [Polar Base](../README.md) · [Buy](../buy.md) · [Build](../build.md) · [Use](../use.md) · **Board**
+[Home](../../README.md) · [Polar Base](../README.md) · [Parts](../parts.md) · [Buy](../buy.md) · [Build](../build.md) · [Use](../use.md) · **Board**
 
 One small board turns both motors: the **FYSETC ERB V2.0**, with an RP2040 processor and two TMC2209 drivers. It has no Wi-Fi: orders come through the mount or by USB-C.
 

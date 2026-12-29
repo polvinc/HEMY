@@ -19,6 +19,7 @@ KNOWN={'A10':(1e-4,1e-3,'the fillet R2.1 is made before the 0.5 mm chamfer: Soli
        'C10':(1e-4,5e-4,'the chamfers meet in a point at the corners; FreeCAD cuts a small triangle there'),
        'PW-09':(1e-4,2e-4,'the chamfers meet in a point at the corners; FreeCAD cuts a small triangle there'),
        'PL-P04':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.004 % apart'),
+       'PL-P20':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.002 % apart'),
        'PW-04':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.008 % apart')}
 RESERVED={'floor':'floor_height'}                # names of FreeCAD that are functions in SolidCraft
 V21=os.path.join(HERE,'hemy-v2.1.json'); V21=json.load(open(V21)) if os.path.exists(V21) else {}      # HEMY v2.1: colours of the made parts, written by fc_sealed.py

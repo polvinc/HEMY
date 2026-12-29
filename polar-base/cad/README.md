@@ -48,13 +48,14 @@ After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azim
 | Check | Result |
 |---|---|
 | Threads, springs, stops, edges, metal round every upright hole and every slot | all good |
+| Altitude bar: metal between the threads, and the thread M6 in an accident | 1.3 mm at least; it holds 6 times the pull |
 | Overlaps, base by hand: 30.5, 48 and 60.5°, azimuth at one end | none |
-| Overlaps, with motors, hood, columns and electronics: 30.5, 48 and 60.5° | none |
+| Overlaps, with motors, hood, crowns, scale and electronics: 30.5, 36.1, 48, 52.6 and 60.5°, azimuth in the middle or at an end | none |
 | Cover and drawer with board, plugs and cables | all good |
 | Hood beyond the face of the saddle, HEMY v2.1 | 0.4 mm at 30.5°, 4.4 at 48°, 14.6 at 57°, 19.0 at 60.5° |
 | The same, HEMY v2.0 | 8.9 mm at 30.5°, 12.9 at 48°, 23.1 at 57°, 27.5 at 60.5° |
 | Lowest point, with motors and electronics | the riser plate, on the tripod: any head passes |
-| Mass | by hand 1.07 kg. With motors, columns, hood, printed cover and drawer 2.14 kg, plus the board and its cables. The base then stands 41.2 mm higher |
+| Mass | by hand 1.09 kg. With motors, columns, hood, printed cover and drawer 2.15 kg, plus the board and its cables. The base then stands 41.2 mm higher |
 
 ### Loads
 
@@ -68,6 +69,7 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 | Altitude motor at 1.2 A: reserve | 1.5 to 1.8 | 1.3 to 1.5 | 1.2 to 1.4 | 1.0: it stalls |
 
 - **Azimuth wheel:** 0.27 to 0.53 N·m, by the friction of the PTFE sheet. Motor at 1.0 A: reserve 2.2 to 1.1. More than 30 N on a cord round the wheel: look for the reason.
+- **By hand on the crowns, motors in place without current:** 22 to 28 N in altitude, 27 at most in azimuth: the push of one finger. One push moves the altitude by about 0.15°, the azimuth by 0.25°.
 - **Gust without any friction in the sheet:** 161 N in the azimuth screw. Its springs hold 667.
 - **A motor runs into a stop:** 148 MPa in the rod (limit 340), 406 MPa in one hold-down screw (limit 640). Never set more than 1.35 A in altitude, 1.1 A in azimuth.
 - **Thin nut PL-H21:** it carries the springs only, 503 N, never the telescope: the wheel does, on 17 mm of thread. Its own thread would shear at 3220 N, the thinnest nut allowed and both chamfers left out: 6.4 times more.

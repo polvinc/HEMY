@@ -1,6 +1,6 @@
 # Wiring of HEMY v2.1
 
-[Home](../README.md) · [HEMY v2.1](README.md) · [Buy](buy.md) · [Build](build.md) · **Wiring** · [Use](use.md) · *[En français](wiring.fr.md)*
+[Home](../README.md) · [HEMY v2.1](README.md) · [Parts](parts.md) · [Buy](buy.md) · [Build](build.md) · **Wiring** · [Use](use.md) · *[En français](wiring.fr.md)*
 
 Solder on the bench. In the mount, you only push plugs together: the [build guide](build.md) says when.
 

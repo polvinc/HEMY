@@ -1,6 +1,6 @@
 # Câblage de la HEMY v2.1
 
-[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · **Câblage** · [Utiliser](use.fr.md) · *[In English](wiring.md)*
+[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Pièces](parts.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · **Câblage** · [Utiliser](use.fr.md) · *[In English](wiring.md)*
 
 Soudez à l'établi. Dans la monture, il ne reste qu'à emboîter des connecteurs : le [guide de montage](build.fr.md) dit quand.
 

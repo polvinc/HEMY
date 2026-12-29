@@ -142,6 +142,11 @@ def section_light():
     shoot('section_light',dict(bar=pixel((0,-21,95)),nut=pixel((0,-26.5,86)),rod=pixel((0,-31,77)),yoke=pixel((0,-33,57)),plate=pixel((0,18,68)),wheel=pixel((0,-55,45)),spring=pixel((0,-42,51)),motor=pixel((20,-105,22)),hood=pixel((0,-117,48)),azp=pixel((0,28,14)),trip=pixel((0,30,3)),bear=pixel((0,16,13)),spacer=pixel((40,27,-20)),riser=pixel((0,-6,-42)),drawer=pixel((0,-60,-34)),board=pixel((0,-22,-33)),screw=pixel((0,-43,20)),pivot=pixel((40,42,48))))
 def mvb(n,c):
     x,y,h=c; sx=1 if x>0 else -1; q=lambda k,o=(0,0,0):(o[0],o[1]+.30*k*.72,o[2]+.954*k*.72); RAx=lambda k,o=(0,42,48):(o[0],o[1]+.669*k,o[2]+.743*k); S_=(0,-60,26)
+    if 'PL-P21' in n: return q(150,(0,-98,26))                      # the latitude scale and its two screws, south of the bar
+    if 'PL-H47' in n and h>60: return q(150,(0,-128,26))
+    if 'PL-P20' in n: return (-268,0,0)                              # the azimuth crown, outside the head of its screw
+    if 'PL-K32' in n or 'PL-K29' in n and '×2' not in n: return (-268,0,24 if 'K32' in n else 40)
+    if 'PL-P16' in n: return q(124,S_)
     if re.search('PL-P19|PL-K29|PL-K30|PL-K31',n): return (20,-255,-40)
     T_=[('feet of the columns',(0,0,-228)),('PL-B08',(0,0,-196)),('PL-E08',(0,0,-128)),('PL-P17',(0,0,-150)),('PL-P18',(0,-150,-158)),('board',(0,-150,-122)),('green plug|motor socket|socket strip',(0,-150,-102)),('PL-E02',(0,-195,-158)),('PL-E1',(-35,-150,-158)),('plastic',(0,-150,-90)),('tie',(0,-175,-138)),('PL-K28',(0,0,-104)),('PL-H11.*×4',(0,0,-86)),
         ('PL-B01',(0,0,-72)),('PL-H43|PL-H26',(0,-45,-72)),('clamp$',(0,-75,-72)),('clamp ',(sx*62,55,0)),('PTFE sheet',(0,0,-46)),('inner ring',(0,0,-30)),('outer ring',(0,0,-16)),('PL-B02',(0,0,-4)),('PTFE disc',(0,0,14)),('PL-H04',(0,0,20)),('PL-H12.*hold',(0,0,27+(h-20)*4)),('PL-H11.*×3',(0,0,38)),('hold-down',(0,0,62)),('feet of the cheeks',(sx*62,0,-48)),

@@ -114,7 +114,7 @@ def b05():
     ref(p,'b05','finished'); p.fin()
 def b06():
     p=Piece('PL-B06',AL+' · the threaded rod is screwed through it; pivots between the ears of PL-B04'); L=p.cote('length',26,'Length, between the points of the two cone screws'); a=p.cote('side',12,'Side of the square')
-    p.pad('bar',XY(),rect(L,a),a,both=True); p.trous('threaded rod',XY(a/2),[(0,0)],filet='M6',why='PL-H14, with a nut under the bar and a self-locking nut on top')
+    p.pad('bar',XY(),rect(L,a),a,both=True); p.trous('threaded rod',XY(a/2),[(0,0)],filet='M6',why='PL-H14, with a nut under the bar and a self-locking nut on top'); p.trous('latitude scale',XZ(6),[(-5.3,0),(5.3,0)],filet='M3',h=4.5,filet_h=3.3,why='PL-P21, two screws PL-H47. Blind: deeper, the holes in the two ends would open into them')
     for x,n in((13,'east'),(-13,'west')): siege(p,x,n,'The cone point of PL-H07 sits in it: no play')
     ref(p,'b06','finished'); p.fin(T_(-13,-6,-6))
 
@@ -137,13 +137,35 @@ MOT_=(-117.469224,-26.7)      # axis of the azimuth motor in the axes of PL-B07,
 B07_=App.Placement(App.Matrix(0,1,0,0, 0,0,1,0, 1,0,0,52.5))      # from the axes of the base, where the Python model draws it
 
 # ---- printed parts
+def grips(k,d,r): return rep(rond(d),[pol(r,360*(i+.5)/k-90) for i in range(k)])
 def p04():
-    p=Piece('PL-P04',PRT+' · on the hub of the altitude wheel PL-H37'); h=p.cote('height',11.2,'Top of the clip; Z = 0 on the toothed part of the wheel'); hh=p.cote('hub',7,'Height of the hub of the wheel. Measure your wheel before you print')
-    p.pad('body',XY(.3),rond(28.2),h-.3); p.cut('bore for the hub, from below',XY(.3),rond(20.2),hh-.2,up=True); p.cut('slot for the thin nut',XY(h),bte(-5.1,5.1,-20,5.8),why='Its two flats hold the nut PL-H21: wheel and nut turn together'); p.cut('open on one side, below',XY(.3),bte(-9.494,9.494,-20,0),hh-.2,up=True,why='The clip slides on from the side')
+    p=Piece('PL-P04',PRT+' · on the hub of the altitude wheel PL-H37. A finger turns it through the notch in the roof of the hood'); h=p.cote('height',11.2,'Top of the pocket of the thin nut; Z = 0 on the toothed part of the wheel'); hh=p.cote('hub',7,'Height of the hub of the wheel. Measure your wheel before you print')
+    p.pad('body',XY(.3),rond(28.2),h-.3); p.pad('rim',XY(7.7),rond(44),5.8,why='The key of the two screws PL-H48 passes below it'); p.cut('grips for the finger',XY(7),grips(14,6,22.6),10,up=True)
+    p.cut('bore for the hub, from below',XY(.3),rond(20.2),hh-.2,up=True); p.cut('slot for the thin nut',XY(14),bte(-5.1,5.1,-30,5.8),14,why='Its two flats hold the nut PL-H21: wheel and nut turn together'); p.cut('open on one side, below',XY(.3),bte(-9.494,9.494,-30,0),hh-.2,up=True,why='The crown slides on from the side')
+    p.cut('room for the disc springs',XY(h),rond(13.6),10,up=True); p.cut('the same, open on one side',XY(h),bte(-6.8,6.8,-30,0),10,up=True)
     for a in(45,135): p.cut(f'passage of the screw at {a}°',PL((0,0,3.5),(*pol(1,a),0),(0,0,1)),rond(4.4),20,up=True,why='PL-H48, M4 x 10, in the threads of the hub')
     ref(p,'p04','finished'); p.fin()
-def p05():
-    p=Piece('PL-P05',PRT+' · on the rod 111: stops the tilt before the tip of the rod reaches the tripod'); h=p.cote('length',16.3,'Length. It sets the stop of the altitude'); p.pad('sleeve',XY(),[rond(13),rond(6.8)],h,why='Between the nut under the bar and the yoke, with one washer PL-H11 on top'); ref(p,'p05','finished'); p.fin()
+def manchon(code,l,why,r):
+    p=Piece(code,PRT+' · '+why); h=p.cote('length',l,'Length. It sets the stop of the altitude'); p.pad('sleeve',XY(),[rond(13),rond(6.8)],h,why='Between the nut under the bar and the yoke, with one washer PL-H11 on top'); ref(p,r,'finished'); p.fin()
+def p05(): manchon('PL-P05',16.3,'on the rod 111: stops the tilt before the tip of the rod reaches the tripod','p05')
+def p16(): manchon('PL-P16',9.8,'on the rod 104: stops the tilt before the tip of the rod reaches the tripod','p16')
+def p20():
+    p=Piece('PL-P20',PRT+' · on the head of the azimuth screw PL-H18, with the motors. A finger turns it through the notch in the west side of the hood'); af=p.cote('head',13.3,'Hexagon for the head of the screw M8, 13 across flats')
+    p.pad('body',XY(.2),rond(44),6,why='Z = 0 on the outer side of the azimuth wheel, outward'); p.chanfrein('as the hood above it',contour('z',6.2),4.6,1); p.cut('grips for the finger',XY(-1),grips(12,7,21.6),10,up=True)
+    c=float(af)/math.sqrt(3); p.cut('head of the azimuth screw',XY(-1),poly([(round(c*math.cos(math.radians(60*i)),9),round(c*math.sin(math.radians(60*i)),9)) for i in range(6)]),10,up=True)
+    p.cut('screw M3',PL((0,0,3.2),(0,1,0),(1,0,0)),rond(3.3),30,up=True,why='PL-K29, M3 x 8: its tip presses on a flat of the head, the crown cannot slide off'); p.cut('head of this screw',XY(-1),bte(-3.1,3.1,14.45,30),10,up=True); p.cut('nut of this screw',XY(.3),bte(-3.4,3.4,8.85,11.55),10,up=True,why='PL-K32, nut M3')
+    ref(p,'p20','finished'); p.fin()
+def p21():
+    p=Piece('PL-P21',PRT+' · on the altitude bar PL-B06, in front of the yoke PL-B05. Read it where the top edge of the yoke crosses it: degrees on the west tongue, gap in mm on the east one')
+    p.pad('plate',XZ(6.1),bte(-12.9,12.9,-10.8,6),5.2,why='Screwed on the south face of the bar. Flat in front: it is printed face down, without support. Axes: X east, Y to the north, Z up along the rod, origin in the middle of the bar'); p.pad('arm',XZ(9.5),bte(-30.2,30.2,-10.8,-6.2),1.8)
+    p.trous('two screws PL-H47',XZ(11.3),[(-5.3,0),(5.3,0)],d=3.4,lamage=6.4,prof_lamage=2.2,why='M3 x 6 in the two threads of the bar, 3 mm of plastic under the heads')
+    for n,s,l in(('west: latitude',-1,-52.5),('east: gap',1,-47.4)): p.pad(f'tongue, {n}',XY(l),poly([(s*22.5,-9.5),(s*30.2,-9.5),(s*30.2,-11.3),(s*25.3,-11.3),(s*22.5,-10.3)]),-10.3-l,why='0.5 mm in front of the yoke. The edge where the marks are is thin: read it straight from the front')
+    p.avant_gravure(); a=math.atan2(1,2.8); u,w=math.cos(a),math.sin(a); L=lambda q:(lambda y,z:math.hypot(y,z)-22)(82-83*math.sin(math.radians(q)),9+83*math.cos(math.radians(q)))          # nut under the bar + ... = distance to the top edge of the yoke, minus 17
+    zl={q:-(math.hypot(82-83*math.sin(math.radians(q)),9+83*math.cos(math.radians(q)))-39) for q in range(31,61)}      # height of the mark of a latitude: the top of the yoke is 39 above its axis
+    p.cut('marks of the latitude, 31 to 60',PL((-22.5,-10.3,0),(w,-u,0),(u,w,0)),[rect(2.1 if q%5==0 else 1.4,.45,(-.6-(2.1 if q%5==0 else 1.4)/2,round(z,6))) for q,z in zl.items()],.4,why='One mark = 1 degree. Rub a white pencil or paint in the marks')
+    p.cut('marks of the gap, 0 to 36 mm',PL((22.5,-10.3,0),(-w,-u,0),(u,-w,0)),[rect(2.1 if g%5==0 else 1.4,.45,(.6+(2.1 if g%5==0 else 1.4)/2,-11-g)) for g in range(37)],.4,why='From the nut under the bar to the top of the yoke: the figure that the board asks')
+    F=PL((0,-11.3,0),(0,-1,0),(1,0,0)); p.texte('numbers of the latitude',F,[(str(q),2.51,(-27.6,round(zl[q]-1.255,6))) for q in range(35,61,5)],.4); p.texte('numbers of the gap',F,[(str(g),2.51,(27.6,-11-g-1.255-(.6 if g==0 else 0))) for g in(0,10,20,30)],.4); p.texte('titles',F,[('LAT',3.01,(-20.5,-10.005)),('mm',2.26,(20.5,-9.6))],.4)
+    ref(p,'p21','finished'); p.fin()
 def p19():
     p=Piece('PL-P19',PRT+' · over both motors, their belts and their pulleys. Turns in azimuth, does not lean. Print it roof down'); t=p.cote('wall',2,'Thickness of the walls'); un=lambda n:V(*n).normalize()
     p.pad('block',XY(-8),poly([(50.4,-21),(50.4,-119.701607),(37.531607,-132.57),(-42.339933,-132.57),(-76.5,-98.409933),(-76.5,-21)]),82.42,why='Axes of the azimuth plate PL-B02: X east, Y toward the pole, origin on the azimuth axis, Z = 0 under the tripod plate')
@@ -152,10 +174,14 @@ def p19():
     p.coque('open below and to the north',[plan('z',-8),plan('y',-21)],t,why='The altitude motor leans inside it')
     p.cut('north edge, over the motors',XY(-8),poly([(-52.7,-69.5),(60,-69.5),(60,-10),(-52.7,-10)]),120,up=True,why='Only the bay of the azimuth belt goes further north, west of PL-B07')
     p.pad('pad on PL-B07',XZ(38.5),poly([(-52.7,44.8),(-52.7,60),(-55.7,57),(-55.7,44.8)]),30.5,why='Stands on the outer face of the motor plate, 0.2 mm away'); G=[(-62.5,50.5),(-45,50.5)]
-    p.cut('way of the two screws M3',YZ(-55.7),rep(rond(6.8),G),40,why='For the heads of PL-K29 and the key of 2'); p.cut('two screws M3',YZ(-52),rep(rond(3.4),G),5,why='PL-K29, M3 x 8, in the threads of PL-B07'); p.cut('way of a socket spanner of 13',YZ(-64.5),rond(22,(-43.35,20.3)),30,why='Head of the azimuth screw PL-H18')
+    p.cut('way of the two screws M3',YZ(-55.7),rep(rond(6.8),G),40,why='For the heads of PL-K29 and the key of 2'); p.cut('two screws M3',YZ(-52),rep(rond(3.4),G),5,why='PL-K29, M3 x 8, in the threads of PL-B07')
+    p.cut('notch in the roof',XY(60),poly([(-34,-90),(20,-90),(20,-60),(-34,-60)],[8,8,0,0]),30,up=True,why='For the finger that turns the crown PL-P04 of the altitude'); p.cut('notch in the west side',YZ(-66),poly([(-36,2),(-10,2),(-10,40),(-36,40)],[8,0,0,8]),24,why='For the finger that turns the crown PL-P20 of the azimuth')
     p.pad('tongue',YZ(47.8),poly([(-72,-8),(-72,28),(-66,28),(-26,33),(-17.6,33.6),(-11.6,31.5),(-10.1,27),(-12.6,21.5),(-54,21),(-60,14),(-60,-8)]),2.6,why='Beside the east cheek, below the cone screw of the yoke. Push its end out by a few mm to pass the thin nut PL-H08')
     p.pad('boss of the tongue',YZ(45.6),rond(8,(-16.6171,27.5484)),4.8,why='Stands on the cheek, 0.1 mm away'); p.cut('screw M4',YZ(55),rond(4.5,(-16.6171,27.5484)),14.5,why='PL-K30, M4 x 10, in the third thread M4 of the east cheek')
     p.cut('six slots for the air',XZ(137.57),[rect(4,14,(x,7)) for x in(-34,-22,-10,2,14,26)],13)
     p.cut('two slots for a cable tie',YZ(56.4),[rect(1.8,3.4,(y,25.6)) for y in(-55.4,-44.6)],12,why='Tie of the cable of the mount, which comes down here at 45°')
-    p.avant_gravure(); n=un((0,-37,18.3)); p.texte('HEMY',PL((-12,(126.65-37*n.z)/n.y,37),tuple(n),(1,0,0)),[('HEMY',12.2,(0,-6.1))],.8); ref(p,'p19','finished'); p.fin()
-lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p05,p19])
+    p.avant_gravure(); n=un((0,-37,18.3)); p.texte('HEMY',PL((-12,(126.65-37*n.z)/n.y,37),tuple(n),(1,0,0)),[('HEMY',12.2,(0,-6.1))],.8)
+    fl=lambda x,y,dx,dy,s:poly([(x+dx*s,y+dy*s),(x-dy*s*.8,y+dx*s*.8),(x+dy*s*.8,y-dx*s*.8)]); R,Q=PL((-7,-94,74.42),(0,0,1),(1,0,0)),PL((-76.5,-47,19),(-1,0,0),(0,-1,0))
+    p.cut('arrows on the roof',R,[fl(-21.5,0,-1,0,2.6),fl(19.5,0,1,0,2.6)],.8,why='Which way to push the crown PL-P04'); p.texte('LAT - and +',R,[('LAT –',3.3,(-11,-1.65)),('LAT +',3.3,(9,-1.65))],.8)
+    p.cut('arrows on the west side',Q,[fl(-5,7,0,1,4),fl(-5,-7,0,-1,4)],.8,why='Which way to push the crown PL-P20: up, the RA axis goes to the west'); p.texte('W and E',Q,[('W',6.45,(4,5.375)),('E',6.45,(4,-11.825))],.8); ref(p,'p19','finished'); p.fin()
+lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p05,p16,p19,p20,p21])

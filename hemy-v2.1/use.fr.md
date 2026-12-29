@@ -1,6 +1,6 @@
 # Utiliser la HEMY v2.1
 
-[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · **Utiliser** · *[In English](use.md)*
+[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Pièces](parts.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · **Utiliser** · *[In English](use.md)*
 
 > [!WARNING]
 > <!-- same: dec -->

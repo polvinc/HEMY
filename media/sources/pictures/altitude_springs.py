@@ -56,9 +56,10 @@ for s in (1, -1):
 both(a, 3, 5.77, p.W_THIN, p.W_THIN + p.H_THIN, NUT, z=6)
 h = (c0 - 4 - p.W_THIN - p.H_THIN) / 3
 for i, u in enumerate((True, False, True)): spring(a, p.W_THIN + p.H_THIN + i * h, h, .62, u)
-for s in (1, -1): shape(a, [(s * x, y) for x, y in ((10.1, w + 10.3), (14.1, w + 10.3), (14.1, p.W_HUB + p.H_CLIP), (5.9, p.W_HUB + p.H_CLIP), (5.9, p.W_HUB + .15), (10.1, p.W_HUB + .15))], CLIP, z=5)
+g0, g1 = (w + q['h'] + v for v in p.CROWN_ALT['z']); r_ = p.CROWN_ALT['d'] / 2      # the crown: a clip on the hub, with a toothed rim above its two screws
+for s in (1, -1): shape(a, [(s * x, y) for x, y in ((10.1, w + 10.3), (14.1, w + 10.3), (14.1, g0), (r_, g0), (r_, g1), (6.8, g1), (6.8, p.W_HUB + p.H_CLIP), (5.9, p.W_HUB + p.H_CLIP), (5.9, p.W_HUB + .15), (10.1, p.W_HUB + .15))], CLIP, z=5)
 rod(a, -17, 55); both(a, 3, 5, -14, -8, NUT, z=6)
-for n, at, to in ((1, (-37, 47), (-30, 36.5)), (2, (37, 47), (9, 32)), (3, (-18, 50), (-5.6, 28.7)), (4, (18, 50), (5.2, 26.6)), (5, (37, -15), (18, 8.5)), (2, (-18, -17), (-8, 4)), (6, (-37, -17), (-1.5, -11.5)), (7, (39, 22), (13, 21))): bubble(a, n, at, to, 3.0)
+for n, at, to in ((1, (-37, 47), (-30, 36.5)), (2, (37, 47), (9, 32)), (3, (-18, 50), (-5.6, 28.7)), (4, (18, 50), (5.2, 26.6)), (5, (37, -15), (18, 8.5)), (2, (-18, -17), (-8, 4)), (6, (-37, -17), (-1.5, -11.5)), (7, (39, 22), (19, 27))): bubble(a, n, at, to, 3.0)
 fig.text(.208, .945, 'the altitude unit, cut in the middle', ha='center', va='center', fontsize=17, color=INK)
 
 # ---------------------------------------------------------------- right: three close views, springs larger than life
@@ -72,22 +73,28 @@ for k in range(3):
     for i, u in enumerate((True, False, True)): spring(b, top + i * hs, hs, T, u)
     both(b, 3, 5.77, top - 4.3, top, NUT, z=6)
     for s in (1, -1): shape(b, [(s * 3, -2.6), (s * 10, -2.6), (s * 10, 4.6), (s * 3, 4.6)], WHEEL, '\\\\', 3)
-    for s in (1, -1): shape(b, [(s * x, y) for x, y in ((10.1, -2.6), (14.1, -2.6), (14.1, 10.2), (5.9, 10.2), (5.9, 4.85), (10.1, 4.85))], CLIP, z=5)
+    for s in (1, -1): shape(b, [(s * x, y) for x, y in ((10.1, -2.6), (14.1, -2.6), (14.1, 5.2), (16.4, 5.2), (16.4, 10.2), (5.9, 10.2), (5.9, 4.85), (10.1, 4.85))], CLIP, z=5)
     rod(b, -2.9, 25.2)
     fig.text(.5075 + .195 * k, .945, NAMES[k], ha='center', va='center', fontsize=22, fontweight='bold', color='white', bbox=dict(boxstyle='round,pad=.32', fc=BLUE, ec='none')); fig.text(.5075 + .195 * k, .893, SUB[k], ha='center', va='center', fontsize=17, color=INK)
     if k == 0:                                           # the wheel can be moved up and down with the fingers
-        for u in (1, -1): b.add_patch(FancyArrowPatch((u * 15.6, -.6), (u * 15.6, 6.6), arrowstyle='<|-|>', mutation_scale=22, color=RED, lw=3, zorder=9))
+        for u in (1, -1): b.add_patch(FancyArrowPatch((u * 15.5, -2.4), (u * 15.5, 4.9), arrowstyle='<|-|>', mutation_scale=22, color=RED, lw=3, zorder=9))
     if k == 2:                                           # the nut has gone up, the springs are pressed
         for u in (1, -1): b.add_patch(FancyArrowPatch((u * 9.6, 11.0), (u * 9.6, 16.4), arrowstyle='-|>', mutation_scale=24, color=RED, lw=3.4, zorder=9))
     # seen from above
-    d = axes(.42 + .195 * k, .045, .175, .27, -25, 25, -24, 24); d.add_patch(Circle((0, 0), 22, fc=WHEEL, ec=INK, lw=1.3)); turn = 180 if k == 2 else 0
+    d = axes(.42 + .195 * k, .045, .175, .27, -25, 25, -24, 24); d.add_patch(Circle((0, 0), 22.6, fc=WHEEL, ec=INK, lw=1.3)); turn = 180 if k == 2 else 0
     g = math.radians(turn); rot = lambda x, y: (x * math.cos(g) - y * math.sin(g), x * math.sin(g) + y * math.cos(g))
-    arc = [(14.1 * math.cos(math.radians(t)), 14.1 * math.sin(math.radians(t))) for t in range(-68, 249, 4)]
-    shape(d, [rot(*v) for v in arc + [(-5.2, -13.1), (-5.2, 5.8), (5.2, 5.8), (5.2, -13.1)]], CLIP, z=3)
+    C = p.CROWN_ALT; arc = []                            # its rim, with the grips for a finger
+    for t in range(-151, 512):
+        x, y = 21.4 * math.cos(math.radians(t / 2)), 21.4 * math.sin(math.radians(t / 2))
+        for i in range(C['n']):
+            u = math.radians(360 * (i + .5) / C['n'] - 90); gx, gy = C['r'] * math.cos(u), C['r'] * math.sin(u); e_ = math.hypot(x - gx, y - gy)
+            if e_ < C['grip'] / 2: k_ = math.radians(t / 2); b_ = math.cos(k_) * gx + math.sin(k_) * gy; rr = b_ - math.sqrt(max(0, b_ * b_ - C['r'] ** 2 + (C['grip'] / 2) ** 2)); x, y = rr * math.cos(k_), rr * math.sin(k_)
+        arc.append((x, y))
+    shape(d, [rot(*v) for v in arc + [(-5.2, -20.8), (-5.2, 5.8), (5.2, 5.8), (5.2, -20.8)]], CLIP, z=3)
     d.add_patch(Polygon([rot(5.77 * math.cos(math.radians(30 + 60 * i)), 5.77 * math.sin(math.radians(30 + 60 * i))) for i in range(6)], fc=NUT, ec=INK, lw=1.3, zorder=4)); d.add_patch(Circle((0, 0), 3, fc=STEEL, ec=INK, lw=1.3, zorder=5))
     if k:
-        d.plot([0, 0], [15.2, 21.4], color=INK, lw=5, zorder=6, solid_capstyle='butt'); u, v = rot(0, 7.4), rot(0, 13.4); d.plot([u[0], v[0]], [u[1], v[1]], color=INK, lw=5, zorder=6, solid_capstyle='butt')
-    if k == 0: d.add_patch(Arc((0, 0), 36, 36, theta1=20, theta2=80, color=RED, lw=3, zorder=8)); t = math.radians(80); d.add_patch(FancyArrowPatch((18 * math.cos(t - .12), 18 * math.sin(t - .12)), (18 * math.cos(t + .12), 18 * math.sin(t + .12)), arrowstyle='-|>', mutation_scale=22, color=RED, lw=3, zorder=8))
-    if k == 2: d.add_patch(Arc((0, 0), 36, 36, theta1=104, theta2=262, color=RED, lw=3, zorder=8)); t = math.radians(262); d.add_patch(FancyArrowPatch((18 * math.cos(t - .12), 18 * math.sin(t - .12)), (18 * math.cos(t + .06), 18 * math.sin(t + .06)), arrowstyle='-|>', mutation_scale=22, color=RED, lw=3, zorder=8))
+        d.plot([0, 0], [21.0, 24.6], color=RED, lw=5, zorder=6, solid_capstyle='butt'); u, v = rot(0, 14.4), rot(0, 20.6); d.plot([u[0], v[0]], [u[1], v[1]], color=INK, lw=5, zorder=6, solid_capstyle='butt')
+    if k == 0: d.add_patch(Arc((0, 0), 25, 25, theta1=20, theta2=80, color=RED, lw=3, zorder=8)); t = math.radians(80); d.add_patch(FancyArrowPatch((12.5 * math.cos(t - .12), 12.5 * math.sin(t - .12)), (12.5 * math.cos(t + .12), 12.5 * math.sin(t + .12)), arrowstyle='-|>', mutation_scale=22, color=RED, lw=3, zorder=8))
+    if k == 2: d.add_patch(Arc((0, 0), 25, 25, theta1=104, theta2=262, color=RED, lw=3, zorder=8)); t = math.radians(262); d.add_patch(FancyArrowPatch((12.5 * math.cos(t - .12), 12.5 * math.sin(t - .12)), (12.5 * math.cos(t + .06), 12.5 * math.sin(t + .06)), arrowstyle='-|>', mutation_scale=22, color=RED, lw=3, zorder=8))
 fig.text(.70, .026, 'seen from above', ha='center', va='center', fontsize=15, color=INK)
 fig.savefig(R + '/polar-base/pictures/altitude-springs.png', facecolor=fig.get_facecolor()); print('ok')

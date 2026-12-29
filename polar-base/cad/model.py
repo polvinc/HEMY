@@ -216,6 +216,8 @@ def b06():
     """Bar at joint A, the threaded rod is screwed into it. Frame: x = X, y = v, z = w"""
     b = p.BAR
     s = box(-b["x"], b["x"], -b["v"], b["v"], -b["w"], b["w"]) - cyl(p.TAP["M6"], -30, 30)
+    for x in (-p.BAR_M3["x"], p.BAR_M3["x"]):                             # the latitude scale
+        s -= bd.Pos(x, -b["v"], 0) * bd.Rot(-90, 0, 0) * cyl(p.TAP["M3"], 0, p.BAR_M3["l"])
     return one(seat(s, b["x"], p.SEAT_M), "PL-B06 Altitude bar")
 
 
@@ -241,25 +243,110 @@ def gt2_pts(z):
 
 
 TEETH = True      # False: plain cylinders in place of the teeth, for the quick checks
+MARKS = True      # False: the latitude scale without its marks, for the quick checks
+
+
+def grips(q):
+    """round grips for the finger, all round a crown of params.py"""
+    return [cyl(q["grip"], -5, 40, q["r"] * math.cos(2 * math.pi * (i + 0.5) / q["n"] - math.pi / 2), q["r"] * math.sin(2 * math.pi * (i + 0.5) / q["n"] - math.pi / 2)) for i in range(q["n"])]
 
 
 def p04():
-    """Clip on the hub of the altitude wheel: it slides on from the side and holds the thin nut by two flats, so both turn together. Two screws M4 in
-    the threads of the hub. z = 0 on the toothed part of the pulley"""
-    q = p.WHEEL_ALT
-    hh, r = q["hh"], q["hub"] / 2 + 0.1
-    s = cyl(2 * r + 8, 0.3, hh + p.H_CLIP) - cyl(2 * r, -1, hh + 0.1) - box(-5.1, 5.1, -30, 5.8, 0, 30) - box(-r * 0.94, r * 0.94, -30, 0, -1, hh + 0.1)
+    """Crown on the hub of the altitude wheel: it slides on from the side and holds the thin nut by two flats, so both turn together. Two screws M4 in
+    the threads of the hub, their key passes below the rim. A finger turns the rim. z = 0 on the toothed part of the pulley"""
+    q, c = p.WHEEL_ALT, p.CROWN_ALT
+    hh, r, top = q["hh"], q["hub"] / 2 + 0.1, q["hh"] + p.H_CLIP
+    s = cyl(2 * r + 8, 0.3, top) + cyl(c["d"], *c["z"])
+    for g in grips(c):
+        s -= g
+    s -= cyl(2 * r, -1, hh + 0.1) + box(-5.1, 5.1, -30, 5.8, 0, 30) + box(-r * 0.94, r * 0.94, -30, 0, -1, hh + 0.1)
+    s -= cyl(13.6, top, 30) + box(-6.8, 6.8, -30, 0, top, 30)             # room for the disc springs
     for a in (45, 135):
         s -= along(4.4, 30, 0, 0, hh / 2, (math.cos(math.radians(a)), math.sin(math.radians(a)), 0))
-    return one(s, "PL-P04 Nut clip")
+    return one(s, "PL-P04 Altitude crown")
 
 
-def p05(l):
+def p05(l, name="PL-P05 Stop sleeve"):
     """Stop sleeve on the threaded rod. l: the whole stop, with one washer PL-H11 between the nut under the bar and the sleeve: the bare nut would
     crush the plastic when a motor runs into this stop"""
     s = cyl(13.0, 0, l - p.H_WASH) - cyl(6.8, -1, 60)
-    s.label = "PL-P05 Stop sleeve"
+    s.label = name
     return s
+
+
+SLEEVES = {104.0: "PL-P16 Stop sleeve of rod 104", 111.0: "PL-P05 Stop sleeve"}
+
+
+def p20():
+    """Crown on the hexagon head of the azimuth screw, with the motors. z = 0 on the outer side of the azimuth wheel, outward. One screw M3 x 8 with
+    a nut, on a flat of the head, keeps it from sliding off"""
+    c = p.CROWN_AZ
+    r, z0, z1 = c["d"] / 2, c["off"] + c["rim"], c["off"] + c["t"]
+    s = cyl(c["d"], c["off"], z0) + bd.Pos(0, 0, z0) * bd.Cone(r, r - (z1 - z0), z1 - z0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+    for g in grips(c):
+        s -= g
+    s -= hexa(c["af"], -1, 20)
+    z, a = c["off"] + c["t"] / 2, c["af"] / 2
+    s -= along(3.3, 30, 0, 0, z, (0, 1, 0)) + box(-3.1, 3.1, a + 7.8, 40, -1, 20) + box(-3.4, 3.4, a + 2.2, a + 4.9, z - 2.9, 20)
+    return one(s, "PL-P20 Azimuth crown")
+
+
+def az_wheel(az):
+    """place of the azimuth wheel at this azimuth: z outward (west), 0 on the needle bearing. The screw leans a little in the cheek when the base turns"""
+    hx, lean = -(p.X_OUT + p.X_CHEEK) / 2, p.az_screw(az)[4]
+    on = bd.Pos(hx, p.Y_AZ, p.Z_AZ) * bd.Rot(0, 0, lean) * bd.Pos(-hx, -p.Y_AZ, -p.Z_AZ)
+    return on * bd.Pos(-p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["flange"] / 2 * math.sin(math.radians(abs(lean))) - 0.02, p.Y_AZ, p.Z_AZ) * bd.Rot(0, -90, 0)
+
+
+def strut_gap(lat):
+    """nut under the bar to the top of the yoke, mm: what the page, the board and the scale call the gap"""
+    return p.strut(lat)[0] - p.BAR["w"] - p.H6 - p.YK_TOP
+
+
+def p21(text=True):
+    """Latitude scale, frame of the bar PL-B06: x, v (south = minus), w = 0 in its middle. Two screws M3 x 6 hold it on the south face of the bar. Read it where the
+    top edge of the yoke crosses it: degrees on the west tongue, gap in mm on the east tongue. It is read, it carries nothing. Printed face down, no support"""
+    q, b, c, f = p.SCALE, p.BAR, 0.1, p.SCALE["back"] - p.SCALE["t"]
+    (x0, x1), face, y_ = q["x"], -b["v"] - c, lambda d, x, v0, v1: bd.Pos(x, v0, 0) * bd.Rot(-90, 0, 0) * cyl(d, 0, v1 - v0)
+    s = box(-q["half"], q["half"], f, face, q["arm"][0], b["w"]) + box(-x1, x1, f, q["back"], *q["arm"])
+    for x in (-p.BAR_M3["x"], p.BAR_M3["x"]):
+        s -= y_(3.4, x, f - 1, face + 1) + y_(q["head"], x, f - 1, face - q["under"])
+    for m_, l in zip((-1, 1), q["l"]):
+        k_, e = q["back"], q["back"] - q["edge"]
+        pts = [(m_ * x0, k_), (m_ * x1, k_), (m_ * x1, f), (m_ * (x0 + q["slope"]), f), (m_ * x0, e)]
+        s += prism(pts, l, q["arm"][0] + 0.5)
+    if text:
+        for shape in scale_marks():
+            s -= shape
+    return one(s, "PL-P21 Latitude scale")
+
+
+def scale_marks(deep=0.4):
+    """the ticks lie in the slope of the inner edges; every 5 deg or 10 mm a number"""
+    q, out = p.SCALE, []
+    x0, f = q["x"][0], q["back"] - q["t"]
+    ang, zero = math.degrees(math.atan2(q["t"] - q["edge"], q["slope"])), -p.BAR["w"] - p.H6
+
+    def tick(side, w, l, h=0.45):
+        pl = bd.Plane(origin=(side * x0, q["back"] - q["edge"], w), x_dir=(side * math.cos(math.radians(ang)), -math.sin(math.radians(ang)), 0), z_dir=(0, 0, 1))
+        out.append(pl.location * bd.Pos(0.6, 0, 0) * bd.Box(l, 2 * deep, h, align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.CENTER)))
+
+    def word(t, size, x, w):
+        pl = bd.Plane(origin=(x, f, w), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+        out.append(bd.extrude(pl * bd.Text(t, font_size=size, font="Arial", font_style=bd.FontStyle.BOLD), amount=-deep))
+
+    for lat in range(31, 61):
+        tick(-1, zero - strut_gap(lat), 2.1 if lat % 5 == 0 else 1.4)
+        if lat % 5 == 0:
+            word(str(lat), 3.5, -(x0 + 5.1), zero - strut_gap(lat))
+    for g in range(0, 37):
+        tick(1, zero - g, 2.1 if g % 5 == 0 else 1.4)
+        if g % 10 == 0:
+            word(str(g), 3.5, x0 + 5.1, zero - g - (0.6 if g == 0 else 0))
+    w = sum(q["arm"]) / 2
+    word("LAT", 4.2, -20.5, w)
+    word("mm", 4.2, 20.5, w)
+    return out
 
 
 # ---------------------------------------------------------------- bought parts, simplified
@@ -385,7 +472,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     turn(ring_x(p.AXK8[1], 8.2, xo - p.AXK8[2], xo, Y, Z), OR, "PL-H36 Needle bearing AXK0821")
     turn(ring_x(p.F816[1], 8.2, xi, xi + p.F816[2], Y, Z), OR, "PL-H30 Thrust bearing F8-16M")
     on = bd.Pos(hx, Y, Z) * bd.Rot(0, 0, lean) * bd.Pos(-hx, -Y, -Z)
-    wheel = on * bd.Pos(xo - p.AXK8[2] - p.WHEEL_AZ["flange"] / 2 * sl - 0.02, Y, Z) * bd.Rot(0, -90, 0)      # z outward (west), 0 on the bearing
+    wheel = az_wheel(az)
     flip = bd.Pos(0, 0, p.WHEEL_AZ["h"] + p.WHEEL_AZ["hh"]) * bd.Rot(180, 0, 0)                               # its hub is on the side of the cheek
     turn(wheel * flip * pulley(p.WHEEL_AZ), AL, "PL-H41 Azimuth wheel, GT2 pulley 48 teeth")
     turn(wheel * bd.Pos(0, 0, p.WHEEL_AZ["h"] + p.WHEEL_AZ["hh"]) * hexscrew(8, p.L_AZ, 13.0, p.K8), ST, "PL-H18 Azimuth screw M8 x 90")
@@ -426,7 +513,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     strut(ring(p.AXK[1], 6.2, f1, p.W_PUL), OR, "PL-H15 Needle bearing AXK0619 lower")
     strut(up(p.W_PUL) * pulley(p.WHEEL_ALT), AL, "PL-H37 Altitude wheel, GT2 pulley 60 teeth")
     strut(up(p.W_THIN) * nut(10, 6, p.H_THIN, 30), GR, "PL-H21 Thin nut M6")
-    strut(up(p.W_PUL + p.WHEEL_ALT["h"]) * p04(), BL, "PL-P04 Nut clip")
+    strut(up(p.W_PUL + p.WHEEL_ALT["h"]) * p04(), BL, "PL-P04 Altitude crown")
     for i, a in enumerate((45, 135)):
         q = (math.cos(math.radians(a)), math.sin(math.radians(a)), 0)
         r = p.WHEEL_ALT["hub"] / 2 + 4.1
@@ -435,13 +522,16 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     strut(up(p.W_THIN + p.H_THIN) * spring_pile("12.5x6.2x0.7", p.N_SPR_ALT, p.N_SPR_ALT * (1.0 - p.S_SPR_ALT)), OR, "PL-H12 Disc springs altitude")
     strut(ring(p.AXK[1], 6.2, p.W_CEIL - p.AXK[2], p.W_CEIL), OR, "PL-H15 Needle bearing AXK0619 upper")
     strut(up(L) * b06(), A6, "PL-B06 Altitude bar")
+    strut(up(L) * p21(MARKS), BL, "PL-P21 Latitude scale")
+    for i, x in enumerate((-p.BAR_M3["x"], p.BAR_M3["x"])):
+        strut(up(L) * bd.Pos(x, -p.BAR["v"] - 0.1 - p.SCALE["under"], 0) * bd.Rot(90, 0, 0) * lowhead(3, 6, 5.7, 1.65), ST, f"PL-H47 Button screw M3 x 6 scale {i + 1}")
     top, under = L + p.BAR["w"], L - p.BAR["w"] - p.H6
     strut(cyl(6, top - rod, top + p.ROD_TOP), ST, f"PL-H14 Threaded rod M6 x {rod + p.ROD_TOP:g}, name {rod:g}")
     strut(ring(12, 6.4, top, top + p.H_WASH), ST, "PL-H11 Washer M6 on top of the bar")
     strut(up(top + p.H_WASH) * nut(10, 6, p.H_LOCK), GR, "PL-H16 Lock nut M6 on top of the bar")
     strut(up(under) * nut(10, 6, p.H6), ST, "PL-H10 Nut M6 under the bar")
     if p.sleeve(rod):
-        s = p05(p.sleeve(rod))
+        s = p05(p.sleeve(rod), SLEEVES[rod])
         strut(up(under - p.sleeve(rod)) * s, BL, s.label)
         strut(ring(12, 6.4, under - p.H_WASH, under), ST, "PL-H11 Washer M6 above the stop sleeve")
     strut(up(top - rod + 0.5) * nut(10, 6, p.H_LOCK), GR, "PL-H16 Stop nut M6")
@@ -450,7 +540,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     return out
 
 
-PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p04=p04, p05=lambda: p05(p.RODS[1][3]))
+PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p04=p04, p05=lambda: p05(p.sleeve(111.0)), p16=lambda: p05(p.sleeve(104.0), SLEEVES[104.0]), p21=p21)
 
 if __name__ == "__main__":
     tot = 0

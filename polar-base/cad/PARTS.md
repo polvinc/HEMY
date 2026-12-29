@@ -1,6 +1,6 @@
 # Parts of the Polar Base
 
-[Polar Base](../README.md) · [Buy](../buy.md) · [Build](../build.md) · [Drawings and checks](README.md) · **Parts**
+[Polar Base](../README.md) · [Exploded views](../parts.md) · [Buy](../buy.md) · [Build](../build.md) · [Drawings and checks](README.md) · **List of the numbers**
 
 The numbers are those of the 3D files, the drawings and the pictures. Quantities are for one base.
 
@@ -21,11 +21,14 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 
 | Ref | Qty | Part | For |
 |---|---|---|---|
-| PL-P04 | 1 | Nut clip, holds the nut PL-H21 on the hub of the altitude wheel | base |
-| PL-P05 | 1 | Stop sleeve, 16.3 long | base, rod 111 |
+| PL-P04 | 1 | Altitude crown, holds the nut PL-H21 on the hub of the altitude wheel, grip for a finger, 44 across, 13.2 high | base |
+| PL-P05 | 1 | Stop sleeve, 16.3 long. In place of PL-P16 | rod 111 |
+| PL-P16 | 1 | Stop sleeve, 9.8 long | base, rod 104 |
 | PL-P17 | 1 | Electronics cover, 124.5 × 92 × 25.6 | motors |
 | PL-P18 | 1 | Electronics drawer, carries the board, 121.8 × 58 × 21.9 | motors |
 | PL-P19 | 1 | Motor hood, over both motors, belts and pulleys, 126.9 × 122.5 × 82.4 | motors |
+| PL-P20 | 1 | Azimuth crown on the head of PL-H18, grip for a finger, 44 across, 6 high | motors |
+| PL-P21 | 1 | Latitude scale on PL-B06, 60.4 × 58.5 × 5.2 | base |
 
 ## Bought, base by hand
 
@@ -41,7 +44,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H11 | 5 | Washer M6, 12 × 1.2 | hold-down 3, top of the bar 1, stop sleeve 1 |
 | PL-H12 | 12 | Disc spring 12.5 × 6.2 × 0.7 | hold-down 3 × 3, altitude 3 |
 | PL-H13 | 1 | Glass cloth sheet with PTFE, 0.13 to 0.14 thick, cut by hand | between PL-B01 and PL-B02: 97 × 67. Under the washers PL-H04: 3 discs of 18 |
-| PL-H14 | 1 | Threaded rod M6, class 4.8 or better, sawn from 1 m | Rod 91: 100 long. Rod 111: 120 |
+| PL-H14 | 1 | Threaded rod M6, class 4.8 or better, sawn from 1 m | Rod 104: 113 long. Rod 91: 100. Rod 111: 120 |
 | PL-H15 | 2 sets | Needle bearing AXK0619 with two washers 6 × 19 × 1 | under and above the altitude wheel |
 | PL-H16 | 2 | Self-locking nut M6 | top of the bar, tip of the rod (low stop) |
 | PL-H18 | 1 | Hexagon screw M8 × 90, thread over the full length, steel 8.8, zinc plated | azimuth screw |
@@ -64,7 +67,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H44 | 2 | Shoulder screw ISO 7379, shoulder 10 × 12, thread M8, class 12.9 | altitude pivot, tight in PL-B04 |
 | PL-H45 | 2 | Shim ring 10 × 16 × 1 | altitude pivot, between PL-B04 and the cheeks |
 | PL-H46 | 2 | Bush SF-1, 10 × 12 × 10 | altitude pivot, in the cheeks |
-| PL-H47 | 6 | Button screw M3 × 6 | rings of PL-H23: 3 in PL-B01, 3 in PL-B02 |
+| PL-H47 | 8 | Button screw M3 × 6 | rings of PL-H23: 3 in PL-B01, 3 in PL-B02. PL-P21 on PL-B06: 2, 2.9 of thread |
 | PL-H48 | 2 | Button screw M4 × 10 | PL-P04 in the threads of the hub of PL-H37 |
 
 The rod 91 has no sleeve, and one washer PL-H11 less.
@@ -91,6 +94,7 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 | PL-E02 | 1 | Round switch, hole of 6 | in PL-P18 |
 | PL-E08 | 2 | Button screw M3 × 8 | PL-P17 on PL-B08 |
 | PL-E10, PL-E11 | 1 | Button screw M3 × 6 with its nut | PL-P18 in PL-P17 |
-| PL-K29 | 2 | Button screw M3 × 8 | PL-P19 on PL-B07, 4 of thread |
+| PL-K29 | 3 | Button screw M3 × 8 | PL-P19 on PL-B07 2, 4 of thread. PL-P20 on the head of PL-H18 1 |
+| PL-K32 | 1 | Nut M3 | in PL-P20, for its screw PL-K29 |
 | PL-K30 | 1 | Button screw M4 × 10 | PL-P19 on the east cheek, 5.1 of thread |
 | PL-K31 | 3 | Cable tie 2.5 | cable of the mount on the east tongue of PL-P19 1, cables in the drawer PL-P18 2 |

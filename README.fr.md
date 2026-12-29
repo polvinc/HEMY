@@ -9,7 +9,7 @@
 | Je veux construire une monture | J'ai déjà une HEMY v2.0 |
 |---|---|
 | **[HEMY v2.1](hemy-v2.1/README.fr.md)** est celle à construire aujourd'hui. | **[Les améliorations](upgrades/README.fr.md)** : ce que vous pouvez ajouter, ce que cela apporte, ce que cela coûte. |
-| [Acheter](hemy-v2.1/buy.fr.md) · [Construire](hemy-v2.1/build.fr.md) · [Utiliser](hemy-v2.1/use.fr.md) | [Votre guide avec photos](hemy-v2.0/assembly.fr.md) · [Nouveau programme et page web](firmware/README.fr.md) |
+| [Pièces](hemy-v2.1/parts.fr.md) · [Acheter](hemy-v2.1/buy.fr.md) · [Construire](hemy-v2.1/build.fr.md) · [Utiliser](hemy-v2.1/use.fr.md) | [Votre guide avec photos](hemy-v2.0/assembly.fr.md) · [Nouveau programme et page web](firmware/README.fr.md) |
 
 > [!NOTE]
 > <!-- same: state -->
@@ -29,6 +29,8 @@
 <img src="hemy-v2.1/pictures/exploded.jpg" width="100%" alt="Toutes les pièces de HEMY v2.1 écartées : plaques de métal, deux portes, réducteurs, moteurs, cartes">
 
 *Sur l'image : saddle = platine, la pince du télescope ; plate = plaque ; door = porte ; reducer = réducteur ; brake = frein ; flange = bride, le pied ; link board, main board = cartes ; counterweight support = support du contrepoids, en option.*
+
+**Quelle est cette pièce, et où va-t-elle ?** Des vues éclatées avec le numéro de chaque pièce : [HEMY v2.1](hemy-v2.1/parts.fr.md), [Polar Base](polar-base/parts.fr.md).
 
 ▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min) : elle s'assemble pièce par pièce, puis on voit comment elle bouge.
 

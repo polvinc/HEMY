@@ -232,6 +232,12 @@ def assembly(lat=48.0, az=0.0):
     for i, (sx, sy) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
         t(socket(3, 6, 5.7, 1.65, p.DX_ALT + sx * 15.5, -V_ALT + sy * 15.5, W_FACE + 2.5, (0, 0, -1), 2), f"PL-K26 Motor screw M3 x 6 altitude {i + 1}", ST)
     t = lambda s, name, col: add(s, name, col, "az")
+    on = m.az_wheel(az) * bd.Pos(0, 0, p.WHEEL_AZ["h"] + p.WHEEL_AZ["hh"])
+    c = p.CROWN_AZ
+    z, flat = c["off"] + c["t"] / 2, 6.5                           # a flat of the head: the screw M3 presses on it
+    t(on * m.p20(), "PL-P20 Azimuth crown", "#35579a")
+    t(on * socket(3, 8, 5.7, 1.65, 0, flat + 8, z, (0, -1, 0), 2), "PL-K29 Button screw M3 x 8 azimuth crown", ST)
+    t(on * bd.Plane(origin=(0, flat + 2.6, z), x_dir=(1, 0, 0), z_dir=(0, 1, 0)).location * (m.hexa(5.5, 0, 2.4) - m.cyl(2.5, -1, 5)), "PL-K32 Nut M3 azimuth crown", ST)
     (a, b), _ = motor_axes()                                       # the motor: shaft to the west, socket to the south
     P = lambda x: bd.Plane(origin=(x, Y_AZM, Z_AZM), x_dir=(0, -a, -b), z_dir=(-1, 0, 0)).location
     t(P(X_FACE) * mo, "PL-K01 Azimuth motor NEMA 17", D)

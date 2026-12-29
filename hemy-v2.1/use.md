@@ -1,6 +1,6 @@
 # Use HEMY v2.1
 
-[Home](../README.md) · [HEMY v2.1](README.md) · [Buy](buy.md) · [Build](build.md) · [Wiring](wiring.md) · **Use** · *[En français](use.fr.md)*
+[Home](../README.md) · [HEMY v2.1](README.md) · [Parts](parts.md) · [Buy](buy.md) · [Build](build.md) · [Wiring](wiring.md) · **Use** · *[En français](use.fr.md)*
 
 > [!WARNING]
 > <!-- same: dec -->

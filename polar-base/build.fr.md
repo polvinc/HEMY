@@ -1,4 +1,4 @@
-[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · [Acheter](buy.fr.md) · **Construire** · [Utiliser](use.fr.md) · *[In English](build.md)*
+[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · [Pièces](parts.fr.md) · [Acheter](buy.fr.md) · **Construire** · [Utiliser](use.fr.md) · *[In English](build.md)*
 
 # Construire la Polar Base
 
@@ -19,17 +19,18 @@
 | 5. **Tige filetée** | Vissez un écrou, sciez à la longueur de votre latitude, limez les bouts, dévissez l'écrou : il nettoie le filet |
 | 6. **Pour les moteurs : deux taraudages M5 dans l'étrier** | Côté épais en bas, face sud vers vous : les deux à droite du milieu, à 8,3 et 28,3 mm, et 2,9 mm sous la ligne des deux logements coniques. Pointez à travers les trous de la vraie équerre. Percez à 4,2 mm, 6,5 mm de profondeur à plein diamètre : **butée à 7,8 mm de la pointe du foret, jamais plus.** Celui de droite passe tout près du logement conique. Finissez au taraud finisseur |
 
-| Votre latitude | Tige | Douille de butée PL-P05 |
+| Votre latitude | Tige | Douille de butée |
 |---|---|---|
-| 46,4 à 60,5° | **100 mm** (nommée 91) | non |
-| 30,5 à 47,8° | **120 mm** (nommée 111) | oui, avec une rondelle PL-H11 au-dessus |
+| **36,1 à 52,6°**, toute la France | **113 mm** (nommée 104) | PL-P16, avec une rondelle PL-H11 au-dessus |
+| 46,4 à 60,5° | 100 mm (nommée 91) | non |
+| 30,5 à 47,8° | 120 mm (nommée 111) | PL-P05, avec une rondelle PL-H11 au-dessus |
 
-Jamais plus long. Les images montrent 48° et la tige de 100 mm.
+Jamais plus long. Deux tiges vont pour votre latitude ? Prenez la première du tableau. Les images montrent 48° et la tige de 113 mm.
 
 <details>
 <summary><b>Outils et consommables</b></summary>
 
-Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, une douille de 13 et sa rallonge, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
 
 </details>
 
@@ -179,14 +180,15 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 |---|---|---|---|
 | **1** | Barre d’altitude | PL-B06 | 1 |
 | **2** | Tige filetée M6 | PL-H14 | 1 |
-| **3** | Rondelle M6, 12 × 1,2 | PL-H11 | 1 |
+| **3** | Rondelle M6, 12 × 1,2 | PL-H11 | 2 |
 | **4** | Écrou-frein M6 | PL-H16 | 1 |
 | **5** | Écrou M6 | PL-H10 | 1 |
+| **6** | Douille de butée de la tige de 113 mm, imprimée | PL-P16 | 1 |
 
-1. Frein-filet dans la barre. Vissez la tige jusqu’à ce qu’elle dépasse de 9,0 mm au-dessus.
+1. Frein-filet dans la barre. Vissez la tige jusqu’à ce qu’elle dépasse de 9,0 mm au-dessus. Les deux petits taraudages M3 de la barre iront au sud.
 2. Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige.
 3. Au-dessus : une rondelle et un écrou-frein.
-4. Tige de 120 mm seulement : une rondelle, puis la douille de butée, sous l’écrou du bas.
+4. Sous l’écrou du bas : une rondelle, puis la douille de butée, PL-P16 pour cette tige. Tige de 120 mm : PL-P05. Tige de 100 mm : ni l’une ni l’autre.
 
 *Vis : 1 × Écrou M6, sous la barre : 4 N·m, frein-filet moyen ; 1 × Écrou-frein M6, au-dessus : 4 N·m, frein-filet moyen.*
 
@@ -215,7 +217,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 2. Sur son bout, dans la fenêtre, dans cet ordre : une butée à aiguilles graissée (rondelle, cage, rondelle), puis les trois rondelles ressorts. **Une rondelle ressort est une petite soucoupe, trou en bas : posez la première à l’endroit, la deuxième à l’envers, la troisième à l’endroit.**
 3. Vissez l’écrou bas jusqu’à ce que le bout de la tige arrive à ras de sa face du dessous. Tenez le tout poussé contre le haut de la fenêtre.
 4. Par le côté : l’autre butée à aiguilles, graissée aussi, puis la molette, moyeu en haut, avec sa courroie, juste sous la tige.
-5. Tournez la molette et l’écrou **ensemble,** sens antihoraire vu de dessus, jusqu’à ce que 10 mm de tige sortent en bas. Le clip PL-P04 de l’étape 8 peut les tenir ensemble.
+5. Tournez la molette et l’écrou **ensemble,** sens antihoraire vu de dessus, jusqu’à ce que 10 mm de tige sortent en bas. La couronne PL-P04 de l’étape 8 peut les tenir ensemble.
 6. L’écrou de butée au bout.
 
 *Vis : 1 × Écrou-frein M6, de butée : jusqu’à voir le bout de la tige.*
@@ -233,23 +235,23 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **1** | Clip d’écrou, imprimé | PL-P04 | 1 |
+| **1** | Couronne d’altitude, imprimée | PL-P04 | 1 |
 | **2** | Vis à tête bombée M4 × 10 | PL-H48 | 2 |
 
 **À quoi ça sert.** Un filetage a toujours un peu de jeu : quand on change de sens, la molette tourne d’abord dans le vide. Ici, trois rondelles ressorts poussent sans arrêt l’écrou bas vers le bas, et avec lui la tige et la molette. Le filet appuie toujours du même côté : il n’y a plus de jeu.
 
 **Qui porte quoi.** Le télescope repose sur la molette, par 17 mm de filet. L’écrou bas ne retient que les ressorts, environ 500 N : le poids de 50 kg. Son filet peut en supporter six fois plus (calculé).
 
-<img src="pictures/altitude-springs.png" width="900" alt="À gauche : l’ensemble altitude coupé par le milieu, avec des numéros. À droite : A, la molette est libre ; B, les ressorts touchent ; C, le clip a tourné d’un demi-tour de plus">
+<img src="pictures/altitude-springs.png" width="900" alt="À gauche : l’ensemble altitude coupé par le milieu, avec des numéros. À droite : A, la molette est libre ; B, les ressorts touchent ; C, la couronne a tourné d’un demi-tour de plus">
 
-1 étrier · 2 butées à aiguilles · 3 les trois rondelles ressorts, dessinées bien plus épaisses à droite · 4 écrou bas · 5 molette · 6 tige filetée · 7 clip, votre clé pour cette étape
+1 étrier · 2 butées à aiguilles · 3 les trois rondelles ressorts, dessinées bien plus épaisses à droite · 4 écrou bas · 5 molette · 6 tige filetée · 7 couronne, votre clé pour cette étape. Ensuite, c’est votre prise pour tourner la molette à la main
 
 1. **A. Sentez le jeu.** Deux doigts sur la molette : elle monte et descend un peu dans l’étrier. Les ressorts ne touchent pas encore.
-2. **Mettez le clip,** par le côté, sur le moyeu de la molette. Sa fente prend deux pans de l’écrou bas : tournez un peu l’écrou s’il n’entre pas.
-3. **B. Trouvez le contact.** Une main tient la molette. L’autre tourne le clip, sens antihoraire vu de dessus, par petits coups. Après chaque coup, essayez encore la molette. Elle ne monte plus et ne descend plus ? C’est le contact, en moins d’un tour.
-4. **Marquez-le :** un trait de peinture sur le clip, un sur la molette, face à face.
+2. **Mettez la couronne,** par le côté, sur le moyeu de la molette. Sa fente prend deux pans de l’écrou bas : tournez un peu l’écrou si elle n’entre pas.
+3. **B. Trouvez le contact.** Une main tient la molette. L’autre tourne la couronne, sens antihoraire vu de dessus, par petits coups. Après chaque coup, essayez encore la molette. Elle ne monte plus et ne descend plus ? C’est le contact, en moins d’un tour.
+4. **Marquez-le :** un trait de peinture sur le bord de la couronne, un sur le bord de la molette, l’un au-dessus de l’autre.
 5. **C. Un demi-tour de plus,** dans le même sens. Les deux traits sont maintenant à l’opposé l’un de l’autre. Ça devient ferme sous les doigts : c’est normal.
-6. **Bloquez.** Les deux trous du clip doivent tomber en face des deux taraudages du moyeu. Sinon, sortez le clip et remettez-le sur les deux pans de l’écrou où ses trous tombent le plus près. Puis tournez du peu qui manque, en avant ou en arrière. Deux vis, à peine serrées.
+6. **Bloquez.** Les deux trous de la couronne doivent tomber en face des deux taraudages du moyeu. Sinon, sortez la couronne et remettez-la sur les deux pans de l’écrou où ses trous tombent le plus près. Puis tournez du peu qui manque, en avant ou en arrière. Deux vis, à peine serrées.
 
 *Vis : 2 × M4 × 10 bombée : à peine, sans frein-filet.*
 
@@ -260,12 +262,12 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | Si… | Alors |
 |---|---|
 | la molette monte et descend encore | les ressorts ne touchent pas : continuez B |
-| le clip bloque net avant le demi-tour | deux rondelles ressorts sont dans le même sens : ressortez-les, endroit, envers, endroit |
-| vous ne savez plus où était le contact | revenez en arrière avec le clip jusqu’à ce que la molette soit libre, et reprenez à B |
-| du jeu revient un jour | télescope et capot déposés, reprenez à A. Le clip et ses deux vis s’atteignent par le sud |
+| la couronne bloque net avant le demi-tour | deux rondelles ressorts sont dans le même sens : ressortez-les, endroit, envers, endroit |
+| vous ne savez plus où était le contact | revenez en arrière avec la couronne jusqu’à ce que la molette soit libre, et reprenez à B |
+| du jeu revient un jour | télescope et capot déposés, reprenez à A. La couronne et ses deux vis s’atteignent par le sud |
 
 > [!WARNING]
-> Ensuite, l’écrou ne doit plus jamais tourner par rapport à la molette : le clip et ses deux vis y veillent. Sans le clip, le réglage se perd dès les premiers tours.
+> Ensuite, l’écrou ne doit plus jamais tourner par rapport à la molette : la couronne et ses deux vis y veillent. Sans la couronne, le réglage se perd dès les premiers tours.
 
 ### 9. L’étrier entre les joues
 
@@ -427,13 +429,17 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 | **1** | Entretoise M4, 3 mm : trois rondelles de réglage | PL-K18 | 3 |
 | **2** | Vis à tête bombée M4 × 16 | PL-K19 | 3 |
 | **3** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
+| **4** | Couronne d’azimut, imprimée | PL-P20 | 1 |
+| **5** | Vis à tête bombée M3 × 8 | PL-K29 | 1 |
+| **6** | Écrou M3 | PL-K32 | 1 |
 
 1. Un peu de graisse tient les trois entretoises sur la joue.
 2. La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.
 3. Moteur poussé au nord. Courroie sur la molette, puis faites-la monter sur la poulie.
 4. Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis.
+5. Enfoncez l’écrou M3 dans son logement de la couronne d’azimut. La couronne sur la tête de la vis d’azimut, bord en pente dehors. Sa petite vis appuie sur un pan de la tête.
 
-*Vis : 3 × M4 × 16 bombée : 1,5 N·m ; 4 × M3 × 8 bombée, du moteur : 0,6 N·m.*
+*Vis : 3 × M4 × 16 bombée : 1,5 N·m ; 4 × M3 × 8 bombée, du moteur : 0,6 N·m ; 1 × M3 × 8 bombée, de la couronne : à peine, sans frein-filet.*
 
 *Outils : clé Allen de 2,5, clé Allen de 2, peson, marqueur peinture.*
 
@@ -527,15 +533,18 @@ Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre.
 | **2** | Vis épaulée 10 × 12, filetage M8 | PL-H44 | 2 |
 | **3** | Vis à pointe conique M8 × 20 | PL-H07 | 2 |
 | **4** | Écrou bas M8 | PL-H08 | 2 |
+| **5** | Réglette de latitude, imprimée | PL-P21 | 1 |
+| **6** | Vis à tête bombée M3 × 6 | PL-H47 | 2 |
 
 1. À deux : quelqu’un tient la monture jusqu’au dernier écrou.
 2. Une rondelle de calage de chaque côté, à la graisse. Descendez le plateau entre les joues.
 3. Les deux vis épaulées, à la main, puis 8 N·m. Ensuite, les deux serrages, jusqu’à supprimer le jeu.
 4. Barre dans la fourche : deux vis coniques, à tour de rôle, puis leurs écrous. Traits de peinture.
+5. Réglette de latitude sur le côté sud de la barre, graduations vers vous : deux petites vis M3. Avec les moteurs, faites-le à 52° ou moins : plus haut, le moteur gêne.
 
-*Vis : 2 × Vis épaulée 10 × 12, M8, 12.9 : 8 N·m, frein-filet moyen ; 2 × M4 × 16, serrage des joues : 0,8 N·m au plus ; 2 × M8 × 20 à pointe conique : 1,5 N·m ; 2 × Écrou bas M8 : 6 N·m.*
+*Vis : 2 × Vis épaulée 10 × 12, M8, 12.9 : 8 N·m, frein-filet moyen ; 2 × M4 × 16, serrage des joues : 0,8 N·m au plus ; 2 × M8 × 20 à pointe conique : 1,5 N·m ; 2 × Écrou bas M8 : 6 N·m ; 2 × M3 × 6 bombée, de la réglette : à peine, sans frein-filet.*
 
-*Outils : clé Allen de 5, clé Allen de 3, clé Allen de 4, clé plate de 13, clé dynamométrique, marqueur peinture.*
+*Outils : clé Allen de 5, clé Allen de 3, clé Allen de 2, clé Allen de 4, clé plate de 13, clé dynamométrique, marqueur peinture.*
 
 **Vérifiez :** 1 mm sous la tête des deux vis épaulées. Aucun jeu à la main. La tige est au milieu de son trou, dans l’étrier.
 

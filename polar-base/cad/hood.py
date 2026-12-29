@@ -7,7 +7,7 @@ One piece, open below, in the frame of the azimuth plate (params.py). It turns w
 inside it. It slides on from the south and is held by three screws: two M3 x 8 (PL-K29) in two threads M3 of the motor plate PL-B07, one M4 x 10
 (PL-K30) in the third thread M4 of the east cheek. To let the thin nut of the east cone screw pass, push the end of the tongue outwards by a few millimetres.
 Outer shape: a block cut by flat faces, each 3.5 to 4 mm from what the motors sweep from 30.5 to 60.5 deg. Then a shell of 2 mm. Print it roof down.
-freecad/tools/polar_base.py draws the same part again with its own features, from the same numbers."""
+Two notches in it leave the crowns of both wheels to a finger, motors in place and without current. freecad/tools/polar_base.py draws the same part again with its own features, from the same numbers."""
 import math
 import sys
 
@@ -27,7 +27,10 @@ CORNER = (120.28, 123.68)                          # south-east and south-west c
 FACES = dict(slope=((0, -1, 1), 120.77), lean=((0, -37, 18.3), 126.65), eastf=((1, 0, 1), 70.31), westf=((-1, 0, 1), 80.51), cse=((1, -1, 1), 119.86), csw=((-1, -1, 1), 119.48),
              e2=((1, -2, 1), 130.48), w2=((-1, -2, 1), 131.97), w4=((-2.4, -1.1, 1), 111.42))
 PAD = dict(t=3.0, y=(-69.0, -38.5), z=44.8, top=60.2)      # pad on PL-B07 round the two M3, top: height of its leaning upper side at x = X_PLATE
-BORE_M3, HEAD_M3, SPANNER = 3.4, 6.8, 22.0         # way of the two screws M3, and of a 13 mm socket spanner to the head of the azimuth screw PL-H18
+BORE_M3, HEAD_M3 = 3.4, 6.8                        # way of the two screws M3
+# two notches for a finger that turns the crowns: in the roof for PL-P04, in the west wall for PL-P20. From, to, corners
+N_ALT = dict(x=(-34.0, 20.0), y=(-90.0, -60.0), z=(60.0, 90.0), r=8.0)
+N_AZ = dict(y=(-36.0, -10.0), z=(2.0, 40.0), x=(-90.0, -66.0), r=8.0)
 TONGUE = ((-72, -8), (-72, 28), (-66, 28), (-26, 33), (-17.6, 33.6), (-11.6, 31.5), (-10.1, 27), (-12.6, 21.5), (-54, 21), (-60, 14), (-60, -8))      # Y, Z
 T_TONGUE, BOSS, BORE_M4 = 2.6, 8.0, 4.5
 AIR = dict(x=(-34, -22, -10, 2, 14, 26), w=4.0, z=(0.0, 14.0))      # six slots in the south wall, for the air
@@ -64,6 +67,29 @@ def text_plane():
     return bd.Plane(origin=(TEXT["x"], (FACES["lean"][1] - TEXT["z"] * n[2]) / n[1], TEXT["z"]), x_dir=(1, 0, 0), z_dir=n)
 
 
+def notches():
+    a, z = N_ALT, N_AZ
+    n = m.box(*a["x"], *a["y"], *a["z"])
+    n = bd.fillet(n.edges().filter_by(bd.Axis.Z).group_by(bd.Axis.Y)[0], a["r"])
+    q = m.box(*z["x"], *z["y"], *z["z"])
+    return n + bd.fillet(q.edges().filter_by(bd.Axis.X).group_by(bd.Axis.Y)[0], z["r"])
+
+
+def arrow(x, y, dx, dy, size):
+    """triangle that points to (dx, dy), its middle at (x, y)"""
+    return bd.Pos(x, y) * bd.Polygon((dx * size, dy * size), (-dy * size * 0.8, dx * size * 0.8), (dy * size * 0.8, -dx * size * 0.8), align=None)
+
+
+def marks():
+    """which way to push a crown. On the roof, read from the south: to the east = the latitude grows. On the west wall: up = the axis goes to the west"""
+    b = lambda t, size: bd.Text(t, font_size=size, font="Arial", font_style=bd.FontStyle.BOLD)
+    roof = bd.Plane(origin=(-7, -94.0, Z_ROOF), x_dir=(1, 0, 0), z_dir=(0, 0, 1))
+    west = bd.Plane(origin=(X_WEST, -47.0, 19.0), x_dir=(0, -1, 0), z_dir=(-1, 0, 0))
+    out = [roof * q for q in (arrow(-21.5, 0, -1, 0, 2.6), bd.Pos(-11, 0) * b("LAT –", 4.6), bd.Pos(9, 0) * b("LAT +", 4.6), arrow(19.5, 0, 1, 0, 2.6))]
+    out += [west * q for q in (arrow(-5, 7, 0, 1, 4.0), bd.Pos(4, 8.6) * b("W", 9), arrow(-5, -7, 0, -1, 4.0), bd.Pos(4, -8.6) * b("E", 9))]
+    return [bd.extrude(q, amount=-TEXT["deep"]) for q in out]
+
+
 def p19(text=True):
     x0 = X_PLATE - PLAY
     s = block() - block(T, Z_LOW - 5, Y_BAY + 1) - m.box(x0, 95, Y_NORTH, 0, Z_LOW - 1, 95)
@@ -72,7 +98,7 @@ def p19(text=True):
     s += bd.Pos(0, PAD["y"][1], 0) * bd.Plane.XZ.location * m.prism([(x0, PAD["z"]), (x0, top - PLAY), (x1, top - PLAY - PAD["t"]), (x1, PAD["z"])], 0, PAD["y"][1] - PAD["y"][0])
     for y, z in p.HOOD_M3:
         s -= m.cyl_x(BORE_M3, x1 - 1, x0 + 1, y, z) + m.cyl_x(HEAD_M3, x1 - 40, x1, y, z)
-    s -= m.cyl_x(SPANNER, X_PLATE - 42, X_PLATE - 12, p.Y_AZ, p.Z_AZ)
+    s -= notches()
     # tongue on the east cheek, below the cone screw of the yoke
     y, z = p.CHEEK_M4[2]
     s += yz(TONGUE, X_EAST - T_TONGUE, X_EAST) + m.cyl_x(BOSS, p.X_OUT + 0.1, X_EAST, y, z)
@@ -83,6 +109,8 @@ def p19(text=True):
         s -= bd.Pos(X_EAST, TIE["y"] + q, TIE["z"]) * bd.Box(12, TIE["w"], TIE["h"])
     if text:
         s -= bd.extrude(text_plane() * bd.Text(TEXT["t"], font_size=TEXT["h"], font="Arial", font_style=bd.FontStyle.BOLD), amount=-TEXT["deep"])
+        for q in marks():
+            s -= q
     return m.one(s, "PL-P19 Motor hood")
 
 

@@ -1,6 +1,6 @@
 # Polar Base
 
-[Home](../README.md) · **Polar Base** · [Buy](buy.md) · [Build](build.md) · [Use](use.md) · *[En français](README.fr.md)*
+[Home](../README.md) · **Polar Base** · [Parts](parts.md) · [Buy](buy.md) · [Build](build.md) · [Use](use.md) · *[En français](README.fr.md)*
 
 **The computer aims your mount at the pole. No more nudging the tripod.**
 
@@ -20,9 +20,10 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 - **Nothing hangs below the tripod head.** With the motors, the base stands on four steel spacers, and the electronics lie between them.
 - **Room for a large telescope.** Both motors stand side by side on the south side. With HEMY v2.1 at 48° of latitude, wherever the mount turns, the hood comes less than 5 mm beyond the face of the saddle, the clamp of the telescope.
 - **One cable** from HEMY v2.1 brings the 12 V and the orders.
-- **Small and light:** 1.07 kg by hand, about 2.2 kg with motors, electronics and hood.
+- **Small and light:** 1.09 kg by hand, about 2.2 kg with motors, electronics and hood.
 - **Easy to make.** No glue, no tight fit, bought toothed wheels, the same belt on both axes. Everything comes apart again.
-- **It also works by hand,** one wheel for each axis. The motors can come later.
+- **It also works by hand,** even with its motors: main switch off, one finger turns both crowns through the notches of the hood. No tool. A scale shows the latitude.
+- **The motors can come later.**
 
 <img src="pictures/clearance.jpg" width="700" alt="Seen from the south, with a large tube on the mount: the hood of the motors stays clear of the tube">
 
@@ -52,14 +53,14 @@ Each motor turns its wheel with a toothed belt. **See the wheels, the belts and 
 
 | | |
 |---|---|
-| Latitude | 30.5 to 60.5°, with two threaded rods sawn from one bar |
+| Latitude | 30.5 to 60.5°. One threaded rod does 36.1 to 52.6°, all of France; two more, sawn from the same bar, do the rest |
 | Azimuth | ± 6° |
 | One turn of a wheel | altitude 44 to 49 arcmin, azimuth 99 |
 | One full step of a motor | altitude 3.6 arcsec, azimuth 9.9 |
 | Play when you turn back | altitude 0 to 0.5 arcmin, azimuth 11 to 20: always finish in the same direction |
 | 1 N·m on the telescope moves the aim by | with motors 6.3 arcsec in altitude, 5.2 to the side; by hand 5.8 and 4.0. Under HEMY v2.1 (eight screws) |
-| Size at 48° | with motors 134 × 173 × 164 mm, by hand 125 × 114 × 118 |
-| Parts to make | with motors 9 in aluminium and 4 or 5 printed, by hand 7 and 1 or 2 |
+| Size at 48° | with motors 134 × 185 × 159 mm, by hand 125 × 114 × 118 |
+| Parts to make | with motors 9 in aluminium and 7 printed, by hand 7 and 3 |
 
 > [!WARNING]
 > **The base carries what the mount carries: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Nearer to the equator it is [less](use.md#first-aim).
@@ -84,6 +85,6 @@ One board drives both motors: a **FYSETC ERB V2.0**. Its program comes from [OAP
 
 ## Go on
 
-**[Buy](buy.md)** → **[Build](build.md)** → **[Use](use.md)**
+**[See every part with its number](parts.md)** → **[Buy](buy.md)** → **[Build](build.md)** → **[Use](use.md)**
 
 Look closer: [complete base in 3D, STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true) · [FreeCAD](../freecad/README.md) · [calculations and checks](cad/README.md)

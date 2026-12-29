@@ -229,12 +229,15 @@ def b06():
     b = p.BAR
     sh = Sheet("B06", "Altitude bar", ALU, "A3", "2:1", FIN, notes=[
         STEPN, EDGE, POS, SEATN, "Thread M6: right through, square to the line of the seats. A nut is tightened on each of the two faces round it: flat.",
-        "A piece of square bar 12 × 12 is as good. The outside sizes are free by 0.5 mm."])
+        "Threads M3: only in this face, never through: deeper, the holes in the two ends would open into them.", "A piece of square bar 12 × 12 is as good. The outside sizes are free by 0.5 mm."])
     a = View(sh, s, "front", (90, 215), 2.0, "FRONT VIEW", taps=TH, label_at=(90, 252))
     t = View(sh, s, "top", (90, 160), 2.0, "TOP VIEW", taps=TH, label_at=(90, 134))
     c = View(sh, s, "east", (190, 215), 2.0, "SIDE VIEW", taps=TH, label_at=(190, 252))
     a.dim((-b["x"], 0, 0), (b["x"], 0, 0), "B", 0, check=False)
     a.dim((-b["x"], 0, -b["w"]), (-b["x"], 0, b["w"]), "L", 0, check=False)
+    h = p.BAR_M3
+    a.dim((-h["x"], 0, 0), (h["x"], 0, 0), "T", 0, check=False)
+    a.note((h["x"], 0, 0), (30, 20), "2 × M3 – 6H, this face only", f"hole {g(h['l'])} deep, thread {g(h['thread'])}, never deeper", check=False)
     t.dim((0, -b["v"], b["w"]), (0, b["v"], b["w"]), "L", 0, check=False)
     t.note((2.5, 0, b["w"]), (30, 12), "M6 × 1 – 6H, through", check=False)
     c.note((b["x"], 3.6, 0), (22, -14), f"Ø{g(p.SEAT[0])} × 5, chamfer", f"to Ø{g(p.SEAT[1])}, both ends", check=False)

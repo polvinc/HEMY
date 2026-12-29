@@ -257,7 +257,7 @@ def on_base(lat, az, rod=None):
     import hood
     import model as m
     import motors as k
-    m.TEETH = False
+    m.TEETH = m.MARKS = False
     mine = assembly(lat, az)
     base = m.assembly(lat, az, mount=True, rod=rod or p.rod_length(lat)) + k.assembly(lat, az) + hood.assembly(lat, az)
     print(f"lat {lat:g} az {az:g}")

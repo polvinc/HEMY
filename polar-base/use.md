@@ -1,6 +1,6 @@
 # Use the Polar Base
 
-[Home](../README.md) · [Polar Base](README.md) · [Buy](buy.md) · [Build](build.md) · **Use** · *[En français](use.fr.md)*
+[Home](../README.md) · [Polar Base](README.md) · [Parts](parts.md) · [Buy](buy.md) · [Build](build.md) · **Use** · *[En français](use.fr.md)*
 
 > [!WARNING]
 > <!-- same: dec -->
@@ -23,8 +23,10 @@ Never skip step 4: with the motors, the mount stands 41 mm higher.
 
 ## First aim
 
-1. **Azimuth in its middle:** the sides of the two plates under the cheeks, PL-B02 and PL-B01, are flush.
-2. **Altitude:** turn the wheel until the gap is right. Measure it with a caliper along the threaded rod, from the nut under the bar PL-B06 to the metal of the yoke PL-B05 ([section view](pictures/section.png)).
+1. **Azimuth in its middle:** turn the wheel until the sides of the two plates under the cheeks, PL-B02 and PL-B01, are flush. A fingernail across the joint feels a step of 0.1 mm: that is 0.15°.
+2. **Altitude:** turn the wheel until the scale PL-P21 shows your latitude. Read it straight from the south, where the top edge of the yoke PL-B05 crosses the marks: one mark on the left is one degree. Good to about half a degree, enough to start.
+
+   **Finer, and for the board:** the gap in this table, with a caliper along the threaded rod, from the nut under the bar PL-B06 to the metal of the yoke ([section view](pictures/section.png)). The right side of the scale shows it to half a millimetre.
 
    | Latitude | 31° | 33° | 35° | 38° | 40° | 43° | 45° | 48° | 50° | 55° | 60° |
    |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -34,6 +36,7 @@ Never skip step 4: with the motors, the mount stands 41 mm higher.
 
 | Rod, to change [on the bench](build.md) | Latitude |
 |---|---|
+| **104,** 113 mm long, with the sleeve PL-P16 | **36.1 to 52.6°**, all of France |
 | **91,** 100 mm long | 46.4 to 60.5° |
 | **111,** 120 mm long, with the sleeve PL-P05 | 30.5 to 47.8° |
 
@@ -41,7 +44,16 @@ Never skip step 4: with the motors, the mount stands 41 mm higher.
 
 ## By hand
 
-KStars or N.I.N.A. measures the error, you turn the wheels. With motors: main switch off, turn slowly. The hood stays on: the altitude wheel is free behind it, and a 13 mm socket reaches the head of the azimuth screw through the round hole on the west side.
+KStars or N.I.N.A. measures the error, you turn the wheels.
+
+**With the motors in place, it works too, without a tool and with the hood on.** Main switch off first: belts turn behind the notches. One finger pushes the teeth of the crown, like the wheel of a combination lock:
+
+| Setting | Notch in the hood | Push | One push |
+|---|---|---|---|
+| **Altitude,** crown PL-P04 | in the roof | to the right as you face north, `LAT +`: the latitude goes up. To the left: down | about 0.15° |
+| **Azimuth,** crown PL-P20 | in the west side | up, `W`: the axis goes west. Down, `E`: east | about 0.25° |
+
+A new place, 5° of latitude further? About 35 pushes. Then the board no longer knows where the base stands: [tell it again](#with-the-motors).
 
 | Wheel | One turn | One tooth | Clockwise |
 |---|---|---|---|
@@ -59,7 +71,7 @@ The program of the board is in progress: this part is for the day when it is rea
 
 | When | `python3 hemy_base.py --port NAME` and |
 |---|---|
-| Once, and with a new rod | `rod 91` or `rod 111` |
+| Once, and with a new rod | `rod 104`, `rod 91` or `rod 111`. With the rod 104, the program stops at 50.9° for now |
 | Each evening | `gap 17.7 middle`, with **your** gap, to 0.3 mm |
 | Wheels not touched | `confirm` |
 
@@ -103,7 +115,7 @@ Telescope off, 12 V off. Two people take mount and base off together, and lay th
 
 Each season, and after a shock:
 
-- [ ] paint lines straight, clip of the altitude wheel and safety cable whole
+- [ ] paint lines straight, crown of the altitude wheel and safety cable whole
 - [ ] no play when you push the tilt plate
 - [ ] belts tight and whole, plugs dry
 - [ ] grease on both threads, none on the PTFE sheet

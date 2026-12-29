@@ -73,10 +73,13 @@ def exploded():
         elif re.search('cheek 1|PL-B03 Cheek west|pivot W|PL-H44.* W|PL-H45.* W|PL-H46.* W|PL-H07 .*W |PL-H08 .*W ',n): x=-55
         elif re.search('cheek 2|PL-B03 Cheek east|pivot E|PL-H44.* E|PL-H45.* E|PL-H46.* E|PL-H07 .*E |PL-H08 .*E ',n): x=55
         elif re.search('PL-B04|PL-H05|PL-H35',n): y=25; z_=75
+        elif re.search('PL-P21',n): y=-60; z_=110
+        elif re.search('PL-H47 .*scale',n): y=-80; z_=110
+        elif re.search('PL-P20|PL-K29 .*crown|PL-K32',n): x=-185 if 'P20' in n else -165; y=-40; z_=0 if 'P20' in n else 22
         elif re.search('PL-B06|bar|PL-H16 Lock|on top of the bar|Disc springs altitude',n): z_=110; y=-10
         elif re.search('PL-B05',n): y=-35
         elif re.search('PL-K01 Alt|PL-K02 .*alt|PL-K21|PL-K26|PL-K22|PL-K25|PL-K27',n): y=-150; x=25
-        elif re.search('PL-K03 .*alt|PL-H37|PL-H48|PL-P04|PL-H21|AXK0619|PL-H14|PL-H16|PL-H10',n): y=-35; z_=45
+        elif re.search('PL-K03 .*alt|PL-H37|PL-H48|PL-P16|PL-P04|PL-H21|AXK0619|PL-H14|PL-H16|PL-H10',n): y=-35; z_=45
         elif re.search('PL-B07|PL-K18|PL-K19',n): x=-105; y=-60
         elif re.search('PL-K01 Az|PL-K07',n): x=-60; y=-95
         elif re.search('PL-H18|PL-H41|PL-H31|PL-H36|PL-H30|PL-H25|PL-K03 .*az|PL-K02 .*az',n): x=-165; y=-40

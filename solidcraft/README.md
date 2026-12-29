@@ -24,7 +24,7 @@ Keep the whole folder together: the assemblies (`.scasm`) look for their parts (
 - **To see the inside of HEMY v2.1,** click the eye of the two lines `v2.1 - door`.
 - **To turn the axes,** drag the body (RA) or the saddle (DEC) in Assemble Mode. RA stops at -105° and +90°, like the firmware. **Cancel** puts everything back.
 - **To move the Polar Base,** first hide the two lines `drawn at 48 deg only`: the cables do not bend. Then, in Assemble Mode, drag the tilt plate (altitude) or a cheek (azimuth). For an exact angle, type it in the joint `Latitude` (30.5 to 60.5) or `Azimuth` (-6.5 to +6.5, + = east). The yoke, the rod, the screw and its nut follow, each on its own pivot. Wheels, pulleys and belts do not turn.
-- **Below 46.4° of latitude,** the base needs its long rod: show the line `rod 111`, hide `altitude bar with rod 91`.
+- **The rod 104 is drawn: it is for 36.1 to 52.6° of latitude.** Below or above, show the line `rod 111` or `rod 91`.
 - **To see the motors,** click the eye of the line `Polar Base - motor hood`.
 - **To change a part,** open its file in `parts/`. The main sizes are parameters with a name (`thickness`, `bore`...), the others are in the sketches. Save it, then open the assembly again.
 - To move a wire, edit its sketch `Path`.

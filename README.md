@@ -9,7 +9,7 @@
 | I want to build a mount | I own a HEMY v2.0 |
 |---|---|
 | **[HEMY v2.1](hemy-v2.1/README.md)** is the one to build today. | **[The upgrades](upgrades/README.md)** say what you can add, what it brings, and what it costs. |
-| [Buy](hemy-v2.1/buy.md) · [Build](hemy-v2.1/build.md) · [Use](hemy-v2.1/use.md) | [Your guide with photos](hemy-v2.0/README.md) · [New program and web page](firmware/README.md) |
+| [Parts](hemy-v2.1/parts.md) · [Buy](hemy-v2.1/buy.md) · [Build](hemy-v2.1/build.md) · [Use](hemy-v2.1/use.md) | [Your guide with photos](hemy-v2.0/README.md) · [New program and web page](firmware/README.md) |
 
 > [!NOTE]
 > <!-- same: state -->
@@ -27,6 +27,8 @@
 - **A closed metal case,** with a seal at every opening, about 1.5 times stiffer than v2.0 (calculated).
 
 <img src="hemy-v2.1/pictures/exploded.jpg" width="100%" alt="All parts of HEMY v2.1 apart: metal plates, two doors, reducers, motors, boards">
+
+**Which part is it, and where does it go?** Exploded views with the number of every part: [HEMY v2.1](hemy-v2.1/parts.md), [Polar Base](polar-base/parts.md).
 
 ▶ **[Watch the film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min, in French): it is put together piece by piece, then you see how it moves. Or the [teaser](media/hemy-v2.1-film/HEMY-v2.1-teaser.mp4), 1 min, in English.
 

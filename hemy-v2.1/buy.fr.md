@@ -1,6 +1,6 @@
 # Acheter la HEMY v2.1
 
-[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · **Acheter** · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](buy.md)*
+[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Pièces](parts.fr.md) · **Acheter** · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](buy.md)*
 
 Six commandes et deux petits colis, dans cet ordre. Chaque ligne donne la quantité, le choix exact et le lien.
 

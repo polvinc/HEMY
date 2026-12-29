@@ -1,6 +1,6 @@
 # Utiliser la Polar Base
 
-[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · **Utiliser** · *[In English](use.md)*
+[Accueil](../README.fr.md) · [Polar Base](README.fr.md) · [Pièces](parts.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · **Utiliser** · *[In English](use.md)*
 
 > [!WARNING]
 > <!-- same: dec -->
@@ -23,8 +23,10 @@ Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
 
 ## Première visée
 
-1. **Azimut au milieu :** les côtés des deux plaques sous les joues, PL-B02 et PL-B01, sont alignés.
-2. **Altitude :** tournez la molette jusqu'à la bonne cote. Mesurez-la au pied à coulisse le long de la tige filetée, de l'écrou sous la barre PL-B06 jusqu'au métal de l'étrier PL-B05 ([vue en coupe](pictures/section.png) : *altitude bar* = barre, *yoke* = étrier).
+1. **Azimut au milieu :** tournez la molette jusqu'à ce que les côtés des deux plaques sous les joues, PL-B02 et PL-B01, soient alignés. L'ongle, passé sur le joint, sent une marche de 0,1 mm : c'est 0,15°.
+2. **Altitude :** tournez la molette jusqu'à ce que la réglette PL-P21 montre votre latitude. Lisez-la bien en face, par le sud, là où le bord du haut de l'étrier PL-B05 croise les graduations : à gauche, un trait vaut un degré. C'est juste à un demi-degré près environ, assez pour commencer.
+
+   **Plus fin, et pour la carte :** la cote de ce tableau, au pied à coulisse le long de la tige filetée, de l'écrou sous la barre PL-B06 jusqu'au métal de l'étrier ([vue en coupe](pictures/section.png) : *altitude bar* = barre, *yoke* = étrier). Le côté droit de la réglette la montre à un demi-millimètre près.
 
    | Latitude | 31° | 33° | 35° | 38° | 40° | 43° | 45° | 48° | 50° | 55° | 60° |
    |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -34,6 +36,7 @@ Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
 
 | Tige, à changer [sur l'établi](build.fr.md) | Latitude |
 |---|---|
+| **104,** 113 mm de long, avec la douille PL-P16 | **36,1 à 52,6°**, toute la France |
 | **91,** 100 mm de long | 46,4 à 60,5° |
 | **111,** 120 mm de long, avec la douille PL-P05 | 30,5 à 47,8° |
 
@@ -41,7 +44,16 @@ Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
 
 ## À la main
 
-KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes. Avec les moteurs : interrupteur coupé, tournez doucement. Le capot reste en place : la molette d'altitude est libre derrière lui, et une douille de 13 atteint la tête de la vis d'azimut par le trou rond du côté ouest.
+KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes.
+
+**Moteurs en place, ça marche aussi, sans outil et sans retirer le capot.** Coupez d'abord l'interrupteur : des courroies tournent derrière les encoches. Un doigt pousse les dents de la couronne, comme la molette d'un cadenas à chiffres :
+
+| Réglage | Encoche dans le capot | Poussez | Une poussée |
+|---|---|---|---|
+| **Altitude,** couronne PL-P04 | sur le toit | vers la droite quand vous regardez le nord, `LAT +` : la latitude monte. Vers la gauche : elle descend | environ 0,15° |
+| **Azimut,** couronne PL-P20 | sur le côté ouest | vers le haut, `W` : l'axe va vers l'ouest. Vers le bas, `E` : vers l'est | environ 0,25° |
+
+Un nouveau lieu, 5° de latitude plus loin ? Environ 35 poussées. Ensuite, la carte ne sait plus où est la base : [redites-le-lui](#avec-les-moteurs).
 
 | Molette | Un tour | Une dent | Dans le sens horaire |
 |---|---|---|---|
@@ -59,7 +71,7 @@ Le programme de la carte est en cours : cette partie servira quand il sera prêt
 
 | Quand | `python3 hemy_base.py --port NOM` et |
 |---|---|
-| Une fois, et à chaque nouvelle tige | `rod 91` ou `rod 111` |
+| Une fois, et à chaque nouvelle tige | `rod 104`, `rod 91` ou `rod 111`. Avec la tige 104, le programme s'arrête à 50,9° pour l'instant |
 | Chaque soir | `gap 17.7 middle`, avec **votre** cote, à 0,3 mm près, un point à la place de la virgule |
 | Molettes pas touchées | `confirm` |
 
@@ -103,7 +115,7 @@ Télescope démonté, 12 V coupé. À deux, retirez la monture et la base ensemb
 
 À chaque saison, et après un choc :
 
-- [ ] traits de peinture alignés, clip de la molette d'altitude et câble de sécurité intacts
+- [ ] traits de peinture alignés, couronne de la molette d'altitude et câble de sécurité intacts
 - [ ] aucun jeu quand vous poussez le plateau basculant
 - [ ] courroies tendues et entières, connecteurs secs
 - [ ] graisse sur les deux filetages, pas sur la feuille de PTFE

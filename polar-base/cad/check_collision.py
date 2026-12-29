@@ -9,7 +9,7 @@ import sys
 import model as m
 
 THREADS = [("PL-H03", "PL-B01"), ("PL-H19", "PL-B01"), ("PL-H28", "PL-B01"), ("PL-H06", "PL-B03"), ("PL-H07", "PL-B03"), ("PL-H07", "PL-B04"),
-           ("PL-H07", "PL-H08"), ("PL-H44", "PL-B04"), ("PL-H28", "PL-B03"), ("PL-H47", "PL-B01"), ("PL-H47", "PL-B02"), ("PL-H14", "PL-B06"), ("PL-H18", "PL-H26"),
+           ("PL-H07", "PL-H08"), ("PL-H44", "PL-B04"), ("PL-H28", "PL-B03"), ("PL-H47", "PL-B01"), ("PL-H47", "PL-B02"), ("PL-H47", "PL-B06"), ("PL-H14", "PL-B06"), ("PL-H18", "PL-H26"),
            ("PL-H48", "PL-H37"), ("PL-H14", "PL-H37"), ("PL-H05", "mount flange"), ("PL-H35", "mount flange")]
 NEAR = 0.8            # mm: gaps smaller than this between parts that move against each other are printed
 
@@ -59,7 +59,7 @@ def axes(lat, az):
 if __name__ == "__main__":
     lat, az = float(sys.argv[1]), float(sys.argv[2])
     rod = float(sys.argv[3]) if len(sys.argv) > 3 else None
-    m.TEETH = False
+    m.TEETH = m.MARKS = False
     parts = m.assembly(lat, az, mount=True, rod=rod)
     bad, thr, gaps = pairs(parts)
     print(f"lat {lat:g} az {az:g}, rod {rod or m.p.rod_length(lat):g}: {len(parts) - 1} parts, {thr} threads, {len(bad)} overlaps")

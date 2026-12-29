@@ -124,6 +124,8 @@ D_FLOOR = 6.6                            # hole of the rod in the floor of the y
 WIN = 32.0                               # window of the yoke, floor to ceiling
 YK_TOP = YK["floor"][1] + WIN + YK["ceil"]
 H_CLIP = 4.2                             # clip P04: so far above the hub of the pulley
+# the clip is also the crown that a finger turns: outside, from and to above the toothed part of the pulley, grips round it: number, diameter, circle
+CROWN_ALT = dict(d=44.0, z=(7.7, 13.5), n=14, grip=6.0, r=22.6)
 W_PUL = YK["floor"][1] + AXK[2]          # under side of the pulley
 W_BELT = W_PUL + WHEEL_ALT["h"] / 2
 W_CEIL = YK["floor"][1] + WIN
@@ -133,6 +135,11 @@ DX_ALT = 18.3                            # the altitude motor stands this much e
 YOKE_M5 = dict(x=(DX_ALT - 10, DX_ALT + 10), w=-2.9, l=6.5)   # two threads M5 in the south face, made at home with the motor bracket as a template. 6.5 at full diameter and not deeper: rod and cone seat behind them
 # bar B06 at joint A: half x, half v, half w. The threaded rod M6 is screwed through it, with a nut below and a self-locking nut on top
 BAR = dict(x=13.0, v=6.0, w=6.0)
+BAR_M3 = dict(x=5.3, l=4.5, thread=3.3)  # two blind threads M3 in its south face, for the scale. Never through: the end holes would open into them. 1.3 mm of metal is left on each side
+# latitude scale P21, frame of the bar B06 (x, v, w = 0 in its middle). A flat part, two screws M3 x 6 hold it on the south face of the bar, in front of the yoke: two tongues, read
+# at the top edge of the yoke. Nothing of it stands above the bar, where the mount turns. half: half width of the plate; under: plastic under the heads;
+# arm: w from, to; tongues: x from, to, back, thickness, thickness at the inner edge, width of this slope, length from the middle of the bar: west, east
+SCALE = dict(half=12.9, under=3.0, head=6.4, arm=(-10.8, -6.2), x=(22.5, 30.2), back=-9.5, t=1.8, edge=0.8, slope=2.8, l=(-52.5, -47.4))
 N_FORK, X_FORK = 63.0, 13.8              # bottom of the fork of the tilt plate, half width of its slot
 X_EAR = 26.0                             # outside of the ears of the tilt plate
 # altitude pivot. Shoulder screw ISO 7379, class 12.9: shoulder, its length, head, its height, thread M8 long; bush SF-1 10 x 12 x 10: outside
@@ -154,6 +161,8 @@ NOTCH = (7.0, -48.8, 2.0)                # corner of the tongue cut away for the
 # stop nut of the rod touches the head near 60 deg of latitude, with the base turned to the end
 N_SPR_AZ, S_SPR_AZ = 2, 0.167            # disc springs 16 in series, each pressed by this: 1.6 flats of the lock nut
 L_AZ, K8 = 90.0, 5.3                     # hexagon screw M8 x 90, full thread; height of its head
+# crown P20 on the head of this screw, with the motors: a finger turns it. rim: height of its straight part, then a slope of 45 deg, as the hood above it
+CROWN_AZ = dict(d=44.0, t=6.0, rim=1.4, off=0.2, af=13.3, n=12, grip=7.0, r=21.6)
 # three threads M4 in each cheek (Y, Z). On the west one they hold the plate PL-B07 of the azimuth motor (motors.py), on the east one
 # the third one holds the hood (hood.py), the two others stay free
 CHEEK_M4 = ((-10.4368, 46.5695), (-32.5479, 43.2389), (-16.6171, 27.5484))
@@ -193,17 +202,17 @@ def slot_length(x, y):
 
 
 # threaded rod: length below the top face of the bar B06, from latitude, to latitude, height of the stop sleeve with its washer. This length is the
-# name of the rod; the rod is ROD_TOP longer: 100 and 120 mm, as bought. Without the sleeve P05, the tip of the longer rod would reach the tripod
-# before the nut under the bar reaches the yoke
-RODS = ((91.0, 46.4, 60.5, 0.0), (111.0, 30.5, 47.8, 17.5))
+# name of the rod; the rod is ROD_TOP longer: 113, 100 and 120 mm. The first one serves all of France without a change. Without their sleeves P16
+# and P05, the tips of the two longer rods would reach the tripod before the nut under the bar reaches the yoke
+RODS = ((104.0, 36.1, 52.6, 11.0), (91.0, 46.4, 60.5, 0.0), (111.0, 30.5, 47.8, 17.5))
 ROD_TOP = 9.0       # the rod above the bar: one washer M6 and one self-locking nut, tight against the bar. 1 to 1.5 mm of rod shows above the nut
 H_LOCK = 6.0        # self-locking nut M6 DIN 985
 STOP_LOW = 6.5      # height of the stop nut on the tip of the rod, with the 0.5 mm of rod below it
 
 
 def rod_length(lat):
-    """the rod for this latitude, by hand. Where both will do, the longer one"""
-    return next(l for l, a, b, c in RODS[::-1] if a - 0.01 <= lat <= b + 0.01)
+    """the rod for this latitude. Where two will do, the one that comes first in the list"""
+    return next(l for l, a, b, c in RODS if a - 0.01 <= lat <= b + 0.01)
 
 
 def sleeve(rod):

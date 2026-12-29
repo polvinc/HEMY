@@ -1,6 +1,6 @@
 # HEMY v2.1 : la monture à construire aujourd'hui
 
-[Accueil](../README.fr.md) · **HEMY v2.1** · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](README.md)*
+[Accueil](../README.fr.md) · **HEMY v2.1** · [Pièces](parts.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](README.md)*
 
 <img src="pictures/hero.jpg" width="900" alt="HEMY v2.1 sur sa Polar Base et un trépied, avec un télescope, de nuit">
 

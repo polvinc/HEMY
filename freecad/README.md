@@ -31,7 +31,7 @@ You do not need this folder to build a mount. It is for looking inside, measurin
 | To see the base without its motors | In `Settings`, set `Motors` to false |
 | To go back to the start | Close without saving |
 
-In the two files with the base, the mouse moves nothing: use `Settings`. The wheels turn by the right number of turns, and the right threaded rod is shown (91 or 111).
+In the two files with the base, the mouse moves nothing: use `Settings`. The wheels turn by the right number of turns, and the right threaded rod is shown (104, 91 or 111).
 
 ## Names and colours
 

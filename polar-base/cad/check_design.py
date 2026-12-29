@@ -202,7 +202,17 @@ if __name__ == "__main__":
             if (ref, round(d, 1)) in (("b01", 14.1), ("b02", 7.6)):        # opened on purpose: the slit of a clamp, the pockets beside the bearing
                 continue
             big = full.get(round(d, 2), d)
+            if ref == "b06" and big == 6:                                  # its nearest face is the wall of the two blind threads M3 beside it, inside the bar: see below
+                continue
             ok(f"PL-{ref.upper()} hole {d:g} at ({x:.1f}, {y:.1f}) of the STEP file: metal to the nearest edge{'' if big == d else ', outside its thread'}, mm", near - big / 2, 1.2 if big == d else 0.6 if big == 3 else 2.5)
+    # the bar B06: its M6 against the outside, against the two blind threads M3 of the scale, and those against the end holes. The M3 lie at half height, where the bar bends least
+    b, q = p.BAR, p.BAR_M3
+    ok("PL-B06: metal from the thread M6 to the outside, mm", min(b["x"], b["v"]) - 3, 2.5)
+    way = lambda x, r, y: math.hypot(x - r, max(0.0, y))                   # from the axis of the M6 to the end of a blind hole of radius r
+    ok("PL-B06: ... to the two blind threads M3, mm", min(way(q["x"], 1.5, b["v"] - q["thread"]), way(q["x"], p.TAP["M3"] / 2, b["v"] - q["l"])) - 3, 1.2)
+    end = b["x"] - p.SEAT_M                                                # bottom of the end hole
+    ok("PL-B06: blind thread M3 to the end hole, mm", end - q["x"] - p.TAP["M3"] / 2, 1.2)
+    ok("PL-B06: thread M6 without the height of the M3 holes, its shear / pull of the accident, 150 N.m", c.thread_shear(2 * b["w"] - 2.5) / max(150000 / p.strut(l)[1] - c.strut_forces(l, 0)[0] for l in c.LATS), 2.0)
     # hole to edge in the two plates
     for name, plate, pts in (("tripod plate", m.b01(), [(p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)), p.TAP["M6"]) for a in p.A_TRI] + [(*q, p.TAP["M6"]) for q in (*p.HOLD, *p.COL)]),
                              ("azimuth plate", m.b02(), [(p.X_FOOT, y, 11.0) for y in p.Y_FOOT])):

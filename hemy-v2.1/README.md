@@ -1,6 +1,6 @@
 # HEMY v2.1: the mount to build today
 
-[Home](../README.md) · **HEMY v2.1** · [Buy](buy.md) · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](README.fr.md)*
+[Home](../README.md) · **HEMY v2.1** · [Parts](parts.md) · [Buy](buy.md) · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](README.fr.md)*
 
 <img src="pictures/hero.jpg" width="900" alt="HEMY v2.1 on its Polar Base and a tripod, with a telescope, at night">
 

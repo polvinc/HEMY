@@ -13,7 +13,7 @@ if not os.environ.get('C27DONE'):
             l=K[k]; b=l.getParentGeoFeatureGroup(); return l.Placement if b is None or b==asm else b.Placement*l.Placement
         def solides(k):
             """parts of a group in the world, each copy apart. The two wheels are turned back: the Python model does not turn them"""
-            P=monde(k); tour={'q7':App.Rotation(V(0,0,1),-360*R.altitude_turns),'q4':App.Rotation(V(1,0,0),-360*R.azimuth_turns)}.get(k); Q=P*App.Placement(V(),tour)*P.inverse() if tour else None
+            P=monde(k); tour={'q7':App.Rotation(V(0,0,1),-360*R.altitude_turns),'q4':App.Rotation(V(1,0,0),-360*R.azimuth_turns),'qm6':App.Rotation(V(1,0,0),-360*R.azimuth_turns)}.get(k); Q=P*App.Placement(V(),tour)*P.inverse() if tour else None
             b=K[k].getParentGeoFeatureGroup(); debut=(b.Name+'.' if b is not None and b!=asm else '')+K[k].Name+'.'
             for n,s in feuilles(K[k],debut):
                 if Q: s=s.copy(); s.Placement=Q*s.Placement
@@ -41,8 +41,8 @@ if not os.environ.get('C27DONE'):
             trop=[f[1] for i,f in enumerate(F) if i not in pris]; ok=not loin and not trop and r==0; bad+=not ok
             print('OK ' if ok else 'PROBLEM',f"lat {q['latitude']:g} az {q['azimuth']:g} motors {q['motors']} | rod {R.rod:g} | wheels {R.altitude_turns:.2f} and {R.azimuth_turns:.2f} turns | {len(pris)} parts at their place, largest difference",{k:round(x,4) for k,x in sorted(pire.items(),key=lambda t:-t[1])[:3]},'mm','' if ok else f'| solve {r} not found {loin} too many {trop}',flush=True)
         if a==0:
-            for la,z,mo,lb,zb,rod,vu in((20,-9,True,30.5,-6.5,111,'qm1 qm2 qm3 qm5'),(47.8,0,True,47.8,0,111,'qm1 qm2 qm3 qm4 qm5'),(47.9,0,True,47.9,0,91,'qm1 qm2 qm3 qm4 qm5'),(51,0,True,51,0,91,'qm1 qm2 qm3 qm5'),(80,9,True,60.5,6.5,91,'qm1 qm2 qm3 qm5'),(48,0,False,48,0,91,'')):
-                R.Latitude,R.Azimuth,R.Motors=la,z,mo; d.recompute(); g=' '.join(k for k in('qm1','qm2','qm3','qm4','qm5') if K[k].Visibility); t=[k for k in('q8a','q8b') if K[k].Visibility]; ok=abs(R.lat.Value-lb)<1e-9 and abs(R.az.Value-zb)<1e-9 and R.rod==rod and g==vu and t==[{91:'q8a',111:'q8b'}[rod]]; bad+=not ok
+            for la,z,mo,lb,zb,rod,vu in((20,-9,True,30.5,-6.5,111,'qm1 qm2 qm3 qm5'),(36,0,True,36,0,111,'qm1 qm2 qm3 qm5'),(36.1,0,True,36.1,0,104,'qm1 qm2 qm3 qm5'),(47.9,0,True,47.9,0,104,'qm1 qm2 qm3 qm4 qm5'),(52.6,0,True,52.6,0,104,'qm1 qm2 qm3 qm5'),(52.7,0,True,52.7,0,91,'qm1 qm2 qm3 qm5'),(80,9,True,60.5,6.5,91,'qm1 qm2 qm3 qm5'),(48,0,False,48,0,104,'')):
+                R.Latitude,R.Azimuth,R.Motors=la,z,mo; d.recompute(); g=' '.join(k for k in('qm1','qm2','qm3','qm4','qm5') if K[k].Visibility); t=[k for k in('q8a','q8b','q8c') if K[k].Visibility]; ok=abs(R.lat.Value-lb)<1e-9 and abs(R.az.Value-zb)<1e-9 and R.rod==rod and g==vu and t==[{91:'q8a',111:'q8b',104:'q8c'}[rod]]; bad+=not ok
                 print('OK ' if ok else 'PROBLEM',f'asked {la} / {z}, motors {mo} | got {R.lat.Value:g} / {R.az.Value:g}, rod {R.rod:g}, shown {t} {g or "no motor"}')
             if h=='all':
                 R.Latitude,R.Azimuth,R.RA,R.DEC=48,0,0,0; d.recompute(); G=[k for k in K if ROLE[k]!='base']; nom={k:mat(m.inv(m.pose27(48,0)['mount']))*monde(k) for k in G}

@@ -1,4 +1,4 @@
-[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Acheter](buy.fr.md) · **Construire** · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](build.md)*
+[Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Pièces](parts.fr.md) · [Acheter](buy.fr.md) · **Construire** · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](build.md)*
 
 # Construire la HEMY v2.1
 

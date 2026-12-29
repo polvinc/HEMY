@@ -1,6 +1,6 @@
 # Buy HEMY v2.1
 
-[Home](../README.md) · [HEMY v2.1](README.md) · **Buy** · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](buy.fr.md)*
+[Home](../README.md) · [HEMY v2.1](README.md) · [Parts](parts.md) · **Buy** · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](buy.fr.md)*
 
 Six orders and two small parcels, one after the other. Every line has its quantity, its exact choice and its link.
 

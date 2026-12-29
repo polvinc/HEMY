@@ -84,7 +84,7 @@ def cable_arm():
 
 if __name__ == "__main__":
     lat = float(sys.argv[1])
-    m.TEETH, motors = False, "motors" in sys.argv
+    m.TEETH, m.MARKS, motors = False, False, "motors" in sys.argv
     az = float(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] != "motors" else 0.0
     res = check(lat, az, motors)
     A = min((q for q in res if q[1]), key=lambda q: room(*q[1]), default=None)
@@ -99,7 +99,7 @@ if __name__ == "__main__":
         if q[2] and q[2][0] > 20:
             bad += 1
             print(f"   TOO HIGH, h {q[2][0]:.1f} at r {q[2][1]:.1f}: {q[0]}")
-        if q[3] and q[3][0] > 78.5 and not q[0].startswith(("PL-K", "PL-B07")):      # for the motors: check_motors.py
+        if q[3] and q[3][0] > 78.5 and not q[0].startswith(("PL-K", "PL-B07", "PL-P20")):      # for the motors: check_motors.py
             bad += 1
             print(f"   TELESCOPE, r {q[3][0]:.1f} at h {q[3][1]:.1f} x {q[3][2]:.0f} n {q[3][3]:.0f}: {q[0]}")
     if A:
