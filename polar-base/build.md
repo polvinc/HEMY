@@ -211,43 +211,61 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 | **6** | Closed GT2 belt, 160 mm | PL-K03 | 1 |
 | **7** | Self-locking nut M6 | PL-H16 | 1 |
 
-1. Yoke, thick side down. Greased rod in from the top.
-2. On its tip: needle bearing, three springs, each turned over, thin nut, flush with the end. Hold them up.
-3. From the side: lower needle bearing, then the wheel, hub up, in its belt.
-4. Turn wheel and nut together, anticlockwise from above: 10 mm of rod come out below. Stop nut.
+1. Yoke, thick side down. Greased rod in from the top: the bar stays above.
+2. On its tip, inside the window, in this order: a greased needle bearing (washer, cage, washer), then the three springs. **A spring is a tiny saucer, hole at the bottom: put the first one the right way up, the second upside down, the third the right way up.**
+3. Screw on the thin nut until the tip of the rod is level with its lower face. Hold everything up against the top of the window.
+4. From the side: the other needle bearing, greased too, then the wheel, hub up, in its belt, right under the rod.
+5. Turn wheel and nut **together,** anticlockwise seen from above, until 10 mm of rod come out below. Clip PL-P04 of step 8 can hold them together.
+6. Stop nut on the tip.
 
 *Screws: 1 × M6 self-locking nut, stop: until the end of the rod shows.*
 
 *Tools: spanner 10 mm.*
 
-**Check:** Springs: small edge on the thin nut. Both needle bearings greased, each between its two washers. The wheel does not go in? The rod stands out below the thin nut: there is only 0.8 mm of room.
+**Check:** The third spring touches the nut by its hole, not by its rim. The wheel does not go in? The rod stands out below the thin nut: there is only 0.8 mm of room.
 
 > [!WARNING]
 > Motors now or one day? The belt goes in here: later, the yoke must come out again. Never any motor: leave the belt out.
 
-### 8. Set the springs, lock them with the clip
+### 8. Take out the play in altitude
 
-<img src="build/08.jpg" width="760" alt="Step 8: Set the springs, lock them with the clip">
+<img src="build/08.jpg" width="760" alt="Step 8: Take out the play in altitude">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Nut clip, printed | PL-P04 | 1 |
 | **2** | Button screw M4 × 10 | PL-H48 | 2 |
 
-1. The clip is your spanner: over hub and thin nut, slot on two flats.
-2. Hold the wheel, turn the clip anticlockwise from above until the springs touch. Paint a dot on nut and wheel.
-3. 3 flats more: half a turn.
-4. Holes not facing the threads of the hub? Clip on the nearest flats, then turn a little.
-5. Two screws, lightly.
+**What it is for.** Every thread has a little play: when you turn back, the wheel first turns for nothing. Here three springs keep pushing the thin nut down, and with it the rod and the wheel. The thread always presses on the same side: no play is left.
+
+**What carries what.** The telescope rests on the wheel, by 17 mm of thread. The thin nut holds only the springs, about 500 N: the weight of 50 kg. Its thread can take six times more (calculated).
+
+<img src="pictures/altitude-springs.png" width="900" alt="Left: the altitude unit cut in the middle, with numbers. Right: A, the wheel is loose; B, the springs touch; C, the clip has turned by half a turn more">
+
+1 yoke · 2 needle bearings · 3 three springs, drawn much thicker on the right · 4 thin nut · 5 wheel · 6 threaded rod · 7 clip, your spanner for this step
+
+1. **A. Feel the play.** Two fingers on the wheel: it moves up and down a little in the yoke. The springs do not press yet.
+2. **Fit the clip,** from the side, over the hub of the wheel. Its slot takes two flats of the thin nut: turn the nut a little if it does not go in.
+3. **B. Find the contact.** Hold the wheel with one hand. With the other, turn the clip anticlockwise, seen from above, in small steps. After each step, try the wheel again. It does not move up and down any more? This is the contact, after less than one turn.
+4. **Mark it:** one line of paint on the clip, one on the wheel, face to face.
+5. **C. Half a turn more,** the same way. The two lines are now opposite each other. It gets firm under the fingers: this is right.
+6. **Lock it.** The two holes of the clip must face the two threads of the hub. If they do not, take the clip out and put it back on the two flats of the nut where its holes come closest. Then turn it by the little that is missing, forward or back. Two screws, lightly.
 
 *Screws: 2 × M4 × 10 button: lightly, no threadlocker.*
 
 *Tools: hex key 2.5 mm, paint pen.*
 
-**Check:** From the first touch to the last setting, 2½ to 3½ flats are good. The wheel turns on the rod as before.
+**Check:** Half a turn is 3 flats of the nut. Between 2½ and 3½ flats after the contact, it is right. The wheel turns on the rod without a hard spot, and does not move up and down.
+
+| If… | Then |
+|---|---|
+| the wheel still moves up and down | the springs do not touch: go on with B |
+| the clip stops hard before the half turn | two springs lie the same way: take them out, right way up, upside down, right way up |
+| you no longer know where the contact was | turn the clip back until the wheel is loose, and start again at B |
+| there is play one day | telescope and hood off, start again at A. The clip and its two screws are reached from the south |
 
 > [!WARNING]
-> If the nut can turn against the wheel, the springs are wrong: start again.
+> The nut must never turn against the wheel afterwards: the clip and its two screws see to that. Without the clip, the setting is lost at the first turns.
 
 ### 9. The yoke between the cheeks
 
@@ -442,7 +460,7 @@ The motors come a little lower than the tripod plate: work with the south side o
 
 *Tools: hex key 2 mm.*
 
-**Check:** At the north, the wall with the name HEMY is level with the edge of the plate. If not, turn the plate by half a turn.
+**Check:** On the north side, the wall with the name HEMY stands 15 mm beyond the edge of the plate. If not, turn the plate by half a turn.
 
 > [!WARNING]
 > Do this now: once the spacers are in, no key reaches these two screws.
@@ -455,7 +473,7 @@ The motors come a little lower than the tripod plate: work with the south side o
 |---|---|---|---|
 | **+** | Riser unit (already assembled) | | 1 |
 | **1** | Washer M6, 12 × 1.2 | PL-H11 | 4 |
-| **2** | Hexagon spacer M6 × 35 | PL-K28 | 4 |
+| **2** | Hexagon spacer M6 × 30 | PL-K28 | 4 |
 | **3** | Low head screw M6 × 12 | PL-H06 | 4 |
 
 1. Lay the base on its back, on something soft. A washer on the stud of each spacer, then screw it into the tripod plate.
@@ -537,7 +555,7 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 | **+** | Drawer (already assembled) | | 1 |
 | **1** | Button screw M3 × 6 | PL-E10 | 1 |
 
-1. Main switch OFF. From the south, slide the drawer into its cover, cables toward you.
+1. Main switch OFF. Latitude above 52°? Turn the altitude down to 52° or less first: the motor is in the way. From the south, slide the drawer into its cover, cables toward you.
 2. One screw on the west side: it finds its nut in the drawer.
 3. Plug the lead of each motor in.
 4. Mount switched off: both wheels and DEC by hand, over the whole range.
@@ -549,7 +567,7 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 **Check:** No lead pulls, none comes near a belt or a wheel.
 
 > [!WARNING]
-> To take the board out later: main switch OFF. HEMY v2.1: cut the tie of the mount cable. Motor hood off, unplug both motors, one screw, and the drawer comes out; it stays on the cable of the mount. Thread a new tie before the hood goes back.
+> To take the board out later: main switch OFF, altitude at 52° or less. HEMY v2.1: cut the tie of the mount cable. Motor hood off, unplug both motors, one screw, and the drawer comes out; it stays on the cable of the mount. Thread a new tie before the hood goes back.
 
 ### 21. The hood over the motors
 
@@ -583,7 +601,7 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 | Springs | How they lie | From the first touch |
 |---|---|---|
 | Hold-down screws, 3 on each | turned over each time, the first one large edge down | 4 flats of the head: 2/3 of a turn |
-| Altitude wheel, 3 | turned over each time, small edge on the thin nut | 3 flats: 1/2 turn |
+| Altitude wheel, 3 | right way up, upside down, right way up: [step 8](#8-take-out-the-play-in-altitude) | half a turn after the contact |
 | Azimuth screw, 2 | one against the other, small edges outside | 1/4 turn |
 
 **Belts.** Altitude: the two 5 mm spacers set it; under a finger it gives about 1 mm. Azimuth: with its four screws loose, pull the motor to the south with 2.5 kg on the luggage scale, then tighten.

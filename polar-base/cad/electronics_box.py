@@ -9,7 +9,7 @@ sizes marked [M] and [H] on yours before you print.
 
 Idea:    the box lies under the base, between its four columns, on the riser plate PL-B08. Nothing of it hangs below the top of the tripod.
          The cover stays there: two screws M3 hold it on the riser plate. The drawer carries the board, the switch and the three cables. It slides out to
-         the south, under the motors, with its cables: one screw M3 on the west side holds it.
+         the south, under the motors, with its cables, up to 52 deg of latitude: one screw M3 on the west side holds it.
          It does not turn with the base. The leads of the motors bend a little, by 10 mm.
 
 Frame:   as printed for the drawer. x along the board, 0 at its USB end; y across it, 0 at the edge of the pin rows; z up from the riser plate.
@@ -68,12 +68,14 @@ ZI1, T_ROOF = 22.2, 1.6                                        # under side of t
 YC0, YC1 = YI0 - W_D - PLAY, YI1 + W_D + PLAY                  # inside of the cover
 XC0, W_N = XI0 - W_S, 2.4                                      # its south end; north wall
 XC1 = XI1 + PLAY
+NORTH = 15.0                                                   # the box stands so far beyond the north edge of the plates: its south end then clears the altitude motor
+LAT_OUT, OFF = 52.0, ("PL-P19", "PL-K29", "PL-K30", "PL-K31")   # the drawer slides out under the motors up to this latitude, with the hood and its screws off
 LIP, LIP_T = 1.4, 1.6                                          # south of the riser plate the walls go under the drawer and carry it
 TAB = (18.0, 15.0, 3.0)                                        # the two feet: along the box, across, and high at their outer edge
 NAME = (12.0, 11.0)                                            # the name on the north wall: height of its middle, size
 
 # ---------------------------------------------------------------- its place on the base
-X0, Y0 = (YC0 + YC1) / 2, p.Y_N - XC1 - W_N                    # the cover is in the middle of the base and ends level with the plates on the north side
+X0, Y0 = (YC0 + YC1) / 2, p.Y_N + NORTH - XC1 - W_N            # the cover is in the middle of the base
 X_EDGE = p.Y_EAR - Y0 - 0.4                                    # south edge of the riser plate in the frame of the box, less a little
 X_TAB = p.B08_M3[0][1] - Y0                                    # its two feet stand on the threads M3 of the riser plate
 
@@ -133,11 +135,11 @@ def cover_in_place():
         b += cb.along_x(foot, X_TAB - l / 2, X_TAB + l / 2)
         yy = X0 + s * p.B08_M3[0][0]
         b -= cyl(3.4, X_TAB, yy, -1, 99) + cyl(6.6, X_TAB, yy, h, 99)
-    for i in range(6):                                          # air: out above the heat sink, under the middle of PL-B01, where no rain falls in
-        x = 63.0 + 5 * i
+    for i in range(5):                                          # air: out near the heat sink, under PL-B01 and between its openings, where no rain falls in
+        x = 9.1 - Y0 + 5 * i
         b -= rounded(x - 1.25, x + 1.25, X0 - 9, X0 + 9, ZI1 - 1, top + 1, 1.2)
-    for i in range(4):                                          # in: low in both sides
-        x = 77.0 + 4.5 * i
+    for i in range(4):                                          # in: low in both sides, under PL-B01 too
+        x = 18.1 - Y0 + 4.5 * i
         b -= block(x - 1.25, x + 1.25, a0 - 1, a1 + 1, 2.5, 11.0) & (block(-99, 199, a0 - 1, YC0 + 0.1, 0, 99) + block(-99, 199, YC1 - 0.1, a1 + 1, 0, 99))
     b -= cyl_y(3.4, X_LOCK, Z_LOCK, YC1 - 1, a1 + 1)
     b -= bd.extrude(bd.Plane(origin=(XC1 + W_N, X0, NAME[0]), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * cb.spaced("HEMY", NAME[1], 1.8), -0.8)
@@ -252,11 +254,12 @@ def alone():
 
 
 def on_base(lat, az, rod=None):
+    import hood
     import model as m
     import motors as k
     m.TEETH = False
     mine = assembly(lat, az)
-    base = m.assembly(lat, az, mount=True, rod=rod or p.rod_length(lat)) + k.assembly(lat, az)
+    base = m.assembly(lat, az, mount=True, rod=rod or p.rod_length(lat)) + k.assembly(lat, az) + hood.assembly(lat, az)
     print(f"lat {lat:g} az {az:g}")
     bad, near = [], []
     for s, _ in mine:
@@ -269,11 +272,11 @@ def on_base(lat, az, rod=None):
                 near.append((round(s.distance_to(q), 1), s.label, q.label))
     check("overlaps with the base and both motors", not bad, str(bad or "none"))
     check("nearest parts", min(near)[0] >= 0.8, str(sorted(near)[:3]))
-    # the drawer on its way out to the south, with everything on it, up to 130 mm
+    # the drawer on its way out to the south, with everything on it, up to 130 mm. The hood is off by then, and the leads of the motors are unplugged
     load = [place() * q for q, n in bought() if not n.startswith("screw")] + [place() * p18()]
     top = max(s.bounding_box().max.Z for s in load)
-    low = min((q.bounding_box().min.Z, q.label) for q, g in base if g != "fixed" and q.bounding_box().min.Y < Y0 + XC0 + 20)
-    check("way out of the drawer, under the motors", low[0] - top >= 0.8, f"{low[0] - top:.1f} mm under {low[1]}")
+    low = min((q.bounding_box().min.Z, q.label) for q, g in base if g != "fixed" and not q.label.startswith(OFF) and q.bounding_box().min.Y < Y0 + XC0 + 20)
+    check(f"way out of the drawer, under the motors, up to {LAT_OUT:g} deg", low[0] - top >= 0.8 or lat > LAT_OUT, f"{low[0] - top:.1f} mm under {low[1]}" + ("" if lat <= LAT_OUT else ". Turn the altitude down first"))
     under = min(s.bounding_box().min.Z for s in load + [q for q, _ in mine])
     check("above the top of the tripod, ties included", under - p.Z_HEAD >= 3, f"{under - p.Z_HEAD:.1f} mm")
 

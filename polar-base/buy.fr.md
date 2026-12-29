@@ -11,13 +11,13 @@ D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteu
 | 1 | AliExpress | molettes dentées, moteurs, carte | [4 lignes](#aliexpress), 8 EUR | [7 lignes](#aliexpress-moteurs), 31 EUR et 12 USD |
 | 2 | DigiKey | interrupteur, câble | - | [2 lignes](#digikey), 8 EUR |
 | 3 | LCSC, du groupe JLC | petits connecteurs | - | [4 lignes](#lcsc), 4 USD |
-| 4 | Bricovis | vis, ressorts, rondelles | [21 lignes](#bricovis), 29 EUR | [11 lignes](#bricovis-moteurs), 13 EUR |
+| 4 | Bricovis | vis, ressorts, rondelles | [21 lignes](#bricovis), 29 EUR | [11 lignes](#bricovis-moteurs), 12 EUR |
 | 5 | Vis Express | deux pièces de classe supérieure, tarauds | [4 lignes](#vis-express), 12 EUR | - |
 | 6 | 123roulement | butées, roulement, bagues | [9 lignes](#123roulement), 39 EUR | - |
 | 7 | Près de chez vous | feuille de cuisson, graisse | [3 lignes](#près-de-chez-vous) | [2 lignes](#près-de-chez-vous-moteurs) |
 | 8, en dernier | JLCCNC et JLC3DP | pièces en métal et imprimées | [7 en métal](#jlc-en-dernier--métal-et-impression), 176 EUR, 2 imprimées | [2 en métal](#jlc-moteurs), 3 imprimées, sans prix |
 
-**Environ 264 EUR pour la base à la main, 68 de plus avec les moteurs** (1 USD compté pour 1 EUR). En plus : port, douane, TVA chez DigiKey, LCSC et JLC, lignes sans prix. Hors de l'UE, comptez [5 EUR de droits et de frais](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) par sorte de marchandise (lu le 26 décembre 2026).
+**Environ 264 EUR pour la base à la main, 67 de plus avec les moteurs** (1 USD compté pour 1 EUR). En plus : port, douane, TVA chez DigiKey, LCSC et JLC, lignes sans prix. Hors de l'UE, comptez [5 EUR de droits et de frais](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) par sorte de marchandise (lu le 26 décembre 2026).
 
 **Prix lus le 29 décembre 2026 ;** toute autre date est à côté du prix. « Dès » : prix le plus bas de l'annonce. « Environ » : vu dans un résultat de recherche. [Liste pour un tableur](downloads/HEMY-Polar-Base_4-shopping-list.csv?raw=true) (en anglais).
 
@@ -40,7 +40,7 @@ Chaque numéro et sa place : [liste des pièces](cad/PARTS.md) (en anglais). Cot
 | DigiKey, pour la base seule | 18 EUR de port sous 50 EUR (vu dans un résultat de recherche) | Prenez les mêmes cotes près de chez vous : [interrupteur](#mesurer-les-pièces-du-commerce) pour 3 A sous 12 V, câble 4 × 0,25 mm², Ø 5 au plus |
 | Vis de pivot PL-H44 | Le nom dit 10 × 12, M8. Le tableau du vendeur dit autre chose | Mesurez-les. Autre source : [AliExpress](https://www.aliexpress.com/item/1005012680441481.html), 2,79 EUR les deux (27 déc.) |
 | Entretoises PL-K25, PL-K18 | Aucun vendeur trouvé en longueur 5 et 3 | Notre proposition : des empilages de rondelles de réglage, cinq et trois de 1 mm |
-| Les quatre entretoises PL-K28 | Elles portent tout : les quatre doivent être égales à 0,05 près | Prenez-les dans le même sachet et mesurez. Autre source : [Vis Express](https://www.vis-express.fr/entretoise-hexagonal-male-femelle/4437-2391334-entretoise-hexagonal-male-femelle-m6-10-10x35-filetee-sur-10-acier-zingue.html), 5,10 EUR pièce |
+| Les quatre entretoises PL-K28 | Elles portent tout : les quatre doivent être égales à 0,05 près | Prenez-les dans le même sachet et mesurez. Plus de 30 en stock ? Quatre de 35 vont aussi, la base est juste 5 mm plus haute : Bricovis ENTH06/035MFZN, ou [Vis Express](https://www.vis-express.fr/entretoise-hexagonal-male-femelle/4437-2391334-entretoise-hexagonal-male-femelle-m6-10-10x35-filetee-sur-10-acier-zingue.html), 5,10 EUR pièce |
 | Taraudage 3/8-16 UNC de PL-B01 et PL-B08 | JLCCNC ne le cite pas sur sa page | La remarque le demande. S'il manque, taraudez chez vous : le trou est au bon diamètre |
 | Vis de votre trépied | Elles dépendent de sa tête | Une vis 3/8", ou trois M6 qui entrent de 6 à 9 dans la plaque du bas, **jamais plus** |
 
@@ -210,7 +210,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 ### Bricovis, moteurs
 
 <details>
-<summary><b>Petites vis, entretoises, rondelles de réglage et colliers : 11 lignes, 13 EUR</b></summary>
+<summary><b>Petites vis, entretoises, rondelles de réglage et colliers : 11 lignes, 12 EUR</b></summary>
 
 | Réf. | Acheter | Besoin | Quoi | Choix exact | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
@@ -218,7 +218,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 | PL-K22 | 2 | 2 | Vis BHC M5 × 16 | ISO 7380 | 0,288 EUR | [TBHC05/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-K07, PL-E08, PL-K29 | 21 | 8 | Vis BHC M3 × 8 · **M** | ISO 7380. Moteur d'azimut 4, capot électronique 2, capot des moteurs 2 | 0,044 EUR | [TBHC03/008A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-K30 | 1 | 1 | Vis BHC M4 × 10, pour le capot | ISO 7380 | 0,233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-K28 | 4 | 4 | Entretoise hexagonale M6 × **35**, mâle-femelle | acier zingué, 10 sur plats, goujon de 10 | 1,42 EUR | [ENTH06/035MFZN](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-acier-zingue-entmzn/) |
+| PL-K28 | 4 | 4 | Entretoise hexagonale M6 × **30**, mâle-femelle | acier zingué, 10 sur plats, goujon de 10 | 1,22 EUR | [ENTH06/030MFZN](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-acier-zingue-entmzn/) |
 | PL-E11 | 1 | 1 | Écrou H M3 | DIN 934 | 0,107 EUR | [ECRHU03A2](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
 | - | 3 | 3 | Vis pour plastique 3 × **6**, pour la carte | WN 1412, jamais plus longue | 0,464 EUR | [PLATCBH03/006ZN](https://www.bricovis.fr/produit-plastite-tcb-phillips-wn-1412-acier-zingue-blanc-pttcbzn/) |
 | PL-K27 | 21 | 4 | Petite rondelle M5, Ø **9**, épaisseur 1 | DIN 433 | 0,012 EUR | [RON05.3/09/01A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
@@ -267,7 +267,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 | PL-H05, PL-H06 | têtes 8,5 × 5 et 10 × 4 | Une tête plus large n'entre pas |
 | PL-H04, PL-H11 | épaisseur 1,2 | 1,6, comme en DIN : imprimez la douille PL-P05 plus courte de 0,4 |
 | PL-K01 | corps de 40 de long au plus, arbre de 24 de long avec un méplat de 15 | Écrivez-nous |
-| PL-K28 | longueur 35, **les quatre égales à 0,05 près,** goujon de 10 au plus | Frottez la plus longue sur un abrasif posé sur une vitre |
+| PL-K28 | longueur 30, **les quatre égales à 0,05 près,** goujon de 10 au plus | Frottez la plus longue sur un abrasif posé sur une vitre |
 | PL-K21 | du centre du moteur à la face du pied 21,25, de la face du moteur aux vis du pied 9 | Changez l'empilage PL-K25 : c'est la courroie qui décide. Plus de 1 mm : écrivez-nous |
 | PL-E02 | canon M6, corps 18 × 13 × 8 au plus, cosses comprises | Écrivez-nous avant d'imprimer le tiroir |
 

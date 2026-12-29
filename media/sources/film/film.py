@@ -6,7 +6,7 @@ ROOT=os.environ.get('ROOT','HEMY_WORK/'); D=ROOT+'film2/'; sys.path.insert(0,D)
 _s=open(ROOT+'scope/hero.py').read(); _s=_s[:_s.index("for a in sys.argv[sys.argv.index('--')+1:]")]; _i=_s.index("    # stars, more of them"); _j=_s.index("GLOW,MILKY,SKY="); _b=_s[_i:_j]; _b=_b.replace('L.new(g,mw','L.new(g2,mw').replace('L.new(g,mp','L.new(g2,mp').replace('L.new(g,ns','L.new(g2,ns'); _s=_s[:_i]+"    rt=N.new('ShaderNodeVectorRotate'); rt.name='skyrot'; L.new(g,rt.inputs['Vector']); g2=rt.outputs[0]\n"+_b+_s[_j:]; exec(compile(_s,'hero','exec'))
 import mech_run as MK; p_=MK.p
 zb=np.load(D+'base.npz'); z=np.load(ROOT+'repo/mesh/mount.npz'); CAB=json.load(open(D+'cables-v2.1.json')); NW={c['label']:len(c['wires']) for c in CAB}; GRP=json.load(open(D+'groups.json'))
-TM=json.load(open(D+os.environ.get('TIMES','times.json'))); FPS=24; STEP=int(os.environ.get('STEP',1)); W_,H_=1280,720; UZ=-46.3
+TM=json.load(open(D+os.environ.get('TIMES','times.json'))); FPS=24; STEP=int(os.environ.get('STEP',1)); W_,H_=1280,720; UZ=-41.3
 _r=open(ROOT+'repo/pic/rp.py').read(); a_=_r.index("WHEEL=("); b_=_r.index("DROP='Box:"); exec(compile(_r[a_:b_],'paint','exec'))
 S01=lambda x:max(0.,min(1.,x)); ease=lambda x:(lambda u:u*u*(3-2*u))(S01(x)); mix=lambda a,b,u:a+(b-a)*u
 MX=lambda a:Matrix([list(map(float,r)) for r in a])

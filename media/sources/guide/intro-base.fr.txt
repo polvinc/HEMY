@@ -40,7 +40,7 @@ Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, une douille de 13 
 | Rondelles ressorts | Comment les poser | À partir du contact |
 |---|---|---|
 | Vis de maintien, 3 sur chacune | tête-bêche, la première grand bord en bas | 4 pans de la tête : 2/3 de tour |
-| Molette d'altitude, 3 | tête-bêche, petit bord sur l'écrou bas | 3 pans : 1/2 tour |
+| Molette d'altitude, 3 | endroit, envers, endroit : [étape 8](#8-supprimer-le-jeu-en-altitude) | un demi-tour après le contact |
 | Vis d'azimut, 2 | opposées, petits bords dehors | 1/4 de tour |
 
 **Courroies.** Altitude : les deux entretoises de 5 mm la règlent ; sous le doigt, elle cède d'environ 1 mm. Azimut : ses quatre vis desserrées, tirez le moteur vers le sud avec 2,5 kg au peson, puis serrez.

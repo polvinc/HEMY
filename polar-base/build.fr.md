@@ -211,43 +211,61 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | **6** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
 | **7** | Écrou-frein M6 | PL-H16 | 1 |
 
-1. Étrier, côté épais en bas. Tige graissée par le haut.
-2. Sur son bout : butée à aiguilles, trois rondelles ressorts tête-bêche, écrou bas à ras du bout. Tenez-les en haut.
-3. Par le côté : butée du bas, puis molette, moyeu en haut, avec sa courroie.
-4. Tournez molette et écrou ensemble, antihoraire vu de dessus : 10 mm de tige sortent. Écrou de butée.
+1. Étrier, côté épais en bas. Tige graissée par le haut : la barre reste au-dessus.
+2. Sur son bout, dans la fenêtre, dans cet ordre : une butée à aiguilles graissée (rondelle, cage, rondelle), puis les trois rondelles ressorts. **Une rondelle ressort est une petite soucoupe, trou en bas : posez la première à l’endroit, la deuxième à l’envers, la troisième à l’endroit.**
+3. Vissez l’écrou bas jusqu’à ce que le bout de la tige arrive à ras de sa face du dessous. Tenez le tout poussé contre le haut de la fenêtre.
+4. Par le côté : l’autre butée à aiguilles, graissée aussi, puis la molette, moyeu en haut, avec sa courroie, juste sous la tige.
+5. Tournez la molette et l’écrou **ensemble,** sens antihoraire vu de dessus, jusqu’à ce que 10 mm de tige sortent en bas. Le clip PL-P04 de l’étape 8 peut les tenir ensemble.
+6. L’écrou de butée au bout.
 
 *Vis : 1 × Écrou-frein M6, de butée : jusqu’à voir le bout de la tige.*
 
 *Outils : clé plate de 10.*
 
-**Vérifiez :** Rondelles ressorts : petit bord sur l’écrou bas. Les deux butées graissées, chacune entre ses deux rondelles. La molette n’entre pas ? La tige dépasse sous l’écrou bas : il n’y a que 0,8 mm de libre.
+**Vérifiez :** La troisième rondelle ressort touche l’écrou par son trou, pas par son bord. La molette n’entre pas ? La tige dépasse sous l’écrou bas : il n’y a que 0,8 mm de libre.
 
 > [!WARNING]
 > Des moteurs, maintenant ou un jour ? La courroie se met ici : après, il faut ressortir l’étrier. Jamais de moteur : ne la mettez pas.
 
-### 8. Régler les ressorts, les bloquer avec le clip
+### 8. Supprimer le jeu en altitude
 
-<img src="build/08.jpg" width="760" alt="Étape 8 : Régler les ressorts, les bloquer avec le clip">
+<img src="build/08.jpg" width="760" alt="Étape 8 : Supprimer le jeu en altitude">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Clip d’écrou, imprimé | PL-P04 | 1 |
 | **2** | Vis à tête bombée M4 × 10 | PL-H48 | 2 |
 
-1. Le clip sert de clé : sur le moyeu et l’écrou bas, fente sur deux pans.
-2. Tenez la molette, tournez le clip, sens antihoraire vu de dessus, jusqu’au contact. Un point sur l’écrou, un sur la molette.
-3. 3 pans de plus.
-4. Trous décalés des taraudages du moyeu ? Clip sur les pans les plus proches, puis ajustez.
-5. Deux vis, à peine serrées.
+**À quoi ça sert.** Un filetage a toujours un peu de jeu : quand on change de sens, la molette tourne d’abord dans le vide. Ici, trois rondelles ressorts poussent sans arrêt l’écrou bas vers le bas, et avec lui la tige et la molette. Le filet appuie toujours du même côté : il n’y a plus de jeu.
+
+**Qui porte quoi.** Le télescope repose sur la molette, par 17 mm de filet. L’écrou bas ne retient que les ressorts, environ 500 N : le poids de 50 kg. Son filet peut en supporter six fois plus (calculé).
+
+<img src="pictures/altitude-springs.png" width="900" alt="À gauche : l’ensemble altitude coupé par le milieu, avec des numéros. À droite : A, la molette est libre ; B, les ressorts touchent ; C, le clip a tourné d’un demi-tour de plus">
+
+1 étrier · 2 butées à aiguilles · 3 les trois rondelles ressorts, dessinées bien plus épaisses à droite · 4 écrou bas · 5 molette · 6 tige filetée · 7 clip, votre clé pour cette étape
+
+1. **A. Sentez le jeu.** Deux doigts sur la molette : elle monte et descend un peu dans l’étrier. Les ressorts ne touchent pas encore.
+2. **Mettez le clip,** par le côté, sur le moyeu de la molette. Sa fente prend deux pans de l’écrou bas : tournez un peu l’écrou s’il n’entre pas.
+3. **B. Trouvez le contact.** Une main tient la molette. L’autre tourne le clip, sens antihoraire vu de dessus, par petits coups. Après chaque coup, essayez encore la molette. Elle ne monte plus et ne descend plus ? C’est le contact, en moins d’un tour.
+4. **Marquez-le :** un trait de peinture sur le clip, un sur la molette, face à face.
+5. **C. Un demi-tour de plus,** dans le même sens. Les deux traits sont maintenant à l’opposé l’un de l’autre. Ça devient ferme sous les doigts : c’est normal.
+6. **Bloquez.** Les deux trous du clip doivent tomber en face des deux taraudages du moyeu. Sinon, sortez le clip et remettez-le sur les deux pans de l’écrou où ses trous tombent le plus près. Puis tournez du peu qui manque, en avant ou en arrière. Deux vis, à peine serrées.
 
 *Vis : 2 × M4 × 10 bombée : à peine, sans frein-filet.*
 
 *Outils : clé Allen de 2,5, marqueur peinture.*
 
-**Vérifiez :** Du contact au réglage final, de 2½ à 3½ pans, c’est bon. La molette tourne sur la tige comme avant.
+**Vérifiez :** Un demi-tour, c’est 3 pans de l’écrou. Entre 2½ et 3½ pans après le contact, c’est bon. La molette tourne sur la tige sans point dur, et ne monte ni ne descend.
+
+| Si… | Alors |
+|---|---|
+| la molette monte et descend encore | les ressorts ne touchent pas : continuez B |
+| le clip bloque net avant le demi-tour | deux rondelles ressorts sont dans le même sens : ressortez-les, endroit, envers, endroit |
+| vous ne savez plus où était le contact | revenez en arrière avec le clip jusqu’à ce que la molette soit libre, et reprenez à B |
+| du jeu revient un jour | télescope et capot déposés, reprenez à A. Le clip et ses deux vis s’atteignent par le sud |
 
 > [!WARNING]
-> Si l’écrou tourne par rapport à la molette, le réglage est perdu : recommencez.
+> Ensuite, l’écrou ne doit plus jamais tourner par rapport à la molette : le clip et ses deux vis y veillent. Sans le clip, le réglage se perd dès les premiers tours.
 
 ### 9. L’étrier entre les joues
 
@@ -442,7 +460,7 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 
 *Outils : clé Allen de 2.*
 
-**Vérifiez :** Au nord, la paroi qui porte le nom HEMY affleure le bord de la plaque. Sinon, tournez la plaque d’un demi-tour.
+**Vérifiez :** Au nord, la paroi qui porte le nom HEMY dépasse de 15 mm le bord de la plaque. Sinon, tournez la plaque d’un demi-tour.
 
 > [!WARNING]
 > À faire maintenant : une fois les entretoises en place, aucune clé n’atteint ces deux vis.
@@ -455,7 +473,7 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 |---|---|---|---|
 | **+** | Plaque rehausse avec son capot (assemblage déjà fait) | | 1 |
 | **1** | Rondelle M6, 12 × 1,2 | PL-H11 | 4 |
-| **2** | Entretoise hexagonale M6 × 35 | PL-K28 | 4 |
+| **2** | Entretoise hexagonale M6 × 30 | PL-K28 | 4 |
 | **3** | Vis à tête basse M6 × 12 | PL-H06 | 4 |
 
 1. Couchez la base sur le dos, sur du mou. Une rondelle sur le goujon de chaque entretoise, puis vissez-la dans la plaque de trépied.
@@ -537,7 +555,7 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 | **+** | Tiroir garni (assemblage déjà fait) | | 1 |
 | **1** | Vis à tête bombée M3 × 6 | PL-E10 | 1 |
 
-1. Interrupteur sur OFF. Par le sud, glissez le tiroir dans son capot, câbles vers vous.
+1. Interrupteur sur OFF. Latitude au-dessus de 52° ? Descendez d’abord l’altitude à 52° ou moins : le moteur gêne. Par le sud, glissez le tiroir dans son capot, câbles vers vous.
 2. Une vis côté ouest : elle trouve son écrou dans le tiroir.
 3. Branchez le câble de chaque moteur.
 4. Monture éteinte : les deux molettes et DEC à la main, sur toute la course.
@@ -549,7 +567,7 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 **Vérifiez :** Aucun câble ne tire, ni ne s’approche d’une courroie ou d’une molette.
 
 > [!WARNING]
-> Pour ressortir la carte un jour : interrupteur sur OFF. HEMY v2.1 : coupez le collier du câble de la monture. Capot des moteurs déposé, moteurs débranchés, une vis, et le tiroir sort ; il reste au bout du câble de la monture. Passez un collier neuf avant de remettre le capot.
+> Pour ressortir la carte un jour : interrupteur sur OFF, altitude à 52° ou moins. HEMY v2.1 : coupez le collier du câble de la monture. Capot des moteurs déposé, moteurs débranchés, une vis, et le tiroir sort ; il reste au bout du câble de la monture. Passez un collier neuf avant de remettre le capot.
 
 ### 21. Le capot sur les moteurs
 
@@ -583,7 +601,7 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 | Rondelles ressorts | Comment les poser | À partir du contact |
 |---|---|---|
 | Vis de maintien, 3 sur chacune | tête-bêche, la première grand bord en bas | 4 pans de la tête : 2/3 de tour |
-| Molette d'altitude, 3 | tête-bêche, petit bord sur l'écrou bas | 3 pans : 1/2 tour |
+| Molette d'altitude, 3 | endroit, envers, endroit : [étape 8](#8-supprimer-le-jeu-en-altitude) | un demi-tour après le contact |
 | Vis d'azimut, 2 | opposées, petits bords dehors | 1/4 de tour |
 
 **Courroies.** Altitude : les deux entretoises de 5 mm la règlent ; sous le doigt, elle cède d'environ 1 mm. Azimut : ses quatre vis desserrées, tirez le moteur vers le sud avec 2,5 kg au peson, puis serrez.

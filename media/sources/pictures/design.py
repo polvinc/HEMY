@@ -2,7 +2,7 @@
 import sys,os,collections
 SC='HEMY_WORK/'; ME=SC+'six2/'
 _s=open(SC+'scope/hero.py').read(); _s=_s[:_s.index("for a in sys.argv[sys.argv.index('--')+1:]")]; exec(compile(_s,'hero','exec'))
-OUT=ME+'out/'; UP=46.2
+OUT=ME+'out/'; UP=41.2
 z=np.load(ME+'mesh/mount.npz'); zb=np.load(ME+'mesh/base.npz'); CAB=json.load(open('HEMY_REPO/freecad/tools/json/cables-v2.1.json')); NW={c['label']:len(c['wires']) for c in CAB}
 # which axis a part turns with, by its name
 _v=collections.defaultdict(collections.Counter)

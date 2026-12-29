@@ -15,7 +15,7 @@ def paintb(n,s,c):
     if re.search('ERB',n) and c[0]<.3: return PCB
     if re.search('^Lead of|^Cable of the Polar|Box: .*lead',n): return ('lead black',(.05,.05,.055),0.,.5)
     return _pb(n,s,c)
-DROP='Box: (tie|bent|screw|link|motor plug|green)'; HOOD='|PL-P19|PL-K29|PL-K30|PL-K31'; ZT=UPZ=-46.3          # under side of the riser plate = top of the tripod
+DROP='Box: (tie|bent|screw|link|motor plug|green)'; HOOD='|PL-P19|PL-K29|PL-K30|PL-K31'; ZT=UPZ=-41.3          # under side of the riser plate = top of the tripod
 def base_only(w,h,sel=lambda n:not re.search(DROP,n),move=lambda n:None,exp=.2):
     r0=studio(w,h,sky=.3); sc=bpy.context.scene; sc.render.film_transparent=False; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=exp; sc.cycles.max_bounces=6; world('studio')
     for n,me in parts(zb,paintb,sel): d=move(n); put(me,r0,T(*d) if d else None,n)
@@ -52,9 +52,9 @@ def lamps(at,az,p=1.):
     light('AREA',q(.7,520,520),420,230*p,at=at); light('AREA',q(-1.0,620,260),500,120*p,(.93,.96,1),at=at); light('AREA',q(2.6,500,420),380,120*p,at=at)
 def overview():
     r=light_base(1250,1150,see=True); at=(-6,-18,10); lamps(at,-128); camera(at,-128,22,1100,lens=124); ground(ZT)
-    shoot('overview~a',dict(azwheel=pixel((-60,-38,20)),altwheel=pixel((-8,-52,47)),altmotor=pixel((18,-122,14)),azmotor=pixel((-22,-108,27)),box=pixel((-32,-90,-25)),riser=pixel((-45,-10,-41)),cheek=pixel((-40,20,38)),plate7=pixel((-49,-60,40)),yoke=pixel((-32,-62,62)),bar=pixel((0,-28,99)),usb=pixel((20,-90,-28))))
+    shoot('overview~a',dict(azwheel=pixel((-60,-38,20)),altwheel=pixel((-8,-52,47)),altmotor=pixel((18,-122,14)),azmotor=pixel((-22,-108,27)),box=pixel((-32,-75,-20)),riser=pixel((-45,-10,-36)),cheek=pixel((-40,20,38)),plate7=pixel((-49,-60,40)),yoke=pixel((-32,-62,62)),bar=pixel((0,-28,99)),usb=pixel((20,-75,-23))))
     r=light_base(1250,1150); at=(-6,-14,16); lamps(at,128); camera(at,128,24,1100,lens=122); ground(ZT)
-    shoot('overview~b',dict(tilt=pixel((5,18,72)),tripod=pixel((40,38,3)),azplate=pixel((-30,33,14)),springs=pixel((0,28,24)),cheek=pixel((-40,30,30)),hood=pixel((-76,-80,40)),column=pixel((-40,27,-20))))
+    shoot('overview~b',dict(tilt=pixel((5,18,72)),tripod=pixel((40,38,3)),azplate=pixel((-30,33,14)),springs=pixel((0,28,24)),cheek=pixel((-40,30,30)),hood=pixel((-76,-80,40)),column=pixel((-40,27,-16))))
 def motions():
     for nm,src in (('30','b30.npz'),('48',None),('60','b60.npz')):
         f=src and 'HEMY_WORK/pic/'+src

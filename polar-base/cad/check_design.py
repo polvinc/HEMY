@@ -141,6 +141,8 @@ if __name__ == "__main__":
         ok(f"column at ({x:g}, {y:g}): the washer lies inside the outline of the plate, mm", out - 6.0, 1.0)
     ok("screw M3 x 8 of the box in the riser plate, mm", 8 - 3.0, 4.0)
     ok("... and it does not come out below, mm", p.T_B08 - 5.0, 1.0)
+    # the thin nut of the altitude springs
+    ok("thin nut PL-H21: force that shears its thread / force of the springs", c.thin_nut() / c.preload(), 3.0)
     # altitude pivot
     ok("pivot: thread M8 in the tilt plate below the shoulder screw, mm", p.H_PIV - p.PIV["b"], 3.0)
     ok("pivot: metal of the cheek round the bush, mm", p.R_P - (p.PIV["bush"] + p.FIT) / 2, 2.0)

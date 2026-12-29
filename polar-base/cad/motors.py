@@ -215,7 +215,7 @@ def assembly(lat=48.0, az=0.0):
     t = lambda s, name, col: add(s, name, col, "fixed")            # below the base: does not turn
     t(b08(), "PL-B08 Riser plate", "#8fb0d6")
     for i, (x, y) in enumerate(p.COL):
-        t(bd.Pos(x, y, 0) * spacer(), f"PL-K28 Hexagon spacer M6 x 35 column {i + 1}", ST)
+        t(bd.Pos(x, y, 0) * spacer(), f"PL-K28 Hexagon spacer M6 x 30 column {i + 1}", ST)
         t(bd.Pos(x, y, 0) * m.ring(12, 6.4, -p.H_WASH, 0), f"PL-H11 Washer M6 column {i + 1}", ST)
         t(bd.Pos(x, y, p.Z_HEAD + p.C_B08) * bd.Rot(180, 0, 0) * m.lowhead(6, p.L_FOOT, 10, 4), f"PL-H06 Low head screw M6 x 12 column {i + 1}", ST)
     t = lambda s, name, col: add(S * s, name, col, "alt")

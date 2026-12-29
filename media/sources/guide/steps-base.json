@@ -996,16 +996,20 @@
    },
    "do": {
     "en": [
-     "Yoke, thick side down. Greased rod in from the top.",
-     "On its tip: needle bearing, three springs, each turned over, thin nut, flush with the end. Hold them up.",
-     "From the side: lower needle bearing, then the wheel, hub up, in its belt.",
-     "Turn wheel and nut together, anticlockwise from above: 10 mm of rod come out below. Stop nut."
+     "Yoke, thick side down. Greased rod in from the top: the bar stays above.",
+     "On its tip, inside the window, in this order: a greased needle bearing (washer, cage, washer), then the three springs. **A spring is a tiny saucer, hole at the bottom: put the first one the right way up, the second upside down, the third the right way up.**",
+     "Screw on the thin nut until the tip of the rod is level with its lower face. Hold everything up against the top of the window.",
+     "From the side: the other needle bearing, greased too, then the wheel, hub up, in its belt, right under the rod.",
+     "Turn wheel and nut **together,** anticlockwise seen from above, until 10 mm of rod come out below. Clip PL-P04 of step 8 can hold them together.",
+     "Stop nut on the tip."
     ],
     "fr": [
-     "Étrier, côté épais en bas. Tige graissée par le haut.",
-     "Sur son bout : butée à aiguilles, trois rondelles ressorts tête-bêche, écrou bas à ras du bout. Tenez-les en haut.",
-     "Par le côté : butée du bas, puis molette, moyeu en haut, avec sa courroie.",
-     "Tournez molette et écrou ensemble, antihoraire vu de dessus : 10 mm de tige sortent. Écrou de butée."
+     "Étrier, côté épais en bas. Tige graissée par le haut : la barre reste au-dessus.",
+     "Sur son bout, dans la fenêtre, dans cet ordre : une butée à aiguilles graissée (rondelle, cage, rondelle), puis les trois rondelles ressorts. **Une rondelle ressort est une petite soucoupe, trou en bas : posez la première à l’endroit, la deuxième à l’envers, la troisième à l’endroit.**",
+     "Vissez l’écrou bas jusqu’à ce que le bout de la tige arrive à ras de sa face du dessous. Tenez le tout poussé contre le haut de la fenêtre.",
+     "Par le côté : l’autre butée à aiguilles, graissée aussi, puis la molette, moyeu en haut, avec sa courroie, juste sous la tige.",
+     "Tournez la molette et l’écrou **ensemble,** sens antihoraire vu de dessus, jusqu’à ce que 10 mm de tige sortent en bas. Le clip PL-P04 de l’étape 8 peut les tenir ensemble.",
+     "L’écrou de butée au bout."
     ]
    },
    "screws": [
@@ -1023,8 +1027,8 @@
     "spanner 10"
    ],
    "check": {
-    "en": "Springs: small edge on the thin nut. Both needle bearings greased, each between its two washers. The wheel does not go in? The rod stands out below the thin nut: there is only 0.8 mm of room.",
-    "fr": "Rondelles ressorts : petit bord sur l’écrou bas. Les deux butées graissées, chacune entre ses deux rondelles. La molette n’entre pas ? La tige dépasse sous l’écrou bas : il n’y a que 0,8 mm de libre."
+    "en": "The third spring touches the nut by its hole, not by its rim. The wheel does not go in? The rod stands out below the thin nut: there is only 0.8 mm of room.",
+    "fr": "La troisième rondelle ressort touche l’écrou par son trou, pas par son bord. La molette n’entre pas ? La tige dépasse sous l’écrou bas : il n’y a que 0,8 mm de libre."
    },
    "warn": {
     "en": "Motors now or one day? The belt goes in here: later, the yoke must come out again. Never any motor: leave the belt out.",
@@ -1035,8 +1039,8 @@
    "id": 8,
    "chapter": "B",
    "title": {
-    "en": "Set the springs, lock them with the clip",
-    "fr": "Régler les ressorts, les bloquer avec le clip"
+    "en": "Take out the play in altitude",
+    "fr": "Supprimer le jeu en altitude"
    },
    "group": "altitude unit",
    "alone": true,
@@ -1081,18 +1085,20 @@
    },
    "do": {
     "en": [
-     "The clip is your spanner: over hub and thin nut, slot on two flats.",
-     "Hold the wheel, turn the clip anticlockwise from above until the springs touch. Paint a dot on nut and wheel.",
-     "3 flats more: half a turn.",
-     "Holes not facing the threads of the hub? Clip on the nearest flats, then turn a little.",
-     "Two screws, lightly."
+     "**A. Feel the play.** Two fingers on the wheel: it moves up and down a little in the yoke. The springs do not press yet.",
+     "**Fit the clip,** from the side, over the hub of the wheel. Its slot takes two flats of the thin nut: turn the nut a little if it does not go in.",
+     "**B. Find the contact.** Hold the wheel with one hand. With the other, turn the clip anticlockwise, seen from above, in small steps. After each step, try the wheel again. It does not move up and down any more? This is the contact, after less than one turn.",
+     "**Mark it:** one line of paint on the clip, one on the wheel, face to face.",
+     "**C. Half a turn more,** the same way. The two lines are now opposite each other. It gets firm under the fingers: this is right.",
+     "**Lock it.** The two holes of the clip must face the two threads of the hub. If they do not, take the clip out and put it back on the two flats of the nut where its holes come closest. Then turn it by the little that is missing, forward or back. Two screws, lightly."
     ],
     "fr": [
-     "Le clip sert de clé : sur le moyeu et l’écrou bas, fente sur deux pans.",
-     "Tenez la molette, tournez le clip, sens antihoraire vu de dessus, jusqu’au contact. Un point sur l’écrou, un sur la molette.",
-     "3 pans de plus.",
-     "Trous décalés des taraudages du moyeu ? Clip sur les pans les plus proches, puis ajustez.",
-     "Deux vis, à peine serrées."
+     "**A. Sentez le jeu.** Deux doigts sur la molette : elle monte et descend un peu dans l’étrier. Les ressorts ne touchent pas encore.",
+     "**Mettez le clip,** par le côté, sur le moyeu de la molette. Sa fente prend deux pans de l’écrou bas : tournez un peu l’écrou s’il n’entre pas.",
+     "**B. Trouvez le contact.** Une main tient la molette. L’autre tourne le clip, sens antihoraire vu de dessus, par petits coups. Après chaque coup, essayez encore la molette. Elle ne monte plus et ne descend plus ? C’est le contact, en moins d’un tour.",
+     "**Marquez-le :** un trait de peinture sur le clip, un sur la molette, face à face.",
+     "**C. Un demi-tour de plus,** dans le même sens. Les deux traits sont maintenant à l’opposé l’un de l’autre. Ça devient ferme sous les doigts : c’est normal.",
+     "**Bloquez.** Les deux trous du clip doivent tomber en face des deux taraudages du moyeu. Sinon, sortez le clip et remettez-le sur les deux pans de l’écrou où ses trous tombent le plus près. Puis tournez du peu qui manque, en avant ou en arrière. Deux vis, à peine serrées."
     ]
    },
    "screws": [
@@ -1111,12 +1117,20 @@
     "paint pen"
    ],
    "check": {
-    "en": "From the first touch to the last setting, 2½ to 3½ flats are good. The wheel turns on the rod as before.",
-    "fr": "Du contact au réglage final, de 2½ à 3½ pans, c’est bon. La molette tourne sur la tige comme avant."
+    "en": "Half a turn is 3 flats of the nut. Between 2½ and 3½ flats after the contact, it is right. The wheel turns on the rod without a hard spot, and does not move up and down.",
+    "fr": "Un demi-tour, c’est 3 pans de l’écrou. Entre 2½ et 3½ pans après le contact, c’est bon. La molette tourne sur la tige sans point dur, et ne monte ni ne descend."
    },
    "warn": {
-    "en": "If the nut can turn against the wheel, the springs are wrong: start again.",
-    "fr": "Si l’écrou tourne par rapport à la molette, le réglage est perdu : recommencez."
+    "en": "The nut must never turn against the wheel afterwards: the clip and its two screws see to that. Without the clip, the setting is lost at the first turns.",
+    "fr": "Ensuite, l’écrou ne doit plus jamais tourner par rapport à la molette : le clip et ses deux vis y veillent. Sans le clip, le réglage se perd dès les premiers tours."
+   },
+   "explain": {
+    "en": "**What it is for.** Every thread has a little play: when you turn back, the wheel first turns for nothing. Here three springs keep pushing the thin nut down, and with it the rod and the wheel. The thread always presses on the same side: no play is left.\n\n**What carries what.** The telescope rests on the wheel, by 17 mm of thread. The thin nut holds only the springs, about 500 N: the weight of 50 kg. Its thread can take six times more (calculated).\n\n<img src=\"pictures/altitude-springs.png\" width=\"900\" alt=\"Left: the altitude unit cut in the middle, with numbers. Right: A, the wheel is loose; B, the springs touch; C, the clip has turned by half a turn more\">\n\n1 yoke · 2 needle bearings · 3 three springs, drawn much thicker on the right · 4 thin nut · 5 wheel · 6 threaded rod · 7 clip, your spanner for this step",
+    "fr": "**À quoi ça sert.** Un filetage a toujours un peu de jeu : quand on change de sens, la molette tourne d’abord dans le vide. Ici, trois rondelles ressorts poussent sans arrêt l’écrou bas vers le bas, et avec lui la tige et la molette. Le filet appuie toujours du même côté : il n’y a plus de jeu.\n\n**Qui porte quoi.** Le télescope repose sur la molette, par 17 mm de filet. L’écrou bas ne retient que les ressorts, environ 500 N : le poids de 50 kg. Son filet peut en supporter six fois plus (calculé).\n\n<img src=\"pictures/altitude-springs.png\" width=\"900\" alt=\"À gauche : l’ensemble altitude coupé par le milieu, avec des numéros. À droite : A, la molette est libre ; B, les ressorts touchent ; C, le clip a tourné d’un demi-tour de plus\">\n\n1 étrier · 2 butées à aiguilles · 3 les trois rondelles ressorts, dessinées bien plus épaisses à droite · 4 écrou bas · 5 molette · 6 tige filetée · 7 clip, votre clé pour cette étape"
+   },
+   "after": {
+    "en": "| If… | Then |\n|---|---|\n| the wheel still moves up and down | the springs do not touch: go on with B |\n| the clip stops hard before the half turn | two springs lie the same way: take them out, right way up, upside down, right way up |\n| you no longer know where the contact was | turn the clip back until the wheel is loose, and start again at B |\n| there is play one day | telescope and hood off, start again at A. The clip and its two screws are reached from the south |",
+    "fr": "| Si… | Alors |\n|---|---|\n| la molette monte et descend encore | les ressorts ne touchent pas : continuez B |\n| le clip bloque net avant le demi-tour | deux rondelles ressorts sont dans le même sens : ressortez-les, endroit, envers, endroit |\n| vous ne savez plus où était le contact | revenez en arrière avec le clip jusqu’à ce que la molette soit libre, et reprenez à B |\n| du jeu revient un jour | télescope et capot déposés, reprenez à A. Le clip et ses deux vis s’atteignent par le sud |"
    }
   },
   {
@@ -1955,8 +1969,8 @@
     "hex 2"
    ],
    "check": {
-    "en": "At the north, the wall with the name HEMY is level with the edge of the plate. If not, turn the plate by half a turn.",
-    "fr": "Au nord, la paroi qui porte le nom HEMY affleure le bord de la plaque. Sinon, tournez la plaque d’un demi-tour."
+    "en": "On the north side, the wall with the name HEMY stands 15 mm beyond the edge of the plate. If not, turn the plate by half a turn.",
+    "fr": "Au nord, la paroi qui porte le nom HEMY dépasse de 15 mm le bord de la plaque. Sinon, tournez la plaque d’un demi-tour."
    },
    "warn": {
     "en": "Do this now: once the spacers are in, no key reaches these two screws.",
@@ -1998,25 +2012,25 @@
      "apart": 9
     },
     {
-     "name": "PL-K28 Hexagon spacer M6 x 35 column 1",
+     "name": "PL-K28 Hexagon spacer M6 x 30 column 1",
      "qty": 1,
      "item": "PL-K28",
      "apart": 24
     },
     {
-     "name": "PL-K28 Hexagon spacer M6 x 35 column 2",
+     "name": "PL-K28 Hexagon spacer M6 x 30 column 2",
      "qty": 1,
      "item": "PL-K28",
      "apart": 24
     },
     {
-     "name": "PL-K28 Hexagon spacer M6 x 35 column 3",
+     "name": "PL-K28 Hexagon spacer M6 x 30 column 3",
      "qty": 1,
      "item": "PL-K28",
      "apart": 24
     },
     {
-     "name": "PL-K28 Hexagon spacer M6 x 35 column 4",
+     "name": "PL-K28 Hexagon spacer M6 x 30 column 4",
      "qty": 1,
      "item": "PL-K28",
      "apart": 24
@@ -2401,13 +2415,13 @@
    "hide": [],
    "do": {
     "en": [
-     "Main switch OFF. From the south, slide the drawer into its cover, cables toward you.",
+     "Main switch OFF. Latitude above 52°? Turn the altitude down to 52° or less first: the motor is in the way. From the south, slide the drawer into its cover, cables toward you.",
      "One screw on the west side: it finds its nut in the drawer.",
      "Plug the lead of each motor in.",
      "Mount switched off: both wheels and DEC by hand, over the whole range."
     ],
     "fr": [
-     "Interrupteur sur OFF. Par le sud, glissez le tiroir dans son capot, câbles vers vous.",
+     "Interrupteur sur OFF. Latitude au-dessus de 52° ? Descendez d’abord l’altitude à 52° ou moins : le moteur gêne. Par le sud, glissez le tiroir dans son capot, câbles vers vous.",
      "Une vis côté ouest : elle trouve son écrou dans le tiroir.",
      "Branchez le câble de chaque moteur.",
      "Monture éteinte : les deux molettes et DEC à la main, sur toute la course."
@@ -2442,8 +2456,8 @@
     "fr": "Aucun câble ne tire, ni ne s’approche d’une courroie ou d’une molette."
    },
    "warn": {
-    "en": "To take the board out later: main switch OFF. HEMY v2.1: cut the tie of the mount cable. Motor hood off, unplug both motors, one screw, and the drawer comes out; it stays on the cable of the mount. Thread a new tie before the hood goes back.",
-    "fr": "Pour ressortir la carte un jour : interrupteur sur OFF. HEMY v2.1 : coupez le collier du câble de la monture. Capot des moteurs déposé, moteurs débranchés, une vis, et le tiroir sort ; il reste au bout du câble de la monture. Passez un collier neuf avant de remettre le capot."
+    "en": "To take the board out later: main switch OFF, altitude at 52° or less. HEMY v2.1: cut the tie of the mount cable. Motor hood off, unplug both motors, one screw, and the drawer comes out; it stays on the cable of the mount. Thread a new tie before the hood goes back.",
+    "fr": "Pour ressortir la carte un jour : interrupteur sur OFF, altitude à 52° ou moins. HEMY v2.1 : coupez le collier du câble de la monture. Capot des moteurs déposé, moteurs débranchés, une vis, et le tiroir sort ; il reste au bout du câble de la monture. Passez un collier neuf avant de remettre le capot."
    }
   },
   {
@@ -2848,8 +2862,8 @@
    "fr": "Plaque rehausse"
   },
   "PL-K28": {
-   "en": "Hexagon spacer M6 × 35",
-   "fr": "Entretoise hexagonale M6 × 35"
+   "en": "Hexagon spacer M6 × 30",
+   "fr": "Entretoise hexagonale M6 × 30"
   },
   "PL-K29": {
    "en": "Button screw M3 × 8",

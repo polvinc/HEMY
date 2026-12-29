@@ -6,7 +6,7 @@ import copy, glob, json, os, subprocess, sys, tempfile
 W=sys.argv[1:]; sys.argv=[sys.argv[0],'v21base']; import assemble as A
 from concurrent.futures import ThreadPoolExecutor
 m=A.m; NAME='HEMY v2.1 with tripod and telescope - NOT BUILT'; LIB='parts/bought/Observing set'; OPEN=2.4; H='observing'; FOLDER='assemblies/'+NAME+'/'
-GROUND=['ZWO TC40 tripod','ZWO PE200 pier extension']; PIER,RISE=200.,46.2      # z = 0 on the top of the head: with the pier the tripod is this much lower, and with the riser plate PL-B08 and its columns both are RISE lower
+GROUND=['ZWO TC40 tripod','ZWO PE200 pier extension']; PIER,RISE=200.,41.2      # z = 0 on the top of the head: with the pier the tripod is this much lower, and with the riser plate PL-B08 and its columns both are RISE lower
 TEL=['Sky-Watcher Esprit 100ED, with flattener','ZWO ASI2600MC Pro camera','Bar on top of the rings','StellarMate Pro','ZWO 30F4 guide scope with ASI120MM Mini','Dew heaters and temperature sensor','Cables of the telescope']
 file=lambda n:os.path.join(A.ROOT,LIB,m.codes.simple(n)+'.scprt')
 def make(n,D,tmp):

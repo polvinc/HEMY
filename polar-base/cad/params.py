@@ -93,8 +93,8 @@ H_WASH = 1.2                             # washers M6, narrow (12) and large (18
 # below the pad. A low head screw PL-H06 holds its foot, from below, through the riser plate PL-B08.
 # The electronics box lies between the columns
 COL = ((40.0, 27.0), (-40.0, 27.0), (-40.0, -20.5), (40.0, -20.5))
-SPACER = dict(af=10.0, l=35.0, stud=10.0, deep=11.0)   # Bricovis ENTH06/035MFZN, sheet BN 3318: across flats, length, stud (8 is good too), thread at its foot
-H_COL = SPACER["l"] + H_WASH                            # from PL-B08 to PL-B01. The box and the altitude motor at 60.5 deg need this
+SPACER = dict(af=10.0, l=30.0, stud=10.0, deep=11.0)   # Bricovis ENTH06/030MFZN, sheet BN 3318: across flats, length, stud (8 is good too), thread at its foot
+H_COL = SPACER["l"] + H_WASH                            # from PL-B08 to PL-B01: the box, 7.4 mm of air above it, and the way out of its drawer under the motors up to 52 deg
 T_B08, C_B08, BORE_COL = 10.0, C_FOOT, 6.6             # riser plate, depth of its counterbores and holes for the screws PL-H06
 Z_HEAD = -(H_COL + T_B08)                              # top of the tripod with the motors. By hand the tripod touches B01, at 0
 B08_M3 = ((40.0, 3.0), (-40.0, 3.0))                   # two threads M3 in B08 for the box

@@ -84,7 +84,7 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 | PL-K07 | 4 | Button screw M3 × 8 | azimuth motor on PL-B07 |
 | PL-K18 | 3 | Spacer M4, 8 × 3 | between PL-B07 and the west cheek |
 | PL-K19 | 3 | Button screw M4 × 16 | PL-B07 on the west cheek, 9 of thread |
-| PL-K28 | 4 | Hexagon spacer M6 × 35, male-female, steel, 10 across flats, stud of 10 at most (Bricovis ENTH06/035MFZN) | columns between PL-B08 and PL-B01. All four equal within 0.05 |
+| PL-K28 | 4 | Hexagon spacer M6 × 30, male-female, steel, 10 across flats, stud of 10 at most (Bricovis ENTH06/030MFZN) | columns between PL-B08 and PL-B01. All four equal within 0.05 |
 | PL-H06 | 4 more | Low head screw M6 × 12 | from below through PL-B08 into the foot of each PL-K28, 6.6 of thread |
 | PL-H11 | 4 more | Washer M6, 12 × 1.2 | between each PL-K28 and PL-B01: without it the stud comes out of the pad |
 | PL-E01 | 1 | Board FYSETC ERB V2.0 | in PL-P18 |

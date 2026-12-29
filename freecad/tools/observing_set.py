@@ -13,7 +13,7 @@ Where the sizes come from
   Dew heaters: strap 44 wide, 12 V, RCA plug (usual sizes of the shops). Around 145 mm the strap must be 455 long: longer than the usual one for 4 inch telescopes.
   Bar on top of the rings: 44 x 15 x 240, usual Vixen shape, length chosen here. The finder shoe of the focuser is not used: with the knobs away from the mount it looks at the mount.
   Place of the camera: calculated. The sensor is 550 mm behind the lens, the lens is taken 22 mm behind the front of its cell.
-Axes. Tripod: z = 0 on top of its head, as the base without its motors. With the motors the riser plate PL-B08 stands on it: the tripod is 46.2 lower (RISE in solidcraft/tools/observing.py). Telescope: axes of the mount at home, looking to +Z, on the seat of a 75 mm bar of the saddle (x = -87)."""
+Axes. Tripod: z = 0 on top of its head, as the base without its motors. With the motors the riser plate PL-B08 stands on it: the tripod is 41.2 lower (RISE in solidcraft/tools/observing.py). Telescope: axes of the mount at home, looking to +Z, on the seat of a 75 mm bar of the saddle (x = -87)."""
 import os, sys, math, json
 HERE = os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 import FreeCAD as App, Part

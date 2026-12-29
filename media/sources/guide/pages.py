@@ -34,6 +34,7 @@ def steps(which,l):
             o+=[f"| | {t['part']} | {t['ref']} | {t['qty']} |",'|---|---|---|---|']
             o+=[f"| **+** | {(GROUP.get(j,j) if l=='fr' else j)[0].upper()+(GROUP.get(j,j) if l=='fr' else j)[1:]} {t['done']} | | 1 |" for j in J]
             o+=[f"| **{a}** | {n} | {c} | {q} |" for a,c,n,q in rows]+['']
+        if s.get('explain'): o+=[s['explain'][l],'']      # what the step is for, with its own picture
         o+=[f"{k}. {x}" for k,x in enumerate(s['do'][l],1)]+['']
         g=lambda x,k: x.get(k+'_fr') if l=='fr' and x.get(k+'_fr') else ((x.get(k) or '').replace('medium threadlocker','frein-filet moyen').replace(' max',' au plus') if l=='fr' else x.get(k))
         sc=[f"{x.get('qty','')} × {num(x[l],l)}"+(': '+num(', '.join(y for y in (g(x,'torque'),(x.get('turn') or {}).get(l) if isinstance(x.get('turn'),dict) else x.get('turn'),g(x,'thread')) if y),l) if g(x,'torque') or g(x,'thread') or x.get('turn') else '') for x in s.get('screws',[])]
@@ -41,6 +42,7 @@ def steps(which,l):
         if sc: o+=[f"*{t['screws']}{' :' if l=='fr' else ':'} "+(' ; ' if l=='fr' else '; ').join(sc)+'.*','']
         if s.get('tools'): o+=[f"*{t['tools']}{' :' if l=='fr' else ':'} "+', '.join(num(TL[x][l] if x in TL else tool(x,l),l) for x in s['tools'])+'.*','']
         if s.get('check',{}).get(l): o+=[f"{t['check']} {s['check'][l]}",'']
+        if s.get('after'): o+=[s['after'][l],'']      # what to do when it goes wrong
         if s.get('warn',{}).get(l): o+=['> [!WARNING]',f"> {s['warn'][l]}",'']
     return '\n'.join(o)
 if __name__=='__main__':

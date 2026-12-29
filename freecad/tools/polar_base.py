@@ -132,7 +132,7 @@ def b08():
     p.pad('plate',XY(),sym([(48.5,37.2),(48.5,-32.8)],5),e,why='Same outline as PL-B02'); D=PL((0,0,0),(0,0,-1),(1,0,0))
     p.trous('screw of the tripod, to be tapped 3/8-16 UNC',XY(e),[(0,0)],d=8,why='Thread of the photo tripods. The shop taps it: 3/8-16 UNC, drill 8.0'); p.trous('fixing on the tripod, radius 30',XY(e),[pol(30,a) for a in(90,210,330)],filet='M6',why='For a tripod head with three M6 on a circle of 60 mm. None on the south side: the edge is too near')
     p.trous('screws of the columns, from below',D,[(x,-y) for x in(40,-40) for y in(27,-20.5)],d=6.6,lamage=11,prof_lamage=q,why='PL-H06, M6 x 12, up into the foot of the spacers PL-K28'); p.trous('screws of the electronics cover',XY(e),[(40,3),(-40,3)],filet='M3',why='PL-E08, M3 x 8, through the feet of PL-P17')
-    ref(p,'b08','finished',T_(0,0,46.2)); p.fin(App.Placement(V(-48.5,37.2,10),App.Rotation(V(1,0,0),180)))
+    ref(p,'b08','finished',T_(0,0,41.2)); p.fin(App.Placement(V(-48.5,37.2,10),App.Rotation(V(1,0,0),180)))
 MOT_=(-117.469224,-26.7)      # axis of the azimuth motor in the axes of PL-B07, belt at its middle tension: Y_AZM of motors.py, minus 27
 B07_=App.Placement(App.Matrix(0,1,0,0, 0,0,1,0, 1,0,0,52.5))      # from the axes of the base, where the Python model draws it
 

@@ -157,6 +157,12 @@ def thread_shear(length):
     return 12.1 * (length - 1.0) * 0.577 * 240
 
 
+def thin_nut(height=2.9, chamfer=0.5, limit=340.0):
+    """N that shears the thread of the rod, class 4.8, inside the thin nut PL-H21. The least favourable nut of ISO 4035: 2.9 high, a chamfer at each end that
+    holds nothing. 8.65 mm2 for each mm: thread M6 6g in 6H, on the smallest sizes"""
+    return 8.65 * (height - 2 * chamfer) * 0.577 * limit
+
+
 def hold_accident(moment=150.0):
     """N in the most loaded hold-down screw when a push of this moment, N.m, tips a stiff azimuth plate round one edge of its pads. The weight is left out"""
     pads = (p.X_PLATE, max(y1 for _, _, _, y1 in p.TAPE), -min(y0 for _, _, y0, _ in p.TAPE))
@@ -227,6 +233,9 @@ def pin_bending(f):
 
 if __name__ == "__main__":
     print(f"altitude springs: {p.N_SPR_ALT} in series, thin nut {p.FLATS_ALT} flats past the first touch: {preload():.0f} N")
+    pull = max(150000 / p.strut(q)[1] - strut_forces(q, 0)[0] for q in LATS)
+    print(f"thin nut PL-H21: it holds the springs, {preload():.0f} N at all times, not the telescope; with a gust the rod pulls {-min(strut_forces(q)[2] for q in LATS):.0f} N at most, less than the springs. "
+          f"Its thread shears at {thin_nut():.0f} N = {thin_nut() / preload():.1f} times the springs, {thin_nut() / pull:.1f} times the accident of 150 N.m; proof load of a nut of class 04: 7640 N")
     print(f"altitude pivot: clamp screws of {CLAMP:.0f} N, friction {pivot_friction(0.05):.1f} to {pivot_friction():.1f} N.m about the axis for 0.05 to 0.12")
     print("lat   arm  arcmin/turn |  rod force N (+ = compression), without gust | with gust | wheel N.m lift with the friction of the pivot, no gust / gust / gust and friction 0.15 | load on one bush N")
     for lat in LATS:

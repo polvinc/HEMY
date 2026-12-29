@@ -54,7 +54,7 @@ After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azim
 | Hood beyond the face of the saddle, HEMY v2.1 | 0.4 mm at 30.5°, 4.4 at 48°, 14.6 at 57°, 19.0 at 60.5° |
 | The same, HEMY v2.0 | 8.9 mm at 30.5°, 12.9 at 48°, 23.1 at 57°, 27.5 at 60.5° |
 | Lowest point, with motors and electronics | the riser plate, on the tripod: any head passes |
-| Mass | by hand 1.07 kg. With motors, columns, hood, printed cover and drawer 2.14 kg, plus the board and its cables. The base then stands 46.2 mm higher |
+| Mass | by hand 1.07 kg. With motors, columns, hood, printed cover and drawer 2.14 kg, plus the board and its cables. The base then stands 41.2 mm higher |
 
 ### Loads
 
@@ -70,6 +70,7 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 - **Azimuth wheel:** 0.27 to 0.53 N·m, by the friction of the PTFE sheet. Motor at 1.0 A: reserve 2.2 to 1.1. More than 30 N on a cord round the wheel: look for the reason.
 - **Gust without any friction in the sheet:** 161 N in the azimuth screw. Its springs hold 667.
 - **A motor runs into a stop:** 148 MPa in the rod (limit 340), 406 MPa in one hold-down screw (limit 640). Never set more than 1.35 A in altitude, 1.1 A in azimuth.
+- **Thin nut PL-H21:** it carries the springs only, 503 N, never the telescope: the wheel does, on 17 mm of thread. Its own thread would shear at 3220 N, the thinnest nut allowed and both chamfers left out: 6.4 times more.
 - **Accident, 200 N at the end of the tube (150 N·m):** 118 MPa in the rod, 534 MPa in the neck of a pivot screw (limit 1080, class 12.9).
 
 ### Stiffness and play
@@ -82,9 +83,9 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 | Azimuth, lost when the wheel turns back, arcmin | 11 | 15 | 20 |
 | Aim, 10.7 kg at 20 cm on one side, six screws, arcmin | 2.3 | 2.5 | 2.7 |
 
-**On its four columns, with the motors** (`riser_study.py`, 48°): 1 N·m moves the aim by 6.3″ in altitude and 5.2″ to the side, against 5.8″ and 4.0″ on the tripod itself. A simplified study: the columns are glued to the plates.
+**On its four columns, with the motors** (`riser_study.py`, 48°): 1 N·m moves the aim by 6.3″ in altitude and 4.9″ to the side, against 5.8″ and 4.0″ on the tripod itself. A simplified study: the columns are glued to the plates.
 
-**Finite elements,** run again on 29 December 2026 with today's plates (`fe_study.py`, 48°). In use, telescope of 10.7 kg at 20 cm and gust: 97 MPa at most, in PL-B02. With 70 N·m, almost twice the largest moment in use: 228 MPa at one point of PL-B01. Limit of the alloy: 240. In this study PL-B01 lies on the tripod head. On the four columns, 70 N·m give at most 117 MPa in a column and 42 in the riser plate (`riser_study.py`).
+**Finite elements,** run again on 29 December 2026 with today's plates (`fe_study.py`, 48°). In use, telescope of 10.7 kg at 20 cm and gust: 97 MPa at most, in PL-B02. With 70 N·m, almost twice the largest moment in use: 228 MPa at one point of PL-B01. Limit of the alloy: 240. In this study PL-B01 lies on the tripod head. On the four columns, 70 N·m give at most 112 MPa in a column and 31 in the riser plate (`riser_study.py`).
 
 ## What we assume
 

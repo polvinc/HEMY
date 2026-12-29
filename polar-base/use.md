@@ -19,7 +19,7 @@ Telescope off. Mount and base stay together. **A second person holds them until 
 3. Draw a line across the lowest plate and the tripod head: it shows if the base turns. Tie the safety cable from the mount to the tripod head.
 4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod.
 
-Never skip step 4: with the motors, the mount stands 46 mm higher.
+Never skip step 4: with the motors, the mount stands 41 mm higher.
 
 ## First aim
 

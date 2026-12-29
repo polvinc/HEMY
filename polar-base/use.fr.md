@@ -19,7 +19,7 @@ Télescope démonté. La monture et la base restent ensemble. **Une deuxième pe
 3. Tracez un trait à cheval sur la plaque du bas et la tête : il montre si la base tourne. Attachez le câble de sécurité entre la monture et la tête.
 4. **Essai de basculement,** à chaque nouveau télescope. Une personne le tient, tourné sur le côté. L'autre le tire doucement vers l'extérieur, entre deux pieds, avec un peson. Un pied s'allège avant 3 kg ? Suspendez un poids sous le trépied.
 
-Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 46 mm plus haut.
+Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
 
 ## Première visée
 

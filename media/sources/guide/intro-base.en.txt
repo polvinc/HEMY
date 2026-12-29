@@ -40,7 +40,7 @@ Hex keys 1.5 to 5, two spanners 10, two spanners 13, a 13 socket with its extens
 | Springs | How they lie | From the first touch |
 |---|---|---|
 | Hold-down screws, 3 on each | turned over each time, the first one large edge down | 4 flats of the head: 2/3 of a turn |
-| Altitude wheel, 3 | turned over each time, small edge on the thin nut | 3 flats: 1/2 turn |
+| Altitude wheel, 3 | right way up, upside down, right way up: [step 8](#8-take-out-the-play-in-altitude) | half a turn after the contact |
 | Azimuth screw, 2 | one against the other, small edges outside | 1/4 turn |
 
 **Belts.** Altitude: the two 5 mm spacers set it; under a finger it gives about 1 mm. Azimuth: with its four screws loose, pull the motor to the south with 2.5 kg on the luggage scale, then tighten.

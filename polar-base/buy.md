@@ -11,13 +11,13 @@ First the base by hand, then [what the motors add](#what-the-motors-add).
 | 1 | AliExpress | toothed wheels, motors, board | [4 lines](#aliexpress), 8 EUR | [7 lines](#aliexpress-motors), 31 EUR and 12 USD |
 | 2 | DigiKey | switch, cable | - | [2 lines](#digikey), 8 EUR |
 | 3 | LCSC, of the JLC group | small plugs | - | [4 lines](#lcsc), 4 USD |
-| 4 | Bricovis | screws, springs, washers | [21 lines](#bricovis), 29 EUR | [11 lines](#bricovis-motors), 13 EUR |
+| 4 | Bricovis | screws, springs, washers | [21 lines](#bricovis), 29 EUR | [11 lines](#bricovis-motors), 12 EUR |
 | 5 | Vis Express | two parts of a higher class, taps | [4 lines](#vis-express), 12 EUR | - |
 | 6 | 123roulement | bearings, bushes | [9 lines](#123roulement), 39 EUR | - |
 | 7 | A shop near you | baking sheet, grease | [3 lines](#a-shop-near-you) | [2 lines](#a-shop-near-you-motors) |
 | 8, last | JLCCNC and JLC3DP | metal and printed parts | [7 in metal](#jlc-last-metal-and-prints), 176 EUR, 2 printed | [2 in metal](#jlc-motors), 3 printed, not priced |
 
-**About 264 EUR by hand, 68 more with the motors** (1 USD counted as 1 EUR). Shipping, duty, VAT at DigiKey, LCSC and JLC, and lines without a price come on top. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods (read on 26 December 2026).
+**About 264 EUR by hand, 67 more with the motors** (1 USD counted as 1 EUR). Shipping, duty, VAT at DigiKey, LCSC and JLC, and lines without a price come on top. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods (read on 26 December 2026).
 
 **Prices read on 29 December 2026;** another date stands beside its price. "From": lowest price of the listing. "About": seen in a search result. [List for a spreadsheet](downloads/HEMY-Polar-Base_4-shopping-list.csv?raw=true).
 
@@ -40,7 +40,7 @@ Every number with its place: [parts list](cad/PARTS.md). Sizes in mm.
 | DigiKey, for the base alone | 18 EUR of delivery below 50 EUR (seen in a search result) | Buy the same sizes near you: [switch](#measure-the-bought-parts) for 3 A at 12 V, cable of 4 × 0.25 mm², 5 thick at most |
 | Pivot screws PL-H44 | The name says 10 × 12, M8. The table of the shop says something else | Measure them. Second source: [AliExpress](https://www.aliexpress.com/item/1005012680441481.html), 2.79 EUR for two (27 Dec) |
 | Spacers PL-K25, PL-K18 | No shop found for 5 and 3 long | Our proposal: stacks of shims, five and three of 1 mm |
-| Four spacers PL-K28 | They carry everything: the four must be equal within 0.05 | Take them from the same bag and measure. Second source: [Vis Express](https://www.vis-express.fr/entretoise-hexagonal-male-femelle/4437-2391334-entretoise-hexagonal-male-femelle-m6-10-10x35-filetee-sur-10-acier-zingue.html), 5.10 EUR each |
+| Four spacers PL-K28 | They carry everything: the four must be equal within 0.05 | Take them from the same bag and measure. No 30 long in stock? Four of 35 fit as well, the base only stands 5 mm higher: Bricovis ENTH06/035MFZN, or [Vis Express](https://www.vis-express.fr/entretoise-hexagonal-male-femelle/4437-2391334-entretoise-hexagonal-male-femelle-m6-10-10x35-filetee-sur-10-acier-zingue.html), 5.10 EUR each |
 | 3/8-16 UNC thread of PL-B01 and PL-B08 | JLCCNC does not name it on its page | The remark asks for it. If it is missing, tap it at home: the hole has the right size |
 | Screws of your tripod | They depend on its head | A 3/8" screw, or three M6 that go 6 to 9 into the lowest plate, **never more** |
 
@@ -222,7 +222,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 ### Bricovis, motors
 
 <details>
-<summary><b>Small screws, spacers, shims and ties: 11 lines, 13 EUR</b></summary>
+<summary><b>Small screws, spacers, shims and ties: 11 lines, 12 EUR</b></summary>
 
 <!-- csv: Bricovis -->
 | Ref | Buy | Need | What | Select this | Each | Link |
@@ -231,7 +231,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 | PL-K22 | 2 | 2 | Button screw M5 × 16 | ISO 7380 | 0.288 EUR | [TBHC05/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-K07, PL-E08, PL-K29 | 21 | 8 | Button screw M3 × 8 · **M** | ISO 7380. Azimuth motor 4, cover 2, hood 2 | 0.044 EUR | [TBHC03/008A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
 | PL-K30 | 1 | 1 | Button screw M4 × 10, for the hood | ISO 7380 | 0.233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-K28 | 4 | 4 | Hexagon spacer M6 × **35**, male and female | zinc plated steel, 10 across flats, stud of 10 | 1.42 EUR | [ENTH06/035MFZN](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-acier-zingue-entmzn/) |
+| PL-K28 | 4 | 4 | Hexagon spacer M6 × **30**, male and female | zinc plated steel, 10 across flats, stud of 10 | 1.22 EUR | [ENTH06/030MFZN](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-acier-zingue-entmzn/) |
 | PL-E11 | 1 | 1 | Nut M3 | DIN 934 | 0.107 EUR | [ECRHU03A2](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
 | - | 3 | 3 | Screw for plastic 3 × **6**, for the board | WN 1412, never longer | 0.464 EUR | [PLATCBH03/006ZN](https://www.bricovis.fr/produit-plastite-tcb-phillips-wn-1412-acier-zingue-blanc-pttcbzn/) |
 | PL-K27 | 21 | 4 | Small washer M5, **9** across, 1 thick | DIN 433 | 0.012 EUR | [RON05.3/09/01A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
@@ -284,7 +284,7 @@ Printed with filament: PL-P04 and PL-P05 solid, PL-P17 to PL-P19 with 6 walls.
 | PL-H05, PL-H06 | heads 8.5 × 5 and 10 × 4 | A wider head does not go in |
 | PL-H04, PL-H11 | 1.2 thick | 1.6, as in DIN: print the sleeve PL-P05 0.4 shorter |
 | PL-K01 | body 40 long at most, shaft 24 long with a flat of 15 | Write to us |
-| PL-K28 | 35 long, **the four equal within 0.05,** stud 10 long at most | Rub the longest one on abrasive paper laid on glass |
+| PL-K28 | 30 long, **the four equal within 0.05,** stud 10 long at most | Rub the longest one on abrasive paper laid on glass |
 | PL-K21 | middle of the motor to the face of the foot 21.25, face of the motor to the screws of the foot 9 | Change the stack PL-K25: the belt decides. More than 1 mm: write to us |
 | PL-E02 | neck M6, body 18 × 13 × 8 at most, terminals included | Write to us before you print the drawer |
 
