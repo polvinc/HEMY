@@ -12,8 +12,8 @@
 
 - **Read all the steps once.**
 - **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
-- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board before step 28.
-- **Two nights:** the sealant dries after step 17, the silicone in step 29.
+- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board in step 28, as soon as F2 is in.
+- **Two nights:** the sealant rests after step 17, the silicone dries in step 29.
 - **The 12 V stays unplugged,** except where a test asks for it.
 
 **RA** is the axis that follows the sky, **DEC** the one that chooses the target. **Front** is the side of the saddle, **rear** the red plate, **foot** the flange below. The door **−Y** is beside the RA motor, the door **+Y** beside the brake. **Home** is the start position: saddle toward the pole, wires at rest.

@@ -25,7 +25,7 @@ tripod plate.
 Rules of the parts: 6061, general tolerance ISO 2768-m, NO tight fit. Every seat of a bearing or a bush is FIT wider than the bought part, and a
 clamp or screws hold it: no glue anywhere. Inside corners R0.75 or more. For the low-price offer of JLCCNC (read on 25 December 2026) also: at
 most 100 x 90 x 55 mm with side holes, 200 x 200 x 15 mm without; coarse metric threads only, never in a part thicker than 14 mm. Only PL-B01
-breaks this last rule: a thread 3/8"-16 through its boss.
+and PL-B08 break the rule of the threads: 3/8"-16 in the middle.
 """
 import math
 

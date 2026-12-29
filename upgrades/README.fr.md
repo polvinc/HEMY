@@ -25,9 +25,9 @@ AD (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, DEC ce
 | **une prise 12 V solide** | [Alimentation](power/README.fr.md) | Au pied, où rien ne tourne. Trois fusibles, protection contre une inversion de polarité | 160 EUR | difficile : soudure, puis 3 h ou plus, à deux | mieux avec Platine |
 | **du 12 V et de l'USB-C à côté du télescope** | [Platine](saddle/README.fr.md) | Trois sorties 12 V, une USB-C, câbles protégés dans l'axe | 220 EUR | difficile : soudure, puis une demi-journée, à deux | mieux avec Alimentation : jusqu'à 3 fois plus de courant |
 | **une monture qui trouve seule son départ** | [Home](homing/README.fr.md) | Un clic, même après une coupure. À 0,1° environ (estimation) | 60 à 90 EUR | expert : fils très fins | **Alimentation et Platine** |
-| **le pôle, sans toucher au trépied** | [Polar Base](../polar-base/README.fr.md) | Deux molettes orientent l'axe AD. Avec les moteurs, l'ordinateur s'en charge (programme en cours) | 264 EUR à la main, moteurs 64 de plus | moyen | moteurs : USB, 12 V avec fusible de 3 A |
+| **le pôle, sans toucher au trépied** | [Polar Base](../polar-base/README.fr.md) | Deux molettes orientent l'axe AD. Avec les moteurs, l'ordinateur s'en charge (programme en cours) | 264 EUR à la main, moteurs 68 de plus | moyen | moteurs : USB, 12 V avec fusible de 3 A |
 
-*Kits : premières estimations, décembre 2026. [Polar Base](../polar-base/buy.fr.md) et [v2.1](../hemy-v2.1/buy.fr.md) : 29 décembre 2026, hors port, une partie des taxes et les pièces sans prix (pour les moteurs : une plaque en métal, deux impressions).*
+*Kits : premières estimations, décembre 2026. [Polar Base](../polar-base/buy.fr.md) et [v2.1](../hemy-v2.1/buy.fr.md) : 29 décembre 2026, hors port, une partie des taxes et les pièces sans prix (pour les moteurs : deux plaques en métal, trois impressions).*
 
 **Firmware et page web :** essayés avec une monture simulée. Premier essai sans télescope.
 

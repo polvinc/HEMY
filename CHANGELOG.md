@@ -17,7 +17,7 @@ Designed, drawn and checked in 3D. Nobody has built one yet.
 
 Not built yet either: [Quiet, Power, Saddle and Homing](upgrades/README.md).
 
-**The upgrades have names now, not numbers.** In older messages and in the teaser video, "v2.1" to "v2.6" are Power, Saddle, Quiet, Polar Base, Homing and Counterweight. The Counterweight kit is gone: HEMY v2.1 has its own counterweight.
+**The upgrades have names now, not numbers.** In older messages and in the [first teaser](archive/teaser-2026-12/README.md), "v2.1" to "v2.6" are Power, Saddle, Quiet, Polar Base, Homing and Counterweight. The Counterweight kit is gone: HEMY v2.1 has its own counterweight.
 
 ### Firmware
 

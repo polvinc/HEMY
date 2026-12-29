@@ -1,6 +1,9 @@
-# Firmware of the motorized Polar Base Light
+# Firmware for the former board, FYSETC E4
 
 [Polar Base](../README.md) · [Build](../build.md) · [Use](../use.md) · **Firmware** · [KStars](../use.md#with-the-motors)
+
+> [!CAUTION]
+> **Do not load this on the base of today.** This program is for an older board, the FYSETC E4, and for an older shape of the base: rod 104, limits at 40 and 50.9°. The Polar Base now has the board [FYSETC ERB V2.0](../erb/README.md): its program is in progress.
 
 This firmware turns the two motors of the [Polar Base Light](../README.md). It runs on a FYSETC E4 board (ESP32, two TMC2209 drivers). KStars and N.I.N.A. talk to it by USB or Wi-Fi.
 

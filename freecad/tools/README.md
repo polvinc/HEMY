@@ -34,7 +34,7 @@ python3 properties.py                             # last, with FreeCAD closed: t
 | `sealed_body_connectors.py`, `sealed_body_cables.py` | The connectors and the cables of HEMY v2.1, from `json/cables-v2.1.json` |
 | `sealed_body_drawings.py`, `sealed_body_counterweight_drawing.py`, `sealed_body_quote.py` | Its PDF drawings, and the folder to ask for a price |
 | `kit_drawings.py` | The PDF drawings of PW-01 and SD-01, from their published STEP files. In plain Python, with `build123d`: see the top of the file |
-| `polar_base.py`, `polar_base_box.py` | The made parts of the Polar Base, then its electronics box with the board |
+| `polar_base.py`, `polar_base_box.py` | The made parts of the Polar Base, hood included, then its electronics: cover, drawer and board |
 | `verify.py` | Compares a part of v2.0 with its published STEP file |
 | `check.py` | Changes each main dimension, then puts it back |
 | `stl.py` | STL files of the printed parts of the mount and the kits, laid on the bed |

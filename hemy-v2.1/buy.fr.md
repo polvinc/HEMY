@@ -284,7 +284,7 @@ Inox A2, sauf si une classe est écrite. Quand nous écrivons 21, le lot coûte 
 | - | 2 | 2 | Écrou carré bas M3 | `ECRCAR03/05/05A2`, DIN 562 | 0,330 EUR | [page](https://www.bricovis.fr/produit-ecrou-carre-inox-a2-din-562-ecrcar562a2/) |
 | S09 | 3 | 3 | Écrou bas M2 | `ECRHM02A2`, DIN 439 | 0,299 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/) |
 | - | 21 | 6 | Écrou M2 | `ECRHU02A2`, DIN 934 | 0,030 EUR | [page](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
-| S02 | 40 | 26 | Rondelle M3, 6 × 0,5 | `RON03.2/006/0.5A2`, DIN 433 | 0,008 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
+| S02 | 40 | 30 | Rondelle M3, 6 × 0,5 | `RON03.2/006/0.5A2`, DIN 433 | 0,008 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
 | - | 3 | 3 | Rondelle large M3, 9 × 0,8 | `RON03.2/009/0.8A2`, DIN 9021 | 0,068 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-9021-ron9021a2/) |
 | S03 | 2 | 2 | Rondelle M5 | `RON05.3/10/1INOXA2`, DIN 125A | 0,061 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/) |
 | S01 | 3 | 3 | Rondelle M2 | `RON02/005/000.3A2`, DIN 125A | 0,095 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/) |
@@ -413,7 +413,7 @@ Chez [jlc3dp.com](https://jlc3dp.com/), choisissez **SLS, nylon `3201PA-F`,** sa
 | SB-24 | **2** | Grande poulie, 70 dents | SLS PA12 | 44 x 44 x 8,5 |  | - | [STEP](step/SB-24%20Main%20pulley%2070%20teeth%20PA12.step?raw=true), [STL](stl/SB-24%20Main%20pulley%2070%20teeth%20PA12.stl?raw=true) |
 | SB-25 | 1 | Support du module Wi-Fi | SLS PA12 | 4,3 x 23,8 x 40,4 |  | - | [STEP](step/SB-25%20Wi-Fi%20bracket.step?raw=true), [STL](stl/SB-25%20Wi-Fi%20bracket.stl?raw=true) |
 | SB-29 | 1 | Bride du module Wi-Fi | SLS PA12 | 3,4 x 23,8 x 16,6 |  | - | [STEP](step/SB-29%20Wi-Fi%20clamp.step?raw=true), [STL](stl/SB-29%20Wi-Fi%20clamp.stl?raw=true) |
-| SB-30 | 1 | Anneau de la bride | SLS PA12 | 107 x 107 x 5 |  | 3,77 | [STEP](step/SB-30%20Flange%20ring.step?raw=true), [STL](stl/SB-30%20Flange%20ring.stl?raw=true) |
+| SB-30 | 1 | Couronne de la bride | SLS PA12 | 107 x 107 x 5 |  | 3,77 | [STEP](step/SB-30%20Flange%20ring.step?raw=true), [STL](stl/SB-30%20Flange%20ring.stl?raw=true) |
 | PW-02 | 1 | Tube des câbles AD | SLS PA12 | 44,4 x 44,4 x 66,5 | jamais en filament | 1,73 | [STEP](../upgrades/power/step/PW-02%20Cable%20tube.step?raw=true), [STL](../upgrades/power/stl/PW-02%20Cable%20tube.stl?raw=true) |
 | HM-01 | 1 | Drapeau AD | SLS PA12 | 25,8 x 22,3 x 3,5 | doit arrêter l'infrarouge | 1,05 | [STEP](../upgrades/homing/step/HM-01%20RA%20flag.step?raw=true), [STL](../upgrades/homing/stl/HM-01%20RA%20flag.stl?raw=true) |
 | HM-02 | 1 | Drapeau DEC | SLS PA12 | 25,8 x 22,3 x 3,5 | doit arrêter l'infrarouge | 1,05 | [STEP](../upgrades/homing/step/HM-02%20DEC%20flag.step?raw=true), [STL](../upgrades/homing/stl/HM-02%20DEC%20flag.stl?raw=true) |
@@ -453,7 +453,7 @@ Trop minces pour cette boutique. Votre imprimante à filament suffit pour ces de
 | - | 1 | 1 | Graisse silicone | petit tube, pour joints | - | magasin de bricolage |
 | - | 1 | 1 | Fil électrique rigide, cuivre | 2,5 mm², une chute | - | magasin de bricolage |
 | - | 1 | 1 | Vernis transparent pour circuits | n'importe lequel | - | magasin d'électronique |
-| - | 1 | 1 | Taraud à main M3, pour l'anneau SB-30 | M3 × 0,5 | - | magasin de bricolage |
+| - | 1 | 1 | Taraud à main M3, pour la couronne SB-30 | M3 × 0,5 | - | magasin de bricolage |
 | - | 1 | 1 | Clé Allen de 2 mm, petit bras coupé à 10 mm | n'importe laquelle | - | magasin de bricolage |
 | - | 1 | 1 | Câble USB 2.0 pour la platine, 0,6 m ou plus, blindé | **3,5 mm de diamètre au plus** | - | magasin d'informatique |
 | - | 10 | 10 | Embout à sertir pour fil 26 AWG (0,14 mm²) | sans collerette en plastique | - | magasin d'électronique |

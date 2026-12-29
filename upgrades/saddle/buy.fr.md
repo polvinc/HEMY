@@ -138,7 +138,7 @@ LCSC pour l'électronique. Le reste vient des magasins où vous avez pris les pi
 |---|---|---|---|
 | 1 | Prise XT60 J2 | Amass XT60PW-F. Ses broches doivent traverser une carte de 1,6 mm | [C428722](https://www.lcsc.com/product-detail/C428722.html) |
 | 2 | Prises jack 12 V J3 et J4 | Same Sky PJ-063AH, 5,5 × 2,1 mm, 8 A | [C22434582](https://www.lcsc.com/product-detail/C22434582.html). Épuisé le 29 décembre 2026 : [DigiKey](https://www.digikey.fr/en/products/result?keywords=PJ-063AH) en a |
-| 4 | Fusibles F4 et F5, à souder | 5 A **temporisé**, 1206, 63 V, par exemple Yageo JB12S5001R | chercher : fuse 1206 5 A slow blow 63 V |
+| 4 | Fusibles F4 et F5, à souder | 5 A **temporisé**, 1206, 63 V, par exemple SF-1206SA500M-2 (lisez sa fiche : il doit être temporisé) | chercher : fuse 1206 5 A slow blow 63 V |
 | 2 | Fusible F1, **avec** le kit Alimentation | fusible MINI **10 A** | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
 | 2 | Fusible F1, **sans** lui | fusible MINI **3 A** | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
 | 1 | Barrette, pour un PCB09 neuf seulement | 2 × 2 broches, 2,54 mm | [C492419](https://www.lcsc.com/product-detail/C492419.html) |

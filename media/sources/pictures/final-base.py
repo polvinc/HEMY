@@ -35,6 +35,15 @@ def exploded():
     i,p,w=load('exploded'); o=back(*i.size); o.alpha_composite(i); d=ImageDraw.Draw(o)
     for p,q,t in (((800,130),(1000,60),'PL-B06 Altitude bar'),((590,290),(420,225),'PL-B04 Tilt plate'),((470,610),(300,510),'PL-B03 Cheek'),((1030,575),(1130,615),'PL-B03 Cheek'),((700,635),(480,425),'PL-B02 Azimuth plate'),((955,650),(1062,745),'PL-B05 Yoke'),((945,482),(985,405),'PL-H37 Altitude wheel'),((690,900),(410,1040),'PL-B01 Tripod plate'),((475,745),(270,690),'PL-B07 Motor plate'),((290,900),(300,1000),'PL-H41 Azimuth wheel'),((588,1020),(370,1120),'PL-K28 Hexagon spacer'),((600,1245),(390,1300),'PL-B08 Riser plate'),((850,1085),(1060,1005),'PL-P17 Electronics cover'),((1185,1310),(1400,1370),'PL-P18 Electronics drawer'),((1115,1170),(1340,1120),'PL-E01 Board'),((1345,830),(1510,760),'PL-K01 Altitude motor'),((915,880),(1045,925),'PL-K01 Azimuth motor'),((1560,290),(1500,150),'PL-P19 Motor hood')): name(d,p,q,t,.95)
     o=o.crop((110,20,1720,1430)); save(o,PB+'exploded.jpg',1600)
+def section():
+    """the section of the base with its names: the same shapes and hatching as picture 6 of the design"""
+    i=Image.open(SIX+'section_light~.png').convert('RGBA').resize((2400,1700),Image.LANCZOS); p=json.load(open(SIX+'section_light.json'))['points']; o=back(*i.size); o.alpha_composite(i); d=ImageDraw.Draw(o)
+    for k,q,t in SECT: name(d,p.get(k,k) if isinstance(k,str) else k,q,t,1.15)
+    if GAP: (a,b,c)=GAP; [d.line([a_,(a_[0]+c[0],a_[1]+c[1])],fill=BLUE,width=3) for a_ in (a,b)]; m=((a[0]+b[0])/2+c[0]*.8,(a[1]+b[1])/2+c[1]*.8); arrow(d,m,(a[0]+c[0]*.8,a[1]+c[1]*.8),BLUE,5,22); arrow(d,m,(b[0]+c[0]*.8,b[1]+c[1]*.8),BLUE,5,22); tag(d,(m[0]-70,m[1]-14),'gap',1.15,BLUE)
+    save(o,PB+'section.png',1600)
+SECT=(((1180,185),(930,95),'altitude bar'),((1165,372),(1440,215),'threaded rod'),((1075,435),(770,350),'yoke'),((1550,440),(1790,330),'tilt plate'),((1786,685),(2110,640),'altitude pivot'),((1168,640),(1400,560),'altitude wheel'),((864,620),(560,470),'belt'),((433,742),(190,640),'motor hood'),((560,960),(170,1010),'altitude motor'),
+    ((1520,938),(1345,790),'disc springs'),((1696,994),(1625,765),'ball bearing'),((1845,985),(2140,900),'azimuth plate'),((1856,1088),(2140,1045),'tripod plate'),((1131,1095),(960,1163),'barrel nut'),((1792,1165),(2145,1190),'hexagon spacer'),((1680,1496),(2140,1500),'riser plate'),((752,1350),(330,1440),'electronics drawer'),((1200,1408),(930,1620),'controller board'))
+GAP=((1181,293),(1146,419),(-250,-72)); SIX='HEMY_WORK/six2/out/'
 def sizes():
     k=4.5455; A=load('size~side')[0]; B=load('size~front')[0]; W1,W2,H=1080,1000,1225; o=back(W1+W2,H); ox,oy=640,880; d=ImageDraw.Draw(o)
     sx=lambda x:ox+x*k; sz=lambda z:oy-z*k; ty=W1+500; fy=lambda y:ty-(y-7)*k

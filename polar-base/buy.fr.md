@@ -53,7 +53,7 @@ Chaque numéro et sa place : [liste des pièces](cad/PARTS.md) (en anglais). Cot
 | PL-H37 | 1 | 1 | Molette d'altitude, poulie GT2 à moyeu | **60 dents, alésage 5**, courroie de 6 | 3,29 EUR (27 déc.) | [1005007829058925](https://www.aliexpress.com/item/1005007829058925.html) |
 | PL-H41 | 1 | 1 | Molette d'azimut, même page | **48 dents, alésage 8**, courroie de 6 | 2,96 EUR (27 déc.) | [1005007829058925](https://www.aliexpress.com/item/1005007829058925.html) |
 | PL-H26 | 1 | 1 | Écrou cylindrique M8, inox | Ø 12, **longueur 40**, taraudage en travers au milieu | 2,12 EUR (27 déc.) | [1005012641139560](https://www.aliexpress.com/item/1005012641139560.html) |
-| - | 1 | 1 | Câble de sécurité, de la base au trépied | acier, 2 mm, une boucle à chaque bout, 0,75 à 1 m | - | au choix |
+| - | 1 | 1 | Câble de sécurité, de la monture à la tête du trépied | acier, 2 mm, une boucle à chaque bout, 0,75 à 1 m | - | au choix |
 
 ### Bricovis
 

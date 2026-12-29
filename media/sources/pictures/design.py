@@ -1,11 +1,9 @@
 """six pictures of the design of HEMY v2.1 and its base: Q=.5 SPP=32 Blender -b -P design.py -- whole exploded section drive base_exploded base_section"""
 import sys,os,collections
-SC='HEMY_WORK/'; ME=SC+'six/'
+SC='HEMY_WORK/'; ME=SC+'six2/'
 _s=open(SC+'scope/hero.py').read(); _s=_s[:_s.index("for a in sys.argv[sys.argv.index('--')+1:]")]; exec(compile(_s,'hero','exec'))
 OUT=ME+'out/'; UP=46.2
 z=np.load(ME+'mesh/mount.npz'); zb=np.load(ME+'mesh/base.npz'); CAB=json.load(open('HEMY_REPO/freecad/tools/json/cables-v2.1.json')); NW={c['label']:len(c['wires']) for c in CAB}
-for c in CAB:
-    if c['key']=='base': c['wires'][0]['points']=json.load(open(SC+'hood/mount_cable.json'))[::3]
 # which axis a part turns with, by its name
 _v=collections.defaultdict(collections.Counter)
 for k,v in MV.items(): _v[k.rsplit('|',1)[0]][v]+=1
@@ -55,7 +53,10 @@ def glass(name='xray',k=.42,base=.012,col=(.30,.62,1.),p=2.6,em=.9):
     m=bpy.data.materials.new(name); m.use_nodes=True; N,L=m.node_tree.nodes,m.node_tree.links; N.clear(); lw=N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; pw=N.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=p; L.new(lw.outputs['Facing'],pw.inputs[0]); ma=N.new('ShaderNodeMath'); ma.operation='MULTIPLY_ADD'; ma.inputs[1].default_value=k; ma.inputs[2].default_value=base; L.new(pw.outputs[0],ma.inputs[0])
     e=N.new('ShaderNodeEmission'); e.inputs[0].default_value=(*col,1); e.inputs[1].default_value=em; t=N.new('ShaderNodeBsdfTransparent'); x=N.new('ShaderNodeMixShader'); L.new(ma.outputs[0],x.inputs[0]); L.new(t.outputs[0],x.inputs[1]); L.new(e.outputs[0],x.inputs[2]); o=N.new('ShaderNodeOutputMaterial'); L.new(x.outputs[0],o.inputs[0]); return m
 def hood(parent,off=None,see=False):
-    h=np.load(SC+'hood/hood4.npz'); m=glass() if see else mat(*PRINT); return put(build('HOOD',h['P'],h['T'],[m],None,20),parent,T(*off) if off else None,'HOOD')
+    """PL-P19 comes with the shapes of the base; here it only turns to glass or moves away"""
+    for o in list(bpy.context.scene.objects):
+        if 'PL-P19' in o.name:
+            if see: o.data.materials.clear(); o.data.materials.append(glass())
 def dark(at,az,size=1700,c0=(.27,.31,.37),c1=(.022,.025,.032),d=3200): wall(az,d,at[2]+40,c0,c1,at,size)
 def rim(C,az,k=1.,D=1000):
     strip(C,az+40,50,D,520,520,330*k,(1,.985,.96)); strip(C,az-118,18,D,170,1200,420*k,(.80,.89,1)); strip(C,az+122,24,D,170,1200,520*k,(1,.90,.78)); strip(C,az-48,2,D+100,500,900,210*k,(.90,.95,1))
@@ -70,7 +71,7 @@ def section(roots,n,d,frame,keep=NOCUT,extra=''):
         q=[N_.dot(ob.matrix_world@Vector(c))-D_ for c in ob.bound_box]; lo,hi=min(q),max(q)
         if hi<=1e-5: continue
         if extra and re.search(extra,ob.name): continue
-        if re.search(keep,ob.name) or ob.type=='CURVE':
+        if re.search(keep,ob.name) and 'PL-P19' not in ob.name or ob.type=='CURVE':
             if (lo+hi)/2>(hi-lo)*(.12 if ob.type!='CURVE' else .3): ob.hide_render=True
             continue
         if lo>=-1e-5: ob.hide_render=True; continue
@@ -133,8 +134,15 @@ def drive():
     cables(r,lambda c:c['moves'] not in('base','lead')); at=(4,0,56); az=58; camera(at,az,17,1700,lens=165); dark(at,az,1100,(.17,.21,.27),(.012,.015,.02)); rim((0,0,60),az,1.); strip((0,0,60),az+4,10,1100,420,420,220); shoot('drive')
 def base_section():
     r0=start(2400,1600,.45); r=empty('root',r0); no=lambda n:not re.search('named 91|named 111|PL-P05|^Cable of|^Lead of the (alt|azi)',n) or 'PL-H14' in n; [put(me,r,None,n) for n,me in parts(zb,paintb_sec,no,True)]; hood(r); cables(r,lambda c:c['moves'] in('base','lead')); section(None,(1,0,0),0.,r,extra='PL-K02.*bore 5(?!.*001)|PL-K01 Motor NEMA 17 with its socket$|PL-K2[1-7]|PL-K03.*alt|ERB V|ERB green'); at=(0,-40,36); az=12; camera(at,az,12,1060,lens=140); dark(at,az,900); rim((0,-30,30),az,.8); strip((0,-30,30),az-22,16,900,500,500,260); shoot('base_section')
+def section_light():
+    """the same section for the page of the base: square to the view, light ground, places for the names"""
+    global CAP
+    CAP=1.55; r=studio(2400,1700,('#F6F8FA','#D5DEE6'),sky=.95); no=lambda n:not re.search('named 91|named 111|PL-P05|^Cable of|^Lead of the (alt|azi)',n) or 'PL-H14' in n; [put(me,r,None,n) for n,me in parts(zb,paintb_sec,no,True)]; section(None,(1,0,0),0.,r,extra='PL-K02.*bore 5(?!.*001)|PL-K01 Motor NEMA 17 with its socket$|PL-K2[1-7]|PL-K03.*alt|ERB V|ERB green'); at=(0,-36,30); camera(at,6,5,1500,lens=205)
+    for p,k,z_ in (((420,-420,420),230,420),((560,260,200),130,520),((500,-60,-80),60,420)): light('AREA',p,z_,k*1.5,(1,1,1),at=at)
+    shoot('section_light',dict(bar=pixel((0,-21,95)),nut=pixel((0,-26.5,86)),rod=pixel((0,-31,77)),yoke=pixel((0,-33,57)),plate=pixel((0,18,68)),wheel=pixel((0,-55,45)),spring=pixel((0,-42,51)),motor=pixel((20,-105,22)),hood=pixel((0,-117,48)),azp=pixel((0,28,14)),trip=pixel((0,30,3)),bear=pixel((0,16,13)),spacer=pixel((40,27,-20)),riser=pixel((0,-6,-42)),drawer=pixel((0,-60,-34)),board=pixel((0,-22,-33)),screw=pixel((0,-43,20)),pivot=pixel((40,42,48))))
 def mvb(n,c):
     x,y,h=c; sx=1 if x>0 else -1; q=lambda k,o=(0,0,0):(o[0],o[1]+.30*k*.72,o[2]+.954*k*.72); RAx=lambda k,o=(0,42,48):(o[0],o[1]+.669*k,o[2]+.743*k); S_=(0,-60,26)
+    if re.search('PL-P19|PL-K29|PL-K30|PL-K31',n): return (20,-255,-40)
     T_=[('feet of the columns',(0,0,-228)),('PL-B08',(0,0,-196)),('PL-E08',(0,0,-128)),('PL-P17',(0,0,-150)),('PL-P18',(0,-150,-158)),('board',(0,-150,-122)),('green plug|motor socket|socket strip',(0,-150,-102)),('PL-E02',(0,-195,-158)),('PL-E1',(-35,-150,-158)),('plastic',(0,-150,-90)),('tie',(0,-175,-138)),('PL-K28',(0,0,-104)),('PL-H11.*×4',(0,0,-86)),
         ('PL-B01',(0,0,-72)),('PL-H43|PL-H26',(0,-45,-72)),('clamp$',(0,-75,-72)),('clamp ',(sx*62,55,0)),('PTFE sheet',(0,0,-46)),('inner ring',(0,0,-30)),('outer ring',(0,0,-16)),('PL-B02',(0,0,-4)),('PTFE disc',(0,0,14)),('PL-H04',(0,0,20)),('PL-H12.*hold',(0,0,27+(h-20)*4)),('PL-H11.*×3',(0,0,38)),('hold-down',(0,0,62)),('feet of the cheeks',(sx*62,0,-48)),
         ('PL-H45',(sx*30,0,0)),('PL-H46',(sx*48,0,0)),('PL-B03',(sx*62,0,0)),('PL-H44',(sx*98,0,0)),('PL-B04',RAx(20)),('PL-H05|PL-H35',RAx(-28)),
@@ -152,5 +160,5 @@ def base_exploded():
     MACH=('graphite light b',(.50,.52,.56),.85,.36)
     r=start(2600,1800,.35); no=lambda n:not re.search('PL-P05|^Cable of|^Lead of',n)
     for n,me in parts(zb,paintb,no,True): put(me,r,T(*mvb(n,mid(me).tolist())),n)
-    hood(r,(20,-255,-40)); at=(-30,-105,2); az=-132; camera(at,az,20,2700,lens=122); dark(at,az,1900); rim((0,-80,0),az,3.4,1200); strip((0,-80,0),az+4,12,1500,700,700,420); shoot('base_exploded')
-for a in sys.argv[sys.argv.index('--')+1:]: dict(whole=whole,exploded=exploded,section=section_,drive=drive,base_section=base_section,base_exploded=base_exploded)[a]()
+    at=(-30,-105,2); az=-132; camera(at,az,20,2700,lens=122); dark(at,az,1900); rim((0,-80,0),az,3.4,1200); strip((0,-80,0),az+4,12,1500,700,700,420); shoot('base_exploded')
+for a in sys.argv[sys.argv.index('--')+1:]: dict(whole=whole,exploded=exploded,section=section_,drive=drive,base_section=base_section,base_exploded=base_exploded,section_light=section_light)[a]()

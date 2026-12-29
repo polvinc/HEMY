@@ -73,7 +73,7 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 
 | Ref | Qty | Part, size in mm | Where |
 |---|---|---|---|
-| PL-K01 | 2 | Motor NEMA 17, body 40, shaft 5 × 24 with a flat of 15, 0.45 N·m at 1.5 A, 280 g, lead of 1 m fixed to the motor (StepperOnline 17HS15-1504S-X1) | both axes |
+| PL-K01 | 2 | Motor NEMA 17, body 40, shaft 5 × 24 with a flat of 15, 0.45 N·m at 1.5 A, 280 g, lead of 1 m that plugs into the motor (StepperOnline 17HS15-1504S-X1) | both axes |
 | PL-K02 | 2 | GT2 pulley, 16 teeth, bore 5, belt of 6, 16 long, 13 outside | on the motors |
 | PL-K03 | 2 | Closed GT2 belt, 6 wide, 160 long (80 teeth) | both axes |
 | PL-K21 | 1 | L bracket for a NEMA 17 motor | altitude motor on the yoke |
@@ -93,4 +93,4 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 | PL-E10, PL-E11 | 1 | Button screw M3 × 6 with its nut | PL-P18 in PL-P17 |
 | PL-K29 | 2 | Button screw M3 × 8 | PL-P19 on PL-B07, 4 of thread |
 | PL-K30 | 1 | Button screw M4 × 10 | PL-P19 on the east cheek, 5.1 of thread |
-| PL-K31 | 1 | Cable tie 2.5 | cable of the mount on the east tongue of PL-P19 |
+| PL-K31 | 3 | Cable tie 2.5 | cable of the mount on the east tongue of PL-P19 1, cables in the drawer PL-P18 2 |

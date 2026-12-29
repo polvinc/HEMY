@@ -12,8 +12,8 @@
 
 - **Read all the steps once.**
 - **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
-- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board before step 28.
-- **Two nights:** the sealant dries after step 17, the silicone in step 29.
+- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board in step 28, as soon as F2 is in.
+- **Two nights:** the sealant rests after step 17, the silicone dries in step 29.
 - **The 12 V stays unplugged,** except where a test asks for it.
 
 **RA** is the axis that follows the sky, **DEC** the one that chooses the target. **Front** is the side of the saddle, **rear** the red plate, **foot** the flange below. The door **−Y** is beside the RA motor, the door **+Y** beside the brake. **Home** is the start position: saddle toward the pole, wires at rest.
@@ -194,7 +194,7 @@
 | **1** | Button head screw M3x16 | S13 | 2 |
 | **2** | Socket head screw M3x10 | S05 | 3 |
 
-1. Motor on the reducer, belt round the large pulley. Two M3x16 with washers, cut screw, not tight.
+1. Motor on the reducer, belt round the large pulley. Two M3x16, each on a washer S02 (not drawn), cut screw, not tight.
 2. Belt round the brake pulley, brake closed on its spacers, three M3x10.
 3. Set the motor pulley to the height of the two others. Tighten it.
 4. Swing the motor outwards until the belt is straight. Tighten its screws. Two long ties, loose, round it.
@@ -254,7 +254,7 @@
 | **10** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
 
 1. Motor prepared as in step 6, cut screw included, 166 mm belt. Its cable leaves toward the RA motor.
-2. Belt over the large pulley. Two M3x16 with washers, then the cut screw into the plate: not tight.
+2. Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the cut screw into the plate: not tight.
 3. Line up the pulleys, swing the motor outwards, tighten its three screws.
 4. Polyimide tape on the motor face, where the sensor comes.
 
@@ -331,7 +331,7 @@
 | **4** | Washer 6.4 x 12 |  | 1 |
 | **5** | Wi-Fi antenna | C19 | 1 |
 | **6** | Antenna cable SMA to U.FL | C16 | 1 |
-| **7** | Lead of the Wi-Fi antenna, SMA to U.FL, 100 long |  | 1 |
+| **7** | Lead of C16, already on it |  | 1 |
 | **8** | Push button E-Switch PVA6L |  | 1 |
 | **9** | Wires of the push button |  | 1 |
 
@@ -384,7 +384,7 @@
 | **3** | Sealing washer M4 |  | 2 |
 | **4** | Screw M4x12 |  | 2 |
 | **5** | GPS antenna | C17 | 1 |
-| **6** | Lead of the GPS antenna, 100 long |  | 1 |
+| **6** | Lead of C17, already on it |  | 1 |
 | **7** | GPS antenna bracket | B03 | 1 |
 | **8** | Screw M3x10 |  | 1 |
 | **9** | Insulating sheet |  | 1 |
@@ -732,7 +732,7 @@
 
 1. Turn both axes by hand over their whole range: no wire touches a belt or flag.
 2. Fuses out, 13 V limited to 0.5 A on the XT60. Unplug before you fit each fuse.
-3. F2 (5 A), button: the mount starts. F1 (10 A): check + and - at the sockets of the saddle.
+3. F2 (5 A), button: the board starts. Load its [program](../firmware/README.md) now, USB cable in the saddle. F1 (10 A): check + and - at the sockets of the saddle.
 4. Limit at 5 A. Web page: move each motor.
 
 *Tools: bench supply, multimeter.*

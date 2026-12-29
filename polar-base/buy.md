@@ -54,7 +54,7 @@ Every number with its place: [parts list](cad/PARTS.md). Sizes in mm.
 | PL-H37 | 1 | 1 | Altitude wheel, GT2 pulley with hub | **60 teeth, bore 5**, belt 6 | 3.29 EUR (27 Dec) | [1005007829058925](https://www.aliexpress.com/item/1005007829058925.html) |
 | PL-H41 | 1 | 1 | Azimuth wheel, the same page | **48 teeth, bore 8**, belt 6 | 2.96 EUR (27 Dec) | [1005007829058925](https://www.aliexpress.com/item/1005007829058925.html) |
 | PL-H26 | 1 | 1 | Barrel nut M8, stainless | 12 across, **40 long**, thread across the middle | 2.12 EUR (27 Dec) | [1005012641139560](https://www.aliexpress.com/item/1005012641139560.html) |
-| - | 1 | 1 | Safety cable, base to tripod | steel, 2 mm, a loop at each end, 0.75 to 1 m | - | any listing |
+| - | 1 | 1 | Safety cable, mount to tripod head | steel, 2 mm, a loop at each end, 0.75 to 1 m | - | any listing |
 
 ### Bricovis
 

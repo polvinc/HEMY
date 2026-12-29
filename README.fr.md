@@ -30,7 +30,7 @@
 
 *Sur l'image : saddle = platine, la pince du télescope ; plate = plaque ; door = porte ; reducer = réducteur ; brake = frein ; flange = bride, le pied ; link board, main board = cartes ; counterweight support = support du contrepoids, en option.*
 
-▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (2 min) : comment elle marche, dehors et dedans.
+▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min) : elle s'assemble pièce par pièce, puis on voit comment elle bouge.
 
 ## La Polar Base
 

@@ -45,7 +45,7 @@ KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes. Avec les moteurs 
 
 | Molette | Un tour | Une dent | Dans le sens horaire |
 |---|---|---|---|
-| **Altitude** | 44 à 50 minutes d'arc | moins de 1 | vue de dessus : l'axe **descend** |
+| **Altitude** | 44 à 49 minutes d'arc | moins de 1 | vue de dessus : l'axe **descend** |
 | **Azimut** | 99 minutes d'arc | 2 | vue du côté de la molette : l'axe va vers l'**ouest** |
 
 **Azimut : finissez toujours dans le sens horaire.** Trop loin ? Reculez d'un tiers de tour et revenez : le jeu disparaît. Arrêtez-vous à 2 ou 3 minutes d'arc : l'autoguidage fait le reste.
@@ -87,7 +87,7 @@ Mouvement isolé dans KStars : remplissez les deux axes, 10° au plus. Sinon, il
 
 ## Un gros tube
 
-Le capot des moteurs dépasse un peu la face de la platine, de plus en plus vers le nord. Laissez cette place entre le tube et cette face :
+Le capot des moteurs dépasse un peu la face de la platine, de plus en plus quand la latitude augmente. Laissez cette place entre le tube et cette face :
 
 | Latitude | HEMY v2.1 | HEMY v2.0 |
 |---|---|---|

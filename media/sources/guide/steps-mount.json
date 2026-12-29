@@ -811,13 +811,13 @@
    },
    "do": {
     "en": [
-     "Motor on the reducer, belt round the large pulley. Two M3x16 with washers, cut screw, not tight.",
+     "Motor on the reducer, belt round the large pulley. Two M3x16, each on a washer S02 (not drawn), cut screw, not tight.",
      "Belt round the brake pulley, brake closed on its spacers, three M3x10.",
      "Set the motor pulley to the height of the two others. Tighten it.",
      "Swing the motor outwards until the belt is straight. Tighten its screws. Two long ties, loose, round it."
     ],
     "fr": [
-     "Moteur sur le réducteur, courroie sur la grande poulie. Deux M3x16 avec rondelle, vis coupée, sans serrer.",
+     "Moteur sur le réducteur, courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), vis coupée, sans serrer.",
      "Courroie sur la poulie du frein, frein fermé sur ses entretoises : trois M3x10.",
      "Réglez la poulie du moteur à la hauteur des deux autres. Bloquez-la.",
      "Écartez le moteur jusqu’à ce que la courroie soit droite. Serrez ses vis. Deux longs colliers, lâches, autour."
@@ -1160,13 +1160,13 @@
    "do": {
     "en": [
      "Motor prepared as in step 6, cut screw included, 166 mm belt. Its cable leaves toward the RA motor.",
-     "Belt over the large pulley. Two M3x16 with washers, then the cut screw into the plate: not tight.",
+     "Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the cut screw into the plate: not tight.",
      "Line up the pulleys, swing the motor outwards, tighten its three screws.",
      "Polyimide tape on the motor face, where the sensor comes."
     ],
     "fr": [
      "Moteur préparé comme à l’étape 6, vis coupée comprise, courroie de 166 mm. Son câble part vers le moteur AD.",
-     "Courroie sur la grande poulie. Deux M3x16 avec rondelle, puis la vis coupée dans la plaque : sans serrer.",
+     "Courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la vis coupée dans la plaque : sans serrer.",
      "Alignez les poulies, écartez le moteur, serrez ses trois vis.",
      "Ruban polyimide sur la face du moteur, là où vient le capteur."
     ]
@@ -1557,7 +1557,8 @@
       0.0,
       0.0
      ],
-     "apart": 40
+     "apart": 40,
+     "item": "lead C16"
     },
     {
      "name": "SB Push button E-Switch PVA6L",
@@ -1830,7 +1831,8 @@
       0.0,
       0.0,
       -1.0
-     ]
+     ],
+     "item": "lead C17"
     },
     {
      "name": "B03 GPS antenna bracket",
@@ -2496,7 +2498,7 @@
     ],
     "fr": [
      "Cache SB-19, drains vers la plaque arrière, quatre M3x6.",
-     "Lèvre du V-ring graissée, film de pâte à joint sur la portée. Prise et fils par l’arbre.",
+     "Lèvre du V-ring graissée, film de pâte à joint sur la face d’appui en métal. Prise et fils par l’arbre.",
      "Quatre positions possibles, une seule bonne : ouverture de la XT60 vers la plaque arrière, boîtier SB-13 côté +Y. Des taraudages libres derrière les 12 trous.",
      "Douze M3x30, en croix. Repères de peinture."
     ]
@@ -2613,7 +2615,7 @@
     "fr": [
      "Les 13 vis de l’anneau sont-elles resserrées ? La platine en cache trois.",
      "Cache SB-19, drains vers le pied, quatre M3x6.",
-     "V-ring sur la portée de la platine, lèvre vers le corps, graissée. Film de pâte à joint sur la portée.",
+     "V-ring sur la portée de la platine, lèvre vers le corps, graissée. Film de pâte à joint sur la face d’appui en métal.",
      "Rainure parallèle à l’axe AD, logement du tiroir côté -Y. Douze M3x25, en croix. Peinture."
     ]
    },
@@ -3336,13 +3338,13 @@
     "en": [
      "Turn both axes by hand over their whole range: no wire touches a belt or flag.",
      "Fuses out, 13 V limited to 0.5 A on the XT60. Unplug before you fit each fuse.",
-     "F2 (5 A), button: the mount starts. F1 (10 A): check + and - at the sockets of the saddle.",
+     "F2 (5 A), button: the board starts. Load its [program](../firmware/README.md) now, USB cable in the saddle. F1 (10 A): check + and - at the sockets of the saddle.",
      "Limit at 5 A. Web page: move each motor."
     ],
     "fr": [
      "Tournez les deux axes à la main, toute la course : aucun fil ne touche courroie ni drapeau.",
      "Sans fusibles, 13 V limités à 0,5 A sur la XT60. Débranchez avant de poser un fusible.",
-     "F2 (5 A), bouton : la monture démarre. F1 (10 A) : contrôlez + et - aux prises de la platine.",
+     "F2 (5 A), bouton : la carte démarre. Chargez maintenant son [programme](../firmware/README.fr.md), câble USB sur la platine. F1 (10 A) : contrôlez + et - aux prises de la platine.",
      "Limite à 5 A. Page web : essayez les moteurs."
     ]
    },
@@ -3946,5 +3948,15 @@
     "fr": "5 kg au plus, son milieu à 180 mm au plus du support, bague extérieure toujours en place. Ne serrez jamais la barre sur un trépied, ne soulevez jamais la monture par elle."
    }
   }
- ]
+ ],
+ "parts": {
+  "lead C16": {
+   "en": "Lead of C16, already on it",
+   "fr": "Cordon de C16, déjà dessus"
+  },
+  "lead C17": {
+   "en": "Lead of C17, already on it",
+   "fr": "Cordon de C17, déjà dessus"
+  }
+ }
 }

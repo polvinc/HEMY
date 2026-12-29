@@ -15,7 +15,7 @@
 | 1. **Thread in the altitude wheel** | Take out its two set screws. Hub up, vice with soft jaws: tap M6 right through its 5 mm bore, straight, with oil. Wash it, run it over the whole rod: no hard spot. **This thread carries the telescope.** |
 | 2. **Barrel nut** | Saw one end off, 6.2 mm above the middle of its thread: 26.2 mm stay. File the edge |
 | 3. **Two flat faces** | Rub the underside of the azimuth plate (the side with the counterbores) and the plain large face of the tilt plate on abrasive paper 240 laid on glass, until marked all over. Wash |
-| 4. **PTFE cloth** | Cut 97 × 67 mm, the outline of the azimuth plate, with a hole of 45 mm in the middle and three of 7 mm. Then three discs of 18 mm with a hole of 7 mm |
+| 4. **PTFE cloth** | Cut 97 × 67 mm. Lay it on the tripod plate, north edges level: a hole of 45 mm round the boss, its centre 37 mm from the north edge, and three of 7 mm over the hold-down holes. Then three discs of 18 mm with a hole of 7 mm |
 | 5. **Threaded rod** | Screw a nut on, saw to the length of your latitude, file both ends, unscrew the nut: it cleans the thread |
 | 6. **For the motors: two threads M5 in the yoke** | Thick side down, south face toward you: both to the right of the middle, at 8.3 and 28.3 mm, 2.9 mm below the line of the two cone seats. Mark through the holes of the real bracket. Drill 4.2 mm, 6.5 mm deep at full diameter: **set the stop 7.8 mm from the point of the drill, never more.** The right hand one passes very near the cone seat. Finish with a bottoming tap |
 
@@ -29,7 +29,7 @@ Never longer than this. The pictures show 48° and the rod of 100 mm.
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, two spanners 10, two spanners 13, a 13 socket with its extension, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, two spanners 10, two spanners 13, a 13 socket with its extension, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 
@@ -43,7 +43,7 @@ Hex keys 1.5 to 5, two spanners 10, two spanners 13, a 13 socket with its extens
 | Altitude wheel, 3 | turned over each time, small edge on the thin nut | 3 flats: 1/2 turn |
 | Azimuth screw, 2 | one against the other, small edges outside | 1/4 turn |
 
-**Belts.** Altitude: the two 5 mm spacers set it; under a finger it gives about 1 mm. Azimuth: pull the motor plate to the south with 2.5 kg on the luggage scale, then tighten.
+**Belts.** Altitude: the two 5 mm spacers set it; under a finger it gives about 1 mm. Azimuth: with its four screws loose, pull the motor to the south with 2.5 kg on the luggage scale, then tighten.
 
 ## Checks before the telescope
 
@@ -56,7 +56,7 @@ Wait 24 hours after the last drop of threadlocker.
 | Cord round a wheel, luggage scale, nothing on the base | altitude 21 to 26 N, azimuth 17 to 35 N; 30 N at most for a motor |
 | Play of the azimuth when you turn back | about 7 teeth of the wheel, 5 to 10 |
 
-**Load test, on a heavy bench, nobody below.** Bolt a strong plate in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, and turn both wheels over the whole range. Then look at every paint line: nothing has moved.
+**Load test, on a heavy bench, nobody below.** Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, and turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
 
 **HEMY v2.0 with the flange of the Power kit:** its cable arm passes 0.6 mm from the west cheek. Tie the cable to the inner hole of the arm.
 
@@ -76,7 +76,7 @@ All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with it
 | altitude motor | `SELECTOR MOTOR` |
 
 - **+ and − swapped destroy the board.** Measure before you switch on. 3 and 4 swapped: nothing breaks, the base does not answer.
-- **Take off the jumper of the USB 5 V** when the 12 V is on.
+- **Take off the jumper of the USB 5 V before you connect the 12 V,** and leave it off.
 - Do not trust the colours of a motor: 2 to 3 Ω inside a coil, no contact between the two coils.
 - **Before you plug the base into the mount,** mount on: 3.0 to 3.4 V between contact 4 and ground.
 

@@ -15,7 +15,7 @@
 | 1. **Thread in the altitude wheel** | Take out its two set screws. Hub up, vice with soft jaws: tap M6 right through its 5 mm bore, straight, with oil. Wash it, run it over the whole rod: no hard spot. **This thread carries the telescope.** |
 | 2. **Barrel nut** | Saw one end off, 6.2 mm above the middle of its thread: 26.2 mm stay. File the edge |
 | 3. **Two flat faces** | Rub the underside of the azimuth plate (the side with the counterbores) and the plain large face of the tilt plate on abrasive paper 240 laid on glass, until marked all over. Wash |
-| 4. **PTFE cloth** | Cut 97 × 67 mm, the outline of the azimuth plate, with a hole of 45 mm in the middle and three of 7 mm. Then three discs of 18 mm with a hole of 7 mm |
+| 4. **PTFE cloth** | Cut 97 × 67 mm. Lay it on the tripod plate, north edges level: a hole of 45 mm round the boss, its centre 37 mm from the north edge, and three of 7 mm over the hold-down holes. Then three discs of 18 mm with a hole of 7 mm |
 | 5. **Threaded rod** | Screw a nut on, saw to the length of your latitude, file both ends, unscrew the nut: it cleans the thread |
 | 6. **For the motors: two threads M5 in the yoke** | Thick side down, south face toward you: both to the right of the middle, at 8.3 and 28.3 mm, 2.9 mm below the line of the two cone seats. Mark through the holes of the real bracket. Drill 4.2 mm, 6.5 mm deep at full diameter: **set the stop 7.8 mm from the point of the drill, never more.** The right hand one passes very near the cone seat. Finish with a bottoming tap |
 
@@ -29,7 +29,7 @@ Never longer than this. The pictures show 48° and the rod of 100 mm.
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, two spanners 10, two spanners 13, a 13 socket with its extension, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, two spanners 10, two spanners 13, a 13 socket with its extension, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 
@@ -292,7 +292,7 @@ By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step 
 
 *Screws: 3 × 3 × 6 self-tapping, for plastic: by hand, stop when it holds; never longer than 6 mm.*
 
-*Tools: screwdriver.*
+*Tools: soldering iron, screwdriver.*
 
 **Check:** Through the opening in the wall you see the USB-C socket, right in the middle.
 
@@ -313,13 +313,14 @@ By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step 
 | **6** | Motor plug JST-XH, 4 contacts |  | 2 |
 | **7** | Two-contact plug for GPIO 4 and 5 |  | 1 |
 
-1. Cut the cables: mount 0.44 m, altitude 0.25 m, azimuth 0.22 m. Push them through the wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth.
-2. One tie on the mount cable, one round both motor leads, through the slots of the floor. Heads below, short ends cut.
-3. Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug.
-4. Measure, see below. Then green plug on the board.
-5. Motors on the table: first power-up.
+1. Cut the cables: mount 0.44 m, altitude 0.25 m, azimuth 0.22 m. On the motor leads, keep the end whose plug goes into the motor. HEMY v2.1: solder the round plug on one end of the mount cable, wires 1 to 4 on contacts 1 to 4, and mark the cable 128 mm from this plug.
+2. Push them through the wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth.
+3. One tie on the mount cable, one round both motor leads, through the slots of the floor. Heads below, short ends cut.
+4. Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug.
+5. Measure, see below. Then green plug on the board.
+6. Motors on the table: first power-up.
 
-*Tools: screwdriver, multimeter.*
+*Tools: soldering iron, crimping tool, screwdriver, multimeter.*
 
 **Check:** Pull each cable: it does not move. No wire stands more than 15 mm above the board: the cover would touch it.
 
@@ -357,7 +358,7 @@ The motors come a little lower than the tripod plate: work with the south side o
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | Altitude motor (already assembled) | | 1 |
-| **1** | Spacer M5, 5 mm | PL-K25 | 2 |
+| **1** | Spacer M5, 5 mm: five shims | PL-K25 | 2 |
 | **2** | Small washer M5, 9 × 1 | PL-K27 | 4 |
 | **3** | Button screw M5 × 16 | PL-K22 | 2 |
 
@@ -405,7 +406,7 @@ The motors come a little lower than the tripod plate: work with the south side o
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | Azimuth motor (already assembled) | | 1 |
-| **1** | Spacer M4, 3 mm | PL-K18 | 3 |
+| **1** | Spacer M4, 3 mm: three shims | PL-K18 | 3 |
 | **2** | Button screw M4 × 16 | PL-K19 | 3 |
 | **3** | Closed GT2 belt, 160 mm | PL-K03 | 1 |
 
@@ -525,7 +526,7 @@ Do the [load test](#checks-before-the-telescope) before this chapter. After it, 
 
 ## F. With motors: the drawer and the hood
 
-Telescope off, main switch OFF, tripod level. Everything goes in from the south.
+Telescope off, main switch OFF. First screw base and mount on a level tripod: steps 1 to 3 of [On the tripod](use.md#on-the-tripod). Loose on a table, they can tip over. Everything goes in from the south.
 
 ### 20. The drawer under the motors
 
@@ -548,7 +549,7 @@ Telescope off, main switch OFF, tripod level. Everything goes in from the south.
 **Check:** No lead pulls, none comes near a belt or a wheel.
 
 > [!WARNING]
-> To take the board out later: main switch OFF, hood off, unplug both motors, one screw, and the drawer comes out.
+> To take the board out later: main switch OFF. HEMY v2.1: cut the tie of the mount cable. Motor hood off, unplug both motors, one screw, and the drawer comes out; it stays on the cable of the mount. Thread a new tie before the hood goes back.
 
 ### 21. The hood over the motors
 
@@ -564,7 +565,7 @@ Telescope off, main switch OFF, tripod level. Everything goes in from the south.
 1. First thread the tie through the two slots of the east tongue, loop outside. Later, there is no room behind.
 2. Slide the hood on from the south. Push the end of the tongue out by a few millimetres: it must pass the nut of the cone screw.
 3. Two screws from the west, into the motor plate. One from the east, into the cheek.
-4. HEMY v2.1: mark the cable of the mount 128 mm from its round plug. Close the tie on this mark. The cable goes down along the east side.
+4. HEMY v2.1: close the tie on the mark of the mount cable, 128 mm from its round plug (step 11). The cable goes down along the east side.
 5. Mount on: RA with the direction buttons, slowly, over the whole range.
 
 *Screws: 2 × M3 × 8 button: snug, no threadlocker; 1 × M4 × 10 button: snug, no threadlocker.*
@@ -585,7 +586,7 @@ Telescope off, main switch OFF, tripod level. Everything goes in from the south.
 | Altitude wheel, 3 | turned over each time, small edge on the thin nut | 3 flats: 1/2 turn |
 | Azimuth screw, 2 | one against the other, small edges outside | 1/4 turn |
 
-**Belts.** Altitude: the two 5 mm spacers set it; under a finger it gives about 1 mm. Azimuth: pull the motor plate to the south with 2.5 kg on the luggage scale, then tighten.
+**Belts.** Altitude: the two 5 mm spacers set it; under a finger it gives about 1 mm. Azimuth: with its four screws loose, pull the motor to the south with 2.5 kg on the luggage scale, then tighten.
 
 ## Checks before the telescope
 
@@ -598,7 +599,7 @@ Wait 24 hours after the last drop of threadlocker.
 | Cord round a wheel, luggage scale, nothing on the base | altitude 21 to 26 N, azimuth 17 to 35 N; 30 N at most for a motor |
 | Play of the azimuth when you turn back | about 7 teeth of the wheel, 5 to 10 |
 
-**Load test, on a heavy bench, nobody below.** Bolt a strong plate in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, and turn both wheels over the whole range. Then look at every paint line: nothing has moved.
+**Load test, on a heavy bench, nobody below.** Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, and turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
 
 **HEMY v2.0 with the flange of the Power kit:** its cable arm passes 0.6 mm from the west cheek. Tie the cable to the inner hole of the arm.
 
@@ -618,7 +619,7 @@ All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with it
 | altitude motor | `SELECTOR MOTOR` |
 
 - **+ and − swapped destroy the board.** Measure before you switch on. 3 and 4 swapped: nothing breaks, the base does not answer.
-- **Take off the jumper of the USB 5 V** when the 12 V is on.
+- **Take off the jumper of the USB 5 V before you connect the 12 V,** and leave it off.
 - Do not trust the colours of a motor: 2 to 3 Ω inside a coil, no contact between the two coils.
 - **Before you plug the base into the mount,** mount on: 3.0 to 3.4 V between contact 4 and ground.
 

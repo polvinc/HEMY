@@ -4,7 +4,7 @@
 
 One small board turns both motors: the **FYSETC ERB V2.0**, with an RP2040 processor and two TMC2209 drivers. It has no Wi-Fi: orders come through the mount or by USB-C.
 
-**Do this test when the board arrives,** before you print its box. Its program has only run on a simulated board so far. The one that moves the base is in progress.
+**Do this test when the board arrives,** before you print its drawer. Its program has only run on a simulated board so far. The one that moves the base is in progress.
 
 ## Wiring
 
@@ -50,7 +50,7 @@ With [PlatformIO](https://platformio.org/install/cli):
 | 1. **Can the drivers be read?** The main doubt: this wire is weak | `read`, ten times, then again after `heat` | GOOD for both, every time |
 | 2. **Does it start on a low battery?** | supply at 11.0 V, switch on ten times. Then 10.5 V | it starts ten times out of ten at 11.0 V. Note what it does at 10.5 V |
 | 3. **Does it feel a brake?** | `sweep x`, then `sg x 3000 30`: brake the pulley with a folded cloth, never with the fingers. The program gives a threshold. Then `stall x 3000 50`, with your threshold in place of 50 | it stops ten times out of ten when you brake, never in one minute without |
-| 4. **How warm does it get?** | `current x 1000`, `heat x 10`. Then `current y 1200`, `heat y 10` | no warning after ten minutes. Do it again later in the closed box |
+| 4. **How warm does it get?** | `current x 1000`, `heat x 10`. Then `current y 1200`, `heat y 10` | no warning after ten minutes. Do it again later in the closed drawer |
 
 Question 3 uses StallGuard4, a function of the driver. It needs about 1300 steps per second (calculated). **It is a help, not a safety device:** the main switch is the emergency stop.
 

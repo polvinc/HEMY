@@ -12,7 +12,7 @@
 
 - **Lisez une fois toutes les étapes.**
 - **Préparez tous les fils et toutes les cartes sur votre table,** avec la liste des [câbles](wiring.fr.md#les-câbles). Rien ne se soude dans la monture.
-- **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale avant l'étape 28.
+- **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale à l'étape 28, dès que F2 est en place.
 - **Deux nuits :** la pâte à joint repose après l'étape 17, le silicone sèche à l'étape 29.
 - **Le 12 V reste débranché,** sauf quand un essai le demande.
 
@@ -194,7 +194,7 @@
 | **1** | Vis à tête bombée M3x16 | S13 | 2 |
 | **2** | Vis à tête cylindrique M3x10 | S05 | 3 |
 
-1. Moteur sur le réducteur, courroie sur la grande poulie. Deux M3x16 avec rondelle, vis coupée, sans serrer.
+1. Moteur sur le réducteur, courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), vis coupée, sans serrer.
 2. Courroie sur la poulie du frein, frein fermé sur ses entretoises : trois M3x10.
 3. Réglez la poulie du moteur à la hauteur des deux autres. Bloquez-la.
 4. Écartez le moteur jusqu’à ce que la courroie soit droite. Serrez ses vis. Deux longs colliers, lâches, autour.
@@ -254,7 +254,7 @@
 | **10** | Câble du moteur DEC, 4 fils |  | 1 |
 
 1. Moteur préparé comme à l’étape 6, vis coupée comprise, courroie de 166 mm. Son câble part vers le moteur AD.
-2. Courroie sur la grande poulie. Deux M3x16 avec rondelle, puis la vis coupée dans la plaque : sans serrer.
+2. Courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la vis coupée dans la plaque : sans serrer.
 3. Alignez les poulies, écartez le moteur, serrez ses trois vis.
 4. Ruban polyimide sur la face du moteur, là où vient le capteur.
 
@@ -331,7 +331,7 @@
 | **4** | Rondelle 6,4 x 12 |  | 1 |
 | **5** | Antenne Wi-Fi | C19 | 1 |
 | **6** | Câble d'antenne SMA vers U.FL | C16 | 1 |
-| **7** | Câble de l'antenne Wi-Fi |  | 1 |
+| **7** | Cordon de C16, déjà dessus |  | 1 |
 | **8** | Bouton poussoir E-Switch PVA6L |  | 1 |
 | **9** | Fils du bouton poussoir |  | 1 |
 
@@ -384,7 +384,7 @@
 | **3** | Rondelle étanche M4 |  | 2 |
 | **4** | Vis M4x12 |  | 2 |
 | **5** | Antenne GPS | C17 | 1 |
-| **6** | Câble de l'antenne GPS |  | 1 |
+| **6** | Cordon de C17, déjà dessus |  | 1 |
 | **7** | Support de l'antenne GPS | B03 | 1 |
 | **8** | Vis M3x10 |  | 1 |
 | **9** | Feuille isolante |  | 1 |
@@ -539,7 +539,7 @@
 | **3** | Vis à tête cylindrique M3x30 | S06 | 12 |
 
 1. Cache SB-19, drains vers la plaque arrière, quatre M3x6.
-2. Lèvre du V-ring graissée, film de pâte à joint sur la portée. Prise et fils par l’arbre.
+2. Lèvre du V-ring graissée, film de pâte à joint sur la face d’appui en métal. Prise et fils par l’arbre.
 3. Quatre positions possibles, une seule bonne : ouverture de la XT60 vers la plaque arrière, boîtier SB-13 côté +Y. Des taraudages libres derrière les 12 trous.
 4. Douze M3x30, en croix. Repères de peinture.
 
@@ -561,12 +561,12 @@
 | **1** | Cache du joint V-ring | SB-19 | 1 |
 | **2** | Vis à tête fraisée M3x6 |  | 4 |
 | **3** | Joint V-ring V-80A DEC |  | 1 |
-| **4** | Selle | SB-10 | 1 |
+| **4** | Platine | SB-10 | 1 |
 | **5** | Vis M3x25 |  | 12 |
 
 1. Les 13 vis de l’anneau sont-elles resserrées ? La platine en cache trois.
 2. Cache SB-19, drains vers le pied, quatre M3x6.
-3. V-ring sur la portée de la platine, lèvre vers le corps, graissée. Film de pâte à joint sur la portée.
+3. V-ring sur la portée de la platine, lèvre vers le corps, graissée. Film de pâte à joint sur la face d’appui en métal.
 4. Rainure parallèle à l’axe AD, logement du tiroir côté -Y. Douze M3x25, en croix. Peinture.
 
 *Vis : 4 × M3x6 tête fraisée : à la main, sans forcer, à sec ; 12 × M3x25 tête cylindrique, classe 12.9 : 1,8 N·m, frein-filet moyen, pâte à joint sous la tête.*
@@ -584,15 +584,15 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **1** | Tiroir de la selle | SB-21 | 1 |
+| **1** | Tiroir de la platine | SB-21 | 1 |
 | **2** | Carte 12 V |  | 1 |
 | **3** | Carte USB-C |  | 1 |
 | **4** | Écrou M2 |  | 2 |
 | **5** | Vis M2x8 |  | 2 |
-| **6** | Fils 12 V de la selle, de la carte au tube DEC |  | 1 |
+| **6** | Fils 12 V de la platine, de la carte au tube DEC |  | 1 |
 | **7** | Câble USB, de la carte au tube DEC |  | 1 |
 | **8** | Tube des câbles DEC | SB-18 | 1 |
-| **9** | Fils 12 V de la selle, du tube DEC à la fiche SADDLE |  | 1 |
+| **9** | Fils 12 V de la platine, du tube DEC à la fiche SADDLE |  | 1 |
 | **10** | Câble USB, du tube DEC à J4 |  | 1 |
 
 1. Les deux cartes sont soudées à leurs câbles. Carte 12 V sous la tablette, carte USB dessus : deux M2x8, sans rondelle.
@@ -613,7 +613,7 @@
 |---|---|---|---|
 | **+** | Tiroir garni (assemblage déjà fait) | | 1 |
 | **1** | Anneau de silicone |  | 1 |
-| **2** | Cache de la selle | SB-23 | 1 |
+| **2** | Cache de la platine | SB-23 | 1 |
 | **3** | Vis à tête fraisée M3x10 |  | 3 |
 
 1. À blanc : câble USB, puis SADDLE par l’arbre, tube et tiroir en place. Essai au carton, comme à l’étape 20.
@@ -728,11 +728,11 @@
 | **1** | Fiche XT60 du câble |  | 1 |
 | **2** | Câble d'alimentation 12 V |  | 1 |
 | **3** | Fusible F2, 5 A (monture) |  | 1 |
-| **4** | Fusible F1, 10 A (selle) |  | 1 |
+| **4** | Fusible F1, 10 A (platine) |  | 1 |
 
 1. Tournez les deux axes à la main, toute la course : aucun fil ne touche courroie ni drapeau.
 2. Sans fusibles, 13 V limités à 0,5 A sur la XT60. Débranchez avant de poser un fusible.
-3. F2 (5 A), bouton : la monture démarre. F1 (10 A) : contrôlez + et - aux prises de la platine.
+3. F2 (5 A), bouton : la carte démarre. Chargez maintenant son [programme](../firmware/README.fr.md), câble USB sur la platine. F1 (10 A) : contrôlez + et - aux prises de la platine.
 4. Limite à 5 A. Page web : essayez les moteurs.
 
 *Outils : alimentation de labo, multimètre.*
@@ -823,7 +823,7 @@
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Ressort 8 x 25 | C22 | 2 |
-| **2** | Mâchoire de la selle | A10 | 2 |
+| **2** | Mâchoire de la platine | A10 | 2 |
 | **3** | Molette de serrage M6 | C20 | 2 |
 | **4** | Butée | SD-02 | 2 |
 | **5** | Vis à tête fraisée M5x16 |  | 4 |

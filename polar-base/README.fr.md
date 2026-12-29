@@ -18,7 +18,7 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 - **Elle tient sans courant.** Deux filetages portent la charge, pas les moteurs.
 - **Tout est couvert.** Un seul capot sur les deux moteurs, leurs courroies et leurs poulies. L'électronique est dans un tiroir qui sort par le sud.
 - **Rien ne pend sous la tête du trépied.** Avec les moteurs, la base repose sur quatre entretoises en acier, et l'électronique est logée entre elles.
-- **De la place pour un gros tube.** Les deux moteurs sont côte à côte, au sud. Avec HEMY v2.1, à 48° de latitude, où que tourne la monture, le capot dépasse de 4 mm au plus la face de la platine, la pince qui tient le télescope.
+- **De la place pour un gros tube.** Les deux moteurs sont côte à côte, au sud. Avec HEMY v2.1, à 48° de latitude, où que tourne la monture, le capot dépasse de moins de 5 mm la face de la platine, la pince qui tient le télescope.
 - **Un seul câble** de HEMY v2.1 apporte le 12 V et les ordres.
 - **Petite et légère :** 1,07 kg à la main, environ 2,2 kg avec moteurs, électronique et capot.
 - **Facile à fabriquer.** Ni colle ni ajustement serré, roues dentées du commerce, même courroie sur les deux axes. Tout se redémonte.
@@ -33,9 +33,9 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 - **Altitude, de haut en bas :** la molette est l'écrou d'une tige filetée. Elle tourne, la tige monte ou descend, la monture s'incline.
 - **Azimut, de gauche à droite :** la molette tourne une vis, qui pousse la partie haute autour d'un roulement à billes.
 
-Chaque moteur entraîne sa molette par une courroie crantée.
+Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les molettes, les courroies et les pivots :** [film](../media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4), à partir de 2 min 01.
 
-<img src="pictures/overview.jpg" width="900" alt="La base avec des repères de 1 à 12, à gauche sans son capot">
+<img src="pictures/overview.jpg" width="900" alt="La base avec des repères de 1 à 12, à gauche avec son capot dessiné en verre">
 
 | | | | |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Chaque moteur entraîne sa molette par une courroie crantée.
 | **3** | joues | **8** | moteur d'azimut |
 | **4** | plateau basculant, porte la monture | **9** | électronique, dans son tiroir |
 | **5** | molette d'altitude | **10** | ressorts des vis de maintien |
-| **11** | plaque rehausse et ses quatre entretoises | **12** | capot des moteurs, absent de l'image de gauche |
+| **11** | plaque rehausse et ses quatre entretoises | **12** | capot des moteurs, dessiné en verre sur l'image de gauche |
 
 ## Les chiffres, calculés
 
@@ -54,7 +54,7 @@ Chaque moteur entraîne sa molette par une courroie crantée.
 |---|---|
 | Latitude | 30,5 à 60,5°, avec deux tiges filetées sciées dans une barre |
 | Azimut | ± 6° |
-| Un tour de molette | altitude 44 à 50 minutes d'arc, azimut 99 |
+| Un tour de molette | altitude 44 à 49 minutes d'arc, azimut 99 |
 | Un pas entier de moteur | altitude 3,6 secondes d'arc, azimut 9,9 |
 | Jeu quand on repart en arrière | altitude 0 à 0,5 minute d'arc, azimut 11 à 20 : finissez toujours dans le même sens |
 | 1 N·m sur le télescope déplace la visée de | avec moteurs 6,3 secondes d'arc en altitude, 5,2 sur le côté ; à la main 5,8 et 4,0. Sous HEMY v2.1 (huit vis) |
@@ -72,7 +72,7 @@ Chaque moteur entraîne sa molette par une courroie crantée.
 | **HEMY v2.0** | Oui, à la place de la plaque Vixen. Ordres par USB, 12 V par un câble séparé avec un fusible de 3 A. Avec la bride du [kit Alimentation](../upgrades/power/README.fr.md), deux vis de plus : environ 1,6 fois plus rigide sur le côté. |
 | **Une autre monture** | Si vous redessinez le plateau PL-B04, avec les trous de son pied |
 | **Un trépied** | Trois M6 sur un cercle de 60 mm, ou une vis 3/8". N'importe quelle tête : rien ne pend sous la base |
-| **Un gros tube** | Oui. Laissez de la place entre le tube et la platine : à 48° de latitude, [10 mm avec HEMY v2.1, 20 mm avec la v2.0](use.fr.md#un-gros-tube). Plus au nord, davantage |
+| **Un gros tube** | Oui. Laissez de la place entre le tube et la platine : à 48° de latitude, [10 mm avec HEMY v2.1, 20 mm avec la v2.0](use.fr.md#un-gros-tube). Davantage aux latitudes plus hautes |
 
 La base n'est pas étanche, même avec son capot : sortez-la pour la nuit, pas pour la saison.
 

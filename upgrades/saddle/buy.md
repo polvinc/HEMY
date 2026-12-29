@@ -148,7 +148,7 @@ LCSC for the electronics. The rest comes from the shops where you bought the par
 |---|---|---|---|
 | 1 | XT60 socket J2 | Amass XT60PW-F. Its pins must come through a board of 1.6 mm | [C428722](https://www.lcsc.com/product-detail/C428722.html) |
 | 2 | 12 V jacks J3 and J4 | Same Sky PJ-063AH, 5.5 × 2.1 mm, 8 A | [C22434582](https://www.lcsc.com/product-detail/C22434582.html). None left on 29 December 2026: [DigiKey](https://www.digikey.fr/en/products/result?keywords=PJ-063AH) has it |
-| 4 | Fuses F4 and F5, soldered | 5 A **slow-blow**, 1206, 63 V, for example Yageo JB12S5001R | search for: fuse 1206 5 A slow blow 63 V |
+| 4 | Fuses F4 and F5, soldered | 5 A **slow-blow**, 1206, 63 V, for example SF-1206SA500M-2 (read its data sheet: it must be slow-blow) | search for: fuse 1206 5 A slow blow 63 V |
 | 2 | Fuse F1, **with** the Power kit | MINI fuse **10 A** | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
 | 2 | Fuse F1, **without** it | MINI fuse **3 A** | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
 | 1 | Pin header, for a new PCB09 only | 2 × 2, 2.54 mm | [C492419](https://www.lcsc.com/product-detail/C492419.html) |

@@ -16,7 +16,7 @@ Telescope off. Mount and base stay together. **A second person holds them until 
 
 1. **One leg to the south,** under the motors, away from the pole. Level the head.
 2. Tighten the 3/8" screw **with a key,** 12 N·m. It goes 10 to 12 mm deep with the motors, **never more:** a longer one touches the board. By hand: 10 to 16 mm. Or, if your tripod has them, three M6: 5 N·m, 6 to 9 mm deep, never more.
-3. Draw a line across the lowest plate and the tripod head: it shows if the base turns. Tie the safety cable from mount to head.
+3. Draw a line across the lowest plate and the tripod head: it shows if the base turns. Tie the safety cable from the mount to the tripod head.
 4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod.
 
 Never skip step 4: with the motors, the mount stands 46 mm higher.
@@ -45,7 +45,7 @@ KStars or N.I.N.A. measures the error, you turn the wheels. With motors: main sw
 
 | Wheel | One turn | One tooth | Clockwise |
 |---|---|---|---|
-| **Altitude** | 44 to 50 arcmin | less than 1 | seen from above: the axis goes **down** |
+| **Altitude** | 44 to 49 arcmin | less than 1 | seen from above: the axis goes **down** |
 | **Azimuth** | 99 arcmin | 2 | seen from the wheel: the axis goes **west** |
 
 **Azimuth: always finish clockwise.** Too far? Go back a third of a turn and come again: this hides the play. Stop at 2 or 3 arcmin: the autoguiding does the rest.
@@ -87,7 +87,7 @@ Single moves in KStars: fill in both axes, 10° at most. Else it repeats the las
 
 ## A large telescope
 
-The hood of the motors goes a little beyond the face of the saddle, more and more toward the north. Keep this room between the tube and that face:
+The hood of the motors goes a little beyond the face of the saddle, more and more at higher latitudes. Keep this room between the tube and that face:
 
 | Latitude | HEMY v2.1 | HEMY v2.0 |
 |---|---|---|

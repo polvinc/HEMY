@@ -15,7 +15,7 @@
 | 1. **Filetage de la molette d'altitude** | Retirez ses deux vis sans tête. Moyeu en haut, mordaches douces : taraudez M6 de part en part dans l'alésage de 5 mm, bien droit, à l'huile. Lavez, puis passez toute la tige : aucun point dur. **Ce filet porte le télescope.** |
 | 2. **Écrou cylindrique** | Sciez un bout, à 6,2 mm au-dessus du milieu du taraudage : il reste 26,2 mm. Ébavurez |
 | 3. **Deux faces planes** | Frottez le dessous du plateau d'azimut (côté lamages) et la grande face lisse du plateau basculant sur un abrasif de 240 posé sur une vitre, jusqu'à les marquer partout. Lavez |
-| 4. **Toile PTFE** | Découpez 97 × 67 mm, le contour du plateau d'azimut, avec un trou de 45 mm au milieu et trois de 7 mm. Puis trois disques de 18 mm percés à 7 mm |
+| 4. **Toile PTFE** | Découpez 97 × 67 mm. Posez-la sur la plaque de trépied, bords nord alignés : un trou de 45 mm autour du bossage, centre à 37 mm du bord nord, et trois de 7 mm sur les trous des vis de maintien. Puis trois disques de 18 mm percés à 7 mm |
 | 5. **Tige filetée** | Vissez un écrou, sciez à la longueur de votre latitude, limez les bouts, dévissez l'écrou : il nettoie le filet |
 | 6. **Pour les moteurs : deux taraudages M5 dans l'étrier** | Côté épais en bas, face sud vers vous : les deux à droite du milieu, à 8,3 et 28,3 mm, et 2,9 mm sous la ligne des deux logements coniques. Pointez à travers les trous de la vraie équerre. Percez à 4,2 mm, 6,5 mm de profondeur à plein diamètre : **butée à 7,8 mm de la pointe du foret, jamais plus.** Celui de droite passe tout près du logement conique. Finissez au taraud finisseur |
 
@@ -29,7 +29,7 @@ Jamais plus long. Les images montrent 48° et la tige de 100 mm.
 <details>
 <summary><b>Outils et consommables</b></summary>
 
-Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, une douille de 13 et sa rallonge, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, une douille de 13 et sa rallonge, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
 
 </details>
 
@@ -292,7 +292,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 *Vis : 3 × 3 × 6 autotaraudeuse, pour plastique : à la main, sans forcer ; jamais plus longues que 6 mm.*
 
-*Outils : tournevis.*
+*Outils : fer à souder, tournevis.*
 
 **Vérifiez :** Par l’ouverture de la paroi, vous voyez la prise USB-C, bien au milieu.
 
@@ -313,13 +313,14 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | **6** | Connecteur moteur JST-XH, 4 contacts |  | 2 |
 | **7** | Connecteur à deux contacts, pour GPIO 4 et 5 |  | 1 |
 
-1. Coupez les câbles : monture 0,44 m, altitude 0,25 m, azimut 0,22 m. Passez-les dans la paroi, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut.
-2. Un collier sur le câble de la monture, un autour des deux câbles moteur, dans les fentes du fond. Têtes dessous, bouts coupés.
-3. Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert.
-4. Mesurez, voir plus bas. Puis le connecteur vert sur la carte.
-5. Moteurs sur la table : première mise sous tension.
+1. Coupez les câbles : monture 0,44 m, altitude 0,25 m, azimut 0,22 m. Sur les câbles moteur, gardez le bout dont la fiche va dans le moteur. HEMY v2.1 : soudez la fiche ronde à un bout du câble de la monture, fils 1 à 4 sur les contacts 1 à 4, et marquez le câble à 128 mm de cette fiche.
+2. Passez-les dans la paroi, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut.
+3. Un collier sur le câble de la monture, un autour des deux câbles moteur, dans les fentes du fond. Têtes dessous, bouts coupés.
+4. Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert.
+5. Mesurez, voir plus bas. Puis le connecteur vert sur la carte.
+6. Moteurs sur la table : première mise sous tension.
 
-*Outils : tournevis, multimètre.*
+*Outils : fer à souder, pince à sertir, tournevis, multimètre.*
 
 **Vérifiez :** Tirez sur chaque câble : rien ne bouge. Aucun fil à plus de 15 mm au-dessus de la carte : le capot le toucherait.
 
@@ -357,7 +358,7 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **+** | Moteur d'altitude (assemblage déjà fait) | | 1 |
-| **1** | Entretoise M5, 5 mm | PL-K25 | 2 |
+| **1** | Entretoise M5, 5 mm : cinq rondelles de réglage | PL-K25 | 2 |
 | **2** | Petite rondelle M5, 9 × 1 | PL-K27 | 4 |
 | **3** | Vis à tête bombée M5 × 16 | PL-K22 | 2 |
 
@@ -405,7 +406,7 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **+** | Moteur d'azimut (assemblage déjà fait) | | 1 |
-| **1** | Entretoise M4, 3 mm | PL-K18 | 3 |
+| **1** | Entretoise M4, 3 mm : trois rondelles de réglage | PL-K18 | 3 |
 | **2** | Vis à tête bombée M4 × 16 | PL-K19 | 3 |
 | **3** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
 
@@ -525,7 +526,7 @@ Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre.
 
 ## F. Avec moteurs : le tiroir et le capot
 
-Télescope déposé, interrupteur sur OFF, trépied de niveau. Tout s’enfile par le sud.
+Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la monture sur un trépied de niveau : étapes 1 à 3 de [Sur le trépied](use.fr.md#sur-le-trépied). Posées sur une table, elles peuvent basculer. Tout s’enfile par le sud.
 
 ### 20. Le tiroir sous les moteurs
 
@@ -548,7 +549,7 @@ Télescope déposé, interrupteur sur OFF, trépied de niveau. Tout s’enfile p
 **Vérifiez :** Aucun câble ne tire, ni ne s’approche d’une courroie ou d’une molette.
 
 > [!WARNING]
-> Pour ressortir la carte un jour : interrupteur sur OFF, capot déposé, moteurs débranchés, une vis, et le tiroir sort.
+> Pour ressortir la carte un jour : interrupteur sur OFF. HEMY v2.1 : coupez le collier du câble de la monture. Capot des moteurs déposé, moteurs débranchés, une vis, et le tiroir sort ; il reste au bout du câble de la monture. Passez un collier neuf avant de remettre le capot.
 
 ### 21. Le capot sur les moteurs
 
@@ -564,7 +565,7 @@ Télescope déposé, interrupteur sur OFF, trépied de niveau. Tout s’enfile p
 1. Passez d’abord le collier dans les deux fentes de la languette est, boucle dehors. Après, la place manque derrière.
 2. Glissez le capot par le sud. Écartez le bout de la languette de quelques millimètres : il doit passer l’écrou de la vis conique.
 3. Deux vis par l’ouest, dans la plaque moteur. Une par l’est, dans la joue.
-4. HEMY v2.1 : marquez le câble de la monture à 128 mm de sa prise ronde. Serrez le collier sur ce repère. Le câble descend le long du côté est.
+4. HEMY v2.1 : serrez le collier sur le repère du câble de la monture, à 128 mm de sa fiche ronde (étape 11). Le câble descend le long du côté est.
 5. Monture allumée : AD aux boutons de direction, lentement, sur toute la course.
 
 *Vis : 2 × M3 × 8 bombée : sans forcer ni frein-filet ; 1 × M4 × 10 bombée : sans forcer ni frein-filet.*
@@ -585,7 +586,7 @@ Télescope déposé, interrupteur sur OFF, trépied de niveau. Tout s’enfile p
 | Molette d'altitude, 3 | tête-bêche, petit bord sur l'écrou bas | 3 pans : 1/2 tour |
 | Vis d'azimut, 2 | opposées, petits bords dehors | 1/4 de tour |
 
-**Courroies.** Altitude : les deux entretoises de 5 mm la règlent ; sous le doigt, elle cède d'environ 1 mm. Azimut : tirez la plaque moteur vers le sud avec 2,5 kg au peson, puis serrez.
+**Courroies.** Altitude : les deux entretoises de 5 mm la règlent ; sous le doigt, elle cède d'environ 1 mm. Azimut : ses quatre vis desserrées, tirez le moteur vers le sud avec 2,5 kg au peson, puis serrez.
 
 ## Contrôles avant le télescope
 
@@ -598,7 +599,7 @@ Attendez 24 heures après la dernière goutte de frein-filet.
 | Un fil autour d'une molette, le peson, rien sur la base | altitude 21 à 26 N, azimut 17 à 35 N ; 30 N au plus pour un moteur |
 | Jeu d'azimut au changement de sens | environ 7 dents de la molette, de 5 à 10 |
 
-**Essai de charge, sur un établi lourd, personne dessous.** Vissez une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, et tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé.
+**Essai de charge, sur un établi lourd, personne dessous.** Montez le plateau basculant seul sur la base, comme à l'étape 19 mais sans frein-filet, et vissez dessus une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, et tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé. Retirez ensuite le plateau basculant pour l'étape 18.
 
 **HEMY v2.0 avec la bride du kit Alimentation :** son bras de câble passe à 0,6 mm de la joue ouest. Attachez le câble au trou intérieur du bras.
 
@@ -618,7 +619,7 @@ Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le
 | moteur d'altitude | `SELECTOR MOTOR` |
 
 - **+ et − inversés détruisent la carte.** Mesurez avant d'allumer. 3 et 4 inversés : rien ne casse, la base ne répond pas.
-- **Retirez le cavalier du 5 V de l'USB** quand le 12 V est branché.
+- **Retirez le cavalier du 5 V de l'USB avant de brancher le 12 V,** et ne le remettez pas.
 - Ne vous fiez pas aux couleurs d'un moteur : 2 à 3 Ω dans une bobine, aucun contact entre les deux.
 - **Avant de brancher la base sur la monture,** monture allumée : 3,0 à 3,4 V entre le contact 4 et la masse.
 

@@ -53,8 +53,8 @@ After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azim
 | Cover and drawer with board, plugs and cables | all good |
 | Hood beyond the face of the saddle, HEMY v2.1 | 0.4 mm at 30.5°, 4.4 at 48°, 14.6 at 57°, 19.0 at 60.5° |
 | The same, HEMY v2.0 | 8.9 mm at 30.5°, 12.9 at 48°, 23.1 at 57°, 27.5 at 60.5° |
-| Lowest point, with motors and box | the riser plate, on the tripod: any head passes |
-| Mass | by hand 1.07 kg. With motors, columns, hood and printed box 2.14 kg, plus the board and its cables. The base then stands 46.2 mm higher |
+| Lowest point, with motors and electronics | the riser plate, on the tripod: any head passes |
+| Mass | by hand 1.07 kg. With motors, columns, hood, printed cover and drawer 2.14 kg, plus the board and its cables. The base then stands 46.2 mm higher |
 
 ### Loads
 
@@ -84,7 +84,7 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 
 **On its four columns, with the motors** (`riser_study.py`, 48°): 1 N·m moves the aim by 6.3″ in altitude and 5.2″ to the side, against 5.8″ and 4.0″ on the tripod itself. A simplified study: the columns are glued to the plates.
 
-**Finite elements,** in use, telescope and gust: 105 MPa at most, in PL-B02. With 70 N·m, almost twice the largest moment in use: 228 MPa at one point of PL-B01. Limit of the alloy: 240. Not run again today: the parts that carry the load have kept their shape.
+**Finite elements,** run again on 29 December 2026 with today's plates (`fe_study.py`, 48°). In use, telescope of 10.7 kg at 20 cm and gust: 97 MPa at most, in PL-B02. With 70 N·m, almost twice the largest moment in use: 228 MPa at one point of PL-B01. Limit of the alloy: 240. In this study PL-B01 lies on the tripod head. On the four columns, 70 N·m give at most 117 MPa in a column and 42 in the riser plate (`riser_study.py`).
 
 ## What we assume
 
@@ -98,7 +98,7 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 ## If you change a part
 
 - Aluminium 6061, ISO 2768-m, no tight fit, no glue. Clamps and springs take out the play.
-- Metric coarse threads, in 14 mm of metal at most. PL-B01 alone has a thread 3/8-16 UNC.
+- Metric coarse threads, in 14 mm of metal at most. Only PL-B01 and PL-B08 have a thread 3/8-16 UNC.
 - Pockets on one face only, inside corners of 0.75 mm or more.
 - **No plain hole of the size of a tap drill:** a shop can take 6.8 mm for a thread M8.
 - The two threads M5 of PL-B05 are made at home, never deeper than 7 mm.

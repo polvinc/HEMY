@@ -18,7 +18,7 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 - **It holds without power.** Two threads carry the load, not the motors.
 - **Everything is covered.** One hood over both motors, their belts and their pulleys. The electronics lie in a drawer that slides out to the south.
 - **Nothing hangs below the tripod head.** With the motors, the base stands on four steel spacers, and the electronics lie between them.
-- **Room for a large telescope.** Both motors stand side by side on the south side. With HEMY v2.1 at 48° of latitude, wherever the mount turns, the hood comes at most 4 mm beyond the face of the saddle, the clamp of the telescope.
+- **Room for a large telescope.** Both motors stand side by side on the south side. With HEMY v2.1 at 48° of latitude, wherever the mount turns, the hood comes less than 5 mm beyond the face of the saddle, the clamp of the telescope.
 - **One cable** from HEMY v2.1 brings the 12 V and the orders.
 - **Small and light:** 1.07 kg by hand, about 2.2 kg with motors, electronics and hood.
 - **Easy to make.** No glue, no tight fit, bought toothed wheels, the same belt on both axes. Everything comes apart again.
@@ -33,9 +33,9 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 - **Altitude, up and down:** the wheel is the nut of a threaded rod. It turns, the rod goes up or down, and the mount tilts.
 - **Azimuth, left and right:** the wheel turns a screw that pushes the upper part round a ball bearing.
 
-Each motor turns its wheel with a toothed belt.
+Each motor turns its wheel with a toothed belt. **See the wheels, the belts and the pivots move:** [film](../media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4), from 2 min 01 (voice in French).
 
-<img src="pictures/overview.jpg" width="900" alt="The base with numbers from 1 to 12, on the left without its hood">
+<img src="pictures/overview.jpg" width="900" alt="The base with numbers from 1 to 12, on the left with its hood drawn as glass">
 
 | | | | |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Each motor turns its wheel with a toothed belt.
 | **3** | cheeks | **8** | azimuth motor |
 | **4** | tilt plate, carries the mount | **9** | electronics, in their drawer |
 | **5** | altitude wheel | **10** | springs of the hold-down screws |
-| **11** | riser plate and its four spacers | **12** | hood of the motors, left out in the left picture |
+| **11** | riser plate and its four spacers | **12** | hood of the motors, drawn as glass in the left picture |
 
 ## Figures, calculated
 
@@ -54,7 +54,7 @@ Each motor turns its wheel with a toothed belt.
 |---|---|
 | Latitude | 30.5 to 60.5°, with two threaded rods sawn from one bar |
 | Azimuth | ± 6° |
-| One turn of a wheel | altitude 44 to 50 arcmin, azimuth 99 |
+| One turn of a wheel | altitude 44 to 49 arcmin, azimuth 99 |
 | One full step of a motor | altitude 3.6 arcsec, azimuth 9.9 |
 | Play when you turn back | altitude 0 to 0.5 arcmin, azimuth 11 to 20: always finish in the same direction |
 | 1 N·m on the telescope moves the aim by | with motors 6.3 arcsec in altitude, 5.2 to the side; by hand 5.8 and 4.0. Under HEMY v2.1 (eight screws) |
@@ -72,7 +72,7 @@ Each motor turns its wheel with a toothed belt.
 | **HEMY v2.0** | Yes, in place of the Vixen plate. Orders by USB, 12 V by a separate cable with a 3 A fuse. With the flange of the [Power kit](../upgrades/power/README.md), two more screws: about 1.6 times stiffer to the side. |
 | **Another mount** | If you draw the plate PL-B04 again, with the holes of its foot |
 | **Tripod** | Three M6 on a circle of 60 mm, or a 3/8" screw. Any head: nothing hangs below the base |
-| **A large tube** | Yes. Keep some room between the tube and the saddle: at 48° of latitude, [10 mm with HEMY v2.1, 20 mm with v2.0](use.md#a-large-telescope). More to the north |
+| **A large tube** | Yes. Keep some room between the tube and the saddle: at 48° of latitude, [10 mm with HEMY v2.1, 20 mm with v2.0](use.md#a-large-telescope). More at higher latitudes |
 
 The base is not waterproof, even with its hood: put it out for the night, not for the season.
 

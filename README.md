@@ -28,7 +28,7 @@
 
 <img src="hemy-v2.1/pictures/exploded.jpg" width="100%" alt="All parts of HEMY v2.1 apart: metal plates, two doors, reducers, motors, boards">
 
-▶ **[Watch the film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (2 min, in French): how it works, inside and outside.
+▶ **[Watch the film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min, in French): it is put together piece by piece, then you see how it moves. Or the [teaser](media/hemy-v2.1-film/HEMY-v2.1-teaser.mp4), 1 min, in English.
 
 ## The Polar Base
 

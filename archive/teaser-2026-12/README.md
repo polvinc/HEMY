@@ -1,6 +1,8 @@
 # Teaser of the upgrades, December 2026
 
-*[Films and pictures](../README.md)*
+*[Archive](../README.md) · today's films: [films and pictures](../../media/README.md)*
+
+**Not up to date.** The shapes, the names and the prices are those of 24 December 2026.
 
 - `HEMY-teaser.mp4`: 1 min 23, 1280 x 720, 30 pictures per second, 14.2 MB.
 - `HEMY-teaser-below-10-MB.mp4`: the same, more compressed.

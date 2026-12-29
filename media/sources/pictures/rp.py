@@ -33,28 +33,34 @@ def tryview():
         base_only(1000,800); at=(-2,-16,28); camera(at,az,el,1100,lens=138); wall(az,2600,at[2]+50,*LIGHT,at,1300); lit((0,-10,40),az); shoot('t_%d'%az)
 
 # ---- light pictures with numbers, for the pages
-def light_base(w,h,sel=lambda n:not re.search(DROP,n),move=lambda n:None,src=None):
+def clear(name='clear hood',k=.62,base=.13):
+    """the hood as smoked glass: you see the wheels and the motors through it"""
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    m=mat(name,(.10,.12,.15),0.,.25); N,L=m.node_tree.nodes,m.node_tree.links; b=N['Principled BSDF']; out=[q for q in N if q.type=='OUTPUT_MATERIAL'][0]; lw=N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; pw=N.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.4; L.new(lw.outputs['Facing'],pw.inputs[0]); ma=N.new('ShaderNodeMath'); ma.operation='MULTIPLY_ADD'; ma.inputs[1].default_value=k; ma.inputs[2].default_value=base; L.new(pw.outputs[0],ma.inputs[0]); t=N.new('ShaderNodeBsdfTransparent'); x=N.new('ShaderNodeMixShader'); L.new(ma.outputs[0],x.inputs[0]); L.new(t.outputs[0],x.inputs[1]); L.new(b.outputs[0],x.inputs[2]); L.new(x.outputs[0],out.inputs['Surface']); return m
+def light_base(w,h,sel=lambda n:not re.search(DROP,n),move=lambda n:None,src=None,see=False):
     global zb
     r=studio(w,h,('#F6F8FA','#D5DEE6'),sky=.75); keep=zb
     if src is not None: zb=np.load(src)
     try:
-        for n,me in parts(zb,paintb,sel): d=move(n); put(me,r,T(*d) if d else None,n)
+        for n,me in parts(zb,paintb,sel):
+            if see and 'PL-P19' in n: me.materials.clear(); me.materials.append(clear())
+            d=move(n); put(me,r,T(*d) if d else None,n)
     finally: zb=keep
     return r
 def lamps(at,az,p=1.):
     a=math.radians(az); q=lambda da,d,z_:(d*math.cos(a+da),d*math.sin(a+da),z_)
     light('AREA',q(.7,520,520),420,230*p,at=at); light('AREA',q(-1.0,620,260),500,120*p,(.93,.96,1),at=at); light('AREA',q(2.6,500,420),380,120*p,at=at)
 def overview():
-    r=light_base(1250,1150,sel=lambda n:not re.search(DROP+HOOD,n)); at=(-6,-18,10); lamps(at,-128); camera(at,-128,22,1100,lens=124); ground(ZT)
+    r=light_base(1250,1150,see=True); at=(-6,-18,10); lamps(at,-128); camera(at,-128,22,1100,lens=124); ground(ZT)
     shoot('overview~a',dict(azwheel=pixel((-60,-38,20)),altwheel=pixel((-8,-52,47)),altmotor=pixel((18,-122,14)),azmotor=pixel((-22,-108,27)),box=pixel((-32,-90,-25)),riser=pixel((-45,-10,-41)),cheek=pixel((-40,20,38)),plate7=pixel((-49,-60,40)),yoke=pixel((-32,-62,62)),bar=pixel((0,-28,99)),usb=pixel((20,-90,-28))))
     r=light_base(1250,1150); at=(-6,-14,16); lamps(at,128); camera(at,128,24,1100,lens=122); ground(ZT)
     shoot('overview~b',dict(tilt=pixel((5,18,72)),tripod=pixel((40,38,3)),azplate=pixel((-30,33,14)),springs=pixel((0,28,24)),cheek=pixel((-40,30,30)),hood=pixel((-76,-80,40)),column=pixel((-40,27,-20))))
 def motions():
     for nm,src in (('30','b30.npz'),('48',None),('60','b60.npz')):
         f=src and 'HEMY_WORK/pic/'+src
-        r=light_base(900,1000,sel=lambda n:not re.search(DROP+HOOD+'|^Lead of|^Cable of|Box: .*(lead|cable)',n),src=f); at=(0,-22,14); lamps(at,180); camera(at,180,4,1100,lens=128); ground(ZT); shoot('motions~'+nm,dict(pivot=pixel((-45,27,47)),top=pixel((0,-20,95))))
+        r=light_base(900,1000,sel=lambda n:not re.search(DROP+'|^Lead of|^Cable of|Box: .*(lead|cable)',n),src=f,see=True); at=(0,-22,14); lamps(at,180); camera(at,180,4,1100,lens=128); ground(ZT); shoot('motions~'+nm,dict(pivot=pixel((-45,27,47)),top=pixel((0,-20,95))))
 def turn():
-    r=light_base(1000,1000,sel=lambda n:not re.search(DROP+HOOD+'|^Lead of|^Cable of|PL-P17|PL-P18|PL-E',n)); at=(0,-16,20); lamps(at,-90); camera(at,-90.01,89,1100,lens=128); shoot('motions~top',dict(c=pixel((0,0,30))))
+    r=light_base(1000,1000,sel=lambda n:not re.search(DROP+'|^Lead of|^Cable of|PL-P17|PL-P18|PL-E',n),see=True); at=(0,-16,20); lamps(at,-90); camera(at,-90.01,89,1100,lens=128); shoot('motions~top',dict(c=pixel((0,0,30))))
 def exploded():
     def mv(n):
         z_=0;x=0;y=0

@@ -46,8 +46,8 @@
    "en": "With motors: the drawer and the hood",
    "fr": "Avec moteurs : le tiroir et le capot",
    "note": {
-    "en": "Telescope off, main switch OFF, tripod level. Everything goes in from the south.",
-    "fr": "Télescope déposé, interrupteur sur OFF, trépied de niveau. Tout s’enfile par le sud."
+    "en": "Telescope off, main switch OFF. First screw base and mount on a level tripod: steps 1 to 3 of [On the tripod](use.md#on-the-tripod). Loose on a table, they can tip over. Everything goes in from the south.",
+    "fr": "Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la monture sur un trépied de niveau : étapes 1 à 3 de [Sur le trépied](use.fr.md#sur-le-trépied). Posées sur une table, elles peuvent basculer. Tout s’enfile par le sud."
    }
   }
  ],
@@ -1276,6 +1276,7 @@
     }
    ],
    "tools": [
+    "soldering iron",
     "screwdriver"
    ],
    "check": {
@@ -1336,14 +1337,14 @@
     {
      "name": "Box: tie of the cable of the mount",
      "qty": 1,
-     "item": "tie",
+     "item": "PL-K31",
      "model": "tie of the cable of the mount",
      "apart": 44
     },
     {
      "name": "Box: tie of the motor leads",
      "qty": 1,
-     "item": "tie",
+     "item": "PL-K31",
      "model": "tie of the motor leads",
      "apart": 44
     },
@@ -1396,14 +1397,16 @@
    "hide": [],
    "do": {
     "en": [
-     "Cut the cables: mount 0.44 m, altitude 0.25 m, azimuth 0.22 m. Push them through the wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth.",
+     "Cut the cables: mount 0.44 m, altitude 0.25 m, azimuth 0.22 m. On the motor leads, keep the end whose plug goes into the motor. HEMY v2.1: solder the round plug on one end of the mount cable, wires 1 to 4 on contacts 1 to 4, and mark the cable 128 mm from this plug.",
+     "Push them through the wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth.",
      "One tie on the mount cable, one round both motor leads, through the slots of the floor. Heads below, short ends cut.",
      "Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug.",
      "Measure, see below. Then green plug on the board.",
      "Motors on the table: first power-up."
     ],
     "fr": [
-     "Coupez les câbles : monture 0,44 m, altitude 0,25 m, azimut 0,22 m. Passez-les dans la paroi, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut.",
+     "Coupez les câbles : monture 0,44 m, altitude 0,25 m, azimut 0,22 m. Sur les câbles moteur, gardez le bout dont la fiche va dans le moteur. HEMY v2.1 : soudez la fiche ronde à un bout du câble de la monture, fils 1 à 4 sur les contacts 1 à 4, et marquez le câble à 128 mm de cette fiche.",
+     "Passez-les dans la paroi, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut.",
      "Un collier sur le câble de la monture, un autour des deux câbles moteur, dans les fentes du fond. Têtes dessous, bouts coupés.",
      "Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert.",
      "Mesurez, voir plus bas. Puis le connecteur vert sur la carte.",
@@ -1421,6 +1424,8 @@
    },
    "screws": [],
    "tools": [
+    "soldering iron",
+    "crimping tool",
     "screwdriver",
     "multimeter"
    ],
@@ -2437,8 +2442,8 @@
     "fr": "Aucun câble ne tire, ni ne s’approche d’une courroie ou d’une molette."
    },
    "warn": {
-    "en": "To take the board out later: main switch OFF, hood off, unplug both motors, one screw, and the drawer comes out.",
-    "fr": "Pour ressortir la carte un jour : interrupteur sur OFF, capot déposé, moteurs débranchés, une vis, et le tiroir sort."
+    "en": "To take the board out later: main switch OFF. HEMY v2.1: cut the tie of the mount cable. Motor hood off, unplug both motors, one screw, and the drawer comes out; it stays on the cable of the mount. Thread a new tie before the hood goes back.",
+    "fr": "Pour ressortir la carte un jour : interrupteur sur OFF. HEMY v2.1 : coupez le collier du câble de la monture. Capot des moteurs déposé, moteurs débranchés, une vis, et le tiroir sort ; il reste au bout du câble de la monture. Passez un collier neuf avant de remettre le capot."
    }
   },
   {
@@ -2503,14 +2508,14 @@
      "First thread the tie through the two slots of the east tongue, loop outside. Later, there is no room behind.",
      "Slide the hood on from the south. Push the end of the tongue out by a few millimetres: it must pass the nut of the cone screw.",
      "Two screws from the west, into the motor plate. One from the east, into the cheek.",
-     "HEMY v2.1: mark the cable of the mount 128 mm from its round plug. Close the tie on this mark. The cable goes down along the east side.",
+     "HEMY v2.1: close the tie on the mark of the mount cable, 128 mm from its round plug (step 11). The cable goes down along the east side.",
      "Mount on: RA with the direction buttons, slowly, over the whole range."
     ],
     "fr": [
      "Passez d’abord le collier dans les deux fentes de la languette est, boucle dehors. Après, la place manque derrière.",
      "Glissez le capot par le sud. Écartez le bout de la languette de quelques millimètres : il doit passer l’écrou de la vis conique.",
      "Deux vis par l’ouest, dans la plaque moteur. Une par l’est, dans la joue.",
-     "HEMY v2.1 : marquez le câble de la monture à 128 mm de sa prise ronde. Serrez le collier sur ce repère. Le câble descend le long du côté est.",
+     "HEMY v2.1 : serrez le collier sur le repère du câble de la monture, à 128 mm de sa fiche ronde (étape 11). Le câble descend le long du côté est.",
      "Monture allumée : AD aux boutons de direction, lentement, sur toute la course."
     ]
    },
@@ -2755,8 +2760,8 @@
    "fr": "Vis à tête bombée M3 × 8"
   },
   "PL-K18": {
-   "en": "Spacer M4, 3 mm",
-   "fr": "Entretoise M4, 3 mm"
+   "en": "Spacer M4, 3 mm: three shims",
+   "fr": "Entretoise M4, 3 mm : trois rondelles de réglage"
   },
   "PL-K19": {
    "en": "Button screw M4 × 16",
@@ -2771,8 +2776,8 @@
    "fr": "Vis à tête bombée M5 × 16"
   },
   "PL-K25": {
-   "en": "Spacer M5, 5 mm",
-   "fr": "Entretoise M5, 5 mm"
+   "en": "Spacer M5, 5 mm: five shims",
+   "fr": "Entretoise M5, 5 mm : cinq rondelles de réglage"
   },
   "PL-K26": {
    "en": "Button screw M3 × 6",
@@ -2923,6 +2928,14 @@
   "multimeter": {
    "en": "multimeter",
    "fr": "multimètre"
+  },
+  "soldering iron": {
+   "en": "soldering iron",
+   "fr": "fer à souder"
+  },
+  "crimping tool": {
+   "en": "crimping tool",
+   "fr": "pince à sertir"
   }
  },
  "not_fitted": [

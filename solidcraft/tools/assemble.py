@@ -26,7 +26,7 @@ if NEW:                                      # a description of its own, written
     POSE=J['pose']                           # with the cable of the base
 LAT=48.0
 # The Polar Base in a complete file: one line = one rigid body, and joints between them. (name, groups, note, role)
-BODIES=[('Polar Base - fixed parts and electronics',('q1','qm0','qm3'),'Fixed: tripod plate, riser plate and its four columns, electronics box','fixed'),
+BODIES=[('Polar Base - fixed parts and electronics',('q1','qm0','qm3'),'Fixed: tripod plate, riser plate and its four columns, electronics drawer','fixed'),
  ('Polar Base - azimuth plate, cheeks and azimuth motor',('q3','qm2'),'Turns in azimuth: joint Azimuth, + toward the east, stops at 6.5 deg to each side','az'),
  ('Polar Base - motor hood',('qm5',),'Turns with the azimuth plate. Hide it to see the motors, the belts and the pulleys','hood'),
  ('Polar Base - azimuth nut',('q2',),'Turns a little in the tongue of the tripod plate when the azimuth moves','nut'),
@@ -36,7 +36,7 @@ BODIES=[('Polar Base - fixed parts and electronics',('q1','qm0','qm3'),'Fixed: t
  ('Polar Base - rod 111, for 30.5 to 47.8 deg',('q8b',),'Hidden. Moves with the altitude bar. Below 46.4 deg, show it and hide the rod 91, which is then too short','rod'),
  ('Polar Base - tilt plate',('q5','q5r'),'Carries the mount: joint Latitude, 30.5 to 60.5 deg','tilt'),
  ('Polar Base - motor leads, drawn at 48 deg only',('qm4',),'They do not bend in this file: hide this line to move the base','leads'),
- ('Polar Base - cable of the mount, drawn at 48 deg only',('v_cab_base',),'From the flange to the electronics box, tied to the tongue of the hood. It does not bend in this file: hide this line to move the base','leads')]
+ ('Polar Base - cable of the mount, drawn at 48 deg only',('v_cab_base',),'From the flange to the electronics drawer, tied to the tongue of the hood. It does not bend in this file: hide this line to move the base','leads')]
 PIVOT,AXIS_YOKE,NUT=(0,27,47),(0,-55,38),(0,-43.5,20.3)      # altitude pivot, cone screws of the yoke, azimuth nut: params.py of the base
 def split(L):
     """lines of monture.py -> the Polar Base line by line, one for each body that moves"""
@@ -105,8 +105,8 @@ def joints(a,role):
     built('revolute','fixed','nut',NUT,[0,0,1],X,'Nut in the tripod plate'); built('revolute','az','screw',col('q4',3),[0,0,1],X,'Screw in the west cheek'); built('slider','nut','screw',NUT,col('q4',0),[0,0,1],'Screw through the nut')
 MOVE='The base moves: in Assemble mode, drag the tilt plate for the latitude (30.5 to 60.5 deg) or a cheek for the azimuth (6.5 deg to each side), or give a value to the joints Latitude and Azimuth. The yoke, the bar with its rod, the nut and the screw follow. The wheels, the pulleys and the belts do not turn. First hide the lines that say drawn at 48 deg only: the cables do not bend. Below 46.4 deg, show the rod 111 and hide the rod 91.'
 LIRE=dict(v21='NOT BUILT: HEMY v2.1, drawn and checked in 3D, nobody has built or tested it. Home position. RA = Z, DEC = X at 70 mm; RA stops at -105 and +90 deg. The cables are drawn at the home position: when an axis turns, the wires in its shaft do not twist. To see the inside, hide the two lines v2.1 - door. The counterweight has a line of its own too.',
- v21base='NOT BUILT: HEMY v2.1 on the Polar Base with its motors, at latitude 48 deg and azimuth 0, with the electronics box under the motors, the cable of the mount and the leads of both motors. RA and DEC turn. '+MOVE+' To see the inside, hide the two lines v2.1 - door.',
- base='NOT BUILT: the Polar Base with its motors and its electronics box, drawn at latitude 48 deg and azimuth 0. '+MOVE,
+ v21base='NOT BUILT: HEMY v2.1 on the Polar Base with its motors, at latitude 48 deg and azimuth 0, with the electronics in their drawer between the four spacers and the hood over the motors, the cable of the mount and the leads of both motors. RA and DEC turn. '+MOVE+' To see the inside, hide the two lines v2.1 - door.',
+ base='NOT BUILT: the Polar Base with its motors, their hood and its electronics drawer, drawn at latitude 48 deg and azimuth 0. '+MOVE,
  kits='NOT BUILT: the mount with the four upgrade kits. The kits are designed and calculated, nobody has built them. The three lines Mount v2.0 hold the parts of v2.0 that stay.',v20='The mount alone, without any kit. It has been built. Home position: telescope at the pole. RA = Z, DEC = X at 70 mm. RA limits of the firmware: -105 to +90 deg.')
 if __name__=='__main__':
     H=sys.argv[1]; tmp=os.environ.get('TMP') or tempfile.mkdtemp(); os.makedirs(tmp,exist_ok=True); K=[k for k,_ in m.cles(H)]+(['q5r'] if H=='base' else []); inner=list(dict.fromkeys(x for k in K for x,_ in S[k]['sub'])); W=sys.argv[2:]

@@ -294,7 +294,7 @@ Stainless steel A2, unless a class is written. Where we write 21, they cost less
 | - | 2 | 2 | Thin square nut M3 | `ECRCAR03/05/05A2`, DIN 562 | 0.330 EUR | [page](https://www.bricovis.fr/produit-ecrou-carre-inox-a2-din-562-ecrcar562a2/) |
 | S09 | 3 | 3 | Thin nut M2 | `ECRHM02A2`, DIN 439 | 0.299 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/) |
 | - | 21 | 6 | Nut M2 | `ECRHU02A2`, DIN 934 | 0.030 EUR | [page](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
-| S02 | 40 | 26 | Washer M3, 6 × 0.5 | `RON03.2/006/0.5A2`, DIN 433 | 0.008 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
+| S02 | 40 | 30 | Washer M3, 6 × 0.5 | `RON03.2/006/0.5A2`, DIN 433 | 0.008 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
 | - | 3 | 3 | Large washer M3, 9 × 0.8 | `RON03.2/009/0.8A2`, DIN 9021 | 0.068 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-9021-ron9021a2/) |
 | S03 | 2 | 2 | Washer M5 | `RON05.3/10/1INOXA2`, DIN 125A | 0.061 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/) |
 | S01 | 3 | 3 | Washer M2 | `RON02/005/000.3A2`, DIN 125A | 0.095 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/) |
