@@ -2,7 +2,7 @@
 import sys, json, os, glob, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-D='HEMY_WORK/film/'; R=D+'../'; W='HEMY_REPO/'
+D='HEMY_WORK/film2/'; R=D+'../repo/'; W='HEMY_REPO/'
 TM=json.load(open(D+'times.json')); FPS=24; X,Y=1280,720
 S01=lambda x:max(0.,min(1.,x)); ease=lambda x:(lambda u:u*u*(3-2*u))(S01(x)); mix=lambda a,b,u:a+(b-a)*u
 F=lambda s,i=0:ImageFont.truetype('/System/Library/Fonts/Avenir Next.ttc',s,index=i)   # 0 bold, 2 demi, 5 medium, 7 regular
@@ -29,9 +29,9 @@ def web():
         return im
     return f
 def build():
-    G=sorted(glob.glob(R+'guide/lab-mount/[0-9]*.jpg'))+sorted(glob.glob(R+'guide/lab-base/[0-9]*.jpg')); pick=[G[i] for i in np.linspace(0,len(G)-1,17).astype(int)]; C=[card(Image.open(p),560,14) for p in pick]; n=len(C); L=[label(t,30,2) for t in ('Fichiers à envoyer','Liste des achats','Une image par étape')]
+    G=sorted(glob.glob(W+'hemy-v2.1/build/[0-9]*.jpg'))+sorted(glob.glob(W+'polar-base/build/[0-9]*.jpg')); pick=[G[i] for i in np.linspace(0,len(G)-1,17).astype(int)]; C=[card(Image.open(p),560,14) for p in pick]; n=len(C); L=[label(t,30,2) for t in ('Fichiers à envoyer','Liste des achats','Une image par étape')]
     def f(t,T,S):
-        im=BG.copy(); s=-.6+ (n-3.2)*ease(t/T)*1.0+.35*t
+        im=BG.copy(); s=-.6+(n-.55-.35*T)*ease(t/(T-.8))+.35*min(t,T-.25)
         for k,o in enumerate(C):
             d=k-s
             if abs(d)<2.4: z=1-.16*min(abs(d),2); q=o if z>.995 else o.resize((int(o.width*z),int(o.height*z)),Image.BILINEAR); put(im,q,X/2+d*500,318+16*abs(d),S01(1.25-.42*abs(d)))
@@ -39,7 +39,7 @@ def build():
         return im
     return f
 def own():
-    P=[card(Image.open(W+f'upgrades/pictures/kit-{k}.png'),216) for k in ('quiet','power','saddle','homing')]; b=R+'film/base-card.png'; P.append(card(Image.open(b),216)); hh=max(p.height for p in P); L=['Silence','Alimentation','Platine','Home','Polar Base']; M=['plus silencieuse','courant par le pied','prises sur la platine','retour au départ','vise le pôle']
+    P=[card(Image.open(W+f'upgrades/pictures/kit-{k}.png'),216) for k in ('quiet','power','saddle','homing')]; b=D+'base-card.png'; P.append(card(Image.open(b),216)); hh=max(p.height for p in P); L=['Silence','Alimentation','Platine','Home','Polar Base']; M=['plus silencieuse','courant par le pied','prises sur la platine','retour au départ','vise le pôle']
     A=[label(t,27,0) for t in L]; B=[label(t,20,5,(222,230,238,255)) for t in M]; q=label('Vous avez déjà une HEMY ?',40,0)
     def f(t,T,S):
         im=BG.copy(); put(im,q,X/2,112,ease((t-.3)/.7))
