@@ -169,15 +169,15 @@ For the [optional boards](3-boards.md#options) PCB07 and PCB09. Without them, sk
 | E08 | 20 | 1 | Pin header, H1 of PCB09, from LCSC | 2 x 2 ways, 2.54 mm | $0.03 | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
 | C23 | 1 | 1 | Hex spacer M3, male-female, under PCB09 | **11 mm**, male thread 6 mm, 5.5 mm across flats | - | search for: M3 spacer 11 mm male-female |
 | - | 1 | 1 | Pin header, H1 of PCB07 | 2 x 3 ways, 2.54 mm | - | search for: PZ254V-12-6P |
-| - | 1 | 1 | USB cable to solder | **shielded**, 4 wires. Length not known | - | search for: shielded USB 2.0 cable 4 wires |
-| - | 1 | 1 | Red and black wires, saddle to IN1 | length and size not known | - | in an electronics shop |
+| - | 1 | 1 | USB cable to solder | **shielded**, 4 wires. 17 cm on one mount, take 30 cm | - | search for: shielded USB 2.0 cable 4 wires |
+| - | 1 | 1 | Red and black wires, saddle to IN1 | AWG 22. 27 cm on one mount, take 40 cm | - | in an electronics shop |
 | - | 1 | 1 | Male plug for IN1 | 2 pins, 2.54 mm | - | search for: pin header 1x2 2.54 mm |
 | - | 1 | 1 | Braided sleeve for the cables in the DEC shaft | about 60 mm or longer | - | search for: expandable braided sleeve |
 | - | 1 | 1 | Fuse with holder, saddle line | **3 A**, never more | - | search for: in-line fuse holder 3 A |
 
 Add one jack E02 for PCB07. The 12 V socket of the saddle gives the voltage of your supply.
 
-**With PCB08:** add one jack E02, a right-angle plug of 5.5 x 2.1 mm, and two power wires for the RA shaft. Their length and size are not known.
+**With PCB08:** add one jack E02, a right-angle plug of 5.5 x 2.1 mm, a round 6-pin socket with its plug ([KH-GX12-6P](https://www.lcsc.com/product-detail/C18203264.html), read in the EasyEDA project), and a red and black cable AWG 22 for the RA shaft: 11 cm on one mount, take 20 cm. See the [wiring guide](../wiring.md#flange-12-v-inlet-pcb08).
 
 ## Text to paste
 
@@ -223,7 +223,7 @@ The motors and the brake come with their wires. The tools are in the [assembly g
 - **Knobs (C20).** In the 3D model, a head of 32 mm passes only 1.3 mm above the screws of the frame.
 - **Vixen plate (C18).** In the 3D model, its M5 holes are at 10 and 20 mm on each side of the centre.
 - **Handle (C14).** Its two M4 screws normally come with it. The M5x10 of the 3D model do not pass.
-- **Drivers (PCB06).** You already have a version 1.3? Its pin 6 must be joined to GND: see the [wiring guide](../wiring.md#fit-the-modules). Heat sinks are not in this list: the 3D model shows them, the author's photos do not. Whether you need them is not known. High ones do not fit: only 4.8 mm is free above the chip (calculated).
+- **Drivers (PCB06).** You already have a version 1.3? Its pin 6 must be joined to GND: see the [wiring guide](../wiring.md#fit-the-modules). Heat sinks are not in this list: the 3D model and [one photo](../wiring.md#fit-the-modules) show them, the photos of the assembly guide do not. Whether you need them is not known. High ones do not fit: only 4.8 mm is free above the chip (calculated).
 - **Spacer (C23).** Measure the gap first, as in [step 15](../assembly.md#step-15-fit-the-electronics-wire-them-and-test-them): 11.2 mm expected.
 - **A better part, or fewer screw sizes?** Tell us in the [Discussions](https://github.com/polvinc/HEMY/discussions).
 

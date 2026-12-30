@@ -33,8 +33,8 @@ The mount has been built. But nobody wrote down which version of each file was u
 | Coil of the brake C15 | Its resistance is not known |
 | Direction of the axes | Read in the firmware. The author thinks, from memory, that **West** is right. Still to check on a mount: West, **South**, the southern hemisphere, and both `REVERSE` settings on `OFF`. The test is point 8 of the [first power-up](first-night.md#first-power-up) |
 | Pins 3 and 4 of the memory U11 | Their [place](wiring.md#fit-the-modules) was read in the order files. A close photo of a bare board would help |
-| Heat sinks on the drivers | The 3D model shows them, the photos do not |
-| Wires to the saddle and to the flange | Length and size. For PCB08, also the connection on the main board |
+| Heat sinks on the drivers | The 3D model and [one photo](wiring.md#fit-the-modules) show them, the photos of the assembly guide do not. Are they needed? |
+| Wires to the saddle and to the flange | [Lengths, size and connection of one mount](wiring.md#example-the-harness-of-one-mount). To confirm on a second one, with the piece of board used as junction |
 | Socket "SHC" (CN1) | Which signal is on which ring of the plug |
 | Links to the shops | They date from 2025, except the one of C19, which comes from a search result of December 2026. Only the pages of LCSC and of the four chips were opened again, on 25 December 2026 |
 | Print directions of B02 and B03 | Proposed, not noted by the author |

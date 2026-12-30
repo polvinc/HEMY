@@ -65,8 +65,8 @@ Screw shop,S22,5,2,Brass washer,M6. Exact size not known,-,search for: brass was
 Option - saddle sockets,E08,20,1,"Pin header, H1 of PCB09, from LCSC","2 x 2 ways, 2.54 mm",$0.03,https://www.lcsc.com/product-detail/C492419.html
 Option - saddle sockets,C23,1,1,"Hex spacer M3, male-female, under PCB09","11 mm, male thread 6 mm, 5.5 mm across flats",-,search for: M3 spacer 11 mm male-female
 Option - saddle sockets,-,1,1,"Pin header, H1 of PCB07","2 x 3 ways, 2.54 mm",-,search for: PZ254V-12-6P
-Option - saddle sockets,-,1,1,USB cable to solder,"shielded, 4 wires. Length not known",-,search for: shielded USB 2.0 cable 4 wires
-Option - saddle sockets,-,1,1,"Red and black wires, saddle to IN1",length and size not known,-,in an electronics shop
+Option - saddle sockets,-,1,1,USB cable to solder,"shielded, 4 wires. 17 cm on one mount, take 30 cm",-,search for: shielded USB 2.0 cable 4 wires
+Option - saddle sockets,-,1,1,"Red and black wires, saddle to IN1","AWG 22. 27 cm on one mount, take 40 cm",-,in an electronics shop
 Option - saddle sockets,-,1,1,Male plug for IN1,"2 pins, 2.54 mm",-,search for: pin header 1x2 2.54 mm
 Option - saddle sockets,-,1,1,Braided sleeve for the cables in the DEC shaft,about 60 mm or longer,-,search for: expandable braided sleeve
 Option - saddle sockets,-,1,1,"Fuse with holder, saddle line","3 A, never more",-,search for: in-line fuse holder 3 A

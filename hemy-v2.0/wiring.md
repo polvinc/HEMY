@@ -109,7 +109,9 @@ Do this with no power, on a surface that does not conduct. Touch a metal object 
 
 **Why pin 6 matters.** The main board joins this pin to the Teensy, but the firmware never sets it. So the clock input of a v1.3 floats, and the motor current or the microsteps can be irregular. Nobody has seen this yet. Never force pins 32 and 26 of the Teensy to 0 in the firmware: on a v1.4 or v1.5, two outputs would fight. Source: [Watterott](https://learn.watterott.com/silentstepstick/pinconfig/tmc5160/).
 
-The photos show a white paste on the driver chips. How the drivers are cooled in the closed housing: to be confirmed.
+The photos of the assembly guide show a white paste on the driver chips, without heat sinks. The photo below shows black heat sinks on both drivers and on the Teensy (sent by [dgedgedge](https://github.com/polvinc/HEMY/pull/82)). Whether they are needed in the closed housing: to be confirmed.
+
+<img src="pictures/ElectronicMount-3.jpeg" width="400" alt="Main board with black heat sinks on the two drivers and on the Teensy, cable clip under the screw of the Teensy">
 
 ## Brake
 
@@ -226,9 +228,30 @@ Pins 1 and 2 of the saddle board are the same ground. H1 has two rows: 1-3-5 and
 | USB 5 V | 3 | 1 | 3 |
 | D− | 4 | 2 | 4 |
 
-Build it in this order:
+#### Example: the harness of one mount
 
-1. Cut the cables long enough to let the saddle turn freely. Length and wire size: to be confirmed.
+Photos and lengths sent by [dgedgedge](https://github.com/polvinc/HEMY/pull/82). This harness also feeds the mount from the [flange inlet](#flange-12-v-inlet-pcb08): the three power cables meet on a small piece of board, the **junction**. Without PCB08 you need no junction: the power wires go straight from the saddle to IN1.
+
+<img src="pictures/2025-WireLength.jpg" width="600" alt="Harness beside the saddle with its lengths: 17 cm to the USB adapter, 16 cm to the junction, then 11 cm to the IN1 plug and 11 cm to the round plug of the flange">
+
+| Cable | Length | Colours on the photos |
+|---|---|---|
+| Saddle to the USB adapter | 17 cm | `GND` white, `D+` blue, `V.USB` brown, `D-` yellow |
+| Saddle to the junction | 16 cm | + red, GND black |
+| Junction to the IN1 plug | 11 cm | + **white**, GND black |
+| Junction to the round plug of the flange | 11 cm | + red, GND black |
+
+The power wires are **AWG 22**, about 0.33 mm². On the photo, the lengths start at the cover of the saddle: add what you need to reach the board under it. They come from one mount only, so try yours with a string before you cut.
+
+**Do not copy three things:**
+
+- **The white wire has two meanings here:** + in the power cable, GND in the USB cable. Take red for + everywhere.
+- **The photos show no fuse.** With a junction, the 3 A fuse goes on the + wire **between the junction and the saddle**.
+- **The USB wires are not shielded.** Take a shielded cable.
+
+#### Build it
+
+1. Cut the cables long enough to let the saddle turn freely. The lengths above are an example.
 2. Solder the USB cable to the four pads of the adapter, following the printed names. The pins of the adapter are on the other face.
 3. Solder the two power wires to the 2-pin plug of IN1. Insulate each joint with heat-shrink tubing.
 4. Connect the harness to the saddle board. Check the position of pin 1.
@@ -248,6 +271,8 @@ Build it in this order:
 | Adapter `V.USB`, `D+`, `D-` and `GND`, each pair | No beep |
 
 Then connect the harness to the main board, with the supply unplugged:
+
+<img src="pictures/ElectronicMount-2.jpeg" width="500" alt="USB adapter in place at the corner of the main board, and black and white power wires held by a cable clip before the IN1 plug">
 
 1. The adapter sits on an **11 mm M3 spacer** (C23), in the corner of the main board next to the DEC motor terminal. If it is not there yet, fit it in place of the M3x6 screw of this corner, as in step 15.1 of the [assembly guide](assembly.md#step-15-fit-the-electronics-wire-them-and-test-them). Measure the gap first: 11.2 mm expected.
 2. Plug the adapter into U13. Its hole must face the spacer. If it does not, the adapter is the wrong way round: do not connect anything.
@@ -276,7 +301,21 @@ The likely cause is the length of the unused cable: it disturbs USB at 480 Mbit/
 
 **Never feed the jack of the flange and the jack of the main board at the same time.**
 
-The jack of this board is connected to two pads of the 6-hole round footprint: pad 1 is +, pad 2 is GND. Pads 3 to 6 are not connected. Two wires go from there to the main board through the hollow RA shaft. The connection used on the main board side, the wire size and the length are to be confirmed.
+The jack of this board is connected to two pads of the 6-hole round footprint: pad 1 is +, pad 2 is GND. Pads 3 to 6 are not connected. Two wires go from there to the main board through the hollow RA shaft.
+
+**How one mount does it.** The round 6-pin socket is soldered on PCB08. The board was drawn for the **KH-GX12-6P**, 5 A at most, sold with its plug. A cable with the matching plug goes through the RA shaft to the junction of the [saddle harness](#example-the-harness-of-one-mount), and from there to IN1. Wires: AWG 22, 11 cm from the plug to the junction.
+
+<p>
+  <img src="pictures/2025-WireOrganisation.jpg" width="600" alt="Harness with details: wires on the saddle board, on the USB adapter, and the two pins used in the round socket of the flange">
+  <img src="pictures/ElectronicMount-1.jpeg" width="320" alt="Inside of the housing from the side of the connectors: the junction sits between the brake and the RA motor">
+</p>
+
+- **Which pins:** look at the pins with the jack on the right, as in the photo. Of the two lower pins, the one nearer to the jack is **+**, the other is **GND**. The order files of PCB08 say the same.
+- **The plug shows them the other way round,** because you look at it from the front. Do not trust your eyes: with the harness finished, the round plug screwed on and the IN1 plug in the air, check that the centre pin of the flange jack beeps with the + of the IN1 plug, and not with its GND.
+- **No bare metal:** cover the junction, so that it touches neither the motors nor the plates.
+- Check that the round plug passes through the RA shaft before you solder it.
+
+The piece of board used as junction is to be confirmed.
 
 ---
 
