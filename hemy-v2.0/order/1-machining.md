@@ -10,7 +10,7 @@ Any CNC machining service will do. The prices are the author's estimates for [jl
 
 1. Download the zip and unpack it: 12 STEP files and 2 PDF drawings.
 2. Upload the files, not the zip. JLCCNC takes 10 files at a time: first A01 to A08, then A09 to A12 with the two drawings.
-3. Choose **aluminium 6061-T6**. At JLCCNC it is the default, under the name `Aluminum 6061`. For the finish, take what you like: the project asks for none.
+3. Choose **aluminium 6061-T6**. At JLCCNC it is the default, under the name `Aluminum 6061`. For the finish, take what you like: the project asks for none. Anodising: the plain one, not *Hardcoat*, whose layer is thicker. JLC's dark gray comes out light.
 4. Type the quantities. `QTY2` in the name of a file means 2 pieces: **2 for A07, A08, A10 and A12**, 1 for the others.
 5. For **A09** and **A11**, set *Threads* to *Yes* and check that the PDF drawing is attached. Only the drawings show the threads, and the choices on the web page count more than the drawing.
 6. Copy the [remark](#remark-for-each-part) of each part into its box `CNC Remark`.
@@ -44,8 +44,8 @@ The screw holes of the STEP files have the exact size of the screw. These remark
 <!-- remarks: 1-machining -->
 | Ref | Copy this into the remark of the part |
 |---|---|
-| A01 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. Break sharp edges, no burrs. |
-| A02 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. Break sharp edges, no burrs. |
+| A01 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. Inside corners of the square seats: R0.5 at most, or a small corner relief: a 12 mm cube with sharp corners sits there. Break sharp edges, no burrs. |
+| A02 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. Inside corners of the square seats: R0.5 at most, or a small corner relief: a 12 mm cube with sharp corners sits there. Break sharp edges, no burrs. |
 | A03 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 5.0 to 5.3 mm (no thread), 3 holes from 4.0 to 4.3 mm, 1 hole from 3.0 to 3.2 mm. Break sharp edges, no burrs. |
 | A04 | Please open these plain holes, the file shows them at the size of the screw: 3 holes from 4.0 to 4.3 mm, 1 hole from 3.0 to 3.2 mm. Break sharp edges, no burrs. |
 | A05 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm, 4 holes from 4.0 to 4.3 mm. Break sharp edges, no burrs. |
@@ -55,7 +55,7 @@ The screw holes of the STEP files have the exact size of the screw. These remark
 | A09 | 13 threads: follow the PDF drawing, the STEP file shows them as plain holes. Please open 11 plain holes from 3.0 to 3.2 mm: this remark replaces the drawing here. Do not touch the holes of 2.5, 4.2 and 5.0 mm. Another part must go by hand into the two 23.1 mm bores. Break sharp edges, no burrs. |
 | A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. Break sharp edges, no burrs. |
 | A11 | 10 threads: follow the PDF drawing, the STEP file shows them as plain holes. Please open 12 plain holes from 3.0 to 3.2 mm: this remark replaces the drawing here. Do not touch the holes of 2.5 and 4.2 mm. Break sharp edges, no burrs. |
-| A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Break sharp edges, no burrs. |
+| A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Round the edges of the 19 mm centre hole, about 0.5 mm: cables pass there. Break sharp edges, no burrs. |
 
 **Another workshop, by e-mail?** Send the 14 files, and copy the whole table into your message. Begin it with: "Aluminium 6061-T6. 2 pieces of A07, A08, A10 and A12. 1 piece of each other part."
 

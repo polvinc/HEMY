@@ -183,6 +183,7 @@ Do this for **both** reducers now. One is for RA, the other for DEC. "70T" means
 > The four large recessed screws hold the reducer itself together. Never remove them before the reducer is bolted to the frame, and never remove more than the two circled ones.
 
 1. Screw the two corner cubes (C10) onto the plain edge of frame A, opposite the edge with the notches. Use one M4x10 screw per cube, from the outside, with a **0.8 mm M4 washer** (S24) under its head. Tighten to **1.0 N·m**.
+   - Here and for all the other cubes: a cube does not go down flat in its square seat? The cutter left the corner of the seat round. File this corner with a small square file.
 2. Place the reducer in the frame, with the pulley on the same side as the cubes.
 3. Turn the reducer until its four large recessed screws sit as in the left photo. They are 90° apart, so four positions are equivalent. If the reducer is 30° off, the motor will not fit later.
 4. Centre the reducer. The gap around it is only about 0.25 mm. Slip the same folded strip of paper in at four sides to even it out.
@@ -584,7 +585,7 @@ The saddle board brings power and USB to the telescope. It is **optional and sti
 | Ref | Part | Qty |
 |---|---|---|
 | A10 | Saddle clamp | 2 |
-| C20 | Knob with M6x40 screw, knob diameter under 28 mm | 2 |
+| C20 | Knob with M6x40 screw, knob diameter 25 to 28 mm | 2 |
 | C22 | Spring, 8 mm outside diameter, 25 mm long | 2 |
 | S22 | Brass washer for M6 (seen in the photo, size to be confirmed) | 2 |
 
@@ -829,6 +830,7 @@ After the first night, then once a year, take off only the bottom plate and look
 </p>
 
 1. **Only with the 12 V inlet (PCB08):** connect its cable first ([wiring guide](wiring.md#flange-12-v-inlet-pcb08)). Then fix the board in the flange with **one M3x6 screw**. A longer screw would come out underneath and stop the Vixen plate from sitting flat.
+   - The board does not go in? Its end near the six holes is square, and its seat is round. File the two corners round, down to 6 mm from the middle hole. Then varnish the filed edge: its copper is the ground of the board, and the metal of the mount must not carry the current.
 2. Measure how far the hollow shaft stands out of the face of the output ring: 8.5 mm expected. **Above 8.8 mm, do not fit the flange:** the shaft would turn too close to the bottom of its recess.
    - Place the flange on the RA output. Turn it until all 12 holes face a free threaded hole of the reducer. Only four positions work, a quarter of a turn apart: in the others, some holes face the recessed screws of the reducer. **Never remove those screws.**
    - Do not trap the cable: in the CAD, the hollow shaft ends only 0.5 mm from the bottom of the flange recess.

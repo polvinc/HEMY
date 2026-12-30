@@ -336,7 +336,7 @@ Non dessinés : PCB04, PCB05, PCB06, voir [Câblage](wiring.fr.md).
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
 | **A10** | 2 | Mâchoire de la platine | Tiennent la queue d'aronde du télescope |
-| **C20** | 2 | Molette de serrage | M6 × 40, avec une rondelle laiton S22. Serrent les mâchoires à la main |
+| **C20** | 2 | Molette de serrage | M6 × 40, tête de 32 mm, avec une rondelle laiton S22. Serrent les mâchoires à la main |
 | **C22** | 2 | Ressort | Rouvrent les mâchoires |
 | **SD-02** | 2 | Plaque d'arrêt | Option. La queue d'aronde ne peut pas tomber |
 | **M5×16** | 4 | Vis M5 × 16 | Fraisées. Ces plaques sur la platine |

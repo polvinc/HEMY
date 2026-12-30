@@ -45,6 +45,7 @@ Six commandes et deux petits colis, dans cet ordre. Chaque ligne donne la quanti
 | Axe du frein C08 | 5 mm, long de 40 mm, avec son méplat | prenez-en un autre |
 | Courroies C03 et C04 | largeur 6 mm, 83 et 100 dents (166 et 200 mm) | prenez-en d'autres |
 | Poulies C01 et C02 | 16 et 20 dents, alésage 5 mm | prenez-en d'autres |
+| Molettes C20 | tête de 32,5 mm au plus, col de 10 mm | prenez-en d'autres : une tête plus grande passe trop près du boîtier |
 | Bouton-poussoir | passe dans un trou de 16,2 mm, son écrou dans une poche ronde de 23 mm | donnez vos deux cotes dans la remarque de SB-04 |
 | Prise XT60, ses deux oreilles | 3,8 à 4,2 mm d'épaisseur, 27 mm d'un bout à l'autre au plus | prenez une autre XT60E1-M |
 
@@ -91,7 +92,7 @@ AliExpress affiche le prix le plus bas de la page : le réducteur de rapport 100
 | C11 | 6 | 6 | Entretoise hexagonale M3, mâle-femelle | **21 mm,** filetage mâle de 4 mm | - | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
 | C12 | 3 | 3 | Entretoise hexagonale M3, femelle-femelle | **19 mm,** 5 mm sur plats | - | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
 | C23 | 2 | 2 | Entretoise hexagonale M3, mâle-femelle | **11 mm,** filetage mâle de 6 mm, 5,5 sur plats | - | chercher : M3 male female hex spacer 11 mm |
-| C20 | 2 | 2 | Molette de serrage M6 | vis de **40 mm,** tête de 28 mm au plus | - | [1005003126830447](https://fr.aliexpress.com/item/1005003126830447.html) |
+| C20 | 2 | 2 | Molette de serrage M6, en étoile | vis de **40 mm,** tête de **32 mm,** avec un col de 10 mm dessous (DIN 6336) | - | chercher : star knob M6x40 32 mm DIN 6336 |
 | C22 | 2 | 2 | Ressort, un par molette | 8 mm extérieur, fil 0,8 mm, long 25 mm | - | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
 | - | 2 | 2 | Rondelle étanche M4, poignée | acier et caoutchouc, 10 mm extérieur au plus | - | chercher : M4 bonded sealing washer |
 | - | 2 | 2 | Rondelle étanche M6, les deux trous d'écoulement de SB-01 | acier et caoutchouc | - | chercher : M6 bonded sealing washer |
@@ -103,6 +104,8 @@ AliExpress affiche le prix le plus bas de la page : le réducteur de rapport 100
 | - | 1 | 1 | Adaptateur USB, pour programmer une fois le module Wi-Fi | pour ESP-01, **3,3 V,** jamais 5 V | - | chercher : ESP-01 USB programmer 3.3V |
 | - | 1 | 1 | Pince à sertir pour contacts JST | familles PA, XH, PH, ZH, fils 22 à 28 AWG | - | chercher : JST crimping tool 28-22 AWG |
 | C18 | 1 | 1 | Option : queue d'aronde Vixen, sans la Polar Base | **80 mm,** quatre trous M5 en ligne. La plaque la plus courte de l'annonce faisait 100 mm (30 déc.) : contrôlez la place des quatre trous avant d'acheter | - | [1005008496465572](https://fr.aliexpress.com/item/1005008496465572.html) |
+
+**Molettes C20 : prenez les grandes.** Deux constructeurs d'une v2.0 n'arrivaient pas à serrer assez les leurs à la main ([le premier](https://github.com/polvinc/HEMY/discussions/59), [le second](https://github.com/polvinc/HEMY/discussions/70)). La même molette chez des fabricants connus : Halder 24740.0110, KIPP K1848.43206X40. On en trouve une chez [ManoMano](https://www.manomano.fr/p/poignee-etoile-avec-boulon-filete-m6-x-40-forme-l-86419976), prix pas lu.
 
 </details>
 
@@ -389,6 +392,9 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 | SB-05 | 6061 | Non, mais joignez le plan | idem, naturel |
 | A07, A08, A10, A12 | 6061 | Non | aucune |
 | SB-09 | polycarbonate | Non | aucune |
+
+- **Le gris foncé de JLC est clair.** L'auteur et [un constructeur](https://github.com/polvinc/HEMY/discussions/39) ont reçu un gris clair. Nos images le montrent plus foncé. Vous le voulez foncé ? Choisissez le noir (*black*) pour SB-01, SB-02, SB-03, SB-10 et SB-11, et écrivez `black` à la place de `dark gray` dans leurs remarques.
+- **Anodisation simple, jamais *Hardcoat* (dure) :** sa couche est plus épaisse, et certaines pièces coulissent avec seulement 0,1 mm de jeu.
 
 <details>
 <summary><b>Remarque à coller pour chaque pièce, dans sa case <code>CNC Remark</code></b></summary>

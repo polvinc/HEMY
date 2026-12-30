@@ -256,7 +256,7 @@ The power wires are **AWG 22**, about 0.33 mm². On the photo, the lengths start
 3. Solder the two power wires to the 2-pin plug of IN1. Insulate each joint with heat-shrink tubing.
 4. Connect the harness to the saddle board. Check the position of pin 1.
 5. Do the multimeter test below, **before** you plug anything into the main board.
-6. Put the cables in a braided sleeve, through the whole hollow shaft. This shaft turns 100 times faster than the axis. By calculation, the cables rub on the edge of its pulley whatever their length, and it can wear them through. Look at the sleeve regularly.
+6. Put the cables in a braided sleeve, through the whole hollow shaft. This shaft turns 100 times faster than the axis. By calculation, the cables rub on the edge of its pulley whatever their length, and it can wear them through. [One builder](https://github.com/polvinc/HEMY/discussions/59) saw the insulation scratched. Before you fit the pulley in step 1, round the edge of its centre hole with fine sandpaper. Look at the sleeve regularly.
 7. Fit the saddle board, then pass the adapter and the 2-pin plug through the hollow DEC shaft, one at a time, as in step 11 of the assembly guide.
 
 | Multimeter on "continuity", harness connected to the saddle board only | Expected |

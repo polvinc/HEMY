@@ -180,7 +180,7 @@ VIEWS = [
  dict(id='11-clamps', en='Clamps of the saddle', fr='Mâchoires de la platine', cam=(-140, 22), moves=[
   ('^A10', (0, 62, 0)), ('^C22', (0, 38, 0)), ('^C20', (0, 108, 0)), ('SD-02', (-52, 0, 0)), ('M5x16', (-84, 0, 0))], ghost=[('SB-10', (0, 0, 0))], parts=[
   ('A10', 2, 'Hold the dovetail of the telescope', "Tiennent la queue d'aronde du télescope"),
-  ('C20', 2, 'M6 × 40, with a brass washer S22. Tighten the clamps by hand', 'M6 × 40, avec une rondelle laiton S22. Serrent les mâchoires à la main'),
+  ('C20', 2, 'M6 × 40, head 32 mm, with a brass washer S22. Tighten the clamps by hand', 'M6 × 40, tête de 32 mm, avec une rondelle laiton S22. Serrent les mâchoires à la main'),
   ('C22', 2, 'Open the clamps again', 'Rouvrent les mâchoires'),
   ('SD-02', 2, 'Option. The dovetail cannot fall out', "Option. La queue d'aronde ne peut pas tomber"),
   ('M5×16', 4, 'Countersunk. These plates on the saddle', 'Fraisées. Ces plaques sur la platine')]),

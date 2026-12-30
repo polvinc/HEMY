@@ -336,7 +336,7 @@ Not drawn: PCB04, PCB05, PCB06, see [Wiring](wiring.md).
 | Number | Qty | Part | What it does |
 |---|---|---|---|
 | **A10** | 2 | Saddle clamp | Hold the dovetail of the telescope |
-| **C20** | 2 | Clamping knob | M6 × 40, with a brass washer S22. Tighten the clamps by hand |
+| **C20** | 2 | Clamping knob | M6 × 40, head 32 mm, with a brass washer S22. Tighten the clamps by hand |
 | **C22** | 2 | Spring | Open the clamps again |
 | **SD-02** | 2 | Stop plate | Option. The dovetail cannot fall out |
 | **M5×16** | 4 | Screw M5 × 16 | Countersunk. These plates on the saddle |

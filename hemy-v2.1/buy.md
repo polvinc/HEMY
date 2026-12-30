@@ -45,6 +45,7 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 | Brake shaft C08 | 5 mm, 40 mm long, with its flat | take another one |
 | Belts C03 and C04 | 6 mm wide, 83 and 100 teeth (166 and 200 mm) | take other ones |
 | Pulleys C01 and C02 | 16 and 20 teeth, bore 5 mm | take other ones |
+| Knobs C20 | head 32.5 mm at most, neck of 10 mm | take other ones: a larger head passes too close to the case |
 | Push button | goes through a hole of 16.2 mm, its nut into a round pocket of 23 mm | give your two sizes in the remark of SB-04 |
 | XT60 inlet, its two ears | 3.8 to 4.2 mm thick, 27 mm from end to end at most | take another XT60E1-M |
 
@@ -93,7 +94,7 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 | C11 | 6 | 6 | Hex spacer M3, male-female | **21 mm,** male thread 4 mm | - | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
 | C12 | 3 | 3 | Hex spacer M3, female-female | **19 mm,** 5 mm across flats | - | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
 | C23 | 2 | 2 | Hex spacer M3, male-female | **11 mm,** male thread 6 mm, 5.5 across flats | - | search for: M3 male female hex spacer 11 mm |
-| C20 | 2 | 2 | Clamping knob M6 | screw **40 mm** long, head 28 mm at most | - | [1005003126830447](https://fr.aliexpress.com/item/1005003126830447.html) |
+| C20 | 2 | 2 | Clamping knob M6, star shape | screw **40 mm** long, head **32 mm,** with a neck of 10 mm under it (DIN 6336) | - | search for: star knob M6x40 32 mm DIN 6336 |
 | C22 | 2 | 2 | Spring, one per knob | 8 mm outside, wire 0.8 mm, 25 mm long | - | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
 | - | 2 | 2 | Sealing washer M4, handle | steel and rubber, 10 mm outside at most | - | search for: M4 bonded sealing washer |
 | - | 2 | 2 | Sealing washer M6, the two drain holes of SB-01 | steel and rubber | - | search for: M6 bonded sealing washer |
@@ -105,6 +106,8 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 | - | 1 | 1 | USB adapter, to program the Wi-Fi module once | for ESP-01, **3.3 V,** never 5 V | - | search for: ESP-01 USB programmer 3.3V |
 | - | 1 | 1 | Crimping tool for JST contacts | families PA, XH, PH, ZH, wires 22 to 28 AWG | - | search for: JST crimping tool 28-22 AWG |
 | C18 | 1 | 1 | Option: Vixen plate, without the Polar Base | **80 mm,** four M5 holes in line. The shortest plate of the listing was 100 mm (30 Dec): check the place of the four holes before you buy | - | [1005008496465572](https://fr.aliexpress.com/item/1005008496465572.html) |
+
+**Knobs C20: take the large ones.** Two builders of a v2.0 could not tighten theirs enough by hand ([one](https://github.com/polvinc/HEMY/discussions/59), [the other](https://github.com/polvinc/HEMY/discussions/70)). The same knob from known makers: Halder 24740.0110, KIPP K1848.43206X40. One is on [ManoMano](https://www.manomano.fr/p/poignee-etoile-avec-boulon-filete-m6-x-40-forme-l-86419976), price not read.
 
 </details>
 
@@ -404,6 +407,9 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | SB-05 | 6061 | No, but add the drawing | the same, natural |
 | A07, A08, A10, A12 | 6061 | No | none |
 | SB-09 | polycarbonate | No | none |
+
+- **Dark gray comes out light.** The author and [one builder](https://github.com/polvinc/HEMY/discussions/39) received a light gray from JLC. Our pictures show it darker. You want it dark? Choose black for SB-01, SB-02, SB-03, SB-10 and SB-11, and write `black` in place of `dark gray` in their remarks.
+- **Plain anodising, never *Hardcoat*:** its layer is thicker, and some parts slide with only 0.1 mm of play.
 
 <details>
 <summary><b>Remark for each part, to paste into its box <code>CNC Remark</code></b></summary>

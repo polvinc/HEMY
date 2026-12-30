@@ -856,6 +856,8 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 
 *Tools: hex 3.*
 
+**Check:** Turn DEC by hand, half a turn one way, then the other. The knobs touch nothing: they pass about 3 mm from the case, and 2 mm from the printed ring SB-30.
+
 ### 33. Brake test, before the first telescope
 
 <img src="pictures/brake-test.svg" width="760" alt="Brake test seen from above: a bar in the saddle, a luggage scale at 0.30 m">

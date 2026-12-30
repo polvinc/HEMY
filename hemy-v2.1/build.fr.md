@@ -856,6 +856,8 @@ Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfonc
 
 *Outils : clé Allen 3.*
 
+**Vérifiez :** Tournez l’axe DEC à la main, un demi-tour dans un sens, puis dans l’autre. Les molettes ne touchent rien : elles passent à environ 3 mm du boîtier, et à 2 mm de la bague imprimée SB-30.
+
 ### 33. Essai du frein, avant le premier télescope
 
 <img src="pictures/brake-test.svg" width="760" alt="Essai du frein, vu de dessus : une barre dans la platine, un peson à 0,30 m">
