@@ -11,13 +11,13 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 | 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | seven boards, small electronics | 7 + 65 | 85 USD the boards, 207 USD to assemble them (calculated), 56 USD at LCSC, all before VAT |
 | 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, glue | 41 | 56 EUR |
 | 5 | [123roulement](#5-123roulement) | bearings, seals | 5 | 17 EUR |
-| 6, **last** | [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 11 + 18 | 325 EUR + 109 USD before VAT, 9 printed pieces without a price |
+| 6, **last** | [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 12 + 17 | 325 EUR + 169 USD before VAT, 7 printed pieces without a price |
 | + | [Two small parcels](#two-small-parcels), a [shop near you](#a-shop-near-you) | one module, one antenna; handle, silicone | 3 + 15 | 27 EUR, the antenna and 14 small lines without a price |
 
-**In all, about 1350 EUR,** 1 USD counted as 1 EUR. Not included:
+**In all, about 1410 EUR,** 1 USD counted as 1 EUR. Not included:
 
 - shipping, and a [counterweight](#options);
-- the VAT of DigiKey, LCSC and JLC: about 180 EUR (calculated);
+- the VAT of DigiKey, LCSC and JLC: about 190 EUR (calculated);
 - customs duty. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods in a parcel up to 150 EUR. Above, ordinary duties plus 2 EUR for each kind (30 Dec);
 - the 3 USD that [LCSC adds](https://www.lcsc.com/help-center/faq/handling-fee) to an order under 15 USD of goods;
 - the extra cost of the chips that JLCPCB must [find elsewhere](#look-at-these-first);
@@ -299,7 +299,7 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 | - | 21 | 14 | Countersunk M3x6, Torx T10 | `TFX03/006A2ISO`, ISO 14581 | 0.026 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/006A2ISO) |
 | - | 3 | 3 | Countersunk M3x10 | `TFHC03/010A2EF`, DIN 7991 | 0.180 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-inox-a2-din-7991-tfhca2/#TFHC03/010A2EF) |
 | - | 2 | 2 | Button head M6x8: the two drain holes of SB-01 | `TBHC06/008A2`, ISO 7380 | 0.408 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC06/008A2) |
-| - | 21 | 6 | Set screw M3x4, flat point, black steel 45H | `STHCPLA03/004NO`, DIN 913 | 0.043 EUR | [page](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-plat-acier-14-9-noir-din-913-sthcplatno/#STHCPLA03/004NO) |
+| S07 | 21 | 6 | Set screw M3x3, **cone point,** black steel 45H: large pulleys | `STHCPTO03/003NO`, DIN 914 | 0.054 EUR (30 Dec) | [page](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO03/003NO) |
 | S04 | 21 | 7 | Socket head M2x10 | `TCHC02/010A2EF`, DIN 912 | 0.067 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/010A2EF) |
 | - | 2 | 2 | Socket head M2x8 | `TCHC02/008A2EF`, DIN 912 | 0.262 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/008A2EF) |
 | - | 4 | 4 | Socket head M2x5 | `TCHC02/005A2EF`, DIN 912 | 0.287 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) |
@@ -368,7 +368,7 @@ One account, one cart. Send the files, not the zip, ten at a time.
 
 ### Metal, and the window
 
-**11 models, 15 pieces:** [HEMY-v2.1_1-machining.zip](downloads/HEMY-v2.1_1-machining.zip?raw=true), STEP files and drawings.
+**12 models, 17 pieces:** [HEMY-v2.1_1-machining.zip](downloads/HEMY-v2.1_1-machining.zip?raw=true), STEP files and drawings.
 
 > [!WARNING]
 > **SB-10 holds the telescope: 7075-T6 only, never 6061.** JLCCNC selects `Aluminum 6061` by default.
@@ -386,7 +386,10 @@ One account, one cart. Send the files, not the zip, ten at a time.
 | A07 | **2** | Brake support | 6061-T6 | as machined | 31 x 31 x 5 | 10 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A07%20Brake%20support.step?raw=true) |
 | A08 | **2** | Motor support | 6061-T6 | as machined | 59 x 58 x 5 | 17 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A08%20Motor%20support.step?raw=true) |
 | A10 | **2** | Saddle clamp | 6061-T6 | as machined | 34 x 23 x 23 | 17 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
+| A12 | **2** | Main pulley 70 teeth | 6061-T6 | as machined | 44 x 44 x 9 | 30 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A12%20Main%20pulley%2070%20teeth.step?raw=true) |
 | SB-09 | 1 | GPS window | Polycarbonate, or black POM | as machined | 46 x 46 x 4 | - | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
+
+**A12 stays in aluminium: never print it.** These two pulleys drive the reducers. A printed one may turn less true, and the telescope would follow the stars less well. The aluminium one proved itself on v2.0: over 27 hours of guiding, no error from its teeth can be seen in the logs.
 
 Prices of 28 December 2026, before VAT, read with natural anodising: dark gray and red may differ. **SB-10: the 85 EUR are an estimate.** We read 71.65 EUR in 6061, and not yet the price in 7075. SB-03, SB-04 and SB-10 were made easier to machine on 30 December: their prices are those of the shape before.
 
@@ -398,7 +401,7 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | SB-04 | 6061 | **Yes,** add the drawing | the same, red |
 | SB-10 | **7075** | **Yes,** add the drawing | the same, dark gray |
 | SB-05 | 6061 | No, but add the drawing | the same, natural |
-| A07, A08, A10 | 6061 | No | none |
+| A07, A08, A10, A12 | 6061 | No | none |
 | SB-09 | polycarbonate | No | none |
 
 <details>
@@ -417,18 +420,19 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | A07 | Please open these plain holes, the file shows them at the size of the screw: 3 holes from 2.0 to 2.2 mm, 5 holes from 3.0 to 3.2 mm. Another part must go by hand into the 16 mm seat. No thread. As machined. Break sharp edges, no burrs. |
 | A08 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm. No thread. As machined. Break sharp edges, no burrs. |
 | A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. The round body of 23.0 mm slides in a bore of 23.1 mm: never larger. As machined. Break sharp edges, no burrs. |
+| A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Bore and teeth in one clamping if you can: the teeth must turn true with the bore. Break sharp edges, no burrs. |
 | SB-09 | Plastic, never metal: a GPS antenna sits under it. Polycarbonate with UV protection, or black POM. Four plain holes of 3.4 mm, no thread. As machined. Both large faces flat and smooth: a rubber ring seals there. |
 
 </details>
 
 ### Printed parts
 
-**18 models, 21 pieces:** [STEP](downloads/HEMY-v2.1_2-printing_STEP.zip?raw=true) for JLC3DP, [STL](downloads/HEMY-v2.1_2-printing_STL.zip?raw=true) if another service asks for it.
+**17 models, 19 pieces:** [STEP](downloads/HEMY-v2.1_2-printing_STEP.zip?raw=true) for JLC3DP, [STL](downloads/HEMY-v2.1_2-printing_STL.zip?raw=true) if another service asks for it.
 
 At [jlc3dp.com](https://jlc3dp.com/), choose **SLS, nylon `3201PA-F`,** no finish. SLS: a laser melts nylon powder, layer by layer.
 
 <details>
-<summary><b>The 18 models one by one</b></summary>
+<summary><b>The 17 models one by one</b></summary>
 
 <!-- zip: 2-printing -->
 | Ref | Qty | Part | Material | Size, mm | Note | Price each, USD | Files |
@@ -440,7 +444,6 @@ At [jlc3dp.com](https://jlc3dp.com/), choose **SLS, nylon `3201PA-F`,** no finis
 | SB-21 | 1 | Saddle drawer | SLS PA12 | 72.4 x 24.8 x 22.8 |  | - | [STEP](step/SB-21%20Saddle%20drawer.step?raw=true), [STL](stl/SB-21%20Saddle%20drawer.stl?raw=true) |
 | SB-22 | 1 | Saddle drawer lid | SLS PA12 | 72.4 x 26.8 x 14.3 |  | - | [STEP](step/SB-22%20Saddle%20drawer%20lid.step?raw=true), [STL](stl/SB-22%20Saddle%20drawer%20lid.stl?raw=true) |
 | SB-23 | 1 | Saddle cap | SLS PA12 | 61.6 x 55.7 x 3.6 |  | - | [STEP](step/SB-23%20Saddle%20cap.step?raw=true), [STL](stl/SB-23%20Saddle%20cap.stl?raw=true) |
-| SB-24 | **2** | Main pulley 70 teeth | SLS PA12 | 44 x 44 x 8.5 |  | - | [STEP](step/SB-24%20Main%20pulley%2070%20teeth%20PA12.step?raw=true), [STL](stl/SB-24%20Main%20pulley%2070%20teeth%20PA12.stl?raw=true) |
 | SB-25 | 1 | Wi-Fi bracket | SLS PA12 | 4.3 x 23.8 x 40.4 |  | - | [STEP](step/SB-25%20Wi-Fi%20bracket.step?raw=true), [STL](stl/SB-25%20Wi-Fi%20bracket.stl?raw=true) |
 | SB-29 | 1 | Wi-Fi clamp | SLS PA12 | 3.4 x 23.8 x 16.6 |  | - | [STEP](step/SB-29%20Wi-Fi%20clamp.step?raw=true), [STL](stl/SB-29%20Wi-Fi%20clamp.stl?raw=true) |
 | SB-30 | 1 | Flange ring | SLS PA12 | 107 x 107 x 5 |  | 3.77 | [STEP](step/SB-30%20Flange%20ring.step?raw=true), [STL](stl/SB-30%20Flange%20ring.stl?raw=true) |
@@ -458,7 +461,7 @@ Prices of 28 December 2026, before VAT. Text to paste:
 
 <!-- text: 2-printing -->
 ```text
-The quantity is in the name of each file: 2 pieces of SB-19, SB-24 and HM-05.
+The quantity is in the name of each file: 2 pieces of SB-19 and HM-05.
 All parts: nylon PA12 by SLS, 3201PA-F. No filament, no other process, no smoothing: other parts slide in.
 Please remove all the powder, also from the two tubes SB-18 and PW-02 and from the small holes.
 Thin places are wanted, please print them: half discs of 1.0 mm on HM-01 and HM-02, walls of 0.7 to 1.0 mm in SB-13, SB-17, SB-18, SB-21, HM-03, HM-04 and HM-05.
@@ -521,7 +524,7 @@ For the counterweight:
 ## When the parcels arrive
 
 - **Metal:** try one screw in every thread. A reducer goes by hand into both seats of 80.5 mm, a clamp A10 into the saddle.
-- **SB-24:** 43.9 to 44.15 mm outside, and the belt sits well in the teeth.
+- **A12:** the hollow shaft of a reducer goes in by hand, and the belt sits well in the teeth.
 - **SB-13 and SB-21** fit closely: keep a fine file at hand.
 - **Motor drivers PCB06:** DigiKey does not give the version. 1.3? See the [wiring guide](../hemy-v2.0/wiring.md#fit-the-modules).
 - **GX12-4:** the half that stays on the mount must be the one with the pins.

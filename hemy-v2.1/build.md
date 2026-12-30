@@ -47,19 +47,19 @@
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | RA reducer | C06 | 1 |
-| **2** | Main pulley 70 teeth PA12, RA | SB-24 | 1 |
-| **3** | Set screw M3x4 flat point |  | 3 |
+| **2** | RA main pulley 70 teeth | A12 | 1 |
+| **3** | Set screw M3x3 | S07 | 3 |
 
 1. Take the three set screws out of the hollow shaft.
-2. Put the three M3x4 in from inside, tips level with the outside of the shaft.
-3. Push the pulley down to its stop, marks over the screws. Four full turns each.
+2. Put the three M3x3 in from inside, cone outward, tips just below the surface of the shaft.
+3. Wide side toward the reducer, push the pulley down to its stop. Tighten the three screws a little at a time, one after the other: they also centre it. Never a printed pulley here: it would turn less true, and guiding would suffer.
 4. Mark the pulley, the output ring and the body. Count the turns of the pulley for one exact turn of the ring: 100 or 101? Write it down. 101 is likely, by the author's notes: two values then change in step 28, see the [settings](../firmware/settings.md#options-of-your-mount).
 
-*Screws: 3 × M3x4 set screw, flat point: four turns.*
+*Screws: 3 × M3x3 set screw, cone point: by hand, evenly.*
 
 *Tools: hex 1.5, ball end, caliper.*
 
-**Check:** The teeth run true within 0.2 mm; aim for 0.1. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.7: stop, ask us.
+**Check:** The teeth run true within 0.2 mm; aim for 0.1. Where the teeth stand out most, loosen that screw and tighten the two others. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.7: stop, ask us.
 
 > [!WARNING]
 > Never touch the four recessed screws of the output ring: they hold the reducer closed.
@@ -225,8 +225,8 @@
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | DEC reducer | C06 | 1 |
-| **2** | Main pulley 70 teeth PA12, DEC | SB-24 | 1 |
-| **3** | Set screw M3x4 flat point |  | 3 |
+| **2** | DEC main pulley 70 teeth | A12 | 1 |
+| **3** | Set screw M3x3 | S07 | 3 |
 | **4** | DEC plate | SB-02 | 1 |
 | **5** | Button head screw M3x30 | S14 | 9 |
 | **6** | Washer M3 | S02 | 9 |
@@ -237,7 +237,7 @@
 3. Nine M3x30 from outside, washer and nut inside. The tapped hole, middle of the top, stays empty.
 4. Only then, take two body screws out: beside the empty hole, and on the side +Y.
 
-*Screws: 3 × M3x4 set screw, flat point: four turns; 9 × M3x30 button head: 0.6 N·m, sealant under the head.*
+*Screws: 3 × M3x3 set screw, cone point: by hand, evenly; 9 × M3x30 button head: 0.6 N·m, sealant under the head.*
 
 *Tools: hex 1.5, ball end, hex 2, spanner 5.5, caliper.*
 

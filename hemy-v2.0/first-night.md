@@ -56,6 +56,7 @@ Nearer the equator it is less. After a passed test, a telescope whose centre of 
 4. Do the **polar alignment:** turn the screws of the base until the RA axis points exactly at the pole. HEMY has no polar scope. The easy way is a camera and a program, for example the polar alignment of Ekos ([settings](kstars.md#settings-of-the-mount-in-ekos)).
 5. Watch the cables during the first slews, and the tube during the first [meridian flip](kstars.md#the-meridian-flip), with a hand on the power switch.
 6. Look at the stars without guiding. If they drift steadily in RA, see the [last section](#something-is-wrong).
+7. Then guide: the [settings of PHD2 for HEMY](../firmware/guiding.md).
 
 ## Every night
 

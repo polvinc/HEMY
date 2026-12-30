@@ -56,14 +56,14 @@ The Polar Base: at any time. Before a kit, the [rules](rules.md). After it, its 
 
 ## Or go to v2.1
 
-[HEMY v2.1](../hemy-v2.1/README.md) has all this in a closed metal case with seals, about 1.5 times stiffer (calculated). A complete one costs about 1350 EUR, before shipping and part of the tax. Your v2.0 already holds about half of that.
+[HEMY v2.1](../hemy-v2.1/README.md) has all this in a closed metal case with seals, about 1.5 times stiffer (calculated). A complete one costs about 1410 EUR, before shipping and part of the tax. Your v2.0 already holds about half of that.
 
 | You use again | You buy or make |
 |---|---|
-| reducers, motors, brake, belts, small pulleys | the case: four plates, two doors, seals |
+| reducers, motors, brake, belts, all the pulleys | the case: four plates, two doors, seals |
 | main board, brake driver, Teensy, motor drivers | fuse board, link board (not the one of the Saddle kit), saddle boards, home sensors |
 | GPS antenna, Wi-Fi module | cables with plugs, push button |
-| supports of motors and brake | saddle, flange, large pulleys, printed parts |
+| supports of motors and brake | saddle, flange, printed parts |
 | clamps, knobs and springs of the saddle, Vixen plate | handle, some screws |
 
 **You hesitate?** Begin with what is free and the Polar Base: v2.1 uses them too. The four kits cost about 470 EUR, most of it with shipping and tax; v2.1 takes the sensors and printed parts of Homing again, but of Power and Saddle only three boards (fuses, 12 V, USB), the RA cable tube and the stop plates.

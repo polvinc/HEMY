@@ -23,7 +23,6 @@ def paintb(n,s,c):
 _p=paint
 def paint(n,s,c):
     if re.search('C04|C03',n): return BELT
-    if re.search('SB-24',n): return ('print dark',(.13,.13,.145),0.,.5)
     if 'Push button' in n: return ('ring red',(.75,.04,.04),0.,.4) if s in(1,) else STEEL
     return _p(n,s,c)
 def parts(z,f,sel,split=False):
@@ -39,7 +38,7 @@ def parts(z,f,sel,split=False):
     return L
 def mid(me): a=np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co',a); a=a.reshape(-1,3); return (a.min(0)+a.max(0))/2
 def paint_sec(n,s,c):
-    for k,q in (('SB-0[123]',('s plate',(.50,.53,.57),.9,.35)),('SB-04|SB-28',('red hero',(.74,.045,.06),.75,.30)),('SB-10',('s saddle',(.13,.30,.56),.7,.35)),('SB-11',('s flange',(.13,.30,.56),.7,.35)),('C06.*output',('s out',(.86,.40,.08),.8,.3)),('C06.*body',('s body',(.80,.62,.24),.9,.3)),('C06.*wave',('s wave',(.10,.52,.46),.8,.3)),('SB-24',('s pul',(.44,.26,.62),0.,.45)),('SB-(18|2|19|30|13|17)|PW-02|HM-0',('s print',(.24,.25,.28),0.,.5)),('A0[78]|A10|SD-02',('s supp',(.36,.40,.46),.8,.35)),('ring|C0[34]',BELT)):
+    for k,q in (('SB-0[123]',('s plate',(.50,.53,.57),.9,.35)),('SB-04|SB-28',('red hero',(.74,.045,.06),.75,.30)),('SB-10',('s saddle',(.13,.30,.56),.7,.35)),('SB-11',('s flange',(.13,.30,.56),.7,.35)),('C06.*output',('s out',(.86,.40,.08),.8,.3)),('C06.*body',('s body',(.80,.62,.24),.9,.3)),('C06.*wave',('s wave',(.10,.52,.46),.8,.3)),('A12',('s pul',(.44,.26,.62),0.,.45)),('SB-(18|2|19|30|13|17)|PW-02|HM-0',('s print',(.24,.25,.28),0.,.5)),('A0[78]|A10|SD-02',('s supp',(.36,.40,.46),.8,.35)),('ring|C0[34]',BELT)):
         if re.match(k,n) or k=='ring|C0[34]' and re.search('O-ring|V-ring|C03|C04',n): return q
     return paint(n,s,c)
 def paintb_sec(n,s,c):

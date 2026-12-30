@@ -13,6 +13,8 @@ Designed, drawn and checked in 3D. Nobody has built one yet.
 - [HEMY v2.1](hemy-v2.1/README.md), the mount to build today: closed metal case, one cable, 12 V and USB-C beside the telescope, sensors that find the start position.
 - [Polar Base](polar-base/README.md): two motors that aim the mount at the pole. Also by hand, and under a v2.0.
 
+**30 December: the two large pulleys of v2.1 are the aluminium ones of v2.0 again** (A12), no longer printed. A printed pulley may turn less true, and the error goes into the guiding.
+
 ### Upgrades for a v2.0
 
 Not built yet either: [Quiet, Power, Saddle and Homing](upgrades/README.md).
@@ -26,6 +28,7 @@ Tried with a simulated mount. How to [update a mount](firmware/README.md#update-
 - A new [web page](firmware/README.md#the-web-page) made for HEMY: map of the sky, search, alignment, settings, night colours, English and French.
 - KStars and Ekos: a goto past the meridian changes side, and a park asked for during a goto is no longer lost. See the [guide](hemy-v2.0/kstars.md).
 - Safer: no tracking at power-up, nothing moves without the date and time, limits active from the first movement, slews at 2.0° per second in place of 2.5.
+- [How to guide HEMY with PHD2](firmware/guiding.md): settings drawn from eight nights of logs of a v2.0.
 - Search of the start position with sensors, for v2.1 and the Homing kit.
 
 ### Pages and files

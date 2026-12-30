@@ -134,7 +134,7 @@ class Rig:
             for n,me in PT(z,paint,lambda n:SEALS(n) and not re.search(hid,n)):
                 q=F[full.get(n) or 'RA']
                 if drive:
-                    for k,rx in(('ra','RA reducer, wave|SB-24.*RA|RA pulley'),('dec','DEC reducer, wave|SB-24.*DEC|DEC pulley'),('ram','C02 RA'),('decm','C02 DEC'),('rab','C01 |C08 ')):
+                    for k,rx in(('ra','RA reducer, wave|A12 RA|RA pulley'),('dec','DEC reducer, wave|A12 DEC|DEC pulley'),('ram','C02 RA'),('decm','C02 DEC'),('rab','C01 |C08 ')):
                         if re.search(rx,n): q=s.drive[k].ob
                 s.P.setdefault(n,[]).append(put(me,q,None,n))
             if drive:

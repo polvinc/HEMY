@@ -30,7 +30,7 @@ python3 properties.py                             # last, with FreeCAD closed: t
 | `pulley.py` | The pulley with 70 teeth, drawn from the GT2 profile |
 | `kitlib.py` | A small language to write a part with sketches and features |
 | `kit_power.py`, `kit_saddle.py`, `kit_homing.py` | The made parts of the kits. `PIECE=<name>` limits to one |
-| `sealed_body.py` | The case of HEMY v2.1. Its other parts: `sealed_body_saddle.py`, `_flange`, `_pulley`, `_wifi`, `_counterweight` |
+| `sealed_body.py` | The case of HEMY v2.1. Its other parts: `sealed_body_saddle.py`, `_flange`, `_wifi`, `_counterweight` |
 | `sealed_body_connectors.py`, `sealed_body_cables.py` | The connectors and the cables of HEMY v2.1, from `json/cables-v2.1.json` |
 | `sealed_body_drawings.py`, `sealed_body_counterweight_drawing.py`, `sealed_body_quote.py` | Its PDF drawings, and the folder to ask for a price |
 | `kit_drawings.py` | The PDF drawings of PW-01 and SD-01, from their published STEP files. In plain Python, with `build123d`: see the top of the file |

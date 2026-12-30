@@ -1,4 +1,4 @@
-[Home](../README.md) · **Firmware** · [Settings](settings.md) · *[En français](README.fr.md)*
+[Home](../README.md) · **Firmware** · [Settings](settings.md) · [Guiding](guiding.md) · *[En français](README.fr.md)*
 
 # Firmware of HEMY
 

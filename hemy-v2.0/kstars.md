@@ -48,6 +48,7 @@ In the INDI control panel, open the tab **Connection** of the mount:
 | Align, polar alignment | Speed | `Max`, rotation 30 deg |
 | Guide | Pulses, calibration | the values of KStars are right for HEMY |
 | Mount control | Speed to centre a star | 2x or more |
+| Guide, with PHD2 in place of the guider of Ekos | Settings | the [page for HEMY](../firmware/guiding.md) |
 | Guiding with AI, if you use it | Type of the mount | **Harmonic Drive**, when it asks |
 | Scheduler or shutdown list | Time allowed to park | **240 s** |
 

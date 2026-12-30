@@ -56,14 +56,14 @@ La Polar Base : quand vous voulez. Avant un kit, les [règles](rules.fr.md). Apr
 
 ## Ou passer à la v2.1
 
-[HEMY v2.1](../hemy-v2.1/README.fr.md) réunit tout cela dans un boîtier métallique à joints, environ 1,5 fois plus rigide (calculé). Complète, elle coûte environ 1350 EUR, hors port et hors une partie des taxes. Votre v2.0 en contient environ la moitié.
+[HEMY v2.1](../hemy-v2.1/README.fr.md) réunit tout cela dans un boîtier métallique à joints, environ 1,5 fois plus rigide (calculé). Complète, elle coûte environ 1410 EUR, hors port et hors une partie des taxes. Votre v2.0 en contient environ la moitié.
 
 | Vous réutilisez | Vous achetez ou faites faire |
 |---|---|
-| réducteurs, moteurs, frein, courroies, petites poulies | le boîtier : quatre plaques, deux portes, joints |
+| réducteurs, moteurs, frein, courroies, toutes les poulies | le boîtier : quatre plaques, deux portes, joints |
 | carte principale, carte du frein, Teensy, pilotes des moteurs | cartes à fusibles et de la platine, carte de liaison (pas celle du kit Platine), capteurs de départ |
 | antenne GPS, module Wi-Fi | câbles et fiches, bouton-poussoir |
-| supports des moteurs et du frein | platine, bride, grandes poulies, pièces imprimées |
+| supports des moteurs et du frein | platine, bride, pièces imprimées |
 | mâchoires, molettes et ressorts de la platine, plaque Vixen | poignée, quelques vis |
 
 **Vous hésitez ?** Commencez par le gratuit et la Polar Base : la v2.1 s'en sert aussi. Les quatre kits coûtent environ 470 EUR, port et taxes compris pour l'essentiel ; la v2.1 reprend les capteurs et les pièces imprimées du kit Home, mais des kits Alimentation et Platine seulement trois cartes (fusibles, 12 V, USB), le tube passe-câble AD et les plaques d'arrêt.

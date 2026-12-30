@@ -19,7 +19,7 @@
 
 ## What HEMY v2.1 does for you
 
-- **It follows the sky all night.** For long exposures, a small guide camera corrects the tracking. Two harmonic reducers, the small and strong gears of industrial robots, keep it small. Most telescopes need no counterweight.
+- **It follows the sky all night.** For long exposures, a small guide camera corrects the tracking ([settings](firmware/guiding.md)). Two harmonic reducers, the small and strong gears of industrial robots, keep it small. Most telescopes need no counterweight.
 - **One cable at the bottom.** 12 V and USB-C come out beside the telescope: nothing hangs, nothing winds up.
 - **It aims itself at the pole.** Its [motorised base](polar-base/README.md) tilts and turns the mount for you (its program is in progress).
 - **It finds its start position alone** when you switch it on.
@@ -42,7 +42,7 @@ Before a night of photos, the mount must point exactly at the celestial pole. By
 
 | | You do | You need |
 |---|---|---|
-| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders, two small parcels and a few things from shops near you. About 1350 EUR for the mount, about 320 EUR more for the Polar Base with its motors, plus two metal plates and four prints not yet priced, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
+| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders, two small parcels and a few things from shops near you. About 1410 EUR for the mount, about 320 EUR more for the Polar Base with its motors, plus two metal plates and four prints not yet priced, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
 | 2 | **[Build](hemy-v2.1/build.md)** | hex keys, a soldering iron, a multimeter. One 3D picture for each step |
 | 3 | **[Load the program](firmware/README.md)** | a computer, a USB cable, and a small adapter for the Wi-Fi module, to program **before** you fit it |
 | 4 | **[Test, then observe](hemy-v2.1/use.md)** | a luggage scale for the brake, then a clear night |

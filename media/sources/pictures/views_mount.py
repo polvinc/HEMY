@@ -7,7 +7,7 @@ KEY = dict(size=(620, 560), at=(10, 0, 58), dist=1500, lens=150, el=20); KEYDROP
 L = [(r'^PW Fuse board', 'PW-fuse'), (r'^PW Fuse (F\d)', r'\1'), (r'^PW Connector (\w+),', r'\1'), (r'^PW XT60 inlet', 'XT60 inlet'), (r'^PW XT60 plug', 'XT60 plug'), (r'^SB GX12-4 (\w+)', r'GX12 \1'), (r'^SB Fuse holder', 'Fuse holder'), (r'^SB Fuse MINI', 'Fuse 3 A'),
      (r'^SD 12 V', 'SD-12V'), (r'^SD USB', 'SD-USB'), (r'^HM (Optical|JST|Sensor)', 'HM-sensor'), (r'^SB Link board', 'SB-link'), (r'^SB Main board', 'PCB01'), (r'^SB Wi-Fi module', 'PCB02'), (r'^SB Handle', 'Handle'), (r'^SB Vent', 'Vent'), (r'^SB Push button', 'Push button'), (r'^SB Insulating', 'Insulating sheet'),
      (r'^SB Silicone (\w+)', r'Silicone \1'), (r'^SB O-ring ([\d.]+) x (\d)', r'O-ring \1×\2'), (r'^SB V-ring', 'V-ring V-80A'), (r'^SB Drain', 'M6×8'), (r'^SB Sealing washer M4', 'Seal M4'), (r'^SB Washer 6.4', 'Washer 6.4×12'), (r'^SB Washer 9 x 0.8', 'Washer 9×0.8'), (r'^SB Washer M3', 'Washer M3'),
-     (r'^Square nut M3', 'Square nut M3'), (r'^Nut M2', 'Nut M2'), (r'^SB Set screw', 'Set screw M3×4'), (r'^SB Screw M3x35', 'S15'), (r'^SB Screw M3x25', 'M3×25'), (r'^SB Screw (M\d)x(\d+) button', r'\1×\2'), (r'(?:SB Screw|Countersunk screw|SB Screw) (M\d)x(\d+)( countersunk)?', r'\1×\2'), (r'^Button head screw M3x4', 'M3×4'), (r'^Screw (M\d)x(\d+)', r'\1×\2'),
+     (r'^Square nut M3', 'Square nut M3'), (r'^Nut M2', 'Nut M2'), (r'^SB Screw M3x35', 'S15'), (r'^SB Screw M3x25', 'M3×25'), (r'^SB Screw (M\d)x(\d+) button', r'\1×\2'), (r'(?:SB Screw|Countersunk screw|SB Screw) (M\d)x(\d+)( countersunk)?', r'\1×\2'), (r'^Button head screw M3x4', 'M3×4'), (r'^Screw (M\d)x(\d+)', r'\1×\2'),
      (r'^CW Counterweight bar', 'Bar'), (r'^CW Counterweight,', 'Weight'), (r'^CW Shaft collar', 'Collar')]
 def ref(n):
     m = re.match(r'((?:SB|PW|SD|HM)-\d+|[ABCS]\d\d)\b', n)
@@ -16,7 +16,7 @@ def ref(n):
         m = re.search(a, n)
         if m: return m.expand(b)
     return n
-MADE = {'SB-01', 'SB-02', 'SB-03', 'SB-04', 'SB-05', 'SB-09', 'SB-10', 'SB-11', 'SB-28', 'A07', 'A08', 'A10', 'SD-02'}
+MADE = {'SB-01', 'SB-02', 'SB-03', 'SB-04', 'SB-05', 'SB-09', 'SB-10', 'SB-11', 'SB-28', 'A07', 'A08', 'A10', 'A12', 'SD-02'}
 def kind(n):
     r = ref(n) if ' ' in n else n; return 'made' if r in MADE else 'printed' if re.match(r'(SB|PW|HM)-\d\d$|B03$', r) else 'bought'
 RA, DEC = (lambda c: c[2] < 45), (lambda c: c[2] >= 45)
@@ -51,7 +51,7 @@ VIEWS = [
   ('Fuse 3 A', 1, 'Protects the Polar Base', 'Protège la Polar Base')]),
  dict(id='03-ra-drive', en='RA drive: the axis that follows the sky', fr="Entraînement AD : l'axe qui suit le ciel", cam=(-52, 22), moves=[
   ('^S14 .*RA', (0, 0, -92)), ('SB-01', (0, 0, -52)), ('Drain', (0, 0, -84)), ('^C06 RA', (0, 0, 0)), ('^S02 .*RA', lambda x, y, z: (0, 0, 16) if z < 30 else (0, 0, 108) if (x, y) > (30, 0) and abs(y) < 5 else None), ('^S10 .*RA', (0, 0, 30)),
-  ('RA pulley', (0, 0, 44)), ('SB-24 .*RA', (0, 0, 44)), ('^C04', (0, 0, 66)), ('^S15|M3x35', lambda x, y, z: (0, 0, 118) if abs(y) < 5 and z < 40 else None), ('^A08 RA', (0, 0, 92)), ('^S13 .*RA', (0, 0, 116)), ('^S12 .*RA', (0, 0, 80)), ('^C11 .*RA', (0, 0, 108)), ('^C02 RA', (0, 0, 116)), ('^C07 RA', (0, 0, 140))],
+  ('RA pulley', (0, 0, 44)), ('^A12 RA', (0, 0, 44)), ('^C04', (0, 0, 66)), ('^S15|M3x35', lambda x, y, z: (0, 0, 118) if abs(y) < 5 and z < 40 else None), ('^A08 RA', (0, 0, 92)), ('^S13 .*RA', (0, 0, 116)), ('^S12 .*RA', (0, 0, 80)), ('^C11 .*RA', (0, 0, 108)), ('^C02 RA', (0, 0, 116)), ('^C07 RA', (0, 0, 140))],
   parts=[
   ('SB-01', 1, 'Floor of the body', 'Plancher du boîtier'),
   ('M6×8', 2, 'With a sealing washer: closes the two drain holes', "Avec rondelle étanche : ferme les deux trous d'écoulement"),
@@ -59,8 +59,8 @@ VIEWS = [
   ('S14', 7, 'From below, through the plate and the reducer', 'Par-dessous, à travers la plaque et le réducteur'),
   ('S02', 8, 'Seven under the nuts, one under S15. Two more under S13, not drawn', 'Sept sous les écrous, une sous S15. Deux de plus sous S13, non dessinées'),
   ('S10', 7, 'On these screws', 'Sur ces vis'),
-  ('SB-24', 1, 'Large pulley on the input of the reducer', "Grande poulie sur l'entrée du réducteur"),
-  ('Set screw M3×4', 3, 'This pulley on its shaft', 'Cette poulie sur son arbre'),
+  ('A12', 1, 'Aluminium, on the input of the reducer. Never printed: the guiding depends on it', "En aluminium, sur l'entrée du réducteur. Jamais imprimée : le guidage en dépend"),
+  ('S07', 3, 'This pulley on its shaft', 'Cette poulie sur son arbre'),
   ('C04', 1, '200 mm. Joins motor, large pulley and brake', '200 mm. Relie moteur, grande poulie et frein'),
   ('A08', 1, 'Support of the motor', 'Support du moteur'),
   ('S13', 2, 'This support on the reducer, each on a washer S02, not drawn', 'Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée'),
@@ -86,15 +86,15 @@ VIEWS = [
   ('S15', 2, 'Cut to 32 mm: the lower support, through the reducer, on SB-01', 'Coupées à 32 mm : le support du bas, à travers le réducteur, sur SB-01'),
   ('S02', 2, 'Under these two screws', 'Sous ces deux vis')]),
  dict(id='05-dec-drive', en='DEC drive', fr='Entraînement DEC', cam=(-38, 20), side='tb', moves=[
-  ('^S14 .*DEC', (-92, 0, 0)), ('SB-02', (-48, 0, 0)), ('^C06 DEC', (0, 0, 0)), ('^S02 .*DEC', lambda x, y, z: (22, 0, 0) if x < -25 else (128, 0, 14)), ('^S10 .*DEC', (36, 0, 0)), ('DEC pulley|SB-24 .*DEC', (52, 0, 0)), ('^C03', (80, 0, 0)),
+  ('^S14 .*DEC', (-92, 0, 0)), ('SB-02', (-48, 0, 0)), ('^C06 DEC', (0, 0, 0)), ('^S02 .*DEC', lambda x, y, z: (22, 0, 0) if x < -25 else (128, 0, 14)), ('^S10 .*DEC', (36, 0, 0)), ('DEC pulley|^A12 DEC', (52, 0, 0)), ('^C03', (80, 0, 0)),
   ('^S13 .*DEC', (138, 0, 14)), ('M3x35', lambda x, y, z: (140, 0, 14) if x < 0 else None), ('^A08 DEC', (112, 0, 14)), ('^S12 .*DEC', (96, 0, 14)), ('^C11 .*DEC', (132, 0, 14)), ('^C02 DEC', (142, 0, 14)), ('^C07 DEC', (170, 0, 14))], parts=[
   ('SB-02', 1, 'Front plate of the body', 'Plaque avant du boîtier'),
   ('C06', 1, 'The same reducer as in RA. It carries the saddle', 'Le même réducteur qu’en AD. Il porte la platine'),
   ('S14', 9, 'From outside, through the plate and the reducer', "Par l'extérieur, à travers la plaque et le réducteur"),
   ('S02', 10, 'Nine under the nuts, one under S15. Two more under S13, not drawn', 'Neuf sous les écrous, une sous S15. Deux de plus sous S13, non dessinées'),
   ('S10', 9, 'On these screws', 'Sur ces vis'),
-  ('SB-24', 1, 'Large pulley on the input of the reducer', "Grande poulie sur l'entrée du réducteur"),
-  ('Set screw M3×4', 3, 'This pulley on its shaft', 'Cette poulie sur son arbre'),
+  ('A12', 1, 'Aluminium, on the input of the reducer. Never printed: the guiding depends on it', "En aluminium, sur l'entrée du réducteur. Jamais imprimée : le guidage en dépend"),
+  ('S07', 3, 'This pulley on its shaft', 'Cette poulie sur son arbre'),
   ('C03', 1, '166 mm, from the motor to this pulley', '166 mm, du moteur à cette poulie'),
   ('A08', 1, 'Support of the motor', 'Support du moteur'),
   ('S13', 2, 'This support on the reducer, each on a washer S02, not drawn', 'Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée'),
@@ -205,9 +205,9 @@ VIEWS = [
 
 PARTS = {   # number or size: English, French
  'SB-01': ('RA plate', 'Plaque AD'), 'SB-02': ('DEC plate', 'Plaque DEC'), 'SB-03': ('Top plate', 'Plaque du dessus'), 'SB-04': ('Rear plate', 'Plaque arrière'), 'SB-05': ('Door', 'Porte'), 'SB-09': ('GPS window, plastic', 'Fenêtre du GPS, en plastique'), 'SB-10': ('Saddle', 'Platine'), 'SB-11': ('Flange', 'Bride'),
- 'SB-28': ('Counterweight support', 'Support du contrepoids'), 'A07': ('Brake support', 'Support du frein'), 'A08': ('Motor support', 'Support de moteur'), 'A10': ('Saddle clamp', 'Mâchoire de la platine'), 'SD-02': ('Stop plate', "Plaque d'arrêt"),
+ 'SB-28': ('Counterweight support', 'Support du contrepoids'), 'A07': ('Brake support', 'Support du frein'), 'A08': ('Motor support', 'Support de moteur'), 'A10': ('Saddle clamp', 'Mâchoire de la platine'), 'A12': ('Large pulley, 70 teeth', 'Grande poulie, 70 dents'), 'SD-02': ('Stop plate', "Plaque d'arrêt"),
  'SB-13': ('Housing of the sockets', 'Boîtier des prises'), 'SB-17': ('Fuse board cradle', 'Berceau de la carte à fusibles'), 'SB-18': ('DEC cable tube', 'Tube des câbles DEC'), 'SB-19': ('V-ring cover', 'Cache du V-ring'), 'SB-21': ('Saddle drawer', 'Tiroir de la platine'), 'SB-22': ('Lid of the drawer', 'Couvercle du tiroir'), 'SB-23': ('Saddle cap', 'Cache de la platine'),
- 'SB-24': ('Large pulley, 70 teeth', 'Grande poulie, 70 dents'), 'SB-25': ('Wi-Fi bracket', 'Support du module Wi-Fi'), 'SB-29': ('Wi-Fi clamp', 'Patte du module Wi-Fi'), 'SB-30': ('Flange ring', 'Couronne de la bride'), 'PW-02': ('RA cable tube', 'Tube des câbles AD'), 'B03': ('GPS antenna bracket', "Support de l'antenne GPS"),
+ 'SB-25': ('Wi-Fi bracket', 'Support du module Wi-Fi'), 'SB-29': ('Wi-Fi clamp', 'Patte du module Wi-Fi'), 'SB-30': ('Flange ring', 'Couronne de la bride'), 'PW-02': ('RA cable tube', 'Tube des câbles AD'), 'B03': ('GPS antenna bracket', "Support de l'antenne GPS"),
  'HM-01': ('RA flag', 'Drapeau AD'), 'HM-02': ('DEC flag', 'Drapeau DEC'), 'HM-03': ('RA sensor bracket', 'Support du capteur AD'), 'HM-04': ('DEC sensor bracket', 'Support du capteur DEC'), 'HM-05': ('Clamp bar', 'Barrette de serrage'),
  'C01': ('GT2 pulley, 16 teeth', 'Poulie GT2, 16 dents'), 'C02': ('GT2 pulley, 20 teeth', 'Poulie GT2, 20 dents'), 'C03': ('GT2 belt, 166 mm', 'Courroie GT2, 166 mm'), 'C04': ('GT2 belt, 200 mm', 'Courroie GT2, 200 mm'), 'C05': ('Ball bearing 625ZZ', 'Roulement 625ZZ'), 'C06': ('Harmonic reducer', 'Réducteur harmonique'), 'C07': ('Motor NEMA 17', 'Moteur NEMA 17'), 'C08': ('Brake shaft', 'Axe du frein'),
  'C11': ('Hexagon spacer M3 × 21', 'Entretoise hexagonale M3 × 21'), 'C12': ('Hexagon spacer M3 × 19', 'Entretoise hexagonale M3 × 19'), 'C23': ('Hexagon spacer M3 × 11', 'Entretoise hexagonale M3 × 11'), 'C15': ('Brake SWB-003', 'Frein SWB-003'), 'C16': ('Cord of the Wi-Fi antenna', "Cordon de l'antenne Wi-Fi"), 'C17': ('GPS antenna', 'Antenne GPS'), 'C19': ('Wi-Fi antenna', 'Antenne Wi-Fi'), 'C20': ('Clamping knob', 'Molette de serrage'), 'C22': ('Spring', 'Ressort'),
@@ -217,7 +217,7 @@ PARTS = {   # number or size: English, French
  'F1': ('Fuse MINI 10 A', 'Fusible MINI 10 A'), 'F2': ('Fuse MINI 5 A', 'Fusible MINI 5 A'), 'Fuse 3 A': ('Fuse MINI 3 A', 'Fusible MINI 3 A'), 'Fuse holder': ('Fuse holder', 'Porte-fusible'), 'INPUT': ('MR30 connector', 'Connecteur MR30'), 'SADDLE': ('XT30 connector', 'Connecteur XT30'), 'XT60 inlet': ('XT60 inlet, male', 'Embase XT60, mâle'), 'XT60 plug': ('XT60 plug, female', 'Fiche XT60, femelle'), 'GX12 socket': ('GX12-4 socket', 'Embase GX12-4'), 'GX12 plug': ('GX12-4 plug', 'Fiche GX12-4'),
  'Handle': ('Handle', 'Poignée'), 'Vent': ('Vent M12 × 1.5', 'Évent M12 × 1,5'), 'Push button': ('Push button PVA6L', 'Bouton-poussoir PVA6L'), 'Insulating sheet': ('Insulating sheet', 'Film isolant'), 'V-ring V-80A': ('Rubber ring V-80A', 'Joint V-ring V-80A'), 'Silicone cork': ('Silicone cork', 'Bouchon de silicone'), 'Silicone ring': ('Silicone ring', 'Anneau de silicone'),
  'O-ring 135×2': ('O-ring 135 × 2', 'Joint torique 135 × 2'), 'O-ring 38×2': ('O-ring 38 × 2', 'Joint torique 38 × 2'), 'O-ring 6×1': ('O-ring 6 × 1', 'Joint torique 6 × 1'), 'Seal M4': ('Sealing washer M4', 'Rondelle étanche M4'), 'Washer 6.4×12': ('Washer M6, 12 mm', 'Rondelle M6, 12 mm'), 'Washer 9×0.8': ('Large washer M3', 'Rondelle large M3'), 'Washer M3': ('Washer M3', 'Rondelle M3'),
- 'Square nut M3': ('Square nut M3', 'Écrou carré M3'), 'Nut M2': ('Nut M2', 'Écrou M2'), 'Set screw M3×4': ('Set screw M3 × 4, flat point', 'Vis sans tête M3 × 4, bout plat'), 'Bar': ('Counterweight bar', 'Barre de contrepoids'), 'Weight': ('Counterweight', 'Contrepoids'), 'Collar': ('Shaft collar, 20 mm', "Bague d'arrêt, 20 mm")}
+ 'Square nut M3': ('Square nut M3', 'Écrou carré M3'), 'Nut M2': ('Nut M2', 'Écrou M2'), 'S07': ('Set screw M3 × 3, cone point', 'Vis sans tête M3 × 3, bout pointu'), 'Bar': ('Counterweight bar', 'Barre de contrepoids'), 'Weight': ('Counterweight', 'Contrepoids'), 'Collar': ('Shaft collar, 20 mm', "Bague d'arrêt, 20 mm")}
 for q in {p[0] for v in VIEWS for p in v['parts']}:
     m = re.match(r'(M\d)×(\d+)$', q)
     if m: PARTS[q] = (f'Screw {m[1]} × {m[2]}', f'Vis {m[1]} × {m[2]}')

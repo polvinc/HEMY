@@ -98,7 +98,7 @@
      "apart": 0
     },
     {
-     "name": "SB-24 Main pulley 70 teeth PA12, RA",
+     "name": "A12 RA main pulley 70 teeth",
      "qty": 1,
      "from": [
       0.0,
@@ -107,7 +107,7 @@
      ]
     },
     {
-     "name": "SB Set screw M3x4 flat point (×3) - RA pulley",
+     "name": "S07 Set screw M3x3 - RA pulley (×3)",
      "qty": 3,
      "from": [
       0.0,
@@ -128,24 +128,24 @@
    "do": {
     "en": [
      "Take the three set screws out of the hollow shaft.",
-     "Put the three M3x4 in from inside, tips level with the outside of the shaft.",
-     "Push the pulley down to its stop, marks over the screws. Four full turns each.",
+     "Put the three M3x3 in from inside, cone outward, tips just below the surface of the shaft.",
+     "Wide side toward the reducer, push the pulley down to its stop. Tighten the three screws a little at a time, one after the other: they also centre it. Never a printed pulley here: it would turn less true, and guiding would suffer.",
      "Mark the pulley, the output ring and the body. Count the turns of the pulley for one exact turn of the ring: 100 or 101? Write it down. 101 is likely, by the author's notes: two values then change in step 28, see the [settings](../firmware/settings.md#options-of-your-mount)."
     ],
     "fr": [
      "Retirez les trois vis sans tête de l’arbre creux.",
-     "Mettez les trois M3x4 par l’intérieur, le bout à fleur de l’arbre.",
-     "Poussez la poulie à fond, ses repères face aux vis. Quatre tours complets par vis.",
+     "Mettez les trois M3x3 par l’intérieur, la pointe vers l’extérieur, sans qu’elle dépasse de l’arbre.",
+     "Côté large vers le réducteur, poussez la poulie à fond. Serrez les trois vis peu à peu, l’une après l’autre : elles la centrent aussi. Jamais de poulie imprimée ici : elle tournerait moins rond, et le guidage en souffrirait.",
      "Faites un repère sur la poulie, un sur la couronne de sortie, un sur le corps. Comptez les tours de poulie pour un tour exact de la couronne : 100 ou 101 ? Notez-le. 101 est probable, d’après les notes de l’auteur : deux valeurs changent alors à l’étape 28, voir les [réglages](../firmware/settings.md#options-of-your-mount) (en anglais)."
     ]
    },
    "screws": [
     {
-     "en": "M3x4 set screw, flat point",
-     "fr": "vis sans tête M3x4, bout plat",
+     "en": "M3x3 set screw, cone point",
+     "fr": "vis sans tête M3x3, bout pointu",
      "qty": 3,
-     "torque": "four turns",
-     "torque_fr": "quatre tours"
+     "torque": "by hand, evenly",
+     "torque_fr": "à la main, toutes autant"
     }
    ],
    "tools": [
@@ -153,8 +153,8 @@
     "caliper"
    ],
    "check": {
-    "en": "The teeth run true within 0.2 mm; aim for 0.1. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.7: stop, ask us.",
-    "fr": "Les dents tournent rond à 0,2 mm près ; visez 0,1. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,7 : arrêtez, demandez-nous."
+    "en": "The teeth run true within 0.2 mm; aim for 0.1. Where the teeth stand out most, loosen that screw and tighten the two others. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.7: stop, ask us.",
+    "fr": "Les dents tournent rond à 0,2 mm près ; visez 0,1. Là où les dents dépassent le plus, desserrez cette vis et serrez les deux autres. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,7 : arrêtez, demandez-nous."
    },
    "warn": {
     "en": "Never touch the four recessed screws of the output ring: they hold the reducer closed.",
@@ -920,7 +920,7 @@
      "apart": 0
     },
     {
-     "name": "SB-24 Main pulley 70 teeth PA12, DEC",
+     "name": "A12 DEC main pulley 70 teeth",
      "qty": 1,
      "from": [
       1.0,
@@ -929,7 +929,7 @@
      ]
     },
     {
-     "name": "SB Set screw M3x4 flat point (×3) - DEC pulley",
+     "name": "S07 Set screw M3x3 - DEC pulley (×3)",
      "qty": 3,
      "from": [
       1.0,
@@ -1011,11 +1011,11 @@
    },
    "screws": [
     {
-     "en": "M3x4 set screw, flat point",
-     "fr": "vis sans tête M3x4, bout plat",
+     "en": "M3x3 set screw, cone point",
+     "fr": "vis sans tête M3x3, bout pointu",
      "qty": 3,
-     "torque": "four turns",
-     "torque_fr": "quatre tours"
+     "torque": "by hand, evenly",
+     "torque_fr": "à la main, toutes autant"
     },
     {
      "en": "M3x30 button head",

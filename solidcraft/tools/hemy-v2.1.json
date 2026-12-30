@@ -8,6 +8,10 @@
 "parts/bought/Mechanics",
 "red_onde"
 ],
+"A12": [
+"parts/mount/A12 Main pulley 70 teeth",
+null
+],
 "A08": [
 "parts/mount/A08 Motor support",
 null
@@ -19,10 +23,6 @@ null
 "courroie200": [
 "parts/bought/Mechanics",
 "courroie200"
-],
-"SB-24": [
-"parts/hemy-v2.1/SB-24 Main pulley 70 teeth PA12",
-null
 ],
 "s14": [
 "parts/bought/Screws",
@@ -48,9 +48,9 @@ null
 "parts/bought/Screws",
 "s12"
 ],
-"SB Set screw M3x4 flat point": [
-"parts/hemy-v2.1/SB Bought parts",
-"x036"
+"s07": [
+"parts/bought/Screws",
+"s07"
 ],
 "moteur": [
 "parts/bought/Mechanics",
@@ -174,7 +174,7 @@ null
 ],
 "SB Drain M6": [
 "parts/hemy-v2.1/SB Bought parts",
-"x040"
+"x039"
 ],
 "SB-09": [
 "parts/hemy-v2.1/SB-09 GPS window",
@@ -262,11 +262,11 @@ null
 ],
 "SB Main board PCB01 without the Wi-Fi module": [
 "parts/hemy-v2.1/SB Bought parts",
-"x039"
+"x038"
 ],
 "SB Link board": [
 "parts/hemy-v2.1/SB Bought parts",
-"x038"
+"x037"
 ],
 "SB-25": [
 "parts/hemy-v2.1/SB-25 Wi-Fi bracket",
@@ -306,7 +306,7 @@ null
 ],
 "SB Screw M3x8 button head - Wi-Fi": [
 "parts/hemy-v2.1/SB Bought parts",
-"x037"
+"x036"
 ],
 "SB Washer 6.4 x 12": [
 "parts/hemy-v2.1/SB Bought parts",
@@ -544,7 +544,7 @@ null
 "hm_ra",
 "hm_dec"
 ],
-"Drives of the mount v2.0 with printed main pulleys, sensors of the Homing kit",
+"Drives of the mount v2.0 with their aluminium main pulleys A12, sensors of the Homing kit",
 "RA"
 ],
 [
@@ -703,7 +703,7 @@ null
 "hm_ra",
 "hm_dec"
 ],
-"Drives of the mount v2.0 with printed main pulleys, sensors of the Homing kit",
+"Drives of the mount v2.0 with their aluminium main pulleys A12, sensors of the Homing kit",
 "RA"
 ],
 [
@@ -16692,7 +16692,7 @@ null
 "v_ra": {
 "file": "assemblies/hemy-v2.1/v2.1 - RA drive and brake",
 "label": "v2.1 - RA drive and brake",
-"note": "Turns in RA. Drive of the mount v2.0; its main pulley is now the printed SB-24, held by three set screws with a flat point",
+"note": "Turns in RA. Drive of the mount v2.0, with its aluminium main pulley A12: a printed one would add errors to the guiding",
 "parts": [
 [
 "red_corps",
@@ -16742,6 +16742,32 @@ null
 0.0,
 -1.0,
 24.5
+]
+]
+]
+],
+[
+"A12",
+"A12 RA main pulley 70 teeth",
+[
+[
+[
+-0.793594183,
+-0.0,
+-0.608447429,
+0.0
+],
+[
+0.608447429,
+0.0,
+-0.793594183,
+0.0
+],
+[
+0.0,
+-1.0,
+-0.0,
+42.5
 ]
 ]
 ]
@@ -16820,32 +16846,6 @@ null
 -0.0,
 1.0,
 35.5
-]
-]
-]
-],
-[
-"SB-24",
-"SB-24 Main pulley 70 teeth PA12, RA",
-[
-[
-[
-1.0,
-0.0,
-0.0,
-0.0
-],
-[
-0.0,
-1.0,
-0.0,
-0.0
-],
-[
-0.0,
-0.0,
-1.0,
-33.5
 ]
 ]
 ]
@@ -17529,66 +17529,66 @@ null
 ]
 ],
 [
-"SB Set screw M3x4 flat point",
-"SB Set screw M3x4 flat point (×3) - RA pulley",
+"s07",
+"S07 Set screw M3x3 - RA pulley (×3)",
 [
 [
 [
-2.220446049250313e-16,
+0.866025404,
+-0.0,
+0.5,
+-6.33874589
+],
+[
+0.5,
 0.0,
-1.0,
-10.5
+-0.866025404,
+10.979029937
 ],
 [
 0.0,
 1.0,
 0.0,
-0.0
+37.0
+]
 ],
 [
+[
+0.866025404,
+0.0,
+0.5,
+-6.338681806
+],
+[
+-0.5,
+-0.0,
+0.866025404,
+-10.978918941
+],
+[
+0.0,
 -1.0,
+-0.0,
+37.0
+]
+],
+[
+[
+-0.0,
 0.0,
-2.220446049250313e-16,
-37.0
-]
+-1.0,
+12.677491779
 ],
 [
-[
-0.75,
-0.4330127018922193,
--0.5000000000000001,
--5.25
+1.0,
+-0.0,
+-0.0,
+-0.0
 ],
 [
-0.4330127018922193,
-0.2500000000000001,
-0.8660254037844386,
-9.093266739736606
-],
-[
-0.5000000000000001,
--0.8660254037844386,
-1.1102230246251565e-16,
-37.0
-]
-],
-[
-[
-0.75,
--0.4330127018922193,
--0.5000000000000001,
--5.25
-],
-[
--0.4330127018922193,
-0.2500000000000001,
--0.8660254037844386,
--9.093266739736606
-],
-[
-0.5000000000000001,
-0.8660254037844386,
-1.1102230246251565e-16,
+-0.0,
+-1.0,
+-0.0,
 37.0
 ]
 ]
@@ -17625,7 +17625,7 @@ null
 "v_dec": {
 "file": "assemblies/hemy-v2.1/v2.1 - DEC drive",
 "label": "v2.1 - DEC drive",
-"note": "Turns in RA. Drive of the mount v2.0; its main pulley is now the printed SB-24",
+"note": "Turns in RA. Drive of the mount v2.0, with its aluminium main pulley A12",
 "parts": [
 [
 "red_corps",
@@ -17674,6 +17674,32 @@ null
 0.5,
 0.866025404,
 0.0,
+70.0
+]
+]
+]
+],
+[
+"A12",
+"A12 DEC main pulley 70 teeth",
+[
+[
+[
+0.0,
+-1.0,
+0.0,
+-11.5
+],
+[
+-0.792803507,
+-0.0,
+-0.609477317,
+-0.0
+],
+[
+0.609477317,
+0.0,
+-0.792803507,
 70.0
 ]
 ]
@@ -17779,32 +17805,6 @@ null
 0.706048537460891,
 0.0,
 70
-]
-]
-]
-],
-[
-"SB-24",
-"SB-24 Main pulley 70 teeth PA12, DEC",
-[
-[
-[
-2.220446049250313e-16,
-0.0,
-1.0,
--20.5
-],
-[
-0.0,
--1.0,
-0.0,
-0.0
-],
-[
-1.0,
-0.0,
--2.220446049250313e-16,
-70.0
 ]
 ]
 ]
@@ -18568,67 +18568,67 @@ null
 ]
 ],
 [
-"SB Set screw M3x4 flat point",
-"SB Set screw M3x4 flat point (×3) - DEC pulley",
+"s07",
+"S07 Set screw M3x3 - DEC pulley (×3)",
 [
 [
 [
-1.0,
 0.0,
+-1.0,
 0.0,
 -17.0
 ],
 [
-0.0,
-1.0,
+-1.0,
+-0.0,
 0.0,
 -0.0
 ],
 [
-0.0,
-0.0,
-1.0,
-80.5
+-0.0,
+-0.0,
+-1.0,
+82.677491779
 ]
 ],
 [
 [
+0.0,
 1.0,
-0.0,
-0.0,
+-0.0,
 -17.0
 ],
 [
+-0.5,
 0.0,
--0.5000000000000002,
--0.8660254037844385,
--9.093266739736606
+0.866025404,
+-10.979029937
 ],
 [
--0.0,
-0.8660254037844385,
--0.5000000000000002,
-64.75
+0.866025404,
+0.0,
+0.5,
+63.66125411
 ]
 ],
 [
 [
-1.0,
 -0.0,
+-1.0,
 0.0,
 -17.0
 ],
 [
-0.0,
--0.5000000000000002,
-0.8660254037844385,
-9.093266739736606
+0.5,
+-0.0,
+-0.866025404,
+10.978918941
 ],
 [
+0.866025404,
 -0.0,
--0.8660254037844385,
--0.5000000000000002,
-64.75
+0.5,
+63.661318194
 ]
 ]
 ]

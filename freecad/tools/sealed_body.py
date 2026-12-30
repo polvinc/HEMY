@@ -4,7 +4,7 @@ Axes: SB-01 to SB-05 are drawn in the axes of the mount (RA = Z, foot at -Z; DEC
 SB-09: Z = outward, 0 on the top plate. PLACE puts the parts on the mount.
 SB-17, printed cradle of the fuse board F1 / F2: in the axes of the mount too.
 SB-19, printed cover round a V-ring, the same part twice (DEC and RA), four screws each: Z = away from the body, 0 on the face of SB-01 or SB-02.
-The other parts have their own scripts: sealed_body_saddle.py (SB-10, SB-18, SB-21 to SB-23), sealed_body_flange.py (SB-11, SB-13, SB-30), sealed_body_pulley.py (SB-24), sealed_body_wifi.py (SB-25, SB-29) and sealed_body_counterweight.py (SB-28). They come from the saddle SD-01 and the flange PW-01 of the kits, with a collar for the V-ring.
+The other parts have their own scripts: sealed_body_saddle.py (SB-10, SB-18, SB-21 to SB-23), sealed_body_flange.py (SB-11, SB-13, SB-30), sealed_body_wifi.py (SB-25, SB-29) and sealed_body_counterweight.py (SB-28). They come from the saddle SD-01 and the flange PW-01 of the kits, with a collar for the V-ring.
 The Power kit and the Saddle kit are part of the sealed body: kits() lists what stays as it is in the kits, and where.
 SB-06 (electronics panel), SB-07 (seal carrier) and SB-08 (shaft plug) of the first issue are gone."""
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -45,7 +45,7 @@ _ra=App.Placement(V(),App.Rotation(V(1,0,0),180)); _door2=App.Placement(V(X0+X1,
 _sad=App.Placement(App.Matrix(0,0,-1,-62.5, 0,1,0,0, 1,0,0,70)); _foot=App.Placement(V(0,0,-8.5),App.Rotation(V(0,1,0),180))       # from the axes of the saddle and of the flange to those of the mount
 PLACE={'SB-05':[('+Y','body',App.Placement()),('-Y','body',_door2)],'SB-09':[('','body',App.Placement(V(GPS[0],GPS[1],H),App.Rotation()))],
        **{c:[('','saddle',_sad)] for c in('SB-10','SB-18','SB-21','SB-22','SB-23')},**{c:[('','foot',_foot)] for c in('SB-11','SB-13','SB-30')},
-       'SB-24':[('RA','body',App.Placement(V(0,0,33.5),App.Rotation())),('DEC','body',App.Placement(App.Matrix(0,0,1,-20.5, 0,-1,0,0, 1,0,0,70)))],**{c:[('','body',App.Placement())] for c in('SB-25','SB-29')},'SB-28':[('','body',App.Placement(App.Matrix(0,0,1,X1, 1,0,0,0, 0,1,0,60)))],'SB-19':[('DEC','body',App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70))),('RA','body',_ra*App.Placement(V(),App.Rotation(V(0,0,1),180)))]}      # SB-19 is used twice; on RA turned by half a turn: its drains toward the rear plate, the low side at home
+       **{c:[('','body',App.Placement())] for c in('SB-25','SB-29')},'SB-28':[('','body',App.Placement(App.Matrix(0,0,1,X1, 1,0,0,0, 0,1,0,60)))],'SB-19':[('DEC','body',App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70))),('RA','body',_ra*App.Placement(V(),App.Rotation(V(0,0,1),180)))]}      # SB-19 is used twice; on RA turned by half a turn: its drains toward the rear plate, the low side at home
 
 def livre(p,c):
     """save the part, then its STEP file"""
@@ -220,7 +220,6 @@ def achetes():
     import sealed_body_counterweight                                                              # the four M6x16 of the support SB-28
     for q in sealed_body_counterweight.bought(): add(*q)
     add('SB Washer 9 x 1',an(2.65,4.5,1),'A2, 5.3 x 9 x 1, ISO 7092: the counterbore of the Vixen plate is 10. Under the four M5x12: without it the screw touches the end of the thread',inox,[ax('foot',(x,0,-36.5),(0,0,1)) for x in(20,10,-10,-20)])
-    add('SB Set screw M3x4 flat point',cy(1.5,4),'ISO 4026, steel. 6 pieces, in the hollow shafts of the reducers in place of the M3x3 with a cone: they enter the slots of the pulleys SB-24',noir,[ax('body',(10.5*c,10.5*s,37),(c,s,0)) for c,s in T3]+[ax('body',(-17,-10.5*s,DEC+10.5*c),(0,-s,c)) for c,s in T3])
     add('SB Screw M3x8 button head - Wi-Fi',vis(3,8,5.7,1.65),'A2, button head. 2 pieces: bracket SB-25 of the Wi-Fi module, the lower one through the clamp SB-29. 4 of thread',inox,[ax('body',(51.0,y,z),(-1,0,0)) for y,z in WB])
     s=Part.Shape(); s.read(STEPS+'hemy-v2.1/boards/linkboard/linkboard-in-mount.step'); add('SB Link board',s,'Its own board, soldered by hand: hemy-v2.1/boards/linkboard. With the socket on H1 of the main board and the small header between the two sockets',(.10,.35,.20),[('body',P())])
     m,q,m0=main_board(); add('SB Main board PCB01 without the Wi-Fi module',m,'PCB01 of the mount v2.0, moved to the rear plate. The Wi-Fi module LilyGO T-01 C3 is no longer in H2: it is on the bracket SB-25',(.10,.42,.24),[('body',BOARD*m0)])

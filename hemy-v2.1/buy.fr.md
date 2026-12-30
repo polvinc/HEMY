@@ -11,13 +11,13 @@ Six commandes et deux petits colis, dans cet ordre. Chaque ligne donne la quanti
 | 3 | [JLCPCB](#3-jlcpcb-et-lcsc), et sa boutique sœur LCSC | sept cartes, petite électronique | 7 + 65 | 85 USD les cartes, 207 USD pour les assembler (calculé), 56 USD chez LCSC, le tout hors TVA |
 | 4 | [Bricovis](#4-bricovis) | vis, écrous, rondelles, colle | 41 | 56 EUR |
 | 5 | [123roulement](#5-123roulement) | roulements, joints | 5 | 17 EUR |
-| 6, **en dernier** | [JLCCNC et JLC3DP](#6-jlccnc-et-jlc3dp-en-dernier) | pièces en métal et pièces imprimées | 11 + 18 | 325 EUR + 109 USD hors TVA, 9 pièces imprimées sans prix |
+| 6, **en dernier** | [JLCCNC et JLC3DP](#6-jlccnc-et-jlc3dp-en-dernier) | pièces en métal et pièces imprimées | 12 + 17 | 325 EUR + 169 USD hors TVA, 7 pièces imprimées sans prix |
 | + | [Deux petits colis](#deux-petits-colis), un [magasin près de chez vous](#près-de-chez-vous) | un module, une antenne ; poignée, silicone | 3 + 15 | 27 EUR, l'antenne et 14 petites lignes sans prix |
 
-**En tout, environ 1350 EUR,** 1 USD compté pour 1 EUR. Non compris :
+**En tout, environ 1410 EUR,** 1 USD compté pour 1 EUR. Non compris :
 
 - le port, et un [contrepoids](#options) ;
-- la TVA de DigiKey, LCSC et JLC : environ 180 EUR (calculé) ;
+- la TVA de DigiKey, LCSC et JLC : environ 190 EUR (calculé) ;
 - la douane. Hors de l'UE, comptez [5 EUR de droits et de frais](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) par sorte de marchandise dans un colis jusqu'à 150 EUR. Au-dessus, les droits ordinaires plus 2 EUR par sorte (30 déc.) ;
 - les 3 USD que [LCSC ajoute](https://www.lcsc.com/help-center/faq/handling-fee) à une commande de moins de 15 USD de marchandise ;
 - le surcoût des puces que JLCPCB doit [trouver ailleurs](#à-regarder-dabord) ;
@@ -289,7 +289,7 @@ Inox A2, sauf si une autre matière ou une classe est écrite. Quand nous écriv
 | - | 21 | 14 | Tête fraisée M3x6, Torx T10 | `TFX03/006A2ISO`, ISO 14581 | 0,026 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/006A2ISO) |
 | - | 3 | 3 | Tête fraisée M3x10 | `TFHC03/010A2EF`, DIN 7991 | 0,180 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-inox-a2-din-7991-tfhca2/#TFHC03/010A2EF) |
 | - | 2 | 2 | Tête bombée M6x8 : les deux trous d'écoulement de SB-01 | `TBHC06/008A2`, ISO 7380 | 0,408 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC06/008A2) |
-| - | 21 | 6 | Vis sans tête M3x4, bout plat, acier 45H noir | `STHCPLA03/004NO`, DIN 913 | 0,043 EUR | [page](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-plat-acier-14-9-noir-din-913-sthcplatno/#STHCPLA03/004NO) |
+| S07 | 21 | 6 | Vis sans tête M3x3, **bout pointu,** acier 45H noir : grandes poulies | `STHCPTO03/003NO`, DIN 914 | 0,054 EUR (30 déc.) | [page](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO03/003NO) |
 | S04 | 21 | 7 | CHC M2x10 | `TCHC02/010A2EF`, DIN 912 | 0,067 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/010A2EF) |
 | - | 2 | 2 | CHC M2x8 | `TCHC02/008A2EF`, DIN 912 | 0,262 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/008A2EF) |
 | - | 4 | 4 | CHC M2x5 | `TCHC02/005A2EF`, DIN 912 | 0,287 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) |
@@ -354,7 +354,7 @@ Un seul compte, un seul panier. Envoyez les fichiers, pas le zip, dix à la fois
 
 ### Le métal, et la fenêtre
 
-**11 modèles, 15 pièces :** [HEMY-v2.1_1-machining.zip](downloads/HEMY-v2.1_1-machining.zip?raw=true), fichiers STEP et plans.
+**12 modèles, 17 pièces :** [HEMY-v2.1_1-machining.zip](downloads/HEMY-v2.1_1-machining.zip?raw=true), fichiers STEP et plans.
 
 > [!WARNING]
 > **SB-10 tient le télescope : 7075-T6 seulement, jamais 6061.** JLCCNC choisit `Aluminum 6061` d'office.
@@ -371,7 +371,10 @@ Un seul compte, un seul panier. Envoyez les fichiers, pas le zip, dix à la fois
 | A07 | **2** | Support du frein | 6061-T6 | brut d'usinage | 31 x 31 x 5 | 10 USD (estimation, 2025) | [STEP](../hemy-v2.0/step/A07%20Brake%20support.step?raw=true) |
 | A08 | **2** | Support de moteur | 6061-T6 | brut d'usinage | 59 x 58 x 5 | 17 USD (estimation, 2025) | [STEP](../hemy-v2.0/step/A08%20Motor%20support.step?raw=true) |
 | A10 | **2** | Mâchoire de la platine | 6061-T6 | brut d'usinage | 34 x 23 x 23 | 17 USD (estimation, 2025) | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
+| A12 | **2** | Grande poulie, 70 dents | 6061-T6 | brut d'usinage | 44 x 44 x 9 | 30 USD (estimation, 2025) | [STEP](../hemy-v2.0/step/A12%20Main%20pulley%2070%20teeth.step?raw=true) |
 | SB-09 | 1 | Fenêtre du GPS | Polycarbonate, ou POM noir | brut d'usinage | 46 x 46 x 4 | - | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
+
+**A12 reste en aluminium : ne l'imprimez jamais.** Ces deux poulies entraînent les réducteurs. Imprimée, une poulie risque de tourner moins rond, et le télescope suivrait moins bien les étoiles. Celle en aluminium a fait ses preuves sur la v2.0 : en 27 heures de guidage, aucune erreur venant de ses dents n'est visible dans les journaux.
 
 Prix du 28 décembre 2026, hors TVA, lus en anodisation naturelle : gris foncé et rouge peuvent changer le prix. **SB-10 : les 85 EUR sont une estimation.** Nous avons lu 71,65 EUR en 6061, et pas encore le prix en 7075. SB-03, SB-04 et SB-10 ont été rendues plus faciles à usiner le 30 décembre : leurs prix sont ceux de la forme précédente.
 
@@ -383,7 +386,7 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 | SB-04 | 6061 | **Oui,** joignez le plan | idem, rouge (*red*) |
 | SB-10 | **7075** | **Oui,** joignez le plan | idem, gris foncé |
 | SB-05 | 6061 | Non, mais joignez le plan | idem, naturel |
-| A07, A08, A10 | 6061 | Non | aucune |
+| A07, A08, A10, A12 | 6061 | Non | aucune |
 | SB-09 | polycarbonate | Non | aucune |
 
 <details>
@@ -401,18 +404,19 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 | A07 | Please open these plain holes, the file shows them at the size of the screw: 3 holes from 2.0 to 2.2 mm, 5 holes from 3.0 to 3.2 mm. Another part must go by hand into the 16 mm seat. No thread. As machined. Break sharp edges, no burrs. |
 | A08 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm. No thread. As machined. Break sharp edges, no burrs. |
 | A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. The round body of 23.0 mm slides in a bore of 23.1 mm: never larger. As machined. Break sharp edges, no burrs. |
+| A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Bore and teeth in one clamping if you can: the teeth must turn true with the bore. Break sharp edges, no burrs. |
 | SB-09 | Plastic, never metal: a GPS antenna sits under it. Polycarbonate with UV protection, or black POM. Four plain holes of 3.4 mm, no thread. As machined. Both large faces flat and smooth: a rubber ring seals there. |
 
 </details>
 
 ### Les pièces imprimées
 
-**18 modèles, 21 pièces :** [STEP](downloads/HEMY-v2.1_2-printing_STEP.zip?raw=true) pour JLC3DP, [STL](downloads/HEMY-v2.1_2-printing_STL.zip?raw=true) si un autre service le demande.
+**17 modèles, 19 pièces :** [STEP](downloads/HEMY-v2.1_2-printing_STEP.zip?raw=true) pour JLC3DP, [STL](downloads/HEMY-v2.1_2-printing_STL.zip?raw=true) si un autre service le demande.
 
 Chez [jlc3dp.com](https://jlc3dp.com/), choisissez **SLS, nylon `3201PA-F`,** sans finition. SLS : un laser fait fondre de la poudre de nylon, couche par couche.
 
 <details>
-<summary><b>Les 18 modèles un par un</b></summary>
+<summary><b>Les 17 modèles un par un</b></summary>
 
 | Ref | Qté | Pièce | Matière | Taille, mm | Note | Prix pièce, USD | Fichiers |
 |---|---|---|---|---|---|---|---|
@@ -423,7 +427,6 @@ Chez [jlc3dp.com](https://jlc3dp.com/), choisissez **SLS, nylon `3201PA-F`,** sa
 | SB-21 | 1 | Tiroir de la platine | SLS PA12 | 72,4 x 24,8 x 22,8 |  | - | [STEP](step/SB-21%20Saddle%20drawer.step?raw=true), [STL](stl/SB-21%20Saddle%20drawer.stl?raw=true) |
 | SB-22 | 1 | Couvercle du tiroir | SLS PA12 | 72,4 x 26,8 x 14,3 |  | - | [STEP](step/SB-22%20Saddle%20drawer%20lid.step?raw=true), [STL](stl/SB-22%20Saddle%20drawer%20lid.stl?raw=true) |
 | SB-23 | 1 | Cache de la platine | SLS PA12 | 61,6 x 55,7 x 3,6 |  | - | [STEP](step/SB-23%20Saddle%20cap.step?raw=true), [STL](stl/SB-23%20Saddle%20cap.stl?raw=true) |
-| SB-24 | **2** | Grande poulie, 70 dents | SLS PA12 | 44 x 44 x 8,5 |  | - | [STEP](step/SB-24%20Main%20pulley%2070%20teeth%20PA12.step?raw=true), [STL](stl/SB-24%20Main%20pulley%2070%20teeth%20PA12.stl?raw=true) |
 | SB-25 | 1 | Support du module Wi-Fi | SLS PA12 | 4,3 x 23,8 x 40,4 |  | - | [STEP](step/SB-25%20Wi-Fi%20bracket.step?raw=true), [STL](stl/SB-25%20Wi-Fi%20bracket.stl?raw=true) |
 | SB-29 | 1 | Patte du module Wi-Fi | SLS PA12 | 3,4 x 23,8 x 16,6 |  | - | [STEP](step/SB-29%20Wi-Fi%20clamp.step?raw=true), [STL](stl/SB-29%20Wi-Fi%20clamp.stl?raw=true) |
 | SB-30 | 1 | Couronne de la bride | SLS PA12 | 107 x 107 x 5 |  | 3,77 | [STEP](step/SB-30%20Flange%20ring.step?raw=true), [STL](stl/SB-30%20Flange%20ring.stl?raw=true) |
@@ -440,13 +443,13 @@ Chez [jlc3dp.com](https://jlc3dp.com/), choisissez **SLS, nylon `3201PA-F`,** sa
 Prix du 28 décembre 2026, hors TVA. Texte à coller, en anglais :
 
 ```text
-The quantity is in the name of each file: 2 pieces of SB-19, SB-24 and HM-05.
+The quantity is in the name of each file: 2 pieces of SB-19 and HM-05.
 All parts: nylon PA12 by SLS, 3201PA-F. No filament, no other process, no smoothing: other parts slide in.
 Please remove all the powder, also from the two tubes SB-18 and PW-02 and from the small holes.
 Thin places are wanted, please print them: half discs of 1.0 mm on HM-01 and HM-02, walls of 0.7 to 1.0 mm in SB-13, SB-17, SB-18, SB-21, HM-03, HM-04 and HM-05.
 ```
 
-Trop minces pour cette boutique. Votre imprimante à filament suffit pour ces deux cales, mais pas pour les 18 modèles du dessus :
+Trop minces pour cette boutique. Votre imprimante à filament suffit pour ces deux cales, mais pas pour les 17 modèles du dessus :
 
 | Ref | Qté | Pièce | Matière | Taille, mm | Fichiers |
 |---|---|---|---|---|---|
@@ -499,7 +502,7 @@ Pour le contrepoids :
 ## Quand les colis arrivent
 
 - **Métal :** essayez une vis dans chaque taraudage. Un réducteur entre à la main dans les deux logements de 80,5 mm, une mâchoire A10 dans la platine.
-- **SB-24 :** 43,9 à 44,15 mm à l'extérieur, et la courroie se pose bien dans les dents.
+- **A12 :** l'arbre creux d'un réducteur y entre à la main, et la courroie se pose bien dans les dents.
 - **SB-13 et SB-21** entrent juste : gardez une lime fine à portée de main.
 - **Circuits PCB06 :** DigiKey ne donne pas la version. 1.3 ? Voir le [guide de câblage](../hemy-v2.0/wiring.md#fit-the-modules).
 - **GX12-4 :** la moitié qui reste sur la monture doit être celle avec les broches.

@@ -1,4 +1,4 @@
-[Accueil](../README.fr.md) · **Firmware** · [Réglages](settings.md) (en anglais) · *[In English](README.md)*
+[Accueil](../README.fr.md) · **Firmware** · [Réglages](settings.md) (en anglais) · [Autoguidage](guiding.fr.md) · *[In English](README.md)*
 
 # Le firmware de HEMY
 

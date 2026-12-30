@@ -89,7 +89,7 @@ Le câble que vous branchez sur la XT60 de la platine doit être en 16 AWG ou pl
 
 **Après une coupure de courant :** tenez le tube, lancez le suivi, revenez près de la position de départ, puis **Chercher le départ**.
 
-Avec un ordinateur : [logiciels et ports](../firmware/README.fr.md#avec-quels-logiciels), [KStars](../hemy-v2.0/kstars.md) (en anglais). Quelque chose ne va pas ? [Dépannage](../firmware/settings.md#troubleshooting) (en anglais).
+Avec un ordinateur : [logiciels et ports](../firmware/README.fr.md#avec-quels-logiciels), [KStars](../hemy-v2.0/kstars.md) (en anglais), **[autoguidage avec PHD2](../firmware/guiding.fr.md)**. Quelque chose ne va pas ? [Dépannage](../firmware/settings.md#troubleshooting) (en anglais).
 
 ## Les limites
 

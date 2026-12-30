@@ -1,4 +1,4 @@
-[Home](../README.md) · [Firmware](README.md) · **Settings**
+[Home](../README.md) · [Firmware](README.md) · **Settings** · [Guiding](guiding.md)
 
 # Firmware settings
 

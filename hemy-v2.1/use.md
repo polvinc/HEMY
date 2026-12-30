@@ -89,7 +89,7 @@ The cable you plug into the XT60 of the saddle must be 16 AWG or thicker, or hav
 
 **After a power cut:** hold the tube, start tracking, come back near the start position, then **Find Home**.
 
-With a computer: [programs and ports](../firmware/README.md#works-with), [KStars](../hemy-v2.0/kstars.md). Something wrong? [Troubleshooting](../firmware/settings.md#troubleshooting).
+With a computer: [programs and ports](../firmware/README.md#works-with), [KStars](../hemy-v2.0/kstars.md), **[guiding with PHD2](../firmware/guiding.md)**. Something wrong? [Troubleshooting](../firmware/settings.md#troubleshooting).
 
 ## Limits
 

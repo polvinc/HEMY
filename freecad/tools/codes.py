@@ -19,7 +19,6 @@ PIECES={
 PIECES.update({'SB-01':'RA plate','SB-02':'DEC plate','SB-03':'Top plate','SB-04':'Rear plate','SB-05':'Door','SB-09':'GPS window','SB-10':'Saddle','SB-11':'Output flange'})      # body of HEMY v2.1, never built. SB-06, SB-07 and SB-08 of the first issue are gone
 PIECES.update({'SB-13':'Inlet housing','SB-17':'Fuse board cradle','SB-18':'DEC cable tube','SB-19':'V-ring cover'})      # HEMY v2.1, printed parts. SB-12, SB-14, SB-15 and SB-16 of the first issue are gone
 PIECES.update({'SB-21':'Saddle drawer','SB-22':'Saddle drawer lid','SB-23':'Saddle cap'})      # HEMY v2.1, printed parts of the saddle SB-10
-PIECES.update({'SB-24':'Main pulley 70 teeth PA12'})      # HEMY v2.1, printed, used twice. The aluminium pulley A12 stays as a spare
 PIECES.update({'SB-25':'Wi-Fi bracket'})      # HEMY v2.1, printed: holds the Wi-Fi module on the rear plate
 PIECES.update({'SB-28':'Counterweight support'})      # HEMY v2.1, machined: carries the bar of the counterweight
 PIECES.update({'SB-29':'Wi-Fi clamp'})      # HEMY v2.1, printed: presses the Wi-Fi module on SB-25, under its lower screw

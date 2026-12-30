@@ -47,19 +47,19 @@
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Réducteur AD | C06 | 1 |
-| **2** | Grande poulie, 70 dents, PA12 AD | SB-24 | 1 |
-| **3** | Vis sans tête M3x4, bout plat |  | 3 |
+| **2** | Grande poulie AD, 70 dents | A12 | 1 |
+| **3** | Vis sans tête M3x3, bout pointu | S07 | 3 |
 
 1. Retirez les trois vis sans tête de l’arbre creux.
-2. Mettez les trois M3x4 par l’intérieur, le bout à fleur de l’arbre.
-3. Poussez la poulie à fond, ses repères face aux vis. Quatre tours complets par vis.
+2. Mettez les trois M3x3 par l’intérieur, la pointe vers l’extérieur, sans qu’elle dépasse de l’arbre.
+3. Côté large vers le réducteur, poussez la poulie à fond. Serrez les trois vis peu à peu, l’une après l’autre : elles la centrent aussi. Jamais de poulie imprimée ici : elle tournerait moins rond, et le guidage en souffrirait.
 4. Faites un repère sur la poulie, un sur la couronne de sortie, un sur le corps. Comptez les tours de poulie pour un tour exact de la couronne : 100 ou 101 ? Notez-le. 101 est probable, d’après les notes de l’auteur : deux valeurs changent alors à l’étape 28, voir les [réglages](../firmware/settings.md#options-of-your-mount) (en anglais).
 
-*Vis : 3 × vis sans tête M3x4, bout plat : quatre tours.*
+*Vis : 3 × vis sans tête M3x3, bout pointu : à la main, toutes autant.*
 
 *Outils : clé Allen 1,5 à bout sphérique, pied à coulisse.*
 
-**Vérifiez :** Les dents tournent rond à 0,2 mm près ; visez 0,1. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,7 : arrêtez, demandez-nous.
+**Vérifiez :** Les dents tournent rond à 0,2 mm près ; visez 0,1. Là où les dents dépassent le plus, desserrez cette vis et serrez les deux autres. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,7 : arrêtez, demandez-nous.
 
 > [!WARNING]
 > Ne touchez jamais aux quatre vis noyées de la couronne de sortie : elles tiennent le réducteur fermé.
@@ -225,8 +225,8 @@
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Réducteur DEC | C06 | 1 |
-| **2** | Grande poulie, 70 dents, PA12 DEC | SB-24 | 1 |
-| **3** | Vis sans tête M3x4, bout plat |  | 3 |
+| **2** | Grande poulie DEC, 70 dents | A12 | 1 |
+| **3** | Vis sans tête M3x3, bout pointu | S07 | 3 |
 | **4** | Plaque DEC | SB-02 | 1 |
 | **5** | Vis à tête bombée M3x30 | S14 | 9 |
 | **6** | Rondelle M3 | S02 | 9 |
@@ -237,7 +237,7 @@
 3. Neuf M3x30 par l’extérieur, rondelle et écrou dedans. Le trou taraudé, au milieu en haut, reste vide.
 4. Ensuite seulement, retirez deux vis du corps : à côté du trou vide, et côté +Y.
 
-*Vis : 3 × vis sans tête M3x4, bout plat : quatre tours ; 9 × M3x30 tête bombée : 0,6 N·m, pâte à joint sous la tête.*
+*Vis : 3 × vis sans tête M3x3, bout pointu : à la main, toutes autant ; 9 × M3x30 tête bombée : 0,6 N·m, pâte à joint sous la tête.*
 
 *Outils : clé Allen 1,5 à bout sphérique, clé Allen 2, clé plate 5,5, pied à coulisse.*
 

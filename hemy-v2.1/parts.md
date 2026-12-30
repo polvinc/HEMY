@@ -13,6 +13,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **A07** | Brake support | <img src="pictures/parts/A07.png" width="90" alt="Brake support"> | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | **A08** | Motor support | <img src="pictures/parts/A08.png" width="90" alt="Motor support"> | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | **A10** | Saddle clamp | <img src="pictures/parts/A10.png" width="90" alt="Saddle clamp"> | [11](#11-clamps-of-the-saddle) |
+| **A12** | Large pulley, 70 teeth | <img src="pictures/parts/A12.png" width="90" alt="Large pulley, 70 teeth"> | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | **SB-01** | RA plate | <img src="pictures/parts/SB-01.png" width="90" alt="RA plate"> | [3](#3-ra-drive-the-axis-that-follows-the-sky), [6](#6-the-body-four-plates-and-two-doors) |
 | **SB-02** | DEC plate | <img src="pictures/parts/SB-02.png" width="90" alt="DEC plate"> | [5](#5-dec-drive), [6](#6-the-body-four-plates-and-two-doors) |
 | **SB-03** | Top plate | <img src="pictures/parts/SB-03.png" width="90" alt="Top plate"> | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle-and-gps) |
@@ -37,7 +38,6 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **SB-21** | Saddle drawer | <img src="pictures/parts/SB-21.png" width="90" alt="Saddle drawer"> | [10](#10-saddle-its-drawer-and-its-sockets) |
 | **SB-22** | Lid of the drawer | <img src="pictures/parts/SB-22.png" width="90" alt="Lid of the drawer"> | [10](#10-saddle-its-drawer-and-its-sockets) |
 | **SB-23** | Saddle cap | <img src="pictures/parts/SB-23.png" width="90" alt="Saddle cap"> | [10](#10-saddle-its-drawer-and-its-sockets) |
-| **SB-24** | Large pulley, 70 teeth | <img src="pictures/parts/SB-24.png" width="90" alt="Large pulley, 70 teeth"> | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | **SB-25** | Wi-Fi bracket | <img src="pictures/parts/SB-25.png" width="90" alt="Wi-Fi bracket"> | [8](#8-rear-plate-and-electronics) |
 | **SB-29** | Wi-Fi clamp | <img src="pictures/parts/SB-29.png" width="90" alt="Wi-Fi clamp"> | [8](#8-rear-plate-and-electronics) |
 | **SB-30** | Flange ring | <img src="pictures/parts/SB-30.png" width="90" alt="Flange ring"> | [1](#1-flange-at-the-foot-of-the-mount) |
@@ -104,6 +104,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | S04 | Socket screw M2 × 10 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | S05 | Socket screw M3 × 10 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | S06 | Socket screw M3 × 30 | [1](#1-flange-at-the-foot-of-the-mount) |
+| S07 | Set screw M3 × 3, cone point | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S09 | Thin nut M2 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | S10 | Thin nut M3 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S12 | Button screw M3 × 12 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
@@ -116,7 +117,6 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | SD-12V | 12 V board of the saddle | [10](#10-saddle-its-drawer-and-its-sockets) |
 | SD-USB | USB-C board of the saddle | [10](#10-saddle-its-drawer-and-its-sockets) |
 | Seal M4 | Sealing washer M4 | [7](#7-top-plate-handle-and-gps) |
-| Set screw M3×4 | Set screw M3 × 4, flat point | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | Silicone cork | Silicone cork | [1](#1-flange-at-the-foot-of-the-mount), [10](#10-saddle-its-drawer-and-its-sockets) |
 | Silicone ring | Silicone ring | [10](#10-saddle-its-drawer-and-its-sockets) |
 | Square nut M3 | Square nut M3 | [9](#9-fuse-board) |
@@ -167,7 +167,7 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 
 ## 3. RA drive: the axis that follows the sky
 
-<img src="pictures/views/03-ra-drive.png" width="678" alt="RA drive: the axis that follows the sky"> <img src="pictures/views/03-ra-drive-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/03-ra-drive.png" width="534" alt="RA drive: the axis that follows the sky"> <img src="pictures/views/03-ra-drive-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
@@ -177,8 +177,8 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **S14** | 7 | Button screw M3 × 30 | From below, through the plate and the reducer |
 | **S02** | 8 | Washer M3 | Seven under the nuts, one under S15. Two more under S13, not drawn |
 | **S10** | 7 | Thin nut M3 | On these screws |
-| **SB-24** | 1 | Large pulley, 70 teeth | Large pulley on the input of the reducer |
-| **Set screw M3×4** | 3 | Set screw M3 × 4, flat point | This pulley on its shaft |
+| **A12** | 1 | Large pulley, 70 teeth | Aluminium, on the input of the reducer. Never printed: the guiding depends on it |
+| **S07** | 3 | Set screw M3 × 3, cone point | This pulley on its shaft |
 | **C04** | 1 | GT2 belt, 200 mm | 200 mm. Joins motor, large pulley and brake |
 | **A08** | 1 | Motor support | Support of the motor |
 | **S13** | 2 | Button screw M3 × 16 | This support on the reducer, each on a washer S02, not drawn |
@@ -219,8 +219,8 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **S14** | 9 | Button screw M3 × 30 | From outside, through the plate and the reducer |
 | **S02** | 10 | Washer M3 | Nine under the nuts, one under S15. Two more under S13, not drawn |
 | **S10** | 9 | Thin nut M3 | On these screws |
-| **SB-24** | 1 | Large pulley, 70 teeth | Large pulley on the input of the reducer |
-| **Set screw M3×4** | 3 | Set screw M3 × 4, flat point | This pulley on its shaft |
+| **A12** | 1 | Large pulley, 70 teeth | Aluminium, on the input of the reducer. Never printed: the guiding depends on it |
+| **S07** | 3 | Set screw M3 × 3, cone point | This pulley on its shaft |
 | **C03** | 1 | GT2 belt, 166 mm | 166 mm, from the motor to this pulley |
 | **A08** | 1 | Motor support | Support of the motor |
 | **S13** | 2 | Button screw M3 × 16 | This support on the reducer, each on a washer S02, not drawn |

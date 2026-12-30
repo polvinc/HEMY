@@ -13,6 +13,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **A07** | Support du frein | <img src="pictures/parts/A07.png" width="90" alt="Support du frein"> | [4](#4-frein--tient-le-télescope-sans-courant) |
 | **A08** | Support de moteur | <img src="pictures/parts/A08.png" width="90" alt="Support de moteur"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | **A10** | Mâchoire de la platine | <img src="pictures/parts/A10.png" width="90" alt="Mâchoire de la platine"> | [11](#11-mâchoires-de-la-platine) |
+| **A12** | Grande poulie, 70 dents | <img src="pictures/parts/A12.png" width="90" alt="Grande poulie, 70 dents"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | **SB-01** | Plaque AD | <img src="pictures/parts/SB-01.png" width="90" alt="Plaque AD"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
 | **SB-02** | Plaque DEC | <img src="pictures/parts/SB-02.png" width="90" alt="Plaque DEC"> | [5](#5-entraînement-dec), [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
 | **SB-03** | Plaque du dessus | <img src="pictures/parts/SB-03.png" width="90" alt="Plaque du dessus"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée-et-gps) |
@@ -37,7 +38,6 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **SB-21** | Tiroir de la platine | <img src="pictures/parts/SB-21.png" width="90" alt="Tiroir de la platine"> | [10](#10-platine-son-tiroir-et-ses-prises) |
 | **SB-22** | Couvercle du tiroir | <img src="pictures/parts/SB-22.png" width="90" alt="Couvercle du tiroir"> | [10](#10-platine-son-tiroir-et-ses-prises) |
 | **SB-23** | Cache de la platine | <img src="pictures/parts/SB-23.png" width="90" alt="Cache de la platine"> | [10](#10-platine-son-tiroir-et-ses-prises) |
-| **SB-24** | Grande poulie, 70 dents | <img src="pictures/parts/SB-24.png" width="90" alt="Grande poulie, 70 dents"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | **SB-25** | Support du module Wi-Fi | <img src="pictures/parts/SB-25.png" width="90" alt="Support du module Wi-Fi"> | [8](#8-plaque-arrière-et-électronique) |
 | **SB-29** | Patte du module Wi-Fi | <img src="pictures/parts/SB-29.png" width="90" alt="Patte du module Wi-Fi"> | [8](#8-plaque-arrière-et-électronique) |
 | **SB-30** | Couronne de la bride | <img src="pictures/parts/SB-30.png" width="90" alt="Couronne de la bride"> | [1](#1-bride-au-pied-de-la-monture) |
@@ -104,6 +104,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | S04 | Vis CHC M2 × 10 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | S05 | Vis CHC M3 × 10 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | S06 | Vis CHC M3 × 30 | [1](#1-bride-au-pied-de-la-monture) |
+| S07 | Vis sans tête M3 × 3, bout pointu | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S09 | Écrou bas M2 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | S10 | Écrou bas M3 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S12 | Vis à tête bombée M3 × 12 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
@@ -116,7 +117,6 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | SD-12V | Carte 12 V de la platine | [10](#10-platine-son-tiroir-et-ses-prises) |
 | SD-USB | Carte USB-C de la platine | [10](#10-platine-son-tiroir-et-ses-prises) |
 | Seal M4 | Rondelle étanche M4 | [7](#7-plaque-du-dessus--poignée-et-gps) |
-| Set screw M3×4 | Vis sans tête M3 × 4, bout plat | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | Silicone cork | Bouchon de silicone | [1](#1-bride-au-pied-de-la-monture), [10](#10-platine-son-tiroir-et-ses-prises) |
 | Silicone ring | Anneau de silicone | [10](#10-platine-son-tiroir-et-ses-prises) |
 | Square nut M3 | Écrou carré M3 | [9](#9-carte-à-fusibles) |
@@ -167,7 +167,7 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 
 ## 3. Entraînement AD : l'axe qui suit le ciel
 
-<img src="pictures/views/03-ra-drive.png" width="678" alt="Entraînement AD : l'axe qui suit le ciel"> <img src="pictures/views/03-ra-drive-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/03-ra-drive.png" width="534" alt="Entraînement AD : l'axe qui suit le ciel"> <img src="pictures/views/03-ra-drive-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
@@ -177,8 +177,8 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **S14** | 7 | Vis à tête bombée M3 × 30 | Par-dessous, à travers la plaque et le réducteur |
 | **S02** | 8 | Rondelle M3 | Sept sous les écrous, une sous S15. Deux de plus sous S13, non dessinées |
 | **S10** | 7 | Écrou bas M3 | Sur ces vis |
-| **SB-24** | 1 | Grande poulie, 70 dents | Grande poulie sur l'entrée du réducteur |
-| **Set screw M3×4** | 3 | Vis sans tête M3 × 4, bout plat | Cette poulie sur son arbre |
+| **A12** | 1 | Grande poulie, 70 dents | En aluminium, sur l'entrée du réducteur. Jamais imprimée : le guidage en dépend |
+| **S07** | 3 | Vis sans tête M3 × 3, bout pointu | Cette poulie sur son arbre |
 | **C04** | 1 | Courroie GT2, 200 mm | 200 mm. Relie moteur, grande poulie et frein |
 | **A08** | 1 | Support de moteur | Support du moteur |
 | **S13** | 2 | Vis à tête bombée M3 × 16 | Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée |
@@ -219,8 +219,8 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **S14** | 9 | Vis à tête bombée M3 × 30 | Par l'extérieur, à travers la plaque et le réducteur |
 | **S02** | 10 | Rondelle M3 | Neuf sous les écrous, une sous S15. Deux de plus sous S13, non dessinées |
 | **S10** | 9 | Écrou bas M3 | Sur ces vis |
-| **SB-24** | 1 | Grande poulie, 70 dents | Grande poulie sur l'entrée du réducteur |
-| **Set screw M3×4** | 3 | Vis sans tête M3 × 4, bout plat | Cette poulie sur son arbre |
+| **A12** | 1 | Grande poulie, 70 dents | En aluminium, sur l'entrée du réducteur. Jamais imprimée : le guidage en dépend |
+| **S07** | 3 | Vis sans tête M3 × 3, bout pointu | Cette poulie sur son arbre |
 | **C03** | 1 | Courroie GT2, 166 mm | 166 mm, du moteur à cette poulie |
 | **A08** | 1 | Support de moteur | Support du moteur |
 | **S13** | 2 | Vis à tête bombée M3 × 16 | Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée |
