@@ -373,7 +373,7 @@ Un seul compte, un seul panier. Envoyez les fichiers, pas le zip, dix à la fois
 | A10 | **2** | Mâchoire de la platine | 6061-T6 | brut d'usinage | 34 x 23 x 23 | 17 USD (estimation, 2025) | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
 | SB-09 | 1 | Fenêtre du GPS | Polycarbonate, ou POM noir | brut d'usinage | 46 x 46 x 4 | - | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
 
-Prix du 28 décembre 2026, hors TVA, lus en anodisation naturelle : gris foncé et rouge peuvent changer le prix. **SB-10 : les 85 EUR sont une estimation.** Nous avons lu 71,65 EUR en 6061, et pas encore le prix en 7075.
+Prix du 28 décembre 2026, hors TVA, lus en anodisation naturelle : gris foncé et rouge peuvent changer le prix. **SB-10 : les 85 EUR sont une estimation.** Nous avons lu 71,65 EUR en 6061, et pas encore le prix en 7075. SB-03, SB-04 et SB-10 ont été rendues plus faciles à usiner le 30 décembre : leurs prix sont ceux de la forme précédente.
 
 Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent plus que le plan. Tolérance : ISO 2768 *medium*.
 

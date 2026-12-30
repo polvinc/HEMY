@@ -388,7 +388,7 @@ One account, one cart. Send the files, not the zip, ten at a time.
 | A10 | **2** | Saddle clamp | 6061-T6 | as machined | 34 x 23 x 23 | 17 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
 | SB-09 | 1 | GPS window | Polycarbonate, or black POM | as machined | 46 x 46 x 4 | - | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
 
-Prices of 28 December 2026, before VAT, read with natural anodising: dark gray and red may differ. **SB-10: the 85 EUR are an estimate.** We read 71.65 EUR in 6061, and not yet the price in 7075.
+Prices of 28 December 2026, before VAT, read with natural anodising: dark gray and red may differ. **SB-10: the 85 EUR are an estimate.** We read 71.65 EUR in 6061, and not yet the price in 7075. SB-03, SB-04 and SB-10 were made easier to machine on 30 December: their prices are those of the shape before.
 
 At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more than the drawing. Tolerance: ISO 2768 medium.
 

@@ -43,7 +43,7 @@ def selle():
     p.cut('cut corners',XY(h),[rect(L+40,140),poly([(-b,-F+4),(-b+4,-F),(b-4,-F),(b,-F+4),(b,d-4),(b-4,d),(-b+4,d),(-b,d-4)])],why='Part of the outline. For the hands')
     p.cut('round pocket for the screws of the reducer',XY(h),rond(62.5),h-t,why='One pocket for the 12 screws, the foot of the cable tube and the cap')
     p.cut('bore for the end of the reducer',XY(h),rond(45.1),why='Goes through, same diameter as on v2.0')
-    p.cut('pocket for the drawer and the cables',XY(h),rect(66.8,40,(0,-51.5),4)+rect(26,40,(0,-20)),h-f,why='One pocket at one depth, end mill 8 mm, open at the front: the drawer closes it. The water leaves over the front edge')
+    p.cut('pocket for the drawer and the cables',XY(h),rect(66.8,40,(0,-51.5),5)+rect(26,40,(0,-20)),h-f,why='One pocket at one depth, 27.2 deep. Corners of 5 and not 4: an end mill of 8 mm turns in them and does not stop there, open at the front: the drawer closes it. The water leaves over the front edge')
     p.trous('twelve M3x25 screws of the reducer',XY(t),Q12,d=3.4,why='54 mm circle. 6.0 of thread in the reducer, as with the M3x30 on 12.5 of metal')
     p.trous('three M3 screws of the cable tube and of the cap',XY(t),TABS,filet='M3',h=5.5,filet_h=3.5,fond='Angled',why='Blind: 1.3 of metal left under the tip of the drill')
     p.trous('two M3 screws of the drawer',XY(f),[(-29.2,-41.5),(29.2,-41.5)],filet='M3',why='Through. They come out 50.7 from the axis, outside the V-ring')
@@ -111,7 +111,7 @@ def couvercle():
     p=Piece('SB-22','Printed PETG, ASA or PA12, as the drawer · closes the pocket of the drawer and holds the drawer'); H=TOP-.1; W=72.4; seat=25.2
     p.pad('front, in the pocket',XY(23.2),rect(66.4,11.8,(0,-44.1)),H-23.2,why='Same height as the jaws, 0.7 mm behind the Losmandy bar')
     p.pad('front plate',XZ(50),poly([(-W/2,23.2),(W/2,23.2),(W/2,H-3),(W/2-3,H),(-W/2+3,H),(-W/2,H-3)]),2.9,down=True,why='Goes on with the front plate of the drawer')
-    p.pad('back',XY(21.6),rect(66.4,17,(0,-40.2),4.5)&rect(80,6.2,(0,-34.9)),2.5,why='0.4 mm below the Losmandy bar')
+    p.pad('back',XY(21.6),rect(66.4,17,(0,-40.2),5.5)&rect(80,6.2,(0,-34.9)),2.5,why='0.4 mm below the Losmandy bar')
     p.pad('tongue above the cables',XY(21.6),rect(25.6,32.8+WALL,(0,(-32.8+WALL)/2))+(rond(2*CR)&rect(37.4,5,(0,WALL-2.5))),2.5,why='0.4 under a Losmandy bar')
     p.pad('wall between the seat and the drawer',XY(16.65),rond(2*CR)&rect(37.4,2.8,(0,WALL-1.4)),21.65-16.65,why='Ends 0.25 over the shelf of the drawer. 0.7 from the foot of a Vixen bar')
     p.pad('foot of the wall, over the edge of the cap',XY(CAP+CT+.25),rond(2*CR)&rect(37.4,WALL-EDGE,(0,(WALL+EDGE)/2)),16.7-CAP-CT-.25,why='Covers the edge of the cap like a roof tile: the lid comes off alone, and the cap after it')

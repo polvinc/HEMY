@@ -11,6 +11,7 @@ import codes, sheet
 from sheet import View, Sheet, g, iso, pdf
 sheet._X.update({"³": 333, "µ": 556}); box = sheet.M.box
 DATE, REV = "2026-12-28", "HEMY v2.1, second issue"
+NEWER = {c: ("2026-12-30", "HEMY v2.1, third issue") for c in ("SB-03", "SB-04", "SB-10")}      # easier to machine at home: three pockets, webs behind the posts, corners R5
 PARTS = ["SB-01", "SB-02", "SB-03", "SB-04", "SB-05", "SB-10", "SB-11"]
 MAT = {c: "7075-T6" if c == "SB-10" else "6061-T6" for c in PARTS}; RHO = {"6061-T6": 2.70, "7075-T6": 2.81}
 COLOUR = {**{c: "dark gray" for c in PARTS}, "SB-04": "red", "SB-05": "natural"}; QTY = {c: 2 if c == "SB-05" else 1 for c in PARTS}
@@ -87,7 +88,7 @@ def rows(c, pl, f):
 
 
 def page(c, s, name, scale, n, of, notes=()):
-    sheet.ISSUE[c] = DATE, REV
+    sheet.ISSUE[c] = NEWER.get(c, (DATE, REV))
     a = Sheet(c, name, "ALUMINIUM " + MAT[c] + (" ONLY" if c == "SB-10" else ""), "A3", scale, "", f"{n} / {of}", notes=list(notes)); x, y = a.tb[:2]
     a.text(x + 69.6, y + 18.6, "BEAD BLASTED, THEN", 2.1); a.text(x + 69.6, y + 14.8, f"ANODISED {COLOUR[c].upper()}", 2.1)
     a.text(x, y + 53.5, f"QUANTITY: {QTY[c]} PIECE{'S, IDENTICAL' if QTY[c] > 1 else ''}", 3.2, bold=True); return a
@@ -175,7 +176,7 @@ def sb03(s):
     notes = common(c, s, "0.9 between the round groove and the corners of the square opening; 1.2 between the round groove and the nearest C; 1.2 between the threads A and B and the inside face; 1.8 between the drill point of E and the round groove") + [
         "Length 111, width 104 and thickness 10: ±0.05. Machine the two ends in one setting with those of SB-01: the two lengths equal within 0.03, ends square to the large faces and to the long sides within 0.03. The chamfer 0.4 × 45° on the inside edge of both ends is needed: it clears the corner of the rebates.",
         "Round groove for an O-ring: Ø38.3 inside, Ø43.7 outside, width 2.7 +0.1/0, depth 1.5 +0.05/0. No burr, no scratch.",
-        "Two pockets inside, 4 deep, corners R7 and R8, square opening 27 × 27 with corners R2 at most, seat 46 × 13, 2 deep: shapes in the STEP file.", KEND,
+        "Three pockets inside, 4 deep, smallest corner R5.5: an end mill of 10 does all three; square opening 27 × 27 with corners R2 at most, seat 46 × 13, 2 deep: shapes in the STEP file.", KEND,
         "Ra 3.2 or better everywhere, blasting included. Other sizes: ISO 2768-m. Zero of the table: the end marked X = 0 and the middle of the width (Y). On the ends and on the long sides the second figure is counted from the OUTSIDE face. In the STEP file the zero is at X -49, Y 0, and the outside face at Z 129."]
     z = page(c, s, name, "1:1", 2, 2, notes); P = lambda p: (p[0] + 49, p[1]); W = lambda p: (p[1], 129 - p[2])
     z.table(20, 284, "HOLES", HEAD, rows(c, pl, dict(A=W, B=W, C=lambda p: (p[0] + 49, 129 - p[2]), D=P, E=P, F=P, G=P)), h=2.2, pitch=5.4); z.write_notes(20, 230, 205, h=2.5, pitch=4.5)
@@ -197,7 +198,7 @@ def sb04(s):
     q.note((67, -44, 8), (10, 6), "Ø7.4 × 2.9"); a.text(232, 88, SHEET2, 2.6, "l", bold=True)
     notes = common(c, s, "1.4 between the recesses C and the bevels, 1.25 behind the drill point of A, 1.5 behind that of E, 1.5 between the thread H and the pocket, 2.1 under the heads in C") + [
         "109 between the two rebates, 5 left behind them and width 104: ±0.05. Machine the two rebates in one setting with those of SB-02: 109 equal within 0.03, rebates square to the large faces and to the long sides within 0.03. " + FIT,
-        "Pocket inside: 9 deep, floor 3 ±0.1, corners R8, R7 and R4; round Ø23 behind the hole F. Three posts Ø6.4, their tops 8.5 ±0.1 from the outside face and in one plane within 0.1. Shapes in the STEP file.",
+        "Pocket inside: 9 deep, floor 3 ±0.1, smallest corner R5.5: end mill of 10; round Ø23 behind the hole F. Three posts Ø6.4, their tops 8.5 ±0.1 from the outside face and in one plane within 0.1. The two upper posts are joined to the wall, 1 ±0.2 lower than their tops: the 3.6 between them and the wall are only 4.5 deep, end mill of 3. Shapes in the STEP file.",
         "The part must stay watertight: A, B and E do not come through. F takes a sealed push button of 16, H a sealed vent M12 × 1.5: through the full thickness, the face round H flat and without a scratch.", KLAND,
         "Ra 3.2 or better everywhere, blasting included. Other sizes: ISO 2768-m. Zero of the table: middle of the width (Y), lower end (Z), as in the STEP file; for D the first figure is counted from the outside face."]
     z = page(c, s, name, "1:1", 2, 2, notes)
@@ -252,7 +253,7 @@ def sb10(s):
     iso(a, s, (75, 52), .56, (-.8, -1.3, 1.2)); iso(a, s, (175, 52), .56, (.9, 1.2, -1.1)); a.text(300, 72, "HOLES H1 TO H7, FITS, EDGES: SHEET 2", 2.6, "l", bold=True)
     notes = common(c, s, "1.25 under the drill point of H6, 1.2 at the upright edges of the jaws, 1.4 between H7 and the root of the jaw", "the seats Z 16 and Z 24.5, the jaws, the bores and the collar") + [
         "AFTER THE FINISH: bore Ø45.1 +0.05/0, and the two bores H2 Ø23.1 +0.05/0. Machine them larger by the film and check them with the finished part.",
-        "From above: everything except H2, H3 and the collar. The pocket is on one level, Z 3, smallest corner R4. From the back: H2, E and H3 only. From below: the flat back and the collar. Nothing on the front or on the two ends.",
+        "From above: everything except H2, H3 and the collar. The pocket is on one level, Z 3, smallest corner R5, 27.2 deep: end mill of 8. From the back: H2, E and H3 only. From below: the flat back and the collar. Nothing on the front or on the two ends.",
         "Collar: Ø79 ±0.1, on the axis of the bore Ø45.1 within 0.1; Ø64.6 ±0.1 inside; 5.8 ±0.1 high; edge 0.5 × 45°, corner at its foot R0.3 at most. A rubber ring sits there and on the flat back up to Ø93: no scratch and no contact mark there.",
         "Jaws: cutter of 60° for the upper one, of 75° for the lower one. Root of both angles: R0.4 at most.",
         "H2: 20.5 deep, flat bottom. Its axis stands 1.45 +0.1/0 above the plane Z 16, the axis of H3 6.45 ±0.05 below the axis of H2, in line within 0.05 in X. Other parts slide there. H3: ordinary M6 thread, no insert.",
