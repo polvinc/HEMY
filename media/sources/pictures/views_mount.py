@@ -114,21 +114,21 @@ VIEWS = [
   ('O-ring 135×2', 2, 'In the groove of each door', 'Dans la gorge de chaque porte'),
   ('M3×8', 32, 'Countersunk. Sixteen for each door', 'Fraisées. Seize par porte')]),
  dict(id='07-top', en='Top plate: handle and GPS', fr='Plaque du dessus : poignée et GPS', cam=(-56, 26), moves=[
-  ('SB Screw M4x12', (0, 0, -62)), ('SB-03', (0, 0, 0)), ('Sealing washer M4', (0, 0, 20)), ('SB Handle', (0, 0, 46)), ('M3x10 .*GPS', (0, 0, -92)), ('B03', (0, 0, -72)), ('^C17', (0, 0, -40)), ('O-ring 38', (0, 0, 14)), ('SB-09', (0, 0, 34)), ('Washer M3 .*GPS', (0, 0, 48)), ('M3x8 .*GPS', (0, 0, 62))], parts=[
+  ('SB Screw M4x12', (0, 0, -62)), ('SB-03', (0, 0, 0)), ('Sealing washer M4', (0, 0, 20)), ('SB Handle', (0, 0, 46)), ('^S17 .*GPS', (0, 0, -96.7)), ('B03', (0, 0, -72)), ('^C17', (0, 0, -40)), ('O-ring 38', (0, 0, 14)), ('SB-09', (0, 0, 34)), ('Washer M3 .*GPS', (0, 0, 48)), ('M3x8 .*GPS', (0, 0, 62))], parts=[
   ('SB-03', 1, 'Lid of the body', 'Couvercle du boîtier'),
   ('Handle', 1, '96 mm between its screws', '96 mm entre ses vis'),
   ('M4×12', 2, 'From below, into the handle', 'Par-dessous, dans la poignée'),
   ('Seal M4', 2, 'Steel and rubber washer, inside, under the head of each of these screws', "Rondelle acier et caoutchouc, à l'intérieur, sous la tête de chacune de ces vis"),
   ('C17', 1, 'Position and time', 'Position et heure'),
   ('B03', 1, 'Holds this antenna under its window', 'Tient cette antenne sous sa fenêtre'),
-  ('M3×10', 2, 'This bracket under the plate. The picture shows M3×10: fit the button screw M3×6, S17', "Ce support sous la plaque. L'image montre M3×10 : montez la vis à tête bombée M3×6, S17"),
+  ('S17', 2, 'This bracket under the plate, no washer', 'Ce support sous la plaque, sans rondelle'),
   ('SB-09', 1, 'Plastic: metal would stop the signal', 'En plastique : le métal arrêterait le signal'),
   ('O-ring 38×2', 1, 'Under this window', 'Sous cette fenêtre'),
   ('M3×8', 4, 'This window on the plate', 'Cette fenêtre sur la plaque'),
   ('Washer M3', 4, 'Under these screws', 'Sous ces vis')]),
  dict(id='08-electronics', en='Rear plate and electronics', fr='Plaque arrière et électronique', note_en='Not drawn: PCB04, PCB05, PCB06, see [Wiring](wiring.md).', note_fr='Non dessinés : PCB04, PCB05, PCB06, voir [Câblage](wiring.fr.md).', cam=(-128, 20), side='tb', moves=[
   ('SB-04', (62, 0, 0)), ('SB Vent', (112, -64, 0)), ('^C19', (128, 0, 0)), ('Washer 6.4', (112, 0, 0)), ('O-ring 6', (100, 0, 0)), ('^C16', (34, 0, 0)), ('Push button', (112, 0, 46)), ('SB-25', (-24, 0, 0)), ('SB Wi-Fi module', (-46, 0, 0)), ('SB-29', (-72, 0, 0)), ('M3x8 .*Wi-Fi', (-102, 0, 0)),
-  ('Main board', (0, 0, 0)), ('^C23', (-26, 0, 0)), ('M3x5 - main', (-34, 0, 0)), ('Link board', (-62, 0, 0)), ('^S17', (-104, 0, 0))], parts=[
+  ('Main board', (0, 0, 0)), ('^C23', (-26, 0, 0)), ('M3x5 - main', (-34, 0, 0)), ('Link board', (-62, 0, 0)), ('^S17 .*link board', (-104, 0, 0))], parts=[
   ('SB-04', 1, 'Rear plate of the body', 'Plaque arrière du boîtier'),
   ('PCB01', 1, 'Main board, with the processor and the two motor drivers', 'Carte principale, avec le processeur et les deux circuits des moteurs'),
   ('M3×5', 1, 'Main board on the plate', 'Carte principale sur la plaque'),

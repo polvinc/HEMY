@@ -22,7 +22,7 @@ def mat(name, col, rough=.45, metal=0., alpha=1.):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*lin(col), 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal; b.inputs['Alpha'].default_value = alpha; _m[name] = m; return m
 BLUE, ORANGE = mat('new part', (.10, .47, .86), .38), mat('new screw', (.96, .55, .06), .38)
 SCREW = re.compile(r'crew|asher|\bNut|nut M|^S\d\d|pring|pacer|M\dx\d|O-ring|ushion', 0)
-def is_screw(n): return bool(SCREW.search(n)) and not re.search(r'PL-P|cork|Azimuth screw|Barrel nut|Threaded rod|Vent|Wi-Fi antenna|bracket|clamp', n) or bool(re.match(r'(SB )?(Screw|Washer|Nut|Set screw)', n))
+def is_screw(n): return bool(SCREW.search(n)) and not re.search(r'PL-P|cork|Azimuth screw|Barrel nut|Threaded rod|Vent|Wi-Fi antenna|bracket|clamp', n) or bool(re.match(r'(SB )?(Screw|Washer|Nut|Set screw)|S\d\d ', n))
 def pale(n, col):
     """what is already there: its own colour, much lighter"""
     k = next((v for q, v in (('SB-04', (.80, .22, .24)), ('SB-28', (.80, .22, .24)), ('SB-0[1235]', (.60, .63, .67)), ('SB-1[01]', (.60, .63, .67)), (r'17HM|17HS|otor NEMA', (.36, .37, .39)), ('elt', (.20, .20, .21)), (r'V-ring|O-ring', (.24, .24, .26)), (r'SB-|HM-|PW-02|PL-P', (.88, .84, .74)), (r'PL-B', (.55, .60, .66)), (r'Wire|wires|Cable|Lead|cable|Ribbon', None), (r'oard|module', None)) if re.search(q, n)), (.70, .72, .74))

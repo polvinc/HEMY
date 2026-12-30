@@ -79,7 +79,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | M2×10 | Screw M2 × 10 | [12](#12-home-sensors-the-mount-finds-its-zero) |
 | M2×5 | Screw M2 × 5 | [12](#12-home-sensors-the-mount-finds-its-zero) |
 | M2×8 | Screw M2 × 8 | [10](#10-saddle-its-drawer-and-its-sockets) |
-| M3×10 | Screw M3 × 10 | [2](#2-sockets-under-the-flange-12-v-and-polar-base), [7](#7-top-plate-handle-and-gps), [9](#9-fuse-board), [10](#10-saddle-its-drawer-and-its-sockets) |
+| M3×10 | Screw M3 × 10 | [2](#2-sockets-under-the-flange-12-v-and-polar-base), [9](#9-fuse-board), [10](#10-saddle-its-drawer-and-its-sockets) |
 | M3×25 | Screw M3 × 25 | [10](#10-saddle-its-drawer-and-its-sockets) |
 | M3×4 | Screw M3 × 4 | [9](#9-fuse-board) |
 | M3×5 | Screw M3 × 5 | [1](#1-flange-at-the-foot-of-the-mount), [8](#8-rear-plate-and-electronics) |
@@ -110,7 +110,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | S13 | Button screw M3 × 16 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S14 | Button screw M3 × 30 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S15 | Button screw M3 × 35, cut to 32 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive) |
-| S17 | Button screw M3 × 6 | [8](#8-rear-plate-and-electronics) |
+| S17 | Button screw M3 × 6 | [7](#7-top-plate-handle-and-gps), [8](#8-rear-plate-and-electronics) |
 | SADDLE | XT30 connector | [9](#9-fuse-board) |
 | SB-link | Link board | [8](#8-rear-plate-and-electronics) |
 | SD-12V | 12 V board of the saddle | [10](#10-saddle-its-drawer-and-its-sockets) |
@@ -257,7 +257,7 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **Seal M4** | 2 | Sealing washer M4 | Steel and rubber washer, inside, under the head of each of these screws |
 | **C17** | 1 | GPS antenna | Position and time |
 | **B03** | 1 | GPS antenna bracket | Holds this antenna under its window |
-| **M3×10** | 2 | Screw M3 × 10 | This bracket under the plate. The picture shows M3×10: fit the button screw M3×6, S17 |
+| **S17** | 2 | Button screw M3 × 6 | This bracket under the plate, no washer |
 | **SB-09** | 1 | GPS window, plastic | Plastic: metal would stop the signal |
 | **O-ring 38×2** | 1 | O-ring 38 × 2 | Under this window |
 | **M3×8** | 4 | Screw M3 × 8 | This window on the plate |

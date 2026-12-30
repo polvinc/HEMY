@@ -79,7 +79,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | M2×10 | Vis M2 × 10 | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | M2×5 | Vis M2 × 5 | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | M2×8 | Vis M2 × 8 | [10](#10-platine-son-tiroir-et-ses-prises) |
-| M3×10 | Vis M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [7](#7-plaque-du-dessus--poignée-et-gps), [9](#9-carte-à-fusibles), [10](#10-platine-son-tiroir-et-ses-prises) |
+| M3×10 | Vis M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [9](#9-carte-à-fusibles), [10](#10-platine-son-tiroir-et-ses-prises) |
 | M3×25 | Vis M3 × 25 | [10](#10-platine-son-tiroir-et-ses-prises) |
 | M3×4 | Vis M3 × 4 | [9](#9-carte-à-fusibles) |
 | M3×5 | Vis M3 × 5 | [1](#1-bride-au-pied-de-la-monture), [8](#8-plaque-arrière-et-électronique) |
@@ -110,7 +110,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | S13 | Vis à tête bombée M3 × 16 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S14 | Vis à tête bombée M3 × 30 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S15 | Vis à tête bombée M3 × 35, coupée à 32 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec) |
-| S17 | Vis à tête bombée M3 × 6 | [8](#8-plaque-arrière-et-électronique) |
+| S17 | Vis à tête bombée M3 × 6 | [7](#7-plaque-du-dessus--poignée-et-gps), [8](#8-plaque-arrière-et-électronique) |
 | SADDLE | Connecteur XT30 | [9](#9-carte-à-fusibles) |
 | SB-link | Carte de liaison | [8](#8-plaque-arrière-et-électronique) |
 | SD-12V | Carte 12 V de la platine | [10](#10-platine-son-tiroir-et-ses-prises) |
@@ -257,7 +257,7 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **Seal M4** | 2 | Rondelle étanche M4 | Rondelle acier et caoutchouc, à l'intérieur, sous la tête de chacune de ces vis |
 | **C17** | 1 | Antenne GPS | Position et heure |
 | **B03** | 1 | Support de l'antenne GPS | Tient cette antenne sous sa fenêtre |
-| **M3×10** | 2 | Vis M3 × 10 | Ce support sous la plaque. L'image montre M3×10 : montez la vis à tête bombée M3×6, S17 |
+| **S17** | 2 | Vis à tête bombée M3 × 6 | Ce support sous la plaque, sans rondelle |
 | **SB-09** | 1 | Fenêtre du GPS, en plastique | En plastique : le métal arrêterait le signal |
 | **O-ring 38×2** | 1 | Joint torique 38 × 2 | Sous cette fenêtre |
 | **M3×8** | 4 | Vis M3 × 8 | Cette fenêtre sur la plaque |
