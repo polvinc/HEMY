@@ -332,9 +332,9 @@ null
 "parts/mount/A10 Saddle clamp",
 null
 ],
-"molette": [
+"molette32": [
 "parts/bought/Mechanics",
-"molette"
+"molette32"
 ],
 "c22": [
 "parts/bought/Spring",
@@ -22279,7 +22279,7 @@ null
 "v_clamps": {
 "file": "assemblies/hemy-v2.1/v2.1 - clamps, knobs and stops",
 "label": "v2.1 - clamps, knobs and stops",
-"note": "Turns in DEC. Clamps, knobs and springs of the mount v2.0, stop plates of the Saddle kit",
+"note": "Turns in DEC. Clamps and springs of the mount v2.0, larger knobs (head of 32 mm, not 25), stop plates of the Saddle kit",
 "parts": [
 [
 "red_sortie",
@@ -22354,7 +22354,7 @@ null
 ]
 ],
 [
-"molette",
+"molette32",
 "C20 Clamping knob M6 (×2)",
 [
 [

@@ -13,7 +13,7 @@ if not os.environ.get('PULLEY_DONE'):
         else: setattr(var,n,v)
     put('Integer','teeth',70,'Number of teeth'); put('Length','pitch',2,'Pitch of the GT2 belt'); put('Length','PLD',.254,'Distance between the pitch line and the top of the teeth')
     put('Length','groove_depth',.75,'Depth of the tooth gap'); put('Length','bottom_radius',.555,'Radius at the bottom of the tooth gap'); put('Length','flank_radius',1,'Radius of the flanks'); put('Length','tip_radius',.15,'Radius of the tooth tips'); put('Length','flank_offset',.4,'Offset of the centre of the flanks, measured on the pitch line')
-    put('Length','pitch_radius',0,'Calculated: teeth x pitch / 2 pi','nombre_dents * pas / (2 * pi)'); put('Length','outer_radius',0,'Calculated: pitch radius - PLD','rayon_primitif - PLD')
+    put('Length','pitch_radius',0,'Calculated: teeth x pitch / 2 pi','teeth * pitch / (2 * pi)'); put('Length','outer_radius',0,'Calculated: pitch radius - PLD','pitch_radius - PLD')
     put('Length','width',9,'Width of the pulley'); put('Length','recess_diameter',25.1,'Diameter of the recess'); put('Length','passage_diameter',19,'Diameter of the passage'); put('Length','bottom_thickness',3,'Thickness at the bottom of the recess'); put('Length','entry_chamfer',.5,'Chamfer at the entry of the recess'); doc.recompute()
     body=doc.addObject('PartDesign::Body','Body'); body.Label=NAME; plane=next(f for f in body.Origin.OriginFeatures if f.Role=='XZ_Plane'); rep=[]
     def sketch(label):
@@ -60,5 +60,6 @@ if not os.environ.get('PULLEY_DONE'):
         if x.TypeId=='App::Origin': x.Visibility=False
     for x in doc.Objects:
         if x.TypeId.startswith('PartDesign') and x is not body: print('  ',x.Label,x.State,x.getStatusString(),round(x.Shape.Volume,3),len(x.Shape.Faces))
+    import changes; changes.apply('A12',doc,body)      # round edges of the centre hole
     doc.saveAs(out); ref=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/'+codes.publie(codes.onshape(NAME))
     print('BILAN pulley ddl',[(x.Label,x.DoF) for x in doc.Objects if x.TypeId.startswith('Sketcher')],B.compare(body,ref),'| %.0f s'%(time.time()-t0))

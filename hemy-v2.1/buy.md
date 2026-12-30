@@ -6,7 +6,7 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 
 | Order | Shop | What | Lines | About |
 |---|---|---|---|---|
-| 1 | [AliExpress](#1-aliexpress) | reducers, motors, brake, belts, Wi-Fi module | 24 | 324 EUR + 21 USD, 17 small lines without a price |
+| 1 | [AliExpress](#1-aliexpress) | reducers, motors, brake, belts, Wi-Fi module | 24 | 330 EUR + 21 USD, 16 small lines without a price |
 | 2 | [DigiKey](#2-digikey) | processor, motor drivers, push button, wires | 13 | 125 EUR before VAT |
 | 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | seven boards, small electronics | 7 + 65 | 85 USD the boards, 207 USD to assemble them (calculated), 56 USD at LCSC, all before VAT |
 | 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, glue | 41 | 56 EUR |
@@ -14,7 +14,7 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 | 6, **last** | [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 12 + 17 | 325 EUR + 169 USD before VAT, 7 printed pieces without a price |
 | + | [Two small parcels](#two-small-parcels), a [shop near you](#a-shop-near-you) | one module, one antenna; handle, silicone | 3 + 15 | 27 EUR, the antenna and 14 small lines without a price |
 
-**In all, about 1410 EUR,** 1 USD counted as 1 EUR. Not included:
+**In all, about 1420 EUR,** 1 USD counted as 1 EUR. Not included:
 
 - shipping, and a [counterweight](#options);
 - the VAT of DigiKey, LCSC and JLC: about 190 EUR (calculated);
@@ -45,7 +45,7 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 | Brake shaft C08 | 5 mm, 40 mm long, with its flat | take another one |
 | Belts C03 and C04 | 6 mm wide, 83 and 100 teeth (166 and 200 mm) | take other ones |
 | Pulleys C01 and C02 | 16 and 20 teeth, bore 5 mm | take other ones |
-| Knobs C20 | head 32.5 mm at most, neck of 10 mm | take other ones: a larger head passes too close to the case |
+| Knobs C20 | head 32.5 mm at most, neck under it 3.4 mm at least, screw 40 mm | take other ones: a larger head passes too close to the case, a shorter neck stops against the saddle |
 | Push button | goes through a hole of 16.2 mm, its nut into a round pocket of 23 mm | give your two sizes in the remark of SB-04 |
 | XT60 inlet, its two ears | 3.8 to 4.2 mm thick, 27 mm from end to end at most | take another XT60E1-M |
 
@@ -94,7 +94,7 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 | C11 | 6 | 6 | Hex spacer M3, male-female | **21 mm,** male thread 4 mm | - | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
 | C12 | 3 | 3 | Hex spacer M3, female-female | **19 mm,** 5 mm across flats | - | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
 | C23 | 2 | 2 | Hex spacer M3, male-female | **11 mm,** male thread 6 mm, 5.5 across flats | - | search for: M3 male female hex spacer 11 mm |
-| C20 | 2 | 2 | Clamping knob M6, star shape | screw **40 mm** long, head **32 mm,** with a neck of 10 mm under it (DIN 6336) | - | search for: star knob M6x40 32 mm DIN 6336 |
+| C20 | 5 | 2 | Clamping knob M6, star shape, sold by 5 | **M6 (Head 32mm)-5pcs, 40mm** | 5.59 EUR the 5 (30 Dec) | [1005012654707826](https://fr.aliexpress.com/item/1005012654707826.html) |
 | C22 | 2 | 2 | Spring, one per knob | 8 mm outside, wire 0.8 mm, 25 mm long | - | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
 | - | 2 | 2 | Sealing washer M4, handle | steel and rubber, 10 mm outside at most | - | search for: M4 bonded sealing washer |
 | - | 2 | 2 | Sealing washer M6, the two drain holes of SB-01 | steel and rubber | - | search for: M6 bonded sealing washer |
@@ -107,7 +107,7 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 | - | 1 | 1 | Crimping tool for JST contacts | families PA, XH, PH, ZH, wires 22 to 28 AWG | - | search for: JST crimping tool 28-22 AWG |
 | C18 | 1 | 1 | Option: Vixen plate, without the Polar Base | **80 mm,** four M5 holes in line. The shortest plate of the listing was 100 mm (30 Dec): check the place of the four holes before you buy | - | [1005008496465572](https://fr.aliexpress.com/item/1005008496465572.html) |
 
-**Knobs C20: take the large ones.** Two builders of a v2.0 could not tighten theirs enough by hand ([one](https://github.com/polvinc/HEMY/discussions/59), [the other](https://github.com/polvinc/HEMY/discussions/70)). The same knob from known makers: Halder 24740.0110, KIPP K1848.43206X40. One is on [ManoMano](https://www.manomano.fr/p/poignee-etoile-avec-boulon-filete-m6-x-40-forme-l-86419976), price not read.
+**Knobs C20: take the large ones,** 32 mm and not 25. Two builders of a v2.0 could not tighten theirs enough by hand ([one](https://github.com/polvinc/HEMY/discussions/59), [the other](https://github.com/polvinc/HEMY/discussions/70)). Another shop? Halder 24740.0110 and KIPP K1848.43206X40 fit too. [ManoMano](https://www.manomano.fr/p/poignee-etoile-avec-boulon-filete-m6-x-40-forme-l-86419976) has one, price not read.
 
 </details>
 

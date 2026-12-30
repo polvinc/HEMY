@@ -52,7 +52,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 | Alimentation | 12 V : **de 11 à 15 V seulement.** 10 A ou plus ; 12 A si la platine donne 7,5 A (calculé) |
 | Courant à la platine | 5 A en tout au début, 7,5 A au plus après l'[essai d'une heure](use.fr.md#lessai-dune-heure) |
 | Contrepoids, pour les tubes lourds | 5 kg au plus, barre de 20 mm |
-| Prix des pièces, lu les 29 et 30 décembre 2026, hors port et taxes | environ 1410 EUR pour la monture, environ 320 EUR de plus pour la Polar Base avec ses moteurs ; certaines pièces sans prix |
+| Prix des pièces, lu les 29 et 30 décembre 2026, hors port et taxes | environ 1420 EUR pour la monture, environ 320 EUR de plus pour la Polar Base avec ses moteurs ; certaines pièces sans prix |
 
 Les réducteurs fléchissent plus que le bâti. Ce mouvement est lent et le guidage le corrige.
 

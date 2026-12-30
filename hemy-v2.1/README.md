@@ -50,7 +50,7 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 | Supply | 12 V: **11 to 15 V only.** 10 A or more; 12 A if the saddle gives 7.5 A (calculated) |
 | Current at the saddle | 5 A in all at first, 7.5 A at most after the [one-hour test](use.md#the-one-hour-test) |
 | Counterweight, for heavy tubes | 5 kg at most, bar of 20 mm |
-| Price of the parts, read on 29 and 30 December 2026, before shipping and tax | about 1410 EUR for the mount, about 320 EUR more for the Polar Base with its motors; some parts not priced |
+| Price of the parts, read on 29 and 30 December 2026, before shipping and tax | about 1420 EUR for the mount, about 320 EUR more for the Polar Base with its motors; some parts not priced |
 
 The reducers bend more than the frame. This movement is slow and guiding corrects it.
 

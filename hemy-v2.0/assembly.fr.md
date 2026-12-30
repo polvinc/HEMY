@@ -197,7 +197,7 @@ Faites-le dès maintenant pour les **deux** réducteurs. L'un sert à l'axe AD, 
 > Les quatre grosses vis noyées tiennent le réducteur lui-même assemblé. Ne les retirez jamais avant que le réducteur soit vissé au châssis, et ne retirez jamais que les deux vis entourées.
 
 1. Vissez les deux cubes d'angle (C10) sur le bord lisse du châssis A, à l'opposé du bord à encoches. Mettez une vis M4x10 par cube, depuis l'extérieur, avec une **rondelle M4 de 0,8 mm** (S24) sous sa tête. Serrez à **1,0 N·m**.
-   - Ici et pour tous les autres cubes : un cube ne descend pas à plat dans son logement carré ? La fraise a laissé l'angle du logement arrondi. Reprenez cet angle avec une petite lime carrée.
+   - Châssis commandé avant le 30 décembre 2026 ? La fraise a laissé arrondis les angles des logements carrés, et un cube peut ne pas descendre à plat. Reprenez ces angles avec une petite lime carrée.
 2. Placez le réducteur dans le châssis, la poulie du même côté que les cubes.
 3. Tournez le réducteur jusqu'à ce que ses quatre grosses vis noyées soient placées comme sur la photo de gauche. Elles sont à 90° l'une de l'autre : quatre positions sont donc équivalentes. Si le réducteur est décalé de 30°, le moteur ne se montera pas plus tard.
 4. Centrez le réducteur. Le jeu autour de lui n'est que d'environ 0,25 mm. Glissez la même bande de papier pliée sur quatre côtés pour le répartir.
@@ -878,7 +878,7 @@ Après la première nuit, puis une fois par an, retirez seulement la plaque inf�
 </p>
 
 1. **Seulement avec la prise 12 V de la bride (PCB08) :** branchez d'abord son câble ([guide de câblage](wiring.md#flange-12-v-inlet-pcb08)). Fixez ensuite la carte dans la bride avec **une vis M3x6**. Une vis plus longue ressortirait en dessous et empêcherait la plaque Vixen de s'appuyer à plat.
-   - La carte n'entre pas ? Son bout, près des six trous, est carré, et son logement est rond. Arrondissez les deux coins à la lime, jusqu'à 6 mm du trou du milieu. Vernissez ensuite le bord limé : son cuivre est la masse de la carte, et le métal de la monture ne doit pas porter le courant.
+   - Bride commandée avant le 30 décembre 2026 ? La carte n'entre pas : son bout, près des six trous, est carré, et son logement est rond. Arrondissez les deux coins à la lime, jusqu'à 6 mm du trou du milieu. Vernissez ensuite le bord limé : son cuivre est la masse de la carte, et le métal de la monture ne doit pas porter le courant.
 2. Mesurez de combien l'arbre creux dépasse de la face de la couronne de sortie : 8,5 mm attendus. **Au-dessus de 8,8 mm, ne montez pas la bride :** l'arbre tournerait trop près du fond de son logement.
    - Posez la bride sur la sortie AD. Tournez-la jusqu'à ce que ses 12 trous tombent tous en face d'un trou taraudé libre du réducteur. Seules quatre positions conviennent, à un quart de tour l'une de l'autre : dans les autres, des trous tombent en face des vis noyées du réducteur. **Ne retirez jamais ces vis.**
    - Ne pincez pas le câble : dans la CAO, l'arbre creux s'arrête à seulement 0,5 mm du fond du logement de la bride.

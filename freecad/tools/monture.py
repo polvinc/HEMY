@@ -53,7 +53,7 @@ BIB={
  'r625':(MECA,'C05 Bearing 625ZZ','','acier',lambda c:c['name']=='Bearing 625ZZ'), 'arbre':(MECA,'C08 Brake shaft Ø5x40','With a flat','acier',lambda c:c['name']=='Axe d5x40'),
  'frein':(MECA,'C15 Brake SWB-003','Locks the RA axis when the power is off','noir',lambda c:'SWB-003' in c['path'] and c['name'] not in FILS_FREIN),
  'poignee':(MECA,'C14 Handle 88 mm','Mentor 3270.0883','noir',lambda c:c['name'].startswith('3270')), 'vixen':(MECA,'C18 Vixen plate 80 mm','','mobile',_is('Vixen rail 80mm')),
- 'molette':(MECA,'C20 Knob M6 x 40','','noir',lambda c:c['name']=='06181-53206x40'), 'chercheur':(MECA,'C21 Viewfinder support','Optional','noir',_is('Polar viewfinder')),
+ 'chercheur':(MECA,'C21 Viewfinder support','Optional','noir',_is('Polar viewfinder')),
  'pcb01':(ELEC,'PCB01 Main board and its modules','HEMY Redux v2.6.5M with PCB02, PCB04, PCB05 and PCB06. The very small components are not drawn',None,lambda c:c['top']=='3D_PCB_Module_2'),
  'pcb07':(ELEC,'PCB07 Saddle board v2.0','12 V and USB-C, optional',None,lambda c:c['top'].startswith('AstraDove') and (c['name'].startswith('COMPOUND') or c['name'].startswith('i1Nd'))),
  'pcb08':(ELEC,'PCB08 Flange 12 V inlet','Optional',None,lambda c:c['name'].startswith('Xh8A')),
@@ -282,7 +282,7 @@ def fichier(k):
     if k in CABLE: return CABLE[k][:2]
     if k in V27: return LIB27,k
     if k in E27: return LIBE,k
-    return {'courroie166':MECA,'c23':VIS,'pcb09':ELEC}.get(k,codes.commerce('QT')),k
+    return {'courroie166':MECA,'molette':MECA,'molette32':MECA,'c23':VIS,'pcb09':ELEC}.get(k,codes.commerce('QT')),k
 _tree='The tree goes from the ground up to the telescope. One line = one product (the mount v2.0, one kit or the Polar Base) and what it turns with. A click on the eye of a line hides everything in it.'
 _names='Names: the number of the part, then its name, as on the order pages. A = machined, B = 3D printed, C = bought, S = screws, PCB = boards, all for the mount v2.0. PW, SD, QT and HM = Power, Saddle, Quiet and Homing kits. PL = Polar Base.'
 _mouse=['To turn the axes: double-click the assembly in the tree, then drag the saddle (DEC) or a main frame (RA) with the mouse.','To go back to the home position: close without saving.','Drawn at the home position. RA limits of the firmware: -105° to +90°. The direction is still to be checked on the mount.','','The DEC motor is turned by 3.97° compared with the Onshape drawing, so that the 166 mm belt has the right length.','','The cables are drawn at the home position, without slack. They are cut in the middle of the DEC shaft: one part turns with the saddle, the other stays in the body.','To move a cable: open its file in parts/cables/, then double-click its "Path".','','The order pages are right, and three things are still drawn as in the first Onshape drawing: 11 screws M3x30 in the saddle (fit 9), screws M4x8 on main frame A (fit M4x10 with a 0.8 mm washer), screws M5x10 under the Vixen plate (fit M5x12).']

@@ -44,7 +44,7 @@ Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À
 
 | | Vous faites | Il vous faut |
 |---|---|---|
-| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | six commandes, deux petits colis et quelques achats près de chez vous. Environ 1410 EUR pour la monture, environ 320 EUR de plus pour la Polar Base avec ses moteurs, plus deux plaques en métal et quatre pièces imprimées pas encore chiffrées, hors port et taxes (décembre 2026). Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
+| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | six commandes, deux petits colis et quelques achats près de chez vous. Environ 1420 EUR pour la monture, environ 320 EUR de plus pour la Polar Base avec ses moteurs, plus deux plaques en métal et quatre pièces imprimées pas encore chiffrées, hors port et taxes (décembre 2026). Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
 | 2 | **[Construire](hemy-v2.1/build.fr.md)** | des clés six pans, un fer à souder, un multimètre. Une image 3D pour chaque étape |
 | 3 | **[Charger le programme](firmware/README.fr.md)** | un ordinateur, un câble USB, et un petit adaptateur pour le module Wi-Fi, à programmer **avant** de le monter |
 | 4 | **[Essayer, puis observer](hemy-v2.1/use.fr.md)** | un peson pour le frein, puis une nuit claire |

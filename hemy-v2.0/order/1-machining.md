@@ -34,6 +34,8 @@ Any CNC machining service will do. The prices are the author's estimates for [jl
 | <img src="../pictures/parts/A11.png" width="110" alt="Output flange"> | A11 | 1 | Output flange | 6061-T6 | 67 x 64 x 19 | $31 | [STEP](../step/A11%20Output%20flange.step?raw=true), [drawing](../drawings/A11%20Output%20flange.pdf) |
 | <img src="../pictures/parts/A12.png" width="110" alt="Main pulley 70 teeth"> | A12 | **2** | Main pulley 70 teeth | 6061-T6 | 44 x 44 x 9 | $30 | [STEP](../step/A12%20Main%20pulley%2070%20teeth.step?raw=true) |
 
+**New on 30 December 2026: A01, A02, A11 and A12,** after the [remarks of a builder](https://github.com/polvinc/HEMY/discussions/59). Relief in the seats of the corner cubes, square end for the pocket of the board PCB08, round edges in the pulley. No more filing. They take the place of the old ones. Nobody has machined them in this shape yet.
+
 > [!WARNING]
 > **Never print these parts in plastic.** They carry the load. A09 holds the telescope, and A11 holds the whole mount.
 
@@ -44,8 +46,8 @@ The screw holes of the STEP files have the exact size of the screw. These remark
 <!-- remarks: 1-machining -->
 | Ref | Copy this into the remark of the part |
 |---|---|
-| A01 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. Inside corners of the square seats: R0.5 at most, or a small corner relief: a 12 mm cube with sharp corners sits there. Break sharp edges, no burrs. |
-| A02 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. Inside corners of the square seats: R0.5 at most, or a small corner relief: a 12 mm cube with sharp corners sits there. Break sharp edges, no burrs. |
+| A01 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. The 3 mm relief in the inside corners of the square seats is wanted: a cube with sharp corners sits there. Break sharp edges, no burrs. |
+| A02 | Please open these plain holes, the file shows them at the size of the screw: 10 holes from 3.0 to 3.2 mm, 6 holes from 4.0 to 4.3 mm. Another part must go by hand into the 80.5 mm seat. The 3 mm relief in the inside corners of the square seats is wanted: a cube with sharp corners sits there. Break sharp edges, no burrs. |
 | A03 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 5.0 to 5.3 mm (no thread), 3 holes from 4.0 to 4.3 mm, 1 hole from 3.0 to 3.2 mm. Break sharp edges, no burrs. |
 | A04 | Please open these plain holes, the file shows them at the size of the screw: 3 holes from 4.0 to 4.3 mm, 1 hole from 3.0 to 3.2 mm. Break sharp edges, no burrs. |
 | A05 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm, 4 holes from 4.0 to 4.3 mm. Break sharp edges, no burrs. |
@@ -55,7 +57,7 @@ The screw holes of the STEP files have the exact size of the screw. These remark
 | A09 | 13 threads: follow the PDF drawing, the STEP file shows them as plain holes. Please open 11 plain holes from 3.0 to 3.2 mm: this remark replaces the drawing here. Do not touch the holes of 2.5, 4.2 and 5.0 mm. Another part must go by hand into the two 23.1 mm bores. Break sharp edges, no burrs. |
 | A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. Break sharp edges, no burrs. |
 | A11 | 10 threads: follow the PDF drawing, the STEP file shows them as plain holes. Please open 12 plain holes from 3.0 to 3.2 mm: this remark replaces the drawing here. Do not touch the holes of 2.5 and 4.2 mm. Break sharp edges, no burrs. |
-| A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Round the edges of the 19 mm centre hole, about 0.5 mm: cables pass there. Break sharp edges, no burrs. |
+| A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. The R0.5 on both edges of the 19 mm centre hole is wanted: cables pass there. Break sharp edges, no burrs. |
 
 **Another workshop, by e-mail?** Send the 14 files, and copy the whole table into your message. Begin it with: "Aluminium 6061-T6. 2 pieces of A07, A08, A10 and A12. 1 piece of each other part."
 

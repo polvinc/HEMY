@@ -28,6 +28,7 @@ python3 properties.py                             # last, with FreeCAD closed: t
 | `extract.py`, `extract_all.sh` | Read the Onshape model of v2.0 (read only) into `json/`. The key stays in `~/.config/hemy/onshape.env`, never in the project |
 | `parts.py`, `build.py`, `run.sh` | Make the parts of v2.0. Example: `OUTDIR=/tmp/try ./run.sh dove gps`. Without `OUTDIR`, the files of `parts/` are replaced |
 | `pulley.py` | The pulley with 70 teeth, drawn from the GT2 profile |
+| `changes.py` | What changed on A01, A02, A11 and A12 after the Onshape model. `parts.py` and `pulley.py` call it. `PIECES=A01,A12` puts the changes into the saved parts and writes their STEP files |
 | `kitlib.py` | A small language to write a part with sketches and features |
 | `kit_power.py`, `kit_saddle.py`, `kit_homing.py` | The made parts of the kits. `PIECE=<name>` limits to one |
 | `sealed_body.py` | The case of HEMY v2.1. Its other parts: `sealed_body_saddle.py`, `_flange`, `_wifi`, `_counterweight` |
@@ -47,7 +48,7 @@ Each part of a kit or of the Polar Base is compared with its published STEP file
 
 | Script | What it does |
 |---|---|
-| `commerce.py` | Libraries of bought parts. They need the STEP files cut by `step_decoupe.py`, in `$HEMY_STEP` |
+| `commerce.py` | Libraries of bought parts. They need the STEP files cut by `step_decoupe.py`, in `$HEMY_STEP`. `ONLY=molette,molette32` makes only these two knobs again, without any STEP file |
 | `polar_base_export.py`, `polar_base_library.py` | Polar Base: its bought parts, and the place of every part, from its Python model in `polar-base/cad` |
 | `cables.py` | Makes the cables from `json/cables.json`. **It replaces the paths that you moved by hand in FreeCAD** |
 | `monter.py` | Makes a group or a complete file |

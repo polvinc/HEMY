@@ -31,7 +31,7 @@ About $365, plus at most $28 for the rows marked "<". 20 rows, 17 pages.
 | C15 | 1 | 1 | Brake, NEMA 11 size (54.69 EUR on 29 December 2026) | **SWB-003**, 24 V. Not SWB-004, not SWB-01 | $55 | [1005010468044672](https://fr.aliexpress.com/item/1005010468044672.html) |
 | C07 | 2 | 2 | Motor NEMA 17 | **17HM15-0904S**: **0.9°** per step, 0.9 A. Not 1.8° | $20 | [33017087864](https://fr.aliexpress.com/item/33017087864.html) |
 | C18 | 1 | 1 | Vixen plate, under the mount | **80 mm** long, four M5 holes in line | $10 | [1005008496465572](https://fr.aliexpress.com/item/1005008496465572.html) |
-| C20 | 2 | 2 | Clamping knob M6 | screw **40 mm** long, star-shaped head of **25 to 28 mm** | $1 | [1005003126830447](https://fr.aliexpress.com/item/1005003126830447.html) |
+| C20 | 5 | 2 | Clamping knob M6, star shape, sold by 5 (4.59 EUR on 30 December 2026) | **M6 (Head 25mm)-5pcs, 40mm** | $1 | [1005012654707826](https://fr.aliexpress.com/item/1005012654707826.html) |
 | C22 | 2 | 2 | Spring, one per knob | **8 mm outside**, wire 0.8 mm, 25 mm long | $1 | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
 | C03 | 1 | 1 | Closed belt GT2, DEC axis | **166 mm** long, 6 mm wide | $1 | [1005007066821495](https://fr.aliexpress.com/item/1005007066821495.html) |
 | C04 | 1 | 1 | Closed belt GT2, RA axis | **200 mm** long, 6 mm wide | $1 | [1005007066821495](https://fr.aliexpress.com/item/1005007066821495.html) |
@@ -220,7 +220,7 @@ The motors and the brake come with their wires. The tools are in the [assembly g
 
 ### Other parts
 
-- **Knobs (C20).** Read the size of the head on the page of the shop. Two builders could not tighten theirs enough by hand ([one](https://github.com/polvinc/HEMY/discussions/59), [the other](https://github.com/polvinc/HEMY/discussions/70)). The first one printed a knob of 28 mm round an M6x40 screw: its file is in the second discussion. Not larger: in the 3D model, a head of 32 mm passes only 1.3 mm above the screws of the frame.
+- **Knobs (C20).** A head of 25 mm passes 4.6 mm above the screws of the frame, one of 32 mm only 1 mm (measured in the 3D model): 28 mm at most. Two builders could not tighten their small knobs enough by hand ([one](https://github.com/polvinc/HEMY/discussions/59), [the other](https://github.com/polvinc/HEMY/discussions/70)). You cannot either? The first one printed a knob of 28 mm round an M6x40 screw: its file is in the second discussion.
 - **Vixen plate (C18).** In the 3D model, its M5 holes are at 10 and 20 mm on each side of the centre.
 - **Handle (C14).** Its two M4 screws normally come with it. The M5x10 of the 3D model do not pass.
 - **Drivers (PCB06).** You already have a version 1.3? Its pin 6 must be joined to GND: see the [wiring guide](../wiring.md#fit-the-modules). Heat sinks are not in this list: the 3D model and [one photo](../wiring.md#fit-the-modules) show them, the photos of the assembly guide do not. Whether you need them is not known. High ones do not fit: only 4.8 mm is free above the chip (calculated).

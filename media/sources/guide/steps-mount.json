@@ -3797,8 +3797,8 @@
     ]
    },
    "check": {
-    "en": "Turn DEC by hand, half a turn one way, then the other. The knobs touch nothing: they pass about 3 mm from the case, and 2 mm from the printed ring SB-30.",
-    "fr": "Tournez l’axe DEC à la main, un demi-tour dans un sens, puis dans l’autre. Les molettes ne touchent rien : elles passent à environ 3 mm du boîtier, et à 2 mm de la bague imprimée SB-30."
+    "en": "Turn DEC by hand, half a turn one way, then the other. The knobs touch nothing: they pass about 3 mm from the case.",
+    "fr": "Tournez l’axe DEC à la main, un demi-tour dans un sens, puis dans l’autre. Les molettes ne touchent rien : elles passent à environ 3 mm du boîtier."
    },
    "screws": [
     {

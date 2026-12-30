@@ -31,7 +31,7 @@ def assembly(tmp):
     S['obs_tel']=dict(file=FOLDER+'Telescope and its equipment',label='Telescope and its equipment',note='Only to see the room needed. Turns in DEC with the saddle',parts=[['obs '+n,n,[at(0)]] for n in TEL],vis=[],sub=[])
     c=S['v_clamps_75']=copy.deepcopy(S['v_clamps']); c.update(file=FOLDER+'v2.1 - clamps, knobs and stops, open for 75 mm',label=c['label']+', open for 75 mm',note=f'As "v2.1 - clamps, knobs and stops", but the two clamps, their knobs and their springs are {OPEN} mm further out, for a bar of 75 mm')
     for k,_,X in c['parts']:
-        if k in ('A10','molette','c22'):
+        if k in ('A10','molette32','c22'):
             for M in X: M[1][3]=round(M[1][3]+OPEN,3)
     for q in L:
         if 'v_clamps' in q[1]: q[1]=['v_clamps_75' if k=='v_clamps' else k for k in q[1]]; q[2]+=', clamps open for a 75 mm bar'; del old[q[0]]; own=q
