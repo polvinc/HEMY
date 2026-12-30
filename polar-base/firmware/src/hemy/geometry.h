@@ -1,4 +1,4 @@
-// HEMY Polar Base Light: how far each motor turns for a given angle. Pure maths, tested on the PC.
+// HEMY Polar Base: how far each motor turns for a given angle. Pure maths, tested on the PC.
 //
 // Two scales are used everywhere:
 //  - RAW steps: what the motor makes. 3200 per motor turn (16 microsteps), 9600 per turn of the

@@ -97,14 +97,14 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 |---|---|---|---|
 | **1** | Hexagon screw M8 × 90, the azimuth screw | PL-H18 | 1 |
 | **2** | Azimuth wheel, 48 teeth | PL-H41 | 1 |
-| **3** | Needle bearing AXK0821 with three washers | PL-H36 | 1 |
-| **4** | Bush 8 × 10 × 5 | PL-H24 | 2 |
+| **3** | Needle bearing AXK0821 with two washers | PL-H36 | 1 |
+| **4** | Bush 8 × 10 × 8 | PL-H24 | 1 |
 | **5** | Thrust ball bearing F8-16M | PL-H30 | 1 |
 | **6** | Disc spring 16 × 8.2 × 0.9 | PL-H25 | 2 |
 | **7** | Self-locking nut M8 | PL-H31 | 1 |
 | **8** | Barrel nut M8, sawn | PL-H26 | 1 |
 
-1. From the head of the screw: wheel, hub toward the cheek, needle bearing, double washer on the wheel side, west cheek with its two loose bushes.
+1. From the head of the screw: wheel, hub toward the cheek, needle bearing between its two washers, west cheek with its loose bush.
 2. Inside: thrust bearing, two springs, small edges outward, lock nut. From the first touch, a quarter turn.
 3. Tighten the two set screws of the wheel.
 4. Then the barrel nut, long end down.

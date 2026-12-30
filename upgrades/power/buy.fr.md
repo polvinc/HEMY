@@ -48,8 +48,8 @@ Prix lu chez JLCCNC le 28 décembre 2026 : 49,82 EUR hors taxes. La pièce a un 
 Texte à coller tel quel, en anglais :
 
 ```text
-1 piece, never built before. Aluminium 6061-T6 only, not 7075 as in note 2.
-Please follow the two-page drawing, revision F, for the 21 threads (H2 to H6, H10), depths and tolerances: the STEP file shows threads as plain holes.
+1 piece, never built before. Aluminium 6061-T6 only, as in note 2.
+Please follow the two-page drawing, revision G, for the 21 threads (H2 to H6, H10), depths and tolerances: the STEP file shows threads as plain holes.
 After anodising: centre bore 45.1 mm +0.05/0, depth 11.5 +/-0.05 mm.
 Anodising, natural or black, 10 to 20 micrometres. Plug the threads. Mask the centre bore if needed.
 Right file: 48 979 mm3, nothing engraved, no hole in the sides.
@@ -135,7 +135,7 @@ Un magasin de modélisme a les connecteurs et le fil silicone, un magasin de pi�
 | 1 | Amass **XT60H-F**, femelle ([LCSC C30170202](https://www.lcsc.com/product-detail/C30170202.html)) | câble d'alimentation |
 | **1 paire, pas plus** | Amass **XT30U**, mâle et femelle (mâle [LCSC C99101](https://www.lcsc.com/product-detail/C99101.html), femelle [LCSC C99102](https://www.lcsc.com/product-detail/C99102.html)) | platine. Une paire en trop pourrait finir sur `INPUT`. LCSC en vend 5 : rangez les autres |
 | 2 paires | Amass **MR30-FB** et **MR30-M**, 3 contacts ([LCSC C99875](https://www.lcsc.com/product-detail/C99875.html), [LCSC C99873](https://www.lcsc.com/product-detail/C99873.html)) | `INPUT`. Une paire de rechange |
-| 1 | Fiche à 2 broches, 2,54 mm : mâle si `IN1` est une prise femelle | `IN1`. Pas avec la carte-fiche IN1 |
+| 1 | Fiche à 2 broches, 2,54 mm : mâle si `IN1` est une prise femelle (broches mâles : [LCSC C492401](https://www.lcsc.com/product-detail/C492401.html)) | `IN1`. Pas avec la carte-fiche IN1 |
 | 1,5 m de chaque | Fil silicone **14 AWG**, rouge et noir ([DigiKey FIT0583](https://www.digikey.fr/en/products/result?keywords=DFRobot%20silicone%20wire%2014AWG) : 2 paquets de 1 m rouge + 1 m noir) | câble d'alimentation |
 | 1 m de chaque | Fil silicone **16 AWG**, rouge et noir, 200 °C ([DigiKey FIT0584](https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253) : 1 m rouge + 1 m noir) | dans la monture |
 | 0,3 m de chaque | Fil silicone **18 AWG**, rouge et noir, 200 °C | vers `IN1`. Pas avec la carte-fiche IN1 |
@@ -150,14 +150,14 @@ Liens ouverts du 25 au 30 décembre 2026. Vérifiez le stock dans votre panier.
 
 ### Visserie
 
-Têtes bombées sans collerette (ISO 7380-1). Les références Bricovis sont celles de la [liste v2.1](../../hemy-v2.1/buy.fr.md).
+Têtes bombées sans collerette (ISO 7380-1). La plupart des références Bricovis sont celles de la [liste v2.1](../../hemy-v2.1/buy.fr.md).
 
 | Acheter | Quoi | Pour |
 |---|---|---|
 | 12 | Vis M3x30 à tête cylindrique, **classe 12.9** ([Bricovis `TCHC03/030A12NOPF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/030A12NOPF)) | bride. Les vôtres conviennent si chaque tête porte la marque 12.9 |
 | 4 | Vis M5x12 à tête bombée, **classe 8.8 ou plus** ([Bricovis `TBHC05/012NO`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-acier-10-9-noir-iso-7380-tbhcno/#TBHC05/012NO)) | plaque Vixen. Les vôtres conviennent si elles portent la marque 8.8 ou plus |
 | 6 et 2 | Vis fraisées M3x6 et M3x8 (Torx T10 : [Bricovis `TFX03/006A2ISO`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/006A2ISO), [Bricovis `TFX03/008A2`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2)) | tube passe-câble, couvercle de la prise |
-| 1 et 1 | Vis M3x20 à tête bombée, vis M2x12 à tête cylindrique | boîtier du fusible, charnière de son capot |
+| 1 et 1 | Vis M3x20 à tête bombée, vis M2x12 à tête cylindrique ([Bricovis `TBHC03/020A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/020A2), [Bricovis `TCHC02/012A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/012A2EF)) | boîtier du fusible, charnière de son capot |
 | 2 et 3 | Vis M3x4 à tête bombée, écrou M3 **carré** mince (DIN 562) ([Bricovis `TBHC03/004A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/004A2), [Bricovis `ECRCAR03/05/05A2`](https://www.bricovis.fr/produit-ecrou-carre-inox-a2-din-562-ecrcar562a2/#ECRCAR03/05/05A2)) | carte à fusibles |
 | 2 et 2 | Vis M3x8 à tête bombée, écrou M3 mince ([Bricovis `TBHC03/008A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2), [Bricovis `ECRHM03A2`](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2)) | écran des fils |
 | 1 et 1 | Vis M3x6 à tête bombée ([Bricovis `TBHC03/006A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2)), bride isolée pour câble de 5 mm | fil vers `IN1` |
@@ -167,12 +167,12 @@ Têtes bombées sans collerette (ISO 7380-1). Les références Bricovis sont cel
 
 | Acheter | Quoi |
 |---|---|
-| 8 et 4 | Colliers 2,5 × 100 mm ([Bricovis `COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO)) et 2,5 × 150 mm, rechanges compris |
+| 8 et 4 | Colliers 2,5 × 100 mm ([Bricovis `COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO)) et 2,5 × 150 mm (2,5 × 160 : [Bricovis `COLSER02.6/160NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.6/160NYLN)), rechanges compris |
 | 1 | Collier de 4 mm de large au plus, pour le câble d'alimentation (3,6 × 140 : [Bricovis `COLSER03.6/140NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/140NYLN)) |
 | 1 | Embase adhésive pour collier, 12 × 12 mm, seulement si le câble de l'antenne Wi-Fi est libre |
 | 2 | Colliers 3,6 × 300 mm, seulement si la nouvelle platine est déjà sur la monture (3,6 × 290 : [Bricovis `COLSER03.6/290NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/290NYLN)) |
 | 1, ou 2 avec le berceau PW-08 | Feuille isolante 0,25 mm, polycarbonate ou polyester, 45 × 40,5 mm ([PW-12](step/PW-12%20Insulating%20sheet.step?raw=true)). Avec le berceau PW-08, coupez la deuxième à 45 × 39,5 mm |
-| 0,1 m, ou 0,2 m avec la platine v2.0 | Gaine tressée, 6 mm |
+| 0,1 m, ou 0,2 m avec la platine v2.0 | Gaine tressée, 6 mm ([Go Tronic GAIT06](https://www.gotronic.fr/art-gaine-tressee-gait06-15337.htm)) |
 | 15 mm | Gaine souple, 3 à 3,5 mm intérieur, pour les fils du frein |
 | 2 pastilles | Mousse adhésive 1 mm, seulement avec le berceau PW-07 |
 | un peu | Ruban de 3 mm de large, blanc et jaune. Ruban polyimide. Double face mince. Gaine thermorétractable ([Go Tronic GT40N](https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm)). Frein-filet moyen ([Bricovis `LOC243/5ML`](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML)). Ficelle |

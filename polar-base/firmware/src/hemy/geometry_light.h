@@ -1,4 +1,4 @@
-// HEMY Polar Base Light: the numbers of this base, its rods and its limits.
+// HEMY Polar Base: the numbers of this base, its rods and its limits.
 // Pure maths, tested on the PC. Calculated, never tried on a base.
 //
 // The numbers come from polar-base/cad/params.py; tests/check_geometry.py compares them.

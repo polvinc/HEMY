@@ -134,7 +134,7 @@ It replaces PCB09 and lets both USB sockets work: see [its page](link-board.md),
 | 5 | Socket JST GH, 5 contacts, SM05B-GHS-TB (J2) | [C189896](https://www.lcsc.com/product-detail/C189896.html) |
 | 5 | Socket JST SH, 4 contacts, SM04B-SRSS-TB (J3, J4) | [C160404](https://www.lcsc.com/product-detail/C160404.html) |
 | 20 | Pin header 2 × 2, 2.54 mm, PZ254V-12-4P (J1) | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
-| 1 | Housing JST GHR-05V-S, and 5 wires 28 AWG already crimped for it | search for: JST GH pre-crimped wire |
+| 1 | Housing JST GHR-05V-S, and 5 wires 28 AWG already crimped for it | housing: [C160419](https://www.lcsc.com/product-detail/C160419.html). Wires: search for: JST GH pre-crimped wire |
 | 1 | "Qwiic" cable, 100 mm, one JST SH 4-pin plug or two | search for: Qwiic cable 100 mm |
 | 1 of each | Qwiic cables 300 mm and 200 mm, **two** plugs. With the Homing kit only | search for: Qwiic cable |
 
@@ -156,13 +156,13 @@ LCSC for the electronics. The rest comes from the shops where you bought the par
 
 ### Screws
 
-The references with a link are those of the [HEMY v2.1 list](../../hemy-v2.1/buy.md).
+Most of the Bricovis references are those of the [HEMY v2.1 list](../../hemy-v2.1/buy.md).
 
 | Buy | What | Use |
 |---|---|---|
 | 12 | Socket head M3x30, **class 12.9**: [`TCHC03/030A12NOPF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/030A12NOPF) | Saddle. Reuse yours if the heads are marked 12.9 |
-| 3 | Countersunk M3x8, ISO 10642 | Cable tube |
-| 2 | Button head M3x25, ISO 7380 | Drawer and lid |
+| 3 | Countersunk M3x8, ISO 10642: [`TFHC03/008A2EF`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-inox-a2-din-7991-tfhca2/#TFHC03/008A2EF) (DIN 7991) | Cable tube |
+| 2 | Button head M3x25, ISO 7380: [`TBHC03/025A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/025A2) | Drawer and lid |
 | 4 | Countersunk M5x16, ISO 10642, **steel 8.8 or higher**: [`TFHC05/016A10NOEF`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-acier-10-9-noir-din-7991-tfhca10noef/#TFHC05/016A10NOEF) (DIN 7991, class 10.9) | Stop plates |
 | 2 | M2x8 with nut, head of 4 mm at most: [`TCHC02/008A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/008A2EF), nut [`ECRHU02A2`](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) | Boards |
 | 2 | Screw for your telescope bar, standing out 3 to 8 mm | Stops |
@@ -175,15 +175,15 @@ The references with a link are those of the [HEMY v2.1 list](../../hemy-v2.1/buy
 |---|---|---|
 | 0.4 m of each | Silicone wire **16 AWG**, red and black, copper, 200 °C: DFRobot [`FIT0584`](https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253), 1 m of each | 12 V |
 | 0.6 m | Shielded USB 2.0 cable, **28AWG/1P + 28AWG/2C**, as soft as possible, 4.7 mm thick at most | USB |
-| 0.1 m | Braided sleeve, PET, 6 mm | 12 V wires |
+| 0.1 m | Braided sleeve, PET, 6 mm: [GAIT06](https://www.gotronic.fr/art-gaine-tressee-gait06-15337.htm) | 12 V wires |
 | 4 | Zip tie 3.6 × 300 mm, band 1.2 mm thick at most | USB cable |
 | 8 | Zip tie 2.5 × 100 mm: [`COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) (98 mm) | Drawer, motor cables |
-| 4 | Zip tie 2.5 × 150 mm, if the Power kit is already fitted | To tie its wires again |
+| 4 | Zip tie 2.5 × 150 mm, if the Power kit is already fitted: [`COLSER02.6/160NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.6/160NYLN) (160 mm) | To tie its wires again |
 | - | Polyimide tape, yellow tape 3 mm, heat-shrink ([set GT40N](https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm)), threadlocker ([Loctite 243](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/)), 0.5 mm card | - |
 
 **With the Power kit, no XT30:** the pair is in the list of that kit, female half on the fuse board, male half for the saddle. Never keep a spare XT30 near the mount: it must never go on `INPUT`.
 
-**Without the Power kit, add:** 1 pair of XT30U connectors, 1 in-line holder for F1, 10 mm thick at most, 1 fuse of 5 A with its holder for the supply cable, 1 plug with 2 pins, 2.54 mm pitch, for `IN1`, 18 AWG wire, red and black, 15 mm of soft sleeve, 3 to 3.5 mm inside, for the brake wires.
+**Without the Power kit, add:** 1 pair of XT30U connectors ([LCSC C99101](https://www.lcsc.com/product-detail/C99101.html), [LCSC C99102](https://www.lcsc.com/product-detail/C99102.html)), 1 in-line holder for F1, 10 mm thick at most, 1 fuse of 5 A ([LCSC C151093](https://www.lcsc.com/product-detail/C151093.html)) with its holder for the supply cable, 1 plug with 2 pins, 2.54 mm pitch (male pins: [LCSC C492401](https://www.lcsc.com/product-detail/C492401.html)), for `IN1`, 18 AWG wire, red and black, 15 mm of soft sleeve, 3 to 3.5 mm inside, for the brake wires.
 
 ## When the parts arrive
 

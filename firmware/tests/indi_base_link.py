@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional: HEMY v2.1 as KStars sees it. One simulated mount with HEMY_V21, the simulated Polar Base Light behind it,
+"""Optional: HEMY v2.1 as KStars sees it. One simulated mount with HEMY_V21, the simulated Polar Base behind it,
 and the two real INDI drivers on the two serial ports of the mount. Not part of run_tests.py, because it needs a copy of INDI.
 
   indi_base_link.py FOLDER          FOLDER holds indiserver, indi_lx200_OnStep and indi_oapa
@@ -21,7 +21,7 @@ def free():
     s.close()
     return p
 class Base:
-    """the simulated Polar Base Light, on the wire that comes out of the mount"""
+    """the simulated Polar Base, on the wire that comes out of the mount"""
     def __init__(self, m):
         tcp, control = free(), free()
         self.p = subprocess.Popen([BASE_SIM, str(tcp), str(control), "known", "link", str(m.port["Serial7"])], stdout=subprocess.PIPE, text=True)

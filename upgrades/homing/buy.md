@@ -82,7 +82,7 @@ Please confirm the direction of U1, U2 and D1 with me before the assembly.
 
 ## 3. Small parts
 
-Two spare ties of each size are counted, no spare screw: take a few more. The references with a link are those of the [HEMY v2.1 list](../../hemy-v2.1/buy.md).
+Two spare ties of each size are counted, no spare screw: take a few more. Most of the references with a link are those of the [HEMY v2.1 list](../../hemy-v2.1/buy.md).
 
 | Buy | What | Use |
 |---|---|---|
@@ -90,11 +90,11 @@ Two spare ties of each size are counted, no spare screw: take a few more. The re
 | 4 | Nut M2: [`ECRHU02A2`](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) | Clamps |
 | 4 | Socket head screw M2x5: [`TCHC02/005A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) | Boards |
 | 2 | Cable with a **JST SH 4-pin plug**, 1.0 mm pitch, 300 mm or more: search for "Qwiic" or "STEMMA QT" | From the sensors to the main board |
-| 4 | Zip tie 2.5 × 150 mm | In place of those that you cut |
+| 4 | Zip tie 2.5 × 150 mm: [`COLSER02.6/160NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.6/160NYLN) (160 mm) | In place of those that you cut |
 | 6 | Zip tie 2.5 × 100 mm: [`COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) (98 mm) | The same |
-| 4 | Zip tie 3.6 × 300 mm | The same |
+| 4 | Zip tie 3.6 × 300 mm: [`COLSER03.6/290NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/290NYLN) (290 mm) | The same |
 | 10 cm | Polyimide tape ("Kapton"), 10 mm wide | Sensor cables |
-| 1 | Thick cyanoacrylate glue, or epoxy | Nuts, then flags |
+| 1 | Thick cyanoacrylate glue, or epoxy: [`LOC454/5G`](https://www.bricovis.fr/produit-adhesif-multi-usage-loctite-454-5g-loc4545g/#LOC454/5G) | Nuts, then flags |
 | a little | Heat-shrink tubing, 1 mm | Cables |
 
 With the optional [link board](../saddle/link-board.md) of the Saddle kit, the sensors get plugs, and only four wires are soldered to the main board. Take the cables of [its list](../saddle/buy.md#option-link-board) instead.

@@ -21,7 +21,7 @@ static const u64 TPS = 24000000ULL;            // ticks per virtual second (Teen
 
 // ---- options ------------------------------------------------------------------------------------------------------------
 static struct {
-  int tcp[10] = {9999, 0, 0, 0, 9998, 0, 0, 0, 0, 0};   // index = Serial number: 0 USB, 1 remote, 2 GPS, 4 Wi-Fi module, 7 Polar Base Light, 9 second USB port
+  int tcp[10] = {9999, 0, 0, 0, 9998, 0, 0, 0, 0, 0};   // index = Serial number: 0 USB, 1 remote, 2 GPS, 4 Wi-Fi module, 7 Polar Base, 9 second USB port
   const char *pty[10] = {};
   int ctl = 9990; double speed = 1; bool realBoot = false, baud = false, homeSensors = false, gps = false, i2cTime = true;
   double lat = 0, lon = 0, elev = 0; bool gpsFix = true; int gpsBuffer = 0; int faultFrom = -1, faultTo = -1, faultCount = 0; const char *nv = nullptr, *log = nullptr; double utc = 0;
@@ -112,7 +112,7 @@ void digitalWrite(uint8_t p, uint8_t v) {
 int digitalRead(uint8_t p) {
   if (p >= 64) return 0;
   if (pinForce[p]) return pinForce[p] - 1;
-  const bool link = opt.tcp[7];    // the link of the Polar Base Light takes the pins 2 and 33: the sensors are then on 30 and 31
+  const bool link = opt.tcp[7];    // the link of the Polar Base takes the pins 2 and 33: the sensors are then on 30 and 31
   if (opt.homeSensors) { const bool ra = axDeg(0) >= 0, dec = axDeg(1) < 0; if (p == (link ? 30 : 2)) return sensorsSwapped ? dec : ra; if (p == (link ? 31 : 33)) return sensorsSwapped ? ra : dec; }   // Homing kit: the polarity that Config.h expects, not a proof of the wiring
   return pinVal[p];
 }
@@ -160,7 +160,7 @@ SimSerial Serial(0), Serial1(1), Serial2(2), Serial3(3), Serial4(4), Serial5(5),
 static double vsec() { return (double)simNow/TPS; }
 static void logLine(int id, char d, std::string &s) { if (logf_ && !s.empty()) { fprintf(logf_, "%10.4f S%d%c %s\n", vsec(), id, d, s.c_str()); fflush(logf_); } s.clear(); }
 static bool paced(int id) { return opt.baud && id != 0; }                                  // USB has no baud rate
-// The link of the Polar Base Light (HEMY_BASE_LINK). Its wires end on H1: pin 2 receives, pin 33 sends, always at the true speed.
+// The link of the Polar Base (HEMY_BASE_LINK). Its wires end on H1: pin 2 receives, pin 33 sends, always at the true speed.
 static int linkRx = -1, linkTx = -1; static long linkWaits = 0;
 // The second USB port, as in usb_serial2.c: what nobody reads fills four transfers, and comes out when a program opens the port later.
 // A write waits 0.12 s when all four are full
@@ -305,7 +305,7 @@ int main(int argc, char **argv) {
     else if (a == "--utc") opt.utc = atof(val());
     else if (a == "--gps") { opt.gps = true; sscanf(val(), "%lf,%lf,%lf", &opt.lat, &opt.lon, &opt.elev); }
     else { fprintf(stderr, "options: --usb PORT(9999) --usb-pty LINK --wifi PORT(9998) --remote PORT --ctl PORT(9990) --nv FILE --log FILE|- --speed N --gps LAT,LON[,ELEV] --utc UNIXTIME\n"
-                           "         --usb2 PORT, --usb2-pty LINK, --base PORT (HEMY_BASE_LINK: second USB port, wire to the Polar Base Light. The home sensors are then on pins 30 and 31)\n"
+                           "         --usb2 PORT, --usb2-pty LINK, --base PORT (HEMY_BASE_LINK: second USB port, wire to the Polar Base. The home sensors are then on pins 30 and 31)\n"
                            "         --baud (UART speed on --wifi/--remote) --real-boot --home-sensors --mech DEG1,DEG2 --no-i2c-time --gps-nofix --gps-buffer BYTES\n"
                            "         --nv-fault FROM,TO,COUNT (the next COUNT reads of these FRAM bytes fail, -1 = all)\n"
                            "         --i2c-down FROM,TO,US (ms after the start; each transfer fails after US microseconds) --corrupt N (one wrong bit in each of the next N good reads)      port 0 = off, -1 = any free port\n"); return 2; }

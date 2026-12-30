@@ -53,7 +53,7 @@
    "Prévoyez deux nuits d’attente : pour la pâte à joint après l’étape 17, pour le silicone à l’étape 29.",
    "L’alimentation 12 V reste débranchée, sauf quand un essai la demande.",
    "AD est l’ascension droite (RA en anglais, le nom gravé et imprimé), DEC la déclinaison.",
-   "Home est la position de départ : platine et télescope vers le pôle, fils au repos.",
+   "La position de départ (Home) : platine et télescope vers le pôle, fils au repos.",
    "Les portes : -Y est du côté du moteur AD, +Y du côté du frein. L’avant est le côté de la platine, l’arrière la plaque rouge, le pied le côté de la bride."
   ]
  },
@@ -153,8 +153,8 @@
     "caliper"
    ],
    "check": {
-    "en": "The teeth run true within 0.2 mm; aim for 0.1. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.8: stop, ask us.",
-    "fr": "Les dents tournent rond à 0,2 mm près ; visez 0,1. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,8 : arrêtez, demandez-nous."
+    "en": "The teeth run true within 0.2 mm; aim for 0.1. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.7: stop, ask us.",
+    "fr": "Les dents tournent rond à 0,2 mm près ; visez 0,1. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,7 : arrêtez, demandez-nous."
    },
    "warn": {
     "en": "Never touch the four recessed screws of the output ring: they hold the reducer closed.",
@@ -242,7 +242,7 @@
      "Only then, take two body screws out: beside the middle rear hole, and on the side -Y."
     ],
     "fr": [
-     "Fermez les deux trous de purge, par l’extérieur : une M6x8 dans chacun, sur sa rondelle étanche.",
+     "Fermez les deux trous d’écoulement, par l’extérieur : une M6x8 dans chacun, sur sa rondelle étanche.",
      "Centrez le réducteur dans la plaque avec une bande de papier, ses quatre vis du corps (côté poulie) comme sur l’image.",
      "Sept M3x30 par l’extérieur, rondelle et écrou dedans. Les trois trous taraudés restent vides.",
      "Ensuite seulement, retirez deux vis du corps : à côté du trou du milieu arrière, et côté -Y."
@@ -253,8 +253,7 @@
      "en": "M3x30 button head",
      "fr": "M3x30 tête bombée",
      "qty": 7,
-     "torque": "by hand",
-     "torque_fr": "à la main",
+     "torque": "0.6 N·m",
      "thread": "sealant under the head",
      "thread_fr": "pâte à joint sous la tête"
     },
@@ -566,12 +565,14 @@
     "en": [
      "On the bench: three spacers on the support, screws from below. Bearing in its pocket.",
      "Try the brake unit on it: the shaft ends just inside the support and turns freely. Tighten the pulley on the flat.",
-     "Set the support alone on the reducer. Two M3x35 cut to 32 mm, heads inside, go into the thread of SB-01."
+     "Set the support alone on the reducer. Two M3x35 cut to 32 mm, heads inside, go into the thread of SB-01.",
+     "From outside, fill the small hollow over each of the two tips with sealant."
     ],
     "fr": [
      "Sur l’établi : trois entretoises sur le support, vis par dessous. Roulement dans son logement.",
      "Essayez le bloc frein dessus : l’arbre s’arrête juste dans le support et tourne librement. Serrez la poulie sur le méplat.",
-     "Posez le support seul sur le réducteur. Deux M3x35 coupées à 32 mm, têtes dedans, dans le taraudage de SB-01."
+     "Posez le support seul sur le réducteur. Deux M3x35 coupées à 32 mm, têtes dedans, dans le taraudage de SB-01.",
+     "Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus de chacun des deux bouts."
     ]
    },
    "screws": [
@@ -596,14 +597,15 @@
      "fr": "M3x35 coupée à 32 mm",
      "qty": 2,
      "torque": "0.8 N·m",
-     "thread": "medium threadlocker, sealant on the tip",
-     "thread_fr": "frein-filet moyen, pâte à joint au bout"
+     "thread": "medium threadlocker",
+     "thread_fr": "frein-filet moyen"
     }
    ],
    "tools": [
     "hex 2.5",
     "hex 2",
-    "hex 1.5"
+    "hex 1.5",
+    "spanner 5"
    ],
    "check": {
     "en": "The tips stay 0.5 mm under the outside face of SB-01.",
@@ -815,13 +817,15 @@
      "Motor on the reducer, belt round the large pulley. Two M3x16, each on a washer S02 (not drawn), cut screw, not tight.",
      "Belt round the brake pulley, brake closed on its spacers, three M3x10.",
      "Set the motor pulley to the height of the two others. Tighten it.",
-     "Swing the motor outwards until the belt is straight. Tighten its screws. Two long ties, loose, round it."
+     "Swing the motor outwards until the belt is straight. Tighten its screws. Two long ties, loose, round it.",
+     "From outside, fill the small hollow over the tip of the cut screw with sealant."
     ],
     "fr": [
      "Moteur sur le réducteur, courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), vis coupée, sans serrer.",
      "Courroie sur la poulie du frein, frein fermé sur ses entretoises : trois M3x10.",
      "Réglez la poulie du moteur à la hauteur des deux autres. Bloquez-la.",
-     "Écartez le moteur jusqu’à ce que la courroie soit droite. Serrez ses vis. Deux longs colliers, lâches, autour."
+     "Écartez le moteur jusqu’à ce que la courroie soit droite. Serrez ses vis. Deux longs colliers, lâches, autour.",
+     "Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus du bout de la vis coupée."
     ]
    },
    "screws": [
@@ -844,8 +848,8 @@
      "fr": "M3x35 coupée de l’étape 6",
      "qty": 1,
      "torque": "0.8 N·m",
-     "thread": "medium threadlocker, sealant on the tip",
-     "thread_fr": "frein-filet moyen, pâte à joint au bout"
+     "thread": "medium threadlocker",
+     "thread_fr": "frein-filet moyen"
     },
     {
      "en": "set screw of the motor pulley, one on the flat",
@@ -1017,8 +1021,7 @@
      "en": "M3x30 button head",
      "fr": "M3x30 tête bombée",
      "qty": 9,
-     "torque": "by hand",
-     "torque_fr": "à la main",
+     "torque": "0.6 N·m",
      "thread": "sealant under the head",
      "thread_fr": "pâte à joint sous la tête"
     }
@@ -1167,13 +1170,15 @@
      "Motor prepared as in step 6, cut screw included, 166 mm belt. Its cable leaves toward the RA motor.",
      "Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the cut screw into the plate: not tight.",
      "Line up the pulleys, swing the motor outwards, tighten its three screws.",
-     "Polyimide tape on the motor face, where the sensor comes."
+     "Polyimide tape on the motor face, where the sensor comes.",
+     "From outside, fill the small hollow over the tip of the cut screw with sealant."
     ],
     "fr": [
      "Moteur préparé comme à l’étape 6, vis coupée comprise, courroie de 166 mm. Son câble part vers le moteur AD.",
      "Courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la vis coupée dans la plaque : sans serrer.",
      "Alignez les poulies, écartez le moteur, serrez ses trois vis.",
-     "Ruban polyimide sur la face du moteur, là où vient le capteur."
+     "Ruban polyimide sur la face du moteur, là où vient le capteur.",
+     "Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus du bout de la vis coupée."
     ]
    },
    "screws": [
@@ -1196,8 +1201,8 @@
      "fr": "M3x35 coupée à 32 mm",
      "qty": 1,
      "torque": "0.8 N·m",
-     "thread": "medium threadlocker, sealant on the tip",
-     "thread_fr": "frein-filet moyen, pâte à joint au bout"
+     "thread": "medium threadlocker",
+     "thread_fr": "frein-filet moyen"
     },
     {
      "en": "set screw of the motor pulley, one on the flat",
@@ -1223,7 +1228,7 @@
    "chapter": "B",
    "title": {
     "en": "Home sensor of DEC",
-    "fr": "Capteur home DEC"
+    "fr": "Capteur de départ DEC"
    },
    "group": "DEC module",
    "new": [
@@ -1736,7 +1741,7 @@
    "alone": true,
    "do": {
     "en": [
-     "Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp. Plug the antenna in.",
+     "Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.",
      "Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.",
      "Board on its posts: two spacers at the top. Press the Teensy down: the M3x5 below holds it and the board. Ribbon under the edge of the board, then into H2."
     ],
@@ -1853,7 +1858,7 @@
      ]
     },
     {
-     "name": "SB Screw M3x10 (×2) - GPS bracket",
+     "name": "S17 Button head screw M3x6 - GPS bracket (×2)",
      "qty": 1,
      "only": [
       1
@@ -1931,7 +1936,7 @@
      "Poignée : deux M4x12 par l’intérieur, une rondelle d’étanchéité sous chaque tête.",
      "Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x6 avant seulement, sans rondelle ; celle de l’arrière attend la carte de liaison. Essayez d’abord la vis à la main : si elle bute trop tôt, avant que sa tête serre le support, ajoutez une rondelle S02.",
      "Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x8 avec rondelle, en croix, jusqu’au contact.",
-     "Collez la feuille isolante sous le support."
+     "Collez le film isolant sous le support."
     ]
    },
    "screws": [
@@ -2010,7 +2015,7 @@
      "apart": 62
     },
     {
-     "name": "SB Screw M3x10 (×2) - GPS bracket",
+     "name": "S17 Button head screw M3x6 - GPS bracket (×2)",
      "qty": 1,
      "only": [
       0
@@ -2510,7 +2515,7 @@
      "Twelve M3x30, crosswise. Paint marks."
     ],
     "fr": [
-     "Cache SB-19, drains vers la plaque arrière, quatre M3x6.",
+     "Cache SB-19, trous d’écoulement vers la plaque arrière, quatre M3x6.",
      "Lèvre du V-ring graissée, film de pâte à joint sur la face d’appui en métal. Prise et fils par l’arbre.",
      "Quatre positions possibles, une seule bonne : ouverture de la XT60 vers la plaque arrière, boîtier SB-13 côté +Y. Des taraudages libres derrière les 12 trous.",
      "Douze M3x30, en croix. Repères de peinture."
@@ -2627,7 +2632,7 @@
     ],
     "fr": [
      "Les 13 vis de l’anneau sont-elles resserrées ? La platine en cache trois.",
-     "Cache SB-19, drains vers le pied, quatre M3x6.",
+     "Cache SB-19, trous d’écoulement vers le pied, quatre M3x6.",
      "V-ring sur la portée de la platine, lèvre vers le corps, graissée. Film de pâte à joint sur la face d’appui en métal.",
      "Rainure parallèle à l’axe AD, logement du tiroir côté -Y. Douze M3x25, en croix. Peinture."
     ]
@@ -2853,7 +2858,7 @@
     "fr": [
      "À blanc : câble USB, puis SADDLE par l’arbre, tube et tiroir en place. Essai au carton, comme à l’étape 20.",
      "Soulevez un peu. Cordon de silicone neutre de 2 mm sur le réducteur, à 20 mm de l’axe, jamais plus près. Graisse sous le pied du tube.",
-     "Reposez. Le capot SB-23 et trois M3x10 tiennent le tube."
+     "Reposez. Le cache SB-23 et trois M3x10 tiennent le tube."
     ]
    },
    "screws": [
@@ -2885,7 +2890,7 @@
    "chapter": "E",
    "title": {
     "en": "Home flags",
-    "fr": "Drapeaux home"
+    "fr": "Drapeaux des capteurs de départ"
    },
    "group": "mount",
    "new": [
@@ -2986,7 +2991,7 @@
    "chapter": "E",
    "title": {
     "en": "RA home sensor, then set both",
-    "fr": "Capteur home AD, puis réglage des deux"
+    "fr": "Capteur de départ AD, puis réglage des deux"
    },
    "group": "mount",
    "new": [
@@ -3122,7 +3127,7 @@
      "Carte sur son support, tout doucement. Fil branché, repéré AD, sous le moteur DEC jusqu’à la porte -Y.",
      "Par la porte +Y, glissez le support à 3 mm à côté de l’entretoise du frein côté platine, puis de côté dessus.",
      "Barrette HM-05 en face, deux M2x10.",
-     "Réglez les deux capteurs aux cales HM-06, serrez. Ramenez les axes en position home."
+     "Réglez les deux capteurs aux cales HM-06, serrez. Ramenez les axes en position de départ."
     ]
    },
    "screws": [
@@ -3274,7 +3279,7 @@
      "Lay the USB cable without pulling, mark it, cut it. Strip 16 mm, crimp its five contacts: into J4. One small tie beside it."
     ],
     "fr": [
-     "Les deux axes en position home. Boîtier rouge sur la paire fine, contact 1 = noir, 2 = rouge : dans J7.",
+     "Les deux axes en position de départ. Boîtier rouge sur la paire fine, contact 1 = noir, 2 = rouge : dans J7.",
      "Coupez les deux fils de données, prise blanche : dans J5. Branchez la prise du frein.",
      "Posez le câble USB sans tirer, repérez, coupez. Dénudez 16 mm, sertissez les cinq contacts : dans J4. Un petit collier à côté."
     ]
@@ -3359,12 +3364,12 @@
      "Turn each axis by about 20° on each side of home, and [send](../firmware/settings.md#send-a-command) `:hD#` each time."
     ],
     "fr": [
-     "Alimentation débranchée. Tournez chaque axe par sa **grande poulie** : AD 29 tours de chaque côté de la position home, DEC 25, jamais plus. AD résiste : son frein glisse, c’est normal. Aucun fil ne touche courroie ni drapeau. Ramenez ensuite les deux en position home.",
+     "Alimentation débranchée. Tournez chaque axe par sa **grande poulie** : AD 29 tours de chaque côté de la position de départ, DEC 25, jamais plus. AD résiste : son frein glisse, c’est normal. Aucun fil ne touche courroie ni drapeau. Ramenez ensuite les deux en position de départ.",
      "D’abord les [contrôles au multimètre](wiring.fr.md#contrôles-au-multimètre). Puis, sans fusibles, 13 V limités à 0,5 A sur la XT60 : moins de 5 mA. Débranchez avant de poser un fusible.",
      "F2 (5 A), bouton : la carte démarre. Chargez maintenant son [programme](../firmware/README.fr.md), câble USB sur la platine. F1 (10 A) : contrôlez + et - aux prises de la platine.",
      "Limite à 5 A. [Page web](../firmware/README.fr.md#la-page-web) : envoyez la date, l’heure et le lieu, touchez **La monture est au départ** (Home (Reset)), lancez le suivi. Avant cela, rien ne bouge.",
      "Bougez chaque axe lentement, l’un après l’autre. Bon sens ? [Comment le voir](../firmware/settings.md#home-position-and-direction-of-the-axes) (en anglais). Mauvais sens : `AXIS1_REVERSE` (AD) ou `AXIS2_REVERSE` (DEC) sur `ON`, puis chargez de nouveau le programme. Faites-le avant le premier **Chercher le départ** (Find Home).",
-     "Tournez chaque axe d’environ 20° de chaque côté de la position home, et [envoyez](../firmware/settings.md#send-a-command) `:hD#` à chaque fois."
+     "Tournez chaque axe d’environ 20° de chaque côté de la position de départ, et [envoyez](../firmware/settings.md#send-a-command) `:hD#` à chaque fois."
     ]
    },
    "screws": [],
@@ -3374,7 +3379,7 @@
    ],
    "check": {
     "en": "You hear the brake open before RA moves. The answer to `:hD#` is two figures, RA first: only the figure of the axis that crosses home changes.",
-    "fr": "On entend le frein s’ouvrir avant que AD ne bouge. La réponse à `:hD#` a deux chiffres, AD d’abord : seul change le chiffre de l’axe qui passe par la position home."
+    "fr": "On entend le frein s’ouvrir avant que AD ne bouge. La réponse à `:hD#` a deux chiffres, AD d’abord : seul change le chiffre de l’axe qui passe par la position de départ."
    },
    "warn": {
     "en": "11 to 15 V only, + on the square end. The supply cable has its own 15 A fuse near the battery: never without it.",
@@ -3456,16 +3461,16 @@
      "Next day: cap back on, then the lid and two M3x25."
     ],
     "fr": [
-     "Alimentation débranchée, les deux axes en position home, fils au repos. Retirez de nouveau le capot SB-23.",
+     "Alimentation débranchée, les deux axes en position de départ, fils au repos. Retirez de nouveau le cache SB-23.",
      "DEC : mousse fendue autour des câbles, puis silicone neutre, en retrait du bord du tube. AD : silicone par dessous, par le trou du boîtier SB-13.",
      "Une nuit, portes ouvertes.",
-     "Le lendemain : remettez le capot, puis le couvercle et deux M3x25."
+     "Le lendemain : remettez le cache, puis le couvercle et deux M3x25."
     ]
    },
    "screws": [
     {
      "en": "M3x10 countersunk, cap SB-23",
-     "fr": "M3x10 tête fraisée, capot SB-23",
+     "fr": "M3x10 tête fraisée, cache SB-23",
      "qty": 3,
      "torque": "0.3 N·m",
      "thread": "dry",
@@ -3788,7 +3793,7 @@
     "fr": [
      "Rondelle en laiton S22 (pas dessinée) sur la vis de la molette, puis la mâchoire, puis le ressort. Mors vers la rainure.",
      "Vissez les molettes à la main, jamais à l’outil.",
-     "Barre Losmandy seulement : les deux butées, quatre M5x16."
+     "Barre Losmandy seulement : les deux plaques d’arrêt, quatre M5x16."
     ]
    },
    "screws": [

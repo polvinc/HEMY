@@ -12,7 +12,7 @@
 
 - **Read all the steps once.**
 - **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
-- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board in step 28, as soon as F2 is in.
+- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. `DC1` and `B1` stay empty on v2.1: the GPS gives the time. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board in step 28, as soon as F2 is in.
 - **How to solder and fit:** [main board](../hemy-v2.0/wiring.md#fit-the-modules), [fuse board](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [boards of the saddle](../upgrades/saddle/boards/README.md), [link board](boards/linkboard/README.md#solder). The first three notes were written for v2.0 and its kits. **On v2.1:** JP1 of the USB board stays open, tails of the fuse board 1.7 mm (step 11), wires to J7 22 AWG, Wi-Fi module on its ribbon.
 - **Three traps:** the memory U11 needs its drop of solder; a motor driver turned round is destroyed; the Pololu module of the fuse board, turned round, protects nothing.
 - **Link board:** solder J1, J2, J3 and K1 only after step 13, with the main board on its plate.
@@ -59,7 +59,7 @@
 
 *Tools: hex 1.5, ball end, caliper.*
 
-**Check:** The teeth run true within 0.2 mm; aim for 0.1. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.8: stop, ask us.
+**Check:** The teeth run true within 0.2 mm; aim for 0.1. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.7: stop, ask us.
 
 > [!WARNING]
 > Never touch the four recessed screws of the output ring: they hold the reducer closed.
@@ -81,7 +81,7 @@
 3. Seven M3x30 from outside, washer and nut inside. The three tapped holes stay empty.
 4. Only then, take two body screws out: beside the middle rear hole, and on the side -Y.
 
-*Screws: 7 × M3x30 button head: by hand, sealant under the head; 2 × M6x8 button head: by hand, until the rubber of the washer is pressed.*
+*Screws: 7 × M3x30 button head: 0.6 N·m, sealant under the head; 2 × M6x8 button head: by hand, until the rubber of the washer is pressed.*
 
 *Tools: hex 2, hex 4, spanner 5.5.*
 
@@ -152,10 +152,11 @@
 1. On the bench: three spacers on the support, screws from below. Bearing in its pocket.
 2. Try the brake unit on it: the shaft ends just inside the support and turns freely. Tighten the pulley on the flat.
 3. Set the support alone on the reducer. Two M3x35 cut to 32 mm, heads inside, go into the thread of SB-01.
+4. From outside, fill the small hollow over each of the two tips with sealant.
 
-*Screws: 3 × M3x10 socket head: by hand; 2 × set screw of the 16-tooth pulley, one on the flat: by hand, medium threadlocker; 2 × M3x35 cut to 32 mm: 0.8 N·m, medium threadlocker, sealant on the tip.*
+*Screws: 3 × M3x10 socket head: by hand; 2 × set screw of the 16-tooth pulley, one on the flat: by hand, medium threadlocker; 2 × M3x35 cut to 32 mm: 0.8 N·m, medium threadlocker.*
 
-*Tools: hex 2.5, hex 2, hex 1.5.*
+*Tools: hex 2.5, hex 2, hex 1.5, spanner 5.*
 
 **Check:** The tips stay 0.5 mm under the outside face of SB-01.
 
@@ -202,8 +203,9 @@
 2. Belt round the brake pulley, brake closed on its spacers, three M3x10.
 3. Set the motor pulley to the height of the two others. Tighten it.
 4. Swing the motor outwards until the belt is straight. Tighten its screws. Two long ties, loose, round it.
+5. From outside, fill the small hollow over the tip of the cut screw with sealant.
 
-*Screws: 2 × M3x16 button head, with washer: by hand; 3 × M3x10 socket head: by hand; 1 × cut M3x35 of step 6: 0.8 N·m, medium threadlocker, sealant on the tip; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
+*Screws: 2 × M3x16 button head, with washer: by hand; 3 × M3x10 socket head: by hand; 1 × cut M3x35 of step 6: 0.8 N·m, medium threadlocker; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
 
 *Tools: hex 2, short arm, hex 2.5, hex 1.5, two ties 3.6 x 290.*
 
@@ -235,7 +237,7 @@
 3. Nine M3x30 from outside, washer and nut inside. The tapped hole, middle of the top, stays empty.
 4. Only then, take two body screws out: beside the empty hole, and on the side +Y.
 
-*Screws: 3 × M3x4 set screw, flat point: four turns; 9 × M3x30 button head: by hand, sealant under the head.*
+*Screws: 3 × M3x4 set screw, flat point: four turns; 9 × M3x30 button head: 0.6 N·m, sealant under the head.*
 
 *Tools: hex 1.5, ball end, hex 2, spanner 5.5, caliper.*
 
@@ -263,8 +265,9 @@
 2. Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the cut screw into the plate: not tight.
 3. Line up the pulleys, swing the motor outwards, tighten its three screws.
 4. Polyimide tape on the motor face, where the sensor comes.
+5. From outside, fill the small hollow over the tip of the cut screw with sealant.
 
-*Screws: 3 × M3x12 button head: by hand; 2 × M3x16 button head, with washer: by hand; 1 × M3x35 cut to 32 mm: 0.8 N·m, medium threadlocker, sealant on the tip; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
+*Screws: 3 × M3x12 button head: by hand; 2 × M3x16 button head, with washer: by hand; 1 × M3x35 cut to 32 mm: 0.8 N·m, medium threadlocker; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
 
 *Tools: hex 2, short arm, hex 1.5.*
 
@@ -371,7 +374,7 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | **10** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
 | **11** | Cable of the brake (2 yellow wires, in-line plug) |  | 1 |
 
-1. Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp. Plug the antenna in.
+1. Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.
 2. Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.
 3. Board on its posts: two spacers at the top. Press the Teensy down: the M3x5 below holds it and the board. Ribbon under the edge of the board, then into H2.
 

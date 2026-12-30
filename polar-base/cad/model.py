@@ -467,8 +467,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     xo, xi, hx, Y, Z = -p.X_OUT, -p.X_CHEEK, -(p.X_OUT + p.X_CHEEK) / 2, p.Y_AZ, p.Z_AZ
     lean = p.az_screw(az)[4]
     sl = math.sin(math.radians(abs(lean)))
-    for i in (0, 1):                          # loose in the hole: the two bearings keep them in
-        turn(ring_x(10.0, 8.2, xo + 5.0 * i, xo + 5.0 * i + 5.0, Y, Z), PT, f"PL-H24 Bush SF-1 8 x 10 x 5 cheek {i + 1}")
+    turn(ring_x(10.0, 8.2, hx - 4.0, hx + 4.0, Y, Z), PT, "PL-H24 Bush SF-1 8 x 10 x 8 cheek")      # loose in the hole, 1 mm below each face: the two bearings keep it in
     turn(ring_x(p.AXK8[1], 8.2, xo - p.AXK8[2], xo, Y, Z), OR, "PL-H36 Needle bearing AXK0821")
     turn(ring_x(p.F816[1], 8.2, xi, xi + p.F816[2], Y, Z), OR, "PL-H30 Thrust bearing F8-16M")
     on = bd.Pos(hx, Y, Z) * bd.Rot(0, 0, lean) * bd.Pos(-hx, -Y, -Z)

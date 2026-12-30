@@ -12,11 +12,11 @@ First the base by hand, then [what the motors add](#what-the-motors-add).
 | 2 | DigiKey | switch, cable | - | [2 lines](#digikey), 8 EUR |
 | 3 | LCSC, of the JLC group | small plugs | - | [4 lines](#lcsc), 4 USD |
 | 4 | Bricovis | screws, threaded rod, springs, washers | [23 lines](#bricovis), 33 EUR | [11 lines](#bricovis-motors), 12 EUR |
-| 5 | 123roulement | bearings, bushes | [9 lines](#123roulement), 53 EUR | - |
+| 5 | 123roulement | bearings, bushes | [9 lines](#123roulement), 38 EUR | - |
 | 6 | A shop near you | baking sheet, grease, taps | [4 lines](#a-shop-near-you) | [3 lines](#a-shop-near-you-motors) |
 | 7, last | JLCCNC and JLC3DP | metal and printed parts | [7 in metal](#jlc-last-metal-and-prints), 176 EUR, 3 printed | [2 in metal](#jlc-motors), 4 printed, not priced |
 
-**About 271 EUR by hand, 67 more with the motors, plus two metal plates and four prints not priced** (1 USD counted as 1 EUR). Shipping, duty, VAT at DigiKey, LCSC and JLC, and lines without a price come on top. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods in a parcel of up to 150 EUR (read on 26 December 2026). Above: ordinary duties plus 2 EUR.
+**About 255 EUR by hand, 67 more with the motors, plus two metal plates and four prints not priced** (1 USD counted as 1 EUR). Shipping, duty, VAT at DigiKey, LCSC and JLC, and lines without a price come on top. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods in a parcel of up to 150 EUR (read on 26 December 2026). Above: ordinary duties plus 2 EUR.
 
 **Prices read on 29 December 2026;** another date stands beside its price. "From": lowest price of the listing. "About": seen in a search result. [List for a spreadsheet](downloads/HEMY-Polar-Base_4-shopping-list.csv?raw=true).
 
@@ -99,12 +99,12 @@ First the base by hand, then [what the motors add](#what-the-motors-add).
 | PL-H15 | 2 | 2 | Needle bearing 6 × 19 × 2 | **AXK0619** | 2.86 EUR (30 Dec) | [AXK0619](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0619) |
 | PL-H15 | 4 | 4 | Its washers, 1 thick | **AS0619** | 1.02 EUR (30 Dec) | [AS0619](https://www.123roulement.com/accessoire/rondelle/rondelle-butee/as0619) |
 | PL-H36 | 1 | 1 | Needle bearing 8 × 21 × 2 | **AXK0821** | 2.22 EUR (30 Dec) | [AXK0821](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0821) |
-| PL-H36 | 3 | 3 | Its washers, 1 thick. **Three** | **AS0821** | 0.95 EUR (30 Dec) | [AS0821](https://www.123roulement.com/accessoire/rondelle/rondelle-butee/as0821) |
+| PL-H36 | 2 | 2 | Its washers, 1 thick, one on each side of the bearing | **AS0821** | 0.95 EUR (30 Dec) | [AS0821](https://www.123roulement.com/accessoire/rondelle/rondelle-butee/as0821) |
 | PL-H30 | 1 | 1 | Ball thrust bearing 8 × 16 × 5 | **F8-16M** | 7.07 EUR (30 Dec) | [F8-16M](https://www.123roulement.com/roulement-palier/roulement-bille/butee/f8-16m) |
 | PL-H23 | 1 | 1 | Ball bearing 25 × 32 × 4 | **61705-2RS**, the same as 6705-2RS | 7.73 EUR (30 Dec) | [61705-2RS](https://www.123roulement.com/roulement-palier/roulement-bille/simple-rangee/61705-2rs) |
 | PL-H46 | 2 | 2 | Bush 10 × 12 × 10 | **PAP1010-P14.** P14 or P10: they run dry. Not P20, which needs grease. Other names: SF-1 1010, DU 1010 | 1.15 EUR (30 Dec) | [PAP1010-P14](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1010-p14) |
 | PL-H43 | 1 | 1 | Bush 12 × 14 × 10 | **PAP1210-P14-KS**, 8 to 10 days. You cannot wait? PAP1210-P11-KS is in stock, 9.43 EUR (30 Dec) | 5.53 EUR (30 Dec) | [PAP1210-P14-KS](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1210-p14-ks) |
-| PL-H24 | 2 | 2 | Bush 8 × 10 × 5 | **PAP0805-P14**, only 3 in stock on 30 December. Other names: SF-1 0805, DU 0805 | 7.90 EUR (30 Dec) | [PAP0805-P14](https://www.123roulement.com/accessoire/bague/lisse-pap/pap0805-p14) |
+| PL-H24 | 1 | 1 | Bush 8 × 10 × 8 | **PAP0808-P14.** One bush, loose in the cheek, 1 mm below each face. Other names: SF-1 0808, DU 0808 | 1.00 EUR (30 Dec) | [PAP0808-P14](https://www.123roulement.com/accessoire/bague/lisse-pap/pap0808-p14) |
 
 ### A shop near you
 

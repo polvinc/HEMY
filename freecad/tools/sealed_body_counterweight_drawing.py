@@ -7,7 +7,7 @@ ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.pa
 import build123d as bd
 import codes, sheet
 from sheet import View, Sheet, iso, pdf
-sheet._X.update({"³": 333, "µ": 556}); sheet.DATE, sheet.REV, sheet.PREFIX = "2026-12-28", "HEMY v2.1, first issue", "HEMY-"
+sheet._X.update({"³": 333, "µ": 556}); sheet.PREFIX, sheet.ISSUE["SB-28"] = "HEMY-", ("2026-12-28", "HEMY v2.1, first issue")
 TAPS = {10.2: "M12"}; VIS = [(x, y) for x in (-36, 36) for y in (-22.5, 22.5)]
 
 

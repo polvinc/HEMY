@@ -87,7 +87,7 @@ def b03():
     p.cut('hole of the altitude pivot',XY(e),rond(12.1),why='Bush PL-H46, 12 outside. '+FIT+': the slit and its screw close it')
     p.cut('slit of the clamp, open below',XY(e),poly([(-1.5,0),(-1.5,-40),(20,-40),(20,-14),(1.5,-14),(1.5,0)]),why='Nothing under the finger: a slit with a closed end would not clamp')
     p.trous('clamp screw of the pivot, passage',YZ(8.5),[(-9.1,m)],d=4.5,h=7); p.trous('clamp screw of the pivot',YZ(-1.5),[(-9.1,m)],filet='M4',h=11.5,why='PL-H28, M4 x 16')
-    p.trous('cone screw of the yoke',XY(e),[B],filet='M8',why='PL-H07 with its thin nut PL-H08'); p.cut('hole of the azimuth screw',XY(e),rond(10.1,(-70.35,-26.7)),why='Two bushes PL-H24 on the west side. On the east side nothing goes through')
+    p.trous('cone screw of the yoke',XY(e),[B],filet='M8',why='PL-H07 with its thin nut PL-H08'); p.cut('hole of the azimuth screw',XY(e),rond(10.1,(-70.35,-26.7)),why='One bush PL-H24 on the west side. On the east side nothing goes through')
     p.trous('motor plate PL-B07',XY(e),M4_,filet='M4',why='West cheek: three screws PL-K19 through the plate and the spacers PL-K18, 9 mm in. East cheek: they stay free')
     p.trous('foot, screws from below',XZ(-bas),[(x,m) for x in(-53,-24,-9)],filet='M6',h=13.2,filet_h=10.2,why='Low head screws PL-H06 through PL-B02, 8.6 mm of thread')
     ref(p,'b03','finished',T_(-27,-47,0)); p.fin(T_(-90,-38.1,0))

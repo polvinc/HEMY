@@ -12,11 +12,11 @@ D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteu
 | 2 | DigiKey | interrupteur, câble | - | [2 lignes](#digikey), 8 EUR |
 | 3 | LCSC, du groupe JLC | petits connecteurs | - | [4 lignes](#lcsc), 4 USD |
 | 4 | Bricovis | vis, tige filetée, ressorts, rondelles | [23 lignes](#bricovis), 33 EUR | [11 lignes](#bricovis-moteurs), 12 EUR |
-| 5 | 123roulement | butées, roulement, bagues | [9 lignes](#123roulement), 53 EUR | - |
+| 5 | 123roulement | butées, roulement, bagues | [9 lignes](#123roulement), 38 EUR | - |
 | 6 | Près de chez vous | feuille de cuisson, graisse, tarauds | [4 lignes](#près-de-chez-vous) | [3 lignes](#près-de-chez-vous-moteurs) |
 | 7, en dernier | JLCCNC et JLC3DP | pièces en métal et imprimées | [7 en métal](#jlc-en-dernier--métal-et-impression), 176 EUR, 3 imprimées | [2 en métal](#jlc-moteurs), 4 imprimées, sans prix |
 
-**Environ 271 EUR pour la base à la main, 67 de plus avec les moteurs, plus deux plaques en métal et quatre impressions sans prix** (1 USD compté pour 1 EUR). En plus : port, douane, TVA chez DigiKey, LCSC et JLC, lignes sans prix. Hors de l'UE, comptez [5 EUR de droits et de frais](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) par sorte de marchandise pour un colis de 150 EUR au plus (lu le 26 décembre 2026). Au-delà : droits de douane ordinaires plus 2 EUR.
+**Environ 255 EUR pour la base à la main, 67 de plus avec les moteurs, plus deux plaques en métal et quatre impressions sans prix** (1 USD compté pour 1 EUR). En plus : port, douane, TVA chez DigiKey, LCSC et JLC, lignes sans prix. Hors de l'UE, comptez [5 EUR de droits et de frais](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) par sorte de marchandise pour un colis de 150 EUR au plus (lu le 26 décembre 2026). Au-delà : droits de douane ordinaires plus 2 EUR.
 
 **Prix lus le 29 décembre 2026 ;** toute autre date est à côté du prix. « Dès » : prix le plus bas de l'annonce. « Environ » : vu dans un résultat de recherche. [Liste pour un tableur](downloads/HEMY-Polar-Base_4-shopping-list.csv?raw=true) (en anglais).
 
@@ -96,12 +96,12 @@ D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteu
 | PL-H15 | 2 | 2 | Butée à aiguilles 6 × 19 × 2 | **AXK0619** | 2,86 EUR (30 déc.) | [AXK0619](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0619) |
 | PL-H15 | 4 | 4 | Ses rondelles, épaisseur 1 | **AS0619** | 1,02 EUR (30 déc.) | [AS0619](https://www.123roulement.com/accessoire/rondelle/rondelle-butee/as0619) |
 | PL-H36 | 1 | 1 | Butée à aiguilles 8 × 21 × 2 | **AXK0821** | 2,22 EUR (30 déc.) | [AXK0821](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0821) |
-| PL-H36 | 3 | 3 | Ses rondelles, épaisseur 1. **Trois** | **AS0821** | 0,95 EUR (30 déc.) | [AS0821](https://www.123roulement.com/accessoire/rondelle/rondelle-butee/as0821) |
+| PL-H36 | 2 | 2 | Ses rondelles, épaisseur 1, une de chaque côté de la butée | **AS0821** | 0,95 EUR (30 déc.) | [AS0821](https://www.123roulement.com/accessoire/rondelle/rondelle-butee/as0821) |
 | PL-H30 | 1 | 1 | Butée à billes 8 × 16 × 5 | **F8-16M** | 7,07 EUR (30 déc.) | [F8-16M](https://www.123roulement.com/roulement-palier/roulement-bille/butee/f8-16m) |
 | PL-H23 | 1 | 1 | Roulement à billes 25 × 32 × 4 | **61705-2RS**, le même que 6705-2RS | 7,73 EUR (30 déc.) | [61705-2RS](https://www.123roulement.com/roulement-palier/roulement-bille/simple-rangee/61705-2rs) |
 | PL-H46 | 2 | 2 | Bague lisse 10 × 12 × 10 | **PAP1010-P14.** P14 ou P10 : elles marchent à sec. Pas P20, qui demande de la graisse. Autres noms : SF-1 1010, DU 1010 | 1,15 EUR (30 déc.) | [PAP1010-P14](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1010-p14) |
 | PL-H43 | 1 | 1 | Bague lisse 12 × 14 × 10 | **PAP1210-P14-KS**, 8 à 10 jours. Vous ne pouvez pas attendre ? PAP1210-P11-KS est en stock, 9,43 EUR (30 déc.) | 5,53 EUR (30 déc.) | [PAP1210-P14-KS](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1210-p14-ks) |
-| PL-H24 | 2 | 2 | Bague lisse 8 × 10 × 5 | **PAP0805-P14**, seulement 3 en stock le 30 décembre. Autres noms : SF-1 0805, DU 0805 | 7,90 EUR (30 déc.) | [PAP0805-P14](https://www.123roulement.com/accessoire/bague/lisse-pap/pap0805-p14) |
+| PL-H24 | 1 | 1 | Bague lisse 8 × 10 × 8 | **PAP0808-P14.** Une seule bague, libre dans la joue, 1 mm sous chaque face. Autres noms : SF-1 0808, DU 0808 | 1,00 EUR (30 déc.) | [PAP0808-P14](https://www.123roulement.com/accessoire/bague/lisse-pap/pap0808-p14) |
 
 ### Près de chez vous
 

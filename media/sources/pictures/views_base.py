@@ -21,14 +21,14 @@ VIEWS = [
   ('PL-H43', 1, 'Round this nut', 'Autour de cet écrou'),
   ('PL-H28', 1, 'Closes the tongue on the nut', "Serre la languette sur l'écrou")]),
  dict(id='2-azimuth-screw', en='Azimuth screw and its wheel', fr="Vis d'azimut et sa molette", cam=(-52, 22), side='tb', moves=[
-  ('PL-H18', (-190, 0, 0)), ('PL-K29 .*crown', (-104, 0, 34)), ('PL-K32', (-104, 0, 17)), ('PL-P20', (-104, 0, 0)), ('PL-H41', (-68, 0, 0)), ('PL-H36', (-40, 0, 0)), ('PL-H24 .*cheek 1', (-20, 0, 0)), ('PL-H24 .*cheek 2', (22, 0, 0)), ('PL-H30', (40, 0, 0)), ('PL-H25', (58, 0, 0)), ('PL-H31', (76, 0, 0))], ghost=[('PL-B03 Cheek west', (0, 0, 0))], two={'PL-H24': ['cheek 1', 'cheek 2']}, parts=[
+  ('PL-H18', (-190, 0, 0)), ('PL-K29 .*crown', (-104, 0, 34)), ('PL-K32', (-104, 0, 17)), ('PL-P20', (-104, 0, 0)), ('PL-H41', (-68, 0, 0)), ('PL-H36', (-40, 0, 0)), ('PL-H24 .*cheek', (-20, 0, 0)), ('PL-H30', (40, 0, 0)), ('PL-H25', (58, 0, 0)), ('PL-H31', (76, 0, 0))], ghost=[('PL-B03 Cheek west', (0, 0, 0))], two={'PL-H24': ['cheek 1', 'cheek 2']}, parts=[
   ('PL-H18', 1, 'The azimuth screw: 1.25 mm for one turn', "La vis d'azimut : 1,25 mm par tour"),
   ('PL-P20', 1, 'Printed grip on the head of the screw, for a finger. Only with the motors', 'Prise imprimée sur la tête de la vis, pour un doigt. Seulement avec les moteurs'),
   ('PL-K29', 1, 'Holds this crown on a flat of the head', 'Tient cette couronne sur un pan de la tête'),
   ('PL-K32', 1, 'Its nut', 'Son écrou'),
   ('PL-H41', 1, 'Azimuth wheel, turned by hand or by the belt', "Molette d'azimut, tournée à la main ou par la courroie"),
   ('PL-H36', 1, 'Between the wheel and the cheek', 'Entre la molette et la joue'),
-  ('PL-H24', 2, 'In the cheek, round the screw', 'Dans la joue, autour de la vis'),
+  ('PL-H24', 1, 'In the cheek, round the screw', 'Dans la joue, autour de la vis'),
   ('PL-H30', 1, 'On the other side of the cheek', "De l'autre côté de la joue"),
   ('PL-H25', 2, 'Take out the play along the screw', 'Suppriment le jeu dans le sens de la vis'),
   ('PL-H31', 1, 'Presses these springs', 'Comprime ces ressorts')]),

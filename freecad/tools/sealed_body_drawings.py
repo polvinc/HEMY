@@ -87,7 +87,7 @@ def rows(c, pl, f):
 
 
 def page(c, s, name, scale, n, of, notes=()):
-    sheet.DATE, sheet.REV = DATE, REV
+    sheet.ISSUE[c] = DATE, REV
     a = Sheet(c, name, "ALUMINIUM " + MAT[c] + (" ONLY" if c == "SB-10" else ""), "A3", scale, "", f"{n} / {of}", notes=list(notes)); x, y = a.tb[:2]
     a.text(x + 69.6, y + 18.6, "BEAD BLASTED, THEN", 2.1); a.text(x + 69.6, y + 14.8, f"ANODISED {COLOUR[c].upper()}", 2.1)
     a.text(x, y + 53.5, f"QUANTITY: {QTY[c]} PIECE{'S, IDENTICAL' if QTY[c] > 1 else ''}", 3.2, bold=True); return a

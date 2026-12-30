@@ -16,7 +16,7 @@ VARIANTS = {
     "default": [],                                             # as in the repository
     "homing": ["HEMY_KIT_HOMING=ON"],                          # Homing kit
     "flange": ["HEMY_KIT_POWER=ON"],                           # Power kit
-    "link": ["HEMY_V21=ON"],                                   # HEMY v2.1: both kits, and the Polar Base Light behind the mount
+    "link": ["HEMY_V21=ON"],                                   # HEMY v2.1: both kits, and the Polar Base behind the mount
     # a limit switch, that HEMY does not have: a way to make a goto fail. And the RA limits of 360 degrees that HEMY had before
     "switch": ["AXIS2_SENSE_LIMIT_MAX=HIGH", "+AXIS2_SENSE_LIMIT_MAX_PIN=6", "AXIS1_LIMIT_MIN=-360", "AXIS1_LIMIT_MAX=360"],
 }
@@ -1092,7 +1092,7 @@ def flange_gotos(m):
     m.place(-30, 20)
     for ha, side in ((100, "east"), (-100, "west"), (30, "east")): check(m.goto(ha, 60) == "0" and m.settled() and m.side() == side and m.tracking(), "goto to %d: side %s, status %s" % (ha, m.side(), m.status()))
 
-# ---- 15. HEMY v2.1: the Polar Base Light on the second USB port (HEMY_V21) ------------------------------------------------
+# ---- 15. HEMY v2.1: the Polar Base on the second USB port (HEMY_V21) ------------------------------------------------
 class Wire:
     """one end of a serial line: the program on the second USB port, or the base"""
     def __init__(self, m, name):

@@ -97,14 +97,14 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 |---|---|---|---|
 | **1** | Vis H M8 × 90, la vis d’azimut | PL-H18 | 1 |
 | **2** | Molette d’azimut, 48 dents | PL-H41 | 1 |
-| **3** | Butée à aiguilles AXK0821 et ses trois rondelles | PL-H36 | 1 |
-| **4** | Bague lisse 8 × 10 × 5 | PL-H24 | 2 |
+| **3** | Butée à aiguilles AXK0821 et ses deux rondelles | PL-H36 | 1 |
+| **4** | Bague lisse 8 × 10 × 8 | PL-H24 | 1 |
 | **5** | Butée à billes F8-16M | PL-H30 | 1 |
 | **6** | Rondelle ressort 16 × 8,2 × 0,9 | PL-H25 | 2 |
 | **7** | Écrou-frein M8 | PL-H31 | 1 |
 | **8** | Écrou cylindrique M8 (taraudage en travers), scié | PL-H26 | 1 |
 
-1. Depuis la tête de vis : molette, moyeu vers la joue, butée à aiguilles, rondelle double côté molette, joue ouest et ses deux bagues, libres.
+1. Depuis la tête de vis : molette, moyeu vers la joue, butée à aiguilles entre ses deux rondelles, joue ouest et sa bague, libre.
 2. Dedans : butée à billes, deux rondelles ressorts, petits bords dehors, écrou-frein. Au contact, un quart de tour.
 3. Serrez les deux vis sans tête de la molette.
 4. Puis l’écrou cylindrique, grand bout en bas.

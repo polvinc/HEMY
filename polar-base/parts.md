@@ -54,14 +54,14 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | PL-H19 | Hexagon screw M6 × 20 | [1](#1-tripod-plate-and-azimuth-bearing) |
 | PL-H21 | Thin nut M6 | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | PL-H23 | Ball bearing 6705-2RS | [1](#1-tripod-plate-and-azimuth-bearing) |
-| PL-H24 | Bush 8 × 10 × 5 | [2](#2-azimuth-screw-and-its-wheel) |
+| PL-H24 | Bush 8 × 10 × 8 | [2](#2-azimuth-screw-and-its-wheel) |
 | PL-H25 | Disc spring 16 × 8.2 × 0.9 | [2](#2-azimuth-screw-and-its-wheel) |
 | PL-H26 | Barrel nut M8, sawn | [1](#1-tripod-plate-and-azimuth-bearing) |
 | PL-H28 | Socket screw M4 × 16, clamp | [1](#1-tripod-plate-and-azimuth-bearing), [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
 | PL-H30 | Thrust ball bearing F8-16M | [2](#2-azimuth-screw-and-its-wheel) |
 | PL-H31 | Self-locking nut M8 | [2](#2-azimuth-screw-and-its-wheel) |
 | PL-H35 | Socket screw M6 × 20 | [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
-| PL-H36 | Needle bearing AXK0821 with three washers | [2](#2-azimuth-screw-and-its-wheel) |
+| PL-H36 | Needle bearing AXK0821 with two washers | [2](#2-azimuth-screw-and-its-wheel) |
 | PL-H37 | Altitude wheel, 60 teeth | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | PL-H41 | Azimuth wheel, 48 teeth | [2](#2-azimuth-screw-and-its-wheel) |
 | PL-H42 | Washer M3, 7 × 0.5 | [1](#1-tripod-plate-and-azimuth-bearing) |
@@ -122,8 +122,8 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | **PL-K29** | 1 | Button screw M3 × 8 | Holds this crown on a flat of the head |
 | **PL-K32** | 1 | Nut M3 | Its nut |
 | **PL-H41** | 1 | Azimuth wheel, 48 teeth | Azimuth wheel, turned by hand or by the belt |
-| **PL-H36** | 1 | Needle bearing AXK0821 with three washers | Between the wheel and the cheek |
-| **PL-H24** | 2 | Bush 8 × 10 × 5 | In the cheek, round the screw |
+| **PL-H36** | 1 | Needle bearing AXK0821 with two washers | Between the wheel and the cheek |
+| **PL-H24** | 1 | Bush 8 × 10 × 8 | In the cheek, round the screw |
 | **PL-H30** | 1 | Thrust ball bearing F8-16M | On the other side of the cheek |
 | **PL-H25** | 2 | Disc spring 16 × 8.2 × 0.9 | Take out the play along the screw |
 | **PL-H31** | 1 | Self-locking nut M8 | Presses these springs |

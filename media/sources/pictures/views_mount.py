@@ -54,7 +54,7 @@ VIEWS = [
   ('RA pulley', (0, 0, 44)), ('SB-24 .*RA', (0, 0, 44)), ('^C04', (0, 0, 66)), ('^S15|M3x35', lambda x, y, z: (0, 0, 118) if abs(y) < 5 and z < 40 else None), ('^A08 RA', (0, 0, 92)), ('^S13 .*RA', (0, 0, 116)), ('^S12 .*RA', (0, 0, 80)), ('^C11 .*RA', (0, 0, 108)), ('^C02 RA', (0, 0, 116)), ('^C07 RA', (0, 0, 140))],
   parts=[
   ('SB-01', 1, 'Floor of the body', 'Plancher du boîtier'),
-  ('M6×8', 2, 'With a sealing washer: closes the two drain holes', 'Avec rondelle étanche : ferme les deux trous de drain'),
+  ('M6×8', 2, 'With a sealing washer: closes the two drain holes', "Avec rondelle étanche : ferme les deux trous d'écoulement"),
   ('C06', 1, 'Reducer 1:100. Its output ring carries the flange', 'Réducteur 1:100. Sa couronne de sortie porte la bride'),
   ('S14', 7, 'From below, through the plate and the reducer', 'Par-dessous, à travers la plaque et le réducteur'),
   ('S02', 8, 'Seven under the nuts, one under S15. Two more under S13, not drawn', 'Sept sous les écrous, une sous S15. Deux de plus sous S13, non dessinées'),
@@ -138,7 +138,7 @@ VIEWS = [
   ('PCB02', 1, 'Wi-Fi module', 'Module Wi-Fi'),
   ('SB-25', 1, 'Holds this module', 'Tient ce module'),
   ('SB-29', 1, 'Presses this module on its bracket', 'Plaque ce module sur son support'),
-  ('M3×8', 2, 'Button head. Clamp and bracket on the plate', 'Bombées. Bride et support sur la plaque'),
+  ('M3×8', 2, 'Button head. Clamp and bracket on the plate', 'Bombées. Patte et support sur la plaque'),
   ('C16', 1, 'From the Wi-Fi module to the antenna', "Du module Wi-Fi à l'antenne"),
   ('O-ring 6×1', 1, 'Seals this passage', 'Rend ce passage étanche'),
   ('Washer 6.4×12', 1, 'On this passage, outside', "Sur ce passage, à l'extérieur"),
@@ -184,7 +184,7 @@ VIEWS = [
   ('C22', 2, 'Open the clamps again', 'Rouvrent les mâchoires'),
   ('SD-02', 2, 'Option. The dovetail cannot fall out', "Option. La queue d'aronde ne peut pas tomber"),
   ('M5×16', 4, 'Countersunk. These plates on the saddle', 'Fraisées. Ces plaques sur la platine')]),
- dict(id='12-home', en='Home sensors: the mount finds its zero', fr='Capteurs home : la monture retrouve son zéro', note_en='Not drawn: four nuts M2, two glued in each bar HM-05, for the screws M2 × 10. The gauges HM-06 are a tool, not drawn.', note_fr='Non dessinés : quatre écrous M2, deux collés dans chaque barrette HM-05, pour les vis M2 × 10. Les cales HM-06 sont un outil, non dessiné.', cam=(40, 22), moves=[
+ dict(id='12-home', en='Home sensors: the mount finds its zero', fr='Capteurs de départ : la monture retrouve son zéro', note_en='Not drawn: four nuts M2, two glued in each bar HM-05, for the screws M2 × 10. The gauges HM-06 are a tool, not drawn.', note_fr='Non dessinés : quatre écrous M2, deux collés dans chaque barrette HM-05, pour les vis M2 × 10. Les cales HM-06 sont un outil, non dessiné.', cam=(40, 22), moves=[
   ('HM-01', (0, -20, -30)), ('HM-02', (0, -40, 0)), ('HM-03', (0, 24, -10)), ('HM (Sensor|Optical|JST).*RA', (0, 4, -10)), ('M2x5 - RA', (0, -16, -10)), ('HM-05 .*RA', (0, 24, 16)), ('M2x10 - RA', (24, 24, -10)),
   ('HM-04', (-20, 0, 34)), ('HM (Sensor|Optical|JST).*DEC', (6, -22, 34)), ('M2x5 - DEC', (30, -22, 34)), ('HM-05 .*DEC', (-20, 26, 34)), ('M2x10 - DEC', (-20, 48, 34))], two={'HM-sensor': ['RA', 'DEC'], 'M2×5': ['RA', 'DEC'], 'M2×10': ['RA', 'DEC'], 'HM-05': ['RA', 'DEC']}, parts=[
   ('HM-01', 1, 'Turns with the RA axis, passes through its sensor', "Tourne avec l'axe AD, passe dans son capteur"),
@@ -207,7 +207,7 @@ PARTS = {   # number or size: English, French
  'SB-01': ('RA plate', 'Plaque AD'), 'SB-02': ('DEC plate', 'Plaque DEC'), 'SB-03': ('Top plate', 'Plaque du dessus'), 'SB-04': ('Rear plate', 'Plaque arrière'), 'SB-05': ('Door', 'Porte'), 'SB-09': ('GPS window, plastic', 'Fenêtre du GPS, en plastique'), 'SB-10': ('Saddle', 'Platine'), 'SB-11': ('Flange', 'Bride'),
  'SB-28': ('Counterweight support', 'Support du contrepoids'), 'A07': ('Brake support', 'Support du frein'), 'A08': ('Motor support', 'Support de moteur'), 'A10': ('Saddle clamp', 'Mâchoire de la platine'), 'SD-02': ('Stop plate', "Plaque d'arrêt"),
  'SB-13': ('Housing of the sockets', 'Boîtier des prises'), 'SB-17': ('Fuse board cradle', 'Berceau de la carte à fusibles'), 'SB-18': ('DEC cable tube', 'Tube des câbles DEC'), 'SB-19': ('V-ring cover', 'Cache du V-ring'), 'SB-21': ('Saddle drawer', 'Tiroir de la platine'), 'SB-22': ('Lid of the drawer', 'Couvercle du tiroir'), 'SB-23': ('Saddle cap', 'Cache de la platine'),
- 'SB-24': ('Large pulley, 70 teeth', 'Grande poulie, 70 dents'), 'SB-25': ('Wi-Fi bracket', 'Support du module Wi-Fi'), 'SB-29': ('Wi-Fi clamp', 'Bride du module Wi-Fi'), 'SB-30': ('Flange ring', 'Couronne de la bride'), 'PW-02': ('RA cable tube', 'Tube des câbles AD'), 'B03': ('GPS antenna bracket', "Support de l'antenne GPS"),
+ 'SB-24': ('Large pulley, 70 teeth', 'Grande poulie, 70 dents'), 'SB-25': ('Wi-Fi bracket', 'Support du module Wi-Fi'), 'SB-29': ('Wi-Fi clamp', 'Patte du module Wi-Fi'), 'SB-30': ('Flange ring', 'Couronne de la bride'), 'PW-02': ('RA cable tube', 'Tube des câbles AD'), 'B03': ('GPS antenna bracket', "Support de l'antenne GPS"),
  'HM-01': ('RA flag', 'Drapeau AD'), 'HM-02': ('DEC flag', 'Drapeau DEC'), 'HM-03': ('RA sensor bracket', 'Support du capteur AD'), 'HM-04': ('DEC sensor bracket', 'Support du capteur DEC'), 'HM-05': ('Clamp bar', 'Barrette de serrage'),
  'C01': ('GT2 pulley, 16 teeth', 'Poulie GT2, 16 dents'), 'C02': ('GT2 pulley, 20 teeth', 'Poulie GT2, 20 dents'), 'C03': ('GT2 belt, 166 mm', 'Courroie GT2, 166 mm'), 'C04': ('GT2 belt, 200 mm', 'Courroie GT2, 200 mm'), 'C05': ('Ball bearing 625ZZ', 'Roulement 625ZZ'), 'C06': ('Harmonic reducer', 'Réducteur harmonique'), 'C07': ('Motor NEMA 17', 'Moteur NEMA 17'), 'C08': ('Brake shaft', 'Axe du frein'),
  'C11': ('Hexagon spacer M3 × 21', 'Entretoise hexagonale M3 × 21'), 'C12': ('Hexagon spacer M3 × 19', 'Entretoise hexagonale M3 × 19'), 'C23': ('Hexagon spacer M3 × 11', 'Entretoise hexagonale M3 × 11'), 'C15': ('Brake SWB-003', 'Frein SWB-003'), 'C16': ('Cord of the Wi-Fi antenna', "Cordon de l'antenne Wi-Fi"), 'C17': ('GPS antenna', 'Antenne GPS'), 'C19': ('Wi-Fi antenna', 'Antenne Wi-Fi'), 'C20': ('Clamping knob', 'Molette de serrage'), 'C22': ('Spring', 'Ressort'),
@@ -231,7 +231,7 @@ PAGE = dict(folder='hemy-v2.1',
 def names(R): return {l: {k: v[i] for k, v in PARTS.items()} for i, l in enumerate(('en', 'fr'))}
 def check(R):
     """the quantities of the views against the 3D file"""
-    if not os.path.exists(MESH): return []
+    if not os.path.exists(MESH): return [f'the quantities were NOT compared with the 3D file: {MESH} is missing']
     import numpy as np; A = {}; B = {}; seen = {}
     for n in np.load(MESH)['N']:
         l, p, q = str(n).rsplit('|', 2)

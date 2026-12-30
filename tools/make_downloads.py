@@ -494,6 +494,9 @@ def quantities(p):
 
 def main():
     global FILES, PAGES
+    unknown = [a for a in sys.argv[1:] if a != "--check"]
+    if unknown:
+        sys.exit(f"Unknown option {unknown[0]}. Nothing written. Use no option to write the files, or --check to write nothing.")
     check = "--check" in sys.argv
     FILES = tracked()
     PAGES = [f for f in FILES if f.endswith(".md") and not f.startswith(SKIP)]

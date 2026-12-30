@@ -52,14 +52,14 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H20 | - | Thread lock, grease. No glue | |
 | PL-H21 | 1 | Thin nut M6, 3.2 high | second nut of the altitude rod |
 | PL-H23 | 1 | Ball bearing 6705-2RS, 25 × 32 × 4 | azimuth centre, between PL-B01 and PL-B02 |
-| PL-H24 | 2 | Bush SF-1, 8 × 10 × 5 | azimuth screw in the west cheek, loose |
+| PL-H24 | 1 | Bush SF-1, 8 × 10 × 8 | azimuth screw in the west cheek, loose, centred, 1 mm below each face |
 | PL-H25 | 2 | Disc spring 16 × 8.2 × 0.9 | azimuth screw |
 | PL-H26 | 1 | Barrel nut M8, stainless 304, 12 × 40, thread across, sawn to 26.2 | nut of the azimuth screw, in the tongue of PL-B01 |
 | PL-H28 | 3 | Socket screw M4 × 16 | clamps: tongue of PL-B01 1, pivot in the cheeks 2 |
 | PL-H30 | 1 | Thrust ball bearing F8-16M, 8 × 16 × 5 | azimuth screw, inner side of the west cheek |
 | PL-H31 | 1 | Self-locking nut M8 | azimuth screw |
 | PL-H35 | 2 | Socket screw M6 × 20 | **only with the output flange PW-01 or the flange SB-11 of HEMY v2.1:** rim of the flange on PL-B04 |
-| PL-H36 | 1 set | Needle bearing AXK0821 with three washers 8 × 21 × 1 | azimuth screw, outer side of the west cheek |
+| PL-H36 | 1 set | Needle bearing AXK0821 with two washers 8 × 21 × 1 | azimuth screw, outer side of the west cheek |
 | PL-H37 | 1 | GT2 pulley with hub, 60 teeth, bore 5 tapped M6, 17 high in all | altitude wheel, and first nut of the altitude rod |
 | PL-H41 | 1 | GT2 pulley with hub, 48 teeth, bore 8, 17 high in all | azimuth wheel, its own two set screws on PL-H18 |
 | PL-H42 | 6 | Washer M3, 7 × 0.5 | under the PL-H47 |

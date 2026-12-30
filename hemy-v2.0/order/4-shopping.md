@@ -8,7 +8,7 @@
 
 ## Do this
 
-1. Open the links, one shop after the other. A link may open the shop of another country: search for the same number in yours.
+1. Open the links, one shop after the other. A link may open the shop of another country: search for the same number in yours. One cart in place of three shops: DigiKey sells the processor PCB04, the motor drivers PCB06 and the antenna C19, with the links of the [HEMY v2.1 list](../../hemy-v2.1/buy.md#2-digikey), read on 29 December 2026.
 2. One page often sells several sizes. Choose what the column **Select this** says.
 3. Order the quantity **Buy**: it includes a few spares. **Need** is for one mount, and the prices count only that.
 4. Buy the [screws that carry the telescope](#screws-that-carry-the-telescope) from a screw shop, never from an unknown seller.

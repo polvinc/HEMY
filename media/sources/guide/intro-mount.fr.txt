@@ -12,7 +12,7 @@
 
 - **Lisez une fois toutes les étapes.**
 - **Préparez tous les fils et toutes les cartes sur votre table,** avec la liste des [câbles](wiring.fr.md#les-câbles). Rien ne se soude dans la monture.
-- **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale à l'étape 28, dès que F2 est en place.
+- **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. `DC1` et `B1` restent vides sur la v2.1 : le GPS donne l'heure. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale à l'étape 28, dès que F2 est en place.
 - **Souder et monter les cartes** (notes en anglais) : [carte principale](../hemy-v2.0/wiring.md#fit-the-modules), [carte des fusibles](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [cartes de la platine](../upgrades/saddle/boards/README.md), [carte de liaison](boards/linkboard/README.md#solder). Les trois premières notes ont été écrites pour la v2.0 et ses kits. **Sur la v2.1 :** JP1 de la carte USB reste ouvert, queues de la carte des fusibles à 1,7 mm (étape 11), fils vers J7 en 22 AWG, module Wi-Fi sur sa nappe.
 - **Trois pièges :** la mémoire U11 a besoin de sa goutte de soudure ; un driver de moteur monté à l'envers est détruit ; le module Pololu de la carte des fusibles, monté à l'envers, ne protège rien.
 - **Carte de liaison :** soudez J1, J2, J3 et K1 seulement après l'étape 13, avec la carte principale sur sa plaque.
@@ -20,7 +20,7 @@
 - **Deux nuits :** la pâte à joint repose après l'étape 17, le silicone sèche à l'étape 29.
 - **Le 12 V reste débranché,** sauf quand un essai le demande.
 
-**AD** (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, **DEC** celui qui choisit la cible. **L'avant** est le côté de la platine, **l'arrière** la plaque rouge, **le pied** le côté de la bride, en bas. La porte **−Y** est du côté du moteur AD, la porte **+Y** du côté du frein. **Home** est la position de départ : platine vers le pôle, fils au repos.
+**AD** (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, **DEC** celui qui choisit la cible. **L'avant** est le côté de la platine, **l'arrière** la plaque rouge, **le pied** le côté de la bride, en bas. La porte **−Y** est du côté du moteur AD, la porte **+Y** du côté du frein. La **position de départ** (Home) : platine vers le pôle, fils au repos.
 
 <details>
 <summary><b>Outils et consommables</b></summary>

@@ -15,7 +15,7 @@ STEPN = "The STEP file gives the shape. Threads are plain holes of the tap-drill
 
 
 def pw01(s):
-    sheet.DATE, sheet.REV, sheet.PREFIX = "2026-12-28", "Power kit, revision F", "HEMY-"
+    sheet.PREFIX, sheet.ISSUE["PW-01"] = "HEMY-", ("2026-12-30", "Power kit, revision G")
     vol = f"{s.volume:,.0f}".replace(",", " "); name = "Base flange"; al = "ALUMINIUM 6061-T6"
     a = page("PW-01", name, al, "1.5:1", 1); k = 1.5
     t = View(a, s, "top", (112, 193), k, "TOP VIEW (REDUCER SIDE), Z = 0", taps=TAPS, label_at=(120, 281))
@@ -46,7 +46,7 @@ def pw01(s):
     iso(a, s, (372, 222), .85, (.7, -1.3, 1.25)); iso(a, s, (372, 125), .85, (.8, -1.2, -1.2))
     a.text(172, 72, "HOLES H1 TO H10, TOLERANCES: SHEET 2", 2.6, "l", bold=True)
     notes = [STEPN + f" Right file: volume {vol} mm³, 6 holes at the bottom of the round recess, a slot 6.5 wide on the underside.",
-        f"Aluminium 6061-T6, or 7075-T6. One piece, {s.volume * 2.7e-3:.0f} g. It carries the whole mount and the telescope.",
+        f"Aluminium 6061-T6. One piece, {s.volume * 2.7e-3:.0f} g. It carries the whole mount and the telescope.",
         "Measured AFTER anodising: recess Ø45.1 +0.05/0, 11.5 ±0.05 deep. Radius at its floor: 0.3 at most.",
         "First setup, from above: the face Z 0, the recess, all the pockets, H4, H5, H6, H8 and H9. All the pockets, the bay, the top of the arm and the top of the lug have the same depth, 17. "
         "Smallest pocket corner R3.1: one end mill Ø6. The outline goes through the whole height, inside corners R4: end mill Ø8.",
@@ -74,7 +74,7 @@ def pw01(s):
 
 
 def sd01(s):
-    sheet.DATE, sheet.REV, sheet.PREFIX = "2026-12-28", "Saddle kit, revision C", "HEMY-"
+    sheet.PREFIX, sheet.ISSUE["SD-01"] = "HEMY-", ("2026-12-28", "Saddle kit, revision C")
     vol = f"{s.volume:,.0f}".replace(",", " "); name = "Saddle"; al = "ALUMINIUM 7075-T6 ONLY"; h = 32.2
     a = page("SD-01", name, al, "1:1", 1)
     t = View(a, s, "top", (90, 213), 1.0, "TOP VIEW (TELESCOPE SIDE)", taps=TAPS, label_at=(90, 281))

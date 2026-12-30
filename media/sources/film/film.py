@@ -297,7 +297,7 @@ def spread(n):
     if re.search('door -Y|side -Y',n): return (0,-190 if 'crew' in n else -150,0)
     if re.search('SB-04|Push button|O-ring 6|C19|Washer 6.4|Vent',n): return (190,0,0)
     if re.search('Main board|C23|C16|SB Screw M3x5 - main',n): return (145,0,0)
-    if re.search('Link board|S17|SB-25|SB-29|Wi-Fi',n): return (100,0,0)
+    if re.search('Link board|S17(?!.*GPS)|SB-25|SB-29|Wi-Fi',n): return (100,0,0)
     if re.search('SB-28|CW |M6x16',n): return (250,0,0)
     if re.search('SB-03|GPS|andle|O-ring 38',n): return (0,0,130)
     if re.search('SB-17|PW Fuse|PW Conn|Insulating|fuse board|Square nut|cradle',n): return (0,-70,95)

@@ -37,7 +37,7 @@ De 15 à 20 cm : toujours la première ligne. Au-delà de 20 cm : ne le montez p
 
 Le boîtier fermé garde sa chaleur : quel courant la platine peut-elle donner ? **Avant cet essai : 5 A en tout, et pas en plein soleil.**
 
-1. Alimentation débranchée, collez une sonde de thermomètre isolée sur la carte à fusibles. Sortez son fil par l'un des deux trous de purge (retirez sa vis), loin des courroies. Fermez les portes.
+1. Alimentation débranchée, collez une sonde de thermomètre isolée sur la carte à fusibles. Sortez son fil par l'un des deux trous d'écoulement (retirez sa vis), loin des courroies. Fermez les portes.
 2. Lancez le suivi, avec une alimentation de 11 A ou plus. Chargez la prise XT60 de la platine, par exemple avec des lampes 12 V : 2 A, puis 3,5, 5 et 7,5 A (90 W). À chaque fois, attendez que la température monte de moins de 1 °C en 10 minutes.
 3. **Arrêtez à 60 °C.** Pour chaque courant, notez l'écart entre la carte et l'air du dehors.
 4. L'air du dehors + cet écart doit rester sous 60 °C. En plein soleil, ajoutez 17 °C (calculé).
@@ -78,7 +78,7 @@ Le câble que vous branchez sur la XT60 de la platine doit être en 16 AWG ou pl
 **Position de départ :** platine au-dessus, sa rainure vers le pôle céleste. AD ne tourne qu'avec les touches de direction, jamais à la main : son frein est serré.
 
 1. La monture sur un trépied stable, en position de départ, courant coupé.
-2. Le contrepoids s'il y en a un. Puis le télescope : les deux molettes serrées à la main, une vis de butée à chaque bout de sa queue d'aronde, un cordon de sécurité de 3 mm entre le trou de la platine et un collier du tube. Une petite marque là où une mâchoire appuie est normale.
+2. Le contrepoids s'il y en a un. Puis le télescope : les deux molettes serrées à la main, une vis d'arrêt à chaque bout de sa queue d'aronde, un cordon de sécurité de 3 mm entre le trou de la platine et un collier du tube. Une petite marque là où une mâchoire appuie est normale.
 3. **Équilibrez DEC.** Tenez le tube et laissez-le tourner doucement. S'il part d'un côté, faites glisser sa queue d'aronde dans la platine et resserrez les deux molettes. **Ramenez-le en position de départ.**
 4. Branchez la caméra et l'ordinateur. **Tenez le tube,** puis mettez sous tension : le frein AD s'ouvre pendant 1,5 s environ. Avec un contrepoids, laissez le bouton enfoncé et allumez du côté de la batterie.
 5. Attendez la date et l'heure : dehors, le GPS les donne. **Sortir du parking** si la page le demande, puis lancez le suivi. Lâchez le tube.
@@ -107,5 +107,5 @@ Les joints sont dessinés pour la pluie, pas pour un jet d'eau ni pour l'air sal
 |---|---|
 | La monture reste dehors | télescope enlevé, AD à un quart de tour du départ, prises de la platine vers le bas avec leurs bouchons, 12 V coupé. Essayez d'abord : cinq minutes de douche, un papier sec dedans |
 | Après un mois | ouvrez une porte. De la buée est normale, des gouttes non |
-| Deux fois par an | regardez les joints en caoutchouc des deux axes et l'évent ; retirez les deux vis de purge sous le boîtier (clé six pans de 4) : aucune eau ne doit sortir. Remettez-les avec leurs rondelles étanches |
+| Deux fois par an | regardez les joints en caoutchouc des deux axes et l'évent ; retirez les deux vis des trous d'écoulement sous le boîtier (clé six pans de 4) : aucune eau ne doit sortir. Remettez-les avec leurs rondelles étanches |
 | Une fois par an | regardez les câbles et les fils noirs du 12 V : si l'un casse, son courant passe par le fil fin de l'USB. Un peu de graisse sur les vis extérieures |

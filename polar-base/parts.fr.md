@@ -54,14 +54,14 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | PL-H19 | Vis H M6 × 20 | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
 | PL-H21 | Écrou bas M6 | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | PL-H23 | Roulement à billes 6705-2RS | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
-| PL-H24 | Bague lisse 8 × 10 × 5 | [2](#2-vis-dazimut-et-sa-molette) |
+| PL-H24 | Bague lisse 8 × 10 × 8 | [2](#2-vis-dazimut-et-sa-molette) |
 | PL-H25 | Rondelle ressort 16 × 8,2 × 0,9 | [2](#2-vis-dazimut-et-sa-molette) |
 | PL-H26 | Écrou cylindrique M8 (taraudage en travers), scié | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
 | PL-H28 | Vis CHC M4 × 16, de serrage | [1](#1-plaque-de-trépied-et-roulement-dazimut), [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
 | PL-H30 | Butée à billes F8-16M | [2](#2-vis-dazimut-et-sa-molette) |
 | PL-H31 | Écrou-frein M8 | [2](#2-vis-dazimut-et-sa-molette) |
 | PL-H35 | Vis CHC M6 × 20 | [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
-| PL-H36 | Butée à aiguilles AXK0821 et ses trois rondelles | [2](#2-vis-dazimut-et-sa-molette) |
+| PL-H36 | Butée à aiguilles AXK0821 et ses deux rondelles | [2](#2-vis-dazimut-et-sa-molette) |
 | PL-H37 | Molette d’altitude, 60 dents | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | PL-H41 | Molette d’azimut, 48 dents | [2](#2-vis-dazimut-et-sa-molette) |
 | PL-H42 | Rondelle M3, 7 × 0,5 | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
@@ -122,8 +122,8 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | **PL-K29** | 1 | Vis à tête bombée M3 × 8 | Tient cette couronne sur un pan de la tête |
 | **PL-K32** | 1 | Écrou M3 | Son écrou |
 | **PL-H41** | 1 | Molette d’azimut, 48 dents | Molette d'azimut, tournée à la main ou par la courroie |
-| **PL-H36** | 1 | Butée à aiguilles AXK0821 et ses trois rondelles | Entre la molette et la joue |
-| **PL-H24** | 2 | Bague lisse 8 × 10 × 5 | Dans la joue, autour de la vis |
+| **PL-H36** | 1 | Butée à aiguilles AXK0821 et ses deux rondelles | Entre la molette et la joue |
+| **PL-H24** | 1 | Bague lisse 8 × 10 × 8 | Dans la joue, autour de la vis |
 | **PL-H30** | 1 | Butée à billes F8-16M | De l'autre côté de la joue |
 | **PL-H25** | 2 | Rondelle ressort 16 × 8,2 × 0,9 | Suppriment le jeu dans le sens de la vis |
 | **PL-H31** | 1 | Écrou-frein M8 | Comprime ces ressorts |

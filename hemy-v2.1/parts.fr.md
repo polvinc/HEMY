@@ -24,11 +24,11 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **SB-28** | Support du contrepoids | <img src="pictures/parts/SB-28.png" width="90" alt="Support du contrepoids"> | [13](#13-contrepoids-en-option) |
 | **SD-02** | Plaque d'arrêt | <img src="pictures/parts/SD-02.png" width="90" alt="Plaque d'arrêt"> | [11](#11-mâchoires-de-la-platine) |
 | **B03** | Support de l'antenne GPS | <img src="pictures/parts/B03.png" width="90" alt="Support de l'antenne GPS"> | [7](#7-plaque-du-dessus--poignée-et-gps) |
-| **HM-01** | Drapeau AD | <img src="pictures/parts/HM-01.png" width="90" alt="Drapeau AD"> | [12](#12-capteurs-home--la-monture-retrouve-son-zéro) |
-| **HM-02** | Drapeau DEC | <img src="pictures/parts/HM-02.png" width="90" alt="Drapeau DEC"> | [12](#12-capteurs-home--la-monture-retrouve-son-zéro) |
-| **HM-03** | Support du capteur AD | <img src="pictures/parts/HM-03.png" width="90" alt="Support du capteur AD"> | [12](#12-capteurs-home--la-monture-retrouve-son-zéro) |
-| **HM-04** | Support du capteur DEC | <img src="pictures/parts/HM-04.png" width="90" alt="Support du capteur DEC"> | [12](#12-capteurs-home--la-monture-retrouve-son-zéro) |
-| **HM-05** | Barrette de serrage | <img src="pictures/parts/HM-05.png" width="90" alt="Barrette de serrage"> | [12](#12-capteurs-home--la-monture-retrouve-son-zéro) |
+| **HM-01** | Drapeau AD | <img src="pictures/parts/HM-01.png" width="90" alt="Drapeau AD"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
+| **HM-02** | Drapeau DEC | <img src="pictures/parts/HM-02.png" width="90" alt="Drapeau DEC"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
+| **HM-03** | Support du capteur AD | <img src="pictures/parts/HM-03.png" width="90" alt="Support du capteur AD"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
+| **HM-04** | Support du capteur DEC | <img src="pictures/parts/HM-04.png" width="90" alt="Support du capteur DEC"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
+| **HM-05** | Barrette de serrage | <img src="pictures/parts/HM-05.png" width="90" alt="Barrette de serrage"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | **PW-02** | Tube des câbles AD | <img src="pictures/parts/PW-02.png" width="90" alt="Tube des câbles AD"> | [1](#1-bride-au-pied-de-la-monture) |
 | **SB-13** | Boîtier des prises | <img src="pictures/parts/SB-13.png" width="90" alt="Boîtier des prises"> | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | **SB-17** | Berceau de la carte à fusibles | <img src="pictures/parts/SB-17.png" width="90" alt="Berceau de la carte à fusibles"> | [9](#9-carte-à-fusibles) |
@@ -39,7 +39,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **SB-23** | Cache de la platine | <img src="pictures/parts/SB-23.png" width="90" alt="Cache de la platine"> | [10](#10-platine-son-tiroir-et-ses-prises) |
 | **SB-24** | Grande poulie, 70 dents | <img src="pictures/parts/SB-24.png" width="90" alt="Grande poulie, 70 dents"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | **SB-25** | Support du module Wi-Fi | <img src="pictures/parts/SB-25.png" width="90" alt="Support du module Wi-Fi"> | [8](#8-plaque-arrière-et-électronique) |
-| **SB-29** | Bride du module Wi-Fi | <img src="pictures/parts/SB-29.png" width="90" alt="Bride du module Wi-Fi"> | [8](#8-plaque-arrière-et-électronique) |
+| **SB-29** | Patte du module Wi-Fi | <img src="pictures/parts/SB-29.png" width="90" alt="Patte du module Wi-Fi"> | [8](#8-plaque-arrière-et-électronique) |
 | **SB-30** | Couronne de la bride | <img src="pictures/parts/SB-30.png" width="90" alt="Couronne de la bride"> | [1](#1-bride-au-pied-de-la-monture) |
 
 <details>
@@ -72,12 +72,12 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | Fuse holder | Porte-fusible | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | GX12 plug | Fiche GX12-4 | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | GX12 socket | Embase GX12-4 | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
-| HM-sensor | Carte du capteur | [12](#12-capteurs-home--la-monture-retrouve-son-zéro) |
+| HM-sensor | Carte du capteur | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | Handle | Poignée | [7](#7-plaque-du-dessus--poignée-et-gps) |
 | INPUT | Connecteur MR30 | [9](#9-carte-à-fusibles) |
 | Insulating sheet | Film isolant | [9](#9-carte-à-fusibles) |
-| M2×10 | Vis M2 × 10 | [12](#12-capteurs-home--la-monture-retrouve-son-zéro) |
-| M2×5 | Vis M2 × 5 | [12](#12-capteurs-home--la-monture-retrouve-son-zéro) |
+| M2×10 | Vis M2 × 10 | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
+| M2×5 | Vis M2 × 5 | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | M2×8 | Vis M2 × 8 | [10](#10-platine-son-tiroir-et-ses-prises) |
 | M3×10 | Vis M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [7](#7-plaque-du-dessus--poignée-et-gps), [9](#9-carte-à-fusibles), [10](#10-platine-son-tiroir-et-ses-prises) |
 | M3×25 | Vis M3 × 25 | [10](#10-platine-son-tiroir-et-ses-prises) |
@@ -172,7 +172,7 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
 | **SB-01** | 1 | Plaque AD | Plancher du boîtier |
-| **M6×8** | 2 | Vis M6 × 8 | Avec rondelle étanche : ferme les deux trous de drain |
+| **M6×8** | 2 | Vis M6 × 8 | Avec rondelle étanche : ferme les deux trous d'écoulement |
 | **C06** | 1 | Réducteur harmonique | Réducteur 1:100. Sa couronne de sortie porte la bride |
 | **S14** | 7 | Vis à tête bombée M3 × 30 | Par-dessous, à travers la plaque et le réducteur |
 | **S02** | 8 | Rondelle M3 | Sept sous les écrous, une sous S15. Deux de plus sous S13, non dessinées |
@@ -279,8 +279,8 @@ Non dessinés : PCB04, PCB05, PCB06, voir [Câblage](wiring.fr.md).
 | **S17** | 2 | Vis à tête bombée M3 × 6 | Cette carte sur ses entretoises |
 | **PCB02** | 1 | Module Wi-Fi | Module Wi-Fi |
 | **SB-25** | 1 | Support du module Wi-Fi | Tient ce module |
-| **SB-29** | 1 | Bride du module Wi-Fi | Plaque ce module sur son support |
-| **M3×8** | 2 | Vis M3 × 8 | Bombées. Bride et support sur la plaque |
+| **SB-29** | 1 | Patte du module Wi-Fi | Plaque ce module sur son support |
+| **M3×8** | 2 | Vis M3 × 8 | Bombées. Patte et support sur la plaque |
 | **C16** | 1 | Cordon de l'antenne Wi-Fi | Du module Wi-Fi à l'antenne |
 | **O-ring 6×1** | 1 | Joint torique 6 × 1 | Rend ce passage étanche |
 | **Washer 6.4×12** | 1 | Rondelle M6, 12 mm | Sur ce passage, à l'extérieur |
@@ -341,9 +341,9 @@ Non dessinés : PCB04, PCB05, PCB06, voir [Câblage](wiring.fr.md).
 | **SD-02** | 2 | Plaque d'arrêt | Option. La queue d'aronde ne peut pas tomber |
 | **M5×16** | 4 | Vis M5 × 16 | Fraisées. Ces plaques sur la platine |
 
-## 12. Capteurs home : la monture retrouve son zéro
+## 12. Capteurs de départ : la monture retrouve son zéro
 
-<img src="pictures/views/12-home.png" width="599" alt="Capteurs home : la monture retrouve son zéro"> <img src="pictures/views/12-home-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/12-home.png" width="599" alt="Capteurs de départ : la monture retrouve son zéro"> <img src="pictures/views/12-home-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 Non dessinés : quatre écrous M2, deux collés dans chaque barrette HM-05, pour les vis M2 × 10. Les cales HM-06 sont un outil, non dessiné.
 

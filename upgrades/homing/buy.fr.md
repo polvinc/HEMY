@@ -78,7 +78,7 @@ Please confirm the direction of U1, U2 and D1 with me before the assembly.
 
 ## 3. Petites pièces
 
-Deux colliers de rechange par taille sont comptés, mais aucune vis : prenez-en quelques-unes de plus. Les références avec un lien sont celles de la [liste de la HEMY v2.1](../../hemy-v2.1/buy.fr.md).
+Deux colliers de rechange par taille sont comptés, mais aucune vis : prenez-en quelques-unes de plus. La plupart des références avec un lien sont celles de la [liste de la HEMY v2.1](../../hemy-v2.1/buy.fr.md).
 
 | À acheter | Quoi | Pour |
 |---|---|---|
@@ -86,11 +86,11 @@ Deux colliers de rechange par taille sont comptés, mais aucune vis : prenez-en 
 | 4 | Écrou M2 : [`ECRHU02A2`](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) | Pinces |
 | 4 | Vis à tête cylindrique M2x5 : [`TCHC02/005A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) | Cartes |
 | 2 | Câble avec une **fiche JST SH 4 broches**, au pas de 1,0 mm, 300 mm ou plus : cherchez « Qwiic » ou « STEMMA QT » | Des capteurs à la carte principale |
-| 4 | Collier 2,5 × 150 mm | À la place de ceux que vous coupez |
+| 4 | Collier 2,5 × 150 mm : [`COLSER02.6/160NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.6/160NYLN) (160 mm) | À la place de ceux que vous coupez |
 | 6 | Collier 2,5 × 100 mm : [`COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) (98 mm) | Idem |
-| 4 | Collier 3,6 × 300 mm | Idem |
+| 4 | Collier 3,6 × 300 mm : [`COLSER03.6/290NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/290NYLN) (290 mm) | Idem |
 | 10 cm | Ruban polyimide (« Kapton »), 10 mm de large | Câbles des capteurs |
-| 1 | Colle cyanoacrylate épaisse, ou époxy | Écrous, puis drapeaux |
+| 1 | Colle cyanoacrylate épaisse, ou époxy : [`LOC454/5G`](https://www.bricovis.fr/produit-adhesif-multi-usage-loctite-454-5g-loc4545g/#LOC454/5G) | Écrous, puis drapeaux |
 | un peu | Gaine thermorétractable de 1 mm | Câbles |
 
 Avec la [carte de liaison](../saddle/link-board.fr.md) du kit Platine, en option, les capteurs ont des fiches, et quatre fils seulement se soudent sur la carte principale. Prenez alors les câbles de [sa liste](../saddle/buy.fr.md#option--carte-de-liaison).

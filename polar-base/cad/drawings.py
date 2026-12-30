@@ -252,7 +252,7 @@ def b07():
     b = s.bounding_box()
     sh = Sheet("B07", "Motor plate", ALU, "A3", "1:1", FIN, notes=[
         STEPN, EDGE, POS, "Zero of all positions: the azimuth axis (Y) and the under side of the tripod plate (Z), not the corner of the part.",
-        f"Two threads M3 × 0.5, right through the {g(K.T_B07)}: holes 4 and 5. They hold a printed hood. The five other round holes are plain.",
+        f"Two threads M3 × 0.5, right through the {g(K.T_B07)}: holes 4 and 5. They hold a printed hood. The three other round holes are plain.",
         f"Five slots, all {g(2 * K.TRAVEL)} longer than wide, along Y: one of {g(23)} and four of {g(3.4)}. The table gives the middle of each one. They let the motor slide, to set its belt.",
         "Flat within 0.2. The two large faces: no other work than the holes."])
     Q = lambda y, z: (K.X_A, y, z)

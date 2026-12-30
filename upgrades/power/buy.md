@@ -46,8 +46,8 @@ Price read at JLCCNC on 28 December 2026: 49.82 EUR before tax. The part has cha
 
 <!-- text: 1-machining -->
 ```text
-1 piece, never built before. Aluminium 6061-T6 only, not 7075 as in note 2.
-Please follow the two-page drawing, revision F, for the 21 threads (H2 to H6, H10), depths and tolerances: the STEP file shows threads as plain holes.
+1 piece, never built before. Aluminium 6061-T6 only, as in note 2.
+Please follow the two-page drawing, revision G, for the 21 threads (H2 to H6, H10), depths and tolerances: the STEP file shows threads as plain holes.
 After anodising: centre bore 45.1 mm +0.05/0, depth 11.5 +/-0.05 mm.
 Anodising, natural or black, 10 to 20 micrometres. Plug the threads. Mask the centre bore if needed.
 Right file: 48 979 mm3, nothing engraved, no hole in the sides.
@@ -135,7 +135,7 @@ A shop for model aircraft has the connectors and the silicone wire, a car shop h
 | 1 | Amass **XT60H-F**, female ([LCSC C30170202](https://www.lcsc.com/product-detail/C30170202.html)) | supply cable |
 | **1 pair, no more** | Amass **XT30U**, male and female (male [LCSC C99101](https://www.lcsc.com/product-detail/C99101.html), female [LCSC C99102](https://www.lcsc.com/product-detail/C99102.html)) | saddle. A spare one could end up on `INPUT`. LCSC sells 5: put the spares away |
 | 2 pairs | Amass **MR30-FB** and **MR30-M**, 3 contacts ([LCSC C99875](https://www.lcsc.com/product-detail/C99875.html), [LCSC C99873](https://www.lcsc.com/product-detail/C99873.html)) | `INPUT`. One pair is a spare |
-| 1 | 2-pin plug, 2.54 mm: male pins if `IN1` is a socket | `IN1`. Not with the IN1 plug board |
+| 1 | 2-pin plug, 2.54 mm: male pins if `IN1` is a socket (male pins: [LCSC C492401](https://www.lcsc.com/product-detail/C492401.html)) | `IN1`. Not with the IN1 plug board |
 | 1.5 m each | Silicone wire **14 AWG**, red and black ([DigiKey FIT0583](https://www.digikey.fr/en/products/result?keywords=DFRobot%20silicone%20wire%2014AWG): 2 packs of 1 m red + 1 m black) | supply cable |
 | 1 m each | Silicone wire **16 AWG**, red and black, 200 °C ([DigiKey FIT0584](https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253): 1 m red + 1 m black) | inside the mount |
 | 0.3 m each | Silicone wire **18 AWG**, red and black, 200 °C | to `IN1`. Not with the IN1 plug board |
@@ -150,14 +150,14 @@ Links opened from 25 to 30 December 2026. Check the stock in your cart.
 
 ### Screws
 
-Button heads without a flange (ISO 7380-1). The Bricovis references are those of the [v2.1 list](../../hemy-v2.1/buy.md).
+Button heads without a flange (ISO 7380-1). Most of the Bricovis references are those of the [v2.1 list](../../hemy-v2.1/buy.md).
 
 | Buy | What | Use |
 |---|---|---|
 | 12 | Socket head M3x30, **class 12.9** ([Bricovis `TCHC03/030A12NOPF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/030A12NOPF)) | flange. Yours are good if each head is marked 12.9 |
 | 4 | Button head M5x12, **class 8.8 or more** ([Bricovis `TBHC05/012NO`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-acier-10-9-noir-iso-7380-tbhcno/#TBHC05/012NO)) | Vixen plate. Yours are good if they are marked 8.8 or more |
 | 6 and 2 | Countersunk M3x6 and M3x8 (Torx T10: [Bricovis `TFX03/006A2ISO`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/006A2ISO), [Bricovis `TFX03/008A2`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2)) | cable tube, connector cover |
-| 1 and 1 | Button head M3x20, socket head M2x12 | fuse box, hinge of its cap |
+| 1 and 1 | Button head M3x20, socket head M2x12 ([Bricovis `TBHC03/020A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/020A2), [Bricovis `TCHC02/012A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/012A2EF)) | fuse box, hinge of its cap |
 | 2 and 3 | Button head M3x4, thin **square** nut M3 (DIN 562) ([Bricovis `TBHC03/004A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/004A2), [Bricovis `ECRCAR03/05/05A2`](https://www.bricovis.fr/produit-ecrou-carre-inox-a2-din-562-ecrcar562a2/#ECRCAR03/05/05A2)) | fuse board |
 | 2 and 2 | Button head M3x8, thin nut M3 ([Bricovis `TBHC03/008A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2), [Bricovis `ECRHM03A2`](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2)) | wire guard |
 | 1 and 1 | Button head M3x6 ([Bricovis `TBHC03/006A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2)), insulated clip for a 5 mm cable | lead to `IN1` |
@@ -167,12 +167,12 @@ Button heads without a flange (ISO 7380-1). The Bricovis references are those of
 
 | Buy | What |
 |---|---|
-| 8 and 4 | Zip ties 2.5 × 100 mm ([Bricovis `COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO)) and 2.5 × 150 mm, spares included |
+| 8 and 4 | Zip ties 2.5 × 100 mm ([Bricovis `COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO)) and 2.5 × 150 mm (2.5 × 160: [Bricovis `COLSER02.6/160NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.6/160NYLN)), spares included |
 | 1 | Zip tie 4 mm wide at most, for the supply cable (3.6 × 140: [Bricovis `COLSER03.6/140NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/140NYLN)) |
 | 1 | Adhesive tie base, 12 × 12 mm, only if the cable of the Wi-Fi antenna is loose |
 | 2 | Zip ties 3.6 × 300 mm, only if the new saddle is already on the mount (3.6 × 290: [Bricovis `COLSER03.6/290NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/290NYLN)) |
 | 1, or 2 with cradle PW-08 | Insulating sheet 0.25 mm, polycarbonate or polyester, 45 × 40.5 mm ([PW-12](step/PW-12%20Insulating%20sheet.step?raw=true)). With cradle PW-08, cut the second one to 45 × 39.5 mm |
-| 0.1 m, or 0.2 m with the v2.0 saddle | Braided sleeve, 6 mm |
+| 0.1 m, or 0.2 m with the v2.0 saddle | Braided sleeve, 6 mm ([Go Tronic GAIT06](https://www.gotronic.fr/art-gaine-tressee-gait06-15337.htm)) |
 | 15 mm | Soft sleeve, 3 to 3.5 mm inside, for the brake wires |
 | 2 dots | Adhesive foam 1 mm, only with cradle PW-07 |
 | a little | Tape 3 mm wide, white and yellow. Polyimide tape. Thin double-sided tape. Heat-shrink tubing ([Go Tronic GT40N](https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm)). Medium threadlocker ([Bricovis `LOC243/5ML`](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML)). String |

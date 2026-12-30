@@ -12,7 +12,7 @@
 
 - **Lisez une fois toutes les étapes.**
 - **Préparez tous les fils et toutes les cartes sur votre table,** avec la liste des [câbles](wiring.fr.md#les-câbles). Rien ne se soude dans la monture.
-- **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale à l'étape 28, dès que F2 est en place.
+- **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. `DC1` et `B1` restent vides sur la v2.1 : le GPS donne l'heure. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale à l'étape 28, dès que F2 est en place.
 - **Souder et monter les cartes** (notes en anglais) : [carte principale](../hemy-v2.0/wiring.md#fit-the-modules), [carte des fusibles](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [cartes de la platine](../upgrades/saddle/boards/README.md), [carte de liaison](boards/linkboard/README.md#solder). Les trois premières notes ont été écrites pour la v2.0 et ses kits. **Sur la v2.1 :** JP1 de la carte USB reste ouvert, queues de la carte des fusibles à 1,7 mm (étape 11), fils vers J7 en 22 AWG, module Wi-Fi sur sa nappe.
 - **Trois pièges :** la mémoire U11 a besoin de sa goutte de soudure ; un driver de moteur monté à l'envers est détruit ; le module Pololu de la carte des fusibles, monté à l'envers, ne protège rien.
 - **Carte de liaison :** soudez J1, J2, J3 et K1 seulement après l'étape 13, avec la carte principale sur sa plaque.
@@ -20,7 +20,7 @@
 - **Deux nuits :** la pâte à joint repose après l'étape 17, le silicone sèche à l'étape 29.
 - **Le 12 V reste débranché,** sauf quand un essai le demande.
 
-**AD** (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, **DEC** celui qui choisit la cible. **L'avant** est le côté de la platine, **l'arrière** la plaque rouge, **le pied** le côté de la bride, en bas. La porte **−Y** est du côté du moteur AD, la porte **+Y** du côté du frein. **Home** est la position de départ : platine vers le pôle, fils au repos.
+**AD** (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, **DEC** celui qui choisit la cible. **L'avant** est le côté de la platine, **l'arrière** la plaque rouge, **le pied** le côté de la bride, en bas. La porte **−Y** est du côté du moteur AD, la porte **+Y** du côté du frein. La **position de départ** (Home) : platine vers le pôle, fils au repos.
 
 <details>
 <summary><b>Outils et consommables</b></summary>
@@ -59,7 +59,7 @@
 
 *Outils : clé Allen 1,5 à bout sphérique, pied à coulisse.*
 
-**Vérifiez :** Les dents tournent rond à 0,2 mm près ; visez 0,1. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,8 : arrêtez, demandez-nous.
+**Vérifiez :** Les dents tournent rond à 0,2 mm près ; visez 0,1. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,7 : arrêtez, demandez-nous.
 
 > [!WARNING]
 > Ne touchez jamais aux quatre vis noyées de la couronne de sortie : elles tiennent le réducteur fermé.
@@ -74,14 +74,14 @@
 | **2** | Vis à tête bombée M3x30 | S14 | 7 |
 | **3** | Rondelle M3 | S02 | 7 |
 | **4** | Écrou bas M3 | S10 | 7 |
-| **5** | Vis M6x8 avec sa rondelle étanche, ferme un trou de purge |  | 2 |
+| **5** | Vis M6x8 avec sa rondelle étanche, ferme un trou d'écoulement |  | 2 |
 
-1. Fermez les deux trous de purge, par l’extérieur : une M6x8 dans chacun, sur sa rondelle étanche.
+1. Fermez les deux trous d’écoulement, par l’extérieur : une M6x8 dans chacun, sur sa rondelle étanche.
 2. Centrez le réducteur dans la plaque avec une bande de papier, ses quatre vis du corps (côté poulie) comme sur l’image.
 3. Sept M3x30 par l’extérieur, rondelle et écrou dedans. Les trois trous taraudés restent vides.
 4. Ensuite seulement, retirez deux vis du corps : à côté du trou du milieu arrière, et côté -Y.
 
-*Vis : 7 × M3x30 tête bombée : à la main, pâte à joint sous la tête ; 2 × M6x8 tête bombée : à la main, jusqu’à presser le caoutchouc de la rondelle.*
+*Vis : 7 × M3x30 tête bombée : 0,6 N·m, pâte à joint sous la tête ; 2 × M6x8 tête bombée : à la main, jusqu’à presser le caoutchouc de la rondelle.*
 
 *Outils : clé Allen 2, clé Allen 4, clé plate 5,5.*
 
@@ -152,10 +152,11 @@
 1. Sur l’établi : trois entretoises sur le support, vis par dessous. Roulement dans son logement.
 2. Essayez le bloc frein dessus : l’arbre s’arrête juste dans le support et tourne librement. Serrez la poulie sur le méplat.
 3. Posez le support seul sur le réducteur. Deux M3x35 coupées à 32 mm, têtes dedans, dans le taraudage de SB-01.
+4. Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus de chacun des deux bouts.
 
-*Vis : 3 × M3x10 tête cylindrique : à la main ; 2 × vis sans tête de la poulie 16 dents, une sur le méplat : à la main, frein-filet moyen ; 2 × M3x35 coupée à 32 mm : 0,8 N·m, frein-filet moyen, pâte à joint au bout.*
+*Vis : 3 × M3x10 tête cylindrique : à la main ; 2 × vis sans tête de la poulie 16 dents, une sur le méplat : à la main, frein-filet moyen ; 2 × M3x35 coupée à 32 mm : 0,8 N·m, frein-filet moyen.*
 
-*Outils : clé Allen 2,5, clé Allen 2, clé Allen 1,5.*
+*Outils : clé Allen 2,5, clé Allen 2, clé Allen 1,5, clé plate 5.*
 
 **Vérifiez :** Les bouts restent 0,5 mm sous la face extérieure de SB-01.
 
@@ -202,8 +203,9 @@
 2. Courroie sur la poulie du frein, frein fermé sur ses entretoises : trois M3x10.
 3. Réglez la poulie du moteur à la hauteur des deux autres. Bloquez-la.
 4. Écartez le moteur jusqu’à ce que la courroie soit droite. Serrez ses vis. Deux longs colliers, lâches, autour.
+5. Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus du bout de la vis coupée.
 
-*Vis : 2 × M3x16 tête bombée, avec rondelle : à la main ; 3 × M3x10 tête cylindrique : à la main ; 1 × M3x35 coupée de l’étape 6 : 0,8 N·m, frein-filet moyen, pâte à joint au bout ; 2 × vis sans tête de la poulie du moteur, une sur le méplat : à la main, frein-filet moyen.*
+*Vis : 2 × M3x16 tête bombée, avec rondelle : à la main ; 3 × M3x10 tête cylindrique : à la main ; 1 × M3x35 coupée de l’étape 6 : 0,8 N·m, frein-filet moyen ; 2 × vis sans tête de la poulie du moteur, une sur le méplat : à la main, frein-filet moyen.*
 
 *Outils : clé Allen 2 à bras court, clé Allen 2,5, clé Allen 1,5, deux colliers 3,6 x 290.*
 
@@ -235,7 +237,7 @@
 3. Neuf M3x30 par l’extérieur, rondelle et écrou dedans. Le trou taraudé, au milieu en haut, reste vide.
 4. Ensuite seulement, retirez deux vis du corps : à côté du trou vide, et côté +Y.
 
-*Vis : 3 × vis sans tête M3x4, bout plat : quatre tours ; 9 × M3x30 tête bombée : à la main, pâte à joint sous la tête.*
+*Vis : 3 × vis sans tête M3x4, bout plat : quatre tours ; 9 × M3x30 tête bombée : 0,6 N·m, pâte à joint sous la tête.*
 
 *Outils : clé Allen 1,5 à bout sphérique, clé Allen 2, clé plate 5,5, pied à coulisse.*
 
@@ -263,16 +265,17 @@
 2. Courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la vis coupée dans la plaque : sans serrer.
 3. Alignez les poulies, écartez le moteur, serrez ses trois vis.
 4. Ruban polyimide sur la face du moteur, là où vient le capteur.
+5. Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus du bout de la vis coupée.
 
-*Vis : 3 × M3x12 tête bombée : à la main ; 2 × M3x16 tête bombée, avec rondelle : à la main ; 1 × M3x35 coupée à 32 mm : 0,8 N·m, frein-filet moyen, pâte à joint au bout ; 2 × vis sans tête de la poulie du moteur, une sur le méplat : à la main, frein-filet moyen.*
+*Vis : 3 × M3x12 tête bombée : à la main ; 2 × M3x16 tête bombée, avec rondelle : à la main ; 1 × M3x35 coupée à 32 mm : 0,8 N·m, frein-filet moyen ; 2 × vis sans tête de la poulie du moteur, une sur le méplat : à la main, frein-filet moyen.*
 
 *Outils : clé Allen 2 à bras court, clé Allen 1,5.*
 
 **Vérifiez :** La courroie reste centrée sur les deux poulies pendant quelques tours. Tension comme à l’étape 7.
 
-### 10. Capteur home DEC
+### 10. Capteur de départ DEC
 
-<img src="build/10.jpg" width="760" alt="Étape 10 : Capteur home DEC">
+<img src="build/10.jpg" width="760" alt="Étape 10 : Capteur de départ DEC">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -361,7 +364,7 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 |---|---|---|---|
 | **1** | Support du module Wi-Fi | SB-25 | 1 |
 | **2** | Module Wi-Fi LilyGO T-01 C3 |  | 1 |
-| **3** | Bride du module Wi-Fi | SB-29 | 1 |
+| **3** | Patte du module Wi-Fi | SB-29 | 1 |
 | **4** | Vis à tête bombée M3x8 |  | 2 |
 | **5** | Nappe du module Wi-Fi, 6 fils |  | 1 |
 | **6** | Carte principale PCB01 sans le module Wi-Fi |  | 1 |
@@ -395,7 +398,7 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 | **6** | Cordon de C17, déjà dessus |  | 1 |
 | **7** | Support de l'antenne GPS | B03 | 1 |
 | **8** | Vis à tête bombée M3x6, support B03 | S17 | 1 |
-| **9** | Feuille isolante |  | 1 |
+| **9** | Film isolant |  | 1 |
 | **10** | Joint torique 38 x 2 |  | 1 |
 | **11** | Fenêtre du GPS | SB-09 | 1 |
 | **12** | Rondelle M3 |  | 4 |
@@ -404,7 +407,7 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 1. Poignée : deux M4x12 par l’intérieur, une rondelle d’étanchéité sous chaque tête.
 2. Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x6 avant seulement, sans rondelle ; celle de l’arrière attend la carte de liaison. Essayez d’abord la vis à la main : si elle bute trop tôt, avant que sa tête serre le support, ajoutez une rondelle S02.
 3. Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x8 avec rondelle, en croix, jusqu’au contact.
-4. Collez la feuille isolante sous le support.
+4. Collez le film isolant sous le support.
 
 *Vis : 2 × M4x12 tête basse : 1,5 N·m, à sec ; 1 × M3x6 tête bombée, support B03, avant : 0,25 N·m, à sec ; 4 × M3x8 avec rondelle, fenêtre : 0,25 N·m, à sec.*
 
@@ -518,7 +521,7 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **4** | Fils de la bride |  | 1 |
 | **5** | Fils 12 V, du tube AD à la fiche INPUT |  | 1 |
 | **6** | Fils de données de la base, du tube AD à J5 |  | 1 |
-| **7** | Boîtier du pied | SB-13 | 1 |
+| **7** | Boîtier des prises | SB-13 | 1 |
 | **8** | Rondelle 9 x 0,8 |  | 3 |
 | **9** | Vis à tête bombée M3x5 |  | 3 |
 | **10** | Vis à tête bombée M3x10 |  | 2 |
@@ -544,11 +547,11 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **+** | Bride garnie (assemblage déjà fait) | | 1 |
-| **1** | Cache du joint V-ring | SB-19 | 1 |
+| **1** | Cache du V-ring | SB-19 | 1 |
 | **2** | Vis à tête fraisée M3x6 |  | 4 |
 | **3** | Vis à tête cylindrique M3x30 | S06 | 12 |
 
-1. Cache SB-19, drains vers la plaque arrière, quatre M3x6.
+1. Cache SB-19, trous d’écoulement vers la plaque arrière, quatre M3x6.
 2. Lèvre du V-ring graissée, film de pâte à joint sur la face d’appui en métal. Prise et fils par l’arbre.
 3. Quatre positions possibles, une seule bonne : ouverture de la XT60 vers la plaque arrière, boîtier SB-13 côté +Y. Des taraudages libres derrière les 12 trous.
 4. Douze M3x30, en croix. Repères de peinture.
@@ -568,14 +571,14 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **1** | Cache du joint V-ring | SB-19 | 1 |
+| **1** | Cache du V-ring | SB-19 | 1 |
 | **2** | Vis à tête fraisée M3x6 |  | 4 |
 | **3** | Joint V-ring V-80A DEC |  | 1 |
 | **4** | Platine | SB-10 | 1 |
 | **5** | Vis M3x25 |  | 12 |
 
 1. Les 13 vis de l’anneau sont-elles resserrées ? La platine en cache trois.
-2. Cache SB-19, drains vers le pied, quatre M3x6.
+2. Cache SB-19, trous d’écoulement vers le pied, quatre M3x6.
 3. V-ring sur la portée de la platine, lèvre vers le corps, graissée. Film de pâte à joint sur la face d’appui en métal.
 4. Rainure parallèle à l’axe AD, logement du tiroir côté -Y. Douze M3x25, en croix. Peinture.
 
@@ -628,7 +631,7 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 
 1. À blanc : câble USB, puis SADDLE par l’arbre, tube et tiroir en place. Essai au carton, comme à l’étape 20.
 2. Soulevez un peu. Cordon de silicone neutre de 2 mm sur le réducteur, à 20 mm de l’axe, jamais plus près. Graisse sous le pied du tube.
-3. Reposez. Le capot SB-23 et trois M3x10 tiennent le tube.
+3. Reposez. Le cache SB-23 et trois M3x10 tiennent le tube.
 
 *Vis : 3 × M3x10 tête fraisée : 0,3 N·m, à sec.*
 
@@ -639,9 +642,9 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 > [!WARNING]
 > Pas de silicone sur l’arbre : il tourne 100 fois plus vite que l’axe.
 
-### 24. Drapeaux home
+### 24. Drapeaux des capteurs de départ
 
-<img src="build/24.jpg" width="760" alt="Étape 24 : Drapeaux home">
+<img src="build/24.jpg" width="760" alt="Étape 24 : Drapeaux des capteurs de départ">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -660,9 +663,9 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 > [!WARNING]
 > Pour déposer la bride plus tard, retirez d’abord le drapeau AD de son tube.
 
-### 25. Capteur home AD, puis réglage des deux
+### 25. Capteur de départ AD, puis réglage des deux
 
-<img src="build/25.jpg" width="760" alt="Étape 25 : Capteur home AD, puis réglage des deux">
+<img src="build/25.jpg" width="760" alt="Étape 25 : Capteur de départ AD, puis réglage des deux">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -678,7 +681,7 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 1. Carte sur son support, tout doucement. Fil branché, repéré AD, sous le moteur DEC jusqu’à la porte -Y.
 2. Par la porte +Y, glissez le support à 3 mm à côté de l’entretoise du frein côté platine, puis de côté dessus.
 3. Barrette HM-05 en face, deux M2x10.
-4. Réglez les deux capteurs aux cales HM-06, serrez. Ramenez les axes en position home.
+4. Réglez les deux capteurs aux cales HM-06, serrez. Ramenez les axes en position de départ.
 
 *Vis : 2 × M2x5 : deux doigts ; 4 × M2x10, dans les écrous collés, AD et DEC : deux doigts.*
 
@@ -719,7 +722,7 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **2** | Fils de données de la base, du tube AD à J5 |  | 1 |
 | **3** | Câble USB, du tube DEC à J4 |  | 1 |
 
-1. Les deux axes en position home. Boîtier rouge sur la paire fine, contact 1 = noir, 2 = rouge : dans J7.
+1. Les deux axes en position de départ. Boîtier rouge sur la paire fine, contact 1 = noir, 2 = rouge : dans J7.
 2. Coupez les deux fils de données, prise blanche : dans J5. Branchez la prise du frein.
 3. Posez le câble USB sans tirer, repérez, coupez. Dénudez 16 mm, sertissez les cinq contacts : dans J4. Un petit collier à côté.
 
@@ -741,16 +744,16 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **3** | Fusible F2, 5 A (monture) |  | 1 |
 | **4** | Fusible F1, 10 A (platine) |  | 1 |
 
-1. Alimentation débranchée. Tournez chaque axe par sa **grande poulie** : AD 29 tours de chaque côté de la position home, DEC 25, jamais plus. AD résiste : son frein glisse, c’est normal. Aucun fil ne touche courroie ni drapeau. Ramenez ensuite les deux en position home.
+1. Alimentation débranchée. Tournez chaque axe par sa **grande poulie** : AD 29 tours de chaque côté de la position de départ, DEC 25, jamais plus. AD résiste : son frein glisse, c’est normal. Aucun fil ne touche courroie ni drapeau. Ramenez ensuite les deux en position de départ.
 2. D’abord les [contrôles au multimètre](wiring.fr.md#contrôles-au-multimètre). Puis, sans fusibles, 13 V limités à 0,5 A sur la XT60 : moins de 5 mA. Débranchez avant de poser un fusible.
 3. F2 (5 A), bouton : la carte démarre. Chargez maintenant son [programme](../firmware/README.fr.md), câble USB sur la platine. F1 (10 A) : contrôlez + et - aux prises de la platine.
 4. Limite à 5 A. [Page web](../firmware/README.fr.md#la-page-web) : envoyez la date, l’heure et le lieu, touchez **La monture est au départ** (Home (Reset)), lancez le suivi. Avant cela, rien ne bouge.
 5. Bougez chaque axe lentement, l’un après l’autre. Bon sens ? [Comment le voir](../firmware/settings.md#home-position-and-direction-of-the-axes) (en anglais). Mauvais sens : `AXIS1_REVERSE` (AD) ou `AXIS2_REVERSE` (DEC) sur `ON`, puis chargez de nouveau le programme. Faites-le avant le premier **Chercher le départ** (Find Home).
-6. Tournez chaque axe d’environ 20° de chaque côté de la position home, et [envoyez](../firmware/settings.md#send-a-command) `:hD#` à chaque fois.
+6. Tournez chaque axe d’environ 20° de chaque côté de la position de départ, et [envoyez](../firmware/settings.md#send-a-command) `:hD#` à chaque fois.
 
 *Outils : alimentation de labo, multimètre.*
 
-**Vérifiez :** On entend le frein s’ouvrir avant que AD ne bouge. La réponse à `:hD#` a deux chiffres, AD d’abord : seul change le chiffre de l’axe qui passe par la position home.
+**Vérifiez :** On entend le frein s’ouvrir avant que AD ne bouge. La réponse à `:hD#` a deux chiffres, AD d’abord : seul change le chiffre de l’axe qui passe par la position de départ.
 
 > [!WARNING]
 > De 11 à 15 V seulement, + du côté carré. Le câble d’alimentation a son propre fusible de 15 A près de la batterie : jamais sans lui.
@@ -766,12 +769,12 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **3** | Couvercle du tiroir | SB-22 | 1 |
 | **4** | Vis M3x25 |  | 2 |
 
-1. Alimentation débranchée, les deux axes en position home, fils au repos. Retirez de nouveau le capot SB-23.
+1. Alimentation débranchée, les deux axes en position de départ, fils au repos. Retirez de nouveau le cache SB-23.
 2. DEC : mousse fendue autour des câbles, puis silicone neutre, en retrait du bord du tube. AD : silicone par dessous, par le trou du boîtier SB-13.
 3. Une nuit, portes ouvertes.
-4. Le lendemain : remettez le capot, puis le couvercle et deux M3x25.
+4. Le lendemain : remettez le cache, puis le couvercle et deux M3x25.
 
-*Vis : 3 × M3x10 tête fraisée, capot SB-23 : 0,3 N·m, à sec ; 2 × M3x25 tête cylindrique, couvercle SB-22 : 0,3 N·m, à sec.*
+*Vis : 3 × M3x10 tête fraisée, cache SB-23 : 0,3 N·m, à sec ; 2 × M3x25 tête cylindrique, couvercle SB-22 : 0,3 N·m, à sec.*
 
 *Outils : silicone neutre, cordon de mousse, clé Allen 2, clé Allen 2,5.*
 
@@ -842,12 +845,12 @@ Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfonc
 | **1** | Ressort Ø8 x 25 | C22 | 2 |
 | **2** | Mâchoire de la platine | A10 | 2 |
 | **3** | Molette de serrage M6 | C20 | 2 |
-| **4** | Butée | SD-02 | 2 |
+| **4** | Plaque d'arrêt | SD-02 | 2 |
 | **5** | Vis à tête fraisée M5x16 |  | 4 |
 
 1. Rondelle en laiton S22 (pas dessinée) sur la vis de la molette, puis la mâchoire, puis le ressort. Mors vers la rainure.
 2. Vissez les molettes à la main, jamais à l’outil.
-3. Barre Losmandy seulement : les deux butées, quatre M5x16.
+3. Barre Losmandy seulement : les deux plaques d’arrêt, quatre M5x16.
 
 *Vis : 4 × M5x16 tête fraisée : 3 N·m, frein-filet moyen.*
 

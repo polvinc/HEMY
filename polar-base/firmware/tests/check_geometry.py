@@ -26,7 +26,7 @@ def same(what, found, expected, tolerance=1e-9):
 
 
 class Design:
-    """The Polar Base Light, written here by hand from its design of 26 December 2026: mm and degrees. X east, Y north, Z up, from the centre
+    """The Polar Base, written here by hand from its design of 26 December 2026: mm and degrees. X east, Y north, Z up, from the centre
     of the azimuth on the top of the tripod."""
     pivot = (27.0, 47.0)          # Y, Z of the altitude pivot
     yoke = (-55.0, 38.0)          # Y, Z of the axis of the yoke

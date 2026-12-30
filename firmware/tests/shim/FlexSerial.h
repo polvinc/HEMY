@@ -1,4 +1,4 @@
-// The serial port that FlexIO makes (library FlexIO_t4): here it is the sending side of the wire to the Polar Base Light.
+// The serial port that FlexIO makes (library FlexIO_t4): here it is the sending side of the wire to the Polar Base.
 // Like the real one, it holds 63 bytes, and a write into a full buffer waits.
 #pragma once
 #include <Arduino.h>

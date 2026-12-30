@@ -204,9 +204,9 @@ null
 "parts/hemy-v2.1/SB Bought parts",
 "x006"
 ],
-"SB Screw M3x10": [
-"parts/hemy-v2.1/SB Bought parts",
-"x004"
+"s17": [
+"parts/bought/Screws",
+"s17"
 ],
 "SB Screw M4x12": [
 "parts/hemy-v2.1/SB Bought parts",
@@ -252,6 +252,10 @@ null
 "parts/power/PW Bought parts",
 "ec3"
 ],
+"SB Screw M3x10": [
+"parts/hemy-v2.1/SB Bought parts",
+"x004"
+],
 "SB Washer M3 cradle": [
 "parts/hemy-v2.1/SB Bought parts",
 "x022"
@@ -295,10 +299,6 @@ null
 "c23": [
 "parts/bought/Screws",
 "c23"
-],
-"s17": [
-"parts/bought/Screws",
-"s17"
 ],
 "SB Screw M3x5": [
 "parts/hemy-v2.1/SB Bought parts",
@@ -20545,47 +20545,47 @@ null
 ]
 ],
 [
-"SB Screw M3x10",
-"SB Screw M3x10 (×2) - GPS bracket",
+"s17",
+"S17 Button head screw M3x6 - GPS bracket (×2)",
 [
 [
 [
--1.0,
+1.0,
 0.0,
 0.0,
 37.6
 ],
 [
 0.0,
-1.0,
-0.0,
+-1.0,
+-1.2246467991473532e-16,
 -22.7
 ],
 [
 0.0,
-0.0,
+1.2246467991473532e-16,
 -1.0,
-113.9
+116.35
 ]
 ],
 [
 [
--1.0,
+1.0,
 0.0,
 0.0,
 2.1000000000000014
 ],
 [
 0.0,
-1.0,
-0.0,
+-1.0,
+-1.2246467991473532e-16,
 -22.7
 ],
 [
 0.0,
-0.0,
+1.2246467991473532e-16,
 -1.0,
-113.9
+116.35
 ]
 ]
 ]

@@ -119,7 +119,7 @@ def dessus():
     p.cut('opening of the GPS antenna',XY(H),bte(x-13.5,x+13.5,y-13.5,y+13.5,2),why='The patch C17, 25.5 x 25 with sharp corners, stands 1.6 under the outside. Corners of 2 and not 3: 0.4 beside its corners, 0.85 of metal to the groove, end mill of 4')
     p.trous('GPS window',XY(H),[(x+i*GPS_D,y+j*GPS_D) for i in(1,-1) for j in(1,-1)],filet='M3',h=7.5,filet_h=5.5,why='Blind, 2 of run-out. Screw M3x8 with a washer of 0.5: 3.5 of thread. The window is 16 further forward than before: clear of the ring screws of the rear plate, and the screws of the bracket B03 pass in front of the link board')
     p.cut('seat of the GPS bracket B03',XY(z),bte(x-23,x+23,y-6.5,y+6.5,3),GPS_DZ,up=True,why='It lifts the antenna by 2')
-    p.trous('GPS bracket B03',XY(z+GPS_DZ),[(x+17.6,y-.2),(x-17.9,y-.2)],filet='M3',h=4.4,filet_h=3.2,up=True,why='Blind, from inside: M3x10 with a washer through the printed bracket B03. Only 1.2 of run-out: the groove of the window is above')
+    p.trous('GPS bracket B03',XY(z+GPS_DZ),[(x+17.6,y-.2),(x-17.9,y-.2)],filet='M3',h=4.4,filet_h=3.2,up=True,why='Blind, from inside: M3x6 button head (S17), without a washer, through the printed bracket B03: 3.0 of thread, the tip stops 1.4 before the bottom. Only 1.2 of run-out: the groove of the window is above')
     p.trous('cradle of the fuse board',XY(z),CRADLE,filet='M3',h=7,filet_h=5,up=True,why='Blind, from inside: two M3x10 with a washer hold the printed cradle SB-17 above the RA motor, fuses F1 and F2 toward the door -Y')
     livre(p,'SB-03')
 # ---- what opens
@@ -187,7 +187,7 @@ def achetes():
     csk=lambda l:cy(1.5,l,-l).fuse(Part.makeCone(1.5,2.75,1.25,V(0,0,-1.25))).removeSplitter(); s_=YD-DF-.05
     add('SB Screw M3x8 countersunk',csk(8),'A2-70, ISO 14581 (Torx) or DIN 965, head 5.5 at most. Not ISO 10642: its head can be 6 or more and would stand out. 16 for each door, flush',inox,[ax('body',(x,s*s_,z),(0,s,0)) for s in(1,-1) for x,z in [(x,z) for x in(X0+E,X1-E) for z in DZ]+[(x,z) for x in DX for z in(E,H-E)]])
     add('SB Screw M3x6 countersunk',csk(6),'A2-70, as the screws of the doors, shorter. 4 for each cover SB-19',inox,[ax('body',(x,y,-1.95),(0,0,-1)) for x,y in COVER]+[ax('body',(X0-1.95,y,z),(-1,0,0)) for y,z in COVERD])
-    add('SB Screw M3x10',vis(3,10,5.7,1.65),'A2-70, button head. 4 pieces: 2 for the GPS bracket B03, 2 for the cradle SB-17',inox,[ax('body',(GPS[0]+a,GPS[1]-.2,112.4+GPS_DZ-.5),(0,0,-1)) for a in(17.6,-17.9)]+[ax('body',(x,y,H-T-5.5),(0,0,-1)) for x,y in CRADLE])
+    add('SB Screw M3x10',vis(3,10,5.7,1.65),'A2-70, button head. 2 pieces, for the cradle SB-17. The GPS bracket B03 has two M3x6 (S17)',inox,[ax('body',(x,y,H-T-5.5),(0,0,-1)) for x,y in CRADLE])
     add('SB Screw M3x8',vis(3,8,5.7,1.65),'A2, button head. GPS window',inox,[ax('body',(GPS[0]+i*GPS_D,GPS[1]+j*GPS_D,H+WT+.5),(0,0,1)) for i in(1,-1) for j in(1,-1)])
     add('SB Washer M3',an(1.6,3,.5),'A2, 3.2 x 6 x 0.5, as S02. Under the screws of the GPS window: they press on plastic',inox,[ax('body',(GPS[0]+i*GPS_D,GPS[1]+j*GPS_D,H+WT),(0,0,1)) for i in(1,-1) for j in(1,-1)])
     add('SB Screw M3x35 cut to 32',vis(3,32,5.7,1.65),'S15 of the mount v2.0, cut by 3 (31.5 to 32.5 long), button head. Four pieces, put in from INSIDE on the washers S02: the slot of each motor support, and the brake support. Tip in the M3 thread of SB-01 or SB-02, no nut',inox,[ax('body',(x,y,32.5),(0,0,1)) for x,y in M3[:3]]+[ax('body',(X0+32.5,y,z),X) for y,z in M3D[:1]])
@@ -241,6 +241,7 @@ def main_board():
     s.Placement=App.Placement(); L=[q.copy() for q in s.Solids]; w=[(lambda b:b.XMin<45.5 and b.ZMax<71)(q.BoundBox.transformed(K)) for q in L]
     return Part.makeCompound([q for q,k in zip(L,w) if not k]),Part.makeCompound([q for q,k in zip(L,w) if k]),M0
 GPS_MOVE=App.Placement(V(GPS[0],GPS[1],GPS_DZ),App.Rotation(V(0,0,1),90))*App.Placement(V(28.15,24.5,0),App.Rotation())     # antenna C17 and its bracket B03, turned by 90 deg
+GPS_SCREWS=[App.Placement(V(GPS[0]+a,GPS[1]-.2,116+GPS_DZ-1.65),App.Rotation(V(1,0,0),180)) for a in(17.6,-17.9)]                        # the two S17 (M3x6, button head) of this bracket: head 1.65 high against its underside, no washer
 WIFI=App.Placement(V(X1-3,SMA[0],SMA[1]),App.Rotation(V(1,0,0),-90)*App.Rotation(V(0,1,0),90))*App.Placement(V(39,-30,-119),App.Rotation())    # C16, the socket
 WIFI2=App.Placement(V(1,0,0),App.Rotation())*WIFI                                              # C19, the stick upward: 1 further, on its washer
 # ---- the Power, Saddle and Homing kits in the sealed body: parts that do not change. Files and first places: monture.py

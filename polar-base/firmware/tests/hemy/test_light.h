@@ -1,4 +1,4 @@
-// Tests of the Polar Base Light alone. Included by test_board.cpp, which has the helpers.
+// Tests of the Polar Base alone. Included by test_board.cpp, which has the helpers.
 #pragma once
 
 static bool says(const char *field) { return usb("$BASE?").find(field) != std::string::npos; }

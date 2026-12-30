@@ -407,17 +407,7 @@
      "item": "PL-H36"
     },
     {
-     "name": "PL-H24 Bush SF-1 8 x 10 x 5 cheek 1",
-     "qty": 1,
-     "from": [
-      -1,
-      0,
-      0
-     ],
-     "item": "PL-H24"
-    },
-    {
-     "name": "PL-H24 Bush SF-1 8 x 10 x 5 cheek 2",
+     "name": "PL-H24 Bush SF-1 8 x 10 x 8 cheek",
      "qty": 1,
      "from": [
       -1,
@@ -487,13 +477,13 @@
    },
    "do": {
     "en": [
-     "From the head of the screw: wheel, hub toward the cheek, needle bearing, double washer on the wheel side, west cheek with its two loose bushes.",
+     "From the head of the screw: wheel, hub toward the cheek, needle bearing between its two washers, west cheek with its loose bush.",
      "Inside: thrust bearing, two springs, small edges outward, lock nut. From the first touch, a quarter turn.",
      "Tighten the two set screws of the wheel.",
      "Then the barrel nut, long end down."
     ],
     "fr": [
-     "Depuis la tête de vis : molette, moyeu vers la joue, butée à aiguilles, rondelle double côté molette, joue ouest et ses deux bagues, libres.",
+     "Depuis la tête de vis : molette, moyeu vers la joue, butée à aiguilles entre ses deux rondelles, joue ouest et sa bague, libre.",
      "Dedans : butée à billes, deux rondelles ressorts, petits bords dehors, écrou-frein. Au contact, un quart de tour.",
      "Serrez les deux vis sans tête de la molette.",
      "Puis l’écrou cylindrique, grand bout en bas."
@@ -2812,8 +2802,8 @@
    "fr": "Roulement à billes 6705-2RS"
   },
   "PL-H24": {
-   "en": "Bush 8 × 10 × 5",
-   "fr": "Bague lisse 8 × 10 × 5"
+   "en": "Bush 8 × 10 × 8",
+   "fr": "Bague lisse 8 × 10 × 8"
   },
   "PL-H25": {
    "en": "Disc spring 16 × 8.2 × 0.9",
@@ -2840,8 +2830,8 @@
    "fr": "Vis CHC M6 × 20"
   },
   "PL-H36": {
-   "en": "Needle bearing AXK0821 with three washers",
-   "fr": "Butée à aiguilles AXK0821 et ses trois rondelles"
+   "en": "Needle bearing AXK0821 with two washers",
+   "fr": "Butée à aiguilles AXK0821 et ses deux rondelles"
   },
   "PL-H37": {
    "en": "Altitude wheel, 60 teeth",

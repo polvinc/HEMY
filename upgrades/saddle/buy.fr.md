@@ -124,7 +124,7 @@ Elle remplace PCB09 et permet d'utiliser les deux prises USB : voir [sa page](li
 | 5 | Embase JST GH, 5 contacts, SM05B-GHS-TB (J2) | [C189896](https://www.lcsc.com/product-detail/C189896.html) |
 | 5 | Embase JST SH, 4 contacts, SM04B-SRSS-TB (J3, J4) | [C160404](https://www.lcsc.com/product-detail/C160404.html) |
 | 20 | Barrette 2 × 2 broches, 2,54 mm, PZ254V-12-4P (J1) | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
-| 1 | Boîtier JST GHR-05V-S, et 5 fils 28 AWG déjà sertis pour lui | chercher : JST GH pre-crimped wire |
+| 1 | Boîtier JST GHR-05V-S, et 5 fils 28 AWG déjà sertis pour lui | boîtier : [C160419](https://www.lcsc.com/product-detail/C160419.html). Fils : chercher : JST GH pre-crimped wire |
 | 1 | Câble « Qwiic », 100 mm, une ou deux fiches JST SH à 4 contacts | chercher : Qwiic cable 100 mm |
 | 1 de chaque | Câbles Qwiic de 300 et 200 mm, **deux** fiches. Avec le kit Home seulement | chercher : Qwiic cable |
 
@@ -146,13 +146,13 @@ LCSC pour l'électronique. Le reste vient des magasins où vous avez pris les pi
 
 ### Vis
 
-Les références avec un lien sont celles de la [liste de la HEMY v2.1](../../hemy-v2.1/buy.fr.md).
+La plupart des références Bricovis sont celles de la [liste de la HEMY v2.1](../../hemy-v2.1/buy.fr.md).
 
 | Acheter | Quoi | Usage |
 |---|---|---|
 | 12 | Tête cylindrique M3x30, **classe 12.9** : [`TCHC03/030A12NOPF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/030A12NOPF) | Platine. Reprenez les vôtres si les têtes portent la marque 12.9 |
-| 3 | Tête fraisée M3x8, ISO 10642 | Tube passe-câble |
-| 2 | Tête bombée M3x25, ISO 7380 | Tiroir et couvercle |
+| 3 | Tête fraisée M3x8, ISO 10642 : [`TFHC03/008A2EF`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-inox-a2-din-7991-tfhca2/#TFHC03/008A2EF) (DIN 7991) | Tube passe-câble |
+| 2 | Tête bombée M3x25, ISO 7380 : [`TBHC03/025A2`](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/025A2) | Tiroir et couvercle |
 | 4 | Tête fraisée M5x16, ISO 10642, **acier 8.8 ou plus** : [`TFHC05/016A10NOEF`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-acier-10-9-noir-din-7991-tfhca10noef/#TFHC05/016A10NOEF) (DIN 7991, classe 10.9) | Plaques d'arrêt |
 | 2 | M2x8 avec écrou, tête de 4 mm au plus : [`TCHC02/008A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/008A2EF), écrou [`ECRHU02A2`](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) | Cartes |
 | 2 | Vis pour votre queue d'aronde, qui dépasse de 3 à 8 mm | Butées |
@@ -165,15 +165,15 @@ Les références avec un lien sont celles de la [liste de la HEMY v2.1](../../he
 |---|---|---|
 | 0,4 m de chaque | Fil silicone **16 AWG**, rouge et noir, cuivre, 200 °C : DFRobot [`FIT0584`](https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253), 1 m de chaque | 12 V |
 | 0,6 m | Câble USB 2.0 blindé, **28AWG/1P + 28AWG/2C**, aussi souple que possible, 4,7 mm d'épaisseur au plus | USB |
-| 0,1 m | Gaine tressée, PET, 6 mm | Fils 12 V |
+| 0,1 m | Gaine tressée, PET, 6 mm : [GAIT06](https://www.gotronic.fr/art-gaine-tressee-gait06-15337.htm) | Fils 12 V |
 | 4 | Collier 3,6 × 300 mm, bande de 1,2 mm d'épaisseur au plus | Câble USB |
 | 8 | Collier 2,5 × 100 mm : [`COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) (98 mm) | Tiroir, câbles moteurs |
-| 4 | Collier 2,5 × 150 mm, si le kit Alimentation est déjà monté | Pour rattacher ses fils |
+| 4 | Collier 2,5 × 150 mm, si le kit Alimentation est déjà monté : [`COLSER02.6/160NYLN`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.6/160NYLN) (160 mm) | Pour rattacher ses fils |
 | - | Ruban polyimide, ruban jaune 3 mm, gaine thermorétractable ([assortiment GT40N](https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm)), frein-filet ([Loctite 243](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/)), carton 0,5 mm | - |
 
 **Avec le kit Alimentation, pas de XT30 :** la paire est dans la liste de ce kit, moitié femelle sur la carte à fusibles, moitié mâle pour la platine. Ne gardez jamais une XT30 en trop près de la monture : elle ne doit jamais aller sur `INPUT`.
 
-**Sans le kit Alimentation, ajoutez :** 1 paire de connecteurs XT30U, 1 porte-fusible en ligne pour F1, 10 mm d'épaisseur au plus, 1 fusible de 5 A avec son porte-fusible pour le câble d'alimentation, 1 fiche à 2 broches au pas de 2,54 mm pour `IN1`, du fil 18 AWG rouge et noir, 15 mm de gaine souple, 3 à 3,5 mm à l'intérieur, pour les fils du frein.
+**Sans le kit Alimentation, ajoutez :** 1 paire de connecteurs XT30U ([LCSC C99101](https://www.lcsc.com/product-detail/C99101.html), [LCSC C99102](https://www.lcsc.com/product-detail/C99102.html)), 1 porte-fusible en ligne pour F1, 10 mm d'épaisseur au plus, 1 fusible de 5 A ([LCSC C151093](https://www.lcsc.com/product-detail/C151093.html)) avec son porte-fusible pour le câble d'alimentation, 1 fiche à 2 broches au pas de 2,54 mm (broches mâles : [LCSC C492401](https://www.lcsc.com/product-detail/C492401.html)) pour `IN1`, du fil 18 AWG rouge et noir, 15 mm de gaine souple, 3 à 3,5 mm à l'intérieur, pour les fils du frein.
 
 ## À la réception
 
