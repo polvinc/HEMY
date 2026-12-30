@@ -77,7 +77,7 @@
 | **5** | Vis M6x8 avec sa rondelle étanche, ferme un trou d'écoulement |  | 2 |
 
 1. Fermez les deux trous d’écoulement, par l’extérieur : une M6x8 dans chacun, sur sa rondelle étanche.
-2. Centrez le réducteur dans la plaque avec une bande de papier, ses quatre vis du corps (côté poulie) comme sur l’image.
+2. Essuyez le logement de la plaque. Enfoncez le réducteur à la main : le logement le centre, et il ne doit pas basculer. Ses quatre vis du corps (côté poulie) comme sur l’image.
 3. Sept M3x30 par l’extérieur, rondelle et écrou dedans. Les trois trous taraudés restent vides.
 4. Ensuite seulement, retirez deux vis du corps : à côté du trou du milieu arrière, et côté -Y.
 
@@ -233,7 +233,7 @@
 | **7** | Écrou bas M3 | S10 | 9 |
 
 1. Montez la poulie, comptez et mesurez, comme à l’étape 1.
-2. Centrez le réducteur dans SB-02 avec du papier, ses quatre vis du corps comme sur l’image.
+2. Essuyez le logement de SB-02. Enfoncez le réducteur à la main : le logement le centre, et il ne doit pas basculer. Ses quatre vis du corps comme sur l’image.
 3. Neuf M3x30 par l’extérieur, rondelle et écrou dedans. Le trou taraudé, au milieu en haut, reste vide.
 4. Ensuite seulement, retirez deux vis du corps : à côté du trou vide, et côté +Y.
 

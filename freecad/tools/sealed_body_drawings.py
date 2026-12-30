@@ -11,7 +11,7 @@ import codes, sheet
 from sheet import View, Sheet, g, iso, pdf
 sheet._X.update({"³": 333, "µ": 556}); box = sheet.M.box
 DATE, REV = "2026-12-28", "HEMY v2.1, second issue"
-NEWER = {c: ("2026-12-30", "HEMY v2.1, third issue") for c in ("SB-03", "SB-04", "SB-10")}      # easier to machine at home: three pockets, webs behind the posts, corners R5
+NEWER = {c: ("2026-12-30", "HEMY v2.1, third issue") for c in ("SB-01", "SB-02", "SB-03", "SB-04", "SB-10")}      # SB-01, SB-02: seat 80.2 in place of 80.5. The others, easier to machine at home: three pockets, webs behind the posts, corners R5
 PARTS = ["SB-01", "SB-02", "SB-03", "SB-04", "SB-05", "SB-10", "SB-11"]
 MAT = {c: "7075-T6" if c == "SB-10" else "6061-T6" for c in PARTS}; RHO = {"6061-T6": 2.70, "7075-T6": 2.81}
 COLOUR = {**{c: "dark gray" for c in PARTS}, "SB-04": "red", "SB-05": "natural"}; QTY = {c: 2 if c == "SB-05" else 1 for c in PARTS}
@@ -129,13 +129,13 @@ def sb01(s):
     x.dim((-32.5, 0, 0), (-32.5, 0, 4), "L", 0, tol=" ±0.05")
     for X, d in ((-44, 7), (57, -7)): e.note((X, -52, 10), (d, 8), "K")
     a.text(232, 88, SHEET2, 2.6, "l", bold=True)
-    notes = common(c, s, "1.2 between the threads C and D and the inside face") + ["AFTER THE FINISH: seat Ø80.5 +0.1/0, another part goes in by hand; 4 ±0.05 under the seat, flat within 0.05.",
+    notes = common(c, s, "1.2 between the threads C and D and the inside face") + ["AFTER THE FINISH: seat Ø80.2 +0.1/0, another part of Ø80.0 goes in by hand and is centred by it, corner at its foot R0.4 at most; 4 ±0.05 under the seat, flat within 0.05.",
         "Length 111, width 104 and thickness 10: ±0.05. Machine the two ends in one setting with those of SB-03: the two lengths equal within 0.03, ends square to the large faces and to the long sides within 0.03. The chamfer 0.4 × 45° on the inside edge of both ends is needed: it clears the corner of the rebates.",
         RUB, KEND, "Ra 3.2 or better everywhere, blasting included. Other sizes: ISO 2768-m. Zero of the table: axis of the bore Ø65 and outside face Z = 0, as in the STEP file."]
     z = page(c, s, name, "1:1", 2, 2, notes)
     z.table(20, 284, "HOLES", HEAD, rows(c, pl, dict(A=XY, B=XY, C=YZ, D=YZ, E=XZ, F=XY, G=XY)), h=2.2, pitch=5.4); z.write_notes(20, 226, 205, h=2.5, pitch=4.5)
     y = View(z, s, "front", (312, 170), 1.5, "SECTION A-A (1.5:1)", cut=("Y", 0, -1), taps=TAPS, label_at=(322, 200), thin=.01)
-    y.dim((-32.5, 0, 0), (32.5, 0, 0), "B", 0, pre="Ø"); y.dim((-40.25, 0, 4), (40.25, 0, 4), "B", 1, pre="Ø", tol=" +0.1/0"); y.note((40.75, 0, 10), (8, 10), "0.5 × 45°"); y.note((-48.6, 0, 10), (9, 9), "0.4 × 45°, two ends")
+    y.dim((-32.5, 0, 0), (32.5, 0, 0), "B", 0, pre="Ø"); y.dim((-40.1, 0, 4), (40.1, 0, 4), "B", 1, pre="Ø", tol=" +0.1/0"); y.note((40.6, 0, 10), (8, 10), "0.5 × 45°"); y.note((-48.6, 0, 10), (9, 9), "0.4 × 45°, two ends")
     iso(z, s, (320, 100), .55, (-.7, -1.2, 1.1)); return [a, z]
 
 
@@ -143,14 +143,14 @@ def sb02(s):
     c, name = "SB-02", "DEC plate"; pl = places(c, s); a = page(c, s, name, "1:1", 1, 2)
     t = View(a, s, "east", (96, 130), 1, "INSIDE FACE, X = -44", taps=TAPS, label_at=(96, 282)); o = View(a, s, "west", (238, 130), 1, "OUTSIDE FACE, X = -54", taps=TAPS, label_at=(246, 282))
     e = View(a, s, "front", (324, 130), 1, "LONG SIDE, BOTH", origin=(-49, 0, 0), taps=TAPS, label_at=(324, 282)); x = View(a, s, "front", (380, 130), 1, "SECTION A-A", origin=(-49, 0, 0), cut=("Y", 0, -1), taps=TAPS, label_at=(380, 282))
-    t.dim((-44, -52, 0), (-44, 52, 0), "T", 0, tol=" ±0.05"); t.dim((-44, -52, 0), (-44, -52, 129), "L", 1); t.dim((-44, -52, 0), (-50, -40.25, 70), "L", 0); t.dim((-44, 0, 0), (-44, 52, 0), "B", 0)
+    t.dim((-44, -52, 0), (-44, 52, 0), "T", 0, tol=" ±0.05"); t.dim((-44, -52, 0), (-44, -52, 129), "L", 1); t.dim((-44, -52, 0), (-50, -40.1, 70), "L", 0); t.dim((-44, 0, 0), (-44, 52, 0), "B", 0)
     marks(t, pl, c, "AB"); marks(o, pl, c, "CE"); marks(e, pl, c, "D", lambda p: p[1] < 0); o.plane("Y", 0, "A", (0, 1, 0), ext=4); o.plane("Y", 44, "B", (0, 1, 0), ext=4, short=(o.pt((-54, 44, 0))[1], o.pt((-54, 44, 13))[1]))
     e.dim((-44, -52, 10), (-44, -52, 119), "R", 1, tol=" ±0.05"); e.dim((-54, -52, 0), (-44, -52, 10), "T", 0, tol=" ±0.05"); e.dim((-54, -52, 17), (-50.35, -52, 17), "B", 0); e.note((-46, -52, 119), (10, 5), "K"); e.note((-46, -52, 10), (10, -5), "K")
     x.dim((-54, 0, 40), (-50, 0, 40), "B", 0, tol=" ±0.05")
     q = detail(a, s, "front", (75, 32), 3, "SECTION B-B (Y = 44), 3:1", (-49, 0, 0), ("Y", 44, -1), (-60, 0, 43, 60, -1, 24), (128, 100))
     q.dim((-54, 44, 0), (-49, 44, 0), "B", 1, tol=" ±0.05"); q.dim((-54, 44, 1.674), (-51.1, 44, 0), "B", 0); q.dim((-54, 44, 1.674), (-51.1, 44, 0), "L", 0); q.dim((-51.1, 44, 0), (-51.1, 44, 6.8), "R", 0); q.dim((-49, 44, 0), (-49, 44, 10), "R", 1)
     q.note((-54, 44, 8), (-10, 6), "Ø7.4 × 2.9"); a.text(232, 88, SHEET2, 2.6, "l", bold=True)
-    notes = common(c, s, "1.4 between the recesses C and the bevels, 2.1 under the heads in C") + ["AFTER THE FINISH: seat Ø80.5 +0.1/0, another part goes in by hand; 4 ±0.05 under the seat, flat within 0.05.",
+    notes = common(c, s, "1.4 between the recesses C and the bevels, 2.1 under the heads in C") + ["AFTER THE FINISH: seat Ø80.2 +0.1/0, another part of Ø80.0 goes in by hand and is centred by it, corner at its foot R0.4 at most; 4 ±0.05 under the seat, flat within 0.05.",
         "109 between the two rebates, 5 left behind them, width 104 and thickness 10: ±0.05. Machine the two rebates in one setting with those of SB-04: 109 equal within 0.03, rebates square to the large faces and to the long sides within 0.03. " + FIT,
         RUB, KLAND, "Ra 3.2 or better everywhere, blasting included. Other sizes: ISO 2768-m. Zero of the table: middle of the width (Y), lower end (Z), as in the STEP file; for D the first figure is counted from the outside face. Axis of the bore: Y 0, Z 70."]
     z = page(c, s, name, "1:1", 2, 2, notes)

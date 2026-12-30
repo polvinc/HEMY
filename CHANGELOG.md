@@ -15,6 +15,8 @@ Designed, drawn and checked in 3D. Nobody has built one yet.
 
 **30 December: the two large pulleys of v2.1 are the aluminium ones of v2.0 again** (A12), no longer printed. A printed pulley may turn less true, and the error goes into the guiding.
 
+**30 December: the two reducers of v2.1 centre themselves.** Their seats in SB-01 and SB-02 are 80.2 mm wide in place of 80.5: no more strip of paper. It makes the assembly easier, it does not change the guiding. Measure the body of your reducers before you order the metal: 80.0 mm.
+
 ### Upgrades for a v2.0
 
 Not built yet either: [Quiet, Power, Saddle and Homing](upgrades/README.md).

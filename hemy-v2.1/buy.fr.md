@@ -36,6 +36,7 @@ Six commandes et deux petits colis, dans cet ordre. Chaque ligne donne la quanti
 | À mesurer | Bon | Sinon |
 |---|---|---|
 | Réducteurs, extérieur de la couronne de sortie | 64,0 mm | plus grand : ne commandez pas |
+| Réducteurs, corps, la partie qui entre dans la plaque | 80,0 mm | plus grand : dans les remarques de SB-01 et SB-02, remplacez 80.2 par votre mesure + 0,20 |
 | Réducteurs, bossage rond au centre de la couronne | 45,0 mm | plus grand : dans les remarques de SB-10 et SB-11, remplacez 45.1 par votre mesure + 0,10 |
 | Réducteurs, arbre creux | 19 mm à l'intérieur. Il dépasse de 8,5 mm, 8,7 au plus | ne commandez pas |
 | Réducteurs, couronne de sortie | 16 taraudages libres, 4 vis noyées. **N'enlevez jamais ces quatre vis** | ne commandez pas |
@@ -394,8 +395,8 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 
 | Ref | À coller tel quel, en anglais |
 |---|---|
-| SB-01 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.5 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
-| SB-02 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.5 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
+| SB-01 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.2 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
+| SB-02 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.2 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-03 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Round groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-04 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised red, matte. No masking. Blind threads must not come through: the part must stay watertight. 109 between the rebates, width 104: +-0.05. Machine the rebates with those of SB-02: equal within 0.03, corners R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-05 | Whole part bead blasted, then anodised natural, matte. No masking. QUANTITY 2, identical. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Inside face flat within 0.1 after the finish: blast the two faces alike. Places thinner than 1.5 are wanted: we accept the blasting there. |
@@ -501,7 +502,7 @@ Pour le contrepoids :
 
 ## Quand les colis arrivent
 
-- **Métal :** essayez une vis dans chaque taraudage. Un réducteur entre à la main dans les deux logements de 80,5 mm, une mâchoire A10 dans la platine.
+- **Métal :** essayez une vis dans chaque taraudage. Un réducteur entre à la main dans les deux logements de 80,2 mm, une mâchoire A10 dans la platine.
 - **A12 :** l'arbre creux d'un réducteur y entre à la main, et la courroie se pose bien dans les dents.
 - **SB-13 et SB-21** entrent juste : gardez une lime fine à portée de main.
 - **Circuits PCB06 :** DigiKey ne donne pas la version. 1.3 ? Voir le [guide de câblage](../hemy-v2.0/wiring.md#fit-the-modules).

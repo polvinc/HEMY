@@ -77,7 +77,7 @@
 | **5** | Screw M6x8 with its sealing washer, closes a drain hole |  | 2 |
 
 1. Close the two drain holes from outside: an M6x8 in each, on its sealing washer.
-2. Centre the reducer in the plate with a strip of paper, its four body screws (pulley side) as in the picture.
+2. Wipe the seat of the plate. Push the reducer in by hand: the seat centres it, and it must not rock. Its four body screws (pulley side) as in the picture.
 3. Seven M3x30 from outside, washer and nut inside. The three tapped holes stay empty.
 4. Only then, take two body screws out: beside the middle rear hole, and on the side -Y.
 
@@ -233,7 +233,7 @@
 | **7** | Thin nut M3 | S10 | 9 |
 
 1. Fit the pulley, count and measure, as in step 1.
-2. Centre the reducer in SB-02 with paper, its four body screws as in the picture.
+2. Wipe the seat of SB-02. Push the reducer in by hand: the seat centres it, and it must not rock. Its four body screws as in the picture.
 3. Nine M3x30 from outside, washer and nut inside. The tapped hole, middle of the top, stays empty.
 4. Only then, take two body screws out: beside the empty hole, and on the side +Y.
 

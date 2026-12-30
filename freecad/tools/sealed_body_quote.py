@@ -36,8 +36,8 @@ PRICE = {"SB-01": (26.69, 25.96, "9 shorter, no vent hole, four blind M3 more, o
     "SB-11": (76.78, 65.29, "third shape: metal disc of 87, the wide ring round it is the printed part SB-30. The plate of 111 before it went to a manual quote")}
 SB28 = 20.54      # the counterweight support, one piece, 6061
 OTHERS = [("SD-02 Stop plate, one of two", 10.87), ("PL-B01 Tripod plate", 42.76), ("PL-B02 Azimuth plate", 21.59), ("PL-B03 Cheek, one of two", 20.63), ("PL-B04 Tilt plate", 32.96), ("PL-B05 Yoke", 24.54), ("PL-B06 Altitude bar", 12.95)]      # read on the same day, the same way: other metal parts of v2.1 and of its base
-MORE = {"SB-01": "After the finish: seat 80.5 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF.",
-    "SB-02": "After the finish: seat 80.5 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF.",
+MORE = {"SB-01": "After the finish: seat 80.2 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF.",
+    "SB-02": "After the finish: seat 80.2 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF.",
     "SB-03": "Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Round groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Edges K sharp, see PDF.",
     "SB-04": "Blind threads must not come through: the part must stay watertight. 109 between the rebates, width 104: +-0.05. Machine the rebates with those of SB-02: equal within 0.03, corners R0.5 at most. Edges K sharp, see PDF.",
     "SB-05": "QUANTITY 2, identical. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Inside face flat within 0.1 after the finish: blast the two faces alike.",

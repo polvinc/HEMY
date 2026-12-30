@@ -37,6 +37,7 @@ COVERD=[(y,DEC+x) for x,y in COVER]                                      # the s
 FB=(-14.0,-49.5,98.0); CRADLE=[(FB[0]-6,-44.5),(FB[0]+48,-46.5)]         # corner of the fuse board (x, y) and underside of its cradle; two screws of the cradle, in the top plate. 10 further forward than before: the heat sink of the RA driver now stands at x 40.6 to 52.7, y -21.4 to -12.4, z 93.9 to 102.9
 GPS=(20.0,-22.5); GPS_S,GPS_D=46.0,17.6; GPS_DZ=2.0; WT=4.0; GPS_O=41.0             # window: centre, side, place of its screws, WT its thickness; how much higher the antenna stands than in the mount v2.0, GPS_O the middle diameter of its O-ring groove
 _h=math.sqrt(48**2-35**2); HANDLES=[(-8-_h,-35),(-8+_h,35)]             # 96 between holes, in the diagonal: it passes 6 from the centre of mass (calculated, without cables). 4 further forward than before: the body is shorter at the back
+SEAT=80.2                                                               # seat of the two reducers, whose body is 80.0: 0.1 to 0.15 of play all round once finished (+0.1/0), it centres them by itself. 80.5 on the mount v2.0 and here until 30 December 2026: they had to be centred with a strip of paper
 SHELF_DEC,SHELF_RA=8.5,8.5                                              # width of the V-ring once fitted (9.0 +/-1.2 allowed), the same on both axes. The heel of the ring then passes 0.38 from the button heads of the reducer screws, on RA and on DEC (measured in 3D)
 M3=[(37,0),(32.043,18.5),(18.5,32.043),(0,37),(-18.5,32.043),(-32.043,18.5),(-32.043,-18.5),(-18.5,-32.043),(18.5,-32.043),(32.043,-18.5)]       # ten screws of a reducer, on Ø74
 M3D=[(0,107),(18.5,102.043),(32.043,88.5),(32.043,51.5),(18.5,37.957),(-18.5,37.957),(-32.043,51.5),(-37,70),(-32.043,88.5),(-18.5,102.043)]
@@ -75,23 +76,23 @@ def biseaux(p,x,s):
 def plaque_ra():
     p=Piece('SB-01',ALU); t=p.cote('thickness',T,'The width 104 is common to the four plates of the ring: +-0.05')
     p.pad('plate',XY(),bte(XA,XB,-YR,YR),t,why='Same outline as the top plate SB-03. Its two ends enter the rebates of SB-02 and SB-04')
-    rebords(p,T); p.cut('bore of the reducer',XY(),rond(65),why='As the main frame A01'); p.cut('seat of the reducer',XY(t),rond(80.5),T-4,why='As A01: seat at z = 4')
+    rebords(p,T); p.cut('bore of the reducer',XY(),rond(65),why='As the main frame A01'); p.cut('seat of the reducer',XY(t),rond(SEAT),T-4,why='Seat at z = 4, as A01. Diameter 80.2 and not 80.5: the reducer centres itself')
     p.trous('screws of the reducer',XY(t),[q for i,q in enumerate(M3) if i not in(0,1,2)],d=3.2,why='3.0 on A01: an anodised hole of 3.0 stops an M3. They centre nothing: the seat does. All of them inside the V-ring')
     p.trous('three long screws of the reducer and of the brake',XY(4),[M3[i] for i in(0,1,2)],filet='M3',why='M3x35 cut to 32, put in from inside: washer and head inside, tip in this thread, 3.5 held. No nut. The tip stops 0.5 under the outside face: sealant on it')
     bouts(p,RING_Z); portes(p,[(x,E) for x in DX])
     p.trous('two drains',XY(t),DRAIN,filet='M6',why='Through, near the low corner on the side +Y and near the low rear edge. Open with a short tube and a mesh, or closed by a screw M6 with a sealing washer')
     p.trous('cover SB-19 of the V-ring',XY(0),COVER,filet='M3',h=6,filet_h=4.5,up=True,why='Blind, from the outside face, at 54 from the axis, one at each corner. Countersunk M3x6: 4 of thread')
-    p.chanfrein('entry of the seat',entre(plan('z',t),cyl(40.25)),.5,1); livre(p,'SB-01')
+    p.chanfrein('entry of the seat',entre(plan('z',t),cyl(SEAT/2)),.5,1); livre(p,'SB-01')
 def plaque_dec():
     p=Piece('SB-02',ALU); t=p.cote('thickness',T,'As the RA plate'); xi=X0+T
     p.pad('plate',YZ(X0),bte(-YR,YR,0,H),t,why='Same outline as the rear plate SB-04')
     p.cut('two rebates',YZ(xi),[bte(-YR,YR,0,T),bte(-YR,YR,H-T,H)],T-R,why='They locate the RA plate and the top plate, square them and carry the load: the screws only hold. 10 + 5 of land')
     biseaux(p,X0,1)
-    p.cut('bore of the reducer',YZ(xi),rond(65,(0,DEC)),why='As the main frame A02'); p.cut('seat of the reducer',YZ(xi),rond(80.5,(0,DEC)),T-4,why='As A02: seat at x = -50')
+    p.cut('bore of the reducer',YZ(xi),rond(65,(0,DEC)),why='As the main frame A02'); p.cut('seat of the reducer',YZ(xi),rond(SEAT,(0,DEC)),T-4,why='Seat at x = -50, as A02. Diameter 80.2 and not 80.5: the reducer centres itself')
     p.trous('screws of the reducer',YZ(xi),M3D[1:],d=3.2,why='3.0 on A02, 3.2 here as in the RA plate. They centre nothing: the seat does. All of them inside the V-ring'); p.trous('long screw of the reducer',YZ(X0+4),M3D[:1],filet='M3',why='M3x35 cut to 32, put in from inside, as in the RA plate')
     p.trous('ring screws',YZ(X0),[(y,RING_Z) for y in RING_LOW]+[(y,H-RING_Z) for y in RING_Y],d=4.3,h=t,lamage=RH,prof_lamage=RD,up=True,why='M4x10 low head, flush: the knobs of the saddle pass 3.5 in front. 2.1 of metal under the head')
     p.trous('cover SB-19 of the V-ring',YZ(X0),COVERD,filet='M3',h=6,filet_h=4.5,up=True,why='Blind, at 54 from the axis, as in the RA plate')
-    portes(p,[(X0+E,z) for z in DZ]); p.chanfrein('entry of the seat',entre(plan('x',xi),cyl(40.25,ax='x')),.5,1); livre(p,'SB-02')
+    portes(p,[(X0+E,z) for z in DZ]); p.chanfrein('entry of the seat',entre(plan('x',xi),cyl(SEAT/2,ax='x')),.5,1); livre(p,'SB-02')
 def arriere():
     p=Piece('SB-04',ALU); t=p.cote('thickness',TR,'2 more than the other plates: a blind M6 needs it, and the floor behind the board is then where the panel of the first issue was'); xi=X1-TR
     p.pad('plate',YZ(xi),bte(-YR,YR,0,H),t,why='Same outline as the DEC plate SB-02')

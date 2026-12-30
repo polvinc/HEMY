@@ -36,6 +36,7 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 | Measure | Good | If not |
 |---|---|---|
 | Reducers, outside of the output ring | 64.0 mm | larger: do not order |
+| Reducers, body, the part that enters the plate | 80.0 mm | larger: in the remarks of SB-01 and SB-02, replace 80.2 by your measure + 0.20 |
 | Reducers, round boss in the centre of the ring | 45.0 mm | larger: in the remarks of SB-10 and SB-11, replace 45.1 by your measure + 0.10 |
 | Reducers, hollow shaft | 19 mm inside. It stands out by 8.5 mm, 8.7 at most | do not order |
 | Reducers, output ring | 16 free threads, 4 recessed screws. **Never remove these four** | do not order |
@@ -410,8 +411,8 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 <!-- remarks: 1-machining -->
 | Ref | Copy this into the remark of the part |
 |---|---|
-| SB-01 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.5 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
-| SB-02 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.5 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
+| SB-01 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.2 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
+| SB-02 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.2 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-03 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Round groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-04 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised red, matte. No masking. Blind threads must not come through: the part must stay watertight. 109 between the rebates, width 104: +-0.05. Machine the rebates with those of SB-02: equal within 0.03, corners R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-05 | Whole part bead blasted, then anodised natural, matte. No masking. QUANTITY 2, identical. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Inside face flat within 0.1 after the finish: blast the two faces alike. Places thinner than 1.5 are wanted: we accept the blasting there. |
@@ -523,7 +524,7 @@ For the counterweight:
 
 ## When the parcels arrive
 
-- **Metal:** try one screw in every thread. A reducer goes by hand into both seats of 80.5 mm, a clamp A10 into the saddle.
+- **Metal:** try one screw in every thread. A reducer goes by hand into both seats of 80.2 mm, a clamp A10 into the saddle.
 - **A12:** the hollow shaft of a reducer goes in by hand, and the belt sits well in the teeth.
 - **SB-13 and SB-21** fit closely: keep a fine file at hand.
 - **Motor drivers PCB06:** DigiKey does not give the version. 1.3? See the [wiring guide](../hemy-v2.0/wiring.md#fit-the-modules).
