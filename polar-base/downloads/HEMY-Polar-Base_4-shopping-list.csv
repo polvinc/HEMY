@@ -1,12 +1,13 @@
 ﻿Shop,Ref,Buy,Need,What,Select this,Price each,Link
 AliExpress,PL-H37,1,1,"Altitude wheel, GT2 pulley with hub","60 teeth, bore 5, belt 6",3.29 EUR (27 Dec),https://www.aliexpress.com/item/1005007829058925.html
-AliExpress,PL-H41,1,1,"Azimuth wheel, the same page","48 teeth, bore 8, belt 6",2.96 EUR (27 Dec),https://www.aliexpress.com/item/1005007829058925.html
+AliExpress,PL-H41,1,1,"Azimuth wheel, the same page","60 teeth, bore 8, belt 6",3.69 EUR (30 Dec),https://www.aliexpress.com/item/1005007829058925.html
 AliExpress,PL-H26,1,1,"Barrel nut M8, stainless","12 across, 40 long, thread across the middle",2.12 EUR (27 Dec),https://www.aliexpress.com/item/1005012641139560.html
 AliExpress,-,1,1,"Safety cable, mount to tripod head","steel, 2 mm, a loop at each end, 0.75 to 1 m",-,any listing
 Bricovis,"PL-H03, PL-H35",4,4,"Socket screw M6 × 20, class 12.9","DIN 912. Two hold the base down, two hold the flange of HEMY v2.1 or of the Power kit",0.472 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-total-din-912-tchca12noef/#TCHC06/020A12NOEF
 Bricovis,PL-H05,21,6,"Socket screw M5 × 20, class 12.9","DIN 912, thread over the full length",0.118 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-total-din-912-tchca12noef/#TCHC05/020A12NOEF
 Bricovis,PL-H06,21,10,"Low head screw M6 × 12, class 10.9","DIN 7984, head 10 across and 4 high. By hand: 6",0.108 EUR (30 Dec),https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-tete-basse-acier-10-9-noir-filetage-total-din-7984-tczhca10noef/#TCZHC06/012A10NOEF
 Bricovis,PL-H07,4,4,"Set screw M8 × 20, cone point","DIN 914, black",0.701 EUR,https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO08/020NO
+Bricovis,PL-H49,3,3,"Set screw M3 × 5, flat point",DIN 913. For the clip of the counter nut,0.19 EUR (30 Dec),https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-plat-inox-a2-din-913-sthcplata2/#STHCPLA03/005A2
 Bricovis,PL-H18,1,1,"Hexagon screw M8 × 90, class 8.8",DIN 933: thread over the full length,0.597 EUR,https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/#TH08/090A8ZNEF
 Bricovis,PL-H19,1,1,"Hexagon screw M6 × 20, class 8.8",DIN 933,0.375 EUR,https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/#TH06/020A8ZNEF
 Bricovis,PL-H14,1,1,"Threaded rod M6, 1 m, class 8.8","DIN 975. You saw it to 113 mm for 36.1 to 52.6°, else to 100 or 120. One bar gives all three",2.22 EUR (30 Dec),https://www.bricovis.fr/produit-tige-filetee-acier-8-8-zingue-blanc-din-975-tigea8zn/#TIGE06A8ZN
@@ -14,16 +15,17 @@ Bricovis,PL-H44,2,2,"Shoulder screw, class 12.9","ISO 7379, shoulder 10 × 12, t
 Bricovis,PL-H28,3,3,Socket screw M4 × 16,"DIN 912, stainless",0.259 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC04/016A2EF
 Bricovis,"PL-H47, PL-K26, PL-E10",21,13,Button screw M3 × 6 · M,"ISO 7380, stainless. Two hold the latitude scale, five are for the motors",0.04 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2
 Bricovis,PL-H48,2,2,Button screw M4 × 10,"ISO 7380, stainless",0.233 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC04/010A2
-Bricovis,PL-H08,4,4,Thin nut M8,"DIN 439, 4 high",0.227 EUR,https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/#ECRHM08ZN
+Bricovis,PL-H08,5,5,Thin nut M8,"DIN 439, 4 high. One is the counter nut of the azimuth screw",0.227 EUR,https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/#ECRHM08ZN
 Bricovis,PL-H21,1,1,Thin nut M6,"DIN 439, 3.2 high",0.111 EUR,https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/#ECRHM06ZN
 Bricovis,PL-H10,3,1,"Nut M6, class 8",DIN 934. Two serve as a tool,0.142 EUR,https://www.bricovis.fr/produit-ecrou-hu-acier-zingue-blanc-classe-8-din-934-ecrhua8zn/#ECRHU06ZN
 Bricovis,PL-H16,2,2,Self-locking nut M6,DIN 985,0.212 EUR,https://www.bricovis.fr/produit-ecrou-nylstop-acier-zingue-classe-8-din-985-ecrnyla8zn/#ECRNYL06A8ZN
 Bricovis,PL-H31,1,1,Self-locking nut M8,DIN 985,0.334 EUR,https://www.bricovis.fr/produit-ecrou-nylstop-acier-zingue-classe-8-din-985-ecrnyla8zn/#ECRNYL08A8ZNDIN
 Bricovis,PL-H12,21,12,Disc spring,"DIN 2093, 12.5 × 6.2 × 0.7. The shop writes the bore first",0.049 EUR,https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/#RONBEL06.2/12/0.7N
-Bricovis,PL-H25,2,2,Disc spring,"DIN 2093, 16 × 8.2 × 0.9",0.268 EUR,https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/#RONBEL08.2/16/0.9N
+Bricovis,PL-H25,4,4,Disc spring,"DIN 2093, 16 × 8.2 × 0.9",0.268 EUR,https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/#RONBEL08.2/16/0.9N
 Bricovis,PL-H45,2,2,Shim ring 10 × 16 × 1,DIN 988. Plain steel: a drop of oil,0.347 EUR,https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/#RONCAL10/16/1
 Bricovis,PL-H04,3,3,"Large washer M6, 18 × 1.2","NFE 25513, series L",0.23 EUR,https://www.bricovis.fr/produit-rondelle-l-acier-zingue-blanc-nfe-25513-ronlzn/#RONL06ZN
 Bricovis,PL-H11,21,9,"Washer M6, 12 × 1.2 · M","NFE 25513, series Z. Four are for the motors",0.018 EUR,https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2
+Bricovis,PL-H50,1,1,"Washer M8, 16 × 1.5","NFE 25513, series Z. For the counter nut",0.17 EUR (30 Dec),https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ08A2
 Bricovis,PL-H42,21,6,"Washer M3, 7 × 0.5",DIN 125 A,0.007 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2
 Bricovis,PL-H20,1,1,"Medium threadlocker, 5 ml · M",Loctite 243,9.93 EUR,https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML
 123roulement,PL-H15,2,2,Needle bearing 6 × 19 × 2,AXK0619,2.86 EUR (30 Dec),https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0619
@@ -42,7 +44,8 @@ Local shop,-,1,1,Hand taps M6,"set of 3 hand taps, DIN 352, with a bottoming tap
 AliExpress,PL-E01,1,1,Board FYSETC ERB V2.0,"two TMC2209 on it, green 12 V plug, heat sink",about 11.90 USD,https://fr.aliexpress.com/item/1005007210910993.html
 AliExpress,PL-K01,2,2,"Motor NEMA 17, StepperOnline","17HS15-1504S-X1: 45 N·cm, 1.5 A, 1.8°",from 10.69 EUR,https://fr.aliexpress.com/item/33006897376.html
 AliExpress,PL-K02,2,2,Small GT2 pulley,"16 teeth, bore 5, belt 6, 16 long, 13 outside",1.00 EUR (26 Dec),https://www.aliexpress.com/item/1005008534249669.html
-AliExpress,PL-K03,2,2,Closed GT2 belt,"160 mm, 6 wide: the same on both axes",from 1.51 EUR,https://fr.aliexpress.com/item/1005007003281579.html
+AliExpress,PL-K03,1,1,"Closed GT2 belt, altitude","160 mm, 6 wide",from 1.51 EUR,https://fr.aliexpress.com/item/1005007003281579.html
+AliExpress,PL-K33,1,1,"Closed GT2 belt, azimuth","174 mm, 6 wide. None left? 172 or 176 fits as well",1.45 EUR (30 Dec),https://fr.aliexpress.com/item/1005002782972500.html
 AliExpress,PL-K21,1,1,L bracket for a NEMA 17 motor,"machined aluminium, 42.5 × 42.5, two screws 20 apart in its foot",4.50 EUR (26 Dec),https://www.aliexpress.com/item/1005006692606173.html
 AliExpress,-,1,1,Crimping tool for JST contacts · M,"family XH, wires 22 to 28 AWG",-,search for: JST crimping tool 28-22 AWG
 AliExpress,-,1,1,USB-C data cable,end of the plug 10.5 × 7.5 at most,-,any listing

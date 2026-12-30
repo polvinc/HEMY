@@ -13,6 +13,7 @@ m.pulley, k.pulley, k.motor = (lambda f: lambda q: f(tuple(q.items())))(functool
 # latitude, azimuth, motors: the three rods, with and without motors, both ends
 POSES = ((48, 0, False), (48, 0, True), (30.5, -6.5, True), (40, 3, True), (44, 0, True), (47.8, 6.5, False), (55, 6.5, True), (60.5, -3, True))
 WHEEL_AZ, WHEEL_ALT = ("PL-H18", "PL-H41", "PL-H25", "PL-H31"), ("PL-H37", "PL-H21", "PL-P04", "PL-H48", "PL-H12 Disc springs altitude")
+COUNTER_NUT = ("PL-H26", "PL-P22", "PL-H49", "PL-H50")      # the barrel nut and all that turns with it; its springs PL-H25 and its nut PL-H08 have "counter nut" in their name
 ROD = ("PL-H14", "PL-P05", "PL-P16", "PL-H11 Washer M6 above the stop sleeve", "PL-H16 Stop nut")
 
 def electronics(lat, az):
@@ -39,7 +40,7 @@ def group(n, g):
     if g == "strut": return "q6" if n.startswith(("PL-B05", "PL-H15")) else "q7" if n.startswith(WHEEL_ALT) else "q8"
     if g == "azimuth": return "q5" if n.startswith("PL-H44") else "q4" if n.startswith(WHEEL_AZ) else "q3"
     if g == "tilt": return "q5r" if n.startswith("PL-H35") else "q5"
-    return {"fixed": "q2" if n.startswith("PL-H26") else "qm0" if n.startswith(("PL-B08", "PL-K28")) or " column " in n else "q1", "alt": "qm1", "az": "qm2"}[g]
+    return {"fixed": "q2" if n.startswith(COUNTER_NUT) or "counter nut" in n else "qm0" if n.startswith(("PL-B08", "PL-K28")) or " column " in n else "q1", "alt": "qm1", "az": "qm2"}[g]
 
 def main(out):
     os.makedirs(out, exist_ok=True); F = frames(); index = []
@@ -47,7 +48,7 @@ def main(out):
         n = s.label; axes = "q8" if g in ("q8a", "q8b", "q8c") else g; s = F[axes].inverse() * s; f = f"{len(index):03d}.brep"
         bd.export_brep(s, os.path.join(out, f)); index.append(dict(label=n, group=g, file=f, volume=s.volume))
     for rod, key in ((91.0, "q8a"), (111.0, "q8b"), (104.0, "q8c")):
-        for s, g in m.assembly(48, 0, rod=rod):
+        for s, g in sorted(m.assembly(48, 0, rod=rod), key=lambda q: "counter nut" in q[0].label):      # these last: polar_base_library.py gives the short names lh08, lh25... in the order of this list
             if s.label.startswith(ROD): add(s, key)
             elif rod == 91.0: add(s, group(s.label, g))
     for s, g in k.assembly(48, 0): add(s, group(s.label, g))

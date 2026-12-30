@@ -90,10 +90,12 @@ def az_force(moment):
     return 1000 * (moment + swivel()) / abs(p.Y_AZ)
 
 
-def knob_torque(moment, mu=MU_THREAD):
-    """N.m at the azimuth wheel; thrust bearings on both sides of the cheek, springs under the lock nut, 0.05 N.m for the lock nut and the bush (assumed)"""
+def knob_torque(moment, mu=MU_THREAD, counter=p.CNT["pre"]):
+    """N.m at the azimuth wheel; thrust bearings on both sides of the cheek, springs under the lock nut, 0.05 N.m for the lock nut and the bush (assumed).
+    counter: N of the springs of the counter nut. They press on both threads: one turns with the screw, the other against it"""
     f, pre = az_force(moment), p.spring_force("16x8.2x0.9", p.S_SPR_AZ)
-    return (f * R8 * math.tan(angle(mu) + LEAD8) + (f + 2 * pre) * K_ROLL * 7.25) / 1000 + 0.05
+    nuts = counter * R8 * (math.tan(angle(mu) + LEAD8) + math.tan(angle(mu) - LEAD8))
+    return (f * R8 * math.tan(angle(mu) + LEAD8) + nuts + (f + 2 * pre) * K_ROLL * 7.25) / 1000 + 0.05
 
 
 # ---------------------------------------------------------------- azimuth plate on its four pads: stiff plates, no tension

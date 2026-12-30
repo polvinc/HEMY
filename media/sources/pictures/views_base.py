@@ -20,8 +20,8 @@ VIEWS = [
   ('PL-H26', 1, 'Nut of the azimuth screw, in the tongue of PL-B01', "Écrou de la vis d'azimut, dans la languette de PL-B01"),
   ('PL-H43', 1, 'Round this nut', 'Autour de cet écrou'),
   ('PL-H28', 1, 'Closes the tongue on the nut', "Serre la languette sur l'écrou")]),
- dict(id='2-azimuth-screw', en='Azimuth screw and its wheel', fr="Vis d'azimut et sa molette", cam=(-52, 22), side='tb', moves=[
-  ('PL-H18', (-190, 0, 0)), ('PL-K29 .*crown', (-104, 0, 34)), ('PL-K32', (-104, 0, 17)), ('PL-P20', (-104, 0, 0)), ('PL-H41', (-68, 0, 0)), ('PL-H36', (-40, 0, 0)), ('PL-H24 .*cheek', (-20, 0, 0)), ('PL-H30', (40, 0, 0)), ('PL-H25', (58, 0, 0)), ('PL-H31', (76, 0, 0))], ghost=[('PL-B03 Cheek west', (0, 0, 0))], parts=[
+ dict(id='2-azimuth-screw', en='Azimuth screw, its wheel and its counter nut', fr="Vis d'azimut, sa molette et son contre-écrou", cam=(-52, 22), side='tb', moves=[
+  ('PL-P22', (118, 0, 0)), ('PL-H49 .* 3$', (118, -26, -7)), ('PL-H49', (118, 0, 24)), ('PL-H08 .*counter', (136, 0, 0)), ('PL-H50', (150, 0, 0)), ('PL-H25 .*counter', (164, 0, 0)), ('PL-H18', (-190, 0, 0)), ('PL-K29 .*crown', (-104, 0, 34)), ('PL-K32', (-104, 0, 17)), ('PL-P20', (-104, 0, 0)), ('PL-H41', (-68, 0, 0)), ('PL-H36', (-40, 0, 0)), ('PL-H24 .*cheek', (-20, 0, 0)), ('PL-H30', (40, 0, 0)), ('PL-H25', (58, 0, 0)), ('PL-H31', (76, 0, 0))], ghost=[('PL-B03 Cheek west', (0, 0, 0))], two={'PL-H25': ['azimuth', 'counter']}, parts=[
   ('PL-H18', 1, 'The azimuth screw: 1.25 mm for one turn', "La vis d'azimut : 1,25 mm par tour"),
   ('PL-P20', 1, 'Printed grip on the head of the screw, for a finger. Only with the motors', 'Prise imprimée sur la tête de la vis, pour un doigt. Seulement avec les moteurs'),
   ('PL-K29', 1, 'Holds this crown on a flat of the head', 'Tient cette couronne sur un pan de la tête'),
@@ -30,8 +30,12 @@ VIEWS = [
   ('PL-H36', 1, 'Between the wheel and the cheek', 'Entre la molette et la joue'),
   ('PL-H24', 1, 'In the cheek, round the screw', 'Dans la joue, autour de la vis'),
   ('PL-H30', 1, 'On the other side of the cheek', "De l'autre côté de la joue"),
-  ('PL-H25', 2, 'Take out the play along the screw', 'Suppriment le jeu dans le sens de la vis'),
-  ('PL-H31', 1, 'Presses these springs', 'Comprime ces ressorts')]),
+  ('PL-H25', 4, 'Two at the cheek take out the play along the screw. Two at the counter nut take out most of the play of the thread', "Deux à la joue suppriment le jeu dans le sens de la vis. Deux au contre-écrou suppriment la plus grande partie du jeu du filet"),
+  ('PL-H31', 1, 'Presses the two springs at the cheek', 'Comprime les deux ressorts de la joue'),
+  ('PL-H08', 1, 'The counter nut. The barrel nut PL-H26 of view 1 carries the load', "Le contre-écrou. C'est l'écrou cylindrique PL-H26 de la vue 1 qui porte la charge"),
+  ('PL-H50', 1, 'Between the counter nut and its springs', 'Entre le contre-écrou et ses ressorts'),
+  ('PL-P22', 1, 'Turns this nut when you set it, then keeps it from turning', "Tourne cet écrou au réglage, puis l'empêche de tourner"),
+  ('PL-H49', 3, 'Two are the feet of this clip on PL-B01, one blocks the nut in it', "Deux sont les pieds de ce clip sur PL-B01, une bloque l'écrou dedans")]),
  dict(id='3-cheeks-and-tilt', en='Cheeks, altitude pivot and tilt plate', fr="Joues, pivot d'altitude et plateau basculant", cam=(-40, 24), moves=[
   ('PL-H35', w(-34, 0, 122, 44)), ('PL-H05', w(-34, 0, 122, 44)), ('PL-B04', (0, 72, 74)),
   ('PL-H44 .* W', (-148, 0, 0)), ('PL-H46 .* W', (-108, 0, 0)), ('PL-H28 .* W', (-62, 34, -52)), ('PL-B03 Cheek west', (-62, 0, 0)), ('PL-H45 .* W', (-30, 0, 0)), ('PL-H08 .*W yoke', (-122, 0, 0)), ('PL-H07 .*W yoke', (-96, 0, 0)), ('PL-H06 .* W', (-62, 0, -45)),
@@ -67,11 +71,12 @@ VIEWS = [
   ('PL-H16', 2, 'One above the bar, one at the tip of the rod: high stop', 'Un au-dessus de la barre, un au bout de la tige : butée haute')]),
  dict(id='5-motors-and-hood', en='The two motors and their hood', fr='Les deux moteurs et leur capot', cam=(-128, 24), moves=[
   ('PL-P19', (-20, -40, 158)), ('PL-K31', (30, -40, 132)), ('PL-K29 .*hood', (-72, -40, 158)), ('PL-K30', (34, -40, 158)),
-  ('PL-K19', (-150, 0, 0)), ('PL-B07', (-92, 0, 0)), ('PL-K18', (-62, 0, 0)), ('PL-K07', (-122, -20, 0)), ('PL-K01 Az', (-40, -20, 0)), ('PL-K02 .*azimuth', (-120, -20, -45)), ('PL-K03 .*azimuth', (-140, 10, -20)),
-  ('PL-K21', (100, -20, 0)), ('PL-K25', (100, 12, 0)), ('PL-K22', (100, -75, 0)), ('PL-K27', (100, -52, 0)), ('PL-K01 Alt', (100, -20, -62)), ('PL-K26', (100, -20, 42)), ('PL-K02 .*altitude', (100, -20, 70)), ('PL-K03 .*altitude', (165, 0, 60))], two={'PL-K01': ['Azi', 'Alt'], 'PL-K02': ['azimuth', 'altitude'], 'PL-K03': ['azimuth', 'altitude']}, parts=[
+  ('PL-K19', (-150, 0, 0)), ('PL-B07', (-92, 0, 0)), ('PL-K18', (-62, 0, 0)), ('PL-K07', (-122, -20, 0)), ('PL-K01 Az', (-40, -20, 0)), ('PL-K02 .*azimuth', (-120, -20, -45)), ('PL-K33', (-140, 10, -20)),
+  ('PL-K21', (100, -20, 0)), ('PL-K25', (100, 12, 0)), ('PL-K22', (100, -75, 0)), ('PL-K27', (100, -52, 0)), ('PL-K01 Alt', (100, -20, -62)), ('PL-K26', (100, -20, 42)), ('PL-K02 .*altitude', (100, -20, 70)), ('PL-K03 .*altitude', (165, 0, 60))], two={'PL-K01': ['Azi', 'Alt'], 'PL-K02': ['azimuth', 'altitude']}, parts=[
   ('PL-K01', 2, 'Azimuth on the west cheek, altitude under the yoke', "Azimut sur la joue ouest, altitude sous l'étrier"),
   ('PL-K02', 2, 'On the shaft of each motor', "Sur l'axe de chaque moteur"),
-  ('PL-K03', 2, 'From the motor to the wheel', 'Du moteur à la molette'),
+  ('PL-K03', 1, 'Altitude, from the motor to the wheel', 'Altitude, du moteur à la molette'),
+  ('PL-K33', 1, 'Azimuth, from the motor to the wheel. The longer one', 'Azimut, du moteur à la molette. La plus longue'),
   ('PL-B07', 1, 'Carries the azimuth motor', "Porte le moteur d'azimut"),
   ('PL-K07', 4, 'Azimuth motor on this plate', "Moteur d'azimut sur cette plaque"),
   ('PL-K18', 3, 'Between this plate and the cheek', 'Entre cette plaque et la joue'),

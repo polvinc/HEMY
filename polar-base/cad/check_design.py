@@ -162,7 +162,29 @@ if __name__ == "__main__":
     ok("rod above the nut on top of the bar, mm", p.ROD_TOP - p.H_WASH - p.H_LOCK, 1.0)
     ok("... and not more than", p.ROD_TOP - p.H_WASH - p.H_LOCK, 2.0, False)
     # azimuth drive
-    ok("azimuth wheel above the tripod plane, mm", p.Z_AZ - p.WHEEL_AZ["flange"] / 2, 0.5)
+    low, r = p.WHEEL_AZ["flange"] / 2 - p.Z_AZ, p.X_OUT + p.AXK8[2] + p.WHEEL_AZ["hh"]          # the wheel goes this much below the plane of a tripod without the riser plate
+    ok("azimuth wheel above the top of the tripod with the motors, mm", p.Z_AZ - p.WHEEL_AZ["flange"] / 2 - p.Z_HEAD, 0.5)
+    ok("by hand, the azimuth wheel goes below the top of the tripod by, mm", low, 2.0, False)
+    ok("... so the head of the tripod must not be wider than 130: distance from the azimuth axis to the wheel there, mm", math.hypot(r, abs(p.Y_AZ) - math.sqrt((p.WHEEL_AZ["flange"] / 2) ** 2 - p.Z_AZ**2)), 65.5)
+    # counter nut of the azimuth screw
+    q, f, (x0, x1) = p.CNT, p.CLIP22, p.counter_nut()
+    ok("counter nut: width of the flat on the barrel nut, for the edge of the springs, mm", 2 * math.sqrt((p.D_NUT / 2) ** 2 - q["flat"] ** 2), 4.5)
+    ok("... turns of thread left in the barrel nut", (p.D_NUT / 2 + q["flat"]) / p.PITCH_AZ, 6.0)
+    ok("... its springs are pressed by this part of their height", p.compress("16x8.2x0.9", q["pre"] / q["n"]) / p.SPR["16x8.2x0.9"][3], 0.75, False)
+    ok("... and by this part when they carry the largest friction of the plate, 600 N", p.compress("16x8.2x0.9", 600 / q["n"]) / p.SPR["16x8.2x0.9"][3], 0.75, False)
+    ok("... thread of the screw M8 past the counter nut at the end of the travel, mm", p.L_AZ - (max(p.az_screw(a)[2] for a in (-p.AZ - .5, p.AZ + .5)) + p.T_CHEEK / 2 + p.AXK8[2] + p.WHEEL_AZ["h"] + p.WHEEL_AZ["hh"]), 1.0)
+    ok("clip PL-P22: thread of its third screw in the plastic, mm", f["grip"][2] - f["af"] / 2 / math.cos(math.radians(f["grip"][0])), 4.0)
+    ok("... plastic beside this thread, mm", min(f["grip"][1] + f["lip"], q["nut"] - 0.3 - f["grip"][1]) - p.TAP["M3"] / 2, 1.0)
+    ok("clip PL-P22: plastic round the corners of the nut, mm", (f["d"] - f["af"] * 2 / math.sqrt(3)) / 2, 1.0)
+    foot = [(x0 - f["back"]) * math.cos(math.radians(a)) + s * f["y"] * math.sin(math.radians(a)) + 1j * ((x0 - f["back"]) * math.sin(math.radians(a)) - s * f["y"] * math.cos(math.radians(a))) for a in (-p.AZ - .5, 0, p.AZ + .5) for s in (-1, 1)]
+    c0, inside = complex(-p.X_TONGUE + p.R_PLATE, p.Y_TONGUE + p.R_PLATE), []
+    for z in foot:
+        z += complex(p.X_PIN, p.Y_NUT)
+        inside.append(p.R_PLATE - abs(z - c0) if z.real < c0.real and z.imag < c0.imag else min(z.real + p.X_TONGUE, z.imag - p.Y_TONGUE))
+    ok("... its set screws stand on the tongue: from their axis to the edge, mm", min(inside), 0.3)
+    ok("azimuth belt: longer than free by, mm", k.C_AZ - k.belt_centre(k.BELT_AZ, p.WHEEL_AZ["z"], k.Z_PUL), 0.1)
+    for l in (172.0, 176.0):
+        ok(f"... a belt of {l:g}: the motor moves by, mm, inside its slots", abs(k.belt_centre(l, p.WHEEL_AZ["z"], k.Z_PUL) - k.C_AZ + 0.2268), k.TRAVEL - 0.5, False)
     ok("needle bearing of the azimuth above the tripod plane, mm", p.Z_AZ - p.AXK8[1] / 2, 0.5)
     ok("inside corner of the cheek to the azimuth plate, mm", 36.1 - p.R_LEG + p.Y_EAR, 1.0)
     for az in (-p.AZ - 0.5, 0, p.AZ + 0.5):
@@ -172,7 +194,7 @@ if __name__ == "__main__":
         nut = p.X_CHEEK - p.F816[2] - p.N_SPR_AZ * (t + h0 - p.S_SPR_AZ) - 8.0 - (p.X_CHEEK + p.T_CHEEK / 2 - length)       # lock nut to the axis of the barrel nut
         print(f"     azimuth {az:+.1f} deg: axis of the hole to the axis of the nut {length:.1f} mm, lean {lean:.2f} deg in the cheek")
         ok("azimuth screw: past the axis of its nut, mm", end, p.D_NUT / 2 + 1)
-        ok("azimuth screw: from its lock nut to the barrel nut, mm", nut - p.D_NUT / 2, 0.8)
+        ok("azimuth screw: from its lock nut to the clip of the counter nut, mm", nut + p.counter_nut()[0] - p.CLIP22["lip"], 0.6)
         ok("azimuth screw: lean in the cheek, deg", abs(lean), 0.5, False)
     # clamp screw in the tongue
     inn = 16 - (p.Y_CL + p.W_CL / 2 - p.NOTCH[1])

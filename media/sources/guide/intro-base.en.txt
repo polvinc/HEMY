@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | 1. **Thread in the altitude wheel** | Take out its two set screws. Hub up, vice with soft jaws: tap M6 right through its 5 mm bore, straight, with oil. Wash it, run it over the whole rod: no hard spot. **This thread carries the telescope.** |
-| 2. **Barrel nut** | Saw one end off, 6.2 mm above the middle of its thread: 26.2 mm stay. File the edge |
+| 2. **Barrel nut** | Saw one end off, 6.2 mm above the middle of its thread: 26.2 mm stay. File the edge. **Then a flat for the springs:** on one side, where the thread comes out, file 0.5 mm off, from the sawn end down over 16 mm. It becomes about 5 mm wide, and 11.5 mm stay across. Lay a washer M8 on it, a screw M8 through both: the washer must lie flat |
 | 3. **Two flat faces** | Rub the underside of the azimuth plate (the side with the counterbores) and the plain large face of the tilt plate on abrasive paper 240 laid on glass, until marked all over. Wash |
 | 4. **PTFE cloth** | Cut 97 × 67 mm. Lay it on the tripod plate, north edges level: a hole of 45 mm round the boss, its centre 37 mm from the north edge, and three of 7 mm over the hold-down holes. Then three discs of 18 mm with a hole of 7 mm |
 | 5. **Threaded rod** | Screw a nut on, saw to the length of your latitude, file both ends, unscrew the nut: it cleans the thread |
@@ -42,7 +42,8 @@ Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, 
 |---|---|---|
 | Hold-down screws, 3 on each | turned over each time, the first one large edge down | 4 flats of the head: 2/3 of a turn |
 | Altitude wheel, 3 | right way up, upside down, right way up: [step 8](#8-take-out-the-play-in-altitude) | half a turn after the contact |
-| Azimuth screw, 2 | one against the other, small edges outside | 1/4 turn |
+| Azimuth screw, 2 against the cheek | one against the other, small edges outside | 1/4 turn |
+| Counter nut of the azimuth screw, 2 | one inside the other, hollow side toward the flat washer | by hand, with two fingers: [step 3](#3-the-azimuth-screw-its-wheel-and-its-counter-nut) |
 
 **Belts.** Altitude: the two 5 mm spacers set it; under a finger it gives about 1 mm. Azimuth: with its four screws loose, pull the motor to the south with 2.5 kg on the luggage scale, then tighten.
 
@@ -54,10 +55,10 @@ Wait 24 hours after the last drop of threadlocker.
 |---|---|---|
 | Both wheels by hand, over the whole range | no hard spot | stop, find what touches |
 | Pull at the free end of the tilt plate | no play | the two clamps PL-H28 of step 19, 0.8 N·m at most |
-| Cord round a wheel, luggage scale, nothing on the base. **Measure after step 9,** before the belts are tight | altitude 21 to 26 N, azimuth 17 to 35 N; 30 N at most for a motor | altitude: step 8 again. Azimuth too high: springs of step 5, clamp of step 4. Too low: look for grease on the PTFE sheet |
-| Play of the azimuth when you turn back | about 7 teeth of the wheel, 5 to 10 | more than 10: lock nut of step 3 |
+| Cord round a wheel, luggage scale, nothing on the base. **Measure after step 9,** before the belts are tight | altitude 21 to 26 N, azimuth 19 to 32 N; 30 N at most for a motor | altitude: step 8 again. Azimuth too high: springs of step 5, clamp of step 4, counter nut of step 3. Too low: look for grease on the PTFE sheet |
+| Play of the azimuth when you turn back | about 6 teeth of the wheel, 4 to 9 | more than 9: feet of the clip, step 4. Then lock nut and counter nut, step 3 |
 
-**Load test, on a heavy bench, nobody below.** First screw the base to the bench: a 3/8" screw 10 to 12 mm deep, or three M6, 6 to 9 mm deep. Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, **0.20 m from the azimuth axis, never further:** to the east, to the west, then on the pole side. There, the altitude wheel may lift by less than 0.1 mm: normal. Each time, turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
+**Load test, on a heavy bench, nobody below.** First screw the base to the bench: a 3/8" screw 10 to 12 mm deep, or three M6, 6 to 9 mm deep, with the west side of the base over the edge: the azimuth wheel comes 1.7 mm lower than the plate. Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, **0.20 m from the azimuth axis, never further:** to the east, to the west, then on the pole side. There, the altitude wheel may lift by less than 0.1 mm: normal. Each time, turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
 
 **HEMY v2.0 with the flange of the Power kit: there is little room** (calculated).
 

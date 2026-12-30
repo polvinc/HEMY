@@ -5,7 +5,8 @@
 
 calc.py gives one figure for one friction. Here friction, thread play and contact stiffness vary together. The ranges are ASSUMPTIONS from
 general practice, nothing is measured: friction of PTFE 0.05 to 0.13, of greased threads 0.11 to 0.19; stiffness of threads, needle bearings,
-cones and bushes 60 to 250 N/um each; play of the thread M8 6g in 6H 0.03 to 0.30 mm on the diameter.
+cones and bushes 60 to 250 N/um each; play of the thread M8 6g in 6H 0.03 to 0.30 mm on the diameter;
+counter nut set by hand to 60 to 150 N.
 """
 import math
 
@@ -34,6 +35,9 @@ MU_SHEET, MU_T, BENT = draw(.05, .13), draw(.11, .19), rng.uniform(1.0, 1.5, N) 
 CLEAR = np.clip(rng.normal(.16, .045, N), .028, .30)                                 # play of the thread M8 on the diameter
 K_AZ, BALL, STICK = draw(7500, 11500), draw(.005, .02), draw(.05, .25)               # N/mm; mm; share of the friction lost when it starts to move
 RHO = np.arctan(MU_T / math.cos(DEG))
+PRE_CNT = draw(60, 150)                                                              # N, counter nut turned by hand until it just presses
+PRESS = np.linspace(0, .35, 400)
+FORCE = np.array([p.spring_force("16x8.2x0.9", s) for s in PRESS])
 
 
 def azimuth(pre):
@@ -41,13 +45,17 @@ def azimuth(pre):
     low, up = c.ring_table(pre)[0][0][2], c.washer_face(pre)
     m = MU_SHEET * (low * BENT + up)
     f = 1000 * (m + c.swivel()) / Y
-    wheel = (f * c.R8 * np.tan(RHO + c.LEAD8) + (f + 2 * p.spring_force("16x8.2x0.9", p.S_SPR_AZ)) * c.K_ROLL * 7.25) / 1000 + .05
-    thread, bend = CLEAR * math.tan(DEG), 2 * f / K_AZ
+    nuts = PRE_CNT * c.R8 * (np.tan(RHO + c.LEAD8) + np.tan(RHO - c.LEAD8))
+    wheel = (f * c.R8 * np.tan(RHO + c.LEAD8) + nuts + (f + 2 * p.spring_force("16x8.2x0.9", p.S_SPR_AZ)) * c.K_ROLL * 7.25) / 1000 + .05
+    gap, bend, n = CLEAR * math.tan(DEG), 2 * f / K_AZ, p.CNT["n"]
+    press = lambda q: np.interp(q / n, FORCE, PRESS)                    # mm, the disc springs of the counter nut, one in the other
+    thread = np.clip(press(f) - press(PRE_CNT), 0, gap)                 # they give way until they carry the friction, or until the other side of the thread touches
     print(f"azimuth, {pre:.0f} N on each hold-down screw")
     print(f"  friction of the plate, N.m      {show(m)}   (slips in a gust of 7 N.m without its screw: {100 * (m < c.GUST).mean():.0f} %)")
     print(f"  force in the azimuth screw, N   {show(f, 0)}")
     print(f"  torque of the wheel, N.m        {show(wheel, 2)}")
-    print(f"  lost when the wheel turns back  {show(arcmin((thread + bend + BALL) / Y))} arcmin: thread {show(arcmin(thread / Y))}, bending {show(arcmin(bend / Y))}")
+    print(f"  lost when the wheel turns back  {show(arcmin((thread + bend + BALL) / Y))} arcmin: springs of the counter nut {show(arcmin(thread / Y))}, bending {show(arcmin(bend / Y))}")
+    print(f"  ... without the counter nut     {show(arcmin((gap + bend + BALL) / Y))} arcmin: thread {show(arcmin(gap / Y))}")
     print(f"  smallest jump                   {show(arcmin(STICK * f / K_AZ / Y), 2)} arcmin")
 
 

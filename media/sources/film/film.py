@@ -99,7 +99,7 @@ class Rig:
         s.world=empty('all',s.root); s.B={}; s.P={}; s.base=base; s.cab=[]; s.belts=[]; s.G={g:empty('g '+g,s.world) for g in('fixed','az','tilt','yoke','rod','nut','screw')}; s.info={}; s.fades={}
         if base:
             G=s.G; s.sp=dict(aw=Spin(G['yoke'],OB,EW),ap=Spin(G['yoke'],OB+np.array((DXA,0,0))-V_ALT*EV,EW),zw=Spin(G['screw'],(0,p_.Y_AZ,p_.Z_AZ),(1,0,0)),zp=Spin(G['az'],(0,YPUL,p_.Z_AZ),(1,0,0)))
-            for n,me in PT(zb,paintb,lambda n:not re.search('PL-P05|PL-K03|^Lead of|^Cable of|Box: .*(lead|cable of|tie of the c)',n)):
+            for n,me in PT(zb,paintb,lambda n:not re.search('PL-P05|PL-K[03]3|^Lead of|^Cable of|Box: .*(lead|cable of|tie of the c)',n)):
                 g=GRP.get(n,'fixed'); q=G[g]
                 if re.search('PL-H37|PL-H21|PL-P04|PL-H48|Disc springs altitude',n): q=s.sp['aw'].ob
                 elif 'PL-K02' in n: q=s.sp['ap' if 'altitude' in n else 'zp'].ob
@@ -107,7 +107,7 @@ class Rig:
                 if re.search('PL-H14 ',n): me.materials[0]=thread(OB,EW,1.)
                 if re.search('PL-H18 ',n): me.materials[0]=thread(OB,(1,0,0),1.25)
                 s.B.setdefault(n,[]).append(put(me,q,None,n))
-            s.belts=[Belt([(0,0,60),(DXA,-V_ALT,16)] if False else [(0,0,60),(DXA,-V_ALT,16)],OB+p_.W_BELT*EW,(1,0,0),EV,G['yoke']),Belt([(p_.Y_AZ,p_.Z_AZ,48),(YPUL,p_.Z_AZ,16)],(XBELT,0,0),(0,1,0),(0,0,1),G['az'])]
+            s.belts=[Belt([(0,0,60),(DXA,-V_ALT,16)] if False else [(0,0,60),(DXA,-V_ALT,16)],OB+p_.W_BELT*EW,(1,0,0),EV,G['yoke']),Belt([(p_.Y_AZ,p_.Z_AZ,p_.WHEEL_AZ['z']),(YPUL,p_.Z_AZ,16)],(XBELT,0,0),(0,1,0),(0,0,1),G['az'])]
             a,b=s.sp['aw'].ob,s.sp['ap'].ob; top=p_.W_PUL+10.; rad=lambda r,w,f=0.:OB+np.array((math.sin(f)*r,0,0))-math.cos(f)*r*EV+w*EW; E1=(1,0,0)
             f0=math.radians(150); E0=math.cos(f0)*np.array((1.,0,0))+math.sin(f0)*EV; strip3(rad(8.5,29.6,f0),rad(21.6,29.6,f0),2.2,.1,a,E0); strip3(rad(22.02,23.9,f0),rad(22.02,29.4,f0),2.2,.1,a,E0); strip3(rad(22.1,top-1.4,f0),rad(22.1,top+.1,f0),2.2,.1,a,E0); strip3(rad(22.1,p_.W_PUL,f0),rad(22.1,p_.W_PUL+1.5,f0),2.2,.1,a,E0)
             c=OB+np.array((DXA,0,0))-V_ALT*EV+p_.W_BELT*EW; f=lambda r,w:c-r*EV+w*EW; strip3(f(2.6,4.62),f(6.55,4.62),1.5,.1,b,E1); strip3(f(6.55,3.6),f(6.55,4.65),1.5,.1,b,E1); strip3(f(6.55,-11.4),f(6.55,-3.6),1.5,.1,b,E1)
@@ -367,7 +367,7 @@ def alt():
 def azi():
     q=Rig(mount=False,tripod='ZWO_TC40_tripod',hood=False); at=(-20,-50,20); az=-160; wall(az,2600,at[2]+60,*LIGHTW,at,1500); lit((0,-20,40),az,.95,900,1.); n_=None
     n_=integral([(0,0),(.9,0),(2.2,-.55),(6.4,-.72),(7.4,0.),(8.6,0),(9.8,.95),(15.6,1.0),(16.6,0.),(17.3,0),(18.2,-.9),(20.6,-.9),(21.8,0.)])
-    see=re.compile('PL-B01|PL-H26|PL-H18|PL-H23|PL-H43|PL-H4[27].*|PL-H41|PL-B08|PL-K28|PL-H11.*col|PL-H06.*col|PL-P1[78]|PL-H28.*nut|PL-P20|PL-K29.*crown|PL-K32|PL-H36|PL-H30|PL-H25|PL-H31|PL-H24'); g1=[o for n,L in q.B.items() if not see.search(n) and n not in('PL-B02 Azimuth plate','PL-B03 Cheek west','PL-B03 Cheek east') and 'PL-P19' not in n and not re.search('PL-K29.*hood|PL-K30|PL-K31|PL-K02|PL-H13 PTFE sheet',n) for o in L]; g2=q.get('PL-B02|PL-B03'); extra=[b.ob for b in q.belts[:1]]+[c.ob for c in q.cab]+[o for n,L in q.B.items() if 'PL-K02' in n and 'altitude' in n for o in L]; s_nut=q.get('PL-H26'); gold=mat('nut lit',(.95,.62,.10),.6,.35)
+    see=re.compile('PL-B01|PL-H26|PL-H18|PL-H23|PL-H43|PL-H4[27].*|PL-H41|PL-B08|PL-K28|PL-H11.*col|PL-H06.*col|PL-P1[78]|PL-H28.*nut|PL-P20|PL-K29.*crown|PL-K32|PL-H36|PL-H30|PL-H25|PL-H31|PL-H24|PL-P22|counter nut'); g1=[o for n,L in q.B.items() if not see.search(n) and n not in('PL-B02 Azimuth plate','PL-B03 Cheek west','PL-B03 Cheek east') and 'PL-P19' not in n and not re.search('PL-K29.*hood|PL-K30|PL-K31|PL-K02|PL-H13 PTFE sheet',n) for o in L]; g2=q.get('PL-B02|PL-B03'); extra=[b.ob for b in q.belts[:1]]+[c.ob for c in q.cab]+[o for n,L in q.B.items() if 'PL-K02' in n and 'altitude' in n for o in L]; s_nut=q.get('PL-H26'); gold=mat('nut lit',(.95,.62,.10),.6,.35)
     strip((0,-20,20),-105,82,1000,700,700,330); extra+=[o for o,p in MARKS if p in(q.sp['aw'].ob,q.sp['ap'].ob)]; ball=q.get('PL-H23')
     strip3((-5.,p_.Y_NUT,26.62),(5.,p_.Y_NUT,26.62),1.3,.1,q.G['nut'],(0,1,0))
     for o in s_nut+ball:

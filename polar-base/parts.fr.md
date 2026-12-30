@@ -23,12 +23,13 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | **PL-P17** | Capot électronique, imprimé | <img src="pictures/parts/PL-P17.png" width="90" alt="Capot électronique, imprimé"> | [6](#6-plaque-rehausse-et-électronique) |
 | **PL-P18** | Tiroir électronique, imprimé | <img src="pictures/parts/PL-P18.png" width="90" alt="Tiroir électronique, imprimé"> | [6](#6-plaque-rehausse-et-électronique) |
 | **PL-P19** | Capot des moteurs, imprimé | <img src="pictures/parts/PL-P19.png" width="90" alt="Capot des moteurs, imprimé"> | [5](#5-les-deux-moteurs-et-leur-capot) |
-| **PL-P20** | Couronne d’azimut, imprimée | <img src="pictures/parts/PL-P20.png" width="90" alt="Couronne d’azimut, imprimée"> | [2](#2-vis-dazimut-et-sa-molette) |
+| **PL-P20** | Couronne d’azimut, imprimée | <img src="pictures/parts/PL-P20.png" width="90" alt="Couronne d’azimut, imprimée"> | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
 | **PL-P21** | Réglette de latitude, imprimée | <img src="pictures/parts/PL-P21.png" width="90" alt="Réglette de latitude, imprimée"> | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
+| **PL-P22** | Clip du contre-écrou, imprimé | <img src="pictures/parts/PL-P22.png" width="90" alt="Clip du contre-écrou, imprimé"> | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
 | **PL-P05** | Douille de butée de la tige de 120 mm, imprimée : à la place de PL-P16, de 30,5 à 47,8° | <img src="pictures/parts/PL-P05.png" width="90" alt="Douille de butée de la tige de 120 mm, imprimée"> | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 
 <details>
-<summary><b>Pièces achetées : 55 numéros</b></summary>
+<summary><b>Pièces achetées : 58 numéros</b></summary>
 
 | Numéro | Pièce | Vue |
 |---|---|---|
@@ -42,7 +43,7 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | PL-H05 | Vis CHC M5 × 20, classe 12.9 | [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
 | PL-H06 | Vis à tête basse M6 × 12 | [3](#3-joues-pivot-daltitude-et-plateau-basculant), [6](#6-plaque-rehausse-et-électronique) |
 | PL-H07 | Vis à pointe conique M8 × 20 | [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
-| PL-H08 | Écrou bas M8 | [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
+| PL-H08 | Écrou bas M8 | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou), [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
 | PL-H10 | Écrou M6 | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | PL-H11 | Rondelle M6, 12 × 1,2 | [1](#1-plaque-de-trépied-et-roulement-dazimut), [4](#4-altitude--étrier-molette-tige-filetée-et-réglette), [6](#6-plaque-rehausse-et-électronique) |
 | PL-H12 | Rondelle ressort 12,5 × 6,2 × 0,7 | [1](#1-plaque-de-trépied-et-roulement-dazimut), [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
@@ -50,20 +51,20 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | PL-H14 | Tige filetée M6 | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | PL-H15 | Butée à aiguilles AXK0619 et ses deux rondelles | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | PL-H16 | Écrou-frein M6 | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
-| PL-H18 | Vis H M8 × 90, la vis d’azimut | [2](#2-vis-dazimut-et-sa-molette) |
+| PL-H18 | Vis H M8 × 90, la vis d’azimut | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
 | PL-H19 | Vis H M6 × 20 | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
 | PL-H21 | Écrou bas M6 | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | PL-H23 | Roulement à billes 6705-2RS | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
-| PL-H24 | Bague lisse 8 × 10 × 8 | [2](#2-vis-dazimut-et-sa-molette) |
-| PL-H25 | Rondelle ressort 16 × 8,2 × 0,9 | [2](#2-vis-dazimut-et-sa-molette) |
-| PL-H26 | Écrou cylindrique M8 (taraudage en travers), scié | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
+| PL-H24 | Bague lisse 8 × 10 × 8 | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
+| PL-H25 | Rondelle ressort 16 × 8,2 × 0,9 | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
+| PL-H26 | Écrou cylindrique M8 (taraudage en travers), scié, avec un méplat | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
 | PL-H28 | Vis CHC M4 × 16, de serrage | [1](#1-plaque-de-trépied-et-roulement-dazimut), [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
-| PL-H30 | Butée à billes F8-16M | [2](#2-vis-dazimut-et-sa-molette) |
-| PL-H31 | Écrou-frein M8 | [2](#2-vis-dazimut-et-sa-molette) |
+| PL-H30 | Butée à billes F8-16M | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
+| PL-H31 | Écrou-frein M8 | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
 | PL-H35 | Vis CHC M6 × 20 | [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
-| PL-H36 | Butée à aiguilles AXK0821 et ses deux rondelles | [2](#2-vis-dazimut-et-sa-molette) |
+| PL-H36 | Butée à aiguilles AXK0821 et ses deux rondelles | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
 | PL-H37 | Molette d’altitude, 60 dents | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
-| PL-H41 | Molette d’azimut, 48 dents | [2](#2-vis-dazimut-et-sa-molette) |
+| PL-H41 | Molette d’azimut, 60 dents | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
 | PL-H42 | Rondelle M3, 7 × 0,5 | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
 | PL-H43 | Bague lisse 12 × 14 × 10 | [1](#1-plaque-de-trépied-et-roulement-dazimut) |
 | PL-H44 | Vis épaulée 10 × 12, filetage M8 | [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
@@ -71,6 +72,8 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | PL-H46 | Bague lisse 10 × 12 × 10 | [3](#3-joues-pivot-daltitude-et-plateau-basculant) |
 | PL-H47 | Vis à tête bombée M3 × 6 | [1](#1-plaque-de-trépied-et-roulement-dazimut), [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | PL-H48 | Vis à tête bombée M4 × 10 | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
+| PL-H49 | Vis sans tête M3 × 5, bout plat | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
+| PL-H50 | Rondelle M8, 16 × 1,5 | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
 | PL-K01 | Moteur NEMA 17 | [5](#5-les-deux-moteurs-et-leur-capot) |
 | PL-K02 | Poulie GT2, 16 dents | [5](#5-les-deux-moteurs-et-leur-capot) |
 | PL-K03 | Courroie GT2 fermée, 160 mm | [5](#5-les-deux-moteurs-et-leur-capot) |
@@ -83,10 +86,11 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | PL-K26 | Vis à tête bombée M3 × 6 | [5](#5-les-deux-moteurs-et-leur-capot) |
 | PL-K27 | Petite rondelle M5, 9 × 1 | [5](#5-les-deux-moteurs-et-leur-capot) |
 | PL-K28 | Entretoise hexagonale M6 × 30 | [6](#6-plaque-rehausse-et-électronique) |
-| PL-K29 | Vis à tête bombée M3 × 8 | [2](#2-vis-dazimut-et-sa-molette), [5](#5-les-deux-moteurs-et-leur-capot) |
+| PL-K29 | Vis à tête bombée M3 × 8 | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou), [5](#5-les-deux-moteurs-et-leur-capot) |
 | PL-K30 | Vis à tête bombée M4 × 10 | [5](#5-les-deux-moteurs-et-leur-capot) |
 | PL-K31 | Collier de câblage, 2,5 mm de large | [5](#5-les-deux-moteurs-et-leur-capot), [6](#6-plaque-rehausse-et-électronique) |
-| PL-K32 | Écrou M3 | [2](#2-vis-dazimut-et-sa-molette) |
+| PL-K32 | Écrou M3 | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
+| PL-K33 | Courroie GT2 fermée, 174 mm | [5](#5-les-deux-moteurs-et-leur-capot) |
 
 </details>
 
@@ -107,13 +111,13 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | **PL-H11** | 3 | Rondelle M6, 12 × 1,2 | Sous chaque vis de maintien |
 | **PL-H12** | 9 | Rondelle ressort 12,5 × 6,2 × 0,7 | Trois par vis de maintien : elles pressent les plaques |
 | **PL-H04** | 3 | Rondelle large M6, 18 × 1,2 | Sous les ressorts |
-| **PL-H26** | 1 | Écrou cylindrique M8 (taraudage en travers), scié | Écrou de la vis d'azimut, dans la languette de PL-B01 |
+| **PL-H26** | 1 | Écrou cylindrique M8 (taraudage en travers), scié, avec un méplat | Écrou de la vis d'azimut, dans la languette de PL-B01 |
 | **PL-H43** | 1 | Bague lisse 12 × 14 × 10 | Autour de cet écrou |
 | **PL-H28** | 1 | Vis CHC M4 × 16, de serrage | Serre la languette sur l'écrou |
 
-## 2. Vis d'azimut et sa molette
+## 2. Vis d'azimut, sa molette et son contre-écrou
 
-<img src="pictures/views/2-azimuth-screw.png" width="639" alt="Vis d'azimut et sa molette"> <img src="pictures/views/2-azimuth-screw-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/2-azimuth-screw.png" width="645" alt="Vis d'azimut, sa molette et son contre-écrou"> <img src="pictures/views/2-azimuth-screw-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
@@ -121,12 +125,16 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 | **PL-P20** | 1 | Couronne d’azimut, imprimée | Prise imprimée sur la tête de la vis, pour un doigt. Seulement avec les moteurs |
 | **PL-K29** | 1 | Vis à tête bombée M3 × 8 | Tient cette couronne sur un pan de la tête |
 | **PL-K32** | 1 | Écrou M3 | Son écrou |
-| **PL-H41** | 1 | Molette d’azimut, 48 dents | Molette d'azimut, tournée à la main ou par la courroie |
+| **PL-H41** | 1 | Molette d’azimut, 60 dents | Molette d'azimut, tournée à la main ou par la courroie |
 | **PL-H36** | 1 | Butée à aiguilles AXK0821 et ses deux rondelles | Entre la molette et la joue |
 | **PL-H24** | 1 | Bague lisse 8 × 10 × 8 | Dans la joue, autour de la vis |
 | **PL-H30** | 1 | Butée à billes F8-16M | De l'autre côté de la joue |
-| **PL-H25** | 2 | Rondelle ressort 16 × 8,2 × 0,9 | Suppriment le jeu dans le sens de la vis |
-| **PL-H31** | 1 | Écrou-frein M8 | Comprime ces ressorts |
+| **PL-H25** | 4 | Rondelle ressort 16 × 8,2 × 0,9 | Deux à la joue suppriment le jeu dans le sens de la vis. Deux au contre-écrou suppriment la plus grande partie du jeu du filet |
+| **PL-H31** | 1 | Écrou-frein M8 | Comprime les deux ressorts de la joue |
+| **PL-H08** | 1 | Écrou bas M8 | Le contre-écrou. C'est l'écrou cylindrique PL-H26 de la vue 1 qui porte la charge |
+| **PL-H50** | 1 | Rondelle M8, 16 × 1,5 | Entre le contre-écrou et ses ressorts |
+| **PL-P22** | 1 | Clip du contre-écrou, imprimé | Tourne cet écrou au réglage, puis l'empêche de tourner |
+| **PL-H49** | 3 | Vis sans tête M3 × 5, bout plat | Deux sont les pieds de ce clip sur PL-B01, une bloque l'écrou dedans |
 
 ## 3. Joues, pivot d'altitude et plateau basculant
 
@@ -176,7 +184,8 @@ Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa 
 |---|---|---|---|
 | **PL-K01** | 2 | Moteur NEMA 17 | Azimut sur la joue ouest, altitude sous l'étrier |
 | **PL-K02** | 2 | Poulie GT2, 16 dents | Sur l'axe de chaque moteur |
-| **PL-K03** | 2 | Courroie GT2 fermée, 160 mm | Du moteur à la molette |
+| **PL-K03** | 1 | Courroie GT2 fermée, 160 mm | Altitude, du moteur à la molette |
+| **PL-K33** | 1 | Courroie GT2 fermée, 174 mm | Azimut, du moteur à la molette. La plus longue |
 | **PL-B07** | 1 | Plaque moteur | Porte le moteur d'azimut |
 | **PL-K07** | 4 | Vis à tête bombée M3 × 8 | Moteur d'azimut sur cette plaque |
 | **PL-K18** | 3 | Entretoise M4, 3 mm : trois rondelles de réglage | Entre cette plaque et la joue |

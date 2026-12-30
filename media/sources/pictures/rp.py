@@ -82,7 +82,8 @@ def exploded():
         elif re.search('PL-K03 .*alt|PL-H37|PL-H48|PL-P16|PL-P04|PL-H21|AXK0619|PL-H14|PL-H16|PL-H10',n): y=-35; z_=45
         elif re.search('PL-B07|PL-K18|PL-K19',n): x=-105; y=-60
         elif re.search('PL-K01 Az|PL-K07',n): x=-60; y=-95
-        elif re.search('PL-H18|PL-H41|PL-H31|PL-H36|PL-H30|PL-H25|PL-K03 .*az|PL-K02 .*az',n): x=-165; y=-40
+        elif re.search('PL-P22|counter nut',n): x=-165; y=-40
+        elif re.search('PL-H18|PL-H41|PL-H31|PL-H36|PL-H30|PL-H25|PL-K33|PL-K02 .*az',n): x=-165; y=-40
         elif re.search('PL-H26|PL-H43|PL-H28 .*nut',n): x=-10; y=-70; z_=-60
         elif re.search('column',n): z_=-205 if 'PL-H06' in n else -112 if 'PL-K28' in n else -98
         elif re.search('PL-B08',n): z_=-180

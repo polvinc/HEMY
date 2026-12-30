@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | 1. **Thread in the altitude wheel** | Take out its two set screws. Hub up, vice with soft jaws: tap M6 right through its 5 mm bore, straight, with oil. Wash it, run it over the whole rod: no hard spot. **This thread carries the telescope.** |
-| 2. **Barrel nut** | Saw one end off, 6.2 mm above the middle of its thread: 26.2 mm stay. File the edge |
+| 2. **Barrel nut** | Saw one end off, 6.2 mm above the middle of its thread: 26.2 mm stay. File the edge. **Then a flat for the springs:** on one side, where the thread comes out, file 0.5 mm off, from the sawn end down over 16 mm. It becomes about 5 mm wide, and 11.5 mm stay across. Lay a washer M8 on it, a screw M8 through both: the washer must lie flat |
 | 3. **Two flat faces** | Rub the underside of the azimuth plate (the side with the counterbores) and the plain large face of the tilt plate on abrasive paper 240 laid on glass, until marked all over. Wash |
 | 4. **PTFE cloth** | Cut 97 × 67 mm. Lay it on the tripod plate, north edges level: a hole of 45 mm round the boss, its centre 37 mm from the north edge, and three of 7 mm over the hold-down holes. Then three discs of 18 mm with a hole of 7 mm |
 | 5. **Threaded rod** | Screw a nut on, saw to the length of your latitude, file both ends, unscrew the nut: it cleans the thread |
@@ -89,34 +89,57 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 > [!WARNING]
 > Do not forget this cone screw: once the azimuth wheel is on, there is no room to bring it in.
 
-### 3. The azimuth screw and its wheel
+### 3. The azimuth screw, its wheel and its counter nut
 
-<img src="build/03.jpg" width="760" alt="Step 3: The azimuth screw and its wheel">
+<img src="build/03.jpg" width="760" alt="Step 3: The azimuth screw, its wheel and its counter nut">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Hexagon screw M8 × 90, the azimuth screw | PL-H18 | 1 |
-| **2** | Azimuth wheel, 48 teeth | PL-H41 | 1 |
+| **2** | Azimuth wheel, 60 teeth | PL-H41 | 1 |
 | **3** | Needle bearing AXK0821 with two washers | PL-H36 | 1 |
 | **4** | Bush 8 × 10 × 8 | PL-H24 | 1 |
 | **5** | Thrust ball bearing F8-16M | PL-H30 | 1 |
-| **6** | Disc spring 16 × 8.2 × 0.9 | PL-H25 | 2 |
+| **6** | Disc spring 16 × 8.2 × 0.9 | PL-H25 | 4 |
 | **7** | Self-locking nut M8 | PL-H31 | 1 |
-| **8** | Barrel nut M8, sawn | PL-H26 | 1 |
+| **8** | Counter nut clip, printed | PL-P22 | 1 |
+| **9** | Set screw M3 × 5, flat point | PL-H49 | 3 |
+| **10** | Thin nut M8 | PL-H08 | 1 |
+| **11** | Washer M8, 16 × 1.5 | PL-H50 | 1 |
+| **12** | Barrel nut M8, sawn, with a flat | PL-H26 | 1 |
+
+**What the counter nut is for.** The thread of the azimuth screw has a little play: when you turn back, the wheel first turns for nothing. Here two springs push a second nut away from the barrel nut. Each nut presses on its own side of the thread, and most of this play is gone. The barrel nut still carries the load.
+
+**Why springs.** Without them, a hair too much and the wheel becomes hard. With them, your fingers are precise enough. They only press with about 100 N, the weight of 10 kg.
+
+<img src="pictures/counter-nut.png" width="900" alt="Above: the azimuth screw cut in the middle, with numbers. Below: A, turn the clip until it stops; B, the feet down; C, block the nut; D, on the plate, both feet down">
+
+1 wheel · 2 lock nut · 3 clip, your spanner for this step · 4 thin nut, the counter nut · 5 flat washer · 6 two springs, one inside the other · 7 barrel nut · 8 the two feet of the clip: D is for the next step · 9 the set screw that blocks the nut
 
 1. From the head of the screw: wheel, hub toward the cheek, needle bearing between its two washers, west cheek with its loose bush.
 2. Inside: thrust bearing, two springs, small edges outward, lock nut. From the first touch, a quarter turn.
 3. Tighten the two set screws of the wheel.
-4. Then the barrel nut, long end down.
+4. Counter nut: the three small set screws just started in the clip, the thin nut in its pocket. Both on the screw by hand, clip first, up to the lock nut.
+5. One washer. Then two springs **one inside the other,** hollow side toward this washer.
+6. The barrel nut, long end down, its flat toward the springs. Its middle comes 35.5 mm from the inner face of the west cheek.
+7. **A. Find the contact.** One hand holds the barrel nut. Two fingers of the other turn the clip clockwise, seen from the wheel, until it stops by itself. No tool, no force.
+8. **B. Feet down.** Pull the clip off its nut, toward the wheel. Turn it to the notch where its two feet are down and closest to level, and push it on again. There is a notch every 30°.
+9. **C. Block the nut:** the set screw on the south side of the clip, lightly.
 
-*Screws: 2 × Set screws of the wheel: 1.5 N·m, medium threadlocker; 1 × M8 self-locking nut: a quarter turn after the first touch.*
+*Screws: 2 × Set screws of the wheel: 1.5 N·m, medium threadlocker; 1 × M8 self-locking nut: a quarter turn after the first touch; 1 × M3 × 5 set screw, C: by feel, no threadlocker.*
 
-*Tools: two spanners 13 mm, hex key 2 mm, caliper, torque screwdriver.*
+*Tools: two spanners 13 mm, hex key 1.5 mm, hex key 2 mm, caliper, torque screwdriver, luggage scale.*
 
-**Check:** The screw turns easily by hand, without play along its axis. Middle of the barrel nut: 35.5 mm from the inner face of the west cheek.
+**Check:** With the barrel nut in the hand, the wheel still turns easily, only a little harder than before A. To measure it: a cord round the wheel and the luggage scale, 0.3 to 1 kg more than before A. No play along the axis of the screw.
+
+| If… | Then |
+|---|---|
+| the wheel has become much harder | loosen the set screw of C, turn the clip back by a hair, and go on from B |
+| nothing has changed since A | the springs do not touch: start again at A |
+| one foot stays higher than the other | normal, up to 3.5 mm: its set screw makes up for it in the next step |
 
 > [!WARNING]
-> Grease both bearings and the thread. The bushes stay dry.
+> Grease both bearings and the thread. The bushes, the washer and the two springs of the counter nut stay dry.
 
 ### 4. The unit on the tripod plate
 
@@ -136,12 +159,16 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 2. Lower the unit straight: barrel nut into its bush, bearing over the boss, down to the ledge.
 3. Three washers and three small screws on the boss.
 4. Close the clamp screw of the tongue slowly, until pushing and pulling the south end gives no click.
+5. **D. Put the clip on its feet** ([picture of step 3](#3-the-azimuth-screw-its-wheel-and-its-counter-nut)): its two upright set screws, down until each one touches the plate, no more.
 
-*Screws: 3 × M3 × 6 button: 0.8 N·m, medium threadlocker; 1 × M4 × 16 socket, clamp: ~0.5 N·m, medium threadlocker.*
+*Screws: 3 × M3 × 6 button: 0.8 N·m, medium threadlocker; 1 × M4 × 16 socket, clamp: ~0.5 N·m, medium threadlocker; 2 × M3 × 5 set screw, D: by feel, no threadlocker.*
 
-*Tools: hex key 2 mm, hex key 3 mm, torque screwdriver.*
+*Tools: hex key 1.5 mm, hex key 2 mm, hex key 3 mm, torque screwdriver.*
 
-**Check:** The wheel still turns easily. The barrel nut does not stick out below the plate.
+**Check:** The wheel still turns easily. The clip does not rock when the wheel turns back: if it does, one foot does not touch, D again. The barrel nut does not stick out below the plate.
+
+> [!WARNING]
+> From now on the wheel comes 1.7 mm lower than the tripod plate: lay the base with its west side over the edge of the table.
 
 ### 5. The three hold-down screws
 
@@ -431,14 +458,14 @@ The motors come a little lower than the tripod plate: work with the south side o
 | **+** | Azimuth motor (already assembled) | | 1 |
 | **1** | Spacer M4, 3 mm: three shims | PL-K18 | 3 |
 | **2** | Button screw M4 × 16 | PL-K19 | 3 |
-| **3** | Closed GT2 belt, 160 mm | PL-K03 | 1 |
+| **3** | Closed GT2 belt, 174 mm | PL-K33 | 1 |
 | **4** | Azimuth crown, printed | PL-P20 | 1 |
 | **5** | Button screw M3 × 8 | PL-K29 | 1 |
 | **6** | Nut M3 | PL-K32 | 1 |
 
 1. Grease holds the three spacers on the cheek.
 2. Plate 30 mm too high, 6 mm too far south: lower it on a slant, notch over the azimuth screw. Three screws.
-3. Motor pushed north. Belt on the wheel, then roll it over the edge of the pulley.
+3. Motor pushed north. The longer belt, 174 mm, on the wheel, then roll it over the edge of the pulley.
 4. Pull the motor south, 2.5 kg on the scale. Tighten its four screws.
 5. Push the nut M3 into its pocket in the azimuth crown. Crown on the head of the azimuth screw, slanted edge outward. Its small screw presses on one flat of the head.
 
@@ -615,7 +642,8 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 |---|---|---|
 | Hold-down screws, 3 on each | turned over each time, the first one large edge down | 4 flats of the head: 2/3 of a turn |
 | Altitude wheel, 3 | right way up, upside down, right way up: [step 8](#8-take-out-the-play-in-altitude) | half a turn after the contact |
-| Azimuth screw, 2 | one against the other, small edges outside | 1/4 turn |
+| Azimuth screw, 2 against the cheek | one against the other, small edges outside | 1/4 turn |
+| Counter nut of the azimuth screw, 2 | one inside the other, hollow side toward the flat washer | by hand, with two fingers: [step 3](#3-the-azimuth-screw-its-wheel-and-its-counter-nut) |
 
 **Belts.** Altitude: the two 5 mm spacers set it; under a finger it gives about 1 mm. Azimuth: with its four screws loose, pull the motor to the south with 2.5 kg on the luggage scale, then tighten.
 
@@ -627,10 +655,10 @@ Wait 24 hours after the last drop of threadlocker.
 |---|---|---|
 | Both wheels by hand, over the whole range | no hard spot | stop, find what touches |
 | Pull at the free end of the tilt plate | no play | the two clamps PL-H28 of step 19, 0.8 N·m at most |
-| Cord round a wheel, luggage scale, nothing on the base. **Measure after step 9,** before the belts are tight | altitude 21 to 26 N, azimuth 17 to 35 N; 30 N at most for a motor | altitude: step 8 again. Azimuth too high: springs of step 5, clamp of step 4. Too low: look for grease on the PTFE sheet |
-| Play of the azimuth when you turn back | about 7 teeth of the wheel, 5 to 10 | more than 10: lock nut of step 3 |
+| Cord round a wheel, luggage scale, nothing on the base. **Measure after step 9,** before the belts are tight | altitude 21 to 26 N, azimuth 19 to 32 N; 30 N at most for a motor | altitude: step 8 again. Azimuth too high: springs of step 5, clamp of step 4, counter nut of step 3. Too low: look for grease on the PTFE sheet |
+| Play of the azimuth when you turn back | about 6 teeth of the wheel, 4 to 9 | more than 9: feet of the clip, step 4. Then lock nut and counter nut, step 3 |
 
-**Load test, on a heavy bench, nobody below.** First screw the base to the bench: a 3/8" screw 10 to 12 mm deep, or three M6, 6 to 9 mm deep. Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, **0.20 m from the azimuth axis, never further:** to the east, to the west, then on the pole side. There, the altitude wheel may lift by less than 0.1 mm: normal. Each time, turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
+**Load test, on a heavy bench, nobody below.** First screw the base to the bench: a 3/8" screw 10 to 12 mm deep, or three M6, 6 to 9 mm deep, with the west side of the base over the edge: the azimuth wheel comes 1.7 mm lower than the plate. Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, **0.20 m from the azimuth axis, never further:** to the east, to the west, then on the pole side. There, the altitude wheel may lift by less than 0.1 mm: normal. Each time, turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
 
 **HEMY v2.0 with the flange of the Power kit: there is little room** (calculated).
 

@@ -14,7 +14,7 @@
 
 Telescope off. Mount and base stay together. **A second person holds them until the screw is tight:** they can tip over.
 
-1. **One leg to the south,** under the motors, away from the pole. Level the head.
+1. **One leg to the south,** under the motors, away from the pole. Level the head. **By hand, without the riser plate:** a head 130 mm across at most, because the azimuth wheel comes 1.7 mm lower than the base. A wider head? Add the riser plate PL-B08 and its four spacers.
 2. Tighten the 3/8" screw **with a key,** 12 N·m. It goes 10 to 12 mm deep with the motors, **never more:** a longer one touches the board. By hand: 10 to 16 mm. Or, if your tripod has them, three M6: 5 N·m, 6 to 9 mm deep, never more.
 3. Draw a line across the lowest plate and the tripod head: it shows if the base turns. Tie the safety cable from the mount to the tripod head.
 4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod. Light tripod of 6 kg, feet 45 cm from the centre: expect to hang 2 to 6 kg. Feet at 60 cm: probably nothing (calculated).
@@ -64,7 +64,7 @@ A new place, 5° of latitude further? About 35 pushes. Then the board no longer 
 | Wheel | One turn | One tooth | Clockwise |
 |---|---|---|---|
 | **Altitude** | 44 to 49 arcmin | less than 1 | seen from above: the axis goes **down** |
-| **Azimuth** | 99 arcmin | 2 | seen from the wheel: the axis goes **west** |
+| **Azimuth** | 99 arcmin | 1.6 | seen from the wheel: the axis goes **west** |
 
 **Azimuth: always finish clockwise.** Too far? Go back a third of a turn and come again: this hides the play. Stop at 2 or 3 arcmin: the autoguiding does the rest.
 

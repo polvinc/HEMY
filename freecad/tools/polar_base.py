@@ -166,6 +166,16 @@ def p21():
     p.cut('marks of the gap, 0 to 36 mm',PL((22.5,-10.3,0),(-w,-u,0),(u,-w,0)),[rect(2.1 if g%5==0 else 1.4,.45,(.6+(2.1 if g%5==0 else 1.4)/2,-11-g)) for g in range(37)],.4,why='From the nut under the bar to the top of the yoke: the figure that the board asks')
     F=PL((0,-11.3,0),(0,-1,0),(1,0,0)); p.texte('numbers of the latitude',F,[(str(q),2.51,(-27.6,round(zl[q]-1.255,6))) for q in range(35,61,5)],.4); p.texte('numbers of the gap',F,[(str(g),2.51,(27.6,-11-g-1.255-(.6 if g==0 else 0))) for g in(0,10,20,30)],.4); p.texte('titles',F,[('LAT',3.01,(-20.5,-10.005)),('mm',2.26,(20.5,-9.6))],.4)
     ref(p,'p21','finished'); p.fin()
+def p22():
+    p=Piece('PL-P22',PRT+' · slides over the counter nut PL-H08 of the azimuth screw. Two set screws stand on the tripod plate, so that the nut cannot turn; a third one blocks the nut in it. Axes: X along the azimuth screw, toward the east, origin on the axis of the barrel nut PL-H26. Print it open side down')
+    d=p.cote('outside',17.6,'Outside, round the nut'); w=p.cote('back_wall',1.4,'Wall behind the nut'); b=p.cote('bore',9.2,'Passage of the azimuth screw, thread M8'); x0,x1=-13.138403,-9.438403; xk,zk=round(x0-.3,6),-4.6      # west side of the nut; open side, 0.3 mm before the washer PL-H50; plane behind the nut; top of the ears
+    p.pad('ring round the nut',YZ(x0-w),rond(d),round(x1-x0,6)+w); p.cut('room for the key, both sides',YZ(xk),[bte(4.9,20,zk,20),bte(-20,-4.9,zk,20)],5,why='The two set screws in the ears are turned from above, hexagon key of 1.5')
+    B=rect(4.4,6,(round(-9.2*math.cos(math.radians(15)),6),round(-9.2*math.sin(math.radians(15)),6)),0,15); p.pad('boss for the third set screw',YZ(xk),B,round(x1-xk,6),why='On the south side, 15° below the horizontal: halfway between two flats of the nut, in both ways it can lie in the 12 corners'); p.pad('the same boss, behind the nut',YZ(x0-w),B-bte(-8.4,0,zk,20),w-.3,why='Leaves the room to the key of the set screw beside it')
+    p.pad('two ears',YZ(xk),[bte(4.4,9,-8.2,zk),bte(-9,-4.4,-8.2,zk)],round(x1-xk,6)); p.pad('ends of the ears, behind the nut',YZ(round(x0-3.95,6)),[bte(4.4,9,-8.2,zk)-rond(16),bte(-9,-4.4,-8.2,zk)-rond(16)],3.65,why='Outside the circle of the lock nut of the azimuth screw')
+    H=[(round(6.6/math.cos(math.radians(15))*math.cos(math.radians(15*i)),9),round(6.6/math.cos(math.radians(15))*math.sin(math.radians(15*i)),9)) for i in range(1,24,2)]; T=[(round(13.2/math.sqrt(3)*math.cos(math.radians(30*i)),9),round(13.2/math.sqrt(3)*math.sin(math.radians(30*i)),9)) for i in range(12)]
+    p.cut('pocket of the nut, 12 corners',YZ(x1),poly([q for t,h in zip(T,H) for q in(t,h)]),round(x1-x0,6),why='Nut M8, 13 across flats. It goes in every 30°'); p.cut('passage of the azimuth screw',YZ(x0),rond(b))
+    p.trous('two set screws on the tripod plate',XY(zk),[(round(x0-1.95,6),y) for y in(-6.7,6.7)],filet='M3',why='PL-H49, M3 x 5, flat point'); a=math.radians(15); p.trous('set screw that blocks the nut',PL((0,-11.4*math.cos(a),-11.4*math.sin(a)),(0,-math.cos(a),-math.sin(a)),(1,0,0)),[(round(x0+1.25,6),0)],filet='M3',h=6.4,why='PL-H49, M3 x 5: its tip touches a flat of the nut. Without it the nut could turn by 2 to 4° in its pocket')
+    ref(p,'p22','finished'); p.fin()
 def p19():
     p=Piece('PL-P19',PRT+' · over both motors, their belts and their pulleys. Turns in azimuth, does not lean. Print it roof down'); t=p.cote('wall',2,'Thickness of the walls'); un=lambda n:V(*n).normalize()
     p.pad('block',XY(-8),poly([(50.4,-21),(50.4,-119.701607),(37.531607,-132.57),(-42.339933,-132.57),(-76.5,-98.409933),(-76.5,-21)]),82.42,why='Axes of the azimuth plate PL-B02: X east, Y toward the pole, origin on the azimuth axis, Z = 0 under the tripod plate')
@@ -184,4 +194,4 @@ def p19():
     fl=lambda x,y,dx,dy,s:poly([(x+dx*s,y+dy*s),(x-dy*s*.8,y+dx*s*.8),(x+dy*s*.8,y-dx*s*.8)]); R,Q=PL((-7,-94,74.42),(0,0,1),(1,0,0)),PL((-76.5,-47,19),(-1,0,0),(0,-1,0))
     p.cut('arrows on the roof',R,[fl(-21.5,0,-1,0,2.6),fl(19.5,0,1,0,2.6)],.8,why='Which way to push the crown PL-P04'); p.texte('LAT - and +',R,[('LAT –',3.3,(-11,-1.65)),('LAT +',3.3,(9,-1.65))],.8)
     p.cut('arrows on the west side',Q,[fl(-5,7,0,1,4),fl(-5,-7,0,-1,4)],.8,why='Which way to push the crown PL-P20: up, the RA axis goes to the west'); p.texte('W and E',Q,[('W',6.45,(4,5.375)),('E',6.45,(4,-11.825))],.8); ref(p,'p19','finished'); p.fin()
-lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p05,p16,p19,p20,p21])
+lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p05,p16,p19,p20,p21,p22])

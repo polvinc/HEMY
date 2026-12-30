@@ -369,8 +369,8 @@
    "id": 3,
    "chapter": "A",
    "title": {
-    "en": "The azimuth screw and its wheel",
-    "fr": "La vis d’azimut et sa molette"
+    "en": "The azimuth screw, its wheel and its counter nut",
+    "fr": "La vis d’azimut, sa molette et son contre-écrou"
    },
    "group": "azimuth unit",
    "alone": true,
@@ -387,7 +387,7 @@
      "order": 1000
     },
     {
-     "name": "PL-H41 Azimuth wheel, GT2 pulley 48 teeth",
+     "name": "PL-H41 Azimuth wheel, GT2 pulley 60 teeth",
      "qty": 1,
      "from": [
       -1,
@@ -447,6 +447,76 @@
      "item": "PL-H31"
     },
     {
+     "name": "PL-P22 Counter nut clip",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-P22"
+    },
+    {
+     "name": "PL-H49 Set screw M3 x 5 counter nut 1",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H49"
+    },
+    {
+     "name": "PL-H49 Set screw M3 x 5 counter nut 2",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H49"
+    },
+    {
+     "name": "PL-H49 Set screw M3 x 5 counter nut 3",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H49"
+    },
+    {
+     "name": "PL-H08 Thin nut M8 counter nut",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H08"
+    },
+    {
+     "name": "PL-H50 Washer M8 counter nut",
+     "qty": 1,
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "item": "PL-H50"
+    },
+    {
+     "name": "PL-H25 Disc springs 16 counter nut",
+     "qty": 2,
+     "from": [
+      1,
+      0,
+      0.001
+     ],
+     "item": "PL-H25"
+    },
+    {
      "name": "PL-H26 Barrel nut M8",
      "qty": 1,
      "from": [
@@ -472,21 +542,31 @@
     "PL-H06 Foot screw M6 x 12 E3"
    ],
    "view": {
-    "az": -112,
-    "el": 18
+    "az": -50,
+    "el": 24
    },
    "do": {
     "en": [
      "From the head of the screw: wheel, hub toward the cheek, needle bearing between its two washers, west cheek with its loose bush.",
      "Inside: thrust bearing, two springs, small edges outward, lock nut. From the first touch, a quarter turn.",
      "Tighten the two set screws of the wheel.",
-     "Then the barrel nut, long end down."
+     "Counter nut: the three small set screws just started in the clip, the thin nut in its pocket. Both on the screw by hand, clip first, up to the lock nut.",
+     "One washer. Then two springs **one inside the other,** hollow side toward this washer.",
+     "The barrel nut, long end down, its flat toward the springs. Its middle comes 35.5 mm from the inner face of the west cheek.",
+     "**A. Find the contact.** One hand holds the barrel nut. Two fingers of the other turn the clip clockwise, seen from the wheel, until it stops by itself. No tool, no force.",
+     "**B. Feet down.** Pull the clip off its nut, toward the wheel. Turn it to the notch where its two feet are down and closest to level, and push it on again. There is a notch every 30°.",
+     "**C. Block the nut:** the set screw on the south side of the clip, lightly."
     ],
     "fr": [
      "Depuis la tête de vis : molette, moyeu vers la joue, butée à aiguilles entre ses deux rondelles, joue ouest et sa bague, libre.",
      "Dedans : butée à billes, deux rondelles ressorts, petits bords dehors, écrou-frein. Au contact, un quart de tour.",
      "Serrez les deux vis sans tête de la molette.",
-     "Puis l’écrou cylindrique, grand bout en bas."
+     "Contre-écrou : les trois petites vis sans tête juste amorcées dans le clip, l’écrou bas dans son logement. Les deux sur la vis à la main, clip en premier, jusqu’à l’écrou-frein.",
+     "Une rondelle plate. Puis deux rondelles ressorts **l’une dans l’autre,** côté creux vers cette rondelle.",
+     "L’écrou cylindrique, grand bout en bas, son méplat vers les ressorts. Son milieu vient à 35,5 mm de la face intérieure de la joue ouest.",
+     "**A. Trouvez le contact.** Une main tient l’écrou cylindrique. Deux doigts de l’autre tournent le clip dans le sens horaire, vu de la molette, jusqu’à ce qu’il s’arrête tout seul. Sans outil, sans forcer.",
+     "**B. Pieds en bas.** Sortez le clip de son écrou, vers la molette. Tournez-le jusqu’au cran où ses deux pieds sont en bas et le plus près du niveau, et remettez-le. Il y a un cran tous les 30°.",
+     "**C. Bloquez l’écrou :** la vis sans tête du côté sud du clip, à peine serrée."
     ]
    },
    "screws": [
@@ -505,21 +585,40 @@
       "en": "a quarter turn after the first touch",
       "fr": "un quart de tour après le contact"
      }
+    },
+    {
+     "en": "M3 × 5 set screw, C",
+     "fr": "M3 × 5 sans tête, C",
+     "qty": 1,
+     "turn": {
+      "en": "by feel, no threadlocker",
+      "fr": "au toucher, sans frein-filet"
+     }
     }
    ],
    "tools": [
     "2 spanners 13",
+    "hex 1.5",
     "hex 2",
     "caliper",
-    "torque screwdriver"
+    "torque screwdriver",
+    "luggage scale"
    ],
    "check": {
-    "en": "The screw turns easily by hand, without play along its axis. Middle of the barrel nut: 35.5 mm from the inner face of the west cheek.",
-    "fr": "La vis tourne facilement à la main, sans jeu dans son axe. Milieu de l’écrou cylindrique : à 35,5 mm de la face intérieure de la joue ouest."
+    "en": "With the barrel nut in the hand, the wheel still turns easily, only a little harder than before A. To measure it: a cord round the wheel and the luggage scale, 0.3 to 1 kg more than before A. No play along the axis of the screw.",
+    "fr": "L’écrou cylindrique en main, la molette reste douce, à peine plus dure qu’avant A. Pour le mesurer : un fil autour de la molette et le peson, 0,3 à 1 kg de plus qu’avant A. Aucun jeu dans l’axe de la vis."
    },
    "warn": {
-    "en": "Grease both bearings and the thread. The bushes stay dry.",
-    "fr": "Graissez les deux butées et le filet. Les bagues restent sèches."
+    "en": "Grease both bearings and the thread. The bushes, the washer and the two springs of the counter nut stay dry.",
+    "fr": "Graissez les deux butées et le filet. Les bagues, la rondelle plate et les deux ressorts du contre-écrou restent secs."
+   },
+   "explain": {
+    "en": "**What the counter nut is for.** The thread of the azimuth screw has a little play: when you turn back, the wheel first turns for nothing. Here two springs push a second nut away from the barrel nut. Each nut presses on its own side of the thread, and most of this play is gone. The barrel nut still carries the load.\n\n**Why springs.** Without them, a hair too much and the wheel becomes hard. With them, your fingers are precise enough. They only press with about 100 N, the weight of 10 kg.\n\n<img src=\"pictures/counter-nut.png\" width=\"900\" alt=\"Above: the azimuth screw cut in the middle, with numbers. Below: A, turn the clip until it stops; B, the feet down; C, block the nut; D, on the plate, both feet down\">\n\n1 wheel · 2 lock nut · 3 clip, your spanner for this step · 4 thin nut, the counter nut · 5 flat washer · 6 two springs, one inside the other · 7 barrel nut · 8 the two feet of the clip: D is for the next step · 9 the set screw that blocks the nut",
+    "fr": "**À quoi sert le contre-écrou.** Le filet de la vis d’azimut a un peu de jeu : quand on change de sens, la molette tourne d’abord dans le vide. Ici, deux rondelles ressorts écartent un deuxième écrou de l’écrou cylindrique. Chaque écrou appuie sur son côté du filet, et la plus grande partie de ce jeu disparaît. C’est toujours l’écrou cylindrique qui porte la charge.\n\n**Pourquoi des ressorts.** Sans eux, un cheveu de trop et la molette devient dure. Avec eux, vos doigts sont assez précis. Ils n’appuient qu’avec environ 100 N, le poids de 10 kg.\n\n<img src=\"pictures/counter-nut.png\" width=\"900\" alt=\"En haut : la vis d’azimut coupée par le milieu, avec des numéros. En bas : A, tournez le clip jusqu’à l’arrêt ; B, les pieds en bas ; C, bloquez l’écrou ; D, sur la plaque, les deux pieds descendus\">\n\n1 molette · 2 écrou-frein · 3 clip, votre clé pour cette étape · 4 écrou bas, le contre-écrou · 5 rondelle plate · 6 deux rondelles ressorts, l’une dans l’autre · 7 écrou cylindrique · 8 les deux pieds du clip : D est pour l’étape suivante · 9 la vis sans tête qui bloque l’écrou"
+   },
+   "after": {
+    "en": "| If… | Then |\n|---|---|\n| the wheel has become much harder | loosen the set screw of C, turn the clip back by a hair, and go on from B |\n| nothing has changed since A | the springs do not touch: start again at A |\n| one foot stays higher than the other | normal, up to 3.5 mm: its set screw makes up for it in the next step |",
+    "fr": "| Si… | Alors |\n|---|---|\n| la molette est devenue bien plus dure | desserrez la vis sans tête de C, revenez d’un cheveu avec le clip, et reprenez à B |\n| rien n’a changé depuis A | les ressorts ne touchent pas : reprenez à A |\n| un pied reste plus haut que l’autre | normal, jusqu’à 3,5 mm : sa vis sans tête rattrape à l’étape suivante |"
    }
   },
   {
@@ -598,7 +697,8 @@
    ],
    "see": [
     "PL-H26 Barrel nut M8",
-    "PL-H23 Ball bearing 6705 inner ring"
+    "PL-H23 Ball bearing 6705 inner ring",
+    "PL-P22 Counter nut clip"
    ],
    "hide": [],
    "view": {
@@ -610,13 +710,15 @@
      "Bush in the hole of the tongue. PTFE sheet on the plate, dry, without glue.",
      "Lower the unit straight: barrel nut into its bush, bearing over the boss, down to the ledge.",
      "Three washers and three small screws on the boss.",
-     "Close the clamp screw of the tongue slowly, until pushing and pulling the south end gives no click."
+     "Close the clamp screw of the tongue slowly, until pushing and pulling the south end gives no click.",
+     "**D. Put the clip on its feet** ([picture of step 3](#3-the-azimuth-screw-its-wheel-and-its-counter-nut)): its two upright set screws, down until each one touches the plate, no more."
     ],
     "fr": [
      "La bague dans le trou de la languette. La feuille de PTFE sur la plaque, à sec, sans colle.",
      "Descendez l’ensemble bien droit : l’écrou cylindrique dans sa bague, le roulement sur le bossage, jusqu’à l’épaulement.",
      "Trois rondelles et trois petites vis sur le bossage.",
-     "Fermez doucement le serrage de la languette, jusqu’à ne plus sentir de jeu au sud."
+     "Fermez doucement le serrage de la languette, jusqu’à ne plus sentir de jeu au sud.",
+     "**D. Posez le clip sur ses pieds** ([image de l’étape 3](#3-la-vis-dazimut-sa-molette-et-son-contre-écrou)) : ses deux vis sans tête verticales, jusqu’à ce que chacune touche la plaque, pas plus."
     ]
    },
    "screws": [
@@ -637,16 +739,30 @@
       "en": "no more than needed; one drop on the head at the end",
       "fr": "pas plus que nécessaire ; une goutte sur la tête à la fin"
      }
+    },
+    {
+     "en": "M3 × 5 set screw, D",
+     "fr": "M3 × 5 sans tête, D",
+     "qty": 2,
+     "turn": {
+      "en": "by feel, no threadlocker",
+      "fr": "au toucher, sans frein-filet"
+     }
     }
    ],
    "tools": [
+    "hex 1.5",
     "hex 2",
     "hex 3",
     "torque screwdriver"
    ],
    "check": {
-    "en": "The wheel still turns easily. The barrel nut does not stick out below the plate.",
-    "fr": "La molette reste douce. L’écrou cylindrique ne dépasse pas sous la plaque."
+    "en": "The wheel still turns easily. The clip does not rock when the wheel turns back: if it does, one foot does not touch, D again. The barrel nut does not stick out below the plate.",
+    "fr": "La molette reste douce. Le clip ne bascule pas quand la molette change de sens : sinon, un pied ne touche pas, refaites D. L’écrou cylindrique ne dépasse pas sous la plaque."
+   },
+   "warn": {
+    "en": "From now on the wheel comes 1.7 mm lower than the tripod plate: lay the base with its west side over the edge of the table.",
+    "fr": "À partir d’ici, la molette descend 1,7 mm plus bas que la plaque de trépied : posez la base avec son côté ouest au-delà du bord de la table."
    }
   },
   {
@@ -1849,14 +1965,14 @@
      "item": "PL-K19"
     },
     {
-     "name": "PL-K03 Belt GT2 160 azimuth",
+     "name": "PL-K33 Belt GT2 174 azimuth",
      "qty": 1,
      "from": [
       -1,
       0,
       0
      ],
-     "item": "PL-K03"
+     "item": "PL-K33"
     },
     {
      "name": "PL-P20 Azimuth crown",
@@ -1907,14 +2023,14 @@
     "en": [
      "Grease holds the three spacers on the cheek.",
      "Plate 30 mm too high, 6 mm too far south: lower it on a slant, notch over the azimuth screw. Three screws.",
-     "Motor pushed north. Belt on the wheel, then roll it over the edge of the pulley.",
+     "Motor pushed north. The longer belt, 174 mm, on the wheel, then roll it over the edge of the pulley.",
      "Pull the motor south, 2.5 kg on the scale. Tighten its four screws.",
      "Push the nut M3 into its pocket in the azimuth crown. Crown on the head of the azimuth screw, slanted edge outward. Its small screw presses on one flat of the head."
     ],
     "fr": [
      "Un peu de graisse tient les trois entretoises sur la joue.",
      "La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.",
-     "Moteur poussé au nord. Courroie sur la molette, puis faites-la monter sur la poulie.",
+     "Moteur poussé au nord. La courroie la plus longue, 174 mm, sur la molette, puis faites-la monter sur la poulie.",
      "Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis.",
      "Enfoncez l’écrou M3 dans son logement de la couronne d’azimut. La couronne sur la tête de la vis d’azimut, bord en pente dehors. Sa petite vis appuie sur un pan de la tête."
     ]
@@ -2810,8 +2926,8 @@
    "fr": "Rondelle ressort 16 × 8,2 × 0,9"
   },
   "PL-H26": {
-   "en": "Barrel nut M8, sawn",
-   "fr": "Écrou cylindrique M8 (taraudage en travers), scié"
+   "en": "Barrel nut M8, sawn, with a flat",
+   "fr": "Écrou cylindrique M8 (taraudage en travers), scié, avec un méplat"
   },
   "PL-H28": {
    "en": "Socket screw M4 × 16, clamp",
@@ -2838,8 +2954,8 @@
    "fr": "Molette d’altitude, 60 dents"
   },
   "PL-H41": {
-   "en": "Azimuth wheel, 48 teeth",
-   "fr": "Molette d’azimut, 48 dents"
+   "en": "Azimuth wheel, 60 teeth",
+   "fr": "Molette d’azimut, 60 dents"
   },
   "PL-H42": {
    "en": "Washer M3, 7 × 0.5",
@@ -3004,6 +3120,22 @@
   "PL-K32": {
    "en": "Nut M3",
    "fr": "Écrou M3"
+  },
+  "PL-K33": {
+   "en": "Closed GT2 belt, 174 mm",
+   "fr": "Courroie GT2 fermée, 174 mm"
+  },
+  "PL-H49": {
+   "en": "Set screw M3 × 5, flat point",
+   "fr": "Vis sans tête M3 × 5, bout plat"
+  },
+  "PL-H50": {
+   "en": "Washer M8, 16 × 1.5",
+   "fr": "Rondelle M8, 16 × 1,5"
+  },
+  "PL-P22": {
+   "en": "Counter nut clip, printed",
+   "fr": "Clip du contre-écrou, imprimé"
   }
  },
  "tools": {

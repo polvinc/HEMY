@@ -22,8 +22,8 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 - **Rien ne pend sous la tête du trépied.** Avec les moteurs, la base repose sur quatre entretoises en acier, et l'électronique est logée entre elles.
 - **De la place pour un gros tube.** Les deux moteurs sont côte à côte, au sud. Avec HEMY v2.1, à 48° de latitude, où que tourne la monture, le capot dépasse de moins de 5 mm la face de la platine, la pince qui tient le télescope.
 - **Un seul câble** de HEMY v2.1 apporte le 12 V et les ordres.
-- **Petite et légère :** 1,09 kg à la main, environ 2,2 kg avec moteurs, électronique et capot.
-- **Facile à fabriquer.** Ni colle ni ajustement serré, roues dentées du commerce, même courroie sur les deux axes. Tout se redémonte.
+- **Petite et légère :** 1,11 kg à la main, environ 2,2 kg avec moteurs, électronique et capot.
+- **Facile à fabriquer.** Ni colle ni ajustement serré, roues dentées et courroies du commerce. Tout se redémonte.
 - **Elle marche aussi à la main,** même avec ses moteurs : coupez l'interrupteur, et un doigt tourne les deux couronnes par les encoches du capot. Aucun outil. Une réglette montre la latitude.
 - **Les moteurs peuvent venir plus tard.**
 
@@ -58,11 +58,11 @@ Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les
 | Latitude | 30,5 à 60,5°. Une tige filetée fait 36,1 à 52,6°, toute la France ; deux autres, sciées dans la même barre, font le reste |
 | Azimut | ± 6° |
 | Un tour de molette | altitude 44 à 49 minutes d'arc, azimut 99 |
-| Un pas entier de moteur | altitude 3,6 secondes d'arc, azimut 9,9 |
-| Jeu quand on repart en arrière | altitude 0 à 0,5 minute d'arc, vis coniques et serrages réglés comme aux étapes 9 et 19 ; azimut 11 à 20 : finissez toujours dans le même sens |
+| Un pas entier de moteur | altitude 3,6 secondes d'arc, azimut 7,9 |
+| Jeu quand on repart en arrière | altitude 0 à 0,5 minute d'arc, vis coniques et serrages réglés comme aux étapes 9 et 19 ; azimut 7 à 15, avec un contre-écrou à ressorts : finissez toujours dans le même sens |
 | 1 N·m sur le télescope déplace la visée de | avec moteurs 6,3 secondes d'arc en altitude, 4,9 sur le côté ; à la main 5,8 et 4,0. Sous HEMY v2.1 (huit vis) |
-| Taille à 48° | avec moteurs 134 × 185 × 159 mm, à la main 125 × 114 × 118 |
-| Pièces à faire | avec moteurs 9 en aluminium et 7 imprimées, à la main 7 et 3 |
+| Taille à 48° | avec moteurs 134 × 185 × 159 mm, à la main 125 × 114 × 119 |
+| Pièces à faire | avec moteurs 9 en aluminium et 8 imprimées, à la main 7 et 4 |
 
 > [!WARNING]
 > **La base porte ce que porte la monture : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas passé l'essai du frein. Plus près de l'équateur, c'est [moins](use.fr.md#première-visée). Centre de gravité à 20 cm au plus de la platine, mesuré comme dans l'[essai du frein de votre monture](../hemy-v2.1/use.fr.md#lessai-du-frein).
@@ -74,7 +74,7 @@ Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les
 | **HEMY v2.1** | Faite pour elle. Un seul câble, aucun autre fil sur le trépied |
 | **HEMY v2.0** | Oui, à la place de la plaque Vixen. Ordres par USB, 12 V par un câble séparé avec un fusible de 3 A. Avec la bride du [kit Alimentation](../upgrades/power/README.fr.md), deux vis de plus : environ 1,6 fois plus rigide sur le côté. |
 | **Une autre monture** | Si vous redessinez le plateau PL-B04, avec les trous de son pied |
-| **Un trépied** | Trois M6 sur un cercle de 60 mm, ou une vis 3/8". N'importe quelle tête : rien ne pend sous la base |
+| **Un trépied** | Trois M6 sur un cercle de 60 mm, ou une vis 3/8". Avec les moteurs, n'importe quelle tête : rien ne pend sous la base. À la main, une tête de 130 mm de large au plus |
 | **Un gros tube** | Oui. Laissez de la place entre le tube et la platine : à 48° de latitude, [10 mm avec HEMY v2.1, 20 mm avec la v2.0](use.fr.md#un-gros-tube). Davantage aux latitudes plus hautes |
 
 La base n'est pas étanche, même avec son capot : sortez-la pour la nuit, pas pour la saison.

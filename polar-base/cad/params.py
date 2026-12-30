@@ -18,9 +18,10 @@ clip on the hub of the pulley holds it. Disc springs between this nut and the up
 Altitude pivot: two shoulder screws, tight in the tilt plate, turn in two plain bushes with PTFE. A slit in each cheek and a small screw close
 the hole round the bush: no play. A shim ring on each side sets the plate between the cheeks.
 Azimuth centre: a thin ball bearing on a boss of the tripod plate. Small screws with washers hold its two rings: no glue.
-Azimuth drive: a hexagon screw M8 turns with the hand wheel, a bought GT2 pulley of 48 teeth, outside the west cheek. The cheek holds it between
+Azimuth drive: a hexagon screw M8 turns with the hand wheel, a bought GT2 pulley of 60 teeth, outside the west cheek. The cheek holds it between
 two thrust bearings, with disc springs under a lock nut. It screws into a bought barrel nut that turns in a plain bush, in a clamped hole of the
-tripod plate.
+tripod plate. A thin nut on the same screw is the counter nut: two disc springs between both nuts take out most of the play of the thread. A printed
+clip holds the counter nut, two set screws in it stand on the tripod plate, so that it cannot turn.
 
 Rules of the parts: 6061, general tolerance ISO 2768-m, NO tight fit. Every seat of a bearing or a bush is FIT wider than the bought part, and a
 clamp or screws hold it: no glue anywhere. Inside corners R0.75 or more. For the low-price offer of JLCCNC (read on 25 December 2026) also: at
@@ -114,7 +115,7 @@ S_SPR_HOLD = FLATS_HOLD / 6 / N_SPR_HOLD # one flat is a sixth of a turn, the th
 L_HOLD, N_WASH_HOLD = 20.0, 1            # length of these screws M6; one washer M6 between the springs and the head: the bore of a spring, 6.2, would sit on the round corner under it
 # bought GT2 pulleys: teeth, outside, flange, height of the toothed part, tooth face, bore, hub: outside, height. Flanges and hubs are assumed
 WHEEL_ALT = dict(z=60, od=37.72, flange=44.0, h=10.0, slot=7.0, bore=5.0, hub=20.0, hh=7.0)
-WHEEL_AZ = dict(z=48, od=30.07, flange=35.0, h=10.0, slot=7.0, bore=8.0, hub=20.0, hh=7.0)
+WHEEL_AZ = dict(z=60, od=37.72, flange=44.0, h=10.0, slot=7.0, bore=8.0, hub=20.0, hh=7.0)
 # altitude
 N_SPR_ALT, FLATS_ALT = 3, 3              # disc springs 12.5 in series; the thin nut turned by this many flats past the first touch: about 500 N
 S_SPR_ALT = FLATS_ALT / 6 * PITCH / N_SPR_ALT
@@ -161,6 +162,16 @@ NOTCH = (7.0, -48.8, 2.0)                # corner of the tongue cut away for the
 # stop nut of the rod touches the head near 60 deg of latitude, with the base turned to the end
 N_SPR_AZ, S_SPR_AZ = 2, 0.167            # disc springs 16 in series, each pressed by this: 1.6 flats of the lock nut
 L_AZ, K8 = 90.0, 5.3                     # hexagon screw M8 x 90, full thread; height of its head
+# counter nut, on the west side of the barrel nut. x along the screw from the axis of the barrel nut, z from the axis of the screw.
+# flat: filed on the barrel nut, distance to its axis, and down to this z; n disc springs 16 NESTED, all the same way, small edge on the flat; wash: washer
+# M8 of 16, NF E 25-513 series Z; nut: thin nut M8. pre: N, the nut turned by hand until it just presses, 60 to 150. The springs are stiff on purpose: the friction of the plate
+# is larger than their force, so they give way by the difference when the wheel turns back. More force would stall the motor
+CNT = dict(flat=5.5, low=-9.6, n=2, wash=1.5, nut=4.0, pre=100.0)
+# clip P22 round this nut: outside, pocket with 12 corners, wall behind the nut, bore; the two ears outside the circle of the lock nut: half width, from, to;
+# set screws M3 x 5 in them: behind the nut by, to each side of the screw, length. grip: a third one, from the south, blocks the nut in the clip: degrees
+# above the horizontal: - is below (halfway between two flats of the nut, in both ways it can lie in the 12 corners), in front of the back of the nut by, boss from
+# the axis to, width of the boss. Without it the nut could turn by 2 to 4 degrees in its pocket: 100 to 200 N more on the springs one way than the other
+CLIP22 = dict(d=17.6, af=13.2, lip=1.4, bore=9.2, free=8.0, ear=9.0, z=(-8.2, -4.6), back=1.95, y=6.7, l=5.0, grip=(-15.0, 1.25, 11.4, 6.0))
 # crown P20 on the head of this screw, with the motors: a finger turns it. rim: height of its straight part, then a slope of 45 deg, as the hood above it
 CROWN_AZ = dict(d=44.0, t=6.0, rim=1.4, off=0.2, af=13.3, n=12, grip=7.0, r=21.6)
 # three threads M4 in each cheek (Y, Z). On the west one they hold the plate PL-B07 of the azimuth motor (motors.py), on the east one
@@ -250,6 +261,18 @@ def spring_force(name, s, E=206000.0, nu=0.3):
     d = De / Di
     k1 = 1 / math.pi * ((d - 1) / d) ** 2 / ((d + 1) / (d - 1) - 2 / math.log(d))
     return 4 * E / (1 - nu * nu) * t**4 / (k1 * De * De) * (s / t) * ((h0 / t - s / t) * (h0 / t - s / (2 * t)) + 1)
+
+
+def nested_height():
+    """height of the disc springs of the counter nut, one in the other, pressed by its preload"""
+    t, h0 = SPR["16x8.2x0.9"][2:]
+    return CNT["n"] * t + h0 - compress("16x8.2x0.9", CNT["pre"] / CNT["n"])
+
+
+def counter_nut():
+    """x of the counter nut, from the axis of the barrel nut: its west face, its east face"""
+    x = -CNT["flat"] - nested_height() - CNT["wash"]
+    return x - CNT["nut"], x
 
 
 def compress(name, force):

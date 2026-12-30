@@ -403,7 +403,53 @@ def sheet():
 def barrel_nut(az):
     """barrel nut M8, 12 x 40, sawn shorter. It turns in its bush in B01 with the azimuth screw"""
     s = cyl(p.D_NUT, *p.H_NUT) - cyl_x(p.TAP["M8"], -20, 20, 0, p.Z_AZ)
+    s -= box(-20, -p.CNT["flat"], -20, 20, p.Z_AZ + p.CNT["low"], 60)           # the flat, filed at home
     return bd.Pos(p.X_PIN, p.Y_NUT, 0) * bd.Rot(0, 0, p.az_screw(az)[3]) * s
+
+
+def nested_springs(name, n, h):
+    """n disc springs one in the other, all the same way, the small edge at z = 0"""
+    D, d, t, h0 = p.SPR[name]
+    k = h - n * t                                                                # what is left of the cone
+    f = poly([(d / 2, 0, 0), (D / 2, k, 0), (D / 2, h, 0), (d / 2, h - k, 0)])
+    return bd.revolve(bd.Plane.XZ.location * f, bd.Axis.Z)
+
+
+def p22():
+    """Clip of the counter nut: it slides over the nut, and its two set screws M3 stand on the tripod plate. A third one blocks the nut in it. Lies in the frame of the barrel nut: x along
+    the azimuth screw, east +, z = 0 on the axis of the screw. Its open side, toward the barrel nut, is the side on the printer"""
+    c, (x0, x1) = p.CLIP22, p.counter_nut()
+    a, b, e = x0 - c["lip"], x1 - 0.3, x0 - c["back"] - 2.0                      # back of the ring, open side, end of the ears
+    s = cyl_x(c["d"], a, b) - box(a - 1, x0 - 0.3, 4.9, 20, c["z"][1], 20) - box(a - 1, x0 - 0.3, -20, -4.9, c["z"][1], 20)      # room for the key of the set screws
+    g, x, r, w = c["grip"]
+    s += bd.Rot(-g, 0, 0) * box(a, b, -r, -7.0, -w / 2, w / 2) - box(a - 1, x0 - 0.3, -8.4, 0, c["z"][1], 20)
+    ears = box(e, b, 4.4, c["ear"], *c["z"]) + box(e, b, -c["ear"], -4.4, *c["z"])
+    s += ears - cyl_x(2 * c["free"], e - 1, x0 - 0.3)
+    s -= bd.Pos(x0, 0, 0) * bd.Rot(0, 90, 0) * (hexa(c["af"], 0, 20) + hexa(c["af"], 0, 20, rot=30))
+    s -= cyl_x(c["bore"], -40, 0)
+    for y in (-c["y"], c["y"]):
+        s -= cyl(p.TAP["M3"], -30, 30, x0 - c["back"], y)
+    s -= bd.Pos(x0 + x, 0, 0) * bd.Rot(-g, 0, 0) * bd.Rot(90, 0, 0) * cyl(p.TAP["M3"], 5.0, 30)
+    return one(s, "PL-P22 Counter nut clip")
+
+
+def counter_nut(az):
+    """list of (shape, colour, name): the counter nut with its springs and its clip, in place"""
+    put = bd.Pos(p.X_PIN, p.Y_NUT, p.Z_AZ) * bd.Rot(0, 0, p.az_screw(az)[3])
+    q, c, (x0, x1), h = p.CNT, p.CLIP22, p.counter_nut(), p.nested_height()
+    east, z = bd.Rot(0, -90, 0), p.T_B01 - p.RELIEF - p.Z_AZ                      # z of a part points to the west
+    out = [(bd.Pos(-q["flat"], 0, 0) * east * nested_springs("16x8.2x0.9", q["n"], h), "#d08a3c", "PL-H25 Disc springs 16 counter nut"),
+           (ring_x(16.0, 8.4, x1, x1 + q["wash"]), "#9aa0a6", "PL-H50 Washer M8 counter nut"),
+           (bd.Pos(x0, 0, 0) * bd.Rot(0, 90, 0) * nut(13, 8, q["nut"]), "#6f8f6a", "PL-H08 Thin nut M8 counter nut"),
+           (p22(), "#35579a", "PL-P22 Counter nut clip")]
+    for i, y in enumerate((-c["y"], c["y"])):
+        s = cyl(3.0, z, z + c["l"], x0 - c["back"], y) - hexa(1.5, z + c["l"] - 1.5, z + 9, x0 - c["back"], y)
+        out.append((s, "#9aa0a6", f"PL-H49 Set screw M3 x 5 counter nut {i + 1}"))
+    r, x = c["grip"][0], x0 + c["grip"][1]
+    g = 6.5 / math.cos(math.radians(r)) + 1.5 * math.tan(math.radians(abs(r)))         # the edge of its tip touches a flat of the nut
+    s = cyl(3.0, g, g + c["l"]) - hexa(1.5, g + c["l"] - 1.5, g + 9)
+    out.append((bd.Pos(x, 0, 0) * bd.Rot(-r, 0, 0) * bd.Rot(90, 0, 0) * s, "#9aa0a6", "PL-H49 Set screw M3 x 5 counter nut 3"))
+    return [(put * s, col, n) for s, col, n in out]
 
 
 def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
@@ -437,6 +483,8 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
         turn(cyl(7, z - 0.5, z, x, y) - cyl(3.2, 0, 60, x, y), ST, f"PL-H42 Washer M3 outer {i + 1}")
         turn(bd.Pos(x, y, z - 0.5) * bd.Rot(180, 0, 0) * lowhead(3, 6, 5.7, 1.65), ST, f"PL-H47 Button screw M3 x 6 outer {i + 1}")
     add(barrel_nut(az), A6, "fixed", "PL-H26 Barrel nut M8")
+    for s, col, name in counter_nut(az):
+        add(s, col, "fixed", name)
     add(bd.Pos(p.X_PIN, p.Y_NUT, 0) * ring(p.D_BN, p.D_NUT, 0, p.T_B01), PT, "fixed", "PL-H43 Bush SF-1 12 x 14 x 10 azimuth nut")
     add(bd.Pos(p.X_CL, p.NOTCH[1], p.Z_CL) * bd.Rot(90, 0, 0) * lowhead(4, 16, 7, 4), ST, "fixed", "PL-H28 Clamp screw M4 x 16 azimuth nut")
     for i, (x, y) in enumerate(p.HOLD):
@@ -473,7 +521,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     on = bd.Pos(hx, Y, Z) * bd.Rot(0, 0, lean) * bd.Pos(-hx, -Y, -Z)
     wheel = az_wheel(az)
     flip = bd.Pos(0, 0, p.WHEEL_AZ["h"] + p.WHEEL_AZ["hh"]) * bd.Rot(180, 0, 0)                               # its hub is on the side of the cheek
-    turn(wheel * flip * pulley(p.WHEEL_AZ), AL, "PL-H41 Azimuth wheel, GT2 pulley 48 teeth")
+    turn(wheel * flip * pulley(p.WHEEL_AZ), AL, "PL-H41 Azimuth wheel, GT2 pulley 60 teeth")
     turn(wheel * bd.Pos(0, 0, p.WHEEL_AZ["h"] + p.WHEEL_AZ["hh"]) * hexscrew(8, p.L_AZ, 13.0, p.K8), ST, "PL-H18 Azimuth screw M8 x 90")
     t, h0 = p.SPR["16x8.2x0.9"][2:]
     hs, wedge, x = p.N_SPR_AZ * (t + h0 - p.S_SPR_AZ), 8.0 * sl, xi + p.F816[2]
@@ -539,7 +587,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     return out
 
 
-PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p04=p04, p05=lambda: p05(p.sleeve(111.0)), p16=lambda: p05(p.sleeve(104.0), SLEEVES[104.0]), p21=p21)
+PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p04=p04, p05=lambda: p05(p.sleeve(111.0)), p16=lambda: p05(p.sleeve(104.0), SLEEVES[104.0]), p21=p21, p22=p22)
 
 if __name__ == "__main__":
     tot = 0

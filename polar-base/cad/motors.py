@@ -4,11 +4,11 @@ Designed and calculated only, never built or tested.
 
     python motors.py            # sizes and distances
 
-Both axes: a NEMA 17 motor with a GT2 pulley of 16 teeth, the same closed belt of 160 mm, 6 wide, and the hand wheel of the base as the large pulley.
+Both axes: a NEMA 17 motor with a GT2 pulley of 16 teeth, a closed belt 6 wide, and the hand wheel of the base as the large pulley, 60 teeth.
 The two motors stand side by side on the south side of the base, so they leave the room on both sides to the telescope.
-Altitude (east): 16 on 60 teeth. The motor hangs on a bought L bracket on the south face of the yoke, so it leans with the yoke. Two spacers of 5 mm
+Altitude (east): belt of 160 mm. The motor hangs on a bought L bracket on the south face of the yoke, so it leans with the yoke. Two spacers of 5 mm
 between bracket and yoke set the belt.
-Azimuth (west): 16 on 48 teeth. The motor sits on the inner side of the plate PL-B07, its shaft to the west. The plate stands on three spacers of
+Azimuth (west): belt of 174 mm. The motor sits on the inner side of the plate PL-B07, its shaft to the west. The plate stands on three spacers of
 3 mm on the outer face of the west cheek, and its slots set the belt.
 With the motors the base stands on four bought spacers PL-K28 and the riser plate PL-B08. The electronics box lies between them (electronics_box.py), and nothing
 hangs below the top of the tripod.
@@ -28,7 +28,7 @@ Z_PUL, BELT_W, BELT_BACK = 16, 6.0, 0.63   # small pulley, belt: width, thicknes
 PULLEY = dict(l=16.0, d=13.0, f=1.0, t=7.0, bore=5.0)      # length, outside, flange, belt room. The hub is on the side of the motor
 LB = dict(q=42.5, h=13.0, bore=23.5, dx=10.0, t=4.0, foot=4.0, rib=3.0, s2f=21.25, dw=9.0, cut=4.0)   # L bracket. Shaft to foot 21.25,
 # foot screws 9 above the motor face and plate of 4 are assumed
-BELT = 160.0                               # both belts
+BELT, BELT_AZ = 160.0, 174.0               # closed belts, altitude and azimuth. In azimuth the slots of PL-B07 also take 172 and 176
 
 
 def belt_centre(l, z1, z2):
@@ -54,7 +54,7 @@ IN_CHEEK = L_AZM - T_B07 - GAP_B07                                 # screw M4 in
 X_FACE = -p.X_OUT - GAP_B07                                        # inner side of the plate = face of the motor
 X_A = X_FACE - T_B07                                               # outer side of the plate
 Z_AZM = p.Z_AZ                                                     # as high as its wheel: the belt is level
-C_AZ = belt_centre(BELT, p.WHEEL_AZ["z"], Z_PUL) + 0.23            # 0.23: tension
+C_AZ = belt_centre(BELT_AZ, p.WHEEL_AZ["z"], Z_PUL) + 0.2268       # tension. The motor stands where it stood with 48 teeth and a belt of 160: PL-B07 did not change
 Y_AZM = p.Y_AZ - math.sqrt(C_AZ**2 - (Z_AZM - p.Z_AZ) ** 2)
 TILT_AZM, TRAVEL = -10.0, 2.0                                      # the motor is turned by this: most room to the yoke and to the nut at the tip of the rod. Slots: +- this along the belt
 X_BELT = -p.X_OUT - p.AXK8[2] - p.WHEEL_AZ["hh"] - p.WHEEL_AZ["h"] / 2                # middle of the belt
@@ -243,7 +243,7 @@ def assembly(lat=48.0, az=0.0):
     t(P(X_FACE) * mo, "PL-K01 Azimuth motor NEMA 17", D)
     t(b07(), "PL-B07 Motor plate", "#c3c8ce")
     t(P(X_BELT) * bd.Rot(180, 0, 0) * pulley(), "PL-K02 Pulley GT2 16 teeth azimuth", BR)      # turned round: its hub would touch the round boss of the motor
-    t(bd.Plane(origin=(0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location * band((p.Y_AZ, p.Z_AZ), land(p.WHEEL_AZ["z"]), (Y_AZM, Z_AZM), land(Z_PUL), BELT_BACK, X_BELT - BELT_W / 2, X_BELT + BELT_W / 2), "PL-K03 Belt GT2 160 azimuth", K)
+    t(bd.Plane(origin=(0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location * band((p.Y_AZ, p.Z_AZ), land(p.WHEEL_AZ["z"]), (Y_AZM, Z_AZM), land(Z_PUL), BELT_BACK, X_BELT - BELT_W / 2, X_BELT + BELT_W / 2), "PL-K33 Belt GT2 174 azimuth", K)
     for i, (y, z) in enumerate(p.CHEEK_M4):
         t(m.ring_x(8.0, 4.3, X_FACE, -p.X_OUT, y, z), f"PL-K18 Spacer M4, 8 x 3, no {i + 1}", ST)
         t(socket(4, L_AZM, 7.6, 2.2, X_A, y, z, (1, 0, 0), 2.5), f"PL-K19 Button screw M4 x 16 no {i + 1}", ST)
@@ -255,7 +255,7 @@ def assembly(lat=48.0, az=0.0):
 if __name__ == "__main__":
     over = lambda c, z: c - belt_centre(BELT, z, Z_PUL)
     print(f"altitude: {Z_PUL} on {p.WHEEL_ALT['z']} teeth, belt {BELT:g}, centre {C_ALT:.2f} mm, {over(C_ALT, p.WHEEL_ALT['z']):+.2f} mm of tension with spacers of {SHIM:g} mm")
-    print(f"azimuth: {Z_PUL} on {p.WHEEL_AZ['z']} teeth, belt {BELT:g}, centre {C_AZ:.2f} mm, motor axis at Y {Y_AZM:.2f} Z {Z_AZM:g}: the slots of PL-B07 give +-{TRAVEL:g} mm")
+    print(f"azimuth: {Z_PUL} on {p.WHEEL_AZ['z']} teeth, belt {BELT_AZ:g}, centre {C_AZ:.2f} mm, motor axis at Y {Y_AZM:.2f} Z {Z_AZM:g}: the slots of PL-B07 give +-{TRAVEL:g} mm")
     print(f"motor face at x {X_FACE:.1f}, belt at x {X_BELT:.1f}; screws M4 x {L_AZM:g}: {IN_CHEEK:.1f} mm in the cheek of {p.T_CHEEK:g}; screws M5 x {L_ALT:g}: {IN_YOKE:.1f} mm in the yoke, tap drill {p.YOKE_M5['l']:g} deep")
     b = b07().bounding_box().size
     print(f"PL-B07: {b.Y:.1f} x {b.Z:.1f} x {b.X:.1f} mm, {b07().volume * 2.7e-3:.0f} g")

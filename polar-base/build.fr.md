@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | 1. **Filetage de la molette d'altitude** | Retirez ses deux vis sans tête. Moyeu en haut, mordaches douces : taraudez M6 de part en part dans l'alésage de 5 mm, bien droit, à l'huile. Lavez, puis passez toute la tige : aucun point dur. **Ce filet porte le télescope.** |
-| 2. **Écrou cylindrique** | Sciez un bout, à 6,2 mm au-dessus du milieu du taraudage : il reste 26,2 mm. Ébavurez |
+| 2. **Écrou cylindrique** | Sciez un bout, à 6,2 mm au-dessus du milieu du taraudage : il reste 26,2 mm. Ébavurez. **Puis un méplat pour les ressorts :** d'un côté, là où le taraudage débouche, limez 0,5 mm, depuis le bout scié et sur 16 mm de long. Il fait alors environ 5 mm de large, et il reste 11,5 mm d'épaisseur. Posez une rondelle M8 dessus, une vis M8 à travers les deux : la rondelle doit plaquer |
 | 3. **Deux faces planes** | Frottez le dessous du plateau d'azimut (côté lamages) et la grande face lisse du plateau basculant sur un abrasif de 240 posé sur une vitre, jusqu'à les marquer partout. Lavez |
 | 4. **Toile PTFE** | Découpez 97 × 67 mm. Posez-la sur la plaque de trépied, bords nord alignés : un trou de 45 mm autour du bossage, centre à 37 mm du bord nord, et trois de 7 mm sur les trous des vis de maintien. Puis trois disques de 18 mm percés à 7 mm |
 | 5. **Tige filetée** | Vissez un écrou, sciez à la longueur de votre latitude, limez les bouts, dévissez l'écrou : il nettoie le filet |
@@ -89,34 +89,57 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 > [!WARNING]
 > N’oubliez pas cette vis conique : une fois la molette d’azimut montée, la place manque.
 
-### 3. La vis d’azimut et sa molette
+### 3. La vis d’azimut, sa molette et son contre-écrou
 
-<img src="build/03.jpg" width="760" alt="Étape 3 : La vis d’azimut et sa molette">
+<img src="build/03.jpg" width="760" alt="Étape 3 : La vis d’azimut, sa molette et son contre-écrou">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Vis H M8 × 90, la vis d’azimut | PL-H18 | 1 |
-| **2** | Molette d’azimut, 48 dents | PL-H41 | 1 |
+| **2** | Molette d’azimut, 60 dents | PL-H41 | 1 |
 | **3** | Butée à aiguilles AXK0821 et ses deux rondelles | PL-H36 | 1 |
 | **4** | Bague lisse 8 × 10 × 8 | PL-H24 | 1 |
 | **5** | Butée à billes F8-16M | PL-H30 | 1 |
-| **6** | Rondelle ressort 16 × 8,2 × 0,9 | PL-H25 | 2 |
+| **6** | Rondelle ressort 16 × 8,2 × 0,9 | PL-H25 | 4 |
 | **7** | Écrou-frein M8 | PL-H31 | 1 |
-| **8** | Écrou cylindrique M8 (taraudage en travers), scié | PL-H26 | 1 |
+| **8** | Clip du contre-écrou, imprimé | PL-P22 | 1 |
+| **9** | Vis sans tête M3 × 5, bout plat | PL-H49 | 3 |
+| **10** | Écrou bas M8 | PL-H08 | 1 |
+| **11** | Rondelle M8, 16 × 1,5 | PL-H50 | 1 |
+| **12** | Écrou cylindrique M8 (taraudage en travers), scié, avec un méplat | PL-H26 | 1 |
+
+**À quoi sert le contre-écrou.** Le filet de la vis d’azimut a un peu de jeu : quand on change de sens, la molette tourne d’abord dans le vide. Ici, deux rondelles ressorts écartent un deuxième écrou de l’écrou cylindrique. Chaque écrou appuie sur son côté du filet, et la plus grande partie de ce jeu disparaît. C’est toujours l’écrou cylindrique qui porte la charge.
+
+**Pourquoi des ressorts.** Sans eux, un cheveu de trop et la molette devient dure. Avec eux, vos doigts sont assez précis. Ils n’appuient qu’avec environ 100 N, le poids de 10 kg.
+
+<img src="pictures/counter-nut.png" width="900" alt="En haut : la vis d’azimut coupée par le milieu, avec des numéros. En bas : A, tournez le clip jusqu’à l’arrêt ; B, les pieds en bas ; C, bloquez l’écrou ; D, sur la plaque, les deux pieds descendus">
+
+1 molette · 2 écrou-frein · 3 clip, votre clé pour cette étape · 4 écrou bas, le contre-écrou · 5 rondelle plate · 6 deux rondelles ressorts, l’une dans l’autre · 7 écrou cylindrique · 8 les deux pieds du clip : D est pour l’étape suivante · 9 la vis sans tête qui bloque l’écrou
 
 1. Depuis la tête de vis : molette, moyeu vers la joue, butée à aiguilles entre ses deux rondelles, joue ouest et sa bague, libre.
 2. Dedans : butée à billes, deux rondelles ressorts, petits bords dehors, écrou-frein. Au contact, un quart de tour.
 3. Serrez les deux vis sans tête de la molette.
-4. Puis l’écrou cylindrique, grand bout en bas.
+4. Contre-écrou : les trois petites vis sans tête juste amorcées dans le clip, l’écrou bas dans son logement. Les deux sur la vis à la main, clip en premier, jusqu’à l’écrou-frein.
+5. Une rondelle plate. Puis deux rondelles ressorts **l’une dans l’autre,** côté creux vers cette rondelle.
+6. L’écrou cylindrique, grand bout en bas, son méplat vers les ressorts. Son milieu vient à 35,5 mm de la face intérieure de la joue ouest.
+7. **A. Trouvez le contact.** Une main tient l’écrou cylindrique. Deux doigts de l’autre tournent le clip dans le sens horaire, vu de la molette, jusqu’à ce qu’il s’arrête tout seul. Sans outil, sans forcer.
+8. **B. Pieds en bas.** Sortez le clip de son écrou, vers la molette. Tournez-le jusqu’au cran où ses deux pieds sont en bas et le plus près du niveau, et remettez-le. Il y a un cran tous les 30°.
+9. **C. Bloquez l’écrou :** la vis sans tête du côté sud du clip, à peine serrée.
 
-*Vis : 2 × Vis sans tête de la molette : 1,5 N·m, frein-filet moyen ; 1 × Écrou-frein M8 : un quart de tour après le contact.*
+*Vis : 2 × Vis sans tête de la molette : 1,5 N·m, frein-filet moyen ; 1 × Écrou-frein M8 : un quart de tour après le contact ; 1 × M3 × 5 sans tête, C : au toucher, sans frein-filet.*
 
-*Outils : deux clés plates de 13, clé Allen de 2, pied à coulisse, tournevis dynamométrique.*
+*Outils : deux clés plates de 13, clé Allen de 1,5, clé Allen de 2, pied à coulisse, tournevis dynamométrique, peson.*
 
-**Vérifiez :** La vis tourne facilement à la main, sans jeu dans son axe. Milieu de l’écrou cylindrique : à 35,5 mm de la face intérieure de la joue ouest.
+**Vérifiez :** L’écrou cylindrique en main, la molette reste douce, à peine plus dure qu’avant A. Pour le mesurer : un fil autour de la molette et le peson, 0,3 à 1 kg de plus qu’avant A. Aucun jeu dans l’axe de la vis.
+
+| Si… | Alors |
+|---|---|
+| la molette est devenue bien plus dure | desserrez la vis sans tête de C, revenez d’un cheveu avec le clip, et reprenez à B |
+| rien n’a changé depuis A | les ressorts ne touchent pas : reprenez à A |
+| un pied reste plus haut que l’autre | normal, jusqu’à 3,5 mm : sa vis sans tête rattrape à l’étape suivante |
 
 > [!WARNING]
-> Graissez les deux butées et le filet. Les bagues restent sèches.
+> Graissez les deux butées et le filet. Les bagues, la rondelle plate et les deux ressorts du contre-écrou restent secs.
 
 ### 4. L’ensemble sur la plaque de trépied
 
@@ -136,12 +159,16 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 2. Descendez l’ensemble bien droit : l’écrou cylindrique dans sa bague, le roulement sur le bossage, jusqu’à l’épaulement.
 3. Trois rondelles et trois petites vis sur le bossage.
 4. Fermez doucement le serrage de la languette, jusqu’à ne plus sentir de jeu au sud.
+5. **D. Posez le clip sur ses pieds** ([image de l’étape 3](#3-la-vis-dazimut-sa-molette-et-son-contre-écrou)) : ses deux vis sans tête verticales, jusqu’à ce que chacune touche la plaque, pas plus.
 
-*Vis : 3 × M3 × 6 bombée : 0,8 N·m, frein-filet moyen ; 1 × M4 × 16 CHC, de serrage : ~0,5 N·m, frein-filet moyen.*
+*Vis : 3 × M3 × 6 bombée : 0,8 N·m, frein-filet moyen ; 1 × M4 × 16 CHC, de serrage : ~0,5 N·m, frein-filet moyen ; 2 × M3 × 5 sans tête, D : au toucher, sans frein-filet.*
 
-*Outils : clé Allen de 2, clé Allen de 3, tournevis dynamométrique.*
+*Outils : clé Allen de 1,5, clé Allen de 2, clé Allen de 3, tournevis dynamométrique.*
 
-**Vérifiez :** La molette reste douce. L’écrou cylindrique ne dépasse pas sous la plaque.
+**Vérifiez :** La molette reste douce. Le clip ne bascule pas quand la molette change de sens : sinon, un pied ne touche pas, refaites D. L’écrou cylindrique ne dépasse pas sous la plaque.
+
+> [!WARNING]
+> À partir d’ici, la molette descend 1,7 mm plus bas que la plaque de trépied : posez la base avec son côté ouest au-delà du bord de la table.
 
 ### 5. Les trois vis de maintien
 
@@ -431,14 +458,14 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 | **+** | Moteur d'azimut (assemblage déjà fait) | | 1 |
 | **1** | Entretoise M4, 3 mm : trois rondelles de réglage | PL-K18 | 3 |
 | **2** | Vis à tête bombée M4 × 16 | PL-K19 | 3 |
-| **3** | Courroie GT2 fermée, 160 mm | PL-K03 | 1 |
+| **3** | Courroie GT2 fermée, 174 mm | PL-K33 | 1 |
 | **4** | Couronne d’azimut, imprimée | PL-P20 | 1 |
 | **5** | Vis à tête bombée M3 × 8 | PL-K29 | 1 |
 | **6** | Écrou M3 | PL-K32 | 1 |
 
 1. Un peu de graisse tient les trois entretoises sur la joue.
 2. La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.
-3. Moteur poussé au nord. Courroie sur la molette, puis faites-la monter sur la poulie.
+3. Moteur poussé au nord. La courroie la plus longue, 174 mm, sur la molette, puis faites-la monter sur la poulie.
 4. Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis.
 5. Enfoncez l’écrou M3 dans son logement de la couronne d’azimut. La couronne sur la tête de la vis d’azimut, bord en pente dehors. Sa petite vis appuie sur un pan de la tête.
 
@@ -615,7 +642,8 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 |---|---|---|
 | Vis de maintien, 3 sur chacune | tête-bêche, la première grand bord en bas | 4 pans de la tête : 2/3 de tour |
 | Molette d'altitude, 3 | endroit, envers, endroit : [étape 8](#8-supprimer-le-jeu-en-altitude) | un demi-tour après le contact |
-| Vis d'azimut, 2 | opposées, petits bords dehors | 1/4 de tour |
+| Vis d'azimut, 2 contre la joue | opposées, petits bords dehors | 1/4 de tour |
+| Contre-écrou de la vis d'azimut, 2 | l'une dans l'autre, côté creux vers la rondelle plate | à la main, avec deux doigts : [étape 3](#3-la-vis-dazimut-sa-molette-et-son-contre-écrou) |
 
 **Courroies.** Altitude : les deux entretoises de 5 mm la règlent ; sous le doigt, elle cède d'environ 1 mm. Azimut : ses quatre vis desserrées, tirez le moteur vers le sud avec 2,5 kg au peson, puis serrez.
 
@@ -627,10 +655,10 @@ Attendez 24 heures après la dernière goutte de frein-filet.
 |---|---|---|
 | Les deux molettes à la main, sur toute la course | aucun point dur | arrêtez, cherchez ce qui touche |
 | Tirez au bout libre du plateau basculant | aucun jeu | les deux serrages PL-H28 de l'étape 19, 0,8 N·m au plus |
-| Un fil autour d'une molette, le peson, rien sur la base. **Mesurez après l'étape 9,** avant de tendre les courroies | altitude 21 à 26 N, azimut 17 à 35 N ; 30 N au plus pour un moteur | altitude : refaites l'étape 8. Azimut trop dur : ressorts de l'étape 5, serrage de l'étape 4. Trop doux : cherchez de la graisse sur la feuille de PTFE |
-| Jeu d'azimut au changement de sens | environ 7 dents de la molette, de 5 à 10 | plus de 10 : écrou-frein de l'étape 3 |
+| Un fil autour d'une molette, le peson, rien sur la base. **Mesurez après l'étape 9,** avant de tendre les courroies | altitude 21 à 26 N, azimut 19 à 32 N ; 30 N au plus pour un moteur | altitude : refaites l'étape 8. Azimut trop dur : ressorts de l'étape 5, serrage de l'étape 4, contre-écrou de l'étape 3. Trop doux : cherchez de la graisse sur la feuille de PTFE |
+| Jeu d'azimut au changement de sens | environ 6 dents de la molette, de 4 à 9 | plus de 9 : pieds du clip, étape 4. Puis écrou-frein et contre-écrou, étape 3 |
 
-**Essai de charge, sur un établi lourd, personne dessous.** Vissez d'abord la base sur l'établi : une vis 3/8" avec 10 à 12 mm de prise, ou trois M6, 6 à 9 mm de prise. Montez le plateau basculant seul sur la base, comme à l'étape 19 mais sans frein-filet, et vissez dessus une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, **à 0,20 m de l'axe d'azimut, jamais plus loin :** à l'est, à l'ouest, puis du côté du pôle. Là, la molette d'altitude peut se soulever de moins de 0,1 mm : c'est normal. À chaque fois, tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé. Retirez ensuite le plateau basculant pour l'étape 18.
+**Essai de charge, sur un établi lourd, personne dessous.** Vissez d'abord la base sur l'établi : une vis 3/8" avec 10 à 12 mm de prise, ou trois M6, 6 à 9 mm de prise, le côté ouest de la base au-delà du bord : la molette d'azimut descend 1,7 mm plus bas que la plaque. Montez le plateau basculant seul sur la base, comme à l'étape 19 mais sans frein-filet, et vissez dessus une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, **à 0,20 m de l'axe d'azimut, jamais plus loin :** à l'est, à l'ouest, puis du côté du pôle. Là, la molette d'altitude peut se soulever de moins de 0,1 mm : c'est normal. À chaque fois, tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé. Retirez ensuite le plateau basculant pour l'étape 18.
 
 **HEMY v2.0 avec la bride du kit Alimentation : il y a peu de place** (calculé).
 

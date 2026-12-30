@@ -14,7 +14,7 @@
 
 Télescope démonté. La monture et la base restent ensemble. **Une deuxième personne les tient jusqu'au serrage de la vis :** elles peuvent basculer.
 
-1. **Un pied vers le sud,** sous les moteurs, à l'opposé du pôle. Mettez la tête de niveau.
+1. **Un pied vers le sud,** sous les moteurs, à l'opposé du pôle. Mettez la tête de niveau. **À la main, sans la plaque rehausse :** une tête de 130 mm de large au plus, car la molette d'azimut descend 1,7 mm plus bas que la base. Une tête plus large ? Ajoutez la plaque rehausse PL-B08 et ses quatre entretoises.
 2. Serrez la vis 3/8" **à la clé,** 12 N·m. Avec les moteurs, 10 à 12 mm de prise, **jamais plus :** une vis plus longue touche la carte. À la main : 10 à 16 mm. Ou bien, si votre trépied les a, trois M6 : 5 N·m, 6 à 9 mm de prise, jamais plus.
 3. Tracez un trait à cheval sur la plaque du bas et la tête : il montre si la base tourne. Attachez le câble de sécurité entre la monture et la tête.
 4. **Essai de basculement,** à chaque nouveau télescope. Une personne le tient, tourné sur le côté. L'autre le tire doucement vers l'extérieur, entre deux pieds, avec un peson. Un pied s'allège avant 3 kg ? Suspendez un poids sous le trépied. Trépied léger de 6 kg, pieds à 45 cm du centre : prévoyez 2 à 6 kg à suspendre. Pieds à 60 cm : sans doute rien (calculé).
@@ -64,7 +64,7 @@ Un nouveau lieu, 5° de latitude plus loin ? Environ 35 poussées. Ensuite, la c
 | Molette | Un tour | Une dent | Dans le sens horaire |
 |---|---|---|---|
 | **Altitude** | 44 à 49 minutes d'arc | moins de 1 | vue de dessus : l'axe **descend** |
-| **Azimut** | 99 minutes d'arc | 2 | vue du côté de la molette : l'axe va vers l'**ouest** |
+| **Azimut** | 99 minutes d'arc | 1,6 | vue du côté de la molette : l'axe va vers l'**ouest** |
 
 **Azimut : finissez toujours dans le sens horaire.** Trop loin ? Reculez d'un tiers de tour et revenez : le jeu disparaît. Arrêtez-vous à 2 ou 3 minutes d'arc : l'autoguidage fait le reste.
 

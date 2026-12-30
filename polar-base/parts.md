@@ -23,12 +23,13 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | **PL-P17** | Electronics cover, printed | <img src="pictures/parts/PL-P17.png" width="90" alt="Electronics cover, printed"> | [6](#6-riser-plate-and-electronics) |
 | **PL-P18** | Electronics drawer, printed | <img src="pictures/parts/PL-P18.png" width="90" alt="Electronics drawer, printed"> | [6](#6-riser-plate-and-electronics) |
 | **PL-P19** | Motor hood, printed | <img src="pictures/parts/PL-P19.png" width="90" alt="Motor hood, printed"> | [5](#5-the-two-motors-and-their-hood) |
-| **PL-P20** | Azimuth crown, printed | <img src="pictures/parts/PL-P20.png" width="90" alt="Azimuth crown, printed"> | [2](#2-azimuth-screw-and-its-wheel) |
+| **PL-P20** | Azimuth crown, printed | <img src="pictures/parts/PL-P20.png" width="90" alt="Azimuth crown, printed"> | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
 | **PL-P21** | Latitude scale, printed | <img src="pictures/parts/PL-P21.png" width="90" alt="Latitude scale, printed"> | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
+| **PL-P22** | Counter nut clip, printed | <img src="pictures/parts/PL-P22.png" width="90" alt="Counter nut clip, printed"> | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
 | **PL-P05** | Stop sleeve of the rod of 120 mm, printed: in place of PL-P16, for 30.5 to 47.8° | <img src="pictures/parts/PL-P05.png" width="90" alt="Stop sleeve of the rod of 120 mm, printed"> | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 
 <details>
-<summary><b>Bought parts: 55 numbers</b></summary>
+<summary><b>Bought parts: 58 numbers</b></summary>
 
 | Number | Part | View |
 |---|---|---|
@@ -42,7 +43,7 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | PL-H05 | Socket screw M5 × 20, class 12.9 | [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
 | PL-H06 | Low head screw M6 × 12 | [3](#3-cheeks-altitude-pivot-and-tilt-plate), [6](#6-riser-plate-and-electronics) |
 | PL-H07 | Cone point screw M8 × 20 | [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
-| PL-H08 | Thin nut M8 | [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
+| PL-H08 | Thin nut M8 | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut), [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
 | PL-H10 | Nut M6 | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | PL-H11 | Washer M6, 12 × 1.2 | [1](#1-tripod-plate-and-azimuth-bearing), [4](#4-altitude-yoke-wheel-threaded-rod-and-scale), [6](#6-riser-plate-and-electronics) |
 | PL-H12 | Disc spring 12.5 × 6.2 × 0.7 | [1](#1-tripod-plate-and-azimuth-bearing), [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
@@ -50,20 +51,20 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | PL-H14 | Threaded rod M6 | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | PL-H15 | Needle bearing AXK0619 with two washers | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | PL-H16 | Self-locking nut M6 | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
-| PL-H18 | Hexagon screw M8 × 90, the azimuth screw | [2](#2-azimuth-screw-and-its-wheel) |
+| PL-H18 | Hexagon screw M8 × 90, the azimuth screw | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
 | PL-H19 | Hexagon screw M6 × 20 | [1](#1-tripod-plate-and-azimuth-bearing) |
 | PL-H21 | Thin nut M6 | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | PL-H23 | Ball bearing 6705-2RS | [1](#1-tripod-plate-and-azimuth-bearing) |
-| PL-H24 | Bush 8 × 10 × 8 | [2](#2-azimuth-screw-and-its-wheel) |
-| PL-H25 | Disc spring 16 × 8.2 × 0.9 | [2](#2-azimuth-screw-and-its-wheel) |
-| PL-H26 | Barrel nut M8, sawn | [1](#1-tripod-plate-and-azimuth-bearing) |
+| PL-H24 | Bush 8 × 10 × 8 | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
+| PL-H25 | Disc spring 16 × 8.2 × 0.9 | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
+| PL-H26 | Barrel nut M8, sawn, with a flat | [1](#1-tripod-plate-and-azimuth-bearing) |
 | PL-H28 | Socket screw M4 × 16, clamp | [1](#1-tripod-plate-and-azimuth-bearing), [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
-| PL-H30 | Thrust ball bearing F8-16M | [2](#2-azimuth-screw-and-its-wheel) |
-| PL-H31 | Self-locking nut M8 | [2](#2-azimuth-screw-and-its-wheel) |
+| PL-H30 | Thrust ball bearing F8-16M | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
+| PL-H31 | Self-locking nut M8 | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
 | PL-H35 | Socket screw M6 × 20 | [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
-| PL-H36 | Needle bearing AXK0821 with two washers | [2](#2-azimuth-screw-and-its-wheel) |
+| PL-H36 | Needle bearing AXK0821 with two washers | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
 | PL-H37 | Altitude wheel, 60 teeth | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
-| PL-H41 | Azimuth wheel, 48 teeth | [2](#2-azimuth-screw-and-its-wheel) |
+| PL-H41 | Azimuth wheel, 60 teeth | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
 | PL-H42 | Washer M3, 7 × 0.5 | [1](#1-tripod-plate-and-azimuth-bearing) |
 | PL-H43 | Bush 12 × 14 × 10 | [1](#1-tripod-plate-and-azimuth-bearing) |
 | PL-H44 | Shoulder screw 10 × 12, thread M8 | [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
@@ -71,6 +72,8 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | PL-H46 | Bush 10 × 12 × 10 | [3](#3-cheeks-altitude-pivot-and-tilt-plate) |
 | PL-H47 | Button screw M3 × 6 | [1](#1-tripod-plate-and-azimuth-bearing), [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | PL-H48 | Button screw M4 × 10 | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
+| PL-H49 | Set screw M3 × 5, flat point | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
+| PL-H50 | Washer M8, 16 × 1.5 | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
 | PL-K01 | Motor NEMA 17 | [5](#5-the-two-motors-and-their-hood) |
 | PL-K02 | GT2 pulley, 16 teeth | [5](#5-the-two-motors-and-their-hood) |
 | PL-K03 | Closed GT2 belt, 160 mm | [5](#5-the-two-motors-and-their-hood) |
@@ -83,10 +86,11 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | PL-K26 | Button screw M3 × 6 | [5](#5-the-two-motors-and-their-hood) |
 | PL-K27 | Small washer M5, 9 × 1 | [5](#5-the-two-motors-and-their-hood) |
 | PL-K28 | Hexagon spacer M6 × 30 | [6](#6-riser-plate-and-electronics) |
-| PL-K29 | Button screw M3 × 8 | [2](#2-azimuth-screw-and-its-wheel), [5](#5-the-two-motors-and-their-hood) |
+| PL-K29 | Button screw M3 × 8 | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut), [5](#5-the-two-motors-and-their-hood) |
 | PL-K30 | Button screw M4 × 10 | [5](#5-the-two-motors-and-their-hood) |
 | PL-K31 | Cable tie, 2.5 mm wide | [5](#5-the-two-motors-and-their-hood), [6](#6-riser-plate-and-electronics) |
-| PL-K32 | Nut M3 | [2](#2-azimuth-screw-and-its-wheel) |
+| PL-K32 | Nut M3 | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
+| PL-K33 | Closed GT2 belt, 174 mm | [5](#5-the-two-motors-and-their-hood) |
 
 </details>
 
@@ -107,13 +111,13 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | **PL-H11** | 3 | Washer M6, 12 × 1.2 | Under each hold-down screw |
 | **PL-H12** | 9 | Disc spring 12.5 × 6.2 × 0.7 | Three on each hold-down screw: they press the plates together |
 | **PL-H04** | 3 | Large washer M6, 18 × 1.2 | Under the springs |
-| **PL-H26** | 1 | Barrel nut M8, sawn | Nut of the azimuth screw, in the tongue of PL-B01 |
+| **PL-H26** | 1 | Barrel nut M8, sawn, with a flat | Nut of the azimuth screw, in the tongue of PL-B01 |
 | **PL-H43** | 1 | Bush 12 × 14 × 10 | Round this nut |
 | **PL-H28** | 1 | Socket screw M4 × 16, clamp | Closes the tongue on the nut |
 
-## 2. Azimuth screw and its wheel
+## 2. Azimuth screw, its wheel and its counter nut
 
-<img src="pictures/views/2-azimuth-screw.png" width="639" alt="Azimuth screw and its wheel"> <img src="pictures/views/2-azimuth-screw-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/2-azimuth-screw.png" width="645" alt="Azimuth screw, its wheel and its counter nut"> <img src="pictures/views/2-azimuth-screw-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
@@ -121,12 +125,16 @@ Six exploded views. Each part carries its full number on the picture, and its li
 | **PL-P20** | 1 | Azimuth crown, printed | Printed grip on the head of the screw, for a finger. Only with the motors |
 | **PL-K29** | 1 | Button screw M3 × 8 | Holds this crown on a flat of the head |
 | **PL-K32** | 1 | Nut M3 | Its nut |
-| **PL-H41** | 1 | Azimuth wheel, 48 teeth | Azimuth wheel, turned by hand or by the belt |
+| **PL-H41** | 1 | Azimuth wheel, 60 teeth | Azimuth wheel, turned by hand or by the belt |
 | **PL-H36** | 1 | Needle bearing AXK0821 with two washers | Between the wheel and the cheek |
 | **PL-H24** | 1 | Bush 8 × 10 × 8 | In the cheek, round the screw |
 | **PL-H30** | 1 | Thrust ball bearing F8-16M | On the other side of the cheek |
-| **PL-H25** | 2 | Disc spring 16 × 8.2 × 0.9 | Take out the play along the screw |
-| **PL-H31** | 1 | Self-locking nut M8 | Presses these springs |
+| **PL-H25** | 4 | Disc spring 16 × 8.2 × 0.9 | Two at the cheek take out the play along the screw. Two at the counter nut take out most of the play of the thread |
+| **PL-H31** | 1 | Self-locking nut M8 | Presses the two springs at the cheek |
+| **PL-H08** | 1 | Thin nut M8 | The counter nut. The barrel nut PL-H26 of view 1 carries the load |
+| **PL-H50** | 1 | Washer M8, 16 × 1.5 | Between the counter nut and its springs |
+| **PL-P22** | 1 | Counter nut clip, printed | Turns this nut when you set it, then keeps it from turning |
+| **PL-H49** | 3 | Set screw M3 × 5, flat point | Two are the feet of this clip on PL-B01, one blocks the nut in it |
 
 ## 3. Cheeks, altitude pivot and tilt plate
 
@@ -176,7 +184,8 @@ Six exploded views. Each part carries its full number on the picture, and its li
 |---|---|---|---|
 | **PL-K01** | 2 | Motor NEMA 17 | Azimuth on the west cheek, altitude under the yoke |
 | **PL-K02** | 2 | GT2 pulley, 16 teeth | On the shaft of each motor |
-| **PL-K03** | 2 | Closed GT2 belt, 160 mm | From the motor to the wheel |
+| **PL-K03** | 1 | Closed GT2 belt, 160 mm | Altitude, from the motor to the wheel |
+| **PL-K33** | 1 | Closed GT2 belt, 174 mm | Azimuth, from the motor to the wheel. The longer one |
 | **PL-B07** | 1 | Motor plate | Carries the azimuth motor |
 | **PL-K07** | 4 | Button screw M3 × 8 | Azimuth motor on this plate |
 | **PL-K18** | 3 | Spacer M4, 3 mm: three shims | Between this plate and the cheek |

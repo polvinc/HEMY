@@ -29,6 +29,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-P19 | 1 | Motor hood, over both motors, belts and pulleys, 126.9 × 122.5 × 82.4 | motors |
 | PL-P20 | 1 | Azimuth crown on the head of PL-H18, grip for a finger, 44 across, 6 high | motors |
 | PL-P21 | 1 | Latitude scale on PL-B06, 60.4 × 58.5 × 5.2 | base |
+| PL-P22 | 1 | Counter nut clip, 7.7 × 20.8 × 17.6: turns the counter nut of the azimuth screw, then keeps it from turning | base |
 
 ## Bought, base by hand
 
@@ -39,7 +40,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H05 | 6 | Socket screw M5 × 20, DIN 912, class 12.9, head 8.5 × 5 | mount on PL-B04 |
 | PL-H06 | 6 | Low head screw M6 × 12, DIN 7984, head 10 × 4 | cheeks on PL-B02, 8.6 of thread |
 | PL-H07 | 4 | Set screw M8 × 20 with a cone point of 90° | yoke 2, altitude bar 2 |
-| PL-H08 | 4 | Thin nut M8, 4 high | on the four PL-H07 |
+| PL-H08 | 5 | Thin nut M8, 4 high | on the four PL-H07. Counter nut of the azimuth screw 1, in PL-P22 |
 | PL-H10 | 1 | Nut M6, 5 high | under the altitude bar |
 | PL-H11 | 5 | Washer M6, 12 × 1.2 | hold-down 3, top of the bar 1, stop sleeve 1 |
 | PL-H12 | 12 | Disc spring 12.5 × 6.2 × 0.7 | hold-down 3 × 3, altitude 3 |
@@ -53,15 +54,15 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H21 | 1 | Thin nut M6, 3.2 high | second nut of the altitude rod |
 | PL-H23 | 1 | Ball bearing 6705-2RS, 25 × 32 × 4 | azimuth centre, between PL-B01 and PL-B02 |
 | PL-H24 | 1 | Bush SF-1, 8 × 10 × 8 | azimuth screw in the west cheek, loose, centred, 1 mm below each face |
-| PL-H25 | 2 | Disc spring 16 × 8.2 × 0.9 | azimuth screw |
-| PL-H26 | 1 | Barrel nut M8, stainless 304, 12 × 40, thread across, sawn to 26.2 | nut of the azimuth screw, in the tongue of PL-B01 |
+| PL-H25 | 4 | Disc spring 16 × 8.2 × 0.9 | azimuth screw: at the lock nut 2, one against the other; at the counter nut 2, one inside the other |
+| PL-H26 | 1 | Barrel nut M8, stainless 304, 12 × 40, thread across, sawn to 26.2, with a flat filed at 5.5 from its axis | nut of the azimuth screw, in the tongue of PL-B01 |
 | PL-H28 | 3 | Socket screw M4 × 16 | clamps: tongue of PL-B01 1, pivot in the cheeks 2 |
 | PL-H30 | 1 | Thrust ball bearing F8-16M, 8 × 16 × 5 | azimuth screw, inner side of the west cheek |
 | PL-H31 | 1 | Self-locking nut M8 | azimuth screw |
 | PL-H35 | 2 | Socket screw M6 × 20 | **only with the output flange PW-01 or the flange SB-11 of HEMY v2.1:** rim of the flange on PL-B04 |
 | PL-H36 | 1 set | Needle bearing AXK0821 with two washers 8 × 21 × 1 | azimuth screw, outer side of the west cheek |
 | PL-H37 | 1 | GT2 pulley with hub, 60 teeth, bore 5 tapped M6, 17 high in all | altitude wheel, and first nut of the altitude rod |
-| PL-H41 | 1 | GT2 pulley with hub, 48 teeth, bore 8, 17 high in all | azimuth wheel, its own two set screws on PL-H18 |
+| PL-H41 | 1 | GT2 pulley with hub, 60 teeth, bore 8, 44 across, 17 high in all | azimuth wheel, its own two set screws on PL-H18 |
 | PL-H42 | 6 | Washer M3, 7 × 0.5 | under the PL-H47 |
 | PL-H43 | 1 | Bush SF-1, 12 × 14 × 10 | round PL-H26 |
 | PL-H44 | 2 | Shoulder screw ISO 7379, shoulder 10 × 12, thread M8, class 12.9 | altitude pivot, tight in PL-B04 |
@@ -69,6 +70,8 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H46 | 2 | Bush SF-1, 10 × 12 × 10 | altitude pivot, in the cheeks |
 | PL-H47 | 8 | Button screw M3 × 6 | rings of PL-H23: 3 in PL-B01, 3 in PL-B02. PL-P21 on PL-B06: 2, 2.9 of thread |
 | PL-H48 | 2 | Button screw M4 × 10 | PL-P04 in the threads of the hub of PL-H37 |
+| PL-H49 | 3 | Set screw M3 × 5, flat point, DIN 913 | in PL-P22: two feet on PL-B01, one that blocks the counter nut |
+| PL-H50 | 1 | Washer M8, 16 × 1.5 | between the counter nut and its two springs |
 
 The rod 91 has no sleeve, and one washer PL-H11 less.
 
@@ -78,7 +81,8 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 |---|---|---|---|
 | PL-K01 | 2 | Motor NEMA 17, body 40, shaft 5 × 24 with a flat of 15, 0.45 N·m at 1.5 A, 280 g, lead of 1 m that plugs into the motor (StepperOnline 17HS15-1504S-X1) | both axes |
 | PL-K02 | 2 | GT2 pulley, 16 teeth, bore 5, belt of 6, 16 long, 13 outside | on the motors |
-| PL-K03 | 2 | Closed GT2 belt, 6 wide, 160 long (80 teeth) | both axes |
+| PL-K03 | 1 | Closed GT2 belt, 6 wide, 160 long (80 teeth) | altitude |
+| PL-K33 | 1 | Closed GT2 belt, 6 wide, 174 long (87 teeth). 172 or 176 fits as well | azimuth |
 | PL-K21 | 1 | L bracket for a NEMA 17 motor | altitude motor on the yoke |
 | PL-K22 | 2 | Button screw M5 × 16 | L bracket on the yoke, 5 of thread |
 | PL-K25 | 2 | Spacer M5, 10 × 5 | between L bracket and yoke |

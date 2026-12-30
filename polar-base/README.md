@@ -22,8 +22,8 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 - **Nothing hangs below the tripod head.** With the motors, the base stands on four steel spacers, and the electronics lie between them.
 - **Room for a large telescope.** Both motors stand side by side on the south side. With HEMY v2.1 at 48° of latitude, wherever the mount turns, the hood comes less than 5 mm beyond the face of the saddle, the clamp of the telescope.
 - **One cable** from HEMY v2.1 brings the 12 V and the orders.
-- **Small and light:** 1.09 kg by hand, about 2.2 kg with motors, electronics and hood.
-- **Easy to make.** No glue, no tight fit, bought toothed wheels, the same belt on both axes. Everything comes apart again.
+- **Small and light:** 1.11 kg by hand, about 2.2 kg with motors, electronics and hood.
+- **Easy to make.** No glue, no tight fit, bought toothed wheels and belts. Everything comes apart again.
 - **It also works by hand,** even with its motors: main switch off, one finger turns both crowns through the notches of the hood. No tool. A scale shows the latitude.
 - **The motors can come later.**
 
@@ -58,11 +58,11 @@ Each motor turns its wheel with a toothed belt. **See the wheels, the belts and 
 | Latitude | 30.5 to 60.5°. One threaded rod does 36.1 to 52.6°, all of France; two more, sawn from the same bar, do the rest |
 | Azimuth | ± 6° |
 | One turn of a wheel | altitude 44 to 49 arcmin, azimuth 99 |
-| One full step of a motor | altitude 3.6 arcsec, azimuth 9.9 |
-| Play when you turn back | altitude 0 to 0.5 arcmin, cone screws and clamps set as in steps 9 and 19; azimuth 11 to 20: always finish in the same direction |
+| One full step of a motor | altitude 3.6 arcsec, azimuth 7.9 |
+| Play when you turn back | altitude 0 to 0.5 arcmin, cone screws and clamps set as in steps 9 and 19; azimuth 7 to 15, with a counter nut on springs: always finish in the same direction |
 | 1 N·m on the telescope moves the aim by | with motors 6.3 arcsec in altitude, 4.9 to the side; by hand 5.8 and 4.0. Under HEMY v2.1 (eight screws) |
-| Size at 48° | with motors 134 × 185 × 159 mm, by hand 125 × 114 × 118 |
-| Parts to make | with motors 9 in aluminium and 7 printed, by hand 7 and 3 |
+| Size at 48° | with motors 134 × 185 × 159 mm, by hand 125 × 114 × 119 |
+| Parts to make | with motors 9 in aluminium and 8 printed, by hand 7 and 4 |
 
 > [!WARNING]
 > **The base carries what the mount carries: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Nearer to the equator it is [less](use.md#first-aim). Centre of gravity 20 cm at most from the saddle, measured as in the [brake test of your mount](../hemy-v2.1/use.md#the-brake-test).
@@ -74,7 +74,7 @@ Each motor turns its wheel with a toothed belt. **See the wheels, the belts and 
 | **HEMY v2.1** | Made for it. Its own cable, no other wire on the tripod |
 | **HEMY v2.0** | Yes, in place of the Vixen plate. Orders by USB, 12 V by a separate cable with a 3 A fuse. With the flange of the [Power kit](../upgrades/power/README.md), two more screws: about 1.6 times stiffer to the side. |
 | **Another mount** | If you draw the plate PL-B04 again, with the holes of its foot |
-| **Tripod** | Three M6 on a circle of 60 mm, or a 3/8" screw. Any head: nothing hangs below the base |
+| **Tripod** | Three M6 on a circle of 60 mm, or a 3/8" screw. With the motors, any head: nothing hangs below the base. By hand, a head 130 mm across at most |
 | **A large tube** | Yes. Keep some room between the tube and the saddle: at 48° of latitude, [10 mm with HEMY v2.1, 20 mm with v2.0](use.md#a-large-telescope). More at higher latitudes |
 
 The base is not waterproof, even with its hood: put it out for the night, not for the season.

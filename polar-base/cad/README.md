@@ -43,7 +43,7 @@ python check_motors.py 60.5 0
 
 After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azimuth, then `export.py`, `drawings.py`, `tools/step_names.py` and `tools/make_downloads.py`. The [FreeCAD](../../freecad/README.md) and [SolidCraft](../../solidcraft/README.md) files do not follow.
 
-## Results of 29 December 2026
+## Results of 30 December 2026
 
 | Check | Result |
 |---|---|
@@ -55,7 +55,9 @@ After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azim
 | Hood beyond the face of the saddle, HEMY v2.1 | 0.4 mm at 30.5°, 4.4 at 48°, 14.6 at 57°, 19.0 at 60.5° |
 | The same, HEMY v2.0 | 8.9 mm at 30.5°, 12.9 at 48°, 23.1 at 57°, 27.5 at 60.5° |
 | Lowest point, with motors and electronics | the riser plate, on the tripod: any head passes |
-| Mass | by hand 1.09 kg. With motors, columns, hood, printed cover and drawer 2.15 kg, plus the board and its cables. The base then stands 41.2 mm higher |
+| Lowest point by hand | the azimuth wheel, 1.7 mm below the tripod plate, 66 mm from the azimuth axis: a head 130 mm across at most |
+| Counter nut and its clip, also when the clip leans by 15° | nothing touches: 0.5 mm to the lock nut at one end of the azimuth, 0.6 to the yoke |
+| Mass | by hand 1.11 kg. With motors, columns, hood, printed cover and drawer 2.17 kg, plus the board and its cables. The base then stands 41.2 mm higher |
 
 ### Loads
 
@@ -69,10 +71,10 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 | Altitude motor at 1.2 A: reserve | 1.5 to 1.8 | 1.3 to 1.5 | 1.2 to 1.4 | 1.0: it stalls |
 
 - **Altitude motor and grease:** at 30 N on the cord of the [checks](../build.md#checks-before-the-telescope), a reserve of about 1.1 remains at 48° and 1.04 at 60°, with a gust; 1.35 A gives 12 % more (calculated). Measure it on the first base.
-- **Azimuth wheel:** 0.27 to 0.53 N·m, by the friction of the PTFE sheet. Motor at 1.0 A: reserve 2.2 to 1.1. More than 30 N on a cord round the wheel: look for the reason.
-- **By hand on the crowns, motors in place without current:** 22 to 34 N in altitude without wind, depending on the grease (calculated), 27 at most in azimuth: the push of one finger. One push moves the altitude by about 0.15°, the azimuth by 0.25°.
+- **Azimuth wheel:** 0.37 to 0.63 N·m, by the friction of the PTFE sheet, with 0.1 for the counter nut. Motor at 1.0 A: reserve 2.0 to 1.2. More than 30 N on a cord round the wheel: look for the reason.
+- **By hand on the crowns, motors in place without current:** 22 to 34 N in altitude without wind, depending on the grease (calculated), 34 at most in azimuth: the push of one finger. One push moves the altitude by about 0.15°, the azimuth by 0.25°.
 - **Gust without any friction in the sheet:** 161 N in the azimuth screw. Its springs hold 667.
-- **A motor runs into a stop:** 148 MPa in the rod (limit 340), 406 MPa in one hold-down screw (limit 640). Never set more than 1.35 A in altitude, 1.1 A in azimuth.
+- **A motor runs into a stop:** 148 MPa in the rod (limit 340), 511 MPa in one hold-down screw with 1.0 A in azimuth, 564 with 1.1 A (limit 640). Never set more than 1.35 A in altitude, 1.1 A in azimuth.
 - **Thin nut PL-H21:** it carries the springs only, 503 N, never the telescope: the wheel does, on 17 mm of thread. Its own thread would shear at 3220 N, the thinnest nut allowed and both chamfers left out: 6.4 times more.
 - **Accident, 200 N at the end of the tube (150 N·m):** 118 MPa in the rod, 534 MPa in the neck of a pivot screw (limit 1080, class 12.9).
 
@@ -83,8 +85,11 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 | Altitude, mount with eight screws, N·m/rad | 33 800 | 35 800 | 37 300 |
 | To the side, eight screws | 43 700 | 51 400 | 56 600 |
 | To the side, flange of v2.0, six screws | 28 300 | 31 300 | 33 100 |
-| Azimuth, lost when the wheel turns back, arcmin | 11 | 15 | 20 |
+| Azimuth, lost when the wheel turns back, arcmin | 7 | 11 | 15 |
+| The same without the counter nut | 11 | 15 | 20 |
 | Aim, 10.7 kg at 20 cm on one side, six screws, arcmin | 2.3 | 2.5 | 2.7 |
+
+**The counter nut of the azimuth.** Two springs, one inside the other, push it away from the barrel nut with 60 to 150 N, set by hand. They are stiff on purpose, 8 N for 1 µm: the friction of the plate, 265 to 550 N in the screw, is larger than their force, so they give way a little when the wheel turns back. That costs 1.5 to 4 arcmin, against 4 to 11 for the free thread. More force would take that away too, but the motor would stall: 600 N ask for 1.2 N·m at the wheel. The rest, 4 to 10 arcmin, is the metal that bends. The clip needs its third set screw: without it, the nut could turn by 2 to 4° in its pocket, 100 to 200 N more one way than the other.
 
 **On its four columns, with the motors** (`riser_study.py`, 48°): 1 N·m moves the aim by 6.3″ in altitude and 4.9″ to the side, against 5.8″ and 4.0″ on the tripod itself. A simplified study: the columns are glued to the plates.
 

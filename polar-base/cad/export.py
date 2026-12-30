@@ -15,7 +15,7 @@ import motors as k
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PRINTED = {**{n: f for n, f in m.PARTS.items() if n[0] == "p"}, "p17": box.p17, "p18": box.p18, "p19": hood.p19, "p20": m.p20}
-LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0), "PL-P19": (180, 0, 0), "PL-P21": (90, 0, 0)}      # how a printed part lies on the bed of the printer, if not as it is drawn
+LIE = {**getattr(box, "LIE", {}), "PL-P04": (180, 0, 0), "PL-P19": (180, 0, 0), "PL-P21": (90, 0, 0), "PL-P22": (0, 90, 0)}      # how a printed part lies on the bed of the printer, if not as it is drawn
 
 if __name__ == "__main__":
     for d in ("step", "stl"):

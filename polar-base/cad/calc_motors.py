@@ -55,6 +55,8 @@ if __name__ == "__main__":
     FR = 0.06 * (low + up), 0.08 * (low + up), 0.12 * (low + up), 0.12 * (1.5 * low + up)        # least, middle, most, most with the plate bent
     need = [c.knob_torque(q) for q in FR]
     print("  plate friction " + " / ".join(f"{q:.0f}" for q in FR) + f" N.m, and {c.swivel():.1f} N.m for the nut in its bush: " + " / ".join(f"{q:.2f}" for q in need) + " N.m at the wheel")
+    r = p.WHEEL_AZ["od"] / 2 + 0.5
+    print(f"  measured by hand, belt off: {1000 * need[0] / r:.0f} to {1000 * need[-1] / r:.0f} N on a cord round its teeth. The motor at 1.0 A keeps a margin of 1.3 up to {1000 * 0.45 / 1.5 * USABLE * R_AZ * ETA / 1.3 / r:.0f} N")
     for name, (T, I, i_alt, i_az) in MOTORS.items():
         for i in sorted({i_az, I_MAX_AZ}):
             give = T * i / I * USABLE * R_AZ * ETA
