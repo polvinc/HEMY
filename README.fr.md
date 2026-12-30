@@ -9,7 +9,7 @@
 | Je veux construire une monture | J'ai déjà une HEMY v2.0 |
 |---|---|
 | **[HEMY v2.1](hemy-v2.1/README.fr.md)** est celle à construire aujourd'hui. | **[Les améliorations](upgrades/README.fr.md)** : ce que vous pouvez ajouter, ce que cela apporte, ce que cela coûte. |
-| [Pièces](hemy-v2.1/parts.fr.md) · [Acheter](hemy-v2.1/buy.fr.md) · [Construire](hemy-v2.1/build.fr.md) · [Utiliser](hemy-v2.1/use.fr.md) | [Votre guide avec photos](hemy-v2.0/assembly.fr.md) · [Nouveau programme et page web](firmware/README.fr.md) |
+| [Pièces](hemy-v2.1/parts.fr.md) · [Acheter](hemy-v2.1/buy.fr.md) · [Construire](hemy-v2.1/build.fr.md) · [Utiliser](hemy-v2.1/use.fr.md) | [Votre guide avec photos](hemy-v2.0/README.fr.md) · [Nouveau programme et page web](firmware/README.fr.md) |
 
 > [!NOTE]
 > <!-- same: state -->
@@ -32,7 +32,7 @@
 
 **Quelle est cette pièce, et où va-t-elle ?** Des vues éclatées avec le numéro de chaque pièce : [HEMY v2.1](hemy-v2.1/parts.fr.md), [Polar Base](polar-base/parts.fr.md).
 
-▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min) : elle s'assemble pièce par pièce, puis on voit comment elle bouge. Aussi [en anglais](media/hemy-v2.1-film/HEMY-v2.1-film-en.mp4).
+▶ **[Voir le film](media/hemy-v2.1-film/HEMY-v2.1-film-fr.mp4)** (4 min) : elle s'assemble pièce par pièce, puis on voit comment elle bouge. Aussi [en anglais](media/hemy-v2.1-film/HEMY-v2.1-film-en.mp4). Ou la [bande-annonce](media/hemy-v2.1-film/HEMY-v2.1-teaser.mp4) de 1 min (en anglais).
 
 ## La Polar Base
 
@@ -44,12 +44,14 @@ Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À
 
 | | Vous faites | Il vous faut |
 |---|---|---|
-| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | six commandes et environ 1370 EUR pour la monture, environ 330 de plus pour la Polar Base avec ses moteurs, hors port et taxes (décembre 2026). Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
+| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | six commandes, deux petits colis et quelques achats près de chez vous. Environ 1350 EUR pour la monture, environ 340 EUR de plus pour la Polar Base avec ses moteurs, plus deux plaques en métal et quatre pièces imprimées pas encore chiffrées, hors port et taxes (décembre 2026). Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
 | 2 | **[Construire](hemy-v2.1/build.fr.md)** | des clés six pans, un fer à souder, un multimètre. Une image 3D pour chaque étape |
 | 3 | **[Charger le programme](firmware/README.fr.md)** | un ordinateur, un câble USB, et un petit adaptateur pour le module Wi-Fi, à programmer **avant** de le monter |
 | 4 | **[Essayer, puis observer](hemy-v2.1/use.fr.md)** | un peson pour le frein, puis une nuit claire |
 
-Vous n'avez jamais rien construit de ce genre ? Lisez le [guide](hemy-v2.1/build.fr.md) une fois avant de commander. Si vous suivez ses images, vous pouvez construire HEMY. Le plus délicat est de souder une petite carte de 26 composants. Jamais fait ? Entraînez-vous d'abord sur une vieille carte, ou faites-vous aider. Le reste se visse et se branche. Les questions sont les bienvenues sur [Discord](https://discord.gg/SYYkTSaXZt).
+**Il vous faut aussi,** hors du prix : un trépied solide (pour la Polar Base : une vis 3/8" ou trois M6 sur un cercle de 60 mm), une batterie ou une alimentation 12 V de 11 à 15 V, les outils, votre télescope ; pour la photo, une caméra de guidage et un ordinateur.
+
+Vous n'avez jamais rien construit de ce genre ? Lisez le [guide](hemy-v2.1/build.fr.md) une fois avant de commander. Si vous suivez ses images, vous pouvez construire HEMY. Vous soudez plusieurs petites cartes et des fils, et vous sertissez de petites prises. Outils principaux : clés six pans, fer à souder, pince à sertir, tournevis dynamométriques, pied à coulisse, multimètre, alimentation d'atelier, peson. Jamais soudé ? Entraînez-vous d'abord sur une vieille carte, ou faites-vous aider. Les questions sont les bienvenues sur [Discord](https://discord.gg/SYYkTSaXZt).
 
 > [!WARNING]
 > <!-- same: payload -->

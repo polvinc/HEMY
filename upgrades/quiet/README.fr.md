@@ -13,8 +13,8 @@ Pendant un pointage (déplacement rapide vers une cible), une HEMY v2.0 siffle e
 | | Gain attendu (calculé) | Prix | Travail |
 |---|---|---|---|
 | [1. Réglage](#1-le-réglage-gratuit) | Plus de sifflement, ronronnement plus grave et plus faible | gratuit | Facile |
-| [2. Amortissement](#2-amortir-les-plaques) | Une plaque qui résonne se calme | environ 5 EUR | Facile à moyen |
-| [3. Moteur plus souple](#3-un-moteur-plus-souple) | Plus de couple en réserve | environ 10 EUR | Moyen à difficile, 2 à 4 h |
+| [2. Amortissement](#2-amortir-les-plaques) | Une plaque qui résonne se calme | environ 5 EUR, hors port | Facile à moyen |
+| [3. Moteur plus souple](#3-un-moteur-plus-souple) | Plus de couple en réserve | environ 10 EUR, hors port | Moyen à difficile, 2 à 4 h |
 
 **Le prix du silence :** 1,25°/s au lieu de 2,0 : un pointage de 90° dure 76 s, pas 48. Suivi et [charge](../README.fr.md) restent les mêmes.
 
@@ -27,7 +27,7 @@ Pendant un pointage (déplacement rapide vers une cible), une HEMY v2.0 siffle e
 
 1. Dans [`Config.h`](../../firmware/OnStepX/Config.h), mettez `HEMY_KIT_QUIET` à `1` (`2` avec le moteur plus souple).
 2. Retirez le télescope et [flashez](../../firmware/README.fr.md).
-3. Dans le moniteur série, `:GX92#` doit répondre environ `32.143`, et `:GXA0#`, `0`. Si `1`, envoyez `:SXAC,1#`, puis `:ERESET#`.
+3. Dans le moniteur série, `:GX92#` doit répondre environ `32.143`, ou `31.825` avec des réducteurs 101:1, et `:GXA0#`, `0`. Si `1`, envoyez `:SXAC,1#`, puis `:ERESET#`.
 4. Faites l'[essai de décrochage](#essai-de-décrochage).
 
 *Pourquoi : les pilotes des moteurs restent en mode silencieux (StealthChop), avec des pas plus fins. Couple : 44 N·m, pour 20 N·m à la charge limite (calculé).*
@@ -44,7 +44,7 @@ Si un axe décroche, tenez la charge, envoyez `:Q#`, puis **coupez le courant** 
 
 ## 2. Amortir les plaques
 
-Pendant un pointage, pressez un peu de pâte à modeler sur une plaque à la fois. Si l'une résonne nettement, collez à l'intérieur du butyle aluminisé, 2 mm au plus. **À acheter :** 20 × 20 cm ([exemple](https://www.carinsulation.co.uk/products/sound-deadening-black-butyl-2mm-peacemat-for-car-or-camper-van-10-sheets), 3,99 £) et du ruban polyimide.
+Pendant un pointage, pressez un peu de pâte à modeler sur une plaque à la fois. Si l'une résonne nettement, collez à l'intérieur du butyle aluminisé, 2 mm au plus. **À acheter :** 20 × 20 cm de butyle autocollant avec feuille d'aluminium, 2 mm d'épaisseur en tout, et du ruban polyimide. Cherchez : butyl aluminium 2 mm ([exemple britannique](https://www.carinsulation.co.uk/products/sound-deadening-black-butyl-2mm-peacemat-for-car-or-camper-van-10-sheets)).
 
 | Intérieur de | Morceau | Au-dessus de la face extérieure du châssis A | Côté |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Pendant un pointage, pressez un peu de pâte à modeler sur une plaque à la foi
 | Plaque inférieure | 44 × 64 mm | 20 à 84 mm | 3 à 47 mm de la plaque latérale B |
 | Plaque latérale A | 40 × 34 mm | 20 à 54 mm | 3 à 43 mm du châssis B |
 
-**Avec le kit Alimentation :** rien sur la plaque inférieure, et 56 × 50 mm sur la plaque latérale B, à 14 mm de la plaque inférieure. **Avec le kit Home en plus :** 56 × 20 mm, hauteur 20 à 40 mm.
+**Avec le kit Alimentation ou le kit Platine :** rien sur la plaque inférieure. **Avec le kit Alimentation :** 56 × 50 mm sur la plaque latérale B, à 14 mm de la plaque inférieure. **Avec le kit Home en plus :** 56 × 20 mm, hauteur 20 à 40 mm.
 
 > [!CAUTION]
 > **Laissez 35 mm nus près de la plaque supérieure :** les cartes touchent presque les plaques, et l'aluminium est conducteur. Couvrez ses bords de ruban.
@@ -64,6 +64,10 @@ Télescope retiré, alimentation débranchée, une plaque à la fois. Pas de cao
 Le [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32ncm-45-32-oz-in-1-68a-42x42x39mm-4-wires-17hm15-1684s) (9,79 EUR hors port) a la taille et le pas de 0,9° du moteur v2.0, mais demande bien moins de tension. Ajoutez quatre embouts de câblage et des colliers. AD seulement, pour l'instant.
 
 **Montez-le avant les kits Alimentation et Platine :** ensuite, leurs fils gênent.
+
+**Outils :** ceux de [tous les kits](../rules.fr.md#tools-for-any-work-inside-the-mount), une lime fine, une pince à sertir les embouts.
+
+**Mesurez le corps du nouveau moteur :** 39 mm, et jamais plus de 0,5 mm de plus que l'ancien. La carte principale est à environ 1 mm derrière (calculé).
 
 1. Télescope retiré, alimentation débranchée, monture couchée côté platine.
 2. Retirez la plaque inférieure et la plaque latérale A. Coupez le collier des câbles moteurs. Retirez la petite M3 en haut de la plaque latérale B et les deux M4x6 de la plaque supérieure, **pas ses deux M3x5**. À deux, ouvrez-la comme une porte, charnière côté platine, **de 6 cm au plus**.
@@ -78,4 +82,4 @@ Le [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32ncm
 
 ## Revenir en arrière
 
-Mettez `0`, flashez, envoyez `:SX93,3#` : `:GX97#` doit répondre `2.0#`. Moteur changé ? Remettez d'abord l'ancien.
+Mettez `0`, flashez, envoyez `:SX93,3#` : `:GX97#` doit répondre `2.0#`. Moteur changé ? Remettez d'abord l'ancien. Les feuilles de butyle peuvent rester ; pour les enlever, décollez-les et nettoyez la plaque.

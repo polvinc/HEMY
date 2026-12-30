@@ -20,7 +20,7 @@ La bride relie AD (RA en anglais, le nom gravé et imprimé), l'axe qui suit le 
 - **Une protection** contre une alimentation inversée et contre les pointes de tension.
 - **Jusqu'à trois fois plus de courant à la platine,** la pièce qui tient le télescope, avec le [kit Platine](../saddle/README.fr.md).
 - **Des fils dans un tube fixe,** au milieu d'un arbre qui tourne 100 fois plus vite que l'axe.
-- **Aucun trou à percer.** Vous gardez l'ancienne bride, et vous pouvez revenir en arrière.
+- **Aucun trou à percer, rien à souder sur la carte principale.** Vous gardez l'ancienne bride, et vous pouvez revenir en arrière avec un nouveau câble 12 V.
 
 <img src="pictures/fuse-board.png" width="480" alt="Intérieur de la monture ouverte : la carte à fusibles, verte, dans son berceau blanc, avec ses deux fusibles, derrière le moteur DEC">
 
@@ -51,7 +51,7 @@ La bride relie AD (RA en anglais, le nom gravé et imprimé), l'axe qui suit le 
 
 ## Les limites
 
-- **De 11 à 15 V seulement.** Les prises de la platine donnent la tension de votre alimentation : 19 V iraient droit dans votre caméra.
+- **Avec le kit Alimentation ou le kit Platine : 11 à 15 V seulement.** Les prises de la platine donnent la tension de votre alimentation : 19 V iraient droit dans votre caméra.
 - **Le fusible du câble d'alimentation reste obligatoire,** à moins de 20 cm du + de la batterie. Celui de la monture ne protège pas le câble.
 - **Charge : le kit n'y change rien.** 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'[essai du frein](../../hemy-v2.0/assembly.fr.md#etape-18).
 - **Jamais plus de 10,5 A en tout.** La carte à fusibles peut alors être 45 °C plus chaude que l'air qui l'entoure (estimation grossière) : l'essai d'une heure vous le dira.

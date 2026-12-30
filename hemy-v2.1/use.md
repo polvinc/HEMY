@@ -38,7 +38,7 @@ From 15 to 20 cm: the first line, always. Beyond 20 cm: do not mount it. Between
 The closed case keeps its heat: how much current may the saddle give? **Until this test: 5 A in all, and not in full sun.**
 
 1. Supply unplugged, tape an insulated thermometer probe to the fuse board, its wire out through one of the two drain holes (take its screw out), away from the belts. Close the doors.
-2. Start tracking. Load the XT60 of the saddle, with 12 V lamps for example: 2 A, then 3.5, 5 and 7.5 A (90 W). Wait each time until the temperature rises by less than 1 °C in 10 minutes.
+2. Start tracking, with a supply of 11 A or more. Load the XT60 of the saddle, with 12 V lamps for example: 2 A, then 3.5, 5 and 7.5 A (90 W). Wait each time until the temperature rises by less than 1 °C in 10 minutes.
 3. **Stop at 60 °C.** For each current, note how much hotter the board is than the outside air.
 4. Outside air + this figure must stay below 60 °C. In full sun, add 17 °C (calculated).
 
@@ -64,26 +64,32 @@ It halves the work of the RA motor and brake. It changes neither the weight allo
 | Where | What |
 |---|---|
 | Foot, XT60 | 12 V in: **11 to 15 V,** cable with its 15 A fuse |
-| Foot, round plug | the Polar Base |
+| Foot, round plug | the Polar Base. Plug it in with the 12 V unplugged. Without the base: cap on, 3 A fuse out |
 | Saddle, XT60 and two jacks | 12 V for camera and computer, 4 A at most on each jack |
-| Saddle, USB-C | the computer |
+| Saddle, USB-C | the computer: two ports, first the mount (9600 baud), then the Polar Base (115200) |
 | Phone | Wi-Fi `HEMY-SWS`, then the [web page](../firmware/README.md#the-web-page) |
+
+The saddle gives 0.4 to 0.6 V less than the battery (calculated). If your camera needs 11 V, stop at 11.6 V at the battery. A shorter supply cable helps.
+
+The cable you plug into the XT60 of the saddle must be 16 AWG or thicker, or have its own fuse. Thin cables go to the jacks. After a short circuit in a jack, check F1 and look at the 12 V board of the saddle before you use it again.
 
 ## Every night
 
 **Start position:** saddle on top, its groove toward the celestial pole. RA turns only with the direction buttons, never by hand: its brake is closed.
 
 1. Mount on a steady tripod, in the start position, power off.
-2. Counterweight, if any. Then the telescope: both knobs tight by hand, a stop screw at each end of its bar, a 3 mm safety cord from the hole of the saddle to a ring of the tube.
+2. Counterweight, if any. Then the telescope: both knobs tight by hand, a stop screw at each end of its bar, a 3 mm safety cord from the hole of the saddle to a ring of the tube. A small mark where a clamp presses is normal.
 3. **Balance DEC.** Hold the tube and let it turn gently. If it swings, slide its bar in the saddle and tighten both knobs. **Bring it back to the start position.**
 4. Plug in camera and computer. **Hold the tube,** then switch on: the RA brake opens for about 1.5 s. With a counterweight, leave the button pressed and switch on at the battery.
 5. Wait for the date and time: outside, the GPS gives them. **Un-Park** if the page asks, then start tracking. Now let go.
-6. Look at the path of the tube, then **Find Home,** a finger on **STOP:** no limit applies here. Start tracking again.
+6. Look at the path of the tube, then **Find Home,** a finger on **STOP:** no limit applies here. Start tracking again. It stops before home? See [Find Home with sensors](../firmware/settings.md#find-home-with-sensors).
 7. Aim the axis at the pole with the [Polar Base](../polar-base/use.md). Choose your target.
 
 **At the end:** park, wait 10 s, hold the tube, switch off.
 
 **After a power cut:** hold the tube, start tracking, come back near the start position, then **Find Home**.
+
+With a computer: [programs and ports](../firmware/README.md#works-with), [KStars](../hemy-v2.0/kstars.md). Something wrong? [Troubleshooting](../firmware/settings.md#troubleshooting).
 
 ## Limits
 
@@ -101,5 +107,5 @@ The seals are drawn for rain, not for a water jet nor salt air. **The Polar Base
 |---|---|
 | The mount stays outside | telescope off, RA a quarter turn from the start, sockets of the saddle down with their caps on, 12 V off. First try a shower of five minutes, dry paper inside |
 | After one month | open a door. Mist is normal, drops are not |
-| Twice a year | look at the rubber rings of both axes and at the vent; take out the two drain screws under the case: no water must come out. Put them back with their sealing washers |
+| Twice a year | look at the rubber rings of both axes and at the vent; take out the two drain screws under the case (hex 4): no water must come out. Put them back with their sealing washers |
 | Once a year | look at the cables and the black 12 V wires: a broken one sends its current through the thin USB wire. A little grease on the outside screws |

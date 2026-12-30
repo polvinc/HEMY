@@ -48,7 +48,7 @@ Après tout travail sur le frein ou sur la courroie AD, refaites l'[essai du fre
 
 | Contrôle | Comment le voir | Que faire |
 |---|---|---|
-| **Firmware** d'avant décembre 2026 | La monture suit le ciel dès qu'elle est allumée | [Mettez-la à jour](../firmware/README.fr.md) |
+| **Firmware** d'avant décembre 2026 | La monture suit le ciel dès qu'elle est allumée | [Mettez à jour une monture qui marche](../firmware/README.fr.md#mettre-à-jour-une-monture-qui-marche-déjà) |
 | **Vitesse de pointage** gardée en mémoire | `:GX97#` ne répond pas `2.0#` | Envoyez `:SX93,3#`, puis encore `:GX97#` |
 | **Sorties des moteurs,** échangées dans le firmware en novembre 2025 | Après la mise à jour, c'est le mauvais axe qui bouge | Moteur AD sur `MOT1`, moteur DEC sur `MOT2` : voir [Motors](wiring.md#motors) |
 | **Rapport** des réducteurs | Les étoiles dérivent en AD d'environ 9 minutes d'arc par heure, sans guidage | Comptez les tours : [étape 5](assembly.fr.md#etape-5) |

@@ -8,6 +8,7 @@
 - **Hold the telescope when you switch on:** the RA brake opens for about 1.5 s, and DEC has no brake.
 - **Supply: 11 to 15 V only.** The outlets stay live with the mount switched off.
 - **Tie your cables to the telescope,** with some slack. Never pull on them.
+- **With the Power kit,** only the 10 A fuse protects the XT60: the cable you plug into it must be 16 AWG or thicker, or have its own fuse. Thin cables go to the jacks.
 
 | Outlet | For | Limit | Polarity |
 |---|---|---|---|

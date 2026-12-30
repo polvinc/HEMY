@@ -25,9 +25,9 @@ AD (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, DEC ce
 | **une prise 12 V solide** | [Alimentation](power/README.fr.md) | Au pied, où rien ne tourne. Trois fusibles, protection contre une inversion de polarité | 160 EUR | difficile : soudure, puis 3 h ou plus, à deux | mieux avec Platine |
 | **du 12 V et de l'USB-C à côté du télescope** | [Platine](saddle/README.fr.md) | Trois sorties 12 V, une USB-C, câbles protégés dans l'axe | 220 EUR | difficile : soudure, puis une demi-journée, à deux | mieux avec Alimentation : jusqu'à 3 fois plus de courant |
 | **une monture qui trouve seule son départ** | [Home](homing/README.fr.md) | Un clic, même après une coupure. À 0,1° environ (estimation) | 60 à 90 EUR | expert : fils très fins | **Alimentation et Platine** |
-| **le pôle, sans toucher au trépied** | [Polar Base](../polar-base/README.fr.md) | Deux molettes orientent l'axe AD. Avec les moteurs, l'ordinateur s'en charge (programme en cours) | 264 EUR à la main, moteurs 68 de plus | moyen | moteurs : USB, 12 V avec fusible de 3 A |
+| **le pôle, sans toucher au trépied** | [Polar Base](../polar-base/README.fr.md) | Deux molettes orientent l'axe AD. Avec les moteurs, l'ordinateur s'en charge (programme en cours) | 271 EUR à la main, moteurs 67 de plus | moyen | moteurs : USB, 12 V avec fusible de 3 A |
 
-*Kits : premières estimations, décembre 2026. [Polar Base](../polar-base/buy.fr.md) et [v2.1](../hemy-v2.1/buy.fr.md) : 29 décembre 2026, hors port, une partie des taxes et les pièces sans prix (pour les moteurs : deux plaques en métal, trois impressions).*
+*Kits : premières estimations, décembre 2026, port et taxes compris. [Polar Base](../polar-base/buy.fr.md) et [v2.1](../hemy-v2.1/buy.fr.md) : 29 décembre 2026, hors port, hors une partie des taxes et hors pièces sans prix (pour les moteurs : deux plaques en métal, quatre impressions).*
 
 **Firmware et page web :** essayés avec une monture simulée. Premier essai sans télescope.
 
@@ -56,7 +56,7 @@ La Polar Base : quand vous voulez. Avant un kit, les [règles](rules.fr.md). Apr
 
 ## Ou passer à la v2.1
 
-[HEMY v2.1](../hemy-v2.1/README.fr.md) réunit tout cela dans un boîtier métallique à joints, environ 1,5 fois plus rigide (calculé). Complète, elle coûte environ 1400 EUR. Votre v2.0 en contient environ la moitié.
+[HEMY v2.1](../hemy-v2.1/README.fr.md) réunit tout cela dans un boîtier métallique à joints, environ 1,5 fois plus rigide (calculé). Complète, elle coûte environ 1350 EUR, hors port et hors une partie des taxes. Votre v2.0 en contient environ la moitié.
 
 | Vous réutilisez | Vous achetez ou faites faire |
 |---|---|
@@ -66,4 +66,4 @@ La Polar Base : quand vous voulez. Avant un kit, les [règles](rules.fr.md). Apr
 | supports des moteurs et du frein | platine, bride, grandes poulies, pièces imprimées |
 | mâchoires, molettes et ressorts de la platine, plaque Vixen | poignée, quelques vis |
 
-**Vous hésitez ?** Commencez par le gratuit et la Polar Base : la v2.1 s'en sert aussi. Les quatre kits coûtent environ 470 EUR ; la v2.1 reprend les capteurs et les pièces imprimées du kit Home, mais des kits Alimentation et Platine seulement trois cartes (fusibles, 12 V, USB), le tube passe-câble AD et les plaques d'arrêt.
+**Vous hésitez ?** Commencez par le gratuit et la Polar Base : la v2.1 s'en sert aussi. Les quatre kits coûtent environ 470 EUR, port et taxes compris pour l'essentiel ; la v2.1 reprend les capteurs et les pièces imprimées du kit Home, mais des kits Alimentation et Platine seulement trois cartes (fusibles, 12 V, USB), le tube passe-câble AD et les plaques d'arrêt.

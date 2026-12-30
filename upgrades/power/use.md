@@ -34,6 +34,8 @@ To put it back: new ties, then [steps 29 to 43](build.md#tie-the-wires-and-push-
 
 ## Go back to v2.0
 
+**Homing kit fitted?** Set `HEMY_KIT_HOMING` to `OFF`. Take the RA sensor bracket off, cut the drop of glue, then take the RA flag off the tube. Homing does not work without the Power kit.
+
 1. Take the cradle out, then the flange. Fit the old one: [step 17 of the v2.0 guide](../../hemy-v2.0/assembly.md#step-17-fit-the-output-flange-and-the-vixen-plate).
 2. Make a lead between `IN1` and the saddle, with a **3 A** fuse near the plug: wires 32 to 34 of the [wiring page](../wiring/README.md#all-the-wires). New saddle: its wires are then too short, 85 mm in place of 110.
 3. Take your old supply cable back: **F0 is 5 A again.** Nothing stops a reversed supply: check the polarity.

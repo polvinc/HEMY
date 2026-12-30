@@ -353,7 +353,8 @@
    ],
    "tools": [
     "hex 2",
-    "hex 4"
+    "hex 4",
+    "torque screwdriver"
    ],
    "check": {
     "en": "The bearing turns freely.",
@@ -519,7 +520,8 @@
    "tools": [
     "2 spanners 13",
     "hex 2",
-    "caliper"
+    "caliper",
+    "torque screwdriver"
    ],
    "check": {
     "en": "The screw turns easily by hand, without play along its axis. Middle of the barrel nut: 35.5 mm from the inner face of the west cheek.",
@@ -649,7 +651,8 @@
    ],
    "tools": [
     "hex 2",
-    "hex 3"
+    "hex 3",
+    "torque screwdriver"
    ],
    "check": {
     "en": "The wheel still turns easily. The barrel nut does not stick out below the plate.",
@@ -800,6 +803,10 @@
    "warn": {
     "en": "First spring: large edge down. Half a flat too much changes the force by 11 %.",
     "fr": "Premier ressort : grand bord en bas. Un demi-pan de trop change l’effort de 11 %."
+   },
+   "explain": {
+    "en": "**What they are for.** These springs press the two plates together: they hold the azimuth without any lock. Too loose, the aim moves in the wind. Too tight, the wheel gets hard. Set right, each screw presses with about 650 N (calculated). The 20 passes below are about 145 turns of the wheel: they bed the PTFE sheet in.",
+    "fr": "**À quoi ça sert.** Ces ressorts pressent les deux plaques l’une contre l’autre : ils tiennent l’azimut sans aucun blocage. Trop lâches, la visée bouge au vent. Trop serrés, la molette devient dure. Bien réglée, chaque vis presse avec environ 650 N (calculé). Les 20 passages ci-dessous font environ 145 tours de molette : ils rodent la feuille de PTFE."
    }
   },
   {
@@ -884,14 +891,14 @@
    "do": {
     "en": [
      "Threadlocker in the bar. Screw the rod through until 9.0 mm stand above it. The two small threads M3 of the bar will face south.",
-     "One nut from below, tight against the bar. Two spare nuts, locked together, hold the rod.",
-     "On top: washer and self-locking nut.",
+     "One nut from below, tight against the bar. Two spare nuts, locked together, hold the rod. No torque wrench goes over the rod: pull the spanner with the luggage scale, 10 cm from the nut, at a right angle. 4 kg is 4 N·m.",
+     "On top: washer and self-locking nut. HEMY v2.0 with the Power kit, above 55° of latitude: read [this](#checks-before-the-telescope) first.",
      "Under the lower nut: a washer, then the stop sleeve, PL-P16 for this rod. Rod of 120 mm: PL-P05. Rod of 100 mm: neither."
     ],
     "fr": [
      "Frein-filet dans la barre. Vissez la tige jusqu’à ce qu’elle dépasse de 9,0 mm au-dessus. Les deux petits taraudages M3 de la barre iront au sud.",
-     "Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige.",
-     "Au-dessus : une rondelle et un écrou-frein.",
+     "Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige. Aucune clé dynamométrique ne passe sur la tige : tirez la clé plate avec le peson, à 10 cm de l’écrou, à angle droit. 4 kg font 4 N·m.",
+     "Au-dessus : une rondelle et un écrou-frein. HEMY v2.0 avec le kit Alimentation, au-dessus de 55° de latitude : lisez d’abord [ceci](#contrôles-avant-le-télescope).",
      "Sous l’écrou du bas : une rondelle, puis la douille de butée, PL-P16 pour cette tige. Tige de 120 mm : PL-P05. Tige de 100 mm : ni l’une ni l’autre."
     ]
    },
@@ -914,6 +921,7 @@
    "tools": [
     "2 spanners 10",
     "caliper",
+    "luggage scale",
     "paint pen"
    ],
    "check": {
@@ -1193,13 +1201,13 @@
     "en": [
      "Bring the unit in from the south, bar on top.",
      "Grease the points of both cone screws. Turn them in evenly: the same gap left and right.",
-     "Hold each screw with the key and lock its thin nut.",
+     "Hold each screw with the key and lock its thin nut. Pull the spanner with the luggage scale, 10 cm from the nut, at a right angle: 6 kg is 6 N·m.",
      "Paint lines. Motors later: tie the belt to the yoke."
     ],
     "fr": [
      "Entrez l’ensemble par le sud, barre en haut.",
      "Graissez la pointe des deux vis coniques. Vissez-les à tour de rôle : même espace à gauche et à droite.",
-     "Retenez chaque vis avec la clé et bloquez son écrou.",
+     "Retenez chaque vis avec la clé et bloquez son écrou. Tirez la clé plate avec le peson, à 10 cm de l’écrou, à angle droit : 6 kg font 6 N·m.",
      "Traits de peinture. Moteurs plus tard : attachez la courroie à l’étrier."
     ]
    },
@@ -1220,6 +1228,8 @@
    "tools": [
     "hex 4",
     "spanner 13",
+    "torque screwdriver",
+    "luggage scale",
     "paint pen"
    ],
    "check": {
@@ -1273,13 +1283,15 @@
    "hide": [],
    "do": {
     "en": [
+     "Try the empty drawer in its cover: it must slide by hand. Too tight? Sand its two long sides.",
      "Nut into its slot, in the west side of the drawer, from above.",
-     "Solder two wires of 10 cm to the main switch, heat-shrink on its terminals. Then into its hole, from inside.",
+     "Solder two wires of 10 cm, from the rest of the 4-wire cable or of your 12 V lead, to the main switch, heat-shrink on its terminals. Then into its hole, from inside.",
      "Board in, its USB-C socket toward the wall with the holes. Three self-tapping screws."
     ],
     "fr": [
+     "Essayez le tiroir vide dans son capot : il doit coulisser à la main. Trop serré ? Poncez ses deux longs côtés.",
      "L’écrou dans sa fente, dans le bord ouest du tiroir, par le dessus.",
-     "Soudez deux fils de 10 cm à l’interrupteur, gaine thermo sur ses cosses. Puis dans son trou, par l’intérieur.",
+     "Soudez deux fils de 10 cm, pris dans le reste du câble à 4 fils ou de votre câble 12 V, à l’interrupteur, gaine thermo sur ses cosses. Puis dans son trou, par l’intérieur.",
      "La carte en place, prise USB-C vers la paroi percée. Trois vis autotaraudeuses."
     ]
    },
@@ -1428,16 +1440,16 @@
      "Cut the cables: mount 0.44 m, altitude 0.25 m, azimuth 0.22 m. On the motor leads, keep the end whose plug goes into the motor. HEMY v2.1: solder the round plug on one end of the mount cable, wires 1 to 4 on contacts 1 to 4, and mark the cable 128 mm from this plug.",
      "Push them through the wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth.",
      "One tie on the mount cable, one round both motor leads, through the slots of the floor. Heads below, short ends cut.",
-     "Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug.",
-     "Measure, see below. Then green plug on the board.",
+     "Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug. HEMY v2.0: your 12 V lead takes the place of the mount cable, + to the main switch, − to `GND`. Nothing on `GPIO4` and `GPIO5`: the orders come by USB.",
+     "**Jumper JP2 off** (5 V of the USB). Feed wires 1 (+) and 2 (−) of the mount cable, at its round plug, or your 12 V lead, from a 12 V supply through a 3 A fuse. Measure, see below. All off, then green plug on the board.",
      "Motors on the table: first power-up."
     ],
     "fr": [
      "Coupez les câbles : monture 0,44 m, altitude 0,25 m, azimut 0,22 m. Sur les câbles moteur, gardez le bout dont la fiche va dans le moteur. HEMY v2.1 : soudez la fiche ronde à un bout du câble de la monture, fils 1 à 4 sur les contacts 1 à 4, et marquez le câble à 128 mm de cette fiche.",
      "Passez-les dans la paroi, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut.",
      "Un collier sur le câble de la monture, un autour des deux câbles moteur, dans les fentes du fond. Têtes dessous, bouts coupés.",
-     "Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert.",
-     "Mesurez, voir plus bas. Puis le connecteur vert sur la carte.",
+     "Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert. HEMY v2.0 : votre câble 12 V prend la place du câble de la monture, + à l’interrupteur, − à `GND`. Rien sur `GPIO4` et `GPIO5` : les ordres arrivent par l’USB.",
+     "**Cavalier JP2 retiré** (5 V de l’USB). Alimentez les fils 1 (+) et 2 (−) du câble de la monture, par sa fiche ronde, ou votre câble 12 V, avec une alimentation 12 V et un fusible de 3 A. Mesurez, voir plus bas. Coupez tout, puis mettez le connecteur vert sur la carte.",
      "Moteurs sur la table : première mise sous tension."
     ]
    },
@@ -1555,7 +1567,8 @@
    "tools": [
     "hex 2",
     "hex 1.5",
-    "caliper"
+    "caliper",
+    "torque screwdriver"
    ]
   },
   {
@@ -1644,13 +1657,13 @@
     "en": [
      "Bring the motor up from below, bracket against the yoke, pulley inside the belt.",
      "Pull the motor to the south. From below, slide one spacer behind each hole.",
-     "Each screw, with two small washers, through bracket and spacer, into the yoke.",
+     "First put a screw with its two washers through bracket and spacer: 4.5 to 5.5 mm must stand out. More: add a washer PL-K27 under each head. Less: remove one. Then each screw, with its small washers, through bracket and spacer, into the yoke.",
      "One full turn of the altitude wheel by hand: the belt stays tight, the wheel does not get hard."
     ],
     "fr": [
      "Montez le moteur par-dessous, équerre contre l’étrier, la poulie dans la courroie.",
      "Tirez le moteur vers le sud. Par-dessous, glissez une entretoise derrière chaque trou.",
-     "Chaque vis, avec deux petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.",
+     "Mettez d’abord une vis avec ses deux rondelles à travers l’équerre et l’entretoise : elle doit dépasser de 4,5 à 5,5 mm. Plus : ajoutez une rondelle PL-K27 sous chaque tête. Moins : retirez-en une. Puis chaque vis, avec ses petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.",
      "Un tour complet de la molette, à la main : la courroie reste tendue, sans point dur."
     ]
    },
@@ -1664,11 +1677,12 @@
    ],
    "tools": [
     "hex 3",
+    "torque screwdriver",
     "paint pen"
    ],
    "check": {
-    "en": "Under a finger, the belt gives about 1 mm. Paint line across both screws.",
-    "fr": "Sous le doigt, la courroie cède d’environ 1 mm. Trait de peinture sur les deux vis."
+    "en": "Under a finger, the belt gives about 1 mm. Slack, or the wheel is hard to turn: change the stack of shims PL-K25 as the [buy page](buy.md#measure-the-bought-parts) says, the same on both sides. Paint line across both screws.",
+    "fr": "Sous le doigt, la courroie cède d’environ 1 mm. Courroie molle, ou molette dure à tourner : changez l’empilage de rondelles de réglage PL-K25 comme le dit la [page Acheter](buy.fr.md#mesurer-les-pièces-du-commerce), pareil des deux côtés. Trait de peinture sur les deux vis."
    },
    "warn": {
     "en": "Never forget the washers: the screws would hit the bottom of their holes.",
@@ -1943,6 +1957,7 @@
     "hex 2.5",
     "hex 2",
     "luggage scale",
+    "torque screwdriver",
     "paint pen"
    ],
    "check": {
@@ -2251,14 +2266,16 @@
    },
    "do": {
     "en": [
-     "Mount on something soft, unplugged, telescope off. HEMY v2.0: take the Vixen plate off its flange.",
-     "Rubbed face of the tilt plate on the flange, its fork toward the saddle side.",
-     "Six screws, crosswise. Then the two M6 screws near the rim."
+     "**HEMY v2.1 with motors, first:** telescope off, mount on, read 3.0 to 3.4 V between contacts 4 and 2 of its round socket. Mount off: 3 A fuse in, round plug of the base cable screwed on. Later, no finger reaches it. Tie the drawer to the mount until step 20.",
+     "Mount on something soft, unplugged, telescope off. HEMY v2.0: take the Vixen plate off its flange. HEMY v2.0 with the flange of the Power kit: read [its lines](#checks-before-the-telescope) first, a tie goes in now.",
+     "Before the threadlocker, put an M5 × 20 screw through the tilt plate: 5.5 to 6.4 mm must stand out. Otherwise, stop. Rubbed face of the tilt plate on the flange, its fork toward the saddle side.",
+     "Six screws, crosswise. Then the two M6 screws near the rim: HEMY v2.1, or v2.0 with the flange of the Power kit. HEMY v2.0 with its own flange: six screws only, leave the two M6 out."
     ],
     "fr": [
-     "Monture posée sur du mou, débranchée, sans télescope. HEMY v2.0 : retirez la plaque Vixen de sa bride.",
-     "La face dressée du plateau basculant sur la bride, sa fourche côté platine (celle qui tient le télescope).",
-     "Six vis, serrées en croix. Puis les deux vis M6 près du bord."
+     "**HEMY v2.1 avec moteurs, d’abord :** sans télescope, monture allumée, lisez 3,0 à 3,4 V entre les contacts 4 et 2 de sa prise ronde. Monture éteinte : mettez le fusible de 3 A et vissez la fiche ronde du câble de la base. Après, les doigts n’y passent plus. Attachez le tiroir à la monture jusqu’à l’étape 20.",
+     "Monture posée sur du mou, débranchée, sans télescope. HEMY v2.0 : retirez la plaque Vixen de sa bride. HEMY v2.0 avec la bride du kit Alimentation : lisez d’abord [ses lignes](#contrôles-avant-le-télescope), un collier se pose maintenant.",
+     "Avant le frein-filet, passez une vis M5 × 20 dans le plateau basculant : elle doit dépasser de 5,5 à 6,4 mm. Sinon, arrêtez-vous. La face dressée du plateau basculant sur la bride, sa fourche côté platine (celle qui tient le télescope).",
+     "Six vis, serrées en croix. Puis les deux vis M6 près du bord : HEMY v2.1, ou v2.0 avec la bride du kit Alimentation. HEMY v2.0 avec sa propre bride : six vis seulement, sans les deux M6."
     ]
    },
    "screws": [
@@ -2288,12 +2305,12 @@
     "paint pen"
    ],
    "check": {
-    "en": "HEMY v2.1: all eight holes line up. Only six? Turn the plate by half a turn. HEMY v2.0: pivot end toward the bottom plate of the mount.",
-    "fr": "HEMY v2.1 : les huit trous tombent en face. Six seulement ? Tournez le plateau d’un demi-tour. HEMY v2.0 : côté pivot vers la plaque inférieure de la monture."
+    "en": "HEMY v2.1, or v2.0 with the flange of the Power kit: all eight holes line up. Only six? Turn the plate by half a turn. HEMY v2.0: with RA at home, pivot end toward the bottom plate of the mount. Not so with its own flange? Refit this flange a quarter turn round: [step 17 of the v2.0 guide](../hemy-v2.0/assembly.md#step-17-fit-the-output-flange-and-the-vixen-plate). Do not correct it by turning RA.",
+    "fr": "HEMY v2.1, ou v2.0 avec la bride du kit Alimentation : les huit trous tombent en face. Six seulement ? Tournez le plateau d’un demi-tour. HEMY v2.0 : AD en position de départ, côté pivot vers la plaque inférieure de la monture. Ce n’est pas le cas avec sa propre bride ? Remontez cette bride un quart de tour plus loin : [étape 17 du guide de la v2.0](../hemy-v2.0/assembly.fr.md#etape-17). Ne corrigez pas en tournant AD."
    },
    "warn": {
-    "en": "Never longer screws. **HEMY v2.1 with motors: before this step,** put the 3 A fuse in and screw the round plug of the base cable on the mount. Later, no finger reaches it. Tie the drawer to the mount until step 20.",
-    "fr": "Jamais de vis plus longues. **HEMY v2.1 avec moteurs : avant cette étape,** mettez le fusible de 3 A et vissez la fiche ronde du câble de la base sur la monture. Après, les doigts n’y passent plus. Attachez le tiroir à la monture jusqu’à l’étape 20."
+    "en": "Never longer screws.",
+    "fr": "Jamais de vis plus longues."
    }
   },
   {
@@ -2425,15 +2442,15 @@
     "en": [
      "Somebody holds the mount until the last nut is tight.",
      "Grease holds a shim ring on each side. Lower the plate between the cheeks.",
-     "Both pivot screws through the bushes, by hand, then 8 N·m. Only then the two clamps, until the play is gone.",
-     "Bar into the fork: two cone screws, evenly, then their nuts. Paint lines.",
+     "Threadlocker first: one drop in each thread of the plate, not on the screw. The bushes must stay clean. Both pivot screws through the bushes, by hand, then 8 N·m. Only then the two clamps, until the play is gone.",
+     "Bar into the fork: two cone screws, evenly, then their nuts, as in step 9. Paint lines.",
      "Latitude scale on the south side of the bar, marks toward you: two small screws M3. With the motors, do it at 52° or less: higher, the motor is in the way."
     ],
     "fr": [
      "À deux : quelqu’un tient la monture jusqu’au dernier écrou.",
      "Une rondelle de calage de chaque côté, à la graisse. Descendez le plateau entre les joues.",
-     "Les deux vis épaulées, à la main, puis 8 N·m. Ensuite, les deux serrages, jusqu’à supprimer le jeu.",
-     "Barre dans la fourche : deux vis coniques, à tour de rôle, puis leurs écrous. Traits de peinture.",
+     "Le frein-filet d’abord : une goutte dans chaque taraudage du plateau, pas sur la vis. Les bagues doivent rester propres. Les deux vis épaulées, à la main, puis 8 N·m. Ensuite, les deux serrages, jusqu’à supprimer le jeu.",
+     "Barre dans la fourche : deux vis coniques, à tour de rôle, puis leurs écrous, comme à l’étape 9. Traits de peinture.",
      "Réglette de latitude sur le côté sud de la barre, graduations vers vous : deux petites vis M3. Avec les moteurs, faites-le à 52° ou moins : plus haut, le moteur gêne."
     ]
    },
@@ -2480,7 +2497,9 @@
     "hex 2",
     "hex 4",
     "spanner 13",
+    "torque screwdriver",
     "torque wrench",
+    "luggage scale",
     "paint pen"
    ],
    "check": {
@@ -3069,6 +3088,10 @@
   "crimping tool": {
    "en": "crimping tool",
    "fr": "pince à sertir"
+  },
+  "torque screwdriver": {
+   "en": "torque screwdriver",
+   "fr": "tournevis dynamométrique"
   }
  },
  "not_fitted": [

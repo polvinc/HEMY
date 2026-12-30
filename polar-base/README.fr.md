@@ -11,6 +11,8 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 > [!NOTE]
 > <!-- same: state -->
 > **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+>
+> **Le programme qui commande les moteurs avec la carte ERB n'est pas prêt : aujourd'hui, la base se règle à la main.** Vous pouvez acheter les moteurs et la carte plus tard.
 
 ## Ses atouts
 
@@ -57,13 +59,13 @@ Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les
 | Azimut | ± 6° |
 | Un tour de molette | altitude 44 à 49 minutes d'arc, azimut 99 |
 | Un pas entier de moteur | altitude 3,6 secondes d'arc, azimut 9,9 |
-| Jeu quand on repart en arrière | altitude 0 à 0,5 minute d'arc, azimut 11 à 20 : finissez toujours dans le même sens |
-| 1 N·m sur le télescope déplace la visée de | avec moteurs 6,3 secondes d'arc en altitude, 5,2 sur le côté ; à la main 5,8 et 4,0. Sous HEMY v2.1 (huit vis) |
+| Jeu quand on repart en arrière | altitude 0 à 0,5 minute d'arc, vis coniques et serrages réglés comme aux étapes 9 et 19 ; azimut 11 à 20 : finissez toujours dans le même sens |
+| 1 N·m sur le télescope déplace la visée de | avec moteurs 6,3 secondes d'arc en altitude, 4,9 sur le côté ; à la main 5,8 et 4,0. Sous HEMY v2.1 (huit vis) |
 | Taille à 48° | avec moteurs 134 × 185 × 159 mm, à la main 125 × 114 × 118 |
 | Pièces à faire | avec moteurs 9 en aluminium et 7 imprimées, à la main 7 et 3 |
 
 > [!WARNING]
-> **La base porte ce que porte la monture : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas passé l'essai du frein. Plus près de l'équateur, c'est [moins](use.fr.md#première-visée).
+> **La base porte ce que porte la monture : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas passé l'essai du frein. Plus près de l'équateur, c'est [moins](use.fr.md#première-visée). Centre de gravité à 20 cm au plus de la platine, mesuré comme dans l'[essai du frein de votre monture](../hemy-v2.1/use.fr.md#lessai-du-frein).
 
 ## Avec quel matériel
 

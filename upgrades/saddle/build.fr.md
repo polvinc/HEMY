@@ -21,7 +21,7 @@ Du travail d'établi, puis une demi-journée sur la monture (estimation), à deu
 8. Descendez le tiroir dans son logement, sans couvercle.
 9. Enfilez 40 mm de gaine tressée sur les deux fils 12 V, à moitié dans le tube. Ruban polyimide au bout.
 10. Marquez et coupez ces fils (tableau ci-dessous). Enfilez la gaine thermorétractable, puis soudez la XT30 **mâle**, sa moitié femelle branchée : **bout carré = +, rouge**.
-11. Adaptateur USB PCB09 : s'il est neuf, soudez ses broches sur la face marquée `H1`. `GND` doit biper avec la broche ronde au bout de l'autre face. Sinon, [réparez-le](../../hemy-v2.0/wiring.md#known-issues-of-the-boards) (en anglais). Soudez le câble USB d'après les **noms** inscrits.
+11. Adaptateur USB PCB09. Le vôtre ? Notez quel fil va à quel nom, prenez une photo, puis dessoudez l'ancien câble. Gardez l'ancienne platine avec son câble : il vous faut les deux pour revenir en arrière. S'il est neuf, soudez ses broches sur la face marquée `H1`. `GND` doit biper avec la broche ronde au bout de l'autre face. Sinon, [réparez-le](../../hemy-v2.0/wiring.md#known-issues-of-the-boards) (en anglais). Soudez le câble USB d'après les **noms** inscrits.
 12. Faites les contrôles ci-dessous, puis posez le couvercle : deux M3x25, 0,3 N·m au plus.
 
 ### Les fils
@@ -100,7 +100,7 @@ Rien de branché. +5 V et masse échangés peuvent détruire votre ordinateur.
 ### Fermer la monture
 
 28. **Débranchez l'alimentation.** Kit Alimentation : ruban devant le berceau. Adaptateur loin de la poulie, tournez DEC de −180° à +180° et retour. Déballez l'adaptateur : aucun bip entre ses pastilles et le + de la XT60.
-29. Montez l'entretoise de 11 mm sur la carte principale, à la place de la vis près du bornier DEC. Ruban polyimide sur ce moteur, côté adaptateur. Kit Alimentation : mettez F2.
+29. Montez l'entretoise de 11 mm sur la carte principale, à la place de la vis près du bornier DEC. Ruban polyimide sur ce moteur, côté adaptateur. Kit Alimentation : mettez F2 (avec la carte à fiche IN1, seulement après l'étape 30).
 30. Plaque supérieure tenue ouverte de 6 cm : attachez les câbles moteurs à l'entretoise, branchez les fils jaunes sur `P3`, la fiche sur `IN1` (kit Alimentation : câble pincé sous la vis du Teensy), l'adaptateur sur `U13` avec sa M3x6. Son trou doit tomber sur l'entretoise.
 31. Couchez le mou à plat au-dessus du moteur AD, loin de la courroie DEC et des cartes des moteurs. Fermez doucement, côté plaque latérale B d'abord : ses deux M4x6 à **0,7 N·m**, [les autres ici](../../hemy-v2.0/assembly.fr.md#les-28-vis-du-châssis). Rattachez les câbles moteurs.
 
@@ -109,8 +109,8 @@ Rien de branché. +5 V et masse échangés peuvent détruire votre ordinateur.
 *À gauche, de côté ; au centre, de dessus. Rouge : poulie DEC. Gris clair : câble trop long.*
 
 32. **Boucle USB.** Mettez le repère sous le collier du haut : **44 mm, 45 au plus,** jusqu'à la fin de la gaine. Tout le mou va dans la boucle. Serrez le collier du haut, puis celui du bas.
-33. Tournez DEC à la main de −180° à +180°, 20 fois : **plus de 2 mm** entre câble et poulie. Nouvel essai au carton : s'il coince, un fil tire, refaites son collier. Finissez en position de départ, tiroir du côté noté.
-34. [Contrôlez les câbles](../rules.fr.md#check-the-cables-before-you-close). Remettez la plaque latérale A.
+33. Tournez DEC à la main de −180° à +180°, 20 fois : **plus de 2 mm** entre câble et poulie. Nouvel essai au carton : s'il coince, un fil tire, refaites son collier. Au moins 1 mm entre le collier du haut et le bout du tube passe-câble (et le drapeau du kit Home) sur un tour complet de DEC. Sinon, plaquez mieux le câble contre le moteur ou descendez le collier du haut, puis refaites le repère. Finissez en position de départ, tiroir du côté noté.
+34. [Contrôlez les câbles](../rules.fr.md#check-the-cables-before-you-close). Remettez la plaque latérale A. Elle doit se fermer sans appuyer sur les colliers.
 35. Graissez les trous des mâchoires, pas le filetage des molettes. Remettez mâchoires, ressorts, molettes.
 36. Plaque inférieure : une bande de papier doit glisser entre elle et les fils.
 37. **Plaques d'arrêt,** pour une Losmandy seulement : une à chaque bout de l'assise basse, deux M5x16 chacune, frein-filet, 3 N·m (non calculé). Dans tous les cas, une **vis qui dépasse de 3 à 8 mm sous chaque bout de la queue d'aronde** bute sur la plaque, ou sur le bout de la platine. Sans elle, rien n'arrête le télescope.

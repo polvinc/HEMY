@@ -13,6 +13,10 @@
 - **Lisez une fois toutes les étapes.**
 - **Préparez tous les fils et toutes les cartes sur votre table,** avec la liste des [câbles](wiring.fr.md#les-câbles). Rien ne se soude dans la monture.
 - **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale à l'étape 28, dès que F2 est en place.
+- **Souder et monter les cartes** (notes en anglais) : [carte principale](../hemy-v2.0/wiring.md#fit-the-modules), [carte des fusibles](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [cartes de la platine](../upgrades/saddle/boards/README.md), [carte de liaison](boards/linkboard/README.md#solder). Les trois premières notes ont été écrites pour la v2.0 et ses kits. **Sur la v2.1 :** JP1 de la carte USB reste ouvert, queues de la carte des fusibles à 1,7 mm (étape 11), fils vers J7 en 22 AWG, module Wi-Fi sur sa nappe.
+- **Trois pièges :** la mémoire U11 a besoin de sa goutte de soudure ; un driver de moteur monté à l'envers est détruit ; le module Pololu de la carte des fusibles, monté à l'envers, ne protège rien.
+- **Carte de liaison :** soudez J1, J2, J3 et K1 seulement après l'étape 13, avec la carte principale sur sa plaque.
+- **Quatre vis S15 :** vissez un écrou, sciez à 32 mm sous la tête, limez le bout, dévissez l'écrou : il nettoie le filet.
 - **Deux nuits :** la pâte à joint repose après l'étape 17, le silicone sèche à l'étape 29.
 - **Le 12 V reste débranché,** sauf quand un essai le demande.
 
@@ -23,12 +27,12 @@
 
 | | |
 |---|---|
-| Clés | Allen de 1,5 (bout sphérique), 2 (et une courte, 16 mm au plus), 2,5 (et un embout long), 3, 5 ; clés plates 4, 5,5, 8, et une pour le bouton-poussoir |
-| Couple | un tournevis de 0,1 à 1 N·m, un autre outil de 1,8 à 4 N·m |
-| Mesure | pied à coulisse, multimètre, peson de 10 kg, carton de 0,5 mm, les deux cales imprimées HM-06 |
+| Clés | Allen de 1,5 (bout sphérique), 2 (et une courte, 16 mm au plus), 2,5 (et un embout long), 3, 4, 5 ; Torx T10 et T20, aussi en embouts pour les outils dynamométriques ; clés plates 4, 5, 5,5, 8, et une pour le bouton-poussoir ; tournevis cruciforme et petit tournevis plat |
+| Couple | un tournevis de 0,1 à 1 N·m, un autre outil de 1,5 à 4 N·m |
+| Mesure | pied à coulisse de 200 mm, multimètre, peson de 10 kg, carton de 0,5 mm, les deux cales imprimées HM-06 |
 | Fils | fer à souder, pince à sertir pour contacts JST, air chaud, alimentation de labo à courant limité |
-| Main | pince fine, pince, taraud M3, lime douce, lampe ; une clé à sangle pour le contrepoids |
-| Consommables | frein-filet moyen, colle cyanoacrylate épaisse, pâte à joint qui ne durcit pas, silicone neutre, graisse silicone, cordon de mousse, vernis pour cartes, gaine thermo, gaine tressée, ruban polyimide, ruban blanc et jaune, colliers |
+| Outillage à main | brucelles, pince, taraud M3, lime douce, scie à métaux, lampe, feutre peinture, cure-dent ; une clé à sangle pour le contrepoids |
+| Consommables | frein-filet moyen, colle Loctite 401 (cyanoacrylate : une toute petite goutte à l'extérieur de l'écrou, au cure-dent), pâte à joint qui ne durcit pas, silicone neutre, graisse silicone, cordon de mousse, vernis pour cartes, gaine thermo, gaine tressée, ruban polyimide, ruban d'aluminium, ruban blanc et jaune, colliers |
 
 « À la main » dans une étape : aucun couple n'a été calculé pour cette vis. Serrez comme pour une petite pièce en aluminium, sans forcer. **Pas de frein-filet sur le plastique :** il peut le fissurer.
 
@@ -49,13 +53,13 @@
 1. Retirez les trois vis sans tête de l’arbre creux.
 2. Mettez les trois M3x4 par l’intérieur, le bout à fleur de l’arbre.
 3. Poussez la poulie à fond, ses repères face aux vis. Quatre tours complets par vis.
-4. Tournez la poulie : 100 ou 101 tours pour un tour de la sortie ? Notez-le pour le firmware.
+4. Faites un repère sur la poulie, un sur la couronne de sortie, un sur le corps. Comptez les tours de poulie pour un tour exact de la couronne : 100 ou 101 ? Notez-le. 101 est probable, d’après les notes de l’auteur : deux valeurs changent alors à l’étape 28, voir les [réglages](../firmware/settings.md#options-of-your-mount) (en anglais).
 
 *Vis : 3 × vis sans tête M3x4, bout plat : quatre tours.*
 
 *Outils : clé Allen 1,5 à bout sphérique, pied à coulisse.*
 
-**Vérifiez :** Les dents tournent rond à 0,2 mm près. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,8 : arrêtez, demandez-nous.
+**Vérifiez :** Les dents tournent rond à 0,2 mm près ; visez 0,1. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,8 : arrêtez, demandez-nous.
 
 > [!WARNING]
 > Ne touchez jamais aux quatre vis noyées de la couronne de sortie : elles tiennent le réducteur fermé.
@@ -79,7 +83,7 @@
 
 *Vis : 7 × M3x30 tête bombée : à la main, pâte à joint sous la tête ; 2 × M6x8 tête bombée : à la main, jusqu’à presser le caoutchouc de la rondelle.*
 
-*Outils : clé Allen 2, clé plate 5,5.*
+*Outils : clé Allen 2, clé Allen 4, clé plate 5,5.*
 
 **Vérifiez :** Les trois trous vides : milieu du bord arrière et les deux suivants vers +Y. Le support moteur prend la place des deux vis du corps à l’étape 7.
 
@@ -94,7 +98,7 @@
 |---|---|---|---|
 | **1** | Frein SWB-003 | C15 | 1 |
 | **2** | Vis à tête cylindrique M2x10 | S04 | 3 |
-| **3** | Câble du frein, 2 fils jaunes |  | 1 |
+| **3** | Câble du frein, 2 fils jaunes, prise volante |  | 1 |
 
 1. Ouvrez le frein : trois vis cruciformes, très serrées. Gardez-le à plat, les ressorts restent dans leurs trous.
 2. Remplacez les trois vis M2 prisonnières par des M2x10. Refermez.
@@ -117,7 +121,7 @@
 | **2** | Rondelle M2 | S01 | 3 |
 | **3** | Écrou bas M2 | S09 | 3 |
 | **4** | Roulement 625ZZ | C05 | 1 |
-| **5** | Axe du frein, 5 x 40 | C08 | 1 |
+| **5** | Axe du frein Ø5 x 40 | C08 | 1 |
 | **6** | Rondelle M5 | S03 | 2 |
 | **7** | Poulie GT2, 16 dents | C01 | 1 |
 
@@ -130,7 +134,7 @@
 
 *Outils : lime ou meule, pied à coulisse, clé plate 4, clé Allen 1,5.*
 
-**Vérifiez :** À la main, la poulie résiste : sans courant, le frein est fermé.
+**Vérifiez :** Tournez l’arbre à la main : il résiste, sans courant le frein est fermé. La poulie reste libre dessus jusqu’à l’étape 5.
 
 ### 5. Frein : support du bas sur le réducteur
 
@@ -162,7 +166,7 @@
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Moteur AD 17HM15-0904S | C07 | 1 |
-| **2** | Câble du moteur AD, 4 fils |  | 1 |
+| **2** | Câble du moteur AD, 4 fils, prise volante |  | 1 |
 | **3** | Poulie du moteur AD, 20 dents | C02 | 1 |
 | **4** | Entretoise M3x21 | C11 | 3 |
 | **5** | Courroie GT2 AD, 200 mm | C04 | 1 |
@@ -173,7 +177,7 @@
 
 1. Poulie sur l’arbre, à 2,5 mm du moteur, dents vers le bout de l’arbre.
 2. Tournez le moteur : câble du côté du trou rond et de la lumière courte.
-3. Trois entretoises : le coin de la grande découpe reste libre. La courroie sort par là.
+3. Trois entretoises : le coin de la grande découpe reste libre. La courroie sort par là. Chaque entretoise doit toucher le moteur. Si elle s’arrête avant, raccourcissez son filetage à 4 mm, ne forcez pas.
 4. Vis coupée et rondelle dans la lumière courte maintenant, puis le support.
 
 *Vis : 3 × M3x12 tête bombée : à la main.*
@@ -204,6 +208,8 @@
 *Outils : clé Allen 2 à bras court, clé Allen 2,5, clé Allen 1,5, deux colliers 3,6 x 290.*
 
 **Vérifiez :** Tenez la poulie du moteur et tournez la grande : aucune dent ne saute. Rien ne frotte sur un tour complet.
+
+**Tension de la courroie.** Bonne : elle ne pend pas, aucune dent ne saute, et elle n’est pas plus tendue que cela. Elle pend ou saute : desserrez le moteur, écartez-le, resserrez. Elle siffle, ou la poulie tourne dur : trop tendue, revenez un peu en arrière. Aucune valeur n’a encore été mesurée.
 
 > [!WARNING]
 > Cette courroie porte le frein. Après toute intervention dessus, refaites l’étape 33.
@@ -251,7 +257,7 @@
 | **7** | Poulie du moteur DEC, 20 dents | C02 | 1 |
 | **8** | Entretoise M3x21 | C11 | 3 |
 | **9** | Moteur DEC 17HM15-0904S | C07 | 1 |
-| **10** | Câble du moteur DEC, 4 fils |  | 1 |
+| **10** | Câble du moteur DEC, 4 fils, prise volante |  | 1 |
 
 1. Moteur préparé comme à l’étape 6, vis coupée comprise, courroie de 166 mm. Son câble part vers le moteur AD.
 2. Courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la vis coupée dans la plaque : sans serrer.
@@ -262,7 +268,7 @@
 
 *Outils : clé Allen 2 à bras court, clé Allen 1,5.*
 
-**Vérifiez :** La courroie reste centrée sur les deux poulies pendant quelques tours.
+**Vérifiez :** La courroie reste centrée sur les deux poulies pendant quelques tours. Tension comme à l’étape 7.
 
 ### 10. Capteur home DEC
 
@@ -283,7 +289,7 @@
 2. Carte sur son support, tout doucement. Branchez son fil, repéré DEC, à plat sur le bras, sous un ruban.
 3. Support par le côté opposé au moteur, sur l’entretoise voisine du trou rond. Barrette le long du moteur, puis contre l’entretoise. Deux M2x10.
 
-*Vis : 2 × M2x5 : deux doigts ; 4 × écrou M2, collé dans les barrettes HM-05 (deux pour AD, étape 25) : cyanoacrylate épaisse, jamais dans le filet ; 2 × M2x10, dans les écrous collés : sans serrer jusqu’à l’étape 25.*
+*Vis : 2 × M2x5 : deux doigts ; 4 × écrou M2, collé dans les barrettes HM-05 (deux pour AD, étape 25) : Loctite 401, une toute petite goutte à l’extérieur de l’écrou, au cure-dent, jamais dans le filet ; 2 × M2x10, dans les écrous collés : sans serrer jusqu’à l’étape 25.*
 
 *Outils : clé Allen 1,5, pince.*
 
@@ -299,7 +305,7 @@
 |---|---|---|---|
 | **1** | Berceau de la carte des fusibles | SB-17 | 1 |
 | **2** | Écrou carré M3 |  | 2 |
-| **3** | Carte des fusibles |  | 1 |
+| **3** | Carte des fusibles (F1, F2) |  | 1 |
 | **4** | Vis à tête bombée M3x4 |  | 2 |
 | **5** | Fils de la carte des fusibles |  | 1 |
 | **6** | Connecteur INPUT, MR30 |  | 1 |
@@ -335,6 +341,8 @@
 | **8** | Bouton poussoir E-Switch PVA6L |  | 1 |
 | **9** | Fils du bouton poussoir |  | 1 |
 
+L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserait à travers les joints.
+
 1. Vissez l’évent à la main, avec son joint.
 2. Prise d’antenne par l’intérieur. Dehors : joint torique dans son cône, rondelle plate, écrou. Puis l’antenne, vers le haut.
 3. Bouton par l’extérieur, écrou dedans. Ses trois fils sont déjà soudés et finissent dans la prise noire.
@@ -356,16 +364,16 @@
 | **3** | Bride du module Wi-Fi | SB-29 | 1 |
 | **4** | Vis à tête bombée M3x8 |  | 2 |
 | **5** | Nappe du module Wi-Fi, 6 fils |  | 1 |
-| **6** | Carte principale PCB01 |  | 1 |
+| **6** | Carte principale PCB01 sans le module Wi-Fi |  | 1 |
 | **7** | Entretoise M3x11 | C23 | 2 |
 | **8** | Vis M3x5 |  | 1 |
-| **9** | Câble du moteur AD, 4 fils |  | 1 |
-| **10** | Câble du moteur DEC, 4 fils |  | 1 |
-| **11** | Câble du frein, 2 fils jaunes |  | 1 |
+| **9** | Câble du moteur AD, 4 fils, prise volante |  | 1 |
+| **10** | Câble du moteur DEC, 4 fils, prise volante |  | 1 |
+| **11** | Câble du frein, 2 fils jaunes, prise volante |  | 1 |
 
 1. Module dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.
 2. Vissez les fils courts dans MOT1, MOT2 et P3 maintenant : après, aucun tournevis n’y passe.
-3. Carte sur ses plots : deux entretoises en haut, une M3x5 en bas. Nappe sous son bord, puis dans H2.
+3. Carte sur ses plots : deux entretoises en haut. Appuyez sur le Teensy : la M3x5 du bas le tient, avec la carte. Nappe sous le bord de la carte, puis dans H2.
 
 *Vis : 2 × M3x8 tête bombée : à la main, sans forcer, à sec ; 2 × entretoise C23, M3x11 : à la main, à sec ; 1 × M3x5 tête bombée : 0,5 N·m, à sec.*
 
@@ -386,7 +394,7 @@
 | **5** | Antenne GPS | C17 | 1 |
 | **6** | Cordon de C17, déjà dessus |  | 1 |
 | **7** | Support de l'antenne GPS | B03 | 1 |
-| **8** | Vis M3x10 |  | 1 |
+| **8** | Vis à tête bombée M3x6, support B03 | S17 | 1 |
 | **9** | Feuille isolante |  | 1 |
 | **10** | Joint torique 38 x 2 |  | 1 |
 | **11** | Fenêtre du GPS | SB-09 | 1 |
@@ -394,13 +402,13 @@
 | **13** | Vis M3x8 |  | 4 |
 
 1. Poignée : deux M4x12 par l’intérieur, une rondelle d’étanchéité sous chaque tête.
-2. Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x10 avant seulement, celle de l’arrière attend la carte de liaison.
+2. Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x6 avant seulement, sans rondelle ; celle de l’arrière attend la carte de liaison. Essayez d’abord la vis à la main : si elle bute trop tôt, avant que sa tête serre le support, ajoutez une rondelle S02.
 3. Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x8 avec rondelle, en croix, jusqu’au contact.
 4. Collez la feuille isolante sous le support.
 
-*Vis : 2 × M4x12 tête basse : 1,5 N·m, à sec ; 1 × M3x10, support B03, avant : 0,25 N·m, à sec ; 4 × M3x8 avec rondelle, fenêtre : 0,25 N·m, à sec.*
+*Vis : 2 × M4x12 tête basse : 1,5 N·m, à sec ; 1 × M3x6 tête bombée, support B03, avant : 0,25 N·m, à sec ; 4 × M3x8 avec rondelle, fenêtre : 0,25 N·m, à sec.*
 
-*Outils : clé Allen 2, clé Allen 2,5.*
+*Outils : clé Allen 2, Torx T20.*
 
 ### 15. Réunir les deux plaques, carte de liaison, premier essai
 
@@ -412,18 +420,18 @@
 | **1** | Vis M4x10 |  | 3 |
 | **2** | Carte de liaison |  | 1 |
 | **3** | Vis à tête bombée M3x6 | S17 | 2 |
-| **4** | Vis M3x10 |  | 1 |
+| **4** | Vis à tête bombée M3x6, support B03 | S17 | 1 |
 
 1. Film de pâte à joint non durcissante. Trois M4x10, aux doigts.
 2. Prise GPS sur JP1, fil vers le bas.
-3. Carte de liaison par le dessous, puis enfoncée bien à plat jusqu’aux entretoises. Deux M3x6, puis M3x10 arrière du support B03. Prise noire dans J6.
+3. Carte de liaison finie et [essayée](boards/linkboard/README.md#test) (en anglais). Amenez-la par le dessous, puis enfoncez-la bien à plat jusqu’aux entretoises. Deux M3x6, puis la M3x6 arrière du support B03, sans rondelle, essayée à la main comme à l’étape 14. Prise noire dans J6.
 4. Essai : 12 V limités à 0,5 A sur J7, contact 2 = +. Bouton enfoncé : son voyant s’allume.
 
-*Vis : 3 × M4x10 tête basse : aux doigts pour l’instant, pâte à joint ; 2 × M3x6 tête bombée : à la main, à sec ; 1 × M3x10, support B03, arrière : 0,25 N·m, à sec.*
+*Vis : 3 × M4x10 tête basse : aux doigts pour l’instant, pâte à joint ; 2 × M3x6 tête bombée : à la main, à sec ; 1 × M3x6 tête bombée, support B03, arrière : 0,25 N·m, à sec.*
 
-*Outils : clé Allen 2, clé Allen 2,5, alimentation de labo, multimètre.*
+*Outils : clé Allen 2, Torx T20, alimentation de labo, multimètre.*
 
-**Vérifiez :** 5 V entre les contacts 1 et 2 de J8, et de J9. Débranchez ensuite l’alimentation.
+**Vérifiez :** 5 V entre les contacts 1 et 2 de J8, et de J9. 3,0 à 3,4 V entre le contact 2 de J5 et la masse (contact 1 de J8). Hors de 3,0 à 3,4 V : ne branchez pas la Polar Base. Débranchez ensuite l’alimentation.
 
 > [!WARNING]
 > Ne branchez ni ne débranchez jamais un moteur sous tension.
@@ -446,7 +454,7 @@
 
 *Vis : 4 × M4x10 tête basse : aux doigts pour l’instant, pâte à joint.*
 
-*Outils : clé Allen 2,5.*
+*Outils : Torx T20.*
 
 **Vérifiez :** Le frein ne touche pas le moteur DEC. Son fil sort du côté +Y.
 
@@ -466,7 +474,7 @@
 
 *Vis : 6 × M4x10 tête basse : 1,8 N·m, les 13, pâte à joint.*
 
-*Outils : clé Allen 2,5, tournevis dynamométrique, pied à coulisse 200 mm.*
+*Outils : Torx T20, tournevis dynamométrique, pied à coulisse 200 mm.*
 
 **Vérifiez :** Toutes les prises pendent librement par les deux ouvertures : moteurs et capteur DEC côté -Y, frein côté +Y.
 
@@ -487,6 +495,8 @@
 | **4** | Couronne de la bride | SB-30 | 1 |
 | **5** | Joint V-ring V-80A AD |  | 1 |
 
+Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe en face, et arrête la pluie.
+
 1. Vernissez le pied du tube et laissez sécher. Film de pâte à joint dessous.
 2. Tube dans le logement : une seule position possible. Six M3x6 fraisées, même jeu tout autour.
 3. Taraudez à la main les cinq trous de la couronne SB-30 en M3. Posez-la sur l’épaulement du métal.
@@ -494,7 +504,7 @@
 
 *Vis : 6 × M3x6 tête fraisée : 0,3 N·m, à sec.*
 
-*Outils : clé Allen 2, taraud M3.*
+*Outils : Torx T10, taraud M3.*
 
 ### 19. Boîtier des prises : entrée 12 V, connecteur de la Polar Base
 
@@ -525,7 +535,7 @@
 **Vérifiez :** Sans le fusible de 3 A : aucun bip entre + et -, ni entre le métal nu et l’un des deux.
 
 > [!WARNING]
-> Rien d’imprimé ne doit dépasser sous le pied en métal : contrôlez à la règle.
+> Rien d’imprimé ne doit dépasser sous le pied en métal : contrôlez à la règle. Si cela dépasse, limez SB-13, jamais le métal.
 
 ### 20. Bride sur le réducteur AD
 
@@ -545,7 +555,7 @@
 
 *Vis : 4 × M3x6 tête fraisée : à la main, sans forcer, à sec ; 12 × M3x30 tête cylindrique, classe 12.9 : 1,8 N·m, frein-filet moyen, pâte à joint sous la tête.*
 
-*Outils : clé Allen 2, clé Allen 2,5, embout long, tournevis dynamométrique, bande de carton de 0,5 mm.*
+*Outils : Torx T10, clé Allen 2,5, embout long, tournevis dynamométrique, bande de carton de 0,5 mm.*
 
 **Vérifiez :** Essai au carton : une bande de carton de 0,5 mm passe tout autour, entre le tube et la grande poulie, dans quatre positions. Sinon, ne faites pas tourner le moteur.
 
@@ -571,7 +581,7 @@
 
 *Vis : 4 × M3x6 tête fraisée : à la main, sans forcer, à sec ; 12 × M3x25 tête cylindrique, classe 12.9 : 1,8 N·m, frein-filet moyen, pâte à joint sous la tête.*
 
-*Outils : clé Allen 2, clé Allen 2,5, tournevis dynamométrique.*
+*Outils : Torx T10, clé Allen 2,5, tournevis dynamométrique.*
 
 **Vérifiez :** Tournée à la main par la grande poulie, DEC avance sans à-coup.
 
@@ -638,9 +648,10 @@
 | **1** | Drapeau AD | HM-01 | 1 |
 | **2** | Drapeau DEC | HM-02 | 1 |
 
-1. Tournez chaque grande poulie d’environ 14 tours : l’axe tourne de 50°, et les drapeaux passent à côté des capteurs.
-2. Bon sens : l’ouverture de la XT60 et le haut de la rainure de la platine partent vers la porte -Y.
-3. Enfilez chaque drapeau sur les fils et emboîtez-le sur son tube, languette dans l’encoche.
+1. Ruban d’aluminium sur une face du demi-disque de chaque drapeau, jusqu’aux bords : le nylon seul peut laisser passer l’infrarouge.
+2. Tournez chaque grande poulie d’environ 14 tours : l’axe tourne de 50°, et les drapeaux passent à côté des capteurs. AD résiste : son frein glisse.
+3. Bon sens : l’ouverture de la XT60 et le haut de la rainure de la platine partent vers la porte -Y.
+4. Enfilez chaque drapeau sur les fils et emboîtez-le sur son tube, languette dans l’encoche.
 
 *Outils : bâtonnet de bois.*
 
@@ -726,18 +737,20 @@
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Fiche XT60 du câble |  | 1 |
-| **2** | Câble d'alimentation 12 V |  | 1 |
+| **2** | Câble d'alimentation 12 V, les 13 premiers cm |  | 1 |
 | **3** | Fusible F2, 5 A (monture) |  | 1 |
 | **4** | Fusible F1, 10 A (platine) |  | 1 |
 
-1. Tournez les deux axes à la main, toute la course : aucun fil ne touche courroie ni drapeau.
-2. Sans fusibles, 13 V limités à 0,5 A sur la XT60. Débranchez avant de poser un fusible.
+1. Alimentation débranchée. Tournez chaque axe par sa **grande poulie** : AD 29 tours de chaque côté de la position home, DEC 25, jamais plus. AD résiste : son frein glisse, c’est normal. Aucun fil ne touche courroie ni drapeau. Ramenez ensuite les deux en position home.
+2. D’abord les [contrôles au multimètre](wiring.fr.md#contrôles-au-multimètre). Puis, sans fusibles, 13 V limités à 0,5 A sur la XT60 : moins de 5 mA. Débranchez avant de poser un fusible.
 3. F2 (5 A), bouton : la carte démarre. Chargez maintenant son [programme](../firmware/README.fr.md), câble USB sur la platine. F1 (10 A) : contrôlez + et - aux prises de la platine.
-4. Limite à 5 A. Page web : essayez les moteurs.
+4. Limite à 5 A. [Page web](../firmware/README.fr.md#la-page-web) : envoyez la date, l’heure et le lieu, touchez **La monture est au départ** (Home (Reset)), lancez le suivi. Avant cela, rien ne bouge.
+5. Bougez chaque axe lentement, l’un après l’autre. Bon sens ? [Comment le voir](../firmware/settings.md#home-position-and-direction-of-the-axes) (en anglais). Mauvais sens : `AXIS1_REVERSE` (AD) ou `AXIS2_REVERSE` (DEC) sur `ON`, puis chargez de nouveau le programme. Faites-le avant le premier **Chercher le départ** (Find Home).
+6. Tournez chaque axe d’environ 20° de chaque côté de la position home, et [envoyez](../firmware/settings.md#send-a-command) `:hD#` à chaque fois.
 
 *Outils : alimentation de labo, multimètre.*
 
-**Vérifiez :** On entend le frein s’ouvrir avant que AD ne bouge. Chaque capteur home répond pour son axe.
+**Vérifiez :** On entend le frein s’ouvrir avant que AD ne bouge. La réponse à `:hD#` a deux chiffres, AD d’abord : seul change le chiffre de l’axe qui passe par la position home.
 
 > [!WARNING]
 > De 11 à 15 V seulement, + du côté carré. Le câble d’alimentation a son propre fusible de 15 A près de la batterie : jamais sans lui.
@@ -779,6 +792,8 @@
 | **5** | Porte, côté +Y | SB-05 | 1 |
 | **6** | Vis à tête fraisée M3x8 |  | 16 |
 
+Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfoncez-le de nouveau.
+
 1. Regardez dedans à la lampe : ni outil, ni bout de collier coupé, ni fil près d’une courroie.
 2. Graissez les joints toriques et enfoncez-les dans leur gorge : commencez par les quatre coins.
 3. Portes sur métal propre et sec. Seize M3x8 chacune, en croix, en deux passes.
@@ -786,7 +801,7 @@
 
 *Vis : 32 × M3x8 tête fraisée, A2-70 : 0,8 N·m, une trace de graisse.*
 
-*Outils : clé Allen 2, tournevis dynamométrique, graisse silicone.*
+*Outils : Torx T10, tournevis dynamométrique, graisse silicone.*
 
 > [!WARNING]
 > Jamais de télescope avec une porte ôtée ou desserrée : les portes portent la charge.
@@ -803,7 +818,7 @@
 | **4** | Fusible MINI 3 A |  | 1 |
 | **5** | Fiche GX12-4 |  | 1 |
 
-1. Tête avec une mâchoire Vixen : plaque Vixen, quatre M5x12, chacune sur sa petite rondelle 9 x 1.
+1. Tête avec une mâchoire Vixen : plaque Vixen, quatre M5x12, chacune sur sa petite rondelle 9 x 1. Avant le frein-filet, passez une vis avec sa rondelle dans la plaque : elle doit dépasser de 5,5 à 6,4 mm.
 2. Polar Base : pas de plaque Vixen. D’abord le fusible de 3 A, puis vissez la prise ronde, alimentation coupée. Suivez ensuite le guide de la base.
 3. Descendez le câble d’alimentation le long du pied. Un collier par les deux trous de la couronne SB-30 reprend l’effort.
 
@@ -812,6 +827,8 @@
 *Outils : clé Allen 3, clé dynamométrique, collier 3,6.*
 
 **Vérifiez :** Tenez la plaque et tirez sur la monture : aucun jeu.
+
+**Tête Vixen :** au-dessus de 10 kg de télescope, sa mâchoire peut être le point faible ; personne ne l’a calculée. Serrez-la fermement, et tirez sur la monture à la main avant de monter le télescope. Trépied large et lourd.
 
 > [!WARNING]
 > Sans ces rondelles, les vis butent au fond du taraudage et ne serrent rien. Sans la base : bouchon sur la prise ronde, fusible de 3 A dehors.
@@ -822,13 +839,13 @@
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **1** | Ressort 8 x 25 | C22 | 2 |
+| **1** | Ressort Ø8 x 25 | C22 | 2 |
 | **2** | Mâchoire de la platine | A10 | 2 |
 | **3** | Molette de serrage M6 | C20 | 2 |
 | **4** | Butée | SD-02 | 2 |
 | **5** | Vis à tête fraisée M5x16 |  | 4 |
 
-1. Ressort, mâchoire, molette : mors vers la rainure.
+1. Rondelle en laiton S22 (pas dessinée) sur la vis de la molette, puis la mâchoire, puis le ressort. Mors vers la rainure.
 2. Vissez les molettes à la main, jamais à l’outil.
 3. Barre Losmandy seulement : les deux butées, quatre M5x16.
 
@@ -847,7 +864,7 @@
 
 *Outils : peson 10 kg, queue d’aronde rigide.*
 
-**Vérifiez :** Tient 67 N (6,8 kg) : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris. Tient 87 N : jusqu’à 13 kg à 48°, seulement si leur centre de gravité est à 15 cm ou moins de la platine. Glisse avant 67 N : pas de télescope, contrôlez le moyeu, les vis sans tête et la courroie.
+**Vérifiez :** Tient 67 N (6,8 kg) : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris, **leur centre de gravité à 20 cm au plus de la platine.** Tient 87 N : jusqu’à 13 kg à 48°, seulement si leur centre de gravité est à 15 cm ou moins de la platine. Glisse avant 67 N : pas de télescope, contrôlez le moyeu, les vis sans tête et la courroie. Distance et autres latitudes : page [Utiliser](use.fr.md#lessai-du-frein).
 
 > [!WARNING]
 > DEC n’a pas de frein : équilibrez le télescope, et tenez-le quand vous allumez et éteignez.
@@ -860,8 +877,8 @@
 |---|---|---|---|
 | **1** | Support du contrepoids | SB-28 | 1 |
 | **2** | Vis à tête cylindrique M6x16 |  | 4 |
-| **3** | Barre de contrepoids, 20 |  | 1 |
-| **4** | Bague d'arrêt, 20 |  | 2 |
+| **3** | Barre de contrepoids Ø20 |  | 1 |
+| **4** | Bague d'arrêt Ø20 |  | 2 |
 | **5** | Contrepoids, 5 kg au plus |  | 1 |
 
 1. Seulement si votre télescope en demande un. Monture fixée à un établi : support SB-28, quatre M6x16.

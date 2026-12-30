@@ -78,7 +78,7 @@ En français et en anglais. Deux autres onglets : **Réglages**, et **Aligner** 
 
 7. Allumez le 12 V : l'USB seul n'alimente pas la carte. Branchez un seul câble USB : sur la platine si elle a une prise USB, sinon sur la carte principale.
 8. Dans **Tools > Port**, choisissez le Teensy. Cliquez sur **Upload**, la flèche : plusieurs minutes la première fois.
-9. Ouvrez **Tools > Serial Monitor**, choisissez **No Line Ending** et 9600 bauds, envoyez `:GVP#`. La monture répond `On-Step#` : ça marche. Reprenez votre guide : [v2.1](../hemy-v2.1/build.fr.md), [v2.0](../hemy-v2.0/assembly.fr.md).
+9. Ouvrez **Tools > Serial Monitor**, choisissez **No Line Ending** et 9600 bauds, envoyez `:GVP#`. La monture répond `On-Step#` : ça marche. Reprenez votre guide : [v2.1](../hemy-v2.1/build.fr.md), [v2.0](../hemy-v2.0/assembly.fr.md#etape-15).
 
 ### Module Wi-Fi
 

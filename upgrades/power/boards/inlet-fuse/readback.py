@@ -156,8 +156,8 @@ Positions in mm, seen from the parts side: u to the right, v up, from the lower 
 # ---------------------------------------------------------------- parts list, reference column checked against the board
 BOM = [
  ('PCB1', 'Inlet fuse board 16 x 13.5 x 1.6 mm, 2 layers, 2 oz (70 um) copper', 'inlet-gerbers.zip', 1, '', 'Order 2 oz copper explicitly. Copper round the two wire holes: 0.30 mm on the edge side'),
- ('F3 (holder)', 'MINI blade fuse holder, vertical, 30 A, blue', 'Keystone 3568-15', 1, 'C3205432', 'The black 3568 is the same part. Buy it first and try it on a 1:1 print of the board'),
- ('F3', 'MINI blade fuse 15 A 32 V, blue', 'Littelfuse 0297015 (MINI 297)', 1, 'C178941', 'Plus two spares. Never a higher value'),
+ ('F3 (holder)', 'MINI blade fuse holder, vertical, 30 A, black', 'Keystone 3568', 1, 'C5249699', 'The blue 3568-15 is the same part. Buy it first and try it on a 1:1 print of the board'),
+ ('F3', 'MINI blade fuse 15 A 58 V, blue', 'Littelfuse 0997015.WXN (MINI 997)', 1, 'C207027', 'Plus two spares. Never a higher value'),
  ('W1 W2', 'Silicone wire 16 AWG tinned copper, 3.0 mm outside, red', 'generic', 1, '', 'W1 from the + of the XT60, as short as possible; W2 to the RA tube')]
 refs = set(F); named = {w for r in BOM for w in r[0].replace('(', ' ').replace(')', ' ').split()}
 assert refs <= named, refs - named

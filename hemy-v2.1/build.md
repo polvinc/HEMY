@@ -13,6 +13,10 @@
 - **Read all the steps once.**
 - **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
 - **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board in step 28, as soon as F2 is in.
+- **How to solder and fit:** [main board](../hemy-v2.0/wiring.md#fit-the-modules), [fuse board](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [boards of the saddle](../upgrades/saddle/boards/README.md), [link board](boards/linkboard/README.md#solder). The first three notes were written for v2.0 and its kits. **On v2.1:** JP1 of the USB board stays open, tails of the fuse board 1.7 mm (step 11), wires to J7 22 AWG, Wi-Fi module on its ribbon.
+- **Three traps:** the memory U11 needs its drop of solder; a motor driver turned round is destroyed; the Pololu module of the fuse board, turned round, protects nothing.
+- **Link board:** solder J1, J2, J3 and K1 only after step 13, with the main board on its plate.
+- **Four screws S15:** screw a nut on, saw to 32 mm under the head, file the end, unscrew the nut: it cleans the thread.
 - **Two nights:** the sealant rests after step 17, the silicone dries in step 29.
 - **The 12 V stays unplugged,** except where a test asks for it.
 
@@ -23,12 +27,12 @@
 
 | | |
 |---|---|
-| Keys | hex 1.5 (ball end), 2 (and a short one, 16 mm at most), 2.5 (and a long bit), 3, 5; spanners 4, 5.5, 8, and one for the push button |
-| Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.8 to 4 N·m |
-| Measure | caliper, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
+| Keys | hex 1.5 (ball end), 2 (and a short one, 16 mm at most), 2.5 (and a long bit), 3, 4, 5; Torx T10 and T20, also as bits for the torque tools; spanners 4, 5, 5.5, 8, and one for the push button; Phillips and small flat screwdrivers |
+| Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.5 to 4 N·m |
+| Measure | caliper of 200 mm, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
 | Wires | soldering iron, crimping tool for JST contacts, hot air, bench supply with a current limit |
-| Hands | tweezers, pliers, M3 tap, fine file, lamp; a strap wrench for the counterweight |
-| Consumables | medium threadlocker, thick cyanoacrylate, sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, white and yellow tape, cable ties |
+| Hands | tweezers, pliers, M3 tap, fine file, metal saw, lamp, paint pen, toothpick; a strap wrench for the counterweight |
+| Consumables | medium threadlocker, glue Loctite 401 (cyanoacrylate: one tiny drop on the outside of the nut, with a toothpick), sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, aluminium tape, white and yellow tape, cable ties |
 
 "By hand" in a step: no torque was calculated for this screw. Tighten it as for a small aluminium part, without force. **No threadlocker on plastic:** it can crack it.
 
@@ -49,13 +53,13 @@
 1. Take the three set screws out of the hollow shaft.
 2. Put the three M3x4 in from inside, tips level with the outside of the shaft.
 3. Push the pulley down to its stop, marks over the screws. Four full turns each.
-4. Turn the pulley: 100 or 101 turns for one turn of the output? Write it down for the firmware.
+4. Mark the pulley, the output ring and the body. Count the turns of the pulley for one exact turn of the ring: 100 or 101? Write it down. 101 is likely, by the author's notes: two values then change in step 28, see the [settings](../firmware/settings.md#options-of-your-mount).
 
 *Screws: 3 × M3x4 set screw, flat point: four turns.*
 
 *Tools: hex 1.5, ball end, caliper.*
 
-**Check:** The teeth run true within 0.2 mm. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.8: stop, ask us.
+**Check:** The teeth run true within 0.2 mm; aim for 0.1. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.8: stop, ask us.
 
 > [!WARNING]
 > Never touch the four recessed screws of the output ring: they hold the reducer closed.
@@ -79,7 +83,7 @@
 
 *Screws: 7 × M3x30 button head: by hand, sealant under the head; 2 × M6x8 button head: by hand, until the rubber of the washer is pressed.*
 
-*Tools: hex 2, spanner 5.5.*
+*Tools: hex 2, hex 4, spanner 5.5.*
 
 **Check:** The three empty holes: middle of the rear edge and the next two toward +Y. The motor support takes the place of the two body screws in step 7.
 
@@ -130,7 +134,7 @@
 
 *Tools: file or grinder, caliper, spanner 4, hex 1.5.*
 
-**Check:** Turned by hand, the pulley resists: without power the brake is closed.
+**Check:** Turn the shaft by hand: it resists, without power the brake is closed. The pulley stays loose on it until step 5.
 
 ### 5. Brake: lower support on the reducer
 
@@ -173,7 +177,7 @@
 
 1. Pulley on the shaft, 2.5 mm from the motor, teeth toward the end of the shaft.
 2. Turn the motor: cable on the side of the round hole and the short slot.
-3. Three spacers: the corner at the large cut-out stays free. The belt leaves by it.
+3. Three spacers: the corner at the large cut-out stays free. The belt leaves by it. Each spacer must touch the motor. If it stops before, shorten its thread to 4 mm, do not force it.
 4. Cut screw and washer in the short slot now, then the support.
 
 *Screws: 3 × M3x12 button head: by hand.*
@@ -204,6 +208,8 @@
 *Tools: hex 2, short arm, hex 2.5, hex 1.5, two ties 3.6 x 290.*
 
 **Check:** Hold the motor pulley and turn the large one: no tooth jumps. Nothing rubs over a full turn.
+
+**Belt tension.** Good: no sag, no tooth jumps, and the belt is no tighter than that. It sags or jumps: loosen the motor, swing it out, tighten. It rings, or the pulley turns hard: too tight, swing the motor back a little. No figure has been measured yet.
 
 > [!WARNING]
 > This belt carries the brake. After any work on it, do step 33 again.
@@ -262,7 +268,7 @@
 
 *Tools: hex 2, short arm, hex 1.5.*
 
-**Check:** The belt stays centred on both pulleys over a few turns.
+**Check:** The belt stays centred on both pulleys over a few turns. Tension as in step 7.
 
 ### 10. Home sensor of DEC
 
@@ -283,7 +289,7 @@
 2. Board on its bracket, gently. Plug in its lead, marked DEC, tape it flat to the arm.
 3. Bracket from the side away from the motor, onto the spacer beside the round hole. Bar down along the motor, then against it. Two M2x10.
 
-*Screws: 2 × M2x5: two fingers; 4 × M2 nut, glued in the bars HM-05 (two for RA, step 25): thick cyanoacrylate, none in the thread; 2 × M2x10, into the glued nuts: loose until step 25.*
+*Screws: 2 × M2x5: two fingers; 4 × M2 nut, glued in the bars HM-05 (two for RA, step 25): Loctite 401, one tiny drop on the outside of the nut, with a toothpick, none in the thread; 2 × M2x10, into the glued nuts: loose until step 25.*
 
 *Tools: hex 1.5, pliers.*
 
@@ -335,6 +341,8 @@
 | **8** | Push button E-Switch PVA6L |  | 1 |
 | **9** | Wires of the push button |  | 1 |
 
+The vent lets air pass, not water. Without it, warm air would push past the seals.
+
 1. Screw the vent in by hand with its seal.
 2. Antenna socket from inside. Outside: O-ring in its cone, flat washer, nut. Then the antenna, pointing up.
 3. Push button from outside, nut inside. Its three wires are already soldered and end in the black plug.
@@ -365,7 +373,7 @@
 
 1. Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp. Plug the antenna in.
 2. Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.
-3. Board on its posts: two spacers at the top, one M3x5 below. Ribbon under its edge, then into H2.
+3. Board on its posts: two spacers at the top. Press the Teensy down: the M3x5 below holds it and the board. Ribbon under the edge of the board, then into H2.
 
 *Screws: 2 × M3x8 button head: by hand, gently, dry; 2 × spacer C23, M3x11: by hand, dry; 1 × M3x5 button head: 0.5 N·m, dry.*
 
@@ -386,7 +394,7 @@
 | **5** | GPS antenna | C17 | 1 |
 | **6** | Lead of C17, already on it |  | 1 |
 | **7** | GPS antenna bracket | B03 | 1 |
-| **8** | Screw M3x10 |  | 1 |
+| **8** | Button head screw M3x6, bracket B03 | S17 | 1 |
 | **9** | Insulating sheet |  | 1 |
 | **10** | O-ring 38 x 2 |  | 1 |
 | **11** | GPS window | SB-09 | 1 |
@@ -394,13 +402,13 @@
 | **13** | Screw M3x8 |  | 4 |
 
 1. Handle: two M4x12 from inside, a sealing washer under each head.
-2. GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x10 only, the rear one waits for the link board.
+2. GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x6 only, no washer; the rear one waits for the link board. Try the screw by hand first: if it stops early, before its head holds the bracket, add one washer S02.
 3. O-ring in its groove, window on top: four M3x8 with washers, crosswise, until the window touches.
 4. Tape the insulating sheet under the bracket.
 
-*Screws: 2 × M4x12, low head: 1.5 N·m, dry; 1 × M3x10, bracket B03, front: 0.25 N·m, dry; 4 × M3x8 with washer, window: 0.25 N·m, dry.*
+*Screws: 2 × M4x12, low head: 1.5 N·m, dry; 1 × M3x6 button head, bracket B03, front: 0.25 N·m, dry; 4 × M3x8 with washer, window: 0.25 N·m, dry.*
 
-*Tools: hex 2, hex 2.5.*
+*Tools: hex 2, Torx T20.*
 
 ### 15. Join both plates, fit the link board, first test
 
@@ -412,18 +420,18 @@
 | **1** | Screw M4x10 |  | 3 |
 | **2** | Link board |  | 1 |
 | **3** | Button head screw M3x6 | S17 | 2 |
-| **4** | Screw M3x10 |  | 1 |
+| **4** | Button head screw M3x6, bracket B03 | S17 | 1 |
 
 1. Film of non-setting sealant in the joint. Three M4x10, finger tight.
 2. GPS plug on JP1, lead downwards.
-3. Link board up from below, then press it on level, down to its spacers. Two M3x6, then the rear M3x10 of bracket B03. Black plug in J6.
+3. Link board finished and [tested](boards/linkboard/README.md#test). Bring it up from below, then press it on level, down to its spacers. Two M3x6, then the rear M3x6 of bracket B03, no washer, tried by hand as in step 14. Black plug in J6.
 4. Test: 12 V limited to 0.5 A on J7, contact 2 = +. Button pressed: its lamp lights.
 
-*Screws: 3 × M4x10, low head: finger tight for now, sealant; 2 × M3x6 button head: by hand, dry; 1 × M3x10, bracket B03, rear: 0.25 N·m, dry.*
+*Screws: 3 × M4x10, low head: finger tight for now, sealant; 2 × M3x6 button head: by hand, dry; 1 × M3x6 button head, bracket B03, rear: 0.25 N·m, dry.*
 
-*Tools: hex 2, hex 2.5, bench supply, multimeter.*
+*Tools: hex 2, Torx T20, bench supply, multimeter.*
 
-**Check:** 5 V between contacts 1 and 2 of J8, and of J9. Then unplug the supply.
+**Check:** 5 V between contacts 1 and 2 of J8, and of J9. 3.0 to 3.4 V between contact 2 of J5 and the ground (contact 1 of J8). Outside 3.0 to 3.4 V: do not plug the Polar Base in. Then unplug the supply.
 
 > [!WARNING]
 > Never a motor plugged or unplugged with the power on.
@@ -446,7 +454,7 @@
 
 *Screws: 4 × M4x10, low head: finger tight for now, sealant.*
 
-*Tools: hex 2.5.*
+*Tools: Torx T20.*
 
 **Check:** The brake does not touch the DEC motor. Its lead comes out on the side +Y.
 
@@ -466,7 +474,7 @@
 
 *Screws: 6 × M4x10, low head: 1.8 N·m, all 13, sealant.*
 
-*Tools: hex 2.5, torque screwdriver, caliper 200 mm.*
+*Tools: Torx T20, torque screwdriver, caliper 200 mm.*
 
 **Check:** All plugs hang free through the two openings: RA motor, DEC motor and sensor on the side -Y, brake on the side +Y.
 
@@ -487,6 +495,8 @@
 | **4** | Flange ring | SB-30 | 1 |
 | **5** | V-ring V-80A RA |  | 1 |
 
+The V-ring turns with the flange. Its lip only brushes the fixed part in front of it and keeps the rain out.
+
 1. Varnish the foot of the tube, let it dry. Film of sealant under it.
 2. Tube in its recess, one position only. Six countersunk M3x6, the same gap all round.
 3. Tap the five holes of the ring SB-30 to M3 by hand. Lay it on the metal.
@@ -494,7 +504,7 @@
 
 *Screws: 6 × M3x6 countersunk: 0.3 N·m, dry.*
 
-*Tools: hex 2, M3 tap.*
+*Tools: Torx T10, M3 tap.*
 
 ### 19. Inlet housing: 12 V in, connector of the Polar Base
 
@@ -525,7 +535,7 @@
 **Check:** Without the 3 A fuse: no beep between + and -, nor between bare metal and either of them.
 
 > [!WARNING]
-> Nothing printed may stand out under the metal foot: lay a ruler on it.
+> Nothing printed may stand out under the metal foot: lay a ruler on it. If it does, file SB-13, never the metal.
 
 ### 20. Flange on the RA reducer
 
@@ -545,7 +555,7 @@
 
 *Screws: 4 × M3x6 countersunk: by hand, gently, dry; 12 × M3x30 socket head, class 12.9: 1.8 N·m, medium threadlocker, sealant under the head.*
 
-*Tools: hex 2, hex 2.5, long bit, torque screwdriver, card 0.5 mm.*
+*Tools: Torx T10, hex 2.5, long bit, torque screwdriver, card 0.5 mm.*
 
 **Check:** Card test: a strip of 0.5 mm card passes all round between the tube and the large pulley, in four positions. If not, do not run the motor.
 
@@ -571,7 +581,7 @@
 
 *Screws: 4 × M3x6 countersunk: by hand, gently, dry; 12 × M3x25 socket head, class 12.9: 1.8 N·m, medium threadlocker, sealant under the head.*
 
-*Tools: hex 2, hex 2.5, torque screwdriver.*
+*Tools: Torx T10, hex 2.5, torque screwdriver.*
 
 **Check:** Turned by hand with the large pulley, DEC runs without a jerk.
 
@@ -638,9 +648,10 @@
 | **1** | RA flag | HM-01 | 1 |
 | **2** | DEC flag | HM-02 | 1 |
 
-1. Turn each large pulley by about 14 turns: the axis moves by 50°, and the flags pass beside the sensors.
-2. Right direction: the mouth of the XT60 and the upper end of the saddle groove go toward the door -Y.
-3. Slide each flag over the wires and press it on its tube, tongue in the notch.
+1. Aluminium tape on one face of the half disc of each flag, up to its edges: the nylon alone may let infrared light through.
+2. Turn each large pulley by about 14 turns: the axis moves by 50°, and the flags pass beside the sensors. RA resists: its brake slips.
+3. Right direction: the mouth of the XT60 and the upper end of the saddle groove go toward the door -Y.
+4. Slide each flag over the wires and press it on its tube, tongue in the notch.
 
 *Tools: wooden stick.*
 
@@ -727,17 +738,19 @@
 |---|---|---|---|
 | **1** | XT60 plug of the cable |  | 1 |
 | **2** | Supply cable 12 V, first 13 cm |  | 1 |
-| **3** | Fuse F2 (mount) |  | 1 |
-| **4** | Fuse F1 (saddle) |  | 1 |
+| **3** | Fuse F2, 5 A (mount) |  | 1 |
+| **4** | Fuse F1, 10 A (saddle) |  | 1 |
 
-1. Turn both axes by hand over their whole range: no wire touches a belt or flag.
-2. Fuses out, 13 V limited to 0.5 A on the XT60. Unplug before you fit each fuse.
+1. Supply unplugged. Turn each axis by its **large pulley**: RA 29 turns each side of home, DEC 25, never more. RA resists: its brake slips, that is normal. No wire touches a belt or flag. Then both back home.
+2. First the [tests with the multimeter](wiring.md#tests-with-the-multimeter). Then, fuses out, 13 V limited to 0.5 A on the XT60: less than 5 mA. Unplug before you fit each fuse.
 3. F2 (5 A), button: the board starts. Load its [program](../firmware/README.md) now, USB cable in the saddle. F1 (10 A): check + and - at the sockets of the saddle.
-4. Limit at 5 A. Web page: move each motor.
+4. Limit at 5 A. [Web page](../firmware/README.md#the-web-page): send the date, time and place, press **Home (Reset)**, start tracking. Before that, nothing moves.
+5. Move each axis slowly, one after the other. Right direction? [How to see it](../firmware/settings.md#home-position-and-direction-of-the-axes). Wrong way: `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) on `ON`, then load the program again. Do it before the first **Find Home**.
+6. Turn each axis by about 20° on each side of home, and [send](../firmware/settings.md#send-a-command) `:hD#` each time.
 
 *Tools: bench supply, multimeter.*
 
-**Check:** You hear the brake open before RA moves. Each home sensor answers for its own axis.
+**Check:** You hear the brake open before RA moves. The answer to `:hD#` is two figures, RA first: only the figure of the axis that crosses home changes.
 
 > [!WARNING]
 > 11 to 15 V only, + on the square end. The supply cable has its own 15 A fuse near the battery: never without it.
@@ -779,6 +792,8 @@
 | **5** | Door, side +Y | SB-05 | 1 |
 | **6** | Screw M3x8 countersunk |  | 16 |
 
+An O-ring that stands out of a corner gets pinched under the door: press it in again.
+
 1. Look inside with a lamp: no tool, no cut end of a tie, no wire near a belt.
 2. Grease the O-rings and press them into their grooves: start at the four corners.
 3. Doors on clean, dry metal. Sixteen M3x8 each, crosswise, in two rounds.
@@ -786,7 +801,7 @@
 
 *Screws: 32 × M3x8 countersunk, A2-70: 0.8 N·m, trace of grease.*
 
-*Tools: hex 2, torque screwdriver, silicone grease.*
+*Tools: Torx T10, torque screwdriver, silicone grease.*
 
 > [!WARNING]
 > Never a telescope with a door off or loose: the doors carry the load.
@@ -803,7 +818,7 @@
 | **4** | Fuse MINI 3 A |  | 1 |
 | **5** | GX12-4 plug |  | 1 |
 
-1. Head with a Vixen clamp: Vixen plate, four M5x12, each on its small washer 9 x 1.
+1. Head with a Vixen clamp: Vixen plate, four M5x12, each on its small washer 9 x 1. Before the threadlocker, put a screw with its washer through the plate: 5.5 to 6.4 mm must stand out.
 2. Polar Base: no Vixen plate. First the 3 A fuse, then screw the round plug on, power off. Then follow the guide of the base.
 3. Lead the supply cable down along the foot. One tie through the two holes of the ring SB-30 takes the pull.
 
@@ -812,6 +827,8 @@
 *Tools: hex 3, torque wrench, tie 3.6.*
 
 **Check:** Hold the plate and pull on the mount: no play.
+
+**Vixen head:** above 10 kg of telescope, its clamp may be the weak point; nobody has calculated it. Tighten it firmly, and pull on the mount by hand before you fit the telescope. Wide, heavy tripod.
 
 > [!WARNING]
 > Without these washers, the screws touch the end of their threads and hold nothing. No base: cap on the round socket, 3 A fuse out.
@@ -828,7 +845,7 @@
 | **4** | Stop plate | SD-02 | 2 |
 | **5** | Countersunk screw M5x16 |  | 4 |
 
-1. Spring, clamp, knob: jaw toward the groove.
+1. Brass washer S22 (not drawn) on the screw of the knob, then the clamp, then the spring. Jaw toward the groove.
 2. Turn the knobs in by hand, never with a tool.
 3. Losmandy bar only: the two stop plates, four M5x16.
 
@@ -847,7 +864,7 @@
 
 *Tools: luggage scale 10 kg, stiff dovetail bar.*
 
-**Check:** Holds 67 N (6.8 kg): 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together. Holds 87 N: up to 13 kg at 48°, only if their centre of gravity is 15 cm or less from the saddle. Slips below 67 N: no telescope, look at the hub, the set screws and the belt.
+**Check:** Holds 67 N (6.8 kg): 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, **their centre of gravity 20 cm at most from the saddle.** Holds 87 N: up to 13 kg at 48°, only if their centre of gravity is 15 cm or less from the saddle. Slips below 67 N: no telescope, look at the hub, the set screws and the belt. Distance and other latitudes: page [Use](use.md#the-brake-test).
 
 > [!WARNING]
 > DEC has no brake: balance the telescope, and hold it when you switch on and off.

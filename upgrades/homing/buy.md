@@ -16,6 +16,7 @@ Open your mount, or look when you fit the Power and Saddle kits:
 
 1. **The inner end of the cable tubes has notches:** one on RA, two on DEC. Without them, the tube comes from an older file, and the flag does not hold.
 2. **The brass spacers of the brake and of the DEC motor measure 5 mm across their flats.** The clamps are drawn for this size. With another one, stop here.
+3. **From the outer face of the large pulley:** RA to DEC belt 4.7 mm, RA to upper brake support 8.5 mm, DEC to DEC motor 8.5 mm. More than 0.3 mm less: do not order, [write to us](https://github.com/polvinc/HEMY/issues).
 
 ## 1. Printing
 
@@ -67,7 +68,7 @@ Please confirm the direction of U1, U2 and D1 with me before the assembly.
 ```
 
 1. At JLCPCB, choose **Economic** assembly, *top side*, *Panel by customer*, *Tooling holes: added by customer*. *Standard* assembly refuses a panel this small.
-2. Check that every part is in stock. Do not take another reference without checking its size and its pins.
+2. Check that every part is in stock. Do not take another reference without checking its size and its pins. The chip SN74LVC1G17DBVR (C7836, U2 and U12) is out of stock (30 Dec): choose C19829662, the same number from another maker, after you compare the two data sheets.
 3. **Compare the preview with this table before you pay.** Look at the lower board. The upper one is the same, turned by half a turn.
 
    | Part | In the preview, lower board |
@@ -81,16 +82,16 @@ Please confirm the direction of U1, U2 and D1 with me before the assembly.
 
 ## 3. Small parts
 
-Two spare ties of each size are counted, no spare screw: take a few more.
+Two spare ties of each size are counted, no spare screw: take a few more. The references with a link are those of the [HEMY v2.1 list](../../hemy-v2.1/buy.md).
 
 | Buy | What | Use |
 |---|---|---|
-| 4 | Socket head screw M2x10 | Clamps |
-| 4 | Nut M2 | Clamps |
-| 4 | Socket head screw M2x5 | Boards |
+| 4 | Socket head screw M2x10: [`TCHC02/010A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/010A2EF) | Clamps |
+| 4 | Nut M2: [`ECRHU02A2`](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) | Clamps |
+| 4 | Socket head screw M2x5: [`TCHC02/005A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) | Boards |
 | 2 | Cable with a **JST SH 4-pin plug**, 1.0 mm pitch, 300 mm or more: search for "Qwiic" or "STEMMA QT" | From the sensors to the main board |
 | 4 | Zip tie 2.5 × 150 mm | In place of those that you cut |
-| 6 | Zip tie 2.5 × 100 mm | The same |
+| 6 | Zip tie 2.5 × 100 mm: [`COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) (98 mm) | The same |
 | 4 | Zip tie 3.6 × 300 mm | The same |
 | 10 cm | Polyimide tape ("Kapton"), 10 mm wide | Sensor cables |
 | 1 | Thick cyanoacrylate glue, or epoxy | Nuts, then flags |

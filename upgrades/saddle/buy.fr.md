@@ -121,9 +121,9 @@ Elle remplace PCB09 et permet d'utiliser les deux prises USB : voir [sa page](li
 
 | Acheter | Pour la carte de liaison | Lien |
 |---|---|---|
-| 1 | Embase JST GH, 5 contacts, SM05B-GHS-TB (J2) | [C189896](https://www.lcsc.com/product-detail/C189896.html) |
-| 2 | Embase JST SH, 4 contacts, SM04B-SRSS-TB (J3, J4) | [C160404](https://www.lcsc.com/product-detail/C160404.html) |
-| 1 | Barrette 2 × 2 broches, 2,54 mm, PZ254V-12-4P (J1) | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
+| 5 | Embase JST GH, 5 contacts, SM05B-GHS-TB (J2) | [C189896](https://www.lcsc.com/product-detail/C189896.html) |
+| 5 | Embase JST SH, 4 contacts, SM04B-SRSS-TB (J3, J4) | [C160404](https://www.lcsc.com/product-detail/C160404.html) |
+| 20 | Barrette 2 × 2 broches, 2,54 mm, PZ254V-12-4P (J1) | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
 | 1 | Boîtier JST GHR-05V-S, et 5 fils 28 AWG déjà sertis pour lui | chercher : JST GH pre-crimped wire |
 | 1 | Câble « Qwiic », 100 mm, une ou deux fiches JST SH à 4 contacts | chercher : Qwiic cable 100 mm |
 | 1 de chaque | Câbles Qwiic de 300 et 200 mm, **deux** fiches. Avec le kit Home seulement | chercher : Qwiic cable |
@@ -138,21 +138,23 @@ LCSC pour l'électronique. Le reste vient des magasins où vous avez pris les pi
 |---|---|---|---|
 | 1 | Prise XT60 J2 | Amass XT60PW-F. Ses broches doivent traverser une carte de 1,6 mm | [C428722](https://www.lcsc.com/product-detail/C428722.html) |
 | 2 | Prises jack 12 V J3 et J4 | Same Sky PJ-063AH, 5,5 × 2,1 mm, 8 A | [C22434582](https://www.lcsc.com/product-detail/C22434582.html). Épuisé le 29 décembre 2026 : [DigiKey](https://www.digikey.fr/en/products/result?keywords=PJ-063AH) en a |
-| 4 | Fusibles F4 et F5, à souder | 5 A **temporisé**, 1206, 63 V, par exemple SF-1206SA500M-2 (lisez sa fiche : il doit être temporisé) | chercher : fuse 1206 5 A slow blow 63 V |
-| 2 | Fusible F1, **avec** le kit Alimentation | fusible MINI **10 A** | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
-| 2 | Fusible F1, **sans** lui | fusible MINI **3 A** | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
-| 1 | Barrette, pour un PCB09 neuf seulement | 2 × 2 broches, 2,54 mm | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
-| 1 de chaque | Composants de la carte USB, si vous la soudez vous-même | - | [sa liste](boards/saddleusb/saddleusb-bom.csv) |
+| 4 | Fusibles F4 et F5, à souder | 5 A **temporisé**, 1206, 63 V : SF-1206SA500M-2, temporisé d'après sa fiche Bourns | [C3177555](https://www.lcsc.com/product-detail/C3177555.html). 36 en stock (30 déc.) |
+| 5 | Fusible F1, **avec** le kit Alimentation | fusible MINI **10 A**. Déjà dans la liste du kit Alimentation : achetez-le une seule fois | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
+| 5 | Fusible F1, **sans** lui | fusible MINI **3 A** | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
+| 20 | Barrette, pour un PCB09 neuf seulement | 2 × 2 broches, 2,54 mm | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
+| 1 de chaque | Composants de la carte USB, si vous la soudez vous-même | - | [sa liste](boards/saddleusb/saddleusb-bom.csv). J1 en rupture chez LCSC (30 déc.) : prenez [C3020560](https://www.lcsc.com/product-detail/C3020560.html) et limez ses picots à ras sous la carte |
 
 ### Vis
 
+Les références avec un lien sont celles de la [liste de la HEMY v2.1](../../hemy-v2.1/buy.fr.md).
+
 | Acheter | Quoi | Usage |
 |---|---|---|
-| 12 | Tête cylindrique M3x30, **classe 12.9** | Platine. Reprenez les vôtres si les têtes portent la marque 12.9 |
+| 12 | Tête cylindrique M3x30, **classe 12.9** : [`TCHC03/030A12NOPF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/030A12NOPF) | Platine. Reprenez les vôtres si les têtes portent la marque 12.9 |
 | 3 | Tête fraisée M3x8, ISO 10642 | Tube passe-câble |
 | 2 | Tête bombée M3x25, ISO 7380 | Tiroir et couvercle |
-| 4 | Tête fraisée M5x16, ISO 10642, **acier 8.8 ou plus** | Plaques d'arrêt |
-| 2 | M2x8 avec écrou, tête de 4 mm au plus | Cartes |
+| 4 | Tête fraisée M5x16, ISO 10642, **acier 8.8 ou plus** : [`TFHC05/016A10NOEF`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-acier-10-9-noir-din-7991-tfhca10noef/#TFHC05/016A10NOEF) (DIN 7991, classe 10.9) | Plaques d'arrêt |
+| 2 | M2x8 avec écrou, tête de 4 mm au plus : [`TCHC02/008A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/008A2EF), écrou [`ECRHU02A2`](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) | Cartes |
 | 2 | Vis pour votre queue d'aronde, qui dépasse de 3 à 8 mm | Butées |
 | 1 | Entretoise hexagonale M3, 11 mm, mâle-femelle, filetage de 6 mm | Adaptateur USB, si le vôtre n'en a pas |
 | 2 | Option : insert laiton M2x3, 3,2 mm | Dans le tiroir, pour les câbles USB-C à vis |
@@ -161,13 +163,13 @@ LCSC pour l'électronique. Le reste vient des magasins où vous avez pris les pi
 
 | Acheter | Quoi | Usage |
 |---|---|---|
-| 0,4 m de chaque | Fil silicone **16 AWG**, rouge et noir, cuivre, 200 °C | 12 V |
-| 0,6 m | Câble USB 2.0 blindé, **28AWG/1P + 28AWG/2C**, 4,7 mm d'épaisseur au plus | USB |
+| 0,4 m de chaque | Fil silicone **16 AWG**, rouge et noir, cuivre, 200 °C : DFRobot [`FIT0584`](https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253), 1 m de chaque | 12 V |
+| 0,6 m | Câble USB 2.0 blindé, **28AWG/1P + 28AWG/2C**, aussi souple que possible, 4,7 mm d'épaisseur au plus | USB |
 | 0,1 m | Gaine tressée, PET, 6 mm | Fils 12 V |
-| 4 | Collier 3,6 × 300 mm | Câble USB |
-| 8 | Collier 2,5 × 100 mm | Tiroir, câbles moteurs |
+| 4 | Collier 3,6 × 300 mm, bande de 1,2 mm d'épaisseur au plus | Câble USB |
+| 8 | Collier 2,5 × 100 mm : [`COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) (98 mm) | Tiroir, câbles moteurs |
 | 4 | Collier 2,5 × 150 mm, si le kit Alimentation est déjà monté | Pour rattacher ses fils |
-| - | Ruban polyimide, ruban jaune 3 mm, gaine thermorétractable, frein-filet, carton 0,5 mm | - |
+| - | Ruban polyimide, ruban jaune 3 mm, gaine thermorétractable ([assortiment GT40N](https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm)), frein-filet ([Loctite 243](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/)), carton 0,5 mm | - |
 
 **Avec le kit Alimentation, pas de XT30 :** la paire est dans la liste de ce kit, moitié femelle sur la carte à fusibles, moitié mâle pour la platine. Ne gardez jamais une XT30 en trop près de la monture : elle ne doit jamais aller sur `INPUT`.
 
@@ -180,6 +182,7 @@ LCSC pour l'électronique. Le reste vient des magasins où vous avez pris les pi
 | Platine, alésages | 45,10 à 45,15 mm, et 23,10 à 23,15 mm. Les mâchoires coulissent librement | renvoyez-la |
 | Platine, taraudages | chaque vis et les deux molettes entrent à la main. 3 petits taraudages M3 entre les 12 trous lisses | renvoyez-la |
 | Platine, passage du câble et alésage central | aucune arête vive | lime fine |
+| Tube passe-câble, longueur totale | 70,5 mm, ± 0,3 | essayez l'autre tube. Les deux faux : demandez-en de neufs à l'atelier |
 | Tube passe-câble, bout libre | 16,2 à 16,5 mm à l'extérieur | poncez-le |
 | Ses deux encoches | un foret de 1,8 mm entre, un de 2,0 mm n'entre pas. 3,3 à 3,5 mm de profondeur, sans poudre | trop petites : limez. Trop grandes : prenez l'autre tube |
 

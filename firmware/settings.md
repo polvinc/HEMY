@@ -33,7 +33,9 @@ They are at the top of [`Config.h`](OnStepX/Config.h). After a change, flash aga
 
 **Never set 1.68 A for a 17HM15-0904S:** it is made for 0.9 A and would overheat. Values `1` to `3` also set StealthChop, 16 microsteps and 1.25° per second in slews.
 
-**Reducers of 101:1.** If you counted 101 turns at [step 5 of the v2.0 assembly](../hemy-v2.0/assembly.md#step-5-check-the-dec-reducer), set `AXIS1_STEPS_PER_DEGREE` and `AXIS2_STEPS_PER_DEGREE` to `25137.778`. Leave `PEC_STEPS_PER_WORM_ROTATION`.
+The currents on this page are peak values: 1.0 A peak is 0.71 A RMS, below the 0.9 A of the 17HM15-0904S. 1.68 A peak is 1.19 A RMS, too much for it.
+
+**Reducers of 101:1.** If you counted 101 turns at [step 5 of the v2.0 assembly](../hemy-v2.0/assembly.md#step-5-check-the-dec-reducer), or at [steps 1 and 8 of v2.1](../hemy-v2.1/build.md#1-ra-reducer-fit-the-large-pulley), set `AXIS1_STEPS_PER_DEGREE` and `AXIS2_STEPS_PER_DEGREE` to `25137.778`. Leave `PEC_STEPS_PER_WORM_ROTATION`.
 
 ## Send a command
 
@@ -139,7 +141,7 @@ A dead sensor **and** an axis turned by hand with the power off are not detected
 
 Flashing keeps the values in memory. Take the telescope off, then:
 
-1. Send `:SX93,3#`, then `:GX97#`: the answer is `2.0#`. With the Quiet kit, send `:GX92#`: about `32.143`.
+1. Send `:SX93,3#`, then `:GX97#`: the answer is `2.0#`. With the Quiet kit, send `:GX92#`: about `32.143`, or `31.825` with reducers of 101:1.
 2. Send `:GXA0#`. If the answer is `1`, send `:SXAC,1#`, then `:ERESET#`.
 3. Check the [limits](#limits).
 4. Coming from a firmware older than December 2026: record the PEC again, upload your object list again, and choose the guiding speed while tracking is off.

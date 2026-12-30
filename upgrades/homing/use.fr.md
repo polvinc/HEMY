@@ -19,7 +19,7 @@ Après une coupure de courant, cherchez le départ avant tout pointage. Laissez 
 
 - **N.I.N.A.**, en début de séquence : *Unpark Scope*, *Set Tracking* sidereal, *Wait* 5 s, *Find Home*, *Set Tracking* sidereal, *Slew and Center*.
 - **KStars :** panneau INDI, **Main Control > Home > Go**. Attendez `At Home`, puis faites une astrométrie.
-- **À distance :** une caméra montre toute la monture. N'utilisez jamais **La monture est au départ** : cela coupe les moteurs, et personne ne tient le tube.
+- **À distance :** une caméra doit montrer toute la monture. N'utilisez jamais **La monture est au départ** : cela coupe les moteurs, et personne ne tient le tube.
 
 ## Si la monture s'arrête avant le départ
 
@@ -39,3 +39,11 @@ Le départ peut être décalé de quelques degrés, toujours pareil. Pour le cor
 - DEC : vraie déclinaison − déclinaison de la monture.
 
 Si l'erreur double, changez le signe. Les corrections s'ajoutent.
+
+## Revenir en arrière
+
+Mettez `HEMY_KIT_HOMING` à `OFF` et [flashez](../../firmware/README.fr.md). Tout peut rester dans la monture.
+
+Pour retirer le kit : ouvrez comme aux [étapes 1 à 5 de Construire](build.fr.md#1-ouvrir-la-monture), débranchez et retirez les cartes et les supports, dessoudez ou isolez les fils de `H1`. Avec la carte de liaison, débranchez plutôt J3 et J4 : ses fils de `H1` restent. Chaque drapeau est collé à son tube passe-câble : laissez-le si rien ne frotte, ou changez le tube pour celui de rechange.
+
+**Retirez ce kit avant de sortir le kit Alimentation ou le kit Platine :** les drapeaux sont sur leurs tubes.

@@ -66,12 +66,12 @@ Parts towards you, fuse holders at the bottom.
 
 ## On the mount
 
-**With the Saddle kit, on the same day:** steps 18 to 24 here, [13 to 25 of the saddle](../saddle/build.md#3-on-the-mount), 29 to 34 here, 26 to 35 of the saddle: F1 goes in at its step 26, F2 at its step 29. Then 39 to 44 here, and the stop plates, step 37 of the saddle.
+**With the Saddle kit, on the same day:** steps 18 to 24 here, [13 to 25 of the saddle](../saddle/build.md#3-on-the-mount), 29 to 34 here, 26 to 35 of the saddle: F1 goes in at its step 26, F2 at its step 29, or after step 30 with the IN1 plug board. Then 39 to 44 here, and the stop plates, step 37 of the saddle.
 
 ### Fit the flange
 
-18. Home position, telescope off, supply unplugged. Remove the Vixen plate and the bottom plate. An M5x12 must stand out of the Vixen plate by 6.5 to 10 mm: otherwise, stop.
-19. Mark the + of the plug on `IN1`, then unplug it. Remove the 12 M3x30 and the old flange. Check the six M4x10 under main frame A, **1.0 N·m**: the fuse box will hide one.
+18. Home position, telescope off, supply unplugged. Before you remove the Vixen plate, look: at home, it should point from the bottom plate to the saddle. If yours lies across, it will turn by 90° with the new flange: check your tripod clamp. Remove the Vixen plate and the bottom plate. An M5x12 must stand out of the Vixen plate by 6.5 to 10 mm: otherwise, stop.
+19. Mark the + of the plug on `IN1`, then unplug it. Remove the 12 M3x30 and the old flange. Check the six M4x10 under main frame A, **1.0 N·m**: the fuse box will hide one. Old flange with a 12 V jack (PCB08)? Note where its two wires go on the main board, disconnect them there, and pull them out of the shaft with the flange.
 20. Hold the spare tube in the shaft, its plate 2 mm from the end. Turn the large pulley by hand. If it rubs, a set screw stands out: correct it.
 21. Tie a string to the wires, not to the plug, and lift them through the axis with the flange. **The fuse box is on the side of the saddle.**
 22. Look through the 12 holes. A screw head shows? Turn the large pulley: five turns move the ring by one hole. **Never remove that screw.** Fit 4 M3x30 marked **12.9**, lightly.
@@ -118,7 +118,7 @@ Parts towards you, fuse holders at the bottom.
 ### Fuses, Vixen plate and bottom plate
 
 39. F1: **3 A with the v2.0 saddle, never more. 10 A only with the new one.** F2: 5 A. Put a cap on the jack of the main board: it is live.
-40. Vixen plate: four **M5x12, never longer**, threadlocker, **4 N·m**. They carry the whole mount.
+40. Vixen plate: four **M5x12, never longer**, threadlocker, **4 N·m**. They carry the whole mount. **With the Polar Base:** no Vixen plate. First pass the tie of the supply cable through both holes of the cable arm, in the groove under the arm. Then fit the tilt plate as in [step 18 of its guide](../../polar-base/build.md#18-the-tilt-plate-on-the-mount), all eight screws.
 41. RA home, wires not twisted: **draw a line across flange and frame**, your mark for [every night](use.md#every-night).
 42. Insulating sheet inside the bottom plate, 7 mm from the top edge, 1.5 mm from the lateral plate B edge. Write F1 and F2 beside it.
 43. A strip of paper must slide between wires and plate. **Both spacers must be on the table.** Leave the plate off.
@@ -137,7 +137,7 @@ Parts towards you, fuse holders at the bottom.
 - [ ] Supply cable: 11 to 15 V, + on the square end.
 - [ ] Limit 1 A: 12 V on the saddle outlet, right polarity.
 - [ ] `HEMY_KIT_POWER` on `ON`, then [flash](../../firmware/README.md). [Meridian limits](../../firmware/settings.md#limits): 60 minutes at most, they protect the wires.
-- [ ] Unplug, fix the mount upright by its Vixen plate. Power on, limit 5 A, set the [date and time](../../firmware/settings.md#date-time-and-place), start tracking: **you hear the RA brake release.** If not, do not move RA: check `P3`.
+- [ ] Unplug, fix the mount upright by its Vixen plate, or on the Polar Base. Power on, limit 5 A, set the [date and time](../../firmware/settings.md#date-time-and-place), start tracking: **you hear the RA brake release.** If not, do not move RA: check `P3`.
 - [ ] Both axes over their whole range, twice: nothing rubs. RA stops by itself before half a turn.
 
 **Home, supply unplugged, tape off, paper test again, bottom plate closed**

@@ -35,7 +35,7 @@
 // HEMY upgrade kits -------------------------------------------------------------------------------------------------------------------
 // Set these settings to match the kits fitted on YOUR mount, then flash. For a plain v2.0 mount, leave them as they are.
 // Guides: upgrades/rules.md. These options compile, but they have not been tested on a mount yet.
-#define HEMY_V21                OFF              // ON = HEMY v2.1, the sealed body with its link board. This one line sets all that belongs together: Power kit, Homing kit, the Polar Base Light on a second USB port,
+#define HEMY_V21                OFF              // ON = HEMY v2.1, the sealed body with its link board. This one line sets all that belongs together: Power kit, Homing kit, the Polar Base on a second USB port,
                                                  // and the pins of the link board. HEMY_KIT_POWER and HEMY_KIT_HOMING below then change nothing. Needs Tools > USB Type > Dual Serial. Leave OFF on every v2.0 mount
 #define HEMY_KIT_POWER          OFF              // ON = Power kit fitted: a cable runs in the RA axis, so the RA limits are +/-180 deg, whatever is written below (hour angle; home is at +90). Keep the meridian limits at 15 deg too
 #define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness and the PCB09 adapter. Read hemy-v2.0/wiring.md first. Leave OFF with the link board
@@ -475,7 +475,7 @@
   #define HEMY_KIT_POWER               ON
   #undef  HEMY_KIT_HOMING
   #define HEMY_KIT_HOMING              ON
-  #define HEMY_BASE_LINK               ON        // the Polar Base Light behind the mount, on H1 pins 3 and 4
+  #define HEMY_BASE_LINK               ON        // the Polar Base behind the mount, on H1 pins 3 and 4
 #else
   #ifdef USB_DUAL_SERIAL
     #error "Tools > USB Type is Dual Serial, but HEMY_V21 is OFF. For HEMY v2.1, set HEMY_V21 to ON in Config.h. For a v2.0 mount, choose USB Type > Serial."

@@ -30,7 +30,7 @@ Never longer than this. Two rods fit your latitude? Take the first one of the ta
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque screwdriver 0.5 to 3 N·m, torque wrench 4 to 12 N·m, luggage scale, paint pen. Vice with soft jaws, tap wrench, cutting oil, glass plate, feeler gauges 0.1 and 0.3 mm. For the motors: 12 V supply, 3 A fuse, drill press or drill stand with a depth stop, heat-shrink, a computer, soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 
@@ -82,7 +82,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 
 *Screws: 3 × M3 × 6 button: 0.8 N·m, medium threadlocker.*
 
-*Tools: hex key 2 mm, hex key 4 mm.*
+*Tools: hex key 2 mm, hex key 4 mm, torque screwdriver.*
 
 **Check:** The bearing turns freely.
 
@@ -111,7 +111,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 
 *Screws: 2 × Set screws of the wheel: 1.5 N·m, medium threadlocker; 1 × M8 self-locking nut: a quarter turn after the first touch.*
 
-*Tools: two spanners 13 mm, hex key 2 mm, caliper.*
+*Tools: two spanners 13 mm, hex key 2 mm, caliper, torque screwdriver.*
 
 **Check:** The screw turns easily by hand, without play along its axis. Middle of the barrel nut: 35.5 mm from the inner face of the west cheek.
 
@@ -139,7 +139,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 
 *Screws: 3 × M3 × 6 button: 0.8 N·m, medium threadlocker; 1 × M4 × 16 socket, clamp: ~0.5 N·m, medium threadlocker.*
 
-*Tools: hex key 2 mm, hex key 3 mm.*
+*Tools: hex key 2 mm, hex key 3 mm, torque screwdriver.*
 
 **Check:** The wheel still turns easily. The barrel nut does not stick out below the plate.
 
@@ -155,6 +155,8 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 | **4** | Washer M6, 12 × 1.2 | PL-H11 | 3 |
 | **5** | Hexagon screw M6 × 20 | PL-H19 | 1 |
 | **6** | Socket screw M6 × 20 | PL-H03 | 2 |
+
+**What they are for.** These springs press the two plates together: they hold the azimuth without any lock. Too loose, the aim moves in the wind. Too tight, the wheel gets hard. Set right, each screw presses with about 650 N (calculated). The 20 passes below are about 145 turns of the wheel: they bed the PTFE sheet in.
 
 1. From the plate up: PTFE disc, large washer, three springs, each turned over, small washer, screw. Hexagon head at the north.
 2. Turn until the springs just touch, then 4 flats: two thirds of a turn.
@@ -186,13 +188,13 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 | **6** | Stop sleeve of the rod of 113 mm, printed | PL-P16 | 1 |
 
 1. Threadlocker in the bar. Screw the rod through until 9.0 mm stand above it. The two small threads M3 of the bar will face south.
-2. One nut from below, tight against the bar. Two spare nuts, locked together, hold the rod.
-3. On top: washer and self-locking nut.
+2. One nut from below, tight against the bar. Two spare nuts, locked together, hold the rod. No torque wrench goes over the rod: pull the spanner with the luggage scale, 10 cm from the nut, at a right angle. 4 kg is 4 N·m.
+3. On top: washer and self-locking nut. HEMY v2.0 with the Power kit, above 55° of latitude: read [this](#checks-before-the-telescope) first.
 4. Under the lower nut: a washer, then the stop sleeve, PL-P16 for this rod. Rod of 120 mm: PL-P05. Rod of 100 mm: neither.
 
 *Screws: 1 × M6 nut, under the bar: 4 N·m, medium threadlocker; 1 × M6 self-locking nut, on top: 4 N·m, medium threadlocker.*
 
-*Tools: two spanners 10 mm, caliper, paint pen.*
+*Tools: two spanners 10 mm, caliper, luggage scale, paint pen.*
 
 **Check:** 9.0 mm, measured again. 1 to 2 mm of rod show above the top nut.
 
@@ -281,12 +283,12 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 
 1. Bring the unit in from the south, bar on top.
 2. Grease the points of both cone screws. Turn them in evenly: the same gap left and right.
-3. Hold each screw with the key and lock its thin nut.
+3. Hold each screw with the key and lock its thin nut. Pull the spanner with the luggage scale, 10 cm from the nut, at a right angle: 6 kg is 6 N·m.
 4. Paint lines. Motors later: tie the belt to the yoke.
 
 *Screws: 2 × M8 × 20 cone point, west one from step 2: 1.0 N·m; 2 × M8 thin nut: 6 N·m.*
 
-*Tools: hex key 4 mm, spanner 13 mm, paint pen.*
+*Tools: hex key 4 mm, spanner 13 mm, torque screwdriver, luggage scale, paint pen.*
 
 **Check:** The yoke swings freely, without play.
 
@@ -306,9 +308,10 @@ By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step 
 | **4** | Board FYSETC ERB V2.0 | PL-E01 | 1 |
 | **5** | Self-tapping screw 3 × 6 |  | 3 |
 
-1. Nut into its slot, in the west side of the drawer, from above.
-2. Solder two wires of 10 cm to the main switch, heat-shrink on its terminals. Then into its hole, from inside.
-3. Board in, its USB-C socket toward the wall with the holes. Three self-tapping screws.
+1. Try the empty drawer in its cover: it must slide by hand. Too tight? Sand its two long sides.
+2. Nut into its slot, in the west side of the drawer, from above.
+3. Solder two wires of 10 cm, from the rest of the 4-wire cable or of your 12 V lead, to the main switch, heat-shrink on its terminals. Then into its hole, from inside.
+4. Board in, its USB-C socket toward the wall with the holes. Three self-tapping screws.
 
 *Screws: 3 × 3 × 6 self-tapping, for plastic: by hand, stop when it holds; never longer than 6 mm.*
 
@@ -336,8 +339,8 @@ By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step 
 1. Cut the cables: mount 0.44 m, altitude 0.25 m, azimuth 0.22 m. On the motor leads, keep the end whose plug goes into the motor. HEMY v2.1: solder the round plug on one end of the mount cable, wires 1 to 4 on contacts 1 to 4, and mark the cable 128 mm from this plug.
 2. Push them through the wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth.
 3. One tie on the mount cable, one round both motor leads, through the slots of the floor. Heads below, short ends cut.
-4. Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug.
-5. Measure, see below. Then green plug on the board.
+4. Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug. HEMY v2.0: your 12 V lead takes the place of the mount cable, + to the main switch, − to `GND`. Nothing on `GPIO4` and `GPIO5`: the orders come by USB.
+5. **Jumper JP2 off** (5 V of the USB). Feed wires 1 (+) and 2 (−) of the mount cable, at its round plug, or your 12 V lead, from a 12 V supply through a 3 A fuse. Measure, see below. All off, then green plug on the board.
 6. Motors on the table: first power-up.
 
 *Tools: soldering iron, crimping tool, screwdriver, multimeter.*
@@ -369,7 +372,7 @@ The motors come a little lower than the tripod plate: work with the south side o
 
 *Screws: 4 × M3 × 6 button: 0.6 N·m.*
 
-*Tools: hex key 2 mm, hex key 1.5 mm, caliper.*
+*Tools: hex key 2 mm, hex key 1.5 mm, caliper, torque screwdriver.*
 
 ### 13. The altitude motor on the yoke
 
@@ -384,14 +387,14 @@ The motors come a little lower than the tripod plate: work with the south side o
 
 1. Bring the motor up from below, bracket against the yoke, pulley inside the belt.
 2. Pull the motor to the south. From below, slide one spacer behind each hole.
-3. Each screw, with two small washers, through bracket and spacer, into the yoke.
+3. First put a screw with its two washers through bracket and spacer: 4.5 to 5.5 mm must stand out. More: add a washer PL-K27 under each head. Less: remove one. Then each screw, with its small washers, through bracket and spacer, into the yoke.
 4. One full turn of the altitude wheel by hand: the belt stays tight, the wheel does not get hard.
 
 *Screws: 2 × M5 × 16 button: 3 N·m.*
 
-*Tools: hex key 3 mm, paint pen.*
+*Tools: hex key 3 mm, torque screwdriver, paint pen.*
 
-**Check:** Under a finger, the belt gives about 1 mm. Paint line across both screws.
+**Check:** Under a finger, the belt gives about 1 mm. Slack, or the wheel is hard to turn: change the stack of shims PL-K25 as the [buy page](buy.md#measure-the-bought-parts) says, the same on both sides. Paint line across both screws.
 
 > [!WARNING]
 > Never forget the washers: the screws would hit the bottom of their holes.
@@ -441,7 +444,7 @@ The motors come a little lower than the tripod plate: work with the south side o
 
 *Screws: 3 × M4 × 16 button: 1.5 N·m; 4 × M3 × 8 button, of the motor: 0.6 N·m; 1 × M3 × 8 button, of the crown: lightly, no threadlocker.*
 
-*Tools: hex key 2.5 mm, hex key 2 mm, luggage scale, paint pen.*
+*Tools: hex key 2.5 mm, hex key 2 mm, luggage scale, torque screwdriver, paint pen.*
 
 **Check:** Five times from stop to stop by hand: easy, and the belt stays in the middle of the pulley.
 
@@ -509,18 +512,19 @@ Do the [load test](#checks-before-the-telescope) before this chapter. After it, 
 | **2** | Socket screw M5 × 20, class 12.9 | PL-H05 | 6 |
 | **3** | Socket screw M6 × 20 | PL-H35 | 2 |
 
-1. Mount on something soft, unplugged, telescope off. HEMY v2.0: take the Vixen plate off its flange.
-2. Rubbed face of the tilt plate on the flange, its fork toward the saddle side.
-3. Six screws, crosswise. Then the two M6 screws near the rim.
+1. **HEMY v2.1 with motors, first:** telescope off, mount on, read 3.0 to 3.4 V between contacts 4 and 2 of its round socket. Mount off: 3 A fuse in, round plug of the base cable screwed on. Later, no finger reaches it. Tie the drawer to the mount until step 20.
+2. Mount on something soft, unplugged, telescope off. HEMY v2.0: take the Vixen plate off its flange. HEMY v2.0 with the flange of the Power kit: read [its lines](#checks-before-the-telescope) first, a tie goes in now.
+3. Before the threadlocker, put an M5 × 20 screw through the tilt plate: 5.5 to 6.4 mm must stand out. Otherwise, stop. Rubbed face of the tilt plate on the flange, its fork toward the saddle side.
+4. Six screws, crosswise. Then the two M6 screws near the rim: HEMY v2.1, or v2.0 with the flange of the Power kit. HEMY v2.0 with its own flange: six screws only, leave the two M6 out.
 
 *Screws: 6 × M5 × 20 socket, 12.9: 5.5 N·m, medium threadlocker; 2 × M6 × 20 socket, 12.9: 5.5 N·m, medium threadlocker.*
 
 *Tools: hex key 4 mm, hex key 5 mm, torque wrench, paint pen.*
 
-**Check:** HEMY v2.1: all eight holes line up. Only six? Turn the plate by half a turn. HEMY v2.0: pivot end toward the bottom plate of the mount.
+**Check:** HEMY v2.1, or v2.0 with the flange of the Power kit: all eight holes line up. Only six? Turn the plate by half a turn. HEMY v2.0: with RA at home, pivot end toward the bottom plate of the mount. Not so with its own flange? Refit this flange a quarter turn round: [step 17 of the v2.0 guide](../hemy-v2.0/assembly.md#step-17-fit-the-output-flange-and-the-vixen-plate). Do not correct it by turning RA.
 
 > [!WARNING]
-> Never longer screws. **HEMY v2.1 with motors: before this step,** put the 3 A fuse in and screw the round plug of the base cable on the mount. Later, no finger reaches it. Tie the drawer to the mount until step 20.
+> Never longer screws.
 
 ### 19. The mount on the base
 
@@ -538,13 +542,13 @@ Do the [load test](#checks-before-the-telescope) before this chapter. After it, 
 
 1. Somebody holds the mount until the last nut is tight.
 2. Grease holds a shim ring on each side. Lower the plate between the cheeks.
-3. Both pivot screws through the bushes, by hand, then 8 N·m. Only then the two clamps, until the play is gone.
-4. Bar into the fork: two cone screws, evenly, then their nuts. Paint lines.
+3. Threadlocker first: one drop in each thread of the plate, not on the screw. The bushes must stay clean. Both pivot screws through the bushes, by hand, then 8 N·m. Only then the two clamps, until the play is gone.
+4. Bar into the fork: two cone screws, evenly, then their nuts, as in step 9. Paint lines.
 5. Latitude scale on the south side of the bar, marks toward you: two small screws M3. With the motors, do it at 52° or less: higher, the motor is in the way.
 
 *Screws: 2 × Shoulder screw 10 × 12, M8, 12.9: 8 N·m, medium threadlocker; 2 × M4 × 16 clamps of the cheeks: 0.8 N·m max; 2 × M8 × 20 cone point: 1.5 N·m; 2 × M8 thin nut: 6 N·m; 2 × M3 × 6 button, of the scale: lightly, no threadlocker.*
 
-*Tools: hex key 5 mm, hex key 3 mm, hex key 2 mm, hex key 4 mm, spanner 13 mm, torque wrench, paint pen.*
+*Tools: hex key 5 mm, hex key 3 mm, hex key 2 mm, hex key 4 mm, spanner 13 mm, torque screwdriver, torque wrench, luggage scale, paint pen.*
 
 **Check:** 1 mm free under both pivot heads. No play when you push and pull. The rod stands in the middle of its hole in the yoke.
 
@@ -619,16 +623,21 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 
 Wait 24 hours after the last drop of threadlocker.
 
-| Check | Good |
-|---|---|
-| Both wheels by hand, over the whole range | no hard spot |
-| Pull at the free end of the tilt plate | no play |
-| Cord round a wheel, luggage scale, nothing on the base | altitude 21 to 26 N, azimuth 17 to 35 N; 30 N at most for a motor |
-| Play of the azimuth when you turn back | about 7 teeth of the wheel, 5 to 10 |
+| Check | Good | If not |
+|---|---|---|
+| Both wheels by hand, over the whole range | no hard spot | stop, find what touches |
+| Pull at the free end of the tilt plate | no play | the two clamps PL-H28 of step 19, 0.8 N·m at most |
+| Cord round a wheel, luggage scale, nothing on the base. **Measure after step 9,** before the belts are tight | altitude 21 to 26 N, azimuth 17 to 35 N; 30 N at most for a motor | altitude: step 8 again. Azimuth too high: springs of step 5, clamp of step 4. Too low: look for grease on the PTFE sheet |
+| Play of the azimuth when you turn back | about 7 teeth of the wheel, 5 to 10 | more than 10: lock nut of step 3 |
 
-**Load test, on a heavy bench, nobody below.** Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, and turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
+**Load test, on a heavy bench, nobody below.** First screw the base to the bench: a 3/8" screw 10 to 12 mm deep, or three M6, 6 to 9 mm deep. Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, **0.20 m from the azimuth axis, never further:** to the east, to the west, then on the pole side. There, the altitude wheel may lift by less than 0.1 mm: normal. Each time, turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
 
-**HEMY v2.0 with the flange of the Power kit:** its cable arm passes 0.6 mm from the west cheek. Tie the cable to the inner hole of the arm.
+**HEMY v2.0 with the flange of the Power kit: there is little room** (calculated).
+
+- **The cable arm** passes 0.6 mm from the west cheek: nothing may be glued on its side. Before step 18, pass the tie of the cable through both holes of the arm, in the groove under it.
+- **In step 18,** before you tighten, push the tilt plate toward its pivot end, away from the cable arm. On the base, over the whole altitude, a feeler gauge of 0.3 mm must pass between arm and cheek.
+- **Above 55° of latitude,** the nut PL-H16 on top of the bar passes 0.8 mm from the cap of the fuse box. In step 6, stop this nut with a flat parallel to the bar, never above 4 N·m.
+- **Fuse F3:** open and close its cap once by hand. Above 50° it passes very near the same nut. If it touches, lower the altitude to change the fuse.
 
 All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with its tipping check.
 
@@ -646,7 +655,7 @@ All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with it
 | altitude motor | `SELECTOR MOTOR` |
 
 - **+ and − swapped destroy the board.** Measure before you switch on. 3 and 4 swapped: nothing breaks, the base does not answer.
-- **Take off the jumper of the USB 5 V before you connect the 12 V,** and leave it off.
+- **Take off the jumper JP2 (5 V of the USB) before you connect the 12 V,** and leave it off.
 - Do not trust the colours of a motor: 2 to 3 Ω inside a coil, no contact between the two coils.
 - **Before you plug the base into the mount,** mount on: 3.0 to 3.4 V between contact 4 and ground.
 

@@ -5,7 +5,7 @@
 > [!CAUTION]
 > **Do not load this on the base of today.** This program is for an older board, the FYSETC E4, and for an older shape of the base: rod 104, limits at 40 and 50.9°. The Polar Base now has the board [FYSETC ERB V2.0](../erb/README.md): its program is in progress.
 
-This firmware turns the two motors of the [Polar Base Light](../README.md). It runs on a FYSETC E4 board (ESP32, two TMC2209 drivers). KStars and N.I.N.A. talk to it by USB or Wi-Fi.
+This firmware turns the two motors of the [Polar Base](../README.md). It runs on a FYSETC E4 board (ESP32, two TMC2209 drivers). KStars and N.I.N.A. talk to it by USB or Wi-Fi.
 
 > [!IMPORTANT]
 > **Compiled and simulated, never run on a real board.** It was tried on a computer, with the real driver of KStars 3.8.6. Do the [first power-up](../build.md) with the motors on the table.
@@ -13,8 +13,6 @@ This firmware turns the two motors of the [Polar Base Light](../README.md). It r
 It is a fork of the [OAPA firmware](https://github.com/michelebergo/oapa-firmware) 1.3.7 by Michele Bergo, under the MIT licence ([LICENSE-OAPA](LICENSE-OAPA)). The library AccelStepper, which is compiled in, is under the GPL version 3. So the compiled program follows the GPL version 3.
 
 ## Compile and load
-
-**When?** At step 6 of the [first power-up](../build.md), not before.
 
 You need [PlatformIO](https://platformio.org/install/cli) and a USB-B cable. **Read the version printed on your board first: V1.3 or V1.0.**
 
@@ -150,6 +148,8 @@ pio pkg install -e hemy_light_e4_v13
 ```
 
 It runs the 225 tests of OAPA, the tests of our rules, a comparison with the [3D model](../cad/params.py), and the **whole firmware on a simulated board**: motors, dead zone, drivers, power cuts, network. The builds `_link` pass the same tests, and some of their own. [`check_geometry.py`](tests/check_geometry.py) calculates the base a second time from numbers of its own, and compares them with the 3D model.
+
+**The comparison with the 3D model was valid for the former shape:** `check_geometry.py` now stops with an error, and `run_tests.sh` with it. For the program of the ERB: rod 104, 36.1 to 52.6°, sleeve of 11.0 mm. The limit at 40° and the rule for the rod 91 are to be checked again.
 
 With KStars installed, this one adds its real driver. It does not touch your settings:
 

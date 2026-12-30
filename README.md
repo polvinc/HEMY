@@ -42,12 +42,14 @@ Before a night of photos, the mount must point exactly at the celestial pole. By
 
 | | You do | You need |
 |---|---|---|
-| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders and about 1370 EUR for the mount, about 330 more for the Polar Base with its motors, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
+| 1 | **[Buy](hemy-v2.1/buy.md)** | six orders, two small parcels and a few things from shops near you. About 1350 EUR for the mount, about 340 EUR more for the Polar Base with its motors, plus two metal plates and four prints not yet priced, before shipping and tax (December 2026). One list for each shop; the files for the metal, the prints and the boards are ready to send |
 | 2 | **[Build](hemy-v2.1/build.md)** | hex keys, a soldering iron, a multimeter. One 3D picture for each step |
 | 3 | **[Load the program](firmware/README.md)** | a computer, a USB cable, and a small adapter for the Wi-Fi module, to program **before** you fit it |
 | 4 | **[Test, then observe](hemy-v2.1/use.md)** | a luggage scale for the brake, then a clear night |
 
-Never built anything like this? Read the [guide](hemy-v2.1/build.md) once before you order. If you can follow its pictures, you can build HEMY. The hardest part is to solder one small board of 26 parts. Never done it? Practise on an old board first, or ask for help. The rest is screws and plugs. Questions are welcome on [Discord](https://discord.gg/SYYkTSaXZt).
+**You also need,** not in the price: a sturdy tripod (for the Polar Base: a 3/8" screw or three M6 on a circle of 60 mm), a 12 V battery or supply of 11 to 15 V, the tools, your telescope; for photos, a guide camera and a computer.
+
+Never built anything like this? Read the [guide](hemy-v2.1/build.md) once before you order. If you can follow its pictures, you can build HEMY. You solder several small boards and wires, and crimp small plugs. Main tools: hex keys, soldering iron, crimping tool, torque screwdrivers, caliper, multimeter, bench supply, luggage scale. New to soldering? Practise on an old board first, or ask for help. Questions are welcome on [Discord](https://discord.gg/SYYkTSaXZt).
 
 > [!WARNING]
 > <!-- same: payload -->

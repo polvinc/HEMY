@@ -30,7 +30,7 @@ Jamais plus long. Deux tiges vont pour votre latitude ? Prenez la première du t
 <details>
 <summary><b>Outils et consommables</b></summary>
 
-Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, clé dynamométrique, peson, marqueur peinture. Pour les moteurs : fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, tournevis dynamométrique de 0,5 à 3 N·m, clé dynamométrique de 4 à 12 N·m, peson, marqueur peinture. Étau avec mordaches douces, tourne-à-gauche, huile de coupe, vitre, cales d'épaisseur de 0,1 et 0,3 mm. Pour les moteurs : alimentation 12 V, fusible de 3 A, perceuse à colonne ou sur support avec butée de profondeur, gaine thermo, un ordinateur, fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
 
 </details>
 
@@ -82,7 +82,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 *Vis : 3 × M3 × 6 bombée : 0,8 N·m, frein-filet moyen.*
 
-*Outils : clé Allen de 2, clé Allen de 4.*
+*Outils : clé Allen de 2, clé Allen de 4, tournevis dynamométrique.*
 
 **Vérifiez :** Le roulement tourne librement.
 
@@ -111,7 +111,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 *Vis : 2 × Vis sans tête de la molette : 1,5 N·m, frein-filet moyen ; 1 × Écrou-frein M8 : un quart de tour après le contact.*
 
-*Outils : deux clés plates de 13, clé Allen de 2, pied à coulisse.*
+*Outils : deux clés plates de 13, clé Allen de 2, pied à coulisse, tournevis dynamométrique.*
 
 **Vérifiez :** La vis tourne facilement à la main, sans jeu dans son axe. Milieu de l’écrou cylindrique : à 35,5 mm de la face intérieure de la joue ouest.
 
@@ -139,7 +139,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 *Vis : 3 × M3 × 6 bombée : 0,8 N·m, frein-filet moyen ; 1 × M4 × 16 CHC, de serrage : ~0,5 N·m, frein-filet moyen.*
 
-*Outils : clé Allen de 2, clé Allen de 3.*
+*Outils : clé Allen de 2, clé Allen de 3, tournevis dynamométrique.*
 
 **Vérifiez :** La molette reste douce. L’écrou cylindrique ne dépasse pas sous la plaque.
 
@@ -155,6 +155,8 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | **4** | Rondelle M6, 12 × 1,2 | PL-H11 | 3 |
 | **5** | Vis H M6 × 20 | PL-H19 | 1 |
 | **6** | Vis CHC M6 × 20 | PL-H03 | 2 |
+
+**À quoi ça sert.** Ces ressorts pressent les deux plaques l’une contre l’autre : ils tiennent l’azimut sans aucun blocage. Trop lâches, la visée bouge au vent. Trop serrés, la molette devient dure. Bien réglée, chaque vis presse avec environ 650 N (calculé). Les 20 passages ci-dessous font environ 145 tours de molette : ils rodent la feuille de PTFE.
 
 1. De bas en haut : disque de PTFE, rondelle large, trois rondelles ressorts tête-bêche, petite rondelle, vis. La tête hexagonale au nord.
 2. Vissez jusqu’au contact, puis 4 pans de plus : deux tiers de tour.
@@ -186,13 +188,13 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | **6** | Douille de butée de la tige de 113 mm, imprimée | PL-P16 | 1 |
 
 1. Frein-filet dans la barre. Vissez la tige jusqu’à ce qu’elle dépasse de 9,0 mm au-dessus. Les deux petits taraudages M3 de la barre iront au sud.
-2. Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige.
-3. Au-dessus : une rondelle et un écrou-frein.
+2. Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige. Aucune clé dynamométrique ne passe sur la tige : tirez la clé plate avec le peson, à 10 cm de l’écrou, à angle droit. 4 kg font 4 N·m.
+3. Au-dessus : une rondelle et un écrou-frein. HEMY v2.0 avec le kit Alimentation, au-dessus de 55° de latitude : lisez d’abord [ceci](#contrôles-avant-le-télescope).
 4. Sous l’écrou du bas : une rondelle, puis la douille de butée, PL-P16 pour cette tige. Tige de 120 mm : PL-P05. Tige de 100 mm : ni l’une ni l’autre.
 
 *Vis : 1 × Écrou M6, sous la barre : 4 N·m, frein-filet moyen ; 1 × Écrou-frein M6, au-dessus : 4 N·m, frein-filet moyen.*
 
-*Outils : deux clés plates de 10, pied à coulisse, marqueur peinture.*
+*Outils : deux clés plates de 10, pied à coulisse, peson, marqueur peinture.*
 
 **Vérifiez :** 9,0 mm, mesurés à nouveau. La tige dépasse l’écrou du haut de 1 à 2 mm.
 
@@ -281,12 +283,12 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 1. Entrez l’ensemble par le sud, barre en haut.
 2. Graissez la pointe des deux vis coniques. Vissez-les à tour de rôle : même espace à gauche et à droite.
-3. Retenez chaque vis avec la clé et bloquez son écrou.
+3. Retenez chaque vis avec la clé et bloquez son écrou. Tirez la clé plate avec le peson, à 10 cm de l’écrou, à angle droit : 6 kg font 6 N·m.
 4. Traits de peinture. Moteurs plus tard : attachez la courroie à l’étrier.
 
 *Vis : 2 × M8 × 20 à pointe conique, celle de l’ouest vient de l’étape 2 : 1,0 N·m ; 2 × Écrou bas M8 : 6 N·m.*
 
-*Outils : clé Allen de 4, clé plate de 13, marqueur peinture.*
+*Outils : clé Allen de 4, clé plate de 13, tournevis dynamométrique, peson, marqueur peinture.*
 
 **Vérifiez :** L’étrier bascule librement, sans jeu.
 
@@ -306,9 +308,10 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | **4** | Carte FYSETC ERB V2.0 | PL-E01 | 1 |
 | **5** | Vis autotaraudeuse 3 × 6 |  | 3 |
 
-1. L’écrou dans sa fente, dans le bord ouest du tiroir, par le dessus.
-2. Soudez deux fils de 10 cm à l’interrupteur, gaine thermo sur ses cosses. Puis dans son trou, par l’intérieur.
-3. La carte en place, prise USB-C vers la paroi percée. Trois vis autotaraudeuses.
+1. Essayez le tiroir vide dans son capot : il doit coulisser à la main. Trop serré ? Poncez ses deux longs côtés.
+2. L’écrou dans sa fente, dans le bord ouest du tiroir, par le dessus.
+3. Soudez deux fils de 10 cm, pris dans le reste du câble à 4 fils ou de votre câble 12 V, à l’interrupteur, gaine thermo sur ses cosses. Puis dans son trou, par l’intérieur.
+4. La carte en place, prise USB-C vers la paroi percée. Trois vis autotaraudeuses.
 
 *Vis : 3 × 3 × 6 autotaraudeuse, pour plastique : à la main, sans forcer ; jamais plus longues que 6 mm.*
 
@@ -336,8 +339,8 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 1. Coupez les câbles : monture 0,44 m, altitude 0,25 m, azimut 0,22 m. Sur les câbles moteur, gardez le bout dont la fiche va dans le moteur. HEMY v2.1 : soudez la fiche ronde à un bout du câble de la monture, fils 1 à 4 sur les contacts 1 à 4, et marquez le câble à 128 mm de cette fiche.
 2. Passez-les dans la paroi, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut.
 3. Un collier sur le câble de la monture, un autour des deux câbles moteur, dans les fentes du fond. Têtes dessous, bouts coupés.
-4. Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert.
-5. Mesurez, voir plus bas. Puis le connecteur vert sur la carte.
+4. Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert. HEMY v2.0 : votre câble 12 V prend la place du câble de la monture, + à l’interrupteur, − à `GND`. Rien sur `GPIO4` et `GPIO5` : les ordres arrivent par l’USB.
+5. **Cavalier JP2 retiré** (5 V de l’USB). Alimentez les fils 1 (+) et 2 (−) du câble de la monture, par sa fiche ronde, ou votre câble 12 V, avec une alimentation 12 V et un fusible de 3 A. Mesurez, voir plus bas. Coupez tout, puis mettez le connecteur vert sur la carte.
 6. Moteurs sur la table : première mise sous tension.
 
 *Outils : fer à souder, pince à sertir, tournevis, multimètre.*
@@ -369,7 +372,7 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 
 *Vis : 4 × M3 × 6 bombée : 0,6 N·m.*
 
-*Outils : clé Allen de 2, clé Allen de 1,5, pied à coulisse.*
+*Outils : clé Allen de 2, clé Allen de 1,5, pied à coulisse, tournevis dynamométrique.*
 
 ### 13. Le moteur d’altitude sur l’étrier
 
@@ -384,14 +387,14 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 
 1. Montez le moteur par-dessous, équerre contre l’étrier, la poulie dans la courroie.
 2. Tirez le moteur vers le sud. Par-dessous, glissez une entretoise derrière chaque trou.
-3. Chaque vis, avec deux petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.
+3. Mettez d’abord une vis avec ses deux rondelles à travers l’équerre et l’entretoise : elle doit dépasser de 4,5 à 5,5 mm. Plus : ajoutez une rondelle PL-K27 sous chaque tête. Moins : retirez-en une. Puis chaque vis, avec ses petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.
 4. Un tour complet de la molette, à la main : la courroie reste tendue, sans point dur.
 
 *Vis : 2 × M5 × 16 bombée : 3 N·m.*
 
-*Outils : clé Allen de 3, marqueur peinture.*
+*Outils : clé Allen de 3, tournevis dynamométrique, marqueur peinture.*
 
-**Vérifiez :** Sous le doigt, la courroie cède d’environ 1 mm. Trait de peinture sur les deux vis.
+**Vérifiez :** Sous le doigt, la courroie cède d’environ 1 mm. Courroie molle, ou molette dure à tourner : changez l’empilage de rondelles de réglage PL-K25 comme le dit la [page Acheter](buy.fr.md#mesurer-les-pièces-du-commerce), pareil des deux côtés. Trait de peinture sur les deux vis.
 
 > [!WARNING]
 > N’oubliez pas les rondelles : sans elles, les vis talonnent au fond des trous.
@@ -441,7 +444,7 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 
 *Vis : 3 × M4 × 16 bombée : 1,5 N·m ; 4 × M3 × 8 bombée, du moteur : 0,6 N·m ; 1 × M3 × 8 bombée, de la couronne : à peine, sans frein-filet.*
 
-*Outils : clé Allen de 2,5, clé Allen de 2, peson, marqueur peinture.*
+*Outils : clé Allen de 2,5, clé Allen de 2, peson, tournevis dynamométrique, marqueur peinture.*
 
 **Vérifiez :** Cinq fois d’une butée à l’autre, à la main : c’est doux, et la courroie reste au milieu de la poulie.
 
@@ -509,18 +512,19 @@ Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre.
 | **2** | Vis CHC M5 × 20, classe 12.9 | PL-H05 | 6 |
 | **3** | Vis CHC M6 × 20 | PL-H35 | 2 |
 
-1. Monture posée sur du mou, débranchée, sans télescope. HEMY v2.0 : retirez la plaque Vixen de sa bride.
-2. La face dressée du plateau basculant sur la bride, sa fourche côté platine (celle qui tient le télescope).
-3. Six vis, serrées en croix. Puis les deux vis M6 près du bord.
+1. **HEMY v2.1 avec moteurs, d’abord :** sans télescope, monture allumée, lisez 3,0 à 3,4 V entre les contacts 4 et 2 de sa prise ronde. Monture éteinte : mettez le fusible de 3 A et vissez la fiche ronde du câble de la base. Après, les doigts n’y passent plus. Attachez le tiroir à la monture jusqu’à l’étape 20.
+2. Monture posée sur du mou, débranchée, sans télescope. HEMY v2.0 : retirez la plaque Vixen de sa bride. HEMY v2.0 avec la bride du kit Alimentation : lisez d’abord [ses lignes](#contrôles-avant-le-télescope), un collier se pose maintenant.
+3. Avant le frein-filet, passez une vis M5 × 20 dans le plateau basculant : elle doit dépasser de 5,5 à 6,4 mm. Sinon, arrêtez-vous. La face dressée du plateau basculant sur la bride, sa fourche côté platine (celle qui tient le télescope).
+4. Six vis, serrées en croix. Puis les deux vis M6 près du bord : HEMY v2.1, ou v2.0 avec la bride du kit Alimentation. HEMY v2.0 avec sa propre bride : six vis seulement, sans les deux M6.
 
 *Vis : 6 × M5 × 20 CHC, 12.9 : 5,5 N·m, frein-filet moyen ; 2 × M6 × 20 CHC, 12.9 : 5,5 N·m, frein-filet moyen.*
 
 *Outils : clé Allen de 4, clé Allen de 5, clé dynamométrique, marqueur peinture.*
 
-**Vérifiez :** HEMY v2.1 : les huit trous tombent en face. Six seulement ? Tournez le plateau d’un demi-tour. HEMY v2.0 : côté pivot vers la plaque inférieure de la monture.
+**Vérifiez :** HEMY v2.1, ou v2.0 avec la bride du kit Alimentation : les huit trous tombent en face. Six seulement ? Tournez le plateau d’un demi-tour. HEMY v2.0 : AD en position de départ, côté pivot vers la plaque inférieure de la monture. Ce n’est pas le cas avec sa propre bride ? Remontez cette bride un quart de tour plus loin : [étape 17 du guide de la v2.0](../hemy-v2.0/assembly.fr.md#etape-17). Ne corrigez pas en tournant AD.
 
 > [!WARNING]
-> Jamais de vis plus longues. **HEMY v2.1 avec moteurs : avant cette étape,** mettez le fusible de 3 A et vissez la fiche ronde du câble de la base sur la monture. Après, les doigts n’y passent plus. Attachez le tiroir à la monture jusqu’à l’étape 20.
+> Jamais de vis plus longues.
 
 ### 19. La monture sur la base
 
@@ -538,13 +542,13 @@ Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre.
 
 1. À deux : quelqu’un tient la monture jusqu’au dernier écrou.
 2. Une rondelle de calage de chaque côté, à la graisse. Descendez le plateau entre les joues.
-3. Les deux vis épaulées, à la main, puis 8 N·m. Ensuite, les deux serrages, jusqu’à supprimer le jeu.
-4. Barre dans la fourche : deux vis coniques, à tour de rôle, puis leurs écrous. Traits de peinture.
+3. Le frein-filet d’abord : une goutte dans chaque taraudage du plateau, pas sur la vis. Les bagues doivent rester propres. Les deux vis épaulées, à la main, puis 8 N·m. Ensuite, les deux serrages, jusqu’à supprimer le jeu.
+4. Barre dans la fourche : deux vis coniques, à tour de rôle, puis leurs écrous, comme à l’étape 9. Traits de peinture.
 5. Réglette de latitude sur le côté sud de la barre, graduations vers vous : deux petites vis M3. Avec les moteurs, faites-le à 52° ou moins : plus haut, le moteur gêne.
 
 *Vis : 2 × Vis épaulée 10 × 12, M8, 12.9 : 8 N·m, frein-filet moyen ; 2 × M4 × 16, serrage des joues : 0,8 N·m au plus ; 2 × M8 × 20 à pointe conique : 1,5 N·m ; 2 × Écrou bas M8 : 6 N·m ; 2 × M3 × 6 bombée, de la réglette : à peine, sans frein-filet.*
 
-*Outils : clé Allen de 5, clé Allen de 3, clé Allen de 2, clé Allen de 4, clé plate de 13, clé dynamométrique, marqueur peinture.*
+*Outils : clé Allen de 5, clé Allen de 3, clé Allen de 2, clé Allen de 4, clé plate de 13, tournevis dynamométrique, clé dynamométrique, peson, marqueur peinture.*
 
 **Vérifiez :** 1 mm sous la tête des deux vis épaulées. Aucun jeu à la main. La tige est au milieu de son trou, dans l’étrier.
 
@@ -619,16 +623,21 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 
 Attendez 24 heures après la dernière goutte de frein-filet.
 
-| Contrôle | Bon |
-|---|---|
-| Les deux molettes à la main, sur toute la course | aucun point dur |
-| Tirez au bout libre du plateau basculant | aucun jeu |
-| Un fil autour d'une molette, le peson, rien sur la base | altitude 21 à 26 N, azimut 17 à 35 N ; 30 N au plus pour un moteur |
-| Jeu d'azimut au changement de sens | environ 7 dents de la molette, de 5 à 10 |
+| Contrôle | Bon | Sinon |
+|---|---|---|
+| Les deux molettes à la main, sur toute la course | aucun point dur | arrêtez, cherchez ce qui touche |
+| Tirez au bout libre du plateau basculant | aucun jeu | les deux serrages PL-H28 de l'étape 19, 0,8 N·m au plus |
+| Un fil autour d'une molette, le peson, rien sur la base. **Mesurez après l'étape 9,** avant de tendre les courroies | altitude 21 à 26 N, azimut 17 à 35 N ; 30 N au plus pour un moteur | altitude : refaites l'étape 8. Azimut trop dur : ressorts de l'étape 5, serrage de l'étape 4. Trop doux : cherchez de la graisse sur la feuille de PTFE |
+| Jeu d'azimut au changement de sens | environ 7 dents de la molette, de 5 à 10 | plus de 10 : écrou-frein de l'étape 3 |
 
-**Essai de charge, sur un établi lourd, personne dessous.** Montez le plateau basculant seul sur la base, comme à l'étape 19 mais sans frein-filet, et vissez dessus une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, et tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé. Retirez ensuite le plateau basculant pour l'étape 18.
+**Essai de charge, sur un établi lourd, personne dessous.** Vissez d'abord la base sur l'établi : une vis 3/8" avec 10 à 12 mm de prise, ou trois M6, 6 à 9 mm de prise. Montez le plateau basculant seul sur la base, comme à l'étape 19 mais sans frein-filet, et vissez dessus une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, **à 0,20 m de l'axe d'azimut, jamais plus loin :** à l'est, à l'ouest, puis du côté du pôle. Là, la molette d'altitude peut se soulever de moins de 0,1 mm : c'est normal. À chaque fois, tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé. Retirez ensuite le plateau basculant pour l'étape 18.
 
-**HEMY v2.0 avec la bride du kit Alimentation :** son bras de câble passe à 0,6 mm de la joue ouest. Attachez le câble au trou intérieur du bras.
+**HEMY v2.0 avec la bride du kit Alimentation : il y a peu de place** (calculé).
+
+- **Le bras de câble** passe à 0,6 mm de la joue ouest : ne collez rien sur son côté. Avant l'étape 18, passez le collier du câble dans les deux trous du bras, dans la rainure du dessous.
+- **À l'étape 18,** avant de serrer, poussez le plateau basculant vers son côté pivot, à l'opposé du bras de câble. Sur la base, sur toute l'altitude, une cale de 0,3 mm doit passer entre le bras et la joue.
+- **Au-dessus de 55° de latitude,** l'écrou PL-H16 sur la barre passe à 0,8 mm du capot du porte-fusible. À l'étape 6, arrêtez cet écrou avec un pan parallèle à la barre, jamais au-dessus de 4 N·m.
+- **Fusible F3 :** ouvrez et fermez une fois son capot à la main. Au-dessus de 50°, il passe tout près du même écrou. S'il touche, descendez l'altitude pour changer le fusible.
 
 Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le-trépied), avec son essai de basculement.
 
@@ -646,7 +655,7 @@ Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le
 | moteur d'altitude | `SELECTOR MOTOR` |
 
 - **+ et − inversés détruisent la carte.** Mesurez avant d'allumer. 3 et 4 inversés : rien ne casse, la base ne répond pas.
-- **Retirez le cavalier du 5 V de l'USB avant de brancher le 12 V,** et ne le remettez pas.
+- **Retirez le cavalier JP2 (5 V de l'USB) avant de brancher le 12 V,** et ne le remettez pas.
 - Ne vous fiez pas aux couleurs d'un moteur : 2 à 3 Ω dans une bobine, aucun contact entre les deux.
 - **Avant de brancher la base sur la monture,** monture allumée : 3,0 à 3,4 V entre le contact 4 et la masse.
 

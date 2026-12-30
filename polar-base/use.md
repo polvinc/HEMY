@@ -17,7 +17,7 @@ Telescope off. Mount and base stay together. **A second person holds them until 
 1. **One leg to the south,** under the motors, away from the pole. Level the head.
 2. Tighten the 3/8" screw **with a key,** 12 N·m. It goes 10 to 12 mm deep with the motors, **never more:** a longer one touches the board. By hand: 10 to 16 mm. Or, if your tripod has them, three M6: 5 N·m, 6 to 9 mm deep, never more.
 3. Draw a line across the lowest plate and the tripod head: it shows if the base turns. Tie the safety cable from the mount to the tripod head.
-4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod.
+4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod. Light tripod of 6 kg, feet 45 cm from the centre: expect to hang 2 to 6 kg. Feet at 60 cm: probably nothing (calculated).
 
 Never skip step 4: with the motors, the mount stands 41 mm higher.
 
@@ -40,11 +40,17 @@ Never skip step 4: with the motors, the mount stands 41 mm higher.
 | **91,** 100 mm long | 46.4 to 60.5° |
 | **111,** 120 mm long, with the sleeve PL-P05 | 30.5 to 47.8° |
 
-**Weight at most:** 10.7 kg from 48° of latitude, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°, until the brake test.
+**Weight at most:** 10.7 kg from 48° of latitude, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°, until the brake test. Centre of gravity 20 cm at most from the saddle, measured as in the [brake test of your mount](../hemy-v2.1/use.md#the-brake-test).
 
 ## By hand
 
 KStars or N.I.N.A. measures the error, you turn the wheels.
+
+1. Start the polar alignment. KStars: module Align, Polar Alignment. N.I.N.A.: Three Point Polar Alignment.
+2. After three images, read both errors.
+3. Altitude first, then azimuth. The azimuth ends clockwise.
+4. New image. Repeat down to 2 or 3 arcmin.
+5. Measure once more from the start.
 
 **With the motors in place, it works too, without a tool and with the hood on.** Main switch off first: belts turn behind the notches. One finger pushes the teeth of the crown, like the wheel of a combination lock:
 
@@ -67,11 +73,11 @@ A new place, 5° of latitude further? About 35 pushes. Then the board no longer 
 > [!CAUTION]
 > **No end switches: the base only knows what you tell it.** Keep a hand on the main switch, on the south side: it is the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
 
-The program of the board is in progress: this part is for the day when it is ready. **First, tell the base where it stands,** with KStars closed and [hemy_base.py](firmware/tools/hemy_base.py), in a terminal (needs Python 3). NAME is the USB port of the base, `COM5` for example. On Windows, type once `python -m pip install pyserial`:
+The program of the board is in progress: this part is for the day when it is ready. These commands come from the program of the former board. They may change with the one for the ERB board: do not load the old one. **First, tell the base where it stands,** with KStars closed and [hemy_base.py](firmware/tools/hemy_base.py), in a terminal (needs Python 3). NAME is the USB port of the base, `COM5` for example. On Windows, type once `python -m pip install pyserial`:
 
 | When | `python3 hemy_base.py --port NAME` and |
 |---|---|
-| Once, and with a new rod | `rod 104`, `rod 91` or `rod 111`. With the rod 104, the program stops at 50.9° for now |
+| Once, and with a new rod | `rod 104`, `rod 91` or `rod 111`. The limits will be set again in the program of the ERB |
 | Each evening | `gap 17.7 middle`, with **your** gap, to 0.3 mm |
 | Wheels not touched | `confirm` |
 

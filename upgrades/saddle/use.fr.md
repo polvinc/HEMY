@@ -8,6 +8,7 @@
 - **Tenez le télescope en allumant :** le frein AD s'ouvre pendant environ 1,5 s, et DEC n'a pas de frein.
 - **Alimentation : de 11 à 15 V seulement.** Les prises sont sous tension même monture éteinte.
 - **Attachez vos câbles au télescope,** avec un peu de mou. Ne tirez jamais dessus.
+- **Avec le kit Alimentation,** seul le fusible de 10 A protège la XT60 : le câble que vous y branchez doit être en 16 AWG ou plus gros, ou avoir son propre fusible. Les câbles fins vont sur les jacks.
 
 | Prise | Pour | Limite | Polarité |
 |---|---|---|---|

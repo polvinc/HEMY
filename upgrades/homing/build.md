@@ -60,8 +60,8 @@ The [Power](../power/README.md) and [Saddle](../saddle/README.md) kits are alrea
 22. Bring each axis back past home: 32 turns for RA, 20 for DEC. **The slot is empty before home, holds the half disc after it.** If DEC does the opposite, turn its flag by half a turn.
 23. Glue each hub to its tube with one drop, never on the disc or the wires. When it is dry, bring both axes home by eye.
 24. Tape the RA cable flat under the DEC motor. Mark it 68 mm after the tape, then lead it up between the motors, never beside lateral plate B.
-25. Put lateral plate B back: it must not touch the RA bracket. Take lateral plate A off. Put back the [USB cable](../saddle/build.md#lay-the-cables), then the [cradle](../power/build.md#tie-the-wires-and-push-the-cradle-in). Keep 2 mm between flags and wires. The card no longer passes: check by eye that the hubs are centred in the pulleys.
-26. Tie both sensor cables with the motor cables, **marks under the tie**. Longer, they could touch the DEC pulley. **Check the + of `IN1` before you plug it in:** reversed, it can destroy the board. [Close the top](../saddle/build.md#close-the-mount) and lateral plate A.
+25. Put lateral plate B back: it must not touch the RA bracket. If it touches, loosen the clamp, turn the bracket slightly away from the plate and set both gauges again (step 18). Take lateral plate A off. Put back the [USB cable](../saddle/build.md#lay-the-cables), then the [cradle](../power/build.md#tie-the-wires-and-push-the-cradle-in). Keep 2 mm between flags and wires. The card no longer passes: check by eye that the hubs are centred in the pulleys.
+26. Tie both sensor cables with the motor cables, **marks under the tie**. Longer, they could touch the DEC pulley. Tie pulled tight, its head on the side away from the DEC bracket. **Check the + of `IN1` before you plug it in:** reversed, it can destroy the board. [Close the top](../saddle/build.md#close-the-mount) and lateral plate A.
 
 ## 6. First homing
 

@@ -31,7 +31,7 @@ In the INDI control panel, open the tab **Connection** of the mount:
 
 | Link | Choose |
 |---|---|
-| **USB** | the port that names the Teensy, 9600 baud |
+| **USB** | the port that names the Teensy, 9600 baud. HEMY v2.1 shows two: the first is the mount, the second the [Polar Base](../polar-base/README.md) (115200 baud) |
 | **Wi-Fi** | `192.168.0.1`, port 9998, on the network `HEMY-SWS` |
 
 - **Choose the port by hand and switch `Auto Search` off.** Otherwise the driver tries all the ports, also those of your other devices.

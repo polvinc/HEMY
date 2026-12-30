@@ -1,6 +1,6 @@
 # Guide d'assemblage de la HEMY v2.0
 
-*Ce guide suit la [page anglaise](assembly.md) du 25 décembre 2026. Si les deux diffèrent, la page anglaise a raison.*
+*Ce guide suit la [page anglaise](assembly.md) du 29 décembre 2026. Si les deux diffèrent, la page anglaise a raison.*
 
 *[Accueil](../README.fr.md) · **Étape 3 sur 6** · Avant : [commander les pièces](order/README.md) · Après : [première nuit](first-night.md) (ces deux pages sont en anglais)*
 

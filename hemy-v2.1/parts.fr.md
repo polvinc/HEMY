@@ -135,6 +135,8 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 
 <img src="pictures/views/01-flange.png" width="587" alt="Bride, au pied de la monture"> <img src="pictures/views/01-flange-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
+En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelles M5 9 × 1.
+
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
 | **SB-11** | 1 | Bride | Relie la monture à la Polar Base ou à une queue d'aronde |
@@ -173,13 +175,13 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **M6×8** | 2 | Vis M6 × 8 | Avec rondelle étanche : ferme les deux trous de drain |
 | **C06** | 1 | Réducteur harmonique | Réducteur 1:100. Sa couronne de sortie porte la bride |
 | **S14** | 7 | Vis à tête bombée M3 × 30 | Par-dessous, à travers la plaque et le réducteur |
-| **S02** | 8 | Rondelle M3 | Sept sous les écrous, une sous S15 |
+| **S02** | 8 | Rondelle M3 | Sept sous les écrous, une sous S15. Deux de plus sous S13, non dessinées |
 | **S10** | 7 | Écrou bas M3 | Sur ces vis |
 | **SB-24** | 1 | Grande poulie, 70 dents | Grande poulie sur l'entrée du réducteur |
 | **Set screw M3×4** | 3 | Vis sans tête M3 × 4, bout plat | Cette poulie sur son arbre |
 | **C04** | 1 | Courroie GT2, 200 mm | 200 mm. Relie moteur, grande poulie et frein |
 | **A08** | 1 | Support de moteur | Support du moteur |
-| **S13** | 2 | Vis à tête bombée M3 × 16 | Ce support sur le réducteur |
+| **S13** | 2 | Vis à tête bombée M3 × 16 | Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée |
 | **S15** | 1 | Vis à tête bombée M3 × 35, coupée à 32 | Coupée à 32 mm, par le dedans : support et réducteur sur la plaque |
 | **C11** | 3 | Entretoise hexagonale M3 × 21 | 21 mm, entre le support et le moteur |
 | **S12** | 3 | Vis à tête bombée M3 × 12 | Le support sur ces entretoises |
@@ -215,13 +217,13 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **SB-02** | 1 | Plaque DEC | Plaque avant du boîtier |
 | **C06** | 1 | Réducteur harmonique | Le même réducteur qu’en AD. Il porte la platine |
 | **S14** | 9 | Vis à tête bombée M3 × 30 | Par l'extérieur, à travers la plaque et le réducteur |
-| **S02** | 10 | Rondelle M3 | Neuf sous les écrous, une sous S15 |
+| **S02** | 10 | Rondelle M3 | Neuf sous les écrous, une sous S15. Deux de plus sous S13, non dessinées |
 | **S10** | 9 | Écrou bas M3 | Sur ces vis |
 | **SB-24** | 1 | Grande poulie, 70 dents | Grande poulie sur l'entrée du réducteur |
 | **Set screw M3×4** | 3 | Vis sans tête M3 × 4, bout plat | Cette poulie sur son arbre |
 | **C03** | 1 | Courroie GT2, 166 mm | 166 mm, du moteur à cette poulie |
 | **A08** | 1 | Support de moteur | Support du moteur |
-| **S13** | 2 | Vis à tête bombée M3 × 16 | Ce support sur le réducteur |
+| **S13** | 2 | Vis à tête bombée M3 × 16 | Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée |
 | **S15** | 1 | Vis à tête bombée M3 × 35, coupée à 32 | Coupée à 32 mm, par le dedans : support et réducteur sur la plaque |
 | **C11** | 3 | Entretoise hexagonale M3 × 21 | 21 mm, entre le support et le moteur |
 | **S12** | 3 | Vis à tête bombée M3 × 12 | Le support sur ces entretoises |
@@ -252,10 +254,10 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **SB-03** | 1 | Plaque du dessus | Couvercle du boîtier |
 | **Handle** | 1 | Poignée | 96 mm entre ses vis |
 | **M4×12** | 2 | Vis M4 × 12 | Par-dessous, dans la poignée |
-| **Seal M4** | 2 | Rondelle étanche M4 | Rondelle acier et caoutchouc, sous la poignée |
+| **Seal M4** | 2 | Rondelle étanche M4 | Rondelle acier et caoutchouc, à l'intérieur, sous la tête de chacune de ces vis |
 | **C17** | 1 | Antenne GPS | Position et heure |
 | **B03** | 1 | Support de l'antenne GPS | Tient cette antenne sous sa fenêtre |
-| **M3×10** | 2 | Vis M3 × 10 | Ce support sous la plaque |
+| **M3×10** | 2 | Vis M3 × 10 | Ce support sous la plaque. L'image montre M3×10 : montez la vis à tête bombée M3×6, S17 |
 | **SB-09** | 1 | Fenêtre du GPS, en plastique | En plastique : le métal arrêterait le signal |
 | **O-ring 38×2** | 1 | Joint torique 38 × 2 | Sous cette fenêtre |
 | **M3×8** | 4 | Vis M3 × 8 | Cette fenêtre sur la plaque |
@@ -264,6 +266,8 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 ## 8. Plaque arrière et électronique
 
 <img src="pictures/views/08-electronics.png" width="645" alt="Plaque arrière et électronique"> <img src="pictures/views/08-electronics-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+
+Non dessinés : PCB04, PCB05, PCB06, voir [Câblage](wiring.fr.md).
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
@@ -332,7 +336,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
 | **A10** | 2 | Mâchoire de la platine | Tiennent la queue d'aronde du télescope |
-| **C20** | 2 | Molette de serrage | M6 × 40. Serrent les mâchoires à la main |
+| **C20** | 2 | Molette de serrage | M6 × 40, avec une rondelle laiton S22. Serrent les mâchoires à la main |
 | **C22** | 2 | Ressort | Rouvrent les mâchoires |
 | **SD-02** | 2 | Plaque d'arrêt | Option. La queue d'aronde ne peut pas tomber |
 | **M5×16** | 4 | Vis M5 × 16 | Fraisées. Ces plaques sur la platine |
@@ -340,6 +344,8 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 ## 12. Capteurs home : la monture retrouve son zéro
 
 <img src="pictures/views/12-home.png" width="599" alt="Capteurs home : la monture retrouve son zéro"> <img src="pictures/views/12-home-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+
+Non dessinés : quatre écrous M2, deux collés dans chaque barrette HM-05, pour les vis M2 × 10. Les cales HM-06 sont un outil, non dessiné.
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|

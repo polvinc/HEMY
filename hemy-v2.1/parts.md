@@ -135,6 +135,8 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 
 <img src="pictures/views/01-flange.png" width="587" alt="Flange, at the foot of the mount"> <img src="pictures/views/01-flange-key.jpg" width="250" alt="Where it is in the whole">
 
+Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
+
 | Number | Qty | Part | What it does |
 |---|---|---|---|
 | **SB-11** | 1 | Flange | Joins the mount to the Polar Base or to a dovetail |
@@ -173,13 +175,13 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **M6×8** | 2 | Screw M6 × 8 | With a sealing washer: closes the two drain holes |
 | **C06** | 1 | Harmonic reducer | Reducer 1:100. Its output ring carries the flange |
 | **S14** | 7 | Button screw M3 × 30 | From below, through the plate and the reducer |
-| **S02** | 8 | Washer M3 | Seven under the nuts, one under S15 |
+| **S02** | 8 | Washer M3 | Seven under the nuts, one under S15. Two more under S13, not drawn |
 | **S10** | 7 | Thin nut M3 | On these screws |
 | **SB-24** | 1 | Large pulley, 70 teeth | Large pulley on the input of the reducer |
 | **Set screw M3×4** | 3 | Set screw M3 × 4, flat point | This pulley on its shaft |
 | **C04** | 1 | GT2 belt, 200 mm | 200 mm. Joins motor, large pulley and brake |
 | **A08** | 1 | Motor support | Support of the motor |
-| **S13** | 2 | Button screw M3 × 16 | This support on the reducer |
+| **S13** | 2 | Button screw M3 × 16 | This support on the reducer, each on a washer S02, not drawn |
 | **S15** | 1 | Button screw M3 × 35, cut to 32 | Cut to 32 mm, from inside: support and reducer on the plate |
 | **C11** | 3 | Hexagon spacer M3 × 21 | 21 mm, between the support and the motor |
 | **S12** | 3 | Button screw M3 × 12 | The support on these spacers |
@@ -215,13 +217,13 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **SB-02** | 1 | DEC plate | Front plate of the body |
 | **C06** | 1 | Harmonic reducer | The same reducer as in RA. It carries the saddle |
 | **S14** | 9 | Button screw M3 × 30 | From outside, through the plate and the reducer |
-| **S02** | 10 | Washer M3 | Nine under the nuts, one under S15 |
+| **S02** | 10 | Washer M3 | Nine under the nuts, one under S15. Two more under S13, not drawn |
 | **S10** | 9 | Thin nut M3 | On these screws |
 | **SB-24** | 1 | Large pulley, 70 teeth | Large pulley on the input of the reducer |
 | **Set screw M3×4** | 3 | Set screw M3 × 4, flat point | This pulley on its shaft |
 | **C03** | 1 | GT2 belt, 166 mm | 166 mm, from the motor to this pulley |
 | **A08** | 1 | Motor support | Support of the motor |
-| **S13** | 2 | Button screw M3 × 16 | This support on the reducer |
+| **S13** | 2 | Button screw M3 × 16 | This support on the reducer, each on a washer S02, not drawn |
 | **S15** | 1 | Button screw M3 × 35, cut to 32 | Cut to 32 mm, from inside: support and reducer on the plate |
 | **C11** | 3 | Hexagon spacer M3 × 21 | 21 mm, between the support and the motor |
 | **S12** | 3 | Button screw M3 × 12 | The support on these spacers |
@@ -252,10 +254,10 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **SB-03** | 1 | Top plate | Lid of the body |
 | **Handle** | 1 | Handle | 96 mm between its screws |
 | **M4×12** | 2 | Screw M4 × 12 | From below, into the handle |
-| **Seal M4** | 2 | Sealing washer M4 | Steel and rubber washer, under the handle |
+| **Seal M4** | 2 | Sealing washer M4 | Steel and rubber washer, inside, under the head of each of these screws |
 | **C17** | 1 | GPS antenna | Position and time |
 | **B03** | 1 | GPS antenna bracket | Holds this antenna under its window |
-| **M3×10** | 2 | Screw M3 × 10 | This bracket under the plate |
+| **M3×10** | 2 | Screw M3 × 10 | This bracket under the plate. The picture shows M3×10: fit the button screw M3×6, S17 |
 | **SB-09** | 1 | GPS window, plastic | Plastic: metal would stop the signal |
 | **O-ring 38×2** | 1 | O-ring 38 × 2 | Under this window |
 | **M3×8** | 4 | Screw M3 × 8 | This window on the plate |
@@ -264,6 +266,8 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 ## 8. Rear plate and electronics
 
 <img src="pictures/views/08-electronics.png" width="645" alt="Rear plate and electronics"> <img src="pictures/views/08-electronics-key.jpg" width="250" alt="Where it is in the whole">
+
+Not drawn: PCB04, PCB05, PCB06, see [Wiring](wiring.md).
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
@@ -332,7 +336,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | Number | Qty | Part | What it does |
 |---|---|---|---|
 | **A10** | 2 | Saddle clamp | Hold the dovetail of the telescope |
-| **C20** | 2 | Clamping knob | M6 × 40. Tighten the clamps by hand |
+| **C20** | 2 | Clamping knob | M6 × 40, with a brass washer S22. Tighten the clamps by hand |
 | **C22** | 2 | Spring | Open the clamps again |
 | **SD-02** | 2 | Stop plate | Option. The dovetail cannot fall out |
 | **M5×16** | 4 | Screw M5 × 16 | Countersunk. These plates on the saddle |
@@ -340,6 +344,8 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 ## 12. Home sensors: the mount finds its zero
 
 <img src="pictures/views/12-home.png" width="599" alt="Home sensors: the mount finds its zero"> <img src="pictures/views/12-home-key.jpg" width="250" alt="Where it is in the whole">
+
+Not drawn: four nuts M2, two glued in each bar HM-05, for the screws M2 × 10. The gauges HM-06 are a tool, not drawn.
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|

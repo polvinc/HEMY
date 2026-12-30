@@ -11,6 +11,8 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 > [!NOTE]
 > <!-- same: state -->
 > **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
+>
+> **The program that drives the motors with the ERB board is not ready: today the base is set by hand.** You can buy the motors and the board later.
 
 ## Why you will like it
 
@@ -57,13 +59,13 @@ Each motor turns its wheel with a toothed belt. **See the wheels, the belts and 
 | Azimuth | ± 6° |
 | One turn of a wheel | altitude 44 to 49 arcmin, azimuth 99 |
 | One full step of a motor | altitude 3.6 arcsec, azimuth 9.9 |
-| Play when you turn back | altitude 0 to 0.5 arcmin, azimuth 11 to 20: always finish in the same direction |
-| 1 N·m on the telescope moves the aim by | with motors 6.3 arcsec in altitude, 5.2 to the side; by hand 5.8 and 4.0. Under HEMY v2.1 (eight screws) |
+| Play when you turn back | altitude 0 to 0.5 arcmin, cone screws and clamps set as in steps 9 and 19; azimuth 11 to 20: always finish in the same direction |
+| 1 N·m on the telescope moves the aim by | with motors 6.3 arcsec in altitude, 4.9 to the side; by hand 5.8 and 4.0. Under HEMY v2.1 (eight screws) |
 | Size at 48° | with motors 134 × 185 × 159 mm, by hand 125 × 114 × 118 |
 | Parts to make | with motors 9 in aluminium and 7 printed, by hand 7 and 3 |
 
 > [!WARNING]
-> **The base carries what the mount carries: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Nearer to the equator it is [less](use.md#first-aim).
+> **The base carries what the mount carries: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Nearer to the equator it is [less](use.md#first-aim). Centre of gravity 20 cm at most from the saddle, measured as in the [brake test of your mount](../hemy-v2.1/use.md#the-brake-test).
 
 ## What it fits
 

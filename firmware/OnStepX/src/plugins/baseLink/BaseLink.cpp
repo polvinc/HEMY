@@ -1,4 +1,4 @@
-// HEMY v2.1: the Polar Base Light behind the mount. See BaseLink.h
+// HEMY v2.1: the Polar Base behind the mount. See BaseLink.h
 //
 // The pins that the link board can reach (H1) have no serial port of their own in the Teensy MicroMod:
 //  - receiving: the crossbar of the chip takes pin 2 to Serial7, a real serial port with its FIFO. The own pins of Serial7
@@ -12,7 +12,7 @@
 
 // Config.h chooses the pins of the home sensors for this board. A sensor on a wire of the link would never change
 #if AXIS1_SENSE_HOME_PIN == BASE_LINK_RX_PIN || AXIS1_SENSE_HOME_PIN == BASE_LINK_TX_PIN || AXIS2_SENSE_HOME_PIN == BASE_LINK_RX_PIN || AXIS2_SENSE_HOME_PIN == BASE_LINK_TX_PIN
-  #error "Configuration (Config.h): a home sensor is on a pin of the link to the Polar Base Light. Leave the pins as HEMY_V21 sets them."
+  #error "Configuration (Config.h): a home sensor is on a pin of the link to the Polar Base. Leave the pins as HEMY_V21 sets them."
 #endif
 
 #include <FlexSerial.h>

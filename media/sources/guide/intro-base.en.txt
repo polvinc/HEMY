@@ -30,7 +30,7 @@ Never longer than this. Two rods fit your latitude? Take the first one of the ta
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque wrench, luggage scale, paint pen. For the motors: soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque screwdriver 0.5 to 3 N·m, torque wrench 4 to 12 N·m, luggage scale, paint pen. Vice with soft jaws, tap wrench, cutting oil, glass plate, feeler gauges 0.1 and 0.3 mm. For the motors: 12 V supply, 3 A fuse, drill press or drill stand with a depth stop, heat-shrink, a computer, soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 
@@ -50,16 +50,21 @@ Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, 
 
 Wait 24 hours after the last drop of threadlocker.
 
-| Check | Good |
-|---|---|
-| Both wheels by hand, over the whole range | no hard spot |
-| Pull at the free end of the tilt plate | no play |
-| Cord round a wheel, luggage scale, nothing on the base | altitude 21 to 26 N, azimuth 17 to 35 N; 30 N at most for a motor |
-| Play of the azimuth when you turn back | about 7 teeth of the wheel, 5 to 10 |
+| Check | Good | If not |
+|---|---|---|
+| Both wheels by hand, over the whole range | no hard spot | stop, find what touches |
+| Pull at the free end of the tilt plate | no play | the two clamps PL-H28 of step 19, 0.8 N·m at most |
+| Cord round a wheel, luggage scale, nothing on the base. **Measure after step 9,** before the belts are tight | altitude 21 to 26 N, azimuth 17 to 35 N; 30 N at most for a motor | altitude: step 8 again. Azimuth too high: springs of step 5, clamp of step 4. Too low: look for grease on the PTFE sheet |
+| Play of the azimuth when you turn back | about 7 teeth of the wheel, 5 to 10 | more than 10: lock nut of step 3 |
 
-**Load test, on a heavy bench, nobody below.** Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, and turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
+**Load test, on a heavy bench, nobody below.** First screw the base to the bench: a 3/8" screw 10 to 12 mm deep, or three M6, 6 to 9 mm deep. Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, **0.20 m from the azimuth axis, never further:** to the east, to the west, then on the pole side. There, the altitude wheel may lift by less than 0.1 mm: normal. Each time, turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
 
-**HEMY v2.0 with the flange of the Power kit:** its cable arm passes 0.6 mm from the west cheek. Tie the cable to the inner hole of the arm.
+**HEMY v2.0 with the flange of the Power kit: there is little room** (calculated).
+
+- **The cable arm** passes 0.6 mm from the west cheek: nothing may be glued on its side. Before step 18, pass the tie of the cable through both holes of the arm, in the groove under it.
+- **In step 18,** before you tighten, push the tilt plate toward its pivot end, away from the cable arm. On the base, over the whole altitude, a feeler gauge of 0.3 mm must pass between arm and cheek.
+- **Above 55° of latitude,** the nut PL-H16 on top of the bar passes 0.8 mm from the cap of the fuse box. In step 6, stop this nut with a flat parallel to the bar, never above 4 N·m.
+- **Fuse F3:** open and close its cap once by hand. Above 50° it passes very near the same nut. If it touches, lower the altitude to change the fuse.
 
 All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with its tipping check.
 
@@ -77,7 +82,7 @@ All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with it
 | altitude motor | `SELECTOR MOTOR` |
 
 - **+ and − swapped destroy the board.** Measure before you switch on. 3 and 4 swapped: nothing breaks, the base does not answer.
-- **Take off the jumper of the USB 5 V before you connect the 12 V,** and leave it off.
+- **Take off the jumper JP2 (5 V of the USB) before you connect the 12 V,** and leave it off.
 - Do not trust the colours of a motor: 2 to 3 Ω inside a coil, no contact between the two coils.
 - **Before you plug the base into the mount,** mount on: 3.0 to 3.4 V between contact 4 and ground.
 

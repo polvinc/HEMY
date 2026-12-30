@@ -51,6 +51,7 @@ Du fil de cuivre, jamais d'aluminium cuivré. Pour le 12 V, le rouge est le +, l
 | Antenne Wi-Fi | plaque arrière | module Wi-Fi | coaxial fin | **100** | SMA, U.FL |
 | Antenne GPS | plaque du dessus | carte principale `JP1` | son cordon | **100** | U.FL |
 
+- Câble d'alimentation avec le fil de la liste : 1 m sans raccord (un jeu suffit), ou 1,5 m avec un raccord soudé et isolé dans chaque fil.
 - Les moteurs et le frein ont un connecteur au milieu de leur câble. Côté carte, les fils vont dans un bornier à vis, avec des embouts sertis.
 - Les deux moteurs ont des connecteurs opposés : impossible de les échanger.
 - Les deux capteurs ont le même petit connecteur : **marquez les cordons AD et DEC.**
@@ -99,22 +100,23 @@ Alimentation débranchée. « Bip » veut dire que les deux points sont reliés.
 | + de la XT60, contact 1 de la prise GX12 | bip. Aucun sans le fusible de 3 A |
 | Contact 1 de la prise GX12, contacts 2, 3 et 4 | **pas de bip** |
 | + de la XT60, puis son − et le métal nu | pas de bip |
-| **Carte à fusibles** sans F1 ni F2 : + de `IN`, contact droit de F1 | pas de bip, jamais 0 Ω |
+| **Carte à fusibles** sans F1 ni F2 : + de `IN`, contact de droite de F1 | pas de bip, jamais 0 Ω |
 | Les mêmes en position « diode », pointe rouge sur `IN` | 0,4 à 0,7 V. Rien avec les pointes inversées |
 | **Platine :** + de la XT30, + des trois sorties. De même pour le − | bip |
 | + de la XT30, chaque contact du connecteur J4 | **pas de bip :** du 12 V entrerait dans l'USB |
 | − de la XT30, contact 4 du connecteur J4 | pas de bip |
 | **Monture complète,** F1 et F2 en place : chaque fusible, puis − de la XT60 et métal nu | pas de bip qui dure. Depuis la XT60 seule, un court-circuit après la carte à fusibles ne se voit pas |
+| **Monture complète :** − de la XT60 et métal nu du boîtier (touchez un filetage : l'anodisation ne conduit pas) | notez : bip ou pas de bip |
 
-« Droit » : composants de la carte vers vous, ses six pastilles à gauche.
+« De droite » : carte tenue composants vers vous, ses six pastilles à gauche.
 
 **Première mise sous tension,** sans télescope, sur une alimentation de laboratoire réglable, achetée ou prêtée : 13 V, limitée à 0,5 A. Pas sur une batterie : elle ne limite pas le courant. Débranchez-la avant de toucher à un fusible :
 
-1. F1 et F2 enlevés : 13 V sur le contact droit des deux porte-fusibles, moins de 5 mA.
+1. F1 et F2 enlevés : 13 V sur le contact de droite des deux porte-fusibles, moins de 5 mA.
 2. F2 en place, bouton enfoncé : le bouton s'allume et la carte démarre.
 3. F1 en place : 13 V aux trois sorties de la platine, avec la bonne polarité.
 4. Polar Base débranchée : 3,0 à 3,4 V entre les contacts 4 et 2 de la prise GX12. Sinon, ne branchez pas la base.
-5. Limite à 5 A : faites tourner chaque moteur.
+5. Limite à 5 A : date, heure et lieu, **La monture est au départ**, lancez le suivi, puis faites tourner chaque moteur.
 
 ## Bon à savoir
 

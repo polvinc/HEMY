@@ -13,6 +13,10 @@
 - **Lisez une fois toutes les étapes.**
 - **Préparez tous les fils et toutes les cartes sur votre table,** avec la liste des [câbles](wiring.fr.md#les-câbles). Rien ne se soude dans la monture.
 - **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale à l'étape 28, dès que F2 est en place.
+- **Souder et monter les cartes** (notes en anglais) : [carte principale](../hemy-v2.0/wiring.md#fit-the-modules), [carte des fusibles](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [cartes de la platine](../upgrades/saddle/boards/README.md), [carte de liaison](boards/linkboard/README.md#solder). Les trois premières notes ont été écrites pour la v2.0 et ses kits. **Sur la v2.1 :** JP1 de la carte USB reste ouvert, queues de la carte des fusibles à 1,7 mm (étape 11), fils vers J7 en 22 AWG, module Wi-Fi sur sa nappe.
+- **Trois pièges :** la mémoire U11 a besoin de sa goutte de soudure ; un driver de moteur monté à l'envers est détruit ; le module Pololu de la carte des fusibles, monté à l'envers, ne protège rien.
+- **Carte de liaison :** soudez J1, J2, J3 et K1 seulement après l'étape 13, avec la carte principale sur sa plaque.
+- **Quatre vis S15 :** vissez un écrou, sciez à 32 mm sous la tête, limez le bout, dévissez l'écrou : il nettoie le filet.
 - **Deux nuits :** la pâte à joint repose après l'étape 17, le silicone sèche à l'étape 29.
 - **Le 12 V reste débranché,** sauf quand un essai le demande.
 
@@ -23,12 +27,12 @@
 
 | | |
 |---|---|
-| Clés | Allen de 1,5 (bout sphérique), 2 (et une courte, 16 mm au plus), 2,5 (et un embout long), 3, 5 ; clés plates 4, 5,5, 8, et une pour le bouton-poussoir |
-| Couple | un tournevis de 0,1 à 1 N·m, un autre outil de 1,8 à 4 N·m |
-| Mesure | pied à coulisse, multimètre, peson de 10 kg, carton de 0,5 mm, les deux cales imprimées HM-06 |
+| Clés | Allen de 1,5 (bout sphérique), 2 (et une courte, 16 mm au plus), 2,5 (et un embout long), 3, 4, 5 ; Torx T10 et T20, aussi en embouts pour les outils dynamométriques ; clés plates 4, 5, 5,5, 8, et une pour le bouton-poussoir ; tournevis cruciforme et petit tournevis plat |
+| Couple | un tournevis de 0,1 à 1 N·m, un autre outil de 1,5 à 4 N·m |
+| Mesure | pied à coulisse de 200 mm, multimètre, peson de 10 kg, carton de 0,5 mm, les deux cales imprimées HM-06 |
 | Fils | fer à souder, pince à sertir pour contacts JST, air chaud, alimentation de labo à courant limité |
-| Main | pince fine, pince, taraud M3, lime douce, lampe ; une clé à sangle pour le contrepoids |
-| Consommables | frein-filet moyen, colle cyanoacrylate épaisse, pâte à joint qui ne durcit pas, silicone neutre, graisse silicone, cordon de mousse, vernis pour cartes, gaine thermo, gaine tressée, ruban polyimide, ruban blanc et jaune, colliers |
+| Outillage à main | brucelles, pince, taraud M3, lime douce, scie à métaux, lampe, feutre peinture, cure-dent ; une clé à sangle pour le contrepoids |
+| Consommables | frein-filet moyen, colle Loctite 401 (cyanoacrylate : une toute petite goutte à l'extérieur de l'écrou, au cure-dent), pâte à joint qui ne durcit pas, silicone neutre, graisse silicone, cordon de mousse, vernis pour cartes, gaine thermo, gaine tressée, ruban polyimide, ruban d'aluminium, ruban blanc et jaune, colliers |
 
 « À la main » dans une étape : aucun couple n'a été calculé pour cette vis. Serrez comme pour une petite pièce en aluminium, sans forcer. **Pas de frein-filet sur le plastique :** il peut le fissurer.
 

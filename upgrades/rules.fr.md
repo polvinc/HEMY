@@ -47,7 +47,7 @@
 
 ## Les outils
 
-Clés six pans de 1,5 à 3 mm. Tournevis dynamométrique de 0,3 à 1,0 N·m. Clé dynamométrique pour 1,8 N·m, embout de 2,5 mm, Ø 6 mm au plus sur ses 10 derniers millimètres. Clé plate de 5,5 mm. Multimètre. Frein-filet moyen, marqueur peinture, lampe, petit miroir, bâtonnet en bois. Pour souder : fer de 60 W ou plus, alimentation de labo à courant réglable.
+Clés six pans de 1,5 à 3 mm. Un embout Torx T10, si vous achetez les vis fraisées M3 chez Bricovis. Tournevis dynamométrique de 0,3 à 1,0 N·m. Clé dynamométrique pour 1,8 N·m, embout de 2,5 mm, Ø 6 mm au plus sur ses 10 derniers millimètres. Clé plate de 5,5 mm. Multimètre. Frein-filet moyen, marqueur peinture, lampe, petit miroir, bâtonnet en bois. Pour souder : fer de 60 W ou plus, alimentation de labo à courant réglable.
 
 <a name="check-the-cables-before-you-close"></a>
 

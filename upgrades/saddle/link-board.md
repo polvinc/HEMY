@@ -8,6 +8,8 @@ An option in place of the USB adapter PCB09. The USB cable of the saddle gets a 
 
 *1: terminal of the RA motor. 2: terminal of the DEC motor. 3: large DEC pulley.*
 
+Before you order, measure the height of the DEC driver above the main board: 11 mm expected. Higher: write to us. No tall heat sink on the drivers.
+
 ## What changes in the build
 
 - **`JP1` of the USB board: close it** with a drop of solder. With PCB09, it stays open: if not, the 5 V of two computers can meet.

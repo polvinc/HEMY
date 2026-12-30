@@ -39,3 +39,11 @@ Home can be a few degrees off, always the same way. To correct it: align on the 
 - DEC: real declination − declination of the mount.
 
 If the error doubles, change the sign. Corrections add up.
+
+## Go back
+
+Set `HEMY_KIT_HOMING` to `OFF` and [flash](../../firmware/README.md). Everything can stay in the mount.
+
+To take the kit out: open as in [steps 1 to 5 of Build](build.md#1-open-the-mount), unplug and remove the boards and brackets, unsolder or insulate the `H1` wires. With the link board, unplug J3 and J4 instead: its `H1` wires stay. Each flag is glued to its cable tube: leave it if nothing rubs, or change the tube for the spare.
+
+**Remove this kit before you take out the Power or Saddle kit:** the flags sit on their tubes.

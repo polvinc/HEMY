@@ -16,6 +16,7 @@ Ouvrez votre monture, ou regardez pendant le montage des kits Alimentation et Pl
 
 1. **Le bout intérieur des tubes passe-câble a des encoches :** une sur AD (RA en anglais, le nom gravé et imprimé), deux sur DEC. Sans elles, le tube vient d'un ancien fichier, et le drapeau ne tient pas.
 2. **Les entretoises en laiton du frein et du moteur DEC mesurent 5 mm sur plats.** Les pinces sont dessinées pour cette taille. Avec une autre, arrêtez-vous là.
+3. **Depuis la face extérieure de la grande poulie :** AD jusqu'à la courroie DEC 4,7 mm, AD jusqu'au support supérieur du frein 8,5 mm, DEC jusqu'au moteur DEC 8,5 mm. Plus de 0,3 mm de moins : ne commandez pas, [écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
 ## 1. Impression
 
@@ -50,7 +51,7 @@ Deux cartes identiques arrivent en **un petit panneau que vous cassez en deux**.
 
 | Réf. | Qté | Carte | Image | Réglages | Taille, mm | Fichiers |
 |---|---|---|---|---|---|---|
-| HM-sensor | 1 | Panneau de deux cartes capteur | <img src="boards/homesensor/homesensor-top.png" width="160" alt="Panneau de deux cartes capteur, la seconde tournée d'un demi-tour"> | 2 couches - 1,6 mm - 1 oz - vert ou noir seulement | 24,0 x 19,2 | [gerber](boards/homesensor/homesensor-gerbers.zip?raw=true), [parts](boards/homesensor/homesensor-bom.csv), [positions](boards/homesensor/homesensor-pos.csv) |
+| HM-sensor | 1 | Panneau de deux cartes capteur | <img src="boards/homesensor/homesensor-top.png" width="160" alt="Panneau de deux cartes capteur, la seconde tournée d'un demi-tour"> | 2 couches - 1,6 mm - 1 oz - vert ou noir seulement | 24,0 x 19,2 | [gerber](boards/homesensor/homesensor-gerbers.zip?raw=true), [composants](boards/homesensor/homesensor-bom.csv), [positions](boards/homesensor/homesensor-pos.csv) |
 
 Texte à copier pour l'atelier. Il demande 5 panneaux dont 2 assemblés, et de confirmer le sens de U1, U2 et D1 avant l'assemblage :
 
@@ -63,7 +64,7 @@ Please confirm the direction of U1, U2 and D1 with me before the assembly.
 ```
 
 1. Chez JLCPCB, choisissez l'assemblage **Economic**, *top side*, *Panel by customer*, *Tooling holes: added by customer*. L'assemblage *Standard* refuse un panneau aussi petit.
-2. Vérifiez que tous les composants sont en stock. Ne prenez pas une autre référence sans contrôler sa taille et ses broches.
+2. Vérifiez que tous les composants sont en stock. Ne prenez pas une autre référence sans contrôler sa taille et ses broches. La puce SN74LVC1G17DBVR (C7836, U2 et U12) est en rupture (30 déc.) : choisissez C19829662, la même référence d'un autre fabricant, après avoir comparé les deux fiches techniques.
 3. **Comparez l'aperçu avec ce tableau avant de payer.** Regardez la carte du bas. Celle du haut est la même, tournée d'un demi-tour.
 
    | Composant | Dans l'aperçu, carte du bas |
@@ -77,16 +78,16 @@ Please confirm the direction of U1, U2 and D1 with me before the assembly.
 
 ## 3. Petites pièces
 
-Deux colliers de rechange par taille sont comptés, mais aucune vis : prenez-en quelques-unes de plus.
+Deux colliers de rechange par taille sont comptés, mais aucune vis : prenez-en quelques-unes de plus. Les références avec un lien sont celles de la [liste de la HEMY v2.1](../../hemy-v2.1/buy.fr.md).
 
 | À acheter | Quoi | Pour |
 |---|---|---|
-| 4 | Vis à tête cylindrique M2x10 | Pinces |
-| 4 | Écrou M2 | Pinces |
-| 4 | Vis à tête cylindrique M2x5 | Cartes |
+| 4 | Vis à tête cylindrique M2x10 : [`TCHC02/010A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/010A2EF) | Pinces |
+| 4 | Écrou M2 : [`ECRHU02A2`](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) | Pinces |
+| 4 | Vis à tête cylindrique M2x5 : [`TCHC02/005A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) | Cartes |
 | 2 | Câble avec une **fiche JST SH 4 broches**, au pas de 1,0 mm, 300 mm ou plus : cherchez « Qwiic » ou « STEMMA QT » | Des capteurs à la carte principale |
 | 4 | Collier 2,5 × 150 mm | À la place de ceux que vous coupez |
-| 6 | Collier 2,5 × 100 mm | Idem |
+| 6 | Collier 2,5 × 100 mm : [`COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) (98 mm) | Idem |
 | 4 | Collier 3,6 × 300 mm | Idem |
 | 10 cm | Ruban polyimide (« Kapton »), 10 mm de large | Câbles des capteurs |
 | 1 | Colle cyanoacrylate épaisse, ou époxy | Écrous, puis drapeaux |

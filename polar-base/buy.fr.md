@@ -2,7 +2,7 @@
 
 # Acheter la Polar Base
 
-**Vous construisez aussi HEMY v2.1 ? Mettez les deux listes dans les mêmes paniers :** mêmes vendeurs, plus Vis Express. **M** = déjà dans la [liste de la monture](../hemy-v2.1/buy.fr.md), à acheter une fois.
+**Vous construisez aussi HEMY v2.1 ? Mettez les deux listes dans les mêmes paniers :** mêmes vendeurs. **M** = déjà dans la [liste de la monture](../hemy-v2.1/buy.fr.md), à acheter une fois.
 
 D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteurs-ajoutent).
 
@@ -11,19 +11,18 @@ D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteu
 | 1 | AliExpress | molettes dentées, moteurs, carte | [4 lignes](#aliexpress), 8 EUR | [7 lignes](#aliexpress-moteurs), 31 EUR et 12 USD |
 | 2 | DigiKey | interrupteur, câble | - | [2 lignes](#digikey), 8 EUR |
 | 3 | LCSC, du groupe JLC | petits connecteurs | - | [4 lignes](#lcsc), 4 USD |
-| 4 | Bricovis | vis, ressorts, rondelles | [21 lignes](#bricovis), 29 EUR | [11 lignes](#bricovis-moteurs), 12 EUR |
-| 5 | Vis Express | deux pièces de classe supérieure, tarauds | [4 lignes](#vis-express), 12 EUR | - |
-| 6 | 123roulement | butées, roulement, bagues | [9 lignes](#123roulement), 39 EUR | - |
-| 7 | Près de chez vous | feuille de cuisson, graisse | [3 lignes](#près-de-chez-vous) | [2 lignes](#près-de-chez-vous-moteurs) |
-| 8, en dernier | JLCCNC et JLC3DP | pièces en métal et imprimées | [7 en métal](#jlc-en-dernier--métal-et-impression), 176 EUR, 2 imprimées | [2 en métal](#jlc-moteurs), 3 imprimées, sans prix |
+| 4 | Bricovis | vis, tige filetée, ressorts, rondelles | [23 lignes](#bricovis), 33 EUR | [11 lignes](#bricovis-moteurs), 12 EUR |
+| 5 | 123roulement | butées, roulement, bagues | [9 lignes](#123roulement), 53 EUR | - |
+| 6 | Près de chez vous | feuille de cuisson, graisse, tarauds | [4 lignes](#près-de-chez-vous) | [3 lignes](#près-de-chez-vous-moteurs) |
+| 7, en dernier | JLCCNC et JLC3DP | pièces en métal et imprimées | [7 en métal](#jlc-en-dernier--métal-et-impression), 176 EUR, 3 imprimées | [2 en métal](#jlc-moteurs), 4 imprimées, sans prix |
 
-**Environ 264 EUR pour la base à la main, 67 de plus avec les moteurs** (1 USD compté pour 1 EUR). En plus : port, douane, TVA chez DigiKey, LCSC et JLC, lignes sans prix. Hors de l'UE, comptez [5 EUR de droits et de frais](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) par sorte de marchandise (lu le 26 décembre 2026).
+**Environ 271 EUR pour la base à la main, 67 de plus avec les moteurs, plus deux plaques en métal et quatre impressions sans prix** (1 USD compté pour 1 EUR). En plus : port, douane, TVA chez DigiKey, LCSC et JLC, lignes sans prix. Hors de l'UE, comptez [5 EUR de droits et de frais](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) par sorte de marchandise pour un colis de 150 EUR au plus (lu le 26 décembre 2026). Au-delà : droits de douane ordinaires plus 2 EUR.
 
 **Prix lus le 29 décembre 2026 ;** toute autre date est à côté du prix. « Dès » : prix le plus bas de l'annonce. « Environ » : vu dans un résultat de recherche. [Liste pour un tableur](downloads/HEMY-Polar-Base_4-shopping-list.csv?raw=true) (en anglais).
 
 ## Acheter, mesurer, puis commander le métal
 
-1. [Lisez ces quelques points](#à-regarder-dabord), puis commandez les paniers 1 à 7.
+1. [Lisez ces quelques points](#à-regarder-dabord), puis commandez les paniers 1 à 6.
 2. [Mesurez](#mesurer-les-pièces-du-commerce) ce qui arrive : le métal est dessiné autour de ces pièces.
 3. Tout est bon ? Commandez métal et impression, **un seul jeu.** Une autre cote ? Ne commandez pas, [écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
@@ -57,69 +56,61 @@ D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteu
 
 ### Bricovis
 
-21 pièces coûtent moins cher que quelques-unes. Sur la page, cherchez la référence du lien. Port offert dès 60 EUR.
+21 pièces coûtent moins cher que quelques-unes, ou seulement quelques centimes de plus. Le lien ouvre la page avec la taille déjà choisie : vérifiez que la référence est celle de la colonne Lien. Port offert dès 60 EUR en relais Shop2Shop (France métropolitaine).
 
 <details>
-<summary><b>Vis, écrous, ressorts et rondelles : 21 lignes, 29 EUR</b></summary>
+<summary><b>Vis, tige filetée, écrous, ressorts et rondelles : 23 lignes, 33 EUR</b></summary>
 
 | Réf. | Acheter | Besoin | Quoi | Choix exact | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
-| PL-H03, PL-H35 | 4 | 4 | Vis CHC M6 × 20, classe 12.9 | DIN 912. Deux tiennent la base, deux la bride de HEMY v2.1 ou du kit Alimentation | 0,472 EUR | [TCHC06/020A12NOEF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-total-din-912-tchca12noef/) |
-| PL-H05 | 21 | 6 | Vis CHC M5 × 20, classe 12.9 | DIN 912, filetage total | 0,118 EUR | [TCHC05/020A12NOEF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-total-din-912-tchca12noef/) |
-| PL-H07 | 4 | 4 | Vis sans tête M8 × 20, bout pointeau | DIN 914, noire | 0,701 EUR | [STHCPTO08/020NO](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/) |
-| PL-H18 | 1 | 1 | Vis H M8 × 90, classe 8.8 | DIN 933 : **filetage total** | 0,597 EUR | [TH08/090A8ZNEF](https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/) |
-| PL-H19 | 1 | 1 | Vis H M6 × 20, classe 8.8 | DIN 933 | 0,375 EUR | [TH06/020A8ZNEF](https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/) |
-| PL-H44 | 2 | 2 | Vis à épaulement, classe 12.9 | ISO 7379, **épaulement 10 × 12, filetage M8** | 1,55 EUR | [TCHCEPA10/012M8A12](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-a-epaulement-acier-12-9-noir-iso-7379-tchcepano/) |
-| PL-H28 | 3 | 3 | Vis CHC M4 × 16 | DIN 912, inox | 0,259 EUR | [TCHC04/016A2EF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/) |
-| PL-H47, PL-K26, PL-E10 | 21 | 13 | Vis BHC M3 × 6 · **M** | ISO 7380, inox. Deux tiennent la réglette de latitude, cinq servent aux moteurs | 0,04 EUR | [TBHC03/006A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-H48 | 2 | 2 | Vis BHC M4 × 10 | ISO 7380, inox | 0,233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-H08 | 4 | 4 | Écrou bas M8 | DIN 439, hauteur 4 | 0,227 EUR | [ECRHM08ZN](https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/) |
-| PL-H21 | 1 | 1 | Écrou bas M6 | DIN 439, hauteur 3,2 | 0,111 EUR | [ECRHM06ZN](https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/) |
-| PL-H10 | 3 | 1 | Écrou H M6, classe 8 | DIN 934. Deux servent d'outil | 0,142 EUR | [ECRHU06ZN](https://www.bricovis.fr/produit-ecrou-hu-acier-zingue-blanc-classe-8-din-934-ecrhua8zn/) |
-| PL-H16 | 2 | 2 | Écrou frein M6 | DIN 985 | 0,212 EUR | [ECRNYL06A8ZN](https://www.bricovis.fr/produit-ecrou-nylstop-acier-zingue-classe-8-din-985-ecrnyla8zn/) |
-| PL-H31 | 1 | 1 | Écrou frein M8 | DIN 985 | 0,334 EUR | [ECRNYL08A8ZNDIN](https://www.bricovis.fr/produit-ecrou-nylstop-acier-zingue-classe-8-din-985-ecrnyla8zn/) |
-| PL-H12 | 21 | 12 | Rondelle ressort (Belleville) | DIN 2093, **12,5 × 6,2 × 0,7.** Le vendeur écrit l'alésage en premier | 0,049 EUR | [RONBEL06.2/12/0.7N](https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/) |
-| PL-H25 | 2 | 2 | Rondelle ressort (Belleville) | DIN 2093, **16 × 8,2 × 0,9** | 0,268 EUR | [RONBEL08.2/16/0.9N](https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/) |
-| PL-H45 | 2 | 2 | Rondelle de réglage 10 × 16 × **1** | DIN 988. Acier brut : une goutte d'huile | 0,347 EUR | [RONCAL10/16/1](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
-| PL-H04 | 3 | 3 | Rondelle large M6, 18 × **1,2** | NFE 25513, série L | 0,23 EUR | [RONL06ZN](https://www.bricovis.fr/produit-rondelle-l-acier-zingue-blanc-nfe-25513-ronlzn/) |
-| PL-H11 | 21 | 9 | Rondelle M6, 12 × **1,2** · **M** | NFE 25513, série Z. Quatre servent aux moteurs | 0,018 EUR | [RONZ06A2](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/) |
-| PL-H42 | 21 | 6 | Rondelle M3, **7 × 0,5** | DIN 125 A | 0,007 EUR | [RON03.2/007/0.5A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/) |
-| PL-H20 | 1 | 1 | Frein-filet moyen, 5 ml · **M** | Loctite 243 | 9,93 EUR | [LOC243/5ML](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/) |
+| PL-H03, PL-H35 | 4 | 4 | Vis CHC M6 × 20, classe 12.9 | DIN 912. Deux tiennent la base, deux la bride de HEMY v2.1 ou du kit Alimentation | 0,472 EUR | [TCHC06/020A12NOEF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-total-din-912-tchca12noef/#TCHC06/020A12NOEF) |
+| PL-H05 | 21 | 6 | Vis CHC M5 × 20, classe 12.9 | DIN 912, filetage total | 0,118 EUR | [TCHC05/020A12NOEF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-total-din-912-tchca12noef/#TCHC05/020A12NOEF) |
+| PL-H06 | 21 | 10 | Vis CHC à **tête basse** M6 × 12, classe **10.9** | DIN 7984, tête Ø 10, hauteur 4. À la main : 6 | 0,108 EUR (30 déc.) | [TCZHC06/012A10NOEF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-tete-basse-acier-10-9-noir-filetage-total-din-7984-tczhca10noef/#TCZHC06/012A10NOEF) |
+| PL-H07 | 4 | 4 | Vis sans tête M8 × 20, bout pointeau | DIN 914, noire | 0,701 EUR | [STHCPTO08/020NO](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO08/020NO) |
+| PL-H18 | 1 | 1 | Vis H M8 × 90, classe 8.8 | DIN 933 : **filetage total** | 0,597 EUR | [TH08/090A8ZNEF](https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/#TH08/090A8ZNEF) |
+| PL-H19 | 1 | 1 | Vis H M6 × 20, classe 8.8 | DIN 933 | 0,375 EUR | [TH06/020A8ZNEF](https://www.bricovis.fr/produit-vis-a-tete-hexagonale-acier-8-8-z-blanc-filetage-total-din-933-tha8znef/#TH06/020A8ZNEF) |
+| PL-H14 | 1 | 1 | Tige filetée M6, 1 m, classe **8.8** | DIN 975. À scier à 113 mm de 36,1 à 52,6°, sinon à 100 ou 120. Une barre donne les trois | 2,22 EUR (30 déc.) | [TIGE06A8ZN](https://www.bricovis.fr/produit-tige-filetee-acier-8-8-zingue-blanc-din-975-tigea8zn/#TIGE06A8ZN) |
+| PL-H44 | 2 | 2 | Vis à épaulement, classe 12.9 | ISO 7379, **épaulement 10 × 12, filetage M8** | 1,55 EUR | [TCHCEPA10/012M8A12](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-a-epaulement-acier-12-9-noir-iso-7379-tchcepano/#TCHCEPA10/012M8A12) |
+| PL-H28 | 3 | 3 | Vis CHC M4 × 16 | DIN 912, inox | 0,259 EUR | [TCHC04/016A2EF](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC04/016A2EF) |
+| PL-H47, PL-K26, PL-E10 | 21 | 13 | Vis BHC M3 × 6 · **M** | ISO 7380, inox. Deux tiennent la réglette de latitude, cinq servent aux moteurs | 0,04 EUR | [TBHC03/006A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2) |
+| PL-H48 | 2 | 2 | Vis BHC M4 × 10 | ISO 7380, inox | 0,233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC04/010A2) |
+| PL-H08 | 4 | 4 | Écrou bas M8 | DIN 439, hauteur 4 | 0,227 EUR | [ECRHM08ZN](https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/#ECRHM08ZN) |
+| PL-H21 | 1 | 1 | Écrou bas M6 | DIN 439, hauteur 3,2 | 0,111 EUR | [ECRHM06ZN](https://www.bricovis.fr/produit-ecrou-hm-acier-zingue-blanc-din-439-ecrhmzn/#ECRHM06ZN) |
+| PL-H10 | 3 | 1 | Écrou H M6, classe 8 | DIN 934. Deux servent d'outil | 0,142 EUR | [ECRHU06ZN](https://www.bricovis.fr/produit-ecrou-hu-acier-zingue-blanc-classe-8-din-934-ecrhua8zn/#ECRHU06ZN) |
+| PL-H16 | 2 | 2 | Écrou frein M6 | DIN 985 | 0,212 EUR | [ECRNYL06A8ZN](https://www.bricovis.fr/produit-ecrou-nylstop-acier-zingue-classe-8-din-985-ecrnyla8zn/#ECRNYL06A8ZN) |
+| PL-H31 | 1 | 1 | Écrou frein M8 | DIN 985 | 0,334 EUR | [ECRNYL08A8ZNDIN](https://www.bricovis.fr/produit-ecrou-nylstop-acier-zingue-classe-8-din-985-ecrnyla8zn/#ECRNYL08A8ZNDIN) |
+| PL-H12 | 21 | 12 | Rondelle ressort (Belleville) | DIN 2093, **12,5 × 6,2 × 0,7.** Le vendeur écrit l'alésage en premier | 0,049 EUR | [RONBEL06.2/12/0.7N](https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/#RONBEL06.2/12/0.7N) |
+| PL-H25 | 2 | 2 | Rondelle ressort (Belleville) | DIN 2093, **16 × 8,2 × 0,9** | 0,268 EUR | [RONBEL08.2/16/0.9N](https://www.bricovis.fr/produit-rondelle-belleville-acier-noir-din-2093a-ronpla2093a/#RONBEL08.2/16/0.9N) |
+| PL-H45 | 2 | 2 | Rondelle de réglage 10 × 16 × **1** | DIN 988. Acier brut : une goutte d'huile | 0,347 EUR | [RONCAL10/16/1](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/#RONCAL10/16/1) |
+| PL-H04 | 3 | 3 | Rondelle large M6, 18 × **1,2** | NFE 25513, série L | 0,23 EUR | [RONL06ZN](https://www.bricovis.fr/produit-rondelle-l-acier-zingue-blanc-nfe-25513-ronlzn/#RONL06ZN) |
+| PL-H11 | 21 | 9 | Rondelle M6, 12 × **1,2** · **M** | NFE 25513, série Z. Quatre servent aux moteurs | 0,018 EUR | [RONZ06A2](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2) |
+| PL-H42 | 21 | 6 | Rondelle M3, **7 × 0,5** | DIN 125 A | 0,007 EUR | [RON03.2/007/0.5A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
+| PL-H20 | 1 | 1 | Frein-filet moyen, 5 ml · **M** | Loctite 243 | 9,93 EUR | [LOC243/5ML](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML) |
 
 </details>
-
-### Vis Express
-
-La vis PL-H06 et la tige PL-H14 portent le télescope. Bricovis ne les a que dans une classe inférieure.
-
-| Réf. | Acheter | Besoin | Quoi | Choix exact | Prix pièce | Lien |
-|---|---|---|---|---|---|---|
-| PL-H06 | 10 | 10 | Vis CHC à **tête basse** M6 × 12, classe **10.9** | DIN 7984, tête Ø 10, hauteur 4. À la main : 6 | 1,014 EUR (27 déc.) | [page de la vis](https://www.vis-express.fr/vis-metaux-chc-btr-hexagonal-creux-filetage-total-classe-109-tete-basse-din-7984/31790-2465817-vis-metaux-chc-btr-cle-de-4-hc4-m6x12-filetage-total-classe-109-tete-basse-acier-brut.html) |
-| PL-H14 | 1 | 1 | Tige filetée M6, 1 m, classe **4.8** | DIN 975. À scier à 113 mm de 36,1 à 52,6°, sinon à 100 ou 120. Une barre donne les trois | 1,62 EUR (27 déc.) | [page de la tige](https://www.vis-express.fr/tige-filetee-longueur-1-metre-classe-48-din-975-din-975vs3347vs0104/4225-2418618-tige-filetee-m6-longueur-1-metre-classe-48-acier-zingue.html) |
-| - | 1 | 1 | Tarauds à main M6 | jeu **avec taraud finisseur.** Pour la molette d'altitude | - | [chercher : M6](https://www.vis-express.fr/) |
-| - | 1 | 1 | Tarauds à main M5 | jeu **avec taraud finisseur.** Seulement pour les moteurs | - | [chercher : M5](https://www.vis-express.fr/) |
 
 ### 123roulement
 
 | Réf. | Acheter | Besoin | Quoi | Choix exact | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
-| PL-H15 | 2 | 2 | Butée à aiguilles 6 × 19 × 2 | **AXK0619** | environ 2,86 EUR | [AXK0619](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0619) |
-| PL-H15 | 4 | 4 | Ses rondelles, épaisseur 1 | **AS0619** | environ 1,02 EUR | [AXK0619](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0619) |
-| PL-H36 | 1 | 1 | Butée à aiguilles 8 × 21 × 2 | **AXK0821** | environ 2,22 EUR | [AXK0821](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0821) |
-| PL-H36 | 3 | 3 | Ses rondelles, épaisseur 1. **Trois** | **AS0821** | environ 0,95 EUR | [AXK0821](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0821) |
-| PL-H30 | 1 | 1 | Butée à billes 8 × 16 × 5 | **F8-16M** | environ 7,07 EUR | [F8-16M](https://www.123roulement.com/roulement-palier/roulement-bille/butee/f8-16m) |
-| PL-H23 | 1 | 1 | Roulement à billes 25 × 32 × 4 | **61705-2RS**, le même que 6705-2RS | 7,73 EUR (27 déc.) | [61705-2RS](https://www.123roulement.com/roulement-palier/roulement-bille/simple-rangee/61705-2rs) |
-| PL-H46 | 2 | 2 | Bague lisse 10 × 12 × 10 | **PAP1010-P10.** P10 marche à sec, pas P20 | environ 1,04 EUR | [PAP1010-P10](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1010-p10) |
-| PL-H43 | 1 | 1 | Bague lisse 12 × 14 × 10 | **PAP1210-P10**, 8 à 10 jours | environ 4,81 EUR | [PAP1210-P10](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1210-p10) |
-| PL-H24 | 2 | 2 | Bague lisse 8 × 10 × 5 | **PAP0805-P10** | environ 0,98 EUR | [PAP0805-P10](https://www.123roulement.com/accessoire-bagues-PAP-PAP0805-P10.php) |
+| PL-H15 | 2 | 2 | Butée à aiguilles 6 × 19 × 2 | **AXK0619** | 2,86 EUR (30 déc.) | [AXK0619](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0619) |
+| PL-H15 | 4 | 4 | Ses rondelles, épaisseur 1 | **AS0619** | 1,02 EUR (30 déc.) | [AS0619](https://www.123roulement.com/accessoire/rondelle/rondelle-butee/as0619) |
+| PL-H36 | 1 | 1 | Butée à aiguilles 8 × 21 × 2 | **AXK0821** | 2,22 EUR (30 déc.) | [AXK0821](https://www.123roulement.com/roulement-palier/roulement-aiguilles/butee-aiguille/axk0821) |
+| PL-H36 | 3 | 3 | Ses rondelles, épaisseur 1. **Trois** | **AS0821** | 0,95 EUR (30 déc.) | [AS0821](https://www.123roulement.com/accessoire/rondelle/rondelle-butee/as0821) |
+| PL-H30 | 1 | 1 | Butée à billes 8 × 16 × 5 | **F8-16M** | 7,07 EUR (30 déc.) | [F8-16M](https://www.123roulement.com/roulement-palier/roulement-bille/butee/f8-16m) |
+| PL-H23 | 1 | 1 | Roulement à billes 25 × 32 × 4 | **61705-2RS**, le même que 6705-2RS | 7,73 EUR (30 déc.) | [61705-2RS](https://www.123roulement.com/roulement-palier/roulement-bille/simple-rangee/61705-2rs) |
+| PL-H46 | 2 | 2 | Bague lisse 10 × 12 × 10 | **PAP1010-P14.** P14 ou P10 : elles marchent à sec. Pas P20, qui demande de la graisse. Autres noms : SF-1 1010, DU 1010 | 1,15 EUR (30 déc.) | [PAP1010-P14](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1010-p14) |
+| PL-H43 | 1 | 1 | Bague lisse 12 × 14 × 10 | **PAP1210-P14-KS**, 8 à 10 jours. Vous ne pouvez pas attendre ? PAP1210-P11-KS est en stock, 9,43 EUR (30 déc.) | 5,53 EUR (30 déc.) | [PAP1210-P14-KS](https://www.123roulement.com/accessoire/bague/lisse-pap/pap1210-p14-ks) |
+| PL-H24 | 2 | 2 | Bague lisse 8 × 10 × 5 | **PAP0805-P14**, seulement 3 en stock le 30 décembre. Autres noms : SF-1 0805, DU 0805 | 7,90 EUR (30 déc.) | [PAP0805-P14](https://www.123roulement.com/accessoire/bague/lisse-pap/pap0805-p14) |
 
 ### Près de chez vous
 
 | Réf. | Acheter | Besoin | Quoi | Choix exact | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
 | PL-H13 | 1 | 1 | Feuille de cuisson, toile de verre PTFE | **épaisseur 0,13 à 0,14 :** à mesurer | - | supermarché |
-| PL-H20 | 1 | 1 | Graisse ordinaire | sans PTFE ni molybdène : le frottement tient l'altitude | - | au choix |
+| - | 1 | 1 | Graisse ordinaire | sans PTFE ni molybdène : le frottement tient l'altitude. Par exemple SKF LGMT2, 35 g, 6,90 EUR chez 123roulement (30 déc.) | - | au choix |
 | - | 1 | 1 | Marqueur peinture | traits sur vis et écrous | - | au choix |
+| - | 1 | 1 | Tarauds à main M6 | jeu de 3 tarauds à main, DIN 352, **avec taraud finisseur.** Pour la molette d'altitude | - | au choix |
 
 ### JLC, en dernier : métal et impression
 
@@ -163,7 +154,7 @@ Prix du 28 décembre 2026, anodisation naturelle, hors TVA et hors port. PL-B01 
 | PL-P04 | 1 | Couronne d'altitude | <img src="pictures/parts/PL-P04.png" width="110" alt="Couronne d'altitude"> | PETG ou ASA | Ø 44, hauteur 13,2 | pleine. Sur la molette d'altitude : elle bloque le réglage, et un doigt la tourne | [STL](stl/PL-P04%20Altitude%20crown.stl?raw=true), [STEP](step/PL-P04%20Altitude%20crown.step?raw=true) |
 | PL-P16 | 1 | Douille de butée de la tige 104 | <img src="pictures/parts/PL-P16.png" width="110" alt="Douille de butée de la tige 104"> | PETG ou ASA | 13 × 13 × 9,8 | pleine. Pour la tige de 113 mm, de 36,1 à 52,6° | [STL](stl/PL-P16%20Stop%20sleeve%20of%20rod%20104.stl?raw=true), [STEP](step/PL-P16%20Stop%20sleeve%20of%20rod%20104.step?raw=true) |
 | PL-P05 | 1 | Douille de butée de la tige 111 | <img src="pictures/parts/PL-P05.png" width="110" alt="Douille de butée de la tige 111"> | PETG ou ASA | 13 × 13 × 16,3 | pleine. Pour la tige de 120 mm, de 30,5 à 47,8° | [STL](stl/PL-P05%20Stop%20sleeve.stl?raw=true), [STEP](step/PL-P05%20Stop%20sleeve.step?raw=true) |
-| PL-P21 | 1 | Réglette de latitude | <img src="pictures/parts/PL-P21.png" width="110" alt="Réglette de latitude"> | PETG ou ASA | 60,4 × 58,5 × 5,2 | pleine, face contre le plateau. Un peu de peinture ou de crayon blanc dans les traits les rend faciles à lire | [STL](stl/PL-P21%20Latitude%20scale.stl?raw=true), [STEP](step/PL-P21%20Latitude%20scale.step?raw=true) |
+| PL-P21 | 1 | Réglette de latitude | <img src="pictures/parts/PL-P21.png" width="110" alt="Réglette de latitude"> | PETG ou ASA | 60,4 × 58,5 × 5,2 | pleine, face contre le plateau. Un peu de peinture ou de crayon blanc dans les traits les rend faciles à lire. Ses traits font 0,45 de large, plus fins que les 0,8 que JLC3DP demande en SLS : mieux vaut l'imprimer chez vous, buse fine, couches de 0,1. Traits difficiles à lire ? Réglez la cote au pied à coulisse : [tableau](use.fr.md#première-visée) | [STL](stl/PL-P21%20Latitude%20scale.stl?raw=true), [STEP](step/PL-P21%20Latitude%20scale.step?raw=true) |
 
 Texte pour un service (sans support ; en filament, pièces pleines ou 6 parois) :
 
@@ -179,7 +170,7 @@ Printed with filament: PL-P04, PL-P05, PL-P16, PL-P20 and PL-P21 solid, PL-P17 t
 | **Deux taraudages M5** dans l'étrier PL-B05 | À faire vous-même : ils ne sont pas dans le fichier de l'atelier. Pointez-les à travers la vraie équerre PL-K21. **Profondeur 6,5, jamais plus de 7.** [Comment faire](build.fr.md) |
 | **Leur programme** | En cours d'écriture : avant lui, les moteurs ne visent pas le pôle. Vous pouvez commencer à la main |
 | **Les moteurs plus tard ?** | Achetez dès maintenant une courroie PL-K03 et l'équerre PL-K21 : la courroie se met en place pendant le montage de l'étrier |
-| **Sous une HEMY v2.0** | Laissez de côté le câble à 4 fils, la barrette et la fiche ronde. Prenez un câble 12 V, Ø 5,4 au plus, avec un fusible de **3 A** près de la batterie |
+| **Sous une HEMY v2.0** | Laissez de côté le câble à 4 fils, la barrette et la fiche ronde. Prenez un câble 12 V, Ø 5,4 au plus, deux fils de 20 AWG ou plus gros, avec un fusible de **3 A** près de la batterie : fusible MINI [0297003.WXNV](https://www.lcsc.com/product-detail/C151092.html) (LCSC, 0,1136 USD (30 déc.), vendu par 5) dans le porte-fusible [0FHM0001ZXJ](https://www.digikey.fr/en/products/result?keywords=0FHM0001ZXJ) (DigiKey, 9,66 EUR), ou tout porte-fusible MINI en ligne d'un magasin auto |
 
 ### AliExpress, moteurs
 
@@ -216,17 +207,17 @@ Printed with filament: PL-P04, PL-P05, PL-P16, PL-P20 and PL-P21 solid, PL-P17 t
 
 | Réf. | Acheter | Besoin | Quoi | Choix exact | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
-| PL-K19 | 3 | 3 | Vis BHC M4 × 16 | ISO 7380 | 0,243 EUR | [TBHC04/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-K22 | 2 | 2 | Vis BHC M5 × 16 | ISO 7380 | 0,288 EUR | [TBHC05/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-K07, PL-E08, PL-K29 | 21 | 9 | Vis BHC M3 × 8 · **M** | ISO 7380. Moteur d'azimut 4, capot électronique 2, capot des moteurs 2, couronne d'azimut 1 | 0,044 EUR | [TBHC03/008A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-K30 | 1 | 1 | Vis BHC M4 × 10, pour le capot | ISO 7380 | 0,233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/) |
-| PL-K28 | 4 | 4 | Entretoise hexagonale M6 × **30**, mâle-femelle | acier zingué, 10 sur plats, goujon de 10 | 1,22 EUR | [ENTH06/030MFZN](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-acier-zingue-entmzn/) |
-| PL-E11, PL-K32 | 2 | 2 | Écrou H M3 | DIN 934. Tiroir 1, couronne d'azimut 1 | 0,107 EUR | [ECRHU03A2](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/) |
-| - | 3 | 3 | Vis pour plastique 3 × **6**, pour la carte | WN 1412, jamais plus longue | 0,464 EUR | [PLATCBH03/006ZN](https://www.bricovis.fr/produit-plastite-tcb-phillips-wn-1412-acier-zingue-blanc-pttcbzn/) |
-| PL-K27 | 21 | 4 | Petite rondelle M5, Ø **9**, épaisseur 1 | DIN 433 | 0,012 EUR | [RON05.3/09/01A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/) |
-| PL-K25 | 21 | 10 | Rondelle de réglage 5 × 10 × 1 : cinq font une entretoise | DIN 988 | 0,064 EUR | [RONCAL05/10/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
-| PL-K18 | 21 | 9 | Rondelle de réglage 4 × 8 × 1 : trois font une entretoise | DIN 988 | 0,043 EUR | [RONCAL04/08/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/) |
-| PL-K31 | 21 | 3 | Collier 2,5 × 98 · **M** | nylon noir. Deux dans le tiroir, un sur le capot | 0,028 EUR | [COLSER02.5/98NYLNO](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/) |
+| PL-K19 | 3 | 3 | Vis BHC M4 × 16 | ISO 7380 | 0,243 EUR | [TBHC04/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC04/016A2) |
+| PL-K22 | 2 | 2 | Vis BHC M5 × 16 | ISO 7380 | 0,288 EUR | [TBHC05/016A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC05/016A2) |
+| PL-K07, PL-E08, PL-K29 | 21 | 9 | Vis BHC M3 × 8 · **M** | ISO 7380. Moteur d'azimut 4, capot électronique 2, capot des moteurs 2, couronne d'azimut 1 | 0,044 EUR | [TBHC03/008A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
+| PL-K30 | 1 | 1 | Vis BHC M4 × 10, pour le capot | ISO 7380 | 0,233 EUR | [TBHC04/010A2](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC04/010A2) |
+| PL-K28 | 4 | 4 | Entretoise hexagonale M6 × **30**, mâle-femelle | acier zingué, 10 sur plats, goujon de 10 | 1,22 EUR | [ENTH06/030MFZN](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-acier-zingue-entmzn/#ENTH06/030MFZN) |
+| PL-E11, PL-K32 | 2 | 2 | Écrou H M3 | DIN 934. Tiroir 1, couronne d'azimut 1 | 0,107 EUR | [ECRHU03A2](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU03A2) |
+| - | 3 | 3 | Vis pour plastique 3 × **6**, pour la carte | WN 1412, jamais plus longue | 0,464 EUR | [PLATCBH03/006ZN](https://www.bricovis.fr/produit-plastite-tcb-phillips-wn-1412-acier-zingue-blanc-pttcbzn/#PLATCBH03/006ZN) |
+| PL-K27 | 21 | 4 | Petite rondelle M5, Ø **9**, épaisseur 1 | DIN 433 | 0,012 EUR | [RON05.3/09/01A2](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2) |
+| PL-K25 | 21 | 10 | Rondelle de réglage 5 × 10 × 1 : cinq font une entretoise | DIN 988 | 0,064 EUR | [RONCAL05/10/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/#RONCAL05/10/1AC) |
+| PL-K18 | 21 | 9 | Rondelle de réglage 4 × 8 × 1 : trois font une entretoise | DIN 988 | 0,043 EUR | [RONCAL04/08/1AC](https://www.bricovis.fr/produit-rondelle-de-calage-acier-brut-din-988-epaisseur-1-roncal9881/#RONCAL04/08/1AC) |
+| PL-K31 | 21 | 3 | Collier 2,5 × 98 · **M** | nylon noir. Deux dans le tiroir, un sur le capot | 0,028 EUR | [COLSER02.5/98NYLNO](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) |
 
 </details>
 
@@ -236,6 +227,7 @@ Printed with filament: PL-P04, PL-P05, PL-P16, PL-P20 and PL-P21 solid, PL-P17 t
 |---|---|---|---|---|---|---|
 | - | 1 | 1 | Gaine thermorétractable, un assortiment · **M** | 2 à 6 mm | - | au choix |
 | - | 1 | 1 | Foret | 4,2 mm | - | au choix |
+| - | 1 | 1 | Tarauds à main M5 | jeu de 3 tarauds à main, DIN 352, **avec taraud finisseur.** Pour l'étrier PL-B05 | - | au choix |
 
 ### JLC, moteurs
 
@@ -253,7 +245,7 @@ Printed with filament: PL-P04, PL-P05, PL-P16, PL-P20 and PL-P21 solid, PL-P17 t
 |---|---|---|---|---|---|---|---|
 | PL-P17 | 1 | Capot électronique | <img src="pictures/parts/PL-P17.png" width="110" alt="Capot électronique"> | PETG ou ASA | 124,5 × 92 × 25,6 | 6 parois, toit sur le plateau | [STL](stl/PL-P17%20Electronics%20cover.stl?raw=true), [STEP](step/PL-P17%20Electronics%20cover.step?raw=true) |
 | PL-P18 | 1 | Tiroir électronique | <img src="pictures/parts/PL-P18.png" width="110" alt="Tiroir électronique"> | PETG ou ASA | 121,8 × 58 × 21,9 | 6 parois | [STL](stl/PL-P18%20Electronics%20drawer.stl?raw=true), [STEP](step/PL-P18%20Electronics%20drawer.step?raw=true) |
-| PL-P19 | 1 | Capot des moteurs | <img src="pictures/parts/PL-P19.png" width="110" alt="Capot des moteurs"> | PETG ou ASA | 126,9 × 122,5 × 82,4 | 6 parois, 48 cm³, toit sur le plateau. L'ASA résiste mieux au soleil | [STL](stl/PL-P19%20Motor%20hood.stl?raw=true), [STEP](step/PL-P19%20Motor%20hood.step?raw=true) |
+| PL-P19 | 1 | Capot des moteurs | <img src="pictures/parts/PL-P19.png" width="110" alt="Capot des moteurs"> | PETG ou ASA | 126,9 × 122,5 × 82,4 | 6 parois, 45 cm³, toit sur le plateau. L'ASA résiste mieux au soleil | [STL](stl/PL-P19%20Motor%20hood.stl?raw=true), [STEP](step/PL-P19%20Motor%20hood.step?raw=true) |
 | PL-P20 | 1 | Couronne d'azimut | <img src="pictures/parts/PL-P20.png" width="110" alt="Couronne d'azimut"> | PETG ou ASA | Ø 44, hauteur 6 | pleine. Sur la tête de la vis d'azimut, pour un doigt | [STL](stl/PL-P20%20Azimuth%20crown.stl?raw=true), [STEP](step/PL-P20%20Azimuth%20crown.step?raw=true) |
 
 ## Mesurer les pièces du commerce
@@ -263,7 +255,7 @@ Printed with filament: PL-P04, PL-P05, PL-P16, PL-P20 and PL-P21 solid, PL-P17 t
 | PL-H37 | **16 à 17,3 de haut en tout,** moyeu Ø 20 avec deux taraudages M4 à 90°, flasques Ø 44 au plus, alésage 5,0 | Plus haute : la fenêtre de PL-B05 doit grandir d'autant. Autre moyeu : la couronne PL-P04 change |
 | PL-H41 | 16 à 18 de haut en tout, **flasques Ø 35 au plus,** alésage 8 | Des flasques plus larges s'approchent du trépied |
 | PL-H23 | Ø 25 intérieur, Ø 32 extérieur, hauteur 4 | Le logement de PL-B02 fait 32,1, le bossage de PL-B01 24,9 |
-| PL-H44 | épaulement Ø 10, longueur 12,0, tête Ø 16, filetage M8 | Elle doit tourner dans PL-H46 sans jeu sensible |
+| PL-H44 | épaulement Ø 10, longueur 12,0, tête Ø 16, filetage M8 × 1,25, longueur environ 13, 14 au plus | Elle doit tourner dans PL-H46 sans jeu sensible |
 | PL-H46, PL-H43 | Ø 12 et 14 extérieur, longueur 10 | Les trous font 12,1 et 14,1 |
 | PL-H26 | Ø 12, taraudage à 20 de chaque bout | Vous en sciez un bout : mesurez depuis le taraudage |
 | PL-H07 | cône à 90° | Un autre angle ne porte pas dans PL-B05 et PL-B06 |
@@ -271,11 +263,11 @@ Printed with filament: PL-P04, PL-P05, PL-P16, PL-P20 and PL-P21 solid, PL-P17 t
 | PL-H04, PL-H11 | épaisseur 1,2 | 1,6, comme en DIN : imprimez votre douille, PL-P16 ou PL-P05, plus courte de 0,4 |
 | PL-K01 | corps de 40 de long au plus, arbre de 24 de long avec un méplat de 15 | Écrivez-nous |
 | PL-K28 | longueur 30, **les quatre égales à 0,05 près,** goujon de 10 au plus | Frottez la plus longue sur un abrasif posé sur une vitre |
-| PL-K21 | du centre du moteur à la face du pied 21,25, de la face du moteur aux vis du pied 9 | Changez l'empilage PL-K25 : c'est la courroie qui décide. Plus de 1 mm : écrivez-nous |
+| PL-K21 | du centre du moteur à la face du pied 21,25, de la face du moteur aux vis du pied 9. Une vis PL-K22 avec ses rondelles, passée dans le pied et son empilage PL-K25, **dépasse de 4,5 à 5,5** | Changez l'empilage PL-K25 : c'est la courroie qui décide. Plus de 1 mm : écrivez-nous. Ensuite la vis. Elle dépasse de plus de 5,5 : ajoutez une rondelle PL-K27 sous chaque tête. De moins de 4,5 : retirez-en une |
 | PL-E02 | canon M6, corps 18 × 13 × 8 au plus, cosses comprises | Écrivez-nous avant d'imprimer le tiroir |
 
 <details>
-<summary><b>Quand le métal arrive : six contrôles</b></summary>
+<summary><b>Quand le métal arrive : sept contrôles</b></summary>
 
 | | Contrôle |
 |---|---|
@@ -285,13 +277,14 @@ Printed with filament: PL-P04, PL-P05, PL-P16, PL-P20 and PL-P21 solid, PL-P17 t
 | 4 | PL-B04 : dans les deux taraudages borgnes, l'épaulement d'une PL-H44 doit toucher le plateau |
 | 5 | PL-B02 et PL-B04 posés sur une vitre : une cale de 0,1 mm ne doit pas passer dessous |
 | 6 | PL-B01 et PL-B03 : une PL-H28 serrée légèrement referme un peu la fente. Si rien ne bouge, il y a un copeau dedans |
+| 7 | PL-B02 : le roulement PL-H23 descend dans son logement à la main. Sinon, grattez la bavure à côté des trois M3 |
 
 </details>
 
 ## Hors de France
 
 - AliExpress, DigiKey, LCSC et JLC restent les mêmes.
-- Bricovis et Vis Express : tout vendeur de vis, avec le numéro DIN ou ISO.
+- Bricovis : tout vendeur de vis, avec le numéro DIN ou ISO.
 - 123roulement : tout vendeur de roulements, avec la référence en gras.
 - Les rondelles M6 de 1,2 sont françaises. Celles en DIN font 1,6 : voyez [les mesures](#mesurer-les-pièces-du-commerce).
 

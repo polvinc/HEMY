@@ -21,7 +21,7 @@ One small board turns both motors: the **FYSETC ERB V2.0**, with an RP2040 proce
 > [!CAUTION]
 > **The board has no fuse and no protection against a wrong polarity.** Measure + and − at the green plug before you push it in. **Fuse of 3 A at most** in the 12 V. **Never plug or unplug a motor with the 12 V on:** it kills the driver.
 
-Leave the jumper for the 5 V of the USB off.
+Leave the jumper **JP2** (5 V of the USB) off.
 
 ## Bench test
 

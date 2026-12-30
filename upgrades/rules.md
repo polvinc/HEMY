@@ -47,7 +47,7 @@ Read this page before you open the mount.
 
 ## Tools for any work inside the mount
 
-Hex keys 1.5 to 3 mm. Torque screwdriver 0.3 to 1.0 N·m. Torque driver for 1.8 N·m, 2.5 mm bit, 6 mm thick at most over its last 10 mm. Spanner 5.5 mm. Multimeter. Medium threadlocker, paint marker, lamp, small mirror, wooden stick. To solder: iron of 60 W or more, and a bench supply with an adjustable current limit.
+Hex keys 1.5 to 3 mm. A Torx T10 bit, if you buy the countersunk M3 screws at Bricovis. Torque screwdriver 0.3 to 1.0 N·m. Torque driver for 1.8 N·m, 2.5 mm bit, 6 mm thick at most over its last 10 mm. Spanner 5.5 mm. Multimeter. Medium threadlocker, paint marker, lamp, small mirror, wooden stick. To solder: iron of 60 W or more, and a bench supply with an adjustable current limit.
 
 ## Check the cables before you close
 

@@ -28,7 +28,7 @@ The bare board PW-IN1 is on [Buy](buy.md#3-boards). The lead: Molex **219657-202
 
 | Buy | Part | Select this | Shop |
 |---|---|---|---|
-| 1 | C1 | Panasonic EEEFT1V470AR, 47 µF 35 V | [LCSC](https://www.lcsc.com/product-detail/C193627.html) |
+| 1 | C1 | Panasonic EEEFT1V470AR, 47 µF 35 V | [LCSC](https://www.lcsc.com/product-detail/C193627.html), or [DigiKey](https://www.digikey.fr/en/products/detail/panasonic-industry/EEE-FT1V470AR/2652045) |
 | 1 | C2 | TDK CGA5L1X7R1H106KT0Y0N, 10 µF 50 V | [LCSC](https://www.lcsc.com/product-detail/C531431.html) |
 | 1 | D1 | SS54, SMA | [LCSC](https://www.lcsc.com/product-detail/C22452.html) |
 | 1 | J1 | Samtec TSW-102-07-G-S | [LCSC](https://www.lcsc.com/product-detail/C7402729.html) |

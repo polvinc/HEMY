@@ -13,6 +13,10 @@
 - **Read all the steps once.**
 - **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
 - **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board in step 28, as soon as F2 is in.
+- **How to solder and fit:** [main board](../hemy-v2.0/wiring.md#fit-the-modules), [fuse board](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [boards of the saddle](../upgrades/saddle/boards/README.md), [link board](boards/linkboard/README.md#solder). The first three notes were written for v2.0 and its kits. **On v2.1:** JP1 of the USB board stays open, tails of the fuse board 1.7 mm (step 11), wires to J7 22 AWG, Wi-Fi module on its ribbon.
+- **Three traps:** the memory U11 needs its drop of solder; a motor driver turned round is destroyed; the Pololu module of the fuse board, turned round, protects nothing.
+- **Link board:** solder J1, J2, J3 and K1 only after step 13, with the main board on its plate.
+- **Four screws S15:** screw a nut on, saw to 32 mm under the head, file the end, unscrew the nut: it cleans the thread.
 - **Two nights:** the sealant rests after step 17, the silicone dries in step 29.
 - **The 12 V stays unplugged,** except where a test asks for it.
 
@@ -23,12 +27,12 @@
 
 | | |
 |---|---|
-| Keys | hex 1.5 (ball end), 2 (and a short one, 16 mm at most), 2.5 (and a long bit), 3, 5; spanners 4, 5.5, 8, and one for the push button |
-| Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.8 to 4 N·m |
-| Measure | caliper, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
+| Keys | hex 1.5 (ball end), 2 (and a short one, 16 mm at most), 2.5 (and a long bit), 3, 4, 5; Torx T10 and T20, also as bits for the torque tools; spanners 4, 5, 5.5, 8, and one for the push button; Phillips and small flat screwdrivers |
+| Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.5 to 4 N·m |
+| Measure | caliper of 200 mm, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
 | Wires | soldering iron, crimping tool for JST contacts, hot air, bench supply with a current limit |
-| Hands | tweezers, pliers, M3 tap, fine file, lamp; a strap wrench for the counterweight |
-| Consumables | medium threadlocker, thick cyanoacrylate, sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, white and yellow tape, cable ties |
+| Hands | tweezers, pliers, M3 tap, fine file, metal saw, lamp, paint pen, toothpick; a strap wrench for the counterweight |
+| Consumables | medium threadlocker, glue Loctite 401 (cyanoacrylate: one tiny drop on the outside of the nut, with a toothpick), sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, aluminium tape, white and yellow tape, cable ties |
 
 "By hand" in a step: no torque was calculated for this screw. Tighten it as for a small aluminium part, without force. **No threadlocker on plastic:** it can crack it.
 

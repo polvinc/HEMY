@@ -13,8 +13,8 @@ During a goto (a fast move to a target), a HEMY v2.0 whistles and hums. A free s
 | | It should bring (calculated) | Price | Work |
 |---|---|---|---|
 | [1. Setting](#1-the-setting-free) | No more whistle, a lower and weaker hum | free | Easy |
-| [2. Damping](#2-damp-the-panels) | A panel that sings calms down | about 5 EUR | Easy to medium |
-| [3. Softer motor](#3-a-softer-motor) | More torque in reserve | about 10 EUR | Medium to hard, 2 to 4 h |
+| [2. Damping](#2-damp-the-panels) | A panel that sings calms down | about 5 EUR, before shipping | Easy to medium |
+| [3. Softer motor](#3-a-softer-motor) | More torque in reserve | about 10 EUR, before shipping | Medium to hard, 2 to 4 h |
 
 **The price of silence:** 1.25°/s instead of 2.0: a goto of 90° takes 76 s, not 48. Tracking and [payload](../README.md) do not change.
 
@@ -27,7 +27,7 @@ During a goto (a fast move to a target), a HEMY v2.0 whistles and hums. A free s
 
 1. In [`Config.h`](../../firmware/OnStepX/Config.h), set `HEMY_KIT_QUIET` to `1` (`2` with the softer motor on RA).
 2. Take the telescope off and [flash](../../firmware/README.md).
-3. In the Serial Monitor, `:GX92#` must answer about `32.143` (1.25°/s), and `:GXA0#` must answer `0`. If `1`, send `:SXAC,1#`, then `:ERESET#`.
+3. In the Serial Monitor, `:GX92#` must answer about `32.143` (1.25°/s), or `31.825` with reducers of 101:1, and `:GXA0#` must answer `0`. If `1`, send `:SXAC,1#`, then `:ERESET#`.
 4. Do the [stall test](#stall-test).
 
 *Why: the motor drivers stay in their silent mode (StealthChop), with finer steps. Torque: 44 N·m, for 20 N·m at the payload limit (calculated).*
@@ -44,7 +44,7 @@ If an axis stalls, hold the load, send `:Q#`, then **switch off** to lock the br
 
 ## 2. Damp the panels
 
-During a goto, press some putty on one panel at a time. If one clearly sings, stick foil-backed butyl sheet inside it, 2 mm thick at most. **Buy:** 20 × 20 cm ([example](https://www.carinsulation.co.uk/products/sound-deadening-black-butyl-2mm-peacemat-for-car-or-camper-van-10-sheets), £3.99) and polyimide tape.
+During a goto, press some putty on one panel at a time. If one clearly sings, stick foil-backed butyl sheet inside it, 2 mm thick at most. **Buy:** 20 × 20 cm of self-adhesive butyl sheet with aluminium foil, 2 mm thick in all, and polyimide tape. Search for: butyl aluminium 2 mm ([British example](https://www.carinsulation.co.uk/products/sound-deadening-black-butyl-2mm-peacemat-for-car-or-camper-van-10-sheets)).
 
 | Inside of | Patch | Above the outer face of main frame A | Side |
 |---|---|---|---|
@@ -52,7 +52,7 @@ During a goto, press some putty on one panel at a time. If one clearly sings, st
 | Bottom plate | 44 × 64 mm | 20 to 84 mm | 3 to 47 mm from lateral plate B |
 | Lateral plate A | 40 × 34 mm | 20 to 54 mm | 3 to 43 mm from main frame B |
 
-**With the Power kit:** nothing on the bottom plate, 56 × 50 mm on lateral plate B, 14 mm from the bottom plate. **With the Homing kit too:** 56 × 20 mm, 20 to 40 mm high.
+**With the Power kit or the Saddle kit:** nothing on the bottom plate. **With the Power kit:** 56 × 50 mm on lateral plate B, 14 mm from the bottom plate. **With the Homing kit too:** 56 × 20 mm, 20 to 40 mm high.
 
 > [!CAUTION]
 > **Keep 35 mm bare next to the top plate:** the boards almost touch the panels, and the foil conducts. Tape its cut edges.
@@ -64,6 +64,10 @@ Telescope off, supply unplugged, one plate at a time. No rubber under the motors
 The [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32ncm-45-32-oz-in-1-68a-42x42x39mm-4-wires-17hm15-1684s) (9.79 EUR before shipping) has the size and the 0.9° step of the v2.0 motor, but needs much less voltage. Add four ferrules and zip ties. RA only, for now.
 
 **Fit it before the Power and Saddle kits:** later, their wires are in the way.
+
+**Tools:** those of [every kit](../rules.md#tools-for-any-work-inside-the-mount), a fine file, a crimping tool for ferrules.
+
+**Measure the body of the new motor:** 39 mm, and never longer than the old one by more than 0.5 mm. The main board is about 1 mm behind it (calculated).
 
 1. Telescope off, supply unplugged, mount lying on its saddle side.
 2. Take off the bottom plate and lateral plate A. Cut the tie of the motor cables. Remove the two M4x6 of the top plate, **not its two M3x5**, and the small M3 on top of lateral plate B. A second person opens the top plate like a door, hinge on the saddle side, **6 cm at most**.
@@ -78,4 +82,4 @@ The [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32nc
 
 ## Go back
 
-Set `0`, flash, send `:SX93,3#`: `:GX97#` must answer `2.0#`. With the new motor, first put the old one back.
+Set `0`, flash, send `:SX93,3#`: `:GX97#` must answer `2.0#`. With the new motor, first put the old one back. The butyl sheets can stay; to remove them, peel them off and clean the plate.

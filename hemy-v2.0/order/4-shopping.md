@@ -4,7 +4,7 @@
 
 **About $464 to $492 in six shops, options included, plus the screws.** One row = one thing in the cart. **[Download the list for a spreadsheet](../downloads/HEMY-v2.0_4-shopping-list.csv?raw=true)**
 
-**The links date from 2025,** except the one of C19. **Nobody has checked them again yet,** except those of LCSC: read the size on the page of the shop before you pay. Prices are in US dollars, for one piece, without shipping or tax. A dash means "price not known".
+**The links date from 2025,** except those of C15 and C19. **Nobody has checked them again yet,** except those of LCSC: read the size on the page of the shop before you pay. Prices are in US dollars, for one piece, without shipping or tax. A dash means "price not known".
 
 ## Do this
 
@@ -28,7 +28,7 @@ About $365, plus at most $28 for the rows marked "<". 20 rows, 17 pages.
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
 | C06 | 2 | 2 | Harmonic reducer, hollow shaft | **ZXK17-100**: ratio **100**. Not 50, not 80 | $115 | [1005006525104869](https://fr.aliexpress.com/item/1005006525104869.html) |
-| C15 | 1 | 1 | Brake, NEMA 11 size | **SWB-003**, 24 V. Not SWB-004, not SWB-01 | $55 | [1005006548662343](https://fr.aliexpress.com/item/1005006548662343.html) |
+| C15 | 1 | 1 | Brake, NEMA 11 size (54.69 EUR on 29 December 2026) | **SWB-003**, 24 V. Not SWB-004, not SWB-01 | $55 | [1005010468044672](https://fr.aliexpress.com/item/1005010468044672.html) |
 | C07 | 2 | 2 | Motor NEMA 17 | **17HM15-0904S**: **0.9°** per step, 0.9 A. Not 1.8° | $20 | [33017087864](https://fr.aliexpress.com/item/33017087864.html) |
 | C18 | 1 | 1 | Vixen plate, under the mount | **80 mm** long, four M5 holes in line | $10 | [1005008496465572](https://fr.aliexpress.com/item/1005008496465572.html) |
 | C20 | 2 | 2 | Clamping knob M6 | screw **40 mm** long, head **under 28 mm** | $1 | [1005003126830447](https://fr.aliexpress.com/item/1005003126830447.html) |
@@ -37,11 +37,11 @@ About $365, plus at most $28 for the rows marked "<". 20 rows, 17 pages.
 | C04 | 1 | 1 | Closed belt GT2, RA axis | **200 mm** long, 6 mm wide | $1 | [1005007066821495](https://fr.aliexpress.com/item/1005007066821495.html) |
 | C01 | 1 | 1 | Pulley GT2, brake | **16 teeth**, bore 5 mm, for 6 mm belt | < $1 | [32781681772](https://fr.aliexpress.com/item/32781681772.html) |
 | C02 | 2 | 2 | Pulley GT2, motors | **20 teeth**, bore 5 mm, for 6 mm belt | < $1 | [32781681772](https://fr.aliexpress.com/item/32781681772.html) |
-| C05 | 2 | 2 | Ball bearing | **625ZZ** | < $1 | [1005006995866051](https://fr.aliexpress.com/item/1005006995866051.html) |
+| C05 | 2 | 2 | Ball bearing. The listing mixes sizes, in packs of 10 to 100. Also sold one by one at [123roulement](https://www.123roulement.com/roulement-palier/roulement-bille/simple-rangee/625-zz), 1.60 EUR (30 Dec) | **625ZZ** | < $1 | [1005006995866051](https://fr.aliexpress.com/item/1005006995866051.html) |
 | C08 | 1 | 1 | Brake shaft with a ground flat | 5 mm x **40 mm**, not 45 | < $1 | [1005004016804299](https://fr.aliexpress.com/item/1005004016804299.html) |
 | C09 | 3 | 2 | Small corner cube, M3 threads | **10 x 10 x 6 mm** | < $1 | [1005005387777809](https://fr.aliexpress.com/item/1005005387777809.html) |
 | C10 | 10 | 8 | Corner cube, M4 threads | **12 x 12 x 12 mm** | < $1 | [1005007257652761](https://fr.aliexpress.com/item/1005007257652761.html) |
-| C11 | 6 | 6 | Hex spacer M3, male-female | **21 mm**, male thread **4 mm**, not 6 | < $1 | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
+| C11 | 6 | 6 | Hex spacer M3, male-female | **21 mm**, male thread **4 mm**, not 6, 5 mm across flats | < $1 | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
 | C12 | 3 | 3 | Hex spacer M3, female-female | **19 mm**, 5 mm across flats | < $1 | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
 | C13 | 3 | 3 | Hex spacer M3, female-female | **8 mm** | < $1 | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
 | C21 | 1 | 1 | Option: viewfinder support | Neewer **LS-15** type | $16 | [1005005998174975](https://fr.aliexpress.com/item/1005005998174975.html) |
@@ -66,7 +66,7 @@ About $27.
 <!-- csv: RS -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| C17 | 1 | 1 | GPS antenna 25 x 25 mm, U.FL cable | TE 2108852-1 | $17 | [235-1412](https://uk.rs-online.com/web/p/gps-antennas/2351412) |
+| C17 | 1 | 1 | GPS antenna 25 x 25 mm, U.FL cable. RS no longer had it on 30 December 2026 and withdraws it | TE 2108852-1 | $17 | [235-1412](https://uk.rs-online.com/web/p/gps-antennas/2351412) |
 | C19 | 1 | 1 | Option: Wi-Fi antenna 2.4 GHz, right angle | Taoglas **GW.26.0112**, plain **SMA** male, not RP-SMA: see [the antenna pair](#the-antenna-pair) | $10 | [736-629](https://fr.rs-online.com/web/p/antennes-wifi/0736629) |
 
 ## SparkFun
@@ -97,9 +97,9 @@ About $3 for E09, E10 and E11, plus the rest.
 <!-- csv: Electronics shop -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| E04 | 1 | 1 | Female socket, IN1 | 1 x 2 ways, **2.54 mm**, no key | - | search for: female header 1x2 2.54 mm |
-| E05 | 4 | 4 | Female headers for the two drivers | 1 x 8 ways, **2.54 mm** | - | search for: female header 1x8 2.54 mm |
-| E09 | 1 | 1 | Battery holder, B1 | **CR1220-2**, surface mount. No shop known: it was out of stock at JLCPCB ([picture](https://jlcpcb.com/partdetail/C70381)), and LCSC does not list it. Another holder must fit the same two pads, 16 mm apart (read in the order files) | $0.24 | search for: CR1220-2 battery holder SMD |
+| E04 | 20 | 1 | Female socket, IN1 | 1 x 2 ways, **2.54 mm**, no key | - | [C429966](https://www.lcsc.com/product-detail/C429966.html) |
+| E05 | 5 | 4 | Female headers for the two drivers | 1 x 8 ways, **2.54 mm** | - | [C27438](https://www.lcsc.com/product-detail/C27438.html) |
+| E09 | 1 | 1 | Battery holder, B1 | **CR1220-2**, surface mount. [C70381](https://jlcpcb.com/partdetail/C70381) is in stock at JLCPCB (30 Dec) for assembly only, and B1 is on the back, which this order does not assemble. No shop for a loose holder is known. Another holder must fit the same two pads, 16 mm apart (read in the order files) | $0.24 | search for: CR1220-2 battery holder SMD |
 | E10 | 1 | 1 | 3 V cell for the clock, B1 | **ML1220, rechargeable. Never a CR1220** | about $1 | search for: ML1220 rechargeable |
 | E11 | 1 | 1 | Socket P1 of the brake driver | 2 x 2 ways, **2.00 mm**, surface mount | about $1.50 | search for: Würth 62100421821 |
 | - | 1 | 1 | Power supply | 12 V, 3 A or more, plug 5.5 x 2.1 mm, plus in the centre | - | search for: 12 V 3 A supply 5.5 x 2.1 mm |

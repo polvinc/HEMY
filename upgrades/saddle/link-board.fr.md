@@ -8,6 +8,8 @@ En option, elle remplace l'adaptateur USB PCB09. Le câble USB de la platine et 
 
 *1 : bornier du moteur AD (RA en anglais, le nom gravé et imprimé). 2 : bornier du moteur DEC. 3 : grande poulie DEC.*
 
+Avant de commander, mesurez la hauteur du pilote du moteur DEC au-dessus de la carte principale : 11 mm attendus. Plus haut : écrivez-nous. Pas de grand radiateur sur les pilotes.
+
 ## Ce qui change au montage
 
 - **`JP1` de la carte USB : fermez-le** avec une goutte de soudure. Avec PCB09, il reste ouvert : sinon, les 5 V de deux ordinateurs se rejoignent.

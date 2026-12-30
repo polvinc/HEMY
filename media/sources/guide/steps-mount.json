@@ -130,13 +130,13 @@
      "Take the three set screws out of the hollow shaft.",
      "Put the three M3x4 in from inside, tips level with the outside of the shaft.",
      "Push the pulley down to its stop, marks over the screws. Four full turns each.",
-     "Turn the pulley: 100 or 101 turns for one turn of the output? Write it down for the firmware."
+     "Mark the pulley, the output ring and the body. Count the turns of the pulley for one exact turn of the ring: 100 or 101? Write it down. 101 is likely, by the author's notes: two values then change in step 28, see the [settings](../firmware/settings.md#options-of-your-mount)."
     ],
     "fr": [
      "Retirez les trois vis sans tête de l’arbre creux.",
      "Mettez les trois M3x4 par l’intérieur, le bout à fleur de l’arbre.",
      "Poussez la poulie à fond, ses repères face aux vis. Quatre tours complets par vis.",
-     "Tournez la poulie : 100 ou 101 tours pour un tour de la sortie ? Notez-le pour le firmware."
+     "Faites un repère sur la poulie, un sur la couronne de sortie, un sur le corps. Comptez les tours de poulie pour un tour exact de la couronne : 100 ou 101 ? Notez-le. 101 est probable, d’après les notes de l’auteur : deux valeurs changent alors à l’étape 28, voir les [réglages](../firmware/settings.md#options-of-your-mount) (en anglais)."
     ]
    },
    "screws": [
@@ -153,8 +153,8 @@
     "caliper"
    ],
    "check": {
-    "en": "The teeth run true within 0.2 mm. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.8: stop, ask us.",
-    "fr": "Les dents tournent rond à 0,2 mm près. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,8 : arrêtez, demandez-nous."
+    "en": "The teeth run true within 0.2 mm; aim for 0.1. 0.2 mm adds about ±9 arcsec of slow error (calculated), which guiding corrects. On the other side, the hollow shaft stands 8.5 mm out of the output ring. More than 8.8: stop, ask us.",
+    "fr": "Les dents tournent rond à 0,2 mm près ; visez 0,1. 0,2 mm ajoute environ ±9 secondes d’arc d’erreur lente (calculé), que l’autoguidage corrige. De l’autre côté, l’arbre creux dépasse de 8,5 mm de la couronne de sortie. Plus de 8,8 : arrêtez, demandez-nous."
    },
    "warn": {
     "en": "Never touch the four recessed screws of the output ring: they hold the reducer closed.",
@@ -268,6 +268,7 @@
    ],
    "tools": [
     "hex 2",
+    "hex 4",
     "spanner 5.5"
    ],
    "check": {
@@ -492,8 +493,8 @@
     "hex 1.5"
    ],
    "check": {
-    "en": "Turned by hand, the pulley resists: without power the brake is closed.",
-    "fr": "À la main, la poulie résiste : sans courant, le frein est fermé."
+    "en": "Turn the shaft by hand: it resists, without power the brake is closed. The pulley stays loose on it until step 5.",
+    "fr": "Tournez l’arbre à la main : il résiste, sans courant le frein est fermé. La poulie reste libre dessus jusqu’à l’étape 5."
    }
   },
   {
@@ -735,13 +736,13 @@
     "en": [
      "Pulley on the shaft, 2.5 mm from the motor, teeth toward the end of the shaft.",
      "Turn the motor: cable on the side of the round hole and the short slot.",
-     "Three spacers: the corner at the large cut-out stays free. The belt leaves by it.",
+     "Three spacers: the corner at the large cut-out stays free. The belt leaves by it. Each spacer must touch the motor. If it stops before, shorten its thread to 4 mm, do not force it.",
      "Cut screw and washer in the short slot now, then the support."
     ],
     "fr": [
      "Poulie sur l’arbre, à 2,5 mm du moteur, dents vers le bout de l’arbre.",
      "Tournez le moteur : câble du côté du trou rond et de la lumière courte.",
-     "Trois entretoises : le coin de la grande découpe reste libre. La courroie sort par là.",
+     "Trois entretoises : le coin de la grande découpe reste libre. La courroie sort par là. Chaque entretoise doit toucher le moteur. Si elle s’arrête avant, raccourcissez son filetage à 4 mm, ne forcez pas.",
      "Vis coupée et rondelle dans la lumière courte maintenant, puis le support."
     ]
    },
@@ -865,6 +866,10 @@
    "check": {
     "en": "Hold the motor pulley and turn the large one: no tooth jumps. Nothing rubs over a full turn.",
     "fr": "Tenez la poulie du moteur et tournez la grande : aucune dent ne saute. Rien ne frotte sur un tour complet."
+   },
+   "after": {
+    "en": "**Belt tension.** Good: no sag, no tooth jumps, and the belt is no tighter than that. It sags or jumps: loosen the motor, swing it out, tighten. It rings, or the pulley turns hard: too tight, swing the motor back a little. No figure has been measured yet.",
+    "fr": "**Tension de la courroie.** Bonne : elle ne pend pas, aucune dent ne saute, et elle n’est pas plus tendue que cela. Elle pend ou saute : desserrez le moteur, écartez-le, resserrez. Elle siffle, ou la poulie tourne dur : trop tendue, revenez un peu en arrière. Aucune valeur n’a encore été mesurée."
    },
    "warn": {
     "en": "This belt carries the brake. After any work on it, do step 33 again.",
@@ -1209,8 +1214,8 @@
     "hex 1.5"
    ],
    "check": {
-    "en": "The belt stays centred on both pulleys over a few turns.",
-    "fr": "La courroie reste centrée sur les deux poulies pendant quelques tours."
+    "en": "The belt stays centred on both pulleys over a few turns. Tension as in step 7.",
+    "fr": "La courroie reste centrée sur les deux poulies pendant quelques tours. Tension comme à l’étape 7."
    }
   },
   {
@@ -1332,8 +1337,8 @@
      "en": "M2 nut, glued in the bars HM-05 (two for RA, step 25)",
      "fr": "écrou M2, collé dans les barrettes HM-05 (deux pour AD, étape 25)",
      "qty": 4,
-     "thread": "thick cyanoacrylate, none in the thread",
-     "thread_fr": "cyanoacrylate épaisse, jamais dans le filet"
+     "thread": "Loctite 401, one tiny drop on the outside of the nut, with a toothpick, none in the thread",
+     "thread_fr": "Loctite 401, une toute petite goutte à l’extérieur de l’écrou, au cure-dent, jamais dans le filet"
     },
     {
      "en": "M2x10, into the glued nuts",
@@ -1491,6 +1496,10 @@
    "title": {
     "en": "Rear plate: vent, antenna and push button",
     "fr": "Plaque arrière : évent, antenne et bouton"
+   },
+   "explain": {
+    "en": "The vent lets air pass, not water. Without it, warm air would push past the seals.",
+    "fr": "L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserait à travers les joints."
    },
    "group": "rear plate",
    "new": [
@@ -1729,12 +1738,12 @@
     "en": [
      "Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp. Plug the antenna in.",
      "Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.",
-     "Board on its posts: two spacers at the top, one M3x5 below. Ribbon under its edge, then into H2."
+     "Board on its posts: two spacers at the top. Press the Teensy down: the M3x5 below holds it and the board. Ribbon under the edge of the board, then into H2."
     ],
     "fr": [
      "Module dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.",
      "Vissez les fils courts dans MOT1, MOT2 et P3 maintenant : après, aucun tournevis n’y passe.",
-     "Carte sur ses plots : deux entretoises en haut, une M3x5 en bas. Nappe sous son bord, puis dans H2."
+     "Carte sur ses plots : deux entretoises en haut. Appuyez sur le Teensy : la M3x5 du bas le tient, avec la carte. Nappe sous le bord de la carte, puis dans H2."
     ]
    },
    "screws": [
@@ -1914,13 +1923,13 @@
    "do": {
     "en": [
      "Handle: two M4x12 from inside, a sealing washer under each head.",
-     "GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x10 only, the rear one waits for the link board.",
+     "GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x6 only, no washer; the rear one waits for the link board. Try the screw by hand first: if it stops early, before its head holds the bracket, add one washer S02.",
      "O-ring in its groove, window on top: four M3x8 with washers, crosswise, until the window touches.",
      "Tape the insulating sheet under the bracket."
     ],
     "fr": [
      "Poignée : deux M4x12 par l’intérieur, une rondelle d’étanchéité sous chaque tête.",
-     "Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x10 avant seulement, celle de l’arrière attend la carte de liaison.",
+     "Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x6 avant seulement, sans rondelle ; celle de l’arrière attend la carte de liaison. Essayez d’abord la vis à la main : si elle bute trop tôt, avant que sa tête serre le support, ajoutez une rondelle S02.",
      "Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x8 avec rondelle, en croix, jusqu’au contact.",
      "Collez la feuille isolante sous le support."
     ]
@@ -1935,8 +1944,8 @@
      "thread_fr": "à sec"
     },
     {
-     "en": "M3x10, bracket B03, front",
-     "fr": "M3x10, support B03, avant",
+     "en": "M3x6 button head, bracket B03, front",
+     "fr": "M3x6 tête bombée, support B03, avant",
      "qty": 1,
      "torque": "0.25 N·m",
      "thread": "dry",
@@ -1953,7 +1962,7 @@
    ],
    "tools": [
     "hex 2",
-    "hex 2.5"
+    "Torx T20"
    ]
   },
   {
@@ -2028,13 +2037,13 @@
     "en": [
      "Film of non-setting sealant in the joint. Three M4x10, finger tight.",
      "GPS plug on JP1, lead downwards.",
-     "Link board up from below, then press it on level, down to its spacers. Two M3x6, then the rear M3x10 of bracket B03. Black plug in J6.",
+     "Link board finished and [tested](boards/linkboard/README.md#test). Bring it up from below, then press it on level, down to its spacers. Two M3x6, then the rear M3x6 of bracket B03, no washer, tried by hand as in step 14. Black plug in J6.",
      "Test: 12 V limited to 0.5 A on J7, contact 2 = +. Button pressed: its lamp lights."
     ],
     "fr": [
      "Film de pâte à joint non durcissante. Trois M4x10, aux doigts.",
      "Prise GPS sur JP1, fil vers le bas.",
-     "Carte de liaison par le dessous, puis enfoncée bien à plat jusqu’aux entretoises. Deux M3x6, puis M3x10 arrière du support B03. Prise noire dans J6.",
+     "Carte de liaison finie et [essayée](boards/linkboard/README.md#test) (en anglais). Amenez-la par le dessous, puis enfoncez-la bien à plat jusqu’aux entretoises. Deux M3x6, puis la M3x6 arrière du support B03, sans rondelle, essayée à la main comme à l’étape 14. Prise noire dans J6.",
      "Essai : 12 V limités à 0,5 A sur J7, contact 2 = +. Bouton enfoncé : son voyant s’allume."
     ]
    },
@@ -2058,8 +2067,8 @@
      "thread_fr": "à sec"
     },
     {
-     "en": "M3x10, bracket B03, rear",
-     "fr": "M3x10, support B03, arrière",
+     "en": "M3x6 button head, bracket B03, rear",
+     "fr": "M3x6 tête bombée, support B03, arrière",
      "qty": 1,
      "torque": "0.25 N·m",
      "thread": "dry",
@@ -2068,13 +2077,13 @@
    ],
    "tools": [
     "hex 2",
-    "hex 2.5",
+    "Torx T20",
     "bench supply",
     "multimeter"
    ],
    "check": {
-    "en": "5 V between contacts 1 and 2 of J8, and of J9. Then unplug the supply.",
-    "fr": "5 V entre les contacts 1 et 2 de J8, et de J9. Débranchez ensuite l’alimentation."
+    "en": "5 V between contacts 1 and 2 of J8, and of J9. 3.0 to 3.4 V between contact 2 of J5 and the ground (contact 1 of J8). Outside 3.0 to 3.4 V: do not plug the Polar Base in. Then unplug the supply.",
+    "fr": "5 V entre les contacts 1 et 2 de J8, et de J9. 3,0 à 3,4 V entre le contact 2 de J5 et la masse (contact 1 de J8). Hors de 3,0 à 3,4 V : ne branchez pas la Polar Base. Débranchez ensuite l’alimentation."
    },
    "warn": {
     "en": "Never a motor plugged or unplugged with the power on.",
@@ -2144,7 +2153,7 @@
     }
    ],
    "tools": [
-    "hex 2.5"
+    "Torx T20"
    ],
    "check": {
     "en": "The brake does not touch the DEC motor. Its lead comes out on the side +Y.",
@@ -2226,7 +2235,7 @@
     }
    ],
    "tools": [
-    "hex 2.5",
+    "Torx T20",
     "torque screwdriver",
     "caliper 200 mm"
    ],
@@ -2245,6 +2254,10 @@
    "title": {
     "en": "Flange: cable tube, ring and V-ring",
     "fr": "Bride : tube de câbles, couronne et V-ring"
+   },
+   "explain": {
+    "en": "The V-ring turns with the flange. Its lip only brushes the fixed part in front of it and keeps the rain out.",
+    "fr": "Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe en face, et arrête la pluie."
    },
    "group": "flange",
    "new": [
@@ -2309,7 +2322,7 @@
     }
    ],
    "tools": [
-    "hex 2",
+    "Torx T10",
     "M3 tap"
    ]
   },
@@ -2441,8 +2454,8 @@
     "fr": "Sans le fusible de 3 A : aucun bip entre + et -, ni entre le métal nu et l’un des deux."
    },
    "warn": {
-    "en": "Nothing printed may stand out under the metal foot: lay a ruler on it.",
-    "fr": "Rien d’imprimé ne doit dépasser sous le pied en métal : contrôlez à la règle."
+    "en": "Nothing printed may stand out under the metal foot: lay a ruler on it. If it does, file SB-13, never the metal.",
+    "fr": "Rien d’imprimé ne doit dépasser sous le pied en métal : contrôlez à la règle. Si cela dépasse, limez SB-13, jamais le métal."
    }
   },
   {
@@ -2523,7 +2536,7 @@
     }
    ],
    "tools": [
-    "hex 2",
+    "Torx T10",
     "hex 2.5, long bit",
     "torque screwdriver",
     "card 0.5 mm"
@@ -2639,7 +2652,7 @@
     }
    ],
    "tools": [
-    "hex 2",
+    "Torx T10",
     "hex 2.5",
     "torque screwdriver"
    ],
@@ -2943,12 +2956,14 @@
    },
    "do": {
     "en": [
-     "Turn each large pulley by about 14 turns: the axis moves by 50°, and the flags pass beside the sensors.",
+     "Aluminium tape on one face of the half disc of each flag, up to its edges: the nylon alone may let infrared light through.",
+     "Turn each large pulley by about 14 turns: the axis moves by 50°, and the flags pass beside the sensors. RA resists: its brake slips.",
      "Right direction: the mouth of the XT60 and the upper end of the saddle groove go toward the door -Y.",
      "Slide each flag over the wires and press it on its tube, tongue in the notch."
     ],
     "fr": [
-     "Tournez chaque grande poulie d’environ 14 tours : l’axe tourne de 50°, et les drapeaux passent à côté des capteurs.",
+     "Ruban d’aluminium sur une face du demi-disque de chaque drapeau, jusqu’aux bords : le nylon seul peut laisser passer l’infrarouge.",
+     "Tournez chaque grande poulie d’environ 14 tours : l’axe tourne de 50°, et les drapeaux passent à côté des capteurs. AD résiste : son frein glisse.",
      "Bon sens : l’ouverture de la XT60 et le haut de la rainure de la platine partent vers la porte -Y.",
      "Enfilez chaque drapeau sur les fils et emboîtez-le sur son tube, languette dans l’encoche."
     ]
@@ -3336,16 +3351,20 @@
    },
    "do": {
     "en": [
-     "Turn both axes by hand over their whole range: no wire touches a belt or flag.",
-     "Fuses out, 13 V limited to 0.5 A on the XT60. Unplug before you fit each fuse.",
+     "Supply unplugged. Turn each axis by its **large pulley**: RA 29 turns each side of home, DEC 25, never more. RA resists: its brake slips, that is normal. No wire touches a belt or flag. Then both back home.",
+     "First the [tests with the multimeter](wiring.md#tests-with-the-multimeter). Then, fuses out, 13 V limited to 0.5 A on the XT60: less than 5 mA. Unplug before you fit each fuse.",
      "F2 (5 A), button: the board starts. Load its [program](../firmware/README.md) now, USB cable in the saddle. F1 (10 A): check + and - at the sockets of the saddle.",
-     "Limit at 5 A. Web page: move each motor."
+     "Limit at 5 A. [Web page](../firmware/README.md#the-web-page): send the date, time and place, press **Home (Reset)**, start tracking. Before that, nothing moves.",
+     "Move each axis slowly, one after the other. Right direction? [How to see it](../firmware/settings.md#home-position-and-direction-of-the-axes). Wrong way: `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) on `ON`, then load the program again. Do it before the first **Find Home**.",
+     "Turn each axis by about 20° on each side of home, and [send](../firmware/settings.md#send-a-command) `:hD#` each time."
     ],
     "fr": [
-     "Tournez les deux axes à la main, toute la course : aucun fil ne touche courroie ni drapeau.",
-     "Sans fusibles, 13 V limités à 0,5 A sur la XT60. Débranchez avant de poser un fusible.",
+     "Alimentation débranchée. Tournez chaque axe par sa **grande poulie** : AD 29 tours de chaque côté de la position home, DEC 25, jamais plus. AD résiste : son frein glisse, c’est normal. Aucun fil ne touche courroie ni drapeau. Ramenez ensuite les deux en position home.",
+     "D’abord les [contrôles au multimètre](wiring.fr.md#contrôles-au-multimètre). Puis, sans fusibles, 13 V limités à 0,5 A sur la XT60 : moins de 5 mA. Débranchez avant de poser un fusible.",
      "F2 (5 A), bouton : la carte démarre. Chargez maintenant son [programme](../firmware/README.fr.md), câble USB sur la platine. F1 (10 A) : contrôlez + et - aux prises de la platine.",
-     "Limite à 5 A. Page web : essayez les moteurs."
+     "Limite à 5 A. [Page web](../firmware/README.fr.md#la-page-web) : envoyez la date, l’heure et le lieu, touchez **La monture est au départ** (Home (Reset)), lancez le suivi. Avant cela, rien ne bouge.",
+     "Bougez chaque axe lentement, l’un après l’autre. Bon sens ? [Comment le voir](../firmware/settings.md#home-position-and-direction-of-the-axes) (en anglais). Mauvais sens : `AXIS1_REVERSE` (AD) ou `AXIS2_REVERSE` (DEC) sur `ON`, puis chargez de nouveau le programme. Faites-le avant le premier **Chercher le départ** (Find Home).",
+     "Tournez chaque axe d’environ 20° de chaque côté de la position home, et [envoyez](../firmware/settings.md#send-a-command) `:hD#` à chaque fois."
     ]
    },
    "screws": [],
@@ -3354,8 +3373,8 @@
     "multimeter"
    ],
    "check": {
-    "en": "You hear the brake open before RA moves. Each home sensor answers for its own axis.",
-    "fr": "On entend le frein s’ouvrir avant que AD ne bouge. Chaque capteur home répond pour son axe."
+    "en": "You hear the brake open before RA moves. The answer to `:hD#` is two figures, RA first: only the figure of the axis that crosses home changes.",
+    "fr": "On entend le frein s’ouvrir avant que AD ne bouge. La réponse à `:hD#` a deux chiffres, AD d’abord : seul change le chiffre de l’axe qui passe par la position home."
    },
    "warn": {
     "en": "11 to 15 V only, + on the square end. The supply cable has its own 15 A fuse near the battery: never without it.",
@@ -3479,6 +3498,10 @@
     "en": "The two doors",
     "fr": "Les deux portes"
    },
+   "explain": {
+    "en": "An O-ring that stands out of a corner gets pinched under the door: press it in again.",
+    "fr": "Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfoncez-le de nouveau."
+   },
    "group": "mount",
    "new": [
     {
@@ -3576,7 +3599,7 @@
     }
    ],
    "tools": [
-    "hex 2",
+    "Torx T10",
     "torque screwdriver",
     "silicone grease"
    ],
@@ -3654,12 +3677,12 @@
    },
    "do": {
     "en": [
-     "Head with a Vixen clamp: Vixen plate, four M5x12, each on its small washer 9 x 1.",
+     "Head with a Vixen clamp: Vixen plate, four M5x12, each on its small washer 9 x 1. Before the threadlocker, put a screw with its washer through the plate: 5.5 to 6.4 mm must stand out.",
      "Polar Base: no Vixen plate. First the 3 A fuse, then screw the round plug on, power off. Then follow the guide of the base.",
      "Lead the supply cable down along the foot. One tie through the two holes of the ring SB-30 takes the pull."
     ],
     "fr": [
-     "Tête avec une mâchoire Vixen : plaque Vixen, quatre M5x12, chacune sur sa petite rondelle 9 x 1.",
+     "Tête avec une mâchoire Vixen : plaque Vixen, quatre M5x12, chacune sur sa petite rondelle 9 x 1. Avant le frein-filet, passez une vis avec sa rondelle dans la plaque : elle doit dépasser de 5,5 à 6,4 mm.",
      "Polar Base : pas de plaque Vixen. D’abord le fusible de 3 A, puis vissez la prise ronde, alimentation coupée. Suivez ensuite le guide de la base.",
      "Descendez le câble d’alimentation le long du pied. Un collier par les deux trous de la couronne SB-30 reprend l’effort."
     ]
@@ -3682,6 +3705,10 @@
    "check": {
     "en": "Hold the plate and pull on the mount: no play.",
     "fr": "Tenez la plaque et tirez sur la monture : aucun jeu."
+   },
+   "after": {
+    "en": "**Vixen head:** above 10 kg of telescope, its clamp may be the weak point; nobody has calculated it. Tighten it firmly, and pull on the mount by hand before you fit the telescope. Wide, heavy tripod.",
+    "fr": "**Tête Vixen :** au-dessus de 10 kg de télescope, sa mâchoire peut être le point faible ; personne ne l’a calculée. Serrez-la fermement, et tirez sur la monture à la main avant de monter le télescope. Trépied large et lourd."
    },
    "warn": {
     "en": "Without these washers, the screws touch the end of their threads and hold nothing. No base: cap on the round socket, 3 A fuse out.",
@@ -3754,12 +3781,12 @@
    },
    "do": {
     "en": [
-     "Spring, clamp, knob: jaw toward the groove.",
+     "Brass washer S22 (not drawn) on the screw of the knob, then the clamp, then the spring. Jaw toward the groove.",
      "Turn the knobs in by hand, never with a tool.",
      "Losmandy bar only: the two stop plates, four M5x16."
     ],
     "fr": [
-     "Ressort, mâchoire, molette : mors vers la rainure.",
+     "Rondelle en laiton S22 (pas dessinée) sur la vis de la molette, puis la mâchoire, puis le ressort. Mors vers la rainure.",
      "Vissez les molettes à la main, jamais à l’outil.",
      "Barre Losmandy seulement : les deux butées, quatre M5x16."
     ]
@@ -3816,8 +3843,8 @@
     "stiff dovetail bar"
    ],
    "check": {
-    "en": "Holds 67 N (6.8 kg): 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together. Holds 87 N: up to 13 kg at 48°, only if their centre of gravity is 15 cm or less from the saddle. Slips below 67 N: no telescope, look at the hub, the set screws and the belt.",
-    "fr": "Tient 67 N (6,8 kg) : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris. Tient 87 N : jusqu’à 13 kg à 48°, seulement si leur centre de gravité est à 15 cm ou moins de la platine. Glisse avant 67 N : pas de télescope, contrôlez le moyeu, les vis sans tête et la courroie."
+    "en": "Holds 67 N (6.8 kg): 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, **their centre of gravity 20 cm at most from the saddle.** Holds 87 N: up to 13 kg at 48°, only if their centre of gravity is 15 cm or less from the saddle. Slips below 67 N: no telescope, look at the hub, the set screws and the belt. Distance and other latitudes: page [Use](use.md#the-brake-test).",
+    "fr": "Tient 67 N (6,8 kg) : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris, **leur centre de gravité à 20 cm au plus de la platine.** Tient 87 N : jusqu’à 13 kg à 48°, seulement si leur centre de gravité est à 15 cm ou moins de la platine. Glisse avant 67 N : pas de télescope, contrôlez le moyeu, les vis sans tête et la courroie. Distance et autres latitudes : page [Utiliser](use.fr.md#lessai-du-frein)."
    },
    "warn": {
     "en": "DEC has no brake: balance the telescope, and hold it when you switch on and off.",

@@ -12,7 +12,7 @@
 2. Download the zip and unpack it: three files for PCB01, three for PCB05. Do steps 3 to 7 for each board.
 3. Upload `PCB01_Gerber.zip`, the drawing of the bare board. Do not unpack this one.
 4. Type the settings of the table. The usual thickness of a form is 1.6 mm: **PCB05 needs 0.8 mm, in green, with the finish HASL.** Another colour loses the cheaper assembly. For PCB01, take the colour and the finish that you like. For the quantity, take the smallest number that the form accepts, and 2 assembled boards.
-5. Turn assembly on, for the top side. Upload `PCB01_Parts.xlsx`, then `PCB01_Positions.xlsx`.
+5. Turn assembly on, for the top side. PCB01: Standard assembly; edge rails and fiducials: added by JLCPCB. Upload `PCB01_Parts.xlsx`, then `PCB01_Positions.xlsx`.
 6. The form leaves some parts out. They must be exactly those of [this list](#parts-to-solder-on-the-boards). Another part is missing? Stop, and [ask](https://discord.gg/SYYkTSaXZt).
 7. Paste the [text](#text-to-paste) into the note of the order.
 
@@ -56,7 +56,7 @@ This list and these sides were read in the order files, not on the form.
 ```text
 HEMY v2.0 telescope mount: 2 different boards, 1 oz copper, assembly on the top side.
 Quantity of each: the smallest number of boards of the order form, 2 of them assembled. One mount needs 1.
-PCB01 Main board: 4 layers, 1.6 mm thick.
+PCB01 Main board: 4 layers, 1.6 mm thick. Standard: add rails.
 PCB05 Brake driver: 2 layers, 0.8 mm thick, NOT 1.6 mm. Green, finish HASL.
 Please leave these places empty, we solder them ourselves:
 PCB01: PS1, DC1, MOT1, MOT2, IN1, RA_TMC, DEC_TMC, H1, H2, U13, B1.

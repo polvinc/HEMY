@@ -17,7 +17,7 @@ Télescope démonté. La monture et la base restent ensemble. **Une deuxième pe
 1. **Un pied vers le sud,** sous les moteurs, à l'opposé du pôle. Mettez la tête de niveau.
 2. Serrez la vis 3/8" **à la clé,** 12 N·m. Avec les moteurs, 10 à 12 mm de prise, **jamais plus :** une vis plus longue touche la carte. À la main : 10 à 16 mm. Ou bien, si votre trépied les a, trois M6 : 5 N·m, 6 à 9 mm de prise, jamais plus.
 3. Tracez un trait à cheval sur la plaque du bas et la tête : il montre si la base tourne. Attachez le câble de sécurité entre la monture et la tête.
-4. **Essai de basculement,** à chaque nouveau télescope. Une personne le tient, tourné sur le côté. L'autre le tire doucement vers l'extérieur, entre deux pieds, avec un peson. Un pied s'allège avant 3 kg ? Suspendez un poids sous le trépied.
+4. **Essai de basculement,** à chaque nouveau télescope. Une personne le tient, tourné sur le côté. L'autre le tire doucement vers l'extérieur, entre deux pieds, avec un peson. Un pied s'allège avant 3 kg ? Suspendez un poids sous le trépied. Trépied léger de 6 kg, pieds à 45 cm du centre : prévoyez 2 à 6 kg à suspendre. Pieds à 60 cm : sans doute rien (calculé).
 
 Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
 
@@ -40,11 +40,17 @@ Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
 | **91,** 100 mm de long | 46,4 à 60,5° |
 | **111,** 120 mm de long, avec la douille PL-P05 | 30,5 à 47,8° |
 
-**Poids au plus :** 10,7 kg à partir de 48° de latitude, 9,8 kg à 43°, 8,7 kg à 35°, 8,2 kg à 30°, avant l'essai du frein.
+**Poids au plus :** 10,7 kg à partir de 48° de latitude, 9,8 kg à 43°, 8,7 kg à 35°, 8,2 kg à 30°, avant l'essai du frein. Centre de gravité à 20 cm au plus de la platine, mesuré comme dans l'[essai du frein de votre monture](../hemy-v2.1/use.fr.md#lessai-du-frein).
 
 ## À la main
 
 KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes.
+
+1. Lancez la mise en station. KStars : module Align, Polar Alignment. N.I.N.A. : Three Point Polar Alignment.
+2. Après trois images, lisez les deux erreurs.
+3. L'altitude d'abord, puis l'azimut. L'azimut finit dans le sens horaire.
+4. Nouvelle image. Recommencez jusqu'à 2 ou 3 minutes d'arc.
+5. Mesurez encore une fois depuis le début.
 
 **Moteurs en place, ça marche aussi, sans outil et sans retirer le capot.** Coupez d'abord l'interrupteur : des courroies tournent derrière les encoches. Un doigt pousse les dents de la couronne, comme la molette d'un cadenas à chiffres :
 
@@ -67,11 +73,11 @@ Un nouveau lieu, 5° de latitude plus loin ? Environ 35 poussées. Ensuite, la c
 > [!CAUTION]
 > **Pas de fin de course : la base ne sait que ce que vous lui dites.** Gardez une main sur l'interrupteur, côté sud : c'est votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
 
-Le programme de la carte est en cours : cette partie servira quand il sera prêt. **D'abord, dites à la base où elle est,** KStars fermé, avec [hemy_base.py](firmware/tools/hemy_base.py), dans un terminal (il faut Python 3). NOM est le port USB de la base, `COM5` par exemple. Sous Windows, tapez une fois `python -m pip install pyserial` :
+Le programme de la carte est en cours : cette partie servira quand il sera prêt. Ces commandes viennent du programme de l'ancienne carte. Elles peuvent changer avec celui de la carte ERB : ne chargez pas l'ancien. **D'abord, dites à la base où elle est,** KStars fermé, avec [hemy_base.py](firmware/tools/hemy_base.py), dans un terminal (il faut Python 3). NOM est le port USB de la base, `COM5` par exemple. Sous Windows, tapez une fois `python -m pip install pyserial` :
 
 | Quand | `python3 hemy_base.py --port NOM` et |
 |---|---|
-| Une fois, et à chaque nouvelle tige | `rod 104`, `rod 91` ou `rod 111`. Avec la tige 104, le programme s'arrête à 50,9° pour l'instant |
+| Une fois, et à chaque nouvelle tige | `rod 104`, `rod 91` ou `rod 111`. Les limites seront réglées à nouveau dans le programme de l'ERB |
 | Chaque soir | `gap 17.7 middle`, avec **votre** cote, à 0,3 mm près, un point à la place de la virgule |
 | Molettes pas touchées | `confirm` |
 

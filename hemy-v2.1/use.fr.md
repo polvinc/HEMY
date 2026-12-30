@@ -38,7 +38,7 @@ De 15 à 20 cm : toujours la première ligne. Au-delà de 20 cm : ne le montez p
 Le boîtier fermé garde sa chaleur : quel courant la platine peut-elle donner ? **Avant cet essai : 5 A en tout, et pas en plein soleil.**
 
 1. Alimentation débranchée, collez une sonde de thermomètre isolée sur la carte à fusibles. Sortez son fil par l'un des deux trous de purge (retirez sa vis), loin des courroies. Fermez les portes.
-2. Lancez le suivi. Chargez la prise XT60 de la platine, par exemple avec des lampes 12 V : 2 A, puis 3,5, 5 et 7,5 A (90 W). À chaque fois, attendez que la température monte de moins de 1 °C en 10 minutes.
+2. Lancez le suivi, avec une alimentation de 11 A ou plus. Chargez la prise XT60 de la platine, par exemple avec des lampes 12 V : 2 A, puis 3,5, 5 et 7,5 A (90 W). À chaque fois, attendez que la température monte de moins de 1 °C en 10 minutes.
 3. **Arrêtez à 60 °C.** Pour chaque courant, notez l'écart entre la carte et l'air du dehors.
 4. L'air du dehors + cet écart doit rester sous 60 °C. En plein soleil, ajoutez 17 °C (calculé).
 
@@ -64,26 +64,32 @@ Il soulage de moitié le moteur et le frein AD. Il ne change ni le poids permis,
 | Où | Quoi |
 |---|---|
 | Pied, XT60 | arrivée du 12 V : **de 11 à 15 V,** câble avec son fusible de 15 A |
-| Pied, prise ronde | la Polar Base |
+| Pied, prise ronde | la Polar Base. Branchez-la avec le 12 V débranché. Sans la base : bouchon en place, fusible 3 A enlevé |
 | Platine, XT60 et deux jacks | 12 V pour la caméra et l'ordinateur, 4 A au plus par jack |
-| Platine, USB-C | l'ordinateur |
+| Platine, USB-C | l'ordinateur : deux ports, d'abord la monture (9600 bauds), puis la Polar Base (115200) |
 | Téléphone | Wi-Fi `HEMY-SWS`, puis la [page web](../firmware/README.fr.md#la-page-web) |
+
+La platine donne 0,4 à 0,6 V de moins que la batterie (calculé). Si votre caméra demande 11 V, arrêtez à 11,6 V à la batterie. Un câble d'alimentation plus court aide.
+
+Le câble que vous branchez sur la XT60 de la platine doit être en 16 AWG ou plus gros, ou avoir son propre fusible. Les câbles fins vont sur les jacks. Après un court-circuit dans un jack, contrôlez F1 et regardez la carte 12 V de la platine avant de la réutiliser.
 
 ## Chaque nuit
 
 **Position de départ :** platine au-dessus, sa rainure vers le pôle céleste. AD ne tourne qu'avec les touches de direction, jamais à la main : son frein est serré.
 
 1. La monture sur un trépied stable, en position de départ, courant coupé.
-2. Le contrepoids s'il y en a un. Puis le télescope : les deux molettes serrées à la main, une vis de butée à chaque bout de sa queue d'aronde, un cordon de sécurité de 3 mm entre le trou de la platine et un collier du tube.
+2. Le contrepoids s'il y en a un. Puis le télescope : les deux molettes serrées à la main, une vis de butée à chaque bout de sa queue d'aronde, un cordon de sécurité de 3 mm entre le trou de la platine et un collier du tube. Une petite marque là où une mâchoire appuie est normale.
 3. **Équilibrez DEC.** Tenez le tube et laissez-le tourner doucement. S'il part d'un côté, faites glisser sa queue d'aronde dans la platine et resserrez les deux molettes. **Ramenez-le en position de départ.**
 4. Branchez la caméra et l'ordinateur. **Tenez le tube,** puis mettez sous tension : le frein AD s'ouvre pendant 1,5 s environ. Avec un contrepoids, laissez le bouton enfoncé et allumez du côté de la batterie.
 5. Attendez la date et l'heure : dehors, le GPS les donne. **Sortir du parking** si la page le demande, puis lancez le suivi. Lâchez le tube.
-6. Regardez le chemin du tube, puis **Chercher le départ** (Find Home), un doigt sur **STOP :** aucune limite n'agit à ce moment-là. Relancez le suivi.
+6. Regardez le chemin du tube, puis **Chercher le départ** (Find Home), un doigt sur **STOP :** aucune limite n'agit à ce moment-là. Relancez le suivi. La monture s'arrête avant le départ ? Voir [Find Home with sensors](../firmware/settings.md#find-home-with-sensors) (en anglais).
 7. Visez le pôle avec la [Polar Base](../polar-base/use.fr.md). Choisissez votre cible.
 
 **À la fin :** garez la monture, attendez 10 s, tenez le tube, coupez.
 
 **Après une coupure de courant :** tenez le tube, lancez le suivi, revenez près de la position de départ, puis **Chercher le départ**.
+
+Avec un ordinateur : [logiciels et ports](../firmware/README.fr.md#avec-quels-logiciels), [KStars](../hemy-v2.0/kstars.md) (en anglais). Quelque chose ne va pas ? [Dépannage](../firmware/settings.md#troubleshooting) (en anglais).
 
 ## Les limites
 
@@ -101,5 +107,5 @@ Les joints sont dessinés pour la pluie, pas pour un jet d'eau ni pour l'air sal
 |---|---|
 | La monture reste dehors | télescope enlevé, AD à un quart de tour du départ, prises de la platine vers le bas avec leurs bouchons, 12 V coupé. Essayez d'abord : cinq minutes de douche, un papier sec dedans |
 | Après un mois | ouvrez une porte. De la buée est normale, des gouttes non |
-| Deux fois par an | regardez les joints en caoutchouc des deux axes et l'évent ; retirez les deux vis de purge sous le boîtier : aucune eau ne doit sortir. Remettez-les avec leurs rondelles étanches |
+| Deux fois par an | regardez les joints en caoutchouc des deux axes et l'évent ; retirez les deux vis de purge sous le boîtier (clé six pans de 4) : aucune eau ne doit sortir. Remettez-les avec leurs rondelles étanches |
 | Une fois par an | regardez les câbles et les fils noirs du 12 V : si l'un casse, son courant passe par le fil fin de l'USB. Un peu de graisse sur les vis extérieures |

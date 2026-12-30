@@ -26,7 +26,7 @@ def ring(x, y, z):                                    # the screws of the ring c
     return (-150, 0, 0) if x < 0 else (150, 0, 0)
 def one(z0, z1, *v): return lambda x, y, z: v if z0 <= z <= z1 else None
 VIEWS = [
- dict(id='01-flange', en='Flange, at the foot of the mount', fr='Bride, au pied de la monture', cam=(-58, -24), moves=[
+ dict(id='01-flange', en='Flange, at the foot of the mount', fr='Bride, au pied de la monture', note_en='Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.', note_fr="En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelles M5 9 × 1.", cam=(-58, -24), moves=[
   ('SB-19', lambda x, y, z: (0, 0, 66) if z < 20 else None), ('M3x6 countersunk', lambda x, y, z: (0, 0, 40) if z < 20 else None), ('V-ring V-80A RA', (0, 0, 32)), ('SB-11', (0, 0, 0)), ('SB-30', (0, 0, -34)), ('Washer 9 x 0.8', (0, 0, -50)), ('M3x5 button', (0, 0, -64)),
   ('^S06', (0, 0, -78)), ('PW-02', (0, 0, -165)), ('M3x6 - cable tube', (0, 0, -190)), ('Silicone cork RA', (0, 0, -214))], parts=[
   ('SB-11', 1, 'Joins the mount to the Polar Base or to a dovetail', "Relie la monture à la Polar Base ou à une queue d'aronde"),
@@ -57,13 +57,13 @@ VIEWS = [
   ('M6×8', 2, 'With a sealing washer: closes the two drain holes', 'Avec rondelle étanche : ferme les deux trous de drain'),
   ('C06', 1, 'Reducer 1:100. Its output ring carries the flange', 'Réducteur 1:100. Sa couronne de sortie porte la bride'),
   ('S14', 7, 'From below, through the plate and the reducer', 'Par-dessous, à travers la plaque et le réducteur'),
-  ('S02', 8, 'Seven under the nuts, one under S15', 'Sept sous les écrous, une sous S15'),
+  ('S02', 8, 'Seven under the nuts, one under S15. Two more under S13, not drawn', 'Sept sous les écrous, une sous S15. Deux de plus sous S13, non dessinées'),
   ('S10', 7, 'On these screws', 'Sur ces vis'),
   ('SB-24', 1, 'Large pulley on the input of the reducer', "Grande poulie sur l'entrée du réducteur"),
   ('Set screw M3×4', 3, 'This pulley on its shaft', 'Cette poulie sur son arbre'),
   ('C04', 1, '200 mm. Joins motor, large pulley and brake', '200 mm. Relie moteur, grande poulie et frein'),
   ('A08', 1, 'Support of the motor', 'Support du moteur'),
-  ('S13', 2, 'This support on the reducer', 'Ce support sur le réducteur'),
+  ('S13', 2, 'This support on the reducer, each on a washer S02, not drawn', 'Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée'),
   ('S15', 1, 'Cut to 32 mm, from inside: support and reducer on the plate', 'Coupée à 32 mm, par le dedans : support et réducteur sur la plaque'),
   ('C11', 3, '21 mm, between the support and the motor', '21 mm, entre le support et le moteur'),
   ('S12', 3, 'The support on these spacers', 'Le support sur ces entretoises'),
@@ -91,13 +91,13 @@ VIEWS = [
   ('SB-02', 1, 'Front plate of the body', 'Plaque avant du boîtier'),
   ('C06', 1, 'The same reducer as in RA. It carries the saddle', 'Le même réducteur qu’en AD. Il porte la platine'),
   ('S14', 9, 'From outside, through the plate and the reducer', "Par l'extérieur, à travers la plaque et le réducteur"),
-  ('S02', 10, 'Nine under the nuts, one under S15', 'Neuf sous les écrous, une sous S15'),
+  ('S02', 10, 'Nine under the nuts, one under S15. Two more under S13, not drawn', 'Neuf sous les écrous, une sous S15. Deux de plus sous S13, non dessinées'),
   ('S10', 9, 'On these screws', 'Sur ces vis'),
   ('SB-24', 1, 'Large pulley on the input of the reducer', "Grande poulie sur l'entrée du réducteur"),
   ('Set screw M3×4', 3, 'This pulley on its shaft', 'Cette poulie sur son arbre'),
   ('C03', 1, '166 mm, from the motor to this pulley', '166 mm, du moteur à cette poulie'),
   ('A08', 1, 'Support of the motor', 'Support du moteur'),
-  ('S13', 2, 'This support on the reducer', 'Ce support sur le réducteur'),
+  ('S13', 2, 'This support on the reducer, each on a washer S02, not drawn', 'Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée'),
   ('S15', 1, 'Cut to 32 mm, from inside: support and reducer on the plate', 'Coupée à 32 mm, par le dedans : support et réducteur sur la plaque'),
   ('C11', 3, '21 mm, between the support and the motor', '21 mm, entre le support et le moteur'),
   ('S12', 3, 'The support on these spacers', 'Le support sur ces entretoises'),
@@ -118,15 +118,15 @@ VIEWS = [
   ('SB-03', 1, 'Lid of the body', 'Couvercle du boîtier'),
   ('Handle', 1, '96 mm between its screws', '96 mm entre ses vis'),
   ('M4×12', 2, 'From below, into the handle', 'Par-dessous, dans la poignée'),
-  ('Seal M4', 2, 'Steel and rubber washer, under the handle', 'Rondelle acier et caoutchouc, sous la poignée'),
+  ('Seal M4', 2, 'Steel and rubber washer, inside, under the head of each of these screws', "Rondelle acier et caoutchouc, à l'intérieur, sous la tête de chacune de ces vis"),
   ('C17', 1, 'Position and time', 'Position et heure'),
   ('B03', 1, 'Holds this antenna under its window', 'Tient cette antenne sous sa fenêtre'),
-  ('M3×10', 2, 'This bracket under the plate', 'Ce support sous la plaque'),
+  ('M3×10', 2, 'This bracket under the plate. The picture shows M3×10: fit the button screw M3×6, S17', "Ce support sous la plaque. L'image montre M3×10 : montez la vis à tête bombée M3×6, S17"),
   ('SB-09', 1, 'Plastic: metal would stop the signal', 'En plastique : le métal arrêterait le signal'),
   ('O-ring 38×2', 1, 'Under this window', 'Sous cette fenêtre'),
   ('M3×8', 4, 'This window on the plate', 'Cette fenêtre sur la plaque'),
   ('Washer M3', 4, 'Under these screws', 'Sous ces vis')]),
- dict(id='08-electronics', en='Rear plate and electronics', fr='Plaque arrière et électronique', cam=(-128, 20), side='tb', moves=[
+ dict(id='08-electronics', en='Rear plate and electronics', fr='Plaque arrière et électronique', note_en='Not drawn: PCB04, PCB05, PCB06, see [Wiring](wiring.md).', note_fr='Non dessinés : PCB04, PCB05, PCB06, voir [Câblage](wiring.fr.md).', cam=(-128, 20), side='tb', moves=[
   ('SB-04', (62, 0, 0)), ('SB Vent', (112, -64, 0)), ('^C19', (128, 0, 0)), ('Washer 6.4', (112, 0, 0)), ('O-ring 6', (100, 0, 0)), ('^C16', (34, 0, 0)), ('Push button', (112, 0, 46)), ('SB-25', (-24, 0, 0)), ('SB Wi-Fi module', (-46, 0, 0)), ('SB-29', (-72, 0, 0)), ('M3x8 .*Wi-Fi', (-102, 0, 0)),
   ('Main board', (0, 0, 0)), ('^C23', (-26, 0, 0)), ('M3x5 - main', (-34, 0, 0)), ('Link board', (-62, 0, 0)), ('^S17', (-104, 0, 0))], parts=[
   ('SB-04', 1, 'Rear plate of the body', 'Plaque arrière du boîtier'),
@@ -180,11 +180,11 @@ VIEWS = [
  dict(id='11-clamps', en='Clamps of the saddle', fr='Mâchoires de la platine', cam=(-140, 22), moves=[
   ('^A10', (0, 62, 0)), ('^C22', (0, 38, 0)), ('^C20', (0, 108, 0)), ('SD-02', (-52, 0, 0)), ('M5x16', (-84, 0, 0))], ghost=[('SB-10', (0, 0, 0))], parts=[
   ('A10', 2, 'Hold the dovetail of the telescope', "Tiennent la queue d'aronde du télescope"),
-  ('C20', 2, 'M6 × 40. Tighten the clamps by hand', 'M6 × 40. Serrent les mâchoires à la main'),
+  ('C20', 2, 'M6 × 40, with a brass washer S22. Tighten the clamps by hand', 'M6 × 40, avec une rondelle laiton S22. Serrent les mâchoires à la main'),
   ('C22', 2, 'Open the clamps again', 'Rouvrent les mâchoires'),
   ('SD-02', 2, 'Option. The dovetail cannot fall out', "Option. La queue d'aronde ne peut pas tomber"),
   ('M5×16', 4, 'Countersunk. These plates on the saddle', 'Fraisées. Ces plaques sur la platine')]),
- dict(id='12-home', en='Home sensors: the mount finds its zero', fr='Capteurs home : la monture retrouve son zéro', cam=(40, 22), moves=[
+ dict(id='12-home', en='Home sensors: the mount finds its zero', fr='Capteurs home : la monture retrouve son zéro', note_en='Not drawn: four nuts M2, two glued in each bar HM-05, for the screws M2 × 10. The gauges HM-06 are a tool, not drawn.', note_fr='Non dessinés : quatre écrous M2, deux collés dans chaque barrette HM-05, pour les vis M2 × 10. Les cales HM-06 sont un outil, non dessiné.', cam=(40, 22), moves=[
   ('HM-01', (0, -20, -30)), ('HM-02', (0, -40, 0)), ('HM-03', (0, 24, -10)), ('HM (Sensor|Optical|JST).*RA', (0, 4, -10)), ('M2x5 - RA', (0, -16, -10)), ('HM-05 .*RA', (0, 24, 16)), ('M2x10 - RA', (24, 24, -10)),
   ('HM-04', (-20, 0, 34)), ('HM (Sensor|Optical|JST).*DEC', (6, -22, 34)), ('M2x5 - DEC', (30, -22, 34)), ('HM-05 .*DEC', (-20, 26, 34)), ('M2x10 - DEC', (-20, 48, 34))], two={'HM-sensor': ['RA', 'DEC'], 'M2×5': ['RA', 'DEC'], 'M2×10': ['RA', 'DEC'], 'HM-05': ['RA', 'DEC']}, parts=[
   ('HM-01', 1, 'Turns with the RA axis, passes through its sensor', "Tourne avec l'axe AD, passe dans son capteur"),

@@ -49,9 +49,12 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 | Vitesse maximale | 2° par seconde |
 | Position de départ | retrouvée à environ 0,1° (estimation) |
 | Flexion du bâti, télescope de 10,7 kg | 25 à 37 secondes d'arc (1 seconde = 1/3600°). HEMY v2.0 : 36 à 59 |
-| Alimentation | 12 V : **de 11 à 15 V seulement** |
+| Alimentation | 12 V : **de 11 à 15 V seulement.** 10 A ou plus ; 12 A si la platine donne 7,5 A (calculé) |
 | Courant à la platine | 5 A en tout au début, 7,5 A au plus après l'[essai d'une heure](use.fr.md#lessai-dune-heure) |
 | Contrepoids, pour les tubes lourds | 5 kg au plus, barre de 20 mm |
+| Prix des pièces, lu les 29 et 30 décembre 2026, hors port et taxes | environ 1350 EUR pour la monture, environ 340 EUR de plus pour la Polar Base avec ses moteurs ; certaines pièces sans prix |
+
+Les réducteurs fléchissent plus que le bâti. Ce mouvement est lent et le guidage le corrige.
 
 <img src="pictures/sizes.png" width="900" alt="La monture vue de deux côtés, cotes en millimètres">
 
@@ -85,6 +88,10 @@ Elle pèse environ 2,2 kg avec ses moteurs, et un seul câble court la relie à 
 | 1. [**Acheter**](buy.fr.md) | les pièces, boutique par boutique, avec les fichiers à envoyer et le prix |
 | 2. [**Construire**](build.fr.md) | la monture, étape par étape, en images 3D, avec ses [câbles](wiring.fr.md) et son [programme](../firmware/README.fr.md) |
 | 3. [**Utiliser**](use.fr.md) | les essais avant le télescope, puis votre première nuit |
+
+Le 29 décembre 2026, une puce de la carte principale était en rupture de stock : lisez [À regarder d'abord](buy.fr.md#à-regarder-dabord) avant de commander quoi que ce soit.
+
+**Il vous faut aussi,** hors du prix : un trépied solide (pour la Polar Base : une vis 3/8" ou trois M6 sur un cercle de 60 mm), une batterie ou une alimentation 12 V de 11 à 15 V, les outils, votre télescope ; pour la photo, une caméra de guidage et un ordinateur.
 
 Vous avez une HEMY v2.0 ? Voyez ses [améliorations](../upgrades/README.fr.md).
 

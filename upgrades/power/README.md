@@ -20,7 +20,7 @@ The flange joins the RA axis, the one that follows the sky, to the plate on your
 - **Protection** against a reversed supply and against voltage peaks.
 - **Up to three times more current at the saddle,** the part that holds the telescope, with the [Saddle kit](../saddle/README.md).
 - **Wires in a fixed tube,** in the middle of a shaft that turns 100 times faster than the axis.
-- **No hole to drill.** You keep the old flange, and you can go back.
+- **No hole to drill, nothing to solder on the main board.** You keep the old flange, and you can go back with a new 12 V lead.
 
 <img src="pictures/fuse-board.png" width="480" alt="Inside of the open mount: the green fuse board in its white cradle, with its two fuses, behind the DEC motor">
 

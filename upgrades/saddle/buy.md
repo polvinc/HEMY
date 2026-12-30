@@ -131,9 +131,9 @@ It replaces PCB09 and lets both USB sockets work: see [its page](link-board.md),
 
 | Buy | For the link board | Link |
 |---|---|---|
-| 1 | Socket JST GH, 5 contacts, SM05B-GHS-TB (J2) | [C189896](https://www.lcsc.com/product-detail/C189896.html) |
-| 2 | Socket JST SH, 4 contacts, SM04B-SRSS-TB (J3, J4) | [C160404](https://www.lcsc.com/product-detail/C160404.html) |
-| 1 | Pin header 2 × 2, 2.54 mm, PZ254V-12-4P (J1) | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
+| 5 | Socket JST GH, 5 contacts, SM05B-GHS-TB (J2) | [C189896](https://www.lcsc.com/product-detail/C189896.html) |
+| 5 | Socket JST SH, 4 contacts, SM04B-SRSS-TB (J3, J4) | [C160404](https://www.lcsc.com/product-detail/C160404.html) |
+| 20 | Pin header 2 × 2, 2.54 mm, PZ254V-12-4P (J1) | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
 | 1 | Housing JST GHR-05V-S, and 5 wires 28 AWG already crimped for it | search for: JST GH pre-crimped wire |
 | 1 | "Qwiic" cable, 100 mm, one JST SH 4-pin plug or two | search for: Qwiic cable 100 mm |
 | 1 of each | Qwiic cables 300 mm and 200 mm, **two** plugs. With the Homing kit only | search for: Qwiic cable |
@@ -148,21 +148,23 @@ LCSC for the electronics. The rest comes from the shops where you bought the par
 |---|---|---|---|
 | 1 | XT60 socket J2 | Amass XT60PW-F. Its pins must come through a board of 1.6 mm | [C428722](https://www.lcsc.com/product-detail/C428722.html) |
 | 2 | 12 V jacks J3 and J4 | Same Sky PJ-063AH, 5.5 × 2.1 mm, 8 A | [C22434582](https://www.lcsc.com/product-detail/C22434582.html). None left on 29 December 2026: [DigiKey](https://www.digikey.fr/en/products/result?keywords=PJ-063AH) has it |
-| 4 | Fuses F4 and F5, soldered | 5 A **slow-blow**, 1206, 63 V, for example SF-1206SA500M-2 (read its data sheet: it must be slow-blow) | search for: fuse 1206 5 A slow blow 63 V |
-| 2 | Fuse F1, **with** the Power kit | MINI fuse **10 A** | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
-| 2 | Fuse F1, **without** it | MINI fuse **3 A** | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
-| 1 | Pin header, for a new PCB09 only | 2 × 2, 2.54 mm | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
-| 1 of each | Parts of the USB board, if you solder it yourself | - | [its list](boards/saddleusb/saddleusb-bom.csv) |
+| 4 | Fuses F4 and F5, soldered | 5 A **slow-blow**, 1206, 63 V: SF-1206SA500M-2, slow blow by its Bourns data sheet | [C3177555](https://www.lcsc.com/product-detail/C3177555.html). 36 in stock (30 Dec) |
+| 5 | Fuse F1, **with** the Power kit | MINI fuse **10 A**. Already in the list of the Power kit: buy it once | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
+| 5 | Fuse F1, **without** it | MINI fuse **3 A** | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
+| 20 | Pin header, for a new PCB09 only | 2 × 2, 2.54 mm | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
+| 1 of each | Parts of the USB board, if you solder it yourself | - | [its list](boards/saddleusb/saddleusb-bom.csv). J1 out of stock at LCSC (30 Dec): take [C3020560](https://www.lcsc.com/product-detail/C3020560.html) and file its stakes flush under the board |
 
 ### Screws
 
+The references with a link are those of the [HEMY v2.1 list](../../hemy-v2.1/buy.md).
+
 | Buy | What | Use |
 |---|---|---|
-| 12 | Socket head M3x30, **class 12.9** | Saddle. Reuse yours if the heads are marked 12.9 |
+| 12 | Socket head M3x30, **class 12.9**: [`TCHC03/030A12NOPF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/030A12NOPF) | Saddle. Reuse yours if the heads are marked 12.9 |
 | 3 | Countersunk M3x8, ISO 10642 | Cable tube |
 | 2 | Button head M3x25, ISO 7380 | Drawer and lid |
-| 4 | Countersunk M5x16, ISO 10642, **steel 8.8 or higher** | Stop plates |
-| 2 | M2x8 with nut, head of 4 mm at most | Boards |
+| 4 | Countersunk M5x16, ISO 10642, **steel 8.8 or higher**: [`TFHC05/016A10NOEF`](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-acier-10-9-noir-din-7991-tfhca10noef/#TFHC05/016A10NOEF) (DIN 7991, class 10.9) | Stop plates |
+| 2 | M2x8 with nut, head of 4 mm at most: [`TCHC02/008A2EF`](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/008A2EF), nut [`ECRHU02A2`](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) | Boards |
 | 2 | Screw for your telescope bar, standing out 3 to 8 mm | Stops |
 | 1 | Hex spacer M3, 11 mm, male-female, 6 mm thread | USB adapter, if yours has none |
 | 2 | Option: brass insert M2x3, 3.2 mm | In the drawer, for USB-C cables with screws |
@@ -171,13 +173,13 @@ LCSC for the electronics. The rest comes from the shops where you bought the par
 
 | Buy | What | Use |
 |---|---|---|
-| 0.4 m of each | Silicone wire **16 AWG**, red and black, copper, 200 °C | 12 V |
-| 0.6 m | Shielded USB 2.0 cable, **28AWG/1P + 28AWG/2C**, 4.7 mm thick at most | USB |
+| 0.4 m of each | Silicone wire **16 AWG**, red and black, copper, 200 °C: DFRobot [`FIT0584`](https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253), 1 m of each | 12 V |
+| 0.6 m | Shielded USB 2.0 cable, **28AWG/1P + 28AWG/2C**, as soft as possible, 4.7 mm thick at most | USB |
 | 0.1 m | Braided sleeve, PET, 6 mm | 12 V wires |
-| 4 | Zip tie 3.6 × 300 mm | USB cable |
-| 8 | Zip tie 2.5 × 100 mm | Drawer, motor cables |
+| 4 | Zip tie 3.6 × 300 mm, band 1.2 mm thick at most | USB cable |
+| 8 | Zip tie 2.5 × 100 mm: [`COLSER02.5/98NYLNO`](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) (98 mm) | Drawer, motor cables |
 | 4 | Zip tie 2.5 × 150 mm, if the Power kit is already fitted | To tie its wires again |
-| - | Polyimide tape, yellow tape 3 mm, heat-shrink, threadlocker, 0.5 mm card | - |
+| - | Polyimide tape, yellow tape 3 mm, heat-shrink ([set GT40N](https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm)), threadlocker ([Loctite 243](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/)), 0.5 mm card | - |
 
 **With the Power kit, no XT30:** the pair is in the list of that kit, female half on the fuse board, male half for the saddle. Never keep a spare XT30 near the mount: it must never go on `INPUT`.
 
@@ -190,6 +192,7 @@ LCSC for the electronics. The rest comes from the shops where you bought the par
 | Saddle, bores | 45.10 to 45.15 mm, and 23.10 to 23.15 mm. The clamps run freely | send it back |
 | Saddle, threads | every screw and both knobs go in by hand. 3 small M3 threads between the 12 plain holes | send it back |
 | Saddle, cable channel and central bore | no sharp edge | fine file |
+| Cable tube, total length | 70.5 mm, ± 0.3 | try the other tube. Both wrong: ask the shop for new ones |
 | Cable tube, free end | 16.2 to 16.5 mm outside | sand it |
 | Its two notches | a 1.8 mm drill goes in, a 2.0 mm one does not. 3.3 to 3.5 mm deep, no powder | too small: file. Too large: use the other tube |
 

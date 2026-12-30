@@ -42,6 +42,8 @@ Pour le remettre : colliers neufs, [étapes 29 à 43](build.fr.md#tie-the-wires-
 
 ## Revenir à la v2.0
 
+**Kit Home monté ?** Mettez `HEMY_KIT_HOMING` sur `OFF`. Retirez le support du capteur AD, coupez la goutte de colle, puis retirez le drapeau AD du tube. La mise à l'origine ne marche pas sans le kit Alimentation.
+
 1. Sortez le berceau, puis la bride. Remontez l'ancienne : [étape 17 du guide v2.0](../../hemy-v2.0/assembly.fr.md#etape-17).
 2. Faites un câble entre `IN1` et la platine, avec un fusible de **3 A** près de la fiche : fils 32 à 34 de la [page câblage](../wiring/README.md#all-the-wires). Nouvelle platine : ses fils sont alors trop courts, 85 mm au lieu de 110.
 3. Reprenez l'ancien câble d'alimentation : **F0 redevient un 5 A.** Rien n'arrête une alimentation inversée : contrôlez la polarité.

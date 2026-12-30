@@ -47,9 +47,12 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 | Fastest movement | 2° per second |
 | Start position | found to about 0.1° (estimate) |
 | Bending of the frame, telescope of 10.7 kg | 25 to 37 arcsec (1 arcsec = 1/3600°). HEMY v2.0: 36 to 59 |
-| Supply | 12 V: **11 to 15 V only** |
+| Supply | 12 V: **11 to 15 V only.** 10 A or more; 12 A if the saddle gives 7.5 A (calculated) |
 | Current at the saddle | 5 A in all at first, 7.5 A at most after the [one-hour test](use.md#the-one-hour-test) |
 | Counterweight, for heavy tubes | 5 kg at most, bar of 20 mm |
+| Price of the parts, read on 29 and 30 December 2026, before shipping and tax | about 1350 EUR for the mount, about 340 EUR more for the Polar Base with its motors; some parts not priced |
+
+The reducers bend more than the frame. This movement is slow and guiding corrects it.
 
 <img src="pictures/sizes.png" width="900" alt="The mount from two sides, with its sizes in millimetres">
 
@@ -81,6 +84,10 @@ It weighs about 2.2 kg with its motors, and one short cable joins it to HEMY v2.
 | 1. [**Buy**](buy.md) | the parts, shop by shop, with the files to send and the price |
 | 2. [**Build**](build.md) | the mount, step by step, in 3D pictures, with its [cables](wiring.md) and its [program](../firmware/README.md) |
 | 3. [**Use**](use.md) | the tests before the telescope, then your first night |
+
+One chip of the main board was out of stock on 29 December 2026: read [Look at these first](buy.md#look-at-these-first) before you order anything.
+
+**You also need,** not in the price: a sturdy tripod (for the Polar Base: a 3/8" screw or three M6 on a circle of 60 mm), a 12 V battery or supply of 11 to 15 V, the tools, your telescope; for photos, a guide camera and a computer.
 
 You own a HEMY v2.0? See the [upgrades](../upgrades/README.md) that fit it.
 

@@ -54,8 +54,9 @@ The **front** looks at the motors. The **back** looks at the main board.
 
 | Board on U13 | JP1 on the [saddle USB board](../saddleusb) |
 |---|---|
-| **Link board** | **closed** with a drop of solder |
+| **Link board** of the v2.0 kit | **closed** with a drop of solder |
 | Old adapter PCB09 | **open** |
+| HEMY v2.1, with its own link board | **open** |
 
 With the link board and JP1 open, the Teensy gets about 4.4 V, its lower limit. With PCB09 and JP1 closed, the 5 V of two computers can be joined.
 

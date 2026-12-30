@@ -63,7 +63,7 @@ Composants vers vous, porte-fusibles en bas.
 | Essai | Bon |
 |---|---|
 | + et − de chaque paire | aucun bip, sauf un bref sur `IN1` |
-| + d'`IN` et contact droit de F1 | **pas 0 Ω :** sinon, module à l'envers |
+| + d'`IN` et contact droit de F1 | **pas 0 Ω :** 0 Ω veut dire que le module est à l'envers |
 | 13 V sur `IN`, limités à 0,5 A | 13 V sur les contacts droits, moins de 5 mA |
 | 13 V inversés | ni courant, ni tension |
 | Contact gauche de F1, de F2 | bipe avec le + de `SADDLE`, de la fiche à 2 broches |
@@ -72,14 +72,14 @@ Composants vers vous, porte-fusibles en bas.
 
 ## Sur la monture
 
-**Avec le kit Platine, le même jour :** étapes 18 à 24 ici, [13 à 25 de la platine](../saddle/build.fr.md#3-sur-la-monture), 29 à 34 ici, 26 à 35 de la platine : F1 se met à son étape 26, F2 à son étape 29. Puis 39 à 44 ici, et les plaques d'arrêt, étape 37 de la platine.
+**Avec le kit Platine, le même jour :** étapes 18 à 24 ici, [13 à 25 de la platine](../saddle/build.fr.md#3-sur-la-monture), 29 à 34 ici, 26 à 35 de la platine : F1 se met à son étape 26, F2 à son étape 29, ou après l'étape 30 avec la carte-fiche IN1. Puis 39 à 44 ici, et les plaques d'arrêt, étape 37 de la platine.
 
 <a name="fit-the-flange"></a>
 
 ### Monter la bride
 
-18. Position de départ, télescope retiré, alimentation débranchée. Retirez plaque Vixen et plaque inférieure. Une M5x12 doit dépasser de la plaque Vixen de 6,5 à 10 mm : sinon, arrêtez-vous.
-19. Repérez le + de la fiche sur `IN1`, puis débranchez-la. Retirez les 12 M3x30 et l'ancienne bride. Contrôlez les six M4x10 sous le châssis A, **1,0 N·m** : le boîtier en cachera une.
+18. Position de départ, télescope retiré, alimentation débranchée. Avant de retirer la plaque Vixen, regardez : au départ, elle doit aller de la plaque inférieure vers la platine. Si la vôtre est en travers, elle tournera de 90° avec la nouvelle bride : contrôlez la mâchoire de votre trépied. Retirez plaque Vixen et plaque inférieure. Une M5x12 doit dépasser de la plaque Vixen de 6,5 à 10 mm : sinon, arrêtez-vous.
+19. Repérez le + de la fiche sur `IN1`, puis débranchez-la. Retirez les 12 M3x30 et l'ancienne bride. Contrôlez les six M4x10 sous le châssis A, **1,0 N·m** : le boîtier en cachera une. Ancienne bride avec un jack 12 V (PCB08) ? Notez où vont ses deux fils sur la carte principale, débranchez-les là, et sortez-les de l'arbre avec la bride.
 20. Tube de rechange dans l'arbre, semelle à 2 mm du bout : tournez la grande poulie à la main. S'il frotte, une vis de pression dépasse : corrigez.
 21. Ficelle attachée aux fils, pas à la fiche : montez-les dans l'axe avec la bride. **Le boîtier du fusible va côté platine.**
 22. Une tête de vis dans un des 12 trous ? Tournez la grande poulie : cinq tours décalent la couronne d'un trou. **Ne retirez jamais cette vis.** Montez 4 M3x30 marquées **12.9**, à peine serrées.
@@ -134,7 +134,7 @@ Composants vers vous, porte-fusibles en bas.
 ### Fusibles, plaque Vixen et plaque inférieure
 
 39. F1 : **3 A avec la platine v2.0, jamais plus. 10 A seulement avec la nouvelle.** F2 : 5 A. Un bouchon sur le jack de la carte principale : il est sous tension.
-40. Plaque Vixen : quatre **M5x12, jamais plus longues**, frein-filet, **4 N·m**. Elles portent tout.
+40. Plaque Vixen : quatre **M5x12, jamais plus longues**, frein-filet, **4 N·m**. Elles portent tout. **Avec la Polar Base :** pas de plaque Vixen. Passez d'abord le collier du câble d'alimentation dans les deux trous du bras, dans la gorge sous le bras. Montez ensuite le plateau basculant comme à l'[étape 18 de son guide](../../polar-base/build.fr.md#18-le-plateau-basculant-sur-la-monture), avec les huit vis.
 41. AD au départ, fils non vrillés : **tracez un trait à cheval sur bride et châssis**, le repère de [chaque nuit](use.fr.md#every-night).
 42. Feuille isolante dans la plaque inférieure : 7 mm du bord haut, 1,5 mm du bord côté plaque latérale B. Notez F1 et F2 à côté.
 43. Une bande de papier doit glisser entre fils et plaque. **Les deux cales doivent être sur la table.** Laissez la plaque ouverte.
@@ -155,7 +155,7 @@ Composants vers vous, porte-fusibles en bas.
 - [ ] Câble d'alimentation : 11 à 15 V, + au bout carré.
 - [ ] Limite à 1 A : 12 V à la prise de la platine, bonne polarité.
 - [ ] `HEMY_KIT_POWER` sur `ON`, puis [flashez](../../firmware/README.fr.md). [Limites au méridien](../../firmware/settings.md#limits) : 60 minutes au plus, elles protègent les fils.
-- [ ] Débranchez, fixez la monture debout par sa plaque Vixen. Rebranchez, limite à 5 A, donnez [la date et l'heure](../../firmware/settings.md#date-time-and-place), lancez le suivi : **vous entendez le frein AD se libérer.** Sinon, contrôlez `P3` sans bouger AD.
+- [ ] Débranchez, fixez la monture debout par sa plaque Vixen, ou sur la Polar Base. Rebranchez, limite à 5 A, donnez [la date et l'heure](../../firmware/settings.md#date-time-and-place), lancez le suivi : **vous entendez le frein AD se libérer.** Sinon, contrôlez `P3` sans bouger AD.
 - [ ] Les deux axes sur toute leur course, deux fois : rien ne frotte. AD s'arrête seul avant un demi-tour.
 
 **Position de départ, alimentation débranchée, ruban retiré, essai du papier, plaque inférieure fermée**

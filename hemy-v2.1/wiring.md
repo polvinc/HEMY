@@ -26,7 +26,7 @@ Each jack of the saddle also has its own 5 A fuse, soldered on the board.
 
 ## The cables
 
-Copper wire only. For the 12 V, red is + and black is ground. AWG is the size of a wire: a small number is a thick wire. XH, PA, PAL, PH, ZH and SH are small JST plugs, with their number of contacts.
+Copper wire only, never copper-clad aluminium. For the 12 V, red is + and black is ground. AWG is the size of a wire: a small number is a thick wire. XH, PA, PAL, PH, ZH and SH are small JST plugs, with their number of contacts.
 
 **The lengths come from the 3D model, without slack:** cut 2 to 3 cm more, try, then shorten. In **bold:** the real length. "65 + 35" = each side of the plug.
 
@@ -49,6 +49,7 @@ Copper wire only. For the 12 V, red is + and black is ground. AWG is the size of
 | Wi-Fi antenna | rear plate | Wi-Fi module | thin coaxial | **100** | SMA, U.FL |
 | GPS antenna | top plate | main board `JP1` | its own lead | **100** | U.FL |
 
+- Supply cable with the wire of the list: 1 m without a joint (one set is enough), or 1.5 m with one soldered and insulated joint in each wire.
 - The motors and the brake have a plug in the middle of their cable. The lead on the board side ends in a screw terminal, with ferrules (small metal sleeves).
 - The two motors have opposite plugs: you cannot swap them.
 - The two sensors have the same small plug: **mark the leads RA and DEC.**
@@ -103,6 +104,7 @@ Supply unplugged. "Beep" means that the two points are joined.
 | + of the XT30, each contact of the plug J4 | **no beep:** 12 V would enter the USB |
 | − of the XT30, contact 4 of the plug J4 | no beep |
 | **Mount complete,** F1 and F2 in: each fuse, then − of the XT60 and bare metal | no lasting beep. From the XT60 alone, a short circuit after the fuse board does not show |
+| **Mount complete:** − of the XT60 and bare metal of the body (touch a thread: anodising does not conduct) | write down: beep or no beep |
 
 "Right" = parts of the board toward you, its six pads on the left.
 
@@ -112,7 +114,7 @@ Supply unplugged. "Beep" means that the two points are joined.
 2. F2 in, button pressed: the button lights and the board starts.
 3. F1 in: 13 V at the three outlets of the saddle, with the right polarity.
 4. Polar Base unplugged: 3.0 to 3.4 V between contacts 4 and 2 of the GX12 socket. If not, do not plug the base in.
-5. Limit at 5 A: move each motor.
+5. Limit at 5 A: date, time and place, **Home (Reset)**, start tracking, then move each motor.
 
 ## Good to know
 

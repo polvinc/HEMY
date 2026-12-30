@@ -21,7 +21,7 @@ Bench work, then about half a day on the mount (estimate), with a second person 
 8. Lower the drawer into its pocket, lid off.
 9. Slide 40 mm of braided sleeve over both 12 V wires, half inside the tube. Polyimide tape at its end.
 10. Mark and cut these wires (table below). Heat-shrink on, solder the **male** XT30, its female half plugged in: **square end = +, red**.
-11. USB adapter PCB09: if it is new, solder its pins on the face marked `H1`. `GND` must beep with the round pin at the end of the other face. If not, [repair it](../../hemy-v2.0/wiring.md#known-issues-of-the-boards). Solder the USB cable by the **names** on the adapter.
+11. USB adapter PCB09. Yours? Note which wire goes to which name, take a photo, then unsolder the old cable. Keep the old saddle with its cable: you need both to go back. If it is new, solder its pins on the face marked `H1`. `GND` must beep with the round pin at the end of the other face. If not, [repair it](../../hemy-v2.0/wiring.md#known-issues-of-the-boards). Solder the USB cable by the **names** on the adapter.
 12. Do the checks below, then fit the lid: two M3x25, 0.3 N·m at most.
 
 ### The wires
@@ -100,15 +100,15 @@ Nothing connected. +5 V and ground swapped can destroy your computer.
 ### Close the mount
 
 28. **Unplug the supply.** Power kit: tape in front of the cradle. Adapter away from the pulley, turn DEC by hand from −180° to +180° and back. Unwrap the adapter: no beep between its pads and + of the XT60.
-29. Fit the 11 mm spacer on the main board, in place of the screw next to the DEC motor terminal. Stick polyimide tape on this motor, facing the adapter. Power kit: fit F2.
+29. Fit the 11 mm spacer on the main board, in place of the screw next to the DEC motor terminal. Stick polyimide tape on this motor, facing the adapter. Power kit: fit F2 (with the IN1 plug board, only after step 30).
 30. Top plate held open by 6 cm: tie the motor cables to the spacer, connect the yellow wires to `P3`, the plug to `IN1` (Power kit: lead clipped under the screw of the Teensy), the adapter to `U13` with its M3x6. Its hole must face the spacer.
 31. Lay the slack flat above the RA motor, away from the DEC belt and the motor drivers. Close the plate gently, lateral plate B side first: its two M4x6 at **0.7 N·m**, [the others here](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame). Tie the motor cables again.
 
 <img src="pictures/usb-loop.png" width="820" alt="The USB cable against the RA motor, from the side and from above: out of the DEC tube, under the two long ties, a loop at the bottom, under both ties again, then up to the adapter">
 
 32. **USB loop.** Put the mark under the upper tie: **44 mm, 45 at most,** to the end of the jacket. All the slack goes into the loop. Tighten the upper tie, then the lower one.
-33. Turn DEC by hand from −180° to +180°, 20 times: **more than 2 mm** between cable and pulley. Card test again: if it binds, a wire pulls, redo its tie. Finish at home, drawer on the side you noted.
-34. [Check the cables](../rules.md#check-the-cables-before-you-close). Fit lateral plate A.
+33. Turn DEC by hand from −180° to +180°, 20 times: **more than 2 mm** between cable and pulley. Card test again: if it binds, a wire pulls, redo its tie. At least 1 mm between the upper tie and the end of the cable tube (and the Homing flag) over a full DEC turn. If not, press the cable flatter against the motor or lower the upper tie, then set the mark again. Finish at home, drawer on the side you noted.
+34. [Check the cables](../rules.md#check-the-cables-before-you-close). Fit lateral plate A. It must close without pressing on the ties.
 35. Grease the clamp holes, not the threads of the knobs. Fit clamps, springs, knobs.
 36. Bottom plate: a strip of paper must slide between it and the wires.
 37. **Stop plates,** for a Losmandy bar only: one at each end of the lower seat, two M5x16 each, threadlocker, 3 N·m (not calculated). For every bar, a **screw that stands out 3 to 8 mm under each end** meets the plate, or the end of the saddle. Without it, nothing stops the telescope.

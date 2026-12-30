@@ -1,3 +1,5 @@
+> **Version for HEMY,** changed in December 2026 from OnStepX 10.25i by Howard Dutton (GPL 3): see [settings](../settings.md). Upstream: https://github.com/hjd1964/OnStepX
+
 OnStepX Telescope Controller
 ===========================
 
