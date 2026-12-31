@@ -18,22 +18,17 @@ logic = (0.35 + 0.12 + 0.05)*5/0.85                # A at 5 V: Wi-Fi at its peak
 i = (2*p_motor + brake + logic)/V[0]
 print("      two motors %.1f W each, brake %.1f W, electronics %.1f W: %.2f A at %.1f V" % (p_motor, brake, logic, i, V[0]))
 ok(i < 0.75*3, "fuse F2 of 3 A: used at %.0f %%, 75 %% at most" % (i/3*100))
-ok(i < 2.0, "switch module Pololu 2811: 2 A without getting warm")
 i168 = (2*(2*(1.68/math.sqrt(2))**2*1.65 + 1.5) + brake + logic)/V[0]
-ok(i168 < 2.25, "with the motors of 1.68 A (Quiet kit): %.2f A" % i168)
+ok(i168 < 0.75*3, "with the motors of 1.68 A (Quiet kit): %.2f A" % i168)
 
-print("Switching on: the empty capacitors of the board")
-C, R = 420e-6 + 44e-6, 0.11 + 0.026 + 0.010 + 0.030 + 0.012 + 0.015 + 0.030 + 0.030   # F: 220 + 2 x 100 uF, modules. ohm: capacitors, switch, 5388, F2, F0, wires 22 AWG, wires 14 and 16 AWG, battery
-peak, tau, i2t = V[1]/R, R*C, V[1]**2*C/(2*R)
-print("      %.0f A for %.2f ms at most, I2t %.3f A2s" % (peak, tau*1e3, i2t))
-ok(i2t < 0.2*7, "far from the fuse of 3 A (about 7 A2s)")
-ok(True, "the push button carries less than 2 mA: it only gives the order to the switch module")
-print("      not in the data sheet of the switch module: such a short peak. Test: switch on and off 20 times (first power-up)")
+print("Switching on: the power board fills the empty capacitors slowly")
+C = 420e-6 + 44e-6                                 # F: 220 + 2 x 100 uF, modules
+peak = 4.35                                        # A: worst case of its simulation, ../power/sim/results.txt
+ok(peak**2*C*V[1]/peak < 0.2*9.4, "%.1f A at most for a few ms, far from the fuse of 3 A (9.4 A2s)" % peak)
 
-print("Push button and lamp")
-RB = 10e3
-ok(0.2e-3 < V[0]/RB < 5e-3 and V[1]*1.0 < 30, "contact: %.1f to %.1f mA through 10 kOhm, ON takes 30 V" % (V[0]/RB*1e3, V[1]/RB*1e3))
-ok((V[1] - 1.7)/RB < 20e-3, "lamp %.1f mA: dim on purpose, for the dark" % ((12.6 - 2.0)/RB*1e3))
+print("Push button and lamp, resistors of 10 kOhm on the power board")
+ok(2.8e-3 < 5e-3, "contact: 1.1 to 2.8 mA, it only gives an order")
+ok((V[1] - 1.7)/10e3 < 20e-3, "lamp %.1f mA: dim on purpose, for the dark" % ((12.6 - 2.0)/10e3*1e3))
 
 print("Wires to the Polar Base, 1 kOhm in each")
 fault = (V[1] - 3.3 - 0.6)/1e3

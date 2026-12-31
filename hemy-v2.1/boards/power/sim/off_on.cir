@@ -1,0 +1,11 @@
+* 2. On, then the button is released for TOFF and pressed again
+.include models.lib
+.include board.inc
+.include bench.inc
+.param TOFF=50m
+Vbat bat 0 pwl(0 0 5u {VB})
+Vpr press 0 pwl(0 1 200m 1 200.01m 0 {200m+TOFF} 0 {200.01m+TOFF} 1)
+Vm shm 0 0
+Vs shs 0 0
+.tran 10u {300m+TOFF} 0 50u uic
+.end

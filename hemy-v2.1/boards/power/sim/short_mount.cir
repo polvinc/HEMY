@@ -1,0 +1,11 @@
+* 5. Short circuit on MOUNT. TS = time of the short, TP = time when the button is pressed (battery at 0)
+.include models.lib
+.include board.inc
+.include bench.inc
+.param TS=150m TP=0
+Vbat bat 0 pwl(0 0 5u {VB})
+Vpr press 0 pwl(0 0 {TP+1u} 0 {TP+2u} 1)
+Vm shm 0 pwl(0 0 {TS+1u} 0 {TS+1.5u} 1)
+Vs shs 0 0
+.tran 1u 200m 0 2u uic
+.end

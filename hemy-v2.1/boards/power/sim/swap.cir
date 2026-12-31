@@ -1,0 +1,10 @@
+* 3b. Worst way to do it: the mount runs, and the supply is turned round within 1 ms, with the 464 uF still full
+.include models.lib
+.include board.inc
+.include bench.inc
+Vbat bat 0 pwl(0 0 5u {VB} 150m {VB} 151m {-VB})
+Vpr press 0 1
+Vm shm 0 0
+Vs shs 0 0
+.tran 1u 180m 0 5u uic
+.end

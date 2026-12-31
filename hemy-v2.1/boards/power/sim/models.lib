@@ -1,0 +1,54 @@
+* Models for the power board of HEMY v2.1. PROTOTYPE: simulation only, nothing measured.
+* None of these models comes from a maker. Each one is a simple model fitted by us to the figures of the data sheet named beside it.
+
+* ---- IPD90P04P4L-04, Infineon data sheet rev 1.2 of 2019-07-04. Fitted to: transfer curve at 25 C (figure 7), R(on) typ 3.6 mohm at -10 V,
+* Ciss 8.9 nF, Coss 2.5 nF, Crss 0.1 to 2 nF (figure 10), body diode (figure 11), breakdown 41 V.
+* DV moves the threshold: 0 = typical part, +0.5 = low threshold (-1.2 V), -0.5 = high threshold (-2.2 V). RX adds to the R(on): 0.7m = worst part at 25 C.
+* Pin TJ: rise of the junction above the case, 1 V = 1 K. The network follows the curve ZthJC (figure 4, maximum values).
+.subckt PFET D G S TJ DV=0 RX=0
+Vsd   S  s1 0
+Rx    D  d1 {RX+0.01m}
+Vth   G  g1 {-DV}
+M1    d1 g1 s1 IPD90
+.model IPD90 VDMOS(pchan Vto=-2.3 Kp=132 Rs=0.25m Rd=2.2m Rg=3 mtriode=1.2 ksubthres=0.13 lambda=0.01
++ Cgdmax=2.1n Cgdmin=0.08n a=0.25 Cgs=8.6n Cjo=5.9n M=0.27 VJ=0.8 Is=1e-10 N=1.2 Rb=1.5m BV=41 IBV=1m tt=60n)
+* power in the part, W -> rise of the junction, K
+Bp    0  TJ I = V(S,D)*I(Vsd)
+R1    TJ t1 0.036
+C1    TJ t1 0.278m
+R2    t1 t2 0.427
+C2    t1 t2 2.81m
+R3    t2 t3 0.452
+C3    t2 t3 17.7m
+R4    t3 0  0.290
+C4    t3 0  138m
+.ends
+
+* ---- SMBJ18A, MDD data sheet: breakdown 20.0 to 22.1 V, 29.2 V at 20.6 A (pulse 10/1000 us, part heated by the pulse).
+* Series resistance 0.17 ohm for pulses of some 10 us: ASSUMED, from tables 8/20 us of this family of diodes. K = cathode (band).
+.subckt TVS K A BV=22.1 RD=0.17
+D1    A  k1 DT
+R1    k1 K {RD}
+.model DT D(Is=1e-9 N=1.1 Rs=10m BV={BV} IBV=1m Cjo=2.8n M=0.45 VJ=0.7)
+.ends
+
+* ---- BZT52C12, zener 12 V (11.4 to 12.7 V), 25 ohm at 5 mA, SOD-123
+.model Z12 D(Is=1e-12 N=1.3 Rs=2 BV=12.0 NBV=4 IBV=5m Cjo=120p)
+* ---- MMBT3906 and MMBT3904, small transistors, simple models: gain 180 and 200 at 10 mA, falling above 100 mA, 40 V
+.model PNP3906 PNP(Is=1.4e-15 Bf=180 Vaf=25 Ikf=0.08 Ise=5e-15 Ne=1.5 Br=5 Rb=10 Rc=2.5 Cje=8p Cjc=9p Tf=180p Tr=30n)
+.model NPN3904 NPN(Is=6.7e-15 Bf=200 Vaf=74 Ikf=0.07 Ise=6.7e-15 Ne=1.26 Br=0.7 Rb=10 Rc=1 Cje=4.5p Cjc=3.6p Tf=300p Tr=240n)
+* ---- red lamp of the push button: 2 V at 1 mA
+.model LED D(Is=1e-19 N=2.1 Rs=10 Cjo=30p)
+
+* ---- MINI fuse, Littelfuse 297: cold resistance and I2t of the data sheet. The wire doubles its resistance before it melts, then its conductance falls by 2.7 every TO = 8 us (assumed).
+* Pin X = share of the I2t used, 1 = melted.
+.subckt FUSE A B X RC=7.42m I2T=93 TO=8u
+Vm    A  m 0
+Bh    0  X I = V(X) < 5 ? I(Vm)*I(Vm)/{I2T} : 0
+Cx    X  0 1
+Rx    X  0 1e9
+Bo    0  y I = V(X) > 1 ? 1 : 0
+Cy    y  0 {TO}
+Ry    y  0 1e9
+Br    m  B I = V(m,B)/( {RC}*(1+min(max(V(X),0),1))*exp(min(V(y),18)) + 1u )
+.ends

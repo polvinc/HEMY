@@ -1,0 +1,14 @@
+* 9. Short circuits between the wires of the button. SCL: CONTACT to LAMP+, SLG: LAMP+ to ground, SCG: CONTACT to ground (1 = joined)
+.include models.lib
+.include board.inc
+.include bench.inc
+.param SCL=0 SLG=0 SCG=0
+Vbat bat 0 pwl(0 0 5u {VB})
+Vpr press 0 0
+Vm shm 0 0
+Vs shs 0 0
+R91 con lamp {SCL > 0 ? 1m : 1g}
+R92 lamp 0 {SLG > 0 ? 1m : 1g}
+R93 con 0 {SCG > 0 ? 1m : 1g}
+.tran 10u 200m 0 50u uic
+.end
