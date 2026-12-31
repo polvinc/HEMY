@@ -15,4 +15,6 @@ Everything in the films is a 3D drawing: nobody has built a HEMY v2.1, a Polar B
 
 In the film, the wheels, the belts and the pivots of the Polar Base turn as calculated for the real parts. The base has the shape of the evening of 29 December 2026: raised, with its hood, its two finger crowns and its latitude scale. In the film the marks of the scale are painted white and the crowns are orange when a finger turns them: both are printed in one colour.
 
+The films and the six pictures show the mount as it was before 31 December 2026: older electronics, and a small window for a GPS antenna on the top plate. Both are gone, the rest is the same.
+
 The first teaser, of December 2026, shows early drawings of the upgrades: it is in the [archive](../archive/teaser-2026-12/README.md).

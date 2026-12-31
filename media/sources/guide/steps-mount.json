@@ -1866,8 +1866,8 @@
    "id": 14,
    "chapter": "C",
    "title": {
-    "en": "Top plate: handle and window",
-    "fr": "Plaque du dessus : poignée et fenêtre"
+    "en": "Top plate: handle",
+    "fr": "Plaque du dessus : poignée"
    },
    "group": "top plate",
    "new": [
@@ -1910,42 +1910,6 @@
       0.0,
       -1.0
      ]
-    },
-    {
-     "name": "SB O-ring 38 x 2",
-     "qty": 1,
-     "from": [
-      0.0,
-      0.0,
-      1.0
-     ]
-    },
-    {
-     "name": "SB-09 GPS window",
-     "qty": 1,
-     "from": [
-      0.0,
-      0.0,
-      1.0
-     ]
-    },
-    {
-     "name": "SB Washer M3 (×4) - window",
-     "qty": 4,
-     "from": [
-      0.0,
-      0.0,
-      1.0
-     ]
-    },
-    {
-     "name": "SB Screw M3x10 (×4) - window",
-     "qty": 4,
-     "from": [
-      0.0,
-      0.0,
-      1.0
-     ]
     }
    ],
    "from": [
@@ -1961,12 +1925,10 @@
    "do": {
     "en": [
      "Handle: two M4x10 from inside, the screws of the ring, a sealing washer under each head.",
-     "O-ring in its groove, window on top: four M3x10 with washers, crosswise, until the window touches. It only closes the opening: this mount has no GPS.",
      "Tape the insulating sheet under the plate, above the place of the power board."
     ],
     "fr": [
      "Poignée : deux M4x10 par l’intérieur, les vis du cadre, une rondelle d’étanchéité sous chaque tête.",
-     "Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x10 avec rondelle, en croix, jusqu’au contact. Elle ferme seulement l’ouverture : cette monture n’a pas de GPS.",
      "Collez le film isolant sous la plaque, au-dessus de la place de la carte d’alimentation."
     ]
    },
@@ -1978,18 +1940,9 @@
      "torque": "1.5 N·m",
      "thread": "dry",
      "thread_fr": "à sec"
-    },
-    {
-     "en": "M3x10 with washer, window",
-     "fr": "M3x10 avec rondelle, fenêtre",
-     "qty": 4,
-     "torque": "0.25 N·m",
-     "thread": "dry",
-     "thread_fr": "à sec"
     }
    ],
    "tools": [
-    "hex 2",
     "Torx T20"
    ]
   },
@@ -2906,10 +2859,6 @@
     "Wires of the",
     "SB Washer 6.4",
     "SB Insulating",
-    "SB O-ring 38",
-    "SB-09",
-    "SB Washer M3 (×4)",
-    "SB Screw M3x10 (×4) - window",
     "C07 DEC motor",
     "C11 Spacer M3x21 - DEC",
     "C02 DEC",
@@ -3063,10 +3012,6 @@
     "Wires of the",
     "SB Washer 6.4",
     "SB Insulating",
-    "SB O-ring 38",
-    "SB-09",
-    "SB Washer M3 (×4)",
-    "SB Screw M3x10 (×4) - window",
     "C07 DEC motor",
     "C11 Spacer M3x21 - DEC",
     "C02 DEC",

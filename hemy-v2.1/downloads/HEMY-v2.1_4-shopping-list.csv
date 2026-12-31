@@ -87,7 +87,7 @@ Bricovis,-,21,15,"Low head M4x10, Torx T20: ring of the case 13, handle 2","TCZX
 Bricovis,S14,21,16,Button head M3x30,"TBHC03/030A2, ISO 7380",0.054 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/030A2
 Bricovis,S15,4,4,"Button head M3x35: brake 2, motor supports 2","TBHC03/035A2, ISO 7380",0.469 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/035A2
 Bricovis,S13,4,4,Button head M3x16,"TBHC03/016A2, ISO 7380",0.236 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/016A2
-Bricovis,S11,30,23,"Button head M3x10: motors 6, brake 6, window 4, saddle cap 3, cradle 2, inlets 2","TBHC03/010A2, ISO 7380",0.045 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2
+Bricovis,S11,21,19,"Button head M3x10: motors 6, brake 6, saddle cap 3, cradle 2, inlets 2","TBHC03/010A2, ISO 7380",0.045 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2
 Bricovis,-,21,2,Button head M3x8: Wi-Fi bracket,"TBHC03/008A2, ISO 7380",0.044 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2
 Bricovis,S17,21,8,"Button head M3x6: ERB board 3, power board 2, flange ring 3","TBHC03/006A2, ISO 7380",0.040 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2
 Bricovis,-,60,46,"Countersunk M3x8, Torx T10: doors 32, covers 8, cable tube 6","TFX03/008A2, ISO 14581",0.024 EUR,https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2
@@ -96,7 +96,7 @@ Bricovis,S04,21,9,Socket head M2x10,"TCHC02/010A2EF, DIN 912",0.067 EUR,https://
 Bricovis,-,4,4,Socket head M2x5,"TCHC02/005A2EF, DIN 912",0.287 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF
 Bricovis,S10,21,18,"Thin nut M3: reducers 16, power board 2","ECRHM03A2, DIN 439",0.028 EUR,https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2
 Bricovis,S09,21,9,Nut M2,"ECRHU02A2, DIN 934",0.030 EUR,https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2
-Bricovis,S02,40,24,"Washer M3, 7 × 0.5","RON03.2/007/0.5A2, DIN 125A",0.007 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2
+Bricovis,S02,40,20,"Washer M3, 7 × 0.5","RON03.2/007/0.5A2, DIN 125A",0.007 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2
 Bricovis,S03,21,2,"Washer M5, 9 × 1: brake shaft. Four more for the option Vixen plate","RON05.3/09/01A2, DIN 433",0.012 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2
 Bricovis,S22,21,3,"Washer M6, 12 mm: knobs 2, Wi-Fi socket 1","RONZ06A2, NFE 25513",0.018 EUR,https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2
 Bricovis,-,1,1,"Threadlocker Loctite 243, 5 ml",LOC243/5ML,9.93 EUR,https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML
@@ -108,7 +108,6 @@ Bricovis,-,4,4,"Option: socket head M6x16, counterweight","TCHC06/016A2EF, DIN 9
 123roulement,C05,2,2,"Ball bearing 5 × 16 × 5, brake",625-ZZ,1.60 EUR,https://www.123roulement.com/roulements-625-ZZ
 123roulement,-,2,2,V-ring for a shaft of 80: one per axis,VA80-NBR,4.18 EUR,https://www.123roulement.com/joint-etancheite/joint/v-ring/va80-nbr
 123roulement,-,2,2,O-ring 135 × 2: one per door,OR-135X2-NBR70,1.48 EUR,https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-135x2-nbr70
-123roulement,-,1,1,O-ring 38 × 2: window,OR-38X2-NBR70,1.02 EUR,https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70
 123roulement,-,1,1,O-ring 6 × 1: Wi-Fi socket,OR-6X1-NBR70,1.02 EUR,https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-6x1-nbr70
 Shop near you,-,1,1,Safety cord of the telescope,"braided cord 3 mm, breaking load 150 kg or more",-,DIY shop
 Shop near you,-,2,2,Stop screws for the two ends of your telescope bar,the thread of your bar,-,DIY shop

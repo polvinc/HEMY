@@ -13,14 +13,14 @@
 | 2 | [DigiKey](#2-digikey) | bouton-poussoir, carte mémoire, antenne Wi-Fi, fils | 9 | 61 EUR hors TVA |
 | 3 | [JLCPCB](#3-jlcpcb-et-lcsc), et sa boutique sœur LCSC | quatre petites cartes, connecteurs, fusibles | 4 + 48 | 71 EUR les cartes, 45 pour en assembler deux (calculé), 48 chez LCSC, le tout hors TVA |
 | 4 | [Bricovis](#4-bricovis) | vis, écrous, rondelles, frein-filet | 20 | 32 EUR |
-| 5 | [123roulement](#5-123roulement) | roulements, joints | 5 | 17 EUR |
-| 3 encore, **en dernier** | JLC de nouveau : [JLCCNC et JLC3DP](#6-jlccnc-et-jlc3dp-en-dernier) | pièces en métal et pièces imprimées | 12 + 16 | 462 EUR + 28 EUR hors TVA |
+| 5 | [123roulement](#5-123roulement) | roulements, joints | 4 | 16 EUR |
+| 3 encore, **en dernier** | JLC de nouveau : [JLCCNC et JLC3DP](#6-jlccnc-et-jlc3dp-en-dernier) | pièces en métal et pièces imprimées | 11 + 16 | 446 EUR + 28 EUR hors TVA |
 | + | Un [magasin de bricolage](#près-de-chez-vous) | silicone, pâte à joint, quelques chutes | 16 | sans prix |
 
-**En tout, environ 1220 EUR pour une monture,** 1 USD compté pour 0,94 EUR. Par deux ou par cinq, chacune coûte moins cher : [voir le tableau](#une-deux-ou-cinq-montures). Non compris :
+**En tout, environ 1200 EUR pour une monture,** 1 USD compté pour 0,94 EUR. Par deux ou par cinq, chacune coûte moins cher : [voir le tableau](#une-deux-ou-cinq-montures). Non compris :
 
 - le port, et un [contrepoids](#options) ;
-- la TVA de DigiKey, LCSC et JLC : environ 145 EUR (calculé) ;
+- la TVA de DigiKey, LCSC et JLC : environ 140 EUR (calculé) ;
 - la douane. Hors de l'UE, comptez [5 EUR de droits et de frais](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) par sorte de marchandise dans un colis jusqu'à 150 EUR. Au-dessus, les droits ordinaires plus 2 EUR par sorte ;
 - les 3 USD que [LCSC ajoute](https://www.lcsc.com/help-center/faq/handling-fee) à une commande de moins de 15 USD de marchandise ;
 - les lignes sans prix.
@@ -37,16 +37,16 @@ Prix d'**une** monture, en EUR, hors TVA et hors port :
 
 | | Une monture | Deux, chacune | Cinq, chacune |
 |---|---|---|---|
-| Métal | 462 | 406 | 354 |
+| Métal | 446 | 393 | 342 |
 | Réducteurs, moteurs, frein, courroies | 382 | 371 | 367 |
-| Vis, roulements, joints | 49 | 44 | 43 |
+| Vis, roulements, joints | 48 | 43 | 42 |
 | Impressions, poignée | 34 | 31 | 32 |
-| **Mécanique** | **927** | **852** | **796** |
+| **Mécanique** | **910** | **838** | **783** |
 | Électronique | 295 | 201 | ~150 |
-| **En tout** | **1222** | **1053** | **~950** |
+| **En tout** | **1205** | **1039** | **~930** |
 
 - Cinq cartes, dont deux assemblées, sont la plus petite commande : elles servent à deux montures pour le prix d'une. Pour cinq montures, l'assemblage de cinq cartes est estimé.
-- Métal : prix lus chez JLCCNC pour huit des douze modèles. SB-05, SB-11, A07 et A10 sont calculées pour deux et cinq montures, avec la remise que les autres pièces obtiennent.
+- Métal : prix lus chez JLCCNC pour sept des onze modèles. SB-05, SB-11, A07 et A10 sont calculées pour deux et cinq montures, avec la remise que les autres pièces obtiennent.
 - La [Polar Base](../polar-base/buy.fr.md#une-deux-ou-cinq-bases) avec ses moteurs : 423, 369 et 337 EUR chacune.
 - **Jamais construite :** faites d'abord une monture, et commandez en groupe quand elle marche.
 
@@ -276,7 +276,7 @@ Inox A2, sauf si une autre matière ou une classe est écrite. Quand nous écriv
 | S14 | 21 | 16 | Tête bombée M3x30 | `TBHC03/030A2`, ISO 7380 | 0,054 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/030A2) |
 | S15 | 4 | 4 | Tête bombée M3x35 : frein 2, supports de moteur 2 | `TBHC03/035A2`, ISO 7380 | 0,469 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/035A2) |
 | S13 | 4 | 4 | Tête bombée M3x16 | `TBHC03/016A2`, ISO 7380 | 0,236 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/016A2) |
-| S11 | 30 | 23 | Tête bombée M3x10 : moteurs 6, frein 6, fenêtre 4, capot de la platine 3, berceau 2, prises 2 | `TBHC03/010A2`, ISO 7380 | 0,045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
+| S11 | 21 | 19 | Tête bombée M3x10 : moteurs 6, frein 6, capot de la platine 3, berceau 2, prises 2 | `TBHC03/010A2`, ISO 7380 | 0,045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
 | - | 21 | 2 | Tête bombée M3x8 : support Wi-Fi | `TBHC03/008A2`, ISO 7380 | 0,044 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
 | S17 | 21 | 8 | Tête bombée M3x6 : carte ERB 3, carte d'alimentation 2, couronne de la bride 3 | `TBHC03/006A2`, ISO 7380 | 0,040 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2) |
 | - | 60 | 46 | Tête fraisée M3x8, Torx T10 : portes 32, couvercles 8, tube des câbles 6 | `TFX03/008A2`, ISO 14581 | 0,024 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2) |
@@ -285,7 +285,7 @@ Inox A2, sauf si une autre matière ou une classe est écrite. Quand nous écriv
 | - | 4 | 4 | CHC M2x5 | `TCHC02/005A2EF`, DIN 912 | 0,287 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) |
 | S10 | 21 | 18 | Écrou bas M3 : réducteurs 16, carte d'alimentation 2 | `ECRHM03A2`, DIN 439 | 0,028 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2) |
 | S09 | 21 | 9 | Écrou M2 | `ECRHU02A2`, DIN 934 | 0,030 EUR | [page](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) |
-| S02 | 40 | 24 | Rondelle M3, 7 × 0,5 | `RON03.2/007/0.5A2`, DIN 125A | 0,007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
+| S02 | 40 | 20 | Rondelle M3, 7 × 0,5 | `RON03.2/007/0.5A2`, DIN 125A | 0,007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
 | S03 | 21 | 2 | Rondelle M5, 9 × 1 : axe du frein. Quatre de plus pour l'option queue d'aronde Vixen | `RON05.3/09/01A2`, DIN 433 | 0,012 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2) |
 | S22 | 21 | 3 | Rondelle M6, 12 mm : molettes 2, prise Wi-Fi 1 | `RONZ06A2`, NFE 25513 | 0,018 EUR | [page](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2) |
 | - | 1 | 1 | Frein-filet Loctite 243, 5 ml | `LOC243/5ML` | 9,93 EUR | [page](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML) |
@@ -312,16 +312,15 @@ Inox A2, sauf si une autre matière ou une classe est écrite. Quand nous écriv
 | C05 | 2 | 2 | Roulement 5 × 16 × 5, frein | 625-ZZ | 1,60 EUR | [625-ZZ](https://www.123roulement.com/roulements-625-ZZ) |
 | - | 2 | 2 | V-ring pour arbre de 80 : un par axe | VA80-NBR | 4,18 EUR | [VA80-NBR](https://www.123roulement.com/joint-etancheite/joint/v-ring/va80-nbr) |
 | - | 2 | 2 | Joint torique 135 × 2 : un par porte | OR-135X2-NBR70 | 1,48 EUR | [OR-135X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-135x2-nbr70) |
-| - | 1 | 1 | Joint torique 38 × 2 : fenêtre | OR-38X2-NBR70 | 1,02 EUR | [OR-38X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70) |
 | - | 1 | 1 | Joint torique 6 × 1 : prise Wi-Fi | OR-6X1-NBR70 | 1,02 EUR | [OR-6X1-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-6x1-nbr70) |
 
 ## 6. JLCCNC et JLC3DP, en dernier
 
 Un seul compte, un seul panier. Envoyez les fichiers, pas le zip, dix à la fois.
 
-### Le métal, et la fenêtre
+### Le métal
 
-**12 modèles, 17 pièces :** [HEMY-v2.1_1-machining.zip](downloads/HEMY-v2.1_1-machining.zip?raw=true), fichiers STEP et plans.
+**11 modèles, 16 pièces :** [HEMY-v2.1_1-machining.zip](downloads/HEMY-v2.1_1-machining.zip?raw=true), fichiers STEP et plans.
 
 > [!WARNING]
 > **SB-10 tient le télescope : 7075-T6 seulement, jamais 6061.** JLCCNC choisit `Aluminum 6061` d'office.
@@ -339,11 +338,10 @@ Un seul compte, un seul panier. Envoyez les fichiers, pas le zip, dix à la fois
 | A08 | **2** | Support de moteur | 6061-T6 | microbillé, anodisé rouge | 59 x 58 x 5 | 16,59 | [STEP](../hemy-v2.0/step/A08%20Motor%20support.step?raw=true) |
 | A10 | **2** | Mâchoire de la platine | 6061-T6 | microbillé, anodisé rouge | 34 x 23 x 23 | 20,53 | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
 | A12 | **2** | Grande poulie, 70 dents | 6061-T6 | microbillé, anodisé rouge | 44 x 44 x 9 | 21,40 | [STEP](../hemy-v2.0/step/A12%20Main%20pulley%2070%20teeth.step?raw=true) |
-| SB-09 | 1 | Fenêtre, ferme l'ouverture de la plaque du dessus | POM noir, ou polycarbonate | brut d'usinage | 46 x 46 x 4 | 16,01 | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
 
 **A12 reste en aluminium : ne l'imprimez jamais.** Ces deux poulies entraînent les réducteurs. Imprimée, une poulie risque de tourner moins rond, et le télescope suivrait moins bien les étoiles. Celle en aluminium a fait ses preuves sur la v2.0 : en 27 heures de guidage, aucune erreur venant de ses dents n'est visible dans les journaux.
 
-Prix hors TVA, pour une monture, avec **`Economic: 11 days`** : choisissez-le sur la page, `Standard: 6 days` coûte 10 % de plus. SB-01 à SB-04, SB-09, SB-10, A08 et A12 lues le 31 décembre 2026, les autres le 30 décembre. SB-09 est en POM noir : le polycarbonate coûte 3 EUR de plus.
+Prix hors TVA, pour une monture, avec **`Economic: 11 days`** : choisissez-le sur la page, `Standard: 6 days` coûte 10 % de plus. SB-01 à SB-04, SB-10, A08 et A12 lues le 31 décembre 2026, les autres le 30 décembre. SB-03 et SB-04 ont été lues juste avant leur dernier changement : SB-03 a maintenant moins de trous et deux poches au lieu de trois, SB-04 une poche plus longue de 1,5 mm.
 
 Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent plus que le plan. Tolérance : ISO 2768 *medium*.
 
@@ -354,7 +352,6 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 | SB-10 | **7075** | **Oui,** joignez le plan | idem, gris foncé |
 | SB-05 | 6061 | Non, mais joignez le plan | idem, naturel |
 | A07, A08, A10, A12 | 6061 | Non | idem, rouge. Brut d'usinage convient aussi |
-| SB-09 | POM noir, ou polycarbonate | Non | aucune |
 
 - **Le gris foncé de JLC est clair.** L'auteur et [un constructeur](https://github.com/polvinc/HEMY/discussions/39) ont reçu un gris clair. Nos images le montrent plus foncé. Vous le voulez foncé ? Choisissez le noir (*black*) pour SB-01, SB-02, SB-03, SB-10 et SB-11, et écrivez `black` à la place de `dark gray` dans leurs remarques.
 - **Anodisation simple, jamais *Hardcoat* (dure) :** sa couche est plus épaisse, et certaines pièces coulissent avec seulement 0,1 mm de jeu.
@@ -366,7 +363,7 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 |---|---|
 | SB-01 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.2 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-02 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.2 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
-| SB-03 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Round groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
+| SB-03 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-04 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised red, matte. No masking. Blind threads must not come through: the part must stay watertight. 109 between the rebates, width 104: +-0.05. Machine the rebates with those of SB-02: equal within 0.03, corners R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-05 | Whole part bead blasted, then anodised natural, matte. No masking. QUANTITY 2, identical. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Inside face flat within 0.1 after the finish: blast the two faces alike. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-10 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. 7075-T6 ONLY, not 6061. AFTER the finish: bore 45.1 +0.05/0 and two bores 23.1 +0.05/0, other parts slide there. End pocket E of these two bores, with its two flats: see PDF. Collar 79 +-0.1. No burr: cables pass there. Places thinner than 1.5 are wanted: we accept the blasting there. |
@@ -375,7 +372,6 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 | A08 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm. No thread. Bead blasted, then anodised, red. Break sharp edges, no burrs. |
 | A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. The round body of 23.0 mm slides in a bore of 23.1 mm: never larger. Bead blasted, then anodised, red. Break sharp edges, no burrs. |
 | A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Bore and teeth in one clamping if you can: the teeth must turn true with the bore. Break sharp edges, no burrs. |
-| SB-09 | Plastic. Black POM, or polycarbonate with UV protection. Four plain holes of 3.4 mm, no thread. As machined. Both large faces flat and smooth: a rubber ring seals there. |
 
 </details>
 
@@ -391,7 +387,7 @@ Chez [jlc3dp.com](https://jlc3dp.com/), choisissez **SLS, nylon `3201PA-F`,** sa
 | Ref | Qté | Pièce | Matière | Taille, mm | Note | Prix pièce, EUR | Fichiers |
 |---|---|---|---|---|---|---|---|
 | SB-13 | 1 | Boîtier des prises, sous la bride | SLS PA12 | 58,1 x 61,3 x 16,7 |  | 3,42 | [STEP](step/SB-13%20Inlet%20housing.step?raw=true), [STL](stl/SB-13%20Inlet%20housing.stl?raw=true) |
-| SB-17 | 1 | Berceau de la carte d'alimentation | SLS PA12 | 66 x 42,2 x 24,9 |  | 1,58 | [STEP](step/SB-17%20Fuse%20board%20cradle.step?raw=true), [STL](stl/SB-17%20Fuse%20board%20cradle.stl?raw=true) |
+| SB-17 | 1 | Berceau de la carte d'alimentation | SLS PA12 | 66 x 42,2 x 21 |  | 1,58 | [STEP](step/SB-17%20Fuse%20board%20cradle.step?raw=true), [STL](stl/SB-17%20Fuse%20board%20cradle.stl?raw=true) |
 | SB-18 | 1 | Tube des câbles DEC | SLS PA12 | 61,8 x 53,2 x 69,4 | jamais en filament | 2,52 | [STEP](step/SB-18%20DEC%20cable%20tube.step?raw=true), [STL](stl/SB-18%20DEC%20cable%20tube.stl?raw=true) |
 | SB-19 | **2** | Cache du V-ring | SLS PA12 | 102 x 102 x 7,5 |  | 1,59 | [STEP](step/SB-19%20V-ring%20cover.step?raw=true), [STL](stl/SB-19%20V-ring%20cover.stl?raw=true) |
 | SB-21 | 1 | Tiroir de la platine | SLS PA12 | 72,4 x 24,8 x 22,8 |  | 1,88 | [STEP](step/SB-21%20Saddle%20drawer.step?raw=true), [STL](stl/SB-21%20Saddle%20drawer.stl?raw=true) |

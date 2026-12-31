@@ -16,7 +16,7 @@ PIECES={
  'HM-01':'RA flag','HM-02':'DEC flag','HM-03':'RA sensor bracket','HM-04':'DEC sensor bracket','HM-05':'Clamp bar','HM-06':'Gauge',
  'PL-B01':'Tripod plate','PL-B02':'Azimuth plate','PL-B03':'Cheek','PL-B04':'Tilt plate','PL-B05':'Yoke','PL-B06':'Altitude bar','PL-B07':'Motor plate','PL-B08':'Riser plate',
  'PL-P04':'Altitude crown','PL-P17':'Electronics cover','PL-P18':'Electronics drawer','PL-P19':'Motor hood','PL-P20':'Azimuth crown','PL-P21':'Latitude scale','PL-P22':'Counter nut clip'}
-PIECES.update({'SB-01':'RA plate','SB-02':'DEC plate','SB-03':'Top plate','SB-04':'Rear plate','SB-05':'Door','SB-09':'GPS window','SB-10':'Saddle','SB-11':'Output flange'})      # body of HEMY v2.1, never built. SB-06, SB-07 and SB-08 of the first issue are gone
+PIECES.update({'SB-01':'RA plate','SB-02':'DEC plate','SB-03':'Top plate','SB-04':'Rear plate','SB-05':'Door','SB-10':'Saddle','SB-11':'Output flange'})      # body of HEMY v2.1, never built. SB-06, SB-07 and SB-08 of the first issue are gone
 PIECES.update({'SB-13':'Inlet housing','SB-17':'Fuse board cradle','SB-18':'DEC cable tube','SB-19':'V-ring cover'})      # HEMY v2.1, printed parts. SB-12, SB-14, SB-15 and SB-16 of the first issue are gone
 PIECES.update({'SB-21':'Saddle drawer','SB-22':'Saddle drawer lid','SB-23':'Saddle cap'})      # HEMY v2.1, printed parts of the saddle SB-10
 PIECES.update({'SB-25':'Wi-Fi bracket'})      # HEMY v2.1, printed: holds the Wi-Fi module on the rear plate

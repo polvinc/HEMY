@@ -44,7 +44,7 @@ Read on 30 and 31 December 2026, before shipping. "~" = generic part, the price 
 
 Where each plug goes: [connectors-v2.1.csv](connectors-v2.1.csv). Take a third more contacts than you need: some crimps fail.
 
-**No longer needed,** if you started with the former list: main board PCB01, Teensy PCB04, brake driver PCB05, two drivers PCB06, link board SB-link and its parts, fuse board PW-fuse, the Pololu modules 5388 and 2811, GPS antenna C17 with its bracket B03, spacers C23, screw M3×5. In the smallest quantities, that was about 300 EUR of electronics. This list comes to about 100. All of it is already in the [shopping page](../../buy.md).
+**No longer needed,** if you started with the former list: main board PCB01, Teensy PCB04, brake driver PCB05, two drivers PCB06, link board SB-link and its parts, fuse board PW-fuse, the Pololu modules 5388 and 2811, GPS antenna C17 with its bracket B03, window SB-09 with its O-ring 38 × 2, four screws M3×10 and four washers, spacers C23, screw M3×5. In the smallest quantities, that was about 300 EUR of electronics. This list comes to about 100. All of it is already in the [shopping page](../../buy.md).
 
 ## Connections
 

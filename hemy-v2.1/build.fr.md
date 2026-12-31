@@ -386,9 +386,9 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 > [!WARNING]
 > Jamais de capteur de départ dans `SERVO` : les 5 V le détruiraient.
 
-### 14. Plaque du dessus : poignée et fenêtre
+### 14. Plaque du dessus : poignée
 
-<img src="build/14.jpg" width="760" alt="Étape 14 : Plaque du dessus : poignée et fenêtre">
+<img src="build/14.jpg" width="760" alt="Étape 14 : Plaque du dessus : poignée">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -397,18 +397,13 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 | **3** | Rondelle étanche M4 |  | 2 |
 | **4** | Vis à tête basse M4x10 |  | 2 |
 | **5** | Film isolant |  | 1 |
-| **6** | Joint torique 38 x 2 |  | 1 |
-| **7** | Fenêtre du GPS | SB-09 | 1 |
-| **8** | Rondelle M3 | S02 | 4 |
-| **9** | Vis à tête bombée M3x10 | S11 | 4 |
 
 1. Poignée : deux M4x10 par l’intérieur, les vis du cadre, une rondelle d’étanchéité sous chaque tête.
-2. Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x10 avec rondelle, en croix, jusqu’au contact. Elle ferme seulement l’ouverture : cette monture n’a pas de GPS.
-3. Collez le film isolant sous la plaque, au-dessus de la place de la carte d’alimentation.
+2. Collez le film isolant sous la plaque, au-dessus de la place de la carte d’alimentation.
 
-*Vis : 2 × M4x10 tête basse : 1,5 N·m, à sec ; 4 × M3x10 avec rondelle, fenêtre : 0,25 N·m, à sec.*
+*Vis : 2 × M4x10 tête basse : 1,5 N·m, à sec.*
 
-*Outils : clé Allen 2, Torx T20.*
+*Outils : Torx T20.*
 
 ### 15. Réunir les deux plaques, premier essai de l’électronique
 
@@ -856,6 +851,7 @@ Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfonc
 **Vérifiez :** Tournez l’axe DEC à la main, un demi-tour dans un sens, puis dans l’autre. Les molettes ne touchent rien : elles passent à environ 3 mm du boîtier.
 
 ### 33. Essai du frein, avant le premier télescope
+
 
 <img src="pictures/brake-test.svg" width="760" alt="Essai du frein, vu de dessus : une barre dans la platine, un peson à 0,30 m">
 

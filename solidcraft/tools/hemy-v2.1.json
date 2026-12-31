@@ -110,7 +110,7 @@ null
 ],
 "SB V-ring V-80A RA": [
 "parts/hemy-v2.1/SB Bought parts",
-"x020"
+"x019"
 ],
 "passe": [
 "parts/power/PW-02 Cable tube",
@@ -118,7 +118,7 @@ null
 ],
 "SB Silicone cork RA": [
 "parts/hemy-v2.1/SB Bought parts",
-"x026"
+"x025"
 ],
 "SB Screw M3x8 countersunk - cable tube": [
 "parts/hemy-v2.1/SB Bought parts",
@@ -126,11 +126,11 @@ null
 ],
 "SB Screw M3x6 button head - flange ring": [
 "parts/hemy-v2.1/SB Bought parts",
-"x037"
+"x036"
 ],
 "SB Washer M3 - flange ring": [
 "parts/hemy-v2.1/SB Bought parts",
-"x038"
+"x037"
 ],
 "SB-13": [
 "parts/hemy-v2.1/SB-13 Inlet housing",
@@ -146,23 +146,23 @@ null
 ],
 "SB GX12-4 socket": [
 "parts/hemy-v2.1/SB Bought parts",
-"x032"
+"x031"
 ],
 "SB GX12-4 plug": [
 "parts/hemy-v2.1/SB Bought parts",
-"x033"
+"x032"
 ],
 "SB Fuse holder MINI": [
 "parts/hemy-v2.1/SB Bought parts",
-"x034"
+"x033"
 ],
 "SB Fuse MINI 3 A": [
 "parts/hemy-v2.1/SB Bought parts",
-"x035"
+"x034"
 ],
 "SB Screw M3x10 button head": [
 "parts/hemy-v2.1/SB Bought parts",
-"x036"
+"x035"
 ],
 "vixen": [
 "parts/bought/Mechanics",
@@ -174,7 +174,7 @@ null
 ],
 "SB Washer 9 x 1": [
 "parts/hemy-v2.1/SB Bought parts",
-"x040"
+"x039"
 ],
 "SB-01": [
 "parts/hemy-v2.1/SB-01 RA plate",
@@ -214,23 +214,11 @@ null
 ],
 "SB Vent M12x1.5": [
 "parts/hemy-v2.1/SB Bought parts",
-"x031"
-],
-"SB-09": [
-"parts/hemy-v2.1/SB-09 GPS window",
-null
-],
-"SB O-ring 38 x 2": [
-"parts/hemy-v2.1/SB Bought parts",
-"x017"
+"x030"
 ],
 "SB Handle 96": [
 "parts/hemy-v2.1/SB Bought parts",
 "x015"
-],
-"SB Screw M3x10": [
-"parts/hemy-v2.1/SB Bought parts",
-"x002"
 ],
 "SB Sealing washer M4": [
 "parts/hemy-v2.1/SB Bought parts",
@@ -242,15 +230,15 @@ null
 ],
 "SB Power board": [
 "parts/hemy-v2.1/SB Bought parts",
-"x047"
+"x046"
 ],
 "SB Fuse F1, MINI 10 A": [
 "parts/hemy-v2.1/SB Bought parts",
-"x048"
+"x047"
 ],
 "SB Fuse F2, MINI 3 A": [
 "parts/hemy-v2.1/SB Bought parts",
-"x049"
+"x048"
 ],
 "mr30": [
 "parts/power/PW Bought parts",
@@ -262,7 +250,7 @@ null
 ],
 "SB Insulating sheet": [
 "parts/hemy-v2.1/SB Bought parts",
-"x028"
+"x027"
 ],
 "SB Screw M3x6 - power board": [
 "parts/hemy-v2.1/SB Bought parts",
@@ -272,21 +260,25 @@ null
 "parts/hemy-v2.1/SB Bought parts",
 "x011"
 ],
+"SB Screw M3x10": [
+"parts/hemy-v2.1/SB Bought parts",
+"x002"
+],
 "SB Washer M3 cradle": [
 "parts/hemy-v2.1/SB Bought parts",
-"x027"
+"x026"
 ],
 "SB ERB V2.0 board": [
 "parts/hemy-v2.1/SB Bought parts",
-"x042"
+"x041"
 ],
 "SB ERB strip on J8": [
 "parts/hemy-v2.1/SB Bought parts",
-"x045"
+"x044"
 ],
 "SB ERB strips on the GPIO pins": [
 "parts/hemy-v2.1/SB Bought parts",
-"x046"
+"x045"
 ],
 "SB Boost converter MT3608": [
 "parts/hemy-v2.1/SB Bought parts",
@@ -294,11 +286,11 @@ null
 ],
 "SB MOSFET module D4184": [
 "parts/hemy-v2.1/SB Bought parts",
-"x044"
+"x043"
 ],
 "SB FRAM memory board": [
 "parts/hemy-v2.1/SB Bought parts",
-"x043"
+"x042"
 ],
 "SB-25": [
 "parts/hemy-v2.1/SB-25 Wi-Fi bracket",
@@ -310,7 +302,7 @@ null
 ],
 "SB Wi-Fi module LilyGO T-01 C3": [
 "parts/hemy-v2.1/SB Bought parts",
-"x030"
+"x029"
 ],
 "sma": [
 "parts/bought/Electronics",
@@ -322,11 +314,11 @@ null
 ],
 "SB Push button E-Switch PVA6L": [
 "parts/hemy-v2.1/SB Bought parts",
-"x029"
+"x028"
 ],
 "SB O-ring 6 x 1": [
 "parts/hemy-v2.1/SB Bought parts",
-"x018"
+"x017"
 ],
 "s17": [
 "parts/bought/Screws",
@@ -334,11 +326,11 @@ null
 ],
 "SB Screw M3x8 button head - Wi-Fi": [
 "parts/hemy-v2.1/SB Bought parts",
-"x041"
+"x040"
 ],
 "SB Washer 6.4 x 12": [
 "parts/hemy-v2.1/SB Bought parts",
-"x019"
+"x018"
 ],
 "SB-05": [
 "parts/hemy-v2.1/SB-05 Door",
@@ -374,7 +366,7 @@ null
 ],
 "SB V-ring V-80A DEC": [
 "parts/hemy-v2.1/SB Bought parts",
-"x021"
+"x020"
 ],
 "SB-18": [
 "parts/hemy-v2.1/SB-18 DEC cable tube",
@@ -402,19 +394,19 @@ null
 ],
 "SB Silicone ring": [
 "parts/hemy-v2.1/SB Bought parts",
-"x024"
+"x023"
 ],
 "SB Silicone cork DEC": [
 "parts/hemy-v2.1/SB Bought parts",
-"x025"
+"x024"
 ],
 "SB Screw M3x25": [
 "parts/hemy-v2.1/SB Bought parts",
-"x022"
+"x021"
 ],
 "SB Screw M3x10 - cap": [
 "parts/hemy-v2.1/SB Bought parts",
-"x023"
+"x022"
 ],
 "SB Screw M2x10 - boards": [
 "parts/hemy-v2.1/SB Bought parts",
@@ -442,7 +434,7 @@ null
 ],
 "SB Screw M6x16 socket head": [
 "parts/hemy-v2.1/SB Bought parts",
-"x039"
+"x038"
 ],
 "21:flange": [
 "parts/hemy-v2.1/Cables",
@@ -584,7 +576,7 @@ null
 "RA"
 ],
 [
-"v2.1 - ring, handle, window (turn in RA)",
+"v2.1 - ring and handle (turn in RA)",
 [
 "v_ring",
 "v_top"
@@ -743,7 +735,7 @@ null
 "RA"
 ],
 [
-"v2.1 - ring, handle, window (turn in RA)",
+"v2.1 - ring and handle (turn in RA)",
 [
 "v_ring",
 "v_top"
@@ -846,11 +838,6 @@ null
 0.8,
 0.82,
 0.84
-],
-"SB-09": [
-0.93,
-0.93,
-0.9
 ],
 "SB-10": [
 0.2,
@@ -25891,62 +25878,10 @@ null
 "prod": "sealed"
 },
 "v_top": {
-"file": "assemblies/hemy-v2.1/v2.1 - handle and window",
-"label": "v2.1 - handle and window",
-"note": "Turns in RA. The plastic window SB-09 is a plain cover: no GPS with the board ERB",
+"file": "assemblies/hemy-v2.1/v2.1 - handle",
+"label": "v2.1 - handle",
+"note": "Turns in RA. On the top plate SB-03, that has no opening any more: no GPS with the board ERB",
 "parts": [
-[
-"SB-09",
-"SB-09 GPS window",
-[
-[
-[
-1.0,
-0.0,
-0.0,
-20.0
-],
-[
-0.0,
-1.0,
-0.0,
--22.5
-],
-[
-0.0,
-0.0,
-1.0,
-129.0
-]
-]
-]
-],
-[
-"SB O-ring 38 x 2",
-"SB O-ring 38 x 2",
-[
-[
-[
-1.0,
-0.0,
-0.0,
-20.0
-],
-[
-0.0,
-1.0,
-0.0,
--22.5
-],
-[
-0.0,
-0.0,
-1.0,
-127.5
-]
-]
-]
-],
 [
 "SB Handle 96",
 "SB Handle 96",
@@ -25975,178 +25910,6 @@ null
 ]
 ],
 "vis": [
-[
-"SB Screw M3x10",
-"SB Screw M3x10 (×4) - window",
-[
-[
-[
-1.0,
-0.0,
-0.0,
-37.6
-],
-[
-0.0,
-1.0,
-0.0,
--4.899999999999999
-],
-[
-0.0,
-0.0,
-1.0,
-133.5
-]
-],
-[
-[
-1.0,
-0.0,
-0.0,
-37.6
-],
-[
-0.0,
-1.0,
-0.0,
--40.1
-],
-[
-0.0,
-0.0,
-1.0,
-133.5
-]
-],
-[
-[
-1.0,
-0.0,
-0.0,
-2.3999999999999986
-],
-[
-0.0,
-1.0,
-0.0,
--4.899999999999999
-],
-[
-0.0,
-0.0,
-1.0,
-133.5
-]
-],
-[
-[
-1.0,
-0.0,
-0.0,
-2.3999999999999986
-],
-[
-0.0,
-1.0,
-0.0,
--40.1
-],
-[
-0.0,
-0.0,
-1.0,
-133.5
-]
-]
-]
-],
-[
-"SB Washer M3",
-"SB Washer M3 (×4) - window",
-[
-[
-[
-1.0,
-0.0,
-0.0,
-37.6
-],
-[
-0.0,
-1.0,
-0.0,
--4.899999999999999
-],
-[
-0.0,
-0.0,
-1.0,
-133.0
-]
-],
-[
-[
-1.0,
-0.0,
-0.0,
-37.6
-],
-[
-0.0,
-1.0,
-0.0,
--40.1
-],
-[
-0.0,
-0.0,
-1.0,
-133.0
-]
-],
-[
-[
-1.0,
-0.0,
-0.0,
-2.3999999999999986
-],
-[
-0.0,
-1.0,
-0.0,
--4.899999999999999
-],
-[
-0.0,
-0.0,
-1.0,
-133.0
-]
-],
-[
-[
-1.0,
-0.0,
-0.0,
-2.3999999999999986
-],
-[
-0.0,
-1.0,
-0.0,
--40.1
-],
-[
-0.0,
-0.0,
-1.0,
-133.0
-]
-]
-]
-],
 [
 "SB Screw M4x10",
 "SB Screw M4x10 (×2) - handle",

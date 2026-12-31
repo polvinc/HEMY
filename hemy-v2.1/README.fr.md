@@ -21,9 +21,9 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 - **Une électronique simple :** une petite carte du commerce, à 26 EUR environ, la même que dans la Polar Base. Pas de GPS : votre téléphone ou votre ordinateur donne l'heure et le lieu.
 - **Elle vise le pôle à votre place,** avec la [Polar Base](#la-polar-base).
 
-<img src="pictures/overview.jpg" width="900" alt="La monture fermée, avec dix numéros">
+<img src="pictures/overview.jpg" width="900" alt="La monture fermée, avec neuf numéros">
 
-**1** platine, la pince qui tient le télescope, et ses deux molettes · **2** prises 12 V et USB-C · **3** poignée · **4** fenêtre, sans rien dessous désormais · **5** porte · **6** plaque arrière avec le bouton-poussoir · **7** antenne Wi-Fi · **8** contrepoids (en option) · **9** prise du 12 V, type XT60 · **10** prise de la Polar Base
+**1** platine, la pince qui tient le télescope, et ses deux molettes · **2** prises 12 V et USB-C · **3** poignée · **4** porte · **5** plaque arrière avec le bouton-poussoir · **6** antenne Wi-Fi · **7** contrepoids (en option) · **8** prise du 12 V, type XT60 · **9** prise de la Polar Base
 
 ## Ses atouts
 
@@ -52,7 +52,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 | Alimentation | 12 V : **de 11 à 15 V seulement.** 10 A ou plus ; 12 A si la platine donne 7,5 A (calculé) |
 | Courant à la platine | 5 A en tout au début, 7,5 A au plus après l'[essai d'une heure](use.fr.md#lessai-dune-heure) |
 | Contrepoids, pour les tubes lourds | 5 kg au plus, barre de 20 mm |
-| Prix des pièces, lu du 29 au 31 décembre 2026, hors port et taxes | environ 1220 EUR pour la monture, environ 420 EUR de plus pour la Polar Base avec ses moteurs ; [moins cher par deux ou par cinq](buy.fr.md#une-deux-ou-cinq-montures) |
+| Prix des pièces, lu du 29 au 31 décembre 2026, hors port et taxes | environ 1200 EUR pour la monture, environ 420 EUR de plus pour la Polar Base avec ses moteurs ; [moins cher par deux ou par cinq](buy.fr.md#une-deux-ou-cinq-montures) |
 
 Les réducteurs fléchissent plus que le bâti. Ce mouvement est lent et le guidage le corrige.
 

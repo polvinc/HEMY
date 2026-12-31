@@ -13,14 +13,14 @@
 | 2 | [DigiKey](#2-digikey) | push button, memory board, Wi-Fi antenna, wires | 9 | 61 EUR before VAT |
 | 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | four small boards, plugs, fuses | 4 + 48 | 71 EUR the boards, 45 to assemble two of them (calculated), 48 at LCSC, all before VAT |
 | 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, threadlocker | 20 | 32 EUR |
-| 5 | [123roulement](#5-123roulement) | bearings, seals | 5 | 17 EUR |
-| 3 again, **last** | JLC once more: [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 12 + 16 | 462 EUR + 28 EUR before VAT |
+| 5 | [123roulement](#5-123roulement) | bearings, seals | 4 | 16 EUR |
+| 3 again, **last** | JLC once more: [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 11 + 16 | 446 EUR + 28 EUR before VAT |
 | + | A [DIY shop](#a-shop-near-you) | silicone, sealant, a few offcuts | 16 | no price |
 
-**In all, about 1220 EUR for one mount,** 1 USD counted as 0.94 EUR. For two or five mounts, each one costs less: [see the table](#one-two-or-five-mounts). Not included:
+**In all, about 1200 EUR for one mount,** 1 USD counted as 0.94 EUR. For two or five mounts, each one costs less: [see the table](#one-two-or-five-mounts). Not included:
 
 - shipping, and a [counterweight](#options);
-- the VAT of DigiKey, LCSC and JLC: about 145 EUR (calculated);
+- the VAT of DigiKey, LCSC and JLC: about 140 EUR (calculated);
 - customs duty. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods in a parcel up to 150 EUR. Above, ordinary duties plus 2 EUR for each kind;
 - the 3 USD that [LCSC adds](https://www.lcsc.com/help-center/faq/handling-fee) to an order under 15 USD of goods;
 - the lines without a price.
@@ -37,16 +37,16 @@ Price of **one** mount, in EUR, before VAT and shipping:
 
 | | One mount | Two, each | Five, each |
 |---|---|---|---|
-| Metal | 462 | 406 | 354 |
+| Metal | 446 | 393 | 342 |
 | Reducers, motors, brake, belts | 382 | 371 | 367 |
-| Screws, bearings, seals | 49 | 44 | 43 |
+| Screws, bearings, seals | 48 | 43 | 42 |
 | Prints, handle | 34 | 31 | 32 |
-| **Mechanics** | **927** | **852** | **796** |
+| **Mechanics** | **910** | **838** | **783** |
 | Electronics | 295 | 201 | ~150 |
-| **In all** | **1222** | **1053** | **~950** |
+| **In all** | **1205** | **1039** | **~930** |
 
 - Five boards, two of them assembled, are the smallest order: they serve two mounts for the price of one. For five mounts, the assembly of five boards is estimated.
-- Metal: read at JLCCNC for eight of the twelve models. SB-05, SB-11, A07 and A10 are calculated for two and five mounts, with the discount that the other parts get.
+- Metal: read at JLCCNC for seven of the eleven models. SB-05, SB-11, A07 and A10 are calculated for two and five mounts, with the discount that the other parts get.
 - The [Polar Base](../polar-base/buy.md#one-two-or-five-bases) with its motors: 423, 369 and 337 EUR each.
 - **Never built yet:** make one mount first, and order for a group once it works.
 
@@ -286,7 +286,7 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 | S14 | 21 | 16 | Button head M3x30 | `TBHC03/030A2`, ISO 7380 | 0.054 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/030A2) |
 | S15 | 4 | 4 | Button head M3x35: brake 2, motor supports 2 | `TBHC03/035A2`, ISO 7380 | 0.469 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/035A2) |
 | S13 | 4 | 4 | Button head M3x16 | `TBHC03/016A2`, ISO 7380 | 0.236 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/016A2) |
-| S11 | 30 | 23 | Button head M3x10: motors 6, brake 6, window 4, saddle cap 3, cradle 2, inlets 2 | `TBHC03/010A2`, ISO 7380 | 0.045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
+| S11 | 21 | 19 | Button head M3x10: motors 6, brake 6, saddle cap 3, cradle 2, inlets 2 | `TBHC03/010A2`, ISO 7380 | 0.045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
 | - | 21 | 2 | Button head M3x8: Wi-Fi bracket | `TBHC03/008A2`, ISO 7380 | 0.044 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
 | S17 | 21 | 8 | Button head M3x6: ERB board 3, power board 2, flange ring 3 | `TBHC03/006A2`, ISO 7380 | 0.040 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2) |
 | - | 60 | 46 | Countersunk M3x8, Torx T10: doors 32, covers 8, cable tube 6 | `TFX03/008A2`, ISO 14581 | 0.024 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2) |
@@ -295,7 +295,7 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 | - | 4 | 4 | Socket head M2x5 | `TCHC02/005A2EF`, DIN 912 | 0.287 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) |
 | S10 | 21 | 18 | Thin nut M3: reducers 16, power board 2 | `ECRHM03A2`, DIN 439 | 0.028 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2) |
 | S09 | 21 | 9 | Nut M2 | `ECRHU02A2`, DIN 934 | 0.030 EUR | [page](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) |
-| S02 | 40 | 24 | Washer M3, 7 × 0.5 | `RON03.2/007/0.5A2`, DIN 125A | 0.007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
+| S02 | 40 | 20 | Washer M3, 7 × 0.5 | `RON03.2/007/0.5A2`, DIN 125A | 0.007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
 | S03 | 21 | 2 | Washer M5, 9 × 1: brake shaft. Four more for the option Vixen plate | `RON05.3/09/01A2`, DIN 433 | 0.012 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2) |
 | S22 | 21 | 3 | Washer M6, 12 mm: knobs 2, Wi-Fi socket 1 | `RONZ06A2`, NFE 25513 | 0.018 EUR | [page](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2) |
 | - | 1 | 1 | Threadlocker Loctite 243, 5 ml | `LOC243/5ML` | 9.93 EUR | [page](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML) |
@@ -324,16 +324,15 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 | C05 | 2 | 2 | Ball bearing 5 × 16 × 5, brake | 625-ZZ | 1.60 EUR | [625-ZZ](https://www.123roulement.com/roulements-625-ZZ) |
 | - | 2 | 2 | V-ring for a shaft of 80: one per axis | VA80-NBR | 4.18 EUR | [VA80-NBR](https://www.123roulement.com/joint-etancheite/joint/v-ring/va80-nbr) |
 | - | 2 | 2 | O-ring 135 × 2: one per door | OR-135X2-NBR70 | 1.48 EUR | [OR-135X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-135x2-nbr70) |
-| - | 1 | 1 | O-ring 38 × 2: window | OR-38X2-NBR70 | 1.02 EUR | [OR-38X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70) |
 | - | 1 | 1 | O-ring 6 × 1: Wi-Fi socket | OR-6X1-NBR70 | 1.02 EUR | [OR-6X1-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-6x1-nbr70) |
 
 ## 6. JLCCNC and JLC3DP, last
 
 One account, one cart. Send the files, not the zip, ten at a time.
 
-### Metal, and the window
+### Metal
 
-**12 models, 17 pieces:** [HEMY-v2.1_1-machining.zip](downloads/HEMY-v2.1_1-machining.zip?raw=true), STEP files and drawings.
+**11 models, 16 pieces:** [HEMY-v2.1_1-machining.zip](downloads/HEMY-v2.1_1-machining.zip?raw=true), STEP files and drawings.
 
 > [!WARNING]
 > **SB-10 holds the telescope: 7075-T6 only, never 6061.** JLCCNC selects `Aluminum 6061` by default.
@@ -352,11 +351,10 @@ One account, one cart. Send the files, not the zip, ten at a time.
 | A08 | **2** | Motor support | 6061-T6 | blasted, anodised red | 59 x 58 x 5 | 16.59 | [STEP](../hemy-v2.0/step/A08%20Motor%20support.step?raw=true) |
 | A10 | **2** | Saddle clamp | 6061-T6 | blasted, anodised red | 34 x 23 x 23 | 20.53 | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
 | A12 | **2** | Main pulley 70 teeth | 6061-T6 | blasted, anodised red | 44 x 44 x 9 | 21.40 | [STEP](../hemy-v2.0/step/A12%20Main%20pulley%2070%20teeth.step?raw=true) |
-| SB-09 | 1 | Window, closes the opening of the top plate | Black POM, or polycarbonate | as machined | 46 x 46 x 4 | 16.01 | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
 
 **A12 stays in aluminium: never print it.** These two pulleys drive the reducers. A printed one may turn less true, and the telescope would follow the stars less well. The aluminium one proved itself on v2.0: over 27 hours of guiding, no error from its teeth can be seen in the logs.
 
-Prices before VAT, for one mount, with **`Economic: 11 days`**: choose it on the page, `Standard: 6 days` costs 10 % more. SB-01 to SB-04, SB-09, SB-10, A08 and A12 read on 31 December 2026, the others on 30 December. SB-09 is in black POM: polycarbonate costs 3 EUR more.
+Prices before VAT, for one mount, with **`Economic: 11 days`**: choose it on the page, `Standard: 6 days` costs 10 % more. SB-01 to SB-04, SB-10, A08 and A12 read on 31 December 2026, the others on 30 December. SB-03 and SB-04 were read just before their last change: SB-03 has fewer holes and two pockets in place of three, SB-04 a pocket 1.5 mm longer.
 
 At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more than the drawing. Tolerance: ISO 2768 medium.
 
@@ -367,7 +365,6 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | SB-10 | **7075** | **Yes,** add the drawing | the same, dark gray |
 | SB-05 | 6061 | No, but add the drawing | the same, natural |
 | A07, A08, A10, A12 | 6061 | No | the same, red. As machined works too |
-| SB-09 | black POM, or polycarbonate | No | none |
 
 - **Dark gray comes out light.** The author and [one builder](https://github.com/polvinc/HEMY/discussions/39) received a light gray from JLC. Our pictures show it darker. You want it dark? Choose black for SB-01, SB-02, SB-03, SB-10 and SB-11, and write `black` in place of `dark gray` in their remarks.
 - **Plain anodising, never *Hardcoat*:** its layer is thicker, and some parts slide with only 0.1 mm of play.
@@ -380,7 +377,7 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 |---|---|
 | SB-01 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.2 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-02 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. After the finish: seat 80.2 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
-| SB-03 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Round groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
+| SB-03 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-04 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised red, matte. No masking. Blind threads must not come through: the part must stay watertight. 109 between the rebates, width 104: +-0.05. Machine the rebates with those of SB-02: equal within 0.03, corners R0.5 at most. Edges K sharp, see PDF. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-05 | Whole part bead blasted, then anodised natural, matte. No masking. QUANTITY 2, identical. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Inside face flat within 0.1 after the finish: blast the two faces alike. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-10 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. 7075-T6 ONLY, not 6061. AFTER the finish: bore 45.1 +0.05/0 and two bores 23.1 +0.05/0, other parts slide there. End pocket E of these two bores, with its two flats: see PDF. Collar 79 +-0.1. No burr: cables pass there. Places thinner than 1.5 are wanted: we accept the blasting there. |
@@ -389,7 +386,6 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | A08 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm. No thread. Bead blasted, then anodised, red. Break sharp edges, no burrs. |
 | A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. The round body of 23.0 mm slides in a bore of 23.1 mm: never larger. Bead blasted, then anodised, red. Break sharp edges, no burrs. |
 | A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Bore and teeth in one clamping if you can: the teeth must turn true with the bore. Break sharp edges, no burrs. |
-| SB-09 | Plastic. Black POM, or polycarbonate with UV protection. Four plain holes of 3.4 mm, no thread. As machined. Both large faces flat and smooth: a rubber ring seals there. |
 
 </details>
 
@@ -406,7 +402,7 @@ At [jlc3dp.com](https://jlc3dp.com/), choose **SLS, nylon `3201PA-F`,** no finis
 | Ref | Qty | Part | Material | Size, mm | Note | Price each, EUR | Files |
 |---|---|---|---|---|---|---|---|
 | SB-13 | 1 | Inlet housing | SLS PA12 | 58.1 x 61.3 x 16.7 |  | 3.42 | [STEP](step/SB-13%20Inlet%20housing.step?raw=true), [STL](stl/SB-13%20Inlet%20housing.stl?raw=true) |
-| SB-17 | 1 | Fuse board cradle | SLS PA12 | 66 x 42.2 x 24.9 |  | 1.58 | [STEP](step/SB-17%20Fuse%20board%20cradle.step?raw=true), [STL](stl/SB-17%20Fuse%20board%20cradle.stl?raw=true) |
+| SB-17 | 1 | Fuse board cradle | SLS PA12 | 66 x 42.2 x 21 |  | 1.58 | [STEP](step/SB-17%20Fuse%20board%20cradle.step?raw=true), [STL](stl/SB-17%20Fuse%20board%20cradle.stl?raw=true) |
 | SB-18 | 1 | DEC cable tube | SLS PA12 | 61.8 x 53.2 x 69.4 | never with filament | 2.52 | [STEP](step/SB-18%20DEC%20cable%20tube.step?raw=true), [STL](stl/SB-18%20DEC%20cable%20tube.stl?raw=true) |
 | SB-19 | **2** | V-ring cover | SLS PA12 | 102 x 102 x 7.5 |  | 1.59 | [STEP](step/SB-19%20V-ring%20cover.step?raw=true), [STL](stl/SB-19%20V-ring%20cover.stl?raw=true) |
 | SB-21 | 1 | Saddle drawer | SLS PA12 | 72.4 x 24.8 x 22.8 |  | 1.88 | [STEP](step/SB-21%20Saddle%20drawer.step?raw=true), [STL](stl/SB-21%20Saddle%20drawer.stl?raw=true) |

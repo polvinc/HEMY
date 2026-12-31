@@ -38,7 +38,7 @@ SB28 = 20.54      # the counterweight support, one piece, 6061
 OTHERS = [("SD-02 Stop plate, one of two", 10.87), ("PL-B01 Tripod plate", 42.76), ("PL-B02 Azimuth plate", 21.59), ("PL-B03 Cheek, one of two", 20.63), ("PL-B04 Tilt plate", 32.96), ("PL-B05 Yoke", 24.54), ("PL-B06 Altitude bar", 12.95)]      # read on the same day, the same way: other metal parts of v2.1 and of its base
 MORE = {"SB-01": "After the finish: seat 80.2 +0.1/0. Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-03: equal within 0.03. Edges K sharp, see PDF.",
     "SB-02": "After the finish: seat 80.2 +0.1/0. 109 between the rebates, width 104, thickness 10: +-0.05. Machine the rebates with those of SB-04: equal within 0.03. Corners of the rebates R0.5 at most. Edges K sharp, see PDF.",
-    "SB-03": "Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Round groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Edges K sharp, see PDF.",
+    "SB-03": "Length 111, width 104, thickness 10: +-0.05. Machine the two ends with those of SB-01: equal within 0.03. Edges K sharp, see PDF.",
     "SB-04": "Blind threads must not come through: the part must stay watertight. 109 between the rebates, width 104: +-0.05. Machine the rebates with those of SB-02: equal within 0.03, corners R0.5 at most. Edges K sharp, see PDF.",
     "SB-05": "QUANTITY 2, identical. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Inside face flat within 0.1 after the finish: blast the two faces alike.",
     "SB-10": "7075-T6 ONLY, not 6061. AFTER the finish: bore 45.1 +0.05/0 and two bores 23.1 +0.05/0, other parts slide there. End pocket E of these two bores, with its two flats: see PDF. Collar 79 +-0.1. No burr: cables pass there.",
@@ -146,7 +146,7 @@ One thread M12 x 1.75, 6H, through: a plain hole of 10.2 in the STEP file. The f
 {md(HP, P)}
 Prices: JLC3DP, nylon 3201PA-F, grayish black, no finish. It gave no "Printing risk" for SB-17, SB-30, HM-01 and HM-02 in their present shape. This nylon is not the MJF nylon (PA12-HP) that the Homing kit asks for: before the flags are glued, check with the LED of the sensor board that they stop the light. If not, aluminium tape on one face of the half disc.
 
-Not in this list: the window SB-09 (cut from a sheet of plastic), and the prints of the mount v2.0 that stay in use. Colour of the prints: not decided.
+Not in this list: the prints of the mount v2.0 that stay in use. Colour of the prints: not decided.
 """); print("written", out, "faults:", bad); return bad
 def write(f, H, R): w = csv.writer(open(f, "w", newline="", encoding="utf-8")); w.writerow(H); w.writerows(R)
 

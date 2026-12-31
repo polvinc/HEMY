@@ -12,8 +12,8 @@ from sheet import View, Sheet, g, iso, pdf
 sheet._X.update({"³": 333, "µ": 556}); box = sheet.M.box
 DATE, REV = "2026-12-28", "HEMY v2.1, second issue"
 NEWER = {"SB-11": ("2026-12-31", "HEMY v2.1, third issue"), **{c: ("2026-12-31", "HEMY v2.1, fourth issue") for c in ("SB-01", "SB-02", "SB-03", "SB-04", "SB-10")}}
-# Third issue of 2026-12-30: SB-01, SB-02, seat 80.2 in place of 80.5; SB-03, SB-04, SB-10, easier to machine at home. 2026-12-31, fewer kinds of screws: threads of the covers, of the GPS window and of the plate PW-02 deeper, for longer screws; no more M6 drains in SB-01; the counterbores of SB-11 5 deeper, for the M3x25 of the saddle
-# SB-04 on 2026-12-31: board FYSETC ERB V2.0, three posts in new places, pocket 1.5 longer, the two threads B 1.5 nearer to the edge
+# Third issue of 2026-12-30: SB-01, SB-02, seat 80.2 in place of 80.5; SB-03, SB-04, SB-10, easier to machine at home. 2026-12-31, fewer kinds of screws: threads of the covers and of the plate PW-02 deeper, for longer screws; no more M6 drains in SB-01; the counterbores of SB-11 5 deeper, for the M3x25 of the saddle
+# SB-04 on 2026-12-31: board FYSETC ERB V2.0, three posts in new places, pocket 1.5 longer, the two threads B 1.5 nearer to the edge. SB-03 on the same day: no window for a GPS antenna any more, so no opening, no groove, six threads less, and two pockets in place of three
 PARTS = ["SB-01", "SB-02", "SB-03", "SB-04", "SB-05", "SB-10", "SB-11"]
 MAT = {c: "7075-T6" if c == "SB-10" else "6061-T6" for c in PARTS}; RHO = {"6061-T6": 2.70, "7075-T6": 2.81}
 COLOUR = {**{c: "dark gray" for c in PARTS}, "SB-04": "red", "SB-05": "natural"}; QTY = {c: 2 if c == "SB-05" else 1 for c in PARTS}
@@ -29,8 +29,8 @@ ROWS = {
  "SB-02": [("A", 9, "X", [(3.2, -54, -50)], None, None, "Ø3.2 +0.1/0", "seat"), ("B", 1, "X", [(2.5, -54, -50)], True, None, None, "seat"),
     ("C", 7, "X", [(7.4, -54, -51.1), (4.3, -51.1, -49)], None, None, HEADS, "OUTSIDE face"), ("D", 8, "Y", [(2.5, 44, 52)], True, 6, None, SIDES), ("E", 4, "X", [(2.5, -54, -46)], True, 6.5, None, "OUTSIDE face")],
  "SB-03": [("A", 3, "X", [(3.3, -49, -37)], True, 10, None, "end X 0"), ("B", 3, "X", [(3.3, 50, 62)], True, 10, None, "end X 111"), ("C", 8, "Y", [(2.5, 45, 52)], True, 5.5, None, SIDES),
-    ("D", 4, "Z", [(2.5, 121, 129)], True, 6.5, None, "OUTSIDE face"), ("E", 2, "Z", [(2.5, 121, 125.4)], True, 3.2, None, "inside, floor of the seat 2 deep"), ("F", 2, "Z", [(2.5, 119, 126)], True, 5, None, "inside face"),
-    ("G", 2, "Z", [(11.0, 119, 124.5), (4.5, 124.5, 129)], None, None, "Ø4.5 through, counterbore Ø11 × 5.5 from inside", "inside face")],
+    ("D", 2, "Z", [(2.5, 119, 126)], True, 5, None, "inside face"),
+    ("E", 2, "Z", [(11.0, 119, 124.5), (4.5, 124.5, 129)], None, None, "Ø4.5 through, counterbore Ø11 × 5.5 from inside", "inside face")],
  "SB-04": [("A", 3, "X", [(2.5, 59, 64.7)], True, 4.5, None, "inside, three posts"), ("B", 2, "X", [(2.5, 55, 61.5)], True, 4.5, None, "inside face"),
     ("C", 6, "X", [(4.3, 62, 64.1), (7.4, 64.1, 67)], None, None, HEADS, "OUTSIDE face"), ("D", 8, "Y", [(2.5, 44, 52)], True, 6, None, SIDES), ("E", 4, "X", [(5.0, 58, 67)], True, 7, None, "OUTSIDE face"),
     ("F", 1, "X", [(16.2, 64, 67)], None, None, "Ø16.2 +0.1/0", "OUTSIDE face"), ("G", 1, "X", [(6.5, 64, 65.7)], None, None, "Ø6.5 through, countersink 90° to Ø9.1 from outside", "OUTSIDE face"), ("H", 1, "X", [(10.5, 55, 67)], True, None, None, "OUTSIDE face")],
@@ -39,7 +39,7 @@ ROWS = {
     ("H5", 2, "Z", [(2.5, 0, 3)], True, None, None, "pocket floor Z 3"), ("H6", 3, "Z", [(2.5, 2, 7.5)], True, 4, None, "ledge Z 7.5"), ("H7", 1, "Z", [(4.2, 0, 30.2)], None, None, "Ø4.2, NO THREAD, both edges broken 0.5", "top")],
  "SB-11": [("H1", 12, "Z", [(3.4, 0, 7.8), (6.5, 7.8, 22)], None, None, "Ø3.4 +0.1/0 through, counterbore Ø6.5, floor at Z 7.8 ±0.1", "foot side"), ("H2", 8, "Z", [(4.2, 14, 22)], True, 6.5, None, "foot side"),
     ("H3", 3, "Z", [(5.0, 11.5, 22)], True, 8.5, None, "foot side"), ("H4", 1, "Z", [(5.0, 14.2, 22)], True, 6.5, None, "foot side"), ("H5", 6, "Z", [(2.5, 11.5, 20)], True, 6.5, None, "REDUCER side, recess")]}
-SKIP = {"SB-01": 1, "SB-02": 1, "SB-03": 1, "SB-04": 0, "SB-05": 0, "SB-10": 1, "SB-11": 1}    # round shapes that are not in the table: bores and seats, they have their own dimensions
+SKIP = {"SB-01": 1, "SB-02": 1, "SB-03": 0, "SB-04": 0, "SB-05": 0, "SB-10": 1, "SB-11": 1}    # round shapes that are not in the table: bores and seats, they have their own dimensions
 PLAIN = {"SB-10": [(54, -41)]}                                                                    # plain holes with the diameter of a tap drill: no thread circle
 _holes = sheet.holes; NOW = [""]
 def holes(shape, d):
@@ -166,24 +166,23 @@ def detail(sh, s, name, at, k, label, origin, cut, b, label_at):
 
 
 def sb03(s):
-    c, name = "SB-03", "Top plate"; pl = places(c, s); a = page(c, s, name, "1:1", 1, 2); G = (20, -22.5)
+    c, name = "SB-03", "Top plate"; pl = places(c, s); a = page(c, s, name, "1:1", 1, 2)
     t = View(a, s, "bottom", (104, 203), 1, "INSIDE FACE", origin=(0, 0, 119), taps=TAPS, label_at=(98, 282)); o = View(a, s, "top", (285, 203), 1, "OUTSIDE FACE", origin=(0, 0, 119), taps=TAPS, label_at=(291, 282))
     e = View(a, s, "front", (98, 112), 1, "LONG SIDE, BOTH ALIKE (OUTSIDE FACE ABOVE)", origin=(0, 0, 119), taps=TAPS, label_at=(104, 100.5)); w = View(a, s, "west", (98, 76), 1, "END X = 0 (OUTSIDE FACE ABOVE)", origin=(0, 0, 119), taps=TAPS, label_at=(98, 70)); f = View(a, s, "east", (98, 44), 1, "END X = 111 (OUTSIDE FACE ABOVE)", origin=(0, 0, 119), taps=TAPS, label_at=(98, 36))
-    o.dim((-49, 52, 129), (62, 52, 129), "T", 1, tol=" ±0.05"); o.dim((-49, 52, 129), (20, -22.5, 129), "T", 0); t.dim((62, -52, 119), (62, 52, 119), "L", 0, tol=" ±0.05"); o.dim((62, -22.5, 129), (62, 52, 129), "R", 0)
-    marks(t, pl, c, "EFG"); marks(o, pl, c, "D"); marks(e, pl, c, "C", lambda p: p[1] < 0); marks(w, pl, c, "A"); marks(f, pl, c, "B"); o.plane("Y", -22.5, "A", (0, 1, 0), ext=5)
+    o.dim((-49, 52, 129), (62, 52, 129), "T", 1, tol=" ±0.05"); t.dim((62, -52, 119), (62, 52, 119), "L", 0, tol=" ±0.05")
+    marks(t, pl, c, "DE"); marks(e, pl, c, "C", lambda p: p[1] < 0); marks(w, pl, c, "A"); marks(f, pl, c, "B"); o.plane("Y", 9, "A", (0, 1, 0), ext=5)
     e.dim((62, -52, 119), (62, -52, 129), "R", 0, tol=" ±0.05"); e.dim((-26, -52, 125.35), (-49, -52, 129), "L", 0); w.dim((-49, 44, 122.2), (-49, 52, 129), "L", 0); f.dim((62, -44, 122.2), (62, -52, 129), "L", 0)
     for v, x, sg in ((t, 104 + 49, 1), (o, 285 - 49, -1)): a.text(x + sg * 3.5, 235, "X = 0", 2.8, "c", rot=90, bold=True)
     for X, d in ((-44, 7), (57, -7)): e.note((X, -52, 119), (d, -5), "K")
-    x = View(a, s, "front", (285, 112), 1, "SECTION A-A", origin=(0, 0, 119), cut=("Y", -22.5, -1), taps=TAPS, label_at=(291, 104)); a.text(232, 88, SHEET2, 2.6, "l", bold=True)
-    notes = common(c, s, "0.9 between the round groove and the corners of the square opening; 1.2 between the round groove and the nearest C; 1.2 between the threads A and B and the inside face; 1.25 behind the drill point of D; 1.8 between the drill point of E and the round groove") + [
+    x = View(a, s, "front", (285, 112), 1, "SECTION A-A", origin=(0, 0, 119), cut=("Y", 9, -1), taps=TAPS, label_at=(291, 104)); a.text(232, 88, SHEET2, 2.6, "l", bold=True)
+    notes = common(c, s, "1.2 between the threads A and B and the inside face") + [
         "Length 111, width 104 and thickness 10: ±0.05. Machine the two ends in one setting with those of SB-01: the two lengths equal within 0.03, ends square to the large faces and to the long sides within 0.03. The chamfer 0.4 × 45° on the inside edge of both ends is needed: it clears the corner of the rebates.",
-        "Round groove for an O-ring: Ø38.3 inside, Ø43.7 outside, width 2.7 +0.1/0, depth 1.5 +0.05/0. No burr, no scratch.",
-        "Three pockets inside, 4 deep, smallest corner R5.5: an end mill of 10 does all three; square opening 27 × 27 with corners R2 at most, seat 46 × 13, 2 deep: shapes in the STEP file.", KEND,
+        "Two pockets inside, 4 deep, corners R8: an end mill of 12 does both. Their shape is in the STEP file. The OUTSIDE face is flat, with two holes only.", KEND,
         "Ra 3.2 or better everywhere, blasting included. Other sizes: ISO 2768-m. Zero of the table: the end marked X = 0 and the middle of the width (Y). On the ends and on the long sides the second figure is counted from the OUTSIDE face. In the STEP file the zero is at X -49, Y 0, and the outside face at Z 129."]
     z = page(c, s, name, "1:1", 2, 2, notes); P = lambda p: (p[0] + 49, p[1]); W = lambda p: (p[1], 129 - p[2])
-    z.table(20, 284, "HOLES", HEAD, rows(c, pl, dict(A=W, B=W, C=lambda p: (p[0] + 49, 129 - p[2]), D=P, E=P, F=P, G=P)), h=2.2, pitch=5.4); z.write_notes(20, 230, 205, h=2.5, pitch=4.5)
-    y = View(z, s, "front", (308, 168), 1.5, "SECTION A-A (1.5:1), OUTSIDE FACE ABOVE", origin=(0, 0, 119), cut=("Y", -22.5, -1), taps=TAPS, label_at=(318, 150), thin=.01)
-    y.dim((20 - 21.85, -22.5, 129), (20 + 21.85, -22.5, 129), "T", 1, pre="Ø"); y.dim((20 - 19.15, -22.5, 129), (20 + 19.15, -22.5, 129), "T", 0, pre="Ø")
+    z.table(20, 284, "HOLES", HEAD, rows(c, pl, dict(A=W, B=W, C=lambda p: (p[0] + 49, 129 - p[2]), D=P, E=P)), h=2.2, pitch=5.4); z.write_notes(20, 230, 205, h=2.5, pitch=4.5)
+    y = View(z, s, "front", (308, 168), 1.5, "SECTION A-A (1.5:1), OUTSIDE FACE ABOVE", origin=(0, 0, 119), cut=("Y", 9, -1), taps=TAPS, label_at=(318, 150), thin=.01)
+    y.dim((-33, 9, 123), (-49, 9, 119), "L", 0)
     iso(z, s, (285, 105), .5, (-.7, -1.2, 1.1), "OUTSIDE"); iso(z, s, (365, 105), .5, (-.7, -1.2, -1.1), "INSIDE"); return [a, z]
 
 

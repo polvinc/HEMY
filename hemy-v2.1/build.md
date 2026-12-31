@@ -386,9 +386,9 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 > [!WARNING]
 > A home sensor never goes into `SERVO`: 5 V would destroy it.
 
-### 14. Top plate: handle and window
+### 14. Top plate: handle
 
-<img src="build/14.jpg" width="760" alt="Step 14: Top plate: handle and window">
+<img src="build/14.jpg" width="760" alt="Step 14: Top plate: handle">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -397,18 +397,13 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | **3** | Sealing washer M4 |  | 2 |
 | **4** | Low head screw M4x10 |  | 2 |
 | **5** | Insulating sheet |  | 1 |
-| **6** | O-ring 38 x 2 |  | 1 |
-| **7** | Window (named GPS window in the 3D file) | SB-09 | 1 |
-| **8** | Washer M3 | S02 | 4 |
-| **9** | Button head screw M3x10 | S11 | 4 |
 
 1. Handle: two M4x10 from inside, the screws of the ring, a sealing washer under each head.
-2. O-ring in its groove, window on top: four M3x10 with washers, crosswise, until the window touches. It only closes the opening: this mount has no GPS.
-3. Tape the insulating sheet under the plate, above the place of the power board.
+2. Tape the insulating sheet under the plate, above the place of the power board.
 
-*Screws: 2 × M4x10, low head: 1.5 N·m, dry; 4 × M3x10 with washer, window: 0.25 N·m, dry.*
+*Screws: 2 × M4x10, low head: 1.5 N·m, dry.*
 
-*Tools: hex 2, Torx T20.*
+*Tools: Torx T20.*
 
 ### 15. Join both plates, first test of the electronics
 
@@ -856,6 +851,7 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 **Check:** Turn DEC by hand, half a turn one way, then the other. The knobs touch nothing: they pass about 3 mm from the case.
 
 ### 33. Brake test, before the first telescope
+
 
 <img src="pictures/brake-test.svg" width="760" alt="Brake test seen from above: a bar in the saddle, a luggage scale at 0.30 m">
 

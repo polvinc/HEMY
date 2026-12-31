@@ -56,7 +56,7 @@ The Polar Base: at any time. Before a kit, the [rules](rules.md). After it, its 
 
 ## Or go to v2.1
 
-[HEMY v2.1](../hemy-v2.1/README.md) has all this in a closed metal case with seals, about 1.5 times stiffer (calculated). A complete one costs about 1220 EUR, before shipping and part of the tax. Your v2.0 already holds about half of that.
+[HEMY v2.1](../hemy-v2.1/README.md) has all this in a closed metal case with seals, about 1.5 times stiffer (calculated). A complete one costs about 1200 EUR, before shipping and part of the tax. Your v2.0 already holds about half of that.
 
 | You use again | You buy or make |
 |---|---|

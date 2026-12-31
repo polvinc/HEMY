@@ -14,6 +14,9 @@ def studio(w,h,bg=None,sky=.55):
     except Exception as x: print('no GPU',x)
     sc.view_settings.view_transform='Khronos PBR Neutral'; w_=bpy.data.worlds.new('w'); sc.world=w_; w_.use_nodes=True; b=w_.node_tree.nodes['Background']; b.inputs[0].default_value=(1,1,1,1); b.inputs[1].default_value=sky
     o=bpy.data.objects.new('ROOT',None); sc.collection.objects.link(o); o.scale=(U,U,U); return o
+def ground(z):
+    """a floor that only shows the shadows, at the height z in mm"""
+    bpy.ops.mesh.primitive_plane_add(size=80,location=(0,0,z*U)); o=bpy.context.object; o.name='ground'; o.is_shadow_catcher=True
 def mat(name,col,metal=0.,rough=.5,*_):
     if name in bpy.data.materials: return bpy.data.materials[name]
     m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*lin(col),1); b.inputs['Metallic'].default_value=metal; b.inputs['Roughness'].default_value=rough; return m

@@ -16,10 +16,9 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **A12** | Large pulley, 70 teeth | <img src="pictures/parts/A12.png" width="90" alt="Large pulley, 70 teeth"> | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | **SB-01** | RA plate | <img src="pictures/parts/SB-01.png" width="90" alt="RA plate"> | [3](#3-ra-drive-the-axis-that-follows-the-sky), [6](#6-the-body-four-plates-and-two-doors) |
 | **SB-02** | DEC plate | <img src="pictures/parts/SB-02.png" width="90" alt="DEC plate"> | [5](#5-dec-drive), [6](#6-the-body-four-plates-and-two-doors) |
-| **SB-03** | Top plate | <img src="pictures/parts/SB-03.png" width="90" alt="Top plate"> | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle-and-window) |
+| **SB-03** | Top plate | <img src="pictures/parts/SB-03.png" width="90" alt="Top plate"> | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle) |
 | **SB-04** | Rear plate | <img src="pictures/parts/SB-04.png" width="90" alt="Rear plate"> | [6](#6-the-body-four-plates-and-two-doors), [8](#8-rear-plate-and-electronics) |
 | **SB-05** | Door | <img src="pictures/parts/SB-05.png" width="90" alt="Door"> | [6](#6-the-body-four-plates-and-two-doors) |
-| **SB-09** | Window, plastic | <img src="pictures/parts/SB-09.png" width="90" alt="Window, plastic"> | [7](#7-top-plate-handle-and-window) |
 | **SB-10** | Saddle | <img src="pictures/parts/SB-10.png" width="90" alt="Saddle"> | [10](#10-saddle-its-drawer-and-its-sockets) |
 | **SB-11** | Flange | <img src="pictures/parts/SB-11.png" width="90" alt="Flange"> | [1](#1-flange-at-the-foot-of-the-mount) |
 | **SB-28** | Counterweight support | <img src="pictures/parts/SB-28.png" width="90" alt="Counterweight support"> | [13](#13-counterweight-an-option) |
@@ -42,7 +41,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **SB-30** | Flange ring | <img src="pictures/parts/SB-30.png" width="90" alt="Flange ring"> | [1](#1-flange-at-the-foot-of-the-mount) |
 
 <details>
-<summary><b>Bought parts: 67 numbers</b></summary>
+<summary><b>Bought parts: 66 numbers</b></summary>
 
 | Number | Part | View |
 |---|---|---|
@@ -73,29 +72,28 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | GX12 plug | GX12-4 plug | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | GX12 socket | GX12-4 socket | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | HM-sensor | Sensor board | [12](#12-home-sensors-the-mount-finds-its-zero) |
-| Handle | Handle | [7](#7-top-plate-handle-and-window) |
+| Handle | Handle | [7](#7-top-plate-handle) |
 | INPUT | MR30 connector | [9](#9-power-board) |
 | Insulating sheet | Insulating sheet | [9](#9-power-board) |
 | M2×5 | Screw M2 × 5 | [12](#12-home-sensors-the-mount-finds-its-zero) |
 | M3×8 | Screw M3 × 8 | [1](#1-flange-at-the-foot-of-the-mount), [6](#6-the-body-four-plates-and-two-doors), [8](#8-rear-plate-and-electronics), [10](#10-saddle-its-drawer-and-its-sockets) |
-| M4×10 | Screw M4 × 10 | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle-and-window) |
+| M4×10 | Screw M4 × 10 | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle) |
 | M5×16 | Screw M5 × 16 | [11](#11-clamps-of-the-saddle) |
 | M6×16 | Screw M6 × 16 | [13](#13-counterweight-an-option) |
 | MT3608 | Boost converter | [8](#8-rear-plate-and-electronics) |
 | O-ring 135×2 | O-ring 135 × 2 | [6](#6-the-body-four-plates-and-two-doors) |
-| O-ring 38×2 | O-ring 38 × 2 | [7](#7-top-plate-handle-and-window) |
 | O-ring 6×1 | O-ring 6 × 1 | [8](#8-rear-plate-and-electronics) |
 | PCB02 | Wi-Fi module | [8](#8-rear-plate-and-electronics) |
 | Power board | Power board | [9](#9-power-board) |
 | Push button | Push button PVA6L | [8](#8-rear-plate-and-electronics) |
-| S02 | Washer M3 | [1](#1-flange-at-the-foot-of-the-mount), [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive), [7](#7-top-plate-handle-and-window), [9](#9-power-board) |
+| S02 | Washer M3 | [1](#1-flange-at-the-foot-of-the-mount), [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive), [9](#9-power-board) |
 | S03 | Washer M5 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | S04 | Socket screw M2 × 10 | [4](#4-brake-holds-the-telescope-when-the-power-is-off), [10](#10-saddle-its-drawer-and-its-sockets), [12](#12-home-sensors-the-mount-finds-its-zero) |
 | S06 | Socket screw M3 × 25, class 12.9 | [1](#1-flange-at-the-foot-of-the-mount), [10](#10-saddle-its-drawer-and-its-sockets) |
 | S07 | Set screw M3 × 3, cone point | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S09 | Nut M2 | [4](#4-brake-holds-the-telescope-when-the-power-is-off), [10](#10-saddle-its-drawer-and-its-sockets) |
 | S10 | Thin nut M3 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive), [9](#9-power-board) |
-| S11 | Button screw M3 × 10 | [2](#2-sockets-under-the-flange-12-v-and-polar-base), [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive), [7](#7-top-plate-handle-and-window), [9](#9-power-board), [10](#10-saddle-its-drawer-and-its-sockets) |
+| S11 | Button screw M3 × 10 | [2](#2-sockets-under-the-flange-12-v-and-polar-base), [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive), [9](#9-power-board), [10](#10-saddle-its-drawer-and-its-sockets) |
 | S13 | Button screw M3 × 16 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S14 | Button screw M3 × 30 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S15 | Button screw M3 × 35 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive) |
@@ -104,7 +102,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | SADDLE | XT30 connector | [9](#9-power-board) |
 | SD-12V | 12 V board of the saddle | [10](#10-saddle-its-drawer-and-its-sockets) |
 | SD-USB | USB-C board of the saddle | [10](#10-saddle-its-drawer-and-its-sockets) |
-| Seal M4 | Sealing washer M4 | [7](#7-top-plate-handle-and-window) |
+| Seal M4 | Sealing washer M4 | [7](#7-top-plate-handle) |
 | Silicone cork | Silicone cork | [1](#1-flange-at-the-foot-of-the-mount), [10](#10-saddle-its-drawer-and-its-sockets) |
 | Silicone ring | Silicone ring | [10](#10-saddle-its-drawer-and-its-sockets) |
 | Strips | Female strips, 2.54 mm | [8](#8-rear-plate-and-electronics) |
@@ -221,16 +219,16 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 |---|---|---|---|
 | **SB-01** | 1 | RA plate | Below: carries the RA reducer |
 | **SB-02** | 1 | DEC plate | In front: carries the DEC reducer |
-| **SB-03** | 1 | Top plate | On top: handle and window |
+| **SB-03** | 1 | Top plate | On top: the handle |
 | **SB-04** | 1 | Rear plate | Behind: electronics, button, antenna |
 | **M4×10** | 13 | Screw M4 × 10 | Low head. Hold the four plates together |
 | **SB-05** | 2 | Door | Left and right, both the same |
 | **O-ring 135×2** | 2 | O-ring 135 × 2 | In the groove of each door |
 | **M3×8** | 32 | Screw M3 × 8 | Countersunk. Sixteen for each door |
 
-## 7. Top plate: handle and window
+## 7. Top plate: handle
 
-<img src="pictures/views/07-top.png" width="675" alt="Top plate: handle and window"> <img src="pictures/views/07-top-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/07-top.png" width="672" alt="Top plate: handle"> <img src="pictures/views/07-top-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
@@ -238,10 +236,6 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **Handle** | 1 | Handle | 96 mm between its screws |
 | **M4×10** | 2 | Screw M4 × 10 | Low head. From below, into the handle |
 | **Seal M4** | 2 | Sealing washer M4 | Steel and rubber washer, inside, under the head of each of these screws |
-| **SB-09** | 1 | Window, plastic | Plastic. Closes the opening, nothing is behind it |
-| **O-ring 38×2** | 1 | O-ring 38 × 2 | Under this window |
-| **S11** | 4 | Button screw M3 × 10 | This window on the plate |
-| **S02** | 4 | Washer M3 | Under these screws |
 
 ## 8. Rear plate and electronics
 

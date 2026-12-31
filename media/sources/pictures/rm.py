@@ -8,10 +8,10 @@ BG=('#F6F8FA','#D5DEE6')
 import json, re, math
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
-HIDE='C18|Vixen'; SEALS=lambda n:True; DOOR=lambda s:(lambda n:not (n.startswith(('SB-05 Door, side '+s,'SB O-ring 135')) and s in n or 'door '+s in n)); GOLD=('brass hero',(.86,.62,.14),.75,.32); WHITE=('window',(.86,.86,.82),0.,.45)
+HIDE='C18|Vixen'; SEALS=lambda n:True; DOOR=lambda s:(lambda n:not (n.startswith(('SB-05 Door, side '+s,'SB O-ring 135')) and s in n or 'door '+s in n)); GOLD=('brass hero',(.86,.62,.14),.75,.32)
 _rig=paint
 def paint(n,s,c):
-    for rx,q in ((r'^SB-(04|28)',REDA),(r'^SB-(01|02|03|10|11) ',GRAYA),(r'^A1[02]',GRAYA),(r'^SB-05',NAT),(r'^SB-09',WHITE),(r'^SB Handle',('handle',(.80,.81,.83),1.,.25)),(r'XT60|XT30|MR30|^C16',GOLD),(r'^(SB|PW|HM|SD)-|^SB GX|^C19|^C20|^CW Counterweight,|^SB Vent',PA),(r'^SB V-ring|O-ring',('rubber',(.03,.03,.035),0.,.7))):
+    for rx,q in ((r'^SB-(04|28)',REDA),(r'^SB-(01|02|03|10|11) ',GRAYA),(r'^A1[02]',GRAYA),(r'^SB-05',NAT),(r'^SB Handle',('handle',(.80,.81,.83),1.,.25)),(r'XT60|XT30|MR30|^C16',GOLD),(r'^(SB|PW|HM|SD)-|^SB GX|^C19|^C20|^CW Counterweight,|^SB Vent',PA),(r'^SB V-ring|O-ring',('rubber',(.03,.03,.035),0.,.7))):
         if re.search(rx,n): return q
     return _rig(n,s,c)
 def mount_(r,sel,move=lambda n:None):
@@ -37,13 +37,13 @@ def mnt(w,h,drop='',cab=True,move=lambda n:None,sky=.75):
     return r
 def overview():
     r=mnt(1300,1250); at=(66,-8,50); az=-60; lamps(at,az); camera(at,az,9,1500,lens=112); ground(-32)
-    shoot('mount~a',dict(saddle=pixel((-73,-50,30)),sockets=pixel((-78,-54,84)),handle=pixel((-10,-5,160)),gps=pixel((25,-5,135)),door=pixel((5,-56,60)),rear=pixel((67,-15,60)),wifi=pixel((85,-34,128)),weight=pixel((262,-50,60)),xt=pixel((95,38,-26)),base=pixel((-38,-12,-24)),bar=pixel((180,-10,60)),button=pixel((70,38,98))))
+    shoot('mount~a',dict(saddle=pixel((-73,-50,30)),sockets=pixel((-78,-54,84)),handle=pixel((-10,-5,160)),door=pixel((5,-56,60)),rear=pixel((67,-15,60)),wifi=pixel((85,-34,128)),weight=pixel((262,-50,60)),xt=pixel((95,38,-26)),base=pixel((-38,-12,-24)),bar=pixel((180,-10,60)),button=pixel((70,38,98))))
     r=mnt(1300,1250); at=(84,-8,50); az=58; lamps(at,az); camera(at,az,8,1500,lens=112); ground(-32)
     shoot('mount~b',dict(saddle=pixel((-73,48,30)),knob=pixel((-73,62,34)),handle=pixel((-10,5,160)),door=pixel((5,56,60)),button=pixel((70,38,98)),xt=pixel((10,42,-24)),base=pixel((-38,-12,-24)),rear=pixel((67,10,30)),wifi=pixel((85,-34,128)),weight=pixel((262,50,60))))
 def inside():
     for nm,s,az in(('py','+Y',75),('my','-Y',-75)):
         r=studio(1300,1250,BG); mount_(r,lambda n:SEALS(n) and DOOR(s)(n) and not re.search(HIDE+'|CW |SB-28|M6x16',n)); cables(r,lambda c:c['moves']!='base' and c['key']!='supply'); at=(0,0,58); lamps(at,az,.9); light('AREA',(0,620 if s=='+Y' else -620,120),260,230,at=at); camera(at,az,8,1400,lens=170)
-        shoot('inside~'+nm,dict(link=pixel((44,30,104)),usb=pixel((30,49,80)),brake=pixel((32,45,50)),ramotor=pixel((25,-45,62)),decmotor=pixel((20,46,95)),rapulley=pixel((0,21,38)),decpulley=pixel((-28,10,72)),fuse1=pixel((0,-49,105)),fuse2=pixel((18,-49,105)),wifi=pixel((52,-42,84)),sensor=pixel((3,20,48)),main=pixel((57,-20,60)),gps=pixel((25,0,118)),c=pixel((0,0,60))))
+        shoot('inside~'+nm,dict(link=pixel((44,30,104)),usb=pixel((30,49,80)),brake=pixel((32,45,50)),ramotor=pixel((25,-45,62)),decmotor=pixel((20,46,95)),rapulley=pixel((0,21,38)),decpulley=pixel((-28,10,72)),fuse1=pixel((0,-49,105)),fuse2=pixel((18,-49,105)),wifi=pixel((52,-42,84)),sensor=pixel((3,20,48)),main=pixel((57,-20,60)),c=pixel((0,0,60))))
 def exploded():
     def mv(n):
         if re.search('SB-05 Door, side \\+Y|O-ring 135 x 2 - door \\+Y',n): return (0,150,0)
@@ -54,7 +54,7 @@ def exploded():
         if re.search('Boost|MOSFET|FRAM|C16',n): return (145,0,0)
         if re.search('SB ERB|S17 .*ERB|SB-25|SB-29|Wi-Fi',n): return (100,0,0)
         if re.search('SB-28|CW |M6x16',n): return (235,0,0)
-        if re.search('SB-03|SB-09|- window|handle|Handle|O-ring 38',n): return (0,0,130)
+        if re.search('SB-03|handle|Handle',n): return (0,0,130)
         if re.search('SB-17|SB Fuse F|Power board|PW Conn|Insulating|fuse board|Thin nut M3 - power|M3x6 - power|cradle',n): return (0,-70,95)
         if re.search('A10|C20|C22|SD-02|stop plates',n): return (-190,0,0)
         if re.search('SB-23|M3x10 - cap',n): return (-250,0,0)

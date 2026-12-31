@@ -21,6 +21,7 @@ Designed, drawn and checked in 3D. Nobody has built one yet.
 - Five online shops in place of nine: [AliExpress, DigiKey, JLC with LCSC, Bricovis, 123roulement](hemy-v2.1/buy.md). DigiKey is not needed for the base alone.
 - The Polar Base has two printed parts less: nuts locked together are the low stop. One rod of 113 mm now does 36.1 to 52.5°.
 - SB-01 has no drain holes any more. **You ordered the metal before this date?** SB-01, SB-02, SB-03, SB-11 and the prints SB-17, SB-22 and SB-23 changed: keep the screws of the older list. SB-04 changed too, for the new board.
+- The top plate SB-03 is closed: without a GPS it needs no window. One plastic part less (SB-09), with its seal, four screws and four washers. Two pockets inside in place of three, and the cradle SB-17 is 4 mm lower.
 
 **30 December: the two large pulleys of v2.1 are the aluminium ones of v2.0 again** (A12), no longer printed. A printed pulley may turn less true, and the error goes into the guiding.
 

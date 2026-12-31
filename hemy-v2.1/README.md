@@ -21,9 +21,9 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 - **Simple electronics:** one small bought board of about 26 EUR, the same as in the Polar Base. No GPS: your phone or your computer gives the time and the place.
 - **It aims at the pole for you,** with the [Polar Base](#the-polar-base).
 
-<img src="pictures/overview.jpg" width="900" alt="The closed mount with ten numbers">
+<img src="pictures/overview.jpg" width="900" alt="The closed mount with nine numbers">
 
-**1** saddle, the clamp that holds the telescope, and its two knobs · **2** sockets, 12 V and USB-C · **3** handle · **4** window, with nothing under it now · **5** door · **6** rear plate with the push button · **7** Wi-Fi antenna · **8** counterweight (option) · **9** plug for the 12 V, type XT60 · **10** plug of the Polar Base
+**1** saddle, the clamp that holds the telescope, and its two knobs · **2** sockets, 12 V and USB-C · **3** handle · **4** door · **5** rear plate with the push button · **6** Wi-Fi antenna · **7** counterweight (option) · **8** plug for the 12 V, type XT60 · **9** plug of the Polar Base
 
 ## Strong points
 
@@ -50,7 +50,7 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 | Supply | 12 V: **11 to 15 V only.** 10 A or more; 12 A if the saddle gives 7.5 A (calculated) |
 | Current at the saddle | 5 A in all at first, 7.5 A at most after the [one-hour test](use.md#the-one-hour-test) |
 | Counterweight, for heavy tubes | 5 kg at most, bar of 20 mm |
-| Price of the parts, read on 29 to 31 December 2026, before shipping and tax | about 1220 EUR for the mount, about 420 EUR more for the Polar Base with its motors; [less for two or five](buy.md#one-two-or-five-mounts) |
+| Price of the parts, read on 29 to 31 December 2026, before shipping and tax | about 1200 EUR for the mount, about 420 EUR more for the Polar Base with its motors; [less for two or five](buy.md#one-two-or-five-mounts) |
 
 The reducers bend more than the frame. This movement is slow and guiding corrects it.
 

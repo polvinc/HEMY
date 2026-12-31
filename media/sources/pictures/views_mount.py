@@ -16,7 +16,7 @@ def ref(n):
         m = re.search(a, n)
         if m: return m.expand(b)
     return n
-MADE = {'SB-01', 'SB-02', 'SB-03', 'SB-04', 'SB-05', 'SB-09', 'SB-10', 'SB-11', 'SB-28', 'A07', 'A08', 'A10', 'A12', 'SD-02'}
+MADE = {'SB-01', 'SB-02', 'SB-03', 'SB-04', 'SB-05', 'SB-10', 'SB-11', 'SB-28', 'A07', 'A08', 'A10', 'A12', 'SD-02'}
 def kind(n):
     r = ref(n) if ' ' in n else n; return 'made' if r in MADE else 'printed' if re.match(r'(SB|PW|HM)-\d\d$', r) else 'bought'
 RA, DEC = (lambda c: c[2] < 45), (lambda c: c[2] >= 45)
@@ -105,22 +105,18 @@ VIEWS = [
   ('SB-01', (0, 0, -70)), ('SB-02', (-85, 0, 0)), ('SB-03', (0, 0, 70)), ('SB-04', (85, 0, 0)), ('M4x10 .*- ring', ring), ('SB-05 .*-Y', (0, -95, 0)), ('SB-05 .*\\+Y', (0, 95, 0)), ('135 x 2 .*-Y', (0, -62, 0)), ('135 x 2 .*\\+Y', (0, 62, 0)), ('M3x8 countersunk .*-Y', (0, -130, 0)), ('M3x8 countersunk .*\\+Y', (0, 130, 0))], parts=[
   ('SB-01', 1, 'Below: carries the RA reducer', 'En bas : porte le réducteur AD'),
   ('SB-02', 1, 'In front: carries the DEC reducer', 'Devant : porte le réducteur DEC'),
-  ('SB-03', 1, 'On top: handle and window', 'Dessus : poignée et fenêtre'),
+  ('SB-03', 1, 'On top: the handle', 'Dessus : la poignée'),
   ('SB-04', 1, 'Behind: electronics, button, antenna', 'Derrière : électronique, bouton, antenne'),
   ('M4×10', 13, 'Low head. Hold the four plates together', 'Tête basse. Tiennent les quatre plaques ensemble'),
   ('SB-05', 2, 'Left and right, both the same', 'À gauche et à droite, identiques'),
   ('O-ring 135×2', 2, 'In the groove of each door', 'Dans la gorge de chaque porte'),
   ('M3×8', 32, 'Countersunk. Sixteen for each door', 'Fraisées. Seize par porte')]),
- dict(id='07-top', en='Top plate: handle and window', fr='Plaque du dessus : poignée et fenêtre', cam=(-56, 26), moves=[
-   ('M4x10 .*- handle', (0, 0, -62)), ('SB-03', (0, 0, 0)), ('Sealing washer M4', (0, 0, -48)), ('SB Handle', (0, 0, 46)), ('O-ring 38', (0, 0, 14)), ('SB-09', (0, 0, 34)), ('Washer M3 .*window', (0, 0, 48)), ('M3x10 .*window', (0, 0, 62))], parts=[
+ dict(id='07-top', en='Top plate: handle', fr='Plaque du dessus : poignée', cam=(-56, 26), moves=[
+   ('M4x10 .*- handle', (0, 0, -62)), ('SB-03', (0, 0, 0)), ('Sealing washer M4', (0, 0, -48)), ('SB Handle', (0, 0, 46))], parts=[
   ('SB-03', 1, 'Lid of the body', 'Couvercle du boîtier'),
   ('Handle', 1, '96 mm between its screws', '96 mm entre ses vis'),
   ('M4×10', 2, 'Low head. From below, into the handle', 'Tête basse. Par-dessous, dans la poignée'),
-  ('Seal M4', 2, 'Steel and rubber washer, inside, under the head of each of these screws', "Rondelle acier et caoutchouc, à l'intérieur, sous la tête de chacune de ces vis"),
-  ('SB-09', 1, 'Plastic. Closes the opening, nothing is behind it', "En plastique. Ferme l'ouverture, il n'y a rien derrière"),
-  ('O-ring 38×2', 1, 'Under this window', 'Sous cette fenêtre'),
-  ('S11', 4, 'This window on the plate', 'Cette fenêtre sur la plaque'),
-  ('S02', 4, 'Under these screws', 'Sous ces vis')]),
+  ('Seal M4', 2, 'Steel and rubber washer, inside, under the head of each of these screws', "Rondelle acier et caoutchouc, à l'intérieur, sous la tête de chacune de ces vis")]),
  dict(id='08-electronics', en='Rear plate and electronics', fr='Plaque arrière et électronique', note_en='Not drawn: the wires, their plugs and the foam tape, see [electronics](boards/erb/README.md).', note_fr='Non dessinés : les fils, leurs connecteurs et la mousse adhésive, voir [électronique](boards/erb/README.md) (en anglais).', cam=(-128, 20), side='tb', moves=[
   ('SB-04', (62, 0, 0)), ('SB Vent', (112, -64, 0)), ('^C19', (128, 0, 0)), ('Washer 6.4', (112, 0, 0)), ('O-ring 6', (100, 0, 0)), ('^C16', (34, 0, 0)), ('Push button', (112, 0, 46)), ('SB-25', (-24, 0, 0)), ('SB Wi-Fi module', (-46, 0, 0)), ('SB-29', (-72, 0, 0)), ('M3x8 .*Wi-Fi', (-102, 0, 0)),
   ('ERB V2.0', (-40, 0, 0)), ('ERB strip', (-62, 0, 0)), ('^S17 .*ERB', (-92, 0, 0)), ('Boost', (0, 0, -8)), ('MOSFET', (0, 0, 0)), ('FRAM', (0, 0, 10))], parts=[
@@ -200,7 +196,7 @@ VIEWS = [
   ('Collar', 2, 'One on each side of the weight', 'Une de chaque côté du poids')])]
 
 PARTS = {   # number or size: English, French
- 'SB-01': ('RA plate', 'Plaque AD'), 'SB-02': ('DEC plate', 'Plaque DEC'), 'SB-03': ('Top plate', 'Plaque du dessus'), 'SB-04': ('Rear plate', 'Plaque arrière'), 'SB-05': ('Door', 'Porte'), 'SB-09': ('Window, plastic', 'Fenêtre, en plastique'), 'SB-10': ('Saddle', 'Platine'), 'SB-11': ('Flange', 'Bride'),
+ 'SB-01': ('RA plate', 'Plaque AD'), 'SB-02': ('DEC plate', 'Plaque DEC'), 'SB-03': ('Top plate', 'Plaque du dessus'), 'SB-04': ('Rear plate', 'Plaque arrière'), 'SB-05': ('Door', 'Porte'), 'SB-10': ('Saddle', 'Platine'), 'SB-11': ('Flange', 'Bride'),
  'SB-28': ('Counterweight support', 'Support du contrepoids'), 'A07': ('Brake support', 'Support du frein'), 'A08': ('Motor support', 'Support de moteur'), 'A10': ('Saddle clamp', 'Mâchoire de la platine'), 'A12': ('Large pulley, 70 teeth', 'Grande poulie, 70 dents'), 'SD-02': ('Stop plate', "Plaque d'arrêt"),
  'SB-13': ('Housing of the sockets', 'Boîtier des prises'), 'SB-17': ('Cradle of the power board', "Berceau de la carte d'alimentation"), 'SB-18': ('DEC cable tube', 'Tube des câbles DEC'), 'SB-19': ('V-ring cover', 'Cache du V-ring'), 'SB-21': ('Saddle drawer', 'Tiroir de la platine'), 'SB-22': ('Lid of the drawer', 'Couvercle du tiroir'), 'SB-23': ('Saddle cap', 'Cache de la platine'),
  'SB-25': ('Wi-Fi bracket', 'Support du module Wi-Fi'), 'SB-29': ('Wi-Fi clamp', 'Patte du module Wi-Fi'), 'SB-30': ('Flange ring', 'Couronne de la bride'), 'PW-02': ('RA cable tube', 'Tube des câbles AD'),
@@ -212,7 +208,7 @@ PARTS = {   # number or size: English, French
  'ERB': ('Board FYSETC ERB V2.0', 'Carte FYSETC ERB V2.0'), 'Strips': ('Female strips, 2.54 mm', 'Barrettes femelles, 2,54 mm'), 'MT3608': ('Boost converter', 'Module élévateur'), 'D4184': ('MOSFET module', 'Module MOSFET'), 'FRAM': ('Memory board', 'Carte mémoire'), 'PCB02': ('Wi-Fi module', 'Module Wi-Fi'), 'Power board': ('Power board', "Carte d'alimentation"), 'SD-12V': ('12 V board of the saddle', 'Carte 12 V de la platine'), 'SD-USB': ('USB-C board of the saddle', 'Carte USB-C de la platine'), 'HM-sensor': ('Sensor board', 'Carte du capteur'),
  'F1': ('Fuse MINI 10 A', 'Fusible MINI 10 A'), 'F2': ('Fuse MINI 3 A', 'Fusible MINI 3 A'), 'Fuse 3 A': ('Fuse MINI 3 A', 'Fusible MINI 3 A'), 'Fuse holder': ('Fuse holder', 'Porte-fusible'), 'INPUT': ('MR30 connector', 'Connecteur MR30'), 'SADDLE': ('XT30 connector', 'Connecteur XT30'), 'XT60 inlet': ('XT60 inlet, male', 'Embase XT60, mâle'), 'XT60 plug': ('XT60 plug, female', 'Fiche XT60, femelle'), 'GX12 socket': ('GX12-4 socket', 'Embase GX12-4'), 'GX12 plug': ('GX12-4 plug', 'Fiche GX12-4'),
  'Handle': ('Handle', 'Poignée'), 'Vent': ('Vent M12 × 1.5', 'Évent M12 × 1,5'), 'Push button': ('Push button PVA6L', 'Bouton-poussoir PVA6L'), 'Insulating sheet': ('Insulating sheet', 'Film isolant'), 'V-ring V-80A': ('Rubber ring V-80A', 'Joint V-ring V-80A'), 'Silicone cork': ('Silicone cork', 'Bouchon de silicone'), 'Silicone ring': ('Silicone ring', 'Anneau de silicone'),
- 'O-ring 135×2': ('O-ring 135 × 2', 'Joint torique 135 × 2'), 'O-ring 38×2': ('O-ring 38 × 2', 'Joint torique 38 × 2'), 'O-ring 6×1': ('O-ring 6 × 1', 'Joint torique 6 × 1'), 'Seal M4': ('Sealing washer M4', 'Rondelle étanche M4'),
+ 'O-ring 135×2': ('O-ring 135 × 2', 'Joint torique 135 × 2'), 'O-ring 6×1': ('O-ring 6 × 1', 'Joint torique 6 × 1'), 'Seal M4': ('Sealing washer M4', 'Rondelle étanche M4'),
   'S07': ('Set screw M3 × 3, cone point', 'Vis sans tête M3 × 3, bout pointu'), 'Bar': ('Counterweight bar', 'Barre de contrepoids'), 'Weight': ('Counterweight', 'Contrepoids'), 'Collar': ('Shaft collar, 20 mm', "Bague d'arrêt, 20 mm")}
 for q in {p[0] for v in VIEWS for p in v['parts']}:
     m = re.match(r'(M\d)×(\d+)$', q)

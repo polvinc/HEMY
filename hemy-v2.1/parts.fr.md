@@ -16,10 +16,9 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **A12** | Grande poulie, 70 dents | <img src="pictures/parts/A12.png" width="90" alt="Grande poulie, 70 dents"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | **SB-01** | Plaque AD | <img src="pictures/parts/SB-01.png" width="90" alt="Plaque AD"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
 | **SB-02** | Plaque DEC | <img src="pictures/parts/SB-02.png" width="90" alt="Plaque DEC"> | [5](#5-entraînement-dec), [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
-| **SB-03** | Plaque du dessus | <img src="pictures/parts/SB-03.png" width="90" alt="Plaque du dessus"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
+| **SB-03** | Plaque du dessus | <img src="pictures/parts/SB-03.png" width="90" alt="Plaque du dessus"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée) |
 | **SB-04** | Plaque arrière | <img src="pictures/parts/SB-04.png" width="90" alt="Plaque arrière"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [8](#8-plaque-arrière-et-électronique) |
 | **SB-05** | Porte | <img src="pictures/parts/SB-05.png" width="90" alt="Porte"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
-| **SB-09** | Fenêtre, en plastique | <img src="pictures/parts/SB-09.png" width="90" alt="Fenêtre, en plastique"> | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
 | **SB-10** | Platine | <img src="pictures/parts/SB-10.png" width="90" alt="Platine"> | [10](#10-platine-son-tiroir-et-ses-prises) |
 | **SB-11** | Bride | <img src="pictures/parts/SB-11.png" width="90" alt="Bride"> | [1](#1-bride-au-pied-de-la-monture) |
 | **SB-28** | Support du contrepoids | <img src="pictures/parts/SB-28.png" width="90" alt="Support du contrepoids"> | [13](#13-contrepoids-en-option) |
@@ -42,7 +41,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **SB-30** | Couronne de la bride | <img src="pictures/parts/SB-30.png" width="90" alt="Couronne de la bride"> | [1](#1-bride-au-pied-de-la-monture) |
 
 <details>
-<summary><b>Pièces achetées : 67 numéros</b></summary>
+<summary><b>Pièces achetées : 66 numéros</b></summary>
 
 | Numéro | Pièce | Vue |
 |---|---|---|
@@ -73,29 +72,28 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | GX12 plug | Fiche GX12-4 | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | GX12 socket | Embase GX12-4 | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | HM-sensor | Carte du capteur | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
-| Handle | Poignée | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
+| Handle | Poignée | [7](#7-plaque-du-dessus--poignée) |
 | INPUT | Connecteur MR30 | [9](#9-carte-dalimentation) |
 | Insulating sheet | Film isolant | [9](#9-carte-dalimentation) |
 | M2×5 | Vis M2 × 5 | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | M3×8 | Vis M3 × 8 | [1](#1-bride-au-pied-de-la-monture), [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [8](#8-plaque-arrière-et-électronique), [10](#10-platine-son-tiroir-et-ses-prises) |
-| M4×10 | Vis M4 × 10 | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
+| M4×10 | Vis M4 × 10 | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée) |
 | M5×16 | Vis M5 × 16 | [11](#11-mâchoires-de-la-platine) |
 | M6×16 | Vis M6 × 16 | [13](#13-contrepoids-en-option) |
 | MT3608 | Module élévateur | [8](#8-plaque-arrière-et-électronique) |
 | O-ring 135×2 | Joint torique 135 × 2 | [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
-| O-ring 38×2 | Joint torique 38 × 2 | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
 | O-ring 6×1 | Joint torique 6 × 1 | [8](#8-plaque-arrière-et-électronique) |
 | PCB02 | Module Wi-Fi | [8](#8-plaque-arrière-et-électronique) |
 | Power board | Carte d'alimentation | [9](#9-carte-dalimentation) |
 | Push button | Bouton-poussoir PVA6L | [8](#8-plaque-arrière-et-électronique) |
-| S02 | Rondelle M3 | [1](#1-bride-au-pied-de-la-monture), [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec), [7](#7-plaque-du-dessus--poignée-et-fenêtre), [9](#9-carte-dalimentation) |
+| S02 | Rondelle M3 | [1](#1-bride-au-pied-de-la-monture), [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec), [9](#9-carte-dalimentation) |
 | S03 | Rondelle M5 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | S04 | Vis CHC M2 × 10 | [4](#4-frein--tient-le-télescope-sans-courant), [10](#10-platine-son-tiroir-et-ses-prises), [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | S06 | Vis CHC M3 × 25, classe 12.9 | [1](#1-bride-au-pied-de-la-monture), [10](#10-platine-son-tiroir-et-ses-prises) |
 | S07 | Vis sans tête M3 × 3, bout pointu | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S09 | Écrou M2 | [4](#4-frein--tient-le-télescope-sans-courant), [10](#10-platine-son-tiroir-et-ses-prises) |
 | S10 | Écrou bas M3 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec), [9](#9-carte-dalimentation) |
-| S11 | Vis à tête bombée M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec), [7](#7-plaque-du-dessus--poignée-et-fenêtre), [9](#9-carte-dalimentation), [10](#10-platine-son-tiroir-et-ses-prises) |
+| S11 | Vis à tête bombée M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec), [9](#9-carte-dalimentation), [10](#10-platine-son-tiroir-et-ses-prises) |
 | S13 | Vis à tête bombée M3 × 16 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S14 | Vis à tête bombée M3 × 30 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S15 | Vis à tête bombée M3 × 35 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec) |
@@ -104,7 +102,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | SADDLE | Connecteur XT30 | [9](#9-carte-dalimentation) |
 | SD-12V | Carte 12 V de la platine | [10](#10-platine-son-tiroir-et-ses-prises) |
 | SD-USB | Carte USB-C de la platine | [10](#10-platine-son-tiroir-et-ses-prises) |
-| Seal M4 | Rondelle étanche M4 | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
+| Seal M4 | Rondelle étanche M4 | [7](#7-plaque-du-dessus--poignée) |
 | Silicone cork | Bouchon de silicone | [1](#1-bride-au-pied-de-la-monture), [10](#10-platine-son-tiroir-et-ses-prises) |
 | Silicone ring | Anneau de silicone | [10](#10-platine-son-tiroir-et-ses-prises) |
 | Strips | Barrettes femelles, 2,54 mm | [8](#8-plaque-arrière-et-électronique) |
@@ -221,16 +219,16 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 |---|---|---|---|
 | **SB-01** | 1 | Plaque AD | En bas : porte le réducteur AD |
 | **SB-02** | 1 | Plaque DEC | Devant : porte le réducteur DEC |
-| **SB-03** | 1 | Plaque du dessus | Dessus : poignée et fenêtre |
+| **SB-03** | 1 | Plaque du dessus | Dessus : la poignée |
 | **SB-04** | 1 | Plaque arrière | Derrière : électronique, bouton, antenne |
 | **M4×10** | 13 | Vis M4 × 10 | Tête basse. Tiennent les quatre plaques ensemble |
 | **SB-05** | 2 | Porte | À gauche et à droite, identiques |
 | **O-ring 135×2** | 2 | Joint torique 135 × 2 | Dans la gorge de chaque porte |
 | **M3×8** | 32 | Vis M3 × 8 | Fraisées. Seize par porte |
 
-## 7. Plaque du dessus : poignée et fenêtre
+## 7. Plaque du dessus : poignée
 
-<img src="pictures/views/07-top.png" width="675" alt="Plaque du dessus : poignée et fenêtre"> <img src="pictures/views/07-top-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/07-top.png" width="672" alt="Plaque du dessus : poignée"> <img src="pictures/views/07-top-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
@@ -238,10 +236,6 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **Handle** | 1 | Poignée | 96 mm entre ses vis |
 | **M4×10** | 2 | Vis M4 × 10 | Tête basse. Par-dessous, dans la poignée |
 | **Seal M4** | 2 | Rondelle étanche M4 | Rondelle acier et caoutchouc, à l'intérieur, sous la tête de chacune de ces vis |
-| **SB-09** | 1 | Fenêtre, en plastique | En plastique. Ferme l'ouverture, il n'y a rien derrière |
-| **O-ring 38×2** | 1 | Joint torique 38 × 2 | Sous cette fenêtre |
-| **S11** | 4 | Vis à tête bombée M3 × 10 | Cette fenêtre sur la plaque |
-| **S02** | 4 | Rondelle M3 | Sous ces vis |
 
 ## 8. Plaque arrière et électronique
 
