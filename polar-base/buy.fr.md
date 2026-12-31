@@ -131,9 +131,9 @@ Prix d'**une** base avec ses moteurs, en EUR, hors TVA et hors port :
 
 | Sur la page | Choisissez |
 |---|---|
-| [JLCCNC](https://jlccnc.com/) | Matière `Aluminum 6061`. Quantité : `QTY2` dans le nom du fichier veut dire 2. Sablage (*bead blasting*) puis anodisation, naturelle ou d'une couleur à votre goût. Tolérance ISO 2768 *medium*. Joignez le plan PDF du même nom. *Threads* (taraudages) : **Yes**, sauf PL-B05 : **No**. `CNC Remark` : les textes ci-dessous |
+| [JLCCNC](https://jlccnc.com/) | Matière `Aluminum 6061`. Quantité : `QTY2` dans le nom du fichier veut dire 2. Sablage (*bead blasting*) puis anodisation, naturelle comme dans les fichiers STEP (gris clair), ou d'une couleur à votre goût. Tolérance ISO 2768 *medium*. Joignez le plan PDF du même nom. *Threads* (taraudages) : **Yes**, sauf PL-B05 : **No**. `CNC Remark` : les textes ci-dessous |
 | JLCCNC, peut-être moins cher | L'[offre du mois](https://jlccnc.com/events/monthly-cnc-prototyping-subsidy) : 2 ou 7 USD la pièce (lu le 26 décembre 2026). Elle n'accepte pas de plan et peut refuser PL-B01 |
-| [JLC3DP](https://jlc3dp.com/) | Nylon SLS `3301PA` pour toutes : 31 EUR en tout (30 décembre 2026). Le `3201PA-F` de HEMY v2.1 va aussi. Son ASA n'accepte aucune pièce de moins de 30 × 30 × 10 (lu le 25 décembre 2026) |
+| [JLC3DP](https://jlc3dp.com/) | Nylon SLS `3301PA` pour toutes, blanc comme dans les fichiers STEP : 31 EUR en tout (30 décembre 2026). Le `3201PA-F` de HEMY v2.1 va aussi, gris-noir. Son ASA n'accepte aucune pièce de moins de 30 × 30 × 10 (lu le 25 décembre 2026) |
 
 **Métal : [téléchargez le zip](downloads/HEMY-Polar-Base_1-machining.zip?raw=true),** 8 modèles, 9 pièces. **Base à la main ? Laissez PL-B07 et PL-B08 de côté.** Décompressez le zip, envoyez dix fichiers à la fois.
 

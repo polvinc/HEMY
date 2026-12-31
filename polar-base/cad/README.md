@@ -41,7 +41,7 @@ python check_collision.py 48 -6.5
 python check_motors.py 60.5 0
 ```
 
-After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azimuth, then `export.py`, `drawings.py`, `tools/step_names.py` and `tools/make_downloads.py`. The [FreeCAD](../../freecad/README.md) and [SolidCraft](../../solidcraft/README.md) files do not follow.
+After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azimuth, then `export.py`, `drawings.py`, `tools/step_names.py`, `tools/step_colors.py` and `tools/make_downloads.py`. The [FreeCAD](../../freecad/README.md) and [SolidCraft](../../solidcraft/README.md) files do not follow.
 
 ## Results of 30 December 2026
 

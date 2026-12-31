@@ -85,7 +85,7 @@ It is not in the zip. Its remark is the one of A05, with **2** holes from 3.0 to
 
 - **What is what.** RA is the axis that follows the sky, DEC the one that chooses the target. A01 is the RA side, A02 the DEC side. A03 has the holes of the viewfinder, A04 is on the side of the brake. A07 holds the brake, A08 the motors. A11 goes under the mount.
 - **Alloy.** 6061-T6, confirmed by the author. The calculations of this project use it too.
-- **Colours of the author's mount.** Grey: main frames, pulleys. Black: lateral plates, saddle. Red: top and bottom plates, output flange, clamps. Green: brake and motor supports.
+- **Colours of the author's mount.** Grey: main frames, pulleys. Black: lateral plates, saddle. Red: top and bottom plates, output flange, clamps. Green: brake and motor supports. The STEP files show about the same colours, to give you an idea. Three are different: A07, A08 and A12 are red, because [HEMY v2.1](../../hemy-v2.1/buy.md#metal) orders them in red.
 - **Saddle.** Some photos show an older one, with 6 screw holes for the reducer in place of 11.
 - **Names on the 2025 drawing.** A09 is "Dovetail", A10 "Dovetail Fix", A11 "Output DC base".
 - **The whole mount in one file:** [STEP, zipped](../step/HEMY%20v2.0%20mount%20complete.step.zip?raw=true).

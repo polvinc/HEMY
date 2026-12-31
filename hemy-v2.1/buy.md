@@ -366,6 +366,7 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | SB-05 | 6061 | No, but add the drawing | the same, natural |
 | A07, A08, A10, A12 | 6061 | No | the same, red. As machined works too |
 
+- **The STEP file has the colour of the finish to order:** dark gray, red, or light gray for natural. Does your page show every part in one colour? Then follow the table.
 - **Dark gray comes out light.** The author and [one builder](https://github.com/polvinc/HEMY/discussions/39) received a light gray from JLC. Our pictures show it darker. You want it dark? Choose black for SB-01, SB-02, SB-03, SB-10 and SB-11, and write `black` in place of `dark gray` in their remarks.
 - **Plain anodising, never *Hardcoat*:** its layer is thicker, and some parts slide with only 0.1 mm of play.
 
@@ -393,7 +394,7 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 
 **16 models, 18 pieces:** [STEP](downloads/HEMY-v2.1_2-printing_STEP.zip?raw=true) for JLC3DP, [STL](downloads/HEMY-v2.1_2-printing_STL.zip?raw=true) if another service asks for it.
 
-At [jlc3dp.com](https://jlc3dp.com/), choose **SLS, nylon `3201PA-F`,** no finish. SLS: a laser melts nylon powder, layer by layer.
+At [jlc3dp.com](https://jlc3dp.com/), choose **SLS, nylon `3201PA-F`,** no finish. It is grayish black, as in the STEP files. SLS: a laser melts nylon powder, layer by layer.
 
 <details>
 <summary><b>The 16 models one by one</b></summary>

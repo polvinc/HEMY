@@ -353,6 +353,7 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 | SB-05 | 6061 | Non, mais joignez le plan | idem, naturel |
 | A07, A08, A10, A12 | 6061 | Non | idem, rouge. Brut d'usinage convient aussi |
 
+- **Le fichier STEP a la couleur de la finition à commander :** gris foncé, rouge, ou gris clair pour le naturel. Votre page montre toutes les pièces de la même couleur ? Suivez alors le tableau.
 - **Le gris foncé de JLC est clair.** L'auteur et [un constructeur](https://github.com/polvinc/HEMY/discussions/39) ont reçu un gris clair. Nos images le montrent plus foncé. Vous le voulez foncé ? Choisissez le noir (*black*) pour SB-01, SB-02, SB-03, SB-10 et SB-11, et écrivez `black` à la place de `dark gray` dans leurs remarques.
 - **Anodisation simple, jamais *Hardcoat* (dure) :** sa couche est plus épaisse, et certaines pièces coulissent avec seulement 0,1 mm de jeu.
 
@@ -379,7 +380,7 @@ Chez [jlccnc.com](https://jlccnc.com/), les choix faits sur la page web comptent
 
 **16 modèles, 18 pièces :** [STEP](downloads/HEMY-v2.1_2-printing_STEP.zip?raw=true) pour JLC3DP, [STL](downloads/HEMY-v2.1_2-printing_STL.zip?raw=true) si un autre service le demande.
 
-Chez [jlc3dp.com](https://jlc3dp.com/), choisissez **SLS, nylon `3201PA-F`,** sans finition. SLS : un laser fait fondre de la poudre de nylon, couche par couche.
+Chez [jlc3dp.com](https://jlc3dp.com/), choisissez **SLS, nylon `3201PA-F`,** sans finition. Il est gris-noir, comme dans les fichiers STEP. SLS : un laser fait fondre de la poudre de nylon, couche par couche.
 
 <details>
 <summary><b>Les 16 modèles un par un</b></summary>

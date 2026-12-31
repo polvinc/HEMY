@@ -34,8 +34,8 @@ In one place only. Other pages link to it.
 
 ## Change a part
 
-1. Put the new files in `step/`, `stl/` or `drawings/`. The name is the number, then the name: `A09 Saddle.step`. **49 characters at most, and only letters, digits, spaces and `( ) _ - .`:** web shops refuse other names, a comma too. For a STEP file, run `python3 tools/step_names.py`: it writes this name inside the file too, because a workshop sees the name inside.
-2. Change its row in the table of the buying page, in both languages.
+1. Put the new files in `step/`, `stl/` or `drawings/`. The name is the number, then the name: `A09 Saddle.step`. **49 characters at most, and only letters, digits, spaces and `( ) _ - .`:** web shops refuse other names, a comma too. For a STEP file, run `python3 tools/step_names.py`: it writes this name inside the file too, because a workshop sees the name inside. Then run `python3 tools/step_colors.py`: it gives the part the colour of its finish, read in the table of the buying page.
+2. Change its row in the table of the buying page, in both languages. Another finish? Run `step_colors.py` again.
 3. Run `python3 tools/make_downloads.py`. It makes the zips and the shopping list again. It also checks the links, the files, the numbers and prices in the text, the quantities of the assembly guide, and the safety sentences. It needs Python 3 only.
 4. Commit the pages and the zips together.
 

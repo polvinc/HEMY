@@ -33,6 +33,9 @@ jobs:
       - name: Names inside the STEP files
         run: python3 tools/step_names.py --check
 
+      - name: Colours inside the STEP files
+        run: python3 tools/step_colors.py --check
+
       - name: Licence and warning in the FreeCAD files
         run: python3 freecad/tools/properties.py --check
 

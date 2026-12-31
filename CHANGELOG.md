@@ -17,6 +17,7 @@ Designed, drawn and checked in 3D. Nobody has built one yet.
 
 **31 December: fewer different screws, fewer shops, prices for one, two or five** ([details](engineering/standard-parts.md)).
 
+- Each STEP file has the colour of the finish to order: dark gray, red, natural, or the colour of the nylon.
 - 42 lines at the screw shop for the mount and the base, in place of 67. No glue, no screw to cut on the mount. The screws that hold the telescope keep their class and their number.
 - Five online shops in place of nine: [AliExpress, DigiKey, JLC with LCSC, Bricovis, 123roulement](hemy-v2.1/buy.md). DigiKey is not needed for the base alone.
 - The Polar Base has two printed parts less: nuts locked together are the low stop. One rod of 113 mm now does 36.1 to 52.5°.

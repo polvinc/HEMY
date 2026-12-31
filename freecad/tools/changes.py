@@ -4,7 +4,7 @@ A11        square end for the pocket of the 12 V board PCB08: the round end stop
 A12        round edges on the centre hole, where the cables pass
 parts.py and pulley.py call apply() on a part they have just made.
 PIECES=A01,A12 ./fc.sh $PWD/changes.py     puts the changes into the saved parts and writes their STEP files. SAVE_TO=<folder> writes both there instead. A part that has its change already is only exported again.
-Then tools/step_names.py, the groups that hold the part, the colours and properties.py: see README.md."""
+Then tools/step_names.py and tools/step_colors.py, the groups that hold the part, the colours and properties.py: see README.md."""
 import math, os, sys
 import FreeCAD as App, Part, Sketcher
 V=App.Vector; C=Sketcher.Constraint
