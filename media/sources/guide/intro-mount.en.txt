@@ -12,10 +12,9 @@
 
 - **Read all the steps once.**
 - **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
-- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. `DC1` and `B1` stay empty on v2.1: the GPS gives the time. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board in step 28, as soon as F2 is in.
-- **How to solder and fit:** [main board](../hemy-v2.0/wiring.md#fit-the-modules), [fuse board](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [boards of the saddle](../upgrades/saddle/boards/README.md), [link board](boards/linkboard/README.md#solder). The first three notes were written for v2.0 and its kits. **On v2.1:** JP1 of the USB board stays open, tails of the fuse board 1.7 mm (step 11), wires to J7 22 AWG, Wi-Fi module on its ribbon.
-- **Three traps:** the memory U11 needs its drop of solder; a motor driver turned round is destroyed; the Pololu module of the fuse board, turned round, protects nothing.
-- **Link board:** solder J1, J2, J3 and K1 only after step 13, with the main board on its plate.
+- **Electronics:** solder and test the [power board](boards/power/README.md) and prepare the [ERB with its modules](boards/erb/README.md) on the table. The two [programs](../firmware/README.md#hemy-v21) go in before step 13: into the ERB by copying a file, into the Wi-Fi module with its adapter.
+- **Boards of the saddle:** [their page](../upgrades/saddle/boards/README.md) was written for v2.0. On v2.1, JP1 of the USB board stays open.
+- **Three traps:** the MT3608 gives 24.0 V only after you have turned its small screw, do it before the brake is connected; a home sensor in the socket `SERVO` of the ERB is destroyed; a motor plugged or unplugged with the 12 V on kills its driver.
 - **Four screws S15:** screw a nut on, saw to 32 mm under the head, file the end, unscrew the nut: it cleans the thread.
 - **Two nights:** the sealant rests after step 17, the silicone dries in step 29.
 - **The 12 V stays unplugged,** except where a test asks for it.

@@ -3,28 +3,27 @@
 [Home](../README.md) · [HEMY v2.1](README.md) · [Parts](parts.md) · **Buy** · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](buy.fr.md)*
 
 > [!NOTE]
-> **The electronics have changed on 31 December 2026.** For the mount, buy the list of the [ERB board](boards/erb/README.md#buy). It replaces PCB01, PCB04, PCB05, PCB06, SB-link, PW-fuse, the Pololu 5388, C17, B03 and C23 of the lists below. F2 is now 3 A.
+> **The electronics have changed on 31 December 2026:** one bought board, the ERB, and a new power board. The lists below are up to date. What each part does, and what is no longer needed: [ERB board](boards/erb/README.md#buy). F2 is now 3 A.
 
-Six orders and two small parcels, one after the other. Every line has its quantity, its exact choice and its link.
+Six orders and one small parcel, one after the other. Every line has its quantity, its exact choice and its link.
 
 | Order | Shop | What | Lines | About |
 |---|---|---|---|---|
-| 1 | [AliExpress](#1-aliexpress) | reducers, motors, brake, belts, Wi-Fi module | 24 | 330 EUR + 21 USD, 16 small lines without a price |
-| 2 | [DigiKey](#2-digikey) | processor, motor drivers, push button, wires | 13 | 125 EUR before VAT |
-| 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | seven boards, small electronics | 7 + 65 | 85 USD the boards, 207 USD to assemble them (calculated), 56 USD at LCSC, all before VAT |
+| 1 | [AliExpress](#1-aliexpress) | ERB board, reducers, motors, brake, belts, Wi-Fi module | 28 | 355 EUR + 21 USD, 19 small lines without a price |
+| 2 | [DigiKey](#2-digikey) | memory board, push button, wires | 11 | 75 EUR before VAT |
+| 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | four small boards, plugs, fuses | 4 + 46 | 73 USD the boards, 48 USD to assemble two of them (calculated), 42 USD at LCSC, all before VAT |
 | 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, glue | 41 | 56 EUR |
 | 5 | [123roulement](#5-123roulement) | bearings, seals | 5 | 17 EUR |
-| 6, **last** | [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 12 + 17 | 325 EUR + 169 USD before VAT, 7 printed pieces without a price |
-| + | [Two small parcels](#two-small-parcels), a [shop near you](#a-shop-near-you) | one module, one antenna; handle, silicone | 3 + 15 | 27 EUR, the antenna and 14 small lines without a price |
+| 6, **last** | [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 12 + 16 | 325 EUR + 168 USD before VAT, 7 printed pieces without a price |
+| + | [One small parcel](#one-small-parcel), a [shop near you](#a-shop-near-you) | heat-shrink tube; handle, silicone | 1 + 15 | 20 EUR, 14 small lines without a price |
 
-**In all, about 1420 EUR,** 1 USD counted as 1 EUR. Not included:
+**In all, about 1200 EUR,** 1 USD counted as 1 EUR. Not included:
 
 - shipping, and a [counterweight](#options);
-- the VAT of DigiKey, LCSC and JLC: about 190 EUR (calculated);
+- the VAT of DigiKey, LCSC and JLC: about 145 EUR (calculated);
 - customs duty. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods in a parcel up to 150 EUR. Above, ordinary duties plus 2 EUR for each kind (30 Dec);
 - the 3 USD that [LCSC adds](https://www.lcsc.com/help-center/faq/handling-fee) to an order under 15 USD of goods;
-- the extra cost of the chips that JLCPCB must [find elsewhere](#look-at-these-first);
-- the lines without a price, the GPS antenna among them.
+- the lines without a price.
 
 **Prices read on 29 December 2026,** builder in France. Another date stands beside its price. **~** = seen in a search page only. A dash = not read. All small parts in one list: [spreadsheet](downloads/HEMY-v2.1_4-shopping-list.csv?raw=true).
 
@@ -32,7 +31,7 @@ Six orders and two small parcels, one after the other. Every line has its quanti
 
 ## Buy first, measure, then order the metal
 
-1. **Begin with the main board:** two of its chips are out of stock, and two of the brake driver. Buy these four first, through JLCPCB *Global Sourcing* ([how](#look-at-these-first)), and nothing else before you know that it can find them. In doubt about a chip? [Ask us](https://discord.gg/SYYkTSaXZt). Then place orders 1 to 5 and the small ones. The assembled boards PCB01 and PCB05 wait until the chips are in your parts library.
+1. **Place orders 1 to 5 and the small one.** A doubt? [Ask us](https://discord.gg/SYYkTSaXZt).
 2. Measure what arrives, with this table: the metal is drawn round these parts.
 3. All good? Place order 6. **One set, not five.**
 
@@ -58,18 +57,13 @@ Something does not fit? [Write to us](https://github.com/polvinc/HEMY/issues).
 
 | Part | What we found | What to do |
 |---|---|---|
-| **Main board PCB01,** chips DPS1135 and AP63203WU-7 | DPS1135: **none in stock** at JLCPCB, LCSC and DigiKey. DigiKey expects 4000 on 22 February 2027. AP63203WU-7: 2 at JLCPCB, which sells 7 at least, none at LCSC (30 Dec) | First buy C2150216 and C780769 through [Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service): JLCPCB buys the chip elsewhere for you. Two of each at least, for two boards. Wait until they are in your parts library, 9 to 20 working days, **then** order the assembly. **Settle this before you buy the rest** |
-| Brake driver PCB05, chips SDB628 and DRV103H | None at JLCPCB | The same way, before the assembly: C77805 and C544418, two of each at least. DigiKey has the [DRV103H](https://www.digikey.fr/en/products/detail/texas-instruments/DRV103H/390444), 7.65 EUR. [MT3608](https://jlcpcb.com/partdetail/C84817) looks equal to SDB628: compare the pins in both data sheets |
 | HM-sensor, chip SN74LVC1G17 | JLCPCB has 3, two panels take 4 | C19829662 has the same number, from another maker: compare the data sheets |
-| GPS antenna C17 | RS no longer has it on 30 December 2026 and withdraws it. The one of DigiKey, 27.2 mm wide, does not go into the opening of 27.0 mm | The replacement is not chosen yet. It must be active, 25 × 25 mm, with a lead of 100 mm or more and a U.FL plug. To try first, not tried yet: [Quectel YFGA025E3AM](https://www.digikey.fr/en/products/detail/quectel/YFGA025E3AM/26239356) at DigiKey, 25 × 25 × 5.5 mm, 6.17 EUR (30 Dec). It is 5 mm lower than the old one, so it needs a pad of 5 mm under it, and it takes 3.3 V at most. By its schematic, the main board feeds the antenna with the 3.3 V of the GPS receiver: measure it once before you plug the antenna in. Smaller, for 3 to 5 V: [Abracon AANI-AP-0200-1](https://www.digikey.fr/en/products/result?keywords=AANI-AP-0200-1), 18 × 18 × 6.6 mm, 5.92 EUR |
-| Reducers, motors, spacers C11, C12, C23 | We could not open these pages. The one of the motor says 42 N·cm in its title: a mistake of the seller. Its price comes from an older page | Check ratio, number and length in the cart. The motor is also at [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10.78 USD |
-| Switch E01 | The one of LCSC is not the original, 4US1R102M7RN | Compare its pins with the board, or take [the original at Farnell](https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227) |
+| Reducers, motors, spacers C11, C12 | We could not open these pages. The one of the motor says 42 N·cm in its title: a mistake of the seller. Its price comes from an older page | Check ratio, number and length in the cart. The motor is also at [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10.78 USD |
 | Fuses F4, F5 | Slow fuses, as they must be: the Bourns data sheet confirms it. Few in stock at LCSC: 36 on 30 December | Order them early |
 | Handle | The page does not say if it is solid, nor its thread | Weigh it, try an M4 screw. In doubt, take another one |
 | USB cable of the saddle | No sure source | Measure a thin ready-made one, then cut its plugs off |
 | Two drains M6 for SB-01 | No tube with a hole of 4 mm found | Two screws M6x8 with sealing washers close the holes: they are in the lists. The air then passes through the vent of SB-04 |
 | Ferrules for 26 AWG wires | Found with a plastic collar only | Pull the collars off |
-| Heat sinks of the two motor drivers | Needed or not: not decided | Nothing to buy for now |
 
 ## 1. AliExpress
 
@@ -78,6 +72,9 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 <!-- csv: AliExpress -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
+| ERB | 1 | 1 | Board of the mount. Two if you also build the Polar Base | FYSETC **ERB V2.0:** two TMC2209 on it, green 12 V plug, heat sink | about 26 EUR (30 Dec) | [1005007210910993](https://fr.aliexpress.com/item/1005007210910993.html) |
+| MT3608 | 1 | 1 | Boost converter: 24 V for the brake | 36 × 17 × 14 mm, small screw, four pads. Not the one with a USB socket | - | search for: MT3608 module |
+| D4184 | 1 | 1 | MOSFET module: opens the brake | 34 × 17 × 12 mm, 5 to 36 V, **screw terminals,** driven by 3.3 V | - | search for: D4184 MOSFET module |
 | C06 | 2 | 2 | Harmonic reducer | **ZXK17, ratio 100.** Not 30, 50 or 80 | 127.69 EUR | [1005006525104869](https://fr.aliexpress.com/item/1005006525104869.html) |
 | C07 | 2 | 2 | Motor NEMA 17 | STEPPERONLINE **17HM15-0904S**, 0.9° per step | ~10.26 USD | [33017087864](https://fr.aliexpress.com/item/33017087864.html) |
 | C15 | 1 | 1 | Brake, 24 V | STEPPERONLINE **SWB-003,** 0.06 N·m, for NEMA 11 and 14 | 54.69 EUR | [1005010468044672](https://fr.aliexpress.com/item/1005010468044672.html) |
@@ -96,18 +93,19 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 | C08 | 1 | 1 | Brake shaft, with a flat | 5 × **40 mm.** The listing showed only 5 × 60 and 5 × 30 (30 Dec): take a 5 × 60, saw it to 40 mm and keep its flat | - | [1005004016804299](https://fr.aliexpress.com/item/1005004016804299.html) |
 | C11 | 6 | 6 | Hex spacer M3, male-female | **21 mm,** male thread 4 mm | - | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
 | C12 | 3 | 3 | Hex spacer M3, female-female | **19 mm,** 5 mm across flats | - | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
-| C23 | 2 | 2 | Hex spacer M3, male-female | **11 mm,** male thread 6 mm, 5.5 across flats | - | search for: M3 male female hex spacer 11 mm |
 | C20 | 5 | 2 | Clamping knob M6, star shape, sold by 5 | **M6 (Head 32mm)-5pcs, 40mm** | 5.59 EUR the 5 (30 Dec) | [1005012654707826](https://fr.aliexpress.com/item/1005012654707826.html) |
 | C22 | 2 | 2 | Spring, one per knob | 8 mm outside, wire 0.8 mm, 25 mm long | - | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
 | - | 2 | 2 | Sealing washer M4, handle | steel and rubber, 10 mm outside at most | - | search for: M4 bonded sealing washer |
 | - | 2 | 2 | Sealing washer M6, the two drain holes of SB-01 | steel and rubber | - | search for: M6 bonded sealing washer |
-| - | 1 | 1 | Insulating sheet, fuse board | polyester, 0.25 mm thick, 42 × 38.5 mm or more | - | search for: polyester sheet 0.25 mm |
+| - | 1 | 1 | Insulating sheet, power board | polyester, 0.25 mm thick, 42 × 38.5 mm or more | - | search for: polyester sheet 0.25 mm |
 | - | 1 | 1 | Braided sleeve | PET, 6 mm, 0.2 m or more | - | search for: PET braided sleeve 6 mm |
+| - | 1 | 1 | Double-sided foam tape, under the three modules | 1 mm thick, 15 mm wide, 15 cm | - | search for: double sided foam tape 1 mm |
+| - | 1 | 1 | Adhesive base for a tie | 13 × 13 mm | - | search for: cable tie mount 12.5 mm |
 | - | 1 | 1 | Polyimide tape | any width | - | search for: polyimide tape |
 | - | 1 | 1 | Self-fusing tape, Wi-Fi antenna | any width | - | search for: self-fusing silicone tape |
 | - | 1 | 1 | Caps for the sockets | XT60, USB-C, two for the 5.5 × 2.1 jacks | - | search for: XT60 cap, USB-C cap, DC jack cap |
 | - | 1 | 1 | USB adapter, to program the Wi-Fi module once | for ESP-01, **3.3 V,** never 5 V | - | search for: ESP-01 USB programmer 3.3V |
-| - | 1 | 1 | Crimping tool for JST contacts | families PA, XH, PH, ZH, wires 22 to 28 AWG | - | search for: JST crimping tool 28-22 AWG |
+| - | 1 | 1 | Crimping tool for JST contacts | families PA, PAL, XH, wires 22 to 28 AWG | - | search for: JST crimping tool 28-22 AWG |
 | C18 | 1 | 1 | Option: Vixen plate, without the Polar Base | **80 mm,** four M5 holes in line. The shortest plate of the listing was 100 mm (30 Dec): check the place of the four holes before you buy | - | [1005008496465572](https://fr.aliexpress.com/item/1005008496465572.html) |
 
 **Knobs C20: take the large ones,** 32 mm and not 25. Two builders of a v2.0 could not tighten theirs enough by hand ([one](https://github.com/polvinc/HEMY/discussions/59), [the other](https://github.com/polvinc/HEMY/discussions/70)). Another shop? Halder 24740.0110 and KIPP K1848.43206X40 fit too. [ManoMano](https://www.manomano.fr/p/poignee-etoile-avec-boulon-filete-m6-x-40-forme-l-86419976) has one, price not read.
@@ -119,15 +117,13 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 <!-- csv: DigiKey -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| PCB04 | 1 | 1 | Processor MicroMod Teensy | SparkFun **DEV-16402** | 22.93 EUR | [1568-16402-ND](https://www.digikey.fr/fr/products/detail/sparkfun-electronics/16402/13282889) |
-| PCB06 | 2 | 2 | Motor driver TMC5160 | SilentStepStick, **version 1.4 or 1.5,** not 1.3 | 17.73 EUR | [505-TMC5160SILENTSTEPSTICK-ND](https://www.digikey.fr/en/products/detail/analog-devices-inc-maxim-integrated/TMC5160SILENTSTEPSTICK/9990281) |
+| FRAM | 1 | 1 | Memory board MB85RC256V, I2C | Adafruit **1895** | 8.46 EUR (30 Dec) | [Adafruit 1895](https://www.digikey.fr/en/products/result?keywords=Adafruit%201895) |
 | - | 1 | 1 | Sealed push button that stays pressed | E-Switch **PVA6LRE21211,** red ring. The **L** matters: the PVA6 without it does not stay pressed | ~16 USD | [EG5507-ND](https://www.digikey.fr/en/products/detail/e-switch/PVA6LRE21211/7423420) |
 | C19 | 1 | 1 | Wi-Fi antenna | Taoglas **GW.26.0112,** plain SMA | 10.68 EUR | [931-1119-ND](https://www.digikey.fr/en/products/detail/taoglas-limited/GW-26-0112/2690255) |
 | C16 | 1 | 1 | Lead of the Wi-Fi antenna, 100 mm | Siretta **ASMG010XD113S11** | 4.53 EUR | [1679-ASMG010XD113S11-ND](https://www.digikey.fr/en/products/result?keywords=ASMG010XD113S11) |
 | - | 2 | 2 | Lead of a home sensor, 200 mm | Adafruit **4424** | 0.87 EUR | [1528-4424-ND](https://www.digikey.fr/en/products/result?keywords=Adafruit%204424) |
 | - | 2 | 2 | 12 V jack of the saddle | Same Sky **PJ-063AH** | 1.59 EUR | [CP-063AH-ND](https://www.digikey.fr/en/products/result?keywords=PJ-063AH) |
-| E11 | 1 | 1 | Small socket 2 × 2, pitch 2.00 mm | Würth **62100421821,** 2.1 mm high | 1.07 EUR | [732-62100421821-ND](https://www.digikey.fr/en/products/result?keywords=62100421821) |
-| - | 2 | 2 | Fuse holder on the fuse board | Keystone **3549-2** | 1.46 EUR | [36-3549-2-ND](https://www.digikey.fr/en/products/result?keywords=36-3549-2-ND) |
+| - | 2 | 2 | Fuse holder on the power board | Keystone **3549-2** | 1.46 EUR | [36-3549-2-ND](https://www.digikey.fr/en/products/result?keywords=36-3549-2-ND) |
 | - | 1 | 1 | Fuse holder of the supply cable | Littelfuse **0FHM0001ZXJ** | 9.66 EUR | [0FHM0001ZXJ](https://www.digikey.fr/en/products/result?keywords=0FHM0001ZXJ) |
 | - | 2 | 2 | Silicone wire 14 AWG, 1 m red + 1 m black | DFRobot **FIT0583** | 5.62 EUR | [FIT0583](https://www.digikey.fr/en/products/result?keywords=DFRobot%20silicone%20wire%2014AWG) |
 | - | 1 | 1 | Silicone wire 16 AWG, 1 m red + 1 m black | DFRobot **FIT0584** | 3.11 EUR | [FIT0584](https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253) |
@@ -137,26 +133,23 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 
 ### The boards
 
-**7 models, 7 pieces for one mount:** [HEMY-v2.1_3-boards.zip](downloads/HEMY-v2.1_3-boards.zip?raw=true). The smallest order is five boards, two of them assembled: share it with another builder.
+**4 models, 4 pieces for one mount:** [HEMY-v2.1_3-boards.zip](downloads/HEMY-v2.1_3-boards.zip?raw=true). The smallest order is five boards, two of them assembled: share it with another builder.
 
 <!-- zip: 3-boards -->
 | Ref | Qty | Board | Settings | Size, mm | To order | Price, USD | Files |
 |---|---|---|---|---|---|---|---|
-| PCB01 | 1 | Main board | 4 layers - 1.6 mm - 1 oz | 52 x 57 | 5, of which 2 assembled | 8.00 + about 116 | [gerber](../hemy-v2.0/boards/PCB01-main-board/Gerber_HEMY_Redux_v2.6.5M_2025-06-23.zip?raw=true), [parts](../hemy-v2.0/boards/PCB01-main-board/BOM_HEMY_Redux_v2.6.5M_2025-06-23.xlsx?raw=true), [positions](../hemy-v2.0/boards/PCB01-main-board/PickAndPlace_HEMY_Redux_v2.6.5M_2025-06-23.xlsx?raw=true) |
-| PCB05 | 1 | Brake driver | 2 layers - **0.8 mm** - 1 oz - green, HASL | 23 x 17.5 | 5, of which 2 assembled | 2.10 + about 43 | [gerber](../hemy-v2.0/boards/PCB05-brake-driver/Gerber_HEMY_Brake_Driver_1.1_2025-04-23.zip?raw=true), [parts](../hemy-v2.0/boards/PCB05-brake-driver/BOM_HEMY_Brake_Driver_1.1_2025-04-23.xlsx?raw=true), [positions](../hemy-v2.0/boards/PCB05-brake-driver/PickAndPlace_HEMY_Brake_Driver_2025-04-23.xlsx?raw=true) |
 | SD-USB | 1 | USB-C board of the saddle | 2 layers - **1.0 mm** - 1 oz - green, HASL lead-free | 24 x 17.6 | 5, of which 2 assembled | 2.10 + about 23 | [gerber](../upgrades/saddle/boards/saddleusb/saddleusb-gerbers.zip?raw=true), [parts](../upgrades/saddle/boards/saddleusb/saddleusb-bom.csv?raw=true), [positions](../upgrades/saddle/boards/saddleusb/saddleusb-pos.csv?raw=true) |
 | HM-sensor | 1 | Panel of the two home sensors | 2 layers - 1.6 mm - 1 oz - green or black | 24 x 19.2 | 5 panels, of which 2 assembled | not read + about 25 | [gerber](../upgrades/homing/boards/homesensor/homesensor-gerbers.zip?raw=true), [parts](../upgrades/homing/boards/homesensor/homesensor-bom.csv?raw=true), [positions](../upgrades/homing/boards/homesensor/homesensor-pos.csv?raw=true) |
-| PW-fuse | 1 | Fuse board, bare board | 2 layers - 1.6 mm - **2 oz** | 42 x 39 | 5 bare | 35.70 | [gerber](../upgrades/power/boards/fuse/fuse-gerbers.zip?raw=true) |
+| SB-power | 1 | Power board of the mount, bare board | 2 layers - 1.6 mm - **2 oz** - HASL lead-free | 42 x 39 | 5 bare | about 36 | [gerber](boards/power/power-gerbers.zip?raw=true) |
 | SD-12V | 1 | 12 V board of the saddle, bare board | 2 layers - 1.6 mm - **2 oz** | 47.4 x 17.6 | 5 bare | 35.50 | [gerber](../upgrades/saddle/boards/saddle12v/saddle12v-gerbers.zip?raw=true) |
-| SB-link | 1 | Link board, bare board | 2 layers - 1.6 mm - 1 oz | 81.6 x 60.4 | 5 bare | 2.00 | [gerber](boards/linkboard/linkboard-gerbers.zip?raw=true) |
 
 At [jlcpcb.com](https://jlcpcb.com/), one upload for each board:
 
 1. Unpack our zip, but not the `Gerber` file inside: upload it as it is. Choose layers, thickness and copper as in the table.
-2. For the four assembled boards, turn on the assembly: top side, 2 pieces, `Standard` for PCB01, `Economic` for the others. PCB01 is smaller than the 70 × 70 mm of this assembly: JLCPCB adds edge rails. For PCB01 and PCB05, choose the chips of your parts library. Send the file `Parts` in the *BOM* field, then `Positions` in the *CPL* field.
+2. For SD-USB and HM-sensor, turn on the assembly: top side, 2 pieces, `Economic`. Send the file `Parts` in the *BOM* field, then `Positions` in the *CPL* field. SB-power can be assembled too: [how](boards/power/README.md#order).
 3. Paste the remark, and compare the preview: [what to look at on HM-sensor](../upgrades/homing/buy.md#2-boards).
 
-**2 oz copper** (70 µm) for PW-fuse and SD-12V: thinner copper would heat too much.
+**2 oz copper** (70 µm) for SB-power and SD-12V: thinner copper would heat too much.
 
 <details>
 <summary><b>Remark for each board, to paste</b></summary>
@@ -164,24 +157,19 @@ At [jlcpcb.com](https://jlcpcb.com/), one upload for each board:
 <!-- remarks: 3-boards -->
 | Ref | Copy this into the remark of the board |
 |---|---|
-| PCB01 | 4 layers, 1.6 mm, copper 1 oz. 2 boards assembled, Standard assembly, top side. Edge rails and fiducials: added by JLCPCB. DPS1135FIA-13 (C2150216) and AP63203WU-7 (C780769) are in my parts library: never another chip. Leave these places empty, we solder them: PS1, DC1, MOT1, MOT2, IN1, RA_TMC, DEC_TMC, H1, H2, U13, B1. |
-| PCB05 | 2 layers, 0.8 mm thick, NOT 1.6 mm, copper 1 oz, green, HASL. 2 boards assembled, top side. SDB628 (C77805) and DRV103H (C544418) are in my parts library: ask me before you fit another chip. Leave P1 empty, we solder it. FAULT is only a test point. |
 | SD-USB | 2 layers, 1.0 mm thick, NOT 1.6 mm, copper 1 oz, green, HASL lead-free. Please accept plated slots 0.6 mm wide that end 0.58 mm from the edge. 2 boards assembled, top side. J1 is USB4105-GF-A-060 (C3025063), no other. Leave the solder jumper JP1 open. Please confirm the direction of U1, D1 and J1 with me before the assembly. |
 | HM-sensor | One design, already in a panel of two boards, 24.0 x 19.2 mm, copper 1 oz, green or black only. 5 panels, 2 of them assembled. Economic assembly, top side. Panel by customer. Tooling holes: added by customer. Please confirm the direction of U1, U2 and D1 with me before the assembly. |
-| PW-fuse | Bare board, no assembly. 2 layers, 1.6 mm, HASL. Copper: 2 oz (70 micrometres) on BOTH faces. Please confirm it. |
+| SB-power | Bare board, no assembly. 2 layers, 1.6 mm, HASL lead-free. Copper: 2 oz (70 micrometres) on BOTH faces. Please confirm it. |
 | SD-12V | Bare board, no assembly. 2 layers, 1.6 mm, HASL. Copper: 2 oz (70 micrometres) on BOTH faces. Please confirm it. Please accept: plated slots 0.6 mm wide, and 0.5 mm of board left between two holes of 1.6 mm and the edge. |
-| SB-link | Bare board, no assembly. 2 layers, 1.6 mm, copper 1 oz, HASL. Smallest hole 0.3 mm. |
 
 </details>
-
-On arrival, PCB01 asks for one drop of solder before its first use: see the [known issues](../hemy-v2.0/wiring.md#known-issues-of-the-boards).
 
 ### LCSC
 
 "Buy" is the smallest order, or a few spares. LCSC can join its parcel to one JLCPCB order.
 
 <details>
-<summary><b>Connectors, fuses, wires: 19 lines</b></summary>
+<summary><b>Connectors, fuses, wires: 17 lines</b></summary>
 
 <!-- csv: LCSC -->
 | Ref | Buy | Need | What | Select this | Each | Link |
@@ -197,78 +185,59 @@ On arrival, PCB01 asks for one drop of solder before its first use: see the [kno
 | - | 5 | 1 | XT30, female half | XT30U-F | 0.208 USD | [C99102](https://www.lcsc.com/product-detail/C99102.html) |
 | F0 | 2 | 1 | MINI fuse 15 A, blue: supply cable | Littelfuse 0997015.WXN | 0.61 USD (30 Dec) | [C207027](https://www.lcsc.com/product-detail/C207027.html) |
 | F1 | 5 | 1 | MINI fuse 10 A, red: saddle | 0297010.WXNV | 0.0996 USD | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
-| F2 | 5 | 1 | MINI fuse 5 A, tan: mount | 0297005.WXNV | 0.1011 USD | [C151093](https://www.lcsc.com/product-detail/C151093.html) |
-| - | 5 | 1 | MINI fuse 3 A, violet: Polar Base | 0297003.WXNV | 0.1136 USD | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
+| F2 | 5 | 2 | MINI fuse 3 A, violet: mount, and Polar Base | 0297003.WXNV | 0.1136 USD | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
 | - | 1 | 1 | Holder of the 3 A fuse | 3568 | 1.6742 USD | [C5249699](https://www.lcsc.com/product-detail/C5249699.html) |
 | SD-12V F4, F5 | 4 | 2 | Slow fuse 5 A, 1206, 12 V board of the saddle | SF-1206SA500M-2 | 1.5188 USD | [C3177555](https://www.lcsc.com/product-detail/C3177555.html) |
-| PW-fuse D1 | 10 | 1 | Surge clamp, fuse board. Not SMBJ18CA | SMBJ18A | 0.0593 USD | [C168805](https://www.lcsc.com/product-detail/C168805.html) |
-| - | 1 | 1 | Lead 22 AWG, 0.5 m, red and black: cut the plug off | X3025T-PSN-A22RB-L500-T3 | 0.2961 USD | [C5190096](https://www.lcsc.com/product-detail/C5190096.html) |
+| - | 1 | 1 | Lead 22 AWG, 0.5 m, red and black, 1.5 mm thick at most: cut the plug off | X3025T-PSN-A22RB-L500-T3 | 0.2961 USD | [C5190096](https://www.lcsc.com/product-detail/C5190096.html) |
 | - | 2 | 2 | Lead 26 AWG, 0.3 m, 11 wires: cut the plug off | S108510010 | 0.6849 USD | [C385821](https://www.lcsc.com/product-detail/C385821.html) |
 | - | 1 | 1 | Lead 28 AWG, 0.3 m, 10 colours: cut the plugs off | X9821TF-PSN-A28RBYWGLPEN(YR)-L300-X9821TF-F | 0.7631 USD | [C5832271](https://www.lcsc.com/product-detail/C5832271.html) |
 
 </details>
 
 <details>
-<summary><b>Main board, motors, brake: 11 lines</b></summary>
+<summary><b>Plugs and small parts of the ERB board: 20 lines</b></summary>
 
 <!-- csv: LCSC -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| E01 | 1 | 1 | Switch PS1 | 4US1R102M2RNS | 2.103 USD | [C497117](https://www.lcsc.com/product-detail/C497117.html) |
-| E03 | 2 | 2 | Screw terminals of the motors | DB125-2.54-4P-GN-S | 0.4625 USD | [C918122](https://www.lcsc.com/product-detail/C918122.html) |
-| E04 | 20 | 1 | Socket 1 × 2 | 22850102ANG1SYA02 | 0.0432 USD | [C429966](https://www.lcsc.com/product-detail/C429966.html) |
-| E05 | 5 | 4 | Socket 1 × 8, motor drivers | 2.54-1*8P | 0.1215 USD | [C27438](https://www.lcsc.com/product-detail/C27438.html) |
-| E06 | 5 | 1 | Socket 2 × 4, Wi-Fi | DS1023-2*4SF11 | 0.115 USD | [C92271](https://www.lcsc.com/product-detail/C92271.html) |
-| E07 | 10 | 1 | Socket 2 × 2, USB | 2.54-2*2 | 0.0804 USD | [C2977590](https://www.lcsc.com/product-detail/C2977590.html) |
-| - | 10 | 1 | Header 2 × 4, plug of the Wi-Fi module | PZ254V-12-8P | 0.0497 USD | [C492421](https://www.lcsc.com/product-detail/C492421.html) |
-| - | 5 | 2 | Housing PAL 4, motors | PALR-04VF | 0.0824 USD | [C268097](https://www.lcsc.com/product-detail/C268097.html) |
-| - | 10 | 2 | Housing PA 4, motors | PAP-04V-S | 0.0556 USD | [C161865](https://www.lcsc.com/product-detail/C161865.html) |
-| - | 10 | 1 | Housing PAL 2, brake | PALR-02VF | 0.092 USD | [C392068](https://www.lcsc.com/product-detail/C392068.html) |
-| - | 20 | 10 | Contact for PAL | SPAL-001T-P0.5 | 0.0231 USD | [C263993](https://www.lcsc.com/product-detail/C263993.html) |
+| - | 10 | 1 | Housing PA 2, 12 V | PAP-02V-S | 0.0488 USD | [C161863](https://www.lcsc.com/product-detail/C161863.html) |
+| - | 10 | 1 | Housing PAL 2, 12 V | PALR-02VF | 0.092 USD | [C392068](https://www.lcsc.com/product-detail/C392068.html) |
+| - | 10 | 1 | Housing PA 3, brake | PAP-03V-S | 0.0546 USD (31 Dec) | [C161864](https://www.lcsc.com/product-detail/C161864.html) |
+| - | 10 | 1 | Housing PAL 3, brake | PALR-03VF | 0.0718 USD (31 Dec) | [C398507](https://www.lcsc.com/product-detail/C398507.html) |
+| - | 10 | 3 | Housing PA 4, motors and button | PAP-04V-S | 0.0556 USD | [C161865](https://www.lcsc.com/product-detail/C161865.html) |
+| - | 5 | 3 | Housing PAL 4, motors and button | PALR-04VF | 0.0824 USD | [C268097](https://www.lcsc.com/product-detail/C268097.html) |
+| - | 10 | 1 | Housing PA 5, USB and base | PAP-05V-S | 0.0731 USD | [C161866](https://www.lcsc.com/product-detail/C161866.html) |
+| - | 5 | 1 | Housing PAL 5, USB and base | PALR-05VF | 0.0869 USD (31 Dec) | [C594750](https://www.lcsc.com/product-detail/C594750.html) |
+| - | 40 | 21 | Contact for PAL | SPAL-001T-P0.5 | 0.0231 USD | [C263993](https://www.lcsc.com/product-detail/C263993.html) |
+| - | 100 | 18 | Contact for PA, 22 to 26 AWG | SPHD-001T-P0.5 | 0.0104 USD | [C246755](https://www.lcsc.com/product-detail/C246755.html) |
+| - | 50 | 3 | Contact for PA, 24 to 28 AWG: USB cable | SPHD-002T-P0.5 | 0.0104 USD | [C111516](https://www.lcsc.com/product-detail/C111516.html) |
+| - | 20 | 2 | Plug XH 4, motors | XHP-4 | 0.0241 USD | [C144403](https://www.lcsc.com/product-detail/C144403.html) |
+| - | 20 | 3 | Plug XH 3, sensors and brake | XHP-3 | 0.0271 USD (31 Dec) | [C144402](https://www.lcsc.com/product-detail/C144402.html) |
+| - | 100 | 16 | Contact for XH | SXH-001T-P0.6 | 0.0116 USD | [C140573](https://www.lcsc.com/product-detail/C140573.html) |
+| - | 10 | 1 | Female strip 1 × 4, 8.5 mm high: USB | PM254V-11-04-H85 | 0.0694 USD (31 Dec) | [C541851](https://www.lcsc.com/product-detail/C541851.html) |
+| - | 10 | 2 | Female strip 1 × 5, 8.5 mm high: ground, 3.3 V | PM254V-11-05-H85 | 0.0756 USD (31 Dec) | [C541852](https://www.lcsc.com/product-detail/C541852.html) |
+| - | 5 | 1 | Female strip 1 × 12, 8.5 mm high: signals | PM2.54-1*12 | 0.1341 USD (31 Dec) | [C5224029](https://www.lcsc.com/product-detail/C5224029.html) |
+| - | 50 | 2 | Resistor 1 kΩ, data wires of the base | MF1/4W-1KΩ±1% T | 0.0112 USD | [C119324](https://www.lcsc.com/product-detail/C119324.html) |
+| - | 50 | 1 | Resistor 10 kΩ, Wi-Fi module | MF1/4W-10KΩ±1% T | 0.0114 USD (31 Dec) | [C119347](https://www.lcsc.com/product-detail/C119347.html) |
+| - | 20 | 1 | Diode on the brake | 1N4007, DO-41 | 0.0261 USD (31 Dec) | [C106903](https://www.lcsc.com/product-detail/C106903.html) |
 
 </details>
 
 <details>
-<summary><b>Link board and its plugs: 35 lines. After LB-, the name printed on the board</b></summary>
+<summary><b>Power board: 9 lines. The names are printed on the board</b></summary>
 
 <!-- csv: LCSC -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| LB-U1 | 1 | 1 | Logic chip, DIP-14 | SN74AHCT125N | 0.7459 USD | [C354152](https://www.lcsc.com/product-detail/C354152.html) |
-| LB-Q1 | 5 | 1 | Transistor, SO-8 | AO4485 | 0.3102 USD | [C51499](https://www.lcsc.com/product-detail/C51499.html) |
-| LB-D1 | 10 | 1 | Schottky diode | SS54 | 0.044 USD | [C22452](https://www.lcsc.com/product-detail/C22452.html) |
-| LB-D2 | 50 | 1 | Zener diode 5.1 V | BZT52C5V1 | 0.0204 USD | [C2117](https://www.lcsc.com/product-detail/C2117.html) |
-| LB-RT1 | 10 | 1 | Resettable fuse 0.5 A | BSMD1206-050-24V | 0.0535 USD | [C883125](https://www.lcsc.com/product-detail/C883125.html) |
-| LB-R1, R2 | 50 | 2 | Resistor 1 kΩ | MF1/4W-1KΩ±1% T | 0.0112 USD | [C119324](https://www.lcsc.com/product-detail/C119324.html) |
-| LB-R3 | 50 | 1 | Resistor 22 kΩ | MF1/4W-22KΩ±1% T | 0.0113 USD | [C119354](https://www.lcsc.com/product-detail/C119354.html) |
-| LB-R4-R6 | 100 | 3 | Resistor 10 kΩ, 1206 | 1206W4F1002T5E | 0.0055 USD | [C17902](https://www.lcsc.com/product-detail/C17902.html) |
-| LB-R7 | 100 | 1 | Resistor 39 kΩ, 1206 | 1206W4F3902T5E | 0.0052 USD | [C18008](https://www.lcsc.com/product-detail/C18008.html) |
-| LB-C1 | 10 | 1 | Capacitor 100 µF 35 V | 35ZLH100MEFC6.3X11 | 0.0652 USD | [C109392](https://www.lcsc.com/product-detail/C109392.html) |
-| LB-C2 | 1 | 1 | Capacitor 10 µF 50 V | CGA5L1X7R1H106KT0Y0N | 0.6569 USD | [C531431](https://www.lcsc.com/product-detail/C531431.html) |
-| LB-C3 | 20 | 1 | Capacitor 100 nF 50 V | CL31B104KBCNNNC | 0.0153 USD | [C24497](https://www.lcsc.com/product-detail/C24497.html) |
-| LB-C4 | 10 | 1 | Capacitor 1 µF 50 V | CL31B105KBHNNNE | 0.0411 USD | [C1848](https://www.lcsc.com/product-detail/C1848.html) |
-| LB-J1 | 20 | 1 | Header 2 × 2 | PZ254V-12-4P | 0.0339 USD | [C492419](https://www.lcsc.com/product-detail/C492419.html) |
-| LB-J2 | 5 | 1 | Header 1 × 2, gold | TSW-102-07-G-S | 0.2677 USD | [C7402729](https://www.lcsc.com/product-detail/C7402729.html) |
-| LB-K1 | 50 | 1 | Pin that stops a wrong plug-in | PZ254V-11-01P | 0.018 USD | [C492400](https://www.lcsc.com/product-detail/C492400.html) |
-| LB-J3, H1 | 5 | 2 | Socket 2 × 4, 1.27 mm: one here, one on `H1` of the main board | PM1.27-2x4PZZ-H4.3 | 0.1385 USD | [C55099237](https://www.lcsc.com/product-detail/C55099237.html) |
-| - | 10 | 1 | Header 2 × 4, 1.27 mm, between the two | PZ1.27-2x4PZZ-L7.2 | 0.0307 USD | [C55213908](https://www.lcsc.com/product-detail/C55213908.html) |
-| LB-J4 | 5 | 1 | JST PA 5, USB | S05B-PASK-2(LF)(SN) | 0.2439 USD | [C489718](https://www.lcsc.com/product-detail/C489718.html) |
-| LB-J5 | 5 | 1 | JST PA 2, Polar Base | S02B-PASK-2(LF)(SN) | 0.1329 USD | [C265094](https://www.lcsc.com/product-detail/C265094.html) |
-| LB-J6 | 10 | 1 | JST XH 3, push button | S3B-XH-A(LF)(SN) | 0.0815 USD | [C157928](https://www.lcsc.com/product-detail/C157928.html) |
-| LB-J7 | 10 | 1 | JST XH 2, 12 V | S2B-XH-A(LF)(SN) | 0.079 USD | [C157931](https://www.lcsc.com/product-detail/C157931.html) |
-| LB-J8 | 5 | 1 | JST ZH 3, RA sensor | S3B-ZR-3.4(LF)(SN) | 0.1217 USD | [C160730](https://www.lcsc.com/product-detail/C160730.html) |
-| LB-J9 | 5 | 1 | JST PH 4, DEC sensor | S4B-PH-K(LF)(SN) | 0.1246 USD | [C265452](https://www.lcsc.com/product-detail/C265452.html) |
-| - | 10 | 2 | Plug PA 2: J5 and brake | PAP-02V-S | 0.0488 USD | [C161863](https://www.lcsc.com/product-detail/C161863.html) |
-| - | 10 | 1 | Plug PA 5: J4 | PAP-05V-S | 0.0731 USD | [C161866](https://www.lcsc.com/product-detail/C161866.html) |
-| - | 100 | 12 | Contact for PA, 22 to 26 AWG | SPHD-001T-P0.5 | 0.0104 USD | [C246755](https://www.lcsc.com/product-detail/C246755.html) |
-| - | 50 | 5 | Contact for PA, 24 to 28 AWG | SPHD-002T-P0.5 | 0.0104 USD | [C111516](https://www.lcsc.com/product-detail/C111516.html) |
-| - | 20 | 1 | Plug XH 2, red: J7 | XHP-2-R | 0.0497 USD | [C493088](https://www.lcsc.com/product-detail/C493088.html) |
-| - | 10 | 1 | Plug XH 3, black: J6 | XHP-3-BK | 0.0432 USD | [C493087](https://www.lcsc.com/product-detail/C493087.html) |
-| - | 100 | 5 | Contact for XH | SXH-001T-P0.6 | 0.0116 USD | [C140573](https://www.lcsc.com/product-detail/C140573.html) |
-| - | 50 | 1 | Plug ZH 3: J8 | ZHR-3 | 0.0194 USD | [C160376](https://www.lcsc.com/product-detail/C160376.html) |
-| - | 100 | 3 | Contact for ZH | SZH-002T-P0.5 | 0.008 USD | [C246761](https://www.lcsc.com/product-detail/C246761.html) |
-| - | 50 | 1 | Plug PH 4: J9 | PHR-4 | 0.0156 USD | [C111514](https://www.lcsc.com/product-detail/C111514.html) |
-| - | 100 | 4 | Contact for PH | SPH-002T-P0.5L | 0.0118 USD | [C265456](https://www.lcsc.com/product-detail/C265456.html) |
+| Q1, Q2, Q5 | 3 | 3 | Transistor | IPD90P04P4L-04 | 1.5379 USD | [C3289172](https://www.lcsc.com/product-detail/C3289172.html) |
+| D1 | 10 | 1 | Surge clamp. Not SMBJ18CA | SMBJ18A | 0.0593 USD | [C168805](https://www.lcsc.com/product-detail/C168805.html) |
+| D2, D3 | 50 | 2 | Zener diode 12 V | BZT52C12 | 0.0164 USD | [C173429](https://www.lcsc.com/product-detail/C173429.html) |
+| R1 | 100 | 1 | Resistor 470 Ω, 0805 | 0805W8F4700T5E | 0.0029 USD | [C17710](https://www.lcsc.com/product-detail/C17710.html) |
+| R2 to R6 | 100 | 5 | Resistor 10 kΩ, 1206 | 1206W4F1002T5E | 0.0056 USD | [C17902](https://www.lcsc.com/product-detail/C17902.html) |
+| C1 | 5 | 1 | Capacitor 2.2 µF 50 V | CC1206KKX7R9BB225 | 0.0961 USD | [C133050](https://www.lcsc.com/product-detail/C133050.html) |
+| C2 | 50 | 1 | Capacitor 220 nF 50 V | CC0805KKX7R9BB224 | 0.0142 USD | [C107131](https://www.lcsc.com/product-detail/C107131.html) |
+| Q3 | 50 | 1 | Transistor | MMBT3906 | 0.011 USD | [C84105](https://www.lcsc.com/product-detail/C84105.html) |
+| Q4 | 50 | 1 | Transistor | MMBT3904 | 0.0115 USD | [C84104](https://www.lcsc.com/product-detail/C84104.html) |
 
 </details>
 
@@ -349,25 +318,17 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 | C05 | 2 | 2 | Ball bearing 5 × 16 × 5, brake | 625-ZZ | 1.60 EUR (30 Dec) | [625-ZZ](https://www.123roulement.com/roulements-625-ZZ) |
 | - | 2 | 2 | V-ring for a shaft of 80: one per axis | VA80-NBR | 4.18 EUR (30 Dec) | [VA80-NBR](https://www.123roulement.com/joint-etancheite/joint/v-ring/va80-nbr) |
 | - | 2 | 2 | O-ring 135 × 2: one per door | OR-135X2-NBR70 | 1.48 EUR (30 Dec) | [OR-135X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-135x2-nbr70) |
-| - | 1 | 1 | O-ring 38 × 2: GPS window | OR-38X2-NBR70 | 1.02 EUR (30 Dec) | [OR-38X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70) |
+| - | 1 | 1 | O-ring 38 × 2: window | OR-38X2-NBR70 | 1.02 EUR (30 Dec) | [OR-38X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70) |
 | - | 1 | 1 | O-ring 6 × 1: Wi-Fi socket | OR-6X1-NBR70 | 1.02 EUR (30 Dec) | [OR-6X1-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-6x1-nbr70) |
 
-## Two small parcels
+## One small parcel
 
 Go Tronic:
 
 <!-- csv: Go Tronic -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| - | 1 | 1 | Module that stops a reversed supply, fuse board | **Pololu 5388** | 6.95 EUR | [39792](https://www.gotronic.fr/art-protection-inv-polarite-50075.htm) |
 | - | 1 | 1 | Heat-shrink tube, set | **GT40N,** and 4 mm with glue inside: 15 mm of it, for the wires of the brake | 5.90 EUR (30 Dec) | [GT40N](https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm) |
-
-RS:
-
-<!-- csv: RS -->
-| Ref | Buy | Need | What | Select this | Each | Link |
-|---|---|---|---|---|---|---|
-| C17 | 1 | 1 | GPS antenna **25 × 25 mm,** lead of 100 mm, U.FL | TE **2108852-1.** RS no longer has it on 30 December 2026 and withdraws it: [see above](#look-at-these-first) | - | [235-1412](https://fr.rs-online.com/web/p/antennes-gps/2351412) |
 
 ## 6. JLCCNC and JLC3DP, last
 
@@ -394,7 +355,7 @@ One account, one cart. Send the files, not the zip, ten at a time.
 | A08 | **2** | Motor support | 6061-T6 | as machined | 59 x 58 x 5 | 17 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A08%20Motor%20support.step?raw=true) |
 | A10 | **2** | Saddle clamp | 6061-T6 | as machined | 34 x 23 x 23 | 17 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
 | A12 | **2** | Main pulley 70 teeth | 6061-T6 | as machined | 44 x 44 x 9 | 30 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A12%20Main%20pulley%2070%20teeth.step?raw=true) |
-| SB-09 | 1 | GPS window | Polycarbonate, or black POM | as machined | 46 x 46 x 4 | - | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
+| SB-09 | 1 | Window, closes the opening of the top plate | Polycarbonate, or black POM | as machined | 46 x 46 x 4 | - | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
 
 **A12 stays in aluminium: never print it.** These two pulleys drive the reducers. A printed one may turn less true, and the telescope would follow the stars less well. The aluminium one proved itself on v2.0: over 27 hours of guiding, no error from its teeth can be seen in the logs.
 
@@ -431,18 +392,18 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | A08 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm. No thread. As machined. Break sharp edges, no burrs. |
 | A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. The round body of 23.0 mm slides in a bore of 23.1 mm: never larger. As machined. Break sharp edges, no burrs. |
 | A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Bore and teeth in one clamping if you can: the teeth must turn true with the bore. Break sharp edges, no burrs. |
-| SB-09 | Plastic, never metal: a GPS antenna sits under it. Polycarbonate with UV protection, or black POM. Four plain holes of 3.4 mm, no thread. As machined. Both large faces flat and smooth: a rubber ring seals there. |
+| SB-09 | Plastic. Polycarbonate with UV protection, or black POM. Four plain holes of 3.4 mm, no thread. As machined. Both large faces flat and smooth: a rubber ring seals there. |
 
 </details>
 
 ### Printed parts
 
-**17 models, 19 pieces:** [STEP](downloads/HEMY-v2.1_2-printing_STEP.zip?raw=true) for JLC3DP, [STL](downloads/HEMY-v2.1_2-printing_STL.zip?raw=true) if another service asks for it.
+**16 models, 18 pieces:** [STEP](downloads/HEMY-v2.1_2-printing_STEP.zip?raw=true) for JLC3DP, [STL](downloads/HEMY-v2.1_2-printing_STL.zip?raw=true) if another service asks for it.
 
 At [jlc3dp.com](https://jlc3dp.com/), choose **SLS, nylon `3201PA-F`,** no finish. SLS: a laser melts nylon powder, layer by layer.
 
 <details>
-<summary><b>The 17 models one by one</b></summary>
+<summary><b>The 16 models one by one</b></summary>
 
 <!-- zip: 2-printing -->
 | Ref | Qty | Part | Material | Size, mm | Note | Price each, USD | Files |
@@ -463,7 +424,6 @@ At [jlc3dp.com](https://jlc3dp.com/), choose **SLS, nylon `3201PA-F`,** no finis
 | HM-03 | 1 | RA sensor bracket | SLS PA12 | 31.4 x 25.9 x 7.4 |  | 1.05 | [STEP](../upgrades/homing/step/HM-03%20RA%20sensor%20bracket.step?raw=true), [STL](../upgrades/homing/stl/HM-03%20RA%20sensor%20bracket.stl?raw=true) |
 | HM-04 | 1 | DEC sensor bracket | SLS PA12 | 32.1 x 26.6 x 7.4 |  | 1.05 | [STEP](../upgrades/homing/step/HM-04%20DEC%20sensor%20bracket.step?raw=true), [STL](../upgrades/homing/stl/HM-04%20DEC%20sensor%20bracket.stl?raw=true) |
 | HM-05 | **2** | Clamp bar | SLS PA12 | 5.3 x 13.8 x 7.4 |  | 1.05 | [STEP](../upgrades/homing/step/HM-05%20Clamp%20bar.step?raw=true), [STL](../upgrades/homing/stl/HM-05%20Clamp%20bar.stl?raw=true) |
-| B03 | 1 | GPS antenna bracket | SLS PA12 | 43 x 6.6 x 10 |  | 1.05 | [STEP](../hemy-v2.0/step/B03%20GPS%20antenna%20bracket.step?raw=true), [STL](../hemy-v2.0/stl/B03%20GPS%20antenna%20bracket.stl?raw=true) |
 
 </details>
 
@@ -536,7 +496,6 @@ For the counterweight:
 - **Metal:** try one screw in every thread. A reducer goes by hand into both seats of 80.2 mm, a clamp A10 into the saddle.
 - **A12:** the hollow shaft of a reducer goes in by hand, and the belt sits well in the teeth.
 - **SB-13 and SB-21** fit closely: keep a fine file at hand.
-- **Motor drivers PCB06:** DigiKey does not give the version. 1.3? See the [wiring guide](../hemy-v2.0/wiring.md#fit-the-modules).
 - **GX12-4:** the half that stays on the mount must be the one with the pins.
 - **HM-01 and HM-02:** SLS nylon may let infrared light through. Stick aluminium tape on one face of the half disc, up to its edges.
 
@@ -545,7 +504,6 @@ For the counterweight:
 - **AliExpress, DigiKey, JLC, LCSC:** the same, on the site of your country.
 - **Bricovis:** any screw shop. The DIN and ISO numbers are the same everywhere.
 - **123roulement:** any bearing shop, with the same numbers.
-- **Go Tronic:** [dealers of the Pololu 5388](https://www.pololu.com/product/5388/distributors) by country.
 - **Handle:** any solid M4 handle, 96 mm between holes.
 - **Counterweight:** a bar of 20 mm with an M12 × 1.75 end, a weight of 5 kg at most.
 - **Outside the EU,** expect the import taxes of your own country.

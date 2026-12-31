@@ -35,6 +35,8 @@ Read on 30 and 31 December 2026, before shipping. "~" = generic part, the price 
 | 1 | Diode 1N4007 | on the brake | - |
 | 2 + 1 | Resistor 1 kΩ, resistor 10 kΩ, both 1/4 W | data wires of the base, reset of the Wi-Fi module | - |
 | 1 + 1 + 2 | Female strips, 2.54 mm, 8.5 mm high: 1 × 4, 1 × 12, 1 × 5 | `J8`, signals, ground and 3.3 V. Cut them from longer ones | - |
+| 1 m each | Wire 22 AWG red and black, **1.5 mm thick at most** with its insulation (UL1061, not UL1007), and 26 AWG in five colours | the contacts of the plugs take no thicker wire | - |
+| 5 + 1 | Ties 2.5 mm wide, adhesive tie base 13 × 13 mm | in the mount | - |
 | 15 cm | Double-sided foam tape, 1 mm thick, 15 mm wide | under the three modules | - |
 | 2 + 3 | JST XHP-4, XHP-3, 16 contacts SXH-001T-P0.6 | motors, sensors, brake | - |
 | 1 + 1 + 3 + 1 | JST PAP-02V-S, PAP-03V-S, PAP-04V-S, PAP-05V-S, 22 contacts SPHD-001T-P0.5 and 3 SPHD-002T-P0.5 | plugs in the cables, female side | - |
@@ -42,7 +44,7 @@ Read on 30 and 31 December 2026, before shipping. "~" = generic part, the price 
 
 Where each plug goes: [connectors-v2.1.csv](connectors-v2.1.csv). Take a third more contacts than you need: some crimps fail.
 
-**No longer needed,** if you started with the former list: main board PCB01, Teensy PCB04, brake driver PCB05, two drivers PCB06, link board SB-link and its parts, fuse board PW-fuse, the Pololu modules 5388 and 2811, GPS antenna C17 with its bracket B03, spacers C23, screw M3×5. In the smallest quantities, that was about 280 EUR of electronics. This list comes to about 100.
+**No longer needed,** if you started with the former list: main board PCB01, Teensy PCB04, brake driver PCB05, two drivers PCB06, link board SB-link and its parts, fuse board PW-fuse, the Pololu modules 5388 and 2811, GPS antenna C17 with its bracket B03, spacers C23, screw M3×5. In the smallest quantities, that was about 300 EUR of electronics. This list comes to about 100. All of it is already in the [shopping page](../../buy.md).
 
 ## Connections
 

@@ -16,15 +16,14 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **A12** | Grande poulie, 70 dents | <img src="pictures/parts/A12.png" width="90" alt="Grande poulie, 70 dents"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | **SB-01** | Plaque AD | <img src="pictures/parts/SB-01.png" width="90" alt="Plaque AD"> | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
 | **SB-02** | Plaque DEC | <img src="pictures/parts/SB-02.png" width="90" alt="Plaque DEC"> | [5](#5-entraînement-dec), [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
-| **SB-03** | Plaque du dessus | <img src="pictures/parts/SB-03.png" width="90" alt="Plaque du dessus"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée-et-gps) |
+| **SB-03** | Plaque du dessus | <img src="pictures/parts/SB-03.png" width="90" alt="Plaque du dessus"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
 | **SB-04** | Plaque arrière | <img src="pictures/parts/SB-04.png" width="90" alt="Plaque arrière"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [8](#8-plaque-arrière-et-électronique) |
 | **SB-05** | Porte | <img src="pictures/parts/SB-05.png" width="90" alt="Porte"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
-| **SB-09** | Fenêtre du GPS, en plastique | <img src="pictures/parts/SB-09.png" width="90" alt="Fenêtre du GPS, en plastique"> | [7](#7-plaque-du-dessus--poignée-et-gps) |
+| **SB-09** | Fenêtre, en plastique | <img src="pictures/parts/SB-09.png" width="90" alt="Fenêtre, en plastique"> | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
 | **SB-10** | Platine | <img src="pictures/parts/SB-10.png" width="90" alt="Platine"> | [10](#10-platine-son-tiroir-et-ses-prises) |
 | **SB-11** | Bride | <img src="pictures/parts/SB-11.png" width="90" alt="Bride"> | [1](#1-bride-au-pied-de-la-monture) |
 | **SB-28** | Support du contrepoids | <img src="pictures/parts/SB-28.png" width="90" alt="Support du contrepoids"> | [13](#13-contrepoids-en-option) |
 | **SD-02** | Plaque d'arrêt | <img src="pictures/parts/SD-02.png" width="90" alt="Plaque d'arrêt"> | [11](#11-mâchoires-de-la-platine) |
-| **B03** | Support de l'antenne GPS | <img src="pictures/parts/B03.png" width="90" alt="Support de l'antenne GPS"> | [7](#7-plaque-du-dessus--poignée-et-gps) |
 | **HM-01** | Drapeau AD | <img src="pictures/parts/HM-01.png" width="90" alt="Drapeau AD"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | **HM-02** | Drapeau DEC | <img src="pictures/parts/HM-02.png" width="90" alt="Drapeau DEC"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | **HM-03** | Support du capteur AD | <img src="pictures/parts/HM-03.png" width="90" alt="Support du capteur AD"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
@@ -32,7 +31,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **HM-05** | Barrette de serrage | <img src="pictures/parts/HM-05.png" width="90" alt="Barrette de serrage"> | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | **PW-02** | Tube des câbles AD | <img src="pictures/parts/PW-02.png" width="90" alt="Tube des câbles AD"> | [1](#1-bride-au-pied-de-la-monture) |
 | **SB-13** | Boîtier des prises | <img src="pictures/parts/SB-13.png" width="90" alt="Boîtier des prises"> | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
-| **SB-17** | Berceau de la carte à fusibles | <img src="pictures/parts/SB-17.png" width="90" alt="Berceau de la carte à fusibles"> | [9](#9-carte-à-fusibles) |
+| **SB-17** | Berceau de la carte d'alimentation | <img src="pictures/parts/SB-17.png" width="90" alt="Berceau de la carte d'alimentation"> | [9](#9-carte-dalimentation) |
 | **SB-18** | Tube des câbles DEC | <img src="pictures/parts/SB-18.png" width="90" alt="Tube des câbles DEC"> | [10](#10-platine-son-tiroir-et-ses-prises) |
 | **SB-19** | Cache du V-ring | <img src="pictures/parts/SB-19.png" width="90" alt="Cache du V-ring"> | [1](#1-bride-au-pied-de-la-monture), [10](#10-platine-son-tiroir-et-ses-prises) |
 | **SB-21** | Tiroir de la platine | <img src="pictures/parts/SB-21.png" width="90" alt="Tiroir de la platine"> | [10](#10-platine-son-tiroir-et-ses-prises) |
@@ -43,7 +42,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **SB-30** | Couronne de la bride | <img src="pictures/parts/SB-30.png" width="90" alt="Couronne de la bride"> | [1](#1-bride-au-pied-de-la-monture) |
 
 <details>
-<summary><b>Pièces achetées : 81 numéros</b></summary>
+<summary><b>Pièces achetées : 82 numéros</b></summary>
 
 | Numéro | Pièce | Vue |
 |---|---|---|
@@ -60,43 +59,44 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | C12 | Entretoise hexagonale M3 × 19 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | C15 | Frein SWB-003 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | C16 | Cordon de l'antenne Wi-Fi | [8](#8-plaque-arrière-et-électronique) |
-| C17 | Antenne GPS | [7](#7-plaque-du-dessus--poignée-et-gps) |
 | C19 | Antenne Wi-Fi | [8](#8-plaque-arrière-et-électronique) |
 | C20 | Molette de serrage | [11](#11-mâchoires-de-la-platine) |
 | C22 | Ressort | [11](#11-mâchoires-de-la-platine) |
-| C23 | Entretoise hexagonale M3 × 11 | [8](#8-plaque-arrière-et-électronique) |
 | Collar | Bague d'arrêt, 20 mm | [13](#13-contrepoids-en-option) |
-| F1 | Fusible MINI 10 A | [9](#9-carte-à-fusibles) |
-| F2 | Fusible MINI 5 A | [9](#9-carte-à-fusibles) |
+| D4184 | Module MOSFET | [8](#8-plaque-arrière-et-électronique) |
+| ERB | Carte FYSETC ERB V2.0 | [8](#8-plaque-arrière-et-électronique) |
+| F1 | Fusible MINI 10 A | [9](#9-carte-dalimentation) |
+| F2 | Fusible MINI 3 A | [9](#9-carte-dalimentation) |
+| FRAM | Carte mémoire | [8](#8-plaque-arrière-et-électronique) |
 | Fuse 3 A | Fusible MINI 3 A | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | Fuse holder | Porte-fusible | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | GX12 plug | Fiche GX12-4 | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | GX12 socket | Embase GX12-4 | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | HM-sensor | Carte du capteur | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
-| Handle | Poignée | [7](#7-plaque-du-dessus--poignée-et-gps) |
-| INPUT | Connecteur MR30 | [9](#9-carte-à-fusibles) |
-| Insulating sheet | Film isolant | [9](#9-carte-à-fusibles) |
+| Handle | Poignée | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
+| INPUT | Connecteur MR30 | [9](#9-carte-dalimentation) |
+| Insulating sheet | Film isolant | [9](#9-carte-dalimentation) |
 | M2×10 | Vis M2 × 10 | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | M2×5 | Vis M2 × 5 | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
 | M2×8 | Vis M2 × 8 | [10](#10-platine-son-tiroir-et-ses-prises) |
-| M3×10 | Vis M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [9](#9-carte-à-fusibles), [10](#10-platine-son-tiroir-et-ses-prises) |
+| M3×10 | Vis M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [9](#9-carte-dalimentation), [10](#10-platine-son-tiroir-et-ses-prises) |
 | M3×25 | Vis M3 × 25 | [10](#10-platine-son-tiroir-et-ses-prises) |
-| M3×4 | Vis M3 × 4 | [9](#9-carte-à-fusibles) |
-| M3×5 | Vis M3 × 5 | [1](#1-bride-au-pied-de-la-monture), [8](#8-plaque-arrière-et-électronique) |
+| M3×4 | Vis M3 × 4 | [9](#9-carte-dalimentation) |
+| M3×5 | Vis M3 × 5 | [1](#1-bride-au-pied-de-la-monture) |
 | M3×6 | Vis M3 × 6 | [1](#1-bride-au-pied-de-la-monture), [10](#10-platine-son-tiroir-et-ses-prises) |
-| M3×8 | Vis M3 × 8 | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée-et-gps), [8](#8-plaque-arrière-et-électronique) |
+| M3×8 | Vis M3 × 8 | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée-et-fenêtre), [8](#8-plaque-arrière-et-électronique) |
 | M4×10 | Vis M4 × 10 | [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
-| M4×12 | Vis M4 × 12 | [7](#7-plaque-du-dessus--poignée-et-gps) |
+| M4×12 | Vis M4 × 12 | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
 | M5×16 | Vis M5 × 16 | [11](#11-mâchoires-de-la-platine) |
 | M6×16 | Vis M6 × 16 | [13](#13-contrepoids-en-option) |
 | M6×8 | Vis M6 × 8 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel) |
+| MT3608 | Module élévateur | [8](#8-plaque-arrière-et-électronique) |
 | Nut M2 | Écrou M2 | [10](#10-platine-son-tiroir-et-ses-prises) |
 | O-ring 135×2 | Joint torique 135 × 2 | [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
-| O-ring 38×2 | Joint torique 38 × 2 | [7](#7-plaque-du-dessus--poignée-et-gps) |
+| O-ring 38×2 | Joint torique 38 × 2 | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
 | O-ring 6×1 | Joint torique 6 × 1 | [8](#8-plaque-arrière-et-électronique) |
-| PCB01 | Carte principale | [8](#8-plaque-arrière-et-électronique) |
 | PCB02 | Module Wi-Fi | [8](#8-plaque-arrière-et-électronique) |
-| PW-fuse | Carte à fusibles | [9](#9-carte-à-fusibles) |
+| Power board | Carte d'alimentation | [9](#9-carte-dalimentation) |
 | Push button | Bouton-poussoir PVA6L | [8](#8-plaque-arrière-et-électronique) |
 | S01 | Rondelle M2 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | S02 | Rondelle M3 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec) |
@@ -111,20 +111,20 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | S13 | Vis à tête bombée M3 × 16 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S14 | Vis à tête bombée M3 × 30 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S15 | Vis à tête bombée M3 × 35, coupée à 32 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec) |
-| S17 | Vis à tête bombée M3 × 6 | [7](#7-plaque-du-dessus--poignée-et-gps), [8](#8-plaque-arrière-et-électronique) |
-| SADDLE | Connecteur XT30 | [9](#9-carte-à-fusibles) |
-| SB-link | Carte de liaison | [8](#8-plaque-arrière-et-électronique) |
+| S17 | Vis à tête bombée M3 × 6 | [8](#8-plaque-arrière-et-électronique) |
+| SADDLE | Connecteur XT30 | [9](#9-carte-dalimentation) |
 | SD-12V | Carte 12 V de la platine | [10](#10-platine-son-tiroir-et-ses-prises) |
 | SD-USB | Carte USB-C de la platine | [10](#10-platine-son-tiroir-et-ses-prises) |
-| Seal M4 | Rondelle étanche M4 | [7](#7-plaque-du-dessus--poignée-et-gps) |
+| Seal M4 | Rondelle étanche M4 | [7](#7-plaque-du-dessus--poignée-et-fenêtre) |
 | Silicone cork | Bouchon de silicone | [1](#1-bride-au-pied-de-la-monture), [10](#10-platine-son-tiroir-et-ses-prises) |
 | Silicone ring | Anneau de silicone | [10](#10-platine-son-tiroir-et-ses-prises) |
-| Square nut M3 | Écrou carré M3 | [9](#9-carte-à-fusibles) |
+| Square nut M3 | Écrou carré M3 | [9](#9-carte-dalimentation) |
+| Strips | Barrettes femelles, 2,54 mm | [8](#8-plaque-arrière-et-électronique) |
 | V-ring V-80A | Joint V-ring V-80A | [1](#1-bride-au-pied-de-la-monture), [10](#10-platine-son-tiroir-et-ses-prises) |
 | Vent | Évent M12 × 1,5 | [8](#8-plaque-arrière-et-électronique) |
 | Washer 6.4×12 | Rondelle M6, 12 mm | [8](#8-plaque-arrière-et-électronique) |
 | Washer 9×0.8 | Rondelle large M3 | [1](#1-bride-au-pied-de-la-monture) |
-| Washer M3 | Rondelle M3 | [7](#7-plaque-du-dessus--poignée-et-gps), [9](#9-carte-à-fusibles) |
+| Washer M3 | Rondelle M3 | [7](#7-plaque-du-dessus--poignée-et-fenêtre), [9](#9-carte-dalimentation) |
 | Weight | Contrepoids | [13](#13-contrepoids-en-option) |
 | XT60 inlet | Embase XT60, mâle | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | XT60 plug | Fiche XT60, femelle | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
@@ -238,16 +238,16 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 |---|---|---|---|
 | **SB-01** | 1 | Plaque AD | En bas : porte le réducteur AD |
 | **SB-02** | 1 | Plaque DEC | Devant : porte le réducteur DEC |
-| **SB-03** | 1 | Plaque du dessus | Dessus : poignée et GPS |
+| **SB-03** | 1 | Plaque du dessus | Dessus : poignée et fenêtre |
 | **SB-04** | 1 | Plaque arrière | Derrière : électronique, bouton, antenne |
 | **M4×10** | 13 | Vis M4 × 10 | Tête basse. Tiennent les quatre plaques ensemble |
 | **SB-05** | 2 | Porte | À gauche et à droite, identiques |
 | **O-ring 135×2** | 2 | Joint torique 135 × 2 | Dans la gorge de chaque porte |
 | **M3×8** | 32 | Vis M3 × 8 | Fraisées. Seize par porte |
 
-## 7. Plaque du dessus : poignée et GPS
+## 7. Plaque du dessus : poignée et fenêtre
 
-<img src="pictures/views/07-top.png" width="717" alt="Plaque du dessus : poignée et GPS"> <img src="pictures/views/07-top-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/07-top.png" width="717" alt="Plaque du dessus : poignée et fenêtre"> <img src="pictures/views/07-top-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
@@ -255,28 +255,26 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **Handle** | 1 | Poignée | 96 mm entre ses vis |
 | **M4×12** | 2 | Vis M4 × 12 | Par-dessous, dans la poignée |
 | **Seal M4** | 2 | Rondelle étanche M4 | Rondelle acier et caoutchouc, à l'intérieur, sous la tête de chacune de ces vis |
-| **C17** | 1 | Antenne GPS | Position et heure |
-| **B03** | 1 | Support de l'antenne GPS | Tient cette antenne sous sa fenêtre |
-| **S17** | 2 | Vis à tête bombée M3 × 6 | Ce support sous la plaque, sans rondelle |
-| **SB-09** | 1 | Fenêtre du GPS, en plastique | En plastique : le métal arrêterait le signal |
+| **SB-09** | 1 | Fenêtre, en plastique | En plastique. Ferme l'ouverture, il n'y a rien derrière |
 | **O-ring 38×2** | 1 | Joint torique 38 × 2 | Sous cette fenêtre |
 | **M3×8** | 4 | Vis M3 × 8 | Cette fenêtre sur la plaque |
 | **Washer M3** | 4 | Rondelle M3 | Sous ces vis |
 
 ## 8. Plaque arrière et électronique
 
-<img src="pictures/views/08-electronics.png" width="645" alt="Plaque arrière et électronique"> <img src="pictures/views/08-electronics-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/08-electronics.png" width="641" alt="Plaque arrière et électronique"> <img src="pictures/views/08-electronics-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
-Non dessinés : PCB04, PCB05, PCB06, voir [Câblage](wiring.fr.md).
+Non dessinés : les fils, leurs connecteurs et la mousse adhésive, voir [électronique](boards/erb/README.md) (en anglais).
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
 | **SB-04** | 1 | Plaque arrière | Plaque arrière du boîtier |
-| **PCB01** | 1 | Carte principale | Carte principale, avec le processeur et les deux circuits des moteurs |
-| **M3×5** | 1 | Vis M3 × 5 | Carte principale sur la plaque |
-| **C23** | 2 | Entretoise hexagonale M3 × 11 | 11 mm, entre les deux cartes |
-| **SB-link** | 1 | Carte de liaison | Carte de liaison : relie prises, capteurs et bouton à la carte principale |
-| **S17** | 2 | Vis à tête bombée M3 × 6 | Cette carte sur ses entretoises |
+| **ERB** | 1 | Carte FYSETC ERB V2.0 | Carte achetée : pilote les deux moteurs, le frein et la Polar Base |
+| **S17** | 3 | Vis à tête bombée M3 × 6 | Cette carte sur ses plots |
+| **Strips** | 2 | Barrettes femelles, 2,54 mm | Barrettes femelles, une sur J8, un bloc sur les broches |
+| **MT3608** | 1 | Module élévateur | Fabrique le 24 V du frein |
+| **D4184** | 1 | Module MOSFET | Ouvre le frein sur l'ordre de l'ERB |
+| **FRAM** | 1 | Carte mémoire | Garde les réglages et la position |
 | **PCB02** | 1 | Module Wi-Fi | Module Wi-Fi |
 | **SB-25** | 1 | Support du module Wi-Fi | Tient ce module |
 | **SB-29** | 1 | Patte du module Wi-Fi | Plaque ce module sur son support |
@@ -288,16 +286,16 @@ Non dessinés : PCB04, PCB05, PCB06, voir [Câblage](wiring.fr.md).
 | **Push button** | 1 | Bouton-poussoir PVA6L | Marche et arrêt |
 | **Vent** | 1 | Évent M12 × 1,5 | Laisse passer l'air, pas l'eau |
 
-## 9. Carte à fusibles
+## 9. Carte d'alimentation
 
-<img src="pictures/views/09-fuses.png" width="557" alt="Carte à fusibles"> <img src="pictures/views/09-fuses-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/09-fuses.png" width="557" alt="Carte d'alimentation"> <img src="pictures/views/09-fuses-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
-| **SB-17** | 1 | Berceau de la carte à fusibles | Berceau imprimé, sous la plaque du dessus |
-| **PW-fuse** | 1 | Carte à fusibles | Partage le 12 V |
+| **SB-17** | 1 | Berceau de la carte d'alimentation | Berceau imprimé, sous la plaque du dessus |
+| **Power board** | 1 | Carte d'alimentation | Partage le 12 V, bloque une alimentation inversée, démarre la monture en douceur |
 | **F1** | 1 | Fusible MINI 10 A | 10 A, rouge : platine |
-| **F2** | 1 | Fusible MINI 5 A | 5 A, beige : monture |
+| **F2** | 1 | Fusible MINI 3 A | 3 A, violet : monture |
 | **M3×4** | 2 | Vis M3 × 4 | Cette carte dans son berceau |
 | **Square nut M3** | 2 | Écrou carré M3 | Dans le berceau, pour ces vis |
 | **Insulating sheet** | 1 | Film isolant | Entre les fusibles et la plaque du dessus |

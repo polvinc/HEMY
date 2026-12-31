@@ -12,10 +12,9 @@
 
 - **Lisez une fois toutes les étapes.**
 - **Préparez tous les fils et toutes les cartes sur votre table,** avec la liste des [câbles](wiring.fr.md#les-câbles). Rien ne se soude dans la monture.
-- **Carte principale :** soudez ses embases, avec la petite 2 × 4 au pas de 1,27 mm sur `H1`, et montez ses petites cartes avant l'étape 13. `DC1` et `B1` restent vides sur la v2.1 : le GPS donne l'heure. Chargez le [programme](../firmware/README.fr.md) dans le module Wi-Fi avant l'étape 13, dans la carte principale à l'étape 28, dès que F2 est en place.
-- **Souder et monter les cartes** (notes en anglais) : [carte principale](../hemy-v2.0/wiring.md#fit-the-modules), [carte des fusibles](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [cartes de la platine](../upgrades/saddle/boards/README.md), [carte de liaison](boards/linkboard/README.md#solder). Les trois premières notes ont été écrites pour la v2.0 et ses kits. **Sur la v2.1 :** JP1 de la carte USB reste ouvert, queues de la carte des fusibles à 1,7 mm (étape 11), fils vers J7 en 22 AWG, module Wi-Fi sur sa nappe.
-- **Trois pièges :** la mémoire U11 a besoin de sa goutte de soudure ; un driver de moteur monté à l'envers est détruit ; le module Pololu de la carte des fusibles, monté à l'envers, ne protège rien.
-- **Carte de liaison :** soudez J1, J2, J3 et K1 seulement après l'étape 13, avec la carte principale sur sa plaque.
+- **Électronique :** sur la table, soudez et essayez la [carte d'alimentation](boards/power/README.md), et préparez l'[ERB avec ses modules](boards/erb/README.md) (pages en anglais). Les deux [programmes](../firmware/README.fr.md#hemy-v21) se chargent avant l'étape 13 : dans l'ERB en copiant un fichier, dans le module Wi-Fi avec son adaptateur.
+- **Cartes de la platine :** [leur page](../upgrades/saddle/boards/README.md) (en anglais) a été écrite pour la v2.0. Sur la v2.1, JP1 de la carte USB reste ouvert.
+- **Trois pièges :** le MT3608 ne donne 24,0 V qu'après réglage de sa petite vis, à faire avant de brancher le frein ; un capteur de départ branché sur la prise `SERVO` de l'ERB est détruit ; un moteur branché ou débranché sous 12 V tue son circuit de commande.
 - **Quatre vis S15 :** vissez un écrou, sciez à 32 mm sous la tête, limez le bout, dévissez l'écrou : il nettoie le filet.
 - **Deux nuits :** la pâte à joint repose après l'étape 17, le silicone sèche à l'étape 29.
 - **Le 12 V reste débranché,** sauf quand un essai le demande.
@@ -103,7 +102,7 @@
 1. Ouvrez le frein : trois vis cruciformes, très serrées. Gardez-le à plat, les ressorts restent dans leurs trous.
 2. Remplacez les trois vis M2 prisonnières par des M2x10. Refermez.
 3. Gaine thermo de 15 mm sur les deux fils, jusqu’au frein. Chauffez très peu.
-4. Sertissez la prise volante.
+4. Sertissez le connecteur en ligne : boîtier de 3 contacts, celui du milieu reste vide.
 
 *Vis : 3 × M2x10 tête cylindrique.*
 
@@ -284,49 +283,50 @@
 | **3** | Capteur optique DEC |  | 1 |
 | **4** | Connecteur JST DEC |  | 1 |
 | **5** | Vis M2x5 |  | 2 |
-| **6** | Câble du capteur DEC, coupé à 120 |  | 1 |
+| **6** | Câble du capteur DEC, vers SENSOR |  | 1 |
 | **7** | Barrette de serrage DEC | HM-05 | 1 |
 | **8** | Vis M2x10 |  | 2 |
 
 1. Collez deux écrous M2 dans chaque barrette HM-05, centrés par une M2x10. Une fois sec, retirez les vis.
-2. Carte sur son support, tout doucement. Branchez son fil, repéré DEC, à plat sur le bras, sous un ruban.
+2. Carte sur son support, sans forcer. Coupez son câble à 75 mm, posez son connecteur de 3 contacts ([ordre](wiring.fr.md#les-contacts)), marqué CAPTEUR DEC. Branchez le câble, collez-le à plat sur le bras.
 3. Support par le côté opposé au moteur, sur l’entretoise voisine du trou rond. Barrette le long du moteur, puis contre l’entretoise. Deux M2x10.
 
 *Vis : 2 × M2x5 : deux doigts ; 4 × écrou M2, collé dans les barrettes HM-05 (deux pour AD, étape 25) : Loctite 401, une toute petite goutte à l’extérieur de l’écrou, au cure-dent, jamais dans le filet ; 2 × M2x10, dans les écrous collés : sans serrer jusqu’à l’étape 25.*
 
-*Outils : clé Allen 1,5, pince.*
+*Outils : clé Allen 1,5, pince, pince à sertir JST.*
 
 **Vérifiez :** La prise du fil est bien au fond : après, contre le moteur, elle n’entre plus.
 
 ## C. L’électronique, sur l’établi
 
-### 11. Carte des fusibles dans son berceau
+### 11. Carte d'alimentation dans son berceau
 
-<img src="build/11.jpg" width="760" alt="Étape 11 : Carte des fusibles dans son berceau">
+<img src="build/11.jpg" width="760" alt="Étape 11 : Carte d'alimentation dans son berceau">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **1** | Berceau de la carte des fusibles | SB-17 | 1 |
+| **1** | Berceau de la carte d’alimentation | SB-17 | 1 |
 | **2** | Écrou carré M3 |  | 2 |
-| **3** | Carte des fusibles (F1, F2) |  | 1 |
+| **3** | Carte d'alimentation |  | 1 |
 | **4** | Vis à tête bombée M3x4 |  | 2 |
-| **5** | Fils de la carte des fusibles |  | 1 |
+| **5** | Fils de la carte d'alimentation |  | 1 |
 | **6** | Connecteur INPUT, MR30 |  | 1 |
 | **7** | Connecteur SADDLE, XT30U |  | 1 |
-| **8** | Fils 12 V, du fusible F2 à J7 |  | 1 |
+| **8** | Fils 12 V, de la carte d'alimentation à la carte ERB |  | 1 |
+| **9** | Fils du bouton-poussoir (4 fils) |  | 1 |
 
-1. Soudez la carte et ses trois paires de fils. Coupez les queues à 1,7 mm au dos. Vernissez le dos.
+1. Soudez la carte et [essayez-la](boards/power/README.md#solder) (en anglais) avant ses fils. Puis dix fils : `IN`, `SADDLE`, `MOUNT` et les quatre de `BUTTON`. Limez les queues au dos à 1,7 mm au plus : dessous, il ne reste que 0,3 mm. Vernissez le dos.
 2. Deux écrous carrés par dessous. Glissez le bord avant sous les trois lèvres, puis deux M3x4.
-3. Repérez les prises : MR30 mâle INPUT, XT30 femelle SADDLE. La paire fine garde ses deux contacts, sans boîtier.
+3. Repérez les connecteurs : MR30 mâle INPUT, XT30 femelle SADDLE, le petit MOUNT (2 contacts). Sertissez les quatre contacts de BUTTON mais laissez leur boîtier de côté : il ne passe pas entre les moteurs. Deux colliers sur les six fils fins.
 
 *Vis : 2 × M3x4 tête bombée : 0,1 N·m, deux doigts, à sec.*
 
 *Outils : fer à souder, clé Allen 2, multimètre.*
 
-**Vérifiez :** Sans fusibles, 13 V limités à 0,5 A sur INPUT : 13 V à l’entrée des deux porte-fusibles. Alimentation inversée : aucun courant.
+**Vérifiez :** Le [premier essai sous tension](boards/power/README.md#first-power) de la carte (en anglais), 13 V limités à 0,5 A. Alimentation inversée : aucun courant.
 
 > [!WARNING]
-> F1 et F2 restent dehors jusqu’à l’étape 28.
+> F1 et F2 restent dehors jusqu’à l’étape 28, sauf F2 pour l’essai de l’étape 15.
 
 ### 12. Plaque arrière : évent, antenne et bouton
 
@@ -342,13 +342,13 @@
 | **6** | Câble d'antenne SMA vers U.FL | C16 | 1 |
 | **7** | Cordon de C16, déjà dessus |  | 1 |
 | **8** | Bouton poussoir E-Switch PVA6L |  | 1 |
-| **9** | Fils du bouton poussoir |  | 1 |
+| **9** | Fils du bouton-poussoir (4 fils) |  | 1 |
 
 L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserait à travers les joints.
 
 1. Vissez l’évent à la main, avec son joint.
 2. Prise d’antenne par l’intérieur. Dehors : joint torique dans son cône, rondelle plate, écrou. Puis l’antenne, vers le haut.
-3. Bouton par l’extérieur, écrou dedans. Ses trois fils sont déjà soudés et finissent dans la prise noire.
+3. Bouton par l’extérieur, écrou dedans. Ses quatre fils sont déjà soudés et finissent dans le connecteur BUTTON.
 
 *Vis : 1 × écrou du bouton : 0,8 N·m au plus.*
 
@@ -356,9 +356,9 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 
 **Vérifiez :** Bouton enfoncé : ses deux cosses de contact sonnent.
 
-### 13. Plaque arrière : module Wi-Fi et carte principale
+### 13. Plaque arrière : carte ERB, modules et Wi-Fi
 
-<img src="build/13.jpg" width="760" alt="Étape 13 : Plaque arrière : module Wi-Fi et carte principale">
+<img src="build/13.jpg" width="760" alt="Étape 13 : Plaque arrière : carte ERB, modules et Wi-Fi">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -366,27 +366,34 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 | **2** | Module Wi-Fi LilyGO T-01 C3 |  | 1 |
 | **3** | Patte du module Wi-Fi | SB-29 | 1 |
 | **4** | Vis à tête bombée M3x8 |  | 2 |
-| **5** | Nappe du module Wi-Fi, 6 fils |  | 1 |
-| **6** | Carte principale PCB01 sans le module Wi-Fi |  | 1 |
-| **7** | Entretoise M3x11 | C23 | 2 |
-| **8** | Vis M3x5 |  | 1 |
-| **9** | Câble du moteur AD, 4 fils, prise volante |  | 1 |
-| **10** | Câble du moteur DEC, 4 fils, prise volante |  | 1 |
-| **11** | Câble du frein, 2 fils jaunes, prise volante |  | 1 |
+| **5** | Module élévateur MT3608 |  | 1 |
+| **6** | Module MOSFET D4184 |  | 1 |
+| **7** | Carte mémoire FRAM |  | 1 |
+| **8** | Carte ERB V2.0 |  | 1 |
+| **9** | Vis à tête bombée M3x6 | S17 | 3 |
+| **10** | Barrette ERB sur J8 |  | 1 |
+| **11** | Barrettes ERB sur les broches GPIO |  | 1 |
+| **12** | Fils entre l'ERB et ses modules : 12 V, 24 V, commande du frein, FRAM, Wi-Fi |  | 5 |
+| **13** | Demi-câbles avec leurs connecteurs : 12 V, USB et base, moteur AD, moteur DEC, frein |  | 5 |
 
-1. Module dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.
-2. Vissez les fils courts dans MOT1, MOT2 et P3 maintenant : après, aucun tournevis n’y passe.
-3. Carte sur ses plots : deux entretoises en haut. Appuyez sur le Teensy : la M3x5 du bas le tient, avec la carte. Nappe sous le bord de la carte, puis dans H2.
+1. Sur la table, [préparez les modules](boards/erb/README.md#prepare-the-modules) (en anglais) : 24,0 V sur le MT3608, chaque programme chargé, cavalier JP2 retiré. Soudez les fils 12 V sous la prise verte de l’ERB. Faites les [contrôles sans courant](boards/erb/README.md#tests-without-power).
+2. Module Wi-Fi dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.
+3. Nettoyez le métal à l’alcool. Adhésif mousse sous les trois petits modules : MT3608 en bas, D4184 au-dessus, FRAM en haut, sa rangée de trous vers l’ERB.
+4. ERB sur ses trois plots, prise USB en bas : trois M3x6.
+5. Enfoncez les deux blocs de barrettes, puis les connecteurs : AD dans `GEAR`, DEC dans `SELECTOR`, la commande du frein dans `SERVO`. Les fils du frein vont dans `OUT` du D4184. Une embase de collier adhésive dans la plaque, près du coin à côté de `ENDSTOP`, pour les fils 12 V et USB.
 
-*Vis : 2 × M3x8 tête bombée : à la main, sans forcer, à sec ; 2 × entretoise C23, M3x11 : à la main, à sec ; 1 × M3x5 tête bombée : 0,5 N·m, à sec.*
+*Vis : 2 × M3x8 tête bombée : à la main, sans forcer, à sec ; 3 × M3x6 tête bombée, ERB : à la main, à sec.*
 
-*Outils : clé Allen 2, clé plate 5,5, petit tournevis plat.*
+*Outils : clé Allen 2, petit tournevis plat.*
 
-**Vérifiez :** Un film isolant sépare la carte du métal. L’interrupteur PS1 est sur ON : il y reste.
+**Vérifiez :** Rien de métallique ne touche le dos de l’ERB : 5 mm d’air derrière elle. Les deux contacts 5 V (le dernier de `J8` et le `+` de `SERVO`) n’ont pas de fil.
 
-### 14. Plaque du dessus : poignée et GPS
+> [!WARNING]
+> Jamais de capteur de départ dans `SERVO` : les 5 V le détruiraient.
 
-<img src="build/14.jpg" width="760" alt="Étape 14 : Plaque du dessus : poignée et GPS">
+### 14. Plaque du dessus : poignée et fenêtre
+
+<img src="build/14.jpg" width="760" alt="Étape 14 : Plaque du dessus : poignée et fenêtre">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -394,47 +401,39 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 | **2** | Poignée, entraxe 96 |  | 1 |
 | **3** | Rondelle étanche M4 |  | 2 |
 | **4** | Vis M4x12 |  | 2 |
-| **5** | Antenne GPS | C17 | 1 |
-| **6** | Cordon de C17, déjà dessus |  | 1 |
-| **7** | Support de l'antenne GPS | B03 | 1 |
-| **8** | Vis à tête bombée M3x6, support B03 | S17 | 1 |
-| **9** | Film isolant |  | 1 |
-| **10** | Joint torique 38 x 2 |  | 1 |
-| **11** | Fenêtre du GPS | SB-09 | 1 |
-| **12** | Rondelle M3 |  | 4 |
-| **13** | Vis M3x8 |  | 4 |
+| **5** | Film isolant |  | 1 |
+| **6** | Joint torique 38 x 2 |  | 1 |
+| **7** | Fenêtre du GPS | SB-09 | 1 |
+| **8** | Rondelle M3 |  | 4 |
+| **9** | Vis M3x8 |  | 4 |
 
 1. Poignée : deux M4x12 par l’intérieur, une rondelle d’étanchéité sous chaque tête.
-2. Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x6 avant seulement, sans rondelle ; celle de l’arrière attend la carte de liaison. Essayez d’abord la vis à la main : si elle bute trop tôt, avant que sa tête serre le support, ajoutez une rondelle S02.
-3. Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x8 avec rondelle, en croix, jusqu’au contact.
-4. Collez le film isolant sous le support.
+2. Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x8 avec rondelle, en croix, jusqu’au contact. Elle ferme seulement l’ouverture : cette monture n’a pas de GPS.
+3. Collez le film isolant sous la plaque, au-dessus de la place de la carte d’alimentation.
 
-*Vis : 2 × M4x12 tête basse : 1,5 N·m, à sec ; 1 × M3x6 tête bombée, support B03, avant : 0,25 N·m, à sec ; 4 × M3x8 avec rondelle, fenêtre : 0,25 N·m, à sec.*
+*Vis : 2 × M4x12 tête basse : 1,5 N·m, à sec ; 4 × M3x8 avec rondelle, fenêtre : 0,25 N·m, à sec.*
 
 *Outils : clé Allen 2, Torx T20.*
 
-### 15. Réunir les deux plaques, carte de liaison, premier essai
+### 15. Réunir les deux plaques, premier essai de l’électronique
 
-<img src="build/15.jpg" width="760" alt="Étape 15 : Réunir les deux plaques, carte de liaison, premier essai">
+<img src="build/15.jpg" width="760" alt="Étape 15 : Réunir les deux plaques, premier essai de l’électronique">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **+** | Plaque du dessus garnie (assemblage déjà fait) | | 1 |
 | **1** | Vis M4x10 |  | 3 |
-| **2** | Carte de liaison |  | 1 |
-| **3** | Vis à tête bombée M3x6 | S17 | 2 |
-| **4** | Vis à tête bombée M3x6, support B03 | S17 | 1 |
 
 1. Film de pâte à joint non durcissante. Trois M4x10, aux doigts.
-2. Prise GPS sur JP1, fil vers le bas.
-3. Carte de liaison finie et [essayée](boards/linkboard/README.md#test) (en anglais). Amenez-la par le dessous, puis enfoncez-la bien à plat jusqu’aux entretoises. Deux M3x6, puis la M3x6 arrière du support B03, sans rondelle, essayée à la main comme à l’étape 14. Prise noire dans J6.
-4. Essai : 12 V limités à 0,5 A sur J7, contact 2 = +. Bouton enfoncé : son voyant s’allume.
+2. Posez la carte d’alimentation à côté, sur quelque chose qui ne conduit pas. Branchez le connecteur MOUNT. Réunissez les contacts « contact » et « masse » des fils du bouton par une pince crocodile : c’est comme un bouton enfoncé. Les deux autres ne touchent rien. F2 en place. Frein, moteurs et capteurs restent débranchés.
+3. 13 V limités à 0,5 A sur INPUT : la lumière verte de l’ERB clignote après 8 secondes (40 la toute première fois).
+4. Alimentation coupée, ordinateur sur la prise USB-C de l’ERB, alimentation rétablie : `:GVP#` donne `On-Step#`, et ni `:GXU1#` ni `:GXU2#` ne montre `GF`.
 
-*Vis : 3 × M4x10 tête basse : aux doigts pour l’instant, pâte à joint ; 2 × M3x6 tête bombée : à la main, à sec ; 1 × M3x6 tête bombée, support B03, arrière : 0,25 N·m, à sec.*
+*Vis : 3 × M4x10 tête basse : aux doigts pour l’instant, pâte à joint.*
 
 *Outils : clé Allen 2, Torx T20, alimentation de labo, multimètre.*
 
-**Vérifiez :** 5 V entre les contacts 1 et 2 de J8, et de J9. 3,0 à 3,4 V entre le contact 2 de J5 et la masse (contact 1 de J8). Hors de 3,0 à 3,4 V : ne branchez pas la Polar Base. Débranchez ensuite l’alimentation.
+**Vérifiez :** Au multimètre : 24 V à la sortie du MT3608, 3,2 à 3,4 V entre la rangée de broches du bord et celle du milieu. Téléphone : le réseau de la monture apparaît. Débranchez ensuite l’alimentation et retirez F2.
 
 > [!WARNING]
 > Ne branchez ni ne débranchez jamais un moteur sous tension.
@@ -479,7 +478,7 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 
 *Outils : Torx T20, tournevis dynamométrique, pied à coulisse 200 mm.*
 
-**Vérifiez :** Toutes les prises pendent librement par les deux ouvertures : moteurs et capteur DEC côté -Y, frein côté +Y.
+**Vérifiez :** Toutes les prises pendent librement par les deux ouvertures : moteurs AD et DEC côté -Y ; MOUNT, BUTTON, USB, frein et capteur DEC côté +Y.
 
 > [!WARNING]
 > Les vis avant du haut doivent être serrées avant l’étape 21 : la platine les cache.
@@ -520,7 +519,7 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **3** | Embase GX12-4 |  | 1 |
 | **4** | Fils de la bride |  | 1 |
 | **5** | Fils 12 V, du tube AD à la fiche INPUT |  | 1 |
-| **6** | Fils de données de la base, du tube AD à J5 |  | 1 |
+| **6** | Fils de données de la base, du tube AD au connecteur USB |  | 1 |
 | **7** | Boîtier des prises | SB-13 | 1 |
 | **8** | Rondelle 9 x 0,8 |  | 3 |
 | **9** | Vis à tête bombée M3x5 |  | 3 |
@@ -606,7 +605,7 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **7** | Câble USB, de la carte au tube DEC |  | 1 |
 | **8** | Tube des câbles DEC | SB-18 | 1 |
 | **9** | Fils 12 V de la platine, du tube DEC à la fiche SADDLE |  | 1 |
-| **10** | Câble USB, du tube DEC à J4 |  | 1 |
+| **10** | Câble USB, du tube DEC au connecteur USB |  | 1 |
 
 1. Les deux cartes sont soudées à leurs câbles. Carte 12 V sous la tablette, carte USB dessus : deux M2x8, sans rondelle.
 2. Attachez le câble USB seul sous la tablette. Les deux fils 12 V font une boucle souple dessous.
@@ -616,7 +615,7 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 
 *Outils : fer à souder, clé plate 4, clé Allen 1,5, multimètre.*
 
-**Vérifiez :** Aucun bip entre +12 V, +5 V, D+, D- et la masse, dans aucune combinaison. Le pont de soudure JP1 de la carte USB reste ouvert.
+**Vérifiez :** Aucun bip entre +12 V, D+, D- et la masse, dans aucune combinaison. Le pont de soudure JP1 de la carte USB reste ouvert. Le fil rouge 5 V du câble USB est coupé et isolé aux deux bouts.
 
 ### 23. Tiroir et tube dans la platine
 
@@ -674,11 +673,11 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **3** | Capteur optique AD |  | 1 |
 | **4** | Connecteur JST AD |  | 1 |
 | **5** | Vis M2x5 |  | 2 |
-| **6** | Câble du capteur AD, coupé à 120 |  | 1 |
+| **6** | Câble du capteur AD, vers ENDSTOP |  | 1 |
 | **7** | Barrette de serrage AD | HM-05 | 1 |
 | **8** | Vis M2x10 |  | 2 |
 
-1. Carte sur son support, tout doucement. Fil branché, repéré AD, sous le moteur DEC jusqu’à la porte -Y.
+1. Carte sur son support, sans forcer. Câble coupé à 60 mm, avec son connecteur de 3 contacts, marqué CAPTEUR AD. Il reste du côté de la porte +Y.
 2. Par la porte +Y, glissez le support à 3 mm à côté de l’entretoise du frein côté platine, puis de côté dessus.
 3. Barrette HM-05 en face, deux M2x10.
 4. Réglez les deux capteurs aux cales HM-06, serrez. Ramenez les axes en position de départ.
@@ -691,18 +690,18 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 
 ## F. Brancher, essayer, étancher
 
-### 26. Porte -Y : moteurs, capteurs, puis la carte des fusibles
+### 26. Porte -Y : moteurs, puis la carte d’alimentation
 
-<img src="build/26.jpg" width="760" alt="Étape 26 : Porte -Y : moteurs, capteurs, puis la carte des fusibles">
+<img src="build/26.jpg" width="760" alt="Étape 26 : Porte -Y : moteurs, puis la carte d’alimentation">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **+** | Carte des fusibles dans son berceau (assemblage déjà fait) | | 1 |
+| **+** | Carte d'alimentation (assemblage déjà fait) | | 1 |
 | **1** | Rondelle M3 |  | 2 |
 | **2** | Vis M3x10 |  | 2 |
 
-1. Branchez le moteur DEC, puis le moteur AD. Capteurs : DEC dans J9, AD dans J8.
-2. Couchez les fils sur le moteur AD. Paire fine de la carte des fusibles entre les moteurs, vers la porte +Y.
+1. Branchez le moteur DEC, puis le moteur AD. Couchez leurs fils sur le moteur AD.
+2. Passez d’abord les six fils fins de la carte d’alimentation entre les moteurs, vers la porte +Y : le connecteur MOUNT, puis les quatre contacts nus de BUTTON, tenus ensemble par un bout de ruban.
 3. Glissez le berceau, remontez-le, deux M3x10 avec rondelle.
 4. SADDLE d’abord, puis INPUT : serrez dessus les deux longs colliers.
 
@@ -712,26 +711,29 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 
 **Vérifiez :** À la lampe : aucun fil n’en croise un autre entre le berceau et le moteur. Il n’y a que 1,5 mm libre pendant le passage.
 
-### 27. Porte +Y : 12 V, frein, base et USB
+### 27. Porte +Y : capteurs, 12 V, bouton, frein, USB et base
 
-<img src="build/27.jpg" width="760" alt="Étape 27 : Porte +Y : 12 V, frein, base et USB">
+<img src="build/27.jpg" width="760" alt="Étape 27 : Porte +Y : capteurs, 12 V, bouton, frein, USB et base">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
-| **1** | Fils 12 V, du fusible F2 à J7 |  | 1 |
-| **2** | Fils de données de la base, du tube AD à J5 |  | 1 |
-| **3** | Câble USB, du tube DEC à J4 |  | 1 |
+| **1** | Fils 12 V, de la carte d'alimentation à la carte ERB |  | 1 |
+| **2** | Fils du bouton-poussoir (4 fils) |  | 1 |
+| **3** | Câble du frein, 2 fils jaunes, prise volante |  | 1 |
+| **4** | Câble USB, du tube DEC au connecteur USB |  | 1 |
+| **5** | Fils de l'USB et de la base, du connecteur à la carte ERB (5 fils) |  | 1 |
 
-1. Les deux axes en position de départ. Boîtier rouge sur la paire fine, contact 1 = noir, 2 = rouge : dans J7.
-2. Coupez les deux fils de données, prise blanche : dans J5. Branchez la prise du frein.
-3. Posez le câble USB sans tirer, repérez, coupez. Dénudez 16 mm, sertissez les cinq contacts : dans J4. Un petit collier à côté.
+1. Les deux axes en position de départ. À la pince, enfoncez les capteurs : AD dans `ENDSTOP`, DEC dans `SENSOR`, **jamais dans `SERVO`.** Un collier sur ces deux câbles seulement.
+2. Enfoncez les quatre contacts de BUTTON dans leur boîtier, dans [leur ordre](wiring.fr.md#les-contacts), jusqu’au clic. Branchez BUTTON, MOUNT et BRAKE : chacun a un autre nombre de contacts.
+3. Posez le câble USB sans tirer, repérez, coupez. Dénudez 20 mm. Sertissez cinq contacts : masse, D+, D- de l’USB, puis les deux fils de données de la base, coupés à la bonne longueur.
+4. Enfoncez-les dans le boîtier USB, dans l’ordre ci-dessous, puis branchez le connecteur. Un petit collier à côté, autour du câble USB et des deux fils de données.
 
-*Outils : pince à sertir JST, multimètre, collier 2,5 x 100.*
+*Outils : pince à sertir JST, multimètre, pince, collier 2,5 x 100.*
 
-**Vérifiez :** J4 : 1 = rouge, 2 = blanc, 3 = vert, 4 = noir, 5 = blindage, qui ne touche jamais le fil noir. J5 : 1 = blanc (contact 3 de la prise ronde), 2 = bleu (contact 4).
+**Vérifiez :** 1 = noir, 2 = vert (D+), 3 = blanc (D-), 4 = blanc de la base (contact 3 de la prise ronde), 5 = bleu de la base (contact 4). Fil rouge et blindage sont coupés et isolés.
 
 > [!WARNING]
-> Contrôlez + et - sur la prise rouge au multimètre avant de l’enfoncer.
+> Contrôlez au multimètre : aucun bip entre le contact 1 de la prise ronde (+12 V) et l’un des cinq contacts.
 
 ### 28. Tourner à la main, puis première mise sous tension
 
@@ -741,14 +743,14 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 |---|---|---|---|
 | **1** | Fiche XT60 du câble |  | 1 |
 | **2** | Câble d'alimentation 12 V, les 13 premiers cm |  | 1 |
-| **3** | Fusible F2, 5 A (monture) |  | 1 |
-| **4** | Fusible F1, 10 A (platine) |  | 1 |
+| **3** | Fusible F2, MINI 3 A (monture) |  | 1 |
+| **4** | Fusible F1, MINI 10 A (platine) |  | 1 |
 
 1. Alimentation débranchée. Tournez chaque axe par sa **grande poulie** : AD 29 tours de chaque côté de la position de départ, DEC 25, jamais plus. AD résiste : son frein glisse, c’est normal. Aucun fil ne touche courroie ni drapeau. Ramenez ensuite les deux en position de départ.
 2. D’abord les [contrôles au multimètre](wiring.fr.md#contrôles-au-multimètre). Puis, sans fusibles, 13 V limités à 0,5 A sur la XT60 : moins de 5 mA. Débranchez avant de poser un fusible.
-3. F2 (5 A), bouton : la carte démarre. Chargez maintenant son [programme](../firmware/README.fr.md), câble USB sur la platine. F1 (10 A) : contrôlez + et - aux prises de la platine.
-4. Limite à 5 A. [Page web](../firmware/README.fr.md#la-page-web) : envoyez la date, l’heure et le lieu, touchez **La monture est au départ** (Home (Reset)), lancez le suivi. Avant cela, rien ne bouge.
-5. Bougez chaque axe lentement, l’un après l’autre. Bon sens ? [Comment le voir](../firmware/settings.md#home-position-and-direction-of-the-axes) (en anglais). Mauvais sens : `AXIS1_REVERSE` (AD) ou `AXIS2_REVERSE` (DEC) sur `ON`, puis chargez de nouveau le programme. Faites-le avant le premier **Chercher le départ** (Find Home).
+3. F2 (3 A), bouton : la monture démarre, en 8 secondes. F1 (10 A) : contrôlez + et - aux prises de la platine. Ordinateur sur l’USB de la platine : deux ports série apparaissent.
+4. Limite à 3 A. [Page web](../firmware/README.fr.md#la-page-web) : envoyez la date, l’heure et le lieu, touchez **La monture est au départ** (Home (Reset)), lancez le suivi. Avant cela, rien ne bouge.
+5. Bougez chaque axe lentement, l’un après l’autre. Bon sens ? [Comment le voir](../firmware/settings.md#home-position-and-direction-of-the-axes) (en anglais). Mauvais sens : **La monture est au départ**, puis **Réglages > Sens des moteurs** sur la page. Faites-le avant le premier **Chercher le départ** (Find Home).
 6. Tournez chaque axe d’environ 20° de chaque côté de la position de départ, et [envoyez](../firmware/settings.md#send-a-command) `:hD#` à chaque fois.
 
 *Outils : alimentation de labo, multimètre.*

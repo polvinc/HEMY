@@ -54,7 +54,7 @@ KINDS = {
     "parts": ((".xlsx", ".csv"), "bom", "parts"), "positions": ((".xlsx", ".csv"), "pickandplace", "pos"),
 }
 BOARD_FILES = {"gerber": "Gerber", "parts": "Parts", "positions": "Positions"}
-BOARD_FOLDERS = {"PW-fuse": "fuse", "PW-inlet": "inlet-fuse", "PW-IN1": "in1-plug", "SD-12V": "saddle12v", "SD-USB": "saddleusb", "SD-link": "linkboard", "SB-link": "linkboard", "HM-sensor": "homesensor"}
+BOARD_FOLDERS = {"SB-power": "power", "PW-fuse": "fuse", "PW-inlet": "inlet-fuse", "PW-IN1": "in1-plug", "SD-12V": "saddle12v", "SD-USB": "saddleusb", "SD-link": "linkboard", "SB-link": "linkboard", "HM-sensor": "homesensor"}
 LONGEST = 49   # characters in the name of a file, its end included. JLC3DP: "less than 50"
 REMARK = 500   # characters in the box for a remark, one box for each part, at JLC3DP and JLCCNC
 

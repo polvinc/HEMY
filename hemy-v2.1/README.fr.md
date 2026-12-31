@@ -35,7 +35,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 
 <img src="pictures/inside.jpg" width="900" alt="La monture, portes ouvertes des deux côtés, avec le nom de ce que l'on voit">
 
-*Sur l'image : fuses = fusibles, reducer = réducteur, belt = courroie, brake = frein, link board = carte de liaison, plug = prise.*
+*Sur l'image : power board = carte d'alimentation, avec les fusibles F1 et F2, reducer = réducteur, belt = courroie, brake = frein, plugs = connecteurs, button = bouton, plug = prise.*
 
 ## Les chiffres
 
@@ -52,7 +52,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 | Alimentation | 12 V : **de 11 à 15 V seulement.** 10 A ou plus ; 12 A si la platine donne 7,5 A (calculé) |
 | Courant à la platine | 5 A en tout au début, 7,5 A au plus après l'[essai d'une heure](use.fr.md#lessai-dune-heure) |
 | Contrepoids, pour les tubes lourds | 5 kg au plus, barre de 20 mm |
-| Prix des pièces, lu les 29 et 30 décembre 2026, hors port et taxes | environ 1420 EUR pour la monture, environ 320 EUR de plus pour la Polar Base avec ses moteurs ; certaines pièces sans prix |
+| Prix des pièces, lu du 29 au 31 décembre 2026, hors port et taxes | environ 1200 EUR pour la monture, environ 320 EUR de plus pour la Polar Base avec ses moteurs ; certaines pièces sans prix |
 
 Les réducteurs fléchissent plus que le bâti. Ce mouvement est lent et le guidage le corrige.
 

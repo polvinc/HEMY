@@ -36,7 +36,7 @@ En français et en anglais. Autres onglets : **Réglages**, **Aligner** sur 1 à
 1. Allumez la monture et attendez 30 secondes.
 2. Rejoignez le réseau Wi-Fi `HEMY-SWS` avec votre mot de passe. « Pas d'Internet » est normal : restez connecté.
 3. Ouvrez `http://192.168.0.1`.
-4. La première fois, remplissez **Réglages > Lieu et heure**. Dehors, le GPS s'en charge.
+4. La première fois, remplissez **Réglages > Lieu et heure**. v2.0 seulement : dehors, le GPS s'en charge.
 
 ## Avec quels logiciels
 

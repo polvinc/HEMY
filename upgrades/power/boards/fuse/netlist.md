@@ -39,7 +39,7 @@ Unconnected items reported by KiCad: 0.
 
 ## How to solder it
 
-**HEMY v2.1, cradle SB-17:** cut the tails to 1.7 mm at most, use 22 AWG wires on IN1, no washer under the M3x4 screws. See [step 11 of its guide](../../../../hemy-v2.1/build.md#11-fuse-board-in-its-cradle).
+This board is for the Power kit of a v2.0. HEMY v2.1 has its own [power board](../../../../hemy-v2.1/boards/power/README.md), in the same place.
 
 General advice, not tried on a real board. There is no thermal relief: the 10 A joints sit in solid copper on both faces.
 

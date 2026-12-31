@@ -16,15 +16,14 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **A12** | Large pulley, 70 teeth | <img src="pictures/parts/A12.png" width="90" alt="Large pulley, 70 teeth"> | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | **SB-01** | RA plate | <img src="pictures/parts/SB-01.png" width="90" alt="RA plate"> | [3](#3-ra-drive-the-axis-that-follows-the-sky), [6](#6-the-body-four-plates-and-two-doors) |
 | **SB-02** | DEC plate | <img src="pictures/parts/SB-02.png" width="90" alt="DEC plate"> | [5](#5-dec-drive), [6](#6-the-body-four-plates-and-two-doors) |
-| **SB-03** | Top plate | <img src="pictures/parts/SB-03.png" width="90" alt="Top plate"> | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle-and-gps) |
+| **SB-03** | Top plate | <img src="pictures/parts/SB-03.png" width="90" alt="Top plate"> | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle-and-window) |
 | **SB-04** | Rear plate | <img src="pictures/parts/SB-04.png" width="90" alt="Rear plate"> | [6](#6-the-body-four-plates-and-two-doors), [8](#8-rear-plate-and-electronics) |
 | **SB-05** | Door | <img src="pictures/parts/SB-05.png" width="90" alt="Door"> | [6](#6-the-body-four-plates-and-two-doors) |
-| **SB-09** | GPS window, plastic | <img src="pictures/parts/SB-09.png" width="90" alt="GPS window, plastic"> | [7](#7-top-plate-handle-and-gps) |
+| **SB-09** | Window, plastic | <img src="pictures/parts/SB-09.png" width="90" alt="Window, plastic"> | [7](#7-top-plate-handle-and-window) |
 | **SB-10** | Saddle | <img src="pictures/parts/SB-10.png" width="90" alt="Saddle"> | [10](#10-saddle-its-drawer-and-its-sockets) |
 | **SB-11** | Flange | <img src="pictures/parts/SB-11.png" width="90" alt="Flange"> | [1](#1-flange-at-the-foot-of-the-mount) |
 | **SB-28** | Counterweight support | <img src="pictures/parts/SB-28.png" width="90" alt="Counterweight support"> | [13](#13-counterweight-an-option) |
 | **SD-02** | Stop plate | <img src="pictures/parts/SD-02.png" width="90" alt="Stop plate"> | [11](#11-clamps-of-the-saddle) |
-| **B03** | GPS antenna bracket | <img src="pictures/parts/B03.png" width="90" alt="GPS antenna bracket"> | [7](#7-top-plate-handle-and-gps) |
 | **HM-01** | RA flag | <img src="pictures/parts/HM-01.png" width="90" alt="RA flag"> | [12](#12-home-sensors-the-mount-finds-its-zero) |
 | **HM-02** | DEC flag | <img src="pictures/parts/HM-02.png" width="90" alt="DEC flag"> | [12](#12-home-sensors-the-mount-finds-its-zero) |
 | **HM-03** | RA sensor bracket | <img src="pictures/parts/HM-03.png" width="90" alt="RA sensor bracket"> | [12](#12-home-sensors-the-mount-finds-its-zero) |
@@ -32,7 +31,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **HM-05** | Clamp bar | <img src="pictures/parts/HM-05.png" width="90" alt="Clamp bar"> | [12](#12-home-sensors-the-mount-finds-its-zero) |
 | **PW-02** | RA cable tube | <img src="pictures/parts/PW-02.png" width="90" alt="RA cable tube"> | [1](#1-flange-at-the-foot-of-the-mount) |
 | **SB-13** | Housing of the sockets | <img src="pictures/parts/SB-13.png" width="90" alt="Housing of the sockets"> | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
-| **SB-17** | Fuse board cradle | <img src="pictures/parts/SB-17.png" width="90" alt="Fuse board cradle"> | [9](#9-fuse-board) |
+| **SB-17** | Cradle of the power board | <img src="pictures/parts/SB-17.png" width="90" alt="Cradle of the power board"> | [9](#9-power-board) |
 | **SB-18** | DEC cable tube | <img src="pictures/parts/SB-18.png" width="90" alt="DEC cable tube"> | [10](#10-saddle-its-drawer-and-its-sockets) |
 | **SB-19** | V-ring cover | <img src="pictures/parts/SB-19.png" width="90" alt="V-ring cover"> | [1](#1-flange-at-the-foot-of-the-mount), [10](#10-saddle-its-drawer-and-its-sockets) |
 | **SB-21** | Saddle drawer | <img src="pictures/parts/SB-21.png" width="90" alt="Saddle drawer"> | [10](#10-saddle-its-drawer-and-its-sockets) |
@@ -43,7 +42,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **SB-30** | Flange ring | <img src="pictures/parts/SB-30.png" width="90" alt="Flange ring"> | [1](#1-flange-at-the-foot-of-the-mount) |
 
 <details>
-<summary><b>Bought parts: 81 numbers</b></summary>
+<summary><b>Bought parts: 82 numbers</b></summary>
 
 | Number | Part | View |
 |---|---|---|
@@ -60,43 +59,44 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | C12 | Hexagon spacer M3 × 19 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | C15 | Brake SWB-003 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | C16 | Cord of the Wi-Fi antenna | [8](#8-rear-plate-and-electronics) |
-| C17 | GPS antenna | [7](#7-top-plate-handle-and-gps) |
 | C19 | Wi-Fi antenna | [8](#8-rear-plate-and-electronics) |
 | C20 | Clamping knob | [11](#11-clamps-of-the-saddle) |
 | C22 | Spring | [11](#11-clamps-of-the-saddle) |
-| C23 | Hexagon spacer M3 × 11 | [8](#8-rear-plate-and-electronics) |
 | Collar | Shaft collar, 20 mm | [13](#13-counterweight-an-option) |
-| F1 | Fuse MINI 10 A | [9](#9-fuse-board) |
-| F2 | Fuse MINI 5 A | [9](#9-fuse-board) |
+| D4184 | MOSFET module | [8](#8-rear-plate-and-electronics) |
+| ERB | Board FYSETC ERB V2.0 | [8](#8-rear-plate-and-electronics) |
+| F1 | Fuse MINI 10 A | [9](#9-power-board) |
+| F2 | Fuse MINI 3 A | [9](#9-power-board) |
+| FRAM | Memory board | [8](#8-rear-plate-and-electronics) |
 | Fuse 3 A | Fuse MINI 3 A | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | Fuse holder | Fuse holder | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | GX12 plug | GX12-4 plug | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | GX12 socket | GX12-4 socket | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | HM-sensor | Sensor board | [12](#12-home-sensors-the-mount-finds-its-zero) |
-| Handle | Handle | [7](#7-top-plate-handle-and-gps) |
-| INPUT | MR30 connector | [9](#9-fuse-board) |
-| Insulating sheet | Insulating sheet | [9](#9-fuse-board) |
+| Handle | Handle | [7](#7-top-plate-handle-and-window) |
+| INPUT | MR30 connector | [9](#9-power-board) |
+| Insulating sheet | Insulating sheet | [9](#9-power-board) |
 | M2×10 | Screw M2 × 10 | [12](#12-home-sensors-the-mount-finds-its-zero) |
 | M2×5 | Screw M2 × 5 | [12](#12-home-sensors-the-mount-finds-its-zero) |
 | M2×8 | Screw M2 × 8 | [10](#10-saddle-its-drawer-and-its-sockets) |
-| M3×10 | Screw M3 × 10 | [2](#2-sockets-under-the-flange-12-v-and-polar-base), [9](#9-fuse-board), [10](#10-saddle-its-drawer-and-its-sockets) |
+| M3×10 | Screw M3 × 10 | [2](#2-sockets-under-the-flange-12-v-and-polar-base), [9](#9-power-board), [10](#10-saddle-its-drawer-and-its-sockets) |
 | M3×25 | Screw M3 × 25 | [10](#10-saddle-its-drawer-and-its-sockets) |
-| M3×4 | Screw M3 × 4 | [9](#9-fuse-board) |
-| M3×5 | Screw M3 × 5 | [1](#1-flange-at-the-foot-of-the-mount), [8](#8-rear-plate-and-electronics) |
+| M3×4 | Screw M3 × 4 | [9](#9-power-board) |
+| M3×5 | Screw M3 × 5 | [1](#1-flange-at-the-foot-of-the-mount) |
 | M3×6 | Screw M3 × 6 | [1](#1-flange-at-the-foot-of-the-mount), [10](#10-saddle-its-drawer-and-its-sockets) |
-| M3×8 | Screw M3 × 8 | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle-and-gps), [8](#8-rear-plate-and-electronics) |
+| M3×8 | Screw M3 × 8 | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle-and-window), [8](#8-rear-plate-and-electronics) |
 | M4×10 | Screw M4 × 10 | [6](#6-the-body-four-plates-and-two-doors) |
-| M4×12 | Screw M4 × 12 | [7](#7-top-plate-handle-and-gps) |
+| M4×12 | Screw M4 × 12 | [7](#7-top-plate-handle-and-window) |
 | M5×16 | Screw M5 × 16 | [11](#11-clamps-of-the-saddle) |
 | M6×16 | Screw M6 × 16 | [13](#13-counterweight-an-option) |
 | M6×8 | Screw M6 × 8 | [3](#3-ra-drive-the-axis-that-follows-the-sky) |
+| MT3608 | Boost converter | [8](#8-rear-plate-and-electronics) |
 | Nut M2 | Nut M2 | [10](#10-saddle-its-drawer-and-its-sockets) |
 | O-ring 135×2 | O-ring 135 × 2 | [6](#6-the-body-four-plates-and-two-doors) |
-| O-ring 38×2 | O-ring 38 × 2 | [7](#7-top-plate-handle-and-gps) |
+| O-ring 38×2 | O-ring 38 × 2 | [7](#7-top-plate-handle-and-window) |
 | O-ring 6×1 | O-ring 6 × 1 | [8](#8-rear-plate-and-electronics) |
-| PCB01 | Main board | [8](#8-rear-plate-and-electronics) |
 | PCB02 | Wi-Fi module | [8](#8-rear-plate-and-electronics) |
-| PW-fuse | Fuse board | [9](#9-fuse-board) |
+| Power board | Power board | [9](#9-power-board) |
 | Push button | Push button PVA6L | [8](#8-rear-plate-and-electronics) |
 | S01 | Washer M2 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | S02 | Washer M3 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive) |
@@ -111,20 +111,20 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | S13 | Button screw M3 × 16 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S14 | Button screw M3 × 30 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S15 | Button screw M3 × 35, cut to 32 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive) |
-| S17 | Button screw M3 × 6 | [7](#7-top-plate-handle-and-gps), [8](#8-rear-plate-and-electronics) |
-| SADDLE | XT30 connector | [9](#9-fuse-board) |
-| SB-link | Link board | [8](#8-rear-plate-and-electronics) |
+| S17 | Button screw M3 × 6 | [8](#8-rear-plate-and-electronics) |
+| SADDLE | XT30 connector | [9](#9-power-board) |
 | SD-12V | 12 V board of the saddle | [10](#10-saddle-its-drawer-and-its-sockets) |
 | SD-USB | USB-C board of the saddle | [10](#10-saddle-its-drawer-and-its-sockets) |
-| Seal M4 | Sealing washer M4 | [7](#7-top-plate-handle-and-gps) |
+| Seal M4 | Sealing washer M4 | [7](#7-top-plate-handle-and-window) |
 | Silicone cork | Silicone cork | [1](#1-flange-at-the-foot-of-the-mount), [10](#10-saddle-its-drawer-and-its-sockets) |
 | Silicone ring | Silicone ring | [10](#10-saddle-its-drawer-and-its-sockets) |
-| Square nut M3 | Square nut M3 | [9](#9-fuse-board) |
+| Square nut M3 | Square nut M3 | [9](#9-power-board) |
+| Strips | Female strips, 2.54 mm | [8](#8-rear-plate-and-electronics) |
 | V-ring V-80A | Rubber ring V-80A | [1](#1-flange-at-the-foot-of-the-mount), [10](#10-saddle-its-drawer-and-its-sockets) |
 | Vent | Vent M12 × 1.5 | [8](#8-rear-plate-and-electronics) |
 | Washer 6.4×12 | Washer M6, 12 mm | [8](#8-rear-plate-and-electronics) |
 | Washer 9×0.8 | Large washer M3 | [1](#1-flange-at-the-foot-of-the-mount) |
-| Washer M3 | Washer M3 | [7](#7-top-plate-handle-and-gps), [9](#9-fuse-board) |
+| Washer M3 | Washer M3 | [7](#7-top-plate-handle-and-window), [9](#9-power-board) |
 | Weight | Counterweight | [13](#13-counterweight-an-option) |
 | XT60 inlet | XT60 inlet, male | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | XT60 plug | XT60 plug, female | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
@@ -238,16 +238,16 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 |---|---|---|---|
 | **SB-01** | 1 | RA plate | Below: carries the RA reducer |
 | **SB-02** | 1 | DEC plate | In front: carries the DEC reducer |
-| **SB-03** | 1 | Top plate | On top: handle and GPS |
+| **SB-03** | 1 | Top plate | On top: handle and window |
 | **SB-04** | 1 | Rear plate | Behind: electronics, button, antenna |
 | **M4×10** | 13 | Screw M4 × 10 | Low head. Hold the four plates together |
 | **SB-05** | 2 | Door | Left and right, both the same |
 | **O-ring 135×2** | 2 | O-ring 135 × 2 | In the groove of each door |
 | **M3×8** | 32 | Screw M3 × 8 | Countersunk. Sixteen for each door |
 
-## 7. Top plate: handle and GPS
+## 7. Top plate: handle and window
 
-<img src="pictures/views/07-top.png" width="717" alt="Top plate: handle and GPS"> <img src="pictures/views/07-top-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/07-top.png" width="717" alt="Top plate: handle and window"> <img src="pictures/views/07-top-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
@@ -255,28 +255,26 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **Handle** | 1 | Handle | 96 mm between its screws |
 | **M4×12** | 2 | Screw M4 × 12 | From below, into the handle |
 | **Seal M4** | 2 | Sealing washer M4 | Steel and rubber washer, inside, under the head of each of these screws |
-| **C17** | 1 | GPS antenna | Position and time |
-| **B03** | 1 | GPS antenna bracket | Holds this antenna under its window |
-| **S17** | 2 | Button screw M3 × 6 | This bracket under the plate, no washer |
-| **SB-09** | 1 | GPS window, plastic | Plastic: metal would stop the signal |
+| **SB-09** | 1 | Window, plastic | Plastic. Closes the opening, nothing is behind it |
 | **O-ring 38×2** | 1 | O-ring 38 × 2 | Under this window |
 | **M3×8** | 4 | Screw M3 × 8 | This window on the plate |
 | **Washer M3** | 4 | Washer M3 | Under these screws |
 
 ## 8. Rear plate and electronics
 
-<img src="pictures/views/08-electronics.png" width="645" alt="Rear plate and electronics"> <img src="pictures/views/08-electronics-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/08-electronics.png" width="641" alt="Rear plate and electronics"> <img src="pictures/views/08-electronics-key.jpg" width="250" alt="Where it is in the whole">
 
-Not drawn: PCB04, PCB05, PCB06, see [Wiring](wiring.md).
+Not drawn: the wires, their plugs and the foam tape, see [electronics](boards/erb/README.md).
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
 | **SB-04** | 1 | Rear plate | Rear plate of the body |
-| **PCB01** | 1 | Main board | Main board, with the processor and the two motor drivers |
-| **M3×5** | 1 | Screw M3 × 5 | Main board on the plate |
-| **C23** | 2 | Hexagon spacer M3 × 11 | 11 mm, between the two boards |
-| **SB-link** | 1 | Link board | Link board: joins the sockets, sensors and button to the main board |
-| **S17** | 2 | Button screw M3 × 6 | This board on its spacers |
+| **ERB** | 1 | Board FYSETC ERB V2.0 | Bought board: runs both motors, the brake and the Polar Base |
+| **S17** | 3 | Button screw M3 × 6 | This board on its posts |
+| **Strips** | 2 | Female strips, 2.54 mm | Female strips, one on J8, one block on the pins |
+| **MT3608** | 1 | Boost converter | Makes the 24 V of the brake |
+| **D4184** | 1 | MOSFET module | Opens the brake when the ERB says so |
+| **FRAM** | 1 | Memory board | Remembers the settings and the position |
 | **PCB02** | 1 | Wi-Fi module | Wi-Fi module |
 | **SB-25** | 1 | Wi-Fi bracket | Holds this module |
 | **SB-29** | 1 | Wi-Fi clamp | Presses this module on its bracket |
@@ -288,16 +286,16 @@ Not drawn: PCB04, PCB05, PCB06, see [Wiring](wiring.md).
 | **Push button** | 1 | Push button PVA6L | On and off |
 | **Vent** | 1 | Vent M12 × 1.5 | Lets the air pass, not the water |
 
-## 9. Fuse board
+## 9. Power board
 
-<img src="pictures/views/09-fuses.png" width="557" alt="Fuse board"> <img src="pictures/views/09-fuses-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/09-fuses.png" width="557" alt="Power board"> <img src="pictures/views/09-fuses-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
-| **SB-17** | 1 | Fuse board cradle | Printed cradle, under the top plate |
-| **PW-fuse** | 1 | Fuse board | Shares out the 12 V |
+| **SB-17** | 1 | Cradle of the power board | Printed cradle, under the top plate |
+| **Power board** | 1 | Power board | Shares out the 12 V, blocks a reversed supply, starts the mount softly |
 | **F1** | 1 | Fuse MINI 10 A | 10 A, red: saddle |
-| **F2** | 1 | Fuse MINI 5 A | 5 A, beige: mount |
+| **F2** | 1 | Fuse MINI 3 A | 3 A, violet: mount |
 | **M3×4** | 2 | Screw M3 × 4 | This board in its cradle |
 | **Square nut M3** | 2 | Square nut M3 | In the cradle, for these screws |
 | **Insulating sheet** | 1 | Insulating sheet | Between the fuses and the top plate |

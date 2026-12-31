@@ -1,4 +1,7 @@
 ﻿Shop,Ref,Buy,Need,What,Select this,Price each,Link
+AliExpress,ERB,1,1,Board of the mount. Two if you also build the Polar Base,"FYSETC ERB V2.0: two TMC2209 on it, green 12 V plug, heat sink",about 26 EUR (30 Dec),https://fr.aliexpress.com/item/1005007210910993.html
+AliExpress,MT3608,1,1,Boost converter: 24 V for the brake,"36 × 17 × 14 mm, small screw, four pads. Not the one with a USB socket",-,search for: MT3608 module
+AliExpress,D4184,1,1,MOSFET module: opens the brake,"34 × 17 × 12 mm, 5 to 36 V, screw terminals, driven by 3.3 V",-,search for: D4184 MOSFET module
 AliExpress,C06,2,2,Harmonic reducer,"ZXK17, ratio 100. Not 30, 50 or 80",127.69 EUR,https://fr.aliexpress.com/item/1005006525104869.html
 AliExpress,C07,2,2,Motor NEMA 17,"STEPPERONLINE 17HM15-0904S, 0.9° per step",~10.26 USD,https://fr.aliexpress.com/item/33017087864.html
 AliExpress,C15,1,1,"Brake, 24 V","STEPPERONLINE SWB-003, 0.06 N·m, for NEMA 11 and 14",54.69 EUR,https://fr.aliexpress.com/item/1005010468044672.html
@@ -10,28 +13,27 @@ AliExpress,PCB02,1,1,Wi-Fi module LilyGO,"T-01 C3, not ESP-01S",-,https://fr.ali
 AliExpress,C08,1,1,"Brake shaft, with a flat","5 × 40 mm. The listing showed only 5 × 60 and 5 × 30 (30 Dec): take a 5 × 60, saw it to 40 mm and keep its flat",-,https://fr.aliexpress.com/item/1005004016804299.html
 AliExpress,C11,6,6,"Hex spacer M3, male-female","21 mm, male thread 4 mm",-,https://fr.aliexpress.com/item/1005005462128073.html
 AliExpress,C12,3,3,"Hex spacer M3, female-female","19 mm, 5 mm across flats",-,https://fr.aliexpress.com/item/1005006049595637.html
-AliExpress,C23,2,2,"Hex spacer M3, male-female","11 mm, male thread 6 mm, 5.5 across flats",-,search for: M3 male female hex spacer 11 mm
 AliExpress,C20,5,2,"Clamping knob M6, star shape, sold by 5","M6 (Head 32mm)-5pcs, 40mm",5.59 EUR the 5 (30 Dec),https://fr.aliexpress.com/item/1005012654707826.html
 AliExpress,C22,2,2,"Spring, one per knob","8 mm outside, wire 0.8 mm, 25 mm long",-,https://fr.aliexpress.com/item/1005001408406253.html
 AliExpress,-,2,2,"Sealing washer M4, handle","steel and rubber, 10 mm outside at most",-,search for: M4 bonded sealing washer
 AliExpress,-,2,2,"Sealing washer M6, the two drain holes of SB-01",steel and rubber,-,search for: M6 bonded sealing washer
-AliExpress,-,1,1,"Insulating sheet, fuse board","polyester, 0.25 mm thick, 42 × 38.5 mm or more",-,search for: polyester sheet 0.25 mm
+AliExpress,-,1,1,"Insulating sheet, power board","polyester, 0.25 mm thick, 42 × 38.5 mm or more",-,search for: polyester sheet 0.25 mm
 AliExpress,-,1,1,Braided sleeve,"PET, 6 mm, 0.2 m or more",-,search for: PET braided sleeve 6 mm
+AliExpress,-,1,1,"Double-sided foam tape, under the three modules","1 mm thick, 15 mm wide, 15 cm",-,search for: double sided foam tape 1 mm
+AliExpress,-,1,1,Adhesive base for a tie,13 × 13 mm,-,search for: cable tie mount 12.5 mm
 AliExpress,-,1,1,Polyimide tape,any width,-,search for: polyimide tape
 AliExpress,-,1,1,"Self-fusing tape, Wi-Fi antenna",any width,-,search for: self-fusing silicone tape
 AliExpress,-,1,1,Caps for the sockets,"XT60, USB-C, two for the 5.5 × 2.1 jacks",-,"search for: XT60 cap, USB-C cap, DC jack cap"
 AliExpress,-,1,1,"USB adapter, to program the Wi-Fi module once","for ESP-01, 3.3 V, never 5 V",-,search for: ESP-01 USB programmer 3.3V
-AliExpress,-,1,1,Crimping tool for JST contacts,"families PA, XH, PH, ZH, wires 22 to 28 AWG",-,search for: JST crimping tool 28-22 AWG
+AliExpress,-,1,1,Crimping tool for JST contacts,"families PA, PAL, XH, wires 22 to 28 AWG",-,search for: JST crimping tool 28-22 AWG
 AliExpress,C18,1,1,"Option: Vixen plate, without the Polar Base","80 mm, four M5 holes in line. The shortest plate of the listing was 100 mm (30 Dec): check the place of the four holes before you buy",-,https://fr.aliexpress.com/item/1005008496465572.html
-DigiKey,PCB04,1,1,Processor MicroMod Teensy,SparkFun DEV-16402,22.93 EUR,https://www.digikey.fr/fr/products/detail/sparkfun-electronics/16402/13282889
-DigiKey,PCB06,2,2,Motor driver TMC5160,"SilentStepStick, version 1.4 or 1.5, not 1.3",17.73 EUR,https://www.digikey.fr/en/products/detail/analog-devices-inc-maxim-integrated/TMC5160SILENTSTEPSTICK/9990281
+DigiKey,FRAM,1,1,"Memory board MB85RC256V, I2C",Adafruit 1895,8.46 EUR (30 Dec),https://www.digikey.fr/en/products/result?keywords=Adafruit%201895
 DigiKey,-,1,1,Sealed push button that stays pressed,"E-Switch PVA6LRE21211, red ring. The L matters: the PVA6 without it does not stay pressed",~16 USD,https://www.digikey.fr/en/products/detail/e-switch/PVA6LRE21211/7423420
 DigiKey,C19,1,1,Wi-Fi antenna,"Taoglas GW.26.0112, plain SMA",10.68 EUR,https://www.digikey.fr/en/products/detail/taoglas-limited/GW-26-0112/2690255
 DigiKey,C16,1,1,"Lead of the Wi-Fi antenna, 100 mm",Siretta ASMG010XD113S11,4.53 EUR,https://www.digikey.fr/en/products/result?keywords=ASMG010XD113S11
 DigiKey,-,2,2,"Lead of a home sensor, 200 mm",Adafruit 4424,0.87 EUR,https://www.digikey.fr/en/products/result?keywords=Adafruit%204424
 DigiKey,-,2,2,12 V jack of the saddle,Same Sky PJ-063AH,1.59 EUR,https://www.digikey.fr/en/products/result?keywords=PJ-063AH
-DigiKey,E11,1,1,"Small socket 2 × 2, pitch 2.00 mm","Würth 62100421821, 2.1 mm high",1.07 EUR,https://www.digikey.fr/en/products/result?keywords=62100421821
-DigiKey,-,2,2,Fuse holder on the fuse board,Keystone 3549-2,1.46 EUR,https://www.digikey.fr/en/products/result?keywords=36-3549-2-ND
+DigiKey,-,2,2,Fuse holder on the power board,Keystone 3549-2,1.46 EUR,https://www.digikey.fr/en/products/result?keywords=36-3549-2-ND
 DigiKey,-,1,1,Fuse holder of the supply cable,Littelfuse 0FHM0001ZXJ,9.66 EUR,https://www.digikey.fr/en/products/result?keywords=0FHM0001ZXJ
 DigiKey,-,2,2,"Silicone wire 14 AWG, 1 m red + 1 m black",DFRobot FIT0583,5.62 EUR,https://www.digikey.fr/en/products/result?keywords=DFRobot%20silicone%20wire%2014AWG
 DigiKey,-,1,1,"Silicone wire 16 AWG, 1 m red + 1 m black",DFRobot FIT0584,3.11 EUR,https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253
@@ -47,60 +49,41 @@ LCSC,-,5,1,"XT30, male half. Put the spares away: never one on INPUT",XT30U-M,0.
 LCSC,-,5,1,"XT30, female half",XT30U-F,0.208 USD,https://www.lcsc.com/product-detail/C99102.html
 LCSC,F0,2,1,"MINI fuse 15 A, blue: supply cable",Littelfuse 0997015.WXN,0.61 USD (30 Dec),https://www.lcsc.com/product-detail/C207027.html
 LCSC,F1,5,1,"MINI fuse 10 A, red: saddle",0297010.WXNV,0.0996 USD,https://www.lcsc.com/product-detail/C151094.html
-LCSC,F2,5,1,"MINI fuse 5 A, tan: mount",0297005.WXNV,0.1011 USD,https://www.lcsc.com/product-detail/C151093.html
-LCSC,-,5,1,"MINI fuse 3 A, violet: Polar Base",0297003.WXNV,0.1136 USD,https://www.lcsc.com/product-detail/C151092.html
+LCSC,F2,5,2,"MINI fuse 3 A, violet: mount, and Polar Base",0297003.WXNV,0.1136 USD,https://www.lcsc.com/product-detail/C151092.html
 LCSC,-,1,1,Holder of the 3 A fuse,3568,1.6742 USD,https://www.lcsc.com/product-detail/C5249699.html
 LCSC,"SD-12V F4, F5",4,2,"Slow fuse 5 A, 1206, 12 V board of the saddle",SF-1206SA500M-2,1.5188 USD,https://www.lcsc.com/product-detail/C3177555.html
-LCSC,PW-fuse D1,10,1,"Surge clamp, fuse board. Not SMBJ18CA",SMBJ18A,0.0593 USD,https://www.lcsc.com/product-detail/C168805.html
-LCSC,-,1,1,"Lead 22 AWG, 0.5 m, red and black: cut the plug off",X3025T-PSN-A22RB-L500-T3,0.2961 USD,https://www.lcsc.com/product-detail/C5190096.html
+LCSC,-,1,1,"Lead 22 AWG, 0.5 m, red and black, 1.5 mm thick at most: cut the plug off",X3025T-PSN-A22RB-L500-T3,0.2961 USD,https://www.lcsc.com/product-detail/C5190096.html
 LCSC,-,2,2,"Lead 26 AWG, 0.3 m, 11 wires: cut the plug off",S108510010,0.6849 USD,https://www.lcsc.com/product-detail/C385821.html
 LCSC,-,1,1,"Lead 28 AWG, 0.3 m, 10 colours: cut the plugs off",X9821TF-PSN-A28RBYWGLPEN(YR)-L300-X9821TF-F,0.7631 USD,https://www.lcsc.com/product-detail/C5832271.html
-LCSC,E01,1,1,Switch PS1,4US1R102M2RNS,2.103 USD,https://www.lcsc.com/product-detail/C497117.html
-LCSC,E03,2,2,Screw terminals of the motors,DB125-2.54-4P-GN-S,0.4625 USD,https://www.lcsc.com/product-detail/C918122.html
-LCSC,E04,20,1,Socket 1 × 2,22850102ANG1SYA02,0.0432 USD,https://www.lcsc.com/product-detail/C429966.html
-LCSC,E05,5,4,"Socket 1 × 8, motor drivers",2.54-1*8P,0.1215 USD,https://www.lcsc.com/product-detail/C27438.html
-LCSC,E06,5,1,"Socket 2 × 4, Wi-Fi",DS1023-2*4SF11,0.115 USD,https://www.lcsc.com/product-detail/C92271.html
-LCSC,E07,10,1,"Socket 2 × 2, USB",2.54-2*2,0.0804 USD,https://www.lcsc.com/product-detail/C2977590.html
-LCSC,-,10,1,"Header 2 × 4, plug of the Wi-Fi module",PZ254V-12-8P,0.0497 USD,https://www.lcsc.com/product-detail/C492421.html
-LCSC,-,5,2,"Housing PAL 4, motors",PALR-04VF,0.0824 USD,https://www.lcsc.com/product-detail/C268097.html
-LCSC,-,10,2,"Housing PA 4, motors",PAP-04V-S,0.0556 USD,https://www.lcsc.com/product-detail/C161865.html
-LCSC,-,10,1,"Housing PAL 2, brake",PALR-02VF,0.092 USD,https://www.lcsc.com/product-detail/C392068.html
-LCSC,-,20,10,Contact for PAL,SPAL-001T-P0.5,0.0231 USD,https://www.lcsc.com/product-detail/C263993.html
-LCSC,LB-U1,1,1,"Logic chip, DIP-14",SN74AHCT125N,0.7459 USD,https://www.lcsc.com/product-detail/C354152.html
-LCSC,LB-Q1,5,1,"Transistor, SO-8",AO4485,0.3102 USD,https://www.lcsc.com/product-detail/C51499.html
-LCSC,LB-D1,10,1,Schottky diode,SS54,0.044 USD,https://www.lcsc.com/product-detail/C22452.html
-LCSC,LB-D2,50,1,Zener diode 5.1 V,BZT52C5V1,0.0204 USD,https://www.lcsc.com/product-detail/C2117.html
-LCSC,LB-RT1,10,1,Resettable fuse 0.5 A,BSMD1206-050-24V,0.0535 USD,https://www.lcsc.com/product-detail/C883125.html
-LCSC,"LB-R1, R2",50,2,Resistor 1 kΩ,MF1/4W-1KΩ±1% T,0.0112 USD,https://www.lcsc.com/product-detail/C119324.html
-LCSC,LB-R3,50,1,Resistor 22 kΩ,MF1/4W-22KΩ±1% T,0.0113 USD,https://www.lcsc.com/product-detail/C119354.html
-LCSC,LB-R4-R6,100,3,"Resistor 10 kΩ, 1206",1206W4F1002T5E,0.0055 USD,https://www.lcsc.com/product-detail/C17902.html
-LCSC,LB-R7,100,1,"Resistor 39 kΩ, 1206",1206W4F3902T5E,0.0052 USD,https://www.lcsc.com/product-detail/C18008.html
-LCSC,LB-C1,10,1,Capacitor 100 µF 35 V,35ZLH100MEFC6.3X11,0.0652 USD,https://www.lcsc.com/product-detail/C109392.html
-LCSC,LB-C2,1,1,Capacitor 10 µF 50 V,CGA5L1X7R1H106KT0Y0N,0.6569 USD,https://www.lcsc.com/product-detail/C531431.html
-LCSC,LB-C3,20,1,Capacitor 100 nF 50 V,CL31B104KBCNNNC,0.0153 USD,https://www.lcsc.com/product-detail/C24497.html
-LCSC,LB-C4,10,1,Capacitor 1 µF 50 V,CL31B105KBHNNNE,0.0411 USD,https://www.lcsc.com/product-detail/C1848.html
-LCSC,LB-J1,20,1,Header 2 × 2,PZ254V-12-4P,0.0339 USD,https://www.lcsc.com/product-detail/C492419.html
-LCSC,LB-J2,5,1,"Header 1 × 2, gold",TSW-102-07-G-S,0.2677 USD,https://www.lcsc.com/product-detail/C7402729.html
-LCSC,LB-K1,50,1,Pin that stops a wrong plug-in,PZ254V-11-01P,0.018 USD,https://www.lcsc.com/product-detail/C492400.html
-LCSC,"LB-J3, H1",5,2,"Socket 2 × 4, 1.27 mm: one here, one on H1 of the main board",PM1.27-2x4PZZ-H4.3,0.1385 USD,https://www.lcsc.com/product-detail/C55099237.html
-LCSC,-,10,1,"Header 2 × 4, 1.27 mm, between the two",PZ1.27-2x4PZZ-L7.2,0.0307 USD,https://www.lcsc.com/product-detail/C55213908.html
-LCSC,LB-J4,5,1,"JST PA 5, USB",S05B-PASK-2(LF)(SN),0.2439 USD,https://www.lcsc.com/product-detail/C489718.html
-LCSC,LB-J5,5,1,"JST PA 2, Polar Base",S02B-PASK-2(LF)(SN),0.1329 USD,https://www.lcsc.com/product-detail/C265094.html
-LCSC,LB-J6,10,1,"JST XH 3, push button",S3B-XH-A(LF)(SN),0.0815 USD,https://www.lcsc.com/product-detail/C157928.html
-LCSC,LB-J7,10,1,"JST XH 2, 12 V",S2B-XH-A(LF)(SN),0.079 USD,https://www.lcsc.com/product-detail/C157931.html
-LCSC,LB-J8,5,1,"JST ZH 3, RA sensor",S3B-ZR-3.4(LF)(SN),0.1217 USD,https://www.lcsc.com/product-detail/C160730.html
-LCSC,LB-J9,5,1,"JST PH 4, DEC sensor",S4B-PH-K(LF)(SN),0.1246 USD,https://www.lcsc.com/product-detail/C265452.html
-LCSC,-,10,2,Plug PA 2: J5 and brake,PAP-02V-S,0.0488 USD,https://www.lcsc.com/product-detail/C161863.html
-LCSC,-,10,1,Plug PA 5: J4,PAP-05V-S,0.0731 USD,https://www.lcsc.com/product-detail/C161866.html
-LCSC,-,100,12,"Contact for PA, 22 to 26 AWG",SPHD-001T-P0.5,0.0104 USD,https://www.lcsc.com/product-detail/C246755.html
-LCSC,-,50,5,"Contact for PA, 24 to 28 AWG",SPHD-002T-P0.5,0.0104 USD,https://www.lcsc.com/product-detail/C111516.html
-LCSC,-,20,1,"Plug XH 2, red: J7",XHP-2-R,0.0497 USD,https://www.lcsc.com/product-detail/C493088.html
-LCSC,-,10,1,"Plug XH 3, black: J6",XHP-3-BK,0.0432 USD,https://www.lcsc.com/product-detail/C493087.html
-LCSC,-,100,5,Contact for XH,SXH-001T-P0.6,0.0116 USD,https://www.lcsc.com/product-detail/C140573.html
-LCSC,-,50,1,Plug ZH 3: J8,ZHR-3,0.0194 USD,https://www.lcsc.com/product-detail/C160376.html
-LCSC,-,100,3,Contact for ZH,SZH-002T-P0.5,0.008 USD,https://www.lcsc.com/product-detail/C246761.html
-LCSC,-,50,1,Plug PH 4: J9,PHR-4,0.0156 USD,https://www.lcsc.com/product-detail/C111514.html
-LCSC,-,100,4,Contact for PH,SPH-002T-P0.5L,0.0118 USD,https://www.lcsc.com/product-detail/C265456.html
+LCSC,-,10,1,"Housing PA 2, 12 V",PAP-02V-S,0.0488 USD,https://www.lcsc.com/product-detail/C161863.html
+LCSC,-,10,1,"Housing PAL 2, 12 V",PALR-02VF,0.092 USD,https://www.lcsc.com/product-detail/C392068.html
+LCSC,-,10,1,"Housing PA 3, brake",PAP-03V-S,0.0546 USD (31 Dec),https://www.lcsc.com/product-detail/C161864.html
+LCSC,-,10,1,"Housing PAL 3, brake",PALR-03VF,0.0718 USD (31 Dec),https://www.lcsc.com/product-detail/C398507.html
+LCSC,-,10,3,"Housing PA 4, motors and button",PAP-04V-S,0.0556 USD,https://www.lcsc.com/product-detail/C161865.html
+LCSC,-,5,3,"Housing PAL 4, motors and button",PALR-04VF,0.0824 USD,https://www.lcsc.com/product-detail/C268097.html
+LCSC,-,10,1,"Housing PA 5, USB and base",PAP-05V-S,0.0731 USD,https://www.lcsc.com/product-detail/C161866.html
+LCSC,-,5,1,"Housing PAL 5, USB and base",PALR-05VF,0.0869 USD (31 Dec),https://www.lcsc.com/product-detail/C594750.html
+LCSC,-,40,21,Contact for PAL,SPAL-001T-P0.5,0.0231 USD,https://www.lcsc.com/product-detail/C263993.html
+LCSC,-,100,18,"Contact for PA, 22 to 26 AWG",SPHD-001T-P0.5,0.0104 USD,https://www.lcsc.com/product-detail/C246755.html
+LCSC,-,50,3,"Contact for PA, 24 to 28 AWG: USB cable",SPHD-002T-P0.5,0.0104 USD,https://www.lcsc.com/product-detail/C111516.html
+LCSC,-,20,2,"Plug XH 4, motors",XHP-4,0.0241 USD,https://www.lcsc.com/product-detail/C144403.html
+LCSC,-,20,3,"Plug XH 3, sensors and brake",XHP-3,0.0271 USD (31 Dec),https://www.lcsc.com/product-detail/C144402.html
+LCSC,-,100,16,Contact for XH,SXH-001T-P0.6,0.0116 USD,https://www.lcsc.com/product-detail/C140573.html
+LCSC,-,10,1,"Female strip 1 × 4, 8.5 mm high: USB",PM254V-11-04-H85,0.0694 USD (31 Dec),https://www.lcsc.com/product-detail/C541851.html
+LCSC,-,10,2,"Female strip 1 × 5, 8.5 mm high: ground, 3.3 V",PM254V-11-05-H85,0.0756 USD (31 Dec),https://www.lcsc.com/product-detail/C541852.html
+LCSC,-,5,1,"Female strip 1 × 12, 8.5 mm high: signals",PM2.54-1*12,0.1341 USD (31 Dec),https://www.lcsc.com/product-detail/C5224029.html
+LCSC,-,50,2,"Resistor 1 kΩ, data wires of the base",MF1/4W-1KΩ±1% T,0.0112 USD,https://www.lcsc.com/product-detail/C119324.html
+LCSC,-,50,1,"Resistor 10 kΩ, Wi-Fi module",MF1/4W-10KΩ±1% T,0.0114 USD (31 Dec),https://www.lcsc.com/product-detail/C119347.html
+LCSC,-,20,1,Diode on the brake,"1N4007, DO-41",0.0261 USD (31 Dec),https://www.lcsc.com/product-detail/C106903.html
+LCSC,"Q1, Q2, Q5",3,3,Transistor,IPD90P04P4L-04,1.5379 USD,https://www.lcsc.com/product-detail/C3289172.html
+LCSC,D1,10,1,Surge clamp. Not SMBJ18CA,SMBJ18A,0.0593 USD,https://www.lcsc.com/product-detail/C168805.html
+LCSC,"D2, D3",50,2,Zener diode 12 V,BZT52C12,0.0164 USD,https://www.lcsc.com/product-detail/C173429.html
+LCSC,R1,100,1,"Resistor 470 Ω, 0805",0805W8F4700T5E,0.0029 USD,https://www.lcsc.com/product-detail/C17710.html
+LCSC,R2 to R6,100,5,"Resistor 10 kΩ, 1206",1206W4F1002T5E,0.0056 USD,https://www.lcsc.com/product-detail/C17902.html
+LCSC,C1,5,1,Capacitor 2.2 µF 50 V,CC1206KKX7R9BB225,0.0961 USD,https://www.lcsc.com/product-detail/C133050.html
+LCSC,C2,50,1,Capacitor 220 nF 50 V,CC0805KKX7R9BB224,0.0142 USD,https://www.lcsc.com/product-detail/C107131.html
+LCSC,Q3,50,1,Transistor,MMBT3906,0.011 USD,https://www.lcsc.com/product-detail/C84105.html
+LCSC,Q4,50,1,Transistor,MMBT3904,0.0115 USD,https://www.lcsc.com/product-detail/C84104.html
 Bricovis,S06,21,12,"Socket head M3x30, class 12.9: flange","TCHC03/030A12NOPF, DIN 912",0.293 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/030A12NOPF
 Bricovis,-,21,14,"Socket head M3x25, class 12.9: saddle, drawer","TCHC03/025A12NOPF, DIN 912",0.145 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/025A12NOPF
 Bricovis,-,21,13,"Low head M4x10, Torx T20: ring of the case","TCZX04/010A2, ISO 14580",0.088 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-torx-inox-a2-iso-14580-tcxisoa2/#TCZX04/010A2
@@ -145,11 +128,9 @@ Bricovis,-,4,4,"Option: socket head M6x16, counterweight","TCHC06/016A2EF, DIN 9
 123roulement,C05,2,2,"Ball bearing 5 × 16 × 5, brake",625-ZZ,1.60 EUR (30 Dec),https://www.123roulement.com/roulements-625-ZZ
 123roulement,-,2,2,V-ring for a shaft of 80: one per axis,VA80-NBR,4.18 EUR (30 Dec),https://www.123roulement.com/joint-etancheite/joint/v-ring/va80-nbr
 123roulement,-,2,2,O-ring 135 × 2: one per door,OR-135X2-NBR70,1.48 EUR (30 Dec),https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-135x2-nbr70
-123roulement,-,1,1,O-ring 38 × 2: GPS window,OR-38X2-NBR70,1.02 EUR (30 Dec),https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70
+123roulement,-,1,1,O-ring 38 × 2: window,OR-38X2-NBR70,1.02 EUR (30 Dec),https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70
 123roulement,-,1,1,O-ring 6 × 1: Wi-Fi socket,OR-6X1-NBR70,1.02 EUR (30 Dec),https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-6x1-nbr70
-Go Tronic,-,1,1,"Module that stops a reversed supply, fuse board",Pololu 5388,6.95 EUR,https://www.gotronic.fr/art-protection-inv-polarite-50075.htm
 Go Tronic,-,1,1,"Heat-shrink tube, set","GT40N, and 4 mm with glue inside: 15 mm of it, for the wires of the brake",5.90 EUR (30 Dec),https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm
-RS,C17,1,1,"GPS antenna 25 × 25 mm, lead of 100 mm, U.FL",TE 2108852-1. RS no longer has it on 30 December 2026 and withdraws it: see above,-,https://fr.rs-online.com/web/p/antennes-gps/2351412
 Shop near you,-,1,1,"Handle, it carries the whole mount","solid stainless steel, M4, 96 mm between holes",14.22 EUR,https://www.e.leclerc/fp/poignee-de-meuble-inox-mat-diametre-10mm-entraxe-96mm-155-01-231-3598647615048
 Shop near you,-,1,1,Safety cord of the telescope,accessory cord 3 mm,-,climbing or sports shop
 Shop near you,-,2,2,Stop screws for the two ends of your telescope bar,the thread of your bar,-,any screw shop

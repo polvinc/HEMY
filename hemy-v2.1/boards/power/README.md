@@ -49,9 +49,9 @@ You need a 60 to 80 W iron at about 380 °C with a flat tip of 3 to 4 mm, a fine
 3. **D1, D2, D3:** the band of each goes on the side of the white line.
 4. **R2, R3, Q4, R6, Q3, R5, R4.** Q3 and Q4 look the same: read the marks with a magnifier.
 5. **C1,** the big one, then **C2,** the small one. They have no mark: take them out of their bags one at a time.
-6. **Fuse holders,** from the back only, mouth towards the edge of the board. Cut their pins to 1.7 mm.
+6. **Fuse holders,** from the back only, mouth towards the edge of the board. Cut their pins, then file them to 1.7 mm at most: in the cradle only 0.3 mm is free below them.
 7. **Test** the board now (below), before the wires.
-8. **Wires last,** from the parts side, soldered on the back. They leave over the left edge. `IN` and `SADDLE` 16 AWG, `MOUNT` 22 AWG, button 26 AWG. Round pad = plus, square pad = ground. Cut every tail to 1.7 mm at most.
+8. **Wires last,** from the parts side, soldered on the back. They leave over the left edge. `IN` and `SADDLE` 16 AWG, `MOUNT` 22 AWG, button 26 AWG. Round pad = plus, square pad = ground. Read the marks: + and - of `IN` and `MOUNT` are not in the same order as on the fuse board of v2.0. Cut every tail to 1.7 mm at most.
 
 Button: `C` and `G` to its two contacts, either way round; `L+` and `L-` to its lamp. **No solder bridge between `L+` and `MOUNT +`:** it burns the lamp.
 

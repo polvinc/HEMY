@@ -14,7 +14,8 @@ ML,MW,MT,ME=24.5,14.5,1.2,2.79                                                  
 FL,GAP,LIP,ARM,XF,FOOT=1.6,1.3,1.4,2.1,50.0,2.4                                                      # floor, height for the board of the module (0.1 more than it), lips, arm of the clamp, front face of the clamp, plastic under the screw heads without the floor
 X1=XI-FL; X2=X1-GAP; ZT=ZC+ME+.11; ZA=ZT-.11-ML                                             # floor, under the lips, stop above the module, lower end of the module
 YL,YR=YC-MW/2-.35,YC+MW/2+.15; Y0,Y2=-50.0,-43.0; ZB,ZH=60.5,ZT+4.0; ZS=ZA-3.0              # left wall, right edge, strip of the screws, bottom, top, lower edge of the arm
-SCREWS=[(-46.5,64.5),(-46.5,96.5)]                                                          # WB of sealed_body.py
+SCREWS=[(-46.5,64.5),(-46.5,96.5)]                                                          # WB of sealed_body.py, before MOVE
+MOVE=-1.5                                                                                   # since 31 December 2026 the bracket, its clamp, the module and the two threads stand 1.5 nearer to the door -Y than drawn here: room for the module D4184 beside the board ERB. The two printed parts do not change
 b=lambda y0,y1,z0,z1:poly([(y0,z0),(y1,z0),(y1,z1),(y0,z1)])
 def end(p,code):
     s=p.body.Shape; nom=codes.simple(codes.label(code)); f=f'{OUT.rstrip("/")}/{nom}.step' if OUT else STEPS+codes.publie(code)
