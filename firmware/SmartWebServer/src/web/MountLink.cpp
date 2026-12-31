@@ -32,7 +32,8 @@ static Item items[] = {
   ITEM("h?", P_SETTING), ITEM("GXE4", P_SETTING), ITEM("GXE7", P_SETTING), ITEM("GXE8", P_SETTING),
 
   // the module itself. "_link": 1 when the mount answers
-  ITEM("_link", P_MODULE), ITEM("_move", P_MODULE), ITEM("_rssi", P_MODULE), ITEM("_heap", P_MODULE), ITEM("_up", P_MODULE), ITEM("_sws", P_MODULE), ITEM("_net", P_MODULE),
+  // "_base": 1 when the mount has a socket for a Polar Base
+  ITEM("_link", P_MODULE), ITEM("_base", P_MODULE), ITEM("_move", P_MODULE), ITEM("_rssi", P_MODULE), ITEM("_heap", P_MODULE), ITEM("_up", P_MODULE), ITEM("_sws", P_MODULE), ITEM("_net", P_MODULE),
   ITEM("_ip", P_MODULE), ITEM("_mac", P_MODULE), ITEM("_pw", P_MODULE)
 };
 #define ITEMS ((int)(sizeof(items)/sizeof(items[0])))
@@ -147,10 +148,17 @@ int MountLink::exchangeOnce(const char *command, char *reply, unsigned long time
   return LINK_LOST;
 }
 
+// The orders for the Polar Base that the page needs. Not its bench mode, that has no limits, nor the settings of its motors
+static bool isBaseOrder(const char *text) {
+  static const char *const orders[] = {"$R=", "$BASE=rod,", "$BASE=gap,", "$BASE=start,"};
+  for (const char *o : orders) if (!strncmp(text, o, strlen(o))) return true;
+  return !strcmp(text, "!") || !strcmp(text, "$BASE=confirm");
+}
+
 // reply must have room for 88 characters
 int MountLink::exchange(const char *command, char *reply, unsigned long timeout) {
   // to read, or to stop, can be repeated. Anything else must not run twice
-  bool again = strchr("GQ%V", command[0]) || strchr(command, '?');
+  bool again = strchr("GQ%V", command[0]) || strchr(command, '?') || (!strncmp(command, "XB", 2) && (command[2] != 'T' || command[3] == '!'));
   int result = LINK_LOST;
   for (int i = 0; i < 3; i++) {
     result = exchangeOnce(command, reply, timeout);
@@ -178,8 +186,20 @@ bool MountLink::connect() {
   return hello(SERIAL_BAUD);
 }
 
+// A mount without this socket does not know the command and answers 0. With it, the answer is what the base said last, or nothing
+void MountLink::findBase() {
+  char reply[88];
+  onStep.lock();
+  int error = exchange("XBP", reply, 200);
+  onStep.unlock();
+  if (error != LINK_OK) return;
+  base = strcmp(reply, "0") != 0; baseAsked = true;
+  setValue("_base", base ? "1" : "0");
+}
+
 void MountLink::lost() {
   connected = false; moving = false; failures = 0;
+  baseAsked = base = false;
   told[0] = told[1] = 0;
   for (int i = 0; i < ITEMS; i++) if (items[i].pace != P_MODULE) changed(i, "");
   setValue("_link", "0");
@@ -212,6 +232,7 @@ void MountLink::poll() {
 
   bool busy = serveStop();
   busy |= serveMove();
+  if (!baseAsked) findBase();
   if (!stopWanted) busy |= serveRequest();
   if (!stopWanted) busy |= serveState();
   sendChanges();
@@ -227,6 +248,7 @@ bool MountLink::serveStop() {
     char reply[88];
     onStep.lock();
     for (int i = 0; i < 3; i++) if (exchange("Q", reply, 200) == LINK_OK) break;
+    if (base) for (int i = 0; i < 3; i++) if (exchange("XBT!", reply, 200) == LINK_OK && reply[0] == '1') break;
     onStep.unlock();
     told[0] = told[1] = 0;
     items[STATE_ITEM].due = millis();
@@ -292,8 +314,9 @@ bool MountLink::serveRequest() {
     char expected = line[0]; const char *command = line[0] ? line + 1 : line;
     char reply[88] = "";
     if (stopWanted) error = LINK_STOPPED; else
-    if (!command[0] || strlen(command) > 74 || strchr(command, '#') || !strncmp(command, "SB", 2)) error = LINK_REFUSED; else {
-      if (command[0] == 'L' ? command[1] && strchr("WLD!", command[1]) : !strchr("GV%", command[0])) write = true;
+    if (!command[0] || strlen(command) > 74 || strchr(command, '#') || !strncmp(command, "SB", 2) || (!strncmp(command, "XBT", 3) && !isBaseOrder(command + 3))) error = LINK_REFUSED; else {
+      // "XB" speaks to the Polar Base, it changes nothing in the mount
+      if (command[0] == 'L' ? command[1] && strchr("WLD!", command[1]) : !strchr("GV%", command[0]) && strncmp(command, "XB", 2)) write = true;
       if (!strcmp(command, "ERESET")) { SERIAL_ONSTEP.print(":ERESET#"); delay(20); failures = 9; }     // it restarts at once, without an answer
       else {
         error = exchange(command, reply, command[0] == 'L' ? 8000 : 1500);      // the objects in memory are slow to read

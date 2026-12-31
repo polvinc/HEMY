@@ -15,6 +15,7 @@
 #include "tmcLegacy/LegacyUART.h"
 #include "tmcStepper/StepperSPI.h"
 #include "tmcStepper/StepperUART.h"
+#include "tmcWire/TmcWire.h"            // HEMY
 #include "../Motor.h"
 
 typedef struct StepDirPins {

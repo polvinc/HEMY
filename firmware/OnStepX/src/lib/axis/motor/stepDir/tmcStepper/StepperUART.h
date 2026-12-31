@@ -5,7 +5,7 @@
 #include <Arduino.h>
 #include "../../../../../Common.h"
 
-#if defined(DRIVER_TMC_STEPPER) && defined(STEP_DIR_TMC_UART_PRESENT)
+#if defined(DRIVER_TMC_STEPPER) && defined(STEP_DIR_TMC_UART_PRESENT) && !defined(HEMY_TMC_WIRE)
 
 #include <TMCStepper.h> // https://github.com/teemuatlut/TMCStepper
 

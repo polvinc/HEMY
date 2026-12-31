@@ -86,6 +86,6 @@ function hold(directions) {
 function stopAll() {
   hold(""); tour = null;
   if (!send("s")) say(T("No link with the mount. Switch off the 12 V if it must stop.", "Pas de liaison avec la monture. Coupez le 12 V si elle doit s'arrêter."), "bad");
-  else say(T("Stopped.", "Arrêté."), "plain");
+  else { say(T("Stopped.", "Arrêté."), "plain"); watchBaseStop(); }
 }
 let tour = null;                    // what is in progress and must be dropped by STOP (alignment goto)

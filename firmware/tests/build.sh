@@ -2,6 +2,7 @@
 # Build the HEMY OnStepX firmware as a macOS program.
 #   ./build.sh [-o OUTPUT] [-s SKETCH_DIR] [NAME=VALUE ...]     e.g.  ./build.sh -o build/hemy-homing HEMY_KIT_HOMING=ON HEMY_KIT_POWER=ON
 # NAME=VALUE replaces that #define in a private copy of Config.h, +NAME=VALUE adds a new one. The sketch itself is never modified.
+# ERB=ON builds HEMY v2.1 for the board FYSETC ERB V2.0.
 # JOBS=N in front of the command: N compilers at the same time, otherwise one for each processor.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -16,7 +17,9 @@ W="$OUT.work"; rm -rf "$W"; mkdir -p "$W/obj" "$W/sketch"
 cp -R "$SKETCH/src" "$SKETCH"/*.h "$SKETCH"/*.ino "$W/sketch/"
 # With 32-bit "long", write(long) and write(int) are the same overload: drop the duplicates (2 files of the copy)
 sed -i '' -E '/inline size_t write\((unsigned )?long n\)/d' "$W/sketch/src/lib/commands/SerialWrapper.h" "$W/sketch/src/lib/serial/Serial_Local.h"
+ERB=""
 for kv in "$@"; do n="${kv%%=*}"; v="${kv#*=}"
+  if [ "$n=$v" = ERB=ON ]; then ERB=1; echo "the board FYSETC ERB V2.0"; continue; fi                       # not a setting: Config.h sees it from the processor
   case "$n" in +*) echo "#define ${n#+} $v" >> "$W/sketch/Config.h"; echo "Config.h: added ${n#+} = $v"; continue;; esac
   if [ "$n=$v" = HEMY_V21=ON ] && ! grep -q "define HEMY_V21" "$W/sketch/Config.h"; then   # the three settings of a v2.1 until December 2026
     sed -i '' -E "s/^(#define HEMY_(KIT_POWER|KIT_HOMING|BASE_LINK) +)OFF/\1ON /" "$W/sketch/Config.h"; echo "Config.h: the settings of HEMY v2.1"; continue; fi
@@ -28,6 +31,7 @@ BASE="-std=gnu++17 -O2 -I$HERE/shim -Wno-everything"
 # like the Teensy compiler: unsigned char, small enums
 FW="$BASE -funsigned-char -fshort-enums -fno-rtti -fno-strict-aliasing -include $HERE/sim_prefix.h -I$W/sketch -I$GPSLIB ${SANITIZE:-}"
 if grep -qE "^#define +HEMY_(V21|BASE_LINK) +ON" "$W/sketch/Config.h"; then FW="$FW -DUSB_DUAL_SERIAL"; fi   # Tools > USB Type > Dual Serial
+if [ -n "$ERB" ]; then FW="$FW -DHEMY_ERB_SIMULATED"; BASE="$BASE -DSIM_ERB"; fi
 cd "$W/sketch"
 find src -name '*.cpp' > "$W/files"; echo "$GPSLIB/TinyGPS++.cpp" >> "$W/files"
 export CXX FW W

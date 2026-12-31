@@ -12,3 +12,6 @@ _autosave-*
 .~*.lock
 .venv/
 __pycache__/
+node_modules/
+.pio/
+package-lock.json

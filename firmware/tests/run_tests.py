@@ -17,6 +17,8 @@ VARIANTS = {
     "homing": ["HEMY_KIT_HOMING=ON"],                          # Homing kit
     "flange": ["HEMY_KIT_POWER=ON"],                           # Power kit
     "link": ["HEMY_V21=ON"],                                   # HEMY v2.1: both kits, and the Polar Base behind the mount
+    "erb": ["ERB=ON"],                                         # HEMY v2.1 with the board FYSETC ERB V2.0: one Polar Base link, brake and TMC2209 of its own
+    "stall": ["ERB=ON", "HEMY_KIT_QUIET=1", "HEMY_STALL_GUARD=50"],   # the same with StallGuard, off by default
     # a limit switch, that HEMY does not have: a way to make a goto fail. And the RA limits of 360 degrees that HEMY had before
     "switch": ["AXIS2_SENSE_LIMIT_MAX=HIGH", "+AXIS2_SENSE_LIMIT_MAX_PIN=6", "AXIS1_LIMIT_MIN=-360", "AXIS1_LIMIT_MAX=360"],
 }
@@ -36,6 +38,7 @@ class Mount:
     def __init__(self, binary, *options, speed=60, nv=None, later=0, now=False):
         self.tmp = tempfile.mkdtemp(prefix="hemy-")
         self.binary = binary
+        self.erb = os.path.basename(binary) in ("erb", "stall")
         self.options = list(options)
         self.speed = speed
         self.nv = os.path.join(self.tmp, "fram.bin")
@@ -1277,7 +1280,211 @@ link_homing.options = LINK + ["--home-sensors"]
 case(15, "HEMY v2.1: the homing uses the sensors on their new pins, 30 and 31", "link", guard=True)(link_homing)
 
 
+# ---- 17. HEMY v2.1 with the board FYSETC ERB V2.0 ----------------------------------------------------------------------
+def erb(text, *options, variant="erb"):
+    def add(f):
+        f.options = LINK + list(options)
+        case(17, "ERB: " + text, variant)(f)
+        return f
+    return add
+def tmc(m, axis, what): check(m.control("tmc %d %s" % (axis, what)) == "ok", "test setup")
+def standing(m, seconds=1):
+    a = m.axes()
+    m.wait(seconds)
+    b = m.axes()
+    return abs(a[0] - b[0]) < 1e-5 and abs(a[1] - b[1]) < 1e-5
+def braked(m, text):
+    p = m.pos()
+    check(not p["axis1"]["enabled"] and not p["axis2"]["enabled"] and not p["brake_open"], "%s: motors on, or brake open" % text)
+    check(p["falls"] == 0, "%s: the brake was open without the motor" % text)
+@erb("the brake is closed at the start, opens after the motor holds, and closes before the motor lets go")
+def erb_brake(m):
+    m.set_speed(1)                                             # true speed: faster, the pauses of the brake are as inexact as the sleeps of this Mac
+    m.client()
+    braked(m, "at the start")
+    t = m.now()
+    check(m.num(":Te#") == "1", "tracking refused")
+    check(m.now() - t < 0.05, "the answer comes after %.0f ms: KStars waits for 100" % ((m.now() - t)*1000))
+    m.wait(1)
+    p = m.pos()
+    check(p["brake_open"] and p["axis1"]["enabled"] and 45 <= p["brake_ms"] - p["motor_ms"] < 80, "the brake opened %.0f ms after the motor was on" % (p["brake_ms"] - p["motor_ms"]))
+    m.send(":hF#")
+    m.wait(1)
+    p = m.pos()
+    braked(m, "after Home (Reset)")
+    check(145 <= p["motor_ms"] - p["brake_ms"] < 250, "the motor went off %.0f ms after the brake" % (p["motor_ms"] - p["brake_ms"]))
+    m.num(":Te#")                                              # a move that starts together with the motor waits for the brake, too
+    m.send(":Mw#")
+    m.wait(2)
+    m.send(":Q#")
+    m.wait(1)
+    check(m.pos()["dragged"] == 0 and abs(m.axes()[0]) > 0.0001, "%d steps against the brake" % m.pos()["dragged"])
+    m.num(":Td#")
+    m.send(":hF#")
+    m.wait(1)
+    m.set_speed(60)
+    m.place(-30, 20)
+    check(m.goto(-60, 40) == "0" and m.settled(), "goto")
+    check(m.num(":hP#") == "1" and m.until(lambda: "P" in m.status(), 300), "park, status %s" % m.status())
+    m.wait(2)
+    braked(m, "parked")
+    check(m.pos()["dragged"] == 0, "%d steps against the brake" % m.pos()["dragged"])
+@erb("short dip of the 12 V: a driver without its settings turns eight times too fast. The mount stops, closes the brake and says error 1; tracking works again after it")
+def erb_dip(m):
+    m.client()
+    for axis in (1, 2):
+        m.place(-30, 20)
+        tmc(m, axis, "dip")
+        check(m.until(lambda: not m.pos()["axis1"]["enabled"], 3, 0.1), "axis %d: the motors are still on after 3 s" % axis)
+        braked(m, "axis %d" % axis)
+        check(m.error() == 1, "axis %d: status %s, error 1 expected" % (axis, m.status()))
+        m.wait(6)
+        check(m.error() != 1 and m.pos()["axis%d" % axis]["microsteps"] == 64, "axis %d: the driver did not get its settings back" % axis)
+        m.send(":hF#")
+        m.wait(1)
+        m.place(-30, 20)
+        still(m, "after the dip", 1, True)
+@erb("dip of the 12 V during a goto: the same")
+def erb_dip_goto(m):
+    m.client()
+    m.place(-30, 20)
+    check(m.goto(-90, 60) == "0", "goto refused")
+    m.wait(8)
+    check(m.slewing(), "test setup: no slew")
+    tmc(m, 2, "dip")
+    check(m.until(lambda: not m.pos()["axis1"]["enabled"], 12, 0.2), "the motors are still on after 12 s")
+    braked(m, "after the slew")
+    check(standing(m), "it still turns")
+@erb("a driver that never answers (no 12 V, broken wire): error 1, no motor starts")
+def erb_mute(m):
+    m.client()
+    for axis in (1, 2): tmc(m, axis, "mute")
+    m.wait(4)
+    check(m.error() == 1, "status %s, error 1 expected" % m.status())
+    m.num(":Te#")
+    m.wait(2)
+    braked(m, "tracking asked")
+    check(m.goto(40, 20) != "0", "goto accepted")
+    for axis in (1, 2): tmc(m, axis, "talk")
+    m.wait(5)
+    check(m.error() != 1, "still an error after the drivers came back: %s" % m.status())
+    m.place(-30, 20)
+    still(m, "after the drivers came back", 1, True)
+@erb("one lost answer of a driver does not stop the night")
+def erb_lost_answer(m):
+    m.client()
+    m.place(-30, 20)
+    for axis in (1, 2):
+        tmc(m, axis, "mute")
+        m.wait(0.5)
+        tmc(m, axis, "talk")
+        m.wait(3)
+        check(m.tracking() and m.error() == 0, "axis %d: status %s" % (axis, m.status()))
+    still(m, "after two lost answers", 1, True)
+@erb("motor too hot, short circuit, or the error wire of the driver: stop, brake closed, error 1. A warning of heat alone changes nothing")
+def erb_driver_error(m):
+    m.client()
+    for what in ("ot", "s2ga", "error"):
+        m.place(-30, 20)
+        tmc(m, 1, "otpw")
+        m.wait(3)
+        check(m.tracking() and m.error() == 0, "a warning stops the mount: %s" % m.status())
+        tmc(m, 1, what)
+        check(m.until(lambda: not m.pos()["axis1"]["enabled"], 3, 0.1), "%s: the motors are still on after 3 s" % what)
+        braked(m, what)
+        check(m.error() == 1, "%s: status %s" % (what, m.status()))
+        tmc(m, 1, "clear")
+        m.wait(5)
+        m.send(":hF#")
+        m.wait(1)
+@erb("the wire of a driver may be high or low before its answer")
+def erb_wire(m):
+    m.client()
+    m.place(-30, 20)
+    for axis in (1, 2): tmc(m, axis, "high")
+    m.wait(5)
+    check(m.tracking() and m.error() == 0 and m.pos()["bad"] == 0, "status %s, %d bad messages" % (m.status(), m.pos()["bad"]))
+@erb("the web page drives the Polar Base through the mount: state, position, orders, and the stop goes also while the computer has the base")
+def erb_page_base(m):
+    m.set_speed(1)
+    base = Wire(m, "Serial7")
+    m.wait(0.1)
+    base.read(quiet=0.05)
+    check(m.ask(":XBS#").startswith("-1,0,0,"), "without a base: %r" % m.ask(":XBS#"))
+    state = "<BASE|base:light|az:1.25|" + "0123456789"*50 + "|end#|>"
+    seen = b""
+    for _ in range(12):
+        m.ask(":XBS#")
+        seen += base.read(quiet=0.12)
+        if b"$BASE?" in seen: break
+    check(b"?\n$BASE?\n" in seen, "the mount does not ask the base: %r" % seen)
+    base.send(b"<Idle|MPos:300.00,-1500.00,0.00|V:3.0.0|>\r\nok\r\n" + state.encode() + b"\r\n")
+    m.wait(0.3)
+    age, busy, length, short = m.ask(":XBS#").split(",")
+    check(int(age) < 10 and busy == "0" and int(length) == len(state), "state %s,%s,%s" % (age, busy, length))
+    text = ""
+    for i in range(12):
+        part = m.ask(":XBR%d#" % i)
+        text += part
+        if len(part) < 60: break
+    check(text == state.replace("#", " "), "the state is not whole: %d of %d letters" % (len(text), len(state)))
+    check(m.ask(":XBP#").startswith("<Idle|MPos:300.00,-1500.00,0.00|"), "position")
+    base.read(quiet=0.05)
+    check(m.num(":XBT$R=5.0,0#") == "1" and b"$R=5.0,0\n" in base.read(quiet=0.2), "an order")
+    base.send(b"error: not aligned\r\n")
+    m.wait(0.2)
+    check(m.ask(":XBS#").split(",")[3] == "error: not aligned", "the answer: %r" % m.ask(":XBS#"))
+    pc = Wire(m, "Serial9")
+    m.wait(0.2)
+    base.read(quiet=0.05)
+    check(m.num(":XBT$R=5.0,0#") == "0", "an order while the computer has the base")
+    check(m.ask(":XBS#").split(",")[1] == "1", "the page does not see the computer")
+    check(m.num(":XBT!#") == "1" and base.read(quiet=0.3) == b"!\n", "the stop, or something else with it")
+    pc.close()
+    base.close()
+@erb("the longest order of the page fits, and an order with nothing in it is refused", *[])
+def erb_page_limits(m):
+    base = Wire(m, "Serial7")
+    m.wait(0.1)
+    base.read(quiet=0.05)
+    check(m.num(":XBT#") == "0", "an empty order")
+    check(m.num(":XBT$BASE=gap,17.7,middle#") == "1" and base.read(quiet=0.3).endswith(b"$BASE=gap,17.7,middle\n"), "a long order")
+    base.close()
+@erb("homing with the two sensors of the board, inputs 24 and 25", "--home-sensors")
+def erb_homing(m): link_homing(m)
+@erb("StallGuard: a motor that is about to stall stops a fast move, closes the brake and says error 1. Tracking and slow moves never trigger it", variant="stall")
+def erb_stall(m):
+    m.client()
+    for axis in (1, 2):
+        tmc(m, axis, "load 20")                                # already below twice the threshold: nothing may happen in slow moves
+        m.place(-30, 20)
+        m.wait(5)
+        m.send(":RC#:Mn#:Mw#")
+        m.wait(5)
+        m.send(":Q#")
+        m.wait(2)
+        check(m.tracking() and m.error() == 0, "axis %d: a slow move triggers it, %s" % (axis, m.status()))
+        tmc(m, axis, "load 300")
+        check(m.goto(-60, 45) == "0" and m.settled() and m.error() == 0, "axis %d: a free goto does not arrive, %s" % (axis, m.status()))
+        load = m.ask(":GXU%dS#" % axis)
+        check(load == "300,0", "axis %d: load %s" % (axis, load))
+        check(m.goto(-20, 10) == "0", "goto refused")
+        m.wait(8)
+        tmc(m, axis, "load 90")
+        a = m.axes()[axis - 1]
+        check(m.until(lambda: not m.pos()["axis1"]["enabled"], 8, 0.05), "axis %d: the motors are still on, %s" % (axis, m.status()))
+        way = abs(m.axes()[axis - 1] - a)
+        braked(m, "axis %d" % axis)
+        check(m.error() == 1 and way < 3, "axis %d: stopped after %.1f degrees, %s" % (axis, way, m.status()))
+        load = m.ask(":GXU%dS#" % axis)
+        check(load.endswith(",1"), "axis %d: the reason %s" % (axis, load))
+        tmc(m, axis, "load 300")
+        m.wait(5)
+        m.send(":hF#")
+        m.wait(1)
+
 # ---- 16. guard of the homing: sensors swapped, unplugged, dead, or the wrong setting --------------------------------------
+def sensor_pin(m, pin): return {30: 24, 31: 25}.get(pin, pin) if m.erb else pin   # the two inputs of the ERB
 LIMIT = 31.5                                                   # degrees: HEMY_HOME_SEARCH_LIMIT and the braking
 def homing_run(m, reset=True, during=None):
     """Home (Reset) if wanted, then Find Home. Returns the largest way of each axis from its start, whether both turned
@@ -1337,7 +1544,7 @@ def mech(m, place): m.control("mech %g %g" % place)
 def pins(*values):
     def f(m, place):
         mech(m, place)
-        for pin, value in values: m.control("pin %d %s" % (pin, value))
+        for pin, value in values: m.control("pin %d %s" % (sensor_pin(m, pin), value))
     return f
 def swapped(m, place):
     mech(m, place)
@@ -1395,11 +1602,10 @@ guard_far.options = PLUGS
 def guard_dies(m):
     m.client()
     for pin, value, axis in ((30, 0, 0), (31, 1, 1)):          # it keeps the level that it had on the way
-        m.control("pin 30 auto")
-        m.control("pin 31 auto")
+        for free in (30, 31): m.control("pin %d auto" % sensor_pin(m, free))
         mech(m, (-18, -18))
         def dies(m, a):
-            if abs(a[axis]) < 10: m.control("pin %d %d" % (pin, value))
+            if abs(a[axis]) < 10: m.control("pin %d %d" % (sensor_pin(m, pin), value))
         way, together, first = homing_run(m, during=dies)
         check(max(way) < LIMIT and way[axis] > 25, "RA turned by %.1f, DEC by %.1f degrees" % tuple(way))
         not_home(m, "axis %d" % (axis + 1))
@@ -1523,12 +1729,12 @@ def web_module(sources, out):
         if sources not in MODULE: MODULE[sources] = page_tests.build(sources, out)
     return MODULE[sources]
 MODULE, MODULE_LOCK = {}, threading.Lock()
-def web_page(test):
+def web_page(test, variant="default", *options):
     def f(sources, out):
         if not os.path.isdir(os.path.join(sources, "SmartWebServer/src/web")): raise Failed("this firmware does not have this page")
-        program, b = web_module(sources, out), os.path.join(out, "default")
+        program, b = web_module(sources, out), os.path.join(out, variant)
         port = page_tests.free_port()
-        with Mount(b, "--wifi", str(port), nv=b + ".fram") as m:
+        with Mount(b, "--wifi", str(port), *options, nv=b + ".fram") as m:
             m.client(); m.saved(); m.set_speed(1)
             with page_tests.Module(program, port, os.path.join(m.tmp, "module.nv")) as module:
                 page = page_tests.Page(module)
@@ -1539,6 +1745,9 @@ def web_page(test):
                 check(not module.errors(), module.errors())
     return f
 for _name, _test, _what in page_tests.TESTS: CASES.append(dict(name="web_" + _name, item=14, what=_what, variant=None, needs="default", guard=False, run=web_page(_test)))
+# the page drives the Polar Base through both mounts that have the link: HEMY board and ERB
+for _variant, _name, _test, _what in [(v, *t) for v in ("link", "erb") for t in page_tests.BASE_TESTS]:
+    CASES.append(dict(name="web_%s%s" % ("erb_" if _variant == "erb" else "", _name), item=14, what=_what, variant=None, needs=_variant, guard=False, run=web_page(_test, _variant, "--usb2", "-1", "--base", "-1")))
 
 
 # ---- build and run -------------------------------------------------------------------------------------------------------
@@ -1554,6 +1763,7 @@ def sources_of(ref):
     return os.path.join(d, rel)
 def has(sources, variant):
     """an old revision does not know all the settings"""
+    if variant in ("erb", "stall"): return os.path.exists(os.path.join(sources, "OnStepX/src/HemyErb.h"))
     if variant != "link": return True
     return "define HEMY_V21" in (t := open(os.path.join(sources, "OnStepX/Config.h"), newline="").read()) or "define HEMY_BASE_LINK" in t
 def build(sources, out, variants, jobs):
@@ -1589,10 +1799,14 @@ def main():
     a.add_argument("names", nargs="*")
     a.add_argument("--compare", metavar="REF")
     a.add_argument("--list", action="store_true")
+    a.add_argument("--on-erb", action="store_true", help="run the tests of the other programs on the program of the board FYSETC ERB, too")
     a.add_argument("--no-build", action="store_true", help="use the programs of the last build")
     a.add_argument("--jobs", type=int, default=max(2, (os.cpu_count() or 4) - 2), help="tests, or compilers, at the same time")
     o = a.parse_args()
     cases = [c for c in CASES if not o.names or any(n in c["name"] for n in o.names)]
+    if o.on_erb:                                               # without the tests that need a GPS, a limit switch, or a mount without home sensors
+        simple_home = ("home_stop", "overhead_home", "overhead_east_home", "overhead_no_pause")
+        cases = [dict(c, variant="erb", name="erb/" + c["name"]) for c in cases if c["variant"] in ("default", "flange", "link") and "gps" not in c["name"] and c["name"] not in simple_home]
     if not cases: sys.exit("no test has this name, see --list")
     if o.list:
         for c in cases: print("%-26s item %-3d %-8s %s%s" % (c["name"], c["item"], c["variant"] or "web", c["what"], " (worked before too)" if c["guard"] else ""))

@@ -10,7 +10,7 @@ import argparse, gzip, hashlib, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "../src/web/assets")
-SCRIPTS = ["util", "words", "link", "mount", "astro", "catalog", "sky", "ui", "move", "objects", "align", "settings", "main"]
+SCRIPTS = ["util", "words", "link", "mount", "astro", "catalog", "sky", "ui", "move", "objects", "align", "base", "settings", "main"]
 
 
 def read(name, mode="r"):

@@ -21,7 +21,12 @@ static const u64 TPS = 24000000ULL;            // ticks per virtual second (Teen
 
 // ---- options ------------------------------------------------------------------------------------------------------------
 static struct {
-  int tcp[10] = {9999, 0, 0, 0, 9998, 0, 0, 0, 0, 0};   // index = Serial number: 0 USB, 1 remote, 2 GPS, 4 Wi-Fi module, 7 Polar Base, 9 second USB port
+  #ifdef SIM_ERB
+    int tcp[10] = {9999, 9998, 0, 0, 0, 0, 0, 0, 0, 0};   // the Wi-Fi module is on Serial1, there is no remote
+  #else
+    int tcp[10] = {9999, 0, 0, 0, 9998, 0, 0, 0, 0, 0};
+  #endif
+  // index = Serial number: 0 USB, 1 remote, 2 GPS, 4 Wi-Fi module, 7 Polar Base, 9 second USB port
   const char *pty[10] = {};
   int ctl = 9990; double speed = 1; bool realBoot = false, baud = false, homeSensors = false, gps = false, i2cTime = true;
   double lat = 0, lon = 0, elev = 0; bool gpsFix = true; int gpsBuffer = 0; int faultFrom = -1, faultTo = -1, faultCount = 0; const char *nv = nullptr, *log = nullptr; double utc = 0;
@@ -44,7 +49,15 @@ static uint8_t pinVal[64], pinDir[64]; static int pinForce[64];
 static bool sensorsSwapped = false;   // control command sensors: the plugs of the two home sensors are exchanged
 struct Axis { int step, dir, en, cs; double fullTurnSteps; double pos = 0; long long steps = 0; long long lost = 0; };
 // pins of Config.h: step, direction, enable (LOW = on), SPI chip select. pos is in tracking microsteps (1/64 step), + = DIR low
+#ifdef SIM_ERB
+static Axis ax[2] = {{10, 9, 8, 100, 0}, {16, 15, 14, 101, 0}};   // board FYSETC ERB V2.0: src/HemyErb.h
+static const int WIFI = 1, LINK_RX = 5, LINK_TX = 4, HOME_RA = 24, HOME_DEC = 25, HOME_RA_LINK = 24, HOME_DEC_LINK = 25;
+#define FRAM_BUS Wire       // the simulator keeps the processor file of the Teensy, with its bus. On the board it is Wire1: seen in erb_board
+#else
 static Axis ax[2] = {{22, 25, 24, 10, 0}, {40, 41, 42, 43, 0}};
+static const int WIFI = 4, LINK_RX = 2, LINK_TX = 33, HOME_RA = 2, HOME_DEC = 33, HOME_RA_LINK = 30, HOME_DEC_LINK = 31;
+#define FRAM_BUS Wire
+#endif
 #ifndef SIM_STEPS_PER_DEGREE
 #define SIM_STEPS_PER_DEGREE 24888.889
 #endif
@@ -98,11 +111,17 @@ void IntervalTimer::end() { if (ch >= 0) timers[ch].on = false; ch = -1; }
 
 // ---- pins and axes ------------------------------------------------------------------------------------------------------
 static SimTmc tmc[2];
+#ifdef SIM_ERB
+#include "sim_tmc2209.h"
+#endif
 SimTmc *simTmc(int cs) { int i = cs == ax[1].cs; tmc[i].cs = cs; return &tmc[i]; }
 void pinMode(uint8_t p, uint8_t m) { if (p < 64) { pinDir[p] = m; if (m == INPUT_PULLUP) pinVal[p] = 1; else if (m == INPUT_PULLDOWN) pinVal[p] = 0; } }
 void digitalWrite(uint8_t p, uint8_t v) {
   if (p >= 64) return;
   v = v != 0;
+  #ifdef SIM_ERB
+    brakeWatch(p, v); if (v && !pinVal[p]) for (int i = 0; i < 2; i++) if (p == ax[i].step) { drvStep(i); if (i == 0 && !pinVal[BRAKE_PIN]) dragged++; }
+  #endif
   if (v && !pinVal[p]) for (int i = 0; i < 2; i++) if (p == ax[i].step) {   // the TMC5160 steps on the rising edge
     if (pinVal[ax[i].en]) ax[i].lost++;
     else { ax[i].pos += (pinVal[ax[i].dir] ? -1.0 : 1.0)*SIM_TRACK_MICROSTEPS/tmc[i].microsteps; ax[i].steps++; }
@@ -113,7 +132,10 @@ int digitalRead(uint8_t p) {
   if (p >= 64) return 0;
   if (pinForce[p]) return pinForce[p] - 1;
   const bool link = opt.tcp[7];    // the link of the Polar Base takes the pins 2 and 33: the sensors are then on 30 and 31
-  if (opt.homeSensors) { const bool ra = axDeg(0) >= 0, dec = axDeg(1) < 0; if (p == (link ? 30 : 2)) return sensorsSwapped ? dec : ra; if (p == (link ? 31 : 33)) return sensorsSwapped ? ra : dec; }   // Homing kit: the polarity that Config.h expects, not a proof of the wiring
+  if (opt.homeSensors) { const bool ra = axDeg(0) >= 0, dec = axDeg(1) < 0; if (p == (link ? HOME_RA_LINK : HOME_RA)) return sensorsSwapped ? dec : ra; if (p == (link ? HOME_DEC_LINK : HOME_DEC)) return sensorsSwapped ? ra : dec; }   // Homing kit: the polarity that Config.h expects, not a proof of the wiring
+  #ifdef SIM_ERB
+    for (int i = 0; i < 2; i++) if (p == DIAG_PIN[i]) return drv[i].error;
+  #endif
   return pinVal[p];
 }
 int analogRead(uint8_t) { return 512; }
@@ -141,13 +163,13 @@ TwoWire Wire, Wire1, Wire2; SPIClass SPI, SPI1;
 static void i2cBusy(int bytes) { if (opt.i2cTime) delayMicroseconds(bytes*90); }          // 100 kHz bus
 uint8_t TwoWire::endTransmission(bool) {
   if (i2cHung || i2cDown()) { delayMicroseconds(i2cHung ? 17000 : (uint32_t)downCost); n = 0; return 4; }
-  i2cBusy(n + 1); if (this != &Wire || addr != 0x50) return 2;
+  i2cBusy(n + 1); if (this != &FRAM_BUS || addr != 0x50) return 2;
   if (n >= 2) { ptr = (tx[0] << 8 | tx[1]) & 8191; for (size_t i = 2; i < n; i++) { fram[ptr] = tx[i]; ptr = (ptr + 1) & 8191; framDirty = true; framWrites++; } }
   n = 0; return 0;
 }
 uint8_t TwoWire::requestFrom(uint8_t a, uint8_t c, bool) {
   ri = rn = 0; if (i2cHung || i2cDown()) { delayMicroseconds(i2cHung ? 17000 : (uint32_t)downCost); return 0; }
-  i2cBusy(c + 1); if (this != &Wire || a != 0x50) return 0;
+  i2cBusy(c + 1); if (this != &FRAM_BUS || a != 0x50) return 0;
   if (opt.faultCount && ptr >= opt.faultFrom && ptr <= opt.faultTo) { if (opt.faultCount > 0) opt.faultCount--; return 0; }   // --nv-fault: a glitch on the bus
   while (rn < c) { rx[rn++] = fram[ptr]; ptr = (ptr + 1) & 8191; } if (corrupt && rn) { corrupt--; rx[0] ^= 0x10; } return c;
 }
@@ -173,7 +195,7 @@ void FlexSerial::begin(uint32_t b, uint16_t) { ports[7].baud = b; linkTx = txPin
 int FlexSerial::availableForWrite() { u64 t = now(); int n = 63; for (auto &b : ports[7].tx) if (b.t > t) n--; return n < 0 ? 0 : n; }
 size_t FlexSerial::write(uint8_t c) {
   Port &p = ports[7]; while (availableForWrite() == 0) { linkWaits++; delayMicroseconds(100); }
-  u64 t = now(); if (p.txT < t) p.txT = t; p.txT += TPS*10/p.baud; if (linkTx == 33) p.tx.push_back({c, p.txT}); return 1;
+  u64 t = now(); if (p.txT < t) p.txT = t; p.txT += TPS*10/p.baud; if (linkTx == LINK_TX) p.tx.push_back({c, p.txT}); return 1;
 }
 void SimSerial::begin(uint32_t b, int, int, int) { ports[id].baud = b; ports[id].open = true; }
 void SimSerial::end() { ports[id].open = false; }
@@ -194,7 +216,7 @@ size_t SimSerial::write(uint8_t c) {
 }
 static void feed(int id, const uint8_t *b, size_t n) {
   Port &p = ports[id]; u64 t = simNow; if (p.rxT < t) p.rxT = t;
-  if (id == 7 && (linkRx != 2 || !p.open)) return;                // the wire ends on a pin that nobody reads
+  if (id == 7 && (linkRx != LINK_RX || !p.open)) return;                // the wire ends on a pin that nobody reads
   for (size_t i = 0; i < n; i++) { p.rxT += TPS*10/p.baud; p.rx.push_back({b[i], p.rxT}); if (id == 2) continue; if (b[i] < 32) { char h[8]; snprintf(h, 8, "<%02X>", b[i]); p.li += h; } else p.li += (char)b[i]; if (b[i] == '#') { logLine(id, '<', p.lo); logLine(id, '>', p.li); } }
 }
 static int listenOn(int port) {
@@ -228,10 +250,13 @@ static void gpsPoll() {
 static int ctlL = -1, ctlFd = -1; static std::string ctlIn, later; static u64 laterAt = 0;
 void sim_reset();
 static std::string control(const std::string &l) {
-  char c[32] = "", w[32] = ""; double a = 0, b = 0, d = 0; sscanf(l.c_str(), "%31s", c); char r[900];
+  char c[32] = "", w[32] = ""; double a = 0, b = 0, d = 0; sscanf(l.c_str(), "%31s", c); char r[1100];
   if (!strcmp(c, "pos")) {
     int n = snprintf(r, sizeof r, "{\"t\":%.6f,\"utc\":%.3f,\"speed\":%g,\"slips\":%u,\"slip_s\":%.3f", vsec(), bootUtc + vsec(), speedNow, slips, slipSec);
     for (int i = 0; i < 2; i++) n += snprintf(r + n, sizeof r - n, ",\"axis%d\":{\"deg\":%.7f,\"steps\":%lld,\"microsteps\":%d,\"enabled\":%s,\"lost\":%lld,\"run_mA\":%g,\"stealth\":%s}", i + 1, axDeg(i), ax[i].steps, tmc[i].microsteps, pinVal[ax[i].en] ? "false" : "true", ax[i].lost, tmc[i].runMa, tmc[i].stealth ? "true" : "false");
+    #ifdef SIM_ERB
+      n += snprintf(r + n, sizeof r - n, ",\"brake_open\":%s,\"brake_ms\":%.2f,\"motor_ms\":%.2f,\"falls\":%ld,\"dragged\":%ld,\"bad\":%ld", pinVal[BRAKE_PIN] ? "true" : "false", brakeAt, motorAt, falls, dragged, drv[0].bad + drv[1].bad);
+    #endif
     snprintf(r + n, sizeof r - n, ",\"nv_writes\":%ld,\"gps_lost\":%ld,\"link_lost\":%ld,\"link_waits\":%ld,\"loops\":%lu}", framWrites, ports[2].lost, ports[7].lost, linkWaits, loops); return r;
   }
   if (!strcmp(c, "speed") && sscanf(l.c_str(), "%*s %lf", &a) == 1 && a > 0) { service(); setSpeed(a); return "ok"; }
@@ -239,6 +264,12 @@ static std::string control(const std::string &l) {
   if (!strcmp(c, "pin") && sscanf(l.c_str(), "%*s %lf %31s", &a, w) == 2 && a >= 0 && a < 64) { pinForce[(int)a] = !strcmp(w, "auto") ? 0 : 1 + (atoi(w) != 0); return "ok"; }
   if (!strcmp(c, "nvget") && sscanf(l.c_str(), "%*s %lf", &a) == 1 && a >= 0 && a < 8192) return std::to_string(fram[(int)a]);
   if (!strcmp(c, "getpin") && sscanf(l.c_str(), "%*s %lf", &a) == 1 && a >= 0 && a < 64) return digitalRead((uint8_t)a) ? "1" : "0";
+  #ifdef SIM_ERB
+    if (!strcmp(c, "tmc") && sscanf(l.c_str(), "%*s %lf %31s %lf", &a, w, &b) >= 2 && a >= 1 && a <= 2) {      // DRV_STATUS of a TMC2209
+      if (!strcmp(w, "ot")) tmc[(int)a - 1].drvStatus = 2; else if (!strcmp(w, "otpw")) tmc[(int)a - 1].drvStatus = 1; else if (!strcmp(w, "s2ga")) tmc[(int)a - 1].drvStatus = 4; else if (!drvControl((int)a - 1, w, b)) return "?"; else if (!strcmp(w, "clear")) tmc[(int)a - 1].drvStatus = 0;
+      return "ok";
+    }
+  #endif
   if (!strcmp(c, "tmc") && sscanf(l.c_str(), "%*s %lf %31s", &a, w) == 2 && a >= 1 && a <= 2) { uint32_t s = !strcmp(w, "otpw") ? 1u << 26 : !strcmp(w, "ot") ? 1u << 25 : !strcmp(w, "s2ga") ? 1u << 27 : !strcmp(w, "ola") ? 1u << 29 : 0; tmc[(int)a - 1].drvStatus = s; return "ok"; }
   if (!strcmp(c, "pinthen") && sscanf(l.c_str(), "%*s %lf %lf %lf %31s", &a, &b, &d, w) == 4 && a >= 0 && a < 64) { pinForce[(int)a] = 1 + (b != 0); later = w; laterAt = simNow + (u64)(d*24000); return "ok"; }
   if (!strcmp(c, "sensors") && sscanf(l.c_str(), "%*s %31s", w) == 1) { sensorsSwapped = !strcmp(w, "swapped"); return "ok"; }
@@ -294,7 +325,7 @@ int main(int argc, char **argv) {
   double m1 = 0, m2 = 0; bool mech = false;
   for (int i = 1; i < argc; i++) {
     std::string a = argv[i]; auto val = [&]() -> const char * { if (i + 1 >= argc) { fprintf(stderr, "sim: %s needs a value\n", a.c_str()); exit(2); } return argv[++i]; };
-    if (a == "--usb") opt.tcp[0] = atoi(val()); else if (a == "--wifi") opt.tcp[4] = atoi(val()); else if (a == "--remote") opt.tcp[1] = atoi(val());
+    if (a == "--usb") opt.tcp[0] = atoi(val()); else if (a == "--wifi") opt.tcp[WIFI] = atoi(val()); else if (a == "--remote") opt.tcp[1] = atoi(val());
     else if (a == "--usb2") opt.tcp[9] = atoi(val()); else if (a == "--usb2-pty") opt.pty[9] = val(); else if (a == "--base") opt.tcp[7] = atoi(val());
     else if (a == "--usb-pty") opt.pty[0] = val(); else if (a == "--ctl") opt.ctl = atoi(val());
     else if (a == "--nv") opt.nv = val(); else if (a == "--log") opt.log = val(); else if (a == "--speed") opt.speed = atof(val());

@@ -119,6 +119,11 @@
   #define MCU_STR "SAM3X8E (Arduino DUE)"
   #include "HAL_Due.h"  
 
+#elif defined(ARDUINO_ARCH_RP2040) && !defined(__MBED__)
+  // HEMY: RP2040 with the core "Raspberry Pi Pico/RP2040" of Earle Philhower, after OnStepX 10.31b
+  #define MCU_STR "RP2040"
+  #include "HAL_RP2040.h"
+
 #elif defined(ARDUINO_UNOWIFIR4)
   // Arduino UNO R4 WIFI
   #define MCU_STR "RENESAS RA4M1 (Arduino UNO R4 WIFI)"

@@ -6,6 +6,7 @@
 #ifdef STEP_DIR_MOTOR_PRESENT
 
 #include "../../../tasks/OnTask.h"
+#include "../../../brake/Brake.h"         // HEMY
 
 StepDirMotor *stepDirMotorInstance[9];
 
@@ -175,10 +176,14 @@ void StepDirMotor::enable(bool state) {
 
   if (Pins->enable != OFF && Pins->enable != SHARED) {
     VF(" using pin "); VL(Pins->enable);
+    #if HEMY_BRAKE_PIN != OFF
+      if (axisNumber == 1) brake.motor(state, Pins->enable, Pins->enabledState); else   // HEMY: the brake with it
+    #endif
     digitalWriteEx(Pins->enable, state ? Pins->enabledState : !Pins->enabledState);
   } else {
     if (driver->enable(state)) { VLF(" using secondary method"); } else { VLF(" skipped no control available"); }
   }
+  driver->motorOn = state;                              // HEMY
   enabled = state;
 }
 

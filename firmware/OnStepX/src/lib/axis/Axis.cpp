@@ -4,6 +4,7 @@
 #include "Axis.h"
 
 #include "../tasks/OnTask.h"
+#include "../brake/Brake.h"                 // HEMY
 
 #ifdef MOTOR_PRESENT
 
@@ -586,6 +587,10 @@ void Axis::poll() {
   }
   Y;
 
+  #if HEMY_BRAKE_PIN != OFF
+    if (axisNumber == 1 && enabled && !brake.ready()) { freq = 0.0F; rampFreq = 0.0F; }   // HEMY: the brake still holds, a move starts after it
+  #endif
+
   setFrequency(freq);
 
   // keep associated motor updated
@@ -659,6 +664,9 @@ void Axis::setFrequency(float frequency) {
   // apply base frequency as required
   if (enabled) {
     if (autoRate == AR_NONE) {
+      #if HEMY_BRAKE_PIN != OFF
+        if (axisNumber == 1 && enabled && !brake.ready()) motor->setFrequencySteps(0.0F); else                   // HEMY: the tracking too
+      #endif
       motor->setFrequencySteps((frequency + baseFreq)*settings.stepsPerMeasure);
     } else {
       motor->setFrequencySteps(frequency*settings.stepsPerMeasure);
