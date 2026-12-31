@@ -43,7 +43,7 @@ if os.path.exists(pos):                            # the library of JLCPCB draws
     ok(rot.get("U2") == 180 and rot.get("U12") == 0 and len(rot) == 2 * 9, "positions file: 18 parts, U2 and U12 turned for the library of JLCPCB")
 
 # ---- electrical margins, 5 V +/- 5 %
-R1, R2, R3 = 390.0, 47e3, 100.0
+R1, R2, R3 = 220.0, 47e3, 100.0
 VTP = (2.19, 3.33); VTM = (1.51, 2.40)            # SN74LVC1G17, limits at 4.5 V and 5.5 V taken together
 IC_MIN_15 = 300e-6; ICEO = 100e-9
 IF = [(v - vf) / (R1 * k) for v, vf, k in ((4.75, 1.4, 1.01), (5.25, 1.1, 0.99))]
@@ -58,6 +58,14 @@ ok(dark > VTP[1], f"dark is seen: input at {dark:.2f} V with 100 times the leaka
 vo = [v * d * 3000 / (1500 + 3000 + R3) for v, d in ((4.75, 0.95), (5.25, 1.0))]
 print(f"     level at the Teensy {vo[0]:.2f} to {vo[1]:.2f} V")
 ok(vo[0] > 0.7 * 3.3 and vo[1] < 3.6, "high level is valid for the Teensy MicroMod (above 2.31 V, below 3.6 V)")
+# ---- the same at 3.3 V, on the board FYSETC ERB V2.0: its sockets ENDSTOP and SENSOR give 3.3 V, and its inputs take no more
+lo, hi, tp, tm = 3.2, 3.4, 2.2, 0.8                # rail; VT+ at most and VT- at least, SN74LVC1G17 at 3 V, all revisions of its data sheet
+i3 = (lo - 1.4) / (R1 * 1.01); ic = IC_MIN_15 * i3 / 15e-3 * 0.8; need = (hi - tm) / (R2 * 0.99)
+print(f"     at 3.3 V: emitter {i3*1e3:.1f} mA, weakest sensor {ic*1e6:.0f} uA, needed {need*1e6:.0f} uA, margin x{ic/need:.2f}")
+ok(ic / need > 1.4, "at 3.3 V too, light is seen with 40 % in hand")
+dark3 = lo - ICEO * 100 * R2
+ok(dark3 > tp, f"at 3.3 V, dark is seen: input at {dark3:.2f} V")
+ok((5.25 - 1.1) ** 2 / (R1 * 0.99) < 0.1, f"at 5 V, R1 has {(5.25 - 1.1) ** 2 / R1 * 1e3:.0f} mW, 100 mW at most")
 tot = IF[1] + 5.25 / R2 + 5.25 / 4600 + (5.25 - 1.8) / 1000
 print(f"     current of one board {tot*1e3:.0f} mA")
 sys.exit(1 if bad else 0)

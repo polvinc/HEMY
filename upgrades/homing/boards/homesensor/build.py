@@ -148,7 +148,7 @@ for COPY in (0, 1):
     own(fp)
     finish(fp, "J1", "SM04B-SRSS-TB", {"1": "GND", "2": "+5V", "4": "OUT", "MP": "GND"}, "C160404")
     R, C, L = "R_0603_1608Metric", "C_0402_1005Metric", "LED_0603_1608Metric"
-    part("Resistor_SMD", R, "R1", "390R", (5.0, 0.8), 0, {"1": "+5V", "2": "LED_A"}, "C23151")
+    part("Resistor_SMD", R, "R1", "220R", (5.0, 0.8), 0, {"1": "+5V", "2": "LED_A"}, "C22962")
     part("Resistor_SMD", R, "R2", "47k", (5.95, 3.45), 0, {"1": "+5V", "2": "SENSE"}, "C25819")
     part("Resistor_SMD", R, "R3", "100R", (13.75, 0.9), 0, {"1": "BUF", "2": "OUT"}, "C22775")
     part("Capacitor_SMD", C, "C1", "100nF", (5.2, 2.15), 0, {"1": "+5V", "2": "GND"}, "C1525")
