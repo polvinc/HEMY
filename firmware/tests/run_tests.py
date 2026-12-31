@@ -1476,6 +1476,47 @@ def erb_dip_zero(m):
         m.wait(0.6)
         m.send(":Qw#")
         m.wait(1)
+@erb("the direction of a motor is changed by a command, only with the motors off, and stays after a power cut")
+def erb_direction(m):
+    def way():                                                 # sign of both axes for west and north
+        m.place(-30, 20)
+        a = m.axes()
+        m.send(":RC#:Mw#:Mn#")
+        m.wait(3)
+        m.send(":Q#")
+        m.wait(1)
+        b = m.axes()
+        return b[0] > a[0], b[1] > a[1]
+    m.client()
+    check(m.ask(":XR#") == "0,0", "at the start: %r" % m.ask(":XR#"))
+    was = way()
+    check(m.num(":XR1,1#") == "0" and m.ask(":XR#") == "0,0", "changed with the motors on")
+    for axis, want, turns in ((1, "1,0", (not was[0], was[1])), (2, "1,1", (not was[0], not was[1]))):
+        m.send(":hF#")
+        m.wait(1)
+        check(m.num(":XR%d,1#" % axis) == "1" and m.ask(":XR#") == want, "axis %d refused" % axis)
+        now = way()
+        check(now == turns, "axis %d: the motors turn %s, %s expected" % (axis, now, turns))
+    m.send(":hF#")
+    m.saved()
+    m.power_cut()
+    m.power_on(60)
+    m.client()
+    check(m.ask(":XR#") == "1,1" and way() == (not was[0], not was[1]), "forgotten after the power cut: %s" % m.ask(":XR#"))
+    m.send(":hF#")
+    m.wait(1)
+    check(m.num(":XR1,0#") == "1" and m.num(":XR2,0#") == "1" and way() == was, "not back to the start")
+    m.send(":hF#")
+    m.wait(1)
+    m.num(":St-33*00:00#")                                     # south of the equator RA turns the other way by itself
+    m.send(":hF#")
+    m.wait(1)
+    south = way()
+    check(south[0] != was[0], "RA in the south: %s" % (south,))
+    m.send(":hF#")
+    m.wait(1)
+    check(m.num(":XR1,1#") == "1" and way()[0] != south[0], "RA in the south, turned round")
+    for bad in (":XR3,1#", ":XR1,2#", ":XR1#"): check(m.num(bad) == "0", bad + " accepted")
 @erb("the wire of a driver may be high or low before its answer")
 def erb_wire(m):
     m.client()
@@ -1825,7 +1866,7 @@ def web_page(test, variant="default", *options):
     return f
 for _name, _test, _what in page_tests.TESTS: CASES.append(dict(name="web_" + _name, item=14, what=_what, variant=None, needs="default", guard=False, run=web_page(_test)))
 # the page drives the Polar Base through both mounts that have the link: HEMY board and ERB
-for _variant, _name, _test, _what in [(v, *t) for v in ("link", "erb") for t in page_tests.BASE_TESTS]:
+for _variant, _name, _test, _what in [(v, *t) for v in ("link", "erb") for t in page_tests.BASE_TESTS] + [("erb", *t) for t in page_tests.ERB_TESTS]:
     CASES.append(dict(name="web_%s%s" % ("erb_" if _variant == "erb" else "", _name), item=14, what=_what, variant=None, needs=_variant, guard=False, run=web_page(_test, _variant, "--usb2", "-1", "--base", "-1")))
 
 

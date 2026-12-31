@@ -92,7 +92,7 @@ Bench supply on 13 V, **limited to 0.5 A.** Motors on the table or belts off. Br
 3. Limit at 2 A. Computer on the USB of the saddle: two serial ports appear. On the first one, `:GVP#` gives `On-Step#`.
 4. `:GXU1#`, then `:GXU2#`: the answer must **not** contain `GF`. `GF` = this driver does not answer, or has no 12 V: nothing will turn.
 5. Give the [date, time and place](../../../firmware/settings.md#date-time-and-place), then `:hF#`, then `:Te#`. **The brake clicks,** the RA motor holds.
-6. `:Mw#`, then `:Q#` to stop. The same with `:Mn#`. Then compare with the sky directions of the [guide](../../build.md). Wrong way: 12 V off, then swap two wires of the same coil in the plug of that motor, contacts 1 and 2 for example.
+6. `:Mw#`, then `:Q#` to stop. The same with `:Mn#`. Then compare with the sky directions of the [guide](../../build.md). Wrong way: `:hF#`, then `:XR1,1#` for RA or `:XR2,1#` for DEC. The same on the phone: **Settings > Direction of the motors**. The mount remembers it.
 7. `:Td#`, then `:hF#`: the brake clicks again and the motors are free.
 8. Pull the plug of the RA home sensor out and push it in, 12 V **off** each time: `:hD#` changes its first figure when you put a paper in the slot. The same for DEC, second figure.
 9. Switch off and on 20 times: it starts 20 times.

@@ -325,6 +325,12 @@ def test_base_gone(check, module, page, m):
         c = PolarBase(m); found = page.until(lambda: 0 <= base_state(page)[0] < 20, 6); c.close(); check(found, "the base is not found after its return")
     finally: b.close()
 
+def test_direction(check, module, page, m):
+    check(page.until(lambda: page.v.get("XR") == "0,0", 8), "the directions of the motors are not read: %s" % page.v.get("XR"))
+    page.ask("1Te"); page.read(1); check(not page.ask("1XR2,1")["ok"], "changed with the motors on")
+    page.ask("-hF"); page.read(1); check(page.ask("1XR2,1")["ok"] and page.until(lambda: page.v.get("XR") == "0,1", 8), "not changed with the motors off: %s" % page.v.get("XR"))
+    check(page.ask("1XR2,0")["ok"], "not back")
+
 def test_no_base(check, module, page, m):
     check(page.until(lambda: page.v.get("_base") == "0"), "a mount without a base shows the tab of the base: %s" % page.v.get("_base"))
     check(page.ask("*XBT!")["r"] == ["0"], "answer of a mount without a base"); page.send("s"); page.read(.3)
@@ -357,6 +363,8 @@ TESTS = [("page", test_page, "the page, the stars, and the state of the mount"),
          ("buttons", test_buttons, "direction buttons: the mount stops when the page is silent or closed"), ("stop", test_stop, "STOP during a goto, then a goto to the end"),
          ("link", test_link, "the mount is switched off, then on again"), ("module", test_module, "network settings, passwords, other web sites, update"),
          ("no_base", test_no_base, "a mount without a Polar Base: no tab, no order"), ("words", test_words, "all the texts of the page are in English and in French")]
+# only the ERB
+ERB_TESTS = [("direction", test_direction, "the direction of a motor is changed on the page, with the motors off only")]
 # with a HEMY v2.1 ("link") and its two more ports: --usb2 -1 --base -1
 BASE_TESTS = [("base_orders", test_base_orders, "Polar Base: its state, an order, why it refuses, and the orders that do not pass"),
               ("base_computer", test_base_computer, "Polar Base used by the computer: the page waits, but its STOP arrives"),

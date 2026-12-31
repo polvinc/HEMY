@@ -118,6 +118,12 @@
   size_t hemyUsbWrite(uint8_t port, const uint8_t *data, size_t length);
 #endif
 
+// Direction of the motors, kept in the memory: bit 0 = RA, bit 1 = DEC turn the other way than Config.h says. Set with :XR1,1#.
+// The upper half of the byte is a mark: another value there means that nothing was ever chosen. 825 to 832 are free in Constants.h
+#define NV_HEMY_DIRECTION       826
+#define HEMY_DIRECTION_MARK     0xA0
+bool hemyReversed(uint8_t axis);
+
 // Fast moves under watch: the steps come from an interrupt, they would go on if the program hangs
 extern volatile bool hemyFast[2];                // set by StepDir.cpp
 extern volatile bool hemyStepsHeld;              // no step any more, until the motors were off

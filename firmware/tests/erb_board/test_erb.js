@@ -120,13 +120,16 @@ const tests = {
     b.wifi = ''; b.uart(0, ':GVN#'); b.run(300, () => b.wifi.endsWith('#')); check(b.wifi === '10.25i#', 'and it still answers: ' + b.wifi);
   },
   hang() {                                            // the program hangs in a slew: no more steps, brake closed, then the chip restarts
-    const b = new Mount(uf2, full()); let at = 0; const w = b.rp.peripherals[0x40058]; w.onWatchdogTrigger = () => { if (!at) at = b.ms; w.alarm.enable = false; w.timer.enable = false; };
-    b.start(); b.client(); b.num(':Te#'); b.run(9500); check(!at, 'the watchdog is quiet in normal use');
-    b.pc.write(b.mount, ':RS#:Mn#'); b.run(1500); const loop = () => { b.rp.writeUint16(0x20041f00, 0xe7fe); b.rp.core.PC = 0x20041f00; }; loop(); const t = b.ms, n = b.brake.length;
-    b.run(9000, () => at); const last = b.axis2.last / 1e6 - t, shut = b.brake.slice(n).filter((x) => x[1] === 0)[0];
-    check(last > 300 && last < 600, `a program that hangs in a slew: the last step after ${(last / 1000).toFixed(2)} s`);
-    check(shut && shut[0] - t > 6500 && b.axis1.enabled && at - shut[0] > 500, `the brake closes after ${shut && ((shut[0] - t) / 1000).toFixed(1)} s, with the motor still on`);
-    check(at && at - t > 7000 && at - t < 8600, `restart after ${((at - t) / 1000).toFixed(1)} s`);
+    for (const inside of [false, true]) {             // in the program itself, then inside of an interrupt: nothing runs any more
+      const b = new Mount(uf2, full()); let at = 0; const w = b.rp.peripherals[0x40058]; w.onWatchdogTrigger = () => { if (!at) at = b.ms; w.alarm.enable = false; w.timer.enable = false; };
+      b.start(); b.client(); b.num(':Te#'); b.run(9500); check(!at, 'the watchdog is quiet in normal use');
+      b.pc.write(b.mount, ':RS#:Mn#'); b.run(1500); b.run(50, () => (b.rp.core.IPSR !== 0) === inside); check((b.rp.core.IPSR !== 0) === inside, inside ? 'the program hangs inside of an interrupt' : 'the program hangs in a slew');
+      b.rp.writeUint16(0x20041f00, 0xe7fe); b.rp.core.PC = 0x20041f00; const t = b.ms, n = b.brake.length;
+      b.run(9000, () => at); const last = b.axis2.last / 1e6 - t, shut = b.brake.slice(n).filter((x) => x[1] === 0)[0];
+      check(last < 600 && (inside || last > 300), `the last step after ${Math.max(0, last / 1000).toFixed(2)} s, the motors still hold`);
+      if (!inside) check(shut && shut[0] - t > 6500 && b.axis1.enabled && at - shut[0] > 500, `the brake closes after ${shut && ((shut[0] - t) / 1000).toFixed(1)} s, with the motor still on`);
+      check(at && at - t > 7000 && at - t < 8600, `restart after ${((at - t) / 1000).toFixed(1)} s`);
+    }
   },
   deaf() {                                            // the computer takes no answer any more, but goes on asking: the mount still obeys, and STOP too
     const b = new Mount(uf2, full()), w = b.rp.peripherals[0x40058]; let at = 0; w.onWatchdogTrigger = () => { at = at || b.ms; w.alarm.enable = false; w.timer.enable = false; };

@@ -29,7 +29,7 @@ static Item items[] = {
   ITEM("GM", P_SETTING), ITEM("GN", P_SETTING), ITEM("GO", P_SETTING), ITEM("GP", P_SETTING), ITEM("Gh", P_SETTING), ITEM("Go", P_SETTING),
   ITEM("GXE9", P_SETTING), ITEM("GXEA", P_SETTING), ITEM("GXEe", P_SETTING), ITEM("GXEw", P_SETTING), ITEM("GXEC", P_SETTING), ITEM("GXED", P_SETTING),
   ITEM("%BR", P_SETTING), ITEM("%BD", P_SETTING), ITEM("GX90", P_SETTING), ITEM("GX92", P_SETTING), ITEM("GX93", P_SETTING), ITEM("GX97", P_SETTING), ITEM("GX96", P_SETTING),
-  ITEM("h?", P_SETTING), ITEM("GXE4", P_SETTING), ITEM("GXE7", P_SETTING), ITEM("GXE8", P_SETTING),
+  ITEM("h?", P_SETTING), ITEM("XR", P_SETTING), ITEM("GXE4", P_SETTING), ITEM("GXE7", P_SETTING), ITEM("GXE8", P_SETTING),
 
   // the module itself. "_link": 1 when the mount answers
   // "_base": 1 when the mount has a socket for a Polar Base

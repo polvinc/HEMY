@@ -5,6 +5,12 @@
 
 #include "lib/brake/Brake.h"
 
+#include "lib/nv/NV.h"
+bool hemyReversed(uint8_t axis) {
+  uint8_t direction = nv.readUC(NV_HEMY_DIRECTION);
+  return (direction & 0xF0) == HEMY_DIRECTION_MARK && (direction >> (axis - 1) & 1);
+}
+
 volatile bool hemyFast[2] = {false, false};
 volatile bool hemyStepsHeld = false;
 

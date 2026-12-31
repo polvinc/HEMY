@@ -116,6 +116,9 @@ bool Axis::init(Motor *motor) {
   if (motor->getParameterTypeCode() == 'O') settings.param6 = settings.stepsPerMeasure;
   motor->setParameters(settings.param1, settings.param2, settings.param3, settings.param4, settings.param5, settings.param6);
   motor->setReverse(settings.reverse);
+  #if HEMY_ERB == ON
+    setReverse(false);                                            // HEMY: with the choice of :XR#
+  #endif
   motor->setBacklashFrequencySteps(backlashFreq*settings.stepsPerMeasure);
 
   // start monitor

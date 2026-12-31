@@ -221,12 +221,22 @@ class Axis {
 
     // reverse direction of motion
     inline void setReverse(bool reverse) {
+      #if HEMY_ERB == ON
+        southern = reverse;                                                     // HEMY: Home (Reset) asks for this at each latitude below 0
+        if (axisNumber < 3 && hemyReversed(axisNumber)) reverse = !reverse;     // chosen with :XR#
+      #endif
       if (reverse) {
         if (settings.reverse == ON) motor->setReverse(OFF); else motor->setReverse(ON);
       } else {
         motor->setReverse(settings.reverse);
       }
     }
+
+    #if HEMY_ERB == ON
+      // HEMY: the choice of :XR# has changed
+      inline void refreshReverse() { setReverse(southern); }
+      bool southern = false;
+    #endif
 
     // reverse homing direction
     inline void setHomeReverse(bool reverse) { sense.reverse(homeSenseHandle, reverse); }

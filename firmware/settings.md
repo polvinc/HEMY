@@ -60,6 +60,8 @@ Use the Serial Monitor (**No Line Ending**, 9600 baud) or, on the web page, **Se
 | `:hD#` | two figures | home sensors, RA first. `1` = flag seen |
 | `:ERESET#` | none | restart the board |
 | `:GXU1#`, `:GXU2#` | a list | state of the motor driver, RA and DEC. `GF`: fault, or no answer. `ST`: at rest |
+| `:XR#` | `0,1` for example | v2.1: direction of the motors, RA then DEC. `1` = the other way than in `Config.h` |
+| `:XR1,1#`, `:XR2,1#` | `1` = done | v2.1: turn RA or DEC round, `0` in place of the second `1` = back. Only with the motors off, after `:hF#`. Remembered |
 | `:EUPDATE#` | none | v2.1: the board becomes the USB drive `RPI-RP2`, for a [new program](README.md#hemy-v21) |
 
 ## Date, time and place
@@ -117,7 +119,7 @@ Home: the saddle above the mount, its groove pointing at the celestial pole.
 1. Put the mount at home. DEC turns by hand. RA does not, its brake is closed: start tracking with `:Te#`, which switches the motors on, then use the direction buttons.
 2. Send `:hF#`, or press **Home (Reset)** on the web page, tab **Move**. This switches the motors off.
 3. Start tracking again: without it, the direction buttons do nothing.
-4. Move each axis slowly. If one turns the wrong way ([how to see it](../hemy-v2.0/first-night.md#first-power-up)), set `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) to `ON` and flash again.
+4. Move each axis slowly. If one turns the wrong way ([how to see it](../hemy-v2.0/first-night.md#first-power-up)), set `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) to `ON` and flash again. **On HEMY v2.1 no new program is needed:** **Home (Reset)**, then **Settings > Direction of the motors** on the web page, or `:XR1,1#` (RA), `:XR2,1#` (DEC).
 
 After a power cut, the mount trusts its last position and accepts a goto, even if an axis was turned by hand. So start tracking, then do a plate solve and a sync, or a **Find Home**, before the first goto.
 
