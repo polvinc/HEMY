@@ -55,7 +55,7 @@ Each motor turns its wheel with a toothed belt. **See the wheels, the belts and 
 
 | | |
 |---|---|
-| Latitude | 30.5 to 60.5°. One threaded rod does 36.1 to 52.6°, all of France; two more, sawn from the same bar, do the rest |
+| Latitude | 30.5 to 60.5°. One threaded rod does 36.1 to 52.5°, all of France; two more, sawn from the same bar, do the rest |
 | Azimuth | ± 6° |
 | One turn of a wheel | altitude 44 to 49 arcmin, azimuth 99 |
 | One full step of a motor | altitude 3.6 arcsec, azimuth 7.9 |

@@ -22,7 +22,7 @@ for v in SP.VIEWS:
     J=json.load(open('HEMY_WORK/views/out/'+v['id']+'.json')); w,h=J['size']; im=Image.open('HEMY_WORK/views/out/'+v['id']+'-p~.png').convert('RGBA').resize((w,h),Image.LANCZOS); PT=J['points']; tb=v.get('side')=='tb'; fs=v.get('font',34); f=F(fs); f2=F(fs*.72); lw=max(2,round(fs/14))
     TX=lambda r,n:r if n<2 else f'{r}  ×{n}'; LB=max(f.getlength(TX(q[0],q[1])) for q in v['parts'])+fs*.9; mx=int(LB+fs*2.2); my=int(fs*3.4)
     W,Hh=(w,h+2*my) if tb else (w+2*mx,h); ox,oy=(0,my) if tb else (mx,0); o=Image.new('RGBA',(W,Hh),'white'); o.alpha_composite(im,(ox,oy)); d=ImageDraw.Draw(o); A=[]
-    E=[(ref,(qty//len(v['two'][ref]) if ref in v.get('two',{}) else qty),x) for ref,qty,*_ in v['parts'] for x in v.get('two',{}).get(ref,[''])]
+    E=[(ref,(int(x.split('@')[1]) if '@' in x else qty//len(v['two'][ref]) if ref in v.get('two',{}) else qty),x.split('@')[0]) for ref,qty,*_ in v['parts'] for x in v.get('two',{}).get(ref,[''])]      # 'words@2': these words, twice
     for ref,qty,want in E:
         P=[q for q in PT.get(ref,[]) if q[1] and re.search(want,q[2])]
         if not P: print('   no point',v['id'],ref,want); continue

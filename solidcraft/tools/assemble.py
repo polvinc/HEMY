@@ -32,7 +32,7 @@ BODIES=[('Polar Base - fixed parts and electronics',('q1','qm0','qm3'),'Fixed: t
  ('Polar Base - azimuth nut',('q2',),'Turns a little in the tongue of the tripod plate when the azimuth moves','nut'),
  ('Polar Base - azimuth screw and its wheel',('q4','qm6'),'Turns a little in the west cheek and slides through the nut: in reality it is screwed in it, 1.25 mm per turn','screw'),
  ('Polar Base - yoke, altitude wheel and altitude motor',('q6','q7','qm1'),'Leans between the two cheeks when the latitude changes','yoke'),
- ('Polar Base - altitude bar with rod 104',('q8','q8c'),'With the latitude scale. Turns in the ears of the tilt plate, and slides through the yoke: in reality the wheel is its nut, 1 mm per turn. Rod 104 is for 36.1 to 52.6 deg, all of France','bar'),
+ ('Polar Base - altitude bar with rod 104',('q8','q8c'),'With the latitude scale. Turns in the ears of the tilt plate, and slides through the yoke: in reality the wheel is its nut, 1 mm per turn. Rod 104 is for 36.1 to 52.5 deg, all of France','bar'),
  ('Polar Base - rod 111, for 30.5 to 47.8 deg',('q8b',),'Hidden. Moves with the altitude bar. For the far south: show it, the rod 104 is then too short','rod'),
  ('Polar Base - rod 91, for 46.4 to 60.5 deg',('q8a',),'Hidden. Moves with the altitude bar. For the far north: show it, the rod 104 is then too long','rod'),
  ('Polar Base - tilt plate',('q5','q5r'),'Carries the mount: joint Latitude, 30.5 to 60.5 deg','tilt'),
@@ -64,13 +64,13 @@ def write(a,out,tmp,text=''):
 def path(k): return os.path.join(ROOT,*map(m.codes.simple,S[k]['file'].split('/')))+'.scasm'
 def sub(k,tmp):
     q=S[k]; a=Asm()
-    for key,M in q['sub']: a.insert(path(key),S[key]['label'],M[0] if len(M)!=3 else M,structure=True)
     for key,lab,M in q['parts']:
         if len(M)==1: a.insert(part(key),lab,M[0])
         else: g=a.group(lab); [a.insert(part(key),base(part(key)),x,g) for x in M]
     if q['vis']:
         top=a.group('Screws - '+q['label'])
         for key,lab,M in q['vis']: g=a.group(lab,top); [a.insert(part(key),base(part(key)),x,g) for x in M]
+    for key,M in q['sub']: a.insert(path(key),S[key]['label'],M[0] if len(M)!=3 else M,structure=True)      # last: a screw that is also in a sub-assembly keeps its own number here
     return write(a,path(k),tmp,q['note'])
 def line(h,q): return os.path.join(ROOT,'assemblies',m.codes.simple(m.HAUT[h][0]),m.codes.simple(re.sub(r' \(.*\)$','',q[0]))+'.scasm')
 def body(h,q,tmp):
@@ -104,7 +104,7 @@ def joints(a,role):
     a.run('joint.create',type='revolute',name='Latitude',flip=True,values=[LAT],limits=[[30.5,60.5]],a=dict(occurrence=first('az'),frame=fr(PIVOT,X,[0,1,0])),b=dict(occurrence=first('tilt'),frame=fr(PIVOT,X,[0,math.cos(t),math.sin(t)])))      # its value is the latitude
     built('revolute','az','yoke',AXIS_YOKE,X,[0,1,0],'Yoke in the cheeks'); built('revolute','tilt','bar',col('q8',3),X,[0,1,0],'Bar in the ears of the tilt plate'); built('slider','yoke','bar',AXIS_YOKE,col('q8',2),X,'Rod through the yoke')
     built('revolute','fixed','nut',NUT,[0,0,1],X,'Nut in the tripod plate'); built('revolute','az','screw',col('q4',3),[0,0,1],X,'Screw in the west cheek'); built('slider','nut','screw',NUT,col('q4',0),[0,0,1],'Screw through the nut')
-MOVE='The base moves: in Assemble mode, drag the tilt plate for the latitude (30.5 to 60.5 deg) or a cheek for the azimuth (6.5 deg to each side), or give a value to the joints Latitude and Azimuth. The yoke, the bar with its rod, the nut and the screw follow. The wheels, the pulleys and the belts do not turn. First hide the lines that say drawn at 48 deg only: the cables do not bend. The rod 104 is for 36.1 to 52.6 deg: below and above, show the line of the rod 111 or of the rod 91.'
+MOVE='The base moves: in Assemble mode, drag the tilt plate for the latitude (30.5 to 60.5 deg) or a cheek for the azimuth (6.5 deg to each side), or give a value to the joints Latitude and Azimuth. The yoke, the bar with its rod, the nut and the screw follow. The wheels, the pulleys and the belts do not turn. First hide the lines that say drawn at 48 deg only: the cables do not bend. The rod 104 is for 36.1 to 52.5 deg: below and above, show the line of the rod 111 or of the rod 91.'
 LIRE=dict(v21='NOT BUILT: HEMY v2.1, drawn and checked in 3D, nobody has built or tested it. Home position. RA = Z, DEC = X at 70 mm; RA stops at -105 and +90 deg. The cables are drawn at the home position: when an axis turns, the wires in its shaft do not twist. To see the inside, hide the two lines v2.1 - door. The counterweight has a line of its own too.',
  v21base='NOT BUILT: HEMY v2.1 on the Polar Base with its motors, at latitude 48 deg and azimuth 0, with the electronics in their drawer between the four spacers and the hood over the motors, the cable of the mount and the leads of both motors. RA and DEC turn. '+MOVE+' To see the inside, hide the two lines v2.1 - door.',
  base='NOT BUILT: the Polar Base with its motors, their hood and its electronics drawer, drawn at latitude 48 deg and azimuth 0. '+MOVE,

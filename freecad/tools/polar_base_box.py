@@ -59,12 +59,12 @@ def bought():
     x, y = b.LINK; add('erb_socket_strip', 'PL ERB socket strip GPIO 4 and 5', [(box(x - 2.6, x + 2.6, y - 1.3, y + 1.3, zt + 8.5, zt + b.H_LINK), DARK)], 'Two contacts with their soldered wires. GPIO 5 = TXD of the mount, GPIO 4 = RXD of the mount', [at(0, 0)])
     lx, ly, lz = b.SW_BODY; x0 = b.XC0
     add('le02', 'PL-E02 Main switch', [(fuse(box(b.XI0, b.XI0 + lx, b.Y_SW - ly / 2, b.Y_SW + ly / 2, b.Z_SW - lz / 2, b.Z_SW + lz / 2), cyl_x(5.9, b.Y_SW, b.Z_SW, x0 - 6, b.XI0), cyl_x(2.8, b.Y_SW, b.Z_SW, x0 - 14, x0 - 6)), METAL)], 'Toggle switch, 3 A or more at 12 V, neck M6, on the south side. It is the emergency stop. Size assumed', [at(0, 0)])
-    add('erb_screw_3x6', 'PL ERB screw 3x6 for plastic', [(fuse(cyl(5.6, 0, 0, zt, zt + 2.2), cyl(2.5, 0, 0, zt - 6, zt)), METAL)], 'Board in the drawer. Not longer: it would come out of the floor', [at(x, y) for x, y in b.HOLES], True)
+    add('erb_screw_m3x6', 'PL ERB button head screw M3x6', [(fuse(cyl(5.7, 0, 0, zt, zt + 1.65), cyl(2.5, 0, 0, zt - 6, zt)), METAL)], 'Board in the drawer. It cuts its own thread in the plastic. Not longer: it would come out of the floor', [at(x, y) for x, y in b.HOLES], True)
     z = b.TAB[2]; y0, yn = b.YC1 + b.W, b.YI1 + b.W_D - 1.4
     add('le08', 'PL-E08 Button head screw M3x8', [(fuse(cyl(5.7, 0, 0, z, z + 1.65), cyl(3, 0, 0, z - 8, z)), METAL)], 'Through the feet of the cover, into the threads M3 of the riser plate PL-B08', [at(b.X_TAB, b.X0 + s * p.B08_M3[0][0]) for s in (1, -1)], True)
     add('le10', 'PL-E10 Button head screw M3x6', [(fuse(cyl_y(5.7, 0, 0, y0, y0 + 1.65), cyl_y(3, 0, 0, y0 - 6, y0)), METAL)], 'On the west side. It holds the drawer: take it out, then pull the drawer to the south', [at(b.X_LOCK, 0, b.Z_LOCK)], True)
-    nut = Part.Face(Part.makePolygon([V(5.5 / math.sqrt(3) * math.sin(math.radians(60 * i)), yn - 2.5, 5.5 / math.sqrt(3) * math.cos(math.radians(60 * i))) for i in range(7)])).extrude(V(0, 2.4, 0)).cut(cyl_y(3, 0, 0, yn - 5, yn + 5))
-    add('le11', 'PL-E11 Nut M3', [(nut, METAL)], 'In its slot in the drawer, put in from above', [at(b.X_LOCK, 0, b.Z_LOCK)], True)
+    nut = Part.Face(Part.makePolygon([V(5.5 / math.sqrt(3) * math.sin(math.radians(60 * i)), yn - 1.9, 5.5 / math.sqrt(3) * math.cos(math.radians(60 * i))) for i in range(7)])).extrude(V(0, 1.8, 0)).cut(cyl_y(3, 0, 0, yn - 5, yn + 5))
+    add('le11', 'PL-E11 Thin nut M3', [(nut, METAL)], 'In its slot in the drawer, put in from above', [at(b.X_LOCK, 0, b.Z_LOCK)], True)
     def tie(lo, hi):
         x0, x1, up = b.X_TIE - 1.25, b.X_TIE + 1.25, b.Z_CAB + b.CABLE / 2
         return [(fuse(box(x0, x1, lo - .5, hi + .5, up, up + 1), box(x0, x1, lo - .5, lo + .5, -1, up + 1), box(x0, x1, hi - .5, hi + .5, -1, up + 1), box(x0, x1, lo - .5, hi + .5, -1, 0), box(x0 - 1.1, x1 + 1.1, lo + 1, lo + 5.7, -4.5, -1)), DARK)]

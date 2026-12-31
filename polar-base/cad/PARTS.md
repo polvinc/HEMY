@@ -22,8 +22,6 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | Ref | Qty | Part | For |
 |---|---|---|---|
 | PL-P04 | 1 | Altitude crown, holds the nut PL-H21 on the hub of the altitude wheel, grip for a finger, 44 across, 13.2 high | base |
-| PL-P05 | 1 | Stop sleeve, 16.3 long. In place of PL-P16 | rod 111 |
-| PL-P16 | 1 | Stop sleeve, 9.8 long | base, rod 104 |
 | PL-P17 | 1 | Electronics cover, 124.5 × 92 × 25.6 | motors |
 | PL-P18 | 1 | Electronics drawer, carries the board, 121.8 × 58 × 21.9 | motors |
 | PL-P19 | 1 | Motor hood, over both motors, belts and pulleys, 126.9 × 122.5 × 82.4 | motors |
@@ -41,8 +39,8 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H06 | 6 | Low head screw M6 × 12, DIN 7984, head 10 × 4 | cheeks on PL-B02, 8.6 of thread |
 | PL-H07 | 4 | Set screw M8 × 20 with a cone point of 90° | yoke 2, altitude bar 2 |
 | PL-H08 | 5 | Thin nut M8, 4 high | on the four PL-H07. Counter nut of the azimuth screw 1, in PL-P22 |
-| PL-H10 | 1 | Nut M6, 5 high | under the altitude bar |
-| PL-H11 | 5 | Washer M6, 12 × 1.2 | hold-down 3, top of the bar 1, stop sleeve 1 |
+| PL-H10 | 3 | Nut M6, 5 high | under the altitude bar 1, stop of the rod 104 2. Rod 111: 4 in all, rod 91: 1 |
+| PL-H11 | 5 | Washer M6, 12 × 1.2 | hold-down 3, top of the bar 1, stop of the rod 104 1. Rod 111: 6 in all, rod 91: 4 |
 | PL-H12 | 12 | Disc spring 12.5 × 6.2 × 0.7 | hold-down 3 × 3, altitude 3 |
 | PL-H13 | 1 | Glass cloth sheet with PTFE, 0.13 to 0.14 thick, cut by hand | between PL-B01 and PL-B02: 97 × 67. Under the washers PL-H04: 3 discs of 18 |
 | PL-H14 | 1 | Threaded rod M6, class 4.8 or better, sawn from 1 m | Rod 104: 113 long. Rod 91: 100. Rod 111: 120 |
@@ -56,7 +54,7 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H24 | 1 | Bush SF-1, 8 × 10 × 8 | azimuth screw in the west cheek, loose, centred, 1 mm below each face |
 | PL-H25 | 4 | Disc spring 16 × 8.2 × 0.9 | azimuth screw: at the lock nut 2, one against the other; at the counter nut 2, one inside the other |
 | PL-H26 | 1 | Barrel nut M8, stainless 304, 12 × 40, thread across, sawn to 26.2, with a flat filed at 5.5 from its axis | nut of the azimuth screw, in the tongue of PL-B01 |
-| PL-H28 | 3 | Socket screw M4 × 16 | clamps: tongue of PL-B01 1, pivot in the cheeks 2 |
+| PL-H28 | 3 | Button screw M4 × 16 | clamps: tongue of PL-B01 1, pivot in the cheeks 2 |
 | PL-H30 | 1 | Thrust ball bearing F8-16M, 8 × 16 × 5 | azimuth screw, inner side of the west cheek |
 | PL-H31 | 1 | Self-locking nut M8 | azimuth screw |
 | PL-H35 | 2 | Socket screw M6 × 20 | **only with the output flange PW-01 or the flange SB-11 of HEMY v2.1:** rim of the flange on PL-B04 |
@@ -69,11 +67,11 @@ The numbers are those of the 3D files, the drawings and the pictures. Quantities
 | PL-H45 | 2 | Shim ring 10 × 16 × 1 | altitude pivot, between PL-B04 and the cheeks |
 | PL-H46 | 2 | Bush SF-1, 10 × 12 × 10 | altitude pivot, in the cheeks |
 | PL-H47 | 8 | Button screw M3 × 6 | rings of PL-H23: 3 in PL-B01, 3 in PL-B02. PL-P21 on PL-B06: 2, 2.9 of thread |
-| PL-H48 | 2 | Button screw M4 × 10 | PL-P04 in the threads of the hub of PL-H37 |
+| PL-H48 | 2 | Low head screw M4 × 10, Torx T20 | PL-P04 in the threads of the hub of PL-H37 |
 | PL-H49 | 3 | Set screw M3 × 5, flat point, DIN 913 | in PL-P22: two feet on PL-B01, one that blocks the counter nut |
 | PL-H50 | 1 | Washer M8, 16 × 1.5 | between the counter nut and its two springs |
 
-The rod 91 has no sleeve, and one washer PL-H11 less.
+The stop: nuts locked one against the other under the bar, 11.2 high on the rod 104 (washer, nut, nut), 17.4 on the rod 111 (washer, nut, washer, nut, nut). The rod 91 has none.
 
 ## Bought, for the motors
 
@@ -85,11 +83,11 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 | PL-K33 | 1 | Closed GT2 belt, 6 wide, 174 long (87 teeth). 172 or 176 fits as well | azimuth |
 | PL-K21 | 1 | L bracket for a NEMA 17 motor | altitude motor on the yoke |
 | PL-K22 | 2 | Button screw M5 × 16 | L bracket on the yoke, 5 of thread |
-| PL-K25 | 2 | Spacer M5, 10 × 5 | between L bracket and yoke |
+| PL-K25 | 2 × 5 | Small washer M5, 9 × 1, five in a stack | between L bracket and yoke |
 | PL-K27 | 4 | Small washer M5, **9 outside**, 1 thick | two under each PL-K22. A washer of 10 touches the bracket |
 | PL-K26 | 4 | Button screw M3 × 6 | altitude motor on its bracket |
 | PL-K07 | 4 | Button screw M3 × 8 | azimuth motor on PL-B07 |
-| PL-K18 | 3 | Spacer M4, 8 × 3 | between PL-B07 and the west cheek |
+| PL-K18 | 3 × 3 | Small washer M5, 9 × 1, three in a stack | between PL-B07 and the west cheek |
 | PL-K19 | 3 | Button screw M4 × 16 | PL-B07 on the west cheek, 9 of thread |
 | PL-K28 | 4 | Hexagon spacer M6 × 30, male-female, steel, 10 across flats, stud of 10 at most (Bricovis ENTH06/030MFZN) | columns between PL-B08 and PL-B01. All four equal within 0.05 |
 | PL-H06 | 4 more | Low head screw M6 × 12 | from below through PL-B08 into the foot of each PL-K28, 6.6 of thread |
@@ -97,8 +95,8 @@ The rod 91 has no sleeve, and one washer PL-H11 less.
 | PL-E01 | 1 | Board FYSETC ERB V2.0 | in PL-P18 |
 | PL-E02 | 1 | Round switch, hole of 6 | in PL-P18 |
 | PL-E08 | 2 | Button screw M3 × 8 | PL-P17 on PL-B08 |
-| PL-E10, PL-E11 | 1 | Button screw M3 × 6 with its nut | PL-P18 in PL-P17 |
+| PL-E10, PL-E11 | 1 | Button screw M3 × 6 with its thin nut | PL-P18 in PL-P17 |
 | PL-K29 | 3 | Button screw M3 × 8 | PL-P19 on PL-B07 2, 4 of thread. PL-P20 on the head of PL-H18 1 |
-| PL-K32 | 1 | Nut M3 | in PL-P20, for its screw PL-K29 |
-| PL-K30 | 1 | Button screw M4 × 10 | PL-P19 on the east cheek, 5.1 of thread |
+| PL-K32 | 1 | Thin nut M3 | in PL-P20, for its screw PL-K29 |
+| PL-K30 | 1 | Low head screw M4 × 10, Torx T20 | PL-P19 on the east cheek, 5.1 of thread |
 | PL-K31 | 3 | Cable tie 2.5 | cable of the mount on the east tongue of PL-P19 1, cables in the drawer PL-P18 2 |

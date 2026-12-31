@@ -36,9 +36,9 @@ Never skip step 4: with the motors, the mount stands 41 mm higher.
 
 | Rod, to change [on the bench](build.md) | Latitude |
 |---|---|
-| **104,** 113 mm long, with the sleeve PL-P16 | **36.1 to 52.6°**, all of France |
+| **104,** 113 mm long, with its stop of two nuts | **36.1 to 52.5°**, all of France |
 | **91,** 100 mm long | 46.4 to 60.5° |
-| **111,** 120 mm long, with the sleeve PL-P05 | 30.5 to 47.8° |
+| **111,** 120 mm long, with its stop of three nuts | 30.5 to 47.8° |
 
 **Weight at most:** 10.7 kg from 48° of latitude, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°, until the brake test. Centre of gravity 20 cm at most from the saddle, measured as in the [brake test of your mount](../hemy-v2.1/use.md#the-brake-test).
 

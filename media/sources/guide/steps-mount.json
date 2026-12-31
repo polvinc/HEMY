@@ -189,39 +189,12 @@
      ]
     },
     {
-     "name": "S02 Washer M3 - RA reducer (×10)",
-     "qty": 7,
-     "only": [
-      0,
-      2,
-      4,
-      5,
-      6,
-      7,
-      8
-     ],
-     "from": [
-      0.0,
-      0.0,
-      1.0
-     ]
-    },
-    {
      "name": "S10 Thin nut M3 - RA reducer (×7)",
      "qty": 7,
      "from": [
       0.0,
       0.0,
       1.0
-     ]
-    },
-    {
-     "name": "SB Drain M6 (×2)",
-     "qty": 2,
-     "from": [
-      0.0,
-      0.0,
-      -1.0
      ]
     }
    ],
@@ -236,15 +209,13 @@
    },
    "do": {
     "en": [
-     "Close the two drain holes from outside: an M6x8 in each, on its sealing washer.",
      "Wipe the seat of the plate. Push the reducer in by hand: the seat centres it, and it must not rock. Its four body screws (pulley side) as in the picture.",
-     "Seven M3x30 from outside, washer and nut inside. The three tapped holes stay empty.",
+     "Seven M3x30 from outside, nut inside, no washer. The three tapped holes stay empty.",
      "Only then, take two body screws out: beside the middle rear hole, and on the side -Y."
     ],
     "fr": [
-     "Fermez les deux trous d’écoulement, par l’extérieur : une M6x8 dans chacun, sur sa rondelle étanche.",
      "Essuyez le logement de la plaque. Enfoncez le réducteur à la main : le logement le centre, et il ne doit pas basculer. Ses quatre vis du corps (côté poulie) comme sur l’image.",
-     "Sept M3x30 par l’extérieur, rondelle et écrou dedans. Les trois trous taraudés restent vides.",
+     "Sept M3x30 par l’extérieur, écrou dedans, sans rondelle. Les trois trous taraudés restent vides.",
      "Ensuite seulement, retirez deux vis du corps : à côté du trou du milieu arrière, et côté -Y."
     ]
    },
@@ -256,18 +227,10 @@
      "torque": "0.6 N·m",
      "thread": "sealant under the head",
      "thread_fr": "pâte à joint sous la tête"
-    },
-    {
-     "en": "M6x8 button head",
-     "fr": "M6x8 tête bombée",
-     "qty": 2,
-     "torque": "by hand, until the rubber of the washer is pressed",
-     "torque_fr": "à la main, jusqu’à presser le caoutchouc de la rondelle"
     }
    ],
    "tools": [
     "hex 2",
-    "hex 4",
     "spanner 5.5"
    ],
    "check": {
@@ -382,17 +345,7 @@
      "apart": 20
     },
     {
-     "name": "S01 Washer M2 - brake (×3)",
-     "qty": 3,
-     "from": [
-      0.0,
-      0.0,
-      -1.0
-     ],
-     "apart": 30
-    },
-    {
-     "name": "S09 Thin nut M2 - brake (×3)",
+     "name": "SB Nut M2 - brake (×3)",
      "qty": 3,
      "from": [
       0.0,
@@ -425,7 +378,7 @@
      "apart": 56
     },
     {
-     "name": "S03 Washer M5 - brake shaft (×2)",
+     "name": "SB Washer 9 x 1 - brake shaft (×2)",
      "qty": 2,
      "from": [
       0.0,
@@ -460,13 +413,13 @@
      "Grind the flat of the shaft 0.5 mm deeper, for the square hub.",
      "Bearing in the support, shaft through it. Pulley between its two washers, teeth away from the brake.",
      "Hub on the long end, 1 mm from the support, set screw on the flat.",
-     "Brake over the hub, wires at the corner without a spacer. M2 washers and nuts."
+     "Brake over the hub, wires at the corner without a spacer. Three M2 nuts, no washer."
     ],
     "fr": [
      "Meulez le méplat de l’arbre de 0,5 mm, pour le moyeu carré.",
      "Roulement dans le support, arbre au travers. Poulie entre ses deux rondelles, dents à l’opposé du frein.",
      "Moyeu sur le bout long, à 1 mm du support, vis de pression sur le méplat.",
-     "Frein sur le moyeu, fils au coin sans entretoise. Rondelles et écrous M2."
+     "Frein sur le moyeu, fils au coin sans entretoise. Trois écrous M2, sans rondelle."
     ]
    },
    "screws": [
@@ -478,8 +431,8 @@
      "thread_fr": "frein-filet moyen"
     },
     {
-     "en": "M2 thin nut",
-     "fr": "écrou bas M2",
+     "en": "M2 nut",
+     "fr": "écrou M2",
      "qty": 3,
      "torque": "by hand",
      "torque_fr": "à la main"
@@ -511,12 +464,12 @@
      "apart": 52
     },
     {
-     "name": "S05 Socket head screw M3x10 - brake supports (×6)",
+     "name": "SB Screw M3x10 - drives (×6) - brake supports",
      "qty": 3,
      "only": [
+      0,
       1,
-      2,
-      3
+      2
      ],
      "apart": 36
     },
@@ -534,16 +487,18 @@
      "apart": 64
     },
     {
-     "name": "S02 Washer M3 - RA reducer (×10)",
-     "qty": 2,
+     "name": "SB Washer M3 (×8) - under the M3x35",
+     "qty": 4,
      "only": [
-      1,
-      9
+      2,
+      3,
+      4,
+      5
      ],
      "apart": 74
     },
     {
-     "name": "SB Screw M3x35 cut to 32 (×4) - reducers and brake, from inside",
+     "name": "SB Screw M3x35 (×4) - reducers and brake, from inside",
      "qty": 2,
      "only": [
       1,
@@ -565,20 +520,20 @@
     "en": [
      "On the bench: three spacers on the support, screws from below. Bearing in its pocket.",
      "Try the brake unit on it: the shaft ends just inside the support and turns freely. Tighten the pulley on the flat.",
-     "Set the support alone on the reducer. Two M3x35 cut to 32 mm, heads inside, go into the thread of SB-01.",
-     "From outside, fill the small hollow over each of the two tips with sealant."
+     "Set the support alone on the reducer. Two M3x35, heads inside, two washers on each: they go into the threads of SB-01.",
+     "From outside, put a ring of sealant round each of the two tips that stand out."
     ],
     "fr": [
      "Sur l’établi : trois entretoises sur le support, vis par dessous. Roulement dans son logement.",
      "Essayez le bloc frein dessus : l’arbre s’arrête juste dans le support et tourne librement. Serrez la poulie sur le méplat.",
-     "Posez le support seul sur le réducteur. Deux M3x35 coupées à 32 mm, têtes dedans, dans le taraudage de SB-01.",
-     "Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus de chacun des deux bouts."
+     "Posez le support seul sur le réducteur. Deux M3x35, têtes dedans, deux rondelles sur chacune : elles vont dans les taraudages de SB-01.",
+     "Par l’extérieur, un cordon de pâte à joint autour des deux bouts qui dépassent."
     ]
    },
    "screws": [
     {
-     "en": "M3x10 socket head",
-     "fr": "M3x10 tête cylindrique",
+     "en": "M3x10 button head",
+     "fr": "M3x10 tête bombée",
      "qty": 3,
      "torque": "by hand",
      "torque_fr": "à la main"
@@ -593,8 +548,8 @@
      "thread_fr": "frein-filet moyen"
     },
     {
-     "en": "M3x35 cut to 32 mm",
-     "fr": "M3x35 coupée à 32 mm",
+     "en": "M3x35 button head, two washers",
+     "fr": "M3x35 tête bombée, deux rondelles",
      "qty": 2,
      "torque": "0.8 N·m",
      "thread": "medium threadlocker",
@@ -602,14 +557,13 @@
     }
    ],
    "tools": [
-    "hex 2.5",
     "hex 2",
     "hex 1.5",
     "spanner 5"
    ],
    "check": {
-    "en": "The tips stay 0.5 mm under the outside face of SB-01.",
-    "fr": "Les bouts restent 0,5 mm sous la face extérieure de SB-01."
+    "en": "Each tip stands 2 mm out of the outside face of SB-01, 2.5 at most: the V-ring passes in front of it.",
+    "fr": "Chaque bout dépasse de 2 mm de la face extérieure de SB-01, 2,5 au plus : le joint V-ring passe devant."
    }
   },
   {
@@ -689,7 +643,7 @@
      ]
     },
     {
-     "name": "SB Screw M3x35 cut to 32 (×4) - reducers and brake, from inside",
+     "name": "SB Screw M3x35 (×4) - reducers and brake, from inside",
      "qty": 1,
      "only": [
       0
@@ -702,10 +656,11 @@
      "apart": 16
     },
     {
-     "name": "S02 Washer M3 - RA reducer (×10)",
-     "qty": 1,
+     "name": "SB Washer M3 (×8) - under the M3x35",
+     "qty": 2,
      "only": [
-      3
+      0,
+      1
      ],
      "from": [
       0.0,
@@ -715,7 +670,7 @@
      "apart": 8
     },
     {
-     "name": "S12 Button head screw M3x12 - RA motor (×3)",
+     "name": "SB Screw M3x10 - drives (×3) - RA motor",
      "qty": 3,
      "from": [
       0.0,
@@ -739,19 +694,19 @@
      "Pulley on the shaft, 2.5 mm from the motor, teeth toward the end of the shaft.",
      "Turn the motor: cable on the side of the round hole and the short slot.",
      "Three spacers: the corner at the large cut-out stays free. The belt leaves by it. Each spacer must touch the motor. If it stops before, shorten its thread to 4 mm, do not force it.",
-     "Cut screw and washer in the short slot now, then the support."
+     "Put the M3x35 with its two washers in the short slot now, then the support."
     ],
     "fr": [
      "Poulie sur l’arbre, à 2,5 mm du moteur, dents vers le bout de l’arbre.",
      "Tournez le moteur : câble du côté du trou rond et de la lumière courte.",
      "Trois entretoises : le coin de la grande découpe reste libre. La courroie sort par là. Chaque entretoise doit toucher le moteur. Si elle s’arrête avant, raccourcissez son filetage à 4 mm, ne forcez pas.",
-     "Vis coupée et rondelle dans la lumière courte maintenant, puis le support."
+     "M3x35 et ses deux rondelles dans la lumière courte maintenant, puis le support."
     ]
    },
    "screws": [
     {
-     "en": "M3x12 button head",
-     "fr": "M3x12 tête bombée",
+     "en": "M3x10 button head",
+     "fr": "M3x10 tête bombée",
      "qty": 3,
      "torque": "by hand",
      "torque_fr": "à la main"
@@ -762,8 +717,8 @@
     "hex 1.5"
    ],
    "warn": {
-    "en": "Forget the cut screw or the belt, and the support comes off again.",
-    "fr": "Si vous oubliez la vis coupée ou la courroie, il faut redémonter le support."
+    "en": "Forget the M3x35 or the belt, and the support comes off again.",
+    "fr": "Si vous oubliez la M3x35 ou la courroie, il faut redémonter le support."
    }
   },
   {
@@ -789,10 +744,10 @@
      ]
     },
     {
-     "name": "S05 Socket head screw M3x10 - brake supports (×6)",
+     "name": "SB Screw M3x10 - drives (×6) - brake supports",
      "qty": 3,
      "only": [
-      0,
+      3,
       4,
       5
      ],
@@ -814,18 +769,18 @@
    },
    "do": {
     "en": [
-     "Motor on the reducer, belt round the large pulley. Two M3x16, each on a washer S02 (not drawn), cut screw, not tight.",
+     "Motor on the reducer, belt round the large pulley. Two M3x16, each on a washer S02 (not drawn), then the M3x35 of step 6, not tight.",
      "Belt round the brake pulley, brake closed on its spacers, three M3x10.",
      "Set the motor pulley to the height of the two others. Tighten it.",
      "Swing the motor outwards until the belt is straight. Tighten its screws. Two long ties, loose, round it.",
-     "From outside, fill the small hollow over the tip of the cut screw with sealant."
+     "From outside, put a ring of sealant round the tip that stands out."
     ],
     "fr": [
-     "Moteur sur le réducteur, courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), vis coupée, sans serrer.",
+     "Moteur sur le réducteur, courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la M3x35 de l’étape 6, sans serrer.",
      "Courroie sur la poulie du frein, frein fermé sur ses entretoises : trois M3x10.",
      "Réglez la poulie du moteur à la hauteur des deux autres. Bloquez-la.",
      "Écartez le moteur jusqu’à ce que la courroie soit droite. Serrez ses vis. Deux longs colliers, lâches, autour.",
-     "Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus du bout de la vis coupée."
+     "Par l’extérieur, un cordon de pâte à joint autour du bout qui dépasse."
     ]
    },
    "screws": [
@@ -837,15 +792,15 @@
      "torque_fr": "à la main"
     },
     {
-     "en": "M3x10 socket head",
-     "fr": "M3x10 tête cylindrique",
+     "en": "M3x10 button head",
+     "fr": "M3x10 tête bombée",
      "qty": 3,
      "torque": "by hand",
      "torque_fr": "à la main"
     },
     {
-     "en": "cut M3x35 of step 6",
-     "fr": "M3x35 coupée de l’étape 6",
+     "en": "M3x35 of step 6",
+     "fr": "M3x35 de l’étape 6",
      "qty": 1,
      "torque": "0.8 N·m",
      "thread": "medium threadlocker",
@@ -863,7 +818,6 @@
    ],
    "tools": [
     "hex 2, short arm",
-    "hex 2.5",
     "hex 1.5",
     "two ties 3.6 x 290"
    ],
@@ -956,26 +910,6 @@
      ]
     },
     {
-     "name": "S02 Washer M3 - DEC reducer (×10)",
-     "qty": 9,
-     "only": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-     ],
-     "from": [
-      1.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
      "name": "S10 Thin nut M3 - DEC reducer (×9)",
      "qty": 9,
      "from": [
@@ -999,13 +933,13 @@
     "en": [
      "Fit the pulley, count and measure, as in step 1.",
      "Wipe the seat of SB-02. Push the reducer in by hand: the seat centres it, and it must not rock. Its four body screws as in the picture.",
-     "Nine M3x30 from outside, washer and nut inside. The tapped hole, middle of the top, stays empty.",
+     "Nine M3x30 from outside, nut inside, no washer. The tapped hole, middle of the top, stays empty.",
      "Only then, take two body screws out: beside the empty hole, and on the side +Y."
     ],
     "fr": [
      "Montez la poulie, comptez et mesurez, comme à l’étape 1.",
      "Essuyez le logement de SB-02. Enfoncez le réducteur à la main : le logement le centre, et il ne doit pas basculer. Ses quatre vis du corps comme sur l’image.",
-     "Neuf M3x30 par l’extérieur, rondelle et écrou dedans. Le trou taraudé, au milieu en haut, reste vide.",
+     "Neuf M3x30 par l’extérieur, écrou dedans, sans rondelle. Le trou taraudé, au milieu en haut, reste vide.",
      "Ensuite seulement, retirez deux vis du corps : à côté du trou vide, et côté +Y."
     ]
    },
@@ -1056,7 +990,7 @@
      ]
     },
     {
-     "name": "S12 Button head screw M3x12 - DEC motor (×3)",
+     "name": "SB Screw M3x10 - drives (×3) - DEC motor",
      "qty": 3,
      "from": [
       -1.0,
@@ -1066,10 +1000,11 @@
      "apart": -14
     },
     {
-     "name": "S02 Washer M3 - DEC reducer (×10)",
-     "qty": 1,
+     "name": "SB Washer M3 (×8) - under the M3x35",
+     "qty": 2,
      "only": [
-      9
+      6,
+      7
      ],
      "from": [
       1.0,
@@ -1078,7 +1013,7 @@
      ]
     },
     {
-     "name": "SB Screw M3x35 cut to 32 (×4) - reducers and brake, from inside",
+     "name": "SB Screw M3x35 (×4) - reducers and brake, from inside",
      "qty": 1,
      "only": [
       3
@@ -1167,24 +1102,24 @@
    "alone": true,
    "do": {
     "en": [
-     "Motor prepared as in step 6, cut screw included, 166 mm belt. Its cable leaves toward the RA motor.",
-     "Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the cut screw into the plate: not tight.",
+     "Motor prepared as in step 6, M3x35 included, 166 mm belt. Its cable leaves toward the RA motor.",
+     "Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the M3x35 into the plate: not tight.",
      "Line up the pulleys, swing the motor outwards, tighten its three screws.",
      "Polyimide tape on the motor face, where the sensor comes.",
-     "From outside, fill the small hollow over the tip of the cut screw with sealant."
+     "From outside, put a ring of sealant round the tip that stands out."
     ],
     "fr": [
-     "Moteur préparé comme à l’étape 6, vis coupée comprise, courroie de 166 mm. Son câble part vers le moteur AD.",
-     "Courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la vis coupée dans la plaque : sans serrer.",
+     "Moteur préparé comme à l’étape 6, M3x35 comprise, courroie de 166 mm. Son câble part vers le moteur AD.",
+     "Courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la M3x35 dans la plaque : sans serrer.",
      "Alignez les poulies, écartez le moteur, serrez ses trois vis.",
      "Ruban polyimide sur la face du moteur, là où vient le capteur.",
-     "Par l’extérieur, remplissez de pâte à joint le petit creux au-dessus du bout de la vis coupée."
+     "Par l’extérieur, un cordon de pâte à joint autour du bout qui dépasse."
     ]
    },
    "screws": [
     {
-     "en": "M3x12 button head",
-     "fr": "M3x12 tête bombée",
+     "en": "M3x10 button head",
+     "fr": "M3x10 tête bombée",
      "qty": 3,
      "torque": "by hand",
      "torque_fr": "à la main"
@@ -1197,8 +1132,8 @@
      "torque_fr": "à la main"
     },
     {
-     "en": "M3x35 cut to 32 mm",
-     "fr": "M3x35 coupée à 32 mm",
+     "en": "M3x35 button head, two washers",
+     "fr": "M3x35 tête bombée, deux rondelles",
      "qty": 1,
      "torque": "0.8 N·m",
      "thread": "medium threadlocker",
@@ -1320,12 +1255,12 @@
    "alone": true,
    "do": {
     "en": [
-     "Glue two M2 nuts in each bar HM-05, centred with an M2x10. Once dry, take the screws out.",
+     "Two M2 nuts in each bar HM-05, held by a touch of neutral silicone round the nut, none in the thread. Centre them with an M2x10. The next day, take the screws out.",
      "Board on its bracket, gently. Plug in its lead, marked DEC, tape it flat to the arm.",
      "Bracket from the side away from the motor, onto the spacer beside the round hole. Bar down along the motor, then against it. Two M2x10."
     ],
     "fr": [
-     "Collez deux écrous M2 dans chaque barrette HM-05, centrés par une M2x10. Une fois sec, retirez les vis.",
+     "Deux écrous M2 dans chaque barrette HM-05, tenus par une touche de silicone neutre autour de l’écrou, rien dans le filet. Centrez-les avec une M2x10. Le lendemain, retirez les vis.",
      "Carte sur son support, tout doucement. Branchez son fil, repéré DEC, à plat sur le bras, sous un ruban.",
      "Support par le côté opposé au moteur, sur l’entretoise voisine du trou rond. Barrette le long du moteur, puis contre l’entretoise. Deux M2x10."
     ]
@@ -1339,15 +1274,15 @@
      "torque_fr": "deux doigts"
     },
     {
-     "en": "M2 nut, glued in the bars HM-05 (two for RA, step 25)",
-     "fr": "écrou M2, collé dans les barrettes HM-05 (deux pour AD, étape 25)",
+     "en": "M2 nut, in the bars HM-05 (two for RA, step 25)",
+     "fr": "écrou M2, dans les barrettes HM-05 (deux pour AD, étape 25)",
      "qty": 4,
-     "thread": "Loctite 401, one tiny drop on the outside of the nut, with a toothpick, none in the thread",
-     "thread_fr": "Loctite 401, une toute petite goutte à l’extérieur de l’écrou, au cure-dent, jamais dans le filet"
+     "thread": "neutral silicone round the nut",
+     "thread_fr": "silicone neutre autour de l’écrou"
     },
     {
-     "en": "M2x10, into the glued nuts",
-     "fr": "M2x10, dans les écrous collés",
+     "en": "M2x10, into these nuts",
+     "fr": "M2x10, dans ces écrous",
      "qty": 2,
      "torque": "loose until step 25",
      "torque_fr": "sans serrer jusqu’à l’étape 25"
@@ -1377,7 +1312,7 @@
      "apart": 0
     },
     {
-     "name": "Square nut M3 - fuse board (×2)",
+     "name": "SB Thin nut M3 - fuse board (×2)",
      "qty": 2,
      "from": [
       0.0,
@@ -1397,7 +1332,7 @@
      "apart": 62
     },
     {
-     "name": "Button head screw M3x4 - fuse board (×2)",
+     "name": "SB Screw M3x6 - fuse board (×2)",
      "qty": 2,
      "apart": 62
     },
@@ -1461,19 +1396,19 @@
    "do": {
     "en": [
      "Solder the board and its three pairs of wires. Cut the tails at the back to 1.7 mm. Varnish the back.",
-     "Two square nuts from below. Slide the front edge under the three lips, then two M3x4.",
+     "Two thin M3 nuts from below. Slide the front edge under the three lips, then two M3x6.",
      "Mark the plugs: male MR30 INPUT, female XT30 SADDLE. The thin pair keeps its two contacts, without housing."
     ],
     "fr": [
      "Soudez la carte et ses trois paires de fils. Coupez les queues à 1,7 mm au dos. Vernissez le dos.",
-     "Deux écrous carrés par dessous. Glissez le bord avant sous les trois lèvres, puis deux M3x4.",
+     "Deux écrous bas M3 par dessous. Glissez le bord avant sous les trois lèvres, puis deux M3x6.",
      "Repérez les prises : MR30 mâle INPUT, XT30 femelle SADDLE. La paire fine garde ses deux contacts, sans boîtier."
     ]
    },
    "screws": [
     {
-     "en": "M3x4 button head",
-     "fr": "M3x4 tête bombée",
+     "en": "M3x6 button head",
+     "fr": "M3x6 tête bombée",
      "qty": 2,
      "torque": "0.1 N·m, two fingers",
      "torque_fr": "0,1 N·m, deux doigts",
@@ -1743,12 +1678,12 @@
     "en": [
      "Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.",
      "Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.",
-     "Board on its posts: two spacers at the top. Press the Teensy down: the M3x5 below holds it and the board. Ribbon under the edge of the board, then into H2."
+     "Board on its posts: two spacers at the top. Press the Teensy down: the M3x6 below holds it and the board. Ribbon under the edge of the board, then into H2."
     ],
     "fr": [
      "Module dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.",
      "Vissez les fils courts dans MOT1, MOT2 et P3 maintenant : après, aucun tournevis n’y passe.",
-     "Carte sur ses plots : deux entretoises en haut. Appuyez sur le Teensy : la M3x5 du bas le tient, avec la carte. Nappe sous le bord de la carte, puis dans H2."
+     "Carte sur ses plots : deux entretoises en haut. Appuyez sur le Teensy : la M3x6 du bas le tient, avec la carte. Nappe sous le bord de la carte, puis dans H2."
     ]
    },
    "screws": [
@@ -1771,8 +1706,8 @@
      "thread_fr": "à sec"
     },
     {
-     "en": "M3x5 button head",
-     "fr": "M3x5 tête bombée",
+     "en": "M3x6 button head",
+     "fr": "M3x6 tête bombée",
      "qty": 1,
      "torque": "0.5 N·m",
      "thread": "dry",
@@ -1821,7 +1756,7 @@
      ]
     },
     {
-     "name": "SB Screw M4x12 (×2) - handle",
+     "name": "SB Screw M4x10 (×2) - handle",
      "qty": 2,
      "from": [
       0.0,
@@ -1906,7 +1841,7 @@
      ]
     },
     {
-     "name": "SB Screw M3x8 (×4) - GPS window",
+     "name": "SB Screw M3x10 (×4) - GPS window",
      "qty": 4,
      "from": [
       0.0,
@@ -1927,22 +1862,22 @@
    "alone": true,
    "do": {
     "en": [
-     "Handle: two M4x12 from inside, a sealing washer under each head.",
+     "Handle: two M4x10 from inside, the screws of the ring, a sealing washer under each head.",
      "GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x6 only, no washer; the rear one waits for the link board. Try the screw by hand first: if it stops early, before its head holds the bracket, add one washer S02.",
-     "O-ring in its groove, window on top: four M3x8 with washers, crosswise, until the window touches.",
+     "O-ring in its groove, window on top: four M3x10 with washers, crosswise, until the window touches.",
      "Tape the insulating sheet under the bracket."
     ],
     "fr": [
-     "Poignée : deux M4x12 par l’intérieur, une rondelle d’étanchéité sous chaque tête.",
+     "Poignée : deux M4x10 par l’intérieur, les vis du cadre, une rondelle d’étanchéité sous chaque tête.",
      "Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x6 avant seulement, sans rondelle ; celle de l’arrière attend la carte de liaison. Essayez d’abord la vis à la main : si elle bute trop tôt, avant que sa tête serre le support, ajoutez une rondelle S02.",
-     "Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x8 avec rondelle, en croix, jusqu’au contact.",
+     "Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x10 avec rondelle, en croix, jusqu’au contact.",
      "Collez le film isolant sous le support."
     ]
    },
    "screws": [
     {
-     "en": "M4x12, low head",
-     "fr": "M4x12 tête basse",
+     "en": "M4x10, low head",
+     "fr": "M4x10 tête basse",
      "qty": 2,
      "torque": "1.5 N·m",
      "thread": "dry",
@@ -1957,8 +1892,8 @@
      "thread_fr": "à sec"
     },
     {
-     "en": "M3x8 with washer, window",
-     "fr": "M3x8 avec rondelle, fenêtre",
+     "en": "M3x10 with washer, window",
+     "fr": "M3x10 avec rondelle, fenêtre",
      "qty": 4,
      "torque": "0.25 N·m",
      "thread": "dry",
@@ -2277,7 +2212,7 @@
      "apart": 44
     },
     {
-     "name": "Countersunk screw M3x6 - cable tube (×6)",
+     "name": "SB Screw M3x8 countersunk - cable tube (×6)",
      "qty": 6,
      "apart": 56
     },
@@ -2305,21 +2240,21 @@
    "do": {
     "en": [
      "Varnish the foot of the tube, let it dry. Film of sealant under it.",
-     "Tube in its recess, one position only. Six countersunk M3x6, the same gap all round.",
-     "Tap the five holes of the ring SB-30 to M3 by hand. Lay it on the metal.",
+     "Tube in its recess, one position only. Six countersunk M3x8, the screws of the doors, the same gap all round.",
+     "Lay the ring SB-30 on the metal. No tap: the screws cut their own thread in it.",
      "Stretch the V-ring over the collar, lip up, down to the shoulder."
     ],
     "fr": [
      "Vernissez le pied du tube et laissez sécher. Film de pâte à joint dessous.",
-     "Tube dans le logement : une seule position possible. Six M3x6 fraisées, même jeu tout autour.",
-     "Taraudez à la main les cinq trous de la couronne SB-30 en M3. Posez-la sur l’épaulement du métal.",
+     "Tube dans le logement : une seule position possible. Six M3x8 fraisées, les vis des portes, même jeu tout autour.",
+     "Posez la couronne SB-30 sur le métal. Pas de taraud : les vis y font leur filet.",
      "Enfilez le V-ring sur la portée, lèvre vers le haut, jusqu’à l’épaulement."
     ]
    },
    "screws": [
     {
-     "en": "M3x6 countersunk",
-     "fr": "M3x6 tête fraisée",
+     "en": "M3x8 countersunk",
+     "fr": "M3x8 tête fraisée",
      "qty": 6,
      "torque": "0.3 N·m",
      "thread": "dry",
@@ -2327,8 +2262,7 @@
     }
    ],
    "tools": [
-    "Torx T10",
-    "M3 tap"
+    "Torx T10"
    ]
   },
   {
@@ -2390,12 +2324,12 @@
      "apart": 46
     },
     {
-     "name": "SB Washer 9 x 0.8 (×3)",
-     "qty": 3,
+     "name": "SB Washer M3 - flange ring (×6)",
+     "qty": 6,
      "apart": 58
     },
     {
-     "name": "SB Screw M3x5 button head - flange ring (×3)",
+     "name": "SB Screw M3x6 button head - flange ring (×3)",
      "qty": 3,
      "apart": 64
     },
@@ -2419,13 +2353,13 @@
     "en": [
      "Solder everything first. XT60: square end = +. Round socket: 1 = +12 V after the 3 A fuse.",
      "Nut of the round socket in its slot. XT60 and fuse holder go in from above.",
-     "Wires through the groove and the tube, slit foam in its foot. Two M3x10, then three M3x5 with large washers.",
+     "Wires through the groove and the tube, slit foam in its foot. Two M3x10, then three M3x6, two washers on each.",
      "Solder the female MR30, marked INPUT."
     ],
     "fr": [
      "Soudez tout d’abord. XT60 : côté carré = +. Prise ronde : 1 = +12 V après le fusible de 3 A.",
      "Écrou de la prise ronde dans sa fente. XT60 et porte-fusible par le dessus.",
-     "Fils dans la rainure et le tube, mousse fendue dans le pied. Deux M3x10, puis trois M3x5 avec grandes rondelles.",
+     "Fils dans la rainure et le tube, mousse fendue dans le pied. Deux M3x10, puis trois M3x6, deux rondelles sur chacune.",
      "Soudez la MR30 femelle, repérée INPUT."
     ]
    },
@@ -2440,8 +2374,8 @@
      "thread_fr": "à sec"
     },
     {
-     "en": "M3x5 button head, washer 9 x 0.8",
-     "fr": "M3x5 tête bombée, rondelle 9 x 0,8",
+     "en": "M3x6 button head, two washers",
+     "fr": "M3x6 tête bombée, deux rondelles",
      "qty": 3,
      "torque": "by hand, gently",
      "torque_fr": "à la main, sans forcer",
@@ -2482,7 +2416,7 @@
      "apart": 16
     },
     {
-     "name": "SB Screw M3x6 countersunk (×8) - covers of the V-rings",
+     "name": "SB Screw M3x8 countersunk (×8) - covers of the V-rings",
      "qty": 4,
      "only": [
       0,
@@ -2493,7 +2427,7 @@
      "apart": 26
     },
     {
-     "name": "S06 Socket head screw M3x30 - base flange on RA reducer (×12)",
+     "name": "SB Screw M3x25 - flange (×12)",
      "qty": 12,
      "apart": 104
     }
@@ -2509,22 +2443,22 @@
    },
    "do": {
     "en": [
-     "Cover SB-19 first, drains toward the rear plate, four M3x6.",
+     "Cover SB-19 first, drains toward the rear plate, four M3x8.",
      "Lip of the V-ring greased, film of sealant on the metal face. Plug and wires up through the shaft.",
      "Four positions fit, one is right: mouth of the XT60 toward the rear plate, housing SB-13 on the side +Y. Free threads behind all 12 holes.",
-     "Twelve M3x30, crosswise. Paint marks."
+     "Twelve M3x25, crosswise. Paint marks."
     ],
     "fr": [
-     "Cache SB-19, trous d’écoulement vers la plaque arrière, quatre M3x6.",
+     "Cache SB-19, trous d’écoulement vers la plaque arrière, quatre M3x8.",
      "Lèvre du V-ring graissée, film de pâte à joint sur la face d’appui en métal. Prise et fils par l’arbre.",
      "Quatre positions possibles, une seule bonne : ouverture de la XT60 vers la plaque arrière, boîtier SB-13 côté +Y. Des taraudages libres derrière les 12 trous.",
-     "Douze M3x30, en croix. Repères de peinture."
+     "Douze M3x25, en croix. Repères de peinture."
     ]
    },
    "screws": [
     {
-     "en": "M3x6 countersunk",
-     "fr": "M3x6 tête fraisée",
+     "en": "M3x8 countersunk",
+     "fr": "M3x8 tête fraisée",
      "qty": 4,
      "torque": "by hand, gently",
      "torque_fr": "à la main, sans forcer",
@@ -2532,8 +2466,8 @@
      "thread_fr": "à sec"
     },
     {
-     "en": "M3x30 socket head, class 12.9",
-     "fr": "M3x30 tête cylindrique, classe 12.9",
+     "en": "M3x25 socket head, class 12.9",
+     "fr": "M3x25 tête cylindrique, classe 12.9",
      "qty": 12,
      "torque": "1.8 N·m",
      "thread": "medium threadlocker, sealant under the head",
@@ -2551,8 +2485,8 @@
     "fr": "Essai au carton : une bande de carton de 0,5 mm passe tout autour, entre le tube et la grande poulie, dans quatre positions. Sinon, ne faites pas tourner le moteur."
    },
    "warn": {
-    "en": "Never longer than 30 mm, and never remove a recessed screw of the output ring to free a hole.",
-    "fr": "Jamais plus de 30 mm, et ne retirez jamais une vis noyée de la couronne de sortie pour libérer un trou."
+    "en": "Never longer than 25 mm, and never remove a recessed screw of the output ring to free a hole.",
+    "fr": "Jamais plus de 25 mm, et ne retirez jamais une vis noyée de la couronne de sortie pour libérer un trou."
    },
    "apart": 78
   },
@@ -2574,7 +2508,7 @@
      "apart": 20
     },
     {
-     "name": "SB Screw M3x6 countersunk (×8) - covers of the V-rings",
+     "name": "SB Screw M3x8 countersunk (×8) - covers of the V-rings",
      "qty": 4,
      "only": [
       4,
@@ -2626,21 +2560,21 @@
    "do": {
     "en": [
      "Are the 13 ring screws tightened again? The saddle hides three of them.",
-     "Cover SB-19, drains toward the foot, four M3x6.",
+     "Cover SB-19, drains toward the foot, four M3x8.",
      "V-ring on the collar of the saddle, lip toward the body, greased. Film of sealant on the metal face.",
      "Groove parallel to the RA axis, pocket of the drawer on the side -Y. Twelve M3x25, crosswise. Paint."
     ],
     "fr": [
      "Les 13 vis de l’anneau sont-elles resserrées ? La platine en cache trois.",
-     "Cache SB-19, trous d’écoulement vers le pied, quatre M3x6.",
+     "Cache SB-19, trous d’écoulement vers le pied, quatre M3x8.",
      "V-ring sur la portée de la platine, lèvre vers le corps, graissée. Film de pâte à joint sur la face d’appui en métal.",
      "Rainure parallèle à l’axe AD, logement du tiroir côté -Y. Douze M3x25, en croix. Peinture."
     ]
    },
    "screws": [
     {
-     "en": "M3x6 countersunk",
-     "fr": "M3x6 tête fraisée",
+     "en": "M3x8 countersunk",
+     "fr": "M3x8 tête fraisée",
      "qty": 4,
      "torque": "by hand, gently",
      "torque_fr": "à la main, sans forcer",
@@ -2705,7 +2639,7 @@
      "apart": 26
     },
     {
-     "name": "Screw M2x8 - boards (×2)",
+     "name": "SB Screw M2x10 - boards (×2)",
      "qty": 2,
      "from": [
       1.0,
@@ -2780,20 +2714,20 @@
    "alone": true,
    "do": {
     "en": [
-     "Both boards are soldered to their cables. 12 V board under the shelf, USB board on top: two M2x8, no washer.",
+     "Both boards are soldered to their cables. 12 V board under the shelf, USB board on top: two M2x10, no washer.",
      "Tie the USB cable alone under the shelf. The two 12 V wires make a loose loop below it.",
      "Pass everything through the tube. Male XT30 on the 12 V wires, marked SADDLE. Leave 300 mm of USB cable."
     ],
     "fr": [
-     "Les deux cartes sont soudées à leurs câbles. Carte 12 V sous la tablette, carte USB dessus : deux M2x8, sans rondelle.",
+     "Les deux cartes sont soudées à leurs câbles. Carte 12 V sous la tablette, carte USB dessus : deux M2x10, sans rondelle.",
      "Attachez le câble USB seul sous la tablette. Les deux fils 12 V font une boucle souple dessous.",
      "Passez le tout dans le tube. XT30 mâle sur les fils 12 V, repérée SADDLE. Laissez 300 mm de câble USB."
     ]
    },
    "screws": [
     {
-     "en": "M2x8 with nut",
-     "fr": "M2x8 avec écrou",
+     "en": "M2x10 with nut",
+     "fr": "M2x10 avec écrou",
      "qty": 2,
      "torque": "by hand",
      "torque_fr": "à la main",
@@ -2832,7 +2766,7 @@
      "qty": 1
     },
     {
-     "name": "SB Screw M3x10 countersunk (×3)",
+     "name": "SB Screw M3x10 - cap (×3)",
      "qty": 3
     }
    ],
@@ -2863,8 +2797,8 @@
    },
    "screws": [
     {
-     "en": "M3x10 countersunk",
-     "fr": "M3x10 tête fraisée",
+     "en": "M3x10 button head",
+     "fr": "M3x10 tête bombée",
      "qty": 3,
      "torque": "0.3 N·m",
      "thread": "dry",
@@ -2877,8 +2811,8 @@
     "neutral silicone"
    ],
    "check": {
-    "en": "Try the three M3x10 by hand first: they stop 0.3 mm before the end of the thread.",
-    "fr": "Essayez d’abord les trois M3x10 à la main : il ne reste que 0,3 mm au fond du taraudage."
+    "en": "Try the three M3x10 by hand first: they stop 0.4 mm before the end of the thread.",
+    "fr": "Essayez d’abord les trois M3x10 à la main : il ne reste que 0,4 mm au fond du taraudage."
    },
    "warn": {
     "en": "No silicone on the shaft: it turns 100 times faster than the axis.",
@@ -3139,8 +3073,8 @@
      "torque_fr": "deux doigts"
     },
     {
-     "en": "M2x10, into the glued nuts, RA and DEC",
-     "fr": "M2x10, dans les écrous collés, AD et DEC",
+     "en": "M2x10, into the nuts of the bars, RA and DEC",
+     "fr": "M2x10, dans les écrous des barrettes, AD et DEC",
      "qty": 4,
      "torque": "two fingers",
      "torque_fr": "deux doigts"
@@ -3469,8 +3403,8 @@
    },
    "screws": [
     {
-     "en": "M3x10 countersunk, cap SB-23",
-     "fr": "M3x10 tête fraisée, cache SB-23",
+     "en": "M3x10 button head, cap SB-23",
+     "fr": "M3x10 tête bombée, cache SB-23",
      "qty": 3,
      "torque": "0.3 N·m",
      "thread": "dry",
@@ -3786,12 +3720,12 @@
    },
    "do": {
     "en": [
-     "Brass washer S22 (not drawn) on the screw of the knob, then the clamp, then the spring. Jaw toward the groove.",
+     "Washer S22 (not drawn) on the screw of the knob, then the clamp, then the spring. Jaw toward the groove.",
      "Turn the knobs in by hand, never with a tool.",
      "Losmandy bar only: the two stop plates, four M5x16."
     ],
     "fr": [
-     "Rondelle en laiton S22 (pas dessinée) sur la vis de la molette, puis la mâchoire, puis le ressort. Mors vers la rainure.",
+     "Rondelle S22 (pas dessinée) sur la vis de la molette, puis la mâchoire, puis le ressort. Mors vers la rainure.",
      "Vissez les molettes à la main, jamais à l’outil.",
      "Barre Losmandy seulement : les deux plaques d’arrêt, quatre M5x16."
     ]

@@ -17,6 +17,13 @@ Designed, drawn and checked in 3D. Nobody has built one yet.
 
 **30 December: the two reducers of v2.1 centre themselves.** Their seats in SB-01 and SB-02 are 80.2 mm wide in place of 80.5: no more strip of paper. It makes the assembly easier, it does not change the guiding. Measure the body of your reducers before you order the metal: 80.0 mm.
 
+**31 December: fewer different screws, fewer shops, prices for one, two or five** ([details](engineering/standard-parts.md)).
+
+- 42 lines at the screw shop for the mount and the base, in place of 67. No glue, no screw to cut on the mount. The screws that hold the telescope keep their class and their number.
+- Five online shops in place of nine: [AliExpress, DigiKey, JLC with LCSC, Bricovis, 123roulement](hemy-v2.1/buy.md). DigiKey is not needed for the base alone.
+- The Polar Base has two printed parts less: nuts locked together are the low stop. One rod of 113 mm now does 36.1 to 52.5°.
+- SB-01 has no drain holes any more. **You ordered the metal before this date?** SB-01, SB-02, SB-03, SB-11 and the prints SB-17, SB-22 and SB-23 changed: keep the screws of the older list.
+
 ### Upgrades for a v2.0
 
 Not built yet either: [Quiet, Power, Saddle and Homing](upgrades/README.md).

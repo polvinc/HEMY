@@ -14,7 +14,7 @@ m.pulley, k.pulley, k.motor = (lambda f: lambda q: f(tuple(q.items())))(functool
 POSES = ((48, 0, False), (48, 0, True), (30.5, -6.5, True), (40, 3, True), (44, 0, True), (47.8, 6.5, False), (55, 6.5, True), (60.5, -3, True))
 WHEEL_AZ, WHEEL_ALT = ("PL-H18", "PL-H41", "PL-H25", "PL-H31"), ("PL-H37", "PL-H21", "PL-P04", "PL-H48", "PL-H12 Disc springs altitude")
 COUNTER_NUT = ("PL-H26", "PL-P22", "PL-H49", "PL-H50")      # the barrel nut and all that turns with it; its springs PL-H25 and its nut PL-H08 have "counter nut" in their name
-ROD = ("PL-H14", "PL-P05", "PL-P16", "PL-H11 Washer M6 above the stop sleeve", "PL-H16 Stop nut")
+ROD = ("PL-H14", "PL-H10 Nut M6 of the stop", "PL-H11 Washer M6 of the stop", "PL-H16 Stop nut")
 
 def electronics(lat, az):
     """the cover, the drawer, their screws and the whole main switch. The board and what is plugged in it: polar_base_box.py"""

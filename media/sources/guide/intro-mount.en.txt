@@ -31,8 +31,8 @@
 | Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.5 to 4 N·m |
 | Measure | caliper of 200 mm, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
 | Wires | soldering iron, crimping tool for JST contacts, hot air, bench supply with a current limit |
-| Hands | tweezers, pliers, M3 tap, fine file, metal saw, lamp, paint pen, toothpick; a strap wrench for the counterweight |
-| Consumables | medium threadlocker, glue Loctite 401 (cyanoacrylate: one tiny drop on the outside of the nut, with a toothpick), sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, aluminium tape, white and yellow tape, cable ties |
+| Hands | tweezers, pliers, fine file, metal saw, lamp, paint pen, toothpick; a strap wrench for the counterweight |
+| Consumables | medium threadlocker, sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, aluminium tape, white and yellow tape, cable ties |
 
 "By hand" in a step: no torque was calculated for this screw. Tighten it as for a small aluminium part, without force. **No threadlocker on plastic:** it can crack it.
 

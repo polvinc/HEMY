@@ -227,7 +227,7 @@
    ],
    "tools": [
     "hex 4",
-    "hex 3",
+    "hex 2.5",
     "hex 5",
     "torque wrench"
    ],
@@ -730,8 +730,8 @@
      "thread": "medium threadlocker"
     },
     {
-     "en": "M4 × 16 socket, clamp",
-     "fr": "M4 × 16 CHC, de serrage",
+     "en": "M4 × 16 button, clamp",
+     "fr": "M4 × 16 bombée, serrage",
      "qty": 1,
      "torque": "~0.5 N·m",
      "thread": "medium threadlocker",
@@ -753,7 +753,7 @@
    "tools": [
     "hex 1.5",
     "hex 2",
-    "hex 3",
+    "hex 2.5",
     "torque screwdriver"
    ],
    "check": {
@@ -944,7 +944,7 @@
      "apart": 30
     },
     {
-     "name": "PL-H11 Washer M6 above the stop sleeve",
+     "name": "PL-H11 Washer M6 of the stop 1",
      "qty": 1,
      "from": [
       0,
@@ -952,7 +952,7 @@
       -0.954
      ],
      "item": "PL-H11",
-     "apart": 45
+     "apart": 36
     },
     {
      "name": "PL-H16 Lock nut M6 on top of the bar",
@@ -972,14 +972,25 @@
      "apart": 25
     },
     {
-     "name": "PL-P16 Stop sleeve of rod 104",
+     "name": "PL-H10 Nut M6 of the stop 1",
      "qty": 1,
      "from": [
       0,
       -0.3,
       -0.954
      ],
-     "item": "PL-P16",
+     "item": "PL-H10",
+     "apart": 47
+    },
+    {
+     "name": "PL-H10 Nut M6 of the stop 2",
+     "qty": 1,
+     "from": [
+      0,
+      -0.3,
+      -0.954
+     ],
+     "item": "PL-H10",
      "apart": 60
     }
    ],
@@ -997,15 +1008,15 @@
    "do": {
     "en": [
      "Threadlocker in the bar. Screw the rod through until 9.0 mm stand above it. The two small threads M3 of the bar will face south.",
-     "One nut from below, tight against the bar. Two spare nuts, locked together, hold the rod. No torque wrench goes over the rod: pull the spanner with the luggage scale, 10 cm from the nut, at a right angle. 4 kg is 4 N·m.",
+     "One nut from below, tight against the bar. The two nuts of the stop, locked together further down, hold the rod. No torque wrench goes over the rod: pull the spanner with the luggage scale, 10 cm from the nut, at a right angle. 4 kg is 4 N·m.",
      "On top: washer and self-locking nut. HEMY v2.0 with the Power kit, above 55° of latitude: read [this](#checks-before-the-telescope) first.",
-     "Under the lower nut: a washer, then the stop sleeve, PL-P16 for this rod. Rod of 120 mm: PL-P05. Rod of 100 mm: neither."
+     "**The stop,** under this nut, with threadlocker. Rod of 113 mm: a washer, a nut, a nut. Rod of 120 mm: a washer, a nut, a washer, a nut, a nut. Rod of 100 mm: no stop. Each nut is tightened against the one above it."
     ],
     "fr": [
      "Frein-filet dans la barre. Vissez la tige jusqu’à ce qu’elle dépasse de 9,0 mm au-dessus. Les deux petits taraudages M3 de la barre iront au sud.",
-     "Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige. Aucune clé dynamométrique ne passe sur la tige : tirez la clé plate avec le peson, à 10 cm de l’écrou, à angle droit. 4 kg font 4 N·m.",
+     "Un écrou par-dessous, serré contre la barre. Les deux écrous de la butée, bloqués l’un contre l’autre plus bas, retiennent la tige. Aucune clé dynamométrique ne passe sur la tige : tirez la clé plate avec le peson, à 10 cm de l’écrou, à angle droit. 4 kg font 4 N·m.",
      "Au-dessus : une rondelle et un écrou-frein. HEMY v2.0 avec le kit Alimentation, au-dessus de 55° de latitude : lisez d’abord [ceci](#contrôles-avant-le-télescope).",
-     "Sous l’écrou du bas : une rondelle, puis la douille de butée, PL-P16 pour cette tige. Tige de 120 mm : PL-P05. Tige de 100 mm : ni l’une ni l’autre."
+     "**La butée,** sous cet écrou, au frein-filet. Tige de 113 mm : une rondelle, un écrou, un écrou. Tige de 120 mm : une rondelle, un écrou, une rondelle, un écrou, un écrou. Tige de 100 mm : pas de butée. Chaque écrou se serre contre celui du dessus."
     ]
    },
    "screws": [
@@ -1022,6 +1033,13 @@
      "qty": 1,
      "torque": "4 N·m",
      "thread": "medium threadlocker"
+    },
+    {
+     "en": "M6 nuts of the stop",
+     "fr": "Écrous M6 de la butée",
+     "qty": 2,
+     "torque": "4 N·m",
+     "thread": "medium threadlocker"
     }
    ],
    "tools": [
@@ -1031,23 +1049,13 @@
     "paint pen"
    ],
    "check": {
-    "en": "9.0 mm, measured again. 1 to 2 mm of rod show above the top nut.",
-    "fr": "9,0 mm, mesurés à nouveau. La tige dépasse l’écrou du haut de 1 à 2 mm."
+    "en": "9.0 mm, measured again. 1 to 2 mm of rod show above the top nut. The stop, from its washer to the lower face of its last nut: 11.2 mm, or 17.4 mm on the rod of 120 mm, 0.5 more or less.",
+    "fr": "9,0 mm, mesurés à nouveau. La tige dépasse l’écrou du haut de 1 à 2 mm. La butée, de sa rondelle au bas de son dernier écrou : 11,2 mm, ou 17,4 mm sur la tige de 120 mm, à 0,5 près."
    },
    "warn": {
     "en": "The telescope hangs on this rod. Never more than 4 N·m. One paint line across rod, nuts and bar.",
     "fr": "Le télescope est suspendu à cette tige. Jamais plus de 4 N·m. Un trait de peinture sur la tige, les écrous et la barre."
-   },
-   "extra": [
-    {
-     "item": "PL-P05",
-     "qty": 1,
-     "when": {
-      "en": "in place of PL-P16, with the rod of 120 mm",
-      "fr": "à la place de PL-P16, avec la tige de 120 mm"
-     }
-    }
-   ]
+   }
   },
   {
    "id": 7,
@@ -1179,7 +1187,7 @@
      "item": "PL-P04"
     },
     {
-     "name": "PL-H48 Button screw M4 x 10 clip 1",
+     "name": "PL-H48 Low head screw M4 x 10 clip 1",
      "qty": 1,
      "from": [
       0.707,
@@ -1189,7 +1197,7 @@
      "item": "PL-H48"
     },
     {
-     "name": "PL-H48 Button screw M4 x 10 clip 2",
+     "name": "PL-H48 Low head screw M4 x 10 clip 2",
      "qty": 1,
      "from": [
       -0.707,
@@ -1231,8 +1239,8 @@
    },
    "screws": [
     {
-     "en": "M4 × 10 button",
-     "fr": "M4 × 10 bombée",
+     "en": "M4 × 10 low head",
+     "fr": "M4 × 10 tête basse",
      "qty": 2,
      "turn": {
       "en": "lightly, no threadlocker",
@@ -1241,7 +1249,7 @@
     }
    ],
    "tools": [
-    "hex 2.5",
+    "Torx T20",
     "paint pen"
    ],
    "check": {
@@ -1378,7 +1386,7 @@
      "apart": 48
     },
     {
-     "name": "Box: screw 3 x 6",
+     "name": "Box: screw M3 x 6",
      "qty": 3,
      "item": "screw 3 x 6",
      "model": "screw 3 x 6",
@@ -1390,15 +1398,15 @@
    "do": {
     "en": [
      "Try the empty drawer in its cover: it must slide by hand. Too tight? Sand its two long sides.",
-     "Nut into its slot, in the west side of the drawer, from above.",
+     "Thin nut into its slot, in the west side of the drawer, from above.",
      "Solder two wires of 10 cm, from the rest of the 4-wire cable or of your 12 V lead, to the main switch, heat-shrink on its terminals. Then into its hole, from inside.",
-     "Board in, its USB-C socket toward the wall with the holes. Three self-tapping screws."
+     "Board in, its USB-C socket toward the wall with the holes. Three M3 × 6, the screws of the motors: they cut their thread in the plastic."
     ],
     "fr": [
      "Essayez le tiroir vide dans son capot : il doit coulisser à la main. Trop serré ? Poncez ses deux longs côtés.",
-     "L’écrou dans sa fente, dans le bord ouest du tiroir, par le dessus.",
+     "L’écrou bas dans sa fente, dans le bord ouest du tiroir, par le dessus.",
      "Soudez deux fils de 10 cm, pris dans le reste du câble à 4 fils ou de votre câble 12 V, à l’interrupteur, gaine thermo sur ses cosses. Puis dans son trou, par l’intérieur.",
-     "La carte en place, prise USB-C vers la paroi percée. Trois vis autotaraudeuses."
+     "La carte en place, prise USB-C vers la paroi percée. Trois M3 × 6, les vis du moteur : elles font leur filet dans le plastique."
     ]
    },
    "from": [
@@ -1412,8 +1420,8 @@
    },
    "screws": [
     {
-     "en": "3 × 6 self-tapping, for plastic",
-     "fr": "3 × 6 autotaraudeuse, pour plastique",
+     "en": "M3 × 6 button, in the plastic",
+     "fr": "M3 × 6 bombée, dans le plastique",
      "qty": 3,
      "turn": {
       "en": "by hand, stop when it holds; never longer than 6 mm",
@@ -1423,7 +1431,7 @@
    ],
    "tools": [
     "soldering iron",
-    "screwdriver"
+    "hex 2"
    ],
    "check": {
     "en": "Through the opening in the wall you see the USB-C socket, right in the middle.",
@@ -1688,7 +1696,7 @@
    "join": "altitude motor",
    "new": [
     {
-     "name": "PL-K25 Spacer M5, 10 x 5, yoke 1",
+     "name": "PL-K25 Five washers M5 yoke 1",
      "qty": 1,
      "from": [
       0,
@@ -1698,7 +1706,7 @@
      "item": "PL-K25"
     },
     {
-     "name": "PL-K25 Spacer M5, 10 x 5, yoke 2",
+     "name": "PL-K25 Five washers M5 yoke 2",
      "qty": 1,
      "from": [
       0,
@@ -1762,14 +1770,14 @@
    "do": {
     "en": [
      "Bring the motor up from below, bracket against the yoke, pulley inside the belt.",
-     "Pull the motor to the south. From below, slide one spacer behind each hole.",
-     "First put a screw with its two washers through bracket and spacer: 4.5 to 5.5 mm must stand out. More: add a washer PL-K27 under each head. Less: remove one. Then each screw, with its small washers, through bracket and spacer, into the yoke.",
+     "Pull the motor to the south. From below, slide five small washers behind each hole: grease holds them together. Compare the two stacks first: the same height to the touch, else swap washers.",
+     "First put a screw with its two washers through bracket and stack: 4.5 to 5.5 mm must stand out. More: add a washer PL-K27 under each head. Less: remove one. Then each screw, with its two washers, through bracket and stack, into the yoke.",
      "One full turn of the altitude wheel by hand: the belt stays tight, the wheel does not get hard."
     ],
     "fr": [
      "Montez le moteur par-dessous, équerre contre l’étrier, la poulie dans la courroie.",
-     "Tirez le moteur vers le sud. Par-dessous, glissez une entretoise derrière chaque trou.",
-     "Mettez d’abord une vis avec ses deux rondelles à travers l’équerre et l’entretoise : elle doit dépasser de 4,5 à 5,5 mm. Plus : ajoutez une rondelle PL-K27 sous chaque tête. Moins : retirez-en une. Puis chaque vis, avec ses petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.",
+     "Tirez le moteur vers le sud. Par-dessous, glissez cinq petites rondelles derrière chaque trou : un peu de graisse les tient ensemble. Comparez d’abord les deux piles : même hauteur au doigt, sinon échangez des rondelles.",
+     "Mettez d’abord une vis avec ses deux rondelles à travers l’équerre et la pile : elle doit dépasser de 4,5 à 5,5 mm. Plus : ajoutez une rondelle PL-K27 sous chaque tête. Moins : retirez-en une. Puis chaque vis, avec ses deux rondelles, à travers l’équerre et la pile, dans l’étrier.",
      "Un tour complet de la molette, à la main : la courroie reste tendue, sans point dur."
     ]
    },
@@ -1787,8 +1795,8 @@
     "paint pen"
    ],
    "check": {
-    "en": "Under a finger, the belt gives about 1 mm. Slack, or the wheel is hard to turn: change the stack of shims PL-K25 as the [buy page](buy.md#measure-the-bought-parts) says, the same on both sides. Paint line across both screws.",
-    "fr": "Sous le doigt, la courroie cède d’environ 1 mm. Courroie molle, ou molette dure à tourner : changez l’empilage de rondelles de réglage PL-K25 comme le dit la [page Acheter](buy.fr.md#mesurer-les-pièces-du-commerce), pareil des deux côtés. Trait de peinture sur les deux vis."
+    "en": "Under a finger, the belt gives about 1 mm. Slack, or the wheel is hard to turn: add or remove one washer in both stacks PL-K25 as the [buy page](buy.md#measure-the-bought-parts) says, the same on both sides. Paint line across both screws.",
+    "fr": "Sous le doigt, la courroie cède d’environ 1 mm. Courroie molle, ou molette dure à tourner : ajoutez ou retirez une rondelle dans les deux piles PL-K25 comme le dit la [page Acheter](buy.fr.md#mesurer-les-pièces-du-commerce), pareil des deux côtés. Trait de peinture sur les deux vis."
    },
    "warn": {
     "en": "Never forget the washers: the screws would hit the bottom of their holes.",
@@ -1905,7 +1913,7 @@
    "join": "azimuth motor",
    "new": [
     {
-     "name": "PL-K18 Spacer M4, 8 x 3, no 1",
+     "name": "PL-K18 Three washers M5 cheek 1",
      "qty": 1,
      "from": [
       -1,
@@ -1915,7 +1923,7 @@
      "item": "PL-K18"
     },
     {
-     "name": "PL-K18 Spacer M4, 8 x 3, no 2",
+     "name": "PL-K18 Three washers M5 cheek 2",
      "qty": 1,
      "from": [
       -1,
@@ -1925,7 +1933,7 @@
      "item": "PL-K18"
     },
     {
-     "name": "PL-K18 Spacer M4, 8 x 3, no 3",
+     "name": "PL-K18 Three washers M5 cheek 3",
      "qty": 1,
      "from": [
       -1,
@@ -1997,7 +2005,7 @@
      "apart": 60
     },
     {
-     "name": "PL-K32 Nut M3 azimuth crown",
+     "name": "PL-K32 Thin nut M3 azimuth crown",
      "qty": 1,
      "from": [
       -1,
@@ -2021,18 +2029,18 @@
    },
    "do": {
     "en": [
-     "Grease holds the three spacers on the cheek.",
+     "Three stacks of three small washers M5, of the same height to the touch: grease holds them on the cheek.",
      "Plate 30 mm too high, 6 mm too far south: lower it on a slant, notch over the azimuth screw. Three screws.",
      "Motor pushed north. The longer belt, 174 mm, on the wheel, then roll it over the edge of the pulley.",
      "Pull the motor south, 2.5 kg on the scale. Tighten its four screws.",
-     "Push the nut M3 into its pocket in the azimuth crown. Crown on the head of the azimuth screw, slanted edge outward. Its small screw presses on one flat of the head."
+     "Push the thin nut M3 into its pocket in the azimuth crown. Crown on the head of the azimuth screw, slanted edge outward. Its small screw presses on one flat of the head."
     ],
     "fr": [
-     "Un peu de graisse tient les trois entretoises sur la joue.",
+     "Trois piles de trois petites rondelles M5, de même hauteur au doigt : un peu de graisse les tient sur la joue.",
      "La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.",
      "Moteur poussé au nord. La courroie la plus longue, 174 mm, sur la molette, puis faites-la monter sur la poulie.",
      "Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis.",
-     "Enfoncez l’écrou M3 dans son logement de la couronne d’azimut. La couronne sur la tête de la vis d’azimut, bord en pente dehors. Sa petite vis appuie sur un pan de la tête."
+     "Enfoncez l’écrou bas M3 dans son logement de la couronne d’azimut. La couronne sur la tête de la vis d’azimut, bord en pente dehors. Sa petite vis appuie sur un pan de la tête."
     ]
    },
    "screws": [
@@ -2599,7 +2607,7 @@
    ],
    "tools": [
     "hex 5",
-    "hex 3",
+    "hex 2.5",
     "hex 2",
     "hex 4",
     "spanner 13",
@@ -2732,7 +2740,7 @@
      "apart": 62
     },
     {
-     "name": "PL-K30 Button screw M4 x 10 hood",
+     "name": "PL-K30 Low head screw M4 x 10 hood",
      "qty": 1,
      "item": "PL-K30",
      "from": [
@@ -2781,8 +2789,8 @@
      }
     },
     {
-     "en": "M4 × 10 button",
-     "fr": "M4 × 10 bombée",
+     "en": "M4 × 10 low head",
+     "fr": "M4 × 10 tête basse",
      "qty": 1,
      "turn": {
       "en": "snug, no threadlocker",
@@ -2792,7 +2800,7 @@
    ],
    "tools": [
     "hex 2",
-    "hex 2.5"
+    "Torx T20"
    ],
    "check": {
     "en": "Nothing rubs inside, from one end of both ranges to the other. The cable never gets tight.",
@@ -2836,10 +2844,6 @@
   "PL-P04": {
    "en": "Altitude crown, printed",
    "fr": "Couronne d’altitude, imprimée"
-  },
-  "PL-P05": {
-   "en": "Stop sleeve of the rod of 120 mm, printed",
-   "fr": "Douille de butée de la tige de 120 mm, imprimée"
   },
   "PL-P17": {
    "en": "Electronics cover, printed",
@@ -2930,8 +2934,8 @@
    "fr": "Écrou cylindrique M8 (taraudage en travers), scié, avec un méplat"
   },
   "PL-H28": {
-   "en": "Socket screw M4 × 16, clamp",
-   "fr": "Vis CHC M4 × 16, de serrage"
+   "en": "Button screw M4 × 16, clamp",
+   "fr": "Vis bombée M4 × 16, serrage"
   },
   "PL-H30": {
    "en": "Thrust ball bearing F8-16M",
@@ -2982,8 +2986,8 @@
    "fr": "Vis à tête bombée M3 × 6"
   },
   "PL-H48": {
-   "en": "Button screw M4 × 10",
-   "fr": "Vis à tête bombée M4 × 10"
+   "en": "Low head screw M4 × 10, Torx T20",
+   "fr": "Vis à tête basse M4 × 10, Torx T20"
   },
   "PL-K01": {
    "en": "Motor NEMA 17",
@@ -3002,8 +3006,8 @@
    "fr": "Vis à tête bombée M3 × 8"
   },
   "PL-K18": {
-   "en": "Spacer M4, 3 mm: three shims",
-   "fr": "Entretoise M4, 3 mm : trois rondelles de réglage"
+   "en": "Small washers M5, 9 × 1: a stack of three",
+   "fr": "Petites rondelles M5, 9 × 1 : une pile de trois"
   },
   "PL-K19": {
    "en": "Button screw M4 × 16",
@@ -3018,8 +3022,8 @@
    "fr": "Vis à tête bombée M5 × 16"
   },
   "PL-K25": {
-   "en": "Spacer M5, 5 mm: five shims",
-   "fr": "Entretoise M5, 5 mm : cinq rondelles de réglage"
+   "en": "Small washers M5, 9 × 1: a stack of five",
+   "fr": "Petites rondelles M5, 9 × 1 : une pile de cinq"
   },
   "PL-K26": {
    "en": "Button screw M3 × 6",
@@ -3046,16 +3050,16 @@
    "fr": "Vis à tête bombée M3 × 6"
   },
   "PL-E11": {
-   "en": "Nut M3",
-   "fr": "Écrou M3"
+   "en": "Thin nut M3",
+   "fr": "Écrou bas M3"
   },
   "green plug": {
    "en": "Green 12 V plug of the board",
    "fr": "Connecteur vert 12 V de la carte"
   },
   "screw 3 x 6": {
-   "en": "Self-tapping screw 3 × 6",
-   "fr": "Vis autotaraudeuse 3 × 6"
+   "en": "Button screw M3 × 6",
+   "fr": "Vis bombée M3 × 6"
   },
   "mount cable": {
    "en": "Cable of the mount, 4 wires",
@@ -3098,16 +3102,12 @@
    "fr": "Vis à tête bombée M3 × 8"
   },
   "PL-K30": {
-   "en": "Button screw M4 × 10",
-   "fr": "Vis à tête bombée M4 × 10"
+   "en": "Low head screw M4 × 10, Torx T20",
+   "fr": "Vis à tête basse M4 × 10, Torx T20"
   },
   "PL-K31": {
    "en": "Cable tie, 2.5 mm wide",
    "fr": "Collier de câblage, 2,5 mm de large"
-  },
-  "PL-P16": {
-   "en": "Stop sleeve of the rod of 113 mm, printed",
-   "fr": "Douille de butée de la tige de 113 mm, imprimée"
   },
   "PL-P20": {
    "en": "Azimuth crown, printed",
@@ -3118,8 +3118,8 @@
    "fr": "Réglette de latitude, imprimée"
   },
   "PL-K32": {
-   "en": "Nut M3",
-   "fr": "Écrou M3"
+   "en": "Thin nut M3",
+   "fr": "Écrou bas M3"
   },
   "PL-K33": {
    "en": "Closed GT2 belt, 174 mm",

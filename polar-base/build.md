@@ -19,18 +19,18 @@
 | 5. **Threaded rod** | Screw a nut on, saw to the length of your latitude, file both ends, unscrew the nut: it cleans the thread |
 | 6. **For the motors: two threads M5 in the yoke** | Thick side down, south face toward you: both to the right of the middle, at 8.3 and 28.3 mm, 2.9 mm below the line of the two cone seats. Mark through the holes of the real bracket. Drill 4.2 mm, 6.5 mm deep at full diameter: **set the stop 7.8 mm from the point of the drill, never more.** The right hand one passes very near the cone seat. Finish with a bottoming tap |
 
-| Your latitude | Rod | Stop sleeve |
+| Your latitude | Rod | Stop under the bar |
 |---|---|---|
-| **36.1 to 52.6°**, all of France | **113 mm** (named 104) | PL-P16, with one washer PL-H11 above it |
+| **36.1 to 52.5°**, all of France | **113 mm** (named 104) | one washer PL-H11, two nuts PL-H10: 11.2 mm |
 | 46.4 to 60.5° | 100 mm (named 91) | no |
-| 30.5 to 47.8° | 120 mm (named 111) | PL-P05, with one washer PL-H11 above it |
+| 30.5 to 47.8° | 120 mm (named 111) | two washers PL-H11, three nuts PL-H10: 17.4 mm |
 
 Never longer than this. Two rods fit your latitude? Take the first one of the table. The pictures show 48° and the rod of 113 mm.
 
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque screwdriver 0.5 to 3 N·m, torque wrench 4 to 12 N·m, luggage scale, paint pen. Vice with soft jaws, tap wrench, cutting oil, glass plate, feeler gauges 0.1 and 0.3 mm. For the motors: 12 V supply, 3 A fuse, drill press or drill stand with a depth stop, heat-shrink, a computer, soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, Torx T20, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque screwdriver 0.5 to 3 N·m, torque wrench 4 to 12 N·m, luggage scale, paint pen. Vice with soft jaws, tap wrench, cutting oil, glass plate, feeler gauges 0.1 and 0.3 mm. For the motors: 12 V supply, 3 A fuse, drill press or drill stand with a depth stop, heat-shrink, a computer, soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 
@@ -47,7 +47,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 | **1** | Azimuth plate | PL-B02 | 1 |
 | **2** | Cheek | PL-B03 | 2 |
 | **3** | Bush 10 × 12 × 10 | PL-H46 | 2 |
-| **4** | Socket screw M4 × 16, clamp | PL-H28 | 2 |
+| **4** | Button screw M4 × 16, clamp | PL-H28 | 2 |
 | **5** | Low head screw M6 × 12 | PL-H06 | 6 |
 
 1. Cheeks on the plate, long legs to the south. Six screws from below, by hand.
@@ -57,7 +57,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 
 *Screws: 6 × M6 × 12 low head, 10.9: 8 N·m, medium threadlocker.*
 
-*Tools: hex key 4 mm, hex key 3 mm, hex key 5 mm, torque wrench.*
+*Tools: hex key 4 mm, hex key 2.5 mm, hex key 5 mm, torque wrench.*
 
 **Check:** The shoulders of the pivot screws touch the tilt plate. 1 mm stays free under their heads.
 
@@ -153,7 +153,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 | **3** | PTFE sheet, cut by hand | PL-H13 | 1 |
 | **4** | Washer M3, 7 × 0.5 | PL-H42 | 3 |
 | **5** | Button screw M3 × 6 | PL-H47 | 3 |
-| **6** | Socket screw M4 × 16, clamp | PL-H28 | 1 |
+| **6** | Button screw M4 × 16, clamp | PL-H28 | 1 |
 
 1. Bush in the hole of the tongue. PTFE sheet on the plate, dry, without glue.
 2. Lower the unit straight: barrel nut into its bush, bearing over the boss, down to the ledge.
@@ -161,9 +161,9 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 4. Close the clamp screw of the tongue slowly, until pushing and pulling the south end gives no click.
 5. **D. Put the clip on its feet** ([picture of step 3](#3-the-azimuth-screw-its-wheel-and-its-counter-nut)): its two upright set screws, down until each one touches the plate, no more.
 
-*Screws: 3 × M3 × 6 button: 0.8 N·m, medium threadlocker; 1 × M4 × 16 socket, clamp: ~0.5 N·m, medium threadlocker; 2 × M3 × 5 set screw, D: by feel, no threadlocker.*
+*Screws: 3 × M3 × 6 button: 0.8 N·m, medium threadlocker; 1 × M4 × 16 button, clamp: ~0.5 N·m, medium threadlocker; 2 × M3 × 5 set screw, D: by feel, no threadlocker.*
 
-*Tools: hex key 1.5 mm, hex key 2 mm, hex key 3 mm, torque screwdriver.*
+*Tools: hex key 1.5 mm, hex key 2 mm, hex key 2.5 mm, torque screwdriver.*
 
 **Check:** The wheel still turns easily. The clip does not rock when the wheel turns back: if it does, one foot does not touch, D again. The barrel nut does not stick out below the plate.
 
@@ -211,19 +211,18 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 | **2** | Threaded rod M6 | PL-H14 | 1 |
 | **3** | Washer M6, 12 × 1.2 | PL-H11 | 2 |
 | **4** | Self-locking nut M6 | PL-H16 | 1 |
-| **5** | Nut M6 | PL-H10 | 1 |
-| **6** | Stop sleeve of the rod of 113 mm, printed | PL-P16 | 1 |
+| **5** | Nut M6 | PL-H10 | 3 |
 
 1. Threadlocker in the bar. Screw the rod through until 9.0 mm stand above it. The two small threads M3 of the bar will face south.
-2. One nut from below, tight against the bar. Two spare nuts, locked together, hold the rod. No torque wrench goes over the rod: pull the spanner with the luggage scale, 10 cm from the nut, at a right angle. 4 kg is 4 N·m.
+2. One nut from below, tight against the bar. The two nuts of the stop, locked together further down, hold the rod. No torque wrench goes over the rod: pull the spanner with the luggage scale, 10 cm from the nut, at a right angle. 4 kg is 4 N·m.
 3. On top: washer and self-locking nut. HEMY v2.0 with the Power kit, above 55° of latitude: read [this](#checks-before-the-telescope) first.
-4. Under the lower nut: a washer, then the stop sleeve, PL-P16 for this rod. Rod of 120 mm: PL-P05. Rod of 100 mm: neither.
+4. **The stop,** under this nut, with threadlocker. Rod of 113 mm: a washer, a nut, a nut. Rod of 120 mm: a washer, a nut, a washer, a nut, a nut. Rod of 100 mm: no stop. Each nut is tightened against the one above it.
 
-*Screws: 1 × M6 nut, under the bar: 4 N·m, medium threadlocker; 1 × M6 self-locking nut, on top: 4 N·m, medium threadlocker.*
+*Screws: 1 × M6 nut, under the bar: 4 N·m, medium threadlocker; 1 × M6 self-locking nut, on top: 4 N·m, medium threadlocker; 2 × M6 nuts of the stop: 4 N·m, medium threadlocker.*
 
 *Tools: two spanners 10 mm, caliper, luggage scale, paint pen.*
 
-**Check:** 9.0 mm, measured again. 1 to 2 mm of rod show above the top nut.
+**Check:** 9.0 mm, measured again. 1 to 2 mm of rod show above the top nut. The stop, from its washer to the lower face of its last nut: 11.2 mm, or 17.4 mm on the rod of 120 mm, 0.5 more or less.
 
 > [!WARNING]
 > The telescope hangs on this rod. Never more than 4 N·m. One paint line across rod, nuts and bar.
@@ -265,7 +264,7 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Altitude crown, printed | PL-P04 | 1 |
-| **2** | Button screw M4 × 10 | PL-H48 | 2 |
+| **2** | Low head screw M4 × 10, Torx T20 | PL-H48 | 2 |
 
 **What it is for.** Every thread has a little play: when you turn back, the wheel first turns for nothing. Here three springs keep pushing the thin nut down, and with it the rod and the wheel. The thread always presses on the same side: no play is left.
 
@@ -282,9 +281,9 @@ Do the small jobs at home first. North is the side of the pole. Clean and dry ev
 5. **C. Half a turn more,** the same way. The two lines are now opposite each other. It gets firm under the fingers: this is right.
 6. **Lock it.** The two holes of the crown must face the two threads of the hub. If they do not, take the crown out and put it back on the two flats of the nut where its holes come closest. Then turn it by the little that is missing, forward or back. Two screws, lightly.
 
-*Screws: 2 × M4 × 10 button: lightly, no threadlocker.*
+*Screws: 2 × M4 × 10 low head: lightly, no threadlocker.*
 
-*Tools: hex key 2.5 mm, paint pen.*
+*Tools: Torx T20, paint pen.*
 
 **Check:** Half a turn is 3 flats of the nut. Between 2½ and 3½ flats after the contact, it is right. The wheel turns on the rod without a hard spot, and does not move up and down.
 
@@ -330,19 +329,19 @@ By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step 
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Electronics drawer, printed | PL-P18 | 1 |
-| **2** | Nut M3 | PL-E11 | 1 |
+| **2** | Thin nut M3 | PL-E11 | 1 |
 | **3** | Main switch | PL-E02 | 1 |
 | **4** | Board FYSETC ERB V2.0 | PL-E01 | 1 |
-| **5** | Self-tapping screw 3 × 6 |  | 3 |
+| **5** | Button screw M3 × 6 |  | 3 |
 
 1. Try the empty drawer in its cover: it must slide by hand. Too tight? Sand its two long sides.
-2. Nut into its slot, in the west side of the drawer, from above.
+2. Thin nut into its slot, in the west side of the drawer, from above.
 3. Solder two wires of 10 cm, from the rest of the 4-wire cable or of your 12 V lead, to the main switch, heat-shrink on its terminals. Then into its hole, from inside.
-4. Board in, its USB-C socket toward the wall with the holes. Three self-tapping screws.
+4. Board in, its USB-C socket toward the wall with the holes. Three M3 × 6, the screws of the motors: they cut their thread in the plastic.
 
-*Screws: 3 × 3 × 6 self-tapping, for plastic: by hand, stop when it holds; never longer than 6 mm.*
+*Screws: 3 × M3 × 6 button, in the plastic: by hand, stop when it holds; never longer than 6 mm.*
 
-*Tools: soldering iron, screwdriver.*
+*Tools: soldering iron, hex key 2 mm.*
 
 **Check:** Through the opening in the wall you see the USB-C socket, right in the middle.
 
@@ -408,20 +407,20 @@ The motors come a little lower than the tripod plate: work with the south side o
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | Altitude motor (already assembled) | | 1 |
-| **1** | Spacer M5, 5 mm: five shims | PL-K25 | 2 |
+| **1** | Small washers M5, 9 × 1: a stack of five | PL-K25 | 2 |
 | **2** | Small washer M5, 9 × 1 | PL-K27 | 4 |
 | **3** | Button screw M5 × 16 | PL-K22 | 2 |
 
 1. Bring the motor up from below, bracket against the yoke, pulley inside the belt.
-2. Pull the motor to the south. From below, slide one spacer behind each hole.
-3. First put a screw with its two washers through bracket and spacer: 4.5 to 5.5 mm must stand out. More: add a washer PL-K27 under each head. Less: remove one. Then each screw, with its small washers, through bracket and spacer, into the yoke.
+2. Pull the motor to the south. From below, slide five small washers behind each hole: grease holds them together. Compare the two stacks first: the same height to the touch, else swap washers.
+3. First put a screw with its two washers through bracket and stack: 4.5 to 5.5 mm must stand out. More: add a washer PL-K27 under each head. Less: remove one. Then each screw, with its two washers, through bracket and stack, into the yoke.
 4. One full turn of the altitude wheel by hand: the belt stays tight, the wheel does not get hard.
 
 *Screws: 2 × M5 × 16 button: 3 N·m.*
 
 *Tools: hex key 3 mm, torque screwdriver, paint pen.*
 
-**Check:** Under a finger, the belt gives about 1 mm. Slack, or the wheel is hard to turn: change the stack of shims PL-K25 as the [buy page](buy.md#measure-the-bought-parts) says, the same on both sides. Paint line across both screws.
+**Check:** Under a finger, the belt gives about 1 mm. Slack, or the wheel is hard to turn: add or remove one washer in both stacks PL-K25 as the [buy page](buy.md#measure-the-bought-parts) says, the same on both sides. Paint line across both screws.
 
 > [!WARNING]
 > Never forget the washers: the screws would hit the bottom of their holes.
@@ -456,18 +455,18 @@ The motors come a little lower than the tripod plate: work with the south side o
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | Azimuth motor (already assembled) | | 1 |
-| **1** | Spacer M4, 3 mm: three shims | PL-K18 | 3 |
+| **1** | Small washers M5, 9 × 1: a stack of three | PL-K18 | 3 |
 | **2** | Button screw M4 × 16 | PL-K19 | 3 |
 | **3** | Closed GT2 belt, 174 mm | PL-K33 | 1 |
 | **4** | Azimuth crown, printed | PL-P20 | 1 |
 | **5** | Button screw M3 × 8 | PL-K29 | 1 |
-| **6** | Nut M3 | PL-K32 | 1 |
+| **6** | Thin nut M3 | PL-K32 | 1 |
 
-1. Grease holds the three spacers on the cheek.
+1. Three stacks of three small washers M5, of the same height to the touch: grease holds them on the cheek.
 2. Plate 30 mm too high, 6 mm too far south: lower it on a slant, notch over the azimuth screw. Three screws.
 3. Motor pushed north. The longer belt, 174 mm, on the wheel, then roll it over the edge of the pulley.
 4. Pull the motor south, 2.5 kg on the scale. Tighten its four screws.
-5. Push the nut M3 into its pocket in the azimuth crown. Crown on the head of the azimuth screw, slanted edge outward. Its small screw presses on one flat of the head.
+5. Push the thin nut M3 into its pocket in the azimuth crown. Crown on the head of the azimuth screw, slanted edge outward. Its small screw presses on one flat of the head.
 
 *Screws: 3 × M4 × 16 button: 1.5 N·m; 4 × M3 × 8 button, of the motor: 0.6 N·m; 1 × M3 × 8 button, of the crown: lightly, no threadlocker.*
 
@@ -575,7 +574,7 @@ Do the [load test](#checks-before-the-telescope) before this chapter. After it, 
 
 *Screws: 2 × Shoulder screw 10 × 12, M8, 12.9: 8 N·m, medium threadlocker; 2 × M4 × 16 clamps of the cheeks: 0.8 N·m max; 2 × M8 × 20 cone point: 1.5 N·m; 2 × M8 thin nut: 6 N·m; 2 × M3 × 6 button, of the scale: lightly, no threadlocker.*
 
-*Tools: hex key 5 mm, hex key 3 mm, hex key 2 mm, hex key 4 mm, spanner 13 mm, torque screwdriver, torque wrench, luggage scale, paint pen.*
+*Tools: hex key 5 mm, hex key 2.5 mm, hex key 2 mm, hex key 4 mm, spanner 13 mm, torque screwdriver, torque wrench, luggage scale, paint pen.*
 
 **Check:** 1 mm free under both pivot heads. No play when you push and pull. The rod stands in the middle of its hole in the yoke.
 
@@ -618,7 +617,7 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 | **1** | Motor hood, printed | PL-P19 | 1 |
 | **2** | Cable tie, 2.5 mm wide | PL-K31 | 1 |
 | **3** | Button screw M3 × 8 | PL-K29 | 2 |
-| **4** | Button screw M4 × 10 | PL-K30 | 1 |
+| **4** | Low head screw M4 × 10, Torx T20 | PL-K30 | 1 |
 
 1. First thread the tie through the two slots of the east tongue, loop outside. Later, there is no room behind.
 2. Slide the hood on from the south. Push the end of the tongue out by a few millimetres: it must pass the nut of the cone screw.
@@ -626,9 +625,9 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 4. HEMY v2.1: close the tie on the mark of the mount cable, 128 mm from its round plug (step 11). The cable goes down along the east side.
 5. Mount on: RA with the direction buttons, slowly, over the whole range.
 
-*Screws: 2 × M3 × 8 button: snug, no threadlocker; 1 × M4 × 10 button: snug, no threadlocker.*
+*Screws: 2 × M3 × 8 button: snug, no threadlocker; 1 × M4 × 10 low head: snug, no threadlocker.*
 
-*Tools: hex key 2 mm, hex key 2.5 mm.*
+*Tools: hex key 2 mm, Torx T20.*
 
 **Check:** Nothing rubs inside, from one end of both ranges to the other. The cable never gets tight.
 

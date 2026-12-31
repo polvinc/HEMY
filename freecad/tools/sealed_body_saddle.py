@@ -17,7 +17,7 @@ CLAMP=23.1                                                       # bores of the 
 FRONT=47.0                                                       # front face of the metal, at -y. The drawer stands 3 in front of it: 50 in all, as before
 FOOT,WEB=9.3,1.2                                                 # underside of the foot of the tube, 0.8 over the end of the reducer (8.5); its thickness
 CAP,CT,CR=14.4,1.2,30.8                                          # underside of the cap, its thickness (it ends 0.4 under the seat), its radius
-TAB,HEAD=12.0,14.3                                               # top of the tabs of the tube, under the posts of the cap; top of the heads of the three M3x10
+TAB,HEAD=12.0,13.9                                               # top of the tabs of the tube, under the posts of the cap; under the button heads of the three M3x10, which end flush with the cap
 EDGE=-24.9                                                       # straight edge of the cap, toward the drawer: the lid covers it, like a roof tile
 WALL=-23.2                                                       # face of the wall of the lid, between the seat and the drawer, 0.7 from the foot of a Vixen bar
 FLAT=29.5                                                        # bottom of the bores of the clamps A10. The seat goes on under the clamps up to there: level up to 29.0, as on the saddle A09 of v2.0, then a chamfer of 0.5 (25.5 in the first state)
@@ -45,7 +45,7 @@ def selle():
     p.cut('bore for the end of the reducer',XY(h),rond(45.1),why='Goes through, same diameter as on v2.0')
     p.cut('pocket for the drawer and the cables',XY(h),rect(66.8,40,(0,-51.5),5)+rect(26,40,(0,-20)),h-f,why='One pocket at one depth, 27.2 deep. Corners of 5 and not 4: an end mill of 8 mm turns in them and does not stop there, open at the front: the drawer closes it. The water leaves over the front edge')
     p.trous('twelve M3x25 screws of the reducer',XY(t),Q12,d=3.4,why='54 mm circle. 6.0 of thread in the reducer, as with the M3x30 on 12.5 of metal')
-    p.trous('three M3 screws of the cable tube and of the cap',XY(t),TABS,filet='M3',h=5.5,filet_h=3.5,fond='Angled',why='Blind: 1.3 of metal left under the tip of the drill')
+    p.trous('three M3 screws of the cable tube and of the cap',XY(t),TABS,filet='M3',h=5.5,filet_h=4,fond='Angled',why='Blind: 1.3 of metal left under the tip of the drill. M3x10 button head: 3.6 of thread')
     p.trous('two M3 screws of the drawer',XY(f),[(-29.2,-41.5),(29.2,-41.5)],filet='M3',why='Through. They come out 50.7 from the axis, outside the V-ring')
     p.trous('four M5 screws of the stops',XY(v),[(-54,-15),(-54,15),(54,-15),(54,15)],filet='M5',why='Through')
     p.trous('safety cord',XY(h),[(54,-41)],d=4.2,why='Plain hole, with the drill of the M5 threads. Cord of 3 mm: through the hole and round the corner, to a ring of the telescope, in case both knobs come loose. 67.8 from the axis: outside the V-ring and its cover')
@@ -72,7 +72,7 @@ def tube_dec():
     p.pad('body of the foot, with the channel for the cables',XY(f+.05),rond(44.5)-way-rond(13),CAP-f-.05,why='The cap rests on it. Channel 3.9 high under the cap: the USB cable (3.5 mm at most) and the two 12 V wires (3.0) lie side by side')
     p.pad('three tabs',XY(CLAMPED+.05),[a-rond(45.8) for a in arm()],TAB-CLAMPED-.05,why='On the ledge of the round pocket, between the heads of the M3x25'); p.pad('roots of the three tabs',XY(f),[a-rond(43) for a in arm()],TAB-f); p.chanfrein('lower edge of the tabs',entre(plan('z',CLAMPED+.05),cyl(30.9)),.6,4,why='Clear of the corner that the end mill leaves at the bottom of the round pocket')
     p.conge('foot of the tube',entre(plan('z',f),cyl(8.2)),1.5,1,why='The tube would break there')
-    p.trous('three M3x10 countersunk screws: they hold the cap too',XY(TAB),TABS,d=3.4,why='The heads are in the cap')
+    p.trous('three screws M3x10: they hold the cap too',XY(TAB),TABS,d=3.4,why='The heads are in the cap')
     en=lambda q:q.BoundBox.ZMax<-51 and (plan('y',.95)(q) or plan('y',-.95)(q) or plan('z',-51.6)(q)); wd='The DEC flag HM-02 fits on it, without opening the saddle again'
     fd=lambda z:entre(plan('z',-55),cyl(z)); dans=lambda q:not en(q) and not cyl(8.2)(q)
     p.conge('end of the tube, cable side',fd(7),1); p.cut('two notches for the DEC flag',XY(k-L+11),rect(24,w),k+1,why=wd); p.conge('notches, cable side',entre(en,dans),.3); p.conge('notches, outside',entre(cyl(8.2),lambda q:True,lambda m:m.z<-50),.19,why='0.19 and not 0.2 mm: FreeCAD refuses a fillet that takes up the whole width of the edge')
@@ -83,8 +83,8 @@ def capot():
     p=Piece('SB-23','Sintered PA12 (SLS), with the cable tube, or printed ASA'); top=CAP+CT
     p.pad('disc',XY(CAP),rond(2*CR)&rect(80,60,(0,EDGE+30)),CT,why='0.45 clear of the pocket all round, so that water goes under it and leaves by the drawer pocket')
     p.pad('three posts',XY(TAB),[rect(14,9.8,(29.5,0))&rond(2*CR),rect(14,9.8,(-29.5,0))&rond(2*CR),rect(9.8,14,(0,29.5))&rond(2*CR)],CAP-TAB,why='On the tabs of the cable tube')
-    p.cut('open slots over the three screw heads',XY(top),[rect(14,7.4,(30.6,0)),rect(14,7.4,(-30.6,0)),rect(7.4,14,(0,30.6))],top-HEAD,why='Open at the edge: no cup')
-    p.trous('three M3x10 countersunk screws',XY(HEAD),TABS,d=3.4,fraise=6.4,why='They hold the cap and the cable tube together on the saddle, hex key 2'); livre(p,'SB-23')
+    p.cut('open slots over the three screw heads',XY(top),[rect(14,7.4,(30.6,0)),rect(14,7.4,(-30.6,0)),rect(7.4,14,(0,30.6))],top-HEAD,why='Open at the edge: no cup. 1.9 of plastic under the heads')
+    p.trous('three screws M3x10, button head',XY(HEAD),TABS,d=3.4,why='They hold the cap and the cable tube together on the saddle, hex key 2'); livre(p,'SB-23')
 
 def tiroir():
     p=Piece('SB-21','Printed PETG, ASA or PA12 · goes in the saddle from the top, the connectors can be changed without removing the saddle'); F=XZ(50); g=2.9; W=72.4; H=23.1; c=3.0
@@ -118,6 +118,7 @@ def couvercle():
     p.pad('slope under the tongue',YZ(),poly([(-25.9,17.5),(-25.9,22),(-30.4,22)]),25.2,both=True,why='45 degrees: the lid can be printed on its front plate without support. Clear of the cable tie and of the nuts')
     p.pad('two feet',XY(20.6),rep(rect(8,9.0,(0,-42.5)),[(-29.1,0),(29.1,0)]),5,why='On the columns of the drawer'); p.trous('two M3x25 screws',XY(H),[(-29.2,-41.5),(29.2,-41.5)],d=3.4,lamage=5.9,prof_lamage=H-seat,why='They go through the lid and the drawer, into the saddle. The tip stops 0.2 before the back')
     p.cut('open slots behind the two screw heads',XY(H),rep(rect(5.9,5,(0,-39)),[(-29.2,0),(29.2,0)]),H-seat,why='Open at the back: no cup')
+    p.cut('two hollows over the tips of the M2x10 screws',XY(21.6),rep(rond(5),[(-4,-33),(10,-33)]),1.3,up=True,why='The two boards are held by the M2x10 of the brake: their tips stand 0.6 higher than the underside of the lid. 1.2 of plastic is left')
     w='Balancing ruler: the position of the tube can be found again from one night to the next'
     p.cut('ruler, short lines',XY(H),rep(rect(.6,3,(0,-48)),[(x,0) for x in(-25,-15,-5,5,15,25)]),.4,why=w); p.cut('ruler, long lines',XY(H),rep(rect(.8,5.5,(0,-46.75)),[(x,0) for x in(-20,-10,0,10,20)]),.4,why=w); p.cut('ruler, zero mark',XY(H),poly([(-1.8,-39.6),(1.8,-39.6),(0,-41.4)]),.4,why=w); livre(p,'SB-22')
 

@@ -88,8 +88,8 @@ For KStars and for a serial terminal, these are `$BASE=rod,104` and `$BASE=gap,1
 | Rod | Stops, calculated | Altitude motor | Azimuth motor |
 |---|---|---|---|
 | 91 | 45.5 and 61.1° | **no**: take it off the base | yes |
-| 104, with the sleeve PL-P16: 13.4 mm with its washer | 35.3 and 51.2° | 36.1 to 50.9° | from 40° |
-| 111, with the sleeve PL-P05: 17.5 mm with its washer | 29.6 and 48.1° | 30.5 to 47.8° | from 40° |
+| 104, counted with a stop of 13.4 mm, the former sleeve | 35.3 and 51.2° | 36.1 to 50.9° | from 40° |
+| 111, counted with a stop of 17.5 mm, the former sleeve | 29.6 and 48.1° | 30.5 to 47.8° | from 40° |
 
 - **Below 40°, the azimuth motor stands in the way of the saddle knobs.** The firmware only refuses to turn it. It does not know if the motor is still on the base: if you drive the altitude below 40°, take the azimuth motor off before the mount turns.
 - **When one axis is for the hand,** ask for the other one alone: the arrows of the page, or an adjustment by hand in KStars with 0 for the first. The automatic correction of KStars asks for both axes in one order: it is refused, and nothing moves. `Controller aligns` of N.I.N.A. moves the free axis once or twice at most, then stops with the reason: it corrects nothing.
@@ -149,7 +149,7 @@ pio pkg install -e hemy_light_e4_v13
 
 It runs the 225 tests of OAPA, the tests of our rules, a comparison with the [3D model](../cad/params.py), and the **whole firmware on a simulated board**: motors, dead zone, drivers, power cuts, network. The builds `_link` pass the same tests, and some of their own. [`check_geometry.py`](tests/check_geometry.py) calculates the base a second time from numbers of its own, and compares them with the 3D model.
 
-**The comparison with the 3D model was valid for the former shape:** `check_geometry.py` now stops with an error, and `run_tests.sh` with it. For the program of the ERB: rod 104, 36.1 to 52.6°, sleeve of 11.0 mm. The limit at 40° and the rule for the rod 91 are to be checked again.
+**The comparison with the 3D model was valid for the former shape:** `check_geometry.py` now stops with an error, and `run_tests.sh` with it. For the program of the ERB: rod 104, 36.1 to 52.5°, stop of 11.2 mm. Rod 111: 30.5 to 47.8°, stop of 17.4 mm. The limit at 40° and the rule for the rod 91 are to be checked again.
 
 With KStars installed, this one adds its real driver. It does not touch your settings:
 

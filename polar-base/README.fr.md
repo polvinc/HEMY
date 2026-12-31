@@ -55,7 +55,7 @@ Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les
 
 | | |
 |---|---|
-| Latitude | 30,5 à 60,5°. Une tige filetée fait 36,1 à 52,6°, toute la France ; deux autres, sciées dans la même barre, font le reste |
+| Latitude | 30,5 à 60,5°. Une tige filetée fait 36,1 à 52,5°, toute la France ; deux autres, sciées dans la même barre, font le reste |
 | Azimut | ± 6° |
 | Un tour de molette | altitude 44 à 49 minutes d'arc, azimut 99 |
 | Un pas entier de moteur | altitude 3,6 secondes d'arc, azimut 7,9 |

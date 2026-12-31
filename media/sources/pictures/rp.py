@@ -79,7 +79,7 @@ def exploded():
         elif re.search('PL-B06|bar|PL-H16 Lock|on top of the bar|Disc springs altitude',n): z_=110; y=-10
         elif re.search('PL-B05',n): y=-35
         elif re.search('PL-K01 Alt|PL-K02 .*alt|PL-K21|PL-K26|PL-K22|PL-K25|PL-K27',n): y=-150; x=25
-        elif re.search('PL-K03 .*alt|PL-H37|PL-H48|PL-P16|PL-P04|PL-H21|AXK0619|PL-H14|PL-H16|PL-H10',n): y=-35; z_=45
+        elif re.search('PL-K03 .*alt|PL-H37|PL-H48|PL-H11 .*stop|PL-P04|PL-H21|AXK0619|PL-H14|PL-H16|PL-H10',n): y=-35; z_=45
         elif re.search('PL-B07|PL-K18|PL-K19',n): x=-105; y=-60
         elif re.search('PL-K01 Az|PL-K07',n): x=-60; y=-95
         elif re.search('PL-P22|counter nut',n): x=-165; y=-40

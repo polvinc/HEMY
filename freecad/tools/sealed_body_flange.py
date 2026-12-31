@@ -14,7 +14,7 @@ if _done is None: del os.environ['KIT_DONE']
 OUT=os.environ.get('SB_OUT') or os.environ.get('OUT')
 # ---- the flange
 E,FLAT,GROW=22.0,24.6,55.5                                             # thickness, as PW-01; flat side of the foot: 2 of metal beside the recess, which is inside the sealed volume; largest radius of the ring SB-30: the knobs of the saddle come down beside it from 58 on
-REC,CENTRING,SEAT_M3=11.5,45.1,12.8                                     # recess, centring and metal under the heads of the M3x30: as PW-01
+REC,CENTRING,SEAT_M3=11.5,45.1,7.8                                      # recess, centring: as PW-01. Metal under the heads of the M3x25: 5 less than PW-01 with its M3x30, so the thread in the reducer is the same, 17.2 from the face. One length for the flange and the saddle
 COL,SEAT,LOW,ROOF=64.6,79.0,5.8,5.0             # bore 0.3 clear of the output ring 64.0; seat of the V-ring (78 to 83 allowed); LOW: height of the collar, its edge 2.7 from the plate SB-01; ROOF: thickness of the metal disc and of the ring SB-30. The V-ring lies on the flat face of the disc, 8.5 from SB-01
 FIL,PUITS=14.0,12.6                                                     # bottom of the groove for the wires: 2.5 of metal under the recess of the reducer. Well: the soldered MR30 plug (11.9) passes
 VIS_GUIDE=[(0,-17.8),(8.9,15.4),(-17.11,4.91),(17.07,5.06),(-12.8,-12.36),(12.91,-12.25)]
@@ -25,7 +25,7 @@ U_=math.radians(117.0); DIR=(math.cos(U_),math.sin(U_)); LARGE=7.2      # direct
 DISC,STEP_D,STEP_H=43.5,41.5,2.0                                           # metal disc: radius; the ring SB-30 lies in a step of its upper edge, radius and depth. Shoulder of the V-ring in metal up to 83 across: its maker asks for 82
 RING,LIP_H,PLAY=51.5,1.9,.15                                            # printed ring SB-30: radius away from the housing: as wide as the cover SB-19, it hides the V-ring and the gap between them; thickness of its lip; play round the metal
 TIE=[(37.2,34.0),(31.7,41.2)]                                           # cable tie of 3.6 at most, its strap in a slot 2 deep: in the printed ring
-HOLD=[(46.0*math.cos(math.radians(a)),46.0*math.sin(math.radians(a))) for a in(-10,-62,-115)]      # three M3x5 with large washers 9 x 0.8 from below: each washer lies on the ring and 2.0 on the metal
+HOLD=[(46.0*math.cos(math.radians(a)),46.0*math.sin(math.radians(a))) for a in(-10,-62,-115)]      # three M3x6 with two washers 7 x 0.5 each, from below: they lie on the ring and 1.0 on the metal
 VIS=[(-14.5,50.6),(-47.0,23.8)]                                         # two M3x10 of the housing, in threads of the ring SB-30, outside the metal disc
 # ---- the inlet housing
 XF,YC,AXE,CADRE=4.0,38.4,11.2,2.5                                       # CADRE: the front of the housing stands so far in front of the inlet, round the plug. XT60: its front plane, its axis (y, z). The metal of the flange is 0.15 above its flange
@@ -74,13 +74,13 @@ def bride():
     p.cut('bore of the collar',XY(-LOW),rond(b),LOW,up=True,why='Over the output ring. Its bottom is the face that carries the mount')
     p.cut('step for the ring SB-30',XY(),rond(2*DISC+4)-rond(2*STEP_D),STEP_H,up=True,why='The lip of the printed ring lies in it, 0.1 lower than the face. 3 of metal stays, held between the ring and the housing SB-13')
     p.cut('recess for the reducer',XY(),rond(c),rec,up=True,why='As PW-01: 1 mm between the hollow shaft that turns and the plate of the cable tube')
-    p.trous('six M3 of the cable tube',XY(rec),ici(VIS_GUIDE),filet='M3',h=7,filet_h=5,fond='Angled',up=True,why='As PW-01: unequal spacing, only one position')
+    p.trous('six M3 of the cable tube',XY(rec),ici(VIS_GUIDE),filet='M3',h=8.5,filet_h=6.5,fond='Angled',up=True,why='Places of PW-01: unequal spacing, only one position. Countersunk M3x8, as the doors: 5.6 of thread')
     # from the foot side
     p.cut('groove for the wires',XY(e),M(RAINURE),e-FIL,why='7.2 wide: 1.25 of metal beside the thread of the nearby M5. One straight slot, open at the flat')
     p.cut('well of the wires',XY(e),rond(PUITS),e-REC,why='THE ONLY HOLE through the sealed part of the flange. The soldered MR30 plug (11.9) passes from below. Closed by the foot of the tube on a film of sealant, and by a plug of silicone round the wires')
     p.trous('eight M5 of the Vixen plate',XY(e),ici(PW_M5),filet='M5',h=8,filet_h=6.5,fond='Angled',why='Same places as PW-01, blind: 1.2 of metal stays, no water toward the reducer. Screws go in 6 at most: M5x12 with a washer of 1, or the M5x20 of the Polar Base')
     A=[(round(27*math.cos(math.radians(a)),6),round(27*math.sin(math.radians(a)),6)) for a in PW_M3]
-    p.trous('twelve M3x30 screws of the reducer',XY(e),ici(A),d=3.4,lamage=6.5,prof_lamage=e-SEAT_M3,why='The 12 screws of v2.0, at the same places')
+    p.trous('twelve M3x25 screws of the reducer',XY(e),ici(A),d=3.4,lamage=6.5,prof_lamage=e-SEAT_M3,why='At the places of v2.0. Same screw as the saddle SB-10. 1.2 of metal stays between these holes and the recess')
     p.trous('three M6 for a head or a wedge',XY(e),ici(PW_M6),filet='M6',h=10.5,filet_h=8.5,fond='Angled',why='As PW-01, on a 38 mm square')
     p.trous('M6 for the Polar Base',XY(e),ici(PW_M6_PL),filet='M6',h=7.8,filet_h=6.5,fond='Angled',why='As PW-01: rim screw PL-H35, which goes in 6')
     p.chanfrein('entry of the V-ring',lambda sh:[f'Edge{i}' for i,q in enumerate(sh.Edges,1) if not q.Degenerated and type(q.Curve).__name__=='Circle' and abs(q.Curve.Radius-SEAT/2)<1e-4 and abs(q.Curve.Center.z+LOW)<1e-4],.5,1)
@@ -90,7 +90,7 @@ def anneau():
     p=Piece('SB-30','Printed SLS PA12, black, flat side down. It carries no load: roof of the housing SB-13, and it hides the back of the V-ring')
     p.pad('ring',XY(),M(assiette())-rond(2*(DISC+PLAY)),ROOF,why='Flush with the metal disc on both faces, 1.0 below the cover SB-19')
     p.pad('lip',XY(STEP_H-LIP_H),rond(2*(DISC+PLAY)+2)-rond(2*(STEP_D+PLAY)),LIP_H,why='Lies in the step of the metal disc: the ring cannot fall')
-    p.trous('five M3: two M3x10 of the housing, three M3x5 with large washers',XY(ROOF),ici(VIS+HOLD),filet='M3',why='Holes of 2.5, tapped by hand in the nylon. The screws of SB-13 press the ring and the housing together on both sides of the metal disc. The washers of 9 lie on the ring and 2.0 on the metal: the ring cannot rise. No screw comes higher than the face')
+    p.trous('five M3: two M3x10 of the housing, three M3x6 with two washers each',XY(ROOF),ici(VIS+HOLD),filet='M3',why='Holes of 2.5: the screws cut their own thread in the nylon. The screws of SB-13 press the ring and the housing together on both sides of the metal disc. The washers of 7 lie on the ring and 1.0 on the metal: the ring cannot rise. No screw comes higher than the face')
     p.trous('cable tie',XY(ROOF),ici(TIE),d=4.2,why='The tie takes the pull of the supply cable, not the inlet'); p.cut('slot for the strap of the tie',XY(),M(fente(*TIE,4.2)),2,up=True,why='The strap lies in it, under the cover SB-19 that turns above')
     livre(p,'SB-30',1.01)
 
@@ -148,6 +148,6 @@ def bought():
     add('SB Fuse holder MINI',Part.makeBox(16,7.37,6.73,V(-8,0,-3.365)).fuse([Part.makeBox(1,2.79,.6,V(x-.5,7.37,y-.3)) for x in(-4.95,4.95) for y in(-1.7,1.7)]).removeSplitter(),'Keystone 3568, as on the fuse board. In the housing SB-13',(.16,.16,.17),p=hold)
     add('SB Fuse MINI 3 A',Part.makeBox(10.9,8.8,3.8,V(-5.45,-8.8,-1.9)),'Only for the Polar Base. It comes out away from the RA axis, toward +Y and -X, nothing to open',(.59,.24,.67),p=hold)
     add('SB Screw M3x10 button head',cy(1.5,0,10).fuse(cy(2.85,-1.65,0)).removeSplitter(),'2 pieces: housing SB-13 under the ring SB-30, 4 of thread in the nylon',(.7,.71,.73),pl=[App.Placement(V(x,y,-19.5),App.Rotation()) for x,y in VIS])
-    add('SB Screw M3x5 button head - flange ring',cy(1.5,0,5).fuse(cy(2.85,-1.65,0)).removeSplitter(),'A2. 3 pieces, from below, through the large washers into the ring SB-30: 4.2 of thread in the nylon, the tip stops 0.8 under its face',(.7,.71,.73),pl=[App.Placement(V(x,y,-8.5-ROOF-.8),App.Rotation()) for x,y in HOLD])
-    add('SB Washer 9 x 0.8',cy(4.5,0,.8).cut(cy(1.6,-1,2)),'A2, 3.2 x 9 x 0.8, DIN 9021. 3 pieces, under the ring SB-30 and 2.0 over the edge of the metal disc of SB-11: the ring cannot rise',(.75,.76,.78),pl=[App.Placement(V(x,y,-8.5-ROOF-.8),App.Rotation()) for x,y in HOLD]); return L
+    add('SB Screw M3x6 button head - flange ring',cy(1.5,0,6).fuse(cy(2.85,-1.65,0)).removeSplitter(),'A2. 3 pieces, from below, through two washers each into the ring SB-30: 5 of thread in the nylon, the tip stops flush with its face, 1.0 below the cover SB-19',(.7,.71,.73),pl=[App.Placement(V(x,y,-8.5-ROOF-1.0),App.Rotation()) for x,y in HOLD])
+    add('SB Washer M3 - flange ring',cy(3.5,0,.5).cut(cy(1.6,-1,2)),'A2, 3.2 x 7 x 0.5, DIN 125 A. 6 pieces, two by two, under the ring SB-30 and 1.0 over the edge of the metal disc of SB-11: the ring cannot rise',(.75,.76,.78),pl=[App.Placement(V(x,y,-8.5-ROOF-k),App.Rotation()) for x,y in HOLD for k in(.5,1.0)]); return L
 lance([bride,anneau,logement])

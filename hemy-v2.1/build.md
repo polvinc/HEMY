@@ -31,8 +31,8 @@
 | Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.5 to 4 N·m |
 | Measure | caliper of 200 mm, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
 | Wires | soldering iron, crimping tool for JST contacts, hot air, bench supply with a current limit |
-| Hands | tweezers, pliers, M3 tap, fine file, metal saw, lamp, paint pen, toothpick; a strap wrench for the counterweight |
-| Consumables | medium threadlocker, glue Loctite 401 (cyanoacrylate: one tiny drop on the outside of the nut, with a toothpick), sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, aluminium tape, white and yellow tape, cable ties |
+| Hands | tweezers, pliers, fine file, metal saw, lamp, paint pen, toothpick; a strap wrench for the counterweight |
+| Consumables | medium threadlocker, sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, aluminium tape, white and yellow tape, cable ties |
 
 "By hand" in a step: no torque was calculated for this screw. Tighten it as for a small aluminium part, without force. **No threadlocker on plastic:** it can crack it.
 
@@ -72,18 +72,15 @@
 |---|---|---|---|
 | **1** | RA plate | SB-01 | 1 |
 | **2** | Button head screw M3x30 | S14 | 7 |
-| **3** | Washer M3 | S02 | 7 |
-| **4** | Thin nut M3 | S10 | 7 |
-| **5** | Screw M6x8 with its sealing washer, closes a drain hole |  | 2 |
+| **3** | Thin nut M3 | S10 | 7 |
 
-1. Close the two drain holes from outside: an M6x8 in each, on its sealing washer.
-2. Wipe the seat of the plate. Push the reducer in by hand: the seat centres it, and it must not rock. Its four body screws (pulley side) as in the picture.
-3. Seven M3x30 from outside, washer and nut inside. The three tapped holes stay empty.
-4. Only then, take two body screws out: beside the middle rear hole, and on the side -Y.
+1. Wipe the seat of the plate. Push the reducer in by hand: the seat centres it, and it must not rock. Its four body screws (pulley side) as in the picture.
+2. Seven M3x30 from outside, nut inside, no washer. The three tapped holes stay empty.
+3. Only then, take two body screws out: beside the middle rear hole, and on the side -Y.
 
-*Screws: 7 × M3x30 button head: 0.6 N·m, sealant under the head; 2 × M6x8 button head: by hand, until the rubber of the washer is pressed.*
+*Screws: 7 × M3x30 button head: 0.6 N·m, sealant under the head.*
 
-*Tools: hex 2, hex 4, spanner 5.5.*
+*Tools: hex 2, spanner 5.5.*
 
 **Check:** The three empty holes: middle of the rear edge and the next two toward +Y. The motor support takes the place of the two body screws in step 7.
 
@@ -118,19 +115,18 @@
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Brake support, brake side | A07 | 1 |
-| **2** | Washer M2 | S01 | 3 |
-| **3** | Thin nut M2 | S09 | 3 |
-| **4** | Ball bearing 625ZZ | C05 | 1 |
-| **5** | Brake shaft Ø5x40 | C08 | 1 |
-| **6** | Washer M5 | S03 | 2 |
-| **7** | GT2 pulley 16 teeth | C01 | 1 |
+| **2** | Nut M2 | S09 | 3 |
+| **3** | Ball bearing 625ZZ | C05 | 1 |
+| **4** | Brake shaft Ø5x40 | C08 | 1 |
+| **5** | Washer M5, 9 x 1 | S03 | 2 |
+| **6** | GT2 pulley 16 teeth | C01 | 1 |
 
 1. Grind the flat of the shaft 0.5 mm deeper, for the square hub.
 2. Bearing in the support, shaft through it. Pulley between its two washers, teeth away from the brake.
 3. Hub on the long end, 1 mm from the support, set screw on the flat.
-4. Brake over the hub, wires at the corner without a spacer. M2 washers and nuts.
+4. Brake over the hub, wires at the corner without a spacer. Three M2 nuts, no washer.
 
-*Screws: 1 × set screw of the hub: medium threadlocker; 3 × M2 thin nut: by hand.*
+*Screws: 1 × set screw of the hub: medium threadlocker; 3 × M2 nut: by hand.*
 
 *Tools: file or grinder, caliper, spanner 4, hex 1.5.*
 
@@ -143,22 +139,22 @@
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Brake support, frame side | A07 | 1 |
-| **2** | Socket head screw M3x10 | S05 | 3 |
+| **2** | Button head screw M3x10 | S11 | 3 |
 | **3** | Spacer M3x19 | C12 | 3 |
 | **4** | Ball bearing 625ZZ | C05 | 1 |
-| **5** | Washer M3 | S02 | 2 |
-| **6** | Screw M3x35 cut to 32 |  | 2 |
+| **5** | Washer M3 | S02 | 4 |
+| **6** | Button head screw M3x35 | S15 | 2 |
 
 1. On the bench: three spacers on the support, screws from below. Bearing in its pocket.
 2. Try the brake unit on it: the shaft ends just inside the support and turns freely. Tighten the pulley on the flat.
-3. Set the support alone on the reducer. Two M3x35 cut to 32 mm, heads inside, go into the thread of SB-01.
-4. From outside, fill the small hollow over each of the two tips with sealant.
+3. Set the support alone on the reducer. Two M3x35, heads inside, two washers on each: they go into the threads of SB-01.
+4. From outside, put a ring of sealant round each of the two tips that stand out.
 
-*Screws: 3 × M3x10 socket head: by hand; 2 × set screw of the 16-tooth pulley, one on the flat: by hand, medium threadlocker; 2 × M3x35 cut to 32 mm: 0.8 N·m, medium threadlocker.*
+*Screws: 3 × M3x10 button head: by hand; 2 × set screw of the 16-tooth pulley, one on the flat: by hand, medium threadlocker; 2 × M3x35 button head, two washers: 0.8 N·m, medium threadlocker.*
 
-*Tools: hex 2.5, hex 2, hex 1.5, spanner 5.*
+*Tools: hex 2, hex 1.5, spanner 5.*
 
-**Check:** The tips stay 0.5 mm under the outside face of SB-01.
+**Check:** Each tip stands 2 mm out of the outside face of SB-01, 2.5 at most: the V-ring passes in front of it.
 
 ### 6. RA motor on its support, with its belt
 
@@ -172,21 +168,21 @@
 | **4** | Spacer M3x21 | C11 | 3 |
 | **5** | RA belt GT2 200 mm | C04 | 1 |
 | **6** | RA motor support | A08 | 1 |
-| **7** | Screw M3x35 cut to 32 |  | 1 |
-| **8** | Washer M3 | S02 | 1 |
-| **9** | Button head screw M3x12 | S12 | 3 |
+| **7** | Button head screw M3x35 | S15 | 1 |
+| **8** | Washer M3 | S02 | 2 |
+| **9** | Button head screw M3x10 | S11 | 3 |
 
 1. Pulley on the shaft, 2.5 mm from the motor, teeth toward the end of the shaft.
 2. Turn the motor: cable on the side of the round hole and the short slot.
 3. Three spacers: the corner at the large cut-out stays free. The belt leaves by it. Each spacer must touch the motor. If it stops before, shorten its thread to 4 mm, do not force it.
-4. Cut screw and washer in the short slot now, then the support.
+4. Put the M3x35 with its two washers in the short slot now, then the support.
 
-*Screws: 3 × M3x12 button head: by hand.*
+*Screws: 3 × M3x10 button head: by hand.*
 
 *Tools: hex 2, hex 1.5.*
 
 > [!WARNING]
-> Forget the cut screw or the belt, and the support comes off again.
+> Forget the M3x35 or the belt, and the support comes off again.
 
 ### 7. RA motor, belt and brake together
 
@@ -197,17 +193,17 @@
 | **+** | RA motor (already assembled) | | 1 |
 | **+** | Brake unit (already assembled) | | 1 |
 | **1** | Button head screw M3x16 | S13 | 2 |
-| **2** | Socket head screw M3x10 | S05 | 3 |
+| **2** | Button head screw M3x10 | S11 | 3 |
 
-1. Motor on the reducer, belt round the large pulley. Two M3x16, each on a washer S02 (not drawn), cut screw, not tight.
+1. Motor on the reducer, belt round the large pulley. Two M3x16, each on a washer S02 (not drawn), then the M3x35 of step 6, not tight.
 2. Belt round the brake pulley, brake closed on its spacers, three M3x10.
 3. Set the motor pulley to the height of the two others. Tighten it.
 4. Swing the motor outwards until the belt is straight. Tighten its screws. Two long ties, loose, round it.
-5. From outside, fill the small hollow over the tip of the cut screw with sealant.
+5. From outside, put a ring of sealant round the tip that stands out.
 
-*Screws: 2 × M3x16 button head, with washer: by hand; 3 × M3x10 socket head: by hand; 1 × cut M3x35 of step 6: 0.8 N·m, medium threadlocker; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
+*Screws: 2 × M3x16 button head, with washer: by hand; 3 × M3x10 button head: by hand; 1 × M3x35 of step 6: 0.8 N·m, medium threadlocker; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
 
-*Tools: hex 2, short arm, hex 2.5, hex 1.5, two ties 3.6 x 290.*
+*Tools: hex 2, short arm, hex 1.5, two ties 3.6 x 290.*
 
 **Check:** Hold the motor pulley and turn the large one: no tooth jumps. Nothing rubs over a full turn.
 
@@ -229,12 +225,11 @@
 | **3** | Set screw M3x3 | S07 | 3 |
 | **4** | DEC plate | SB-02 | 1 |
 | **5** | Button head screw M3x30 | S14 | 9 |
-| **6** | Washer M3 | S02 | 9 |
-| **7** | Thin nut M3 | S10 | 9 |
+| **6** | Thin nut M3 | S10 | 9 |
 
 1. Fit the pulley, count and measure, as in step 1.
 2. Wipe the seat of SB-02. Push the reducer in by hand: the seat centres it, and it must not rock. Its four body screws as in the picture.
-3. Nine M3x30 from outside, washer and nut inside. The tapped hole, middle of the top, stays empty.
+3. Nine M3x30 from outside, nut inside, no washer. The tapped hole, middle of the top, stays empty.
 4. Only then, take two body screws out: beside the empty hole, and on the side +Y.
 
 *Screws: 3 × M3x3 set screw, cone point: by hand, evenly; 9 × M3x30 button head: 0.6 N·m, sealant under the head.*
@@ -251,9 +246,9 @@
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | DEC motor support | A08 | 1 |
-| **2** | Button head screw M3x12 | S12 | 3 |
-| **3** | Washer M3 | S02 | 1 |
-| **4** | Screw M3x35 cut to 32 |  | 1 |
+| **2** | Button head screw M3x10 | S11 | 3 |
+| **3** | Washer M3 | S02 | 2 |
+| **4** | Button head screw M3x35 | S15 | 1 |
 | **5** | Button head screw M3x16 | S13 | 2 |
 | **6** | DEC belt GT2 166 mm | C03 | 1 |
 | **7** | DEC motor pulley 20 teeth | C02 | 1 |
@@ -261,13 +256,13 @@
 | **9** | DEC motor 17HM15-0904S | C07 | 1 |
 | **10** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
 
-1. Motor prepared as in step 6, cut screw included, 166 mm belt. Its cable leaves toward the RA motor.
-2. Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the cut screw into the plate: not tight.
+1. Motor prepared as in step 6, M3x35 included, 166 mm belt. Its cable leaves toward the RA motor.
+2. Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the M3x35 into the plate: not tight.
 3. Line up the pulleys, swing the motor outwards, tighten its three screws.
 4. Polyimide tape on the motor face, where the sensor comes.
-5. From outside, fill the small hollow over the tip of the cut screw with sealant.
+5. From outside, put a ring of sealant round the tip that stands out.
 
-*Screws: 3 × M3x12 button head: by hand; 2 × M3x16 button head, with washer: by hand; 1 × M3x35 cut to 32 mm: 0.8 N·m, medium threadlocker; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
+*Screws: 3 × M3x10 button head: by hand; 2 × M3x16 button head, with washer: by hand; 1 × M3x35 button head, two washers: 0.8 N·m, medium threadlocker; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
 
 *Tools: hex 2, short arm, hex 1.5.*
 
@@ -286,13 +281,13 @@
 | **5** | Screw M2x5 |  | 2 |
 | **6** | Lead of the DEC home sensor, cut to 120 |  | 1 |
 | **7** | Clamp bar, DEC | HM-05 | 1 |
-| **8** | Screw M2x10 |  | 2 |
+| **8** | Socket head screw M2x10 | S04 | 2 |
 
-1. Glue two M2 nuts in each bar HM-05, centred with an M2x10. Once dry, take the screws out.
+1. Two M2 nuts in each bar HM-05, held by a touch of neutral silicone round the nut, none in the thread. Centre them with an M2x10. The next day, take the screws out.
 2. Board on its bracket, gently. Plug in its lead, marked DEC, tape it flat to the arm.
 3. Bracket from the side away from the motor, onto the spacer beside the round hole. Bar down along the motor, then against it. Two M2x10.
 
-*Screws: 2 × M2x5: two fingers; 4 × M2 nut, glued in the bars HM-05 (two for RA, step 25): Loctite 401, one tiny drop on the outside of the nut, with a toothpick, none in the thread; 2 × M2x10, into the glued nuts: loose until step 25.*
+*Screws: 2 × M2x5: two fingers; 4 × M2 nut, in the bars HM-05 (two for RA, step 25): neutral silicone round the nut; 2 × M2x10, into these nuts: loose until step 25.*
 
 *Tools: hex 1.5, pliers.*
 
@@ -307,19 +302,19 @@
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Fuse board cradle | SB-17 | 1 |
-| **2** | Square nut M3 |  | 2 |
+| **2** | Thin nut M3 | S10 | 2 |
 | **3** | Fuse board (F1, F2) |  | 1 |
-| **4** | Button head screw M3x4 |  | 2 |
+| **4** | Button head screw M3x6 | S17 | 2 |
 | **5** | Wires of the fuse board |  | 1 |
 | **6** | Connector INPUT, MR30 |  | 1 |
 | **7** | Connector SADDLE, XT30U |  | 1 |
 | **8** | 12 V wires, fuse F2 to J7 of the link board |  | 1 |
 
 1. Solder the board and its three pairs of wires. Cut the tails at the back to 1.7 mm. Varnish the back.
-2. Two square nuts from below. Slide the front edge under the three lips, then two M3x4.
+2. Two thin M3 nuts from below. Slide the front edge under the three lips, then two M3x6.
 3. Mark the plugs: male MR30 INPUT, female XT30 SADDLE. The thin pair keeps its two contacts, without housing.
 
-*Screws: 2 × M3x4 button head: 0.1 N·m, two fingers, dry.*
+*Screws: 2 × M3x6 button head: 0.1 N·m, two fingers, dry.*
 
 *Tools: soldering iron, hex 2, multimeter.*
 
@@ -337,7 +332,7 @@
 | **1** | Rear plate | SB-04 | 1 |
 | **2** | Vent M12x1.5 |  | 1 |
 | **3** | O-ring 6 x 1 |  | 1 |
-| **4** | Washer 6.4 x 12 |  | 1 |
+| **4** | Washer M6, 12 mm | S22 | 1 |
 | **5** | Wi-Fi antenna | C19 | 1 |
 | **6** | Antenna cable SMA to U.FL | C16 | 1 |
 | **7** | Lead of C16, already on it |  | 1 |
@@ -369,16 +364,16 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | **5** | Ribbon of the Wi-Fi module (6 wires) |  | 1 |
 | **6** | Main board PCB01 without the Wi-Fi module |  | 1 |
 | **7** | Spacer M3x11 | C23 | 2 |
-| **8** | Screw M3x5 |  | 1 |
+| **8** | Button head screw M3x6 | S17 | 1 |
 | **9** | Cable of the RA motor (4 wires, in-line plug) |  | 1 |
 | **10** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
 | **11** | Cable of the brake (2 yellow wires, in-line plug) |  | 1 |
 
 1. Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.
 2. Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.
-3. Board on its posts: two spacers at the top. Press the Teensy down: the M3x5 below holds it and the board. Ribbon under the edge of the board, then into H2.
+3. Board on its posts: two spacers at the top. Press the Teensy down: the M3x6 below holds it and the board. Ribbon under the edge of the board, then into H2.
 
-*Screws: 2 × M3x8 button head: by hand, gently, dry; 2 × spacer C23, M3x11: by hand, dry; 1 × M3x5 button head: 0.5 N·m, dry.*
+*Screws: 2 × M3x8 button head: by hand, gently, dry; 2 × spacer C23, M3x11: by hand, dry; 1 × M3x6 button head: 0.5 N·m, dry.*
 
 *Tools: hex 2, spanner 5.5, small flat screwdriver.*
 
@@ -393,7 +388,7 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | **1** | Top plate | SB-03 | 1 |
 | **2** | Handle 96 |  | 1 |
 | **3** | Sealing washer M4 |  | 2 |
-| **4** | Screw M4x12 |  | 2 |
+| **4** | Low head screw M4x10 |  | 2 |
 | **5** | GPS antenna | C17 | 1 |
 | **6** | Lead of C17, already on it |  | 1 |
 | **7** | GPS antenna bracket | B03 | 1 |
@@ -401,15 +396,15 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | **9** | Insulating sheet |  | 1 |
 | **10** | O-ring 38 x 2 |  | 1 |
 | **11** | GPS window | SB-09 | 1 |
-| **12** | Washer M3 |  | 4 |
-| **13** | Screw M3x8 |  | 4 |
+| **12** | Washer M3 | S02 | 4 |
+| **13** | Button head screw M3x10 | S11 | 4 |
 
-1. Handle: two M4x12 from inside, a sealing washer under each head.
+1. Handle: two M4x10 from inside, the screws of the ring, a sealing washer under each head.
 2. GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x6 only, no washer; the rear one waits for the link board. Try the screw by hand first: if it stops early, before its head holds the bracket, add one washer S02.
-3. O-ring in its groove, window on top: four M3x8 with washers, crosswise, until the window touches.
+3. O-ring in its groove, window on top: four M3x10 with washers, crosswise, until the window touches.
 4. Tape the insulating sheet under the bracket.
 
-*Screws: 2 × M4x12, low head: 1.5 N·m, dry; 1 × M3x6 button head, bracket B03, front: 0.25 N·m, dry; 4 × M3x8 with washer, window: 0.25 N·m, dry.*
+*Screws: 2 × M4x10, low head: 1.5 N·m, dry; 1 × M3x6 button head, bracket B03, front: 0.25 N·m, dry; 4 × M3x10 with washer, window: 0.25 N·m, dry.*
 
 *Tools: hex 2, Torx T20.*
 
@@ -420,7 +415,7 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | Top plate (already assembled) | | 1 |
-| **1** | Screw M4x10 |  | 3 |
+| **1** | Low head screw M4x10 |  | 3 |
 | **2** | Link board |  | 1 |
 | **3** | Button head screw M3x6 | S17 | 2 |
 | **4** | Button head screw M3x6, bracket B03 | S17 | 1 |
@@ -448,7 +443,7 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | DEC module (already assembled) | | 1 |
-| **1** | Screw M4x10 |  | 4 |
+| **1** | Low head screw M4x10 |  | 4 |
 
 1. Dry trial first: no burr, clean joints.
 2. Thin film of non-setting sealant on the front end of SB-01, none on the sides where the doors sit.
@@ -468,7 +463,7 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | Rear plate (already assembled) | | 1 |
-| **1** | Screw M4x10 |  | 6 |
+| **1** | Low head screw M4x10 |  | 6 |
 
 1. Sealant on the last two joints. Slide both plates on together, straight along the DEC axis. Six M4x10.
 2. Lay the body on a flat table. Measure both diagonals, jaws flat on the bevels: 169.3 mm, equal within 0.1.
@@ -494,20 +489,20 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 |---|---|---|---|
 | **1** | Output flange | SB-11 | 1 |
 | **2** | Cable tube | PW-02 | 1 |
-| **3** | Countersunk screw M3x6 |  | 6 |
+| **3** | Screw M3x8 countersunk |  | 6 |
 | **4** | Flange ring | SB-30 | 1 |
 | **5** | V-ring V-80A RA |  | 1 |
 
 The V-ring turns with the flange. Its lip only brushes the fixed part in front of it and keeps the rain out.
 
 1. Varnish the foot of the tube, let it dry. Film of sealant under it.
-2. Tube in its recess, one position only. Six countersunk M3x6, the same gap all round.
-3. Tap the five holes of the ring SB-30 to M3 by hand. Lay it on the metal.
+2. Tube in its recess, one position only. Six countersunk M3x8, the screws of the doors, the same gap all round.
+3. Lay the ring SB-30 on the metal. No tap: the screws cut their own thread in it.
 4. Stretch the V-ring over the collar, lip up, down to the shoulder.
 
-*Screws: 6 × M3x6 countersunk: 0.3 N·m, dry.*
+*Screws: 6 × M3x8 countersunk: 0.3 N·m, dry.*
 
-*Tools: Torx T10, M3 tap.*
+*Tools: Torx T10.*
 
 ### 19. Inlet housing: 12 V in, connector of the Polar Base
 
@@ -522,16 +517,16 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **5** | 12 V wires, RA tube to the plug INPUT |  | 1 |
 | **6** | Data wires of the base, RA tube to J5 |  | 1 |
 | **7** | Inlet housing | SB-13 | 1 |
-| **8** | Washer 9 x 0.8 |  | 3 |
-| **9** | Screw M3x5 button head |  | 3 |
-| **10** | Screw M3x10 button head |  | 2 |
+| **8** | Washer M3 | S02 | 6 |
+| **9** | Button head screw M3x6 | S17 | 3 |
+| **10** | Button head screw M3x10 | S11 | 2 |
 
 1. Solder everything first. XT60: square end = +. Round socket: 1 = +12 V after the 3 A fuse.
 2. Nut of the round socket in its slot. XT60 and fuse holder go in from above.
-3. Wires through the groove and the tube, slit foam in its foot. Two M3x10, then three M3x5 with large washers.
+3. Wires through the groove and the tube, slit foam in its foot. Two M3x10, then three M3x6, two washers on each.
 4. Solder the female MR30, marked INPUT.
 
-*Screws: 2 × M3x10 button head: by hand, gently, dry; 3 × M3x5 button head, washer 9 x 0.8: by hand, gently, dry.*
+*Screws: 2 × M3x10 button head: by hand, gently, dry; 3 × M3x6 button head, two washers: by hand, gently, dry.*
 
 *Tools: soldering iron, hex 2, multimeter.*
 
@@ -548,22 +543,22 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 |---|---|---|---|
 | **+** | Flange (already assembled) | | 1 |
 | **1** | V-ring cover | SB-19 | 1 |
-| **2** | Screw M3x6 countersunk |  | 4 |
-| **3** | Socket head screw M3x30 | S06 | 12 |
+| **2** | Screw M3x8 countersunk |  | 4 |
+| **3** | Socket head screw M3x25, class 12.9 | S06 | 12 |
 
-1. Cover SB-19 first, drains toward the rear plate, four M3x6.
+1. Cover SB-19 first, drains toward the rear plate, four M3x8.
 2. Lip of the V-ring greased, film of sealant on the metal face. Plug and wires up through the shaft.
 3. Four positions fit, one is right: mouth of the XT60 toward the rear plate, housing SB-13 on the side +Y. Free threads behind all 12 holes.
-4. Twelve M3x30, crosswise. Paint marks.
+4. Twelve M3x25, crosswise. Paint marks.
 
-*Screws: 4 × M3x6 countersunk: by hand, gently, dry; 12 × M3x30 socket head, class 12.9: 1.8 N·m, medium threadlocker, sealant under the head.*
+*Screws: 4 × M3x8 countersunk: by hand, gently, dry; 12 × M3x25 socket head, class 12.9: 1.8 N·m, medium threadlocker, sealant under the head.*
 
 *Tools: Torx T10, hex 2.5, long bit, torque screwdriver, card 0.5 mm.*
 
 **Check:** Card test: a strip of 0.5 mm card passes all round between the tube and the large pulley, in four positions. If not, do not run the motor.
 
 > [!WARNING]
-> Never longer than 30 mm, and never remove a recessed screw of the output ring to free a hole.
+> Never longer than 25 mm, and never remove a recessed screw of the output ring to free a hole.
 
 ### 21. Saddle on the DEC reducer
 
@@ -572,17 +567,17 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | V-ring cover | SB-19 | 1 |
-| **2** | Screw M3x6 countersunk |  | 4 |
+| **2** | Screw M3x8 countersunk |  | 4 |
 | **3** | V-ring V-80A DEC |  | 1 |
 | **4** | Saddle | SB-10 | 1 |
-| **5** | Screw M3x25 |  | 12 |
+| **5** | Socket head screw M3x25, class 12.9 | S06 | 12 |
 
 1. Are the 13 ring screws tightened again? The saddle hides three of them.
-2. Cover SB-19, drains toward the foot, four M3x6.
+2. Cover SB-19, drains toward the foot, four M3x8.
 3. V-ring on the collar of the saddle, lip toward the body, greased. Film of sealant on the metal face.
 4. Groove parallel to the RA axis, pocket of the drawer on the side -Y. Twelve M3x25, crosswise. Paint.
 
-*Screws: 4 × M3x6 countersunk: by hand, gently, dry; 12 × M3x25 socket head, class 12.9: 1.8 N·m, medium threadlocker, sealant under the head.*
+*Screws: 4 × M3x8 countersunk: by hand, gently, dry; 12 × M3x25 socket head, class 12.9: 1.8 N·m, medium threadlocker, sealant under the head.*
 
 *Tools: Torx T10, hex 2.5, torque screwdriver.*
 
@@ -600,19 +595,19 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **1** | Saddle drawer | SB-21 | 1 |
 | **2** | 12 V board |  | 1 |
 | **3** | USB-C board |  | 1 |
-| **4** | Nut M2 |  | 2 |
-| **5** | Screw M2x8 |  | 2 |
+| **4** | Nut M2 | S09 | 2 |
+| **5** | Socket head screw M2x10 | S04 | 2 |
 | **6** | 12 V wires of the saddle, board to the DEC tube |  | 1 |
 | **7** | USB cable, board of the saddle to the DEC tube |  | 1 |
 | **8** | DEC cable tube | SB-18 | 1 |
 | **9** | 12 V wires of the saddle, DEC tube to the plug SADDLE |  | 1 |
 | **10** | USB cable, DEC tube to J4 |  | 1 |
 
-1. Both boards are soldered to their cables. 12 V board under the shelf, USB board on top: two M2x8, no washer.
+1. Both boards are soldered to their cables. 12 V board under the shelf, USB board on top: two M2x10, no washer.
 2. Tie the USB cable alone under the shelf. The two 12 V wires make a loose loop below it.
 3. Pass everything through the tube. Male XT30 on the 12 V wires, marked SADDLE. Leave 300 mm of USB cable.
 
-*Screws: 2 × M2x8 with nut: by hand, dry.*
+*Screws: 2 × M2x10 with nut: by hand, dry.*
 
 *Tools: soldering iron, spanner 4, hex 1.5, multimeter.*
 
@@ -627,17 +622,17 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **+** | Drawer (already assembled) | | 1 |
 | **1** | Silicone ring |  | 1 |
 | **2** | Saddle cap | SB-23 | 1 |
-| **3** | Screw M3x10 countersunk |  | 3 |
+| **3** | Button head screw M3x10 | S11 | 3 |
 
 1. Dry trial: USB cable, then SADDLE through the shaft, tube and drawer in place. Card test, as in step 20.
 2. Lift a little. Bead of neutral silicone of 2 mm on the reducer, 20 mm from the axis, never nearer. Thin grease under the foot of the tube.
 3. Lower. Cap SB-23 and three M3x10 hold the tube.
 
-*Screws: 3 × M3x10 countersunk: 0.3 N·m, dry.*
+*Screws: 3 × M3x10 button head: 0.3 N·m, dry.*
 
 *Tools: hex 2, card 0.5 mm, neutral silicone.*
 
-**Check:** Try the three M3x10 by hand first: they stop 0.3 mm before the end of the thread.
+**Check:** Try the three M3x10 by hand first: they stop 0.4 mm before the end of the thread.
 
 > [!WARNING]
 > No silicone on the shaft: it turns 100 times faster than the axis.
@@ -676,14 +671,14 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **5** | Screw M2x5 |  | 2 |
 | **6** | Lead of the RA home sensor, cut to 120 |  | 1 |
 | **7** | Clamp bar, RA | HM-05 | 1 |
-| **8** | Screw M2x10 |  | 2 |
+| **8** | Socket head screw M2x10 | S04 | 2 |
 
 1. Board on its bracket, gently. Lead plugged in, marked RA, under the DEC motor to the door -Y.
 2. By the door +Y, slide the bracket in, 3 mm beside the brake spacer nearest the saddle, then sideways onto it.
 3. Bar HM-05 on the other side, two M2x10.
 4. Set both sensors with the gauges HM-06, tighten. Turn both axes back home.
 
-*Screws: 2 × M2x5: two fingers; 4 × M2x10, into the glued nuts, RA and DEC: two fingers.*
+*Screws: 2 × M2x5: two fingers; 4 × M2x10, into the nuts of the bars, RA and DEC: two fingers.*
 
 *Tools: hex 1.5, gauges HM-06, pliers.*
 
@@ -698,8 +693,8 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | Fuse board (already assembled) | | 1 |
-| **1** | Washer M3 cradle |  | 2 |
-| **2** | Screw M3x10 |  | 2 |
+| **1** | Washer M3 | S02 | 2 |
+| **2** | Button head screw M3x10 | S11 | 2 |
 
 1. Join the plugs of the DEC motor, then of the RA motor. Sensors: DEC in J9, RA in J8.
 2. Lay the leads flat on the RA motor. Thin pair of the fuse board between the motors, to the door +Y.
@@ -767,14 +762,14 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **1** | Silicone cork DEC |  | 1 |
 | **2** | Silicone cork RA |  | 1 |
 | **3** | Saddle drawer lid | SB-22 | 1 |
-| **4** | Screw M3x25 |  | 2 |
+| **4** | Socket head screw M3x25, class 12.9 | S06 | 2 |
 
 1. Supply unplugged, both axes at home, wires at rest. Take the cap SB-23 off again.
 2. DEC: slit foam round the cables, then neutral silicone, below the mouth of the tube. RA: silicone from below, through the hole in the housing SB-13.
 3. One night, doors open.
 4. Next day: cap back on, then the lid and two M3x25.
 
-*Screws: 3 × M3x10 countersunk, cap SB-23: 0.3 N·m, dry; 2 × M3x25 socket head, lid SB-22: 0.3 N·m, dry.*
+*Screws: 3 × M3x10 button head, cap SB-23: 0.3 N·m, dry; 2 × M3x25 socket head, lid SB-22: 0.3 N·m, dry.*
 
 *Tools: neutral silicone, foam rod, hex 2, hex 2.5.*
 
@@ -816,7 +811,7 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Vixen plate 80 mm | C18 | 1 |
-| **2** | Washer 9 x 1 |  | 4 |
+| **2** | Washer M5, 9 x 1 | S03 | 4 |
 | **3** | Button head screw M5x12 | S25 | 4 |
 | **4** | Fuse MINI 3 A |  | 1 |
 | **5** | GX12-4 plug |  | 1 |
@@ -848,7 +843,7 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 | **4** | Stop plate | SD-02 | 2 |
 | **5** | Countersunk screw M5x16 |  | 4 |
 
-1. Brass washer S22 (not drawn) on the screw of the knob, then the clamp, then the spring. Jaw toward the groove.
+1. Washer S22 (not drawn) on the screw of the knob, then the clamp, then the spring. Jaw toward the groove.
 2. Turn the knobs in by hand, never with a tool.
 3. Losmandy bar only: the two stop plates, four M5x16.
 

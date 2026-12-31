@@ -2,7 +2,7 @@
 
 *[Home](../README.md)*
 
-**The notes in this folder are in French. A builder needs nothing from them:** what matters is already in the English guides. They are about HEMY v2.0. The figures come from the 3D files, the schematics, the firmware and data sheets, or are assumptions. **Nothing was measured on a real mount.**
+**The notes in this folder are in French, except the one on standard parts. A builder needs nothing from them:** what matters is already in the English guides. They are about HEMY v2.0, except the same one. The figures come from the 3D files, the schematics, the firmware and data sheets, or are assumptions. **Nothing was measured on a real mount.**
 
 ## The six results that matter
 
@@ -23,6 +23,7 @@
 | [`improvements.fr.md`](improvements.fr.md) | Ideas: safety, cost, performance |
 | [`electronics-audit.fr.md`](electronics-audit.fr.md) | Check of all the boards of v2.0 and its upgrades |
 | [`hemy_model.py`](hemy_model.py), [`out/`](out) | The model in Python, and its curves |
+| [`standard-parts.md`](standard-parts.md) | Fewer different screws, fewer shops, metal prices for one, two or five: v2.1 and Polar Base, in English |
 | [`kstars-patches/`](kstars-patches/README.md) | Corrections for INDI and KStars, in English, for developers. HEMY works without them |
 
 To run the model with your own values (Python 3 with numpy and matplotlib). It writes its curves in `out/`:

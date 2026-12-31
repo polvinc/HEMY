@@ -19,18 +19,18 @@
 | 5. **Threaded rod** | Screw a nut on, saw to the length of your latitude, file both ends, unscrew the nut: it cleans the thread |
 | 6. **For the motors: two threads M5 in the yoke** | Thick side down, south face toward you: both to the right of the middle, at 8.3 and 28.3 mm, 2.9 mm below the line of the two cone seats. Mark through the holes of the real bracket. Drill 4.2 mm, 6.5 mm deep at full diameter: **set the stop 7.8 mm from the point of the drill, never more.** The right hand one passes very near the cone seat. Finish with a bottoming tap |
 
-| Your latitude | Rod | Stop sleeve |
+| Your latitude | Rod | Stop under the bar |
 |---|---|---|
-| **36.1 to 52.6°**, all of France | **113 mm** (named 104) | PL-P16, with one washer PL-H11 above it |
+| **36.1 to 52.5°**, all of France | **113 mm** (named 104) | one washer PL-H11, two nuts PL-H10: 11.2 mm |
 | 46.4 to 60.5° | 100 mm (named 91) | no |
-| 30.5 to 47.8° | 120 mm (named 111) | PL-P05, with one washer PL-H11 above it |
+| 30.5 to 47.8° | 120 mm (named 111) | two washers PL-H11, three nuts PL-H10: 17.4 mm |
 
 Never longer than this. Two rods fit your latitude? Take the first one of the table. The pictures show 48° and the rod of 113 mm.
 
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque screwdriver 0.5 to 3 N·m, torque wrench 4 to 12 N·m, luggage scale, paint pen. Vice with soft jaws, tap wrench, cutting oil, glass plate, feeler gauges 0.1 and 0.3 mm. For the motors: 12 V supply, 3 A fuse, drill press or drill stand with a depth stop, heat-shrink, a computer, soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, Torx T20, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque screwdriver 0.5 to 3 N·m, torque wrench 4 to 12 N·m, luggage scale, paint pen. Vice with soft jaws, tap wrench, cutting oil, glass plate, feeler gauges 0.1 and 0.3 mm. For the motors: 12 V supply, 3 A fuse, drill press or drill stand with a depth stop, heat-shrink, a computer, soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 

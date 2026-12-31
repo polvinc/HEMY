@@ -50,7 +50,7 @@ After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azim
 | Threads, springs, stops, edges, metal round every upright hole and every slot | all good |
 | Altitude bar: metal between the threads, and the thread M6 in an accident | 1.3 mm at least; it holds 6 times the pull |
 | Overlaps, base by hand: 30.5, 48 and 60.5°, azimuth at one end | none |
-| Overlaps, with motors, hood, crowns, scale and electronics: 30.5, 36.1, 48, 52.6 and 60.5°, azimuth in the middle or at an end | none |
+| Overlaps, with motors, hood, crowns, scale and electronics: 30.5, 36.1, 48, 52.5 and 60.5°, azimuth in the middle or at an end | none |
 | Cover and drawer with board, plugs and cables | all good |
 | Hood beyond the face of the saddle, HEMY v2.1 | 0.4 mm at 30.5°, 4.4 at 48°, 14.6 at 57°, 19.0 at 60.5° |
 | The same, HEMY v2.0 | 8.9 mm at 30.5°, 12.9 at 48°, 23.1 at 57°, 27.5 at 60.5° |

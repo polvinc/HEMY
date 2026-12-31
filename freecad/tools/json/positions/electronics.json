@@ -208,9 +208,9 @@
 ],
 0
 ],
-"erb_screw_3x6": [
-"PL ERB screw 3x6 for plastic",
-"Board in the drawer. Not longer: it would come out of the floor",
+"erb_screw_m3x6": [
+"PL ERB button head screw M3x6",
+"Board in the drawer. It cuts its own thread in the plastic. Not longer: it would come out of the floor",
 [
 [
 [
@@ -350,7 +350,7 @@
 1
 ],
 "le11": [
-"PL-E11 Nut M3",
+"PL-E11 Thin nut M3",
 "In its slot in the drawer, put in from above",
 [
 [

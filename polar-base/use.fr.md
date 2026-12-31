@@ -36,9 +36,9 @@ Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
 
 | Tige, à changer [sur l'établi](build.fr.md) | Latitude |
 |---|---|
-| **104,** 113 mm de long, avec la douille PL-P16 | **36,1 à 52,6°**, toute la France |
+| **104,** 113 mm de long, avec sa butée de deux écrous | **36,1 à 52,5°**, toute la France |
 | **91,** 100 mm de long | 46,4 à 60,5° |
-| **111,** 120 mm de long, avec la douille PL-P05 | 30,5 à 47,8° |
+| **111,** 120 mm de long, avec sa butée de trois écrous | 30,5 à 47,8° |
 
 **Poids au plus :** 10,7 kg à partir de 48° de latitude, 9,8 kg à 43°, 8,7 kg à 35°, 8,2 kg à 30°, avant l'essai du frein. Centre de gravité à 20 cm au plus de la platine, mesuré comme dans l'[essai du frein de votre monture](../hemy-v2.1/use.fr.md#lessai-du-frein).
 

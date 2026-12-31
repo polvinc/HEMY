@@ -19,18 +19,18 @@
 | 5. **Tige filetée** | Vissez un écrou, sciez à la longueur de votre latitude, limez les bouts, dévissez l'écrou : il nettoie le filet |
 | 6. **Pour les moteurs : deux taraudages M5 dans l'étrier** | Côté épais en bas, face sud vers vous : les deux à droite du milieu, à 8,3 et 28,3 mm, et 2,9 mm sous la ligne des deux logements coniques. Pointez à travers les trous de la vraie équerre. Percez à 4,2 mm, 6,5 mm de profondeur à plein diamètre : **butée à 7,8 mm de la pointe du foret, jamais plus.** Celui de droite passe tout près du logement conique. Finissez au taraud finisseur |
 
-| Votre latitude | Tige | Douille de butée |
+| Votre latitude | Tige | Butée sous la barre |
 |---|---|---|
-| **36,1 à 52,6°**, toute la France | **113 mm** (nommée 104) | PL-P16, avec une rondelle PL-H11 au-dessus |
+| **36,1 à 52,5°**, toute la France | **113 mm** (nommée 104) | une rondelle PL-H11, deux écrous PL-H10 : 11,2 mm |
 | 46,4 à 60,5° | 100 mm (nommée 91) | non |
-| 30,5 à 47,8° | 120 mm (nommée 111) | PL-P05, avec une rondelle PL-H11 au-dessus |
+| 30,5 à 47,8° | 120 mm (nommée 111) | deux rondelles PL-H11, trois écrous PL-H10 : 17,4 mm |
 
 Jamais plus long. Deux tiges vont pour votre latitude ? Prenez la première du tableau. Les images montrent 48° et la tige de 113 mm.
 
 <details>
 <summary><b>Outils et consommables</b></summary>
 
-Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, tournevis dynamométrique de 0,5 à 3 N·m, clé dynamométrique de 4 à 12 N·m, peson, marqueur peinture. Étau avec mordaches douces, tourne-à-gauche, huile de coupe, vitre, cales d'épaisseur de 0,1 et 0,3 mm. Pour les moteurs : alimentation 12 V, fusible de 3 A, perceuse à colonne ou sur support avec butée de profondeur, gaine thermo, un ordinateur, fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+Clés Allen de 1,5 à 5, Torx T20, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, tournevis dynamométrique de 0,5 à 3 N·m, clé dynamométrique de 4 à 12 N·m, peson, marqueur peinture. Étau avec mordaches douces, tourne-à-gauche, huile de coupe, vitre, cales d'épaisseur de 0,1 et 0,3 mm. Pour les moteurs : alimentation 12 V, fusible de 3 A, perceuse à colonne ou sur support avec butée de profondeur, gaine thermo, un ordinateur, fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
 
 </details>
 
@@ -47,7 +47,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | **1** | Plateau d’azimut | PL-B02 | 1 |
 | **2** | Joue | PL-B03 | 2 |
 | **3** | Bague lisse 10 × 12 × 10 | PL-H46 | 2 |
-| **4** | Vis CHC M4 × 16, de serrage | PL-H28 | 2 |
+| **4** | Vis bombée M4 × 16, serrage | PL-H28 | 2 |
 | **5** | Vis à tête basse M6 × 12 | PL-H06 | 6 |
 
 1. Les joues sur le plateau, grande patte au sud. Six vis par-dessous, à la main.
@@ -57,7 +57,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 *Vis : 6 × M6 × 12 tête basse, 10.9 : 8 N·m, frein-filet moyen.*
 
-*Outils : clé Allen de 4, clé Allen de 3, clé Allen de 5, clé dynamométrique.*
+*Outils : clé Allen de 4, clé Allen de 2,5, clé Allen de 5, clé dynamométrique.*
 
 **Vérifiez :** Les épaulements touchent le plateau basculant. Il reste 1 mm sous les têtes.
 
@@ -153,7 +153,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | **3** | Feuille de PTFE, découpée à la main | PL-H13 | 1 |
 | **4** | Rondelle M3, 7 × 0,5 | PL-H42 | 3 |
 | **5** | Vis à tête bombée M3 × 6 | PL-H47 | 3 |
-| **6** | Vis CHC M4 × 16, de serrage | PL-H28 | 1 |
+| **6** | Vis bombée M4 × 16, serrage | PL-H28 | 1 |
 
 1. La bague dans le trou de la languette. La feuille de PTFE sur la plaque, à sec, sans colle.
 2. Descendez l’ensemble bien droit : l’écrou cylindrique dans sa bague, le roulement sur le bossage, jusqu’à l’épaulement.
@@ -161,9 +161,9 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 4. Fermez doucement le serrage de la languette, jusqu’à ne plus sentir de jeu au sud.
 5. **D. Posez le clip sur ses pieds** ([image de l’étape 3](#3-la-vis-dazimut-sa-molette-et-son-contre-écrou)) : ses deux vis sans tête verticales, jusqu’à ce que chacune touche la plaque, pas plus.
 
-*Vis : 3 × M3 × 6 bombée : 0,8 N·m, frein-filet moyen ; 1 × M4 × 16 CHC, de serrage : ~0,5 N·m, frein-filet moyen ; 2 × M3 × 5 sans tête, D : au toucher, sans frein-filet.*
+*Vis : 3 × M3 × 6 bombée : 0,8 N·m, frein-filet moyen ; 1 × M4 × 16 bombée, serrage : ~0,5 N·m, frein-filet moyen ; 2 × M3 × 5 sans tête, D : au toucher, sans frein-filet.*
 
-*Outils : clé Allen de 1,5, clé Allen de 2, clé Allen de 3, tournevis dynamométrique.*
+*Outils : clé Allen de 1,5, clé Allen de 2, clé Allen de 2,5, tournevis dynamométrique.*
 
 **Vérifiez :** La molette reste douce. Le clip ne bascule pas quand la molette change de sens : sinon, un pied ne touche pas, refaites D. L’écrou cylindrique ne dépasse pas sous la plaque.
 
@@ -211,19 +211,18 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | **2** | Tige filetée M6 | PL-H14 | 1 |
 | **3** | Rondelle M6, 12 × 1,2 | PL-H11 | 2 |
 | **4** | Écrou-frein M6 | PL-H16 | 1 |
-| **5** | Écrou M6 | PL-H10 | 1 |
-| **6** | Douille de butée de la tige de 113 mm, imprimée | PL-P16 | 1 |
+| **5** | Écrou M6 | PL-H10 | 3 |
 
 1. Frein-filet dans la barre. Vissez la tige jusqu’à ce qu’elle dépasse de 9,0 mm au-dessus. Les deux petits taraudages M3 de la barre iront au sud.
-2. Un écrou par-dessous, serré contre la barre. Deux écrous provisoires, bloqués l’un contre l’autre, retiennent la tige. Aucune clé dynamométrique ne passe sur la tige : tirez la clé plate avec le peson, à 10 cm de l’écrou, à angle droit. 4 kg font 4 N·m.
+2. Un écrou par-dessous, serré contre la barre. Les deux écrous de la butée, bloqués l’un contre l’autre plus bas, retiennent la tige. Aucune clé dynamométrique ne passe sur la tige : tirez la clé plate avec le peson, à 10 cm de l’écrou, à angle droit. 4 kg font 4 N·m.
 3. Au-dessus : une rondelle et un écrou-frein. HEMY v2.0 avec le kit Alimentation, au-dessus de 55° de latitude : lisez d’abord [ceci](#contrôles-avant-le-télescope).
-4. Sous l’écrou du bas : une rondelle, puis la douille de butée, PL-P16 pour cette tige. Tige de 120 mm : PL-P05. Tige de 100 mm : ni l’une ni l’autre.
+4. **La butée,** sous cet écrou, au frein-filet. Tige de 113 mm : une rondelle, un écrou, un écrou. Tige de 120 mm : une rondelle, un écrou, une rondelle, un écrou, un écrou. Tige de 100 mm : pas de butée. Chaque écrou se serre contre celui du dessus.
 
-*Vis : 1 × Écrou M6, sous la barre : 4 N·m, frein-filet moyen ; 1 × Écrou-frein M6, au-dessus : 4 N·m, frein-filet moyen.*
+*Vis : 1 × Écrou M6, sous la barre : 4 N·m, frein-filet moyen ; 1 × Écrou-frein M6, au-dessus : 4 N·m, frein-filet moyen ; 2 × Écrous M6 de la butée : 4 N·m, frein-filet moyen.*
 
 *Outils : deux clés plates de 10, pied à coulisse, peson, marqueur peinture.*
 
-**Vérifiez :** 9,0 mm, mesurés à nouveau. La tige dépasse l’écrou du haut de 1 à 2 mm.
+**Vérifiez :** 9,0 mm, mesurés à nouveau. La tige dépasse l’écrou du haut de 1 à 2 mm. La butée, de sa rondelle au bas de son dernier écrou : 11,2 mm, ou 17,4 mm sur la tige de 120 mm, à 0,5 près.
 
 > [!WARNING]
 > Le télescope est suspendu à cette tige. Jamais plus de 4 N·m. Un trait de peinture sur la tige, les écrous et la barre.
@@ -265,7 +264,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Couronne d’altitude, imprimée | PL-P04 | 1 |
-| **2** | Vis à tête bombée M4 × 10 | PL-H48 | 2 |
+| **2** | Vis à tête basse M4 × 10, Torx T20 | PL-H48 | 2 |
 
 **À quoi ça sert.** Un filetage a toujours un peu de jeu : quand on change de sens, la molette tourne d’abord dans le vide. Ici, trois rondelles ressorts poussent sans arrêt l’écrou bas vers le bas, et avec lui la tige et la molette. Le filet appuie toujours du même côté : il n’y a plus de jeu.
 
@@ -282,9 +281,9 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 5. **C. Un demi-tour de plus,** dans le même sens. Les deux traits sont maintenant à l’opposé l’un de l’autre. Ça devient ferme sous les doigts : c’est normal.
 6. **Bloquez.** Les deux trous de la couronne doivent tomber en face des deux taraudages du moyeu. Sinon, sortez la couronne et remettez-la sur les deux pans de l’écrou où ses trous tombent le plus près. Puis tournez du peu qui manque, en avant ou en arrière. Deux vis, à peine serrées.
 
-*Vis : 2 × M4 × 10 bombée : à peine, sans frein-filet.*
+*Vis : 2 × M4 × 10 tête basse : à peine, sans frein-filet.*
 
-*Outils : clé Allen de 2,5, marqueur peinture.*
+*Outils : Torx T20, marqueur peinture.*
 
 **Vérifiez :** Un demi-tour, c’est 3 pans de l’écrou. Entre 2½ et 3½ pans après le contact, c’est bon. La molette tourne sur la tige sans point dur, et ne monte ni ne descend.
 
@@ -330,19 +329,19 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Tiroir électronique, imprimé | PL-P18 | 1 |
-| **2** | Écrou M3 | PL-E11 | 1 |
+| **2** | Écrou bas M3 | PL-E11 | 1 |
 | **3** | Interrupteur | PL-E02 | 1 |
 | **4** | Carte FYSETC ERB V2.0 | PL-E01 | 1 |
-| **5** | Vis autotaraudeuse 3 × 6 |  | 3 |
+| **5** | Vis bombée M3 × 6 |  | 3 |
 
 1. Essayez le tiroir vide dans son capot : il doit coulisser à la main. Trop serré ? Poncez ses deux longs côtés.
-2. L’écrou dans sa fente, dans le bord ouest du tiroir, par le dessus.
+2. L’écrou bas dans sa fente, dans le bord ouest du tiroir, par le dessus.
 3. Soudez deux fils de 10 cm, pris dans le reste du câble à 4 fils ou de votre câble 12 V, à l’interrupteur, gaine thermo sur ses cosses. Puis dans son trou, par l’intérieur.
-4. La carte en place, prise USB-C vers la paroi percée. Trois vis autotaraudeuses.
+4. La carte en place, prise USB-C vers la paroi percée. Trois M3 × 6, les vis du moteur : elles font leur filet dans le plastique.
 
-*Vis : 3 × 3 × 6 autotaraudeuse, pour plastique : à la main, sans forcer ; jamais plus longues que 6 mm.*
+*Vis : 3 × M3 × 6 bombée, dans le plastique : à la main, sans forcer ; jamais plus longues que 6 mm.*
 
-*Outils : fer à souder, tournevis.*
+*Outils : fer à souder, clé Allen de 2.*
 
 **Vérifiez :** Par l’ouverture de la paroi, vous voyez la prise USB-C, bien au milieu.
 
@@ -408,20 +407,20 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **+** | Moteur d'altitude (assemblage déjà fait) | | 1 |
-| **1** | Entretoise M5, 5 mm : cinq rondelles de réglage | PL-K25 | 2 |
+| **1** | Petites rondelles M5, 9 × 1 : une pile de cinq | PL-K25 | 2 |
 | **2** | Petite rondelle M5, 9 × 1 | PL-K27 | 4 |
 | **3** | Vis à tête bombée M5 × 16 | PL-K22 | 2 |
 
 1. Montez le moteur par-dessous, équerre contre l’étrier, la poulie dans la courroie.
-2. Tirez le moteur vers le sud. Par-dessous, glissez une entretoise derrière chaque trou.
-3. Mettez d’abord une vis avec ses deux rondelles à travers l’équerre et l’entretoise : elle doit dépasser de 4,5 à 5,5 mm. Plus : ajoutez une rondelle PL-K27 sous chaque tête. Moins : retirez-en une. Puis chaque vis, avec ses petites rondelles, à travers l’équerre et l’entretoise, dans l’étrier.
+2. Tirez le moteur vers le sud. Par-dessous, glissez cinq petites rondelles derrière chaque trou : un peu de graisse les tient ensemble. Comparez d’abord les deux piles : même hauteur au doigt, sinon échangez des rondelles.
+3. Mettez d’abord une vis avec ses deux rondelles à travers l’équerre et la pile : elle doit dépasser de 4,5 à 5,5 mm. Plus : ajoutez une rondelle PL-K27 sous chaque tête. Moins : retirez-en une. Puis chaque vis, avec ses deux rondelles, à travers l’équerre et la pile, dans l’étrier.
 4. Un tour complet de la molette, à la main : la courroie reste tendue, sans point dur.
 
 *Vis : 2 × M5 × 16 bombée : 3 N·m.*
 
 *Outils : clé Allen de 3, tournevis dynamométrique, marqueur peinture.*
 
-**Vérifiez :** Sous le doigt, la courroie cède d’environ 1 mm. Courroie molle, ou molette dure à tourner : changez l’empilage de rondelles de réglage PL-K25 comme le dit la [page Acheter](buy.fr.md#mesurer-les-pièces-du-commerce), pareil des deux côtés. Trait de peinture sur les deux vis.
+**Vérifiez :** Sous le doigt, la courroie cède d’environ 1 mm. Courroie molle, ou molette dure à tourner : ajoutez ou retirez une rondelle dans les deux piles PL-K25 comme le dit la [page Acheter](buy.fr.md#mesurer-les-pièces-du-commerce), pareil des deux côtés. Trait de peinture sur les deux vis.
 
 > [!WARNING]
 > N’oubliez pas les rondelles : sans elles, les vis talonnent au fond des trous.
@@ -456,18 +455,18 @@ Les moteurs descendent un peu plus bas que la plaque de trépied : travaillez c�
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **+** | Moteur d'azimut (assemblage déjà fait) | | 1 |
-| **1** | Entretoise M4, 3 mm : trois rondelles de réglage | PL-K18 | 3 |
+| **1** | Petites rondelles M5, 9 × 1 : une pile de trois | PL-K18 | 3 |
 | **2** | Vis à tête bombée M4 × 16 | PL-K19 | 3 |
 | **3** | Courroie GT2 fermée, 174 mm | PL-K33 | 1 |
 | **4** | Couronne d’azimut, imprimée | PL-P20 | 1 |
 | **5** | Vis à tête bombée M3 × 8 | PL-K29 | 1 |
-| **6** | Écrou M3 | PL-K32 | 1 |
+| **6** | Écrou bas M3 | PL-K32 | 1 |
 
-1. Un peu de graisse tient les trois entretoises sur la joue.
+1. Trois piles de trois petites rondelles M5, de même hauteur au doigt : un peu de graisse les tient sur la joue.
 2. La plaque 30 mm trop haut, 6 mm trop au sud : descendez-la en biais, échancrure sur la vis d’azimut. Trois vis.
 3. Moteur poussé au nord. La courroie la plus longue, 174 mm, sur la molette, puis faites-la monter sur la poulie.
 4. Tirez le moteur au sud, 2,5 kg au peson. Serrez ses quatre vis.
-5. Enfoncez l’écrou M3 dans son logement de la couronne d’azimut. La couronne sur la tête de la vis d’azimut, bord en pente dehors. Sa petite vis appuie sur un pan de la tête.
+5. Enfoncez l’écrou bas M3 dans son logement de la couronne d’azimut. La couronne sur la tête de la vis d’azimut, bord en pente dehors. Sa petite vis appuie sur un pan de la tête.
 
 *Vis : 3 × M4 × 16 bombée : 1,5 N·m ; 4 × M3 × 8 bombée, du moteur : 0,6 N·m ; 1 × M3 × 8 bombée, de la couronne : à peine, sans frein-filet.*
 
@@ -575,7 +574,7 @@ Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre.
 
 *Vis : 2 × Vis épaulée 10 × 12, M8, 12.9 : 8 N·m, frein-filet moyen ; 2 × M4 × 16, serrage des joues : 0,8 N·m au plus ; 2 × M8 × 20 à pointe conique : 1,5 N·m ; 2 × Écrou bas M8 : 6 N·m ; 2 × M3 × 6 bombée, de la réglette : à peine, sans frein-filet.*
 
-*Outils : clé Allen de 5, clé Allen de 3, clé Allen de 2, clé Allen de 4, clé plate de 13, tournevis dynamométrique, clé dynamométrique, peson, marqueur peinture.*
+*Outils : clé Allen de 5, clé Allen de 2,5, clé Allen de 2, clé Allen de 4, clé plate de 13, tournevis dynamométrique, clé dynamométrique, peson, marqueur peinture.*
 
 **Vérifiez :** 1 mm sous la tête des deux vis épaulées. Aucun jeu à la main. La tige est au milieu de son trou, dans l’étrier.
 
@@ -618,7 +617,7 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 | **1** | Capot des moteurs, imprimé | PL-P19 | 1 |
 | **2** | Collier de câblage, 2,5 mm de large | PL-K31 | 1 |
 | **3** | Vis à tête bombée M3 × 8 | PL-K29 | 2 |
-| **4** | Vis à tête bombée M4 × 10 | PL-K30 | 1 |
+| **4** | Vis à tête basse M4 × 10, Torx T20 | PL-K30 | 1 |
 
 1. Passez d’abord le collier dans les deux fentes de la languette est, boucle dehors. Après, la place manque derrière.
 2. Glissez le capot par le sud. Écartez le bout de la languette de quelques millimètres : il doit passer l’écrou de la vis conique.
@@ -626,9 +625,9 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 4. HEMY v2.1 : serrez le collier sur le repère du câble de la monture, à 128 mm de sa fiche ronde (étape 11). Le câble descend le long du côté est.
 5. Monture allumée : AD aux boutons de direction, lentement, sur toute la course.
 
-*Vis : 2 × M3 × 8 bombée : sans forcer ni frein-filet ; 1 × M4 × 10 bombée : sans forcer ni frein-filet.*
+*Vis : 2 × M3 × 8 bombée : sans forcer ni frein-filet ; 1 × M4 × 10 tête basse : sans forcer ni frein-filet.*
 
-*Outils : clé Allen de 2, clé Allen de 2,5.*
+*Outils : clé Allen de 2, Torx T20.*
 
 **Vérifiez :** Rien ne frotte à l’intérieur, d’un bout à l’autre des deux courses. Le câble ne se tend jamais.
 

@@ -56,7 +56,7 @@ La Polar Base : quand vous voulez. Avant un kit, les [règles](rules.fr.md). Apr
 
 ## Ou passer à la v2.1
 
-[HEMY v2.1](../hemy-v2.1/README.fr.md) réunit tout cela dans un boîtier métallique à joints, environ 1,5 fois plus rigide (calculé). Complète, elle coûte environ 1420 EUR, hors port et hors une partie des taxes. Votre v2.0 en contient environ la moitié.
+[HEMY v2.1](../hemy-v2.1/README.fr.md) réunit tout cela dans un boîtier métallique à joints, environ 1,5 fois plus rigide (calculé). Complète, elle coûte environ 1430 EUR, hors port et hors une partie des taxes. Votre v2.0 en contient environ la moitié.
 
 | Vous réutilisez | Vous achetez ou faites faire |
 |---|---|

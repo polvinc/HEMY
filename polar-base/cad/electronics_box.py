@@ -59,7 +59,7 @@ SLOT_TIE = ((25.0 - 3.9, 25.0 + 3.9), (40.5 - 3.9, 47.6 + 3.9))      # one tie f
 Y_SW, Z_SW, SW_D = 43.8, 14.6, 6.3                             # main switch, M6 neck
 SW_BODY = (18.0, 13.2, 8.0)                                    # [H] behind the wall with its terminals, across, high
 USB_W, USB_Z, USB_C = 13.0, (Z_TOP + USB_ZC - 4.4, Z_TOP + USB_ZC + 4.4), 2.0     # opening for the end of a USB-C plug, up to 10.5 x 7.5
-X_LOCK, Z_LOCK, NUT_AF, NUT_H = -9.0, 9.0, 5.7, 2.6            # the screw M3 that holds the drawer, its nut in a slot open on top
+X_LOCK, Z_LOCK, NUT_AF, NUT_H = -9.0, 9.0, 5.7, 2.0            # the screw M3 that holds the drawer, its nut in a slot open on top
 TIP_38 = 12.0                                                  # open slot in the floor: the screw 3/8" of the tripod may stand out of the riser plate a little
 
 # ---------------------------------------------------------------- cover PL-P17
@@ -101,7 +101,7 @@ def p18():
     b = b.chamfer(0.4, None, [e for e in b.edges().filter_by(bd.Axis.X) if e.center().Z < 0.01])
     for x, y in HOLES:
         b += cyl(6.6, x, y, FLOOR / 2, Z_PCB)
-        b -= cyl(2.6, x, y, -1, Z_PCB + 1)                      # through: a screw 3 x 6 ends 0.8 above the riser plate
+        b -= cyl(2.5, x, y, -1, Z_PCB + 1)                      # through: a button screw M3 x 6 cuts its own thread, 4.2 long, and ends 0.8 above the riser plate
     b += block(1.0, 4.4, 5.6, 8.9, FLOOR / 2, Z_PCB)            # under the USB end, between its solder tabs: takes the push of the plug
     b += block(XC0 + 1, -8.4, 14.2, 15.8, FLOOR / 2, USB_Z[1])  # guides the USB plug past the green socket
     h, (z0, z1), c = USB_W / 2, USB_Z, USB_C
@@ -172,7 +172,7 @@ def bought():
         out.append((block(x - 6.25, x + 6.25, 30.2, 36.0, zt, zt + 10), f"motor plug {n}"))
         out.append((block(x - 5, x + 5, 30.7, 34.7, zt + 10, zt + H_WIRES), f"bent wires {n}"))
     for x, y in HOLES:
-        out.append((cyl(5.6, x, y, zt, zt + 2.2) + cyl(2.5, x, y, zt - 6, zt), "screw 3 x 6"))
+        out.append((cyl(5.7, x, y, zt, zt + 1.65) + cyl(2.5, x, y, zt - 6, zt), "screw M3 x 6"))
     lx, ly, lz = SW_BODY
     out.append((block(XI0, XI0 + lx, Y_SW - ly / 2, Y_SW + ly / 2, Z_SW - lz / 2, Z_SW + lz / 2), "main switch"))
     out.append((cb.cyl_x(5.9, Y_SW, Z_SW, XC0 - 6, XI0) + cb.cyl_x(2.8, Y_SW, Z_SW, XC0 - 14, XC0 - 6), "neck of the main switch"))
@@ -196,7 +196,7 @@ def fixings():
     y = YC1 + W
     out.append((cyl_y(5.7, X_LOCK, Z_LOCK, y, y + 1.65) + cyl_y(3, X_LOCK, Z_LOCK, y - 6, y), "PL-E10 Button screw M3 x 6 drawer"))
     yn = YI1 + W_D - 1.4
-    out.append((x_hex(5.5, X_LOCK, Z_LOCK, yn - 2.5, yn - 0.1) - cyl_y(3, X_LOCK, Z_LOCK, 0, 99), "PL-E11 Nut M3"))
+    out.append((x_hex(5.5, X_LOCK, Z_LOCK, yn - 1.9, yn - 0.1) - cyl_y(3, X_LOCK, Z_LOCK, 0, 99), "PL-E11 Thin nut M3"))
     return out
 
 

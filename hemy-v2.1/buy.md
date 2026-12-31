@@ -2,36 +2,57 @@
 
 [Home](../README.md) · [HEMY v2.1](README.md) · [Parts](parts.md) · **Buy** · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](buy.fr.md)*
 
-Six orders and two small parcels, one after the other. Every line has its quantity, its exact choice and its link.
+**Five shops and one DIY shop,** in this order. Every line has its quantity, its exact choice and its link.
 
 | Order | Shop | What | Lines | About |
 |---|---|---|---|---|
-| 1 | [AliExpress](#1-aliexpress) | reducers, motors, brake, belts, Wi-Fi module | 24 | 330 EUR + 21 USD, 16 small lines without a price |
-| 2 | [DigiKey](#2-digikey) | processor, motor drivers, push button, wires | 13 | 125 EUR before VAT |
-| 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | seven boards, small electronics | 7 + 65 | 85 USD the boards, 207 USD to assemble them (calculated), 56 USD at LCSC, all before VAT |
-| 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, glue | 41 | 56 EUR |
+| 1 | [AliExpress](#1-aliexpress) | reducers, motors, brake, belts, Wi-Fi module, handle | 23 | 430 EUR, and 99 of shipping |
+| 2 | [DigiKey](#2-digikey) | processor, motor drivers, push button, antennas, wires | 13 | 124 EUR before VAT |
+| 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | seven boards, small electronics | 7 + 67 | 80 EUR the boards, 195 to assemble them (calculated), 60 at LCSC, all before VAT |
+| 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, threadlocker | 20 | 32 EUR |
 | 5 | [123roulement](#5-123roulement) | bearings, seals | 5 | 17 EUR |
-| 6, **last** | [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 12 + 17 | 325 EUR + 169 USD before VAT, 7 printed pieces without a price |
-| + | [Two small parcels](#two-small-parcels), a [shop near you](#a-shop-near-you) | one module, one antenna; handle, silicone | 3 + 15 | 27 EUR, the antenna and 14 small lines without a price |
+| 3 again, **last** | JLC once more: [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 12 + 17 | 462 EUR + 29 EUR before VAT |
+| + | A [DIY shop](#a-shop-near-you) | silicone, sealant, a few offcuts | 14 | no price |
 
-**In all, about 1420 EUR,** 1 USD counted as 1 EUR. Not included:
+**In all, about 1430 EUR for one mount,** 1 USD counted as 0.94 EUR. For two or five mounts, each one costs less: [see the table](#one-two-or-five-mounts). Not included:
 
 - shipping, and a [counterweight](#options);
 - the VAT of DigiKey, LCSC and JLC: about 190 EUR (calculated);
-- customs duty. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods in a parcel up to 150 EUR. Above, ordinary duties plus 2 EUR for each kind (30 Dec);
+- customs duty. From outside the EU, count [5 EUR of duty and fee](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) for each kind of goods in a parcel up to 150 EUR. Above, ordinary duties plus 2 EUR for each kind;
 - the 3 USD that [LCSC adds](https://www.lcsc.com/help-center/faq/handling-fee) to an order under 15 USD of goods;
 - the extra cost of the chips that JLCPCB must [find elsewhere](#look-at-these-first);
-- the lines without a price, the GPS antenna among them.
+- the lines without a price.
 
-**Prices read on 29 December 2026,** builder in France. Another date stands beside its price. **~** = seen in a search page only. A dash = not read. All small parts in one list: [spreadsheet](downloads/HEMY-v2.1_4-shopping-list.csv?raw=true).
+**Prices read on 29 to 31 December 2026,** builder in France. Another date stands beside its price. **~** = seen in a search page only. A dash = not read. All small parts in one list: [spreadsheet](downloads/HEMY-v2.1_4-shopping-list.csv?raw=true).
 
-**You build the [Polar Base](../polar-base/buy.md) too?** The same shops: put both lists into the same baskets.
+**Fill the baskets in a few clicks:** [HEMY-v2.1_5-baskets.zip](downloads/HEMY-v2.1_5-baskets.zip?raw=true) holds one list for each shop, for 1, 2 and 5 mounts. [DigiKey](https://www.digikey.fr/en/mylists/) and [LCSC](https://www.lcsc.com/bom) read it, once you have signed in. For Bricovis and 123roulement, it gives the article numbers to type.
+
+**You build the [Polar Base](../polar-base/buy.md) too?** The same shops, and many of the same screws: take the folder `and_Polar-Base` of this zip. It adds both lists for you.
+
+## One, two or five mounts
+
+Price of **one** mount, in EUR, before VAT and shipping:
+
+| | One mount | Two, each | Five, each |
+|---|---|---|---|
+| Metal | 462 | 406 | 354 |
+| Reducers, motors, brake, belts | 386 | 373 | 368 |
+| Screws, bearings, seals | 49 | 44 | 43 |
+| Prints, handle | 35 | 32 | 33 |
+| **Mechanics** | **932** | **855** | **798** |
+| Electronics | 500 | 324 | not calculated |
+| **In all** | **1432** | **1179** | - |
+
+- Five boards, two of them assembled, are the smallest order: they serve two mounts for the price of one.
+- Metal: read at JLCCNC for eight of the twelve models. SB-05, SB-11, A07 and A10 are calculated for two and five mounts, with the discount that the other parts get.
+- The [Polar Base](../polar-base/buy.md#one-two-or-five-bases) with its motors: 423, 369 and 337 EUR each.
+- **Never built yet:** make one mount first, and order for a group once it works.
 
 ## Buy first, measure, then order the metal
 
 1. **Begin with the main board:** two of its chips are out of stock, and two of the brake driver. Buy these four first, through JLCPCB *Global Sourcing* ([how](#look-at-these-first)), and nothing else before you know that it can find them. In doubt about a chip? [Ask us](https://discord.gg/SYYkTSaXZt). Then place orders 1 to 5 and the small ones. The assembled boards PCB01 and PCB05 wait until the chips are in your parts library.
 2. Measure what arrives, with this table: the metal is drawn round these parts.
-3. All good? Place order 6. **One set, not five.**
+3. All good? Place order 6. **One set first, not five:** this mount was never built.
 
 | Measure | Good | If not |
 |---|---|---|
@@ -55,16 +76,16 @@ Something does not fit? [Write to us](https://github.com/polvinc/HEMY/issues).
 
 | Part | What we found | What to do |
 |---|---|---|
-| **Main board PCB01,** chips DPS1135 and AP63203WU-7 | DPS1135: **none in stock** at JLCPCB, LCSC and DigiKey. DigiKey expects 4000 on 22 February 2027. AP63203WU-7: 2 at JLCPCB, which sells 7 at least, none at LCSC (30 Dec) | First buy C2150216 and C780769 through [Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service): JLCPCB buys the chip elsewhere for you. Two of each at least, for two boards. Wait until they are in your parts library, 9 to 20 working days, **then** order the assembly. **Settle this before you buy the rest** |
+| **Main board PCB01,** chips DPS1135 and AP63203WU-7 | DPS1135: **none in stock** at JLCPCB, LCSC and DigiKey. DigiKey expects 4000 on 22 February 2027. AP63203WU-7: 2 at JLCPCB, which sells 7 at least, none at LCSC | First buy C2150216 and C780769 through [Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service): JLCPCB buys the chip elsewhere for you. Two of each at least, for two boards. Wait until they are in your parts library, 9 to 20 working days, **then** order the assembly. **Settle this before you buy the rest** |
 | Brake driver PCB05, chips SDB628 and DRV103H | None at JLCPCB | The same way, before the assembly: C77805 and C544418, two of each at least. DigiKey has the [DRV103H](https://www.digikey.fr/en/products/detail/texas-instruments/DRV103H/390444), 7.65 EUR. [MT3608](https://jlcpcb.com/partdetail/C84817) looks equal to SDB628: compare the pins in both data sheets |
 | HM-sensor, chip SN74LVC1G17 | JLCPCB has 3, two panels take 4 | C19829662 has the same number, from another maker: compare the data sheets |
-| GPS antenna C17 | RS no longer has it on 30 December 2026 and withdraws it. The one of DigiKey, 27.2 mm wide, does not go into the opening of 27.0 mm | The replacement is not chosen yet. It must be active, 25 × 25 mm, with a lead of 100 mm or more and a U.FL plug. To try first, not tried yet: [Quectel YFGA025E3AM](https://www.digikey.fr/en/products/detail/quectel/YFGA025E3AM/26239356) at DigiKey, 25 × 25 × 5.5 mm, 6.17 EUR (30 Dec). It is 5 mm lower than the old one, so it needs a pad of 5 mm under it, and it takes 3.3 V at most. By its schematic, the main board feeds the antenna with the 3.3 V of the GPS receiver: measure it once before you plug the antenna in. Smaller, for 3 to 5 V: [Abracon AANI-AP-0200-1](https://www.digikey.fr/en/products/result?keywords=AANI-AP-0200-1), 18 × 18 × 6.6 mm, 5.92 EUR |
+| GPS antenna C17 | The old one, TE 2108852-1, is withdrawn everywhere | The one of our list, Quectel YFGA025E3AM, 25 × 25 × 5.5 mm, **is not tried yet.** It is 5 mm lower than the old one: put a pad of 5 mm under it. It takes **3.3 V at most.** By its schematic, the main board feeds the antenna with the 3.3 V of the GPS receiver: measure it once before you plug the antenna in. Smaller, for 3 to 5 V: [Abracon AANI-AP-0200-1](https://www.digikey.fr/en/products/result?keywords=AANI-AP-0200-1), 18 × 18 × 6.6 mm, 5.92 EUR |
 | Reducers, motors, spacers C11, C12, C23 | We could not open these pages. The one of the motor says 42 N·cm in its title: a mistake of the seller. Its price comes from an older page | Check ratio, number and length in the cart. The motor is also at [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10.78 USD |
 | Switch E01 | The one of LCSC is not the original, 4US1R102M7RN | Compare its pins with the board, or take [the original at Farnell](https://uk.farnell.com/multicomp/4us1r102m7rn/switch-rocker-spdt-on-on/dp/1550227) |
 | Fuses F4, F5 | Slow fuses, as they must be: the Bourns data sheet confirms it. Few in stock at LCSC: 36 on 30 December | Order them early |
-| Handle | The page does not say if it is solid, nor its thread | Weigh it, try an M4 screw. In doubt, take another one |
+| Pololu 5388 | Our browser cannot open DigiKey. The Pololu 5388 is sold there by its maker, with its own shipping; its price is the one of the maker | Look at the shipping of this line in the basket. Too dear? [Go Tronic](https://www.gotronic.fr/art-protection-inv-polarite-50075.htm) has it at 6.95 EUR (30 December) |
+| Handle | Sold by two, 8 mm thick, 30 high | Try an M4 screw in both feet before you order the metal |
 | USB cable of the saddle | No sure source | Measure a thin ready-made one, then cut its plugs off |
-| Two drains M6 for SB-01 | No tube with a hole of 4 mm found | Two screws M6x8 with sealing washers close the holes: they are in the lists. The air then passes through the vent of SB-04 |
 | Ferrules for 26 AWG wires | Found with a plastic collar only | Pull the collars off |
 | Heat sinks of the two motor drivers | Needed or not: not decided | Nothing to buy for now |
 
@@ -75,14 +96,14 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 <!-- csv: AliExpress -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| C06 | 2 | 2 | Harmonic reducer | **ZXK17, ratio 100.** Not 30, 50 or 80 | 127.69 EUR | [1005006525104869](https://fr.aliexpress.com/item/1005006525104869.html) |
-| C07 | 2 | 2 | Motor NEMA 17 | STEPPERONLINE **17HM15-0904S**, 0.9° per step | ~10.26 USD | [33017087864](https://fr.aliexpress.com/item/33017087864.html) |
-| C15 | 1 | 1 | Brake, 24 V | STEPPERONLINE **SWB-003,** 0.06 N·m, for NEMA 11 and 14 | 54.69 EUR | [1005010468044672](https://fr.aliexpress.com/item/1005010468044672.html) |
-| C03 | 1 | 1 | Closed belt GT2, DEC | **166 mm,** 6 mm wide | 8.89 EUR | [1005004811659526](https://fr.aliexpress.com/item/1005004811659526.html) |
-| C04 | 1 | 1 | Closed belt GT2, RA | **200 mm,** 6 mm wide | 1.51 EUR | [1005007003281579](https://fr.aliexpress.com/item/1005007003281579.html) |
-| C01 | 1 | 1 | Pulley GT2, brake | **16 teeth,** bore 5 mm, belt 6 mm | 1.10 EUR | [1005010499786326](https://fr.aliexpress.com/item/1005010499786326.html) |
-| C02 | 2 | 2 | Pulley GT2, motors | **20 teeth,** bore 5 mm, belt 6 mm | 1.10 EUR | [1005010499786326](https://fr.aliexpress.com/item/1005010499786326.html) |
-| PCB02 | 1 | 1 | Wi-Fi module LilyGO | **T-01 C3,** not ESP-01S | - | [1005007250044931](https://fr.aliexpress.com/item/1005007250044931.html) |
+| C06 | 2 | 2 | Harmonic reducer | **ZXK17, ratio 100.** Not 30, 50 or 80. The page refuses two in one line: place two orders of one | 128.99 EUR + 26.29 shipping | [1005006525104869](https://fr.aliexpress.com/item/1005006525104869.html) |
+| C07 | 2 | 2 | Motor NEMA 17 | STEPPERONLINE **17HM15-0904S**, 0.9° per step | 13.19 EUR + 16.02 shipping for two | [33017087864](https://fr.aliexpress.com/item/33017087864.html) |
+| C15 | 1 | 1 | Brake, 24 V | STEPPERONLINE **SWB-003,** 0.06 N·m, for NEMA 11 and 14 | 54.99 EUR + 5.53 shipping | [1005010468044672](https://fr.aliexpress.com/item/1005010468044672.html) |
+| C03 | 1 | 1 | Closed belt GT2, DEC | **166 mm,** 6 mm wide | 3.19 EUR + 1.43 shipping | [1005004811659526](https://fr.aliexpress.com/item/1005004811659526.html) |
+| C04 | 1 | 1 | Closed belt GT2, RA | **200 mm,** 6 mm wide | 1.52 EUR | [1005007003281579](https://fr.aliexpress.com/item/1005007003281579.html) |
+| C01 | 1 | 1 | Pulley GT2, brake | **16 teeth,** bore 5 mm, belt 6 mm, "Style C". For the Polar Base too: buy three | 1.21 EUR | [1005010499786326](https://fr.aliexpress.com/item/1005010499786326.html) |
+| C02 | 2 | 2 | Pulley GT2, motors | **20 teeth,** bore 5 mm, belt 6 mm, "Style A" | 1.55 EUR | [1005010499786326](https://fr.aliexpress.com/item/1005010499786326.html) |
+| PCB02 | 1 | 1 | Wi-Fi module LilyGO | **T-01 C3,** not ESP-01S | 3.59 EUR + 4.82 shipping | [1005003538055090](https://fr.aliexpress.com/item/1005003538055090.html) |
 
 <details>
 <summary><b>Small parts and tools: 16 lines</b></summary>
@@ -90,22 +111,22 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 <!-- csv: AliExpress -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| C08 | 1 | 1 | Brake shaft, with a flat | 5 × **40 mm.** The listing showed only 5 × 60 and 5 × 30 (30 Dec): take a 5 × 60, saw it to 40 mm and keep its flat | - | [1005004016804299](https://fr.aliexpress.com/item/1005004016804299.html) |
-| C11 | 6 | 6 | Hex spacer M3, male-female | **21 mm,** male thread 4 mm | - | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
-| C12 | 3 | 3 | Hex spacer M3, female-female | **19 mm,** 5 mm across flats | - | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
-| C23 | 2 | 2 | Hex spacer M3, male-female | **11 mm,** male thread 6 mm, 5.5 across flats | - | search for: M3 male female hex spacer 11 mm |
-| C20 | 5 | 2 | Clamping knob M6, star shape, sold by 5 | **M6 (Head 32mm)-5pcs, 40mm** | 5.59 EUR the 5 (30 Dec) | [1005012654707826](https://fr.aliexpress.com/item/1005012654707826.html) |
-| C22 | 2 | 2 | Spring, one per knob | 8 mm outside, wire 0.8 mm, 25 mm long | - | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
-| - | 2 | 2 | Sealing washer M4, handle | steel and rubber, 10 mm outside at most | - | search for: M4 bonded sealing washer |
-| - | 2 | 2 | Sealing washer M6, the two drain holes of SB-01 | steel and rubber | - | search for: M6 bonded sealing washer |
-| - | 1 | 1 | Insulating sheet, fuse board | polyester, 0.25 mm thick, 42 × 38.5 mm or more | - | search for: polyester sheet 0.25 mm |
-| - | 1 | 1 | Braided sleeve | PET, 6 mm, 0.2 m or more | - | search for: PET braided sleeve 6 mm |
-| - | 1 | 1 | Polyimide tape | any width | - | search for: polyimide tape |
-| - | 1 | 1 | Self-fusing tape, Wi-Fi antenna | any width | - | search for: self-fusing silicone tape |
-| - | 1 | 1 | Caps for the sockets | XT60, USB-C, two for the 5.5 × 2.1 jacks | - | search for: XT60 cap, USB-C cap, DC jack cap |
-| - | 1 | 1 | USB adapter, to program the Wi-Fi module once | for ESP-01, **3.3 V,** never 5 V | - | search for: ESP-01 USB programmer 3.3V |
-| - | 1 | 1 | Crimping tool for JST contacts | families PA, XH, PH, ZH, wires 22 to 28 AWG | - | search for: JST crimping tool 28-22 AWG |
-| C18 | 1 | 1 | Option: Vixen plate, without the Polar Base | **80 mm,** four M5 holes in line. The shortest plate of the listing was 100 mm (30 Dec): check the place of the four holes before you buy | - | [1005008496465572](https://fr.aliexpress.com/item/1005008496465572.html) |
+| C08 | 1 | 1 | Brake shaft, with a flat | **5 × 60 mm, D-cut:** saw it to 40 mm, keep its flat | 11.59 EUR | [1005006634442352](https://fr.aliexpress.com/item/1005006634442352.html) |
+| C11 | 20 | 6 | Hex spacer M3, male-female | **21 mm,** male thread 4 mm | 5.99 EUR the 20 | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
+| C12 | 20 | 3 | Hex spacer M3, female-female | **19 mm,** 5 mm across flats | 4.69 EUR the 20 | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
+| C23 | 30 | 2 | Hex spacer M3, male-female | **11 mm,** male thread 6 mm, 5.5 across flats. Same page as C11 | 4.59 EUR the 30 | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
+| C20 | 5 | 2 | Clamping knob M6, star shape, sold by 5 | **M6 (Head 32mm)-5pcs, 40mm** | 5.59 EUR the 5 + 5.62 shipping | [1005012654707826](https://fr.aliexpress.com/item/1005012654707826.html) |
+| C22 | 20 | 2 | Spring, one per knob | 8 mm outside, wire 0.8 mm, 25 mm long | 3.29 EUR the 20 | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
+| - | 20 | 2 | Sealing washer M4, handle | steel and rubber, 10 mm outside at most | 1.99 EUR the 20 | [1005001627435627](https://fr.aliexpress.com/item/1005001627435627.html) |
+| - | 1 | 1 | Braided sleeve | PET, 6 mm, 10 m: 0.2 m is used | 6.39 EUR | [32804516765](https://fr.aliexpress.com/item/32804516765.html) |
+| - | 1 | 1 | Polyimide tape | any width | 1.91 EUR | [1005007855067893](https://fr.aliexpress.com/item/1005007855067893.html) |
+| - | 1 | 1 | Self-fusing tape, Wi-Fi antenna | any width | 2.54 EUR | [1005007258675065](https://fr.aliexpress.com/item/1005007258675065.html) |
+| - | 1 | 1 | Handle, **it carries the whole mount.** Sold by two | **8x96x30xM4(2pc):** solid stainless steel 304, 96 mm between holes | 5.49 EUR the 2 + 2.26 shipping | [1005009233312692](https://fr.aliexpress.com/item/1005009233312692.html) |
+| - | 1 | 1 | Heat-shrink tube with glue inside, a set | shrinks 3:1, sizes from 3 to 10 mm. 15 mm of the 4 mm one for the wires of the brake | 6.19 EUR | [1005011936337594](https://fr.aliexpress.com/item/1005011936337594.html) |
+| - | 1 | 1 | Caps for the sockets | XT60, USB-C, two for the 5.5 × 2.1 jacks | 1.84 EUR the 10, jacks only | jacks: [1005006308477613](https://fr.aliexpress.com/item/1005006308477613.html). XT60 and USB-C: search for: XT60 cap, USB-C cap |
+| - | 1 | 1 | USB adapter, to program the Wi-Fi module once | for ESP-01, **3.3 V,** never 5 V | 2.25 EUR | [1005009728465499](https://fr.aliexpress.com/item/1005009728465499.html) |
+| - | 1 | 1 | Crimping tool for JST contacts | families PA, XH, PH, ZH, wires 22 to 28 AWG | 17.69 EUR + 10.88 shipping | [1005010579316836](https://fr.aliexpress.com/item/1005010579316836.html) |
+| C18 | 1 | 1 | Option: Vixen plate, without the Polar Base | **80 mm,** four M5 holes in line. The shortest plate of the listing was 100 mm: check the place of the four holes before you buy | - | [1005008496465572](https://fr.aliexpress.com/item/1005008496465572.html) |
 
 **Knobs C20: take the large ones,** 32 mm and not 25. Two builders of a v2.0 could not tighten theirs enough by hand ([one](https://github.com/polvinc/HEMY/discussions/59), [the other](https://github.com/polvinc/HEMY/discussions/70)). Another shop? Halder 24740.0110 and KIPP K1848.43206X40 fit too. [ManoMano](https://www.manomano.fr/p/poignee-etoile-avec-boulon-filete-m6-x-40-forme-l-86419976) has one, price not read.
 
@@ -113,22 +134,26 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 
 ## 2. DigiKey
 
+The only electronics shop: every part that JLC and AliExpress do not have. Prices before VAT, delivery free above 50 EUR.
+
 <!-- csv: DigiKey -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| PCB04 | 1 | 1 | Processor MicroMod Teensy | SparkFun **DEV-16402** | 22.93 EUR | [1568-16402-ND](https://www.digikey.fr/fr/products/detail/sparkfun-electronics/16402/13282889) |
-| PCB06 | 2 | 2 | Motor driver TMC5160 | SilentStepStick, **version 1.4 or 1.5,** not 1.3 | 17.73 EUR | [505-TMC5160SILENTSTEPSTICK-ND](https://www.digikey.fr/en/products/detail/analog-devices-inc-maxim-integrated/TMC5160SILENTSTEPSTICK/9990281) |
-| - | 1 | 1 | Sealed push button that stays pressed | E-Switch **PVA6LRE21211,** red ring. The **L** matters: the PVA6 without it does not stay pressed | ~16 USD | [EG5507-ND](https://www.digikey.fr/en/products/detail/e-switch/PVA6LRE21211/7423420) |
-| C19 | 1 | 1 | Wi-Fi antenna | Taoglas **GW.26.0112,** plain SMA | 10.68 EUR | [931-1119-ND](https://www.digikey.fr/en/products/detail/taoglas-limited/GW-26-0112/2690255) |
-| C16 | 1 | 1 | Lead of the Wi-Fi antenna, 100 mm | Siretta **ASMG010XD113S11** | 4.53 EUR | [1679-ASMG010XD113S11-ND](https://www.digikey.fr/en/products/result?keywords=ASMG010XD113S11) |
-| - | 2 | 2 | Lead of a home sensor, 200 mm | Adafruit **4424** | 0.87 EUR | [1528-4424-ND](https://www.digikey.fr/en/products/result?keywords=Adafruit%204424) |
-| - | 2 | 2 | 12 V jack of the saddle | Same Sky **PJ-063AH** | 1.59 EUR | [CP-063AH-ND](https://www.digikey.fr/en/products/result?keywords=PJ-063AH) |
-| E11 | 1 | 1 | Small socket 2 × 2, pitch 2.00 mm | Würth **62100421821,** 2.1 mm high | 1.07 EUR | [732-62100421821-ND](https://www.digikey.fr/en/products/result?keywords=62100421821) |
+| PCB04 | 1 | 1 | Processor MicroMod Teensy | SparkFun **DEV-16402** | 22.93 EUR | [1568-16402-ND](https://www.digikey.fr/en/products/result?keywords=1568-16402-ND) |
+| PCB06 | 2 | 2 | Motor driver TMC5160 | SilentStepStick, **version 1.4 or 1.5,** not 1.3. 19 weeks of delay on 30 December | 17.73 EUR | [505-TMC5160SILENTSTEPSTICK-ND](https://www.digikey.fr/en/products/result?keywords=505-TMC5160SILENTSTEPSTICK-ND) |
+| - | 1 | 1 | Module that stops a reversed supply, fuse board | **Pololu 5388.** It comes from the maker, in its own parcel | ~6.49 USD | [2183-5388-ND](https://www.digikey.fr/en/products/result?keywords=2183-5388-ND) |
+| - | 1 | 1 | Sealed push button that stays pressed | E-Switch **PVA6LRE21211,** red ring. The **L** matters: the PVA6 without it does not stay pressed | ~16 USD | [EG5507-ND](https://www.digikey.fr/en/products/result?keywords=EG5507-ND) |
+| C17 | 1 | 1 | GPS antenna **25 × 25 mm,** U.FL | Quectel **YFGA025E3AM.** Not tried yet: [read this first](#look-at-these-first) | 6.17 EUR | [YFGA025E3AM](https://www.digikey.fr/en/products/result?keywords=YFGA025E3AM) |
+| C19 | 1 | 1 | Wi-Fi antenna | Taoglas **GW.26.0112,** plain SMA | 10.68 EUR | [931-1119-ND](https://www.digikey.fr/en/products/result?keywords=931-1119-ND) |
+| C16 | 1 | 1 | Lead of the Wi-Fi antenna, 100 mm | Siretta **ASMG010XD113S11** | 4.53 EUR | [1679-ASMG010XD113S11-ND](https://www.digikey.fr/en/products/result?keywords=1679-ASMG010XD113S11-ND) |
+| - | 2 | 2 | Lead of a home sensor, 200 mm | Adafruit **4424** | 0.87 EUR | [1528-4424-ND](https://www.digikey.fr/en/products/result?keywords=1528-4424-ND) |
+| E11 | 1 | 1 | Small socket 2 × 2, pitch 2.00 mm | Würth **62100421821,** 2.1 mm high | 1.07 EUR | [732-62100421821-ND](https://www.digikey.fr/en/products/result?keywords=732-62100421821-ND) |
 | - | 2 | 2 | Fuse holder on the fuse board | Keystone **3549-2** | 1.46 EUR | [36-3549-2-ND](https://www.digikey.fr/en/products/result?keywords=36-3549-2-ND) |
-| - | 1 | 1 | Fuse holder of the supply cable | Littelfuse **0FHM0001ZXJ** | 9.66 EUR | [0FHM0001ZXJ](https://www.digikey.fr/en/products/result?keywords=0FHM0001ZXJ) |
-| - | 2 | 2 | Silicone wire 14 AWG, 1 m red + 1 m black | DFRobot **FIT0583** | 5.62 EUR | [FIT0583](https://www.digikey.fr/en/products/result?keywords=DFRobot%20silicone%20wire%2014AWG) |
-| - | 1 | 1 | Silicone wire 16 AWG, 1 m red + 1 m black | DFRobot **FIT0584** | 3.11 EUR | [FIT0584](https://www.digikey.fr/en/products/detail/dfrobot/FIT0584/9559253) |
-| - | 1 | 1 | Membrane vent M12 × 1.5: air passes, water does not | Amphenol LTW **VENT-PS1YBK-N8001** | 3.13 EUR | [1754-1230-ND](https://www.digikey.fr/en/products/detail/amphenol-ltw/VENT-PS1YBK-N8001/7898285) |
+| - | 2 | 2 | Silicone wire 14 AWG, 1 m red + 1 m black | DFRobot **FIT0583** | 5.62 EUR | [FIT0583](https://www.digikey.fr/en/products/result?keywords=FIT0583) |
+| - | 1 | 1 | Silicone wire 16 AWG, 1 m red + 1 m black | DFRobot **FIT0584** | 3.11 EUR | [FIT0584](https://www.digikey.fr/en/products/result?keywords=FIT0584) |
+| - | 1 | 1 | Membrane vent M12 × 1.5: air passes, water does not | Amphenol LTW **VENT-PS1YBK-N8001** | 3.13 EUR | [1754-1230-ND](https://www.digikey.fr/en/products/result?keywords=1754-1230-ND) |
+
+**Mouser** sells the same parts with the same maker's numbers, except the Pololu module and the two motor drivers.
 
 ## 3. JLCPCB and LCSC
 
@@ -186,16 +211,18 @@ On arrival, PCB01 asks for one drop of solder before its first use: see the [kno
 | - | 1 | 1 | 12 V inlet XT60, male | XT60E1-M, reference XT60E-M.G.Y | 0.6166 USD | [C3040679](https://www.lcsc.com/product-detail/C3040679.html) |
 | - | 1 | 1 | XT60 of the supply cable, female | XT60H-F.G.Y | 0.3389 USD | [C30170202](https://www.lcsc.com/product-detail/C30170202.html) |
 | - | 1 | 1 | Round connector GX12-4, both halves, for the Polar Base | KH-GX12-4P | 1.8334 USD | [C18203262](https://www.lcsc.com/product-detail/C18203262.html) |
-| - | 1 | 1 | Rubber cap for the GX12 socket, when the Polar Base is not there | GX12.FCM.XJ.ZB. Fit on the socket not confirmed: try it when it arrives | 0.475 USD (30 Dec) | [C46472717](https://www.lcsc.com/product-detail/C46472717.html) |
+| - | 1 | 1 | Rubber cap for the GX12 socket, when the Polar Base is not there | GX12.FCM.XJ.ZB. Fit on the socket not confirmed: try it when it arrives | 0.475 USD | [C46472717](https://www.lcsc.com/product-detail/C46472717.html) |
 | SD-12V J2 | 1 | 1 | XT60 on the 12 V board of the saddle | XT60PW-F | 0.6517 USD | [C428722](https://www.lcsc.com/product-detail/C428722.html) |
 | - | 2 | 1 | MR30, male half | MR30-M | 0.3585 USD | [C99873](https://www.lcsc.com/product-detail/C99873.html) |
 | - | 2 | 1 | MR30, female half | MR30-FB | 0.3189 USD | [C99875](https://www.lcsc.com/product-detail/C99875.html) |
 | - | 5 | 1 | XT30, male half. Put the spares away: never one on `INPUT` | XT30U-M | 0.231 USD | [C99101](https://www.lcsc.com/product-detail/C99101.html) |
 | - | 5 | 1 | XT30, female half | XT30U-F | 0.208 USD | [C99102](https://www.lcsc.com/product-detail/C99102.html) |
-| F0 | 2 | 1 | MINI fuse 15 A, blue: supply cable | Littelfuse 0997015.WXN | 0.61 USD (30 Dec) | [C207027](https://www.lcsc.com/product-detail/C207027.html) |
+| F0 | 2 | 1 | MINI fuse 15 A, blue: supply cable | Littelfuse 0997015.WXN | 0.61 USD | [C207027](https://www.lcsc.com/product-detail/C207027.html) |
 | F1 | 5 | 1 | MINI fuse 10 A, red: saddle | 0297010.WXNV | 0.0996 USD | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
 | F2 | 5 | 1 | MINI fuse 5 A, tan: mount | 0297005.WXNV | 0.1011 USD | [C151093](https://www.lcsc.com/product-detail/C151093.html) |
 | - | 5 | 1 | MINI fuse 3 A, violet: Polar Base | 0297003.WXNV | 0.1136 USD | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
+| - | 1 | 1 | Fuse holder of the supply cable | Littelfuse **0FHM0001ZXJ** | 3.93 USD | [C427665](https://www.lcsc.com/product-detail/C427665.html) |
+| - | 2 | 2 | 12 V jack of the saddle | Same Sky **PJ-063AH** | 2.20 USD | [C22434582](https://www.lcsc.com/product-detail/C22434582.html) |
 | - | 1 | 1 | Holder of the 3 A fuse | 3568 | 1.6742 USD | [C5249699](https://www.lcsc.com/product-detail/C5249699.html) |
 | SD-12V F4, F5 | 4 | 2 | Slow fuse 5 A, 1206, 12 V board of the saddle | SF-1206SA500M-2 | 1.5188 USD | [C3177555](https://www.lcsc.com/product-detail/C3177555.html) |
 | PW-fuse D1 | 10 | 1 | Surge clamp, fuse board. Not SMBJ18CA | SMBJ18A | 0.0593 USD | [C168805](https://www.lcsc.com/product-detail/C168805.html) |
@@ -278,61 +305,43 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 <!-- csv: Bricovis -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| S06 | 21 | 12 | Socket head M3x30, **class 12.9:** flange | `TCHC03/030A12NOPF`, DIN 912 | 0.293 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/030A12NOPF) |
-| - | 21 | 14 | Socket head M3x25, **class 12.9:** saddle, drawer | `TCHC03/025A12NOPF`, DIN 912 | 0.145 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/025A12NOPF) |
-| - | 21 | 13 | Low head M4x10, Torx T20: ring of the case | `TCZX04/010A2`, ISO 14580 | 0.088 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-torx-inox-a2-iso-14580-tcxisoa2/#TCZX04/010A2) |
-| - | 2 | 2 | Low head M4x12, Torx T20: handle | `TCZX04/012A2`, ISO 14580 | 0.448 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-torx-inox-a2-iso-14580-tcxisoa2/#TCZX04/012A2) |
+| S06 | 30 | 26 | Socket head M3x25, **class 12.9:** flange 12, saddle and drawer 14 | `TCHC03/025A12NOPF`, DIN 912 | 0.145 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-acier-12-9-noir-filetage-partiel-din-912-tchca12nopf/#TCHC03/025A12NOPF) |
+| - | 21 | 15 | Low head M4x10, Torx T20: ring of the case 13, handle 2 | `TCZX04/010A2`, ISO 14580 | 0.088 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-torx-inox-a2-iso-14580-tcxisoa2/#TCZX04/010A2) |
 
 <details>
-<summary><b>The other screws, nuts, washers, ties, glue: 33 lines</b></summary>
+<summary><b>The other screws, nuts, washers, ties, threadlocker: 18 lines</b></summary>
 
 <!-- csv: Bricovis -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
 | S14 | 21 | 16 | Button head M3x30 | `TBHC03/030A2`, ISO 7380 | 0.054 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/030A2) |
-| S15 | 4 | 4 | Button head M3x35, to cut to 32 | `TBHC03/035A2`, ISO 7380 | 0.469 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/035A2) |
+| S15 | 4 | 4 | Button head M3x35: brake 2, motor supports 2 | `TBHC03/035A2`, ISO 7380 | 0.469 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/035A2) |
 | S13 | 4 | 4 | Button head M3x16 | `TBHC03/016A2`, ISO 7380 | 0.236 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/016A2) |
-| S12 | 21 | 6 | Button head M3x12 | `TBHC03/012A2`, ISO 7380 | 0.047 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/012A2) |
-| S11 | 21 | 4 | Button head M3x10 | `TBHC03/010A2`, ISO 7380 | 0.045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
-| - | 21 | 6 | Button head M3x8 | `TBHC03/008A2`, ISO 7380 | 0.044 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
-| S17 | 21 | 4 | Button head M3x6 | `TBHC03/006A2`, ISO 7380 | 0.040 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2) |
-| S16 | 4 | 4 | Button head M3x5 | `TBHC03/005A2`, ISO 7380 | 0.172 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/005A2) |
-| - | 2 | 2 | Button head M3x4 | `TBHC03/004A2`, ISO 7380 | 0.202 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/004A2) |
-| S05 | 21 | 6 | Socket head M3x10 | `TCHC03/010A2EF`, DIN 912 | 0.031 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC03/010A2EF) |
-| - | 40 | 32 | Countersunk M3x8, Torx T10: doors | `TFX03/008A2`, ISO 14581 | 0.024 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2) |
-| - | 21 | 14 | Countersunk M3x6, Torx T10 | `TFX03/006A2ISO`, ISO 14581 | 0.026 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/006A2ISO) |
-| - | 3 | 3 | Countersunk M3x10 | `TFHC03/010A2EF`, DIN 7991 | 0.180 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-inox-a2-din-7991-tfhca2/#TFHC03/010A2EF) |
-| - | 2 | 2 | Button head M6x8: the two drain holes of SB-01 | `TBHC06/008A2`, ISO 7380 | 0.408 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC06/008A2) |
-| S07 | 21 | 6 | Set screw M3x3, **cone point,** black steel 45H: large pulleys | `STHCPTO03/003NO`, DIN 914 | 0.054 EUR (30 Dec) | [page](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO03/003NO) |
-| S04 | 21 | 7 | Socket head M2x10 | `TCHC02/010A2EF`, DIN 912 | 0.067 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/010A2EF) |
-| - | 2 | 2 | Socket head M2x8 | `TCHC02/008A2EF`, DIN 912 | 0.262 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/008A2EF) |
+| S11 | 30 | 23 | Button head M3x10: motors 6, brake 6, GPS window 4, saddle cap 3, cradle 2, inlets 2 | `TBHC03/010A2`, ISO 7380 | 0.045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
+| - | 21 | 2 | Button head M3x8: Wi-Fi bracket | `TBHC03/008A2`, ISO 7380 | 0.044 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
+| S17 | 21 | 10 | Button head M3x6: boards 5, GPS bracket 2, flange ring 3 | `TBHC03/006A2`, ISO 7380 | 0.040 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2) |
+| - | 60 | 46 | Countersunk M3x8, Torx T10: doors 32, covers 8, cable tube 6 | `TFX03/008A2`, ISO 14581 | 0.024 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2) |
+| S07 | 21 | 6 | Set screw M3x3, **cone point,** black steel 45H: large pulleys | `STHCPTO03/003NO`, DIN 914 | 0.054 EUR | [page](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO03/003NO) |
+| S04 | 21 | 9 | Socket head M2x10 | `TCHC02/010A2EF`, DIN 912 | 0.067 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/010A2EF) |
 | - | 4 | 4 | Socket head M2x5 | `TCHC02/005A2EF`, DIN 912 | 0.287 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) |
-| S10 | 21 | 16 | Thin nut M3 | `ECRHM03A2`, DIN 439 | 0.028 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2) |
-| - | 2 | 2 | Thin square nut M3 | `ECRCAR03/05/05A2`, DIN 562 | 0.330 EUR | [page](https://www.bricovis.fr/produit-ecrou-carre-inox-a2-din-562-ecrcar562a2/#ECRCAR03/05/05A2) |
-| S09 | 3 | 3 | Thin nut M2 | `ECRHM02A2`, DIN 439 | 0.299 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM02A2) |
-| - | 21 | 6 | Nut M2 | `ECRHU02A2`, DIN 934 | 0.030 EUR | [page](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) |
-| S02 | 40 | 30 | Washer M3, 6 × 0.5 | `RON03.2/006/0.5A2`, DIN 433 | 0.008 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON03.2/006/0.5A2) |
-| - | 3 | 3 | Large washer M3, 9 × 0.8 | `RON03.2/009/0.8A2`, DIN 9021 | 0.068 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-9021-ron9021a2/#RON03.2/009/0.8A2) |
-| S03 | 2 | 2 | Washer M5 | `RON05.3/10/1INOXA2`, DIN 125A | 0.061 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON05.3/10/1INOXA2) |
-| S01 | 3 | 3 | Washer M2 | `RON02/005/000.3A2`, DIN 125A | 0.095 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON02/005/000.3A2) |
-| - | 21 | 1 | Washer M6, 12 mm: Wi-Fi socket | `RONZ06A2`, NFE 25513 | 0.018 EUR | [page](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2) |
-| S22 | 2 | 2 | Brass washer M6: knobs | `RONZU06LAI`, NFE 25513 | 0.709 EUR | [page](https://www.bricovis.fr/produit-rondelle-zu-laiton-brut-nfe-25513-laironzbr/#RONZU06LAI) |
+| S10 | 21 | 18 | Thin nut M3: reducers 16, fuse board 2 | `ECRHM03A2`, DIN 439 | 0.028 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2) |
+| S09 | 21 | 9 | Nut M2 | `ECRHU02A2`, DIN 934 | 0.030 EUR | [page](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) |
+| S02 | 40 | 24 | Washer M3, 7 × 0.5 | `RON03.2/007/0.5A2`, DIN 125A | 0.007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
+| S03 | 21 | 2 | Washer M5, 9 × 1: brake shaft. Four more for the option Vixen plate | `RON05.3/09/01A2`, DIN 433 | 0.012 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2) |
+| S22 | 21 | 3 | Washer M6, 12 mm: knobs 2, Wi-Fi socket 1 | `RONZ06A2`, NFE 25513 | 0.018 EUR | [page](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2) |
 | - | 1 | 1 | Threadlocker Loctite 243, 5 ml | `LOC243/5ML` | 9.93 EUR | [page](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML) |
-| - | 1 | 1 | Glue Loctite 401, 3 g | `LOC401/3G` | 6.81 EUR | [page](https://www.bricovis.fr/produit-adhesif-instantanee-loctite-401-3g-loc4013g/#LOC401/3G) |
 | - | 21 | 10 | Cable tie 2.5 × 98 | `COLSER02.5/98NYLNO` | 0.028 EUR | [page](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER02.5/98NYLNO) |
-| - | 1 | 1 | Cable tie 3.6 × 140 | `COLSER03.6/140NYLN` | 0.275 EUR | [page](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/140NYLN) |
-| - | 2 | 2 | Cable tie 3.6 × 290, round the RA motor | `COLSER03.6/290NYLN` | 0.431 EUR | [page](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/290NYLN) |
+| - | 3 | 3 | Cable tie 3.6 × 290: RA motor 2, cut the third one shorter for the cables | `COLSER03.6/290NYLN` | 0.431 EUR | [page](https://www.bricovis.fr/produit-collier-de-serrage-nylon-noir-colserno/#COLSER03.6/290NYLN) |
 
 </details>
 
 <details>
-<summary><b>Only with an option: 4 lines</b></summary>
+<summary><b>Only with an option: 3 lines</b></summary>
 
 <!-- csv: Bricovis -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
 | S25 | 4 | 4 | Option: button head M5x12, class 10.9, Vixen plate | `TBHC05/012NO`, ISO 7380 | 0.282 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-acier-10-9-noir-iso-7380-tbhcno/#TBHC05/012NO) |
-| - | 21 | 4 | Option: washer M5, 9 × 1, Vixen plate | `RON05.3/09/01A2`, DIN 433 | 0.012 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2) |
 | - | 4 | 4 | Option: countersunk M5x16, class 10.9, Losmandy bar | `TFHC05/016A10NOEF`, DIN 7991 | 0.292 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-hexagonale-creuse-filetage-total-acier-10-9-noir-din-7991-tfhca10noef/#TFHC05/016A10NOEF) |
 | - | 4 | 4 | Option: socket head M6x16, counterweight | `TCHC06/016A2EF`, DIN 912 | 0.386 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC06/016A2EF) |
 
@@ -343,28 +352,11 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 <!-- csv: 123roulement -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| C05 | 2 | 2 | Ball bearing 5 × 16 × 5, brake | 625-ZZ | 1.60 EUR (30 Dec) | [625-ZZ](https://www.123roulement.com/roulements-625-ZZ) |
-| - | 2 | 2 | V-ring for a shaft of 80: one per axis | VA80-NBR | 4.18 EUR (30 Dec) | [VA80-NBR](https://www.123roulement.com/joint-etancheite/joint/v-ring/va80-nbr) |
-| - | 2 | 2 | O-ring 135 × 2: one per door | OR-135X2-NBR70 | 1.48 EUR (30 Dec) | [OR-135X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-135x2-nbr70) |
-| - | 1 | 1 | O-ring 38 × 2: GPS window | OR-38X2-NBR70 | 1.02 EUR (30 Dec) | [OR-38X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70) |
-| - | 1 | 1 | O-ring 6 × 1: Wi-Fi socket | OR-6X1-NBR70 | 1.02 EUR (30 Dec) | [OR-6X1-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-6x1-nbr70) |
-
-## Two small parcels
-
-Go Tronic:
-
-<!-- csv: Go Tronic -->
-| Ref | Buy | Need | What | Select this | Each | Link |
-|---|---|---|---|---|---|---|
-| - | 1 | 1 | Module that stops a reversed supply, fuse board | **Pololu 5388** | 6.95 EUR | [39792](https://www.gotronic.fr/art-protection-inv-polarite-50075.htm) |
-| - | 1 | 1 | Heat-shrink tube, set | **GT40N,** and 4 mm with glue inside: 15 mm of it, for the wires of the brake | 5.90 EUR (30 Dec) | [GT40N](https://www.gotronic.fr/art-pochette-de-gaine-thermo-noire-gt40n-5175.htm) |
-
-RS:
-
-<!-- csv: RS -->
-| Ref | Buy | Need | What | Select this | Each | Link |
-|---|---|---|---|---|---|---|
-| C17 | 1 | 1 | GPS antenna **25 × 25 mm,** lead of 100 mm, U.FL | TE **2108852-1.** RS no longer has it on 30 December 2026 and withdraws it: [see above](#look-at-these-first) | - | [235-1412](https://fr.rs-online.com/web/p/antennes-gps/2351412) |
+| C05 | 2 | 2 | Ball bearing 5 × 16 × 5, brake | 625-ZZ | 1.60 EUR | [625-ZZ](https://www.123roulement.com/roulements-625-ZZ) |
+| - | 2 | 2 | V-ring for a shaft of 80: one per axis | VA80-NBR | 4.18 EUR | [VA80-NBR](https://www.123roulement.com/joint-etancheite/joint/v-ring/va80-nbr) |
+| - | 2 | 2 | O-ring 135 × 2: one per door | OR-135X2-NBR70 | 1.48 EUR | [OR-135X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-135x2-nbr70) |
+| - | 1 | 1 | O-ring 38 × 2: GPS window | OR-38X2-NBR70 | 1.02 EUR | [OR-38X2-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-38x2-nbr70) |
+| - | 1 | 1 | O-ring 6 × 1: Wi-Fi socket | OR-6X1-NBR70 | 1.02 EUR | [OR-6X1-NBR70](https://www.123roulement.com/joint-etancheite/joint/joint-torique/or-6x1-nbr70) |
 
 ## 6. JLCCNC and JLC3DP, last
 
@@ -380,22 +372,22 @@ One account, one cart. Send the files, not the zip, ten at a time.
 <!-- zip: 1-machining -->
 | Ref | Qty | Part | Material | Finish | Size, mm | Price each, EUR | Files |
 |---|---|---|---|---|---|---|---|
-| SB-01 | 1 | RA plate | 6061-T6 | blasted, anodised dark gray | 111 x 104 x 10 | 25.96 | [STEP](step/SB-01%20RA%20plate.step?raw=true), [drawing](drawings/SB-01%20RA%20plate.pdf) |
-| SB-02 | 1 | DEC plate | 6061-T6 | blasted, anodised dark gray | 129 x 104 x 10 | 27.44 | [STEP](step/SB-02%20DEC%20plate.step?raw=true), [drawing](drawings/SB-02%20DEC%20plate.pdf) |
+| SB-01 | 1 | RA plate | 6061-T6 | blasted, anodised dark gray | 111 x 104 x 10 | 25.75 | [STEP](step/SB-01%20RA%20plate.step?raw=true), [drawing](drawings/SB-01%20RA%20plate.pdf) |
+| SB-02 | 1 | DEC plate | 6061-T6 | blasted, anodised dark gray | 129 x 104 x 10 | 27.81 | [STEP](step/SB-02%20DEC%20plate.step?raw=true), [drawing](drawings/SB-02%20DEC%20plate.pdf) |
 | SB-03 | 1 | Top plate | 6061-T6 | blasted, anodised dark gray | 111 x 104 x 10 | 26.25 | [STEP](step/SB-03%20Top%20plate.step?raw=true), [drawing](drawings/SB-03%20Top%20plate.pdf) |
-| SB-04 | 1 | Rear plate | 6061-T6 | blasted, anodised red | 129 x 104 x 12 | 43.67 | [STEP](step/SB-04%20Rear%20plate.step?raw=true), [drawing](drawings/SB-04%20Rear%20plate.pdf) |
-| SB-05 | **2** | Door | 6061-T6 | blasted, anodised natural | 129 x 121 x 4 | 25.94 | [STEP](step/SB-05%20Door.step?raw=true), [drawing](drawings/SB-05%20Door.pdf) |
-| SB-10 | 1 | Saddle | **7075-T6 ONLY** | blasted, anodised dark gray | 120 x 97 x 36 | about 85, estimate | [STEP](step/SB-10%20Saddle.step?raw=true), [drawing](drawings/SB-10%20Saddle.pdf) |
-| SB-11 | 1 | Output flange | 6061-T6 | blasted, anodised dark gray | 87 x 87 x 27.8 | 65.29 | [STEP](step/SB-11%20Output%20flange.step?raw=true), [drawing](drawings/SB-11%20Output%20flange.pdf) |
-| A07 | **2** | Brake support | 6061-T6 | as machined | 31 x 31 x 5 | 10 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A07%20Brake%20support.step?raw=true) |
-| A08 | **2** | Motor support | 6061-T6 | as machined | 59 x 58 x 5 | 17 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A08%20Motor%20support.step?raw=true) |
-| A10 | **2** | Saddle clamp | 6061-T6 | as machined | 34 x 23 x 23 | 17 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
-| A12 | **2** | Main pulley 70 teeth | 6061-T6 | as machined | 44 x 44 x 9 | 30 USD (estimate, 2025) | [STEP](../hemy-v2.0/step/A12%20Main%20pulley%2070%20teeth.step?raw=true) |
-| SB-09 | 1 | GPS window | Polycarbonate, or black POM | as machined | 46 x 46 x 4 | - | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
+| SB-04 | 1 | Rear plate | 6061-T6 | blasted, anodised red | 129 x 104 x 12 | 43.78 | [STEP](step/SB-04%20Rear%20plate.step?raw=true), [drawing](drawings/SB-04%20Rear%20plate.pdf) |
+| SB-05 | **2** | Door | 6061-T6 | blasted, anodised natural | 129 x 121 x 4 | 22.16 | [STEP](step/SB-05%20Door.step?raw=true), [drawing](drawings/SB-05%20Door.pdf) |
+| SB-10 | 1 | Saddle | **7075-T6 ONLY** | blasted, anodised dark gray | 120 x 97 x 36 | 83.41 | [STEP](step/SB-10%20Saddle.step?raw=true), [drawing](drawings/SB-10%20Saddle.pdf) |
+| SB-11 | 1 | Output flange | 6061-T6 | blasted, anodised dark gray | 87 x 87 x 27.8 | 65.72 | [STEP](step/SB-11%20Output%20flange.step?raw=true), [drawing](drawings/SB-11%20Output%20flange.pdf) |
+| A07 | **2** | Brake support | 6061-T6 | blasted, anodised red | 31 x 31 x 5 | 5.74 | [STEP](../hemy-v2.0/step/A07%20Brake%20support.step?raw=true) |
+| A08 | **2** | Motor support | 6061-T6 | blasted, anodised red | 59 x 58 x 5 | 16.59 | [STEP](../hemy-v2.0/step/A08%20Motor%20support.step?raw=true) |
+| A10 | **2** | Saddle clamp | 6061-T6 | blasted, anodised red | 34 x 23 x 23 | 20.53 | [STEP](../hemy-v2.0/step/A10%20Saddle%20clamp.step?raw=true) |
+| A12 | **2** | Main pulley 70 teeth | 6061-T6 | blasted, anodised red | 44 x 44 x 9 | 21.40 | [STEP](../hemy-v2.0/step/A12%20Main%20pulley%2070%20teeth.step?raw=true) |
+| SB-09 | 1 | GPS window | Black POM, or polycarbonate | as machined | 46 x 46 x 4 | 16.01 | [STEP](step/SB-09%20GPS%20window.step?raw=true) |
 
 **A12 stays in aluminium: never print it.** These two pulleys drive the reducers. A printed one may turn less true, and the telescope would follow the stars less well. The aluminium one proved itself on v2.0: over 27 hours of guiding, no error from its teeth can be seen in the logs.
 
-Prices of 28 December 2026, before VAT, read with natural anodising: dark gray and red may differ. **SB-10: the 85 EUR are an estimate.** We read 71.65 EUR in 6061, and not yet the price in 7075. SB-03, SB-04 and SB-10 were made easier to machine on 30 December: their prices are those of the shape before.
+Prices before VAT, for one mount, with **`Economic: 11 days`**: choose it on the page, `Standard: 6 days` costs 10 % more. SB-01 to SB-04, SB-09, SB-10, A08 and A12 read on 31 December 2026, the others on 30 December. SB-09 is in black POM: polycarbonate costs 3 EUR more.
 
 At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more than the drawing. Tolerance: ISO 2768 medium.
 
@@ -405,8 +397,8 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | SB-04 | 6061 | **Yes,** add the drawing | the same, red |
 | SB-10 | **7075** | **Yes,** add the drawing | the same, dark gray |
 | SB-05 | 6061 | No, but add the drawing | the same, natural |
-| A07, A08, A10, A12 | 6061 | No | none |
-| SB-09 | polycarbonate | No | none |
+| A07, A08, A10, A12 | 6061 | No | the same, red. As machined works too |
+| SB-09 | black POM, or polycarbonate | No | none |
 
 - **Dark gray comes out light.** The author and [one builder](https://github.com/polvinc/HEMY/discussions/39) received a light gray from JLC. Our pictures show it darker. You want it dark? Choose black for SB-01, SB-02, SB-03, SB-10 and SB-11, and write `black` in place of `dark gray` in their remarks.
 - **Plain anodising, never *Hardcoat*:** its layer is thicker, and some parts slide with only 0.1 mm of play.
@@ -424,11 +416,11 @@ At [jlccnc.com](https://jlccnc.com/), the choices on the web page count more tha
 | SB-05 | Whole part bead blasted, then anodised natural, matte. No masking. QUANTITY 2, identical. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep. Inside face flat within 0.1 after the finish: blast the two faces alike. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-10 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. 7075-T6 ONLY, not 6061. AFTER the finish: bore 45.1 +0.05/0 and two bores 23.1 +0.05/0, other parts slide there. End pocket E of these two bores, with its two flats: see PDF. Collar 79 +-0.1. No burr: cables pass there. Places thinner than 1.5 are wanted: we accept the blasting there. |
 | SB-11 | Threads and depths as on the PDF, 6H. Whole part bead blasted, then anodised dark gray, matte. No masking. AFTER the finish: bore 45.1 +0.05/0. H2 to H5 are blind and must not come through; bottoming tap for H2 and H4. Collar 79 +-0.1. Step 83 +-0.1, 2 +-0.05 deep: a printed ring lies there. Round the edges W of the wire groove 0.5 to 0.8, no burr. Places thinner than 1.5 are wanted: we accept the blasting there. |
-| A07 | Please open these plain holes, the file shows them at the size of the screw: 3 holes from 2.0 to 2.2 mm, 5 holes from 3.0 to 3.2 mm. Another part must go by hand into the 16 mm seat. No thread. As machined. Break sharp edges, no burrs. |
-| A08 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm. No thread. As machined. Break sharp edges, no burrs. |
-| A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. The round body of 23.0 mm slides in a bore of 23.1 mm: never larger. As machined. Break sharp edges, no burrs. |
+| A07 | Please open these plain holes, the file shows them at the size of the screw: 3 holes from 2.0 to 2.2 mm, 5 holes from 3.0 to 3.2 mm. Another part must go by hand into the 16 mm seat. No thread. Bead blasted, then anodised, red. Break sharp edges, no burrs. |
+| A08 | Please open these plain holes, the file shows them at the size of the screw: 4 holes from 3.0 to 3.2 mm. No thread. Bead blasted, then anodised, red. Break sharp edges, no burrs. |
+| A10 | Please open 1 hole from 6.0 to 6.4 mm (no thread), the file shows it at the size of the screw. The round body of 23.0 mm slides in a bore of 23.1 mm: never larger. Bead blasted, then anodised, red. Break sharp edges, no burrs. |
 | A12 | GT2 belt teeth, 2 mm pitch: please confirm that you can cut them. No hole to open. Another part must go by hand into the 25.1 mm bore. Bore and teeth in one clamping if you can: the teeth must turn true with the bore. Break sharp edges, no burrs. |
-| SB-09 | Plastic, never metal: a GPS antenna sits under it. Polycarbonate with UV protection, or black POM. Four plain holes of 3.4 mm, no thread. As machined. Both large faces flat and smooth: a rubber ring seals there. |
+| SB-09 | Plastic, never metal: a GPS antenna sits under it. Black POM, or polycarbonate with UV protection. Four plain holes of 3.4 mm, no thread. As machined. Both large faces flat and smooth: a rubber ring seals there. |
 
 </details>
 
@@ -442,29 +434,29 @@ At [jlc3dp.com](https://jlc3dp.com/), choose **SLS, nylon `3201PA-F`,** no finis
 <summary><b>The 17 models one by one</b></summary>
 
 <!-- zip: 2-printing -->
-| Ref | Qty | Part | Material | Size, mm | Note | Price each, USD | Files |
+| Ref | Qty | Part | Material | Size, mm | Note | Price each, EUR | Files |
 |---|---|---|---|---|---|---|---|
-| SB-13 | 1 | Inlet housing | SLS PA12 | 58.1 x 61.3 x 16.7 |  | 3.31, older shape | [STEP](step/SB-13%20Inlet%20housing.step?raw=true), [STL](stl/SB-13%20Inlet%20housing.stl?raw=true) |
-| SB-17 | 1 | Fuse board cradle | SLS PA12 | 66 x 42.2 x 24.9 |  | 1.68 | [STEP](step/SB-17%20Fuse%20board%20cradle.step?raw=true), [STL](stl/SB-17%20Fuse%20board%20cradle.stl?raw=true) |
-| SB-18 | 1 | DEC cable tube | SLS PA12 | 61.8 x 53.2 x 69.4 | never with filament | 2.68 | [STEP](step/SB-18%20DEC%20cable%20tube.step?raw=true), [STL](stl/SB-18%20DEC%20cable%20tube.stl?raw=true) |
-| SB-19 | **2** | V-ring cover | SLS PA12 | 102 x 102 x 7.5 |  | - | [STEP](step/SB-19%20V-ring%20cover.step?raw=true), [STL](stl/SB-19%20V-ring%20cover.stl?raw=true) |
-| SB-21 | 1 | Saddle drawer | SLS PA12 | 72.4 x 24.8 x 22.8 |  | - | [STEP](step/SB-21%20Saddle%20drawer.step?raw=true), [STL](stl/SB-21%20Saddle%20drawer.stl?raw=true) |
-| SB-22 | 1 | Saddle drawer lid | SLS PA12 | 72.4 x 26.8 x 14.3 |  | - | [STEP](step/SB-22%20Saddle%20drawer%20lid.step?raw=true), [STL](stl/SB-22%20Saddle%20drawer%20lid.stl?raw=true) |
-| SB-23 | 1 | Saddle cap | SLS PA12 | 61.6 x 55.7 x 3.6 |  | - | [STEP](step/SB-23%20Saddle%20cap.step?raw=true), [STL](stl/SB-23%20Saddle%20cap.stl?raw=true) |
-| SB-25 | 1 | Wi-Fi bracket | SLS PA12 | 4.3 x 23.8 x 40.4 |  | - | [STEP](step/SB-25%20Wi-Fi%20bracket.step?raw=true), [STL](stl/SB-25%20Wi-Fi%20bracket.stl?raw=true) |
-| SB-29 | 1 | Wi-Fi clamp | SLS PA12 | 3.4 x 23.8 x 16.6 |  | - | [STEP](step/SB-29%20Wi-Fi%20clamp.step?raw=true), [STL](stl/SB-29%20Wi-Fi%20clamp.stl?raw=true) |
-| SB-30 | 1 | Flange ring | SLS PA12 | 107 x 107 x 5 |  | 3.77 | [STEP](step/SB-30%20Flange%20ring.step?raw=true), [STL](stl/SB-30%20Flange%20ring.stl?raw=true) |
-| PW-02 | 1 | Cable tube | SLS PA12 | 44.4 x 44.4 x 66.5 | never with filament | 1.73 | [STEP](../upgrades/power/step/PW-02%20Cable%20tube.step?raw=true), [STL](../upgrades/power/stl/PW-02%20Cable%20tube.stl?raw=true) |
-| HM-01 | 1 | RA flag | SLS PA12 | 25.8 x 22.3 x 3.5 | must stop infrared light | 1.05 | [STEP](../upgrades/homing/step/HM-01%20RA%20flag.step?raw=true), [STL](../upgrades/homing/stl/HM-01%20RA%20flag.stl?raw=true) |
-| HM-02 | 1 | DEC flag | SLS PA12 | 25.8 x 22.3 x 3.5 | must stop infrared light | 1.05 | [STEP](../upgrades/homing/step/HM-02%20DEC%20flag.step?raw=true), [STL](../upgrades/homing/stl/HM-02%20DEC%20flag.stl?raw=true) |
-| HM-03 | 1 | RA sensor bracket | SLS PA12 | 31.4 x 25.9 x 7.4 |  | 1.05 | [STEP](../upgrades/homing/step/HM-03%20RA%20sensor%20bracket.step?raw=true), [STL](../upgrades/homing/stl/HM-03%20RA%20sensor%20bracket.stl?raw=true) |
-| HM-04 | 1 | DEC sensor bracket | SLS PA12 | 32.1 x 26.6 x 7.4 |  | 1.05 | [STEP](../upgrades/homing/step/HM-04%20DEC%20sensor%20bracket.step?raw=true), [STL](../upgrades/homing/stl/HM-04%20DEC%20sensor%20bracket.stl?raw=true) |
-| HM-05 | **2** | Clamp bar | SLS PA12 | 5.3 x 13.8 x 7.4 |  | 1.05 | [STEP](../upgrades/homing/step/HM-05%20Clamp%20bar.step?raw=true), [STL](../upgrades/homing/stl/HM-05%20Clamp%20bar.stl?raw=true) |
-| B03 | 1 | GPS antenna bracket | SLS PA12 | 43 x 6.6 x 10 |  | 1.05 | [STEP](../hemy-v2.0/step/B03%20GPS%20antenna%20bracket.step?raw=true), [STL](../hemy-v2.0/stl/B03%20GPS%20antenna%20bracket.stl?raw=true) |
+| SB-13 | 1 | Inlet housing | SLS PA12 | 58.1 x 61.3 x 16.7 |  | 3.42 | [STEP](step/SB-13%20Inlet%20housing.step?raw=true), [STL](stl/SB-13%20Inlet%20housing.stl?raw=true) |
+| SB-17 | 1 | Fuse board cradle | SLS PA12 | 66 x 42.2 x 24.9 |  | 1.58 | [STEP](step/SB-17%20Fuse%20board%20cradle.step?raw=true), [STL](stl/SB-17%20Fuse%20board%20cradle.stl?raw=true) |
+| SB-18 | 1 | DEC cable tube | SLS PA12 | 61.8 x 53.2 x 69.4 | never with filament | 2.52 | [STEP](step/SB-18%20DEC%20cable%20tube.step?raw=true), [STL](stl/SB-18%20DEC%20cable%20tube.stl?raw=true) |
+| SB-19 | **2** | V-ring cover | SLS PA12 | 102 x 102 x 7.5 |  | 1.59 | [STEP](step/SB-19%20V-ring%20cover.step?raw=true), [STL](stl/SB-19%20V-ring%20cover.stl?raw=true) |
+| SB-21 | 1 | Saddle drawer | SLS PA12 | 72.4 x 24.8 x 22.8 |  | 1.88 | [STEP](step/SB-21%20Saddle%20drawer.step?raw=true), [STL](stl/SB-21%20Saddle%20drawer.stl?raw=true) |
+| SB-22 | 1 | Saddle drawer lid | SLS PA12 | 72.4 x 26.8 x 14.3 |  | 1.82 | [STEP](step/SB-22%20Saddle%20drawer%20lid.step?raw=true), [STL](stl/SB-22%20Saddle%20drawer%20lid.stl?raw=true) |
+| SB-23 | 1 | Saddle cap | SLS PA12 | 61.6 x 55.7 x 3.6 |  | 0.99 | [STEP](step/SB-23%20Saddle%20cap.step?raw=true), [STL](stl/SB-23%20Saddle%20cap.stl?raw=true) |
+| SB-25 | 1 | Wi-Fi bracket | SLS PA12 | 4.3 x 23.8 x 40.4 |  | 0.99 | [STEP](step/SB-25%20Wi-Fi%20bracket.step?raw=true), [STL](stl/SB-25%20Wi-Fi%20bracket.stl?raw=true) |
+| SB-29 | 1 | Wi-Fi clamp | SLS PA12 | 3.4 x 23.8 x 16.6 |  | 0.99 | [STEP](step/SB-29%20Wi-Fi%20clamp.step?raw=true), [STL](stl/SB-29%20Wi-Fi%20clamp.stl?raw=true) |
+| SB-30 | 1 | Flange ring | SLS PA12 | 107 x 107 x 5 |  | 3.54 | [STEP](step/SB-30%20Flange%20ring.step?raw=true), [STL](stl/SB-30%20Flange%20ring.stl?raw=true) |
+| PW-02 | 1 | Cable tube | SLS PA12 | 44.4 x 44.4 x 66.5 | never with filament | 1.62 | [STEP](../upgrades/power/step/PW-02%20Cable%20tube.step?raw=true), [STL](../upgrades/power/stl/PW-02%20Cable%20tube.stl?raw=true) |
+| HM-01 | 1 | RA flag | SLS PA12 | 25.8 x 22.3 x 3.5 | must stop infrared light | 0.99 | [STEP](../upgrades/homing/step/HM-01%20RA%20flag.step?raw=true), [STL](../upgrades/homing/stl/HM-01%20RA%20flag.stl?raw=true) |
+| HM-02 | 1 | DEC flag | SLS PA12 | 25.8 x 22.3 x 3.5 | must stop infrared light | 0.99 | [STEP](../upgrades/homing/step/HM-02%20DEC%20flag.step?raw=true), [STL](../upgrades/homing/stl/HM-02%20DEC%20flag.stl?raw=true) |
+| HM-03 | 1 | RA sensor bracket | SLS PA12 | 31.4 x 25.9 x 7.4 |  | 0.99 | [STEP](../upgrades/homing/step/HM-03%20RA%20sensor%20bracket.step?raw=true), [STL](../upgrades/homing/stl/HM-03%20RA%20sensor%20bracket.stl?raw=true) |
+| HM-04 | 1 | DEC sensor bracket | SLS PA12 | 32.1 x 26.6 x 7.4 |  | 0.99 | [STEP](../upgrades/homing/step/HM-04%20DEC%20sensor%20bracket.step?raw=true), [STL](../upgrades/homing/stl/HM-04%20DEC%20sensor%20bracket.stl?raw=true) |
+| HM-05 | **2** | Clamp bar | SLS PA12 | 5.3 x 13.8 x 7.4 |  | 0.99 | [STEP](../upgrades/homing/step/HM-05%20Clamp%20bar.step?raw=true), [STL](../upgrades/homing/stl/HM-05%20Clamp%20bar.stl?raw=true) |
+| B03 | 1 | GPS antenna bracket | SLS PA12 | 43 x 6.6 x 10 |  | 0.99 | [STEP](../hemy-v2.0/step/B03%20GPS%20antenna%20bracket.step?raw=true), [STL](../hemy-v2.0/stl/B03%20GPS%20antenna%20bracket.stl?raw=true) |
 
 </details>
 
-Prices of 28 December 2026, before VAT. Text to paste:
+Prices of 30 December 2026, before VAT. Text to paste:
 
 <!-- text: 2-printing -->
 ```text
@@ -486,27 +478,26 @@ Too thin for this shop, print them on any printer:
 <!-- csv: Shop near you -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| - | 1 | 1 | Handle, **it carries the whole mount** | solid stainless steel, M4, **96 mm** between holes | 14.22 EUR | [Häfele 155.01.231](https://www.e.leclerc/fp/poignee-de-meuble-inox-mat-diametre-10mm-entraxe-96mm-155-01-231-3598647615048) |
-| - | 1 | 1 | Safety cord of the telescope | accessory cord 3 mm | - | climbing or sports shop |
-| - | 2 | 2 | Stop screws for the two ends of your telescope bar | the thread of your bar | - | any screw shop |
-| - | 1 | 1 | Plug for your battery | 15 A or more | - | car shop |
-| - | 1 | 1 | Sealant that does not set | Hylomar type | - | car shop |
+| - | 1 | 1 | Safety cord of the telescope | braided cord 3 mm, breaking load 150 kg or more | - | DIY shop |
+| - | 2 | 2 | Stop screws for the two ends of your telescope bar | the thread of your bar | - | DIY shop |
+| - | 1 | 1 | Plug for your battery | 15 A or more | - | DIY or car shop |
+| - | 1 | 1 | Sealant that does not set | Hylomar type | - | DIY or car shop |
 | - | 1 | 1 | **Neutral** silicone | never the kind that smells of vinegar | - | DIY shop |
 | - | 1 | 1 | Closed-cell foam rod | 15 mm, 0.1 m is enough | - | DIY shop |
 | - | 1 | 1 | Silicone grease | small tube, for seals | - | DIY shop |
 | - | 1 | 1 | Copper house wire, solid | 2.5 mm², an offcut | - | DIY shop |
 | - | 1 | 1 | Aluminium tape, for the flags HM-01 and HM-02 | a few cm | - | DIY shop |
-| - | 1 | 1 | Clear varnish for circuits | any | - | electronics shop |
-| - | 1 | 1 | Hand tap M3, for the ring SB-30 | M3 × 0.5 | - | DIY shop |
+| - | 1 | 1 | Clear acrylic varnish, for the solder joints | a spray or a small pot | - | DIY shop |
+| - | 1 | 1 | Insulating sheet, fuse board | the clear plastic cover of a bound document, about 0.2 mm thick: cut 42 × 38.5 mm | - | at home |
 | - | 1 | 1 | Hex key 2 mm, short arm cut to 10 mm | any | - | DIY shop |
-| - | 1 | 1 | USB 2.0 cable for the saddle, 0.6 m or more, shielded | **3.5 mm thick at most** | - | computer shop |
-| - | 10 | 10 | Ferrule for wire 26 AWG (0.14 mm²) | without a plastic collar | - | electronics shop |
+| - | 1 | 1 | USB 2.0 cable for the saddle, 0.6 m or more, shielded | **3.5 mm thick at most** | - | any shop |
+| - | 10 | 10 | Ferrule for wire 26 AWG (0.14 mm²) | without a plastic collar | - | DIY shop |
 
 ## Options
 
 | You want | You add |
 |---|---|
-| The mount on a Vixen head, without the Polar Base | C18 (AliExpress), four S25 and four washers M5 (Bricovis) |
+| The mount on a Vixen head, without the Polar Base | C18 (AliExpress), four S25 (Bricovis) and four washers S03 |
 | A Losmandy bar under the telescope | two SD-02, four screws M5x16 (Bricovis) |
 | A counterweight, for heavy tubes | SB-28, four screws M6x16 (Bricovis), and the bar, weight and collars below |
 
@@ -523,8 +514,8 @@ For the counterweight:
 <!-- csv: Option - counterweight -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
-| - | 1 | 1 | Counterweight bar, 20 × 230 mm, M12 | ZWO **BC230** | 46.80 EUR (30 Dec) | [telescopes-et-accessoires.fr](https://www.telescopes-et-accessoires.fr/contrepoids/11104-barre-de-contrepoids-23cm-pour-monture-am5-zwo-6977641320610.html) |
-| - | 1 | 1 | Counterweight, **5 kg at most,** bore 20 mm | Sky-Watcher, two weights of 1.5 and 3.5 kg, 24 and 45 mm thick. 150 mm across at most: the shop does not give it | 60 EUR (30 Dec) | [telescopes-et-accessoires.fr](https://www.telescopes-et-accessoires.fr/contrepoids/8346-contrepoids-5kg-sky-watcher-pour-eq5-eq3-2-15kg-35kg-3664055001657.html) |
+| - | 1 | 1 | Counterweight bar, 20 × 230 mm, M12 | ZWO **BC230** | 46.80 EUR | [telescopes-et-accessoires.fr](https://www.telescopes-et-accessoires.fr/contrepoids/11104-barre-de-contrepoids-23cm-pour-monture-am5-zwo-6977641320610.html) |
+| - | 1 | 1 | Counterweight, **5 kg at most,** bore 20 mm | Sky-Watcher, two weights of 1.5 and 3.5 kg, 24 and 45 mm thick. 150 mm across at most: the shop does not give it | 60 EUR | [telescopes-et-accessoires.fr](https://www.telescopes-et-accessoires.fr/contrepoids/8346-contrepoids-5kg-sky-watcher-pour-eq5-eq3-2-15kg-35kg-3664055001657.html) |
 | - | 2 | 2 | Shaft collar, both sides of the weight | DIN 705 **A20** | - | search for: shaft collar 20 mm DIN 705 |
 
 
@@ -542,8 +533,6 @@ For the counterweight:
 - **AliExpress, DigiKey, JLC, LCSC:** the same, on the site of your country.
 - **Bricovis:** any screw shop. The DIN and ISO numbers are the same everywhere.
 - **123roulement:** any bearing shop, with the same numbers.
-- **Go Tronic:** [dealers of the Pololu 5388](https://www.pololu.com/product/5388/distributors) by country.
-- **Handle:** any solid M4 handle, 96 mm between holes.
 - **Counterweight:** a bar of 20 mm with an M12 × 1.75 end, a weight of 5 kg at most.
 - **Outside the EU,** expect the import taxes of your own country.
 

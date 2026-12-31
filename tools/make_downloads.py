@@ -16,6 +16,9 @@ less than 50 characters, and the same name for a STEP file and its drawing. For 
 material if the table gives one only. A board has <Ref>_Gerber, <Ref>_Parts and <Ref>_Positions.
 For printed parts there are two zips: STEP for a printing service, STL for your own printer.
 
+The zip "5-baskets" holds one list for each shop and for 1, 2 and 5 sets: article number and quantity, ready for the import page of DigiKey
+and LCSC. For HEMY v2.1 also with the Polar Base: an article of both lists is then one line. See BASKETS and baskets().
+
 Marks in the pages (invisible for the reader):
     <!-- zip: 1-machining -->              the table below goes into the zip "1-machining"
     <!-- links: 1-machining -->            the same table, but in no zip: options, trials, "choose one". The reader takes the link
@@ -59,6 +62,13 @@ LONGEST = 49   # characters in the name of a file, its end included. JLC3DP: "le
 REMARK = 500   # characters in the box for a remark, one box for each part, at JLC3DP and JLCCNC
 
 # part files that are on no order page, on purpose
+# shops with a list in the zip "5-baskets": article number read in the link, first line of the file. The links of Bricovis end with #article
+BASKETS = {
+    "DigiKey": (r"keywords=([^&#]+)$", "DigiKey or Manufacturer Part Number,Quantity"), "LCSC": (r"/(C\d+)\.html", "LCSC Part Number,Quantity"),
+    "Bricovis": (r"#(.+)$", "Article,Quantity,What,Link"), "123roulement": (r"/([^/]+)$", "Article,Quantity,What,Link"),
+}
+SETS = (1, 2, 5)
+ONE_IS_ENOUGH = re.compile(r"^(LOC|TIGE)")      # threadlocker, threaded rod of 1 m: one is enough for five mounts
 NOT_ORDERED = re.compile(r"complete|swept volume|without text|home-made|cutting pattern|A13 |PW-12 ")
 SKIP = ("firmware/OnStepX/", "firmware/SmartWebServer/", "engineering/kstars-patches/", "archive/french-guides")
 
@@ -274,13 +284,43 @@ class Product:
             else:
                 problem(page, n, f"{plain(row.get('What', ''))}: Buy '{buy}', Need '{need}'. Write two whole numbers, and never buy less than you need")
 
-    def files(self):
+    def baskets(self, base=None):
+        """one list for each shop and number of sets. base: the Polar Base, to order both at once. Options are left out"""
+        out = {}
+        for what, products in {self.name: (self,), **({f"{self.name}_and_{base.name[5:]}": (self, base)} if base else {})}.items():
+            for shop, (number, head) in BASKETS.items():
+                lines = {}
+                for p in products:
+                    for name, _, buy, need, text, _, _, link in p.shopping:
+                        if name != shop or text.startswith("Option") or not (buy.isdigit() and need.isdigit()):
+                            continue
+                        found = re.search(number, link)
+                        if not found:
+                            problem(f"{p.folder}, {shop}", 0, f"{text}: no article number in the link {link}")
+                            continue
+                        at = lines.setdefault(urllib.parse.unquote(found[1]), [0, 0, text.split(":")[0].replace(" · M", ""), link])
+                        at[0], at[1] = max(at[0], int(buy)), at[1] + int(need)
+                for sets in SETS if lines else ():
+                    f = io.StringIO(newline="")
+                    w = csv.writer(f)
+                    w.writerow(head.split(","))
+                    for article, (buy, need, text, link) in lines.items():
+                        n = buy if ONE_IS_ENOUGH.match(article) else max(buy, need * sets)
+                        if shop == "LCSC" and n % buy:
+                            n += buy - n % buy              # sold by 5, 10, 20...
+                        w.writerow([article, n, text, link][:len(head.split(","))])
+                    out[f"{what}_{sets}_set{'s' * (sets > 1)}/{shop}.csv"] = f.getvalue().encode("utf-8-sig" if "What" in head else "utf-8")
+        return out
+
+    def files(self, base=None):
         """name of each download: its content (bytes, or a table of files for a zip)"""
         out = {f"{self.name}_{z}.zip": content for z, content in sorted(self.zips.items())}
         if self.shopping:
             f = io.StringIO(newline="")
             csv.writer(f).writerows([["Shop", "Ref", "Buy", "Need", "What", "Select this", "Price each", "Link"], *self.shopping])
             out[f"{self.name}_4-shopping-list.csv"] = f.getvalue().encode("utf-8-sig")
+        if self.folder in ("hemy-v2.1", "polar-base"):
+            out[f"{self.name}_5-baskets.zip"] = self.baskets(base)
         if self.folder == "hemy-v2.0":
             out[f"{self.name}_5-firmware.zip"] = {f[len("firmware/"):]: open(path(f), "rb").read() for f in FILES if f.startswith(tuple(d + "/" for d in FIRMWARE)) and "/.git" not in f}
         return out
@@ -309,11 +349,12 @@ def same_as_disk(target, content):
 
 
 def downloads(check):
-    used = set()
-    for folder in PRODUCTS:
+    used, base = set(), None
+    for folder in PRODUCTS:            # the Polar Base comes before HEMY v2.1, which needs its lists
         p = Product(folder)
         used |= p.used
-        made = p.files()
+        made = p.files(base if folder == "hemy-v2.1" else None)
+        base = p if folder == "polar-base" else base
         out = path(folder, "downloads")
         old = set(os.listdir(out)) if os.path.isdir(out) else set()
         for name in sorted(old - set(made)):

@@ -203,7 +203,7 @@ if __name__ == "__main__":
     ok("... metal between the notch for its head and the hole of the azimuth nut, mm", math.dist((p.NOTCH[0] + p.NOTCH[2], p.NOTCH[1] - p.NOTCH[2]), (p.X_PIN, p.Y_NUT)) - p.NOTCH[2] - (p.D_BN + p.FIT) / 2, 2.0)
     # stops of the rods
     for l, s, a, b, lo, hi, tip in p.rod_stops():
-        print(f"     rod {l:g}, sleeve {s:g}: stops at {lo:.1f} and {hi:.1f} deg")
+        print(f"     rod {l:g}, stop {s:g} high: stops at {lo:.1f} and {hi:.1f} deg")
         ok(f"rod {l:g}: low stop below its range by, deg", a - lo, 0.8)
         ok(f"rod {l:g}: high stop above its range by, deg", hi - b, 0.3)      # 0.4 mm of rod
         ok(f"rod {l:g}: tip above the tripod plane at the high stop, mm", tip, 0.5)

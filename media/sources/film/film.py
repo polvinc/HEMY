@@ -10,7 +10,7 @@ TM=json.load(open(D+os.environ.get('TIMES','times.json'))); FPS=24; STEP=int(os.
 _r=open(ROOT+'repo/pic/rp.py').read(); a_=_r.index("WHEEL=("); b_=_r.index("DROP='Box:"); exec(compile(_r[a_:b_],'paint','exec'))
 S01=lambda x:max(0.,min(1.,x)); ease=lambda x:(lambda u:u*u*(3-2*u))(S01(x)); mix=lambda a,b,u:a+(b-a)*u
 MX=lambda a:Matrix([list(map(float,r)) for r in a])
-LIGHTW=((.42,.46,.52),(.070,.076,.088)); LATS=np.linspace(36.1,52.6,3000); TRN=np.array([MK.turns(q)[0] for q in LATS]); AZS=np.linspace(-6.5,6.5,2000); TRA=np.array([MK.turns(48.,q)[1] for q in AZS])
+LIGHTW=((.42,.46,.52),(.070,.076,.088)); LATS=np.linspace(36.1,52.5,3000); TRN=np.array([MK.turns(q)[0] for q in LATS]); AZS=np.linspace(-6.5,6.5,2000); TRA=np.array([MK.turns(48.,q)[1] for q in AZS])
 lat_of=lambda n:float(np.interp(n,TRN,LATS) if TRN[-1]>TRN[0] else np.interp(-n,-TRN,LATS)); az_of=lambda n:float(np.interp(n,TRA,AZS) if TRA[-1]>TRA[0] else np.interp(-n,-TRA,AZS))
 def keys(t,K):
     """smooth path through (time, value or tuple)"""
@@ -99,7 +99,7 @@ class Rig:
         s.world=empty('all',s.root); s.B={}; s.P={}; s.base=base; s.cab=[]; s.belts=[]; s.G={g:empty('g '+g,s.world) for g in('fixed','az','tilt','yoke','rod','nut','screw')}; s.info={}; s.fades={}
         if base:
             G=s.G; s.sp=dict(aw=Spin(G['yoke'],OB,EW),ap=Spin(G['yoke'],OB+np.array((DXA,0,0))-V_ALT*EV,EW),zw=Spin(G['screw'],(0,p_.Y_AZ,p_.Z_AZ),(1,0,0)),zp=Spin(G['az'],(0,YPUL,p_.Z_AZ),(1,0,0)))
-            for n,me in PT(zb,paintb,lambda n:not re.search('PL-P05|PL-K[03]3|^Lead of|^Cable of|Box: .*(lead|cable of|tie of the c)',n)):
+            for n,me in PT(zb,paintb,lambda n:not re.search('PL-K[03]3|^Lead of|^Cable of|Box: .*(lead|cable of|tie of the c)',n)):
                 g=GRP.get(n,'fixed'); q=G[g]
                 if re.search('PL-H37|PL-H21|PL-P04|PL-H48|Disc springs altitude',n): q=s.sp['aw'].ob
                 elif 'PL-K02' in n: q=s.sp['ap' if 'altitude' in n else 'zp'].ob
@@ -268,9 +268,9 @@ def axes():
 @scene
 def drive():
     q=Rig(base=False,weight=False,drive=True,split='M3x35',drop='Wires|wires|Cable of|Lead of|USB cable|Ribbon|HM-03|HM-05|HM Sensor board, RA|HM Optical sensor, RA|HM JST connector, RA'); at=(0,0,66); az=-66; wall(az,2600,at[2]+50,*LIGHTW,at,1500); lit((0,0,70),az,.95); strip((0,0,40),az,78,1100,800,600,300)
-    door,door2=(q.get(r'SB-05 Door, side %s|O-ring 135.*%s|M3x8 counters.*%s'%(e,e,e)) for e in('-Y',r'\+Y')); top=q.get('SB-03|GPS|andle|O-ring 38|SB-17|PW Fuse|PW Conn|Insulating|fuse board|Square nut|cradle|M4 .*handle'); rear=q.get('SB-04|Main board|Link board|Push|C19|C16|C23|S17|SB-25|SB-29|Wi-Fi|Vent|O-ring 6|Washer 6.4|main board|Drain'); ring=q.get('M4x10'); brake=q.get('^C15|A07|C08|C12'); gold=mat('brake lit',(.95,.55,.05),.2,.4)
+    door,door2=(q.get(r'SB-05 Door, side %s|O-ring 135.*%s|M3x8 counters.*%s'%(e,e,e)) for e in('-Y',r'\+Y')); top=q.get('SB-03|GPS|andle|O-ring 38|SB-17|PW Fuse|PW Conn|Insulating|fuse board|cradle|M4 .*handle'); rear=q.get('SB-04|Main board|Link board|Push|C19|C16|C23|S17|SB-25|SB-29|Wi-Fi|Vent|O-ring 6|Washer 6.4|main board'); ring=q.get('M4x10 .*- ring'); brake=q.get('^C15|A07|C08|C12'); gold=mat('brake lit',(.95,.55,.05),.2,.4)
     # the DEC side fades away and the RA motor turns to glass while the RA drive is shown from above, then all comes back
-    dec=q.get('SB-02|SB-10|A10|C20|C22|SD-|SD |SB-2[123]|DEC|SB-18|SB-19|M3x25|M2|12 V board|USB-C board|Silicone|stop plate|clamp|M3x10 countersunk|M4x12|covers of the V|M5x16'); motor=q.get('C07 RA motor'); brk=q.get('^C15|A07|C12|M3x35|SWB|brake'); red=q.get('C06 RA reducer, body|C06 DEC reducer, body'); lit_=mat('reducer lit',(.35,.62,.95),.5,.35); decx=[q.db[1].ob]+[o for o,p in MARKS if p in(q.drive['dec'].ob,q.drive['decm'].ob)]
+    dec=q.get('SB-02|SB-10|A10|C20|C22|SD-|SD |SB-2[123]|DEC|SB-18|SB-19|M3x25(?! - flange)|M2|12 V board|USB-C board|Silicone|stop plate|clamp|M3x10 - cap|covers of the V|M5x16'); motor=q.get('C07 RA motor'); brk=q.get('^C15|A07|C12|M3x35|SWB|brake'); red=q.get('C06 RA reducer, body|C06 DEC reducer, body'); lit_=mat('reducer lit',(.35,.62,.95),.5,.35); decx=[q.db[1].ob]+[o for o,p in MARKS if p in(q.drive['dec'].ob,q.drive['decm'].ob)]
     l35=q.get('M3x35'); brk=[o for o in brk if o not in l35[3:]]; dec=[o for o in dec if o not in brk]+l35[3:]
     # 2.4 turns of the motor a second at the most: one turn of the axis takes 350
     w=integral([(0,0),(2.2,0),(3.6,.9),(8.6,.9),(10.2,2.4),(16.2,2.4),(18.6,.0)])
@@ -300,14 +300,14 @@ def spread(n):
     if re.search('Link board|S17(?!.*GPS)|SB-25|SB-29|Wi-Fi',n): return (100,0,0)
     if re.search('SB-28|CW |M6x16',n): return (250,0,0)
     if re.search('SB-03|GPS|andle|O-ring 38',n): return (0,0,130)
-    if re.search('SB-17|PW Fuse|PW Conn|Insulating|fuse board|Square nut|cradle',n): return (0,-70,95)
+    if re.search('SB-17|PW Fuse|PW Conn|Insulating|fuse board|cradle',n): return (0,-70,95)
     if re.search('A10|C20|C22|SD-02|stop plates',n): return (-190,0,0)
-    if re.search('SB-23|M3x10 countersunk',n): return (-250,0,0)
-    if re.search('SB-22|SB-21|12 V board|USB-C board|M2x8|Nut M2 - boards',n): return (-190,-95,0)
-    if re.search('SB-10|V-ring V-80A DEC|SB-18|M3x25|Silicone',n): return (-160,0,0)
+    if re.search('SB-23|M3x10 - cap',n): return (-250,0,0)
+    if re.search('SB-22|SB-21|12 V board|USB-C board|M2x10 - boards|Nut M2 - boards',n): return (-190,-95,0)
+    if re.search('SB-10|V-ring V-80A DEC|SB-18|M3x25(?! - flange)|Silicone',n): return (-160,0,0)
     if re.search('SB-02',n): return (-90,0,0)
     if re.search('DEC reducer|C0[237].*DEC|A08 DEC|DEC pulley|PA12, DEC|DEC motor|DEC sensor|HM.*DEC|HM-02',n): return (-45,0,25)
-    if re.search('SB-11|SB-30|V-ring V-80A RA|SB-13|XT60|GX12|Fuse|PW-02|flange ring|9 x 0.8|M3x10 button|base flange|cable tube|HM-01|SB-19',n): return (0,0,-150)
+    if re.search('SB-11|SB-30|V-ring V-80A RA|SB-13|XT60|GX12|Fuse|PW-02|flange ring|M3x25 - flange|M3x10 button|base flange|cable tube|HM-01|SB-19',n): return (0,0,-150)
     if re.search('SB-01|rain',n): return (0,0,-85)
     return (0,0,-20)
 @scene

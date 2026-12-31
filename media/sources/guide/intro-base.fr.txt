@@ -19,18 +19,18 @@
 | 5. **Tige filetée** | Vissez un écrou, sciez à la longueur de votre latitude, limez les bouts, dévissez l'écrou : il nettoie le filet |
 | 6. **Pour les moteurs : deux taraudages M5 dans l'étrier** | Côté épais en bas, face sud vers vous : les deux à droite du milieu, à 8,3 et 28,3 mm, et 2,9 mm sous la ligne des deux logements coniques. Pointez à travers les trous de la vraie équerre. Percez à 4,2 mm, 6,5 mm de profondeur à plein diamètre : **butée à 7,8 mm de la pointe du foret, jamais plus.** Celui de droite passe tout près du logement conique. Finissez au taraud finisseur |
 
-| Votre latitude | Tige | Douille de butée |
+| Votre latitude | Tige | Butée sous la barre |
 |---|---|---|
-| **36,1 à 52,6°**, toute la France | **113 mm** (nommée 104) | PL-P16, avec une rondelle PL-H11 au-dessus |
+| **36,1 à 52,5°**, toute la France | **113 mm** (nommée 104) | une rondelle PL-H11, deux écrous PL-H10 : 11,2 mm |
 | 46,4 à 60,5° | 100 mm (nommée 91) | non |
-| 30,5 à 47,8° | 120 mm (nommée 111) | PL-P05, avec une rondelle PL-H11 au-dessus |
+| 30,5 à 47,8° | 120 mm (nommée 111) | deux rondelles PL-H11, trois écrous PL-H10 : 17,4 mm |
 
 Jamais plus long. Deux tiges vont pour votre latitude ? Prenez la première du tableau. Les images montrent 48° et la tige de 113 mm.
 
 <details>
 <summary><b>Outils et consommables</b></summary>
 
-Clés Allen de 1,5 à 5, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, tournevis dynamométrique de 0,5 à 3 N·m, clé dynamométrique de 4 à 12 N·m, peson, marqueur peinture. Étau avec mordaches douces, tourne-à-gauche, huile de coupe, vitre, cales d'épaisseur de 0,1 et 0,3 mm. Pour les moteurs : alimentation 12 V, fusible de 3 A, perceuse à colonne ou sur support avec butée de profondeur, gaine thermo, un ordinateur, fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+Clés Allen de 1,5 à 5, Torx T20, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, tournevis dynamométrique de 0,5 à 3 N·m, clé dynamométrique de 4 à 12 N·m, peson, marqueur peinture. Étau avec mordaches douces, tourne-à-gauche, huile de coupe, vitre, cales d'épaisseur de 0,1 et 0,3 mm. Pour les moteurs : alimentation 12 V, fusible de 3 A, perceuse à colonne ou sur support avec butée de profondeur, gaine thermo, un ordinateur, fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
 
 </details>
 

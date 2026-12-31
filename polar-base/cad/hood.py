@@ -119,7 +119,7 @@ def screws():
     x, out = X_PLATE - PLAY - PAD["t"], []
     for i, (y, z) in enumerate(p.HOOD_M3):
         out.append((k.socket(3, 8, 5.7, 1.65, x, y, z, (1, 0, 0), 2), f"PL-K29 Button screw M3 x 8 hood {i + 1}"))
-    out.append((k.socket(4, 10, 7.6, 2.2, X_EAST, *p.CHEEK_M4[2], (-1, 0, 0), 2.5), "PL-K30 Button screw M4 x 10 hood"))
+    out.append((k.socket(4, 10, 7.0, 2.8, X_EAST, *p.CHEEK_M4[2], (-1, 0, 0), 2.5), "PL-K30 Low head screw M4 x 10 hood"))
     return out
 
 

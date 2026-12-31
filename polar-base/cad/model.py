@@ -266,17 +266,6 @@ def p04():
     return one(s, "PL-P04 Altitude crown")
 
 
-def p05(l, name="PL-P05 Stop sleeve"):
-    """Stop sleeve on the threaded rod. l: the whole stop, with one washer PL-H11 between the nut under the bar and the sleeve: the bare nut would
-    crush the plastic when a motor runs into this stop"""
-    s = cyl(13.0, 0, l - p.H_WASH) - cyl(6.8, -1, 60)
-    s.label = name
-    return s
-
-
-SLEEVES = {104.0: "PL-P16 Stop sleeve of rod 104", 111.0: "PL-P05 Stop sleeve"}
-
-
 def p20():
     """Crown on the hexagon head of the azimuth screw, with the motors. z = 0 on the outer side of the azimuth wheel, outward. One screw M3 x 8 with
     a nut, on a flat of the head, keeps it from sliding off"""
@@ -287,7 +276,7 @@ def p20():
         s -= g
     s -= hexa(c["af"], -1, 20)
     z, a = c["off"] + c["t"] / 2, c["af"] / 2
-    s -= along(3.3, 30, 0, 0, z, (0, 1, 0)) + box(-3.1, 3.1, a + 7.8, 40, -1, 20) + box(-3.4, 3.4, a + 2.2, a + 4.9, z - 2.9, 20)
+    s -= along(3.3, 30, 0, 0, z, (0, 1, 0)) + box(-3.1, 3.1, a + 7.8, 40, -1, 20) + box(-3.4, 3.4, a + 2.2, a + 4.3, z - 2.9, 20)
     return one(s, "PL-P20 Azimuth crown")
 
 
@@ -486,7 +475,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     for s, col, name in counter_nut(az):
         add(s, col, "fixed", name)
     add(bd.Pos(p.X_PIN, p.Y_NUT, 0) * ring(p.D_BN, p.D_NUT, 0, p.T_B01), PT, "fixed", "PL-H43 Bush SF-1 12 x 14 x 10 azimuth nut")
-    add(bd.Pos(p.X_CL, p.NOTCH[1], p.Z_CL) * bd.Rot(90, 0, 0) * lowhead(4, 16, 7, 4), ST, "fixed", "PL-H28 Clamp screw M4 x 16 azimuth nut")
+    add(bd.Pos(p.X_CL, p.NOTCH[1], p.Z_CL) * bd.Rot(90, 0, 0) * lowhead(4, 16, 7.6, 2.2), ST, "fixed", "PL-H28 Clamp screw M4 x 16 azimuth nut")
     for i, (x, y) in enumerate(p.HOLD):
         z, hs = p.Z2 + p.T_FILM, p.N_SPR_HOLD * (1.0 - p.S_SPR_HOLD)
         zt = z + p.H_WASH + hs
@@ -496,7 +485,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
         for j in range(p.N_WASH_HOLD):
             w0 = zt + j * p.H_WASH
             add(cyl(12, w0, w0 + p.H_WASH, x, y) - cyl(6.4, 0, 60, x, y), ST, "fixed", f"PL-H11 Washer M6 hold-down no {i + 1}" + ("abcd"[j] if p.N_WASH_HOLD > 1 else ""))
-        q = hexscrew(6, p.L_HOLD, 10, 4) if i == 0 else lowhead(6, p.L_HOLD, 10, 6)     # the north one takes a spanner: no room there for a key
+        q = hexscrew(6, p.L_HOLD, 10, 4) if i == 0 else lowhead(6, p.L_HOLD, 10, 6)     # the north one takes a spanner: no room there for a key. The two others take a key: no room for a spanner beside the cheeks
         add(bd.Pos(x, y, zt + p.N_WASH_HOLD * p.H_WASH) * q, ST, "fixed", f"PL-H{'19' if i == 0 else '03'} Hold-down screw M6 x {p.L_HOLD:.0f} no {i + 1}")
 
     # ---- azimuth plate and cheeks
@@ -537,7 +526,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
         turn(pv * q, DK, f"PL-H44 Shoulder screw 10 x 12, M8 {side}")
         turn(pv * ring_x(c["bush"], c["d"], sx * p.X_CHEEK, sx * p.X_OUT), PT, f"PL-H46 Bush SF-1 10 x 12 x 10 pivot {side}")
         turn(pv * ring_x(16.0, 10.2, sx * p.X_TILT, sx * p.X_CHEEK), ST, f"PL-H45 Shim ring 10 x 16 x 1 {side}")
-        turn(bd.Pos(sx * p.X_FOOT, p.Y_P + p.R_P, p.SLIT["zm"]) * bd.Rot(-90, 0, 0) * lowhead(4, 16, 7, 4), ST, f"PL-H28 Clamp screw M4 x 16 pivot {side}")
+        turn(bd.Pos(sx * p.X_FOOT, p.Y_P + p.R_P, p.SLIT["zm"]) * bd.Rot(-90, 0, 0) * lowhead(4, 16, 7.6, 2.2), ST, f"PL-H28 Clamp screw M4 x 16 pivot {side}")
 
     # ---- tilting parts
     T, S, h = frame_t(lat), frame_s(lat), p.T_TILT / 2
@@ -565,7 +554,7 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
         q = (math.cos(math.radians(a)), math.sin(math.radians(a)), 0)
         r = p.WHEEL_ALT["hub"] / 2 + 4.1
         z = p.W_PUL + p.WHEEL_ALT["h"] + p.WHEEL_ALT["hh"] / 2
-        strut(along(4, 10, (r - 10) * q[0], (r - 10) * q[1], z, q) + along(7.6, 2.2, r * q[0], r * q[1], z, q), ST, f"PL-H48 Button screw M4 x 10 clip {i + 1}")
+        strut(along(4, 10, (r - 10) * q[0], (r - 10) * q[1], z, q) + along(7.0, 2.8, r * q[0], r * q[1], z, q), ST, f"PL-H48 Low head screw M4 x 10 clip {i + 1}")
     strut(up(p.W_THIN + p.H_THIN) * spring_pile("12.5x6.2x0.7", p.N_SPR_ALT, p.N_SPR_ALT * (1.0 - p.S_SPR_ALT)), OR, "PL-H12 Disc springs altitude")
     strut(ring(p.AXK[1], 6.2, p.W_CEIL - p.AXK[2], p.W_CEIL), OR, "PL-H15 Needle bearing AXK0619 upper")
     strut(up(L) * b06(), A6, "PL-B06 Altitude bar")
@@ -577,17 +566,20 @@ def assembly(lat=48.0, az=0.0, mount=False, rim=True, rod=None):
     strut(ring(12, 6.4, top, top + p.H_WASH), ST, "PL-H11 Washer M6 on top of the bar")
     strut(up(top + p.H_WASH) * nut(10, 6, p.H_LOCK), GR, "PL-H16 Lock nut M6 on top of the bar")
     strut(up(under) * nut(10, 6, p.H6), ST, "PL-H10 Nut M6 under the bar")
-    if p.sleeve(rod):
-        s = p05(p.sleeve(rod), SLEEVES[rod])
-        strut(up(under - p.sleeve(rod)) * s, BL, s.label)
-        strut(ring(12, 6.4, under - p.H_WASH, under), ST, "PL-H11 Washer M6 above the stop sleeve")
+    w = under                                                                    # the high stop: nuts locked under the nut of the bar, steel on the yoke
+    for i in range(p.STOP_NUTS[rod][0]):
+        if i < p.STOP_NUTS[rod][1]:
+            w -= p.H_WASH
+            strut(ring(12, 6.4, w, w + p.H_WASH), ST, f"PL-H11 Washer M6 of the stop {i + 1}")
+        w -= p.H6
+        strut(up(w) * nut(10, 6, p.H6), ST, f"PL-H10 Nut M6 of the stop {i + 1}")
     strut(up(top - rod + 0.5) * nut(10, 6, p.H_LOCK), GR, "PL-H16 Stop nut M6")
     if mount:
         turn(T * (bd.Pos(0, p.S_RA, p.U_FL + 0.02) * cyl(64, 0, 19)), "#e4e4e0", "mount flange", "mount")
     return out
 
 
-PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p04=p04, p05=lambda: p05(p.sleeve(111.0)), p16=lambda: p05(p.sleeve(104.0), SLEEVES[104.0]), p21=p21, p22=p22)
+PARTS = dict(b01=b01, b02=b02, b03=b03, b04=b04, b05=b05, b06=b06, p04=p04, p21=p21, p22=p22)
 
 if __name__ == "__main__":
     tot = 0

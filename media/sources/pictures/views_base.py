@@ -53,7 +53,7 @@ VIEWS = [
   ('PL-H05', 6, 'Hold the flange of the mount', 'Tiennent la bride de la monture'),
   ('PL-H35', 2, 'The same, near the rim: HEMY v2.1, or v2.0 with the flange of the Power kit', 'Idem, près du bord : HEMY v2.1, ou v2.0 avec la bride du kit Alimentation')]),
  dict(id='4-altitude', en='Altitude: yoke, wheel, threaded rod and scale', fr='Altitude : étrier, molette, tige filetée et réglette', cam=(-62, 26), moves=[
-  ('PL-H16 Stop', w(-86)), ('PL-B05', w(-66)), ('PL-H15 .*lower', w(-10)), ('PL-H37', w(8)), ('PL-H48', w(26)), ('PL-P04', w(34)), ('PL-H21', w(52)), ('PL-H12 .*altitude', w(66)), ('PL-H15 .*upper', w(80)), ('PL-H14', w(140)), ('PL-P16', w(143)), ('PL-H11 .*sleeve', w(152)), ('PL-H10', w(160)), ('PL-B06', w(172)), ('PL-P21', w(118, -78, -20, 0)), ('PL-H47 .*scale', w(118, -78, -42, 0)), ('PL-H11 .*bar', w(182)), ('PL-H16 Lock', w(192))], two={'PL-H16': ['Stop', 'Lock'], 'PL-H15': ['lower', 'upper'], 'PL-H11': ['sleeve', 'top of the bar']}, parts=[
+  ('PL-H16 Stop', w(-86)), ('PL-B05', w(-66)), ('PL-H15 .*lower', w(-10)), ('PL-H37', w(8)), ('PL-H48', w(26)), ('PL-P04', w(34)), ('PL-H21', w(52)), ('PL-H12 .*altitude', w(66)), ('PL-H15 .*upper', w(80)), ('PL-H14', w(140)), ('PL-H11 .*stop', w(144)), ('PL-H10 .*stop', w(150)), ('PL-H10', w(160)), ('PL-B06', w(172)), ('PL-P21', w(118, -78, -20, 0)), ('PL-H47 .*scale', w(118, -78, -42, 0)), ('PL-H11 .*bar', w(182)), ('PL-H16 Lock', w(192))], two={'PL-H16': ['Stop', 'Lock'], 'PL-H15': ['lower', 'upper'], 'PL-H11': ['of the stop', 'top of the bar'], 'PL-H10': ['of the stop@2', 'under the bar@1']}, parts=[
   ('PL-B05', 1, 'Aluminium frame between the two cheeks. The wheel turns in its window', 'Cadre en aluminium entre les deux joues. La molette tourne dans sa fenêtre'),
   ('PL-H37', 1, 'Altitude wheel and nut of the rod: 1 mm for one turn', "Molette d'altitude et écrou de la tige : 1 mm par tour"),
   ('PL-P04', 1, 'Printed crown on the hub of this wheel. It holds the thin nut, and it is the grip for a finger', "Couronne imprimée sur le moyeu de cette molette. Elle retient l'écrou bas, et c'est la prise pour le doigt"),
@@ -62,9 +62,8 @@ VIEWS = [
   ('PL-H12', 3, 'Push this nut down', 'Poussent cet écrou vers le bas'),
   ('PL-H15', 2, 'Above the springs and under the wheel', 'Au-dessus des ressorts et sous la molette'),
   ('PL-H14', 1, 'Raises and lowers the mount. 113 mm for France', 'Monte et descend la monture. 113 mm pour la France'),
-  ('PL-P16', 1, 'Low stop, for the rod of 113 mm. PL-P05 is the longer one, for the rod of 120 mm', 'Butée basse, pour la tige de 113 mm. PL-P05 est la plus longue, pour la tige de 120 mm'),
-  ('PL-H11', 2, 'One above the sleeve, one above the bar', 'Une au-dessus de la douille, une au-dessus de la barre'),
-  ('PL-H10', 1, 'Under the bar', 'Sous la barre'),
+  ('PL-H11', 2, 'One above the bar. One under the two nuts of the low stop', 'Une au-dessus de la barre. Une sous les deux écrous de la butée basse'),
+  ('PL-H10', 3, 'One under the bar. Two locked one against the other: the low stop of the rod of 113 mm. For the rod of 120 mm, three nuts and two washers', 'Un sous la barre. Deux bloqués l\'un contre l\'autre : la butée basse de la tige de 113 mm. Pour la tige de 120 mm, trois écrous et deux rondelles'),
   ('PL-B06', 1, 'The rod is screwed in it. It turns in the fork of PL-B04', 'La tige y est vissée. Elle tourne dans la fourche de PL-B04'),
   ('PL-P21', 1, 'Latitude on the left, gap in mm on the right. Read at the top edge of the yoke', "Latitude à gauche, cote en mm à droite. Se lit au bord du haut de l'étrier"),
   ('PL-H47', 2, 'The scale on the south side of the bar', 'La réglette sur le côté sud de la barre'),
@@ -79,11 +78,11 @@ VIEWS = [
   ('PL-K33', 1, 'Azimuth, from the motor to the wheel. The longer one', 'Azimut, du moteur à la molette. La plus longue'),
   ('PL-B07', 1, 'Carries the azimuth motor', "Porte le moteur d'azimut"),
   ('PL-K07', 4, 'Azimuth motor on this plate', "Moteur d'azimut sur cette plaque"),
-  ('PL-K18', 3, 'Between this plate and the cheek', 'Entre cette plaque et la joue'),
+  ('PL-K18', 9, 'Three in each stack, between this plate and the cheek', 'Trois par pile, entre cette plaque et la joue'),
   ('PL-K19', 3, 'This plate on the west cheek', 'Cette plaque sur la joue ouest'),
   ('PL-K21', 1, 'Carries the altitude motor', "Porte le moteur d'altitude"),
   ('PL-K26', 4, 'Altitude motor on this bracket', "Moteur d'altitude sur cette équerre"),
-  ('PL-K25', 2, 'Between this bracket and the yoke', "Entre cette équerre et l'étrier"),
+  ('PL-K25', 10, 'Five in each stack, between this bracket and the yoke', "Cinq par pile, entre cette équerre et l'étrier"),
   ('PL-K22', 2, 'This bracket on the yoke', "Cette équerre sur l'étrier"),
   ('PL-K27', 4, 'Two under each of these screws', 'Deux sous chacune de ces vis'),
   ('PL-P19', 1, 'Covers motors, belts and pulleys. Two notches for a finger', 'Couvre moteurs, courroies et poulies. Deux encoches pour un doigt'),
@@ -107,7 +106,6 @@ VIEWS = [
 
 ref = lambda n: 'PL-K31' if n.startswith('Box: tie') else n.split(' ')[0]      # the ties of the drawer have no number in the 3D files
 PAGE = dict(folder='polar-base',
- extra={'PL-P05': ('Stop sleeve of the rod of 120 mm, printed: in place of PL-P16, for 30.5 to 47.8°', 'Douille de butée de la tige de 120 mm, imprimée : à la place de PL-P16, de 30,5 à 47,8°', 'PL-P16')},
  en=dict(head='# Every part of the Polar Base\n\n[Home](../README.md) · [Polar Base](README.md) · **Parts** · [Buy](buy.md) · [Build](build.md) · [Use](use.md) · *[En français](parts.fr.md)*',
   intro='Six exploded views. Each part carries its full number on the picture, and its line is in the table right below. The same numbers are in the 3D files, the drawings, the shopping list and the assembly steps.',
   end='Shops and prices: [Buy](buy.md). Order of assembly: [Build](build.md). Exact sizes of every part: [list](cad/PARTS.md). To turn it in 3D: [STEP file](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true).'),
@@ -122,7 +120,7 @@ def check(R):
     for x in open(R + '/polar-base/cad/PARTS.md'):
         c = [q.strip() for q in x.split('|')]
         if len(c) > 4 and c[1].startswith('PL-') and re.match(r'\d', c[2]):
-            for r in c[1].split(', '): A[r] = A.get(r, 0) + int(re.match(r'\d+', c[2])[0])
+            for r in c[1].split(', '): A[r] = A.get(r, 0) + eval(re.match(r'\d+( × \d+)?', c[2])[0].replace('×', '*'))
     for v in VIEWS:
         for r, q, *_ in v['parts']: B[r] = B.get(r, 0) + q
-    return [f'{r}: list {A.get(r, 0)}, views {B.get(r, 0)}' for r in sorted(set(A) | set(B)) if A.get(r, 0) != B.get(r, 0) and r not in PAGE['extra']]
+    return [f'{r}: list {A.get(r, 0)}, views {B.get(r, 0)}' for r in sorted(set(A) | set(B)) if A.get(r, 0) != B.get(r, 0) and r not in PAGE.get('extra', {})]

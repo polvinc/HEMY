@@ -88,7 +88,7 @@ def b03():
     p.cut('slit of the clamp, open below',XY(e),poly([(-1.5,0),(-1.5,-40),(20,-40),(20,-14),(1.5,-14),(1.5,0)]),why='Nothing under the finger: a slit with a closed end would not clamp')
     p.trous('clamp screw of the pivot, passage',YZ(8.5),[(-9.1,m)],d=4.5,h=7); p.trous('clamp screw of the pivot',YZ(-1.5),[(-9.1,m)],filet='M4',h=11.5,why='PL-H28, M4 x 16')
     p.trous('cone screw of the yoke',XY(e),[B],filet='M8',why='PL-H07 with its thin nut PL-H08'); p.cut('hole of the azimuth screw',XY(e),rond(10.1,(-70.35,-26.7)),why='One bush PL-H24 on the west side. On the east side nothing goes through')
-    p.trous('motor plate PL-B07',XY(e),M4_,filet='M4',why='West cheek: three screws PL-K19 through the plate and the spacers PL-K18, 9 mm in. East cheek: they stay free')
+    p.trous('motor plate PL-B07',XY(e),M4_,filet='M4',why='West cheek: three screws PL-K19 through the plate and the washers PL-K18, 9 mm in. East cheek: they stay free')
     p.trous('foot, screws from below',XZ(-bas),[(x,m) for x in(-53,-24,-9)],filet='M6',h=13.2,filet_h=10.2,why='Low head screws PL-H06 through PL-B02, 8.6 mm of thread')
     ref(p,'b03','finished',T_(-27,-47,0)); p.fin(T_(-90,-38.1,0))
 
@@ -124,7 +124,7 @@ def b07():
     p.cut('clearance for the cone screw of the yoke',XY(e),rond(18,(-82,-9)),why='End of PL-H07 and its thin nut PL-H08')
     l=lambda q,d:fente((round(q[0]-2,6),q[1]),(round(q[0]+2,6),q[1]),d); p.cut('centre of the azimuth motor',XY(e),l((y,z),23),why='Collar of 22 of the motor. 2 mm to each side: the slots set the tension of the belt')
     p.cut('four slots of the motor screws',XY(e),[l((round(y+15.5*(i*u[0]+j*v[0]),6),round(z+15.5*(i*u[1]+j*v[1]),6)),3.4) for i,j in((1,1),(1,-1),(-1,-1),(-1,1))],why='PL-K07, M3 x 8. The motor is turned by 10°: most room to the yoke and to the rod')
-    p.trous('screws on the cheek',XY(e),M4_,d=4.5,why='PL-K19, M4 x 16, through the spacers PL-K18')
+    p.trous('screws on the cheek',XY(e),M4_,d=4.5,why='PL-K19, M4 x 16, through three washers PL-K18')
     p.trous('hood',XY(e),[(-89.5,3.5),(-72,3.5)],filet='M3',why='PL-K29, M3 x 8, hold the printed hood PL-P19. 3.4 mm of metal or more round the threads')
     ref(p,'b07','finished',T_(-27,-47,0)*B07_); p.fin(App.Placement(V(-143.80617,9.424108,0),App.Rotation(V(0,0,1),-90)))
 def b08():
@@ -145,15 +145,11 @@ def p04():
     p.cut('room for the disc springs',XY(h),rond(13.6),10,up=True); p.cut('the same, open on one side',XY(h),bte(-6.8,6.8,-30,0),10,up=True)
     for a in(45,135): p.cut(f'passage of the screw at {a}°',PL((0,0,3.5),(*pol(1,a),0),(0,0,1)),rond(4.4),20,up=True,why='PL-H48, M4 x 10, in the threads of the hub')
     ref(p,'p04','finished'); p.fin()
-def manchon(code,l,why,r):
-    p=Piece(code,PRT+' · '+why); h=p.cote('length',l,'Length. It sets the stop of the altitude'); p.pad('sleeve',XY(),[rond(13),rond(6.8)],h,why='Between the nut under the bar and the yoke, with one washer PL-H11 on top'); ref(p,r,'finished'); p.fin()
-def p05(): manchon('PL-P05',16.3,'on the rod 111: stops the tilt before the tip of the rod reaches the tripod','p05')
-def p16(): manchon('PL-P16',9.8,'on the rod 104: stops the tilt before the tip of the rod reaches the tripod','p16')
 def p20():
     p=Piece('PL-P20',PRT+' · on the head of the azimuth screw PL-H18, with the motors. A finger turns it through the notch in the west side of the hood'); af=p.cote('head',13.3,'Hexagon for the head of the screw M8, 13 across flats')
     p.pad('body',XY(.2),rond(44),6,why='Z = 0 on the outer side of the azimuth wheel, outward'); p.chanfrein('as the hood above it',contour('z',6.2),4.6,1); p.cut('grips for the finger',XY(-1),grips(12,7,21.6),10,up=True)
     c=float(af)/math.sqrt(3); p.cut('head of the azimuth screw',XY(-1),poly([(round(c*math.cos(math.radians(60*i)),9),round(c*math.sin(math.radians(60*i)),9)) for i in range(6)]),10,up=True)
-    p.cut('screw M3',PL((0,0,3.2),(0,1,0),(1,0,0)),rond(3.3),30,up=True,why='PL-K29, M3 x 8: its tip presses on a flat of the head, the crown cannot slide off'); p.cut('head of this screw',XY(-1),bte(-3.1,3.1,14.45,30),10,up=True); p.cut('nut of this screw',XY(.3),bte(-3.4,3.4,8.85,11.55),10,up=True,why='PL-K32, nut M3')
+    p.cut('screw M3',PL((0,0,3.2),(0,1,0),(1,0,0)),rond(3.3),30,up=True,why='PL-K29, M3 x 8: its tip presses on a flat of the head, the crown cannot slide off'); p.cut('head of this screw',XY(-1),bte(-3.1,3.1,14.45,30),10,up=True); p.cut('nut of this screw',XY(.3),bte(-3.4,3.4,8.85,10.95),10,up=True,why='PL-K32, thin nut M3, 1.8 high, that of the reducers of HEMY v2.1')
     ref(p,'p20','finished'); p.fin()
 def p21():
     p=Piece('PL-P21',PRT+' · on the altitude bar PL-B06, in front of the yoke PL-B05. Read it where the top edge of the yoke crosses it: degrees on the west tongue, gap in mm on the east one')
@@ -194,4 +190,4 @@ def p19():
     fl=lambda x,y,dx,dy,s:poly([(x+dx*s,y+dy*s),(x-dy*s*.8,y+dx*s*.8),(x+dy*s*.8,y-dx*s*.8)]); R,Q=PL((-7,-94,74.42),(0,0,1),(1,0,0)),PL((-76.5,-47,19),(-1,0,0),(0,-1,0))
     p.cut('arrows on the roof',R,[fl(-21.5,0,-1,0,2.6),fl(19.5,0,1,0,2.6)],.8,why='Which way to push the crown PL-P04'); p.texte('LAT - and +',R,[('LAT –',3.3,(-11,-1.65)),('LAT +',3.3,(9,-1.65))],.8)
     p.cut('arrows on the west side',Q,[fl(-5,7,0,1,4),fl(-5,-7,0,-1,4)],.8,why='Which way to push the crown PL-P20: up, the RA axis goes to the west'); p.texte('W and E',Q,[('W',6.45,(4,5.375)),('E',6.45,(4,-11.825))],.8); ref(p,'p19','finished'); p.fin()
-lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p05,p16,p19,p20,p21,p22])
+lance([b01,b02,b03,b04,b05,b06,b07,b08,p04,p19,p20,p21,p22])

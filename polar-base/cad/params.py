@@ -212,10 +212,11 @@ def slot_length(x, y):
     return W_SLOT - 1.0 + 2 * math.hypot(x, y) * math.sin(math.radians(AZ))
 
 
-# threaded rod: length below the top face of the bar B06, from latitude, to latitude, height of the stop sleeve with its washer. This length is the
-# name of the rod; the rod is ROD_TOP longer: 113, 100 and 120 mm. The first one serves all of France without a change. Without their sleeves P16
-# and P05, the tips of the two longer rods would reach the tripod before the nut under the bar reaches the yoke
-RODS = ((104.0, 36.1, 52.6, 11.0), (91.0, 46.4, 60.5, 0.0), (111.0, 30.5, 47.8, 17.5))
+# threaded rod: length below the top face of the bar B06, from latitude, to latitude, height of the stop: nuts and washers under the nut of the bar. This length is the
+# name of the rod; the rod is ROD_TOP longer: 113, 100 and 120 mm. The first one serves all of France without a change. Without these
+# nuts, the tips of the two longer rods would reach the tripod before the nut under the bar reaches the yoke
+RODS = ((104.0, 36.1, 52.5, 11.2), (91.0, 46.4, 60.5, 0.0), (111.0, 30.5, 47.8, 17.4))
+STOP_NUTS = {104.0: (2, 1), 91.0: (0, 0), 111.0: (3, 2)}      # what makes this height: nuts M6 PL-H10 locked under the nut of the bar, washers PL-H11 between them
 ROD_TOP = 9.0       # the rod above the bar: one washer M6 and one self-locking nut, tight against the bar. 1 to 1.5 mm of rod shows above the nut
 H_LOCK = 6.0        # self-locking nut M6 DIN 985
 STOP_LOW = 6.5      # height of the stop nut on the tip of the rod, with the 0.5 mm of rod below it
@@ -226,13 +227,13 @@ def rod_length(lat):
     return next(l for l, a, b, c in RODS if a - 0.01 <= lat <= b + 0.01)
 
 
-def sleeve(rod):
-    """height of the stop sleeve of this rod with its washer, 0 = none"""
+def stop_height(rod):
+    """height of the stop of this rod, nuts and washers, 0 = none"""
     return next(c for l, a, b, c in RODS if l == rod)
 
 
-def sleeve_length(lat):
-    return sleeve(rod_length(lat))
+def stop_length(lat):
+    return stop_height(rod_length(lat))
 
 
 def strut_point(lat, v, w):
@@ -241,7 +242,7 @@ def strut_point(lat, v, w):
 
 
 def rod_stops():
-    """for each rod: name, sleeve, from, to, latitude at its low stop, at its high stop, height of its tip above the tripod plane at the high stop"""
+    """for each rod: name, height of its stop, from, to, latitude at its low stop, at its high stop, height of its tip above the tripod plane at the high stop"""
     out, lats, length = [], [x / 50 for x in range(500, 3750)], lambda a: strut(a)[0]
     for l, a, b, s in RODS:
         lo = next(x for x in lats if length(x) + BAR["w"] - l + STOP_LOW <= YK["floor"][0])
@@ -292,7 +293,7 @@ if __name__ == "__main__":
         print(f"rod {l:g}, tip Y {tip[0]:.1f} Z {tip[1]:.1f}, free {gap:.1f} mm to the stop, {L - BAR['w'] - 5 - YK_TOP:.1f} mm to the other stop;", end=" ")
         print(f"{lat}: B-A {L:5.1f}  arm {arm:4.1f}  {math.degrees(PITCH/arm)*60:4.1f}'/turn  lean {lean:5.1f}  skew {skew:4.1f}  flange z {flange_centre(lat)[1]:.1f}")
     for l, s, a, b, lo, hi, tip in rod_stops():
-        print(f"rod {l:g}, sleeve {s:g}: use {a:g} to {b:g} deg, stops at {lo:.1f} and {hi:.1f}, tip {tip:.1f} mm above the tripod plane")
+        print(f"rod {l:g}, stop {s:g}: use {a:g} to {b:g} deg, stops at {lo:.1f} and {hi:.1f}, tip {tip:.1f} mm above the tripod plane")
     turn = lambda az: 60 * PITCH_AZ / (az_screw(az + 0.5)[2] - az_screw(az - 0.5)[2])
     print("azimuth, arcmin per turn at -6, 0, +6 deg:", *(f"{abs(turn(q)):.1f}" for q in (-6, 0, 6)), "; lean in the cheek", *(f"{az_screw(q)[4]:.2f}" for q in (-6.5, 0, 6.5)))
     for nm in SPR:
