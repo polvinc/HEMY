@@ -8,12 +8,12 @@
 
 | Je veux construire une monture | J'ai déjà une HEMY v2.0 |
 |---|---|
-| **[HEMY v2.1](hemy-v2.1/README.fr.md)** est celle à construire aujourd'hui. | **[Les améliorations](upgrades/README.fr.md)** : ce que vous pouvez ajouter, ce que cela apporte, ce que cela coûte. |
+| **[HEMY v2.1](hemy-v2.1/README.fr.md)** est la prochaine, pas encore construite. Attendez son premier prototype avant de commander. | **[Les améliorations](upgrades/README.fr.md)** : ce que vous pouvez ajouter, ce que cela apporte, ce que cela coûte. |
 | [Pièces](hemy-v2.1/parts.fr.md) · [Acheter](hemy-v2.1/buy.fr.md) · [Construire](hemy-v2.1/build.fr.md) · [Utiliser](hemy-v2.1/use.fr.md) | [Votre guide avec photos](hemy-v2.0/README.fr.md) · [Nouveau programme et page web](firmware/README.fr.md) |
 
 > [!NOTE]
 > <!-- same: state -->
-> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** attendez le premier prototype avant de commander des pièces. Une idée, une remarque ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
 *Cela concerne la v2.1, sa base et les améliorations. HEMY v2.0, la monture de 2025, a été construite par une trentaine de personnes.*
 
@@ -75,7 +75,7 @@ HEMY marche avec **[OnStepX](https://github.com/hjd1964/OnStepX)** de Howard Dut
 
 | | |
 |---|---|
-| [hemy-v2.1](hemy-v2.1/README.fr.md) | la monture à construire aujourd'hui |
+| [hemy-v2.1](hemy-v2.1/README.fr.md) | la prochaine monture, pas encore construite |
 | [polar-base](polar-base/README.fr.md) | sa base motorisée |
 | [firmware](firmware/README.fr.md) | programme et page web |
 | [upgrades](upgrades/README.fr.md) | les améliorations d'une v2.0 |

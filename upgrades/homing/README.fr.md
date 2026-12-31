@@ -6,7 +6,7 @@ Vous cliquez sur **Chercher le départ**, sur la page web. La monture tourne, tr
 
 > [!NOTE]
 > <!-- same: state -->
-> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** attendez le premier prototype avant de commander des pièces. Une idée, une remarque ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
 <img src="pictures/homing.png" width="760" alt="Le kit Home en 3D, sur l'axe AD à gauche et sur l'axe DEC à droite. Un demi-disque noir est posé au bout du tube passe-câble orange. Un support blanc, serré sur une entretoise en laiton, tient la carte verte du capteur au bord de ce disque">
 

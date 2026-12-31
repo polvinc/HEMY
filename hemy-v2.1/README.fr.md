@@ -1,4 +1,4 @@
-# HEMY v2.1 : la monture à construire aujourd'hui
+# HEMY v2.1 : la prochaine monture
 
 [Accueil](../README.fr.md) · **HEMY v2.1** · [Pièces](parts.fr.md) · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](README.md)*
 
@@ -6,7 +6,7 @@
 
 > [!NOTE]
 > <!-- same: state -->
-> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** attendez le premier prototype avant de commander des pièces. Une idée, une remarque ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
 Une **monture équatoriale** porte un télescope et le fait tourner lentement autour d'un axe parallèle à celui de la Terre : l'étoile reste dans l'image. HEMY entraîne ses deux axes avec des **réducteurs harmoniques**, les petits réducteurs très forts des robots industriels : la monture reste légère, et la plupart des télescopes se passent de contrepoids.
 

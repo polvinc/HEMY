@@ -6,7 +6,7 @@ You click **Find Home** on the web page. The mount turns, finds its start positi
 
 > [!NOTE]
 > <!-- same: state -->
-> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** please wait for the first prototype before you order parts. An idea, a remark? [Tell us](https://github.com/polvinc/HEMY/issues).
 
 <img src="pictures/homing.png" width="760" alt="The Homing kit in 3D, on the RA axis on the left and on the DEC axis on the right. A black half disc sits on the end of the orange cable tube. A white bracket, clamped on a brass spacer, holds the green sensor board at the edge of this disc">
 

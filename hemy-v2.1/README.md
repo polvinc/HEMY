@@ -1,4 +1,4 @@
-# HEMY v2.1: the mount to build today
+# HEMY v2.1: the next mount
 
 [Home](../README.md) · **HEMY v2.1** · [Parts](parts.md) · [Buy](buy.md) · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](README.fr.md)*
 
@@ -6,7 +6,7 @@
 
 > [!NOTE]
 > <!-- same: state -->
-> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** please wait for the first prototype before you order parts. An idea, a remark? [Tell us](https://github.com/polvinc/HEMY/issues).
 
 An **equatorial mount** carries a telescope and turns it slowly round an axis parallel to that of the Earth, so a star stays in the picture. HEMY moves its two axes with **harmonic reducers**, the small and strong gearboxes of industrial robots: the mount stays light, and most telescopes need no counterweight.
 

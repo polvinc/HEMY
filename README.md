@@ -8,12 +8,12 @@
 
 | I want to build a mount | I own a HEMY v2.0 |
 |---|---|
-| **[HEMY v2.1](hemy-v2.1/README.md)** is the one to build today. | **[The upgrades](upgrades/README.md)** say what you can add, what it brings, and what it costs. |
+| **[HEMY v2.1](hemy-v2.1/README.md)** is the next one, not built yet. Wait for its first prototype before you order. | **[The upgrades](upgrades/README.md)** say what you can add, what it brings, and what it costs. |
 | [Parts](hemy-v2.1/parts.md) · [Buy](hemy-v2.1/buy.md) · [Build](hemy-v2.1/build.md) · [Use](hemy-v2.1/use.md) | [Your guide with photos](hemy-v2.0/README.md) · [New program and web page](firmware/README.md) |
 
 > [!NOTE]
 > <!-- same: state -->
-> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** please wait for the first prototype before you order parts. An idea, a remark? [Tell us](https://github.com/polvinc/HEMY/issues).
 
 *This is about v2.1, its base and the upgrades. HEMY v2.0, the mount of 2025, was built by about thirty people.*
 
@@ -73,7 +73,7 @@ HEMY runs on **[OnStepX](https://github.com/hjd1964/OnStepX)** by Howard Dutton,
 
 | | |
 |---|---|
-| [hemy-v2.1](hemy-v2.1/README.md) | the mount to build today |
+| [hemy-v2.1](hemy-v2.1/README.md) | the next mount, not built yet |
 | [polar-base](polar-base/README.md) | its motorised base |
 | [firmware](firmware/README.md) | program and web page |
 | [upgrades](upgrades/README.md) | for owners of a v2.0 |

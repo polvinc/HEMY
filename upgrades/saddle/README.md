@@ -6,7 +6,7 @@ The saddle is the part that holds your telescope on the mount. This new one take
 
 > [!NOTE]
 > <!-- same: state -->
-> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** please wait for the first prototype before you order parts. An idea, a remark? [Tell us](https://github.com/polvinc/HEMY/issues).
 
 <img src="pictures/saddle.png" width="520" alt="The new saddle in 3D: two clamps with their knobs on the left, a stop plate at each end of the seat, the screws of the reducer in the middle, the drawer with its sockets and its engraved scale on the right, the cable tube behind">
 

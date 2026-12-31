@@ -6,7 +6,7 @@ La bride relie AD (RA en anglais, le nom gravé et imprimé), l'axe qui suit le 
 
 > [!NOTE]
 > <!-- same: state -->
-> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** attendez le premier prototype avant de commander des pièces. Une idée, une remarque ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
 <img src="pictures/base-flange.png" width="560" alt="La nouvelle bride vue de quatre côtés : la prise jaune sous son couvercle, le bras pour le câble, le boîtier blanc du fusible avec son capot bleu, le tube passe-câble au centre">
 

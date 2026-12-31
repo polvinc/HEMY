@@ -10,7 +10,7 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 
 > [!NOTE]
 > <!-- same: state -->
-> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** attendez le premier prototype avant de commander des pièces. Une idée, une remarque ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
 >
 > **Le [programme](erb/firmware/README.md) qui commande les moteurs est prêt, mais il n'a été essayé que sur une base simulée.** La base se règle aussi à la main : vous pouvez acheter les moteurs et la carte plus tard.
 

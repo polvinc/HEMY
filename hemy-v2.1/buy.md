@@ -2,6 +2,9 @@
 
 [Home](../README.md) · [HEMY v2.1](README.md) · [Parts](parts.md) · **Buy** · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](buy.fr.md)*
 
+> [!IMPORTANT]
+> **Please wait for the first prototype before you order.** Nobody has built a HEMY v2.1 yet: parts and quantities can still change.
+
 > [!NOTE]
 > **The electronics have changed on 31 December 2026:** one bought board, the ERB, and a new power board. What each part does, and what is no longer needed: [ERB board](boards/erb/README.md#buy). F2 is now 3 A.
 

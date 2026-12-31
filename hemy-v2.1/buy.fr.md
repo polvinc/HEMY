@@ -2,6 +2,9 @@
 
 [Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Pièces](parts.fr.md) · **Acheter** · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](buy.md)*
 
+> [!IMPORTANT]
+> **Attendez le premier prototype avant de commander.** Personne n'a encore construit de HEMY v2.1 : les pièces et les quantités peuvent encore changer.
+
 > [!NOTE]
 > **L'électronique a changé le 31 décembre 2026 :** une carte du commerce, l'ERB, et une nouvelle carte d'alimentation. Le rôle de chaque pièce, et ce qui ne sert plus : [carte ERB](boards/erb/README.md#buy) (en anglais). F2 est maintenant un fusible de 3 A.
 

@@ -10,7 +10,7 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 
 > [!NOTE]
 > <!-- same: state -->
-> **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
+> **Designed, drawn and checked in 3D. Nobody has built one yet:** please wait for the first prototype before you order parts. An idea, a remark? [Tell us](https://github.com/polvinc/HEMY/issues).
 >
 > **The [program](erb/firmware/README.md) that drives the motors is ready, but was only tried on a simulated base.** The base also works by hand: you can buy the motors and the board later.
 

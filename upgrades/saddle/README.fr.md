@@ -6,7 +6,7 @@ La platine est la pièce qui tient votre télescope sur la monture. Celle-ci pre
 
 > [!NOTE]
 > <!-- same: state -->
-> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** attendez le premier prototype avant de commander des pièces. Une idée, une remarque ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
 <img src="pictures/saddle.png" width="520" alt="La nouvelle platine en 3D : à gauche les deux mâchoires et leurs molettes, une plaque d'arrêt à chaque bout de l'assise, au milieu les vis du réducteur, à droite le tiroir avec ses prises et son échelle gravée, derrière le tube passe-câble">
 

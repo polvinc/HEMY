@@ -6,7 +6,7 @@ Votre monture marche très bien sans cela. Prenez ce qui vous sert, gardez les a
 
 > [!NOTE]
 > <!-- same: state -->
-> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
+> **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** attendez le premier prototype avant de commander des pièces. Une idée, une remarque ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
 | [Silence](quiet/README.fr.md) | [Alimentation](power/README.fr.md) | [Platine](saddle/README.fr.md) | [Home](homing/README.fr.md) |
 |:---:|:---:|:---:|:---:|

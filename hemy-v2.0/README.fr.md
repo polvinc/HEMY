@@ -2,7 +2,7 @@
 
 *[Accueil](../README.fr.md) · [In English](README.md)*
 
-Une trentaine de personnes ont construit cette monture. Pour en construire une aujourd'hui : [HEMY v2.1](../hemy-v2.1/README.fr.md). Vous en avez une ? [Contrôlez-la](older-mounts.fr.md) d'abord, puis voyez [les améliorations](../upgrades/README.fr.md).
+Une trentaine de personnes ont construit cette monture. La prochaine est [HEMY v2.1](../hemy-v2.1/README.fr.md), pas encore construite : attendez son premier prototype avant de commander. Vous avez une v2.0 ? [Contrôlez-la](older-mounts.fr.md) d'abord, puis voyez [les améliorations](../upgrades/README.fr.md).
 
 <img src="pictures/how-it-works/v2-front.png" width="300" alt="Vue 3D de la HEMY v2.0 seule, la platine devant">
 
