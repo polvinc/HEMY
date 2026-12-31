@@ -37,7 +37,7 @@ From 15 to 20 cm: the first line, always. Beyond 20 cm: do not mount it. Between
 
 The closed case keeps its heat: how much current may the saddle give? **Until this test: 5 A in all, and not in full sun.**
 
-1. Supply unplugged, tape an insulated thermometer probe to the fuse board, its wire out through one of the two drain holes (take its screw out), away from the belts. Close the doors.
+1. Supply unplugged, tape an insulated thermometer probe to the power board, its wire out through one of the two drain holes (take its screw out), away from the belts. Close the doors.
 2. Start tracking, with a supply of 11 A or more. Load the XT60 of the saddle, with 12 V lamps for example: 2 A, then 3.5, 5 and 7.5 A (90 W). Wait each time until the temperature rises by less than 1 °C in 10 minutes.
 3. **Stop at 60 °C.** For each current, note how much hotter the board is than the outside air.
 4. Outside air + this figure must stay below 60 °C. In full sun, add 17 °C (calculated).

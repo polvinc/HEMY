@@ -2,6 +2,9 @@
 
 [Home](../README.md) · [HEMY v2.1](README.md) · [Parts](parts.md) · **Buy** · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](buy.fr.md)*
 
+> [!NOTE]
+> **The electronics have changed on 31 December 2026.** For the mount, buy the list of the [ERB board](boards/erb/README.md#buy). It replaces PCB01, PCB04, PCB05, PCB06, SB-link, PW-fuse, the Pololu 5388, C17, B03 and C23 of the lists below. F2 is now 3 A.
+
 Six orders and two small parcels, one after the other. Every line has its quantity, its exact choice and its link.
 
 | Order | Shop | What | Lines | About |

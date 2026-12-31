@@ -2,6 +2,9 @@
 
 [Accueil](../README.fr.md) · [HEMY v2.1](README.fr.md) · [Pièces](parts.fr.md) · **Acheter** · [Construire](build.fr.md) · [Câblage](wiring.fr.md) · [Utiliser](use.fr.md) · *[In English](buy.md)*
 
+> [!NOTE]
+> **L'électronique a changé le 31 décembre 2026.** Pour la monture, achetez la liste de la [carte ERB](boards/erb/README.md#buy) (en anglais). Elle remplace PCB01, PCB04, PCB05, PCB06, SB-link, PW-fuse, le Pololu 5388, C17, B03 et C23 des listes ci-dessous. F2 est maintenant un fusible de 3 A.
+
 Six commandes et deux petits colis, dans cet ordre. Chaque ligne donne la quantité, le choix exact et le lien.
 
 | Ordre | Boutique | Quoi | Lignes | Environ |

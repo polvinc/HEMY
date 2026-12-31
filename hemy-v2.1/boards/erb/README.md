@@ -21,6 +21,29 @@ One bought board of about 26 EUR, the **FYSETC ERB V2.0**, turns both axes, list
 
 The other parts of the ERB stay unused: `ENCODER`, `RGB`, and the 24 V socket, whose plug is not needed.
 
+## Buy
+
+Read on 30 and 31 December 2026, before shipping. "~" = generic part, the price of a small pack.
+
+| Qty | Part | Look at | About |
+|---|---|---|---|
+| 1 | Board FYSETC ERB **V2.0** | two TMC2209 on it, green 12 V plug, heat sink. [AliExpress](https://fr.aliexpress.com/item/1005007210910993.html), the same listing as for the Polar Base: two boards, one order | 26 EUR |
+| 1 | Power board | its own [page](../power/README.md#order): five bare boards, and its parts at LCSC | 36 + 13 USD |
+| 1 | Module MT3608 | 36 × 17 × 14 mm, small screw to set the voltage, four pads. Not the version with a USB socket | ~2 to 7 EUR |
+| 1 | Module D4184 | 34 × 17 × 12 mm, 5 to 36 V, **screw terminals,** `TRIG` and `GND` pads, driven by 3.3 to 20 V | ~2 to 10 EUR |
+| 1 | FRAM MB85RC256V, I2C | Adafruit [1895](https://www.digikey.fr/en/products/detail/adafruit-industries-llc/1895/4990784), or the same chip on another small board | 8.50 EUR |
+| 1 | Diode 1N4007 | on the brake | - |
+| 2 + 1 | Resistor 1 kΩ, resistor 10 kΩ, both 1/4 W | data wires of the base, reset of the Wi-Fi module | - |
+| 1 + 1 + 2 | Female strips, 2.54 mm, 8.5 mm high: 1 × 4, 1 × 12, 1 × 5 | `J8`, signals, ground and 3.3 V. Cut them from longer ones | - |
+| 15 cm | Double-sided foam tape, 1 mm thick, 15 mm wide | under the three modules | - |
+| 2 + 3 | JST XHP-4, XHP-3, 16 contacts SXH-001T-P0.6 | motors, sensors, brake | - |
+| 1 + 1 + 3 + 1 | JST PAP-02V-S, PAP-03V-S, PAP-04V-S, PAP-05V-S, 22 contacts SPHD-001T-P0.5 and 3 SPHD-002T-P0.5 | plugs in the cables, female side | - |
+| 1 + 1 + 3 + 1 | JST PALR-02VF, PALR-03VF, PALR-04VF, PALR-05VF, 25 contacts SPAL-001T-P0.5 | plugs in the cables, male side | - |
+
+Where each plug goes: [connectors-v2.1.csv](connectors-v2.1.csv). Take a third more contacts than you need: some crimps fail.
+
+**No longer needed,** if you started with the former list: main board PCB01, Teensy PCB04, brake driver PCB05, two drivers PCB06, link board SB-link and its parts, fuse board PW-fuse, the Pololu modules 5388 and 2811, GPS antenna C17 with its bracket B03, spacers C23, screw M3×5. In the smallest quantities, that was about 280 EUR of electronics. This list comes to about 100.
+
 ## Connections
 
 | On the ERB | Goes to | Wires |

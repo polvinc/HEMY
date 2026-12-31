@@ -37,7 +37,7 @@ De 15 à 20 cm : toujours la première ligne. Au-delà de 20 cm : ne le montez p
 
 Le boîtier fermé garde sa chaleur : quel courant la platine peut-elle donner ? **Avant cet essai : 5 A en tout, et pas en plein soleil.**
 
-1. Alimentation débranchée, collez une sonde de thermomètre isolée sur la carte à fusibles. Sortez son fil par l'un des deux trous d'écoulement (retirez sa vis), loin des courroies. Fermez les portes.
+1. Alimentation débranchée, collez une sonde de thermomètre isolée sur la carte d'alimentation. Sortez son fil par l'un des deux trous d'écoulement (retirez sa vis), loin des courroies. Fermez les portes.
 2. Lancez le suivi, avec une alimentation de 11 A ou plus. Chargez la prise XT60 de la platine, par exemple avec des lampes 12 V : 2 A, puis 3,5, 5 et 7,5 A (90 W). À chaque fois, attendez que la température monte de moins de 1 °C en 10 minutes.
 3. **Arrêtez à 60 °C.** Pour chaque courant, notez l'écart entre la carte et l'air du dehors.
 4. L'air du dehors + cet écart doit rester sous 60 °C. En plein soleil, ajoutez 17 °C (calculé).

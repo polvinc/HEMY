@@ -13,6 +13,8 @@ Designed, drawn and checked in 3D. Nobody has built one yet.
 - [HEMY v2.1](hemy-v2.1/README.md), the mount to build today: closed metal case, one cable, 12 V and USB-C beside the telescope, sensors that find the start position.
 - [Polar Base](polar-base/README.md): two motors that aim the mount at the pole. Also by hand, and under a v2.0.
 
+**31 December: much cheaper electronics for v2.1.** One [bought board](hemy-v2.1/boards/erb/README.md) of about 26 EUR, the same as in the Polar Base, replaces the main board, its processor, the two motor drivers and the link board. A new [power board](hemy-v2.1/boards/power/README.md) starts the mount softly and protects it. No GPS any more: the phone or the computer gives the time and the place. The Polar Base plugs into the mount: one USB cable for both. Compiled, and run on an emulated board: nobody has tried it on a real one.
+
 **30 December: the two large pulleys of v2.1 are the aluminium ones of v2.0 again** (A12), no longer printed. A printed pulley may turn less true, and the error goes into the guiding.
 
 **30 December: the two reducers of v2.1 centre themselves.** Their seats in SB-01 and SB-02 are 80.2 mm wide in place of 80.5: no more strip of paper. It makes the assembly easier, it does not change the guiding. Measure the body of your reducers before you order the metal: 80.0 mm.

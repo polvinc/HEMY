@@ -157,7 +157,7 @@ After a park or a changed setting, wait 10 s before you switch off: the memory i
 
 | Problem | Check |
 |---|---|
-| The computer does not see the Teensy | 12 V on? Cable with data? Only one USB cable? If the saddle has a USB socket, use that one. To use the one of the main board, first unplug the USB adapter PCB09 (v2.0) or [J4](../hemy-v2.1/boards/linkboard/README.md) (v2.1). On Linux, `00-teensy.rules` |
+| The computer does not see the mount | 12 V on? Cable with data? Only one USB cable? If the saddle has a USB socket, use that one. To use the one of the main board, first unplug the USB adapter PCB09 (v2.0). HEMY v2.1: the USB-C socket of the ERB and the one of the saddle are the same line, never use both. On Linux, `00-teensy.rules` |
 | The upload asks for the button of the Teensy | the main board has none. Switch off and on while the Teensy window is open. If it still fails, flash the Teensy on a MicroMod carrier board with a BOOT button |
 | `TMCStepper.h` or `TinyGPSPlus.h: No such file` | install the two libraries |
 | Many errors about `Config.h` | this is the official OnStepX: it rejects the HEMY settings. Use the one of this repository |

@@ -2,6 +2,9 @@
 
 [HEMY v2.1](../../README.md) · [Buy](../../buy.md) · [Build](../../build.md) · [Wiring](../../wiring.md) · **Link board**
 
+> [!NOTE]
+> **For the former large main board only.** HEMY v2.1 now has another board and needs no link board: [electronics of HEMY v2.1](../erb/README.md).
+
 One small board in place of loose wires. Drawn and checked on the files: nobody has made one yet. It stands on two 11 mm spacers in front of the main board and plugs into `U13` (USB), `IN1` (12 V) and `H1` (home sensors, Polar Base). The push button switches the mount on through it. Solder it by hand: 26 parts.
 
 <img src="linkboard-back.png" width="720" alt="Back of the board, the side of the main board: J9 and J8 on the left, J3 and J1 at the top, J5, J4, J6 and J7 on the right edge, J2 and the key pin K1 beside the capacitor C1">
