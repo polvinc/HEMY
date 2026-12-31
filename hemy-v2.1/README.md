@@ -18,12 +18,12 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 - **12 V and USB-C beside the telescope.** Your camera and a small computer ride on the tube and plug in there.
 - **It finds its start position alone,** with one sensor on each axis.
 - **It works with what you have:** a phone, through its own [web page](../firmware/README.md) and without Internet, or a computer with KStars, N.I.N.A. and other astronomy programs.
-- **It knows the time and the place:** the GPS is inside.
+- **Simple electronics:** one small bought board of about 26 EUR, the same as in the Polar Base. No GPS: your phone or your computer gives the time and the place.
 - **It aims at the pole for you,** with the [Polar Base](#the-polar-base).
 
 <img src="pictures/overview.jpg" width="900" alt="The closed mount with ten numbers">
 
-**1** saddle, the clamp that holds the telescope, and its two knobs · **2** sockets, 12 V and USB-C · **3** handle · **4** GPS window · **5** door · **6** rear plate with the push button · **7** Wi-Fi antenna · **8** counterweight (option) · **9** plug for the 12 V, type XT60 · **10** plug of the Polar Base
+**1** saddle, the clamp that holds the telescope, and its two knobs · **2** sockets, 12 V and USB-C · **3** handle · **4** window, with nothing under it now · **5** door · **6** rear plate with the push button · **7** Wi-Fi antenna · **8** counterweight (option) · **9** plug for the 12 V, type XT60 · **10** plug of the Polar Base
 
 ## Strong points
 
@@ -50,7 +50,7 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 | Supply | 12 V: **11 to 15 V only.** 10 A or more; 12 A if the saddle gives 7.5 A (calculated) |
 | Current at the saddle | 5 A in all at first, 7.5 A at most after the [one-hour test](use.md#the-one-hour-test) |
 | Counterweight, for heavy tubes | 5 kg at most, bar of 20 mm |
-| Price of the parts, read on 29 to 31 December 2026, before shipping and tax | about 1430 EUR for the mount, about 420 EUR more for the Polar Base with its motors; [less for two or five](buy.md#one-two-or-five-mounts) |
+| Price of the parts, read on 29 to 31 December 2026, before shipping and tax | about 1220 EUR for the mount, about 420 EUR more for the Polar Base with its motors; [less for two or five](buy.md#one-two-or-five-mounts) |
 
 The reducers bend more than the frame. This movement is slow and guiding corrects it.
 
@@ -75,7 +75,7 @@ Through one USB cable, the computer sees two devices: the mount and the Polar Ba
 
 Before a night of pictures, the RA axis must point exactly at the celestial pole, the point round which the sky seems to turn. The [Polar Base](../polar-base/README.md) sits between the tripod and the mount, and aims with two motors: KStars or N.I.N.A. takes pictures of the sky, then drives them. Springs hold the aim.
 
-It weighs about 2.2 kg with its motors, and one short cable joins it to HEMY v2.1. The program of its board is in progress. You prefer another base? The mount also takes a Vixen plate under its foot.
+It weighs about 2.2 kg with its motors, and one short cable joins it to HEMY v2.1. Your computer or your phone drives it, through the mount. You prefer another base? The mount also takes a Vixen plate under its foot.
 
 ## Where to begin
 
@@ -85,7 +85,7 @@ It weighs about 2.2 kg with its motors, and one short cable joins it to HEMY v2.
 | 2. [**Build**](build.md) | the mount, step by step, in 3D pictures, with its [cables](wiring.md) and its [program](../firmware/README.md) |
 | 3. [**Use**](use.md) | the tests before the telescope, then your first night |
 
-One chip of the main board was out of stock on 29 December 2026: read [Look at these first](buy.md#look-at-these-first) before you order anything.
+Read [Look at these first](buy.md#look-at-these-first) before you order anything, and [the electronics](boards/erb/README.md): test them on your table before the mount.
 
 **You also need,** not in the price: a sturdy tripod (for the Polar Base: a 3/8" screw or three M6 on a circle of 60 mm), a 12 V battery or supply of 11 to 15 V, the tools, your telescope; for photos, a guide camera and a computer.
 

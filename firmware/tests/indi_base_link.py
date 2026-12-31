@@ -2,16 +2,18 @@
 """Optional: HEMY v2.1 as KStars sees it. One simulated mount with HEMY_V21, the simulated Polar Base behind it,
 and the two real INDI drivers on the two serial ports of the mount. Not part of run_tests.py, because it needs a copy of INDI.
 
-  indi_base_link.py FOLDER          FOLDER holds indiserver, indi_lx200_OnStep and indi_oapa
+  indi_base_link.py FOLDER [erb]    FOLDER holds indiserver, indi_lx200_OnStep and indi_oapa
+                                    erb: the mount and the base with the board FYSETC ERB V2.0 each
 
-Run run_tests.py first, and tests/run_tests.sh of polar-base/firmware: they build the two simulators.
+Run run_tests.py first, and tests/run_tests.sh of polar-base/firmware: they build the two simulators. For erb, tests/run_tests.sh of polar-base/erb/firmware.
 The INDI server runs with a private HOME, so ~/.indi is not touched. True time: about two minutes."""
 import json, os, shutil, socket, subprocess, sys, tempfile, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from indi_check import DEV, Indi
 from run_tests import BUILD, HERE, LAT, LON, Failed, Mount, check, signed
 BASE = "OAPA"
-BASE_SIM = os.path.join(HERE, "../../polar-base/firmware/tests/build/base-sim-link")
+ERB = sys.argv[2:] == ["erb"]
+BASE_SIM = os.path.join(HERE, "../../polar-base/erb/firmware/tests/build/base-sim" if ERB else "../../polar-base/firmware/tests/build/base-sim-link")
 
 
 def free():
@@ -115,10 +117,10 @@ def session(m, b, mount, base, one, two):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2 + ERB:
         print(__doc__)
         return 2
-    sim = os.path.join(BUILD, "new", "link")
+    sim = os.path.join(BUILD, "new", "erb" if ERB else "link")
     for f in (sim, BASE_SIM): check(os.path.exists(f), "missing: %s. Run the tests of the two firmwares first" % f)
     home = tempfile.mkdtemp(prefix="hemy-indi-")
     one, two = home + "/mount-port", home + "/base-port"

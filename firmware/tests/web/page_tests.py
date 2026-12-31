@@ -1,6 +1,6 @@
 """The web page of the Wi-Fi module: the real web server and the real link of the Smart Web Server, compiled for this computer,
 with the simulated mount at the other end of the serial line. Used by run_tests.py."""
-import base64, gzip, json, os, re, shutil, socket, struct, subprocess, time, urllib.error, urllib.request
+import base64, gzip, json, os, re, shutil, socket, struct, subprocess, threading, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -213,6 +213,160 @@ def test_module(check, module, page, m):
     page = Page(module); check(page.until(lambda: page.v.get("_link") == "1" and "GU" in page.v, 15), "no mount after the restart")
     a = module.http("/api/update", program(5), X_Password=new); check(a[0] == 200, "update: %s" % (a,))
 
+# ---- the Polar Base behind the mount (HEMY v2.1) ------------------------------------------------------------------------
+class PolarBase:
+    """a small imitation of the Polar Base, on the wire that comes out of the simulated mount. The words are those of polar-base/firmware/PROTOCOL-OAPA.md"""
+    def __init__(self, m):
+        self.az, self.alt, self.goal, self.known, self.heard, self.on = 0.0, 48.0, None, True, [], True
+        self.s = socket.create_connection(("127.0.0.1", m.port["Serial7"]), 5)
+        threading.Thread(target=self.work, daemon=True).start()
+    def state(self):
+        blocked = "no" if self.known else "position unknown: azimuth to its middle, then send gap,MM,middle"
+        return ("<BASE|base:light|pos:%s|az:%.4f|alt:%.4f|rod:104|gap:17.7|limits:-6.00,6.00,36.10,50.90|marks:48.000|start:ask|ma:1000,1200|max:1100,1350|dead:2430,80,1400,0|motors:%s|drivers:ok|service:0|why:%s|blocked:%s|>"
+            % ("known" if self.known else "unknown", self.az, self.alt, "moving" if self.goal else "off", "altitude given by the gap" if self.known else "never told", blocked))
+    def answer(self, line):
+        if line == "?": return "<%s|MPos:%.2f,%.2f,0.00|V:3.0.0|>\r\nok" % ("Run" if self.goal else "Idle", self.az*18000, self.alt*18000)
+        if line == "$BASE?": return self.state()
+        if line == "!": self.goal = None; return "ok"
+        m = re.fullmatch(r"\$R=(-?[\d.]+),(-?[\d.]+)", line)
+        if m:
+            if self.goal or not self.known: return "error"
+            self.goal = (self.az + float(m[1])/60, self.alt + float(m[2])/60); return "ok"
+        if line.startswith("$BASE=gap,99"): return "error: with the rod of 104 mm the gap is 13.4 to 34.0 mm"
+        if line.startswith("$BASE="): self.known = True; return "ok"
+        return "error: unknown command"
+    def work(self):
+        text, last = b"", time.time()
+        self.s.settimeout(.02)
+        while self.on:
+            now, dt, last = time.time(), time.time() - last, time.time()
+            if self.goal:                                       # 10 arcminutes per second
+                d = [g - x for g, x in zip(self.goal, (self.az, self.alt))]; far = max(map(abs, d)); k = min(1, dt/6/far) if far > 1e-9 else 1
+                self.az += d[0]*k; self.alt += d[1]*k
+                if k == 1: self.goal = None
+            try: b = self.s.recv(512)
+            except socket.timeout: continue
+            except OSError: return
+            if not b: return
+            *lines, text = (text + b).split(b"\n")
+            for l in lines:
+                l = l.decode("latin1").strip()
+                if l: self.heard.append((now, l)); self.s.sendall((self.answer(l) + "\r\n").encode())
+    def orders(self): return [l for _, l in self.heard if l not in ("?", "$BASE?")]
+    def close(self): self.on = False; self.s.close()
+
+def base_state(page):
+    """age, used by the computer, length, last answer, and the position"""
+    a = page.ask("*XBS", "*XBP"); age, used, length, *word = a["r"][0].split(",", 3)
+    return int(age), used == "1", int(length), word[0], a["r"][1]
+def base_line(page):
+    n = base_state(page)[2]
+    return "".join("".join(page.ask(*("*XBR%d" % k for k in range(i, i + 3)))["r"]) for i in range(0, (n + 59)//60, 3))
+
+def test_base_orders(check, module, page, m):
+    check(page.until(lambda: page.v.get("_base") == "1"), "the page does not know that this mount can have a base")
+    check(base_state(page)[0] == -1, "no base, but it is said to answer: %s" % (base_state(page),))
+    b = PolarBase(m)
+    try:
+        check(page.until(lambda: 0 <= base_state(page)[0] < 20 and base_state(page)[2] > 0, 8), "the base is not found")
+        page.read(1.2); check(base_line(page) == b.state(), "state of the base: %s" % base_line(page))
+        check(page.ask("*XBT$R=5,-1")["r"] == ["1"] and page.until(lambda: "$R=5,-1" in b.orders(), 2), "the order does not arrive: %s" % b.orders())
+        check(page.until(lambda: base_state(page)[3] == "ok", 2), "the answer of the base")
+        check(page.until(lambda: base_state(page)[4].startswith("<Run"), 3), "the page does not see the move")
+        check(page.until(lambda: base_state(page)[4].startswith("<Idle|MPos:1500.00,863700.00"), 5), "place after the move: %s" % base_state(page)[4])
+        check(page.ask("*XBT$BASE=gap,99,middle")["r"] == ["1"] and page.until(lambda: base_state(page)[3].startswith("error: with the rod"), 2), "why the base refuses: %s" % base_state(page)[3])
+        # only the orders of the page pass
+        before = len(b.orders())
+        for bad in ("$BASE=service,on", "$BASE=turn,x,1", "$BASE=motor,y,1", "$BASE=current,1100,1350", "$BASE=invert,x,1", "$BASE=wifi,on", "$BASE=confirm2", "$J=G91G21X9000F2000", "X800", "$A=1", "$E=1,1", "$H", "!$R=1,1", "", "$BASE?"):
+            check(page.ask("*XBT" + bad)["e"] == -4, "%r was not refused" % bad)
+        page.read(.3); check(len(b.orders()) == before, "refused orders arrive: %s" % b.orders()[before:])
+        # the base does not make the module read the whole mount again
+        check(page.v["GVN"] == m.ask(":GVN#"), "the state of the mount")
+    finally: b.close()
+
+def test_base_computer(check, module, page, m):
+    b = PolarBase(m)
+    try:
+        check(page.until(lambda: 0 <= base_state(page)[0] < 20, 8), "the base is not found")
+        pc = socket.create_connection(("127.0.0.1", m.port["Serial9"]), 5); pc.settimeout(3)
+        check(page.until(lambda: base_state(page)[1], 3), "the page does not see that the computer has the base")
+        page.read(1.2); n = len(b.heard); page.until(lambda: base_state(page) is None, 1.5); check(len(b.heard) == n, "the mount asks the base although the computer has it")
+        check(page.ask("*XBT$R=5,0")["r"] == ["0"], "an order of the page was taken")
+        pc.sendall(b"$R=30,0\n"); check(pc.recv(100) == b"ok\r\n", "the computer gets no answer"); page.read(.3)
+        check(b.goal and b.orders() == ["$R=30,0"], "orders: %s" % b.orders())
+        page.send("s"); check(page.until(lambda: b.orders()[-1] == "!", 2) and not b.goal, "STOP does not stop the base while the computer has it")
+        pc.sendall(b"$R=30,0\n"); page.read(.3); check(b.goal, "second move of the computer")
+        check(page.ask("*XBT!")["r"] == ["1"] and page.until(lambda: not b.goal, 1), "the STOP of the tab does not arrive")
+        pc.close(); check(page.until(lambda: not base_state(page)[1], 4), "the port is closed, the page still waits")
+        check(page.ask("*XBT$R=1,0")["r"] == ["1"] and page.until(lambda: b.orders()[-1] == "$R=1,0", 2), "after the computer the page cannot drive the base")
+    finally: b.close()
+
+def test_base_stop(check, module, page, m):
+    b = PolarBase(m)
+    try:
+        check(page.until(lambda: 0 <= base_state(page)[0] < 20, 8), "the base is not found")
+        page.ask("1Te"); page.ask("-R8"); page.ask("*XBT$R=30,30"); page.send("mn"); page.read(.3); page.send("mn")
+        check(page.until(lambda: b.goal and rate(m, .1) > .2, 3), "test setup: both do not move")
+        for i in range(12): page.send("q%d *GVN" % (800 + i))                        # a crowd in front of it
+        t = time.time(); page.send("s"); check(page.until(lambda: not b.goal, 3), "STOP does not stop the base")
+        check(time.time() - t < 1, "STOP takes %.1f s" % (time.time() - t)); page.read(1.5); check(rate(m) < .01, "STOP does not stop the mount")
+    finally: b.close()
+
+def test_base_gone(check, module, page, m):
+    b = PolarBase(m)
+    try:
+        check(page.until(lambda: 0 <= base_state(page)[0] < 20, 8), "the base is not found")
+        # nobody asks any more, for example another tab is open: the mount leaves the base alone, and the base stops a move that nobody watches
+        page.read(6.5); n = len(b.heard); page.read(2.5); check(len(b.heard) == n, "the mount still asks the base")
+        check(page.until(lambda: 0 <= base_state(page)[0] < 20, 4), "the base is not found again")
+        b.known = False; page.read(1.2); check("|pos:unknown|" in base_line(page) and "|blocked:position unknown" in base_line(page), "an unknown position is not told")
+        b.close(); page.until(lambda: base_state(page)[0] > 40, 8); check(base_state(page)[0] > 40, "the page does not see that the base is gone: %s" % (base_state(page),))
+        check(page.v["_link"] == "1" and page.ask("*GVN")["ok"], "the mount is disturbed")
+        c = PolarBase(m); found = page.until(lambda: 0 <= base_state(page)[0] < 20, 6); c.close(); check(found, "the base is not found after its return")
+    finally: b.close()
+
+def test_direction(check, module, page, m):
+    check(page.until(lambda: page.v.get("XR") == "0,0", 8), "the directions of the motors are not read: %s" % page.v.get("XR"))
+    page.ask("1Te"); page.read(1); check(not page.ask("1XR2,1")["ok"], "changed with the motors on")
+    page.ask("-hF"); page.read(1); check(page.ask("1XR2,1")["ok"] and page.until(lambda: page.v.get("XR") == "0,1", 8), "not changed with the motors off: %s" % page.v.get("XR"))
+    check(page.ask("1XR2,0")["ok"], "not back")
+
+def test_no_base(check, module, page, m):
+    check(page.until(lambda: page.v.get("_base") == "0"), "a mount without a base shows the tab of the base: %s" % page.v.get("_base"))
+    check(page.ask("*XBT!")["r"] == ["0"], "answer of a mount without a base"); page.send("s"); page.read(.3)
+    check(page.ask("*GVN")["ok"] and page.v["_link"] == "1", "STOP without a base")
+
+def texts(source):
+    """the arguments of each T("English", "French") of a script"""
+    for m in re.finditer(r"(?<![\w.])T\(", source):
+        i, depth, quote, parts = m.end(), 0, "", [""]
+        while depth >= 0:
+            c = source[i]; i += 1
+            if quote:
+                if c == "\\": parts[-1] += c + source[i]; i += 1; continue
+                if c == quote: quote = ""
+            elif c in "\"'`": quote = c
+            elif c in "([{": depth += 1
+            elif c in ")]}": depth -= 1
+            elif c == "," and not depth: parts.append(""); continue
+            if depth >= 0: parts[-1] += c
+        yield [p.strip() for p in parts]
+
+def test_words(check, module, page, m):
+    folder, n = os.path.join(HERE, "../../SmartWebServer/web/js"), 0
+    for f in sorted(os.listdir(folder)):
+        for parts in texts(open(os.path.join(folder, f), encoding="utf-8").read()):
+            check(len(parts) == 2 and all(len(p) > 2 for p in parts) or parts in (["en", "fr"],), "%s: a text is not in both languages: %s" % (f, parts)); n += 1
+    check(n > 300, "only %d texts found" % n)
+
 TESTS = [("page", test_page, "the page, the stars, and the state of the mount"), ("commands", test_commands, "commands of the page: together, refused, too many"),
          ("buttons", test_buttons, "direction buttons: the mount stops when the page is silent or closed"), ("stop", test_stop, "STOP during a goto, then a goto to the end"),
-         ("link", test_link, "the mount is switched off, then on again"), ("module", test_module, "network settings, passwords, other web sites, update")]
+         ("link", test_link, "the mount is switched off, then on again"), ("module", test_module, "network settings, passwords, other web sites, update"),
+         ("no_base", test_no_base, "a mount without a Polar Base: no tab, no order"), ("words", test_words, "all the texts of the page are in English and in French")]
+# only the ERB
+ERB_TESTS = [("direction", test_direction, "the direction of a motor is changed on the page, with the motors off only")]
+# with a HEMY v2.1 ("link") and its two more ports: --usb2 -1 --base -1
+BASE_TESTS = [("base_orders", test_base_orders, "Polar Base: its state, an order, why it refuses, and the orders that do not pass"),
+              ("base_computer", test_base_computer, "Polar Base used by the computer: the page waits, but its STOP arrives"),
+              ("base_stop", test_base_stop, "STOP during a move of the mount and of the Polar Base: both stop"),
+              ("base_gone", test_base_gone, "Polar Base: nobody asks for it, it goes away, it comes back")]

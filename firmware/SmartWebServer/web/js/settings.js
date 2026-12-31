@@ -101,6 +101,14 @@ tabs.settings = { title: T("Settings", "Réglages"), icon: "settings", make() {
     sw(T("Look for home at each start", "Chercher le départ à chaque allumage"), T("the mount moves as soon as it is switched on", "la monture bouge dès qu'elle est allumée"), () => M.autoHome, on => sendAny("hA" + (on ? 1 : 0)))
   ]);
 
+  // ---- direction of the motors, only on the board of HEMY v2.1
+  const turns = n => (V.XR || "").split(",")[n - 1] === "1";
+  const motorPart = part("motors", T("Direction of the motors", "Sens des moteurs"), () => [
+    h("p", T("For the first start of a new mount. An axis moves the wrong way? Press Home (Reset) on the tab Move, which switches the motors off, then change it here. The mount remembers it.", "Pour la première mise en route d'une monture neuve. Un axe part dans le mauvais sens ? Touchez « La monture est au départ » (onglet Bouger), ce qui coupe les moteurs, puis changez-le ici. La monture s'en souvient.")),
+    ...[1, 2].map(n => sw(n === 1 ? T("RA turns the other way", "AD tourne dans l'autre sens") : T("Dec turns the other way", "Déc tourne dans l'autre sens"), null, () => turns(n), async on => {
+      const a = await ask(`1XR${n},${on ? 1 : 0}`); if (!a.ok) say(T("Not changed. The motors must be off: press Home (Reset) first.", "Pas changé. Les moteurs doivent être coupés : touchez d'abord « La monture est au départ »."), "bad"); return !!a.ok; }))
+  ]);
+
   // ---- this device
   const cameraField = (name, key, u, low, high) => f({ label: name, unit: u, width: "5.5em", read: () => comma(camera[key]), write: async t => { const x = number(t, low, high); if (x === null) return false; camera[key] = x; store.set("camera", camera); dirty = true; return true; } });
   part("view", T("Display and camera", "Affichage et caméra"), () => [
@@ -190,7 +198,7 @@ tabs.settings = { title: T("Settings", "Réglages"), icon: "settings", make() {
   openSetting = id => { openTab("settings"); parts[id].open = true; parts[id].scrollIntoView({ block: "start" }); };
   const box = h("div.settings", Object.values(parts));
   this.update = () => {
-    show(homePart, (V["h?"] || "")[0] === "1");
+    show(homePart, (V["h?"] || "")[0] === "1"); show(motorPart, /^[01],[01]$/.test(V.XR));
     for (const x of fields) if (x.update && x.isConnected) x.update();
   };
   return box;

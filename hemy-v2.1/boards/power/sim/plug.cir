@@ -1,0 +1,11 @@
+* 4. Hot plug: the battery comes in 0.1 us through the inductance of the cable. PR = 1: button left pressed
+.include models.lib
+.include board.inc
+.include bench.inc
+.param PR=0
+Vbat bat 0 pwl(0 0 0.1u {VB})
+Vpr press 0 {PR}
+Vm shm 0 0
+Vs shs 0 0
+.tran 0.02u 60m 0 2u uic
+.end

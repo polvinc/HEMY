@@ -1,0 +1,523 @@
+// The answers of the firmware 2.4.0 of the E4 board, on its simulated base. Written by e4_answers.cpp. Do not change by hand.
+> ?
+<Idle|MPos:0.00,0.00,0.00|V:2.4.0|>
+ok
+> $P?
+<P|protocol:1|>
+> $M?
+<M|max:180|cap:30|>
+> $K?
+<K|state:pushed|x:300.00,+0|y:300.00,+0|xplay:-|yplay:-|reason:factors from the host|>
+> $L?
+<L|phase:idle|outcome:none|source:none|moves:0|az:-|alt:-|plan:0.00,0.00|reason:|>
+> $R?
+<R|state:idle|az:0.00|alt:0.00|reason:|>
+> $BASE?
+<BASE|base:light|pos:unknown|az:0.0000|alt:0.0000|rod:unknown|gap:-|limits:-6.00,6.00,none,none|marks:0.000|start:ask|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:off|drivers:ok|service:0|why:the rod was never told|blocked:rod not known: send rod,91 or rod,104 or rod,111|>
+> $J=G91G21X300F2000
+error: rod not known: send rod,91 or rod,104 or rod,111
+> $BASE=middle
+error: rod not known: send rod,91 or rod,104 or rod,111
+> $BASE=middle,43
+error: rod not known: send rod,91 or rod,104 or rod,111
+> $BASE=gap,24.2,middle
+error: rod not known: send rod,91 or rod,104 or rod,111
+> $BASE=confirm
+error: there is no saved position to confirm
+> $BASE=start,marks
+error: no place was told for this rod: send gap,MM,middle first
+> $BASE=rod,87
+error: rod is 91, 104 or 111 (the rod is 9 mm longer)
+> $BASE=rod,104
+ok
+> $BASE?
+<BASE|base:light|pos:unknown|az:0.0000|alt:0.0000|rod:104|gap:-|limits:-6.00,6.00,36.10,50.90|marks:0.000|start:ask|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:off|drivers:ok|service:0|why:the rod was changed|blocked:position unknown: azimuth to its middle, then send gap,MM,middle|>
+> $J=G91G21X300F2000
+error: position unknown: azimuth to its middle, then send gap,MM,middle
+> X300
+error: position unknown: azimuth to its middle, then send gap,MM,middle
+> $R=1,1
+ok
+@idle
+> $R?
+<R|state:failed|az:1.00|alt:0.00|reason:position unknown: azimuth to its middle, then send gap,MM,middle|>
+> $BASE=confirm
+error: there is no saved position to confirm
+> $BASE=start,marks
+error: no place was told for this rod: send gap,MM,middle first
+> $BASE=middle
+error: no place was told for this rod: send gap,MM,middle first
+> $BASE=gap,24.2
+error: azimuth not known: put it in its middle, then send gap,MM,middle
+> $BASE=gap,60,middle
+error: with the rod of 104 mm the gap is 13.4 to 34.0 mm
+> $BASE=middle,43
+ok
+> $BASE?
+<BASE|base:light|pos:known|az:0.0000|alt:43.0000|rod:104|gap:24.2|limits:-6.00,6.00,36.10,50.90|marks:43.000|start:ask|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:off|drivers:ok|service:0|why:on its marks|blocked:no|>
+> ?
+<Idle|MPos:0.00,774000.00,0.00|V:2.4.0|>
+ok
+> CX600
+ok
+> HX25
+ok
+> SX16
+ok
+> CY600
+ok
+> HY25
+ok
+> SY16
+ok
+> cx600
+ok
+> CX1100
+ok
+> CX1101
+error: more than 1100 mA is refused
+> CY1350
+ok
+> CY1351
+error: more than 1350 mA is refused
+> CXabc
+error: not a number
+> CX
+error: not a number
+> CX-5
+error: not a number
+> CX 600
+ok
+> CZ600
+error: unknown command
+> $F=300,300
+ok
+> $F=195.5,367.25
+ok
+> $F=0,300
+error
+> $F=1
+error
+> $F=
+error
+> $B=X,F,2.0,2.0
+ok
+> $B=Y,O,0,0
+ok
+> $B=Z,F,1,1
+error
+> $B=X,Q,1,1
+error
+> $B=X,F,-1,1
+error
+> $B=X
+error
+> $T=1
+ok
+> $T=0
+error
+> $T=61
+error
+> $T=abc
+error
+> $M=30
+ok
+> $M=180
+ok
+> $M=181
+error
+> $M=0
+error
+> $M=
+error
+> $M?
+<M|max:180|cap:30|>
+> $C=3
+error
+> $C=
+error
+> $C=0
+ok
+> $A=0
+ok
+> $A=2
+error
+> $E=1
+error
+> $E=a,b
+error
+> $E=1,2,3
+error
+> $L?
+<L|phase:idle|outcome:none|source:none|moves:0|az:-|alt:-|plan:0.00,0.00|reason:|>
+> $K?
+<K|state:pushed|x:300.00,+0|y:300.00,+0|xplay:-|yplay:-|reason:factors from the host|>
+> $Z?
+ok
+> $Z=1
+ok
+> $
+error
+> $$
+ok
+> $X
+ok
+> $#
+ok
+> ? 
+<Idle|MPos:0.00,774000.00,0.00|V:2.4.0|>
+ok
+>  ?
+<Idle|MPos:0.00,774000.00,0.00|V:2.4.0|>
+ok
+> ?abc
+<Idle|MPos:0.00,774000.00,0.00|V:2.4.0|>
+ok
+>
+> hello
+error: unknown command
+> stop
+ok
+> STOP
+ok
+> halt
+ok
+> !
+ok
+> !!
+ok
+> S 2
+error: unknown command
+> $H
+error: use $BASE=middle
+> $HX
+error: use $BASE=middle
+> $HZ
+error: use $BASE=middle
+> $BASE
+error: unknown command of the base
+> $BASE=
+error: unknown command of the base
+> $BASE=nothing
+error: unknown command of the base
+> $BASE?x
+error: unknown command of the base
+> $BASE=load,heavy
+error: this base has no load setting
+> $BASE=current,1101,1200
+error: current: azimuth 400 to 1100 mA, altitude 400 to 1350 mA
+> $BASE=current,1000
+error: unknown command of the base
+> $BASE=current,1050,1300
+ok
+> $BASE=deadzone,x,900,850
+error: deadzone,<axis>,<approach 200 to 4000>,<relief 0 to 1000>, approach at least 100 above relief
+> $BASE=deadzone,z,900,190
+error: deadzone,<axis>,<approach 200 to 4000>,<relief 0 to 1000>, approach at least 100 above relief
+> $BASE=deadzone,y,1500,300
+ok
+> $BASE=invert,x,2
+error: invert,<axis>,0 or 1
+> $BASE=invert,y,0
+ok
+> $BASE=service,on,2000
+error: current from 400 to 1100 mA
+> $BASE=service
+error: unknown command of the base
+> $BASE=turn,x,1
+error: send service,on first
+> $BASE=motor,y,1
+error: send service,on first
+> $BASE=turn,x,9
+error: turn,<axis>,<turns of the wheel>, 3 at most
+> $BASE=motor,x,11
+error: motor,<axis>,<turns>, 10 turns at most
+> $BASE=latitude,95
+error: latitude from 29.5 to 61.2 degrees, without sign
+> $BASE=latitude,43
+ok
+> $BASE=set,9,48
+error: azimuth -6.5 to 6.5 and altitude 29.5 to 61.2 degrees
+> $BASE=set,0
+error: unknown command of the base
+> $BASE=set,0,20
+error: azimuth -6.5 to 6.5 and altitude 29.5 to 61.2 degrees
+> $BASE=set,0,60
+error: with the rod of 104 mm the latitude is 35.3 to 51.2 degrees
+> $BASE=set,-1.25,44.5
+ok
+> ?
+<Idle|MPos:-22500.00,801000.00,0.00|V:2.4.0|>
+ok
+> $BASE?
+<BASE|base:light|pos:known|az:-1.2500|alt:44.5000|rod:104|gap:22.2|limits:-6.00,6.00,36.10,50.90|marks:43.000|start:ask|ma:1050,1300|max:1100,1350|dead:2915,78,1500,300|motors:off|drivers:ok|service:0|why:given by the owner|blocked:no|>
+> $BASE=set,0,43
+ok
+> $BASE=start,maybe
+error: start is marks or ask
+> $BASE=start,marks
+ok
+> $BASE=start,ask
+ok
+> $BASE=rod
+error: unknown command of the base
+> $BASE=rod,104.5
+error: rod is 91, 104 or 111 (the rod is 9 mm longer)
+> $BASE=gap,x
+error: gap,MM or gap,MM,middle: MM is the distance from the nut under the bar to the yoke, in mm
+> $BASE=gap,24,center
+error: gap,MM or gap,MM,middle: MM is the distance from the nut under the bar to the yoke, in mm
+> $BASE=middle,48 ;x
+error: latitude from 29.5 to 61.2 degrees, without sign
+> $BASE=current,1000,1200
+ok
+> $BASE=deadzone,y,422,0
+ok
+> $BASE?
+<BASE|base:light|pos:known|az:0.0000|alt:43.0000|rod:104|gap:24.2|limits:-6.00,6.00,36.10,50.90|marks:43.000|start:ask|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:off|drivers:ok|service:0|why:given by the owner|blocked:no|>
+> $J=G91G21X300F2000
+ok
+@idle
+> ?
+<Idle|MPos:300.00,774000.00,0.00|V:2.4.0|>
+ok
+> $J=G91G21Y-300F2000
+ok
+@idle
+> ?
+<Idle|MPos:300.00,773700.00,0.00|V:2.4.0|>
+ok
+> $J=G91G21X-600Y900F2500
+ok
+@idle
+> ?
+<Idle|MPos:-300.00,774600.00,0.00|V:2.4.0|>
+ok
+> $J=G53X0Y774000F3000
+ok
+@idle
+> ?
+<Idle|MPos:0.00,774000.00,0.00|V:2.4.0|>
+ok
+> $J=G53X0Y774000F3000
+ok
+> $J=G91X150
+ok
+@idle
+> ?
+<Idle|MPos:150.00,774000.00,0.00|V:2.4.0|>
+ok
+> $J=G91G21X12.6F1000
+ok
+@idle
+> ?
+<Idle|MPos:163.00,774000.00,0.00|V:2.4.0|>
+ok
+> $J=X300F2000
+ok
+> $J=G91G21
+ok
+> $J=
+ok
+> $J
+ok
+> $J=G91G21Z5F100
+ok
+> $J=G91G21X0Y0F2000
+ok
+> $J=G91G21X5F2000
+ok
+> ?
+<Run|MPos:163.00,774000.00,0.00|V:2.4.0|>
+ok
+> $J=G91G21X-5F0
+ok
+> ?
+<Run|MPos:163.00,774000.00,0.00|V:2.4.0|>
+ok
+> $J=G53X1500F9999
+ok
+@idle
+> ?
+<Idle|MPos:1500.00,774000.00,0.00|V:2.4.0|>
+ok
+> X300
+ok
+@idle
+> ?
+<Idle|MPos:1800.00,774000.00,0.00|V:2.4.0|>
+ok
+> x-300
+ok
+@idle
+> ?
+<Idle|MPos:1500.00,774000.00,0.00|V:2.4.0|>
+ok
+> Y-600
+ok
+@idle
+> ?
+<Idle|MPos:1500.00,773400.00,0.00|V:2.4.0|>
+ok
+> y600
+ok
+@idle
+> ?
+<Idle|MPos:1500.00,774000.00,0.00|V:2.4.0|>
+ok
+> X
+error: unknown command
+> X-
+ok
+> X+5
+error: unknown command
+> Z100
+error: unknown command
+> ?
+<Idle|MPos:1500.00,774000.00,0.00|V:2.4.0|>
+ok
+> $J=G91G21X999999F2000
+error: azimuth: beyond the soft limits (-6 to 6 degrees)
+> $J=G91G21X-999999F2000
+error: azimuth: beyond the soft limits (-6 to 6 degrees)
+> $J=G53X110000F2000
+error: azimuth: beyond the soft limits (-6 to 6 degrees)
+> $J=G53Y600000F2000
+error: altitude: beyond the soft limits (36.1 to 50.9 degrees)
+> $J=G91G21X2147483647F2000
+error: azimuth: beyond the soft limits (-6 to 6 degrees)
+> $J=G91G21X-99999999999999999999F2000
+error: azimuth: beyond the soft limits (-6 to 6 degrees)
+> X999999
+error: azimuth: beyond the soft limits (-6 to 6 degrees)
+> ?
+<Idle|MPos:1500.00,774000.00,0.00|V:2.4.0|>
+ok
+> $J=G91G21X9000F2000
+ok
+> $BASE=middle
+error: wait until the motors stand still
+> $BASE=forget
+error: wait until the motors stand still
+> $BASE=rod,111
+error: wait until the motors stand still
+> $R=1,1
+error
+> !
+ok
+@idle
+> $R?
+<R|state:failed|az:1.00|alt:0.00|reason:position unknown: azimuth to its middle, then send gap,MM,middle|>
+> $J=G53X1500F2000
+ok
+@idle
+> $R=2,-1.5
+ok
+> $R=1,1
+error
+@idle
+> $R?
+<R|state:done|az:2.00|alt:-1.50|reason:|>
+> ?
+<Idle|MPos:2100.00,773550.00,0.00|V:2.4.0|>
+ok
+> $R=31,0
+error
+> $R=1
+error
+> $R=0.001,0
+ok
+@idle
+> $R?
+<R|state:done|az:0.00|alt:0.00|reason:|>
+> $E=0.2,-0.1
+ok
+> $E=0.2,-0.1
+ok
+> $L?
+<L|phase:waiting|outcome:none|source:nina|moves:0|az:0.20|alt:-0.10|plan:0.00,0.00|reason:Below tolerance (0.22') on the first observation, awaiting confirmation solve (1/2).|>
+@idle
+@idle
+@idle
+> $E=0.2,-0.1
+ok
+@idle
+> $L?
+<L|phase:ended|outcome:finished|source:nina|moves:0|az:-|alt:-|plan:0.00,0.00|reason:Total error 0.22' below tolerance for 2 consecutive solves.|>
+@idle
+@idle
+> $E=0.2,-0.1
+ok
+@idle
+> $L?
+<L|phase:ended|outcome:finished|source:nina|moves:0|az:-|alt:-|plan:0.00,0.00|reason:Total error 0.22' below tolerance for 2 consecutive solves.|>
+@idle
+@idle
+> $E=0.2,-0.1
+ok
+@idle
+> $L?
+<L|phase:ended|outcome:finished|source:nina|moves:0|az:-|alt:-|plan:0.00,0.00|reason:Total error 0.22' below tolerance for 2 consecutive solves.|>
+> $A=0
+ok
+> $L?
+<L|phase:ended|outcome:finished|source:nina|moves:0|az:-|alt:-|plan:0.00,0.00|reason:Total error 0.22' below tolerance for 2 consecutive solves.|>
+> $BASE=service,on
+ok
+> $J=G91G21X300F2000
+error: service mode is on
+> $BASE=motor,x,0.25
+ok
+> $BASE=service,off
+error: wait until the motors stand still
+@idle
+> $BASE=service,off
+ok
+> $BASE=set,0,43
+ok
+> $BASE=forget
+ok
+> $BASE?
+<BASE|base:light|pos:unknown|az:0.0000|alt:0.0000|rod:104|gap:-|limits:-6.00,6.00,36.10,50.90|marks:43.000|start:ask|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:on|drivers:ok|service:0|why:asked by the owner|blocked:position unknown: azimuth to its middle, then send gap,MM,middle|>
+> ?
+<Idle|MPos:0.00,0.00,0.00|V:2.4.0|>
+ok
+> $J=G91G21X300F2000
+error: position unknown: azimuth to its middle, then send gap,MM,middle
+> $BASE=middle,43
+ok
+> $J=G91G21X3000F2000
+ok
+@idle
+@restart after a power cut
+> $BASE?
+<BASE|base:light|pos:to-confirm|az:0.1667|alt:43.0000|rod:104|gap:24.2|limits:-6.00,6.00,36.10,50.90|marks:43.000|start:ask|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:off|drivers:ok|service:0|why:to be confirmed after a power-up|blocked:position to confirm after a power-up: send GAP or CONFIRM|>
+> ?
+<Idle|MPos:0.00,0.00,0.00|V:2.4.0|>
+ok
+> $J=G91G21X300F2000
+error: position to confirm after a power-up: send GAP or CONFIRM
+> $BASE=confirm
+ok
+> ?
+<Idle|MPos:3001.00,774000.00,0.00|V:2.4.0|>
+ok
+> $BASE?
+<BASE|base:light|pos:known|az:0.1667|alt:43.0000|rod:104|gap:24.2|limits:-6.00,6.00,36.10,50.90|marks:43.000|start:ask|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:off|drivers:ok|service:0|why:saved position confirmed|blocked:no|>
+> $BASE=start,marks
+ok
+@restart after a power cut
+> $BASE?
+<BASE|base:light|pos:known|az:0.0000|alt:43.0000|rod:104|gap:24.2|limits:-5.83,5.83,36.10,50.90|marks:43.000|start:marks|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:off|drivers:ok|service:0|why:taken as on its marks|blocked:no|>
+> $BASE=rod,111
+ok
+> $BASE=middle
+error: no place was told for this rod: send gap,MM,middle first
+> $BASE=start,marks
+error: no place was told for this rod: send gap,MM,middle first
+> $BASE=set,0,49
+error: with the rod of 111 mm the latitude is 29.6 to 48.1 degrees
+> $BASE=gap,30,middle
+ok
+> $BASE?
+<BASE|base:light|pos:known|az:0.0000|alt:38.4483|rod:111|gap:30.0|limits:none,none,30.50,47.80|marks:38.448|start:ask|ma:1000,1200|max:1100,1350|dead:2915,78,422,0|motors:off|drivers:ok|service:0|why:altitude given by the gap|blocked:no|>

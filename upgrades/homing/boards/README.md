@@ -29,7 +29,7 @@ The parts of the second board have the same number plus 10: U11, R11...
 |---|---|---|
 | U1 | Vishay TCPT1300X01 | Optical fork, 3 mm slot |
 | U2 | SN74LVC1G17 | Clean switching, without flicker at the edge |
-| R1 | 390 Ω | Current of the emitter |
+| R1 | 220 Ω (390 Ω before 31 December 2026: enough at 5 V, too little at 3.3 V) | Current of the emitter |
 | R2 | 47 kΩ | Load of the receiver |
 | R3 | 100 Ω | Protects the output |
 | R4, D1 | 1 kΩ, red LED | **Lit when the flag is in the slot** |
@@ -50,18 +50,20 @@ Contact 1 is the one next to the end of the board. The names are written on the 
 The main board brings the output down to about 3 V before the Teensy, with its own resistors (1.5 kΩ and 3 kΩ).
 
 > [!CAUTION]
-> The connector is the same as on 3.3 V "Qwiic" modules, but this board works with **5 V**.
+> The connector is the same as on 3.3 V "Qwiic" modules, but on the HEMY main board this board works with **5 V**.
+
+**HEMY v2.1 with the board FYSETC ERB:** contact 2 gets **3.3 V**, never 5 V, because the inputs of that board take no more. The output is then 0 or 3.3 V.
 
 ## What was calculated
 
-At 5 V ± 5 %, with the limits of the data sheets:
+With the limits of the data sheets:
 
-| | Result | Limit |
-|---|---|---|
-| Current of the emitter | 8.5 to 10.7 mA | 25 mA |
-| Light seen by the weakest sensor | 1.69 times what is needed | 1 |
-| Input of U2 with the flag in the slot, hot sensor | 4.28 V | 3.33 V at least |
-| High level at the Teensy | 2.94 to 3.42 V | 2.31 V at least, 3.6 V at most |
-| Current of one board | 15 mA | – |
+| | At 5 V ± 5 % | Limit | At 3.3 V |
+|---|---|---|---|
+| Current of the emitter | 15.1 to 19.1 mA | 25 mA | 8.1 mA |
+| Light seen by the weakest sensor | 3.0 times what is needed | 1 | 2.3 times |
+| Input of U2 with the flag in the slot, hot sensor | 4.28 V | 3.33 V at least | 2.73 V, 2.2 V at least |
+| High level at the Teensy | 2.94 to 3.42 V | 2.31 V at least, 3.6 V at most | – |
+| Current of one board | 24 mA | – | about 12 mA |
 
 The design rule check of KiCad finds no error: see the [report](homesensor/drc-report.txt).

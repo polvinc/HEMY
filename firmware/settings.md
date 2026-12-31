@@ -4,25 +4,26 @@
 
 The reference for people who change something. To install the firmware, see [Firmware](README.md).
 
-[Options](#options-of-your-mount) · [Commands](#send-a-command) · [Date and place](#date-time-and-place) · [Speed](#slew-speed) · [Limits](#limits) · [Home](#home-position-and-direction-of-the-axes) · [Home sensors](#find-home-with-sensors) · [After an update](#after-an-update) · [Troubleshooting](#troubleshooting) · [Values](#settings-made-for-hemy) · [Pins](#pins) · [Wi-Fi module](#settings-of-the-wi-fi-module) · [Build and test](#build-from-a-command-line) · [Known limits](#known-limits)
+[Options](#options-of-your-mount) · [Commands](#send-a-command) · [Date and place](#date-time-and-place) · [Speed](#slew-speed) · [Limits](#limits) · [Home](#home-position-and-direction-of-the-axes) · [Home sensors](#find-home-with-sensors) · [After an update](#after-an-update) · [Troubleshooting](#troubleshooting) · [Values](#settings-made-for-hemy) · [Pins](#pins) · [Board of v2.1](#board-of-hemy-v21) · [Wi-Fi module](#settings-of-the-wi-fi-module) · [Build and test](#build-from-a-command-line) · [Known limits](#known-limits)
 
 ## Options of your mount
 
-They are at the top of [`Config.h`](OnStepX/Config.h). After a change, flash again. For a v2.0 without kits, change nothing.
+They are at the top of [`Config.h`](OnStepX/Config.h). After a change, flash again. **For a HEMY v2.1, and for a v2.0 without kits, change nothing.**
 
 | Line | Value | For |
 |---|---|---|
-| `HEMY_V21` | `ON` | HEMY v2.1 only. **Never a v2.0, even with every kit:** the pads of `H1` are used differently. Choose also **Tools > USB Type > Dual Serial**. If you forget one of the two, the program does not compile and says which |
+| `HEMY_V21` | `ON` | only a v2.1 with the large board and the [link board](../hemy-v2.1/boards/linkboard/README.md). **Never a v2.0, even with every kit:** the pads of `H1` are used differently. Choose also **Tools > USB Type > Dual Serial**. If you forget one of the two, the program does not compile and says which. On the board FYSETC ERB it is on by itself |
 | `HEMY_KIT_POWER` | `ON` | v2.0 with the Power kit: RA stays within ±180°, because a cable twists in the axis. Keep the meridian limits at 15° or less |
 | `HEMY_KIT_HOMING` | `ON` | v2.0 with the Homing kit. **Never without both sensors** |
 | `HEMY_KIT_QUIET` | `1`, `2`, `3` | Quiet kit, see below. Also possible on v2.1 |
+| `HEMY_STALL_GUARD` | `0` to `255` | v2.1 only, with `HEMY_KIT_QUIET`: [StallGuard](#stallguard), off by default |
 | `HEMY_USB_FULL_SPEED` | `ON` | v2.0 with a saddle harness on the USB adapter PCB09: USB at 12 Mbit/s. `OFF` with a link board. See the [wiring guide](../hemy-v2.0/wiring.md#usb) |
 
 `HEMY_V21` sets three things together. `HEMY_KIT_POWER` and `HEMY_KIT_HOMING` then change nothing.
 
 - RA within ±180°.
-- The two home sensors, on pads 5 and 6 of `H1`.
-- A second serial port on the same USB cable, for the [Polar Base](../polar-base/README.md): 115200 baud, through pads 3 and 4 of `H1`. The computer shows the mount first, then the base.
+- The two home sensors.
+- A second serial port on the same USB cable, for the [Polar Base](../polar-base/README.md), 115200 baud. The computer shows the mount first, then the base.
 
 | `HEMY_KIT_QUIET` | RA motor | DEC motor | Current |
 |---|---|---|---|
@@ -58,12 +59,16 @@ Use the Serial Monitor (**No Line Ending**, 9600 baud) or, on the web page, **Se
 | `:hP#`, `:hR#` | `1` if accepted | park, un-park |
 | `:hD#` | two figures | home sensors, RA first. `1` = flag seen |
 | `:ERESET#` | none | restart the board |
+| `:GXU1#`, `:GXU2#` | a list | state of the motor driver, RA and DEC. `GF`: fault, or no answer. `ST`: at rest |
+| `:XR#` | `0,1` for example | v2.1: direction of the motors, RA then DEC. `1` = the other way than in `Config.h` |
+| `:XR1,1#`, `:XR2,1#` | `1` = done | v2.1: turn RA or DEC round, `0` in place of the second `1` = back. Only with the motors off, after `:hF#`. Remembered |
+| `:EUPDATE#` | none | v2.1: the board becomes the USB drive `RPI-RP2`, for a [new program](README.md#hemy-v21) |
 
 ## Date, time and place
 
 **Nothing moves until the date and time are known.** This is a safety setting.
 
-- **GPS:** outside, it gives everything. It stops searching 10 minutes after power-up: then switch off and on.
+- **GPS, v2.0 only:** outside, it gives everything. It stops searching 10 minutes after power-up: then switch off and on.
 - **Your program or the web page** can send them.
 - **By hand,** in this order. Each command answers `1`:
 
@@ -114,7 +119,7 @@ Home: the saddle above the mount, its groove pointing at the celestial pole.
 1. Put the mount at home. DEC turns by hand. RA does not, its brake is closed: start tracking with `:Te#`, which switches the motors on, then use the direction buttons.
 2. Send `:hF#`, or press **Home (Reset)** on the web page, tab **Move**. This switches the motors off.
 3. Start tracking again: without it, the direction buttons do nothing.
-4. Move each axis slowly. If one turns the wrong way ([how to see it](../hemy-v2.0/first-night.md#first-power-up)), set `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) to `ON` and flash again.
+4. Move each axis slowly. If one turns the wrong way ([how to see it](../hemy-v2.0/first-night.md#first-power-up)), set `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) to `ON` and flash again. **On HEMY v2.1 no new program is needed:** **Home (Reset)**, then **Settings > Direction of the motors** on the web page, or `:XR1,1#` (RA), `:XR2,1#` (DEC).
 
 After a power cut, the mount trusts its last position and accepts a goto, even if an axis was turned by hand. So start tracking, then do a plate solve and a sync, or a **Find Home**, before the first goto.
 
@@ -152,7 +157,7 @@ After a park or a changed setting, wait 10 s before you switch off: the memory i
 
 | Problem | Check |
 |---|---|
-| The computer does not see the Teensy | 12 V on? Cable with data? Only one USB cable? If the saddle has a USB socket, use that one. To use the one of the main board, first unplug the USB adapter PCB09 (v2.0) or [J4](../hemy-v2.1/boards/linkboard/README.md) (v2.1). On Linux, `00-teensy.rules` |
+| The computer does not see the mount | 12 V on? Cable with data? Only one USB cable? If the saddle has a USB socket, use that one. To use the one of the main board, first unplug the USB adapter PCB09 (v2.0). HEMY v2.1: the USB-C socket of the ERB and the one of the saddle are the same line, never use both. On Linux, `00-teensy.rules` |
 | The upload asks for the button of the Teensy | the main board has none. Switch off and on while the Teensy window is open. If it still fails, flash the Teensy on a MicroMod carrier board with a BOOT button |
 | `TMCStepper.h` or `TinyGPSPlus.h: No such file` | install the two libraries |
 | Many errors about `Config.h` | this is the official OnStepX: it rejects the HEMY settings. Use the one of this repository |
@@ -166,7 +171,7 @@ After a park or a changed setting, wait 10 s before you switch off: the memory i
 | The page opens but shows no mount | test `:GVP#` by USB, then refit the module |
 | Password forgotten | flash the module with the adapter and **Tools > Erase All Flash Before Sketch Upload > Enabled** |
 
-**Red LED of the main board at start-up:**
+**LED at start-up,** red on the main board of v2.0, on v2.1 the one near the processor:
 
 | Flashes | Meaning |
 |---|---|
@@ -174,7 +179,7 @@ After a park or a changed setting, wait 10 s before you switch off: the memory i
 | 1 | the settings memory does not answer. Gotos are blocked, your settings are kept. Switch off and on. See the [known issues](../hemy-v2.0/wiring.md#known-issues-of-the-boards) |
 | 2 | a stored value is out of range |
 | 4 | a motor axis did not start |
-| 5 | no GPS, or nothing found in 10 minutes: enter the date and time |
+| 5 | v2.0: no GPS, or nothing found in 10 minutes: enter the date and time |
 
 Once the motors have been on, this LED shows the movement of the mount.
 
@@ -248,6 +253,56 @@ Pins of the Teensy MicroMod. Do not change them.
 | Polar Base, HEMY v2.1 | from the base 2 (`H1` pad 3), to the base 33 (`H1` pad 4), 115200 baud |
 | Status LED | 37 |
 
+## Board of HEMY v2.1
+
+The board FYSETC ERB V2.0. Wiring and first tests: [electronics of HEMY v2.1](../hemy-v2.1/boards/erb/README.md). What differs from the tables above:
+
+| | HEMY v2.1 |
+|---|---|
+| Processor, drivers | RP2040, two TMC2209 |
+| Current | the same values. The driver has steps of about 55 mA and takes the one below |
+| Memory | FRAM MB85RC256V. Any FRAM of 8 KB or more at the address 0x50 works too |
+| Date, time, place | the computer or the web page. No GPS |
+| `AXISn_DRIVER_STATUS` | not used. A hot driver, a short circuit, or lost settings stop both motors and close the brake |
+| If the program hangs | in a fast move, no more steps after 0.5 seconds. After 7 seconds the brake closes, after 8 the board restarts: motors off |
+| If a motor driver cuts its motor | the brake of RA closes at once, error 1. `:Te#` answers `0` as long as the fault is there |
+| `AXIS1_POWER_DOWN` | must stay `OFF`, the compiler refuses the rest |
+
+| Signal | RA, `GEAR MOTOR` | DEC, `SELECTOR MOTOR` |
+|---|---|---|
+| Enable, direction, step | 8, 9, 10 | 14, 15, 16 |
+| Driver, UART | 11 | 17 |
+| Stall, `DIAG` | 13 | 19 |
+| Home sensor | 24, `ENDSTOP` | 25, `SENSOR` |
+
+| Shared | Pin |
+|---|---|
+| Brake | 23, `SERVO` |
+| Polar Base | to the base 4, from the base 5 |
+| Wi-Fi module | to the module 28, from the module 29 |
+| FRAM | SDA 2, SCL 3 |
+| Status LED | 20 |
+
+After a fault of a driver, the mount can start again after three seconds. **But it has perhaps lost its place, and does not know it:** first a plate solve and a sync, or **Find Home**.
+
+### StallGuard
+
+The TMC2209 can feel that its motor is about to stall. HEMY can then stop the move. **It is off, and it is not a protection against a collision:**
+
+- it feels nothing below 1° per second, so nothing while the mount follows the sky;
+- a harmonic reducer turns one hundred times slower than its input, and pushes that much harder: the tube would bend before the motor stalls;
+- it needs StealthChop, so `HEMY_KIT_QUIET` at `1` or more.
+
+What it is good for: a goto that stalls because of the cold or of a cable no longer loses the position without a word. To set it, with the telescope on and balanced:
+
+1. `HEMY_KIT_QUIET` at `1`, `HEMY_STALL_GUARD` at `1`: this only measures. [Compile](#build-from-a-command-line) and flash.
+2. Send `:GXU1S#` and `:GXU2S#` once: this empties them. Do ten long gotos in every direction, on a cold night if you can.
+3. Send them again. Each answers its lowest load value, from 0 to 510, then `0` or `1`. **A small number is a heavy load.**
+4. Take the smaller of the two, and write one quarter of it in `HEMY_STALL_GUARD`: the driver stops the move at twice the number that you write. Flash.
+5. Ten more gotos. If one stops for nothing (the second figure is `1`), take a smaller number. If the lowest value was under 40, leave the option off.
+
+After a stop by StallGuard, the place is lost: plate solve and sync, or **Find Home**, before the next goto.
+
 ## Settings of the Wi-Fi module
 
 | Setting | Value | Meaning |
@@ -262,7 +317,7 @@ The module can also join your own Wi-Fi network: **Settings > Wi-Fi**. If this n
 
 ## Hand controller
 
-The socket "SHC" of the main board is for a Smart Hand Controller. **Never plug anything in with the power on: it carries 5 V.** The firmware is ready (`ST4_HAND_CONTROL` is `ON`), but this repository has no hand controller for it. Use the web page.
+v2.0 only. The socket "SHC" of the main board is for a Smart Hand Controller. **Never plug anything in with the power on: it carries 5 V.** The firmware is ready (`ST4_HAND_CONTROL` is `ON`), but this repository has no hand controller for it. Use the web page.
 
 ## Build from a command line
 
@@ -271,10 +326,11 @@ With [arduino-cli](https://arduino.github.io/arduino-cli/), in the folder that h
 | For | Command |
 |---|---|
 | Mount v2.0 | `arduino-cli compile -b teensy:avr:teensyMM OnStepX` |
-| HEMY v2.1, after `HEMY_V21` on `ON` | `arduino-cli compile -b teensy:avr:teensyMM:usb=serial2 OnStepX` |
+| HEMY v2.1 on the ERB, with [PlatformIO](https://platformio.org/install/cli) | `pio run -c platformio-erb.ini`. The file is `.pio/build/erb/firmware.uf2` |
+| HEMY v2.1 on the large board, after `HEMY_V21` on `ON` | `arduino-cli compile -b teensy:avr:teensyMM:usb=serial2 OnStepX` |
 | Wi-Fi module | `arduino-cli compile -b esp32:esp32:esp32c3 SmartWebServer` |
 
-Versions checked: Arduino IDE 2.3.8, arduino-cli 1.4.1, Teensy 1.59.0, esp32 3.3.0, TMCStepper 0.7.3, TinyGPSPlus 1.0.3. The mount program takes about 160 kB of code (168 kB for v2.1), the Wi-Fi program 92 % of its space.
+Versions checked: Arduino IDE 2.3.8, arduino-cli 1.4.1, Teensy 1.59.0, esp32 3.3.0, TMCStepper 0.7.3, TinyGPSPlus 1.0.3. The mount program takes about 160 kB of code (168 kB for v2.1 on the large board, 184 kB of 2 MB on the ERB), the Wi-Fi program 92 % of its space.
 
 ## Tests
 
@@ -290,6 +346,7 @@ cd firmware/tests
 | `run_tests.py` | the firmware with each option, the program of the Wi-Fi module |
 | `indi_check.py` | a short Ekos session with the real INDI driver of KStars |
 | `indi_base_link.py` | HEMY v2.1 and the Polar Base, two INDI drivers on one USB cable |
+| `erb_board/test_erb.js` | the real file of the board, on an emulated RP2040 |
 
 ## Known limits
 

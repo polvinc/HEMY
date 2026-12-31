@@ -82,6 +82,9 @@ class StepDirDriver {
 
     StepDirDriverSettings settings;
 
+    // HEMY: the motor is switched on
+    bool motorOn = false;
+
   protected:
     float rSense = 0.11F;
 

@@ -4,7 +4,7 @@
 
 One small board turns both motors: the **FYSETC ERB V2.0**, with an RP2040 processor and two TMC2209 drivers. It has no Wi-Fi: orders come through the mount or by USB-C.
 
-**Do this test when the board arrives,** before you print its drawer. Its program has only run on a simulated board so far. The one that moves the base is in progress.
+**Do this test when the board arrives,** before you print its drawer. This test program has only run on a simulated board so far, and so has [the one that moves the base](firmware/README.md): load it after this test.
 
 ## Wiring
 

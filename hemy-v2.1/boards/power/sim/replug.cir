@@ -1,0 +1,14 @@
+* 3c. The way it happens: the mount runs, the plug is pulled out, and after the time TGAP it goes in the wrong way round. The 464 uF still hold some volts
+.include models.lib
+.include board.inc
+.include bench.inc
+.param TGAP=100m
+Vbat vb 0 pwl(0 0 5u {VB} 160m {VB} 161m {-VB})
+Vsw  sw 0 pwl(0 1 150m 1 150.01m 0 {150m+TGAP} 0 {150m+TGAP+0.001m} 1)
+Splug vb bat sw 0 PLUG
+.model PLUG SW(vt=0.5 vh=0 ron=1m roff=100meg)
+Vpr press 0 1
+Vm shm 0 0
+Vs shs 0 0
+.tran 5u {150m+TGAP+30m} 0 5u uic
+.end

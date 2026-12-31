@@ -81,6 +81,11 @@ class Mount {
     // first enable starts the mount status indications
     void enable(bool state);
 
+    #if HEMY_ERB == ON
+      // HEMY: before a restart. Stops every movement, then closes the brake, then switches the motors off. Takes 5 s at most
+      void haltAndRelease();
+    #endif
+
     // returns true if the mount motors are powered on
     inline bool isEnabled() { return axis1.isEnabled() && axis2.isEnabled(); }
 

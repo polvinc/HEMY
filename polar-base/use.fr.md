@@ -73,11 +73,13 @@ Un nouveau lieu, 5° de latitude plus loin ? Environ 35 poussées. Ensuite, la c
 > [!CAUTION]
 > **Pas de fin de course : la base ne sait que ce que vous lui dites.** Gardez une main sur l'interrupteur, côté sud : c'est votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
 
-Le programme de la carte est en cours : cette partie servira quand il sera prêt. Ces commandes viennent du programme de l'ancienne carte. Elles peuvent changer avec celui de la carte ERB : ne chargez pas l'ancien. **D'abord, dites à la base où elle est,** KStars fermé, avec [hemy_base.py](firmware/tools/hemy_base.py), dans un terminal (il faut Python 3). NOM est le port USB de la base, `COM5` par exemple. Sous Windows, tapez une fois `python -m pip install pyserial` :
+Le programme de la carte n'a été essayé que sur une base simulée : faites son [premier démarrage](erb/firmware/README.md#first-start) (en anglais) moteurs sur la table.
+
+**D'abord, dites à la base où elle est.** Avec HEMY v2.1, sur votre téléphone : [page web de la monture](../firmware/README.fr.md#la-page-web), onglet **Base.** Il a aussi des flèches pour bouger la base, et STOP. Sans lui, KStars fermé, utilisez [hemy_base.py](firmware/tools/hemy_base.py) dans un terminal (il faut Python 3). NOM est le port USB de la base, ou le deuxième port de la monture, `COM5` par exemple. Sous Windows, tapez une fois `python -m pip install pyserial` :
 
 | Quand | `python3 hemy_base.py --port NOM` et |
 |---|---|
-| Une fois, et à chaque nouvelle tige | `rod 104`, `rod 91` ou `rod 111`. Les limites seront réglées à nouveau dans le programme de l'ERB |
+| Une fois, et à chaque nouvelle tige | `rod 104`, `rod 91` ou `rod 111` |
 | Chaque soir | `gap 17.7 middle`, avec **votre** cote, à 0,3 mm près, un point à la place de la virgule |
 | Molettes pas touchées | `confirm` |
 

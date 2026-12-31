@@ -1,13 +1,13 @@
 """HEMY v2.1: all the connectors, board by board and cable by cable, and their shapes. Drawn from the data sheets of the makers, never built, never tested.
 
-  T=100 fc.sh sealed_body_connectors.py      parts/bought/Connectors v2.1.FCStd, its colours, and the list hemy-v2.1/boards/linkboard/connectors-v2.1.csv
+  T=100 fc.sh sealed_body_connectors.py      parts/bought/Connectors v2.1.FCStd, its colours, and the list hemy-v2.1/boards/erb/connectors-v2.1.csv
   LIST=1 T=60 fc.sh sealed_body_connectors.py      only the list
 
 LIST: one line for each connector of the mount, the part on the board and the part on the cable. Used for the shopping and to check that nothing is missing in 3D.
 PLUGS: the plugs of the cables, in the axes of the mount at home. sealed_body_cables.py puts each one in its cable, so each wire ends in its plug.
 bought(): the push button and the Wi-Fi module, ready for add(*q) of sealed_body.achetes().  colours(name): one colour for each solid of these two.
 Axes of a plug: x = along the contacts, contact 1 at 0; y = toward the board; z = the way it goes in, 0 = the face where the wires come out.
-Shapes: simple, sizes of the data sheets, hollow where the wires go in. Links in SHEETS. The headers of the link board are in its own STEP file."""
+Shapes: simple, sizes of the data sheets, hollow where the wires go in. Links in SHEETS. """
 import os, sys, csv, math
 HERE = os.environ.get('HEMY_OUTILS') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 JST = 'https://www.jst-mfg.com/product/pdf/eng/'
@@ -16,51 +16,46 @@ SHEETS = {'XH': JST + 'eXH.pdf', 'PA': JST + 'ePA-F.pdf', 'PAL': JST + 'ePA-F.pd
 WHITE, RED, BLACK, METAL, GOLD, YELLOW = (.93, .91, .84), (.75, .10, .08), (.12, .12, .13), (.78, .79, .80), (.80, .66, .32), (.95, .78, .10)
 
 # ---- the list. where, name, for, contacts, on the board: maker and reference, on the cable: maker and reference, contact, wire, in 3D
-L_ = 'link board'; M_ = 'main board PCB01'
+B_ = 'board FYSETC ERB V2.0'; P_ = 'in line, behind the door +Y'; M_ = 'in line, behind the door -Y'; XH_ = 'SXH-001T-P0.6'; THIN = ' (insulation of 0.8: a bit of heat-shrink tube under the claws of the contact, 0.9 at least)'
 LIST = [
-    (L_, 'J4', 'USB cable of the saddle', 5, 'JST S05B-PASK-2', 'JST PAP-05V-S', 'SPHD-002T-P0.5', '28 AWG', 'yes'),
-    (L_, 'J5', 'serial link of the base', 2, 'JST S02B-PASK-2', 'JST PAP-02V-S', 'SPHD-001T-P0.5', '26 AWG', 'yes'),
-    (L_, 'J6', 'push button', 3, 'JST S3B-XH-A', 'JST XHP-3-BK', 'SXH-001T-P0.6', '26 AWG', 'yes'),
-    (L_, 'J7', '12 V from the fuse F2', 2, 'JST S2B-XH-A', 'JST XHP-2-R', 'SXH-001T-P0.6', '22 AWG', 'yes'),
-    (L_, 'J8', 'RA home sensor', 3, 'JST S3B-ZR-3.4', 'JST ZHR-3', 'SZH-002T-P0.5', '28 AWG', 'yes'),
-    (L_, 'J9', 'DEC home sensor', 4, 'JST S4B-PH-K', 'JST PHR-4', 'SPH-002T-P0.5L', '28 AWG', 'yes'),
-    (L_, 'J1', 'into U13', 4, 'male header 2 x 2, 2.54', '', '', '', 'yes'),
-    (L_, 'J2', 'into IN1', 2, 'male header 1 x 2, 2.54', '', '', '', 'yes'),
-    (L_, 'J3', 'into H1', 8, 'socket 2 x 4, 1.27', 'loose male header 2 x 4, 1.27', '', '', 'yes'),
-    (M_, 'MOT1', 'RA motor', 4, 'screw terminal 4 ways', 'ferrules without a plastic collar', '', '26 AWG of the motor', 'yes, the ferrules are inside'),
-    (M_, 'MOT2', 'DEC motor', 4, 'screw terminal 4 ways', 'ferrules without a plastic collar', '', '26 AWG of the motor', 'yes, the ferrules are inside'),
-    (M_, 'U13', 'link board J1', 4, 'socket 2 x 2, 2.54', '', '', '', 'yes, drawn 2 x 4 in the model of v2.0'),
-    (M_, 'IN1', 'link board J2', 2, 'socket 1 x 2, 2.54', '', '', '', 'yes'),
-    (M_, 'H1', 'link board J3', 8, 'socket 2 x 4, 1.27, soldered for v2.1', '', '', '', 'yes, with the link board'),
-    (M_, 'H2', 'ribbon of the Wi-Fi module', 8, 'socket 2 x 4, 2.54, holes 5 and 6 plugged', 'male header 2 x 4, 2.54, pins 5 and 6 cut', '', '28 AWG', 'yes'),
-    (M_, 'RA_TMC, DEC_TMC', 'motor drivers PCB06', 16, 'sockets 1 x 8, 2.54, two each', '', '', '', 'yes'),
-    (M_, 'U1', 'Teensy PCB04', 75, 'M.2 socket Foxconn AS0BC21-S48BE-7H', '', '', '', 'yes'),
-    (M_, 'BRAKE', 'brake driver PCB05', 4, 'XKB X4621WVS-2x02I-C40D64, 2.00', '', '', '', 'yes'),
-    (M_, 'JP1', 'GPS antenna', 1, 'U.FL, BWU.FL-IPEX1', 'U.FL plug of the lead', '', 'coax 1.13', 'yes'),
-    (M_, 'CN2', 'USB-C, only with the door open', 24, 'Molex 105450-0101', '', '', '', 'yes, not used'),
-    (M_, 'DC1', '12 V jack', 2, 'jack 5.5 mm', '', '', '', 'yes, not used'),
-    (M_, 'CN1', 'socket SHC', 5, 'XKB PJ-327E-SMT', '', '', '', 'yes, not used'),
-    (M_, 'PS1', 'power switch of the board: it stays ON for good', 3, 'rocker Multicomp 4US1R102M7RN', '', '', '', 'yes'),
-    ('brake driver PCB05', 'P3', 'RA brake', 2, 'screw terminal MX128-2.54-02P', 'ferrules without a plastic collar', '', '26 AWG of the brake', 'yes, the ferrules are inside'),
-    ('fuse board PCB1', 'IN, SADDLE, IN1', '12 V', 6, 'wires soldered, no connector', '', '', '16 and 22 AWG', 'yes'),
-    ('fuse board PCB1', 'F1, F2', 'fuses', 4, 'Keystone 3549-2', 'MINI fuses 10 A and 5 A', '', '', 'yes'),
+    (B_, 'GEAR', 'RA motor', 4, 'JST B4B-XH-A', 'JST XHP-4', XH_, '26 AWG', 'yes'),
+    (B_, 'SELECTOR', 'DEC motor', 4, 'JST B4B-XH-A', 'JST XHP-4', XH_, '26 AWG', 'yes'),
+    (B_, 'ENDSTOP', 'RA home sensor: S yellow, ground black, + red', 3, 'JST B3B-XH-A (assumed)', 'JST XHP-3', XH_, '28 AWG of the lead' + THIN, 'yes'),
+    (B_, 'SENSOR', 'DEC home sensor: S yellow, ground black, + red', 3, 'JST B3B-XH-A (assumed)', 'JST XHP-3', XH_, '28 AWG of the lead' + THIN, 'yes'),
+    (B_, 'SERVO', 'trigger of the module D4184: S and ground, the + stays empty', 2, 'JST B3B-XH-A (assumed)', 'JST XHP-3, 2 contacts', XH_, '26 AWG', 'yes'),
+    (B_, 'J8', 'USB of the saddle: 1 ground, 2 D+, 3 D-, 4 stays empty', 3, 'male header 1 x 4, 2.54', 'female strip 1 x 4, 2.54, 8.5 high', 'soldered', '26 AWG', 'yes'),
+    (B_, 'GPIO, signals', 'Wi-Fi 28 and 29, memory 2 and 3, base 4 and 5', 6, 'male header 3 x 12, 2.54', 'female strip 1 x 12, 2.54, 8.5 high, glued to the two next ones', 'soldered', '28 and 26 AWG', 'yes'),
+    (B_, 'GPIO, ground', 'Wi-Fi and memory, on the five upper pins', 2, 'the same header', 'female strip 1 x 5, 2.54, 8.5 high', 'soldered', '28 AWG', 'yes'),
+    (B_, 'GPIO, 3.3 V', 'Wi-Fi and memory, on the five upper pins', 2, 'the same header', 'female strip 1 x 5, 2.54, 8.5 high', 'soldered', '28 AWG', 'yes'),
+    (B_, 'green socket, contacts 1 and 2', '12 V from the power board, and to the boost converter', 2, 'pads under the board, 3.5 pitch', 'wires soldered, no connector', '', '22 and 24 AWG', 'yes'),
+    (B_, 'USB-C', 'only on the table, to load the program', 16, 'USB-C', '', '', '', 'yes, not used'),
+    (B_, 'ENCODER, RGB', '', 6, 'JST B3B-XH-A (assumed)', '', '', '', 'yes, not used'),
+    (P_, '12 V', 'power board to the pads of the board ERB. The live side has the hollow contacts', 2, 'power board half: JST PAP-02V-S', 'rear plate half: JST PALR-02VF', 'SPHD-001T-P0.5 and SPAL-001T-P0.5', '22 AWG, insulation of 1.5 at most: UL1061 or thinner, not UL1007', 'yes'),
+    (P_, 'BUTTON', 'push button to the power board', 4, 'power board half: JST PAP-04V-S', 'button half: JST PALR-04VF', 'SPHD-001T-P0.5 and SPAL-001T-P0.5', '26 AWG', 'yes'),
+    (P_, 'BRAKE', 'module D4184 to the brake. 3 ways, the middle one empty: it cannot be joined with the live 12 V half, which has 2', 2, 'brake half: JST PALR-03VF, 2 contacts', 'module half: JST PAP-03V-S, 2 contacts', 'SPAL-001T-P0.5 and SPHD-001T-P0.5', '26 AWG', 'yes'),
+    (P_, 'USB and BASE', '1 ground, 2 D+, 3 D-: USB cable of the saddle to J8. 4 TXD, 5 RXD: data wires of the base to GPIO 4 and 5', 5, 'cable half: JST PAP-05V-S', 'rear plate half: JST PALR-05VF', 'SPHD-002T-P0.5 (USB cable), SPHD-001T-P0.5 (base) and SPAL-001T-P0.5', '28 and 26 AWG', 'yes'),
+    (M_, 'RA', 'RA motor to GEAR', 4, 'motor half: JST PALR-04VF', 'board half: JST PAP-04V-S', 'SPAL-001T-P0.5 and SPHD-001T-P0.5', '26 AWG', 'yes'),
+    (M_, 'DEC', 'DEC motor to SELECTOR', 4, 'motor half: JST PAP-04V-S', 'board half: JST PALR-04VF', 'SPHD-001T-P0.5 and SPAL-001T-P0.5', '26 AWG', 'yes'),
+    ('boost converter MT3608', 'IN and OUT', '12 V in, 24 V out', 4, 'pads', 'wires soldered, no connector', '', '24 AWG', 'yes'),
+    ('module D4184', 'supply and OUT', '24 V in, brake out, diode 1N4007 on OUT', 4, 'screw terminals', 'bare ends, ferrules without a plastic collar', '', '24 and 26 AWG', 'yes, places assumed'),
+    ('module D4184', 'TRIG and GND', 'to SERVO', 2, 'pads', 'wires soldered, no connector', '', '26 AWG', 'yes, places assumed'),
+    ('memory FRAM', '3.3 V, ground, SCL, SDA', 'to the GPIO strips', 4, 'pads, 2.54', 'wires soldered, no connector', '', '28 AWG', 'yes, places assumed'),
+    ('power board', 'IN, SADDLE, MOUNT', '12 V', 6, 'wires soldered, no connector', '', '', '16 and 22 AWG', 'yes'),
+    ('power board', 'C, G, L+, L-', 'push button: contact, ground, lamp +, lamp -', 4, 'wires soldered, no connector', '', '', '26 AWG', 'yes'),
+    ('power board', 'F1, F2', 'fuses', 4, 'Keystone 3549-2', 'MINI fuses, F1 10 A (red) and F2 3 A (violet)', '', '', 'yes'),
     ('cradle SB-17', 'INPUT', '12 V from the flange. The cable from the flange is live: it has the female half', 2, 'Amass MR30-M', 'Amass MR30-F', 'soldered', '16 AWG', 'yes, the pair as one block'),
     ('cradle SB-17', 'SADDLE', '12 V to the saddle', 2, 'Amass XT30U-F', 'Amass XT30U-M', 'soldered', '16 AWG', 'yes'),
     ('saddle 12 V board', 'J2', '12 V out', 2, 'Amass XT60PW-F', 'of the user', '', '', 'yes'),
     ('saddle 12 V board', 'J3, J4', '12 V out', 2, 'Same Sky PJ-063AH, 5.5 x 2.1', 'of the user', '', '', 'yes'),
     ('saddle 12 V board', 'W1, W2', '12 V in', 2, 'wires soldered, no connector', '', '', '16 AWG', 'yes'),
     ('saddle USB board', 'J1', 'USB-C, computer', 16, 'GCT USB4105-GF-A-060', 'of the user', '', '', 'yes'),
-    ('saddle USB board', 'P1 to P5', 'USB cable to J4', 5, 'wires soldered, no connector', '', '', '28 AWG', 'yes'),
-    ('RA home sensor', 'J1', 'to J8', 4, 'JST SM04B-SRSS-TB', 'JST SHR-04V-S-B', 'ready-made lead', '28 AWG', 'yes, one block with its plug, Homing kit'),
-    ('DEC home sensor', 'J1', 'to J9', 4, 'JST SM04B-SRSS-TB', 'JST SHR-04V-S-B', 'ready-made lead', '28 AWG', 'yes, one block with its plug, Homing kit'),
-    ('RA motor 17HM15-0904S', 'in line', 'to MOT1', 4, 'motor half: JST PALR-04VF', 'board half: JST PAP-04V-S', 'SPAL-001T-P0.5 and SPHD-001T-P0.5', '26 AWG', 'yes'),
-    ('DEC motor 17HM15-0904S', 'in line', 'to MOT2', 4, 'motor half: JST PAP-04V-S', 'board half: JST PALR-04VF', 'SPHD-001T-P0.5 and SPAL-001T-P0.5', '26 AWG', 'yes'),
-    ('RA brake SWB-003', 'in line', 'to P3', 2, 'brake half: JST PALR-02VF', 'board half: JST PAP-02V-S', 'SPAL-001T-P0.5 and SPHD-001T-P0.5', '26 AWG', 'yes'),
-    ('Wi-Fi module T-01 C3', 'header', 'ribbon to H2', 8, 'male header 2 x 4, 2.54', 'six wires soldered, sleeved', '', '28 AWG', 'yes'),
+    ('saddle USB board', 'P1 to P5', 'USB cable to the plug USB and BASE', 5, 'wires soldered, no connector', '', '', '28 AWG', 'yes'),
+    ('RA home sensor', 'J1', 'to ENDSTOP', 4, 'JST SM04B-SRSS-TB', 'JST SHR-04V-S-B', 'ready-made lead', '28 AWG', 'yes, one block with its plug, Homing kit'),
+    ('DEC home sensor', 'J1', 'to SENSOR', 4, 'JST SM04B-SRSS-TB', 'JST SHR-04V-S-B', 'ready-made lead', '28 AWG', 'yes, one block with its plug, Homing kit'),
+    ('Wi-Fi module T-01 C3', 'header', 'to the GPIO strips: contacts 1, 2, 7 and 8', 4, 'male header 2 x 4, 2.54', 'four wires soldered, sleeved', '', '28 AWG', 'yes'),
     ('Wi-Fi module T-01 C3', 'U.FL', 'antenna C19', 1, 'U.FL', 'U.FL plug of the lead C16', '', 'coax 1.13', 'yes'),
     ('rear plate SB-04', 'antenna', 'Wi-Fi stick C19', 1, 'SMA socket of the lead, Siretta ASMG010XD113S11, 100 mm', 'stick C19, plain SMA', '', 'coax 1.13', 'yes'),
-    ('rear plate SB-04', 'button', 'to J6', 4, 'E-Switch PVA6LRE21211, four solder lugs', 'three wires soldered, sleeved', '', '26 AWG', 'yes'),
-    ('GPS antenna C17', 'lead', 'to JP1', 1, 'lead of the antenna', 'U.FL plug', '', 'coax 1.13', 'yes'),
+    ('rear plate SB-04', 'button', 'to the plug BUTTON', 4, 'E-Switch PVA6LRE21211, four solder lugs', 'four wires soldered, sleeved', '', '26 AWG', 'yes'),
     ('housing SB-13', 'inlet', '12 V supply', 2, 'Amass XT60E1-M', 'Amass XT60H-F', 'soldered', '14 AWG', 'yes'),
     ('housing SB-13', 'base', 'Polar Base', 4, 'GX12-4 socket, male pins', 'GX12-4 plug', 'soldered', '22 and 26 AWG', 'yes'),
     ('base, board ERB V2.0', 'GEAR', 'azimuth motor of the base', 4, 'JST B4B-XH-A', 'JST XHP-4', 'SXH-001T-P0.6', '24 AWG of the lead, cut to 0.22 m', 'yes'),
@@ -71,7 +66,7 @@ LIST = [
 ]
 HEAD = ('Where', 'Name', 'For', 'Contacts', 'On the board or on the part', 'On the cable', 'Contact', 'Wire', 'In 3D')
 def write_list():
-    f = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'hemy-v2.1/boards/linkboard/connectors-v2.1.csv')
+    f = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'hemy-v2.1/boards/erb/connectors-v2.1.csv')
     f = os.environ.get('SB_LIST') or f
     with open(f, 'w', encoding='utf-8', newline='') as h: w = csv.writer(h, lineterminator='\n'); w.writerow(HEAD); w.writerows(LIST)
     print('OK ', os.path.basename(f), len(LIST), 'lines, ', sum(1 for q in LIST if q[5]), 'with a plug on a cable'); return f
@@ -107,39 +102,27 @@ def plug(fam, n, colour=WHITE):
     O = [(one(s), colour)]
     for i in range(n): x = q['p'] * i; O.append((one(box(x - cx / 2, x + cx / 2, -cy / 2, cy / 2, 3.0, h + d - .85).cut(box(x - .36, x + .36, -.36, .36, 2.9, h + d + 1)).cut(step)), GOLD))
     return clean(O)
-def inline(n, flip=False):
-    """JST PALR-0nVF and PAP-0nV-S joined, 20 long: the wires of the PALR half come out at z = 0, those of the PAP half at z = 20. y = thickness"""
+def inline(n, empty=()):
+    """JST PALR-0nVF and PAP-0nV-S joined, empty = places without a contact, 20 long: the wires of the PALR half come out at z = 0, those of the PAP half at z = 20. y = thickness"""
     a = 2.0 * (n - 1); e = 3.7; hole = lambda z0, z1: Part.makeCompound([box(2 * i - .8, 2 * i + .8, -.85, .85, z0, z1) for i in range(n)])
     r = box(-e + .7, a + e - .7, -2.7, 2.7, 0, 9).fuse([box(-e, a + e, -3.4, 3.4, 8, 17.9), box(a / 2 - 2, a / 2 + 2, 2.7, 3.4, 2.5, 8)]).cut(box(-2.05, a + 2.05, -2.5, 2.5, 10.5, 18)).cut(hole(-1, 11)).cut(box(a / 2 - 1.6, a / 2 + 1.6, 2.4, 3.5, 13, 18))
     p = box(-2.0, a + 2.0, -2.4, 2.4, 11.6, 17.9).fuse([box(-2.0, a + 2.0, -2.9, 2.9, 17.9, 20), box(a / 2 - 1.4, a / 2 + 1.4, 2.35, 3.3, 13.4, 19.6)]).cut(hole(12.2, 21))
     O = [(one(r), WHITE), (one(p), (.88, .86, .78))]
-    for i in range(n): O += [(box(2 * i - .6, 2 * i + .6, -.7, .7, 3, 9.8).fuse(box(2 * i - .25, 2 * i + .25, -.25, .25, 9.8, 16)).removeSplitter(), GOLD), (box(2 * i - .6, 2 * i + .6, -.7, .7, 12.25, 17).cut(box(2 * i - .3, 2 * i + .3, -.3, .3, 12, 16.2)), GOLD)]
+    for i in (q for q in range(n) if q not in empty): O += [(box(2 * i - .6, 2 * i + .6, -.7, .7, 3, 9.8).fuse(box(2 * i - .25, 2 * i + .25, -.25, .25, 9.8, 16)).removeSplitter(), GOLD), (box(2 * i - .6, 2 * i + .6, -.7, .7, 12.25, 17).cut(box(2 * i - .3, 2 * i + .3, -.3, .3, 12, 16.2)), GOLD)]
     return clean(O)
 def ufl():
     """U.FL plug on a coax of 1.13. z = the way it goes in, 0 = top of the plug; the coax comes out along +x, its axis at z = .65"""
     s = cyl(1.35, 0, 1.6).cut(cyl(1.02, .5, 2)).fuse([cyl(.2, .2, 1.3)]).fuse(box(.9, 2.6, -.8, .8, .1, 1.2)).fuse(box(2.6, 3.9, -.72, .72, 0, 1.3)).cut(Part.makeCylinder(.6, 4, V(2.0, 0, .65), V(1, 0, 0))); return [(one(s).Solids[0], GOLD)]
-def ribbon_plug():
-    """male header 2 x 4 of 2.54 that goes into H2, numbers of H2: 1 at (0, 0), 2 at (0, -2.54), then 2.54 more along x for each pair. Pins 5 and 6 cut. z = the way in, 0 = the end of the plastic on the side of the wires"""
-    P = 2.54; O = [(one(box(-1.27, 3 * P + 1.27, -P - 1.27, 1.27, 0, 2.54)), BLACK)]
-    for i in range(4):
-        for j in (0, 1):
-            if i == 2: continue
-            x, y = P * i, -P * j; O += [(box(x - .32, x + .32, y - .32, y + .32, -1.6, 0).fuse(box(x - .32, x + .32, y - .32, y + .32, 0, 8.5)).removeSplitter(), GOLD), (cyl(.95, -4.6, -.1, x, y).cut(box(x - .33, x + .33, y - .33, y + .33, -1.61, 0)).cut(cyl(.47, -5, -1.59, x, y)).Solids[0], BLACK)]
-    return clean(O)
-def key_plugs():
-    """what stays in holes 5 and 6 of H2: two short bits of a pin, or a drop of glue. Same axes as ribbon_plug()"""
-    return [(box(2 * 2.54 - .3, 2 * 2.54 + .3, y - .3, y + .3, 2.56, 5.5), RED) for y in (0, -2.54)]
 
 # ---- button: axis z toward the outside, 0 = outside face of the plate
 def button():
-    """E-Switch PVA6LRE21211: sealed IP67, latching, 16 mm hole, M16 x 1, 2 A 36 V DC, red ring. Sizes: page 5 of the PVA6 data sheet. Assumed: the nut, 19 across flats and 3 thick, and the O-ring. Terminals: 1 and 2 = contact, on y; + and - = lamp, on x. The - is joined to terminal 1 with a bit of bare wire"""
+    """E-Switch PVA6LRE21211: sealed IP67, latching, 16 mm hole, M16 x 1, 2 A 36 V DC, red ring. Sizes: page 5 of the PVA6 data sheet. Assumed: the nut, 19 across flats and 3 thick, and the O-ring. Terminals: 1 and 2 = contact, on y; + and - = lamp, on x. One wire on each of the four lugs"""
     flat = box(-7.3, 9, -9, 9, -30, 0); head = Part.makeCylinder(9.25, .8).fuse(Part.makeCone(9.25, 6.2, 1.2, V(0, 0, .8))).removeSplitter().cut(cyl(6.0, -1, 3)); lamp = cyl(6.0, .5, 2.0).cut(cyl(5.2, -1, 3)); cap = cyl(5.2, .5, 2.2)
     body = cyl(8, -8.5, .5).common(flat.fuse(box(-9, 9, -9, 9, 0, 1))).fuse([cyl(7.4, -12.3, -8.5), cyl(6.6, -19.6, -12.3)]).removeSplitter()
     h = 19 / math.sqrt(3); nut = Part.Face(Part.makePolygon([V(h * math.cos(math.radians(60 * i)), h * math.sin(math.radians(60 * i)), -6) for i in range(7)])).extrude(V(0, 0, 3)).cut(cyl(8.02, -7, 0))
     O = [(one(head), METAL), (lamp, (.85, .12, .10)), (one(cap), METAL), (one(body), BLACK), (nut.Solids[0], METAL)]
     for y in (-4.7, 4.7): O.append((one(box(-1, 1, y - .25, y + .25, -24.1, -19.6).cut(Part.makeCylinder(.6, 2, V(0, y - 1, -22.4), V(0, 1, 0)))), GOLD))
     for x in (-4.375, 4.375): O.append((one(box(x - .2, x + .2, -1, 1, -24.1, -19.6).cut(Part.makeCylinder(.6, 2, V(x - 1, 0, -22.4), V(1, 0, 0)))), GOLD))
-    a, b = V(4.375, -1.0, -20.4), V(1.0, -4.7, -20.4); O.append((Part.makeCylinder(.3, (b - a).Length, a, b - a), METAL))      # bare wire from - to terminal 1: both go to the ground
     return clean(O)
 
 # ---- Wi-Fi module LilyGO T-01 C3, read on the picture of the maker (31.1 points for 1 mm, about 0.2 mm). x from the right edge of the picture, y from the end of its antenna, z = height above the side of the parts
@@ -159,27 +142,57 @@ def module():
     for i in range(4):
         for j in (0, 1): x, y = xc - 3.81 + 2.54 * i, yc - 1.27 + 2.54 * j; O += [(box(x - .32, x + .32, y - .32, y + .32, -T - 8.4, .5), GOLD), (Part.makeCone(.85, .45, .9, V(W - x, y, 0)).cut(box(x - .32, x + .32, y - .32, y + .32, -1, .5)).Solids[0], METAL)]
     return clean(O)
-def tie():
-    """small cable tie, 2.5 x 1.1, round the USB cable, through the hole H3 of the link board, in the axes of the mount"""
-    z0, z1 = 75.1, 77.6; ring = lambda e: poly([(45.95 + e, 41.35 - e), (45.95 + e, 48.0 + e), (45.4 + e, 48.6 + e), (43.0 - e, 48.6 + e), (42.4 - e, 48.0 + e), (42.4 - e, 45.4), (44.25 - e, 43.4), (44.25 - e, 41.35 - e)], z0, z1)
-    return clean([(one(ring(1.1).cut(ring(0)), box(40.2, 42.0, 45.4, 48.4, z0 - .3, z1 + .3).cut(box(41.9, 43, 45, 49, z0 - 1, z1 + 1))), BLACK)])
-def poly(P, z0, z1): return Part.Face(Part.makePolygon([V(x, y, z0) for x, y in P + P[:1]])).extrude(V(0, 0, z1 - z0))
+def tie(q):
+    """small cable tie, 2.5 wide and 1.1 thick, round the wires of a bundle: polygons, axis and head from the key "ties" of json/cables-v2.1.json, in the axes of the mount"""
+    u = V(*q['axis']); u.normalize(); w = q['width']; c, a, _ = [V(*p) for p in q['head']]; o = V(*q['inner'][0]); flat = lambda p: V(*p) - u * ((V(*p) - o).dot(u))
+    pr = lambda P, l: Part.Face(Part.makePolygon([flat(p) - u * (l / 2) for p in P + P[:1]])).extrude(u * l)
+    head = Part.makeBox(2.8, 4.4, 4.2, V(-1.4, -2.2, -2.1)); head.Placement = _P(c, a, u)
+    return clean([(one(pr(q['outer'], w).fuse(head).cut(pr(q['inner'], 9))), BLACK)])
+def tie_base():
+    """adhesive base for a small tie, about 13 x 13 x 3.4 (assumed), on the inside face of the rear plate, x = 55, beside the pocket: the tie passes under its bridge"""
+    y, z = 38.5, 35.5; b = box(53.5, 55, y - 6.5, y + 6.5, z - 6.5, z + 6.5).fuse([box(51.65, 52.25, y - 2.2, y + 2.2, z - 3, z + 3), box(52.2, 53.6, y - 2.2, y + 2.2, z - 3, z - 1.4), box(52.2, 53.6, y - 2.2, y + 2.2, z + 1.4, z + 3)]); return clean([(one(b), (.80, .80, .78))])
+def ties():
+    import json
+    return [(c['key'], q['label'], tie(q), App.Placement(), '') for c in json.load(open(HERE + '/json/cables-v2.1.json', encoding='utf-8')) for q in c.get('ties', ())]
 import sealed_body_wifi as wifi
 def _P(o, x, z): x, z = V(*x), V(*z); y = z.cross(x); return App.Placement(App.Matrix(x.x, y.x, z.x, o[0], x.y, y.y, z.y, o[1], x.z, y.z, z.z, o[2]))
-MODULE = _P((wifi.X1 - wifi.MT, wifi.YC + wifi.MW / 2, wifi.ZT - .11 - wifi.ML), (0, -1, 0), (-1, 0, 0))      # antenna down, parts toward the motor
+MODULE = _P((wifi.X1 - wifi.MT, wifi.YC + wifi.MOVE + wifi.MW / 2, wifi.ZT - .11 - wifi.ML), (0, -1, 0), (-1, 0, 0))      # antenna down, parts toward the motor
 
-# ---- plugs of the cables. key of the cable, label, shape, placement. XL = back face of the link board
-XL = 45.9
-def side(z1, up, y, h, yr=None):      # plug of the link board: contact 1 at z1, the others upward or downward, mouth of the header at y, axis of the contacts h above the board, wires out at yr
-    s = 1 if y > 0 else -1; return _P((XL + h, yr, z1), (0, 0, up), (0, -s, 0))
+# ---- plugs of the cables. key of the cable, label, shape, placement
+import sealed_body_electronics as erb
+def _board(x, y, n):      # plug JST XHP on a socket of the ERB board: middle of the row of contacts along the board and across it. Contact 0 of plug() on the side of the motor end of the board
+    return erb.place * _P((x + 1.25 * (n - 1), y, 9.8), (-1, 0, 0), (0, 0, -1))
+def sleeve(p, u, l=4.0, ro=1.1, ri=.72):
+    """heat-shrink tube on a soldered end: from p along u"""
+    u = V(*u); u.normalize(); p = V(*p); return clean([(Part.makeCylinder(ro, l, p, u).cut(Part.makeCylinder(ri, l + 2, p - u, u)).Solids[0], BLACK)])
+def sleeves(L, **k): return [q for p, u in L for q in sleeve(p, u, **k)]
+def diode():
+    """1N4007 on the two OUT terminals of the D4184, upright beside the wires: cathode, the grey ring, to OUT +. Body 2.7 x 5.2, one lead folded back"""
+    a, c = erb.at(1, 0, erb.TERM_Y[0], erb.TERM_Z), erb.at(1, 0, erb.TERM_Y[1], erb.TERM_Z); y = (a[1] + c[1]) / 2; x = a[0] - 3.4; z = a[2] - 8.2
+    body = Part.makeCylinder(1.35, 5.2, V(x, y, z)); ring = Part.makeCylinder(1.38, .9, V(x, y, z + 3.9)).cut(Part.makeCylinder(1.35, 2, V(x, y, z + 3.4))); return clean([(body, BLACK), (ring.Solids[0], METAL)])
+INLINE_12V, INLINE_BUTTON, INLINE_BASE = (38.0, 48.0, 61.0), (38.0, 48.0, 70.8), (18.0, 48.1, 15.2)      # in-line plugs behind the door +Y: first contact, on the side of the rear plate. INLINE_BASE: 0.4 from the head of a screw of the brake support, 0.5 from the door
+def _g(row, i): return erb.on(erb.GPIO[0] - erb.P * i, erb.GPIO[1][row], 2.5 + erb.STRIP)      # back of the strip above pin i of a row
+PIN = {29: 0, 28: 1, 27: 2, 26: 3, 7: 4, 6: 5, 5: 6, 4: 7, 3: 8, 2: 9, 18: 10, 12: 11}      # place of each GPIO along the header, from the upper end
+def gpio(n): return _g(2, PIN[n])
+def ground(i): return _g(1, i)
+def v33(i): return _g(0, i)
+def j8(i): return erb.on(*erb.PJ8[i], 2.5 + erb.STRIP)
+OUT = (-1, 0, 0)      # wires leave the strips toward the motors
+RES = (0, -.874, .486); RES4, RES5 = (47.0, 22.8, 43.6), (47.0, 24.16, 46.05)      # the two 1 kOhm resistors of the data wires, each in a heat-shrink tube 2.6 x 10: direction, from the in-line plug to the GPIO strip, and lower end
 PLUGS = [
-    ('w3', 'J7 plug JST XHP-2-R', plug('XH', 2, RED), side(59.85, 1, 44.3, 3.75, 47.1), 'XH'), ('button', 'J6 plug JST XHP-3-BK', plug('XH', 3, BLACK), side(67.45, 1, 44.3, 3.75, 47.1), 'XH'),
-    ('usb_b', 'J4 plug JST PAP-05V-S', plug('PA', 5), side(79.8, 1, 45, 3.25, 47.1), 'PA'), ('data', 'J5 plug JST PAP-02V-S', plug('PA', 2), side(111.0, 1, 45, 3.25, 47.1), 'PA'),
-    ('ra_sensor', 'J8 plug JST ZHR-3', plug('ZH', 3), side(101.4, -1, -36.6, 1.85, -38.0), 'ZH'), ('dec_sensor', 'J9 plug JST PHR-4', plug('PH', 4), side(111.25, -1, -36.6, 3.1, -38.6), 'PH'),
-    ('ra_motor', 'in-line JST PALR-04VF + PAP-04V-S', inline(4), _P((34.6, -38.8, 101.3), (0, 0, 1), (0, 1, 0)), 'PAL'), ('dec_motor', 'in-line JST PALR-04VF + PAP-04V-S', inline(4), _P((33.5, -4.2, 104.9), (0, 0, 1), (-1, 0, 0)), 'PAL'),
-    ('brake', 'in-line JST PALR-02VF + PAP-02V-S', inline(2), _P((-16.0, 45.4, 55.7), (0, 0, 1), (1, 0, 0)), 'PAL'),
-    ('gps', 'U.FL plug on JP1', ufl(), _P((54.5, -1.25, 62.47), (0, 0, -1), (1, 0, 0)), 'U.FL'), ('wifi', 'U.FL plug on the module', ufl(), _P((wifi.X1 - wifi.MT - 2.4, wifi.YC - wifi.MW / 2 + 5.14, wifi.ZT - .11 - wifi.ML + 7.23), (0, -1, 0), (1, 0, 0)), 'U.FL'),
-    ('usb_b', 'cable tie 2.5 on the link board', tie(), App.Placement(), ''), ('ribbon', 'plug of H2, pins 5 and 6 cut', ribbon_plug(), _P((45.66, 2.73, 59.42), (0, 0, 1), (1, 0, 0)), ''), ('ribbon', 'holes 5 and 6 of H2 plugged', key_plugs(), _P((45.66, 2.73, 59.42), (0, 0, 1), (1, 0, 0)), '')]
+    ('w3', 'in-line JST PALR-02VF + PAP-02V-S, 12 V', inline(2), _P(INLINE_12V, (0, 0, 1), (-1, 0, 0)), 'PAL'),
+    ('button', 'in-line JST PALR-04VF + PAP-04V-S', inline(4), _P(INLINE_BUTTON, (0, 0, 1), (-1, 0, 0)), 'PAL'),
+    ('ra_motor', 'in-line JST PALR-04VF + PAP-04V-S', inline(4), _P((34.6, -38.8, 101.3), (0, 0, 1), (0, 1, 0)), 'PAL'), ('ra_motor', 'GEAR plug JST XHP-4', plug('XH', 4), _board(erb.b.MOT['GEAR'], 32.63, 4), 'XH'),
+    ('dec_motor', 'in-line JST PALR-04VF + PAP-04V-S', inline(4), _P((33.5, -4.2, 104.9), (0, 0, 1), (-1, 0, 0)), 'PAL'), ('dec_motor', 'SELECTOR plug JST XHP-4', plug('XH', 4), _board(erb.b.MOT['SELECTOR'], 32.63, 4), 'XH'),
+    ('brake', 'in-line JST PALR-03VF + PAP-03V-S, middle contact empty', inline(3, (1,)), _P((-16.0, 45.4, 54.7), (0, 0, 1), (1, 0, 0)), 'PAL'), ('brake', 'diode 1N4007 on the terminals OUT', diode(), App.Placement(), ''),
+    ('trigger', 'SERVO plug JST XHP-3', plug('XH', 3), _board(erb.SX3[1], erb.SOCK3['SERVO'], 3), 'XH'),
+    ('ra_sensor', 'ENDSTOP plug JST XHP-3', plug('XH', 3), _board(erb.SX3[1], erb.SOCK3['ENDSTOP'], 3), 'XH'), ('dec_sensor', 'SENSOR plug JST XHP-3', plug('XH', 3), _board(erb.SX3[1], erb.SOCK3['SENSOR'], 3), 'XH'),
+    ('link', 'in-line JST PALR-05VF + PAP-05V-S', inline(5), _P(INLINE_BASE, (0, 0, 1), (-1, 0, 0)), 'PAL'), ('link', 'foam tape under the in-line plug', [(box(1, 9, 45.4, 50.8, 10, 11.5).Solids[0], WHITE)], App.Placement(), ''),
+    ('link', 'heat-shrink tubes on J8', sleeves([(j8(i), OUT) for i in (0, 1, 2)], l=3.0), App.Placement(), ''), ('link', 'heat-shrink tubes on the GPIO strips, base', sleeves([(gpio(n), OUT) for n in (4, 5)]), App.Placement(), ''),
+    ('link', 'two resistors 1 kOhm in heat-shrink tube', sleeves([(p, RES) for p in (RES4, RES5)], l=10.0, ro=1.3), App.Placement(), ''),
+    ('fram', 'heat-shrink tubes on the GPIO strips, memory', sleeves([(p, OUT) for p in (v33(3), ground(3), gpio(2), gpio(3))]), App.Placement(), ''), ('wifi_pins', 'heat-shrink tubes on the GPIO strips, Wi-Fi', sleeves([(p, OUT) for p in (v33(0), ground(0), gpio(28), gpio(29))]), App.Placement(), ''),
+    ('wifi', 'U.FL plug on the module', ufl(), _P((wifi.X1 - wifi.MT - 2.4, wifi.YC + wifi.MOVE - wifi.MW / 2 + 5.14, wifi.ZT - .11 - wifi.ML + 7.23), (0, -1, 0), (1, 0, 0)), 'U.FL')]
+PLUGS += [('link', 'adhesive base of the tie', tie_base(), App.Placement(), '')] + ties()
 # ---- plugs of the leads of the two motors of the Polar Base and ends of the mount cable, in the axes of the base at 48 degrees, azimuth 0. The motors and the board are in polar_base_box.py
 def _base():
     import polar_base_box as x, monture as m
@@ -195,8 +208,8 @@ PLUGS += _base()
 def bought():
     """push button and Wi-Fi module, in the axes of the mount, ready for add(*q) of sealed_body.achetes(): name, shape, note, colour, [(moves with, place)]"""
     c = lambda O: Part.makeCompound([s for s, _ in O])
-    return [('SB Push button E-Switch PVA6L', c(button()), 'PVA6LRE21211. Sealed IP67, stays pressed, red ring, hole 16.2, 21.1 behind the 3 mm of the plate, terminals included. It only drives the switch Q1 of the link board: 0.6 mA through its gold contact, 2 A allowed, 0.9 mA in its lamp', METAL, [('body', App.Placement(V(67, 38, 98.5), App.Rotation(V(0, 1, 0), 90)))]),
-            ('SB Wi-Fi module LilyGO T-01 C3', c(module()), 'ESP32-C3. Parts and places read on the picture of the maker, about 0.2 mm. Held by the bracket SB-25 and the clamp SB-29. Its pins are in the pocket of the rear plate, six wires go to H2', (.07, .07, .08), [('body', MODULE)])]
+    return [('SB Push button E-Switch PVA6L', c(button()), 'PVA6LRE21211. Sealed IP67, stays pressed, red ring, hole 16.2, 21.1 behind the 3 mm of the plate, terminals included. Four wires, one on each lug, to the power board in the cradle SB-17, which switches the 12 V of the mount', METAL, [('body', App.Placement(V(67, 38, 98.5), App.Rotation(V(0, 1, 0), 90)))]),
+            ('SB Wi-Fi module LilyGO T-01 C3', c(module()), 'ESP32-C3. Parts and places read on the picture of the maker, about 0.2 mm. Held by the bracket SB-25 and the clamp SB-29. Its pins are in the pocket of the rear plate, four wires go to the GPIO strips of the board ERB', (.07, .07, .08), [('body', MODULE)])]
 def colours(name):
     """[[faces, colour], ...], one for each solid, for a part of bought() or for a plug of PLUGS"""
     O = button() if 'button' in name else module() if 'module' in name and 'U.FL' not in name else next(o for _, l, o, _, _ in PLUGS if l == name); return [[len(s.Faces), list(c)] for s, c in O]

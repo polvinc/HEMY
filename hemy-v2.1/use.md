@@ -37,7 +37,7 @@ From 15 to 20 cm: the first line, always. Beyond 20 cm: do not mount it. Between
 
 The closed case keeps its heat: how much current may the saddle give? **Until this test: 5 A in all, and not in full sun.**
 
-1. Supply unplugged, tape an insulated thermometer probe to the fuse board, its wire out through the hole of the vent in the rear plate (unscrew the vent), away from the belts. Close the doors.
+1. Supply unplugged, tape an insulated thermometer probe to the power board, its wire out through the hole of the vent in the rear plate (unscrew the vent), away from the belts. Close the doors.
 2. Start tracking, with a supply of 11 A or more. Load the XT60 of the saddle, with 12 V lamps for example: 2 A, then 3.5, 5 and 7.5 A (90 W). Wait each time until the temperature rises by less than 1 °C in 10 minutes.
 3. **Stop at 60 °C.** For each current, note how much hotter the board is than the outside air.
 4. Outside air + this figure must stay below 60 °C. In full sun, add 17 °C (calculated).
@@ -80,8 +80,8 @@ The cable you plug into the XT60 of the saddle must be 16 AWG or thicker, or hav
 1. Mount on a steady tripod, in the start position, power off.
 2. Counterweight, if any. Then the telescope: both knobs tight by hand, a stop screw at each end of its bar, a 3 mm safety cord from the hole of the saddle to a ring of the tube. A small mark where a clamp presses is normal.
 3. **Balance DEC.** Hold the tube and let it turn gently. If it swings, slide its bar in the saddle and tighten both knobs. **Bring it back to the start position.**
-4. Plug in camera and computer. **Hold the tube,** then switch on: the RA brake opens for about 1.5 s. With a counterweight, leave the button pressed and switch on at the battery.
-5. Wait for the date and time: outside, the GPS gives them. **Un-Park** if the page asks, then start tracking. Now let go.
+4. Plug in camera and computer. **Hold the tube,** then switch on. The RA brake stays closed until the mount tracks.
+5. Give the date and time: on the web page, touch **Send the time of this device.** KStars does it by itself. **Un-Park** if the page asks, then start tracking. Now let go.
 6. Look at the path of the tube, then **Find Home,** a finger on **STOP:** no limit applies here. Start tracking again. It stops before home? See [Find Home with sensors](../firmware/settings.md#find-home-with-sensors).
 7. Aim the axis at the pole with the [Polar Base](../polar-base/use.md). Choose your target.
 

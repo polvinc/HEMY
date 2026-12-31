@@ -5,7 +5,7 @@
 
 #include "StepperUART.h"
 
-#if defined(DRIVER_TMC_STEPPER) && defined(STEP_DIR_TMC_UART_PRESENT)
+#if defined(DRIVER_TMC_STEPPER) && defined(STEP_DIR_TMC_UART_PRESENT) && !defined(HEMY_TMC_WIRE)
 
 // help with pin names
 #define rx m3

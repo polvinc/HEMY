@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Optional: the simulated HEMY driven by the real INDI driver, as Ekos does it. Not part of run_tests.py, because it needs a copy of INDI.
 
-  indi_check.py FOLDER          FOLDER holds indiserver and indi_lx200_OnStep
+  indi_check.py FOLDER [erb]    FOLDER holds indiserver and indi_lx200_OnStep. erb: the mount with the board FYSETC ERB V2.0
 
 Run run_tests.py first: it builds the simulator. The INDI server runs with a private HOME, so ~/.indi is not touched."""
 import os, re, shutil, socket, subprocess, sys, tempfile, threading, time
@@ -135,10 +135,11 @@ def session(i, m):
 
 
 def main():
-    if len(sys.argv) != 2:
+    erb = sys.argv[2:] == ["erb"]
+    if len(sys.argv) != 2 + erb:
         print(__doc__)
         return 2
-    sim = os.path.join(BUILD, "new", "default")
+    sim = os.path.join(BUILD, "new", "erb" if erb else "default")
     check(os.path.exists(sim), "run run_tests.py first")
     home = tempfile.mkdtemp(prefix="hemy-indi-")
     server = None
@@ -146,7 +147,7 @@ def main():
     s.bind(("127.0.0.1", 0))
     port = s.getsockname()[1]
     s.close()
-    with Mount(sim, "--remote", "-1", speed=4, nv=sim + ".fram", now=True) as m:
+    with Mount(sim, "--wifi" if erb else "--remote", "-1", speed=4, nv=sim + ".fram", now=True) as m:
         try:
             server = subprocess.Popen([os.path.join(sys.argv[1], "indiserver"), "-p", str(port), os.path.join(os.path.abspath(sys.argv[1]), "indi_lx200_OnStep")], env=dict(os.environ, HOME=home), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             time.sleep(2)

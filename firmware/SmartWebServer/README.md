@@ -8,6 +8,7 @@ It comes from the [Smart Web Server](https://github.com/hjd1964/SmartWebServer) 
 
 - **The web page is new,** made for this mount. It replaces all the old pages.
 - **The program that serves it is new:** [`src/web`](src/web). It keeps a copy of the state of the mount and sends only what changes, through one permanent link (WebSocket). STOP goes before all other commands.
+- **The tab "Base"** drives the motorized Polar Base of a HEMY v2.1, through the mount. The module finds out by itself if the mount has one: otherwise the tab stays hidden. STOP stops the mount and the base. While the computer uses the base, only STOP works. The motor currents, the direction of a motor and the bench mode are not there: they are set from the USB port of the base.
 - **Removed,** because HEMY does not use them: pages for focusers, rotators, encoders and auxiliary outputs, Bluetooth gamepad, languages other than English and French. The motor settings are not on the page: they are in `Config.h` of OnStepX.
 - **Kept:** the four command ports (9996 to 9999), the link with OnStepX, the pin maps.
 - It compiles for the ESP32-C3 only. For another module or a cable network, use the original program.

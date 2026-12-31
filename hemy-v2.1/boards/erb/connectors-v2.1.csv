@@ -1,0 +1,46 @@
+Where,Name,For,Contacts,On the board or on the part,On the cable,Contact,Wire,In 3D
+board FYSETC ERB V2.0,GEAR,RA motor,4,JST B4B-XH-A,JST XHP-4,SXH-001T-P0.6,26 AWG,yes
+board FYSETC ERB V2.0,SELECTOR,DEC motor,4,JST B4B-XH-A,JST XHP-4,SXH-001T-P0.6,26 AWG,yes
+board FYSETC ERB V2.0,ENDSTOP,"RA home sensor: S yellow, ground black, + red",3,JST B3B-XH-A (assumed),JST XHP-3,SXH-001T-P0.6,"28 AWG of the lead (insulation of 0.8: a bit of heat-shrink tube under the claws of the contact, 0.9 at least)",yes
+board FYSETC ERB V2.0,SENSOR,"DEC home sensor: S yellow, ground black, + red",3,JST B3B-XH-A (assumed),JST XHP-3,SXH-001T-P0.6,"28 AWG of the lead (insulation of 0.8: a bit of heat-shrink tube under the claws of the contact, 0.9 at least)",yes
+board FYSETC ERB V2.0,SERVO,"trigger of the module D4184: S and ground, the + stays empty",2,JST B3B-XH-A (assumed),"JST XHP-3, 2 contacts",SXH-001T-P0.6,26 AWG,yes
+board FYSETC ERB V2.0,J8,"USB of the saddle: 1 ground, 2 D+, 3 D-, 4 stays empty",3,"male header 1 x 4, 2.54","female strip 1 x 4, 2.54, 8.5 high",soldered,26 AWG,yes
+board FYSETC ERB V2.0,"GPIO, signals","Wi-Fi 28 and 29, memory 2 and 3, base 4 and 5",6,"male header 3 x 12, 2.54","female strip 1 x 12, 2.54, 8.5 high, glued to the two next ones",soldered,28 and 26 AWG,yes
+board FYSETC ERB V2.0,"GPIO, ground","Wi-Fi and memory, on the five upper pins",2,the same header,"female strip 1 x 5, 2.54, 8.5 high",soldered,28 AWG,yes
+board FYSETC ERB V2.0,"GPIO, 3.3 V","Wi-Fi and memory, on the five upper pins",2,the same header,"female strip 1 x 5, 2.54, 8.5 high",soldered,28 AWG,yes
+board FYSETC ERB V2.0,"green socket, contacts 1 and 2","12 V from the power board, and to the boost converter",2,"pads under the board, 3.5 pitch","wires soldered, no connector",,22 and 24 AWG,yes
+board FYSETC ERB V2.0,USB-C,"only on the table, to load the program",16,USB-C,,,,"yes, not used"
+board FYSETC ERB V2.0,"ENCODER, RGB",,6,JST B3B-XH-A (assumed),,,,"yes, not used"
+"in line, behind the door +Y",12 V,power board to the pads of the board ERB. The live side has the hollow contacts,2,power board half: JST PAP-02V-S,rear plate half: JST PALR-02VF,SPHD-001T-P0.5 and SPAL-001T-P0.5,"22 AWG, insulation of 1.5 at most: UL1061 or thinner, not UL1007",yes
+"in line, behind the door +Y",BUTTON,push button to the power board,4,power board half: JST PAP-04V-S,button half: JST PALR-04VF,SPHD-001T-P0.5 and SPAL-001T-P0.5,26 AWG,yes
+"in line, behind the door +Y",BRAKE,"module D4184 to the brake. 3 ways, the middle one empty: it cannot be joined with the live 12 V half, which has 2",2,"brake half: JST PALR-03VF, 2 contacts","module half: JST PAP-03V-S, 2 contacts",SPAL-001T-P0.5 and SPHD-001T-P0.5,26 AWG,yes
+"in line, behind the door +Y",USB and BASE,"1 ground, 2 D+, 3 D-: USB cable of the saddle to J8. 4 TXD, 5 RXD: data wires of the base to GPIO 4 and 5",5,cable half: JST PAP-05V-S,rear plate half: JST PALR-05VF,"SPHD-002T-P0.5 (USB cable), SPHD-001T-P0.5 (base) and SPAL-001T-P0.5",28 and 26 AWG,yes
+"in line, behind the door -Y",RA,RA motor to GEAR,4,motor half: JST PALR-04VF,board half: JST PAP-04V-S,SPAL-001T-P0.5 and SPHD-001T-P0.5,26 AWG,yes
+"in line, behind the door -Y",DEC,DEC motor to SELECTOR,4,motor half: JST PAP-04V-S,board half: JST PALR-04VF,SPHD-001T-P0.5 and SPAL-001T-P0.5,26 AWG,yes
+boost converter MT3608,IN and OUT,"12 V in, 24 V out",4,pads,"wires soldered, no connector",,24 AWG,yes
+module D4184,supply and OUT,"24 V in, brake out, diode 1N4007 on OUT",4,screw terminals,"bare ends, ferrules without a plastic collar",,24 and 26 AWG,"yes, places assumed"
+module D4184,TRIG and GND,to SERVO,2,pads,"wires soldered, no connector",,26 AWG,"yes, places assumed"
+memory FRAM,"3.3 V, ground, SCL, SDA",to the GPIO strips,4,"pads, 2.54","wires soldered, no connector",,28 AWG,"yes, places assumed"
+power board,"IN, SADDLE, MOUNT",12 V,6,"wires soldered, no connector",,,16 and 22 AWG,yes
+power board,"C, G, L+, L-","push button: contact, ground, lamp +, lamp -",4,"wires soldered, no connector",,,26 AWG,yes
+power board,"F1, F2",fuses,4,Keystone 3549-2,"MINI fuses, F1 10 A (red) and F2 3 A (violet)",,,yes
+cradle SB-17,INPUT,12 V from the flange. The cable from the flange is live: it has the female half,2,Amass MR30-M,Amass MR30-F,soldered,16 AWG,"yes, the pair as one block"
+cradle SB-17,SADDLE,12 V to the saddle,2,Amass XT30U-F,Amass XT30U-M,soldered,16 AWG,yes
+saddle 12 V board,J2,12 V out,2,Amass XT60PW-F,of the user,,,yes
+saddle 12 V board,"J3, J4",12 V out,2,"Same Sky PJ-063AH, 5.5 x 2.1",of the user,,,yes
+saddle 12 V board,"W1, W2",12 V in,2,"wires soldered, no connector",,,16 AWG,yes
+saddle USB board,J1,"USB-C, computer",16,GCT USB4105-GF-A-060,of the user,,,yes
+saddle USB board,P1 to P5,USB cable to the plug USB and BASE,5,"wires soldered, no connector",,,28 AWG,yes
+RA home sensor,J1,to ENDSTOP,4,JST SM04B-SRSS-TB,JST SHR-04V-S-B,ready-made lead,28 AWG,"yes, one block with its plug, Homing kit"
+DEC home sensor,J1,to SENSOR,4,JST SM04B-SRSS-TB,JST SHR-04V-S-B,ready-made lead,28 AWG,"yes, one block with its plug, Homing kit"
+Wi-Fi module T-01 C3,header,"to the GPIO strips: contacts 1, 2, 7 and 8",4,"male header 2 x 4, 2.54","four wires soldered, sleeved",,28 AWG,yes
+Wi-Fi module T-01 C3,U.FL,antenna C19,1,U.FL,U.FL plug of the lead C16,,coax 1.13,yes
+rear plate SB-04,antenna,Wi-Fi stick C19,1,"SMA socket of the lead, Siretta ASMG010XD113S11, 100 mm","stick C19, plain SMA",,coax 1.13,yes
+rear plate SB-04,button,to the plug BUTTON,4,"E-Switch PVA6LRE21211, four solder lugs","four wires soldered, sleeved",,26 AWG,yes
+housing SB-13,inlet,12 V supply,2,Amass XT60E1-M,Amass XT60H-F,soldered,14 AWG,yes
+housing SB-13,base,Polar Base,4,"GX12-4 socket, male pins",GX12-4 plug,soldered,22 and 26 AWG,yes
+"base, board ERB V2.0",GEAR,azimuth motor of the base,4,JST B4B-XH-A,JST XHP-4,SXH-001T-P0.6,"24 AWG of the lead, cut to 0.22 m",yes
+"base, board ERB V2.0",SELECTOR,altitude motor of the base,4,JST B4B-XH-A,JST XHP-4,SXH-001T-P0.6,"24 AWG of the lead, cut to 0.25 m",yes
+"base, board ERB V2.0",24V and GND,"cable of the mount, + through the main switch",4,"green socket of the board, 3.5 pitch","green plug of the board: 24V next to the wall of the cables, then GND, two contacts free",screws,24 AWG,yes
+"base, board ERB V2.0",GPIO 4 and 5,RXD and TXD of the mount,2,pins 2.54,"socket strip 1 x 2, 8.5 high, wires soldered, heat-shrink tube",soldered,24 AWG,yes
+"base, motors 17HS15-1504S-X1",socket at the back,to GEAR and SELECTOR,6,"socket of the motor, 16 wide, 4 of 6 contacts used","plug of the lead that comes with the motor, drawn as JST PHR-6 (assumed)",fitted,24 AWG,yes

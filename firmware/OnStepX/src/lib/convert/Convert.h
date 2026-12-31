@@ -11,6 +11,10 @@ void strncpyex(char *result, const char *source, size_t length);
 
 // sprintf like function for float type, limited to one parameter
 extern void sprintF(char *result, const char *source, double f);
+#if defined(ARDUINO_ARCH_RP2040)
+  // HEMY: here a float that is not a number becomes "inf" on its way to a double: KStars would see an infinite temperature, and an alert
+  inline void sprintF(char *result, const char *source, float f) { if (isnan(f)) strcpy(result, "nan"); else sprintF(result, source, (double)f); }
+#endif
 
 class Convert {
   public:

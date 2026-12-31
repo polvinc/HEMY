@@ -12,11 +12,10 @@
 
 - **Read all the steps once.**
 - **Prepare every wire and every board on your table,** with the list of the [cables](wiring.md#the-cables). Nothing is soldered inside the mount.
-- **Main board:** solder its sockets, with the small 2 × 4 one of 1.27 mm on `H1`, and fit its small boards before step 13. `DC1` and `B1` stay empty on v2.1: the GPS gives the time. Load the [program](../firmware/README.md) into the Wi-Fi module before step 13, into the main board in step 28, as soon as F2 is in.
-- **How to solder and fit:** [main board](../hemy-v2.0/wiring.md#fit-the-modules), [fuse board](../upgrades/power/boards/fuse/netlist.md#how-to-solder-it), [boards of the saddle](../upgrades/saddle/boards/README.md), [link board](boards/linkboard/README.md#solder). The first three notes were written for v2.0 and its kits. **On v2.1:** JP1 of the USB board stays open, tails of the fuse board 1.7 mm (step 11), wires to J7 22 AWG, Wi-Fi module on its ribbon.
-- **Three traps:** the memory U11 needs its drop of solder; a motor driver turned round is destroyed; the Pololu module of the fuse board, turned round, protects nothing.
-- **Link board:** solder J1, J2, J3 and K1 only after step 13, with the main board on its plate.
-- **Four screws S15:** screw a nut on, saw to 32 mm under the head, file the end, unscrew the nut: it cleans the thread.
+- **Electronics:** solder and test the [power board](boards/power/README.md) and prepare the [ERB with its modules](boards/erb/README.md) on the table. The two [programs](../firmware/README.md#hemy-v21) go in before step 13: into the ERB by copying a file, into the Wi-Fi module with its adapter.
+- **Boards of the saddle:** [their page](../upgrades/saddle/boards/README.md) was written for v2.0. On v2.1, JP1 of the USB board stays open.
+- **Three traps:** the MT3608 gives 24.0 V only after you have turned its small screw, do it before the brake is connected; a home sensor in the socket `SERVO` of the ERB is destroyed; a motor plugged or unplugged with the 12 V on kills its driver.
+- **Brake shaft C08:** saw it to 40 mm, keep its flat, file the end. No screw to cut: the four S15 go in as they are, with two washers each.
 - **Two nights:** the sealant rests after step 17, the silicone dries in step 29.
 - **The 12 V stays unplugged,** except where a test asks for it.
 
@@ -100,7 +99,7 @@
 1. Open the brake: three Phillips screws, very tight. Keep it flat, the springs stay in their holes.
 2. Replace the three captive M2 screws by M2x10. Close the brake.
 3. Heat-shrink sleeve of 15 mm over both wires, right up to the brake. Very little heat.
-4. Crimp the in-line plug.
+4. Crimp the in-line plug: housing of 3 contacts, the middle one stays empty.
 
 *Screws: 3 × M2x10 socket head.*
 
@@ -279,49 +278,50 @@
 | **3** | Optical sensor, DEC |  | 1 |
 | **4** | JST connector, DEC |  | 1 |
 | **5** | Screw M2x5 |  | 2 |
-| **6** | Lead of the DEC home sensor, cut to 120 |  | 1 |
+| **6** | Lead of the DEC home sensor, to SENSOR |  | 1 |
 | **7** | Clamp bar, DEC | HM-05 | 1 |
 | **8** | Socket head screw M2x10 | S04 | 2 |
 
 1. Two M2 nuts in each bar HM-05, held by a touch of neutral silicone round the nut, none in the thread. Centre them with an M2x10. The next day, take the screws out.
-2. Board on its bracket, gently. Plug in its lead, marked DEC, tape it flat to the arm.
+2. Board on its bracket, gently. Cut its lead to 75 mm, fit its plug of 3 contacts ([order](wiring.md#contacts)), marked DEC SENSOR. Plug the lead in, tape it flat to the arm.
 3. Bracket from the side away from the motor, onto the spacer beside the round hole. Bar down along the motor, then against it. Two M2x10.
 
 *Screws: 2 × M2x5: two fingers; 4 × M2 nut, in the bars HM-05 (two for RA, step 25): neutral silicone round the nut; 2 × M2x10, into these nuts: loose until step 25.*
 
-*Tools: hex 1.5, pliers.*
+*Tools: hex 1.5, pliers, crimping tool for JST.*
 
 **Check:** The plug of the lead is fully in: later, against the motor, it no longer goes in.
 
 ## C. Electronics, on the bench
 
-### 11. Fuse board in its cradle
+### 11. Power board in its cradle
 
-<img src="build/11.jpg" width="760" alt="Step 11: Fuse board in its cradle">
+<img src="build/11.jpg" width="760" alt="Step 11: Power board in its cradle">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Fuse board cradle | SB-17 | 1 |
 | **2** | Thin nut M3 | S10 | 2 |
-| **3** | Fuse board (F1, F2) |  | 1 |
+| **3** | Power board |  | 1 |
 | **4** | Button head screw M3x6 | S17 | 2 |
-| **5** | Wires of the fuse board |  | 1 |
+| **5** | Wires of the power board |  | 1 |
 | **6** | Connector INPUT, MR30 |  | 1 |
 | **7** | Connector SADDLE, XT30U |  | 1 |
-| **8** | 12 V wires, fuse F2 to J7 of the link board |  | 1 |
+| **8** | 12 V wires, power board to the board ERB (22 AWG, in-line plug) |  | 1 |
+| **9** | Wires of the push button (4 wires, in-line plug) |  | 1 |
 
-1. Solder the board and its three pairs of wires. Cut the tails at the back to 1.7 mm. Varnish the back.
+1. Solder the board and [test it](boards/power/README.md#solder) before its wires. Then ten wires: `IN`, `SADDLE`, `MOUNT`, and the four of `BUTTON`. File the tails at the back down to 1.7 mm at most: below them, only 0.3 mm is free. Varnish the back.
 2. Two thin M3 nuts from below. Slide the front edge under the three lips, then two M3x6.
-3. Mark the plugs: male MR30 INPUT, female XT30 SADDLE. The thin pair keeps its two contacts, without housing.
+3. Mark the plugs: male MR30 INPUT, female XT30 SADDLE, small one MOUNT (2 contacts). Crimp the four contacts of BUTTON but leave their housing off: it does not pass between the motors. Two ties on the six thin wires.
 
 *Screws: 2 × M3x6 button head: 0.1 N·m, two fingers, dry.*
 
 *Tools: soldering iron, hex 2, multimeter.*
 
-**Check:** Without fuses, 13 V limited to 0.5 A on INPUT: 13 V on the feed side of both fuse holders. Supply reversed: no current.
+**Check:** The [first power test](boards/power/README.md#first-power) of the board, 13 V limited to 0.5 A. Supply reversed: no current.
 
 > [!WARNING]
-> F1 and F2 stay out until step 28.
+> F1 and F2 stay out until step 28, except F2 for the test of step 15.
 
 ### 12. Rear plate: vent, antenna and push button
 
@@ -337,13 +337,13 @@
 | **6** | Antenna cable SMA to U.FL | C16 | 1 |
 | **7** | Lead of C16, already on it |  | 1 |
 | **8** | Push button E-Switch PVA6L |  | 1 |
-| **9** | Wires of the push button |  | 1 |
+| **9** | Wires of the push button (4 wires, in-line plug) |  | 1 |
 
 The vent lets air pass, not water. Without it, warm air would push past the seals.
 
 1. Screw the vent in by hand with its seal.
 2. Antenna socket from inside. Outside: O-ring in its cone, flat washer, nut. Then the antenna, pointing up.
-3. Push button from outside, nut inside. Its three wires are already soldered and end in the black plug.
+3. Push button from outside, nut inside. Its four wires are already soldered and end in the plug BUTTON.
 
 *Screws: 1 × nut of the push button: 0.8 N·m at most.*
 
@@ -351,9 +351,9 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 
 **Check:** Button pressed: its two contact lugs beep.
 
-### 13. Rear plate: Wi-Fi module and main board
+### 13. Rear plate: ERB board, modules and Wi-Fi
 
-<img src="build/13.jpg" width="760" alt="Step 13: Rear plate: Wi-Fi module and main board">
+<img src="build/13.jpg" width="760" alt="Step 13: Rear plate: ERB board, modules and Wi-Fi">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -361,27 +361,34 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | **2** | Wi-Fi module LilyGO T-01 C3 |  | 1 |
 | **3** | Wi-Fi clamp | SB-29 | 1 |
 | **4** | Screw M3x8 button head |  | 2 |
-| **5** | Ribbon of the Wi-Fi module (6 wires) |  | 1 |
-| **6** | Main board PCB01 without the Wi-Fi module |  | 1 |
-| **7** | Spacer M3x11 | C23 | 2 |
-| **8** | Button head screw M3x6 | S17 | 1 |
-| **9** | Cable of the RA motor (4 wires, in-line plug) |  | 1 |
-| **10** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
-| **11** | Cable of the brake (2 yellow wires, in-line plug) |  | 1 |
+| **5** | Boost converter MT3608 |  | 1 |
+| **6** | MOSFET module D4184 |  | 1 |
+| **7** | FRAM memory board |  | 1 |
+| **8** | ERB V2.0 board |  | 1 |
+| **9** | Button head screw M3x6 | S17 | 3 |
+| **10** | ERB strip on J8 |  | 1 |
+| **11** | ERB strips on the GPIO pins |  | 1 |
+| **12** | Wires between the ERB and its modules: 12 V, 24 V, order of the brake, FRAM, Wi-Fi |  | 5 |
+| **13** | Half cables with their plugs: 12 V, USB and base, RA motor, DEC motor, brake |  | 5 |
 
-1. Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.
-2. Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.
-3. Board on its posts: two spacers at the top. Press the Teensy down: the M3x6 below holds it and the board. Ribbon under the edge of the board, then into H2.
+1. On the table, [prepare the modules](boards/erb/README.md#prepare-the-modules): 24.0 V on the MT3608, each program loaded, cap JP2 off. Solder the 12 V wires under the green socket of the ERB. Do the [tests without power](boards/erb/README.md#tests-without-power).
+2. Wi-Fi module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.
+3. Clean the metal with alcohol. Foam tape under the three small modules: MT3608 at the bottom, D4184 above it, FRAM at the top, its row of holes toward the ERB.
+4. ERB on its three posts, USB end down: three M3x6.
+5. Push the two blocks of strips on, then the plugs: RA in `GEAR`, DEC in `SELECTOR`, the order of the brake in `SERVO`. The brake wires go into `OUT` of the D4184. One adhesive tie base inside the plate, near the corner beside `ENDSTOP`, for the 12 V and USB wires.
 
-*Screws: 2 × M3x8 button head: by hand, gently, dry; 2 × spacer C23, M3x11: by hand, dry; 1 × M3x6 button head: 0.5 N·m, dry.*
+*Screws: 2 × M3x8 button head: by hand, gently, dry; 3 × M3x6 button head, ERB: by hand, dry.*
 
-*Tools: hex 2, spanner 5.5, small flat screwdriver.*
+*Tools: hex 2, small flat screwdriver.*
 
-**Check:** Insulating film lies between the board and the metal. The rocker switch PS1 is on ON: it stays there.
+**Check:** Nothing metallic touches the back of the ERB: 5 mm of air behind it. The two 5 V contacts (the last one of `J8`, the `+` of `SERVO`) have no wire.
 
-### 14. Top plate: handle and GPS
+> [!WARNING]
+> A home sensor never goes into `SERVO`: 5 V would destroy it.
 
-<img src="build/14.jpg" width="760" alt="Step 14: Top plate: handle and GPS">
+### 14. Top plate: handle and window
+
+<img src="build/14.jpg" width="760" alt="Step 14: Top plate: handle and window">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -389,47 +396,39 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 | **2** | Handle 96 |  | 1 |
 | **3** | Sealing washer M4 |  | 2 |
 | **4** | Low head screw M4x10 |  | 2 |
-| **5** | GPS antenna | C17 | 1 |
-| **6** | Lead of C17, already on it |  | 1 |
-| **7** | GPS antenna bracket | B03 | 1 |
-| **8** | Button head screw M3x6, bracket B03 | S17 | 1 |
-| **9** | Insulating sheet |  | 1 |
-| **10** | O-ring 38 x 2 |  | 1 |
-| **11** | GPS window | SB-09 | 1 |
-| **12** | Washer M3 | S02 | 4 |
-| **13** | Button head screw M3x10 | S11 | 4 |
+| **5** | Insulating sheet |  | 1 |
+| **6** | O-ring 38 x 2 |  | 1 |
+| **7** | Window (named GPS window in the 3D file) | SB-09 | 1 |
+| **8** | Washer M3 | S02 | 4 |
+| **9** | Button head screw M3x10 | S11 | 4 |
 
 1. Handle: two M4x10 from inside, the screws of the ring, a sealing washer under each head.
-2. GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x6 only, no washer; the rear one waits for the link board. Try the screw by hand first: if it stops early, before its head holds the bracket, add one washer S02.
-3. O-ring in its groove, window on top: four M3x10 with washers, crosswise, until the window touches.
-4. Tape the insulating sheet under the bracket.
+2. O-ring in its groove, window on top: four M3x10 with washers, crosswise, until the window touches. It only closes the opening: this mount has no GPS.
+3. Tape the insulating sheet under the plate, above the place of the power board.
 
-*Screws: 2 × M4x10, low head: 1.5 N·m, dry; 1 × M3x6 button head, bracket B03, front: 0.25 N·m, dry; 4 × M3x10 with washer, window: 0.25 N·m, dry.*
+*Screws: 2 × M4x10, low head: 1.5 N·m, dry; 4 × M3x10 with washer, window: 0.25 N·m, dry.*
 
 *Tools: hex 2, Torx T20.*
 
-### 15. Join both plates, fit the link board, first test
+### 15. Join both plates, first test of the electronics
 
-<img src="build/15.jpg" width="760" alt="Step 15: Join both plates, fit the link board, first test">
+<img src="build/15.jpg" width="760" alt="Step 15: Join both plates, first test of the electronics">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **+** | Top plate (already assembled) | | 1 |
 | **1** | Low head screw M4x10 |  | 3 |
-| **2** | Link board |  | 1 |
-| **3** | Button head screw M3x6 | S17 | 2 |
-| **4** | Button head screw M3x6, bracket B03 | S17 | 1 |
 
 1. Film of non-setting sealant in the joint. Three M4x10, finger tight.
-2. GPS plug on JP1, lead downwards.
-3. Link board finished and [tested](boards/linkboard/README.md#test). Bring it up from below, then press it on level, down to its spacers. Two M3x6, then the rear M3x6 of bracket B03, no washer, tried by hand as in step 14. Black plug in J6.
-4. Test: 12 V limited to 0.5 A on J7, contact 2 = +. Button pressed: its lamp lights.
+2. Lay the power board beside the plates on something that does not conduct. Join the plug MOUNT. Join the contacts `contact` and `ground` of the button wires with a crocodile clip: it is the same as a pressed button. The two others touch nothing. F2 in. Brake, motors and sensors stay unplugged.
+3. 13 V limited to 0.5 A on INPUT: the green light of the ERB flashes after 8 seconds (40 the very first time).
+4. Supply off, computer on the USB-C socket of the ERB, supply on: `:GVP#` gives `On-Step#`, and neither `:GXU1#` nor `:GXU2#` shows `GF`.
 
-*Screws: 3 × M4x10, low head: finger tight for now, sealant; 2 × M3x6 button head: by hand, dry; 1 × M3x6 button head, bracket B03, rear: 0.25 N·m, dry.*
+*Screws: 3 × M4x10, low head: finger tight for now, sealant.*
 
 *Tools: hex 2, Torx T20, bench supply, multimeter.*
 
-**Check:** 5 V between contacts 1 and 2 of J8, and of J9. 3.0 to 3.4 V between contact 2 of J5 and the ground (contact 1 of J8). Outside 3.0 to 3.4 V: do not plug the Polar Base in. Then unplug the supply.
+**Check:** With the multimeter: 24 V at the output of the MT3608, 3.2 to 3.4 V between the outer row of pins and the middle one. Phone: the network of the mount appears. Then unplug the supply and take F2 out.
 
 > [!WARNING]
 > Never a motor plugged or unplugged with the power on.
@@ -474,7 +473,7 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 
 *Tools: Torx T20, torque screwdriver, caliper 200 mm.*
 
-**Check:** All plugs hang free through the two openings: RA motor, DEC motor and sensor on the side -Y, brake on the side +Y.
+**Check:** All plugs hang free through the two openings: RA and DEC motors on the side -Y; MOUNT, BUTTON, USB, brake and DEC sensor on the side +Y.
 
 > [!WARNING]
 > The upper front screws must be tight before step 21: the saddle hides them.
@@ -515,7 +514,7 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **3** | GX12-4 socket |  | 1 |
 | **4** | Wires of the flange |  | 1 |
 | **5** | 12 V wires, RA tube to the plug INPUT |  | 1 |
-| **6** | Data wires of the base, RA tube to J5 |  | 1 |
+| **6** | Data wires of the base, RA tube to the plug USB and BASE |  | 1 |
 | **7** | Inlet housing | SB-13 | 1 |
 | **8** | Washer M3 | S02 | 6 |
 | **9** | Button head screw M3x6 | S17 | 3 |
@@ -601,7 +600,7 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **7** | USB cable, board of the saddle to the DEC tube |  | 1 |
 | **8** | DEC cable tube | SB-18 | 1 |
 | **9** | 12 V wires of the saddle, DEC tube to the plug SADDLE |  | 1 |
-| **10** | USB cable, DEC tube to J4 |  | 1 |
+| **10** | USB cable, DEC tube to the plug USB and BASE |  | 1 |
 
 1. Both boards are soldered to their cables. 12 V board under the shelf, USB board on top: two M2x10, no washer.
 2. Tie the USB cable alone under the shelf. The two 12 V wires make a loose loop below it.
@@ -611,7 +610,7 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 
 *Tools: soldering iron, spanner 4, hex 1.5, multimeter.*
 
-**Check:** No beep between +12 V, +5 V, D+, D- and the ground, in any combination. Solder bridge JP1 of the USB board stays open.
+**Check:** No beep between +12 V, D+, D- and the ground, in any combination. Solder bridge JP1 of the USB board stays open. The red 5 V wire of the USB cable is cut and insulated at both ends.
 
 ### 23. Drawer and tube into the saddle
 
@@ -669,11 +668,11 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **3** | Optical sensor, RA |  | 1 |
 | **4** | JST connector, RA |  | 1 |
 | **5** | Screw M2x5 |  | 2 |
-| **6** | Lead of the RA home sensor, cut to 120 |  | 1 |
+| **6** | Lead of the RA home sensor, to ENDSTOP |  | 1 |
 | **7** | Clamp bar, RA | HM-05 | 1 |
 | **8** | Socket head screw M2x10 | S04 | 2 |
 
-1. Board on its bracket, gently. Lead plugged in, marked RA, under the DEC motor to the door -Y.
+1. Board on its bracket, gently. Lead cut to 60 mm, with its plug of 3 contacts, marked RA SENSOR. It stays on the side of the door +Y.
 2. By the door +Y, slide the bracket in, 3 mm beside the brake spacer nearest the saddle, then sideways onto it.
 3. Bar HM-05 on the other side, two M2x10.
 4. Set both sensors with the gauges HM-06, tighten. Turn both axes back home.
@@ -686,18 +685,18 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 
 ## F. Plug, test, seal
 
-### 26. Door -Y: motors, sensors, then the fuse board
+### 26. Door -Y: motors, then the power board
 
-<img src="build/26.jpg" width="760" alt="Step 26: Door -Y: motors, sensors, then the fuse board">
+<img src="build/26.jpg" width="760" alt="Step 26: Door -Y: motors, then the power board">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **+** | Fuse board (already assembled) | | 1 |
+| **+** | Power board (already assembled) | | 1 |
 | **1** | Washer M3 | S02 | 2 |
 | **2** | Button head screw M3x10 | S11 | 2 |
 
-1. Join the plugs of the DEC motor, then of the RA motor. Sensors: DEC in J9, RA in J8.
-2. Lay the leads flat on the RA motor. Thin pair of the fuse board between the motors, to the door +Y.
+1. Join the plugs of the DEC motor, then of the RA motor. Lay their leads flat on the RA motor.
+2. First pass the six thin wires of the power board between the motors, to the door +Y: the plug MOUNT, then the four bare contacts of BUTTON, held together with a bit of tape.
 3. Cradle in, lift it, two M3x10 with washers.
 4. SADDLE first, then INPUT: tighten the two long ties on them.
 
@@ -707,26 +706,29 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 
 **Check:** With a lamp: no wire crosses another between the cradle and the motor. Only 1.5 mm is free while the cradle goes in.
 
-### 27. Door +Y: 12 V, brake, base and USB
+### 27. Door +Y: sensors, 12 V, button, brake, USB and base
 
-<img src="build/27.jpg" width="760" alt="Step 27: Door +Y: 12 V, brake, base and USB">
+<img src="build/27.jpg" width="760" alt="Step 27: Door +Y: sensors, 12 V, button, brake, USB and base">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
-| **1** | 12 V wires, fuse F2 to J7 of the link board |  | 1 |
-| **2** | Data wires of the base, RA tube to J5 |  | 1 |
-| **3** | USB cable, DEC tube to J4 |  | 1 |
+| **1** | 12 V wires, power board to the board ERB (22 AWG, in-line plug) |  | 1 |
+| **2** | Wires of the push button (4 wires, in-line plug) |  | 1 |
+| **3** | Cable of the brake (2 yellow wires, in-line plug) |  | 1 |
+| **4** | USB cable, DEC tube to the plug USB and BASE |  | 1 |
+| **5** | USB and base, plug to the board ERB (5 wires) |  | 1 |
 
-1. Both axes at home. Red housing on the thin pair, contact 1 = black, 2 = red: into J7.
-2. Cut the two data wires, white plug: into J5. Join the plug of the brake.
-3. Lay the USB cable without pulling, mark it, cut it. Strip 16 mm, crimp its five contacts: into J4. One small tie beside it.
+1. Both axes at home. With pliers, push the sensors in: RA in `ENDSTOP`, DEC in `SENSOR`, **never in `SERVO`.** One tie on these two leads only.
+2. Push the four contacts of BUTTON into their housing, in [their order](wiring.md#contacts), until they click. Join BUTTON, MOUNT and BRAKE: each has another number of contacts.
+3. Lay the USB cable without pulling, mark it, cut it. Strip 20 mm. Crimp five contacts: ground, D+, D- of the USB, then the two data wires of the base, cut to length.
+4. Push them into the housing USB, in the order below, then join the plug. One small tie beside it, round the USB cable and the two data wires.
 
-*Tools: crimping tool for JST, multimeter, tie 2.5 x 100.*
+*Tools: crimping tool for JST, multimeter, pliers, tie 2.5 x 100.*
 
-**Check:** J4: 1 = red, 2 = white, 3 = green, 4 = black, 5 = shield, which never touches the black wire. J5: 1 = white (contact 3 of the round socket), 2 = blue (contact 4).
+**Check:** 1 = black, 2 = green (D+), 3 = white (D-), 4 = white of the base (contact 3 of the round socket), 5 = blue of the base (contact 4). Red wire and shield are cut and insulated.
 
 > [!WARNING]
-> Check + and - on the red plug with the multimeter before you push it in.
+> Check with the multimeter: no beep between contact 1 of the round socket (+12 V) and any of the five contacts.
 
 ### 28. Turn by hand, then first power-up
 
@@ -736,14 +738,14 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 |---|---|---|---|
 | **1** | XT60 plug of the cable |  | 1 |
 | **2** | Supply cable 12 V, first 13 cm |  | 1 |
-| **3** | Fuse F2, 5 A (mount) |  | 1 |
-| **4** | Fuse F1, 10 A (saddle) |  | 1 |
+| **3** | Fuse F2, MINI 3 A (mount) |  | 1 |
+| **4** | Fuse F1, MINI 10 A (saddle) |  | 1 |
 
 1. Supply unplugged. Turn each axis by its **large pulley**: RA 29 turns each side of home, DEC 25, never more. RA resists: its brake slips, that is normal. No wire touches a belt or flag. Then both back home.
 2. First the [tests with the multimeter](wiring.md#tests-with-the-multimeter). Then, fuses out, 13 V limited to 0.5 A on the XT60: less than 5 mA. Unplug before you fit each fuse.
-3. F2 (5 A), button: the board starts. Load its [program](../firmware/README.md) now, USB cable in the saddle. F1 (10 A): check + and - at the sockets of the saddle.
-4. Limit at 5 A. [Web page](../firmware/README.md#the-web-page): send the date, time and place, press **Home (Reset)**, start tracking. Before that, nothing moves.
-5. Move each axis slowly, one after the other. Right direction? [How to see it](../firmware/settings.md#home-position-and-direction-of-the-axes). Wrong way: `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) on `ON`, then load the program again. Do it before the first **Find Home**.
+3. F2 (3 A), button: the mount starts, 8 seconds. F1 (10 A): check + and - at the sockets of the saddle. Computer on the USB of the saddle: two serial ports appear.
+4. Limit at 3 A. [Web page](../firmware/README.md#the-web-page): send the date, time and place, press **Home (Reset)**, start tracking. Before that, nothing moves.
+5. Move each axis slowly, one after the other. Right direction? [How to see it](../firmware/settings.md#home-position-and-direction-of-the-axes). Wrong way: **Home (Reset)**, then **Settings > Direction of the motors** on the page. Do it before the first **Find Home**.
 6. Turn each axis by about 20° on each side of home, and [send](../firmware/settings.md#send-a-command) `:hD#` each time.
 
 *Tools: bench supply, multimeter.*

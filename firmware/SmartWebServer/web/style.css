@@ -141,6 +141,13 @@ dialog form { display: grid; gap: 14px; }
 .pad input { width: min(100%, 300px); }
 .pad.compact .cross { width: 230px; }
 
+/* ---- the Polar Base: one press, one step */
+.base-text { font-size: 1.08rem; font-weight: 600; }
+.arrows { display: grid; grid-template-columns: repeat(3, minmax(0, 104px)); grid-auto-rows: 66px; gap: 8px; justify-content: center; }
+.arrows button { display: grid; place-items: center; align-content: center; gap: 0; padding: 0; font-weight: 650; }
+.arrows .up { grid-area: 1/2; } .arrows .left { grid-area: 2/1; } .arrows .base-stop { grid-area: 2/2; } .arrows .right { grid-area: 2/3; } .arrows .down { grid-area: 3/2; }
+.arrows .base-stop { background: var(--stop); border-color: var(--stop); color: var(--on-stop); font-weight: 800; }
+
 /* ---- map */
 .map { grid-area: main; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--map-sky); }
 .map canvas { width: 100%; height: 100%; display: block; touch-action: none; outline-offset: -2px; }

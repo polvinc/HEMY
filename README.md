@@ -21,7 +21,7 @@
 
 - **It follows the sky all night.** For long exposures, a small guide camera corrects the tracking ([settings](firmware/guiding.md)). Two harmonic reducers, the small and strong gears of industrial robots, keep it small. Most telescopes need no counterweight.
 - **One cable at the bottom.** 12 V and USB-C come out beside the telescope: nothing hangs, nothing winds up.
-- **It aims itself at the pole.** Its [motorised base](polar-base/README.md) tilts and turns the mount for you (its program is in progress).
+- **It aims itself at the pole.** Its [motorised base](polar-base/README.md) tilts and turns the mount for you (simulated, not yet tried on a real one).
 - **It finds its start position alone** when you switch it on.
 - **You control it from your phone,** by a [web page](firmware/README.md) that needs no Internet, or from your computer with KStars, N.I.N.A. and other astronomy programs.
 - **A closed metal case,** with a seal at every opening, about 1.5 times stiffer than v2.0 (calculated).
@@ -42,7 +42,7 @@ Before a night of photos, the mount must point exactly at the celestial pole. By
 
 | | You do | You need |
 |---|---|---|
-| 1 | **[Buy](hemy-v2.1/buy.md)** | five shops and one DIY shop. About 1430 EUR for the mount, about 420 EUR more for the Polar Base with its motors, before shipping and tax (December 2026). Less for two or five at once. One list for each shop; the files for the metal, the prints and the boards are ready to send |
+| 1 | **[Buy](hemy-v2.1/buy.md)** | five shops and one DIY shop. About 1220 EUR for the mount, about 420 EUR more for the Polar Base with its motors, before shipping and tax (December 2026). Less for two or five at once. One list for each shop; the files for the metal, the prints and the boards are ready to send |
 | 2 | **[Build](hemy-v2.1/build.md)** | hex keys, a soldering iron, a multimeter. One 3D picture for each step |
 | 3 | **[Load the program](firmware/README.md)** | a computer, a USB cable, and a small adapter for the Wi-Fi module, to program **before** you fit it |
 | 4 | **[Test, then observe](hemy-v2.1/use.md)** | a luggage scale for the brake, then a clear night |

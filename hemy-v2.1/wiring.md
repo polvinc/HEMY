@@ -4,11 +4,11 @@
 
 Solder on the bench. In the mount, you only push plugs together: the [build guide](build.md) says when.
 
-<img src="pictures/wiring.svg" width="900" alt="All the cables of the mount: supply, foot, fuse board, link board, main board, motors, sensors, antennas and saddle">
+<img src="pictures/wiring.svg" width="900" alt="All the cables of the mount: supply, foot, power board, ERB board, modules, motors, sensors and saddle">
 
 > [!CAUTION]
 > - **12 V only, from 11 to 15 V. Check + and − with a multimeter before the first plug.** The saddle gives the voltage of your supply to your camera. A full LiPo pack of four cells gives 16.8 V: too much.
-> - **A reversed supply can destroy the Polar Base.** The fuse board protects only the mount and the saddle.
+> - **A reversed supply can destroy the Polar Base.** The power board protects only the mount and the saddle.
 > - **Unplug the supply before you open a door.** The push button does not cut the saddle, nor the Polar Base. A motor plugged or unplugged with the power on can destroy its driver.
 
 ## Fuses
@@ -17,9 +17,9 @@ Blade fuses, type MINI. **Never a larger one.** If one blows twice, look for the
 
 | Fuse | Value | Where | Protects |
 |---|---|---|---|
-| **F0** | **15 A** | supply cable, less than 20 cm from the + of the battery. **Compulsory** | the cable, and the wires up to the fuse board |
-| **F1** | **10 A** | fuse board, behind the door on the side of the sockets | the saddle, 7.5 A at most in use |
-| **F2** | **5 A** | beside F1 | the mount |
+| **F0** | **15 A** | supply cable, less than 20 cm from the + of the battery. **Compulsory** | the cable, and the wires up to the power board |
+| **F1** | **10 A** | [power board](boards/power/README.md), behind the door on the side of the sockets | the saddle, 7.5 A at most in use |
+| **F2** | **3 A** | beside F1 | the mount |
 | Base | **3 A** | housing under the mount, from outside | the Polar Base |
 
 Each jack of the saddle also has its own 5 A fuse, soldered on the board.
@@ -33,29 +33,34 @@ Copper wire only, never copper-clad aluminium. For the 12 V, red is + and black 
 | Cable | From | To | Wire | Length, mm | Plugs |
 |---|---|---|---|---|---|
 | Supply | battery | foot of the mount | 14 AWG | **1500 at most** | XT60, female on the cable |
-| INPUT | XT60 of the foot | fuse board `IN`, through the RA axis | 16 AWG | 170 + 45 | MR30, female on the side of the foot |
-| SADDLE | fuse board `SADDLE` | 12 V board of the saddle, through the DEC axis | 16 AWG | 45 + 150 | XT30, female on the side of the fuse board |
-| Mount | fuse board `IN1` | link board J7 | 22 AWG | 140 | XH 2, red |
-| USB | USB board of the saddle | link board J4, through the DEC axis | shielded USB 2.0, 3.5 mm thick at most | 175 + the bare wires | PA 5 |
+| INPUT | XT60 of the foot | power board `IN`, through the RA axis | 16 AWG | 170 + 45 | MR30, female on the side of the foot |
+| SADDLE | power board `SADDLE` | 12 V board of the saddle, through the DEC axis | 16 AWG | 45 + 150 | XT30, female on the side of the power board |
+| Mount | power board `MOUNT` | ERB, contacts 1 and 2 under the green socket | 22 AWG, thin insulation | 115 + 92 | PA 2 power board side, PAL 2 ERB side |
+| Push button | power board `BUTTON` | rear plate | 26 AWG, 4 wires | 120 + 40 | PA 4 power board side, PAL 4 button side |
+| USB | USB board of the saddle | ERB `J8`, through the DEC axis | shielded USB 2.0, 3.5 mm thick at most, then 26 AWG | 180 + 106 | PA 5 cable side, PAL 5 ERB side, then 4 contacts of 2.54 mm |
+| Base, data | GX12 socket, 3 and 4 | ERB pins 4 and 5, through the RA axis | 26 AWG, white and blue | 200 + 125 | the same plug as the USB, contacts 4 and 5 |
 | Base, 12 V | XT60 of the foot, 3 A fuse | GX12 socket, 1 and 2 | 16 AWG up to the fuse, then 22 | 10 to 30 | GX12-4, male pins |
-| Base, data | GX12 socket, 3 and 4 | link board J5, through the RA axis | 26 AWG, white and blue | 240 | PA 2 |
-| RA motor | motor | main board `MOT1` | its 4 wires | 65 + 35 | PAL 4 motor side, PA 4 board side |
-| DEC motor | motor | main board `MOT2` | its 4 wires | 50 + 38 | PA 4 motor side, PAL 4 board side |
-| Brake | brake | brake driver `P3` | its 2 wires | 60 + 77 | PAL 2 brake side, PA 2 board side |
-| RA sensor | sensor | link board J8 | ready-made lead | **120** | SH 4, ZH 3 |
-| DEC sensor | sensor | link board J9 | ready-made lead | **120** | SH 4, PH 4 |
-| Push button | rear plate | link board J6 | 26 AWG, 3 wires | 45 | XH 3, black |
-| Wi-Fi module | module | main board `H2` | 28 AWG, 6 wires | **100** | 2 × 4 pins, 2.54 mm |
+| RA motor | motor | ERB `GEAR MOTOR` | its 4 wires | 65 + 53 | PAL 4 motor side, PA 4 ERB side, then XH 4 |
+| DEC motor | motor | ERB `SELECTOR MOTOR` | its 4 wires | 50 + 47 | PA 4 motor side, PAL 4 ERB side, then XH 4 |
+| Brake | brake | D4184 module, `OUT` | its 2 wires, then 26 AWG | 60 + 95 | PAL 3 brake side, PA 3 module side, the middle stays empty |
+| RA sensor | sensor | ERB `ENDSTOP` | ready-made lead, cut | 50 | SH 4, XH 3 |
+| DEC sensor | sensor | ERB `SENSOR` | ready-made lead, cut | 65 | SH 4, XH 3 |
+| 24 V of the brake | the same two points under the green socket | MT3608 `IN` | 24 AWG | 53 | soldered |
+| | MT3608 `OUT` | D4184 `IN` | 24 AWG | 20 | soldered, screws |
+| Order of the brake | ERB `SERVO` | D4184 `TRIG` and `GND` | 26 AWG, 2 wires | 50 | XH 3, the + stays empty |
+| Memory | FRAM module | ERB, pins | 28 AWG, 4 wires | 33 to 43 | strips of 2.54 mm |
+| Wi-Fi module | module | ERB, pins | 28 AWG, 4 wires | 40 to 55 | strips of 2.54 mm |
 | Wi-Fi antenna | rear plate | Wi-Fi module | thin coaxial | **100** | SMA, U.FL |
-| GPS antenna | top plate | main board `JP1` | its own lead | **100** | U.FL |
 
 - Supply cable with the wire of the list: 1 m without a joint (one set is enough), or 1.5 m with one soldered and insulated joint in each wire.
-- The motors and the brake have a plug in the middle of their cable. The lead on the board side ends in a screw terminal, with ferrules (small metal sleeves).
+- The motors and the brake have a plug in the middle of their cable, so that the rear plate comes off without a soldering iron.
 - The two motors have opposite plugs: you cannot swap them.
-- The two sensors have the same small plug: **mark the leads RA and DEC.**
+- **Push button:** the housing on the side of the power board does not pass between the motors. Pass its four contacts bare, then push them into the housing at the open door. To take the power board out, free these four contacts again.
+- `GEAR MOTOR` and `SELECTOR MOTOR` are the same on the board, `ENDSTOP`, `SENSOR` and `SERVO` too: **mark the plugs RA MOTOR, DEC MOTOR, RA SENSOR, DEC SENSOR, BRAKE.** A sensor in `SERVO` dies.
+- The 1 kΩ resistors of the data wires sit in the wires themselves, 7 cm after the plug, each under a piece of heat-shrink tube.
 - The cable from the mount to the Polar Base is on [its page](../polar-base/build.md): 4 wires, 5 mm thick at most, 0.44 m long.
 
-Most plugs go to the [link board](boards/linkboard/README.md). References: [connectors-v2.1.csv](boards/linkboard/connectors-v2.1.csv).
+What goes where on the small boards, and how to prepare them: [electronics of HEMY v2.1](boards/erb/README.md). References of the plugs: [connectors-v2.1.csv](boards/erb/connectors-v2.1.csv).
 
 ## Contacts
 
@@ -72,19 +77,17 @@ The others, by number of the contact:
 | | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | **GX12-4,** round plug of the Polar Base | **+ 12 V** | ground | data to the base (white) | data from the base (blue) | |
-| **J4,** USB | + 5 V | D− | D+ | ground | shield |
-| **J5,** Polar Base | to the base | from the base | | | |
-| **J6,** button | ground, lamp − | lamp + | contact | | |
-| **J7,** 12 V | ground | **+ 12 V** | | | |
-| **J8,** RA sensor | ground | + 5 V | signal | | |
-| **J9,** DEC sensor | ground | + 5 V | empty | signal | |
-| SH plug at the sensors | ground | + 5 V | empty | signal | |
-| `MOT1`, `MOT2` | blue | red | black | green | |
-| `P3`, brake | yellow | yellow | | | |
+| **USB and BASE,** 5 contacts | ground | D+ | D− | data to the base | data from the base |
+| **Mount,** 2 contacts | **+ 12 V** | ground | | | |
+| **Button,** 4 contacts | contact | ground | lamp + | lamp − | |
+| **Brake,** 3 contacts | yellow | empty | yellow | | |
+| `GEAR MOTOR`, `SELECTOR MOTOR` | black | green | red | blue | |
+| `ENDSTOP`, `SENSOR` | signal | ground | + 3.3 V | | |
+| `SERVO` | order of the brake | ground | **stays empty, 5 V** | | |
+| `J8`, USB | ground | D+ | D− | **stays empty, 5 V** | |
+| SH plug at the sensors | ground | + | empty | signal | |
 
-J4 to J9: contact 1 has the square pad. The brake goes either way round.
-
-`H2`, Wi-Fi: 1 = RX, 2 = 3.3 V, 3 = IO9, 4 = reset, 7 = ground, 8 = TX, each to the same contact of the module. Cut pins 5 and 6.
+The brake goes either way round. The `J8` numbers and the end to start from: [electronics](boards/erb/README.md#connections). In the USB cable, the 5 V wire is cut and insulated at both ends, the shield is soldered to the ground on the side of the saddle only.
 
 ## Tests with the multimeter
 
@@ -98,25 +101,24 @@ Supply unplugged. "Beep" means that the two points are joined.
 | + of the XT60, contact 1 of the GX12 socket | beep. None without the 3 A fuse |
 | Contact 1 of the GX12 socket, contacts 2, 3 and 4 | **no beep** |
 | + of the XT60, then its − and bare metal | no beep |
-| **Fuse board** without F1 and F2: + of `IN`, right contact of F1 | no beep, never 0 Ω |
-| The same on "diode", red lead on `IN` | 0.4 to 0.7 V. Nothing with the leads swapped |
+| **Power board:** its own [tests](boards/power/README.md) | |
 | **Saddle:** + of the XT30, + of the three outlets. The same with − | beep |
-| + of the XT30, each contact of the plug J4 | **no beep:** 12 V would enter the USB |
-| − of the XT30, contact 4 of the plug J4 | no beep |
-| **Mount complete,** F1 and F2 in: each fuse, then − of the XT60 and bare metal | no lasting beep. From the XT60 alone, a short circuit after the fuse board does not show |
+| + of the XT30, each wire of the USB cable | **no beep:** 12 V would enter the USB |
+| − of the XT30, ground of the USB cable | no beep |
+| **ERB and modules:** their own [tests](boards/erb/README.md#tests-without-power) | |
+| **Mount complete,** F1 and F2 in: each fuse, then − of the XT60 and bare metal | no lasting beep. From the XT60 alone, a short circuit after the power board does not show |
 | **Mount complete:** − of the XT60 and bare metal of the body (touch a thread: anodising does not conduct) | write down: beep or no beep |
-
-"Right" = parts of the board toward you, its six pads on the left.
 
 **First power-up,** without a telescope, on an adjustable bench supply, bought or borrowed: 13 V, limited to 0.5 A. Not on a battery: it does not limit the current. Unplug it before you touch a fuse:
 
-1. F1 and F2 out: 13 V on the right contact of both fuse holders, less than 5 mA.
-2. F2 in, button pressed: the button lights and the board starts.
+1. F1 and F2 out: 13 V on the supply side of both fuse holders, less than 5 mA.
+2. F2 in, button pressed: the button lights and the board starts. The very first start takes 40 seconds.
 3. F1 in: 13 V at the three outlets of the saddle, with the right polarity.
 4. Polar Base unplugged: 3.0 to 3.4 V between contacts 4 and 2 of the GX12 socket. If not, do not plug the base in.
-5. Limit at 5 A: date, time and place, **Home (Reset)**, start tracking, then move each motor.
+5. Limit at 3 A: date, time and place, **Home (Reset)**, start tracking, then move each motor.
 
 ## Good to know
 
-- **One USB at a time.** To use the socket of the main board, open a door and unplug J4 first.
-- **The switch `PS1` of the main board stays on ON for good.**
+- **One USB at a time.** The USB-C socket of the ERB and the one of the saddle are the same line: never two computers at once.
+- **Jumper JP2 of the ERB stays off for good,** and the 5 V wire of the USB cable stays cut.
+- **A new program needs no open door:** [how](../firmware/README.md#hemy-v21).

@@ -1,0 +1,10 @@
+* 6. Short circuit on SADDLE while everything runs
+.include models.lib
+.include board.inc
+.include bench.inc
+Vbat bat 0 pwl(0 0 5u {VB})
+Vpr press 0 1
+Vm shm 0 0
+Vs shs 0 pwl(0 0 150m 0 150.0005m 1)
+.tran 1u 200m 0 2u uic
+.end

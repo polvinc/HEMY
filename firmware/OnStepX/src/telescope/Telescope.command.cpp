@@ -109,6 +109,28 @@ bool Telescope::command(char reply[], char command[], char parameter[], bool *su
     *numericReply = false;
   } else 
 
+  #if HEMY_ERB == ON
+    // HEMY :XR#        Direction of the motors of RA and DEC: 0 as Config.h says, 1 the other way
+    //                  Returns: n,n#
+    //      :XR[1|2],[0|1]#  Changes it for good, without a new program. The motors must be off: Home (Reset) does that
+    //                  Returns: 0 on failure, 1 on success
+    if (command[0] == 'X' && command[1] == 'R') {
+      if (parameter[0] == 0) {
+        sprintf(reply, "%d,%d", hemyReversed(1) ? 1 : 0, hemyReversed(2) ? 1 : 0);
+        *numericReply = false;
+      } else
+      if ((parameter[0] == '1' || parameter[0] == '2') && parameter[1] == ',' && (parameter[2] == '0' || parameter[2] == '1') && parameter[3] == 0) {
+        if (axis1.isEnabled() || axis2.isEnabled()) *commandError = CE_0; else {
+          uint8_t axis = parameter[0] - '0', bits = (hemyReversed(1) ? 1 : 0) | (hemyReversed(2) ? 2 : 0);
+          bool other = parameter[2] == '1';
+          if (other) bits |= axis; else bits &= ~axis;
+          nv.update(NV_HEMY_DIRECTION, (uint8_t)(HEMY_DIRECTION_MARK | bits));
+          if (axis == 1) axis1.refreshReverse(); else axis2.refreshReverse();
+        }
+      } else *commandError = CE_PARAM_FORM;
+    } else
+  #endif
+
   //  E - Enter special mode
   if (command[0] == 'E') {
     // :EC[s]# Echo string [s] as a debug message
@@ -126,12 +148,32 @@ bool Telescope::command(char reply[], char command[], char parameter[], bool *su
     //            Returns: Nothing
     if (command[1] == 'R' && parameter[0] == 'E' && parameter[1] == 'S' && parameter[2] == 'E' && parameter[3] == 'T' && parameter[4] == 0) {
       #ifdef HAL_RESET
+        #if HEMY_ERB == ON
+          mount.haltAndRelease();
+        #endif
         nv.wait();
         tasks.yield(1000);
         HAL_RESET();
       #endif
       *numericReply = false;
     } else
+
+    #if HEMY_ERB == ON
+      // HEMY :EUPDATE#  New firmware without opening the mount: motors off, brake closed, then the board shows up as a USB drive
+      //            named RPI-RP2, for the file .uf2. Nothing copied? Switch the 12 V off and on
+      //            Returns: Nothing
+      if (command[1] == 'U' && strcmp(parameter, "PDATE") == 0) {
+        mount.haltAndRelease();
+        nv.wait();
+        tasks.yield(1000);
+        #ifdef ARDUINO_ARCH_RP2040
+          rp2040.rebootToBootloader();
+        #else
+          HAL_RESET();
+        #endif
+        *numericReply = false;
+      } else
+    #endif
 
     // :ENVRESET# Wipe flash
     if (command[1] == 'N' && parameter[0] == 'V' && parameter[1] == 'R' && parameter[2] == 'E' && parameter[3] == 'S' && parameter[4] == 'E' && parameter[5] == 'T' && parameter[6] == 0) {

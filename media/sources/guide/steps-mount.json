@@ -40,7 +40,7 @@
  "before": {
   "en": [
    "Read all the steps once, then prepare every wire and every board: nothing is soldered inside the mount.",
-   "Solder the sockets of the main board, with the small 2 x 4 one of 1.27 mm on H1: the link board plugs into H1, U13 and IN1. Fit its small boards and their heat sinks before step 13. Put the firmware in the Wi-Fi module before step 13, in the main board before step 28.",
+   "Solder and test the power board and the ERB with its modules on the table. The program goes into the ERB and into the Wi-Fi module before step 13.",
    "Two nights of waiting: for the sealant after step 17, for the silicone in step 29.",
    "The 12 V supply stays unplugged, except where a test asks for it.",
    "RA is the right ascension axis, DEC the declination axis.",
@@ -49,7 +49,7 @@
   ],
   "fr": [
    "Lisez une fois toutes les étapes, puis préparez tous les fils et toutes les cartes : rien ne se soude dans la monture.",
-   "Soudez les embases de la carte principale, avec la petite 2 x 4 au pas de 1,27 mm sur H1 : la carte de liaison se branche sur H1, U13 et IN1. Montez ses petites cartes et leurs radiateurs avant l’étape 13. Mettez le firmware dans le module Wi-Fi avant l’étape 13, dans la carte principale avant l’étape 28.",
+   "Soudez et essayez sur la table la carte d’alimentation, puis l’ERB avec ses modules. Chargez le programme dans l’ERB et dans le module Wi-Fi avant l’étape 13.",
    "Prévoyez deux nuits d’attente : pour la pâte à joint après l’étape 17, pour le silicone à l’étape 29.",
    "L’alimentation 12 V reste débranchée, sauf quand un essai la demande.",
    "AD est l’ascension droite (RA en anglais, le nom gravé et imprimé), DEC la déclinaison.",
@@ -299,13 +299,13 @@
      "Open the brake: three Phillips screws, very tight. Keep it flat, the springs stay in their holes.",
      "Replace the three captive M2 screws by M2x10. Close the brake.",
      "Heat-shrink sleeve of 15 mm over both wires, right up to the brake. Very little heat.",
-     "Crimp the in-line plug."
+     "Crimp the in-line plug: housing of 3 contacts, the middle one stays empty."
     ],
     "fr": [
      "Ouvrez le frein : trois vis cruciformes, très serrées. Gardez-le à plat, les ressorts restent dans leurs trous.",
      "Remplacez les trois vis M2 prisonnières par des M2x10. Refermez.",
      "Gaine thermo de 15 mm sur les deux fils, jusqu’au frein. Chauffez très peu.",
-     "Sertissez la prise volante."
+     "Sertissez le connecteur en ligne : boîtier de 3 contacts, celui du milieu reste vide."
     ]
    },
    "screws": [
@@ -1218,7 +1218,7 @@
      "apart": 42
     },
     {
-     "name": "Lead of the DEC home sensor, cut to 120",
+     "name": "Lead of the DEC home sensor, to SENSOR",
      "qty": 1,
      "from": [
       0.0,
@@ -1256,12 +1256,12 @@
    "do": {
     "en": [
      "Two M2 nuts in each bar HM-05, held by a touch of neutral silicone round the nut, none in the thread. Centre them with an M2x10. The next day, take the screws out.",
-     "Board on its bracket, gently. Plug in its lead, marked DEC, tape it flat to the arm.",
+     "Board on its bracket, gently. Cut its lead to 75 mm, fit its plug of 3 contacts ([order](wiring.md#contacts)), marked DEC SENSOR. Plug the lead in, tape it flat to the arm.",
      "Bracket from the side away from the motor, onto the spacer beside the round hole. Bar down along the motor, then against it. Two M2x10."
     ],
     "fr": [
      "Deux écrous M2 dans chaque barrette HM-05, tenus par une touche de silicone neutre autour de l’écrou, rien dans le filet. Centrez-les avec une M2x10. Le lendemain, retirez les vis.",
-     "Carte sur son support, tout doucement. Branchez son fil, repéré DEC, à plat sur le bras, sous un ruban.",
+     "Carte sur son support, sans forcer. Coupez son câble à 75 mm, posez son connecteur de 3 contacts ([ordre](wiring.fr.md#les-contacts)), marqué CAPTEUR DEC. Branchez le câble, collez-le à plat sur le bras.",
      "Support par le côté opposé au moteur, sur l’entretoise voisine du trou rond. Barrette le long du moteur, puis contre l’entretoise. Deux M2x10."
     ]
    },
@@ -1290,7 +1290,8 @@
    ],
    "tools": [
     "hex 1.5",
-    "pliers"
+    "pliers",
+    "crimping tool for JST"
    ],
    "check": {
     "en": "The plug of the lead is fully in: later, against the motor, it no longer goes in.",
@@ -1301,10 +1302,10 @@
    "id": 11,
    "chapter": "C",
    "title": {
-    "en": "Fuse board in its cradle",
-    "fr": "Carte des fusibles dans son berceau"
+    "en": "Power board in its cradle",
+    "fr": "Carte d'alimentation dans son berceau"
    },
-   "group": "fuse board",
+   "group": "power board",
    "new": [
     {
      "name": "SB-17 Fuse board cradle",
@@ -1312,7 +1313,7 @@
      "apart": 0
     },
     {
-     "name": "SB Thin nut M3 - fuse board (×2)",
+     "name": "SB Thin nut M3 - power board (×2)",
      "qty": 2,
      "from": [
       0.0,
@@ -1322,7 +1323,7 @@
      "apart": 14
     },
     {
-     "name": "PW Fuse board (F1, F2)",
+     "name": "SB Power board",
      "qty": 1,
      "from": [
       -0.5,
@@ -1332,12 +1333,12 @@
      "apart": 62
     },
     {
-     "name": "SB Screw M3x6 - fuse board (×2)",
+     "name": "SB Screw M3x6 - power board (×2)",
      "qty": 2,
      "apart": 62
     },
     {
-     "name": "Wires of the fuse board",
+     "name": "Wires of the power board",
      "qty": 1,
      "from": [
       -0.5,
@@ -1367,13 +1368,36 @@
      "apart": 62
     },
     {
-     "name": "12 V wires, fuse F2 to J7 of the link board",
+     "name": "12 V wires, power board to the board ERB (22 AWG, in-line plug)",
      "qty": 1,
      "only": [
       0,
-      1,
-      3,
-      4
+      2,
+      5,
+      7,
+      9
+     ],
+     "from": [
+      -0.5,
+      0.0,
+      0.866
+     ],
+     "apart": 62
+    },
+    {
+     "name": "Wires of the push button (4 wires, in-line plug)",
+     "qty": 1,
+     "only": [
+      0,
+      2,
+      4,
+      6,
+      11,
+      13,
+      15,
+      17,
+      18,
+      19
      ],
      "from": [
       -0.5,
@@ -1395,14 +1419,14 @@
    "alone": true,
    "do": {
     "en": [
-     "Solder the board and its three pairs of wires. Cut the tails at the back to 1.7 mm. Varnish the back.",
+     "Solder the board and [test it](boards/power/README.md#solder) before its wires. Then ten wires: `IN`, `SADDLE`, `MOUNT`, and the four of `BUTTON`. File the tails at the back down to 1.7 mm at most: below them, only 0.3 mm is free. Varnish the back.",
      "Two thin M3 nuts from below. Slide the front edge under the three lips, then two M3x6.",
-     "Mark the plugs: male MR30 INPUT, female XT30 SADDLE. The thin pair keeps its two contacts, without housing."
+     "Mark the plugs: male MR30 INPUT, female XT30 SADDLE, small one MOUNT (2 contacts). Crimp the four contacts of BUTTON but leave their housing off: it does not pass between the motors. Two ties on the six thin wires."
     ],
     "fr": [
-     "Soudez la carte et ses trois paires de fils. Coupez les queues à 1,7 mm au dos. Vernissez le dos.",
+     "Soudez la carte et [essayez-la](boards/power/README.md#solder) (en anglais) avant ses fils. Puis dix fils : `IN`, `SADDLE`, `MOUNT` et les quatre de `BUTTON`. Limez les queues au dos à 1,7 mm au plus : dessous, il ne reste que 0,3 mm. Vernissez le dos.",
      "Deux écrous bas M3 par dessous. Glissez le bord avant sous les trois lèvres, puis deux M3x6.",
-     "Repérez les prises : MR30 mâle INPUT, XT30 femelle SADDLE. La paire fine garde ses deux contacts, sans boîtier."
+     "Repérez les connecteurs : MR30 mâle INPUT, XT30 femelle SADDLE, le petit MOUNT (2 contacts). Sertissez les quatre contacts de BUTTON mais laissez leur boîtier de côté : il ne passe pas entre les moteurs. Deux colliers sur les six fils fins."
     ]
    },
    "screws": [
@@ -1422,12 +1446,12 @@
     "multimeter"
    ],
    "check": {
-    "en": "Without fuses, 13 V limited to 0.5 A on INPUT: 13 V on the feed side of both fuse holders. Supply reversed: no current.",
-    "fr": "Sans fusibles, 13 V limités à 0,5 A sur INPUT : 13 V à l’entrée des deux porte-fusibles. Alimentation inversée : aucun courant."
+    "en": "The [first power test](boards/power/README.md#first-power) of the board, 13 V limited to 0.5 A. Supply reversed: no current.",
+    "fr": "Le [premier essai sous tension](boards/power/README.md#first-power) de la carte (en anglais), 13 V limités à 0,5 A. Alimentation inversée : aucun courant."
    },
    "warn": {
-    "en": "F1 and F2 stay out until step 28.",
-    "fr": "F1 et F2 restent dehors jusqu’à l’étape 28."
+    "en": "F1 and F2 stay out until step 28, except F2 for the test of step 15.",
+    "fr": "F1 et F2 restent dehors jusqu’à l’étape 28, sauf F2 pour l’essai de l’étape 15."
    }
   },
   {
@@ -1520,14 +1544,25 @@
      "apart": 48
     },
     {
-     "name": "Wires of the push button",
+     "name": "Wires of the push button (4 wires, in-line plug)",
      "qty": 1,
      "from": [
       -1.0,
       0.0,
       0.0
      ],
-     "apart": 34
+     "apart": 34,
+     "only": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      10,
+      12,
+      14,
+      16
+     ]
     }
    ],
    "from": [
@@ -1544,12 +1579,12 @@
     "en": [
      "Screw the vent in by hand with its seal.",
      "Antenna socket from inside. Outside: O-ring in its cone, flat washer, nut. Then the antenna, pointing up.",
-     "Push button from outside, nut inside. Its three wires are already soldered and end in the black plug."
+     "Push button from outside, nut inside. Its four wires are already soldered and end in the plug BUTTON."
     ],
     "fr": [
      "Vissez l’évent à la main, avec son joint.",
      "Prise d’antenne par l’intérieur. Dehors : joint torique dans son cône, rondelle plate, écrou. Puis l’antenne, vers le haut.",
-     "Bouton par l’extérieur, écrou dedans. Ses trois fils sont déjà soudés et finissent dans la prise noire."
+     "Bouton par l’extérieur, écrou dedans. Ses quatre fils sont déjà soudés et finissent dans le connecteur BUTTON."
     ]
    },
    "screws": [
@@ -1574,8 +1609,8 @@
    "id": 13,
    "chapter": "C",
    "title": {
-    "en": "Rear plate: Wi-Fi module and main board",
-    "fr": "Plaque arrière : module Wi-Fi et carte principale"
+    "en": "Rear plate: ERB board, modules and Wi-Fi",
+    "fr": "Plaque arrière : carte ERB, modules et Wi-Fi"
    },
    "group": "rear plate",
    "new": [
@@ -1600,24 +1635,113 @@
      "apart": 66
     },
     {
-     "name": "Ribbon of the Wi-Fi module (6 wires)",
+     "name": "SB Boost converter MT3608",
+     "qty": 1,
+     "apart": 26
+    },
+    {
+     "name": "SB MOSFET module D4184",
+     "qty": 1,
+     "apart": 26
+    },
+    {
+     "name": "SB FRAM memory board",
+     "qty": 1,
+     "apart": 26
+    },
+    {
+     "name": "SB ERB V2.0 board",
      "qty": 1,
      "apart": 44
     },
     {
-     "name": "SB Main board PCB01 without the Wi-Fi module",
-     "qty": 1,
-     "apart": 44
+     "name": "S17 Button head screw M3x6 - ERB board (×3)",
+     "qty": 3,
+     "apart": 70
     },
     {
-     "name": "C23 Spacer M3x11 - link board (×2)",
-     "qty": 2,
-     "apart": 74
+     "name": "SB ERB strip on J8",
+     "qty": 1,
+     "apart": 62
     },
     {
-     "name": "SB Screw M3x5 - main board",
+     "name": "SB ERB strips on the GPIO pins",
      "qty": 1,
-     "apart": 74
+     "apart": 62
+    },
+    {
+     "name": "Wires of the Wi-Fi module (4 wires)",
+     "qty": 1,
+     "apart": 44,
+     "item": "module wires"
+    },
+    {
+     "name": "12 V wires, board ERB to the boost converter",
+     "qty": 1,
+     "apart": 40,
+     "item": "module wires"
+    },
+    {
+     "name": "24 V wires, boost converter to the MOSFET module",
+     "qty": 1,
+     "apart": 34,
+     "item": "module wires"
+    },
+    {
+     "name": "Wires of the memory FRAM (4 wires)",
+     "qty": 1,
+     "apart": 40,
+     "item": "module wires"
+    },
+    {
+     "name": "Trigger wires of the MOSFET module (2 wires)",
+     "qty": 1,
+     "apart": 60,
+     "item": "module wires"
+    },
+    {
+     "name": "12 V wires, power board to the board ERB (22 AWG, in-line plug)",
+     "qty": 1,
+     "only": [
+      1,
+      3,
+      4,
+      6,
+      8
+     ],
+     "apart": 62,
+     "item": "half cables"
+    },
+    {
+     "name": "USB and base, plug to the board ERB (5 wires)",
+     "qty": 1,
+     "only": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+     ],
+     "apart": 62,
+     "item": "half cables"
     },
     {
      "name": "Cable of the RA motor (4 wires, in-line plug)",
@@ -1631,9 +1755,15 @@
       11,
       13,
       15,
-      17
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
      ],
-     "apart": 66
+     "apart": 62,
+     "item": "half cables"
     },
     {
      "name": "Cable of the DEC motor (4 wires, in-line plug)",
@@ -1647,9 +1777,15 @@
       10,
       12,
       14,
-      16
+      16,
+      18,
+      19,
+      20,
+      21,
+      22
      ],
-     "apart": 66
+     "apart": 62,
+     "item": "half cables"
     },
     {
      "name": "Cable of the brake (2 yellow wires, in-line plug)",
@@ -1659,9 +1795,12 @@
       3,
       5,
       7,
-      9
+      9,
+      10,
+      11
      ],
-     "apart": 66
+     "apart": 62,
+     "item": "half cables"
     }
    ],
    "from": [
@@ -1676,14 +1815,18 @@
    "alone": true,
    "do": {
     "en": [
-     "Module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.",
-     "Screw the short leads into MOT1, MOT2 and P3 now: later no screwdriver gets there.",
-     "Board on its posts: two spacers at the top. Press the Teensy down: the M3x6 below holds it and the board. Ribbon under the edge of the board, then into H2."
+     "On the table, [prepare the modules](boards/erb/README.md#prepare-the-modules): 24.0 V on the MT3608, each program loaded, cap JP2 off. Solder the 12 V wires under the green socket of the ERB. Do the [tests without power](boards/erb/README.md#tests-without-power).",
+     "Wi-Fi module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.",
+     "Clean the metal with alcohol. Foam tape under the three small modules: MT3608 at the bottom, D4184 above it, FRAM at the top, its row of holes toward the ERB.",
+     "ERB on its three posts, USB end down: three M3x6.",
+     "Push the two blocks of strips on, then the plugs: RA in `GEAR`, DEC in `SELECTOR`, the order of the brake in `SERVO`. The brake wires go into `OUT` of the D4184. One adhesive tie base inside the plate, near the corner beside `ENDSTOP`, for the 12 V and USB wires."
     ],
     "fr": [
-     "Module dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.",
-     "Vissez les fils courts dans MOT1, MOT2 et P3 maintenant : après, aucun tournevis n’y passe.",
-     "Carte sur ses plots : deux entretoises en haut. Appuyez sur le Teensy : la M3x6 du bas le tient, avec la carte. Nappe sous le bord de la carte, puis dans H2."
+     "Sur la table, [préparez les modules](boards/erb/README.md#prepare-the-modules) (en anglais) : 24,0 V sur le MT3608, chaque programme chargé, cavalier JP2 retiré. Soudez les fils 12 V sous la prise verte de l’ERB. Faites les [contrôles sans courant](boards/erb/README.md#tests-without-power).",
+     "Module Wi-Fi dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.",
+     "Nettoyez le métal à l’alcool. Adhésif mousse sous les trois petits modules : MT3608 en bas, D4184 au-dessus, FRAM en haut, sa rangée de trous vers l’ERB.",
+     "ERB sur ses trois plots, prise USB en bas : trois M3x6.",
+     "Enfoncez les deux blocs de barrettes, puis les connecteurs : AD dans `GEAR`, DEC dans `SELECTOR`, la commande du frein dans `SERVO`. Les fils du frein vont dans `OUT` du D4184. Une embase de collier adhésive dans la plaque, près du coin à côté de `ENDSTOP`, pour les fils 12 V et USB."
     ]
    },
    "screws": [
@@ -1697,39 +1840,34 @@
      "thread_fr": "à sec"
     },
     {
-     "en": "spacer C23, M3x11",
-     "fr": "entretoise C23, M3x11",
-     "qty": 2,
+     "en": "M3x6 button head, ERB",
+     "fr": "M3x6 tête bombée, ERB",
+     "qty": 3,
      "torque": "by hand",
      "torque_fr": "à la main",
-     "thread": "dry",
-     "thread_fr": "à sec"
-    },
-    {
-     "en": "M3x6 button head",
-     "fr": "M3x6 tête bombée",
-     "qty": 1,
-     "torque": "0.5 N·m",
      "thread": "dry",
      "thread_fr": "à sec"
     }
    ],
    "tools": [
     "hex 2",
-    "spanner 5.5",
     "small flat screwdriver"
    ],
    "check": {
-    "en": "Insulating film lies between the board and the metal. The rocker switch PS1 is on ON: it stays there.",
-    "fr": "Un film isolant sépare la carte du métal. L’interrupteur PS1 est sur ON : il y reste."
+    "en": "Nothing metallic touches the back of the ERB: 5 mm of air behind it. The two 5 V contacts (the last one of `J8`, the `+` of `SERVO`) have no wire.",
+    "fr": "Rien de métallique ne touche le dos de l’ERB : 5 mm d’air derrière elle. Les deux contacts 5 V (le dernier de `J8` et le `+` de `SERVO`) n’ont pas de fil."
+   },
+   "warn": {
+    "en": "A home sensor never goes into `SERVO`: 5 V would destroy it.",
+    "fr": "Jamais de capteur de départ dans `SERVO` : les 5 V le détruiraient."
    }
   },
   {
    "id": 14,
    "chapter": "C",
    "title": {
-    "en": "Top plate: handle and GPS",
-    "fr": "Plaque du dessus : poignée et GPS"
+    "en": "Top plate: handle and window",
+    "fr": "Plaque du dessus : poignée et fenêtre"
    },
    "group": "top plate",
    "new": [
@@ -1765,46 +1903,6 @@
      ]
     },
     {
-     "name": "C17 GPS antenna",
-     "qty": 1,
-     "from": [
-      0.0,
-      0.0,
-      -1.0
-     ]
-    },
-    {
-     "name": "Lead of the GPS antenna, 100 long",
-     "qty": 1,
-     "from": [
-      0.0,
-      0.0,
-      -1.0
-     ],
-     "item": "lead C17"
-    },
-    {
-     "name": "B03 GPS antenna bracket",
-     "qty": 1,
-     "from": [
-      0.0,
-      0.0,
-      -1.0
-     ]
-    },
-    {
-     "name": "S17 Button head screw M3x6 - GPS bracket (×2)",
-     "qty": 1,
-     "only": [
-      1
-     ],
-     "from": [
-      0.0,
-      0.0,
-      -1.0
-     ]
-    },
-    {
      "name": "SB Insulating sheet",
      "qty": 1,
      "from": [
@@ -1832,7 +1930,7 @@
      ]
     },
     {
-     "name": "SB Washer M3 (×4) - GPS window",
+     "name": "SB Washer M3 (×4) - window",
      "qty": 4,
      "from": [
       0.0,
@@ -1841,7 +1939,7 @@
      ]
     },
     {
-     "name": "SB Screw M3x10 (×4) - GPS window",
+     "name": "SB Screw M3x10 (×4) - window",
      "qty": 4,
      "from": [
       0.0,
@@ -1863,15 +1961,13 @@
    "do": {
     "en": [
      "Handle: two M4x10 from inside, the screws of the ring, a sealing washer under each head.",
-     "GPS antenna in its opening, ceramic side up, bracket B03 below: front M3x6 only, no washer; the rear one waits for the link board. Try the screw by hand first: if it stops early, before its head holds the bracket, add one washer S02.",
-     "O-ring in its groove, window on top: four M3x10 with washers, crosswise, until the window touches.",
-     "Tape the insulating sheet under the bracket."
+     "O-ring in its groove, window on top: four M3x10 with washers, crosswise, until the window touches. It only closes the opening: this mount has no GPS.",
+     "Tape the insulating sheet under the plate, above the place of the power board."
     ],
     "fr": [
      "Poignée : deux M4x10 par l’intérieur, les vis du cadre, une rondelle d’étanchéité sous chaque tête.",
-     "Antenne GPS dans son logement, céramique vers le haut, support B03 dessous : la M3x6 avant seulement, sans rondelle ; celle de l’arrière attend la carte de liaison. Essayez d’abord la vis à la main : si elle bute trop tôt, avant que sa tête serre le support, ajoutez une rondelle S02.",
-     "Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x10 avec rondelle, en croix, jusqu’au contact.",
-     "Collez le film isolant sous le support."
+     "Joint torique dans sa gorge, fenêtre par-dessus : quatre M3x10 avec rondelle, en croix, jusqu’au contact. Elle ferme seulement l’ouverture : cette monture n’a pas de GPS.",
+     "Collez le film isolant sous la plaque, au-dessus de la place de la carte d’alimentation."
     ]
    },
    "screws": [
@@ -1880,14 +1976,6 @@
      "fr": "M4x10 tête basse",
      "qty": 2,
      "torque": "1.5 N·m",
-     "thread": "dry",
-     "thread_fr": "à sec"
-    },
-    {
-     "en": "M3x6 button head, bracket B03, front",
-     "fr": "M3x6 tête bombée, support B03, avant",
-     "qty": 1,
-     "torque": "0.25 N·m",
      "thread": "dry",
      "thread_fr": "à sec"
     },
@@ -1909,8 +1997,8 @@
    "id": 15,
    "chapter": "C",
    "title": {
-    "en": "Join both plates, fit the link board, first test",
-    "fr": "Réunir les deux plaques, carte de liaison, premier essai"
+    "en": "Join both plates, first test of the electronics",
+    "fr": "Réunir les deux plaques, premier essai de l’électronique"
    },
    "group": "rear plate",
    "join": "top plate",
@@ -1928,39 +2016,6 @@
       0.0,
       0.0
      ]
-    },
-    {
-     "name": "SB Link board",
-     "qty": 1,
-     "from": [
-      -1.0,
-      0.0,
-      0.0
-     ],
-     "apart": 34
-    },
-    {
-     "name": "S17 Button head screw M3x6 - link board (×2)",
-     "qty": 2,
-     "from": [
-      -1.0,
-      0.0,
-      0.0
-     ],
-     "apart": 62
-    },
-    {
-     "name": "S17 Button head screw M3x6 - GPS bracket (×2)",
-     "qty": 1,
-     "only": [
-      0
-     ],
-     "from": [
-      0.0,
-      0.0,
-      -1.0
-     ],
-     "apart": 34
     }
    ],
    "from": [
@@ -1976,15 +2031,15 @@
    "do": {
     "en": [
      "Film of non-setting sealant in the joint. Three M4x10, finger tight.",
-     "GPS plug on JP1, lead downwards.",
-     "Link board finished and [tested](boards/linkboard/README.md#test). Bring it up from below, then press it on level, down to its spacers. Two M3x6, then the rear M3x6 of bracket B03, no washer, tried by hand as in step 14. Black plug in J6.",
-     "Test: 12 V limited to 0.5 A on J7, contact 2 = +. Button pressed: its lamp lights."
+     "Lay the power board beside the plates on something that does not conduct. Join the plug MOUNT. Join the contacts `contact` and `ground` of the button wires with a crocodile clip: it is the same as a pressed button. The two others touch nothing. F2 in. Brake, motors and sensors stay unplugged.",
+     "13 V limited to 0.5 A on INPUT: the green light of the ERB flashes after 8 seconds (40 the very first time).",
+     "Supply off, computer on the USB-C socket of the ERB, supply on: `:GVP#` gives `On-Step#`, and neither `:GXU1#` nor `:GXU2#` shows `GF`."
     ],
     "fr": [
      "Film de pâte à joint non durcissante. Trois M4x10, aux doigts.",
-     "Prise GPS sur JP1, fil vers le bas.",
-     "Carte de liaison finie et [essayée](boards/linkboard/README.md#test) (en anglais). Amenez-la par le dessous, puis enfoncez-la bien à plat jusqu’aux entretoises. Deux M3x6, puis la M3x6 arrière du support B03, sans rondelle, essayée à la main comme à l’étape 14. Prise noire dans J6.",
-     "Essai : 12 V limités à 0,5 A sur J7, contact 2 = +. Bouton enfoncé : son voyant s’allume."
+     "Posez la carte d’alimentation à côté, sur quelque chose qui ne conduit pas. Branchez le connecteur MOUNT. Réunissez les contacts « contact » et « masse » des fils du bouton par une pince crocodile : c’est comme un bouton enfoncé. Les deux autres ne touchent rien. F2 en place. Frein, moteurs et capteurs restent débranchés.",
+     "13 V limités à 0,5 A sur INPUT : la lumière verte de l’ERB clignote après 8 secondes (40 la toute première fois).",
+     "Alimentation coupée, ordinateur sur la prise USB-C de l’ERB, alimentation rétablie : `:GVP#` donne `On-Step#`, et ni `:GXU1#` ni `:GXU2#` ne montre `GF`."
     ]
    },
    "screws": [
@@ -1996,23 +2051,6 @@
      "torque_fr": "aux doigts pour l’instant",
      "thread": "sealant",
      "thread_fr": "pâte à joint"
-    },
-    {
-     "en": "M3x6 button head",
-     "fr": "M3x6 tête bombée",
-     "qty": 2,
-     "torque": "by hand",
-     "torque_fr": "à la main",
-     "thread": "dry",
-     "thread_fr": "à sec"
-    },
-    {
-     "en": "M3x6 button head, bracket B03, rear",
-     "fr": "M3x6 tête bombée, support B03, arrière",
-     "qty": 1,
-     "torque": "0.25 N·m",
-     "thread": "dry",
-     "thread_fr": "à sec"
     }
    ],
    "tools": [
@@ -2022,8 +2060,8 @@
     "multimeter"
    ],
    "check": {
-    "en": "5 V between contacts 1 and 2 of J8, and of J9. 3.0 to 3.4 V between contact 2 of J5 and the ground (contact 1 of J8). Outside 3.0 to 3.4 V: do not plug the Polar Base in. Then unplug the supply.",
-    "fr": "5 V entre les contacts 1 et 2 de J8, et de J9. 3,0 à 3,4 V entre le contact 2 de J5 et la masse (contact 1 de J8). Hors de 3,0 à 3,4 V : ne branchez pas la Polar Base. Débranchez ensuite l’alimentation."
+    "en": "With the multimeter: 24 V at the output of the MT3608, 3.2 to 3.4 V between the outer row of pins and the middle one. Phone: the network of the mount appears. Then unplug the supply and take F2 out.",
+    "fr": "Au multimètre : 24 V à la sortie du MT3608, 3,2 à 3,4 V entre la rangée de broches du bord et celle du milieu. Téléphone : le réseau de la monture apparaît. Débranchez ensuite l’alimentation et retirez F2."
    },
    "warn": {
     "en": "Never a motor plugged or unplugged with the power on.",
@@ -2180,8 +2218,8 @@
     "caliper 200 mm"
    ],
    "check": {
-    "en": "All plugs hang free through the two openings: RA motor, DEC motor and sensor on the side -Y, brake on the side +Y.",
-    "fr": "Toutes les prises pendent librement par les deux ouvertures : moteurs et capteur DEC côté -Y, frein côté +Y."
+    "en": "All plugs hang free through the two openings: RA and DEC motors on the side -Y; MOUNT, BUTTON, USB, brake and DEC sensor on the side +Y.",
+    "fr": "Toutes les prises pendent librement par les deux ouvertures : moteurs AD et DEC côté -Y ; MOUNT, BUTTON, USB, frein et capteur DEC côté +Y."
    },
    "warn": {
     "en": "The upper front screws must be tight before step 21: the saddle hides them.",
@@ -2305,7 +2343,7 @@
      "apart": 0
     },
     {
-     "name": "Data wires of the base, RA tube to J5",
+     "name": "Data wires of the base, RA tube to the plug USB and BASE",
      "qty": 1,
      "only": [
       0,
@@ -2689,7 +2727,7 @@
      "apart": 20
     },
     {
-     "name": "USB cable, DEC tube to J4",
+     "name": "USB cable, DEC tube to the plug USB and BASE",
      "qty": 1,
      "only": [
       0
@@ -2742,8 +2780,8 @@
     "multimeter"
    ],
    "check": {
-    "en": "No beep between +12 V, +5 V, D+, D- and the ground, in any combination. Solder bridge JP1 of the USB board stays open.",
-    "fr": "Aucun bip entre +12 V, +5 V, D+, D- et la masse, dans aucune combinaison. Le pont de soudure JP1 de la carte USB reste ouvert."
+    "en": "No beep between +12 V, D+, D- and the ground, in any combination. Solder bridge JP1 of the USB board stays open. The red 5 V wire of the USB cable is cut and insulated at both ends.",
+    "fr": "Aucun bip entre +12 V, D+, D- et la masse, dans aucune combinaison. Le pont de soudure JP1 de la carte USB reste ouvert. Le fil rouge 5 V du câble USB est coupé et isolé aux deux bouts."
    }
   },
   {
@@ -2862,30 +2900,30 @@
     "SB-03",
     "SB Handle",
     "SB Sealing washer",
-    "SB Screw M4x12",
-    "C17",
-    "B03",
-    "Lead of the GPS",
-    "SB Screw M3x10 (×2) - GPS",
+    "SB Screw M4x10 (×2) - handle",
+    "24 V wires",
+    "Trigger wires",
+    "Wires of the",
+    "SB Washer 6.4",
     "SB Insulating",
     "SB O-ring 38",
     "SB-09",
     "SB Washer M3 (×4)",
-    "SB Screw M3x8 (×4)",
+    "SB Screw M3x10 (×4) - window",
     "C07 DEC motor",
     "C11 Spacer M3x21 - DEC",
     "C02 DEC",
     "C03 DEC",
     "A08 DEC",
-    "S12 Button head screw M3x12 - DEC",
+    "SB Screw M3x10 - drives (×3) - DEC motor",
     "S13 Button head screw M3x16 - DEC",
     "Cable of the",
-    "SB Link board",
+    "SB ERB",
     "S17",
-    "SB Main board",
-    "C23",
-    "SB Screw M3x5 - main",
-    "USB cable, DEC",
+    "SB Boost",
+    "SB MOSFET",
+    "SB FRAM",
+    "USB ",
     "Data wires",
     "12 V wires"
    ],
@@ -2980,7 +3018,7 @@
      "apart": 42
     },
     {
-     "name": "Lead of the RA home sensor, cut to 120",
+     "name": "Lead of the RA home sensor, to ENDSTOP",
      "qty": 1,
      "from": [
       0.0,
@@ -3019,30 +3057,30 @@
     "SB-03",
     "SB Handle",
     "SB Sealing washer",
-    "SB Screw M4x12",
-    "C17",
-    "B03",
-    "Lead of the GPS",
-    "SB Screw M3x10 (×2) - GPS",
+    "SB Screw M4x10 (×2) - handle",
+    "24 V wires",
+    "Trigger wires",
+    "Wires of the",
+    "SB Washer 6.4",
     "SB Insulating",
     "SB O-ring 38",
     "SB-09",
     "SB Washer M3 (×4)",
-    "SB Screw M3x8 (×4)",
+    "SB Screw M3x10 (×4) - window",
     "C07 DEC motor",
     "C11 Spacer M3x21 - DEC",
     "C02 DEC",
     "C03 DEC",
     "A08 DEC",
-    "S12 Button head screw M3x12 - DEC",
+    "SB Screw M3x10 - drives (×3) - DEC motor",
     "S13 Button head screw M3x16 - DEC",
     "Cable of the",
-    "SB Link board",
+    "SB ERB",
     "S17",
-    "SB Main board",
-    "C23",
-    "SB Screw M3x5 - main",
-    "USB cable, DEC",
+    "SB Boost",
+    "SB MOSFET",
+    "SB FRAM",
+    "USB ",
     "Data wires",
     "12 V wires"
    ],
@@ -3052,13 +3090,13 @@
    },
    "do": {
     "en": [
-     "Board on its bracket, gently. Lead plugged in, marked RA, under the DEC motor to the door -Y.",
+     "Board on its bracket, gently. Lead cut to 60 mm, with its plug of 3 contacts, marked RA SENSOR. It stays on the side of the door +Y.",
      "By the door +Y, slide the bracket in, 3 mm beside the brake spacer nearest the saddle, then sideways onto it.",
      "Bar HM-05 on the other side, two M2x10.",
      "Set both sensors with the gauges HM-06, tighten. Turn both axes back home."
     ],
     "fr": [
-     "Carte sur son support, tout doucement. Fil branché, repéré AD, sous le moteur DEC jusqu’à la porte -Y.",
+     "Carte sur son support, sans forcer. Câble coupé à 60 mm, avec son connecteur de 3 contacts, marqué CAPTEUR AD. Il reste du côté de la porte +Y.",
      "Par la porte +Y, glissez le support à 3 mm à côté de l’entretoise du frein côté platine, puis de côté dessus.",
      "Barrette HM-05 en face, deux M2x10.",
      "Réglez les deux capteurs aux cales HM-06, serrez. Ramenez les axes en position de départ."
@@ -3094,11 +3132,11 @@
    "id": 26,
    "chapter": "F",
    "title": {
-    "en": "Door -Y: motors, sensors, then the fuse board",
-    "fr": "Porte -Y : moteurs, capteurs, puis la carte des fusibles"
+    "en": "Door -Y: motors, then the power board",
+    "fr": "Porte -Y : moteurs, puis la carte d’alimentation"
    },
    "group": "mount",
-   "join": "fuse board",
+   "join": "power board",
    "new": [
     {
      "name": "SB Washer M3 cradle (×2)",
@@ -3121,14 +3159,14 @@
    },
    "do": {
     "en": [
-     "Join the plugs of the DEC motor, then of the RA motor. Sensors: DEC in J9, RA in J8.",
-     "Lay the leads flat on the RA motor. Thin pair of the fuse board between the motors, to the door +Y.",
+     "Join the plugs of the DEC motor, then of the RA motor. Lay their leads flat on the RA motor.",
+     "First pass the six thin wires of the power board between the motors, to the door +Y: the plug MOUNT, then the four bare contacts of BUTTON, held together with a bit of tape.",
      "Cradle in, lift it, two M3x10 with washers.",
      "SADDLE first, then INPUT: tighten the two long ties on them."
     ],
     "fr": [
-     "Branchez le moteur DEC, puis le moteur AD. Capteurs : DEC dans J9, AD dans J8.",
-     "Couchez les fils sur le moteur AD. Paire fine de la carte des fusibles entre les moteurs, vers la porte +Y.",
+     "Branchez le moteur DEC, puis le moteur AD. Couchez leurs fils sur le moteur AD.",
+     "Passez d’abord les six fils fins de la carte d’alimentation entre les moteurs, vers la porte +Y : le connecteur MOUNT, puis les quatre contacts nus de BUTTON, tenus ensemble par un bout de ruban.",
      "Glissez le berceau, remontez-le, deux M3x10 avec rondelle.",
      "SADDLE d’abord, puis INPUT : serrez dessus les deux longs colliers."
     ]
@@ -3156,44 +3194,82 @@
    "id": 27,
    "chapter": "F",
    "title": {
-    "en": "Door +Y: 12 V, brake, base and USB",
-    "fr": "Porte +Y : 12 V, frein, base et USB"
+    "en": "Door +Y: sensors, 12 V, button, brake, USB and base",
+    "fr": "Porte +Y : capteurs, 12 V, bouton, frein, USB et base"
    },
    "group": "mount",
    "new": [
     {
-     "name": "12 V wires, fuse F2 to J7 of the link board",
+     "name": "12 V wires, power board to the board ERB (22 AWG, in-line plug)",
      "qty": 1,
      "only": [
-      2
-     ]
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "again": true
     },
     {
-     "name": "Data wires of the base, RA tube to J5",
+     "name": "Wires of the push button (4 wires, in-line plug)",
      "qty": 1,
      "only": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "again": true
+    },
+    {
+     "name": "Cable of the brake (2 yellow wires, in-line plug)",
+     "qty": 1,
+     "only": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "again": true
+    },
+    {
+     "name": "USB cable, DEC tube to the plug USB and BASE",
+     "qty": 1,
+     "only": [
+      1,
       2,
       3,
       4
      ]
     },
     {
-     "name": "USB cable, DEC tube to J4",
+     "name": "USB and base, plug to the board ERB (5 wires)",
      "qty": 1,
      "only": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
       7,
       8,
       9,
       10,
       11,
-      12
-     ]
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "again": true
     }
    ],
    "from": [
@@ -3208,30 +3284,34 @@
    },
    "do": {
     "en": [
-     "Both axes at home. Red housing on the thin pair, contact 1 = black, 2 = red: into J7.",
-     "Cut the two data wires, white plug: into J5. Join the plug of the brake.",
-     "Lay the USB cable without pulling, mark it, cut it. Strip 16 mm, crimp its five contacts: into J4. One small tie beside it."
+     "Both axes at home. With pliers, push the sensors in: RA in `ENDSTOP`, DEC in `SENSOR`, **never in `SERVO`.** One tie on these two leads only.",
+     "Push the four contacts of BUTTON into their housing, in [their order](wiring.md#contacts), until they click. Join BUTTON, MOUNT and BRAKE: each has another number of contacts.",
+     "Lay the USB cable without pulling, mark it, cut it. Strip 20 mm. Crimp five contacts: ground, D+, D- of the USB, then the two data wires of the base, cut to length.",
+     "Push them into the housing USB, in the order below, then join the plug. One small tie beside it, round the USB cable and the two data wires."
     ],
     "fr": [
-     "Les deux axes en position de départ. Boîtier rouge sur la paire fine, contact 1 = noir, 2 = rouge : dans J7.",
-     "Coupez les deux fils de données, prise blanche : dans J5. Branchez la prise du frein.",
-     "Posez le câble USB sans tirer, repérez, coupez. Dénudez 16 mm, sertissez les cinq contacts : dans J4. Un petit collier à côté."
+     "Les deux axes en position de départ. À la pince, enfoncez les capteurs : AD dans `ENDSTOP`, DEC dans `SENSOR`, **jamais dans `SERVO`.** Un collier sur ces deux câbles seulement.",
+     "Enfoncez les quatre contacts de BUTTON dans leur boîtier, dans [leur ordre](wiring.fr.md#les-contacts), jusqu’au clic. Branchez BUTTON, MOUNT et BRAKE : chacun a un autre nombre de contacts.",
+     "Posez le câble USB sans tirer, repérez, coupez. Dénudez 20 mm. Sertissez cinq contacts : masse, D+, D- de l’USB, puis les deux fils de données de la base, coupés à la bonne longueur.",
+     "Enfoncez-les dans le boîtier USB, dans l’ordre ci-dessous, puis branchez le connecteur. Un petit collier à côté, autour du câble USB et des deux fils de données."
     ]
    },
    "screws": [],
    "tools": [
     "crimping tool for JST",
     "multimeter",
+    "pliers",
     "tie 2.5 x 100"
    ],
    "check": {
-    "en": "J4: 1 = red, 2 = white, 3 = green, 4 = black, 5 = shield, which never touches the black wire. J5: 1 = white (contact 3 of the round socket), 2 = blue (contact 4).",
-    "fr": "J4 : 1 = rouge, 2 = blanc, 3 = vert, 4 = noir, 5 = blindage, qui ne touche jamais le fil noir. J5 : 1 = blanc (contact 3 de la prise ronde), 2 = bleu (contact 4)."
+    "en": "1 = black, 2 = green (D+), 3 = white (D-), 4 = white of the base (contact 3 of the round socket), 5 = blue of the base (contact 4). Red wire and shield are cut and insulated.",
+    "fr": "1 = noir, 2 = vert (D+), 3 = blanc (D-), 4 = blanc de la base (contact 3 de la prise ronde), 5 = bleu de la base (contact 4). Fil rouge et blindage sont coupés et isolés."
    },
    "warn": {
-    "en": "Check + and - on the red plug with the multimeter before you push it in.",
-    "fr": "Contrôlez + et - sur la prise rouge au multimètre avant de l’enfoncer."
-   }
+    "en": "Check with the multimeter: no beep between contact 1 of the round socket (+12 V) and any of the five contacts.",
+    "fr": "Contrôlez au multimètre : aucun bip entre le contact 1 de la prise ronde (+12 V) et l’un des cinq contacts."
+   },
+   "apart": 14
   },
   {
    "id": 28,
@@ -3261,7 +3341,7 @@
      ]
     },
     {
-     "name": "PW Fuse F2 (mount)",
+     "name": "SB Fuse F2, MINI 3 A",
      "qty": 1,
      "from": [
       0.0,
@@ -3270,7 +3350,7 @@
      ]
     },
     {
-     "name": "PW Fuse F1 (saddle)",
+     "name": "SB Fuse F1, MINI 10 A",
      "qty": 1,
      "from": [
       0.0,
@@ -3292,17 +3372,17 @@
     "en": [
      "Supply unplugged. Turn each axis by its **large pulley**: RA 29 turns each side of home, DEC 25, never more. RA resists: its brake slips, that is normal. No wire touches a belt or flag. Then both back home.",
      "First the [tests with the multimeter](wiring.md#tests-with-the-multimeter). Then, fuses out, 13 V limited to 0.5 A on the XT60: less than 5 mA. Unplug before you fit each fuse.",
-     "F2 (5 A), button: the board starts. Load its [program](../firmware/README.md) now, USB cable in the saddle. F1 (10 A): check + and - at the sockets of the saddle.",
-     "Limit at 5 A. [Web page](../firmware/README.md#the-web-page): send the date, time and place, press **Home (Reset)**, start tracking. Before that, nothing moves.",
-     "Move each axis slowly, one after the other. Right direction? [How to see it](../firmware/settings.md#home-position-and-direction-of-the-axes). Wrong way: `AXIS1_REVERSE` (RA) or `AXIS2_REVERSE` (DEC) on `ON`, then load the program again. Do it before the first **Find Home**.",
+     "F2 (3 A), button: the mount starts, 8 seconds. F1 (10 A): check + and - at the sockets of the saddle. Computer on the USB of the saddle: two serial ports appear.",
+     "Limit at 3 A. [Web page](../firmware/README.md#the-web-page): send the date, time and place, press **Home (Reset)**, start tracking. Before that, nothing moves.",
+     "Move each axis slowly, one after the other. Right direction? [How to see it](../firmware/settings.md#home-position-and-direction-of-the-axes). Wrong way: **Home (Reset)**, then **Settings > Direction of the motors** on the page. Do it before the first **Find Home**.",
      "Turn each axis by about 20° on each side of home, and [send](../firmware/settings.md#send-a-command) `:hD#` each time."
     ],
     "fr": [
      "Alimentation débranchée. Tournez chaque axe par sa **grande poulie** : AD 29 tours de chaque côté de la position de départ, DEC 25, jamais plus. AD résiste : son frein glisse, c’est normal. Aucun fil ne touche courroie ni drapeau. Ramenez ensuite les deux en position de départ.",
      "D’abord les [contrôles au multimètre](wiring.fr.md#contrôles-au-multimètre). Puis, sans fusibles, 13 V limités à 0,5 A sur la XT60 : moins de 5 mA. Débranchez avant de poser un fusible.",
-     "F2 (5 A), bouton : la carte démarre. Chargez maintenant son [programme](../firmware/README.fr.md), câble USB sur la platine. F1 (10 A) : contrôlez + et - aux prises de la platine.",
-     "Limite à 5 A. [Page web](../firmware/README.fr.md#la-page-web) : envoyez la date, l’heure et le lieu, touchez **La monture est au départ** (Home (Reset)), lancez le suivi. Avant cela, rien ne bouge.",
-     "Bougez chaque axe lentement, l’un après l’autre. Bon sens ? [Comment le voir](../firmware/settings.md#home-position-and-direction-of-the-axes) (en anglais). Mauvais sens : `AXIS1_REVERSE` (AD) ou `AXIS2_REVERSE` (DEC) sur `ON`, puis chargez de nouveau le programme. Faites-le avant le premier **Chercher le départ** (Find Home).",
+     "F2 (3 A), bouton : la monture démarre, en 8 secondes. F1 (10 A) : contrôlez + et - aux prises de la platine. Ordinateur sur l’USB de la platine : deux ports série apparaissent.",
+     "Limite à 3 A. [Page web](../firmware/README.fr.md#la-page-web) : envoyez la date, l’heure et le lieu, touchez **La monture est au départ** (Home (Reset)), lancez le suivi. Avant cela, rien ne bouge.",
+     "Bougez chaque axe lentement, l’un après l’autre. Bon sens ? [Comment le voir](../firmware/settings.md#home-position-and-direction-of-the-axes) (en anglais). Mauvais sens : **La monture est au départ**, puis **Réglages > Sens des moteurs** sur la page. Faites-le avant le premier **Chercher le départ** (Find Home).",
      "Tournez chaque axe d’environ 20° de chaque côté de la position de départ, et [envoyez](../firmware/settings.md#send-a-command) `:hD#` à chaque fois."
     ]
    },
@@ -3381,7 +3461,7 @@
    ],
    "hide": [
     "SB-23 Saddle cap",
-    "SB Screw M3x10 countersunk"
+    "SB Screw M3x10 - cap"
    ],
    "view": {
     "az": -140,
@@ -3924,9 +4004,13 @@
    "en": "Lead of C16, already on it",
    "fr": "Cordon de C16, déjà dessus"
   },
-  "lead C17": {
-   "en": "Lead of C17, already on it",
-   "fr": "Cordon de C17, déjà dessus"
+  "module wires": {
+   "en": "Wires between the ERB and its modules: 12 V, 24 V, order of the brake, FRAM, Wi-Fi",
+   "fr": "Fils entre l'ERB et ses modules : 12 V, 24 V, commande du frein, FRAM, Wi-Fi"
+  },
+  "half cables": {
+   "en": "Half cables with their plugs: 12 V, USB and base, RA motor, DEC motor, brake",
+   "fr": "Demi-câbles avec leurs connecteurs : 12 V, USB et base, moteur AD, moteur DEC, frein"
   }
  }
 }

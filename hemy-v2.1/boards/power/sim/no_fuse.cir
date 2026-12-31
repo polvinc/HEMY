@@ -1,0 +1,11 @@
+* 10. Test on the bench: F2 taken out, nothing on MOUNT, supply 12 V. PR = 1: button pressed
+.include models.lib
+.include board.inc
+.include bench.inc
+.param PR=1
+Vbat bat 0 pwl(0 0 1m {VB})
+Vpr press 0 {PR}
+Vm shm 0 0
+Vs shs 0 0
+.tran 10u 300m 0 50u uic
+.end

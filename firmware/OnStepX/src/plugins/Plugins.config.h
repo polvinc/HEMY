@@ -52,5 +52,7 @@
 #if HEMY_BASE_LINK == ON
   #undef  PLUGIN8
   #define PLUGIN8                     baseLink
+  #undef  PLUGIN8_COMMAND_PROCESSING
+  #define PLUGIN8_COMMAND_PROCESSING  ON
   #include "baseLink/BaseLink.h"
 #endif

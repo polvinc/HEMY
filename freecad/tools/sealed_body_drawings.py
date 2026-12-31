@@ -11,8 +11,9 @@ import codes, sheet
 from sheet import View, Sheet, g, iso, pdf
 sheet._X.update({"³": 333, "µ": 556}); box = sheet.M.box
 DATE, REV = "2026-12-28", "HEMY v2.1, second issue"
-NEWER = {"SB-04": ("2026-12-30", "HEMY v2.1, third issue"), "SB-11": ("2026-12-31", "HEMY v2.1, third issue"), **{c: ("2026-12-31", "HEMY v2.1, fourth issue") for c in ("SB-01", "SB-02", "SB-03", "SB-10")}}
+NEWER = {"SB-11": ("2026-12-31", "HEMY v2.1, third issue"), **{c: ("2026-12-31", "HEMY v2.1, fourth issue") for c in ("SB-01", "SB-02", "SB-03", "SB-04", "SB-10")}}
 # Third issue of 2026-12-30: SB-01, SB-02, seat 80.2 in place of 80.5; SB-03, SB-04, SB-10, easier to machine at home. 2026-12-31, fewer kinds of screws: threads of the covers, of the GPS window and of the plate PW-02 deeper, for longer screws; no more M6 drains in SB-01; the counterbores of SB-11 5 deeper, for the M3x25 of the saddle
+# SB-04 on 2026-12-31: board FYSETC ERB V2.0, three posts in new places, pocket 1.5 longer, the two threads B 1.5 nearer to the edge
 PARTS = ["SB-01", "SB-02", "SB-03", "SB-04", "SB-05", "SB-10", "SB-11"]
 MAT = {c: "7075-T6" if c == "SB-10" else "6061-T6" for c in PARTS}; RHO = {"6061-T6": 2.70, "7075-T6": 2.81}
 COLOUR = {**{c: "dark gray" for c in PARTS}, "SB-04": "red", "SB-05": "natural"}; QTY = {c: 2 if c == "SB-05" else 1 for c in PARTS}
@@ -30,7 +31,7 @@ ROWS = {
  "SB-03": [("A", 3, "X", [(3.3, -49, -37)], True, 10, None, "end X 0"), ("B", 3, "X", [(3.3, 50, 62)], True, 10, None, "end X 111"), ("C", 8, "Y", [(2.5, 45, 52)], True, 5.5, None, SIDES),
     ("D", 4, "Z", [(2.5, 121, 129)], True, 6.5, None, "OUTSIDE face"), ("E", 2, "Z", [(2.5, 121, 125.4)], True, 3.2, None, "inside, floor of the seat 2 deep"), ("F", 2, "Z", [(2.5, 119, 126)], True, 5, None, "inside face"),
     ("G", 2, "Z", [(11.0, 119, 124.5), (4.5, 124.5, 129)], None, None, "Ø4.5 through, counterbore Ø11 × 5.5 from inside", "inside face")],
- "SB-04": [("A", 3, "X", [(2.5, 58.5, 65)], True, 5, None, "inside, three posts"), ("B", 2, "X", [(2.5, 55, 61.5)], True, 4.5, None, "inside face"),
+ "SB-04": [("A", 3, "X", [(2.5, 59, 64.7)], True, 4.5, None, "inside, three posts"), ("B", 2, "X", [(2.5, 55, 61.5)], True, 4.5, None, "inside face"),
     ("C", 6, "X", [(4.3, 62, 64.1), (7.4, 64.1, 67)], None, None, HEADS, "OUTSIDE face"), ("D", 8, "Y", [(2.5, 44, 52)], True, 6, None, SIDES), ("E", 4, "X", [(5.0, 58, 67)], True, 7, None, "OUTSIDE face"),
     ("F", 1, "X", [(16.2, 64, 67)], None, None, "Ø16.2 +0.1/0", "OUTSIDE face"), ("G", 1, "X", [(6.5, 64, 65.7)], None, None, "Ø6.5 through, countersink 90° to Ø9.1 from outside", "OUTSIDE face"), ("H", 1, "X", [(10.5, 55, 67)], True, None, None, "OUTSIDE face")],
  "SB-05": [("A", 16, "Y", [(3.2, 52, 53.8)], None, None, "Ø3.2 +0.1/0 through, countersink 90° to Ø5.6 +0.1/0 from outside", "frame")],
@@ -187,19 +188,20 @@ def sb03(s):
 
 
 def sb04(s):
-    c, name = "SB-04", "Rear plate"; pl = places(c, s); a = page(c, s, name, "1:1", 1, 2); O = (61, 0, 0)
+    c, name, YA = "SB-04", "Rear plate", -4.51; pl = places(c, s); a = page(c, s, name, "1:1", 1, 2); O = (61, 0, 0)
     t = View(a, s, "west", (96, 130), 1, "INSIDE FACE, X = 55", taps=TAPS, label_at=(96, 282)); o = View(a, s, "east", (238, 130), 1, "OUTSIDE FACE, X = 67", taps=TAPS, label_at=(238, 282))
-    e = View(a, s, "front", (324, 130), 1, "LONG SIDE, BOTH", origin=O, taps=TAPS, label_at=(324, 282)); x = View(a, s, "front", (380, 130), 1, "SECTION A-A", origin=O, cut=("Y", -23, -1), taps=TAPS, label_at=(380, 282))
-    t.dim((55, -52, 0), (55, 52, 0), "T", 0, tol=" ±0.05"); t.dim((55, 52, 0), (55, 52, 129), "L", 1); t.dim((55, 0, 0), (55, 0, 13.5), "L", 0); t.dim((55, 0, 13.5), (55, 0, 116), "L", 0); t.dim((55, -28.5, 40), (55, 28.5, 40), "B", 0); t.dim((55, -40, 110), (55, 28.5, 110), "B", 1)
-    marks(t, pl, c, "AB"); marks(o, pl, c, "CEFGH"); marks(e, pl, c, "D", lambda p: p[1] < 0); o.plane("Y", -23, "A", (0, 1, 0), ext=4)
+    e = View(a, s, "front", (324, 130), 1, "LONG SIDE, BOTH", origin=O, taps=TAPS, label_at=(324, 282)); x = View(a, s, "front", (380, 130), 1, "SECTION A-A", origin=O, cut=("Y", YA, -1), taps=TAPS, label_at=(380, 282))
+    t.dim((55, -52, 0), (55, 52, 0), "T", 0, tol=" ±0.05"); t.dim((55, 52, 0), (55, 52, 129), "L", 1); t.dim((55, 0, 0), (55, 0, 13), "L", 0); t.dim((55, 0, 13), (55, 0, 117), "L", 0); t.dim((55, -28.5, 40), (55, 28.5, 40), "B", 0); t.dim((55, -41.5, 108), (55, 28.5, 40), "B", 1)
+    marks(t, pl, c, "AB"); marks(o, pl, c, "CEFGH"); marks(e, pl, c, "D", lambda p: p[1] < 0); o.plane("Y", YA, "A", (0, 1, 0), ext=4)
     e.dim((55, -52, 10), (55, -52, 119), "L", 0, tol=" ±0.05"); e.dim((67, -52, 40), (55, -52, 40), "T", 0); e.dim((67, -52, 17), (63.35, -52, 17), "B", 0); e.note((57, -52, 119), (-8, 5), "K"); e.note((57, -52, 10), (-8, -5), "K")
-    x.dim((64, -23, 40), (67, -23, 40), "B", 0, tol=" ±0.1"); x.dim((58.5, -23, 109.23), (67, -23, 109.23), "T", 0, tol=" ±0.1")
+    x.dim((64, YA, 40), (67, YA, 40), "B", 0, tol=" ±0.1"); x.dim((59, YA, 110.6), (67, YA, 110.6), "T", 0, tol=" ±0.1")
     q = detail(a, s, "front", (75, 32), 3, "SECTION B-B (Y = -44), 3:1", O, ("Y", -44, -1), (50, 70, -45, -36, -1, 24), (128, 100)); o.plane("Y", -44, "B", (0, 1, 0), ext=4, short=(o.pt((67, -44, 0))[1], o.pt((67, -44, 13))[1]))
     q.dim((62, -44, 0), (67, -44, 0), "B", 1, tol=" ±0.05"); q.dim((67, -44, 1.674), (64.1, -44, 0), "B", 0); q.dim((67, -44, 1.674), (64.1, -44, 0), "R", 0); q.dim((64.1, -44, 0), (64.1, -44, 6.8), "L", 0); q.dim((62, -44, 0), (62, -44, 10), "L", 1)
     q.note((67, -44, 8), (10, 6), "Ø7.4 × 2.9"); a.text(232, 88, SHEET2, 2.6, "l", bold=True)
-    notes = common(c, s, "1.4 between the recesses C and the bevels, 1.25 behind the drill point of A, 1.5 behind that of E, 1.5 between the thread H and the pocket, 2.1 under the heads in C") + [
+    notes = common(c, s, "1.4 between the recesses C and the bevels, 1.5 behind the drill points of A and E, 1.7 between D and the pocket at the top, 1.5 between the thread H and the pocket, 2.1 under the heads in C") + [
+        "Fourth issue, 2026-12-31: board FYSETC ERB V2.0. Against the third issue: three new posts A, pocket 104 long and not 102.5, 1.5 wider at the top toward -Y, the two threads B 1.5 nearer to that edge.",
         "109 between the two rebates, 5 left behind them and width 104: ±0.05. Machine the two rebates in one setting with those of SB-02: 109 equal within 0.03, rebates square to the large faces and to the long sides within 0.03. " + FIT,
-        "Pocket inside: 9 deep, floor 3 ±0.1, smallest corner R5.5: end mill of 10; round Ø23 behind the hole F. Three posts Ø6.4, their tops 8.5 ±0.1 from the outside face and in one plane within 0.1. The two upper posts are joined to the wall, 1 ±0.2 lower than their tops: the 3.6 between them and the wall are only 4.5 deep, end mill of 3. Shapes in the STEP file.",
+        "Pocket inside: 9 deep, floor 3 ±0.1, smallest corner R5.5: end mill of 10; round Ø23 behind the hole F. Three posts Ø6 +0/-0.2, their tops 8 ±0.1 from the outside face and in one plane within 0.1. Two of them are joined to the wall by a web, 1 ±0.2 lower than their tops: between the post and the wall 3.3 is left, 1 deep only, end mill of 3. Shapes in the STEP file.",
         "The part must stay watertight: A, B and E do not come through. F takes a sealed push button of 16, H a sealed vent M12 × 1.5: through the full thickness, the face round H flat and without a scratch.", KLAND,
         "Ra 3.2 or better everywhere, blasting included. Other sizes: ISO 2768-m. Zero of the table: middle of the width (Y), lower end (Z), as in the STEP file; for D the first figure is counted from the outside face."]
     z = page(c, s, name, "1:1", 2, 2, notes)

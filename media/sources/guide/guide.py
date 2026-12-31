@@ -70,7 +70,7 @@ for st in STEPS['steps']:
     else: joined = []
     new, seen_ = [], {}
     for it in st.get('new', []):
-        L = [o for o in find(it['name'], it.get('only')) if o not in have]; k_ = NR(it); nr = seen_.setdefault(k_, len(seen_) + 1); same = next((q for q in new if q[2] == nr and (q[0].get('from') or None) == (it.get('from') or None)), None)
+        L = [o for o in find(it['name'], it.get('only')) if o not in have or it.get('again')]; k_ = NR(it); nr = seen_.setdefault(k_, len(seen_) + 1); same = next((q for q in new if q[2] == nr and (q[0].get('from') or None) == (it.get('from') or None)), None)
         if same: same[1].extend(o for o in L if o not in same[1])        # the same screw several times: one number
         else: new.append((it, L, nr))
     before = list(have); have += [o for o in joined if o not in have] + [o for _, L, _n in new for o in L if o not in have]

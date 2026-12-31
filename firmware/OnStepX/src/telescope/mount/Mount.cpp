@@ -227,6 +227,10 @@ void Mount::enable(bool state) {
       if (!site.dateIsReady || !site.timeIsReady) return;
     #endif
 
+    #if HEMY_ERB == ON
+      if (motorFault()) return;       // HEMY: never open the brake of a motor that cannot hold
+    #endif
+
     mountStatus.wake();
   } else {
     trackingState = TS_NONE;
@@ -236,6 +240,18 @@ void Mount::enable(bool state) {
   axis1.enable(state);
   axis2.enable(state);
 }
+
+#if HEMY_ERB == ON
+void Mount::haltAndRelease() {
+  park.requestPending = false;
+  goTo.abort();
+  guide.abort();
+  unsigned long start = millis();
+  do tasks.yield(50); while (isSlewing() && millis() - start < 5000);
+  enable(false);
+  tasks.yield(300);
+}
+#endif
 
 // updates the tracking rates, etc. as appropriate for the mount state
 // called once a second by poll() but available here for immediate action

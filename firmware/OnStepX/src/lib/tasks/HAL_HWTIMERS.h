@@ -49,6 +49,8 @@
   #else
     #include "HAL_ESP32_HWTIMER.h"
   #endif
+#elif defined(ARDUINO_ARCH_RP2040) && !defined(__MBED__)
+  #include "HAL_RP2040_HWTIMER.h"            // HEMY: from OnStepX 10.31b
 #else
   #include "HAL_EMPTY_HWTIMER.h"
 #endif

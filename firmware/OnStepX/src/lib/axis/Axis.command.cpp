@@ -10,6 +10,16 @@
 bool Axis::command(char *reply, char *command, char *parameter, bool *supressFrame, bool *numericReply, CommandError *commandError) {
   *supressFrame = false;
 
+  #if HEMY_STALL_GUARD > 0
+    // HEMY: :GXU[n]S#  load of the motor in fast moves since the last question, see TmcWire.h
+    if (command[0] == 'G' && command[1] == 'X' && parameter[0] == 'U' && parameter[2] == 'S' && parameter[1] - '0' == axisNumber && axisNumber < 3) {
+      sprintf(reply, "%d,%d", stallState[axisNumber - 1].lowest, stallState[axisNumber - 1].stopped ? 1 : 0);
+      stallState[axisNumber - 1] = StallState();
+      *numericReply = false;
+      return true;
+    }
+  #endif
+
   if (command[0] == 'G' && command[1] == 'X' && parameter[2] == 0) {
     // :GXA[n]#   Get axis/driver configuration
     //            Returns: Value

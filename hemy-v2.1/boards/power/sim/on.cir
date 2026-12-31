@@ -1,0 +1,10 @@
+* 1. Battery connected at 0, button pressed at 60 ms: the 464 uF of the motor board are charged
+.include models.lib
+.include board.inc
+.include bench.inc
+Vbat bat 0 pwl(0 0 5u {VB})
+Vpr press 0 pwl(0 0 60m 0 60.01m 1)
+Vm shm 0 0
+Vs shs 0 0
+.tran 10u 200m 0 20u uic
+.end

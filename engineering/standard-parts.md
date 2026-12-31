@@ -9,7 +9,7 @@ HEMY v2.1 and the Polar Base, 31 December 2026. **Calculated and checked in 3D, 
 | | Before | Now |
 |---|---|---|
 | Lines at the screw shop, mount and base together, options not counted | 67 | 42 |
-| Lines in all, both products, electronics and options included | 222 | 191 |
+| Lines in all, both products, electronics and options included | 222 | 172, of which 53 at LCSC. The new [electronics](../hemy-v2.1/boards/erb/README.md) of v2.1 take 19 away |
 | Online shops for both | 9 | 5: AliExpress, DigiKey, JLC with LCSC, Bricovis, 123roulement |
 | Online shops for the base alone | 6 | 4: the same without DigiKey |
 | Printed parts of the base | 9 | 7 |
@@ -33,10 +33,10 @@ HEMY v2.1 and the Polar Base, 31 December 2026. **Calculated and checked in 3D, 
 | Brake supports | M3x10 socket head | M3x10 button head | 5 of thread in brass |
 | Covers of the V-rings, cable tube | M3x6 countersunk | M3x8 countersunk, the screw of the doors | 6 and 5.6 of thread in place of 4. 2.0 of metal left behind |
 | Saddle cap | M3x10 countersunk | M3x10 button head | 3.6 of thread, 1.9 of plastic under the head |
-| GPS window | M3x8 | M3x10 | 5.5 of thread in place of 3.5. 1.25 of metal left |
+| Window SB-09 | M3x8 | M3x10 | 5.5 of thread in place of 3.5. 1.25 of metal left |
 | Handle | M4x12 | M4x10 low head, the screw of the case | 4.5 of thread in steel. See below |
 | Flange ring SB-30 | M3x5, washers of 9 | M3x6, two washers of 7 | 5 of thread in nylon in place of 4.2. The washers still hold 1.0 of metal |
-| Fuse board | M3x4 and square nuts | M3x6 and the thin nuts of the reducers | 1.0 of plastic round the nuts |
+| Power board | M3x4 and square nuts | M3x6 and the thin nuts of the reducers | 1.0 of plastic round the nuts |
 | Boards of the saddle | M2x8 | M2x10, the screw of the brake | Two hollows in the lid for the tips |
 | Every washer M3 | 6 and 9 across | 7 across, DIN 125 A, as on the base | |
 | Drain holes of SB-01 | 2 × M6x8 with seals | no hole | The vent and the door do it. Two threads less to machine |
@@ -54,11 +54,11 @@ HEMY v2.1 and the Polar Base, 31 December 2026. **Calculated and checked in 3D, 
 
 **Stacks of washers.** Each washer M5 touches on 41 mm². With 2500 N in the screw: 60 MPa. Two stacks that differ by 0.1 lean the altitude motor by 0.3°, less for the azimuth one: the belt does not feel it.
 
-**Every screw against its neighbours.** 355 fasteners of the two products, measured on the 3D models: nothing overlaps, except the threads, and three places that were there before: the spring C22 drawn at its free length, the M3x16 of the motor supports 1 mm into the bottom of their holes, and the head of the main board screw, which changes with the electronics.
+**Every screw against its neighbours.** 351 fasteners of the two products, measured on the 3D models with the new electronics and all the cables: nothing overlaps, except the threads, and two places that were there before: the spring C22 drawn at its free length, and the M3x16 of the motor supports 1 mm into the bottom of their holes. The in-line plug `USB and BASE` touched a screw of the brake support by 0.3: it moved by 0.8 toward the door. It now passes 0.5 from this screw and 0.5 from the door.
 
 ## Price of the metal for one, two or five
 
-JLCCNC, 6061-T6, blasted and anodised, *Economic, 11 days*, before VAT and shipping. In EUR **for the whole order,** 1 USD = 0.94 EUR. Read on 31 December 2026, or **~** = calculated with the discount of the other parts.
+JLCCNC, 6061-T6, blasted and anodised, *Economic, 11 days*, before VAT and shipping. In EUR **for the whole order,** 1 USD = 0.94 EUR. Read on 31 December 2026, or **~** = calculated with the discount of the other parts. SB-04 was read before its pocket grew by 1.5 mm for the ERB board.
 
 | Part | One mount | Two | Five |
 |---|---|---|---|

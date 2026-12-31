@@ -1,0 +1,7 @@
+{
+  "name": "hemy-erb-board",
+  "private": true,
+  "description": "The compiled firmware of the ERB on an emulated RP2040",
+  "scripts": { "test": "node test_erb.js" },
+  "dependencies": { "rp2040js": "1.4.4" }
+}

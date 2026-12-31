@@ -21,14 +21,14 @@
 
 - **Elle suit le ciel toute la nuit.** Pour les longues poses, une petite caméra de guidage corrige le suivi ([réglages](firmware/guiding.fr.md)). Ses deux réducteurs harmoniques, petits et très robustes, sont ceux des robots industriels : elle reste compacte. La plupart des télescopes se passent de contrepoids.
 - **Un seul câble, en bas.** Le 12 V et l'USB-C ressortent à côté du télescope : rien ne pend, rien ne s'enroule.
-- **Elle vise le pôle à votre place.** Sa [base motorisée](polar-base/README.fr.md) incline et tourne la monture (son programme est en cours d'écriture).
+- **Elle vise le pôle à votre place.** Sa [base motorisée](polar-base/README.fr.md) incline et tourne la monture (simulée, pas encore essayée en vrai).
 - **Elle retrouve seule sa position de départ** à l'allumage.
 - **Vous la commandez depuis votre téléphone,** par une [page web](firmware/README.fr.md) qui marche sans Internet, ou depuis un ordinateur avec KStars, N.I.N.A. et d'autres logiciels d'astronomie.
 - **Un boîtier fermé, en métal,** avec un joint à chaque ouverture, environ 1,5 fois plus rigide que la v2.0 (calculé).
 
 <img src="hemy-v2.1/pictures/exploded.jpg" width="100%" alt="Toutes les pièces de HEMY v2.1 écartées : plaques de métal, deux portes, réducteurs, moteurs, cartes">
 
-*Sur l'image : saddle = platine, la pince du télescope ; plate = plaque ; door = porte ; reducer = réducteur ; brake = frein ; flange = bride, le pied ; link board, main board = cartes ; counterweight support = support du contrepoids, en option.*
+*Sur l'image : saddle = platine, la pince du télescope ; plate = plaque ; door = porte ; reducer = réducteur ; brake = frein ; flange = bride, le pied ; ERB board, modules = carte ERB et ses modules ; power board, fuses = carte d'alimentation, fusibles ; counterweight support = support du contrepoids, en option.*
 
 **Quelle est cette pièce, et où va-t-elle ?** Des vues éclatées avec le numéro de chaque pièce : [HEMY v2.1](hemy-v2.1/parts.fr.md), [Polar Base](polar-base/parts.fr.md).
 
@@ -44,7 +44,7 @@ Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À
 
 | | Vous faites | Il vous faut |
 |---|---|---|
-| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | cinq boutiques et un magasin de bricolage. Environ 1430 EUR pour la monture, environ 420 EUR de plus pour la Polar Base avec ses moteurs, hors port et taxes (décembre 2026). Moins cher par deux ou par cinq. Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
+| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | cinq boutiques et un magasin de bricolage. Environ 1220 EUR pour la monture, environ 420 EUR de plus pour la Polar Base avec ses moteurs, hors port et taxes (décembre 2026). Moins cher par deux ou par cinq. Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
 | 2 | **[Construire](hemy-v2.1/build.fr.md)** | des clés six pans, un fer à souder, un multimètre. Une image 3D pour chaque étape |
 | 3 | **[Charger le programme](firmware/README.fr.md)** | un ordinateur, un câble USB, et un petit adaptateur pour le module Wi-Fi, à programmer **avant** de le monter |
 | 4 | **[Essayer, puis observer](hemy-v2.1/use.fr.md)** | un peson pour le frein, puis une nuit claire |

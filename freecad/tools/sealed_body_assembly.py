@@ -17,7 +17,7 @@ NAME, ONBASE = 'HEMY v2.1 - NOT BUILT', 'HEMY v2.1 on the Polar Base - NOT BUILT
 NEVER = 'HEMY v2.1: study, drawn and checked in 3D, never built or tested'
 GRAY, RED, ALU, CLEAR, PRINT = (.20, .21, .23), (.70, .08, .10), (.80, .82, .84), (.93, .93, .90), (.80, .70, .52)      # choice of the owner: ring, saddle and flange dark gray, rear plate red, doors natural. SB-28 as the rear plate that carries it. 3D prints sand
 COLOURS = {'SB-01': GRAY, 'SB-02': GRAY, 'SB-03': GRAY, 'SB-04': RED, 'SB-05': ALU, 'SB-09': CLEAR, 'SB-10': GRAY, 'SB-11': GRAY, 'SB-28': RED}
-os.environ['KIT_DONE'] = '1'; import sealed_body as w, sealed_body_connectors as connectors, sealed_body_counterweight as weight
+os.environ['KIT_DONE'] = '1'; import sealed_body as w, sealed_body_connectors as connectors, sealed_body_counterweight as weight, sealed_body_electronics as electronics, sealed_body_power as power
 rows = lambda P: [list(P.Matrix.A[4 * i:4 * i + 4]) for i in range(3)]
 
 # ---- parts of the body: the made ones, then the bought ones (their file is a library: one object for each)
@@ -62,11 +62,11 @@ def se():
     add('v_inlet', 'v2.1 - housing of the inlets', 'Fixed. 12 V inlet XT60, connector GX12-4 of the Polar Base with its fuse of 3 A', [made('SB-13')] + kit('pw_flange', 'xt60', 'fiche') + [buy('SB GX12-4 socket'), buy('SB GX12-4 plug'), buy('SB Fuse holder MINI'), buy('SB Fuse MINI 3 A')], [buy('SB Screw M3x10 button head')])
     add('v_vixen', 'v2.1 - Vixen plate', 'Fixed. Not needed on the Polar Base', kit('vixen', 'vixen'), kit('vixen', 'm5x12') + [buy('SB Washer 9 x 1')])
     add('v_ring', 'v2.1 - ring of four plates', 'Turns in RA. Rebates locate the four plates', [made('SB-01'), made('SB-02'), made('SB-03'), made('SB-04'), made('SB-19', ' (×2)')], [buy('SB Screw M4x10', ' - ring', lambda q: not top_(q)), buy('SB Screw M3x35', ' - reducers and brake, from inside'), buy('SB Washer M3', ' - under the M3x35', lambda q: not top_(q)), buy('SB Screw M3x8 countersunk', ' - covers of the V-rings', lambda q: abs(q[1]) < 45), buy('SB Vent M12x1.5')])
-    add('v_top', 'v2.1 - handle and GPS', 'Turns in RA. GPS antenna of the mount v2.0, under a plastic window', [made('SB-09'), buy('SB O-ring 38 x 2'), buy('SB Handle 96'), old('elec', 'B03', [w.GPS_MOVE]), old('elec', 'gps', [w.GPS_MOVE])],
-        [buy('SB Screw M3x10', ' - GPS window', lambda q: q[2] > 130), buy('SB Washer M3', ' - GPS window', top_), ('s17', 'S17 Button head screw M3x6 - GPS bracket (×2)', [rows(p) for p in w.GPS_SCREWS]), buy('SB Screw M4x10', ' - handle', top_), buy('SB Sealing washer M4', ' - handle')])
-    add('v_power', 'v2.1 - fuse board', 'Turns in RA. Fuse board F1 / F2 of the Power kit on the printed cradle SB-17, fuses toward the door -Y', [made('SB-17')] + kit('pw_fuses', 'cfus', 'f1', 'f2', 'mr30', 'xt30') + [buy('SB Insulating sheet')], [buy('SB Screw M3x6 - fuse board'), buy('SB Thin nut M3 - fuse board'), buy('SB Screw M3x10', ' - cradle', lambda q: q[2] < 130), buy('SB Washer M3 cradle')])
-    add('v_elec', 'v2.1 - main board, link board, Wi-Fi', 'Turns in RA. Main board PCB01 on the rear plate, link board on two spacers in front of it, Wi-Fi module held by the bracket SB-25 and the clamp SB-29, push button', [buy('SB Main board PCB01 without the Wi-Fi module'), buy('SB Link board'), made('SB-25'), made('SB-29'), buy('SB Wi-Fi module LilyGO T-01 C3'), old('elec', 'sma', [w.WIFI]), old('elec', 'wifi', [w.WIFI2]), buy('SB Push button E-Switch PVA6L'), buy('SB O-ring 6 x 1')],
-        [old('usb', 'c23', w.SPACERS, 'C23 Spacer M3x11 - link board (×2)'), old('usb', 's17', w.SPACERS, 'S17 Button head screw M3x6 - link board (×2)'), buy('SB Screw M3x5', ' - main board'), buy('SB Screw M3x8 button head - Wi-Fi'), buy('SB Washer 6.4 x 12', ' - Wi-Fi antenna')])
+    add('v_top', 'v2.1 - handle and window', 'Turns in RA. The plastic window SB-09 is a plain cover: no GPS with the board ERB', [made('SB-09'), buy('SB O-ring 38 x 2'), buy('SB Handle 96')],
+        [buy('SB Screw M3x10', ' - window', lambda q: q[2] > 130), buy('SB Washer M3', ' - window', top_), buy('SB Screw M4x10', ' - handle', top_), buy('SB Sealing washer M4', ' - handle')])
+    add('v_power', 'v2.1 - power board', 'Turns in RA. Power board with its fuses F1 / F2 on the printed cradle SB-17, fuses toward the door -Y; plugs INPUT and SADDLE of the Power kit', [made('SB-17'), buy('SB Power board'), buy('SB Fuse F1, MINI 10 A'), buy('SB Fuse F2, MINI 3 A')] + kit('pw_fuses', 'mr30', 'xt30') + [buy('SB Insulating sheet')], [buy('SB Screw M3x6 - power board'), buy('SB Thin nut M3 - power board'), buy('SB Screw M3x10', ' - cradle', lambda q: q[2] < 130), buy('SB Washer M3 cradle')])
+    add('v_elec', 'v2.1 - ERB board, modules, Wi-Fi', 'Turns in RA. Board FYSETC ERB V2.0 on three posts of the rear plate, three small modules on foam tape beside it, Wi-Fi module held by the bracket SB-25 and the clamp SB-29, push button', [buy('SB ERB V2.0 board'), buy('SB ERB strip on J8'), buy('SB ERB strips on the GPIO pins'), buy('SB Boost converter MT3608'), buy('SB MOSFET module D4184'), buy('SB FRAM memory board'), made('SB-25'), made('SB-29'), buy('SB Wi-Fi module LilyGO T-01 C3'), old('elec', 'sma', [w.WIFI]), old('elec', 'wifi', [w.WIFI2]), buy('SB Push button E-Switch PVA6L'), buy('SB O-ring 6 x 1')],
+        [('s17', 'S17 Button head screw M3x6 - ERB board (×3)', [rows(p) for p in electronics.SCREWS]), buy('SB Screw M3x8 button head - Wi-Fi'), buy('SB Washer 6.4 x 12', ' - Wi-Fi antenna')])
     for i, (k, s) in enumerate((('+Y', 1), ('-Y', -1))): add('v_door_' + 'pm'[i], f'v2.1 - door {k}', 'Turns in RA. The two doors are the same part', [made('SB-05', f', side {k}', i), ('SB O-ring 135 x 2', f'SB O-ring 135 x 2 - door {k}', BOUGHT['SB O-ring 135 x 2'][2][i:i + 1])], [buy('SB Screw M3x8 countersunk', f' - door {k}', lambda q, s=s: q[1] * s > 45)])
     add('v_clamps', 'v2.1 - clamps, knobs and stops', 'Turns in DEC. Clamps and springs of the mount v2.0, larger knobs (head of 32 mm, not 25), stop plates of the Saddle kit', [('molette32' if k == 'molette' else k, l, L) for k, l, L in kit('saddle_k', 'red_sortie', 'A10', 'molette', 'c22')] + kit('sd_saddle', 'arret'), kit('sd_saddle', 'm5x16f'))
     add('v_saddle', 'v2.1 - saddle, cap and drawer', 'Turns in DEC. The drawer SB-21 carries the 12 V board and the USB board of the Saddle kit; the cap SB-23 closes the way of the cables', [made('SB-10'), buy('SB V-ring V-80A DEC'), made('SB-18'), made('SB-21'), made('SB-22'), made('SB-23')] + kit('sd_saddle', 'c12v', 'cusb') + [buy('SB Silicone ring'), buy('SB Silicone cork DEC')], [buy('SB Screw M3x25'), buy('SB Screw M3x10 - cap'), buy('SB Screw M2x10 - boards')] + kit('sd_saddle', 'em2'))
@@ -80,18 +80,18 @@ m.se = se; GROUPS = ('v_brake', 'v_ra', 'v_dec', 'v_foot', 'v_flange', 'v_inlet'
 # ---- complete files. The line with SB-02 comes before the first line that turns in DEC
 def lines(vixen):
     return [('v2.1 - foot (fixed)', ('v_foot',), 'Output side of the RA reducer and its twelve screws', 'ground'), ('v2.1 - flange and inlets (fixed)', ('v_flange', 'v_inlet', 'hm_flag_ra'), 'With the flag of the RA home sensor', 'ground')] + ([('v2.1 - Vixen plate (fixed)', ('v_vixen',), 'Not needed on the Polar Base', 'ground')] if vixen else []) + [
-        ('v2.1 - drives, brake, home sensors (turn in RA)', ('v_ra', 'ra_motor', 'v_dec', 'hm_ra', 'hm_dec'), 'Drives of the mount v2.0 with their aluminium main pulleys A12, sensors of the Homing kit', 'RA'), ('v2.1 - ring, handle, GPS (turn in RA)', ('v_ring', 'v_top'), '', 'RA'), ('v2.1 - electronics (turn in RA)', ('v_power', 'v_elec'), 'Fuse board, main board, link board, Wi-Fi, push button', 'RA'),
+        ('v2.1 - drives, brake, home sensors (turn in RA)', ('v_ra', 'ra_motor', 'v_dec', 'hm_ra', 'hm_dec'), 'Drives of the mount v2.0 with their aluminium main pulleys A12, sensors of the Homing kit', 'RA'), ('v2.1 - ring, handle, window (turn in RA)', ('v_ring', 'v_top'), '', 'RA'), ('v2.1 - electronics (turn in RA)', ('v_power', 'v_elec'), 'Power board, ERB board, small modules, Wi-Fi, push button', 'RA'),
         ('v2.1 - door +Y (turns in RA)', ('v_door_p',), 'Click on its eye to see the inside', 'RA'), ('v2.1 - door -Y (turns in RA)', ('v_door_m',), 'Click on its eye to see the inside', 'RA'), ('v2.1 - saddle, clamps, knobs (turn in DEC)', ('v_clamps', 'v_saddle', 'hm_flag_dec'), 'With the flag of the DEC home sensor', 'DEC'),
         ('v2.1 - counterweight (turns in RA)', ('v_weight',), 'Support SB-28, bar, weight and collars. It does not raise the weight allowed', 'RA'),
         ('Cables - fixed', ('v_cab_foot',), '', 'ground'), ('Cables - in the body (turn in RA)', ('v_cab_body',), 'Drawn at the home position', 'RA'), ('Cables - in the saddle (turn in DEC)', ('v_cab_saddle',), '', 'DEC')]
 m.HAUT.clear(); m.HAUT['v21'] = (NAME, lines(True)); m.HAUT['all'] = (ONBASE, m.PB27('q5r') + [('Cable of the Polar Base', ('v_cab_base',), 'From the flange to the electronics box, drawn for latitude 48 and azimuth 0 only', 'base')] + lines(False))
 _pose = m.pose27; m.pose27 = lambda *a, **k: dict(_pose(*a, **k), v_cab_base=_pose(*a, **k)['q1']); m.EXPR27['v_cab_base'] = m.EXPR27['q1']; m.VU27['v_cab_base'] = m.LEAD27
 _about = ['HEMY v2.1 is a study: drawn and checked in 3D, it has NOT been built or tested. The mount v2.0 has been built.', '',
-    'New: the ring of four plates SB-01 to SB-04, two identical doors SB-05, the GPS window SB-09, the saddle SB-10 with its drawer and its cap, the flange SB-11 with its printed ring SB-30 and its printed housing SB-13, the cradle SB-17 of the fuse board, the link board, the bracket SB-25 and the clamp SB-29 of the Wi-Fi module, the covers SB-19 of the V-rings, the support SB-28 of the counterweight, and the parts whose name starts with SB.', '',
-    'From the mount v2.0: motors, reducers, main pulleys A12, belts, brake, main board PCB01, GPS antenna, Wi-Fi antenna, clamps and knobs. From the kits: tube PW-02, fuse board and plugs of the Power kit; boards and stops of the Saddle kit; sensors and flags of the Homing kit. The motor of the Quiet kit fits in the place of the RA motor, it is not drawn.', '',
+    'New: the ring of four plates SB-01 to SB-04, two identical doors SB-05, the window SB-09 (a plain cover: there is no GPS any more), the saddle SB-10 with its drawer and its cap, the flange SB-11 with its printed ring SB-30 and its printed housing SB-13, the cradle SB-17 of the power board, the power board itself, the board FYSETC ERB V2.0 with its three small modules (boost converter, MOSFET, memory), the bracket SB-25 and the clamp SB-29 of the Wi-Fi module, the covers SB-19 of the V-rings, the support SB-28 of the counterweight, and the parts whose name starts with SB.', '',
+    'From the mount v2.0: motors, reducers, main pulleys A12, belts, brake, Wi-Fi antenna, clamps and knobs. From the kits: tube PW-02 and plugs of the Power kit; boards and stops of the Saddle kit; sensors and flags of the Homing kit. The motor of the Quiet kit fits in the place of the RA motor, it is not drawn.', '',
     'To see the inside, click on the eye of a line "door". The cables have their own lines, each cable with its plugs: fixed, in the body, in the saddle. The counterweight has its line too. They are drawn at the home position; the wires in the two shafts are cut there only for the drawing.',
-    'Wires: red = +, black = -, green and white = USB data, white and blue = data of the Polar Base. To move a wire: open parts/cables/Cables v2.1, then double-click its "Path".', '',
-    'Not drawn: the sealant, the grease, most cable ties. The seals are drawn squeezed. Plugs, push button and Wi-Fi module: simple shapes with the sizes of the data sheets.', '', 'Colours: dark gray = ring, saddle and flange; red = rear plate and support of the counterweight; natural = doors; sand = 3D prints.', '', m._tree, '',
+    'Wires: red = +, black = -, green and white = USB data, white and blue = data of the Polar Base; button: yellow = contact, white and blue = lamp; sensors: yellow = signal. To move a wire: open parts/cables/Cables v2.1, then double-click its "Path".', '',
+    'Not drawn: the sealant, the grease, the ties outside the body. In the body the five ties of the cables are drawn, one of them on an adhesive base on the rear plate. The seals are drawn squeezed. Plugs, push button and Wi-Fi module: simple shapes with the sizes of the data sheets. The three small modules have the sizes of the seller, not measured; the places of their terminals are assumed.', '', 'Colours: dark gray = ring, saddle and flange; red = rear plate and support of the counterweight; natural = doors; sand = 3D prints.', '', m._tree, '',
     'Names: the number of the part, then its name. SB = HEMY v2.1; SB without a number = bought part. PW, SD, HM = parts of the Power, Saddle and Homing kits. A = machined, B = 3D printed, C = bought, S = screws, PCB = boards, all for the mount v2.0.']
 m.LISEZ['v21'] = [NAME, '', *_about, '', *m._mouse[:3], '', 'The DEC motor is turned by 3.97° compared with the Onshape drawing, so that the 166 mm belt has the right length.']
 m.LISEZ['all'] = [ONBASE, '', 'THE POLAR BASE', *m._b, 'The cable from the flange of the mount to the electronics box, with its four wires in the box, is drawn for 48° and azimuth 0 only: it is hidden elsewhere.', '', 'THE MOUNT', 'Screwed straight on the tilt plate of the base, without the Vixen plate. RA (-105 to +90°) and DEC are also in "Settings".', f'To turn them with the mouse, open "{NAME}".', '', *_about]
@@ -106,24 +106,13 @@ def close():
     for n in list(App.listDocuments()): App.closeDocument(n)
 
 def paint():
-    """colours of the library "SB Bought parts" for couleurs.py: one colour for a part, one for each solid of the boards, of the push button and of the Wi-Fi module"""
-    board = json.load(open(HERE + '/json/couleurs/parts__bought__Electronics.json'))['pcb01']; T = {}; WHITE, METAL, DARK = (.93, .91, .84), (.78, .79, .80), (.12, .12, .13)
-    def link(s):
-        a = lambda b: (b.XLength, b.YLength, b.ZLength, *b.Center); X, Y, Z, x, y, z = a(s.BoundBox); big = max(X, Y, Z)
-        if big > 60: return (.10, .42, .24)
-        if min(X, Y) < .55 and min(X, Z) < .55 or min(X, Z) < .55 and min(Y, Z) < .55: return METAL
-        if (y > 32 and x > 46 and not (big > 10.5 and Y > 6)) or y < -28: return WHITE
-        if abs(Y - 6.3) < .2: return (.16, .20, .42)
-        return (.80, .68, .46) if x < 45 and abs(Y - 2.5) < .1 else (.82, .50, .16) if big < 3.4 else DARK
-    L = {n: s for n, s, *_ in w.achetes()}; g = L['SB Main board PCB01 without the Wi-Fi module']; own = {n for n, *_ in connectors.bought()}; key = lambda s: tuple(round(v, 3) for v in (*s.BoundBox.Center, s.BoundBox.DiagonalLength, len(s.Faces)))
-    import tempfile, Part
-    with zipfile.ZipFile(m.RACINE + 'parts/bought/Electronics.FCStd') as z, tempfile.TemporaryDirectory() as D: z.extract('pcb01.Shape.brp', D); s = Part.Shape(); s.importBrep(D + '/pcb01.Shape.brp')
-    s.Placement = App.Placement(); C = {key(q): c for q, (_, c) in zip(s.Solids, board)}
+    """colours of the library "SB Bought parts" for couleurs.py: one colour for a part, one for each solid of the board ERB, of its plugs, of the small modules, of the push button and of the Wi-Fi module"""
+    T = {}; L = {n: s for n, s, *_ in w.achetes()}; own = {n for n, *_ in connectors.bought()}; elec = set(electronics.bought())
     for n, k in _names.items():
         if n not in L: continue
-        if n == 'SB Link board': T[k] = [[len(q.Faces), link(q)] for q in L[n].Solids]
+        if n in elec: T[k] = electronics.colours(n)
+        elif n in power.PARTS: T[k] = power.colours(n)
         elif n in own: T[k] = connectors.colours(n)
-        elif L[n] is g: T[k] = [[len(q.Faces), C[key(q)]] for q in L[n].Solids]
         else: T[k] = list(BOUGHT[n][1])
     json.dump(T, open(HERE + '/json/couleurs/' + LIB.replace('/', '__') + '.json', 'w')); print('OK colours of', LIB, len(T))
 def build():
@@ -171,7 +160,7 @@ def check(what):
     bare = lambda t: re.sub(r' \(×\d+\)', '', t); count = {}
     for l, _ in have: count[bare(l)] = count.get(bare(l), 0) + 1
     skip = {'vixen'} if what == 'base' else set(); lost = [l for g, _, l, _, _ in KIT if g not in skip and not any(k.startswith(bare(l)) for k in count)] + [l for l in CW.values() if not any(k.startswith(bare(l)) for k in count)]; print('KITS', 'OK ' if not lost else 'KO ', 'parts of the Power, Saddle and Homing kits, and the counterweight', 'all there' if not lost else ('missing', lost))
-    off = [l for l, _ in have if re.match(r'A0[1-69]|A11|CW-01|C09|C10|C13|C14|C21|B01|B02|PCB0[1789]|PW-01|SD-0[1356]|S15|S18|S19|S20|S23|SB-1[2456]|PW Fuse F3', l)]; print('OFF', 'OK ' if not off else 'KO ', off); print('SOLIDS', n); close()
+    off = [l for l, _ in have if re.match(r'A0[1-69]|A11|CW-01|C09|C10|C13|C14|C17|C21|C23|B01|B02|B03|PCB0[1789]|SB Link board|SB Main board|PW-01|SD-0[1356]|S15|S18|S19|S20|S23|SB-1[2456]|PW Fuse', l)]; print('OFF', 'OK ' if not off else 'KO ', off); print('SOLIDS', n); close()
 
 def colours():
     """in a window: couleurs.py paints the library and the cables, or puts the icons of the joints; then the colours of the made parts are written in the links, because the files of the parts have none"""

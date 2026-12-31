@@ -1,0 +1,12 @@
+(version 1)
+# 12 V copper stays 0.5 mm from the board edge
+(rule "12V to edge"
+  (condition "A.NetClass == 'Power12V'")
+  (constraint edge_clearance (min 0.5mm)))
+# two 12 V nets, or a 12 V net and the ground: 0.5 mm. To the small signals: 0.3 mm (class Power12V)
+(rule "12V to 12V"
+  (condition "A.NetClass == 'Power12V' && B.NetClass == 'Power12V' && A.NetName != B.NetName")
+  (constraint clearance (min 0.5mm)))
+(rule "12V to ground"
+  (condition "A.NetClass == 'Power12V' && B.NetName == 'GND'")
+  (constraint clearance (min 0.5mm)))

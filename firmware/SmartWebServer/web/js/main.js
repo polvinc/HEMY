@@ -10,7 +10,7 @@ const theme = {
 };
 
 tabs.sky = { title: T("Sky", "Ciel"), icon: "sky", make: () => h("div"), update() {} };
-const ORDER = ["move", "sky", "objects", "align", "settings"];
+const ORDER = ["move", "sky", "objects", "align", "base", "settings"];
 
 messages = h("div.messages", { role: "status", "aria-live": "polite" });
 warnings = h("div.warnings");
@@ -31,6 +31,8 @@ openTab(tabs[store.get("tab")] ? store.get("tab") : "move");
 wideScreen.addEventListener("change", () => openTab(current));
 
 watchers.push(names => {
+  show(tabs.base.button, V._base === "1");
+  if (current === "base" && V._base === "0") openTab("move");      // this phone was on a mount with a base before
   updateStrip(); updateWarnings(); updateCard();
   if (tabs[current].update) tabs[current].update(names);
   if (names.has("sky") || names.has("GtH") || names.has("GgH") || names.has("GX89") || names.has("Gh") || names.has("Go") || names.has("Gr") || names.has("Gd") || names.has("GU")) dirty = true;

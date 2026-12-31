@@ -25,7 +25,7 @@ RA is the axis that follows the sky, DEC the one that chooses the target. A goto
 | **one strong 12 V plug** | [Power](power/README.md) | At the foot, where nothing turns. Three fuses, protection against a reversed supply | 160 EUR | hard: solder, then 3 h or more, two people | best with Saddle |
 | **12 V and USB-C beside the telescope** | [Saddle](saddle/README.md) | Three 12 V outlets, one USB-C socket, cables protected in the axis | 220 EUR | hard: solder, then half a day, two people | best with Power: up to 3 times more current |
 | **a mount that finds its start position alone** | [Homing](homing/README.md) | One click, even after a power cut. To about 0.1° (estimate) | 60 to 90 EUR | expert: very thin wires | **Power and Saddle** |
-| **the pole, without nudging the tripod** | [Polar Base](../polar-base/README.md) | Two wheels aim RA. With motors, the computer does it (program in progress) | 255 EUR by hand, motors 67 more | medium | motors: USB, 12 V with a 3 A fuse |
+| **the pole, without nudging the tripod** | [Polar Base](../polar-base/README.md) | Two wheels aim RA. With motors, the computer does it (simulated only) | 255 EUR by hand, motors 67 more | medium | motors: USB, 12 V with a 3 A fuse |
 
 *Kits: first guesses, December 2026, shipping and tax included. [Polar Base](../polar-base/buy.md) and [v2.1](../hemy-v2.1/buy.md): 29 December 2026, before shipping and part of the tax, without the parts not priced yet (for the motors: two metal plates, four prints).*
 
@@ -56,7 +56,7 @@ The Polar Base: at any time. Before a kit, the [rules](rules.md). After it, its 
 
 ## Or go to v2.1
 
-[HEMY v2.1](../hemy-v2.1/README.md) has all this in a closed metal case with seals, about 1.5 times stiffer (calculated). A complete one costs about 1430 EUR, before shipping and part of the tax. Your v2.0 already holds about half of that.
+[HEMY v2.1](../hemy-v2.1/README.md) has all this in a closed metal case with seals, about 1.5 times stiffer (calculated). A complete one costs about 1220 EUR, before shipping and part of the tax. Your v2.0 already holds about half of that.
 
 | You use again | You buy or make |
 |---|---|

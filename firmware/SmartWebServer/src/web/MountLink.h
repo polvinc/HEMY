@@ -7,7 +7,8 @@
 //     put another target between "set the target" and "go".
 //   - It holds the direction buttons. The page must repeat a direction several times per second. When it stops doing so
 //     (Wi-Fi lost, phone asleep, page closed), the mount stops.
-//   - STOP goes before everything else, and empties the waiting list.
+//   - STOP goes before everything else, and empties the waiting list. It also stops the Polar Base behind the mount, if there is one.
+//   - The page drives the Polar Base with the commands :XB of the mount (BaseLink.h of OnStepX). Only the orders of its tab "Base" pass.
 #pragma once
 
 #include "../Common.h"
@@ -55,6 +56,7 @@ class MountLink {
     bool hello(long baud);
     int exchange(const char *command, char *reply, unsigned long timeout);
     int exchangeOnce(const char *command, char *reply, unsigned long timeout);
+    void findBase();
 
     bool serveStop();
     bool serveMove();
@@ -81,6 +83,7 @@ class MountLink {
     bool released = true;
 
     bool connected = false, moving = false;
+    bool baseAsked = false, base = false;                      // does this mount have the socket of a Polar Base (HEMY v2.1)?
     int failures = 0;
     unsigned long connectAt = 0, sentAt = 0;
     uint32_t version = 1;

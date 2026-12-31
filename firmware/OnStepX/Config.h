@@ -42,6 +42,7 @@
 #define HEMY_KIT_QUIET          0                // Quiet kit. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
                                                  // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
                                                  // NEVER use 2 or 3 with a 0.9 A motor on that axis: 1.68 A would overheat it
+#define HEMY_STALL_GUARD        0                // Only for a HEMY v2.1 with the board FYSETC ERB, and with HEMY_KIT_QUIET. 0 = off, 1 to 255 = stop a fast move when a motor is about to stall. Measure first: firmware/settings.md
 #define HEMY_KIT_HOMING         OFF              // ON = Homing kit fitted: one home sensor per axis, wired to H1. NEVER use ON without the sensors: "home" would turn an axis by about 30 deg, then stop with an error
 
 // HEMY Config
@@ -461,6 +462,13 @@
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // HEMY upgrade kits: values applied by the HEMY_... settings at the top of this file. Nothing to change here for normal use.
+#if defined(ARDUINO_ARCH_RP2040) || defined(HEMY_ERB_SIMULATED)
+  #define HEMY_ERB                     ON        // the board FYSETC ERB V2.0: only in a HEMY v2.1, see src/HemyErb.h
+  #undef  HEMY_V21
+  #define HEMY_V21                     ON
+#else
+  #define HEMY_ERB                     OFF
+#endif
 #if HEMY_V21 != OFF && HEMY_V21 != ON
   #error "Configuration (Config.h): HEMY_V21 unknown, use OFF or ON."
 #endif
@@ -468,7 +476,7 @@
   #error "Configuration (Config.h): remove the line HEMY_BASE_LINK. It is no longer a setting: HEMY_V21 sets it, together with the kits and the pins of the sensors."
 #endif
 #if HEMY_V21 == ON
-  #ifndef USB_DUAL_SERIAL
+  #if !defined(USB_DUAL_SERIAL) && HEMY_ERB == OFF
     #error "HEMY_V21 is ON: the Teensy needs two USB ports. In the Arduino IDE choose Tools > USB Type > Dual Serial."
   #endif
   #undef  HEMY_KIT_POWER
@@ -556,6 +564,16 @@
   #define HEMY_HOME_SEARCH_LIMIT       30        // degrees. After Home (Reset) the mount does not know where it is, and a sensor may be swapped, unplugged or dead: an axis never turns further than this without finding its own sensor
 #elif HEMY_KIT_HOMING != OFF
   #error "Configuration (Config.h): HEMY_KIT_HOMING unknown, use OFF or ON."
+#endif
+
+#if HEMY_ERB == ON
+  #include "src/HemyErb.h"
+#endif
+#if HEMY_STALL_GUARD < 0 || HEMY_STALL_GUARD > 255
+  #error "Configuration (Config.h): HEMY_STALL_GUARD unknown, use 0 to 255."
+#endif
+#if HEMY_STALL_GUARD > 0 && (HEMY_ERB == OFF || HEMY_KIT_QUIET == 0)
+  #error "Configuration (Config.h): HEMY_STALL_GUARD needs the board FYSETC ERB, and HEMY_KIT_QUIET at 1, 2 or 3: the TMC2209 only feels the load of its motor in StealthChop."
 #endif
 
 // ---------------------------------------------------------------------------------------------------------------------------------

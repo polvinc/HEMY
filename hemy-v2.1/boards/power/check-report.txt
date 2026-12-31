@@ -1,0 +1,22 @@
+ok   every pad is on the net of the list written by hand
+ok   no connection is missing
+ok   the simulation (sim/board.inc) has the same parts, nets and values as the board
+ok   the parts list has the same parts, values, LCSC numbers and quantities as the board
+     parts of one board 7.47 USD; the basket with the smallest quantities 12.65 USD, before shipping and tax
+ok   the six 12 V wires are at the places of the old board, with the same holes
+ok   fuse holders and screw holes too
+ok   outline 42.0 x 39.0 x 1.6
+     button wire LAMP +           u 2.60, w 28.70, hole 0.9
+     button wire LAMP - (ground)  u 4.85, w 28.70, hole 0.9
+     button wire CONTACT          u 7.10, w 28.70, hole 0.9
+     button wire GND              u 9.35, w 28.70, hole 0.9
+ok   back: solder pads to the rim of the cradle 0.40 mm (W1.2), to its two posts 1.00 mm (W4.2)
+     free depth behind the board 2.0 mm: cut the tails to 1.7 mm at most, those of the fuse holders are 2.1 as supplied
+ok   back: smallest gap between two solder pads of different nets 0.65 mm, W4.1 to W4.2
+ok   copper 4.00 mm from the axes of the screws, front copper from w = 1.50 up: the lips press below 1.0
+ok   highest part 5.8 mm, the fuse holders; the others 2.5 at most
+ok   screw heads of 5.7: 1.46 mm to the nearest part (R1)
+ok   no part but the fuses in front of the lips (lowest: w = 6.7)
+ok   no part goes over the edge
+     18 parts to solder, without the wires
+RESULT: all good

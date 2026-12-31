@@ -198,6 +198,7 @@ bool Weather::setHumidity(float h) {
 // get dew point in deg. C
 // accurate to +/- 1 deg. C for RH above 50%
 float Weather::getDewPoint() {
+  if (isnan(temperature) || isnan(humidity)) return NAN; // HEMY: the arithmetic of the RP2040 makes "infinite" of it
   return averageTemperature - ((100.0F - humidity)/5.0F);
   // a more accurate formula?
   // return 243.04*(log(humidity/100.0) + ((17.625*averageTemperature)/(243.04 + averageTemperature)))/(17.625 - log(humidity/100.0) - ((17.625*averageTemperature)/(243.04 + averageTemperature)));

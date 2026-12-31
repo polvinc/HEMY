@@ -1,0 +1,10 @@
+* 8. The button is released with 1.6 A in the mount. CMNT = 464 uF, or nearly nothing (a load on the bench)
+.include models.lib
+.include board.inc
+.include bench.inc
+Vbat bat 0 pwl(0 0 5u {VB})
+Vpr press 0 pwl(0 1 200m 1 200.01m 0)
+Vm shm 0 0
+Vs shs 0 0
+.tran 10u 500m 0 50u uic
+.end

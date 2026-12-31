@@ -4,6 +4,7 @@
 #include "Axis.h"
 
 #include "../tasks/OnTask.h"
+#include "../brake/Brake.h"                 // HEMY
 
 #ifdef MOTOR_PRESENT
 
@@ -115,6 +116,9 @@ bool Axis::init(Motor *motor) {
   if (motor->getParameterTypeCode() == 'O') settings.param6 = settings.stepsPerMeasure;
   motor->setParameters(settings.param1, settings.param2, settings.param3, settings.param4, settings.param5, settings.param6);
   motor->setReverse(settings.reverse);
+  #if HEMY_ERB == ON
+    setReverse(false);                                            // HEMY: with the choice of :XR#
+  #endif
   motor->setBacklashFrequencySteps(backlashFreq*settings.stepsPerMeasure);
 
   // start monitor
@@ -586,6 +590,10 @@ void Axis::poll() {
   }
   Y;
 
+  #if HEMY_BRAKE_PIN != OFF
+    if (axisNumber == 1 && enabled && !brake.ready()) { freq = 0.0F; rampFreq = 0.0F; }   // HEMY: the brake still holds, a move starts after it
+  #endif
+
   setFrequency(freq);
 
   // keep associated motor updated
@@ -659,6 +667,9 @@ void Axis::setFrequency(float frequency) {
   // apply base frequency as required
   if (enabled) {
     if (autoRate == AR_NONE) {
+      #if HEMY_BRAKE_PIN != OFF
+        if (axisNumber == 1 && enabled && !brake.ready()) motor->setFrequencySteps(0.0F); else                   // HEMY: the tracking too
+      #endif
       motor->setFrequencySteps((frequency + baseFreq)*settings.stepsPerMeasure);
     } else {
       motor->setFrequencySteps(frequency*settings.stepsPerMeasure);

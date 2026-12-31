@@ -12,7 +12,7 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 > <!-- same: state -->
 > **Designed, drawn and checked in 3D. Nobody has built one yet:** be among the first, and [tell us](https://github.com/polvinc/HEMY/issues).
 >
-> **The program that drives the motors with the ERB board is not ready: today the base is set by hand.** You can buy the motors and the board later.
+> **The [program](erb/firmware/README.md) that drives the motors is ready, but was only tried on a simulated base.** The base also works by hand: you can buy the motors and the board later.
 
 ## Why you will like it
 
@@ -83,7 +83,7 @@ The base is not waterproof, even with its hood: put it out for the night, not fo
 
 <img src="pictures/wiring.svg" width="800" alt="Diagram: the ERB board, the two motors, and the cable of the mount or 12 V and USB">
 
-One board drives both motors: a **FYSETC ERB V2.0**. Its program comes from [OAPA](https://github.com/michelebergo/oapa-firmware) by Michele Bergo: thank you! KStars and N.I.N.A. already know OAPA. The version for this board is in progress. Meanwhile, [try your board on the table](erb/README.md).
+One board drives both motors: a **FYSETC ERB V2.0**. Its program comes from [OAPA](https://github.com/michelebergo/oapa-firmware) by Michele Bergo: thank you! KStars and N.I.N.A. already know OAPA. [The version for this board](erb/firmware/README.md) also obeys your phone, through HEMY v2.1. First, [try your board on the table](erb/README.md).
 
 ## Go on
 

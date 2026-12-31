@@ -4,6 +4,7 @@ Axes: SB-01 to SB-05 are drawn in the axes of the mount (RA = Z, foot at -Z; DEC
 SB-09: Z = outward, 0 on the top plate. PLACE puts the parts on the mount.
 SB-17, printed cradle of the fuse board F1 / F2: in the axes of the mount too.
 SB-19, printed cover round a V-ring, the same part twice (DEC and RA), four screws each: Z = away from the body, 0 on the face of SB-01 or SB-02.
+The electronics on the rear plate SB-04: sealed_body_electronics.py.
 The other parts have their own scripts: sealed_body_saddle.py (SB-10, SB-18, SB-21 to SB-23), sealed_body_flange.py (SB-11, SB-13, SB-30), sealed_body_wifi.py (SB-25, SB-29) and sealed_body_counterweight.py (SB-28). They come from the saddle SD-01 and the flange PW-01 of the kits, with a collar for the V-ring.
 The Power kit and the Saddle kit are part of the sealed body: kits() lists what stays as it is in the kits, and where.
 SB-06 (electronics panel), SB-07 (seal carrier) and SB-08 (shaft plug) of the first issue are gone."""
@@ -25,11 +26,11 @@ DZ=(17,48.5,80.5,112); DX=(-26,-4,17,39)                                # door s
 DF=1.0                                                                  # the frame of the doors is 1 lower than their middle
 F=3.0; XF=X1-F                                                          # floor of the pocket of the rear plate, 64
 CW=[(s*36,z) for s in(1,-1) for z in(37.5,82.5)]                        # counterweight interface, 72 x 45 as before, but 10 lower than the DEC axis: the push button needs the place above
-BX,BY,BZ=-52.5,23.0,105.73                                              # place of the main board PCB01: y = by + BY, z = BZ - bx, x = bz + BX (bx, by, bz: axes of the mount v2.0)
-XP=111+BX                                                               # back face of the board, on its three posts: 58.5
-POSTS=[(BY,BZ+3.5),(BY-46,BZ+3.5),(BY-21.5,BZ-22.5)]
+import sealed_body_electronics as ELEC, sealed_body_wifi as WI                             # board ERB V2.0, its three posts and the small modules; bracket of the Wi-Fi module
+XP,POSTS=ELEC.XB,ELEC.POSTS                                             # back face of the board, on its three posts: 59; (y, z) of the posts
+PZ0,PZ1,PW=13.0,117.0,41.5                                              # pocket of the rear plate: lower end, upper end, side -Y above the push button. 13.5, 116 and 40 until 31 December 2026: the board ERB is 92.8 long, 100.4 with its green socket
 SW,SMA=(38,98.5),(-34,108); SWN=23.0                                    # rear plate (y, z): push button, Wi-Fi; SWN = round room for the nut of the button. No USB here: the only one is on the saddle. No 12 V here: it comes in by the XT60 of the flange SB-11
-WB=[(-46.5,64.5),(-46.5,96.5)]                                          # two blind M3 inside the rear plate (y, z): bracket SB-25 of the Wi-Fi module, away from the main board
+WB=[(y+WI.MOVE,z) for y,z in WI.SCREWS]                                 # two blind M3 inside the rear plate (y, z): bracket SB-25 of the Wi-Fi module
 VENT=(36.0,21.0)                                                        # in the rear plate (y, z), in the full thickness under the counterweight support SB-28 and in line with its screws. This face looks 90 deg minus the latitude under the horizon at home, and at the horizon with the DEC axis level; it looks at the sky only with RA more than 90 deg from home
 COVER=[(s*38.184,q*38.184) for s,q in((1,1),(-1,1),(-1,-1),(1,-1))]     # four blind M3 of a cover SB-19, at 54 from the axis: (x, y) in the RA plate
 COVERD=[(y,DEC+x) for x,y in COVER]                                      # the same in the DEC plate (y, z)
@@ -45,7 +46,7 @@ _ra=App.Placement(V(),App.Rotation(V(1,0,0),180)); _door2=App.Placement(V(X0+X1,
 _sad=App.Placement(App.Matrix(0,0,-1,-62.5, 0,1,0,0, 1,0,0,70)); _foot=App.Placement(V(0,0,-8.5),App.Rotation(V(0,1,0),180))       # from the axes of the saddle and of the flange to those of the mount
 PLACE={'SB-05':[('+Y','body',App.Placement()),('-Y','body',_door2)],'SB-09':[('','body',App.Placement(V(GPS[0],GPS[1],H),App.Rotation()))],
        **{c:[('','saddle',_sad)] for c in('SB-10','SB-18','SB-21','SB-22','SB-23')},**{c:[('','foot',_foot)] for c in('SB-11','SB-13','SB-30')},
-       **{c:[('','body',App.Placement())] for c in('SB-25','SB-29')},'SB-28':[('','body',App.Placement(App.Matrix(0,0,1,X1, 1,0,0,0, 0,1,0,60)))],'SB-19':[('DEC','body',App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70))),('RA','body',_ra*App.Placement(V(),App.Rotation(V(0,0,1),180)))]}      # SB-19 is used twice; on RA turned by half a turn: its drains toward the rear plate, the low side at home
+       **{c:[('','body',App.Placement(V(0,WI.MOVE,0),App.Rotation()))] for c in('SB-25','SB-29')},'SB-28':[('','body',App.Placement(App.Matrix(0,0,1,X1, 1,0,0,0, 0,1,0,60)))],'SB-19':[('DEC','body',App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70))),('RA','body',_ra*App.Placement(V(),App.Rotation(V(0,0,1),180)))]}      # SB-19 is used twice; on RA turned by half a turn: its drains toward the rear plate, the low side at home
 
 def livre(p,c):
     """save the part, then its STEP file"""
@@ -92,15 +93,15 @@ def plaque_dec():
     p.trous('cover SB-19 of the V-ring',YZ(X0),COVERD,filet='M3',h=8,filet_h=6.5,up=True,why='Blind, at 54 from the axis, as in the RA plate')
     portes(p,[(X0+E,z) for z in DZ]); p.chanfrein('entry of the seat',entre(plan('x',xi),cyl(SEAT/2,ax='x')),.5,1); livre(p,'SB-02')
 def arriere():
-    p=Piece('SB-04',ALU); t=p.cote('thickness',TR,'2 more than the other plates: a blind M6 needs it, and the floor behind the board is then where the panel of the first issue was'); xi=X1-TR
+    p=Piece('SB-04',ALU); t=p.cote('thickness',TR,'2 more than the other plates: a blind M6 needs it, and the pocket of the board is then 9 deep'); xi=X1-TR
     p.pad('plate',YZ(xi),bte(-YR,YR,0,H),t,why='Same outline as the DEC plate SB-02')
     p.cut('two rebates',YZ(xi),[bte(-YR,YR,0,T),bte(-YR,YR,H-T,H)],TR-R,up=True,why='As the DEC plate, 7 deep: the same 5 of metal stays, the two ends of the RA plate and of the top plate are alike')
     biseaux(p,X1,-1); zs=SW[1]-SWN/2
-    p.cut('pocket of the electronics',YZ(xi),poly([(-28.5,13.5),(28.5,13.5),(28.5,zs),(SW[0],zs),(SW[0],116),(-40,116),(-40,zs),(-28.5,zs)],[8,8,4,0,8,8,7,4])+rond(SWN,SW),TR-F,up=True,why='3 of metal stays, for the nuts of the push button and of the Wi-Fi socket. The two sides keep the full thickness: they carry the counterweight straight into the edges of the ring')
-    p.pad('three posts of the board PCB01',YZ(XP),[rond(6.4,q) for q in POSTS],XF-XP,why='In place of the three spacers C13. 5.5 behind the board: 1.4 clear of its tallest part on the solder side')
-    w=lambda s,k:[(k-s*(3.2+6),116),(k-s*3.2,116),(k-s*3.2,POSTS[0][1])]      # one side of a web: along the wall, then down to the post
-    p.pad('webs from the two upper posts to the wall',YZ(XP+1),[poly([*w(1,-23),*w(-1,-23)[::-1],(-23+9.2,117),(-23-9.2,117)],[0,5.5,0,0,5.5,0,0,0]),poly([*w(1,23),(26.2,POSTS[0][1]),(26.2,109.85),(35.44,109.85),(35.44,117),(23-9.2,117)],[0,5.5,0,0,0,0,0,0])-rond(11,(31.7,109.85))],XF-XP-1,why='They fill the 3.6 between these posts and the wall, 9 deep: only an end mill of 3 went in. Corners R5.5: an end mill of 10 goes round. 1 lower than the posts: nothing touches the back of the board, it has two vias there')
-    p.trous('screws of the board',YZ(XP),POSTS,filet='M3',h=6.5,filet_h=5,up=True,why='Blind, 1.5 of run-out. The studs of the two spacers C23 go 4.4 in: 0.6 stays before the end of the thread. Screw M3x5: 3.4 of thread')
+    p.cut('pocket of the electronics',YZ(xi),poly([(-28.5,PZ0),(28.5,PZ0),(28.5,zs),(SW[0],zs),(SW[0],PZ1),(-PW,PZ1),(-PW,zs),(-28.5,zs)],[8,5.5,4,0,8,8,7,4])+rond(SWN,SW),TR-F,up=True,why='3 of metal stays, for the nuts of the push button and of the Wi-Fi socket. The two sides keep the full thickness: they carry the counterweight straight into the edges of the ring. Corner of 5.5 beside the green socket of the board')
+    p.pad('three posts of the board ERB V2.0',YZ(XP),[rond(6,q) for q in POSTS],XF-XP,why='5 behind the board: room for its solder joints and for the two wires of the 12 V. No wider than the pads of 6 round its holes: nothing else of the board touches them')
+    (y1,z1),_,(y3,z3)=POSTS; a,fl=3,6                                         # half width of a web, room for its corners of 5.5 at the wall
+    p.pad('webs from two posts to the wall',YZ(XP+1),[poly([(29.5,z1-a-fl),(28.5,z1-a-fl),(28.5,z1-a),(y1,z1-a),(y1,z1+a),(28.5,z1+a),(28.5,z1+a+fl),(29.5,z1+a+fl)],[0,0,5.5,0,0,5.5,0,0]),poly([(y3-a-fl,PZ1+1),(y3-a-fl,PZ1),(y3-a,PZ1),(y3-a,z3),(y3+a,z3),(y3+a,PZ1),(y3+a+fl,PZ1),(y3+a+fl,PZ1+1)],[0,0,5.5,0,0,5.5,0,0])],XF-XP-1,why='They fill the 3.3 between these posts and the wall, 9 deep: only an end mill of 3 went in. Corners R5.5: an end mill of 10 goes round. 1 lower than the posts: nothing touches the back of the board')
+    p.trous('screws of the board',YZ(XP),POSTS,filet='M3',h=5.7,filet_h=4.5,up=True,why='Blind: 1.5 of metal under the point of the drill, 1.2 of run-out for the tap. Screw M3x6 button head (S17): 4.2 of thread')
     p.trous('ring screws',YZ(X1),[(y,z) for z in(RING_Z,H-RING_Z) for y in RING_Y],d=4.3,h=t,lamage=RH,prof_lamage=RD,why='M4x10 low head, flush')
     portes(p,[(X1-E,z) for z in DZ])
     p.trous('power switch, sealed push button 16',YZ(X1),[SW],d=16.2,h=t,why='Sealed button E-Switch PVA6L, M16 with a flat on its neck: a round hole is enough, the nut holds it. 21.1 behind the 3 of metal, 26 are free. Measure the real button before the order')
@@ -161,7 +162,7 @@ def berceau():
     p.cut('room for the head, its washer and the screwdriver',XY(H-T-5),rep(rond(7.6),CRADLE),H-T-5-Z,why='The screws go in straight from below: the pillar is hollowed 1.7 there, the wall and the rib of the right ear 0.4 at most'); p.cut('two screws M3x10',XY(H-T),rep(rond(3.4),CRADLE),5)
     p.cut('four drains',XY(Z),rep(rond(4),[(U+8,-46.2),(U+37.5,-46.2),(U+17,-12.6),(U+31,-12.6)]),1.2,up=True,why='One near each corner of the floor, 2.8 or more from the solder joints. Without them up to 3.4 mL would stand under the 12 V')
     p.cut('seats of the two thin nuts M3',XY(Z),[poly([(U+a+5.7/math.sqrt(3)*math.cos(math.radians(60*i)),Q+b+5.7/math.sqrt(3)*math.sin(math.radians(60*i))) for i in range(6)]) for a,b in POSTS_FB],2.4,up=True,why='DIN 439 nuts, 5.5 across flats, those of the reducers, fitted from below; the web of 0.8 stays between the nut and the board. The tip of the screw stands 1.2 under the floor, 4.8 above the RA motor'); p.cut('two M3x6 screws of the board',XY(zb),rep(rond(3.4),[(U+a,Q+b) for a,b in POSTS_FB]),h)
-    p.texte('names of the fuses',PL((0,Q-1.6,Z),(0,-1,0),(1,0,0)),[('F1 10 A',2.2,(U+14,.5)),('F2 5 A',2.2,(U+32,.5))],.3,why='Seen by the door -Y. F1 = saddle, F2 = mount'); livre(p,'SB-17')
+    p.texte('names of the fuses',PL((0,Q-1.6,Z),(0,-1,0),(1,0,0)),[('F1 10 A',2.2,(U+14,.5)),('F2 3 A',2.2,(U+32,.5))],.3,why='Seen by the door -Y. F1 = saddle, F2 = mount'); livre(p,'SB-17')
 T3=[(1,0),(-.5,3**.5/2),(-.5,-3**.5/2)]                                                             # the three set screws of a hollow shaft
 POSTS_FB=[(4.2,34.4),(38,33.4)]; LIPS=[(1.5,7.6),(20.4,25.8),(38.6,42.2)]                                   # in the plane of the board, from its corner FB
 # ---- printed cover against dust round a V-ring
@@ -186,10 +187,9 @@ def achetes():
     add('SB Screw M4x10',vis(4,10,7,2.8),'A2-70, low head 7 x 2.8, DIN 7984 (hex key) or ISO 14580 (Torx). 13 pieces for the ring: 7.9 of thread. 2 for the handle, from inside',inox,[ax('body',(x,y,zh+.5),(0,0,-1)) for x,y in HANDLES]+[ax('body',(X0+RD,y,RING_Z),(-1,0,0)) for y in RING_LOW]+[ax('body',(X0+RD,y,H-RING_Z),(-1,0,0)) for y in RING_Y]+[ax('body',(X1-RD,y,z),X) for y in RING_Y for z in(RING_Z,H-RING_Z)])
     csk=lambda l:cy(1.5,l,-l).fuse(Part.makeCone(1.5,2.75,1.25,V(0,0,-1.25))).removeSplitter(); s_=YD-DF-.05
     add('SB Screw M3x8 countersunk',csk(8),'A2-70, ISO 14581 (Torx) or DIN 965, head 5.5 at most. Not ISO 10642: its head can be 6 or more and would stand out. 16 for each door, flush. 4 for each cover SB-19',inox,[ax('body',(x,y,-1.95),(0,0,-1)) for x,y in COVER]+[ax('body',(X0-1.95,y,z),(-1,0,0)) for y,z in COVERD]+[ax('body',(x,s*s_,z),(0,s,0)) for s in(1,-1) for x,z in [(x,z) for x in(X0+E,X1-E) for z in DZ]+[(x,z) for x in DX for z in(E,H-E)]])
-    add('SB Screw M3x10',vis(3,10,5.7,1.65),'A2-70, button head. 2 for the cradle SB-17, 4 for the GPS window',inox,[ax('body',(x,y,H-T-5.5),(0,0,-1)) for x,y in CRADLE]+[ax('body',(GPS[0]+i*GPS_D,GPS[1]+j*GPS_D,H+WT+.5),(0,0,1)) for i in(1,-1) for j in(1,-1)])
-    add('SB Washer M3',an(1.6,3.5,.5),'A2, 3.2 x 7 x 0.5, DIN 125 A: the only washer M3 of the mount. 2 under each M3x35, 4 for the GPS window',inox,[ax('body',(x,y,z),(0,0,1)) for x,y in M3[:3] for z in(32.0,32.5)]+[ax('body',(X0+z,y,q),X) for y,q in M3D[:1] for z in(32.0,32.5)]+[ax('body',(GPS[0]+i*GPS_D,GPS[1]+j*GPS_D,H+WT),(0,0,1)) for i in(1,-1) for j in(1,-1)])
+    add('SB Screw M3x10',vis(3,10,5.7,1.65),'A2-70, button head. 2 for the cradle SB-17, 4 for the window SB-09',inox,[ax('body',(x,y,H-T-5.5),(0,0,-1)) for x,y in CRADLE]+[ax('body',(GPS[0]+i*GPS_D,GPS[1]+j*GPS_D,H+WT+.5),(0,0,1)) for i in(1,-1) for j in(1,-1)])
+    add('SB Washer M3',an(1.6,3.5,.5),'A2, 3.2 x 7 x 0.5, DIN 125 A: the only washer M3 of the mount. 2 under each M3x35, 4 for the window SB-09',inox,[ax('body',(x,y,z),(0,0,1)) for x,y in M3[:3] for z in(32.0,32.5)]+[ax('body',(X0+z,y,q),X) for y,q in M3D[:1] for z in(32.0,32.5)]+[ax('body',(GPS[0]+i*GPS_D,GPS[1]+j*GPS_D,H+WT),(0,0,1)) for i in(1,-1) for j in(1,-1)])
     add('SB Screw M3x35',vis(3,35,5.7,1.65),'S15 of the mount v2.0, not cut, button head. Four pieces, put in from INSIDE on two washers M3 each: the slot of each motor support, and the brake support. Tip in the M3 thread of SB-01 or SB-02 over its full 4, 2.0 out of the outside face, no nut',inox,[ax('body',(x,y,33.0),(0,0,1)) for x,y in M3[:3]]+[ax('body',(X0+33.0,y,z),X) for y,z in M3D[:1]])
-    add('SB Screw M3x5',vis(3,5,5.7,1.65),'A2, button head, S16 of the mount v2.0. Main board PCB01 on its lower post. One piece: a spacer C23 is on each of the two upper posts, they carry the link board',inox,[ax('body',(XP-1.6,*POSTS[2]),(-1,0,0))])
     MOT=[(6.7375,-37.2837),(37.3902,-41.9113),(42.0178,-11.2586)]; MOTD=[(11.3177,112.0017),(41.9259,107.0889),(37.0131,76.4807)]; BR=[(42.0858,16.3284),(16.3284,42.0858),(42.0858,42.0858)]; BR2=[(40.5394,27.0672),(27.0672,40.5394),(22.1360,22.1360)]      # screws of the motors and of the brake: places of the mount v2.0, read in its 3D model
     add('SB Screw M3x10 - drives',vis(3,10,5.7,1.65),'A2, button head, in place of the M3x12 (S12) and of the socket head M3x10 (S05) of the mount v2.0. 6 for the two motors: 7 of thread in the spacers C11. 6 for the brake supports: 5 of thread in the spacers C12',inox,[ax('body',(x,y,29.0),(0,0,-1)) for x,y in MOT]+[ax('body',(-25.0,y,z),(-1,0,0)) for y,z in MOTD]+[ax('body',(x,y,27.0),(0,0,-1)) for x,y in BR]+[ax('body',(x,y,56.0),(0,0,1)) for x,y in BR])
     add('SB Nut M2 - brake',hexa(4,1.6).cut(cy(1,3,-1)),'DIN 934. 3 pieces, on the screws M2x10 of the brake: no washer, 1 of screw stands out',inox,[ax('body',(x,y,49.4),(0,0,1)) for x,y in BR2])
@@ -197,9 +197,10 @@ def achetes():
     add('SB Screw M2x10 - boards',cy(1,10,-10).fuse(cy(1.9,2)).removeSplitter(),'DIN 912, A2. 2 pieces: 12 V board, shelf of the drawer SB-21, USB board. Their tips enter two hollows of the lid SB-22',inox,[ax('saddle',(-74.7,-33,z),X) for z in(66,80)])
     add('SB Screw M3x25 - flange',cy(1.5,25,-25).fuse(cy(2.75,3)).removeSplitter(),'Socket head, class 12.9, the same screw as for the saddle. 12 pieces: flange SB-11 on the RA reducer',noir,[ax('foot',(27*math.cos(math.radians(q)),27*math.sin(math.radians(q)),-16.3),(0,0,-1)) for q in(18,36,144,162,198,216,234,252,288,306,324,342)])
     fb=[(FB[0]+a,FB[1]+b) for a,b in POSTS_FB]
-    add('SB Screw M3x6 - fuse board',vis(3,6,5.7,1.65),'A2, button head. 2 pieces: fuse board on the cradle SB-17',inox,[ax('body',(x,y,FB[2]+4.8),(0,0,1)) for x,y in fb])
-    add('SB Thin nut M3 - fuse board',hexa(5.5,1.8,0,0).cut(cy(1.5,3,-1)),'DIN 439, that of the reducers. 2 pieces, in the seats of the cradle SB-17',inox,[ax('body',(x,y,FB[2]+.6),(0,0,1)) for x,y in fb])
+    add('SB Screw M3x6 - power board',vis(3,6,5.7,1.65),'A2, button head. 2 pieces: power board on the cradle SB-17',inox,[ax('body',(x,y,FB[2]+4.8),(0,0,1)) for x,y in fb])
+    add('SB Thin nut M3 - power board',hexa(5.5,1.8,0,0).cut(cy(1.5,3,-1)),'DIN 439, that of the reducers. 2 pieces, in the seats of the cradle SB-17',inox,[ax('body',(x,y,FB[2]+.6),(0,0,1)) for x,y in fb])
     add('SB Screw M3x8 countersunk - cable tube',csk(8),'A2-70, Torx T10, the screw of the doors. 6 pieces: tube PW-02 on the flange SB-11, 5.6 of thread',inox,[ax('foot',(x,y,-17.6),(0,0,1)) for x,y in((0,-17.8),(8.9,15.4),(-17.11,4.91),(17.07,5.06),(-12.8,-12.36),(12.91,-12.25))])
+    EL=ELEC.bought(); add(*EL['SB Boost converter MT3608'])                                       # board ERB V2.0 and its small modules: sealed_body_electronics.py
     add('SB Sealing washer M4',an(2.2,5.0,1.0),'Steel and rubber, 10 outside at most. Under the two inside screws of the handle',noir,[ax('body',(x,y,zh+.5),(0,0,1)) for x,y in HANDLES])
     b=48.0; barre=cy(4,26).cut(cy(1.65,12)); q=barre.copy(); q.translate(V(2*b,0,0)); m=Part.makeCylinder(4,2*b,V(0,0,26),V(1,0,0)); bar=barre.fuse([q,m,Part.makeSphere(4,V(0,0,26)),Part.makeSphere(4,V(2*b,0,26))]).removeSplitter()
     add('SB Handle 96',bar,'Handle 8 x 96 x 30, M4, solid stainless 304, 96 between holes. Simple shape: a real one is bent, not sharp',inox,[('body',P(V(*HANDLES[0],H),RR(Z,math.degrees(math.atan2(HANDLES[1][1]-HANDLES[0][1],HANDLES[1][0]-HANDLES[0][0])))))])
@@ -217,7 +218,7 @@ def achetes():
     add('SB Silicone cork DEC',cy(6.5,14,-6),'Foot of the tube SB-18, round the cables: 7 of closed-cell foam rod pushed in, then 7 of neutral silicone, below the mouth of the tube. The cables twist on the inside of it',caout,[('saddle',_sad)])
     add('SB Silicone cork RA',cy(6.2,2.4,11.6),'In the well of the flange SB-11, round the wires. More of it in the foot of the tube PW-02, with foam rod. A film of sealant under the foot of the tube. Nothing may reach the hollow shaft: it turns round the tube',caout,[('foot',_foot)])
     add('SB Washer M3 cradle',an(1.6,3.5,.5),'A2, 3.2 x 7 x 0.5, DIN 125 A. Under the two screws of the cradle SB-17: without it the tip would touch the end of the thread',inox,[ax('body',(x,y,H-T-5),(0,0,-1)) for x,y in CRADLE])
-    add('SB Insulating sheet',Part.makeBox(42,38.5,.25),'Polyester 0.25, cut to 42 x 38.5, as PW-12. Over the fuse board, taped under the GPS bracket B03: a lost screw must not touch the 12 V',caout,[('body',P(V(FB[0],FB[1],111.8),RR()))])
+    add('SB Insulating sheet',Part.makeBox(42,38.5,.25),'Polyester 0.25, cut to 42 x 38.5, as PW-12. Over the power board, taped to the left pillar and to the right wall of the cradle SB-17: a lost screw must not touch the 12 V',caout,[('body',P(V(FB[0],FB[1],111.8),RR()))])
     import sealed_body_connectors                                                                 # push button and Wi-Fi module, shapes from the data sheet and from the picture of the maker
     for q in sealed_body_connectors.bought(): add(*q)
     add('SB Vent M12x1.5',hexa(16,6).fuse(cy(6,8,-8)).removeSplitter(),'Membrane vent with its O-ring, in the rear plate, under the counterweight support. Delock 60480: thread 8 long, IP67 / 68 (page of the maker). Head ESTIMATED: hexagon 16, 6 high; 21 across at most',noir,[ax('body',(X1,VENT[0],VENT[1]),X)])
@@ -227,8 +228,10 @@ def achetes():
     for q in sealed_body_counterweight.bought(): add(*q)
     add('SB Washer 9 x 1',an(2.65,4.5,1),'A2, 5.3 x 9 x 1, ISO 7092: the counterbore of the Vixen plate is 10. Under the four M5x12: without it the screw touches the end of the thread',inox,[ax('foot',(x,0,-36.5),(0,0,1)) for x in(20,10,-10,-20)])
     add('SB Screw M3x8 button head - Wi-Fi',vis(3,8,5.7,1.65),'A2, button head. 2 pieces: bracket SB-25 of the Wi-Fi module, the lower one through the clamp SB-29. 4 of thread',inox,[ax('body',(51.0,y,z),(-1,0,0)) for y,z in WB])
-    s=Part.Shape(); s.read(STEPS+'hemy-v2.1/boards/linkboard/linkboard-in-mount.step'); add('SB Link board',s,'Its own board, soldered by hand: hemy-v2.1/boards/linkboard. With the socket on H1 of the main board and the small header between the two sockets',(.10,.35,.20),[('body',P())])
-    m,q,m0=main_board(); add('SB Main board PCB01 without the Wi-Fi module',m,'PCB01 of the mount v2.0, moved to the rear plate. The Wi-Fi module LilyGO T-01 C3 is no longer in H2: it is on the bracket SB-25',(.10,.42,.24),[('body',BOARD*m0)])
+    add(*EL['SB ERB V2.0 board']); add(*EL['SB FRAM memory board'])
+    for n in('SB MOSFET module D4184','SB ERB strip on J8','SB ERB strips on the GPIO pins'): add(*EL[n])
+    import sealed_body_power                                                                      # power board and its two fuses, from the STEP file of the board
+    for q in sealed_body_power.bought(FB): add(*q)
     return O
 def commerce():
     d=App.newDocument('lib'); d.Label='SB Bought parts'; x=0
@@ -237,17 +240,6 @@ def commerce():
     d.License='GPL-3.0'; d.LicenseURL='https://www.gnu.org/licenses/gpl-3.0.html'; d.Comment='HEMY upgrade: study, drawn and checked in 3D, never built or tested'; d.CreatedBy=''; d.LastModifiedBy=''
     d.recompute(); f=RACINE+codes.commerce('SB')+'.FCStd'; os.makedirs(os.path.dirname(f),exist_ok=True); d.saveAs(f); print('OK  SB Bought parts')
 # ---- parts of the mount v2.0 that move to another place
-BOARD=App.Placement(V(BX,BY,BZ),App.Rotation(V(0,1,0),90))                                       # PCB01, from its place under the top plate A05
-SPACERS=[BOARD,App.Placement(V(0,-46,0),App.Rotation())*BOARD]                                   # spacers C23 of 11 on the two upper posts: they carry the link board
-WIFI_MODULE=App.Placement(V(8.09,-33.8,94.0),App.Rotation(V(1,0,0),90))*App.Placement(V(0,-4.02,-63.23),App.Rotation())*BOARD      # Wi-Fi module, from H2 of the main board to the bracket SB-25 (header at y -33.8, z 94: sealed_body_wifi.py)
-def main_board():
-    """(main board without its Wi-Fi module, this module, their place on the mount v2.0), from the library of the mount v2.0"""
-    import zipfile,tempfile,monture; M0=_m4(*[x for l in monture.un('pcb01')[0] for x in l]); K=(BOARD*M0).Matrix
-    with zipfile.ZipFile(RACINE+'parts/bought/Electronics.FCStd') as z,tempfile.TemporaryDirectory() as D: z.extract('pcb01.Shape.brp',D); s=Part.Shape(); s.importBrep(D+'/pcb01.Shape.brp')
-    s.Placement=App.Placement(); L=[q.copy() for q in s.Solids]; w=[(lambda b:b.XMin<45.5 and b.ZMax<71)(q.BoundBox.transformed(K)) for q in L]
-    return Part.makeCompound([q for q,k in zip(L,w) if not k]),Part.makeCompound([q for q,k in zip(L,w) if k]),M0
-GPS_MOVE=App.Placement(V(GPS[0],GPS[1],GPS_DZ),App.Rotation(V(0,0,1),90))*App.Placement(V(28.15,24.5,0),App.Rotation())     # antenna C17 and its bracket B03, turned by 90 deg
-GPS_SCREWS=[App.Placement(V(GPS[0]+a,GPS[1]-.2,116+GPS_DZ-1.65),App.Rotation(V(1,0,0),180)) for a in(17.6,-17.9)]                        # the two S17 (M3x6, button head) of this bracket: head 1.65 high against its underside, no washer
 WIFI=App.Placement(V(X1-3,SMA[0],SMA[1]),App.Rotation(V(1,0,0),-90)*App.Rotation(V(0,1,0),90))*App.Placement(V(39,-30,-119),App.Rotation())    # C16, the socket
 WIFI2=App.Placement(V(1,0,0),App.Rotation())*WIFI                                              # C19, the stick upward: 1 further, on its washer
 # ---- the Power, Saddle and Homing kits in the sealed body: parts that do not change. Files and first places: monture.py
@@ -259,7 +251,7 @@ INPUT=_m4(0,0,-1,44.2, 0,1,0,-38.75, 1,0,0,46.0); SADDLE=_m4(0,0,-1,44.7, 0,1,0,
 NEAR=App.Placement(V(2,0,0),App.Rotation())                                                      # the seat of the saddle is 2 lower than on SD-01: boards, clamps, knobs and stops go 2 nearer to the body
 LOWER=App.Placement(); LOW1=App.Placement(V(0,0,-1),App.Rotation())                               # the flange is 22 thick, as PW-01; the M5x12 of the Vixen plate go 1 lower, on a washer
 KITS={'pw_flange':('foot',{'passe':None,'xt60':TURN_XT60,'fiche':TURN_XT60}),'foot_k':('foot',{'red_sortie':None}),'vixen':('foot',{'vixen':LOWER,'m5x12':LOW1}),
-      'pw_fuses':('body',{'cfus':FUSES,'f1':FUSES,'f2':FUSES,'mr30':INPUT,'xt30':SADDLE}),
+      'pw_fuses':('body',{'mr30':INPUT,'xt30':SADDLE}),
       'sd_saddle':('saddle',{k:NEAR for k in('c12v','cusb','arret','em2','m5x16f')}),'saddle_k':('saddle',{'red_sortie':None,**{k:NEAR for k in('A10','molette','c22')}}),
       'hm_flag_ra':('foot',{'drap_ad':None}),'hm_flag_dec':('saddle',{'drap_dec':None}),'hm_ra':('body',{k:None for k in('sup_ad','contre','capt','tcpt','jst','m2x10a','m2x5')}),'hm_dec':('body',{k:None for k in('sup_dec','contre','capt','tcpt','jst','m2x10d','m2x5')})}      # Homing kit: nothing moves, only the pads of its two cables change (link board)
 def kits():

@@ -1,0 +1,20 @@
+; HEMY: one wire to a TMC2209, the way the FYSETC ERB V2.0 has it. Clock 2 MHz: one bit lasts 8 us (125 000 baud, the driver
+; measures it by itself), one sample 1 us. The processor is not needed meanwhile, so the steps of the motors are not disturbed.
+;   pioasm -o c-sdk tmc_wire.pio tmc_wire.pio.h
+; First word: low half = number of bits to send - 1, high half = number of samples - 1, or 0 = send only. Then the bits.
+.program tmc_wire
+.wrap_target
+    out x, 16               ; waits here, with the wire held high
+    out y, 16
+bit:
+    out pins, 1      [14]
+    jmp x--, bit
+    jmp !y, held
+    set pindirs, 0          ; let the driver speak
+sample:
+    in pins, 1
+    jmp y--, sample
+held:
+    set pins, 1
+    set pindirs, 1
+.wrap

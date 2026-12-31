@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "power")(type "KiCad")(uri "${KIPRJMOD}/power.pretty")(options "")(descr "Footprints of this board"))
+)
