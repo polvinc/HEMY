@@ -73,11 +73,13 @@ A new place, 5° of latitude further? About 35 pushes. Then the board no longer 
 > [!CAUTION]
 > **No end switches: the base only knows what you tell it.** Keep a hand on the main switch, on the south side: it is the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
 
-The program of the board is in progress: this part is for the day when it is ready. These commands come from the program of the former board. They may change with the one for the ERB board: do not load the old one. **First, tell the base where it stands,** with KStars closed and [hemy_base.py](firmware/tools/hemy_base.py), in a terminal (needs Python 3). NAME is the USB port of the base, `COM5` for example. On Windows, type once `python -m pip install pyserial`:
+The program of the board was only tried on a simulated base: do its [first start](erb/firmware/README.md#first-start) with the motors on the table.
+
+**First, tell the base where it stands.** With HEMY v2.1, on your phone: [web page of the mount](../firmware/README.md#the-web-page), tab **Base.** It also has arrows to move the base, and STOP. Without it, KStars closed, use [hemy_base.py](firmware/tools/hemy_base.py) in a terminal (needs Python 3). NAME is the USB port of the base, or the second port of the mount, `COM5` for example. On Windows, type once `python -m pip install pyserial`:
 
 | When | `python3 hemy_base.py --port NAME` and |
 |---|---|
-| Once, and with a new rod | `rod 104`, `rod 91` or `rod 111`. The limits will be set again in the program of the ERB |
+| Once, and with a new rod | `rod 104`, `rod 91` or `rod 111` |
 | Each evening | `gap 17.7 middle`, with **your** gap, to 0.3 mm |
 | Wheels not touched | `confirm` |
 

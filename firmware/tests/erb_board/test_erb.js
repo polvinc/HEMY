@@ -134,6 +134,16 @@ const tests = {
     const got = b.polar.text.slice(from); let ok = got.length > 20000; for (let k = 0; k < got.length && ok; k++) ok = got.charCodeAt(k) === text[k];
     check(ok, `${got.length} letters of the base in a row, all right`); check(v > 300, `steps of RA never closer than ${v.toFixed(1)} us`);
   },
+  answers() {                                         // every question of KStars and of the web page: the same shape of answer as the simulated mount
+    const b = new Mount(uf2, full()); b.start(); b.client(); b.num(':Te#'); b.run(1400);
+    // not compared: "e" = the place comes from the memory, "ST" = the driver of the test always says that it stands still
+    const shape = (s) => s.replace(/^(N[a-z]*)e/, '$1').replace(/^ST,/, ',').replace(/[+-]/g, '+').replace(/[0-9]+/g, '0'); let n = 0; const bad = [];
+    for (const l of fs.readFileSync(path.join(__dirname, 'answers.txt'), 'latin1').split('\n')) {
+      if (!l) continue; const [q, want] = l.split('\t'), got = b.ask(q, 60); n++;
+      if (shape(got) !== shape(want)) bad.push(`${q} ${got || 'nothing'} instead of ${want || 'nothing'}`);
+    }
+    check(!bad.length, `${n} questions, ${bad.length} answers of another shape${bad.map((x) => '\n        ' + x).join('')}`);
+  },
   update() {                                          // the board becomes a USB drive: before that, brake closed and motors off
     const b = new Mount(uf2, full()), w = b.rp.peripherals[0x40058]; let at = 0, magic = 0;
     w.onWatchdogTrigger = () => { if (!at) { at = b.ms; magic = w.scratchData[4] >>> 0; } w.alarm.enable = false; w.timer.enable = false; };
@@ -143,7 +153,7 @@ const tests = {
     check(magic === 0xb007c0d3, 'the start program of the chip has the order to become a USB drive');
   },
   reads_nothing() {                                   // a program that opens the port and never reads must not stop the mount
-    const b = new Mount(uf2, full()); b.start(); b.client(); b.num(':Te#'); b.run(500);
+    const b = new Mount(uf2, full()); b.start(); b.client(); b.num(':Te#'); b.run(1500);         // tracking starts within one second
     b.pc.usb.onEndpointWrite = () => {};
     const s = b.axis1.steps; b.run(3000); check(b.axis1.steps - s > 280, `tracking goes on: ${b.axis1.steps - s} steps in 3 s`);
   },

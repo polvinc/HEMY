@@ -687,4 +687,4 @@ All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with it
 - Do not trust the colours of a motor: 2 to 3 Ω inside a coil, no contact between the two coils.
 - **Before you plug the base into the mount,** mount on: 3.0 to 3.4 V between contact 4 and ground.
 
-**First power-up: motors on the table, not on the base.** The test program knows no end of travel. It is in [erb](erb/README.md). The program that aims at the pole with this board is in progress; until then, the base works by hand, switch off.
+**First power-up: motors on the table, not on the base.** The test program knows no end of travel. It is in [erb](erb/README.md). Then load the [program that aims at the pole](erb/firmware/README.md) and do its first start, still on the table. By hand, the base works with the switch off.

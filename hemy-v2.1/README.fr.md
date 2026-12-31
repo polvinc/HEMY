@@ -18,12 +18,12 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 - **Du 12 V et de l'USB-C à côté du télescope.** La caméra et un petit ordinateur se fixent sur le tube et se branchent là.
 - **Elle trouve seule sa position de départ :** un capteur par axe.
 - **Elle marche avec ce que vous avez :** un téléphone, par sa [page web](../firmware/README.fr.md) et sans Internet, ou un ordinateur avec KStars, N.I.N.A. ou un autre logiciel d'astronomie.
-- **Elle connaît l'heure et le lieu :** le GPS est dedans.
+- **Une électronique simple :** une petite carte du commerce, à 26 EUR environ, la même que dans la Polar Base. Pas de GPS : votre téléphone ou votre ordinateur donne l'heure et le lieu.
 - **Elle vise le pôle à votre place,** avec la [Polar Base](#la-polar-base).
 
 <img src="pictures/overview.jpg" width="900" alt="La monture fermée, avec dix numéros">
 
-**1** platine, la pince qui tient le télescope, et ses deux molettes · **2** prises 12 V et USB-C · **3** poignée · **4** fenêtre du GPS · **5** porte · **6** plaque arrière avec le bouton-poussoir · **7** antenne Wi-Fi · **8** contrepoids (en option) · **9** prise du 12 V, type XT60 · **10** prise de la Polar Base
+**1** platine, la pince qui tient le télescope, et ses deux molettes · **2** prises 12 V et USB-C · **3** poignée · **4** fenêtre, sans rien dessous désormais · **5** porte · **6** plaque arrière avec le bouton-poussoir · **7** antenne Wi-Fi · **8** contrepoids (en option) · **9** prise du 12 V, type XT60 · **10** prise de la Polar Base
 
 ## Ses atouts
 
@@ -79,7 +79,7 @@ Par un seul câble USB, l'ordinateur voit deux appareils : la monture et la Pola
 
 Avant une nuit de photos, l'axe AD doit viser exactement le pôle céleste, le point autour duquel le ciel semble tourner. La [Polar Base](../polar-base/README.fr.md) se place entre le trépied et la monture, et vise avec deux moteurs : KStars ou N.I.N.A. photographie le ciel, puis les commande. Des ressorts gardent la visée.
 
-Elle pèse environ 2,2 kg avec ses moteurs, et un seul câble court la relie à HEMY v2.1. Le programme de sa carte est en cours d'écriture. Vous préférez une autre base ? La monture accepte aussi une queue d'aronde Vixen sous son pied.
+Elle pèse environ 2,2 kg avec ses moteurs, et un seul câble court la relie à HEMY v2.1. Votre ordinateur ou votre téléphone la commande, à travers la monture. Vous préférez une autre base ? La monture accepte aussi une queue d'aronde Vixen sous son pied.
 
 ## Par où commencer
 
@@ -89,7 +89,7 @@ Elle pèse environ 2,2 kg avec ses moteurs, et un seul câble court la relie à 
 | 2. [**Construire**](build.fr.md) | la monture, étape par étape, en images 3D, avec ses [câbles](wiring.fr.md) et son [programme](../firmware/README.fr.md) |
 | 3. [**Utiliser**](use.fr.md) | les essais avant le télescope, puis votre première nuit |
 
-Le 29 décembre 2026, une puce de la carte principale était en rupture de stock : lisez [À regarder d'abord](buy.fr.md#à-regarder-dabord) avant de commander quoi que ce soit.
+Lisez [À regarder d'abord](buy.fr.md#à-regarder-dabord) avant de commander quoi que ce soit, et [l'électronique](boards/erb/README.md) (en anglais) : essayez-la sur votre table avant la monture.
 
 **Il vous faut aussi,** hors du prix : un trépied solide (pour la Polar Base : une vis 3/8" ou trois M6 sur un cercle de 60 mm), une batterie ou une alimentation 12 V de 11 à 15 V, les outils, votre télescope ; pour la photo, une caméra de guidage et un ordinateur.
 

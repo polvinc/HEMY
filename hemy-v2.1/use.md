@@ -80,8 +80,8 @@ The cable you plug into the XT60 of the saddle must be 16 AWG or thicker, or hav
 1. Mount on a steady tripod, in the start position, power off.
 2. Counterweight, if any. Then the telescope: both knobs tight by hand, a stop screw at each end of its bar, a 3 mm safety cord from the hole of the saddle to a ring of the tube. A small mark where a clamp presses is normal.
 3. **Balance DEC.** Hold the tube and let it turn gently. If it swings, slide its bar in the saddle and tighten both knobs. **Bring it back to the start position.**
-4. Plug in camera and computer. **Hold the tube,** then switch on: the RA brake opens for about 1.5 s. With a counterweight, leave the button pressed and switch on at the battery.
-5. Wait for the date and time: outside, the GPS gives them. **Un-Park** if the page asks, then start tracking. Now let go.
+4. Plug in camera and computer. **Hold the tube,** then switch on. The RA brake stays closed until the mount tracks.
+5. Give the date and time: on the web page, touch **Send the time of this device.** KStars does it by itself. **Un-Park** if the page asks, then start tracking. Now let go.
 6. Look at the path of the tube, then **Find Home,** a finger on **STOP:** no limit applies here. Start tracking again. It stops before home? See [Find Home with sensors](../firmware/settings.md#find-home-with-sensors).
 7. Aim the axis at the pole with the [Polar Base](../polar-base/use.md). Choose your target.
 

@@ -12,7 +12,7 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 > <!-- same: state -->
 > **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** soyez parmi les premiers, et [racontez-nous](https://github.com/polvinc/HEMY/issues).
 >
-> **Le programme qui commande les moteurs avec la carte ERB n'est pas prêt : aujourd'hui, la base se règle à la main.** Vous pouvez acheter les moteurs et la carte plus tard.
+> **Le [programme](erb/firmware/README.md) qui commande les moteurs est prêt, mais il n'a été essayé que sur une base simulée.** La base se règle aussi à la main : vous pouvez acheter les moteurs et la carte plus tard.
 
 ## Ses atouts
 
@@ -83,7 +83,7 @@ La base n'est pas étanche, même avec son capot : sortez-la pour la nuit, pas p
 
 <img src="pictures/wiring.svg" width="800" alt="Schéma : la carte ERB, les deux moteurs, et le câble de la monture ou bien 12 V et USB">
 
-Une carte commande les deux moteurs : la **FYSETC ERB V2.0**. Son programme vient d'[OAPA](https://github.com/michelebergo/oapa-firmware), de Michele Bergo : merci ! KStars et N.I.N.A. connaissent déjà OAPA. La version pour cette carte est en cours. En attendant, [essayez-la sur la table](erb/README.md) (en anglais).
+Une carte commande les deux moteurs : la **FYSETC ERB V2.0**. Son programme vient d'[OAPA](https://github.com/michelebergo/oapa-firmware), de Michele Bergo : merci ! KStars et N.I.N.A. connaissent déjà OAPA. [La version pour cette carte](erb/firmware/README.md) obéit aussi à votre téléphone, à travers HEMY v2.1. D'abord, [essayez la carte sur la table](erb/README.md) (pages en anglais).
 
 ## La suite
 

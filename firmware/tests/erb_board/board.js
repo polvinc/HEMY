@@ -168,6 +168,8 @@ class Board {
     this.pc = new Computer(rp.usbCtrl);
     rp.core.PC = 0x10000000;
     this.feed = [[], []];
+    if (opts.flash) rp.flash.set(opts.flash);           // the flash memory of a former start: program, settings, place
+    if (opts.twoCores) { const { SecondCore } = require('./second_core.js'); this.two = new SecondCore(this); }
   }
   // The emulator runs the PIO outside of its own clock. Here each state machine runs at its real speed, with its delays
   pios() {
@@ -195,7 +197,11 @@ class Board {
   run(ms, until) {
     const { rp, sim } = this, end = sim.clock.nanos + ms * 1e6; let n = 0;
     while (sim.clock.nanos < end) {
-      if (rp.core.waiting) { const t = sim.clock.nanosToNextAlarm; sim.clock.tick(t > 0 ? Math.min(t, end - sim.clock.nanos + 1) : 8); }
+      if (this.two) {
+        if (this.two.stall) { const t = this.two.stall; this.two.stall = 0; sim.clock.tick(t); }
+        else if (this.two.idle) { const t = sim.clock.nanosToNextAlarm; sim.clock.tick(t > 0 ? Math.min(t, end - sim.clock.nanos + 1) : 8); }
+        else sim.clock.tick(this.two.step() * 1e9 / rp.clkSys);
+      } else if (rp.core.waiting) { const t = sim.clock.nanosToNextAlarm; sim.clock.tick(t > 0 ? Math.min(t, end - sim.clock.nanos + 1) : 8); }
       else sim.clock.tick(rp.core.executeInstruction() * 1e9 / rp.clkSys);
       if (until && (++n & 1023) === 0 && until()) return true;
     }

@@ -21,7 +21,7 @@
 
 - **Elle suit le ciel toute la nuit.** Pour les longues poses, une petite caméra de guidage corrige le suivi ([réglages](firmware/guiding.fr.md)). Ses deux réducteurs harmoniques, petits et très robustes, sont ceux des robots industriels : elle reste compacte. La plupart des télescopes se passent de contrepoids.
 - **Un seul câble, en bas.** Le 12 V et l'USB-C ressortent à côté du télescope : rien ne pend, rien ne s'enroule.
-- **Elle vise le pôle à votre place.** Sa [base motorisée](polar-base/README.fr.md) incline et tourne la monture (son programme est en cours d'écriture).
+- **Elle vise le pôle à votre place.** Sa [base motorisée](polar-base/README.fr.md) incline et tourne la monture (simulée, pas encore essayée en vrai).
 - **Elle retrouve seule sa position de départ** à l'allumage.
 - **Vous la commandez depuis votre téléphone,** par une [page web](firmware/README.fr.md) qui marche sans Internet, ou depuis un ordinateur avec KStars, N.I.N.A. et d'autres logiciels d'astronomie.
 - **Un boîtier fermé, en métal,** avec un joint à chaque ouverture, environ 1,5 fois plus rigide que la v2.0 (calculé).

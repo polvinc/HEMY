@@ -9,10 +9,13 @@ It turns the two motors of the base from KStars (driver OAPA of INDI), from N.I.
 
 ## Load
 
-[PlatformIO](https://platformio.org/install/cli) is needed. The board lives on the 12 V, not on the USB cable.
+The board lives on the 12 V, not on the USB cable.
 
-1. 12 V on. Hold `BOOT`, press and release `RST`, release `BOOT`.
-2. In this folder: `pio run -t upload`, then `pio device monitor`. The board says nothing by itself: type `$BASE?`.
+1. 12 V on. Hold `BOOT`, press and release `RST`, release `BOOT`. The board shows up as the USB drive `RPI-RP2`.
+2. Copy [HEMY-Polar-Base.uf2](../../../firmware/ready/HEMY-Polar-Base.uf2?raw=true) onto it.
+3. Open a serial terminal at 115200 baud. The board says nothing by itself: type `$BASE?`.
+
+To change the program, [PlatformIO](https://platformio.org/install/cli) is needed: in this folder, `pio run -t upload`, then `pio device monitor`.
 
 ## First start
 
@@ -65,6 +68,7 @@ STOP is an order like another: **the main switch is the emergency stop.**
 - 234 answers compared with those of the E4 firmware, byte for byte. The seven differences are listed in the test: version, rod of 104 mm, dead zone and limits;
 - both ports, STOP from the other port, limits, silence, restarts, memory, drivers that do not answer, a program that hangs, N.I.N.A. aligning;
 - the formulas against the 3D model;
+- the real file of the board on an [emulated RP2040](../../../firmware/tests/README.md#the-real-program-on-an-emulated-board-optional), with its two cores: start, move, STOP, memory after a power cut;
 - the real driver of KStars 3.8.6 on both ports, with `KSTARS=/Applications/kstars.app/Contents/MacOS tests/run_tests.sh`.
 
 **Only a real board can tell:** whether the drivers can be read (the wire is weak), what the enable pins do during a reset, the direction of your motors, the heat, the real play of the screws.

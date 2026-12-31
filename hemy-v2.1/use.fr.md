@@ -80,8 +80,8 @@ Le câble que vous branchez sur la XT60 de la platine doit être en 16 AWG ou pl
 1. La monture sur un trépied stable, en position de départ, courant coupé.
 2. Le contrepoids s'il y en a un. Puis le télescope : les deux molettes serrées à la main, une vis d'arrêt à chaque bout de sa queue d'aronde, un cordon de sécurité de 3 mm entre le trou de la platine et un collier du tube. Une petite marque là où une mâchoire appuie est normale.
 3. **Équilibrez DEC.** Tenez le tube et laissez-le tourner doucement. S'il part d'un côté, faites glisser sa queue d'aronde dans la platine et resserrez les deux molettes. **Ramenez-le en position de départ.**
-4. Branchez la caméra et l'ordinateur. **Tenez le tube,** puis mettez sous tension : le frein AD s'ouvre pendant 1,5 s environ. Avec un contrepoids, laissez le bouton enfoncé et allumez du côté de la batterie.
-5. Attendez la date et l'heure : dehors, le GPS les donne. **Sortir du parking** si la page le demande, puis lancez le suivi. Lâchez le tube.
+4. Branchez la caméra et l'ordinateur. **Tenez le tube,** puis mettez sous tension. Le frein AD reste fermé jusqu'au début du suivi.
+5. Donnez la date et l'heure : sur la page web, touchez **Envoyer l'heure de cet appareil.** KStars le fait tout seul. **Sortir du parking** si la page le demande, puis lancez le suivi. Lâchez le tube.
 6. Regardez le chemin du tube, puis **Chercher le départ** (Find Home), un doigt sur **STOP :** aucune limite n'agit à ce moment-là. Relancez le suivi. La monture s'arrête avant le départ ? Voir [Find Home with sensors](../firmware/settings.md#find-home-with-sensors) (en anglais).
 7. Visez le pôle avec la [Polar Base](../polar-base/use.fr.md). Choisissez votre cible.
 

@@ -687,4 +687,4 @@ Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le
 - Ne vous fiez pas aux couleurs d'un moteur : 2 à 3 Ω dans une bobine, aucun contact entre les deux.
 - **Avant de brancher la base sur la monture,** monture allumée : 3,0 à 3,4 V entre le contact 4 et la masse.
 
-**Première mise sous tension : moteurs sur la table, pas sur la base.** Le programme d'essai ne connaît pas les butées. Il est dans [erb](erb/README.md). Le programme qui vise le pôle avec cette carte est en cours d'écriture ; en attendant, la base marche à la main, interrupteur coupé.
+**Première mise sous tension : moteurs sur la table, pas sur la base.** Le programme d'essai ne connaît pas les butées. Il est dans [erb](erb/README.md). Chargez ensuite le [programme qui vise le pôle](erb/firmware/README.md) (en anglais) et faites son premier démarrage, toujours sur la table. À la main, la base marche interrupteur coupé.

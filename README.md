@@ -21,7 +21,7 @@
 
 - **It follows the sky all night.** For long exposures, a small guide camera corrects the tracking ([settings](firmware/guiding.md)). Two harmonic reducers, the small and strong gears of industrial robots, keep it small. Most telescopes need no counterweight.
 - **One cable at the bottom.** 12 V and USB-C come out beside the telescope: nothing hangs, nothing winds up.
-- **It aims itself at the pole.** Its [motorised base](polar-base/README.md) tilts and turns the mount for you (its program is in progress).
+- **It aims itself at the pole.** Its [motorised base](polar-base/README.md) tilts and turns the mount for you (simulated, not yet tried on a real one).
 - **It finds its start position alone** when you switch it on.
 - **You control it from your phone,** by a [web page](firmware/README.md) that needs no Internet, or from your computer with KStars, N.I.N.A. and other astronomy programs.
 - **A closed metal case,** with a seal at every opening, about 1.5 times stiffer than v2.0 (calculated).

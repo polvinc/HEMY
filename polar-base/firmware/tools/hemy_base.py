@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Talk to the HEMY Polar Base from a PC, by USB or by Wi-Fi. Python 3 only, nothing to install.
+"""Talk to the HEMY Polar Base from a PC: USB of the base, or second USB port of HEMY v2.1. Wi-Fi only with the former board. Python 3 only, nothing to install.
 
   python3 hemy_base.py --port /dev/cu.usbserial-10 status
   python3 hemy_base.py --host hemy-base-a1b2c3.local middle 48.5
@@ -77,15 +77,17 @@ class Net:
 def ask(link, line, seconds=2.0):
     """Send one line, return the first answer line, or None."""
     link.write((line + "\n").encode())
-    end, text = time.monotonic() + seconds, b""
+    end, text, state = time.monotonic() + seconds, b"", None
     while time.monotonic() < end:
         text += link.read()
         while b"\n" in text:
             one, text = text.split(b"\n", 1)
             one = one.decode("ascii", "replace").strip()
-            if one.startswith(("<", "ok", "error")):
-                return one
-    return None
+            if line == "?" and one.startswith("<"):  # its "ok" comes in a second line, later behind a mount: wait for it too
+                state, end = one, min(end, time.monotonic() + 0.5)
+            elif one.startswith(("<", "ok", "error")):
+                return state or one
+    return state
 
 
 def command_line(words):

@@ -1,0 +1,137 @@
+# Electronics of HEMY v2.1
+
+[HEMY v2.1](../../README.md) · [Buy](../../buy.md) · [Build](../../build.md) · [Wiring](../../wiring.md) · **Electronics** · [Power board](../power/README.md)
+
+One bought board of about 26 EUR, the **FYSETC ERB V2.0**, turns both axes, listens to the computer and to the phone, and passes the orders to the Polar Base. The [Polar Base](../../../polar-base/erb/README.md) has the same board. No GPS: the computer or the phone gives the date, the time and the place.
+
+> [!IMPORTANT]
+> **Never tried on a real board.** The program was compiled, then run on an emulated processor with imitated motor drivers, brake, memory and Polar Base, and with the real drivers of KStars. Do the [first tests](#first-tests) with the motors on the table.
+
+## What is in the mount
+
+| | Part | Job |
+|---|---|---|
+| 1 | Board FYSETC ERB V2.0 | processor RP2040, two motor drivers TMC2209 |
+| 1 | [Power board](../power/README.md) | fuses F1 and F2, protection against a reversed supply, soft start by the push button |
+| 1 | Module MT3608 | makes the 24 V of the brake |
+| 1 | Module D4184 | opens the brake |
+| 1 | Module FRAM MB85RC256V, 3.3 V | remembers the settings and the position |
+| 1 | Module LilyGO T-01 C3 | Wi-Fi and web page |
+| 2 | [Home sensor boards](../../../upgrades/homing/boards/README.md) | find the start position |
+
+The other parts of the ERB stay unused: `ENCODER`, `RGB`, and the 24 V socket, whose plug is not needed.
+
+## Connections
+
+| On the ERB | Goes to | Wires |
+|---|---|---|
+| Under the green socket, contact 1 `24V` | power board, MOUNT + (12 V) | 22 AWG red |
+| Under the green socket, contact 2 `GND` | power board, MOUNT − | 22 AWG black |
+| The same two points | MT3608, `IN+` and `IN−` | 24 AWG |
+| `GEAR MOTOR` | RA motor | 4 |
+| `SELECTOR MOTOR` | DEC motor | 4 |
+| `ENDSTOP` | RA home sensor | S, −, + |
+| `SENSOR` | DEC home sensor | S, −, + |
+| `SERVO` | D4184, signal and ground | S, − only. **The + of this socket stays empty** |
+| Four pins behind the USB socket (`J8`) | USB cable of the saddle | D−, D+, ground. **The 5 V stays empty** |
+| Pins `4` and `5` | Polar Base: orders, answers | one 1 kΩ resistor in each wire |
+| Pins `28` and `29` | Wi-Fi module, its `RX` and its `TX` | |
+| Pins `2` and `3` | FRAM, `SDA` and `SCL` | |
+| 3.3 V and ground rows beside these pins | Wi-Fi module, FRAM | |
+
+**The pins.** Three rows: 3.3 V at the edge of the board, ground in the middle, signals inside. Glue three strips side by side: 12 contacts for the signals, 5 and 5 for the others. In one block they cannot go one pin too far, and turned round nothing burns, because the ground is in the middle.
+
+**`J8`.** The drawing of the maker gives 1 ground, 2 D+, 3 D−, 4 5 V. **Find the end with the multimeter:** ground beeps with the metal of the USB socket. Without the 5 V wire, a plug put the wrong way round breaks nothing.
+
+**The four sockets of 3 contacts** all have S, −, + in this order. `ENDSTOP` and `SENSOR` give 3.3 V. **`SERVO` gives 5 V: a home sensor plugged there would destroy its input.** Mark the plugs RA, DEC and BRAKE.
+
+**Wi-Fi module:** its contact 1 is RX, 2 is 3.3 V, 7 is ground, 8 is TX. Solder one 10 kΩ resistor between 2 and 4 (reset). Contact 3 stays free.
+
+### The brake
+
+12 V → MT3608 (24 V) → D4184 → brake. A diode 1N4007 across the two wires of the brake, its band on the side of the +.
+
+Without 24 V the spring holds the axis. So a cut wire, a blown fuse, a stopped program or a dead module all **close** the brake. Only a D4184 that fails short would leave it open: the [first tests](#first-tests) and each evening show it, the brake must click when tracking starts.
+
+### Caps on the board
+
+| Cap | Position |
+|---|---|
+| **JP2,** 5 V of the USB | **off,** always, once the board is in the mount |
+| JP1, JP3, JP4 | off |
+
+## Prepare the modules
+
+1. **MT3608, before the brake is connected.** 12 V on `IN`, multimeter on `OUT`. Turn the small screw anticlockwise, up to 20 turns before anything moves, until it shows **24.0 V**. One drop of nail varnish on the screw.
+2. **Program of the ERB,** on the table, nothing else connected: [two minutes](../../../firmware/README.md#hemy-v21).
+3. **Program of the Wi-Fi module,** with its adapter: [how](../../../firmware/README.md#wi-fi-module).
+4. **FRAM:** pins `A0`, `A1`, `A2` and `WP` not connected.
+
+## Tests without power
+
+Power board not connected yet. "Beep" = joined.
+
+| Between | Expected |
+|---|---|
+| Contacts 1 and 2 under the green socket | no lasting beep |
+| 3.3 V row and ground row | no lasting beep |
+| 3.3 V row and contact 1 under the green socket | no beep |
+| `J8`, the two middle pins, then each with the ground | no beep |
+| `GEAR MOTOR`, motor plugged in: contacts 1 and 2, then 3 and 4 | about 6 Ω: the two coils. The same on `SELECTOR MOTOR` |
+| `GEAR MOTOR`, contacts 2 and 3 | no beep |
+| Contact 1 of the round socket of the Polar Base (12 V) and pins `4`, `5` | **no beep** |
+
+A motor that turns the wrong way does no harm here, it is put right [below](#first-tests). A motor with its coils mixed only hums.
+
+## First tests
+
+Bench supply on 13 V, **limited to 0.5 A.** Motors on the table or belts off. Brake connected.
+
+1. **Button pressed:** the lamp of the button lights, less than 0.2 A, the green light of the board flashes. The very first start takes 40 seconds: it cleans the memory.
+2. **The brake stays closed.** Turn the shaft of the brake by hand: it holds.
+3. Limit at 2 A. Computer on the USB of the saddle: two serial ports appear. On the first one, `:GVP#` gives `On-Step#`.
+4. `:GXU1#`, then `:GXU2#`: the answer must **not** contain `GF`. `GF` = this driver does not answer, or has no 12 V: nothing will turn.
+5. Give the [date, time and place](../../../firmware/settings.md#date-time-and-place), then `:hF#`, then `:Te#`. **The brake clicks,** the RA motor holds.
+6. `:Mw#`, then `:Q#` to stop. The same with `:Mn#`. Then compare with the sky directions of the [guide](../../build.md). Wrong way: 12 V off, then swap two wires of the same coil in the plug of that motor, contacts 1 and 2 for example.
+7. `:Td#`, then `:hF#`: the brake clicks again and the motors are free.
+8. Pull the plug of the RA home sensor out and push it in, 12 V **off** each time: `:hD#` changes its first figure when you put a paper in the slot. The same for DEC, second figure.
+9. Switch off and on 20 times: it starts 20 times.
+
+> [!WARNING]
+> **Never plug or unplug a motor with the 12 V on:** it kills the driver.
+
+## What protects what
+
+| If | Then |
+|---|---|
+| The supply is reversed | the power board blocks it |
+| Short circuit in the mount | F2, 3 A |
+| The program stops working | the chip restarts by itself after 8 s: motors off, brake closed |
+| The 12 V drops for a moment, and a motor driver forgets its settings | the mount sees it within 2 s, stops, closes the brake, shows error 1 |
+| A driver is too hot, or a motor wire touches another one | the same |
+| A driver does not answer | the mount refuses to move |
+| The memory does not answer | the mount works with its default settings, says it, and refuses the gotos |
+| The computer hangs, or its cable is pulled out | tracking goes on, up to the limits |
+| The phone is gone during a move by hand | the move stops after about one second |
+| A home sensor is missing or swapped | an axis never turns more than 30° in search of it |
+| You press STOP | mount and Polar Base stop, whoever gave the order |
+
+What it does **not** do:
+
+- **DEC has no brake.** Without power, only its reducer holds it: balance the telescope.
+- **Nothing feels a collision.** The motor drivers have a function for that, StallGuard, but it feels nothing while the mount follows the sky, and a harmonic reducer pushes very hard before the motor gives up. It exists as an [option](../../../firmware/settings.md#stallguard), off. The limits and your eyes protect the telescope.
+- **The push button is not an emergency stop** for the Polar Base: its 12 V does not go through it. Its own switch, or the plug of the supply, does.
+
+## Calculated margins
+
+`python3 check.py` prints them all.
+
+| | Calculated | Limit |
+|---|---|---|
+| Current of the mount, both motors in a slew | 1.5 A at 10.5 V | 3 A (F2) |
+| Current of the brake | 0.06 A | 1 A |
+| Home sensors at 3.3 V | 2.3 times the light they need | 1 |
+| 3.3 V of the board, Wi-Fi at its peak | 0.43 A | 0.8 A |
+| Motor current | 0.71 A RMS in slews | 0.9 A for the motor, 1.4 A for the board |
+
+[check.py](check.py) · [connectors](connectors-v2.1.csv)

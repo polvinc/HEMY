@@ -26,7 +26,7 @@ def one_cable():
     # mount
     d.box(330,290,560,176,'',(),'#2b3038','#2b3038'); d.text(610,322,'HEMY v2.1',22,'#fff','middle',700)
     d.box(352,340,240,46,'Saddle: 12 V sockets',(),'#404751','#404751','#fff',17); d.box(628,340,240,46,'Saddle: USB-C',(),'#404751','#404751','#fff',17)
-    d.box(352,404,240,46,'Fuses F1 and F2 inside',(),'#404751','#404751','#fff',17); d.box(628,404,240,46,'Motors, GPS, Wi-Fi',(),'#404751','#404751','#fff',17)
+    d.box(352,404,240,46,'Fuses F1 and F2 inside',(),'#404751','#404751','#fff',17); d.box(628,404,240,46,'Motors, brake, Wi-Fi',(),'#404751','#404751','#fff',17)
     d.line([(472,404),(472,392)],RED,5,arrow=False); d.line([(592,427),(628,427)],RED,5)
     d.line([(432,340),(432,250)],RED,6,arrow=True); d.line([(748,340),(748,250)],BLUE,5,arrow=True)
     # base
@@ -62,20 +62,19 @@ def mount_wiring():
     def pin(x,y,w,t): d.box(x,y-19,w,38,t,(),G2,G2,'#fff',15,rx=8)
     zone(40,104,300,228,'Saddle'); pcb(60,144,260,76,'12 V board','XT60 and two 5.5 x 2.1 mm jacks'); pcb(60,236,260,76,'USB-C board','to the computer')
     zone(40,420,300,340,'Foot of the mount'); d.box(60,462,260,72,'XT60 plug',('supply cable with its 15 A fuse',),'#fdecec',RED,INK,18); d.box(100,572,180,44,'Fuse 3 A',(),'#fdecec',RED,INK,17); d.box(60,662,260,78,'Round plug',('Polar Base: 12 V and data',),'#ffffff',INK,INK,18); d.line([(190,534),(190,572)],RED,5); d.line([(190,616),(190,662)],RED,5)
-    pcb(470,352,210,216,'Fuse board'); [pin(484,y,182,t) for y,t in ((420,'F1  10 A, saddle'),(472,'F2  5 A, mount'),(524,'INPUT'))]
-    pcb(800,104,190,532,'Link board'); [pin(812,y,166,t) for y,t in ((312,'J4  USB'),(472,'J7  12 V, red'),(604,'J5  base'))]; [pin(812,y,166,t) for y,t in ((180,'J6  button, black'),(222,'J8  RA sensor'),(264,'J9  DEC sensor'))]
-    pcb(1040,104,180,532,'Main board','Teensy MicroMod, OnStepX'); [pin(1052,y,156,t) for y,t in ((206,'MOT1'),(276,'MOT2'),(346,'P3'),(436,'GPS'),(526,'H2'))]
-    d.line([(990,590),(1040,590)],'#8a94a0',14); d.text(1130,584,'U13, IN1, H1:',14.5,'#d6e8dd','middle'); d.text(1130,604,'the boards plug together',13.2,'#d6e8dd','middle')
+    pcb(440,352,230,268,'Power board','fuses, soft start'); [pin(455,y,200,t) for y,t in ((436,'F1  10 A, saddle'),(486,'F2  3 A, mount'),(536,'INPUT'),(586,'push button'))]
+    pcb(800,104,250,560,'FYSETC ERB V2.0','processor and two motor drivers'); [pin(812,y,226,t) for y,t in ((196,'J8  USB'),(246,'ENDSTOP  RA sensor'),(296,'SENSOR  DEC sensor'),(346,'GEAR  RA motor'),(396,'SELECTOR  DEC motor'),(446,'SERVO  brake'),(496,'24V, GND  (12 V here)'),(546,'28, 29  Wi-Fi  -  2, 3  FRAM'),(596,'4, 5  Polar Base'))]
     # 12 V
-    d.line([(320,182),(400,182),(400,420),(484,420)],RED,6); d.line([(320,498),(400,498),(400,524),(484,524)],RED,7); d.line([(666,472),(812,472)],RED,6); d.tag(400,372,'through DEC',GREY,108); d.tag(432,545,'through RA',GREY,100) if False else None
+    d.line([(320,182),(390,182),(390,436),(455,436)],RED,6); d.line([(320,498),(390,498),(390,536),(455,536)],RED,7); d.line([(655,486),(740,486),(740,496),(812,496)],RED,6); d.tag(390,330,'through DEC',GREY,108)
     # data
-    d.line([(320,288),(420,288),(420,312),(812,312)],BLUE,5); d.line([(320,701),(740,701),(740,604),(812,604)],BLUE,5); d.tag(610,312,'USB cable, through DEC',GREY,196); d.tag(520,701,'two thin wires, through RA',GREY,216)
+    d.line([(320,288),(430,288),(430,196),(812,196)],BLUE,5); d.line([(320,701),(740,701),(740,596),(812,596)],BLUE,5); d.tag(610,196,'USB cable, through DEC',GREY,196); d.tag(520,701,'two thin wires, through RA',GREY,216); d.box(700,632,84,34,'2 x 1 k',(),'#ffffff',BLUE,BLUE,14,rx=8)
     # small ones
-    for y,t,u,y1 in ((132,'Push button','',180),(340,'RA sensor','',340),(392,'DEC sensor','',392)): pass
-    d.box(560,116,150,48,'Push button',(),size=16); d.line([(710,140),(760,140),(760,180),(812,180)],INK,4)
-    for y,yb,t in ((206,206,'RA motor'),(276,276,'DEC motor'),(346,346,'Brake, RA'),(436,436,'GPS antenna'),(526,526,'Wi-Fi module')): d.box(1290,yb-24,140,48,t,(),size=16); d.line([(1208,y),(1290,yb)],INK,4)
-    d.box(560,206,150,60,'Start sensors',('RA and DEC',),size=16,sub=14.5); d.line([(710,222),(812,222)],INK,4); d.line([(710,252),(760,252),(760,264),(812,264)],INK,4)
-    d.line([(1040,706),(1076,706)],RED,6); d.text(1088,712,'12 V',16); d.line([(1040,736),(1076,736)],BLUE,5); d.text(1088,742,'USB, data',16); d.line([(1200,706),(1236,706)],INK,4); d.text(1248,712,'motors, sensors',16)
+    d.box(470,640,170,40,'Push button',(),size=16); d.line([(555,640),(555,605)],INK,4)
+    for y,yb,t in ((246,166,'RA sensor'),(296,226,'DEC sensor'),(346,296,'RA motor'),(396,366,'DEC motor')): d.box(1290,yb-22,140,44,t,(),size=16); d.line([(1038,y),(1290,yb)],INK,4)
+    d.box(1110,430,130,64,'D4184',('switch',),size=16,sub=14.5); d.box(1290,430,140,64,'Brake, RA',('24 V',),size=16,sub=14.5); d.line([(1038,446),(1110,452)],INK,4); d.line([(1240,462),(1290,462)],INK,4)
+    d.box(1110,520,130,64,'MT3608',('12 V to 24 V',),size=16,sub=14.5); d.line([(1038,496),(1074,496),(1074,552),(1110,552)],RED,5); d.line([(1175,520),(1175,494)],RED,5)
+    d.box(1290,520,140,64,'Wi-Fi module',('web page',),size=16,sub=14.5); d.box(1290,604,140,64,'FRAM',('memory',),size=16,sub=14.5); d.line([(1038,546),(1062,546),(1062,612),(1262,612),(1262,552),(1290,552)],INK,4); d.line([(1262,612),(1262,636),(1290,636)],INK,4)
+    d.line([(1040,716),(1076,716)],RED,6); d.text(1088,722,'12 V, 24 V',16); d.line([(1040,746),(1076,746)],BLUE,5); d.text(1088,752,'USB, data',16); d.line([(1200,716),(1236,716)],INK,4); d.text(1248,722,'motors, sensors',16)
     d.text(40,800,'The push button switches the mount off. It does not switch off the sockets of the saddle nor the Polar Base.',16,INK)
     d.save('hemy-v2.1/pictures/wiring.svg')
 one_cable(); base_wiring(); mount_wiring()
