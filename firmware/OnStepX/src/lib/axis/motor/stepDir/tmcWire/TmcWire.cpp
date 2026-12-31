@@ -6,6 +6,7 @@
 #if defined(HEMY_TMC_WIRE) && defined(STEP_DIR_TMC_UART_PRESENT)
 
 #include "TmcFrame.h"
+#include "../../../../brake/Brake.h"
 
 // registers
 #define R_GCONF       0x00
@@ -48,7 +49,22 @@ void StepDirTmcUART::write(uint8_t reg, uint32_t value) {
   uint32_t words[3];
   int count = tmc::toBits(frame, tmc::order(reg, value, frame), words);
   tmcWireTransfer(axisNumber, words, count, NULL);
-  orders++;
+  // The driver counts its orders, from 0 after a power cut. Never stay at 0 ourselves: both would agree, and nobody would see the cut
+  if (++orders == 0) { tmcWireTransfer(axisNumber, words, count, NULL); orders++; }
+}
+
+// An order that must not get lost: with other microsteps than ours, the axis would turn 16 times too far or too little
+void StepDirTmcUART::writeSure(uint8_t reg, uint32_t value) {
+  write(reg, value);
+  for (int i = 0; i < 3 && !lost; i++) {
+    uint32_t count;
+    if (!read(R_IFCNT, count)) continue;                       // a disturbed answer: ask again
+    if ((uint8_t)count == orders) return;
+    if ((uint8_t)(count + 1) != orders || count == 0) break;   // more than this order is missing
+    orders = count;
+    write(reg, value);
+  }
+  if (!lost) { lost = true; lostTime = millis(); }
 }
 
 bool StepDirTmcUART::read(uint8_t reg, uint32_t &value) {
@@ -141,13 +157,13 @@ void StepDirTmcUART::setMicrosteps(int microsteps) {
 
 void StepDirTmcUART::modeMicrostepTracking() {
   setMicrosteps(settings.microsteps);
-  write(R_CHOPCONF, chopper);
+  writeSure(R_CHOPCONF, chopper);
 }
 
 int StepDirTmcUART::modeMicrostepSlewing() {
   if (microstepRatio > 1) {
     setMicrosteps(settings.microstepsSlewing);
-    write(R_CHOPCONF, chopper);
+    writeSure(R_CHOPCONF, chopper);
   }
   return microstepRatio;
 }
@@ -202,6 +218,7 @@ void StepDirTmcUART::updateStatus() {
   if (settings.status == OFF) return;
 
   bool diag = Pins->fault != OFF && digitalReadEx(Pins->fault) == HIGH;
+  bool cut = false;                          // no current in the motor
 
   #if HEMY_STALL_GUARD > 0
     stallPoll(diag);
@@ -215,7 +232,7 @@ void StepDirTmcUART::updateStatus() {
       // wrong position. And the motor may only start again with all its settings
       if (motorOn) lostTime = millis(); else
       if (millis() - lostTime > TMC_WIRE_LOST) {
-        if (configure()) { lost = false; misses = 0; } else lostTime = millis() - (TMC_WIRE_LOST - 1000);
+        if (configure()) { lost = false; misses = 0; hemyStepsHeld = false; } else lostTime = millis() - (TMC_WIRE_LOST - 1000);
       }
     } else
     if (readStatus) {
@@ -227,7 +244,7 @@ void StepDirTmcUART::updateStatus() {
         status.outputA.openLoad       = value >> 6 & 1;
         status.outputB.openLoad       = value >> 7 & 1;
         status.standstill             = value >> 31;
-        if (status.overTemperature || status.outputA.shortToGround || status.outputB.shortToGround) { lost = true; lostTime = millis(); }
+        if (status.overTemperature || status.outputA.shortToGround || status.outputB.shortToGround) { lost = true; lostTime = millis(); cut = true; }
       }
       readStatus = false;
     } else {
@@ -247,7 +264,11 @@ void StepDirTmcUART::updateStatus() {
   }
 
   // the driver has cut its motor, perhaps for a moment only: the position is wrong
-  if (diag && !lost) { lost = true; lostTime = millis(); }
+  if (diag) { cut = true; if (!lost) { lost = true; lostTime = millis(); } }
+  if (cut && axisNumber == 1) brake.close();
+
+  // the program did not run for a while in a fast move, see HemyErb.cpp: the steps are held, stop for good
+  if (hemyStepsHeld && !lost) { lost = true; lostTime = millis(); }
 
   // above about 120 C the driver still works: this is only a warning
   status.fault = lost;

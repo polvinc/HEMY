@@ -108,6 +108,20 @@
 #undef  AXIS2_SENSE_HOME_INIT
 #define AXIS2_SENSE_HOME_INIT   INPUT
 
+#if AXIS1_POWER_DOWN != OFF
+  #error "Configuration (Config.h): AXIS1_POWER_DOWN must stay OFF on the board FYSETC ERB. The brake holds RA when tracking is off for good."
+#endif
+
+// The program must never wait for a computer that does not read. This port sends the whole text or nothing.
+// It also answers a program that opened the port without the signal DTR
+#ifdef ARDUINO_ARCH_RP2040
+  size_t hemyUsbWrite(uint8_t port, const uint8_t *data, size_t length);
+#endif
+
+// Fast moves under watch: the steps come from an interrupt, they would go on if the program hangs
+extern volatile bool hemyFast[2];                // set by StepDir.cpp
+extern volatile bool hemyStepsHeld;              // no step any more, until the motors were off
+
 // called first of all in setup()
 void hemyErbInit();
 #define PIN_INIT()              hemyErbInit()

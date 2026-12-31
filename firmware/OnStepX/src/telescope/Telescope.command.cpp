@@ -127,7 +127,7 @@ bool Telescope::command(char reply[], char command[], char parameter[], bool *su
     if (command[1] == 'R' && parameter[0] == 'E' && parameter[1] == 'S' && parameter[2] == 'E' && parameter[3] == 'T' && parameter[4] == 0) {
       #ifdef HAL_RESET
         #if HEMY_ERB == ON
-          mount.enable(false); tasks.yield(300);        // HEMY: the brake holds before the motors are off
+          mount.haltAndRelease();
         #endif
         nv.wait();
         tasks.yield(1000);
@@ -141,7 +141,7 @@ bool Telescope::command(char reply[], char command[], char parameter[], bool *su
       //            named RPI-RP2, for the file .uf2. Nothing copied? Switch the 12 V off and on
       //            Returns: Nothing
       if (command[1] == 'U' && strcmp(parameter, "PDATE") == 0) {
-        mount.enable(false); tasks.yield(300);
+        mount.haltAndRelease();
         nv.wait();
         tasks.yield(1000);
         #ifdef ARDUINO_ARCH_RP2040

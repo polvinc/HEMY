@@ -22,16 +22,25 @@ void Brake::motor(bool on, int16_t pin, uint8_t onState) {
     digitalWriteEx(enablePin, enableOn);
     if (state == CLOSED || state == CLOSING) { state = MOTOR_FIRST; since = millis(); }
   } else
-  if (state == OPEN) {
-    digitalWrite(HEMY_BRAKE_PIN, LOW);
+  if (state == OPEN) close(); else
+  if (state == MOTOR_FIRST && millis() - closedAt < HEMY_BRAKE_CLOSES) {
+    // off, on, off in a hurry: the brake is still on its way
     state = CLOSING;
-    since = millis();
+    since = closedAt;
   } else
   if (state != CLOSING) {
     // it has not opened yet
     digitalWriteEx(enablePin, !enableOn);
     state = CLOSED;
   }
+}
+
+void Brake::close() {
+  if (state != OPEN && state != MOTOR_FIRST) return;
+  digitalWrite(HEMY_BRAKE_PIN, LOW);
+  if (state == OPEN) closedAt = millis();
+  state = CLOSING;
+  since = closedAt;
 }
 
 void Brake::poll() {

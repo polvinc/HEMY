@@ -106,12 +106,12 @@ Bench supply on 13 V, **limited to 0.5 A.** Motors on the table or belts off. Br
 |---|---|
 | The supply is reversed | the power board blocks it |
 | Short circuit in the mount | F2, 3 A |
-| The program stops working | the chip restarts by itself after 8 s: motors off, brake closed |
+| The program stops working | no more steps after 0.5 s in a fast move, brake closed after 7 s, then the chip restarts by itself: motors off |
 | The 12 V drops for a moment, and a motor driver forgets its settings | the mount sees it within 2 s, stops, closes the brake, shows error 1 |
-| A driver is too hot, or a motor wire touches another one | the same |
+| A driver is too hot, or a motor wire touches another one | the driver cuts its motor. On RA the brake gets its order within 0.25 s. Then the mount stops, shows error 1, and does not open the brake before the fault is gone |
 | A driver does not answer | the mount refuses to move |
 | The memory does not answer | the mount works with its default settings, says it, and refuses the gotos |
-| The computer hangs, or its cable is pulled out | tracking goes on, up to the limits |
+| The computer hangs, or its cable is pulled out | tracking goes on, up to the limits. STOP from the phone still works |
 | The phone is gone during a move by hand | the move stops after about one second |
 | A home sensor is missing or swapped | an axis never turns more than 30° in search of it |
 | You press STOP | mount and Polar Base stop, whoever gave the order |

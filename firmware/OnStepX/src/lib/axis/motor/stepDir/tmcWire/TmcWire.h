@@ -64,6 +64,7 @@ class StepDirTmcUART : public StepDirDriver {
 
   private:
     void write(uint8_t reg, uint32_t value);
+    void writeSure(uint8_t reg, uint32_t value);     // and look that it has arrived
     bool read(uint8_t reg, uint32_t &value);
 
     // sends all the settings again, and checks that they arrived

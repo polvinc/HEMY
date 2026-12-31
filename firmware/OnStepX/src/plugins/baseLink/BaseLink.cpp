@@ -87,11 +87,13 @@ void BaseLink::poll() {
   // Some programs open a port without this signal: a computer that speaks is there, too
   bool open = computer.dtr();
   if (open != dtr) { dtr = open; listening = open; }
+  if (listening && !open && millis() - spoken > 10000) listening = false;      // it went away without a word
 
   // computer to base: only as much as there is room for, the rest waits in the USB port
   int count = min(min((int)computer.available(), (int)toBase.availableForWrite()), (int)sizeof(bytes));
   if (count > 0) {
     listening = true;
+    spoken = millis();
     own = false;
     count = computer.readBytes((char *)bytes, count);
     toBase.write(bytes, count);
@@ -106,7 +108,11 @@ void BaseLink::poll() {
     if (c != 0) { bytes[length++] = c; hear(c); }
   }
   // a computer that does not read would hold up the write by 0.12 s: throw the bytes away instead
-  if (length > 0 && listening && !own && (int)computer.availableForWrite() >= length) computer.write(bytes, length);
+  #if HEMY_ERB == ON && defined(ARDUINO_ARCH_RP2040)
+    if (length > 0 && listening && !own) hemyUsbWrite(1, bytes, length);
+  #else
+    if (length > 0 && listening && !own && (int)computer.availableForWrite() >= length) computer.write(bytes, length);
+  #endif
 
   // for the web page. Never while the computer has the base: it would get answers to questions that it did not ask
   if (page && millis() - pageSeen > BASE_PAGE_TIME) page = false;
@@ -174,7 +180,8 @@ bool BaseLink::command(char *reply, char *command, char *parameter, bool *supres
     case 'T':
       if (parameter[1] == 0 || (listening && strcmp(&parameter[1], "!") != 0)) { *commandError = CE_0; return true; }
       strcpy(answer, "");
-      if (!say(&parameter[1])) *commandError = CE_0;
+      // STOP is only read at the beginning of a line: end first the one that a computer may have left unfinished
+      if (!say(strcmp(&parameter[1], "!") == 0 ? "\n!" : &parameter[1])) *commandError = CE_0;
       return true;
     default: *commandError = CE_CMD_UNKNOWN; return true;
   }

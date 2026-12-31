@@ -26,6 +26,9 @@ class Brake {
     // switches the RA motor on or off, with the brake, in the right order
     void motor(bool on, int16_t pin, uint8_t onState);
 
+    // the driver has cut its motor by itself: close at once, without waiting for the mount to stop
+    void close();
+
     // the axis may turn
     bool ready();
 
@@ -36,6 +39,7 @@ class Brake {
     enum State : uint8_t { CLOSED, MOTOR_FIRST, OPEN, CLOSING };
     State state = CLOSED;
     unsigned long since = 0;
+    unsigned long closedAt = 0;       // when the spring was last let go. It needs HEMY_BRAKE_CLOSES to hold
     int16_t enablePin = OFF;
     uint8_t enableOn = LOW;
 };

@@ -325,6 +325,9 @@ float StepDirMotor::getFrequencySteps() {
 
 // set slewing state (hint that we are about to slew or are done slewing)
 void StepDirMotor::setSlewing(bool state) {
+  #if HEMY_ERB == ON
+    if (axisNumber < 3) hemyFast[axisNumber - 1] = state;
+  #endif
   if (state == true) driver->modeDecaySlewing(); else driver->modeDecayTracking();
 }
 
@@ -362,6 +365,9 @@ bool StepDirMotor::enableMoveFast(const bool fast) {
 IRAM_ATTR void StepDirMotor::move(const int16_t stepPin) {
   #if STEP_WAVE_FORM == PULSE
     digitalWriteF(stepPin, stepClr);
+  #endif
+  #if HEMY_ERB == ON
+    if (hemyStepsHeld) return;                          // HEMY: the program hangs, see HemyErb.cpp
   #endif
 
   #ifdef GPIO_DIRECTION_PINS
@@ -444,6 +450,9 @@ IRAM_ATTR void StepDirMotor::moveFF(const int16_t stepPin) {
   #if STEP_WAVE_FORM == PULSE
     digitalWriteF(stepPin, stepClr);
   #endif
+  #if HEMY_ERB == ON
+    if (hemyStepsHeld) return;                          // HEMY: the program hangs, see HemyErb.cpp
+  #endif
 
   if (microstepModeControl >= MMC_SLEWING_PAUSE) return;
 
@@ -471,6 +480,9 @@ IRAM_ATTR void StepDirMotor::moveFF(const int16_t stepPin) {
 IRAM_ATTR void StepDirMotor::moveFR(const int16_t stepPin) {
   #if STEP_WAVE_FORM == PULSE
     digitalWriteF(stepPin, stepClr);
+  #endif
+  #if HEMY_ERB == ON
+    if (hemyStepsHeld) return;                          // HEMY: the program hangs, see HemyErb.cpp
   #endif
 
   if (microstepModeControl >= MMC_SLEWING_PAUSE) return;

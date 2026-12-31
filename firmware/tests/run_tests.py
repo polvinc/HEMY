@@ -1313,6 +1313,13 @@ def erb_brake(m):
     p = m.pos()
     braked(m, "after Home (Reset)")
     check(145 <= p["motor_ms"] - p["brake_ms"] < 250, "the motor went off %.0f ms after the brake" % (p["motor_ms"] - p["brake_ms"]))
+    m.num(":Te#")
+    m.wait(1)
+    m.num(":hF#:Te#:hF#")                                      # off, on, off in one breath
+    m.wait(1)
+    p = m.pos()
+    braked(m, "off, on, off")
+    check(145 <= p["motor_ms"] - p["brake_ms"] < 250, "off, on, off: the motor went off %.0f ms after the brake" % (p["motor_ms"] - p["brake_ms"]))
     m.num(":Te#")                                              # a move that starts together with the motor waits for the brake, too
     m.send(":Mw#")
     m.wait(2)
@@ -1390,12 +1397,84 @@ def erb_driver_error(m):
         m.wait(3)
         check(m.tracking() and m.error() == 0, "a warning stops the mount: %s" % m.status())
         tmc(m, 1, what)
-        check(m.until(lambda: not m.pos()["axis1"]["enabled"], 3, 0.1), "%s: the motors are still on after 3 s" % what)
+        check(m.until(lambda: not m.pos()["axis1"]["enabled"] and not m.pos()["axis2"]["enabled"], 5, 0.1), "%s: the motors are still on after 5 s" % what)
         braked(m, what)
         check(m.error() == 1, "%s: status %s" % (what, m.status()))
+        check(m.num(":Te#") == "0", "%s: tracking accepted with the fault still there" % what)
         tmc(m, 1, "clear")
         m.wait(5)
         m.send(":hF#")
+        m.wait(1)
+def cut(m, what):                                              # the driver of RA cuts its motor. How long is the brake still open?
+    t = m.now()
+    tmc(m, 1, "error")
+    while m.pos()["brake_open"] and m.now() - t < 4: time.sleep(0.004)
+    check(m.now() - t < 0.25, "%s: the brake closes %.2f s after the driver has cut the motor" % (what, m.now() - t))
+@erb("the driver of RA cuts its motor by itself: the brake closes at once, in tracking, in a goto and in a move. It does not open again before the fault is gone")
+def erb_cut(m):
+    m.set_speed(1)
+    for what in ("tracking", "goto", "move"):
+        m.client()
+        m.place(-30, 20)
+        if what == "goto": check(m.goto(-90, 60) == "0", "goto refused")
+        if what == "move": m.send(":RS#:Mw#")
+        if what != "tracking":
+            m.wait(5)
+            a = m.axes()[0]
+            m.wait(0.3)
+            check(abs(m.axes()[0] - a) > 0.2, "test setup: no %s" % what)
+        cut(m, what)
+        check(m.until(lambda: not m.pos()["axis1"]["enabled"] and not m.pos()["axis2"]["enabled"], 5, 0.1), "%s: the motors are still on" % what)
+        braked(m, what)
+        for _ in range(3):
+            check(m.num(":Te#") == "0", "tracking accepted")
+            for _ in range(60):
+                check(not m.pos()["brake_open"], "%s: :Te# opens the brake of a motor without current" % what)
+                time.sleep(0.004)
+        tmc(m, 1, "clear")
+        check(m.until(lambda: m.error() != 1, 8, 0.2), "the error stays")
+        m.send(":hF#")
+        m.wait(1)
+@erb("an order to a driver gets lost when the microsteps change, at the start or at the end of a goto: it is sent again, and the position is right")
+def erb_lost_order(m):
+    m.client()
+    usual = None
+    for axis in (1, 2):
+        for number in (0, 1, 2):                               # none, the one to 4 microsteps, the one back to 64
+            m.place(-30, 20)
+            m.wait(1)
+            a, h, d = m.axes(), m.ha(), m.dec()
+            if number: tmc(m, axis, "dropchop %d" % number)
+            check(m.goto(-60, 45) == "0" and m.settled(), "goto")
+            m.wait(3)
+            b = m.axes()
+            now = abs(b[0] - a[0]) - abs(m.ha() - h), abs(b[1] - a[1]) - abs(m.dec() - d)
+            if usual is None: usual = now                      # the refraction, and the tracking meanwhile
+            wrong = max(abs(now[0] - usual[0]), abs(now[1] - usual[1]))
+            check(m.error() == 0 and m.tracking() and wrong < 0.005, "axis %d, order %d: %.3f degrees wrong, status %s" % (axis, number, wrong, m.status()))
+@erb("dip of the 12 V while both counters could be at 0: it is seen")
+def erb_dip_zero(m):
+    m.client()
+    m.num(":Te#")
+    m.wait(2)
+    tmc(m, 1, "error")
+    m.wait(3)
+    tmc(m, 1, "clear")
+    m.wait(6)
+    m.send(":hF#")
+    m.wait(1)
+    m.place(-30, 20)
+    m.send(":RS#:Mw#")
+    m.wait(3)
+    m.send(":Qw#")
+    m.wait(4)
+    for _ in range(150):                                       # each slow move is some orders more
+        if m.control("tmc 1 dipzero") == "ok":
+            check(m.until(lambda: m.error() == 1, 3, 0.1), "nobody has seen it")
+            break
+        m.send(":RC#:Mw#")
+        m.wait(0.6)
+        m.send(":Qw#")
         m.wait(1)
 @erb("the wire of a driver may be high or low before its answer")
 def erb_wire(m):
@@ -1439,7 +1518,7 @@ def erb_page_base(m):
     base.read(quiet=0.05)
     check(m.num(":XBT$R=5.0,0#") == "0", "an order while the computer has the base")
     check(m.ask(":XBS#").split(",")[1] == "1", "the page does not see the computer")
-    check(m.num(":XBT!#") == "1" and base.read(quiet=0.3) == b"!\n", "the stop, or something else with it")
+    check(m.num(":XBT!#") == "1" and base.read(quiet=0.3) == b"\n!\n", "the stop, or something else with it")
     pc.close()
     base.close()
 @erb("the longest order of the page fits, and an order with nothing in it is refused", *[])

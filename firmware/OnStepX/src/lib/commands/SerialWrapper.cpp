@@ -179,7 +179,11 @@ void SerialWrapper::end() {
 size_t SerialWrapper::write(uint8_t data) {
   uint8_t channel = 0;
   #ifdef SERIAL_A
-    if (isChannel(channel++)) return SERIAL_A.write(data);
+    #if HEMY_ERB == ON && defined(ARDUINO_ARCH_RP2040)
+      if (isChannel(channel++)) return hemyUsbWrite(0, &data, 1);
+    #else
+      if (isChannel(channel++)) return SERIAL_A.write(data);
+    #endif
   #endif
   #ifdef SERIAL_B
     if (isChannel(channel++)) return SERIAL_B.write(data);
@@ -219,7 +223,11 @@ size_t SerialWrapper::write(uint8_t data) {
 size_t SerialWrapper::write(const uint8_t *data, size_t quantity) {
   uint8_t channel = 0;
   #ifdef SERIAL_A
-    if (isChannel(channel++)) return SERIAL_A.write(data, quantity);
+    #if HEMY_ERB == ON && defined(ARDUINO_ARCH_RP2040)
+      if (isChannel(channel++)) return hemyUsbWrite(0, data, quantity);    // HEMY: never waits
+    #else
+      if (isChannel(channel++)) return SERIAL_A.write(data, quantity);
+    #endif
   #endif
   #ifdef SERIAL_B
     if (isChannel(channel++)) return SERIAL_B.write(data, quantity);

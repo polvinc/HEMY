@@ -52,7 +52,7 @@ class BaseLink {
     char state[BASE_LINE_SIZE] = "";   // the last <BASE|...>
     char place[BASE_PART_SIZE + 1] = ""; // the last <Idle|MPos:...>
     char answer[62] = "";              // the last short answer. With it, the answer of :XBS# has 72 letters, and 80 is the limit
-    unsigned long heard = 0, asked = 0, pageSeen = 0;
+    unsigned long heard = 0, asked = 0, pageSeen = 0, spoken = 0;
     bool everHeard = false, page = false, own = false, placeOk = false;
 };
 

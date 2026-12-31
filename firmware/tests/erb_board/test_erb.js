@@ -119,11 +119,44 @@ const tests = {
     b.wifi = ''; b.uart(0, ':SB0#'); b.run(600, () => b.baud[0] > 100000); b.run(50); check(b.wifi.startsWith('1') && b.baud[0] > 114000, `the module changes the speed: ${b.baud[0]} baud`);
     b.wifi = ''; b.uart(0, ':GVN#'); b.run(300, () => b.wifi.endsWith('#')); check(b.wifi === '10.25i#', 'and it still answers: ' + b.wifi);
   },
-  hang() {                                            // the program hangs in a slew: the chip must restart, which stops all
+  hang() {                                            // the program hangs in a slew: no more steps, brake closed, then the chip restarts
     const b = new Mount(uf2, full()); let at = 0; const w = b.rp.peripherals[0x40058]; w.onWatchdogTrigger = () => { if (!at) at = b.ms; w.alarm.enable = false; w.timer.enable = false; };
     b.start(); b.client(); b.num(':Te#'); b.run(9500); check(!at, 'the watchdog is quiet in normal use');
-    b.pc.write(b.mount, ':RS#:Mn#'); b.run(1500); b.rp.writeUint16(0x20041f00, 0xe7fe); b.rp.core.PC = 0x20041f00; const t = b.ms; b.run(9000, () => at);
-    check(at && at - t > 7000 && at - t < 8600, `a program that hangs in a slew: restart after ${((at - t) / 1000).toFixed(1)} s`);
+    b.pc.write(b.mount, ':RS#:Mn#'); b.run(1500); const loop = () => { b.rp.writeUint16(0x20041f00, 0xe7fe); b.rp.core.PC = 0x20041f00; }; loop(); const t = b.ms, n = b.brake.length;
+    b.run(9000, () => at); const last = b.axis2.last / 1e6 - t, shut = b.brake.slice(n).filter((x) => x[1] === 0)[0];
+    check(last > 300 && last < 600, `a program that hangs in a slew: the last step after ${(last / 1000).toFixed(2)} s`);
+    check(shut && shut[0] - t > 6500 && b.axis1.enabled && at - shut[0] > 500, `the brake closes after ${shut && ((shut[0] - t) / 1000).toFixed(1)} s, with the motor still on`);
+    check(at && at - t > 7000 && at - t < 8600, `restart after ${((at - t) / 1000).toFixed(1)} s`);
+  },
+  deaf() {                                            // the computer takes no answer any more, but goes on asking: the mount still obeys, and STOP too
+    const b = new Mount(uf2, full()), w = b.rp.peripherals[0x40058]; let at = 0; w.onWatchdogTrigger = () => { at = at || b.ms; w.alarm.enable = false; w.timer.enable = false; };
+    b.start(); b.client(); b.num(':Te#'); b.run(1500); b.pc.deaf = b.mount; b.pc.write(b.mount, ':R9#:Mn#:Mw#'); b.run(2500);
+    for (let i = 0; i < 60; i++) { b.pc.write(b.mount, ':GVP#'); b.run(20); }
+    b.pc.write(b.mount, ':Q#'); b.run(3000); const s = b.axis2.steps; b.run(500); check(b.axis2.steps === s && b.axis1.enabled, `60 answers that nobody reads, then STOP: DEC stands still, ${b.axis2.steps - s} steps`);
+    b.run(6000); check(!at, 'no restart'); b.pc.deaf = null; b.pc.hearAgain(); b.run(50); b.mount.text = ''; b.num(':GVP#'); b.run(20); check(b.mount.text.endsWith('On-Step#'), 'it answers again when the computer reads again');
+  },
+  no_dtr() {                                          // a program that opens a port without the signal DTR
+    const b = new Mount(uf2, full()); b.start(); b.pc.dtr(b.mount, false); b.run(20); check(b.ask(':GVP#') === 'On-Step#', 'the mount answers without DTR');
+    b.pc.write(b.polar, '?\n'); b.run(100); check(b.polar.text.includes('MPos:123'), 'the base answers without DTR'); check(b.num(':XBT$R=5.0,0#') === '0', 'the computer has the base');
+    b.run(11000); b.ask(':XBS#'); check(b.num(':XBT$R=5.0,0#') === '1', 'the page has it back 10 s after the last word of the computer');
+  },
+  touch() {                                           // a program opens the port at 1200 baud and closes it: other boards restart then. Not this one, with its motors on
+    const b = new Mount(uf2, full()), w = b.rp.peripherals[0x40058]; let at = 0; w.onWatchdogTrigger = () => { at = at || b.ms; w.alarm.enable = false; w.timer.enable = false; };
+    b.start(); b.client(); b.num(':Te#'); b.run(1500); b.pc.baud(b.mount, 1200); b.run(20); b.pc.dtr(b.mount, false); b.run(500); check(!at && b.axis1.enabled, 'the port closed at 1200 baud: the mount goes on');
+    b.pc.dtr(b.mount, true); b.run(20); check(b.ask(':GVP#') === 'On-Step#', 'and answers');
+  },
+  reset() {                                           // restart asked in the middle of a slew: first a normal stop
+    const b = new Mount(uf2, full()), w = b.rp.peripherals[0x40058]; let at = 0; w.onWatchdogTrigger = () => { at = at || b.ms; w.alarm.enable = false; w.timer.enable = false; };
+    b.start(); b.client(); b.num(':Te#'); b.run(1500); b.pc.write(b.mount, ':R9#:Mn#:Mw#'); b.run(3000); const n = b.brake.length; b.pc.write(b.mount, ':ERESET#'); b.run(9000, () => at);
+    const shut = b.brake.slice(n).filter((x) => x[1] === 0)[0], last = Math.max(b.axis1.last, b.axis2.last) / 1e6, off = b.axis1.changes.filter((x) => !x[1]).pop();
+    check(shut && at && last < shut[0] && off[0] - shut[0] > 145 && at > off[0], `last step ${last.toFixed(0)} ms, brake closed ${shut && shut[0]} ms, motor off ${off && off[0]} ms, restart ${at.toFixed(0)} ms`);
+  },
+  align() {                                           // the longest calculation of the program, a model of the sky on six stars
+    const b = new Mount(uf2, full()), w = b.rp.peripherals[0x40058]; let at = 0, fed = 0, gap = 0; w.onWatchdogTrigger = () => { at = at || b.ms; w.alarm.enable = false; w.timer.enable = false; };
+    b.start(); b.client(); b.num(':Te#'); b.run(1500); const o = w.writeUint32.bind(w); w.writeUint32 = (a, v) => { if (a === 4) { if (fed) gap = Math.max(gap, b.ms - fed); fed = b.ms; } o(a, v); };
+    const two = (t) => [t / 3600 | 0, (t / 60 | 0) % 60, t % 60].map((x) => String(x).padStart(2, '0')), hms = (h) => two(Math.round(h * 3600)).join(':'), dms = (d) => { const [x, y, z] = two(Math.round(d * 3600)); return `+${x}*${y}:${z}`; };
+    let r = b.num(':SX09,0#'); for (const [h, d, s] of [[20, 10, 1], [21, 45, 1], [23, 60, 1], [1, 20, -1], [2.5, 50, -1], [4, 35, -1]]) for (const c of [`A,${hms(h)}`, `B,${dms(d)}`, `C,${hms(h + 0.02)}`, `D,${dms(d - 0.15)}`, `E,${s}`]) r += b.num(`:SX0${c}#`);
+    r += b.num(':SX09,1#'); check(/^1+$/.test(r), 'six stars: ' + r); b.run(9000, () => at); check(!at && gap < 1500, `the program is never silent for more than ${(gap / 1000).toFixed(2)} s`);
   },
   flood() {                                           // the base talks without a pause during a goto by hand: no byte lost, no step late
     const b = new Mount(uf2, full()); b.start(); b.client(); b.num(':Te#'); b.pc.dtr(b.polar, true); b.run(300);

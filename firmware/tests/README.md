@@ -45,6 +45,8 @@ node test_erb.js ../../ready/HEMY-v2.1-mount.uf2 tracking
 | `start`, `high`, `memory` | does it start, with which settings, does it remember after a power cut, does it start without a memory? |
 | `tracking`, `slew` | speed of the steps, order of the brake and of the motor |
 | `lost12V`, `silent`, `hang` | a driver that lost its settings, that does not answer, a program that hangs |
+| `deaf`, `no_dtr`, `touch` | a computer that no longer reads the answers, a program that opens a port without the signal DTR, a port closed at 1200 baud |
+| `reset`, `align` | a restart asked in a slew, the longest calculation of the program |
 | `base`, `wifi`, `flood`, `reads_nothing` | the Polar Base, the Wi-Fi module, a line that never stops, a computer that never reads |
 | `update` | the board becomes a USB drive, after the brake is closed |
 

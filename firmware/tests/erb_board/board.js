@@ -101,7 +101,11 @@ class Computer {
     usb.handleSieCtrlWrite = (v) => { h(v); const now = !!(v & 1 << 16); if (now && !up) usb.resetDevice(); if (!now && up) { usb.resetAlarm.cancel(); this.state = 'off'; this.ports = []; } up = now; };
     usb.onResetReceived = () => { this.enumerations++; this.desc = []; this.size = 0; this.ports = []; this.state = 'address'; this.setup([0, 5, 1, 0, 0, 0, 0, 0]); };
     usb.onEndpointWrite = (ep, b) => this.fromDevice(ep, b);
-    usb.onEndpointRead = (ep, n) => { const p = this.ports.find((p) => p.out === ep); if (p) { p.room = n; this.flush(p); } };
+    // a port that nobody reads any more: the computer refuses each packet, and the board keeps it
+    const upd = usb.DPRAMUpdated.bind(usb); this.deaf = null; this.kept = null;
+    usb.DPRAMUpdated = (o, v) => { if (this.deaf && !(o & 4) && (o - 0x80) >> 3 === this.deaf.in && v & 1 << 10) this.kept = [o, v]; else upd(o, v); };
+    this.hearAgain = () => { const k = this.kept; this.kept = null; if (k) upd(...k); };
+    usb.onEndpointRead = (ep, n) => { if (ep === 0) { if (this.coding) { const c = this.coding; this.coding = null; usb.endpointReadDone(0, c); } return; } const p = this.ports.find((p) => p.out === ep); if (p) { p.room = n; this.flush(p); } };
   }
   // a computer waits after a reset, and between two questions
   setup(b) { const a = this.usb.rp2040.clock.createAlarm(() => this.usb.sendSetupPacket(new Uint8Array(b))); a.schedule(this.state === 'address' ? 12e6 : 200e3); }
@@ -129,6 +133,7 @@ class Computer {
   }
   askString(n) { this.asked = n; this.state = 'string'; this.setup([0x80, 6, n, 3, 9, 4, 255, 0]); }
   dtr(p, on) { p.open = on; this.state = 'line'; this.setup([0x21, 0x22, on ? 3 : 0, 0, p.itf, 0, 0, 0]); }
+  baud(p, speed) { this.coding = new Uint8Array([speed & 255, speed >> 8 & 255, speed >> 16, 0, 0, 0, 8]); this.state = 'line'; this.setup([0x21, 0x20, 0, 0, p.itf, 0, 7, 0]); }
   write(p, text) { for (const c of Buffer.from(text, 'latin1')) p.send.push(c); this.flush(p); }
   flush(p) { if (p.room && p.send.length) { const n = Math.min(p.room, p.send.length); p.room = 0; this.usb.endpointReadDone(p.out, new Uint8Array(p.send.splice(0, n))); } }
 }

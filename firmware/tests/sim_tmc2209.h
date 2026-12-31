@@ -5,7 +5,7 @@
 
 static const int DIAG_PIN[2] = {13, 19};
 struct Tmc2209 {
-  uint32_t reg[128]; uint8_t ifcnt; bool mute = false, high = false, error = false; int load = 300; u64 lastStep = 0; uint32_t tstep = 0xFFFFF; long bad = 0, stalls = 0;
+  uint32_t reg[128]; uint8_t ifcnt; bool mute = false, high = false, error = false; int load = 300; u64 lastStep = 0; uint32_t tstep = 0xFFFFF; long bad = 0, stalls = 0; int dropChop = 0;
   Tmc2209() { dip(); }
   void dip() { memset(reg, 0, sizeof reg); reg[0x00] = 0x101; reg[0x01] = 1; reg[0x6C] = 0x10000053; reg[0x10] = 0x1F10; ifcnt = 0; }   // the 12 V was gone for a moment
 };
@@ -27,7 +27,7 @@ bool tmcWireTransfer(uint8_t axis, const uint32_t *w, int count, uint32_t *sampl
   for (int at = 0; at + 10 <= count*32;) { if (w[at >> 5] >> (at & 31) & 1) { at++; continue; } int v = 0; for (int k = 0; k < 10; k++) v |= (w[(at + k) >> 5] >> ((at + k) & 31) & 1) << k; if (!(v >> 9) || n > 8) { d.bad++; break; } b[n++] = v >> 1; at += 10; }
   bool order = n == 8 && b[2] & 0x80; bool ok = (order || n == 4) && b[0] == 5 && b[1] == 0 && crcOf(b, n - 1) == b[n - 1];
   if (!ok) d.bad++;
-  if (ok && !d.mute && order) { uint32_t v = b[3] << 24 | b[4] << 16 | b[5] << 8 | b[6]; int r = b[2] & 127; if (r == 1) d.reg[1] &= ~v; else d.reg[r] = v; d.ifcnt++; drvApply(i); }
+  if (ok && !d.mute && order) { uint32_t v = b[3] << 24 | b[4] << 16 | b[5] << 8 | b[6]; int r = b[2] & 127; if (r == 0x6C && d.dropChop && !--d.dropChop) {} else { if (r == 1) d.reg[1] &= ~v; else d.reg[r] = v; d.ifcnt++; drvApply(i); } }
   if (samples) {
     for (int k = 0; k < 32; k++) samples[k] = d.high ? 0xFFFFFFFF : 0;                    // between two messages the wire may be high or low
     if (ok && !d.mute && !order) {
@@ -40,7 +40,10 @@ bool tmcWireTransfer(uint8_t axis, const uint32_t *w, int count, uint32_t *sampl
 }
 static bool drvControl(int i, const char *w, double v) {
   Tmc2209 &d = drv[i]; if (!strcmp(w, "dip")) { d.dip(); drvApply(i); } else if (!strcmp(w, "mute")) d.mute = true; else if (!strcmp(w, "talk")) d.mute = false;
-  else if (!strcmp(w, "error")) d.error = true; else if (!strcmp(w, "clear")) d.error = false; else if (!strcmp(w, "high")) d.high = true; else if (!strcmp(w, "load")) d.load = (int)v; else return false;
+  else if (!strcmp(w, "error")) d.error = true; else if (!strcmp(w, "clear")) d.error = false; else if (!strcmp(w, "high")) d.high = true; else if (!strcmp(w, "load")) d.load = (int)v;
+  else if (!strcmp(w, "dropchop")) d.dropChop = (int)v;                                  // the order number v that changes the microsteps gets lost
+  else if (!strcmp(w, "dipzero")) { if (d.ifcnt) return false; d.dip(); drvApply(i); }  // a dip while the counter of the driver is at 0
+  else return false;
   return true;
 }
 

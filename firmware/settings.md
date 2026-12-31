@@ -262,7 +262,9 @@ The board FYSETC ERB V2.0. Wiring and first tests: [electronics of HEMY v2.1](..
 | Memory | FRAM MB85RC256V. Any FRAM of 8 KB or more at the address 0x50 works too |
 | Date, time, place | the computer or the web page. No GPS |
 | `AXISn_DRIVER_STATUS` | not used. A hot driver, a short circuit, or lost settings stop both motors and close the brake |
-| If the program hangs | the board restarts after 8 seconds: motors off, brake closed |
+| If the program hangs | in a fast move, no more steps after 0.5 seconds. After 7 seconds the brake closes, after 8 the board restarts: motors off |
+| If a motor driver cuts its motor | the brake of RA closes at once, error 1. `:Te#` answers `0` as long as the fault is there |
+| `AXIS1_POWER_DOWN` | must stay `OFF`, the compiler refuses the rest |
 
 | Signal | RA, `GEAR MOTOR` | DEC, `SELECTOR MOTOR` |
 |---|---|---|
