@@ -67,7 +67,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | F1 | Fuse MINI 10 A | [9](#9-power-board) |
 | F2 | Fuse MINI 3 A | [9](#9-power-board) |
 | FRAM | Memory board | [8](#8-rear-plate-and-electronics) |
-| Fuse 3 A | Fuse MINI 3 A | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
+| Fuse 2 A | Fuse MINI 2 A | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | Fuse holder | Fuse holder | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | GX12 plug | GX12-4 plug | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
 | GX12 socket | GX12-4 socket | [2](#2-sockets-under-the-flange-12-v-and-polar-base) |
@@ -146,7 +146,7 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **GX12 socket** | 1 | GX12-4 socket | To the Polar Base: 12 V and data |
 | **GX12 plug** | 1 | GX12-4 plug | On the cable of the Polar Base |
 | **Fuse holder** | 1 | Fuse holder | For the fuse of the Polar Base |
-| **Fuse 3 A** | 1 | Fuse MINI 3 A | Protects the Polar Base |
+| **Fuse 2 A** | 1 | Fuse MINI 2 A | Protects the Polar Base |
 
 ## 3. RA drive: the axis that follows the sky
 
@@ -272,7 +272,7 @@ Not drawn: the wires, their plugs and the foam tape, see [electronics](boards/er
 | **SB-17** | 1 | Cradle of the power board | Printed cradle, under the top plate |
 | **Power board** | 1 | Power board | Shares out the 12 V, blocks a reversed supply, starts the mount softly |
 | **F1** | 1 | Fuse MINI 10 A | 10 A, red: saddle |
-| **F2** | 1 | Fuse MINI 3 A | 3 A, violet: mount |
+| **F2** | 1 | Fuse MINI 3 A | 3 A, violet: mount and Polar Base |
 | **S17** | 2 | Button screw M3 × 6 | This board in its cradle |
 | **S10** | 2 | Thin nut M3 | Under the cradle, for these screws |
 | **Insulating sheet** | 1 | Insulating sheet | Between the fuses and the top plate |

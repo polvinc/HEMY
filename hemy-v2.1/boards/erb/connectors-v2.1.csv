@@ -21,10 +21,10 @@ boost converter MT3608,IN and OUT,"12 V in, 24 V out",4,pads,"wires soldered, no
 module D4184,supply and OUT,"24 V in, brake out, diode 1N4007 on OUT",4,screw terminals,"bare ends, ferrules without a plastic collar",,24 and 26 AWG,"yes, places assumed"
 module D4184,TRIG and GND,to SERVO,2,pads,"wires soldered, no connector",,26 AWG,"yes, places assumed"
 memory FRAM,"3.3 V, ground, SCL, SDA",to the GPIO strips,4,"pads, 2.54","wires soldered, no connector",,28 AWG,"yes, places assumed"
-power board,"IN, SADDLE, MOUNT",12 V,6,"wires soldered, no connector",,,16 and 22 AWG,yes
+power board,"IN, SADDLE, MOUNT","12 V. A second red wire in MOUNT +: 12 V of the Polar Base, to contact 2 of INPUT",7,"wires soldered, no connector",,,16 and 22 AWG,yes
 power board,"C, G, L+, L-","push button: contact, ground, lamp +, lamp -",4,"wires soldered, no connector",,,26 AWG,yes
 power board,"F1, F2",fuses,4,Keystone 3549-2,"MINI fuses, F1 10 A (red) and F2 3 A (violet)",,,yes
-cradle SB-17,INPUT,12 V from the flange. The cable from the flange is live: it has the female half,2,Amass MR30-M,Amass MR30-F,soldered,16 AWG,"yes, the pair as one block"
+cradle SB-17,INPUT,"12 V from the flange. The cable from the flange is live: it has the female half. Middle contact: 12 V of the Polar Base, back to the flange",3,Amass MR30-M,Amass MR30-F,soldered,"16 AWG, middle contact 22 AWG","yes, the pair as one block"
 cradle SB-17,SADDLE,12 V to the saddle,2,Amass XT30U-F,Amass XT30U-M,soldered,16 AWG,yes
 saddle 12 V board,J2,12 V out,2,Amass XT60PW-F,of the user,,,yes
 saddle 12 V board,"J3, J4",12 V out,2,"Same Sky PJ-063AH, 5.5 x 2.1",of the user,,,yes

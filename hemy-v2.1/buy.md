@@ -6,7 +6,7 @@
 > **Please wait for the first prototype before you order.** Nobody has built a HEMY v2.1 yet: parts and quantities can still change.
 
 > [!NOTE]
-> **The electronics have changed on 31 December 2026:** one bought board, the ERB, and a new power board. What each part does, and what is no longer needed: [ERB board](boards/erb/README.md#buy). F2 is now 3 A.
+> **The electronics have changed on 31 December 2026:** one bought board, the ERB, and a new power board. What each part does, and what is no longer needed: [ERB board](boards/erb/README.md#buy). F2 is now 3 A. Since 1 January 2027, the Polar Base is fed after the push button, with a 2 A fuse: one more line and one more lead at LCSC.
 
 **Five shops and one DIY shop,** in this order. Every line has its quantity, its exact choice and its link.
 
@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 1 | [AliExpress](#1-aliexpress) | ERB board, reducers, motors, brake, belts, Wi-Fi module, handle | 25 | 457 EUR, and 103 of shipping |
 | 2 | [DigiKey](#2-digikey) | push button, memory board, Wi-Fi antenna, wires | 9 | 61 EUR before VAT |
-| 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | four small boards, plugs, fuses | 4 + 48 | 71 EUR the boards, 45 to assemble two of them (calculated), 48 at LCSC, all before VAT |
+| 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | four small boards, plugs, fuses | 4 + 49 | 71 EUR the boards, 45 to assemble two of them (calculated), 49 at LCSC, all before VAT |
 | 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, threadlocker | 20 | 32 EUR |
 | 5 | [123roulement](#5-123roulement) | bearings, seals | 4 | 16 EUR |
 | 3 again, **last** | JLC once more: [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 11 + 16 | 446 EUR + 28 EUR before VAT |
@@ -45,8 +45,8 @@ Price of **one** mount, in EUR, before VAT and shipping:
 | Screws, bearings, seals | 48 | 43 | 42 |
 | Prints, handle | 34 | 31 | 32 |
 | **Mechanics** | **910** | **838** | **783** |
-| Electronics | 295 | 201 | ~150 |
-| **In all** | **1205** | **1039** | **~930** |
+| Electronics | 296 | 201 | ~150 |
+| **In all** | **1206** | **1039** | **~930** |
 
 - Five boards, two of them assembled, are the smallest order: they serve two mounts for the price of one. For five mounts, the assembly of five boards is estimated.
 - Metal: read at JLCCNC for seven of the eleven models. SB-05, SB-11, A07 and A10 are calculated for two and five mounts, with the discount that the other parts get.
@@ -85,6 +85,7 @@ Something does not fit? [Write to us](https://github.com/polvinc/HEMY/issues).
 | Reducers, motors, spacers C11, C12 | We could not open these pages. The one of the motor says 42 N·cm in its title: a mistake of the seller. Its price comes from an older page | Check ratio, number and length in the cart. The motor is also at [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10.78 USD |
 | Fuses F4, F5 | Slow fuses, as they must be: the Bourns data sheet confirms it. Few in stock at LCSC: 36 on 30 December | Order them early |
 | MT3608 and D4184, the two small modules | Many shops sell them, and several boards have the same name | Compare the size and the terminals with our lists before you pay. In the mount, foam tape holds them |
+| No reducer to be found | StepperOnline sells one of ratio 100 that mounts the same way: [HHT-17-100-III-D19](https://www.omc-stepperonline.com/hht-series-harmonic-drive-gearbox-80mm-ratio-100-1-backlash-20arcsec-19mm-input-diameter-hht-17-100-iii-d19), 244.64 EUR and about 45 days, read on 1 January 2027. Compared with the drawing of its maker and with the 3D model, **never tried**: same holes, shaft 0.5 mm shorter, M3 threads 6 mm deep in place of 7. How well it follows the sky is not known | It fits both axes without changing a part. Check while you build: each M3x25 screw must clamp the flange or the saddle before it touches the end of its hole (0.5 mm to spare), and the flag must not touch its sensor (0.3 mm free in place of 0.8) |
 | DigiKey | Our browser cannot open the shop: its prices can have changed | Look at the total in the basket |
 | Handle | Sold by two, 8 mm thick, 30 high | Try an M4 screw in both feet before you order the metal |
 | USB cable of the saddle | No sure source | Measure a thin ready-made one, then cut its plugs off |
@@ -194,7 +195,7 @@ At [jlcpcb.com](https://jlcpcb.com/), one upload for each board:
 "Buy" is the smallest order, or a few spares. LCSC can join its parcel to one JLCPCB order.
 
 <details>
-<summary><b>Connectors, fuses, wires: 19 lines</b></summary>
+<summary><b>Connectors, fuses, wires: 20 lines</b></summary>
 
 <!-- csv: LCSC -->
 | Ref | Buy | Need | What | Select this | Each | Link |
@@ -210,12 +211,13 @@ At [jlcpcb.com](https://jlcpcb.com/), one upload for each board:
 | - | 5 | 1 | XT30, female half | XT30U-F | 0.208 USD | [C99102](https://www.lcsc.com/product-detail/C99102.html) |
 | F0 | 2 | 1 | MINI fuse 15 A, blue: supply cable | Littelfuse 0997015.WXN | 0.61 USD | [C207027](https://www.lcsc.com/product-detail/C207027.html) |
 | F1 | 5 | 1 | MINI fuse 10 A, red: saddle | 0297010.WXNV | 0.0996 USD | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
-| F2 | 5 | 2 | MINI fuse 3 A, violet: mount, and Polar Base | 0297003.WXNV | 0.1136 USD | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
+| F2 | 5 | 1 | MINI fuse 3 A, violet: mount and Polar Base | 0297003.WXNV | 0.1136 USD | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
+| - | 5 | 1 | MINI fuse 2 A, grey: Polar Base alone, under the mount | 0297002.WXNV | 0.1151 USD, read on 1 January 2027 | [C151091](https://www.lcsc.com/product-detail/C151091.html) |
 | - | 1 | 1 | Fuse holder of the supply cable | Littelfuse **0FHM0001ZXJ** | 3.93 USD | [C427665](https://www.lcsc.com/product-detail/C427665.html) |
 | - | 2 | 2 | 12 V jack of the saddle | Same Sky **PJ-063AH** | 2.20 USD | [C22434582](https://www.lcsc.com/product-detail/C22434582.html) |
-| - | 1 | 1 | Holder of the 3 A fuse | 3568 | 1.6742 USD | [C5249699](https://www.lcsc.com/product-detail/C5249699.html) |
+| - | 1 | 1 | Fuse holder of the Polar Base, under the mount | 3568 | 1.6742 USD | [C5249699](https://www.lcsc.com/product-detail/C5249699.html) |
 | SD-12V F4, F5 | 4 | 2 | Slow fuse 5 A, 1206, 12 V board of the saddle | SF-1206SA500M-2 | 1.5188 USD | [C3177555](https://www.lcsc.com/product-detail/C3177555.html) |
-| - | 1 | 1 | Lead 22 AWG, 0.5 m, red and black, 1.5 mm thick at most: cut the plug off | X3025T-PSN-A22RB-L500-T3 | 0.2961 USD | [C5190096](https://www.lcsc.com/product-detail/C5190096.html) |
+| - | 2 | 2 | Lead 22 AWG, 0.5 m, red and black, 1.5 mm thick at most: cut the plug off | X3025T-PSN-A22RB-L500-T3 | 0.2961 USD | [C5190096](https://www.lcsc.com/product-detail/C5190096.html) |
 | - | 2 | 2 | Lead 26 AWG, 0.3 m, 11 wires: cut the plug off | S108510010 | 0.6849 USD | [C385821](https://www.lcsc.com/product-detail/C385821.html) |
 | - | 1 | 1 | Lead 28 AWG, 0.3 m, 10 colours: cut the plugs off | X9821TF-PSN-A28RBYWGLPEN(YR)-L300-X9821TF-F | 0.7631 USD | [C5832271](https://www.lcsc.com/product-detail/C5832271.html) |
 

@@ -10,6 +10,10 @@
 //   :XBP#         last line <Idle|MPos:...>, 60 letters at most
 //   :XBT[text]#   sends one line to the base, for example :XBT$R=5.0,0#. Answer 1, or 0 if it was not sent:
 //                 the computer uses the base, or the line before is still under way. The stop, :XBT!#, always goes
+//
+// The mount also tells the base every 20 ms that it is there, with one byte below the first letter: 1 = it stands or tracks,
+// 2 = it moves (goto, park, home, arrows). The base stands still while the mount moves, and stops when the mount is silent for
+// 0.1 s. A base with an older program ignores these bytes.
 #pragma once
 
 #include "../../Common.h"
@@ -32,6 +36,7 @@
 #define BASE_LINE_SIZE   600    // the line <BASE|...> has 560 letters at most
 #define BASE_PART_SIZE   60
 #define BASE_PAGE_TIME   5000   // ms: a page that has asked nothing for this long is closed
+#define BASE_BEAT_TIME   20     // ms between two signs of life for the base
 
 class BaseLink {
   public:
@@ -43,6 +48,7 @@ class BaseLink {
     void hear(uint8_t c);
     void lineDone();
     bool say(const char *text);
+    void beat();
 
     bool dtr = false;         // the computer has the second port open
     bool listening = false;   // somebody is there to read the answers
@@ -54,6 +60,8 @@ class BaseLink {
     char answer[62] = "";              // the last short answer. With it, the answer of :XBS# has 72 letters, and 80 is the limit
     unsigned long heard = 0, asked = 0, pageSeen = 0, spoken = 0;
     bool everHeard = false, page = false, own = false, placeOk = false;
+    unsigned long beatTime = 0;
+    bool beatMoves = false;
 };
 
 extern BaseLink baseLink;

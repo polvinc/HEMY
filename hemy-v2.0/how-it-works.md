@@ -31,7 +31,7 @@ Each block carries the next one.
 <img src="pictures/how-it-works/v2-ra.png" width="640" alt="Three positions of the RA axis: the body, the saddle and the telescope turn together, the foot stays still">
 
 - RA (right ascension) is the axis that points at the pole. In this picture, everything in orange turns.
-- It turns by 15° per hour to follow a star, and by up to 2° per second (set in the firmware) to go to another one.
+- It turns by 15° per hour to follow a star, and by up to 1.33° per second (set in the firmware) to go to another one.
 - Cables follow the movement, so RA must not go round and round. The firmware has limits, tried in a simulator only. There is no metal stop.
 
 ### The DEC axis chooses the target

@@ -310,9 +310,9 @@
 | **8** | 12 V wires, power board to the board ERB (22 AWG, in-line plug) |  | 1 |
 | **9** | Wires of the push button (4 wires, in-line plug) |  | 1 |
 
-1. Solder the board and [test it](boards/power/README.md#solder) before its wires. Then ten wires: `IN`, `SADDLE`, `MOUNT`, and the four of `BUTTON`. File the tails at the back down to 1.7 mm at most: below them, only 0.3 mm is free. Varnish the back.
+1. Solder the board and [test it](boards/power/README.md#solder) before its wires. Then eleven wires: `IN`, `SADDLE`, `MOUNT`, the four of `BUTTON`, and a second red 22 AWG wire, twisted with the one of `MOUNT +` in the same hole: the 12 V of the Polar Base (not in the picture). File the tails at the back down to 1.7 mm at most: below them, only 0.3 mm is free. Varnish the back.
 2. Two thin M3 nuts from below. Slide the front edge under the three lips, then two M3x6.
-3. Mark the plugs: male MR30 INPUT, female XT30 SADDLE, small one MOUNT (2 contacts). Crimp the four contacts of BUTTON but leave their housing off: it does not pass between the motors. Two ties on the six thin wires.
+3. The second red wire goes to the middle contact of the male MR30. Mark the plugs: male MR30 INPUT, female XT30 SADDLE, small one MOUNT (2 contacts). Crimp the four contacts of BUTTON but leave their housing off: it does not pass between the motors. Two ties on the thin wires.
 
 *Screws: 2 × M3x6 button head: 0.1 N·m, two fingers, dry.*
 
@@ -515,16 +515,16 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **9** | Button head screw M3x6 | S17 | 3 |
 | **10** | Button head screw M3x10 | S11 | 2 |
 
-1. Solder everything first. XT60: square end = +. Round socket: 1 = +12 V after the 3 A fuse.
+1. Solder everything first. XT60: square end = +. Fuse holder: a red 22 AWG wire that comes down from INPUT (not in the picture), **nothing from the XT60**. Round socket: 1 = +12 V after this 2 A fuse, 2 = ground of the XT60.
 2. Nut of the round socket in its slot. XT60 and fuse holder go in from above.
 3. Wires through the groove and the tube, slit foam in its foot. Two M3x10, then three M3x6, two washers on each.
-4. Solder the female MR30, marked INPUT.
+4. Solder the female MR30, marked INPUT: + and − at its two ends, the wire of the fuse holder in the middle.
 
 *Screws: 2 × M3x10 button head: by hand, gently, dry; 3 × M3x6 button head, two washers: by hand, gently, dry.*
 
 *Tools: soldering iron, hex 2, multimeter.*
 
-**Check:** Without the 3 A fuse: no beep between + and -, nor between bare metal and either of them.
+**Check:** No beep between + and -, nor between bare metal and either of them. No beep between the + of the XT60 and contact 1 of the round socket, with or without the 2 A fuse.
 
 > [!WARNING]
 > Nothing printed may stand out under the metal foot: lay a ruler on it. If it does, file SB-13, never the metal.
@@ -810,11 +810,11 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 | **1** | Vixen plate 80 mm | C18 | 1 |
 | **2** | Washer M5, 9 x 1 | S03 | 4 |
 | **3** | Button head screw M5x12 | S25 | 4 |
-| **4** | Fuse MINI 3 A |  | 1 |
+| **4** | Fuse MINI 2 A, Polar Base |  | 1 |
 | **5** | GX12-4 plug |  | 1 |
 
 1. Head with a Vixen clamp: Vixen plate, four M5x12, each on its small washer 9 x 1. Before the threadlocker, put a screw with its washer through the plate: 5.5 to 6.4 mm must stand out.
-2. Polar Base: no Vixen plate. First the 3 A fuse, then screw the round plug on, power off. Then follow the guide of the base.
+2. Polar Base: no Vixen plate. First the 2 A fuse, then screw the round plug on, button released. Then follow the guide of the base.
 3. Lead the supply cable down along the foot. One tie through the two holes of the ring SB-30 takes the pull.
 
 *Screws: 4 × M5x12 button head, washer 9 x 1: 4 N·m, medium threadlocker.*
@@ -826,7 +826,7 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 **Vixen head:** above 10 kg of telescope, its clamp may be the weak point; nobody has calculated it. Tighten it firmly, and pull on the mount by hand before you fit the telescope. Wide, heavy tripod.
 
 > [!WARNING]
-> Without these washers, the screws touch the end of their threads and hold nothing. No base: cap on the round socket, 3 A fuse out.
+> Without these washers, the screws touch the end of their threads and hold nothing. No base: cap on the round socket, 2 A fuse out.
 
 ### 32. Clamps and knobs
 

@@ -1557,7 +1557,7 @@
      "Push them through the south wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth. Their sheath ends 8 mm behind the wall.",
      "Outside, in front of this wall: one tie on the mount cable, one round both motor leads, through the slots of the back. Heads on the cable side, short ends cut: the back must stay flat.",
      "Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug. HEMY v2.0: your 12 V lead takes the place of the mount cable, + to the main switch, − to `GND`. Nothing on `GPIO4` and `GPIO5`: the orders come by USB.",
-     "**Jumper JP2 off** (5 V of the USB). Feed wires 1 (+) and 2 (−) of the mount cable, at its round plug, or your 12 V lead, from a 12 V supply through a 3 A fuse. Measure, see below. All off, then green plug on the board.",
+     "**Jumper JP2 off** (5 V of the USB). Feed wires 1 (+) and 2 (−) of the mount cable, at its round plug, or your 12 V lead, from a 12 V supply through a 2 or 3 A fuse. Measure, see below. All off, then green plug on the board.",
      "Motors on the table: first power-up."
     ],
     "fr": [
@@ -1565,7 +1565,7 @@
      "Passez-les dans la paroi sud, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut. Leur gaine s’arrête à 8 mm derrière la paroi.",
      "Dehors, devant cette paroi : un collier sur le câble de la monture, un autour des deux câbles moteur, dans les fentes du dos. Têtes du côté des câbles, bouts coupés : le dos doit rester plat.",
      "Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert. HEMY v2.0 : votre câble 12 V prend la place du câble de la monture, + à l’interrupteur, − à `GND`. Rien sur `GPIO4` et `GPIO5` : les ordres arrivent par l’USB.",
-     "**Cavalier JP2 retiré** (5 V de l’USB). Alimentez les fils 1 (+) et 2 (−) du câble de la monture, par sa fiche ronde, ou votre câble 12 V, avec une alimentation 12 V et un fusible de 3 A. Mesurez, voir plus bas. Coupez tout, puis mettez le connecteur vert sur la carte.",
+     "**Cavalier JP2 retiré** (5 V de l’USB). Alimentez les fils 1 (+) et 2 (−) du câble de la monture, par sa fiche ronde, ou votre câble 12 V, avec une alimentation 12 V et un fusible de 2 ou 3 A. Mesurez, voir plus bas. Coupez tout, puis mettez le connecteur vert sur la carte.",
      "Moteurs sur la table : première mise sous tension."
     ]
    },
@@ -2180,13 +2180,13 @@
    },
    "do": {
     "en": [
-     "**HEMY v2.1 with motors, first:** telescope off, mount on, read 3.0 to 3.4 V between contacts 4 and 2 of its round socket. Mount off: 3 A fuse in, round plug of the base cable screwed on. Later, no finger reaches it. Tie the box to the mount until step 19.",
+     "**HEMY v2.1 with motors, first:** telescope off, mount on, read 3.0 to 3.4 V between contacts 4 and 2 of its round socket. Mount off (button released): 2 A fuse in, round plug of the base cable screwed on. Later, no finger reaches it. Tie the box to the mount until step 19.",
      "Mount on something soft, unplugged, telescope off. HEMY v2.0: take the Vixen plate off its flange. HEMY v2.0 with the flange of the Power kit: read [its lines](#checks-before-the-telescope) first, a tie goes in now.",
      "Before the threadlocker, put an M5 × 25 screw with its two small washers through the tilt plate: 6.5 to 7.4 mm must stand out. Otherwise, stop. Rubbed face of the tilt plate on the flange, its fork toward the saddle side.",
      "Six screws, two small washers under each head, crosswise. Then the two M6 screws near the rim, two washers PL-H11 under each: HEMY v2.1, or v2.0 with the flange of the Power kit. HEMY v2.0 with its own flange: six screws only, leave the two M6 out."
     ],
     "fr": [
-     "**HEMY v2.1 avec moteurs, d’abord :** sans télescope, monture allumée, lisez 3,0 à 3,4 V entre les contacts 4 et 2 de sa prise ronde. Monture éteinte : mettez le fusible de 3 A et vissez la fiche ronde du câble de la base. Après, les doigts n’y passent plus. Attachez le boîtier à la monture jusqu’à l’étape 19.",
+     "**HEMY v2.1 avec moteurs, d’abord :** sans télescope, monture allumée, lisez 3,0 à 3,4 V entre les contacts 4 et 2 de sa prise ronde. Monture éteinte (bouton relevé) : mettez le fusible de 2 A et vissez la fiche ronde du câble de la base. Après, les doigts n’y passent plus. Attachez le boîtier à la monture jusqu’à l’étape 19.",
      "Monture posée sur du mou, débranchée, sans télescope. HEMY v2.0 : retirez la plaque Vixen de sa bride. HEMY v2.0 avec la bride du kit Alimentation : lisez d’abord [ses lignes](#contrôles-avant-le-télescope), un collier se pose maintenant.",
      "Avant le frein-filet, passez une vis M5 × 25 avec ses deux petites rondelles dans le plateau basculant : elle doit dépasser de 6,5 à 7,4 mm. Sinon, arrêtez-vous. La face dressée du plateau basculant sur la bride, sa fourche côté platine (celle qui tient le télescope).",
      "Six vis, deux petites rondelles sous chaque tête, serrées en croix. Puis les deux vis M6 près du bord, deux rondelles PL-H11 sous chacune : HEMY v2.1, ou v2.0 avec la bride du kit Alimentation. HEMY v2.0 avec sa propre bride : six vis seulement, sans les deux M6."

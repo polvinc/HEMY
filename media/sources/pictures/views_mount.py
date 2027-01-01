@@ -48,7 +48,7 @@ VIEWS = [
   ('GX12 socket', 1, 'To the Polar Base: 12 V and data', 'Vers la Polar Base : 12 V et données'),
   ('GX12 plug', 1, 'On the cable of the Polar Base', 'Sur le câble de la Polar Base'),
   ('Fuse holder', 1, 'For the fuse of the Polar Base', 'Pour le fusible de la Polar Base'),
-  ('Fuse 3 A', 1, 'Protects the Polar Base', 'Protège la Polar Base')]),
+  ('Fuse 2 A', 1, 'Protects the Polar Base', 'Protège la Polar Base')]),
  dict(id='03-ra-drive', en='RA drive: the axis that follows the sky', fr="Entraînement AD : l'axe qui suit le ciel", cam=(-52, 22), moves=[
   ('^S14 .*RA', (0, 0, -92)), ('SB-01', (0, 0, -52)), ('^C06 RA', (0, 0, 0)), ('Washer M3 - under', lambda x, y, z: (0, 0, 108) if abs(y) < 5 and z < 40 else None), ('^S10 .*RA', (0, 0, 30)),
   ('RA pulley', (0, 0, 44)), ('^A12 RA', (0, 0, 44)), ('^C04', (0, 0, 66)), ('^S15|M3x35', lambda x, y, z: (0, 0, 118) if abs(y) < 5 and z < 40 else None), ('^A08 RA', (0, 0, 92)), ('^S13 .*RA', (0, 0, 116)), ('drives .*- RA motor', (0, 0, 80)), ('^C11 .*RA', (0, 0, 108)), ('^C02 RA', (0, 0, 116)), ('^C07 RA', (0, 0, 140))],
@@ -142,7 +142,7 @@ VIEWS = [
   ('SB-17', 1, 'Printed cradle, under the top plate', 'Berceau imprimé, sous la plaque du dessus'),
   ('Power board', 1, 'Shares out the 12 V, blocks a reversed supply, starts the mount softly', "Partage le 12 V, bloque une alimentation inversée, démarre la monture en douceur"),
   ('F1', 1, '10 A, red: saddle', '10 A, rouge : platine'),
-  ('F2', 1, '3 A, violet: mount', '3 A, violet : monture'),
+  ('F2', 1, '3 A, violet: mount and Polar Base', '3 A, violet : monture et Polar Base'),
   ('S17', 2, 'This board in its cradle', 'Cette carte dans son berceau'),
   ('S10', 2, 'Under the cradle, for these screws', 'Sous le berceau, pour ces vis'),
   ('Insulating sheet', 1, 'Between the fuses and the top plate', 'Entre les fusibles et la plaque du dessus'),
@@ -206,7 +206,7 @@ PARTS = {   # number or size: English, French
  'S02': ('Washer M3', 'Rondelle M3'), 'S03': ('Washer M5', 'Rondelle M5'), 'S04': ('Socket screw M2 × 10', 'Vis CHC M2 × 10'), 'S06': ('Socket screw M3 × 25, class 12.9', 'Vis CHC M3 × 25, classe 12.9'), 'S09': ('Nut M2', 'Écrou M2'), 'S10': ('Thin nut M3', 'Écrou bas M3'), 'S11': ('Button screw M3 × 10', 'Vis à tête bombée M3 × 10'), 'S13': ('Button screw M3 × 16', 'Vis à tête bombée M3 × 16'),
  'S14': ('Button screw M3 × 30', 'Vis à tête bombée M3 × 30'), 'S15': ('Button screw M3 × 35', 'Vis à tête bombée M3 × 35'), 'S17': ('Button screw M3 × 6', 'Vis à tête bombée M3 × 6'), 'S22': ('Washer M6, 12 mm', 'Rondelle M6, 12 mm'),
  'ERB': ('Board FYSETC ERB V2.0', 'Carte FYSETC ERB V2.0'), 'Strips': ('Female strips, 2.54 mm', 'Barrettes femelles, 2,54 mm'), 'MT3608': ('Boost converter', 'Module élévateur'), 'D4184': ('MOSFET module', 'Module MOSFET'), 'FRAM': ('Memory board', 'Carte mémoire'), 'PCB02': ('Wi-Fi module', 'Module Wi-Fi'), 'Power board': ('Power board', "Carte d'alimentation"), 'SD-12V': ('12 V board of the saddle', 'Carte 12 V de la platine'), 'SD-USB': ('USB-C board of the saddle', 'Carte USB-C de la platine'), 'HM-sensor': ('Sensor board', 'Carte du capteur'),
- 'F1': ('Fuse MINI 10 A', 'Fusible MINI 10 A'), 'F2': ('Fuse MINI 3 A', 'Fusible MINI 3 A'), 'Fuse 3 A': ('Fuse MINI 3 A', 'Fusible MINI 3 A'), 'Fuse holder': ('Fuse holder', 'Porte-fusible'), 'INPUT': ('MR30 connector', 'Connecteur MR30'), 'SADDLE': ('XT30 connector', 'Connecteur XT30'), 'XT60 inlet': ('XT60 inlet, male', 'Embase XT60, mâle'), 'XT60 plug': ('XT60 plug, female', 'Fiche XT60, femelle'), 'GX12 socket': ('GX12-4 socket', 'Embase GX12-4'), 'GX12 plug': ('GX12-4 plug', 'Fiche GX12-4'),
+ 'F1': ('Fuse MINI 10 A', 'Fusible MINI 10 A'), 'F2': ('Fuse MINI 3 A', 'Fusible MINI 3 A'), 'Fuse 2 A': ('Fuse MINI 2 A', 'Fusible MINI 2 A'), 'Fuse holder': ('Fuse holder', 'Porte-fusible'), 'INPUT': ('MR30 connector', 'Connecteur MR30'), 'SADDLE': ('XT30 connector', 'Connecteur XT30'), 'XT60 inlet': ('XT60 inlet, male', 'Embase XT60, mâle'), 'XT60 plug': ('XT60 plug, female', 'Fiche XT60, femelle'), 'GX12 socket': ('GX12-4 socket', 'Embase GX12-4'), 'GX12 plug': ('GX12-4 plug', 'Fiche GX12-4'),
  'Handle': ('Handle', 'Poignée'), 'Vent': ('Vent M12 × 1.5', 'Évent M12 × 1,5'), 'Push button': ('Push button PVA6L', 'Bouton-poussoir PVA6L'), 'Insulating sheet': ('Insulating sheet', 'Film isolant'), 'V-ring V-80A': ('Rubber ring V-80A', 'Joint V-ring V-80A'), 'Silicone cork': ('Silicone cork', 'Bouchon de silicone'), 'Silicone ring': ('Silicone ring', 'Anneau de silicone'),
  'O-ring 135×2': ('O-ring 135 × 2', 'Joint torique 135 × 2'), 'O-ring 6×1': ('O-ring 6 × 1', 'Joint torique 6 × 1'), 'Seal M4': ('Sealing washer M4', 'Rondelle étanche M4'),
   'S07': ('Set screw M3 × 3, cone point', 'Vis sans tête M3 × 3, bout pointu'), 'Bar': ('Counterweight bar', 'Barre de contrepoids'), 'Weight': ('Counterweight', 'Contrepoids'), 'Collar': ('Shaft collar, 20 mm', "Bague d'arrêt, 20 mm")}

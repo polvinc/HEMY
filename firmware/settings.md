@@ -15,8 +15,8 @@ They are at the top of [`Config.h`](OnStepX/Config.h). After a change, flash aga
 | `HEMY_V21` | `ON` | only a v2.1 with the large board and the [link board](../hemy-v2.1/boards/linkboard/README.md). **Never a v2.0, even with every kit:** the pads of `H1` are used differently. Choose also **Tools > USB Type > Dual Serial**. If you forget one of the two, the program does not compile and says which. On the board FYSETC ERB it is on by itself |
 | `HEMY_KIT_POWER` | `ON` | v2.0 with the Power kit: RA stays within ±180°, because a cable twists in the axis. Keep the meridian limits at 15° or less |
 | `HEMY_KIT_HOMING` | `ON` | v2.0 with the Homing kit. **Never without both sensors** |
-| `HEMY_KIT_QUIET` | `1`, `2`, `3` | Quiet kit, see below. Also possible on v2.1 |
-| `HEMY_STALL_GUARD` | `0` to `255` | v2.1 only, with `HEMY_KIT_QUIET`: [StallGuard](#stallguard), off by default |
+| `HEMY_KIT_QUIET` | `AUTO`, `0` to `3` | quiet mode of the motors, see below. `AUTO`: `1` on a v2.1, `0` on a v2.0. A v2.0 with the Quiet kit takes `1`, `2` or `3` |
+| `HEMY_STALL_GUARD` | `AUTO`, `0` to `255` | v2.1 on the board FYSETC ERB only: [StallGuard](#stallguard). `AUTO`: `1`, it measures and never stops a move |
 | `HEMY_USB_FULL_SPEED` | `ON` | v2.0 with a saddle harness on the USB adapter PCB09: USB at 12 Mbit/s. `OFF` with a link board. See the [wiring guide](../hemy-v2.0/wiring.md#usb) |
 
 `HEMY_V21` sets three things together. `HEMY_KIT_POWER` and `HEMY_KIT_HOMING` then change nothing.
@@ -48,7 +48,7 @@ Use the Serial Monitor (**No Line Ending**, 9600 baud) or, on the web page, **Se
 | `:GVN#` | `10.25i#` | version |
 | `:GX89#` | `0` or `1` | `0`: date and time known. `1`: not yet |
 | `:GXA0#` | `0` | the motor settings of `Config.h` are in use |
-| `:GX97#` | `2.0#` | slew speed, degrees per second |
+| `:GX97#` | `1.3#`, v2.1: `1.2#` | slew speed, degrees per second, cut after one decimal: 1.33 and 1.25 |
 | `:GXE4#`, `:GXE5#` | `24889#` | steps per degree, RA and DEC. `25138#` with 101:1 |
 | `:Te#`, `:Td#` | `1` | start, stop tracking. `:Te#` answers `0` without the date and time |
 | `:Mw#` `:Me#` `:Mn#` `:Ms#` | none | move west, east, north, south, once tracking runs |
@@ -85,12 +85,15 @@ The offset and the place stay in memory. The date and time do not.
 
 The board remembers the last speed.
 
-| Command | Speed |
-|---|---|
-| `:SX93,3#` | 2.0° per second, the value of `Config.h` |
-| `:SX93,4#` | about 1.3, for a heavy telescope |
-| `:SX93,5#` | 1.0 |
-| `:SX93,2#`, `:SX93,1#` | faster: **do not use**, the motors can stall under 12 V |
+| Command | v2.0 | v2.1, or v2.0 with the Quiet kit |
+|---|---|---|
+| `:SX93,3#`, the value of `Config.h` | **1.33° per second** | **1.25° per second** |
+| `:SX93,4#` | 0.9 | 0.8 |
+| `:SX93,5#` | 0.7 | 0.6 |
+| `:SX93,2#` | 2.0, the speed of v2.0 before January 2027 | 1.9 |
+| `:SX93,1#` | 2.7: **do not use**, the motors can stall under 12 V | 2.5: **do not use** |
+
+**Why slower:** the slower a motor turns, the more torque it has. RA torque left with 30 % kept in reserve, calculated, nobody has measured it: 36 N·m at 1.33° per second and 34 N·m at 1.25 in quiet mode, against 26 at 2°, all with 11 V. The heaviest telescope allowed asks for 24. A goto of 180° takes 2 min 15 s, or 2 min 24 s at 1.25, in place of 1 min 30 s.
 
 There is no answer. Check with `:GX97#`.
 
@@ -146,7 +149,7 @@ A dead sensor **and** an axis turned by hand with the power off are not detected
 
 Flashing keeps the values in memory. Take the telescope off, then:
 
-1. Send `:SX93,3#`, then `:GX97#`: the answer is `2.0#`. With the Quiet kit, send `:GX92#`: about `32.143`, or `31.825` with reducers of 101:1.
+1. Send `:SX93,3#`, **otherwise a v2.0 keeps its former speed of 2° per second.** Then `:GX97#`: the answer is `1.3#`. HEMY v2.1, or the Quiet kit: `1.2#`, and `:GX92#` gives about `32.143`, or `31.825` with reducers of 101:1.
 2. Send `:GXA0#`. If the answer is `1`, send `:SXAC,1#`, then `:ERESET#`.
 3. Check the [limits](#limits).
 4. Coming from a firmware older than December 2026: record the PEC again, upload your object list again, and choose the guiding speed while tracking is off.
@@ -201,9 +204,9 @@ The other lines of [`Config.h`](OnStepX/Config.h) that matter. `AXIS1` is RA, `A
 | `AXISn_DRIVER_IHOLD` | `OFF` | at rest, half of the tracking current |
 | `AXISn_DRIVER_STATUS` | `OFF` | **leave it off:** a temperature warning would switch both motors off, and DEC has no brake |
 | `PEC_STEPS_PER_WORM_ROTATION` | 89600 | one turn of the input of the RA reducer, about 862 s |
-| `SLEW_RATE_BASE_DESIRED` | 2.0 | degrees per second. Faster means less torque under 12 V |
-| `SLEW_ACCELERATION_DIST` | 2.5 | degrees to speed up or slow down |
-| `SLEW_RAPID_STOP_DIST` | 1.5 | degrees to stop a cancelled slew |
+| `SLEW_RATE_BASE_DESIRED` | 1.33, quiet mode 1.25 | degrees per second. Faster means less torque under 12 V |
+| `SLEW_ACCELERATION_DIST` | 1.1, quiet mode 1.0 | degrees to speed up or slow down. Change it with the speed: these values keep the acceleration of 2° per second with 2.5° |
+| `SLEW_RAPID_STOP_DIST` | 0.7, quiet mode 0.6 | degrees to stop a cancelled slew |
 
 ### Safety
 
@@ -287,19 +290,21 @@ After a fault of a driver, the mount can start again after three seconds. **But 
 
 ### StallGuard
 
-The TMC2209 can feel that its motor is about to stall. HEMY can then stop the move. **It is off, and it is not a protection against a collision:**
+The TMC2209 can feel that its motor is about to stall. HEMY can then stop the move. **As delivered, it only measures (`HEMY_STALL_GUARD` at `1`) and stops nothing:** the right value depends on your telescope and on your motors, nobody can give it in advance. And it is not a protection against a collision:
 
 - it feels nothing below 1° per second, so nothing while the mount follows the sky;
 - a harmonic reducer turns one hundred times slower than its input, and pushes that much harder: the tube would bend before the motor stalls;
-- it needs StealthChop, so `HEMY_KIT_QUIET` at `1` or more.
+- it needs StealthChop: `HEMY_KIT_QUIET` at `1` or more, as on every v2.1.
 
 What it is good for: a goto that stalls because of the cold or of a cable no longer loses the position without a word. To set it, with the telescope on and balanced:
 
-1. `HEMY_KIT_QUIET` at `1`, `HEMY_STALL_GUARD` at `1`: this only measures. [Compile](#build-from-a-command-line) and flash.
+1. Change nothing in the program: it measures already.
 2. Send `:GXU1S#` and `:GXU2S#` once: this empties them. Do ten long gotos in every direction, on a cold night if you can.
 3. Send them again. Each answers its lowest load value, from 0 to 510, then `0` or `1`. **A small number is a heavy load.**
-4. Take the smaller of the two, and write one quarter of it in `HEMY_STALL_GUARD`: the driver stops the move at twice the number that you write. Flash.
-5. Ten more gotos. If one stops for nothing (the second figure is `1`), take a smaller number. If the lowest value was under 40, leave the option off.
+4. Take the smaller of the two, and write one quarter of it in `HEMY_STALL_GUARD`: the driver stops the move at twice the number that you write. [Compile](#build-from-a-command-line) and flash.
+5. Ten more gotos. If one stops for nothing (the second figure is `1`), take a smaller number. If the lowest value was under 40, go back to `AUTO`: it only measures again.
+
+When RA stalls, its brake closes at once. DEC has no brake.
 
 After a stop by StallGuard, the place is lost: plate solve and sync, or **Find Home**, before the next goto.
 

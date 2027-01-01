@@ -25,6 +25,7 @@ bool tmcWireTransfer(uint8_t axisNumber, const uint32_t *words, int count, uint3
 #if HEMY_STALL_GUARD > 0
   // StallGuard, a help for fast moves only. It feels nothing below 1 degree per second: not in tracking, not at the start of a
   // move. Behind a reducer of 350:1 the axis still pushes hard before the motor stalls: it saves the position, not a finger.
+  // HEMY_STALL_GUARD 1 only measures, as the board is delivered. From 2 it stops the move, at a load value of twice this number.
   // :GXU[n]S# shows the lowest load value of the fast moves since the last question (-1: none), then 1 if one was stopped
   struct StallState { int lowest = -1; bool stopped = false; };
   extern StallState stallState[2];

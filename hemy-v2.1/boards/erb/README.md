@@ -131,6 +131,9 @@ Bench supply on 13 V, **limited to 0.5 A.** Motors on the table or belts off. Br
 |---|---|
 | The supply is reversed | the power board blocks it |
 | Short circuit in the mount | F2, 3 A |
+| Short circuit in the Polar Base | its own fuse, 2 A, under the mount |
+| The mount stops answering, or is switched off, while the Polar Base moves | the base stops by itself: the mount gives it a sign every 20 ms, and after 100 ms without one it stops. Its motors stand still after 0.3 to 0.7 s, depending on their speed (simulated) |
+| The mount goes to a target or moves by hand | the Polar Base refuses to move, and stops if it was moving |
 | The program stops working | no more steps after 0.5 s in a fast move, brake closed after 7 s, then the chip restarts by itself: motors off |
 | The 12 V drops for a moment, and a motor driver forgets its settings | the mount sees it within 2 s, stops, closes the brake, shows error 1 |
 | A driver is too hot, or a motor wire touches another one | the driver cuts its motor. On RA the brake gets its order within 0.25 s. Then the mount stops, shows error 1, and does not open the brake before the fault is gone |
@@ -145,7 +148,7 @@ What it does **not** do:
 
 - **DEC has no brake.** Without power, only its reducer holds it: balance the telescope.
 - **Nothing feels a collision.** The motor drivers have a function for that, StallGuard, but it feels nothing while the mount follows the sky, and a harmonic reducer pushes very hard before the motor gives up. It exists as an [option](../../../firmware/settings.md#stallguard), off. The limits and your eyes protect the telescope.
-- **The push button is not an emergency stop** for the Polar Base: its 12 V does not go through it. Its own switch, or the plug of the supply, does.
+- **The push button does not cut the saddle.** It cuts the mount and the Polar Base. Camera and computer on the saddle stay on until you unplug the supply.
 
 ## Calculated margins
 
@@ -154,6 +157,7 @@ What it does **not** do:
 | | Calculated | Limit |
 |---|---|---|
 | Current of the mount, both motors in a slew | 1.5 A at 10.5 V | 3 A (F2) |
+| The mount stands or tracks, the Polar Base moves | 2.2 A at most | 2.25 A (75 % of F2) |
 | Current of the brake | 0.06 A | 1 A |
 | Home sensors at 3.3 V | 2.3 times the light they need | 1 |
 | 3.3 V of the board, Wi-Fi at its peak | 0.43 A | 0.8 A |

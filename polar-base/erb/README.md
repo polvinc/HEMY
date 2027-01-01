@@ -73,7 +73,7 @@ HEMY v2.1 feeds and drives the board through one cable: four wires, 5 mm thick a
 
 | Contact | From the mount | To |
 |---|---|---|
-| 1 | +12 V, after its 3 A fuse | main switch, then `24V` |
+| 1 | +12 V, after the push button of the mount and its 2 A fuse | main switch, then `24V` |
 | 2 | ground | `GND` |
 | 3 | TXD | `GPIO5` |
 | 4 | RXD | `GPIO4` |

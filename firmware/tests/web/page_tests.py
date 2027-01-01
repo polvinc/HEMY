@@ -248,7 +248,7 @@ class PolarBase:
             except socket.timeout: continue
             except OSError: return
             if not b: return
-            *lines, text = (text + b).split(b"\n")
+            *lines, text = (text + b.translate(None, b"\1\2")).split(b"\n")     # 1 and 2: the mount says every 20 ms that it is there
             for l in lines:
                 l = l.decode("latin1").strip()
                 if l: self.heard.append((now, l)); self.s.sendall((self.answer(l) + "\r\n").encode())

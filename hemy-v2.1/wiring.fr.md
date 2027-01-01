@@ -10,8 +10,8 @@ Soudez à l'établi. Dans la monture, il ne reste qu'à emboîter des connecteur
 
 > [!CAUTION]
 > - **12 V seulement, de 11 à 15 V. Contrôlez le + et le − au multimètre avant le premier branchement.** La platine donne à votre caméra la tension de votre alimentation. Une batterie LiPo de quatre éléments, pleine, donne 16,8 V : c'est trop.
-> - **Une inversion du + et du − peut détruire la Polar Base.** La carte d'alimentation ne protège que la monture et la platine.
-> - **Débranchez l'alimentation avant d'ouvrir une porte.** Le bouton-poussoir ne coupe ni la platine, ni la Polar Base. Un moteur branché ou débranché sous tension peut détruire son circuit de commande.
+> - **Le + et le − inversés :** la carte d'alimentation arrête le courant pour la monture, la platine et la Polar Base (calculé). Sous une HEMY v2.0, la base a son propre câble et rien ne la protège.
+> - **Débranchez l'alimentation avant d'ouvrir une porte.** Le bouton-poussoir coupe la monture et la Polar Base, pas la platine. Un moteur branché ou débranché sous tension peut détruire son circuit de commande.
 
 ## Les fusibles
 
@@ -21,8 +21,8 @@ Fusibles à lame, format MINI. **Jamais une valeur plus forte.** Si un fusible s
 |---|---|---|---|
 | **F0** | **15 A** | câble d'alimentation, à moins de 20 cm du + de la batterie. **Obligatoire** | le câble, et les fils jusqu'à la carte d'alimentation |
 | **F1** | **10 A** | [carte d'alimentation](boards/power/README.md) (en anglais), derrière la porte du côté des prises | la platine, 7,5 A au plus en service |
-| **F2** | **3 A** | à côté de F1 | la monture |
-| Base | **3 A** | boîtier sous la monture, par l'extérieur | la Polar Base |
+| **F2** | **3 A** | à côté de F1 | la monture et la Polar Base |
+| Base | **2 A** | boîtier sous la monture, par l'extérieur | la Polar Base. Il doit sauter avant F2 : pas de 3 A ici |
 
 Chaque jack de la platine a aussi son fusible de 5 A, soudé sur la carte.
 
@@ -36,12 +36,13 @@ Du fil de cuivre, jamais d'aluminium cuivré. Pour le 12 V, le rouge est le +, l
 |---|---|---|---|---|---|
 | Alimentation | batterie | pied de la monture | 14 AWG | **1500 au plus** | XT60, femelle côté câble |
 | INPUT | XT60 du pied | carte d'alimentation `IN`, par l'axe AD | 16 AWG | 170 + 45 | MR30, femelle côté pied |
+| Retour pour la base | carte d'alimentation `MOUNT +` | porte-fusible du pied, par l'axe AD | 22 AWG rouge, isolant fin | 50 + 170 | le contact du milieu d'INPUT |
 | SADDLE | carte d'alimentation `SADDLE` | carte 12 V de la platine, par l'axe DEC | 16 AWG | 45 + 150 | XT30, femelle côté carte d'alimentation |
 | Monture | carte d'alimentation `MOUNT` | ERB, contacts 1 et 2 sous la prise verte | 22 AWG, isolant fin | 115 + 92 | PA 2 côté carte d'alimentation, PAL 2 côté ERB |
 | Bouton-poussoir | carte d'alimentation `BUTTON` | plaque arrière | 26 AWG, 4 fils | 120 + 40 | PA 4 côté carte d'alimentation, PAL 4 côté bouton |
 | USB | carte USB de la platine | `J8` de l'ERB, par l'axe DEC | USB 2.0 blindé, 3,5 mm de diamètre au plus, puis 26 AWG | 180 + 106 | PA 5 côté câble, PAL 5 côté ERB, puis 4 contacts au pas de 2,54 mm |
 | Base, données | prise GX12, 3 et 4 | broches 4 et 5 de l'ERB, par l'axe AD | 26 AWG, blanc et bleu | 200 + 125 | le même connecteur que l'USB, contacts 4 et 5 |
-| Base, 12 V | XT60 du pied, fusible 3 A | prise GX12, 1 et 2 | 16 AWG jusqu'au fusible, puis 22 | 10 à 30 | GX12-4, broches mâles |
+| Base, 12 V | + : contact du milieu d'INPUT, fusible de 2 A. Masse : XT60 du pied | prise GX12, 1 et 2 | 22 AWG | 10 à 30 | GX12-4, broches mâles |
 | Moteur AD | moteur | ERB `GEAR MOTOR` | ses 4 fils | 65 + 53 | PAL 4 côté moteur, PA 4 côté ERB, puis XH 4 |
 | Moteur DEC | moteur | ERB `SELECTOR MOTOR` | ses 4 fils | 50 + 47 | PA 4 côté moteur, PAL 4 côté ERB, puis XH 4 |
 | Frein | frein | module D4184, `OUT` | ses 2 fils, puis 26 AWG | 60 + 95 | PAL 3 côté frein, PA 3 côté module, celui du milieu reste vide |
@@ -54,6 +55,7 @@ Du fil de cuivre, jamais d'aluminium cuivré. Pour le 12 V, le rouge est le +, l
 | Module Wi-Fi | module | broches de l'ERB | 28 AWG, 4 fils | 40 à 55 | barrettes au pas de 2,54 mm |
 | Antenne Wi-Fi | plaque arrière | module Wi-Fi | coaxial fin | **100** | SMA, U.FL |
 
+- **La Polar Base est alimentée après le bouton.** Son + revient de la carte d'alimentation : un seul fil de plus dans l'axe AD, et aucun connecteur de plus. Mesuré dans le modèle 3D : les fils prennent 14 % du passage de Ø 13,2 mm. Le trou `MOUNT +` de la carte fait 1,5 mm : les deux fils rouges de 22 AWG y entrent torsadés ensemble.
 - Câble d'alimentation avec le fil de la liste : 1 m sans raccord (un jeu suffit), ou 1,5 m avec un raccord soudé et isolé dans chaque fil.
 - Les moteurs et le frein ont un connecteur au milieu de leur câble : la plaque arrière se retire sans fer à souder.
 - Les deux moteurs ont des connecteurs opposés : impossible de les échanger.
@@ -71,7 +73,8 @@ Où va quoi sur les petites cartes, et comment les préparer : [électronique de
 | 12 V | + | Masse |
 |---|---|---|
 | XT60, XT30 | bout carré | bout aux coins coupés |
-| MR30 | le contact isolé | l'autre bout. Celui du milieu reste vide |
+| MR30 | le contact isolé | l'autre bout |
+| MR30, contact du milieu | **+ 12 V de la Polar Base,** présent seulement quand le bouton est enfoncé | |
 | Jacks de la platine, ronds, 5,5 × 2,1 mm, 4 A au plus chacun | centre | extérieur |
 
 Les autres, par numéro de contact :
@@ -100,7 +103,9 @@ Alimentation débranchée. « Bip » veut dire que les deux points sont reliés.
 | **Câble d'alimentation :** + de la batterie, bout carré de la XT60 | bip. Aucun sans F0 |
 | + et − de ce câble | pas de bip |
 | **Pied :** + de la XT60, + d'INPUT. De même pour le − | bip |
-| + de la XT60, contact 1 de la prise GX12 | bip. Aucun sans le fusible de 3 A |
+| Contact du milieu d'INPUT, contact 1 de la prise GX12 | bip. Aucun sans le fusible de 2 A |
+| Contact du milieu d'INPUT, + puis − de la XT60 | **pas de bip** |
+| + de la XT60, contact 1 de la prise GX12 | **pas de bip :** sinon le bouton ne coupe pas la base |
 | Contact 1 de la prise GX12, contacts 2, 3 et 4 | **pas de bip** |
 | + de la XT60, puis son − et le métal nu | pas de bip |
 | **Carte d'alimentation :** ses propres [contrôles](boards/power/README.md) (en anglais) | |
@@ -116,7 +121,7 @@ Alimentation débranchée. « Bip » veut dire que les deux points sont reliés.
 1. F1 et F2 enlevés : 13 V à l'entrée des deux porte-fusibles, moins de 5 mA.
 2. F2 en place, bouton enfoncé : le bouton s'allume et la carte démarre. Le tout premier démarrage dure 40 secondes.
 3. F1 en place : 13 V aux trois sorties de la platine, avec la bonne polarité.
-4. Polar Base débranchée : 3,0 à 3,4 V entre les contacts 4 et 2 de la prise GX12. Sinon, ne branchez pas la base.
+4. Polar Base débranchée, son fusible de 2 A en place. Entre les contacts 1 et 2 de la prise GX12 : 13 V bouton enfoncé, moins de 3 V bouton relevé. Entre les contacts 4 et 2, bouton enfoncé : 3,0 à 3,4 V. Sinon, ne branchez pas la base.
 5. Limite à 3 A : date, heure et lieu, **La monture est au départ**, lancez le suivi, puis faites tourner chaque moteur.
 
 ## Bon à savoir

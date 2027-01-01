@@ -8,8 +8,8 @@ Solder on the bench. In the mount, you only push plugs together: the [build guid
 
 > [!CAUTION]
 > - **12 V only, from 11 to 15 V. Check + and − with a multimeter before the first plug.** The saddle gives the voltage of your supply to your camera. A full LiPo pack of four cells gives 16.8 V: too much.
-> - **A reversed supply can destroy the Polar Base.** The power board protects only the mount and the saddle.
-> - **Unplug the supply before you open a door.** The push button does not cut the saddle, nor the Polar Base. A motor plugged or unplugged with the power on can destroy its driver.
+> - **Supply reversed:** the power board blocks it for the mount, the saddle and the Polar Base (calculated). Under a HEMY v2.0, the base has its own cable and nothing protects it.
+> - **Unplug the supply before you open a door.** The push button cuts the mount and the Polar Base, not the saddle. A motor plugged or unplugged with the power on can destroy its driver.
 
 ## Fuses
 
@@ -19,8 +19,8 @@ Blade fuses, type MINI. **Never a larger one.** If one blows twice, look for the
 |---|---|---|---|
 | **F0** | **15 A** | supply cable, less than 20 cm from the + of the battery. **Compulsory** | the cable, and the wires up to the power board |
 | **F1** | **10 A** | [power board](boards/power/README.md), behind the door on the side of the sockets | the saddle, 7.5 A at most in use |
-| **F2** | **3 A** | beside F1 | the mount |
-| Base | **3 A** | housing under the mount, from outside | the Polar Base |
+| **F2** | **3 A** | beside F1 | the mount and the Polar Base |
+| Base | **2 A** | housing under the mount, from outside | the Polar Base. It must blow before F2: no 3 A here |
 
 Each jack of the saddle also has its own 5 A fuse, soldered on the board.
 
@@ -34,12 +34,13 @@ Copper wire only, never copper-clad aluminium. For the 12 V, red is + and black 
 |---|---|---|---|---|---|
 | Supply | battery | foot of the mount | 14 AWG | **1500 at most** | XT60, female on the cable |
 | INPUT | XT60 of the foot | power board `IN`, through the RA axis | 16 AWG | 170 + 45 | MR30, female on the side of the foot |
+| Return for the base | power board `MOUNT +` | fuse holder of the foot, through the RA axis | 22 AWG red, thin insulation | 50 + 170 | the middle contact of INPUT |
 | SADDLE | power board `SADDLE` | 12 V board of the saddle, through the DEC axis | 16 AWG | 45 + 150 | XT30, female on the side of the power board |
 | Mount | power board `MOUNT` | ERB, contacts 1 and 2 under the green socket | 22 AWG, thin insulation | 115 + 92 | PA 2 power board side, PAL 2 ERB side |
 | Push button | power board `BUTTON` | rear plate | 26 AWG, 4 wires | 120 + 40 | PA 4 power board side, PAL 4 button side |
 | USB | USB board of the saddle | ERB `J8`, through the DEC axis | shielded USB 2.0, 3.5 mm thick at most, then 26 AWG | 180 + 106 | PA 5 cable side, PAL 5 ERB side, then 4 contacts of 2.54 mm |
 | Base, data | GX12 socket, 3 and 4 | ERB pins 4 and 5, through the RA axis | 26 AWG, white and blue | 200 + 125 | the same plug as the USB, contacts 4 and 5 |
-| Base, 12 V | XT60 of the foot, 3 A fuse | GX12 socket, 1 and 2 | 16 AWG up to the fuse, then 22 | 10 to 30 | GX12-4, male pins |
+| Base, 12 V | +: middle contact of INPUT, 2 A fuse. Ground: XT60 of the foot | GX12 socket, 1 and 2 | 22 AWG | 10 to 30 | GX12-4, male pins |
 | RA motor | motor | ERB `GEAR MOTOR` | its 4 wires | 65 + 53 | PAL 4 motor side, PA 4 ERB side, then XH 4 |
 | DEC motor | motor | ERB `SELECTOR MOTOR` | its 4 wires | 50 + 47 | PA 4 motor side, PAL 4 ERB side, then XH 4 |
 | Brake | brake | D4184 module, `OUT` | its 2 wires, then 26 AWG | 60 + 95 | PAL 3 brake side, PA 3 module side, the middle stays empty |
@@ -52,6 +53,7 @@ Copper wire only, never copper-clad aluminium. For the 12 V, red is + and black 
 | Wi-Fi module | module | ERB, pins | 28 AWG, 4 wires | 40 to 55 | strips of 2.54 mm |
 | Wi-Fi antenna | rear plate | Wi-Fi module | thin coaxial | **100** | SMA, U.FL |
 
+- **The Polar Base is fed after the push button.** Its + comes back from the power board: one more wire in the RA axis, no more plug. Measured in the 3D model: the wires take 14 % of the 13.2 mm bore. The hole `MOUNT +` of the board is 1.5 mm wide: the two red 22 AWG wires go in twisted together.
 - Supply cable with the wire of the list: 1 m without a joint (one set is enough), or 1.5 m with one soldered and insulated joint in each wire.
 - The motors and the brake have a plug in the middle of their cable, so that the rear plate comes off without a soldering iron.
 - The two motors have opposite plugs: you cannot swap them.
@@ -69,7 +71,8 @@ What goes where on the small boards, and how to prepare them: [electronics of HE
 | 12 V | + | Ground |
 |---|---|---|
 | XT60, XT30 | square end | end with cut corners |
-| MR30 | the contact that stands alone | the other end. The middle stays empty |
+| MR30 | the contact that stands alone | the other end |
+| MR30, middle contact | **+ 12 V of the Polar Base,** there only when the button is pressed | |
 | Jacks of the saddle, round, 5.5 × 2.1 mm, 4 A at most each | centre | sleeve |
 
 The others, by number of the contact:
@@ -98,7 +101,9 @@ Supply unplugged. "Beep" means that the two points are joined.
 | **Supply cable:** + of the battery, square end of the XT60 | beep. None without F0 |
 | + and − of this cable | no beep |
 | **Foot:** + of the XT60, + of INPUT. The same with − | beep |
-| + of the XT60, contact 1 of the GX12 socket | beep. None without the 3 A fuse |
+| Middle contact of INPUT, contact 1 of the GX12 socket | beep. None without the 2 A fuse |
+| Middle contact of INPUT, + then − of the XT60 | **no beep** |
+| + of the XT60, contact 1 of the GX12 socket | **no beep:** otherwise the button does not cut the base |
 | Contact 1 of the GX12 socket, contacts 2, 3 and 4 | **no beep** |
 | + of the XT60, then its − and bare metal | no beep |
 | **Power board:** its own [tests](boards/power/README.md) | |
@@ -114,7 +119,7 @@ Supply unplugged. "Beep" means that the two points are joined.
 1. F1 and F2 out: 13 V on the supply side of both fuse holders, less than 5 mA.
 2. F2 in, button pressed: the button lights and the board starts. The very first start takes 40 seconds.
 3. F1 in: 13 V at the three outlets of the saddle, with the right polarity.
-4. Polar Base unplugged: 3.0 to 3.4 V between contacts 4 and 2 of the GX12 socket. If not, do not plug the base in.
+4. Polar Base unplugged, its 2 A fuse in. Between contacts 1 and 2 of the GX12 socket: 13 V with the button pressed, less than 3 V with the button released. Between contacts 4 and 2, button pressed: 3.0 to 3.4 V. If not, do not plug the base in.
 5. Limit at 3 A: date, time and place, **Home (Reset)**, start tracking, then move each motor.
 
 ## Good to know

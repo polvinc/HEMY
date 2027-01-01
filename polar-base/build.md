@@ -363,7 +363,7 @@ By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step 
 2. Push them through the south wall, before you fit the plugs of the board. From the USB-C side: mount, altitude, azimuth. Their sheath ends 8 mm behind the wall.
 3. Outside, in front of this wall: one tie on the mount cable, one round both motor leads, through the slots of the back. Heads on the cable side, short ends cut: the back must stay flat.
 4. Connect as in the [wiring table](#the-wires-of-the-board): wire 1 of the mount goes to the main switch, then to `24V` of the green plug. HEMY v2.0: your 12 V lead takes the place of the mount cable, + to the main switch, − to `GND`. Nothing on `GPIO4` and `GPIO5`: the orders come by USB.
-5. **Jumper JP2 off** (5 V of the USB). Feed wires 1 (+) and 2 (−) of the mount cable, at its round plug, or your 12 V lead, from a 12 V supply through a 3 A fuse. Measure, see below. All off, then green plug on the board.
+5. **Jumper JP2 off** (5 V of the USB). Feed wires 1 (+) and 2 (−) of the mount cable, at its round plug, or your 12 V lead, from a 12 V supply through a 2 or 3 A fuse. Measure, see below. All off, then green plug on the board.
 6. Motors on the table: first power-up.
 
 *Tools: soldering iron, crimping tool, screwdriver, multimeter.*
@@ -490,7 +490,7 @@ Do the [load test](#checks-before-the-telescope) before this chapter. After it, 
 | **4** | Socket screw M6 × 25, class 12.9 | PL-H35 | 2 |
 | **5** | Washer M6, 12 × 1.2 | PL-H11 | 4 |
 
-1. **HEMY v2.1 with motors, first:** telescope off, mount on, read 3.0 to 3.4 V between contacts 4 and 2 of its round socket. Mount off: 3 A fuse in, round plug of the base cable screwed on. Later, no finger reaches it. Tie the box to the mount until step 19.
+1. **HEMY v2.1 with motors, first:** telescope off, mount on, read 3.0 to 3.4 V between contacts 4 and 2 of its round socket. Mount off (button released): 2 A fuse in, round plug of the base cable screwed on. Later, no finger reaches it. Tie the box to the mount until step 19.
 2. Mount on something soft, unplugged, telescope off. HEMY v2.0: take the Vixen plate off its flange. HEMY v2.0 with the flange of the Power kit: read [its lines](#checks-before-the-telescope) first, a tie goes in now.
 3. Before the threadlocker, put an M5 × 25 screw with its two small washers through the tilt plate: 6.5 to 7.4 mm must stand out. Otherwise, stop. Rubbed face of the tilt plate on the flange, its fork toward the saddle side.
 4. Six screws, two small washers under each head, crosswise. Then the two M6 screws near the rim, two washers PL-H11 under each: HEMY v2.1, or v2.0 with the flange of the Power kit. HEMY v2.0 with its own flange: six screws only, leave the two M6 out.
@@ -652,7 +652,7 @@ All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with it
 
 | Wire | To |
 |---|---|
-| 1, + 12 V (3 A fuse in the mount) | main switch, then `24V` of the green plug |
+| 1, + 12 V (after the push button of the mount and its 2 A fuse) | main switch, then `24V` of the green plug |
 | 2, ground | `GND` of the green plug |
 | 3, data from the mount | `GPIO5` |
 | 4, data to the mount | `GPIO4` |

@@ -173,3 +173,86 @@ TEST(The_answers_are_those_of_the_E4_firmware) {
   for (int n : used) CHECK(n > 0);
   printf("  %d of %zu answers equal\n", equal, talks.size());
 }
+
+// --- a HEMY v2.1 mount says every 20 ms that it is there (1), or that it moves (2) ---------------------------------------
+static void signs(double s, char sign) { Serial2.says(sign); spin(s); }
+static bool knows() { return usb("$BASE?short").find("<B|pos:known|") == 0; }
+static const std::string kLong = "$J=G91G21X60000Y60000F3000";
+
+TEST(The_signs_of_the_mount_are_no_text_and_no_computer) {
+  fresh();
+  signs(1, 1);
+  CHECK_EQ_STR(Serial2.out, "");
+  CHECK_EQ_STR(mount("\x01?\x01"), kIdle);
+  CHECK_EQ_STR(mount("$BA\x01SE?sh\x01ort"), usb("$BASE?short") + "\r\n");
+  // the mount is there, but the PC behind it has gone: the move stops after 5 s, as before
+  CHECK_EQ_STR(mount("$J=G91G21X" + std::to_string(kFar) + "F2000"), "ok\r\n");
+  signs(4.5, 1); CHECK(status().moving);
+  signs(3, 1); CHECK(logged("the PC is silent") && !status().moving);
+}
+TEST(A_mount_that_falls_silent_stops_the_base_after_a_tenth_of_a_second) {
+  fresh();
+  signs(0.5, 1);
+  CHECK_EQ_STR(mount(kLong), "ok\r\n"); signs(3, 1);
+  CHECK(steps::running());
+  Serial2.says(0);
+  const uint64_t last = g_us;
+  const long at = turned();
+  while (!logged("the mount is silent") && g_us - last < 5000000) one();
+  const double reaction = (g_us - last) / 1e6;
+  while (steps::running() && g_us - last < 5000000) one();
+  const double all = (g_us - last) / 1e6;
+  printf("  silence seen after %.3f s, motors still after %.3f s, %ld steps\n", reaction, all, std::labs(turned() - at));
+  CHECK(reaction < 0.11 && all < 0.9);                                 // the ramp from 3000 steps/s takes 0.7 s
+  const long still = turned(); spin(10);
+  CHECK(turned() == still && !status().moving);
+  CHECK(knows());                                                      // the place is kept
+  signs(0.2, 1);                                                       // the mount is back: the base obeys again
+  CHECK_EQ_STR(mount("$J=G91G21X-3000F2000"), "ok\r\n"); signs(2, 1);
+  CHECK(turned() != still);
+}
+TEST(A_silent_mount_does_not_stop_what_the_usb_port_asked) {
+  fresh();
+  signs(0.5, 1);
+  clearEvents();
+  CHECK_EQ_STR(usb("$J=G91G21X30000F3000"), "ok"); signs(1, 1); Serial2.says(0);
+  for (int i = 0; i < 400 && usb("?").rfind("<Idle|", 0) != 0; ++i) spin(0.2);
+  CHECK(!logged("motors stopped") && usb("?").rfind("<Idle|MPos:30000.00,", 0) == 0);
+}
+TEST(The_base_stands_still_while_the_mount_moves) {
+  for (bool fromMount : {false, true}) {
+    fresh();
+    signs(0.5, 2);
+    const long at = turned();
+    const std::string r = fromMount ? mount(kLong) : usb(kLong);
+    CHECK(r.find("error: the mount is moving") == 0);
+    signs(1, 2);
+    CHECK(turned() == at && usb("$BASE?short").find("|pos:known|") != std::string::npos);
+    CHECK(usb("$BASE?short").find("|block:mount|") != std::string::npos && usb("$BASE?").find("|blocked:the mount is moving|") != std::string::npos);
+    signs(0.1, 1);                                                     // it has arrived: nothing to say or to confirm
+    CHECK(usb("$BASE?short").find("|block:-|") != std::string::npos);
+    CHECK((fromMount ? mount(kLong) : usb(kLong)).rfind("ok", 0) == 0);
+    signs(3, 1); CHECK(steps::running());
+    // a goto starts while the base moves: the base gives way
+    const long there = turned();
+    signs(0.04, 2); CHECK(logged("the mount moves: motors stopped"));
+    signs(0.8, 2);
+    CHECK(!steps::running() && std::labs(turned() - there) < 2500 && knows());
+    const long still = turned(); signs(5, 2); signs(2, 1);
+    CHECK(turned() == still && !status().moving);                      // it does not go on by itself
+  }
+}
+TEST(A_mount_that_dies_during_a_goto_does_not_block_the_base_for_ever) {
+  fresh();
+  signs(0.5, 2); Serial2.says(0); spin(0.2);
+  CHECK(usb("$BASE?short").find("|block:-|") != std::string::npos);
+  CHECK_EQ_STR(usb("$J=G91G21X3000F2000"), "ok");
+}
+TEST(The_bench_orders_wait_for_the_mount_too) {
+  fresh();
+  usb("$BASE=service,on");
+  signs(0.5, 2);
+  CHECK(usb("$BASE=turn,x,1").find("error: the mount is moving") == 0);
+  signs(0.1, 1); CHECK_EQ_STR(usb("$BASE=turn,x,1"), "ok"); signs(0.5, 1); CHECK(steps::running());
+  signs(1, 2); CHECK(!steps::running());
+}

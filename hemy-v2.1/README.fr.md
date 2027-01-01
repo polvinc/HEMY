@@ -46,7 +46,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 | Queue d'aronde, le rail vissé sous le télescope | les deux types courants, Vixen et Losmandy |
 | Réducteurs | taille 17, 1:100, 31 N·m nominal (donnée du vendeur) |
 | Moteurs | NEMA 17, avec courroies crantées |
-| Vitesse maximale | 2° par seconde |
+| Vitesse maximale | 1,25° par seconde, moteurs en mode silencieux |
 | Position de départ | retrouvée à environ 0,1° (estimation) |
 | Flexion du bâti, télescope de 10,7 kg | 25 à 37 secondes d'arc (1 seconde = 1/3600°). HEMY v2.0 : 36 à 59 |
 | Alimentation | 12 V : **de 11 à 15 V seulement.** 10 A ou plus ; 12 A si la platine donne 7,5 A (calculé) |

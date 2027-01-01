@@ -55,7 +55,7 @@ bool Device::allowed(const char *password) {
   size_t n = strlen(stored.masterPassword);
   bool good = strlen(password) == n;
   for (size_t i = 0; i < n && password[i]; i++) good &= password[i] == stored.masterPassword[i];
-  wrongAt = good ? 0 : millis() | 1;
+  wrongAt = good ? 0 : (millis() - 1) | 1;  // never 0, and never ahead of the clock: the difference above would be huge
   return good;
 }
 

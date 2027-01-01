@@ -168,7 +168,8 @@ class Board {
     this.brake = []; rp.gpio[23].addListener((v) => this.brake.push([Math.round(sim.clock.nanos / 1e6), v]));
     this.led = 0; rp.gpio[20].addListener(() => this.led++);
     this.wifi = ''; rp.uart[0].onByte = (b) => { this.wifi += String.fromCharCode(b); };
-    this.base = ''; rp.uart[1].onByte = (b) => { this.base += String.fromCharCode(b); if (this.onBase) this.onBase(b); };
+    this.signs = [];                       // 1 and 2: what the mount says of itself to the base, every 20 ms
+    this.base = ''; rp.uart[1].onByte = (b) => { if (b === 1 || b === 2) { this.signs.push([this.ms, b]); return; } this.base += String.fromCharCode(b); if (this.onBase) this.onBase(b); };
     this.baud = {}; for (const i of [0, 1]) rp.uart[i].onBaudRateChange = (b) => { this.baud[i] = Math.round(b); };
     this.pc = new Computer(rp.usbCtrl);
     rp.core.PC = 0x10000000;
@@ -189,10 +190,17 @@ class Board {
           const before = m.cycles; m.step(); pio.checkChangedPins();
           if (m.waiting) { asleep = true; return; }
           asleep = false;
-          const div = m.clockDivInt + m.clockDivFrac / 256;
-          alarm.schedule(Math.max(1, m.cycles - before) * div * 1e9 / rp.clkSys);
+          alarm.schedule(Math.max(1, m.cycles - before) * cycle());
         };
-        const w = m.writeFIFO.bind(m); m.writeFIFO = (v) => { w(v); if (asleep && m.enabled) { asleep = false; alarm.schedule(100); } };
+        // A word that arrives late ends the wait of the PIO at once. The pause of the instruction that waited comes after it, as in the chip:
+        // without this, the first bit of a message lasts 0.5 us in place of 8 when the processor waits 2 us for its flash memory between two words
+        const cycle = () => (m.clockDivInt + m.clockDivFrac / 256) * 1e9 / rp.clkSys;
+        const w = m.writeFIFO.bind(m); m.writeFIFO = (v) => {
+          const waited = m.waiting, before = m.cycles; w(v);
+          if (!asleep || !m.enabled) return;
+          asleep = false; const free = waited && !m.waiting; if (free) pio.checkChangedPins();
+          alarm.schedule(free ? (1 + m.cycles - before) * cycle() : 100);
+        };
       });
       const wr = pio.writeUint32.bind(pio); pio.writeUint32 = (o, v) => { wr(o, v); if (o === 0) for (const m of pio.machines) if (m.enabled && !m.started) { m.started = true; const f = m.writeFIFO; } };
     }

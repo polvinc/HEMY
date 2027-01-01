@@ -43,7 +43,8 @@ class Params:
     r_harmonic: float = 100.0          # [CFG] implicite dans STEPS_PER_DEGREE
     cfg_steps_per_deg: float = 24888.889   # [CFG]
     cfg_pec_steps: int = 89600         # [CFG]
-    cfg_slew: float = 2.0              # [CFG] deg/s (2,5 avant le 23/12/2026)
+    cfg_slew: float = 1.33             # [CFG] deg/s (2,5 avant le 23/12/2026, 2,0 avant le 01/01/2027)
+    cfg_accel: float = 1.1             # [CFG] SLEW_ACCELERATION_DIST, deg
     doc_slew: float = 5.0              # [DOC] plan général v2.0
 
     # --- Moteur et driver ---------------------------------------------------
@@ -219,8 +220,8 @@ def load_case(p: Params, pl: Payload) -> dict:
     tilt = pl.mass * G * math.hypot(p.bearing_to_dec, d)
     j_load = pl.mass * d**2 + pl.mass * (pl.length**2 / 12 + (pl.radius * 0.8) ** 2 / 4)
     j_ref = (p.j_rotor * (p.z_wave / p.z_motor * p.r_harmonic) ** 2 + p.j_wave * p.r_harmonic**2)
-    # Accélération firmware : vitesse atteinte sur SLEW_ACCELERATION_DIST = 2,5 deg.
-    acc = math.radians(p.cfg_slew**2 / (2 * 2.5))
+    # Accélération firmware : vitesse atteinte sur SLEW_ACCELERATION_DIST (cfg_accel).
+    acc = math.radians(p.cfg_slew**2 / (2 * p.cfg_accel))
     f_tor = math.sqrt(p.k1 / j_load) / (2 * math.pi)
     # Dérive de torsion quand le couple de gravité varie avec l'angle horaire.
     windup_rate = t_eq * (2 * math.pi / SIDEREAL_DAY) / p.k1 * ARCSEC

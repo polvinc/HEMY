@@ -17,6 +17,9 @@
 #endif
 
 #include "../../lib/tasks/OnTask.h"
+#include "../../telescope/mount/Mount.h"
+#include "../../telescope/mount/goto/Goto.h"
+#include "../../telescope/mount/guide/Guide.h"
 
 #if HEMY_ERB == ON && defined(ARDUINO_ARCH_RP2040)
   #include <Adafruit_TinyUSB.h>
@@ -83,6 +86,8 @@ void BaseLink::poll() {
     toBase.pump();
   #endif
 
+  beat();
+
   // Nobody has the port open: what the base says then is thrown away, it must not come out as an old answer later.
   // Some programs open a port without this signal: a computer that speaks is there, too
   bool open = computer.dtr();
@@ -117,6 +122,16 @@ void BaseLink::poll() {
   // for the web page. Never while the computer has the base: it would get answers to questions that it did not ask
   if (page && millis() - pageSeen > BASE_PAGE_TIME) page = false;
   if (page && !listening && millis() - asked > 1000) { if (say("?\n$BASE?")) asked = millis(); }
+}
+
+// The mount and the base share one fuse: the base must not move while the mount does. Guiding pulses are no such move
+void BaseLink::beat() {
+  bool moves = mount.isSlewing() || goTo.state != GS_NONE || guide.state >= GU_HOME_GUIDE;
+  if ((moves == beatMoves && millis() - beatTime < BASE_BEAT_TIME) || (int)toBase.availableForWrite() < 1) return;
+  beatTime = millis();
+  beatMoves = moves;
+  uint8_t sign = moves ? 2 : 1;
+  toBase.write(&sign, 1);
 }
 
 // the lines of the base are also kept for the web page

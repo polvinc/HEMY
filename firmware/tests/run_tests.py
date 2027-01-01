@@ -18,7 +18,7 @@ VARIANTS = {
     "flange": ["HEMY_KIT_POWER=ON"],                           # Power kit
     "link": ["HEMY_V21=ON"],                                   # HEMY v2.1: both kits, and the Polar Base behind the mount
     "erb": ["ERB=ON"],                                         # HEMY v2.1 with the board FYSETC ERB V2.0: one Polar Base link, brake and TMC2209 of its own
-    "stall": ["ERB=ON", "HEMY_KIT_QUIET=1", "HEMY_STALL_GUARD=50"],   # the same with StallGuard, off by default
+    "stall": ["ERB=ON", "HEMY_STALL_GUARD=50"],                # the same with a StallGuard that stops: the board is delivered with 1, that only measures
     # a limit switch, that HEMY does not have: a way to make a goto fail. And the RA limits of 360 degrees that HEMY had before
     "switch": ["AXIS2_SENSE_LIMIT_MAX=HIGH", "+AXIS2_SENSE_LIMIT_MAX_PIN=6", "AXIS1_LIMIT_MIN=-360", "AXIS1_LIMIT_MAX=360"],
 }
@@ -320,7 +320,7 @@ def button_held(m):
     m.place(30, 85)
     a = m.axes()[1]
     m.send(":R9#:Ms#")
-    check(m.until(lambda: abs(m.rates(1)[1]) < 1, 45), "the move does not stop")
+    check(m.until(lambda: abs(m.rates(1)[1]) < 1, 60), "the move does not stop")
     turned = abs(m.axes()[1] - a)
     check(50 < turned < 62, "full speed: stopped after %.1f degrees" % turned)
     m.send(":Q#:RC#:R7#:Mn#")                                  # 48x, the speeds of a polar alignment in Ekos are 48x and more
@@ -1095,6 +1095,32 @@ def flange_gotos(m):
     m.place(-30, 20)
     for ha, side in ((100, "east"), (-100, "west"), (30, "east")): check(m.goto(ha, 60) == "0" and m.settled() and m.side() == side and m.tracking(), "goto to %d: side %s, status %s" % (ha, m.side(), m.status()))
 
+def slew_speed(m):
+    """the speed of a goto, in degrees per second, by the clock of the mount"""
+    m.client()
+    m.place(-10, 0)
+    check(m.goto(-80, 60) == "0", "goto refused")
+    m.wait(15)
+    a = m.rates(5)
+    check(m.settled(), "goto without end")
+    return [abs(x)/3600 for x in a]
+def speed_is(m, wanted):
+    a = slew_speed(m)
+    check(abs(max(a) - wanted) < 0.02, "a goto turns at %.3f and %.3f degrees per second" % tuple(a))
+@case(13, "a v2.0 makes its gotos at 1.33 degrees per second. An older mount keeps its 2 degrees until :SX93,3#")
+def speed_v20(m):
+    speed_is(m, 1.33)
+    m.send(":SX93,2#")                                         # 2 degrees: what a mount flashed before 2027 has in its memory
+    m.wait(12)
+    m.power_cut()
+    m.power_on(60)
+    check(m.ask(":GX97#") == "2.0", "the memory: %s" % m.ask(":GX97#"))
+    m.send(":SX93,3#")
+    m.wait(1)
+    check(m.ask(":GX97#") == "1.3", "after :SX93,3#: %s" % m.ask(":GX97#"))
+@case(13, "a HEMY v2.1 makes its gotos at 1.25 degrees per second in StealthChop, on both boards", "link")
+def speed_v21(m): speed_is(m, 1.25)
+
 # ---- 15. HEMY v2.1: the Polar Base on the second USB port (HEMY_V21) ------------------------------------------------
 class Wire:
     """one end of a serial line: the program on the second USB port, or the base"""
@@ -1102,13 +1128,19 @@ class Wire:
         self.s = socket.create_connection(("127.0.0.1", m.port[name]), 5)
         self.s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         self.got = b""
+        self.base = name == "Serial7"
+        self.signs = []                                        # what the mount says of itself to the base, every 20 ms: 1 = it stands or tracks, 2 = it moves
         time.sleep(0.03)
     def send(self, b): self.s.sendall(b)
     def read(self, n=1 << 20, quiet=0.15):
         """what has come: until n bytes are there, or nothing more comes for the time quiet (true time)"""
         self.s.settimeout(quiet)
+        heard = time.monotonic()
         try:
-            while len(self.got) < n and (b := self.s.recv(4096)): self.got += b
+            while len(self.got) < n and time.monotonic() - heard < quiet and (b := self.s.recv(4096)):
+                if self.base: self.signs += [c for c in b if c in (1, 2)]; b = bytes(c for c in b if c not in (1, 2))
+                if b: heard = time.monotonic()
+                self.got += b
         except socket.timeout: pass
         r, self.got = self.got, b""
         return r
@@ -1131,7 +1163,7 @@ def link(item_text, speed=1, *options):
 FRAME = b"<Idle|MPos:300.00,-1500.00,0.00|V:2.4.0|>\r\nok\r\n"
 @link("the second USB port and the base: every byte arrives, both ways at once")
 def link_bytes(m, pc, base):
-    down = bytes(1 + i % 255 for i in range(3000))
+    down = bytes(3 + i % 253 for i in range(3000))             # 1 and 2 are the signs of the mount itself
     up = bytes(255 - i % 255 for i in range(3000))
     pc.send(down)
     base.send(up)
@@ -1262,6 +1294,52 @@ def link_restart(m, pc, base):
     check(base2.read(2, 1) == b"?\n", "no question after the restart")
     base2.send(FRAME)
     check(pc2.read(len(FRAME), 1) == FRAME, "no answer after the restart")
+def base_signs(m, base):
+    """what the mount says of itself to the base, in 2 s: the signs, each one every 20 ms"""
+    base.read(quiet=0.05)
+    base.signs.clear()
+    t = m.now()
+    m.wait(2)
+    base.read(quiet=0.05)
+    n, s = len(base.signs)/(m.now() - t), set(base.signs)
+    check(40 < n < 60, "%.0f signs a second" % n)
+    return s
+@link("the base is told every 20 ms that the mount is there, and when it moves: goto, arrows, home, park. Tracking and guiding pulses are no move", 1, "--home-sensors")
+def link_signs(m, pc, base):
+    m.client()
+    m.control("mech 20 -15")
+    m.send(":hF#")
+    m.wait(1)
+    m.num(":Te#")
+    check(base_signs(m, base) == {1}, "tracking: %s" % set(base.signs))
+    def until_end(order):
+        m.send(order)
+        m.wait(0.3)
+        check(base_signs(m, base) == {2}, "%s: %s" % (order, set(base.signs)))
+        m.set_speed(20)
+        check(m.settled(), "%s without end" % order)
+        m.set_speed(1)
+        m.wait(1)
+        check(base_signs(m, base) == {1}, "after %s: %s" % (order, set(base.signs)))
+    until_end(":hC#")
+    m.place(-30, 20)
+    check(m.goto(-60, 45) == "0", "goto refused")
+    m.wait(0.1)
+    check(base_signs(m, base) == {2}, "goto: %s" % set(base.signs))
+    m.set_speed(20)
+    check(m.settled(), "goto without end")
+    m.set_speed(1)
+    m.wait(0.2)
+    check(base_signs(m, base) == {1}, "after the goto: %s" % set(base.signs))
+    m.send(":Mge1500#")
+    check(base_signs(m, base) == {1}, "a guiding pulse: %s" % set(base.signs))
+    m.send(":RS#:Me#")
+    m.wait(0.1)
+    check(base_signs(m, base) == {2}, "the arrows: %s" % set(base.signs))
+    m.send(":Q#")
+    m.wait(6)
+    check(base_signs(m, base) == {1}, "after the arrows: %s" % set(base.signs))
+    until_end(":hP#")
 def link_homing(m):
     """the sensors of the Homing kit on their new pads, H1 pins 5 and 6"""
     m.client()
@@ -1422,7 +1500,7 @@ def erb_cut(m):
             m.wait(5)
             a = m.axes()[0]
             m.wait(0.3)
-            check(abs(m.axes()[0] - a) > 0.2, "test setup: no %s" % what)
+            check(abs(m.axes()[0] - a) > 0.15, "test setup: no %s" % what)   # :RS# is half of the speed of a goto
         cut(m, what)
         check(m.until(lambda: not m.pos()["axis1"]["enabled"] and not m.pos()["axis2"]["enabled"], 5, 0.1), "%s: the motors are still on" % what)
         braked(m, what)
@@ -1572,7 +1650,7 @@ def erb_page_limits(m):
     base.close()
 @erb("homing with the two sensors of the board, inputs 24 and 25", "--home-sensors")
 def erb_homing(m): link_homing(m)
-@erb("StallGuard: a motor that is about to stall stops a fast move, closes the brake and says error 1. Tracking and slow moves never trigger it", variant="stall")
+@erb("StallGuard: a motor that is about to stall stops a fast move and says error 1. In RA the brake closes at once. Tracking and slow moves never trigger it", variant="stall")
 def erb_stall(m):
     m.client()
     for axis in (1, 2):
@@ -1590,18 +1668,39 @@ def erb_stall(m):
         check(load == "300,0", "axis %d: load %s" % (axis, load))
         check(m.goto(-20, 10) == "0", "goto refused")
         m.wait(8)
+        m.set_speed(5)
         tmc(m, axis, "load 90")
         a = m.axes()[axis - 1]
-        check(m.until(lambda: not m.pos()["axis1"]["enabled"], 8, 0.05), "axis %d: the motors are still on, %s" % (axis, m.status()))
+        # a motor that stalls no longer holds the telescope: RA gets its brake at once, without waiting for the end of the braking
+        check(axis == 2 or m.until(lambda: not m.pos()["brake_open"], 0.5, 0.02), "RA stalls and the brake stays open, %s" % m.status())
+        check(m.until(lambda: not m.pos()["axis1"]["enabled"] and not m.pos()["axis2"]["enabled"], 8, 0.05), "axis %d: the motors are still on, %s" % (axis, m.status()))
+        m.set_speed(60)
         way = abs(m.axes()[axis - 1] - a)
         braked(m, "axis %d" % axis)
-        check(m.error() == 1 and way < 3, "axis %d: stopped after %.1f degrees, %s" % (axis, way, m.status()))
+        check(m.error() == 1 and way < (0.5 if axis == 1 else 3), "axis %d: stopped after %.1f degrees, %s" % (axis, way, m.status()))
         load = m.ask(":GXU%dS#" % axis)
         check(load.endswith(",1"), "axis %d: the reason %s" % (axis, load))
         tmc(m, axis, "load 300")
         m.wait(5)
         m.send(":hF#")
         m.wait(1)
+
+@erb("gotos at 1.25 degrees per second")
+def erb_speed(m): speed_is(m, 1.25)
+@erb("as the board is delivered, StallGuard only measures: the lowest load is kept, and nothing stops a goto")
+def erb_stall_measures(m):
+    m.client()
+    for axis in (1, 2):
+        m.ask(":GXU%dS#" % axis)
+        m.place(-30, 20)
+        check(m.goto(-60, 45) == "0", "goto refused")
+        m.wait(8)
+        tmc(m, axis, "load 0")
+        m.wait(2)
+        tmc(m, axis, "load 300")
+        check(m.settled() and m.tracking() and m.error() == 0, "axis %d: the goto was stopped, %s" % (axis, m.status()))
+        load = m.ask(":GXU%dS#" % axis)
+        check(load == "0,0", "axis %d: load %s" % (axis, load))
 
 # ---- 16. guard of the homing: sensors swapped, unplugged, dead, or the wrong setting --------------------------------------
 def sensor_pin(m, pin): return {30: 24, 31: 25}.get(pin, pin) if m.erb else pin   # the two inputs of the ERB

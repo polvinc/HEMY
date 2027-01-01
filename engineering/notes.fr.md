@@ -19,7 +19,8 @@ Chaque paramètre du script indique son origine : CAO, firmware, schéma, docume
 | Couple de gravité AD, 15 kg, 48° | 25,9 N·m | centre de gravité à 258 mm de l'axe : 78,5 mesurés + 180 supposés |
 | Réducteur : nominal / moyen / pointe | 24 / 39 / 54 N·m | catalogue taille 17, rapport 100 |
 | Moment sur le roulement AD, 15 kg | 39 N·m pour ~124 admissibles | par analogie avec une unité SHF/DSH 17 ; valeur du ZXK17 inconnue |
-| Couple utilisable à 2°/s (réglage actuel) | 28,9 N·m sous 12 V ; 42,8 sous 19 V | à ±20 % ; marge de décrochage de 30 % déjà déduite. À 2,5°/s : 23,6 et 39,2 |
+| Couple utilisable à 1,33°/s (réglage depuis janvier 2027) | 39 N·m sous 12 V, 36 sous 11 V | à ±20 % ; marge de décrochage de 30 % déjà déduite. À 2°/s, le réglage d'avant : 28,9 sous 12 V ; à 2,5°/s : 23,6 |
+| Couple utilisable à 1,25°/s, mode silencieux (HEMY v2.1, kit Silence) | 34 N·m sous 11 V | même marge |
 | Couple utilisable en suivi, `IRUN` 800 | 34,2 N·m | même marge |
 | Couple utilisable à 5°/s sous 12 V | 12,2 N·m | vitesse annoncée sur le plan v2.0 |
 | Tenue de l'axe AD, frein fermé | **au moins 59 N·m, mesurés** | le calcul donnait 26,2 N·m : couple du catalogue, sans aucune perte |
@@ -42,10 +43,27 @@ Essais de l'auteur sur sa v2.0 : monture sur un établi, bras de levier fixé su
 - **Moteur DEC coupé, d'après le résultat :** sous courant à l'arrêt, il tiendrait environ 40 N·m (calculé).
 - **Frottement :** les deux axes ont le même réducteur, le même moteur et le même rapport. Les 8,8 N·m de DEC donnent donc une idée du frottement AD frein ouvert. Le moteur coupé en fait environ 4,2 (supposé), le réducteur 4,6 : près de la borne basse du catalogue (2,8), loin de la haute (29).
 - **Frein :** il apporte donc au moins 50 N·m en sortie, presque le double du calcul. Sur son arbre, cela fait 0,11 N·m sans pertes, ou 0,07 avec le rendement supposé du réducteur et de la courroie (0,62), pour 0,06 au catalogue. Les 26,2 N·m étaient donc une valeur basse, pas un maximum.
-- **Limite permise : 25 N·m,** 2,4 fois moins que le couple tenu. Ce n'est plus le frein qui la fixe, mais le moteur : 28,9 N·m à 2°/s sous 12 V, 26,2 sous 11 V, avec 30 % de marge, calculés à ±20 %. Un moteur qui décroche laisse le frein ouvert.
+- **Limite permise : 25 N·m,** 2,4 fois moins que le couple tenu. Ce n'est plus le frein qui la fixe, mais le moteur : 39 N·m à 1,33°/s sous 12 V, 36 sous 11 V (28,9 et 26,2 à 2°/s, la vitesse d'avant), avec 30 % de marge, calculés à ±20 %. Un moteur qui décroche laisse le frein ouvert.
 - **Réducteur :** 25 N·m restent sous les 31 N·m nominaux du vendeur, et à peine au-dessus des 24 du catalogue d'un réducteur de même taille.
 - **Jamais plus de 15 kg :** les châssis ont été calculés à ce poids, pas au-dessus.
-- **Reste à mesurer :** le couple de décrochage du moteur AD à 2°/s, et le couple où le frein glisse vraiment, dans les deux sens.
+- **Reste à mesurer :** le couple de décrochage du moteur AD à 1,33 et à 2°/s, et le couple où le frein glisse vraiment, dans les deux sens.
+
+## HEMY v2.1 à 15 kg (janvier 2027)
+
+Le boîtier de la v2.1 avait été calculé à 10,7 kg. Refait à 15 kg, centre de gravité à 15 cm de la platine, avec la platine de la v2.1 à 87 mm de l'axe AD (78,5 mm sur la v2.0). Tout est calculé, puis recalculé à part une seconde fois. Rien n'est mesuré.
+
+| | 10,7 kg à 20 cm | 15 kg à 15 cm | Limite |
+|---|---|---|---|
+| Moment sur le boîtier | 30,8 N·m | 35,6 N·m (+16 %) | |
+| Contrainte dans les plaques, 6061-T6 | 3,7 MPa | 4,2 MPa | 240 MPa |
+| Contrainte dans la platine, 7075-T6 | 8,6 MPa | 9,3 MPa | 460 MPa |
+| Vis la plus chargée, marge contre le glissement, frottement 0,15 | 2,9 | 2,5 | 1 |
+| La même, frottement 0,10 | 1,9 | 1,7 | 1 |
+| Inclinaison de la platine due au boîtier | 25″ | 28″ | |
+
+- **Le point faible est le serrage, pas le métal :** avec un frottement de 0,10 et des vis serrées 30 % trop peu, la marge tombe à environ 1,2.
+- **Queue d'aronde Vixen :** marge de 1,7 à 15 kg contre le glissement dans la platine. Les deux vis d'arrêt et le cordon de sécurité restent obligatoires.
+- **Le réducteur plie bien plus que le boîtier :** environ 367″ en torsion à 25 N·m.
 
 ## À vérifier en premier
 
@@ -77,7 +95,7 @@ Avec les anciens réglages, les limites ne s'activaient qu'au premier goto, à l
 - **Changé, les trois ensemble :** `LIMIT_STRICT ON`, `TRACK_AUTOSTART OFF`, `TIME_LOCATION_SOURCE_FALLBACK OFF`. Le firmware compile ; il n'a pas été essayé sur une monture.
 - **À l'usage :** aucun mouvement tant que la date et l'heure ne sont pas connues, par le GPS ou par l'application. Le suivi se lance à la main ou par un goto.
 - **Attention, DEC :** les moteurs restent maintenant coupés jusqu'à la première commande. L'axe AD est tenu par son frein, l'axe DEC seulement par son frottement. Équilibrer le tube en DEC, ou le tenir jusqu'au départ du suivi.
-- **Changé aussi :** `GUIDE_TIME_LIMIT` à 30 s (depuis le 25 décembre 2026 : 120 s, mais 60° au plus, voir `GUIDE_ANGLE_LIMIT`), vitesse de pointage à 2°/s, `IRUN` à 800 mA avec `IGOTO` à 1000 mA sur les deux axes. Compilé, non essayé sur une monture.
+- **Changé aussi :** `GUIDE_TIME_LIMIT` à 30 s (depuis le 25 décembre 2026 : 120 s, mais 60° au plus, voir `GUIDE_ANGLE_LIMIT`), vitesse de pointage à 2°/s (depuis le 1er janvier 2027 : 1,33°/s, et 1,25 sur la v2.1), `IRUN` à 800 mA avec `IGOTO` à 1000 mA sur les deux axes. Compilé, non essayé sur une monture.
 
 ### 4. Le frein AD s'ouvre brièvement à la mise sous tension
 
@@ -105,7 +123,7 @@ Les `.hex` et `.elf` de `firmware/OnStepX/build` sont plus anciens que `Config.h
 
 Les propositions chiffrées (sécurité, coût, performances, ordre conseillé) sont dans [les améliorations proposées](improvements.fr.md). Cette section garde le détail technique.
 
-**15 kg sous 12 V.** À 2,5°/s, le modèle donnait 23,6 N·m pour 25,9 nécessaires : décrochage prévu près de l'horizontale. `Config.h` est maintenant à 2°/s (28,9 N·m). `SLEW_RATE_MEMORY` peut conserver l'ancienne vitesse : envoyer `:SX93,3#`, vérifier avec `:GX97#`. Au-delà de 2°/s sous 12 V, augmenter `IGOTO` n'apporte rien : la tension limite.
+**15 kg sous 12 V.** À 2,5°/s, le modèle donnait 23,6 N·m pour 25,9 nécessaires : décrochage prévu près de l'horizontale. `Config.h` est passé à 2°/s (28,9 N·m), puis à 1,33°/s le 1er janvier 2027 (39 N·m), avec la même accélération. `SLEW_RATE_MEMORY` peut conserver l'ancienne vitesse : envoyer `:SX93,3#`, vérifier avec `:GX97#`. Au-delà de 2°/s sous 12 V, augmenter `IGOTO` n'apporte rien : la tension limite.
 
 **Frein à 15 kg.** D'après le couple mesuré, marge d'au moins 2,2 à 48° de latitude et 2,0 à 43° (centre de gravité à 18 cm). Le calcul sur catalogue donnait 1,01 et 0,93.
 
@@ -142,14 +160,14 @@ La table déborde alors sur la zone des catalogues utilisateur en FRAM : ne pas 
 - **BOM :** manquent DC1, PS1 (Farnell 1550227, nécessaire pour activer l'eFuse), MOT1, MOT2, supports TMC, H1, H2, U13, B1, IN1.
 - **WiFi T-01 C3 :** configuration non documentée ; `Pins.Esp32C3.h` / `Pins.Esp32c3.h` devrait bloquer la compilation sous Linux ; changer le mot de passe `password` avant le premier flashage.
 - **`Assembly.md` :** références de vis corrigées aux étapes 2, 4, 6, 7, 8, 11, 12 et 14, d'après la CAO et les quantités du BOM. Les étapes 15 et 16 ne citent aucune vis. À l'étape 10, le guide dit M4x10 et la CAO M4x8 : non modifié. `pcb_assembly.md` est cité mais absent.
-- **Valeurs contradictoires :** C08 à 40 ou 45 mm ; masse « < 4 kg » ou 5 kg (3,99 kg calculés) ; période 440 s ou 430,8 s ; 5°/s sur le plan, 2°/s dans le firmware ; le plan cite TeenAstro, le firmware est OnStepX.
+- **Valeurs contradictoires :** C08 à 40 ou 45 mm ; masse « < 4 kg » ou 5 kg (3,99 kg calculés) ; période 440 s ou 430,8 s ; 5°/s sur le plan, 1,33°/s dans le firmware ; le plan cite TeenAstro, le firmware est OnStepX.
 - **Mécanique :** 5,7 dents en prise sur le pignon moteur AD et 5,1 sur le galet de frein, pour 6 recommandées. La courroie DEC est correcte, la lumière couvre l'entraxe. Le pied Vixen tient par quatre M5 en ligne ; la bride AD offre quatre autres trous M5 pour un appui plus large. Trous de passage M3 et M4 au diamètre nominal : préférer 3,2-3,4 et 4,3-4,5 mm.
 
 ## Mesures qui affineraient le plus le modèle
 
 1. Le nombre de tours de poulie par tour de sortie.
 2. Un journal PHD2 non guidé de 30 min : les périodes du tableau disent quelle pièce corriger.
-3. Le couple de décrochage du moteur AD à 2°/s, avec un bras et des poids. C'est lui qui fixe maintenant la charge permise.
+3. Le couple de décrochage du moteur AD à 1,33 et à 2°/s, avec un bras et des poids. C'est lui qui fixe maintenant la charge permise.
 4. L'impulsion du frein et la pointe de tension d'entrée à l'oscilloscope.
 
 ## Limites

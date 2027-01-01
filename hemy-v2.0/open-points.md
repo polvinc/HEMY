@@ -8,7 +8,7 @@ The mount has been built. But nobody wrote down which version of each file was u
 
 | What | Known today | How you can help |
 |---|---|---|
-| **Torque of the motors** | 29 N·m at 12 V, 26 N·m at 11 V, at 2° per second with 30 % in reserve, calculated. It now sets the [weight limit](order/README.md#how-much-it-can-carry) | Do the [stall test](../upgrades/quiet/README.md#stall-test) and send the weight, its distance from the RA axis and the voltage |
+| **Torque of the motors** | 39 N·m at 12 V, 36 N·m at 11 V, at 1.33° per second with 30 % in reserve, calculated. It now sets the [weight limit](order/README.md#how-much-it-can-carry) | Do the [stall test](../upgrades/quiet/README.md#stall-test) and send the weight, its distance from the RA axis and the voltage |
 | **Ratio of the reducers, 100 or 101** | The firmware expects 100. The notes of the author call 101 "very probable" | Count the turns in [step 5](assembly.md#step-5-check-the-dec-reducer) |
 | **Periodic error** | About ±10 arcsec, figure of the author | Send a guiding log of 30 minutes, without corrections |
 | **Guiding** | Under 1 arcsec with 13 kg, reported on v1 only | Send a guiding log, with the weight of your telescope |

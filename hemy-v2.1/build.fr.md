@@ -310,9 +310,9 @@
 | **8** | Fils 12 V, de la carte d'alimentation à la carte ERB |  | 1 |
 | **9** | Fils du bouton-poussoir (4 fils) |  | 1 |
 
-1. Soudez la carte et [essayez-la](boards/power/README.md#solder) (en anglais) avant ses fils. Puis dix fils : `IN`, `SADDLE`, `MOUNT` et les quatre de `BUTTON`. Limez les queues au dos à 1,7 mm au plus : dessous, il ne reste que 0,3 mm. Vernissez le dos.
+1. Soudez la carte et [essayez-la](boards/power/README.md#solder) (en anglais) avant ses fils. Puis onze fils : `IN`, `SADDLE`, `MOUNT`, les quatre de `BUTTON`, et un deuxième fil rouge de 22 AWG, torsadé avec celui de `MOUNT +` dans le même trou : le 12 V de la Polar Base (pas sur l’image). Limez les queues au dos à 1,7 mm au plus : dessous, il ne reste que 0,3 mm. Vernissez le dos.
 2. Deux écrous bas M3 par dessous. Glissez le bord avant sous les trois lèvres, puis deux M3x6.
-3. Repérez les connecteurs : MR30 mâle INPUT, XT30 femelle SADDLE, le petit MOUNT (2 contacts). Sertissez les quatre contacts de BUTTON mais laissez leur boîtier de côté : il ne passe pas entre les moteurs. Deux colliers sur les six fils fins.
+3. Le deuxième fil rouge va au contact du milieu de la MR30 mâle. Repérez les connecteurs : MR30 mâle INPUT, XT30 femelle SADDLE, le petit MOUNT (2 contacts). Sertissez les quatre contacts de BUTTON mais laissez leur boîtier de côté : il ne passe pas entre les moteurs. Deux colliers sur les fils fins.
 
 *Vis : 2 × M3x6 tête bombée : 0,1 N·m, deux doigts, à sec.*
 
@@ -515,16 +515,16 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **9** | Vis à tête bombée M3x6 | S17 | 3 |
 | **10** | Vis à tête bombée M3x10 | S11 | 2 |
 
-1. Soudez tout d’abord. XT60 : côté carré = +. Prise ronde : 1 = +12 V après le fusible de 3 A.
+1. Soudez tout d’abord. XT60 : côté carré = +. Porte-fusible : un fil rouge de 22 AWG qui descend d’INPUT (pas sur l’image), **rien ne vient de la XT60**. Prise ronde : 1 = +12 V après ce fusible de 2 A, 2 = masse de la XT60.
 2. Écrou de la prise ronde dans sa fente. XT60 et porte-fusible par le dessus.
 3. Fils dans la rainure et le tube, mousse fendue dans le pied. Deux M3x10, puis trois M3x6, deux rondelles sur chacune.
-4. Soudez la MR30 femelle, repérée INPUT.
+4. Soudez la MR30 femelle, repérée INPUT : + et − à ses deux bouts, le fil du porte-fusible au milieu.
 
 *Vis : 2 × M3x10 tête bombée : à la main, sans forcer, à sec ; 3 × M3x6 tête bombée, deux rondelles : à la main, sans forcer, à sec.*
 
 *Outils : fer à souder, clé Allen 2, multimètre.*
 
-**Vérifiez :** Sans le fusible de 3 A : aucun bip entre + et -, ni entre le métal nu et l’un des deux.
+**Vérifiez :** Aucun bip entre + et -, ni entre le métal nu et l’un des deux. Aucun bip entre le + de la XT60 et le contact 1 de la prise ronde, avec ou sans le fusible de 2 A.
 
 > [!WARNING]
 > Rien d’imprimé ne doit dépasser sous le pied en métal : contrôlez à la règle. Si cela dépasse, limez SB-13, jamais le métal.
@@ -810,11 +810,11 @@ Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfonc
 | **1** | Queue d'aronde Vixen, 80 mm | C18 | 1 |
 | **2** | Rondelle M5, 9 x 1 | S03 | 4 |
 | **3** | Vis à tête bombée M5x12 | S25 | 4 |
-| **4** | Fusible MINI 3 A |  | 1 |
+| **4** | Fusible MINI 2 A, Polar Base |  | 1 |
 | **5** | Fiche GX12-4 |  | 1 |
 
 1. Tête avec une mâchoire Vixen : plaque Vixen, quatre M5x12, chacune sur sa petite rondelle 9 x 1. Avant le frein-filet, passez une vis avec sa rondelle dans la plaque : elle doit dépasser de 5,5 à 6,4 mm.
-2. Polar Base : pas de plaque Vixen. D’abord le fusible de 3 A, puis vissez la prise ronde, alimentation coupée. Suivez ensuite le guide de la base.
+2. Polar Base : pas de plaque Vixen. D’abord le fusible de 2 A, puis vissez la prise ronde, bouton relevé. Suivez ensuite le guide de la base.
 3. Descendez le câble d’alimentation le long du pied. Un collier par les deux trous de la couronne SB-30 reprend l’effort.
 
 *Vis : 4 × M5x12 tête bombée, rondelle 9 x 1 : 4 N·m, frein-filet moyen.*
@@ -826,7 +826,7 @@ Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfonc
 **Tête Vixen :** au-dessus de 10 kg de télescope, sa mâchoire peut être le point faible ; personne ne l’a calculée. Serrez-la fermement, et tirez sur la monture à la main avant de monter le télescope. Trépied large et lourd.
 
 > [!WARNING]
-> Sans ces rondelles, les vis butent au fond du taraudage et ne serrent rien. Sans la base : bouchon sur la prise ronde, fusible de 3 A dehors.
+> Sans ces rondelles, les vis butent au fond du taraudage et ne serrent rien. Sans la base : bouchon sur la prise ronde, fusible de 2 A dehors.
 
 ### 32. Mâchoires et molettes
 

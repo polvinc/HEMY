@@ -78,7 +78,7 @@ Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le
 
 | Fil | Vers |
 |---|---|
-| 1, + 12 V (fusible de 3 A dans la monture) | interrupteur, puis `24V` du connecteur vert |
+| 1, + 12 V (après le bouton de la monture et son fusible de 2 A) | interrupteur, puis `24V` du connecteur vert |
 | 2, masse | `GND` du connecteur vert |
 | 3, données venant de la monture | `GPIO5` |
 | 4, données vers la monture | `GPIO4` |

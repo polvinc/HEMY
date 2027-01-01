@@ -6,7 +6,7 @@
 > **Attendez le premier prototype avant de commander.** Personne n'a encore construit de HEMY v2.1 : les pièces et les quantités peuvent encore changer.
 
 > [!NOTE]
-> **L'électronique a changé le 31 décembre 2026 :** une carte du commerce, l'ERB, et une nouvelle carte d'alimentation. Le rôle de chaque pièce, et ce qui ne sert plus : [carte ERB](boards/erb/README.md#buy) (en anglais). F2 est maintenant un fusible de 3 A.
+> **L'électronique a changé le 31 décembre 2026 :** une carte du commerce, l'ERB, et une nouvelle carte d'alimentation. Le rôle de chaque pièce, et ce qui ne sert plus : [carte ERB](boards/erb/README.md#buy) (en anglais). F2 est maintenant un fusible de 3 A. Depuis le 1er janvier 2027, la Polar Base est alimentée après le bouton, avec un fusible de 2 A : une ligne et un cordon de plus chez LCSC.
 
 **Cinq boutiques et un magasin de bricolage,** dans cet ordre. Chaque ligne donne la quantité, le choix exact et le lien.
 
@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 1 | [AliExpress](#1-aliexpress) | carte ERB, réducteurs, moteurs, frein, courroies, module Wi-Fi, poignée | 25 | 457 EUR, et 103 de port |
 | 2 | [DigiKey](#2-digikey) | bouton-poussoir, carte mémoire, antenne Wi-Fi, fils | 9 | 61 EUR hors TVA |
-| 3 | [JLCPCB](#3-jlcpcb-et-lcsc), et sa boutique sœur LCSC | quatre petites cartes, connecteurs, fusibles | 4 + 48 | 71 EUR les cartes, 45 pour en assembler deux (calculé), 48 chez LCSC, le tout hors TVA |
+| 3 | [JLCPCB](#3-jlcpcb-et-lcsc), et sa boutique sœur LCSC | quatre petites cartes, connecteurs, fusibles | 4 + 49 | 71 EUR les cartes, 45 pour en assembler deux (calculé), 49 chez LCSC, le tout hors TVA |
 | 4 | [Bricovis](#4-bricovis) | vis, écrous, rondelles, frein-filet | 20 | 32 EUR |
 | 5 | [123roulement](#5-123roulement) | roulements, joints | 4 | 16 EUR |
 | 3 encore, **en dernier** | JLC de nouveau : [JLCCNC et JLC3DP](#6-jlccnc-et-jlc3dp-en-dernier) | pièces en métal et pièces imprimées | 11 + 16 | 446 EUR + 28 EUR hors TVA |
@@ -45,8 +45,8 @@ Prix d'**une** monture, en EUR, hors TVA et hors port :
 | Vis, roulements, joints | 48 | 43 | 42 |
 | Impressions, poignée | 34 | 31 | 32 |
 | **Mécanique** | **910** | **838** | **783** |
-| Électronique | 295 | 201 | ~150 |
-| **En tout** | **1205** | **1039** | **~930** |
+| Électronique | 296 | 201 | ~150 |
+| **En tout** | **1206** | **1039** | **~930** |
 
 - Cinq cartes, dont deux assemblées, sont la plus petite commande : elles servent à deux montures pour le prix d'une. Pour cinq montures, l'assemblage de cinq cartes est estimé.
 - Métal : prix lus chez JLCCNC pour sept des onze modèles. SB-05, SB-11, A07 et A10 sont calculées pour deux et cinq montures, avec la remise que les autres pièces obtiennent.
@@ -85,6 +85,7 @@ Quelque chose ne va pas ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues
 | Réducteurs, moteurs, entretoises C11, C12 | Nous n'avons pas pu ouvrir ces pages. Celle du moteur dit 42 N·cm dans son titre : une erreur du vendeur. Son prix vient d'une page plus ancienne | Contrôlez le rapport, la référence et la longueur dans le panier. Le moteur est aussi chez [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10,78 USD |
 | Fusibles F4, F5 | Fusibles temporisés, comme il le faut : la fiche technique de Bourns le confirme. Peu de stock chez LCSC : 36 le 30 décembre | Commandez-les tôt |
 | MT3608 et D4184, les deux petits modules | Beaucoup de boutiques en vendent, et plusieurs cartes portent le même nom | Avant de payer, comparez la taille et les borniers avec nos listes. Dans la monture, de l'adhésif mousse les tient |
+| Réducteur introuvable | StepperOnline en vend un de mêmes dimensions de montage, de rapport 100 : [HHT-17-100-III-D19](https://www.omc-stepperonline.com/hht-series-harmonic-drive-gearbox-80mm-ratio-100-1-backlash-20arcsec-19mm-input-diameter-hht-17-100-iii-d19), 244,64 EUR et environ 45 jours, lu le 1er janvier 2027. Comparé au plan du fabricant et au modèle 3D, **jamais essayé** : mêmes trous, arbre plus court de 0,5 mm, filetages M3 de 6 mm au lieu de 7. Sa précision de suivi n'est pas connue | Il va sur les deux axes, sans changer une pièce. À contrôler au montage : chaque vis M3x25 doit serrer la bride ou la platine avant de toucher le fond de son trou (0,5 mm de marge), et le drapeau ne doit pas toucher son capteur (0,3 mm de jeu au lieu de 0,8) |
 | DigiKey | Notre navigateur ne peut pas ouvrir la boutique : ses prix ont pu changer | Regardez le total dans le panier |
 | Poignée | Vendue par deux, 8 mm d'épaisseur, 30 de haut | Essayez une vis M4 dans les deux pieds avant de commander le métal |
 | Câble USB de la platine | Pas de source sûre | Mesurez un câble fin tout fait, puis coupez ses fiches |
@@ -189,7 +190,7 @@ Chez [jlcpcb.com](https://jlcpcb.com/), un envoi par carte :
 « Acheter » : la quantité minimale, ou quelques rechanges. LCSC peut joindre son colis à une commande JLCPCB.
 
 <details>
-<summary><b>Connecteurs, fusibles, fils : 19 lignes</b></summary>
+<summary><b>Connecteurs, fusibles, fils : 20 lignes</b></summary>
 
 | Ref | Acheter | Besoin | Quoi | Choisir | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
@@ -204,12 +205,13 @@ Chez [jlcpcb.com](https://jlcpcb.com/), un envoi par carte :
 | - | 5 | 1 | XT30, moitié femelle | XT30U-F | 0,208 USD | [C99102](https://www.lcsc.com/product-detail/C99102.html) |
 | F0 | 2 | 1 | Fusible MINI 15 A, bleu : câble d'alimentation | Littelfuse 0997015.WXN | 0,61 USD | [C207027](https://www.lcsc.com/product-detail/C207027.html) |
 | F1 | 5 | 1 | Fusible MINI 10 A, rouge : platine | 0297010.WXNV | 0,0996 USD | [C151094](https://www.lcsc.com/product-detail/C151094.html) |
-| F2 | 5 | 2 | Fusible MINI 3 A, violet : monture, et Polar Base | 0297003.WXNV | 0,1136 USD | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
+| F2 | 5 | 1 | Fusible MINI 3 A, violet : monture et Polar Base | 0297003.WXNV | 0,1136 USD | [C151092](https://www.lcsc.com/product-detail/C151092.html) |
+| - | 5 | 1 | Fusible MINI 2 A, gris : Polar Base seule, sous la monture | 0297002.WXNV | 0,1151 USD, lu le 1er janvier 2027 | [C151091](https://www.lcsc.com/product-detail/C151091.html) |
 | - | 1 | 1 | Porte-fusible du câble d'alimentation | Littelfuse **0FHM0001ZXJ** | 3,93 USD | [C427665](https://www.lcsc.com/product-detail/C427665.html) |
 | - | 2 | 2 | Prise 12 V de la platine | Same Sky **PJ-063AH** | 2,20 USD | [C22434582](https://www.lcsc.com/product-detail/C22434582.html) |
-| - | 1 | 1 | Porte-fusible du 3 A | 3568 | 1,6742 USD | [C5249699](https://www.lcsc.com/product-detail/C5249699.html) |
+| - | 1 | 1 | Porte-fusible de la Polar Base, sous la monture | 3568 | 1,6742 USD | [C5249699](https://www.lcsc.com/product-detail/C5249699.html) |
 | SD-12V F4, F5 | 4 | 2 | Fusible temporisé 5 A, 1206, carte 12 V de la platine | SF-1206SA500M-2 | 1,5188 USD | [C3177555](https://www.lcsc.com/product-detail/C3177555.html) |
-| - | 1 | 1 | Cordon 22 AWG, 0,5 m, rouge et noir, 1,5 mm d'épaisseur au plus : coupez la fiche | X3025T-PSN-A22RB-L500-T3 | 0,2961 USD | [C5190096](https://www.lcsc.com/product-detail/C5190096.html) |
+| - | 2 | 2 | Cordon 22 AWG, 0,5 m, rouge et noir, 1,5 mm d'épaisseur au plus : coupez la fiche | X3025T-PSN-A22RB-L500-T3 | 0,2961 USD | [C5190096](https://www.lcsc.com/product-detail/C5190096.html) |
 | - | 2 | 2 | Cordon 26 AWG, 0,3 m, 11 fils : coupez la fiche | S108510010 | 0,6849 USD | [C385821](https://www.lcsc.com/product-detail/C385821.html) |
 | - | 1 | 1 | Cordon 28 AWG, 0,3 m, 10 couleurs : coupez les fiches | X9821TF-PSN-A28RBYWGLPEN(YR)-L300-X9821TF-F | 0,7631 USD | [C5832271](https://www.lcsc.com/product-detail/C5832271.html) |
 

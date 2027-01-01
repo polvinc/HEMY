@@ -12,7 +12,7 @@
 | The saddle has 11 holes, but only 9 can take a screw. Never remove a screw of the reducer to make room | [Step 12](../hemy-v2.0/assembly.md#step-12-bolt-the-saddle-to-the-dec-reducer) |
 | The ratio of the reducers is very probably 101, not 100. With the wrong value, the stars drift by 8.9 arcmin per hour. Each builder counts the turns | [Step 5](../hemy-v2.0/assembly.md#step-5-check-the-dec-reducer) |
 | The RA brake opens for about 1.5 s at switch-on. For a part of this time, the motor has no power | [First night](../hemy-v2.0/first-night.md) |
-| Under 12 V, the motors give 28.9 N·m at 2° per second, but 23.6 at 2.5°. So the speed is set at 2° per second | [Firmware](../firmware/README.md) |
+| Under 12 V, the motors give 28.9 N·m at 2° per second, but 23.6 at 2.5° and about 39 at 1.33°. Since January 2027 the speed is 1.33° per second, 1.25 on v2.1 | [Firmware](../firmware/README.md) |
 | The memory chip U11 of the main board has no ground: one bridge of solder repairs it | [Boards](../hemy-v2.0/order/3-boards.md) |
 
 ## The files

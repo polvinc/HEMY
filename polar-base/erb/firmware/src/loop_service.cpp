@@ -242,12 +242,12 @@ void stoppedByPerson() {
   ninaStartPending = ninaStartAfterCalibration = ninaCalibrateRequested = false;
 }
 
-void pcGone() {
+void pcGone(const char *why) {
   if (ninaFeeding() || ninaStartPending) nina = ninabridge::NinaSource();  // N.I.N.A. comes back by itself: its next reading starts again
   ninaStartPending = ninaStartAfterCalibration = ninaCalibrateRequested = false;
-  relative.stopByUser("the PC is gone");
-  if (ninaDriving()) alignment.stopBySource("the PC is gone");
-  if (ninaCalibratingNow()) calibration.stopBySource("the PC is gone");
+  relative.stopByUser(why);
+  if (ninaDriving()) alignment.stopBySource(why);
+  if (ninaCalibratingNow()) calibration.stopBySource(why);
 }
 
 void fedBy(int port) { feeder = port; }

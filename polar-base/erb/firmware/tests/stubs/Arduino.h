@@ -34,12 +34,18 @@ struct Stream {
   bool uart = false;                  // the slow line of the mount: 87 us for a character, 32 of them wait in the chip
   bool full = false;                  // nobody reads at the other end
   double busyUntil = 0;
+  char sign = 0;                     // the mount says it every 20 ms, whatever the base is doing. 0 = a silent mount
+  uint32_t signMs = 0;
   void begin(unsigned long) {}
   void setTX(int) {}
   void setRX(int) {}
   void setFIFOSize(size_t) {}
   void ignoreFlowControl(bool) {}
-  int available() { return static_cast<int>(in.size()); }
+  int available() {
+    if (sign != 0) for (const uint32_t now = millis(); now - signMs >= 20; signMs += 20) in += sign;
+    return static_cast<int>(in.size());
+  }
+  void says(char s) { if (sign == 0) signMs = millis() - 20; if (s != 0 && s != sign) in += s; sign = s; }
   int read() { if (in.empty()) return -1; const unsigned char c = in[0]; in.erase(0, 1); return c; }
   int availableForWrite();
   size_t write(const uint8_t *d, size_t n);

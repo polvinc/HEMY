@@ -51,6 +51,7 @@ int main(int argc, char **argv) {
   fcntl(usbPort, F_SETFL, O_NONBLOCK);
   printf("base-sim ready, serial port %s\n", ptsname(usbPort)); fflush(stdout);
   uint64_t h0 = hostUs() - g_us;
+  uint64_t heard = 0;                                    // the last sign of life of the mount
   uint32_t event = 0;
   std::string line;
   for (;;) {
@@ -68,7 +69,12 @@ int main(int argc, char **argv) {
     if (c >= 0) { int on = 1; setsockopt(c, IPPROTO_TCP, TCP_NODELAY, &on, sizeof on); if (link >= 0) close(link); link = c; }
     if (link >= 0) {
       ssize_t n = recv(link, b, sizeof b, MSG_DONTWAIT);
-      if (n > 0) Serial2.in.append(b, n);
+      // The signs of life of a HEMY v2.1, every 20 ms, wait in the chip while it writes its memory. Here the line is not read
+      // meanwhile, nor when the PC is busy: so they are given again in the time of the base, until the mount is silent for 0.3 s
+      for (ssize_t i = 0; i < n; ++i) {
+        if (b[i] == hemy::kMountStands || b[i] == hemy::kMountMoves) { Serial2.says(b[i]); heard = hostUs(); } else Serial2.in += b[i];
+      }
+      if (n == 0 || hostUs() - heard > 300000) Serial2.says(0);
       if (n == 0) { close(link); link = -1; }
       else if (!Serial2.out.empty()) { n = write(link, Serial2.out.data(), Serial2.out.size()); if (n > 0) Serial2.out.erase(0, n); }
     }

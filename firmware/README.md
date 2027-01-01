@@ -44,9 +44,11 @@ In English and in French. More tabs: **Settings**, **Align** on 1 to 9 stars, wh
 |---|---|---|
 | KStars and Ekos | INDI driver LX200 OnStep: [guide](../hemy-v2.0/kstars.md) | tried with the simulated mount |
 | N.I.N.A. and others on Windows | ASCOM driver of OnStep: [wiki](https://groups.io/g/onstep/wiki/home) | to be tried |
-| Stellarium, SkySafari | LX200 protocol | to be tried |
+| Stellarium | type `Meade LX200 (compatible)`, by USB | version 0.22.2 tried with the simulated HEMY v2.1: position, goto and sync work |
+| SkySafari | type `Meade LX-200 Classic`, by Wi-Fi | to be tried |
 
 - **USB:** 9600 baud. v2.1 shows two ports: first the mount, then the Polar Base.
+- **Stellarium:** first give the date and time to the mount, on the web page. Without them it refuses the goto, and Stellarium says nothing. A new goto or a sync during a goto stops the mount: then do it again. Its stop button sent nothing (tried once): to stop, **STOP** on the web page.
 - **Wi-Fi:** `192.168.0.1`, port 9998, or 9999 if it does not connect. The web page can stay open.
 
 ## HEMY v2.1
@@ -68,7 +70,7 @@ The two programs are ready. Nothing to install: you copy a file onto the board, 
 
 **Later, without opening anything:** plug the USB cable into the saddle and send `:EUPDATE#` to the mount. It closes its brake, switches its motors off and becomes the drive `RPI-RP2`. **Hold the tube: DEC has no brake.** Changed your mind? 12 V off, then on.
 
-If you counted 101 turns on a reducer, not 100, or if you have the Quiet kit, change [`Config.h`](settings.md#options-of-your-mount) and [compile](settings.md#build-from-a-command-line). Then program the [Wi-Fi module](#wi-fi-module), and go back to your [guide](../hemy-v2.1/build.md).
+If you counted 101 turns on a reducer, not 100, or if you fitted the motor of the Quiet kit, change [`Config.h`](settings.md#options-of-your-mount) and [compile](settings.md#build-from-a-command-line). Then program the [Wi-Fi module](#wi-fi-module), and go back to your [guide](../hemy-v2.1/build.md).
 
 ## HEMY v2.0: put the firmware in the mount
 

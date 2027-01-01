@@ -44,7 +44,7 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 | Bar under the telescope | the two usual types, Vixen and Losmandy |
 | Reducers | type 17, 1:100, 31 N·m rated (data of the seller) |
 | Motors | NEMA 17, with toothed belts |
-| Fastest movement | 2° per second |
+| Fastest movement | 1.25° per second, motors in quiet mode |
 | Start position | found to about 0.1° (estimate) |
 | Bending of the frame, telescope of 10.7 kg | 25 to 37 arcsec (1 arcsec = 1/3600°). HEMY v2.0: 36 to 59 |
 | Supply | 12 V: **11 to 15 V only.** 10 A or more; 12 A if the saddle gives 7.5 A (calculated) |

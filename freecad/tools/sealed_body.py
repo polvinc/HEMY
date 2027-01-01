@@ -210,7 +210,7 @@ def achetes():
     import sealed_body_connectors                                                                 # push button and Wi-Fi module, shapes from the data sheet and from the picture of the maker
     for q in sealed_body_connectors.bought(): add(*q)
     add('SB Vent M12x1.5',hexa(16,6).fuse(cy(6,8,-8)).removeSplitter(),'Membrane vent with its O-ring, in the rear plate, under the counterweight support. Delock 60480: thread 8 long, IP67 / 68 (page of the maker). Head ESTIMATED: hexagon 16, 6 high; 21 across at most',noir,[ax('body',(X1,VENT[0],VENT[1]),X)])
-    import sealed_body_flange                                                                     # what is bought for the housing SB-13 and the ring SB-30: GX12-4, fuse holder, fuse 3 A, two M3x10, three M3x5 and their washers
+    import sealed_body_flange                                                                     # what is bought for the housing SB-13 and the ring SB-30: GX12-4, fuse holder, fuse 2 A, two M3x10, three M3x5 and their washers
     for q in sealed_body_flange.bought(): add(*q)
     import sealed_body_counterweight                                                              # the four M6x16 of the support SB-28
     for q in sealed_body_counterweight.bought(): add(*q)

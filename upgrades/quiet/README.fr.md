@@ -16,7 +16,7 @@ Pendant un pointage (déplacement rapide vers une cible), une HEMY v2.0 siffle e
 | [2. Amortissement](#2-amortir-les-plaques) | Une plaque qui résonne se calme | environ 5 EUR, hors port | Facile à moyen |
 | [3. Moteur plus souple](#3-un-moteur-plus-souple) | Plus de couple en réserve | environ 10 EUR, hors port | Moyen à difficile, 2 à 4 h |
 
-**Le prix du silence :** 1,25°/s au lieu de 2,0 : un pointage de 90° dure 76 s, pas 48. Suivi et [charge](../README.fr.md) restent les mêmes.
+**Le prix du silence :** 1,25°/s au lieu de 1,33 : un pointage de 90° dure 74 s, pas 69. Suivi et [charge](../README.fr.md) restent les mêmes.
 
 <br clear="right">
 
@@ -82,4 +82,4 @@ Le [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32ncm
 
 ## Revenir en arrière
 
-Mettez `0`, flashez, envoyez `:SX93,3#` : `:GX97#` doit répondre `2.0#`. Moteur changé ? Remettez d'abord l'ancien. Les feuilles de butyle peuvent rester ; pour les enlever, décollez-les et nettoyez la plaque.
+Mettez `0`, flashez, envoyez `:SX93,3#` : `:GX97#` doit répondre `1.3#`. Moteur changé ? Remettez d'abord l'ancien. Les feuilles de butyle peuvent rester ; pour les enlever, décollez-les et nettoyez la plaque.

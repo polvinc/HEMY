@@ -22,7 +22,7 @@ Do it twice, **without a telescope**:
 2. Switch the mount on. If you have just flashed it, switch it off, then on again. The white LED of the main board must light up.
 3. Connect by Wi-Fi or by USB, one USB socket at a time. Send `:GVP#` ([how to send a command](../firmware/settings.md#send-a-command)). The mount must answer `On-Step#`.
 4. Set the date, the time and your location from your application, or wait for the GPS, outside. **Nothing moves until the date and time are known.** This is a safety setting, not a fault.
-5. Send `:GX97#` to read the slew speed. The answer must be `2.0#` (degrees per second). If not, an older value is still in memory: send `:SX93,3#`, then check again.
+5. Send `:GX97#` to read the slew speed. The answer must be `1.3#` (1.33° per second). If not, an older value is still in memory: send `:SX93,3#`, then check again.
 6. Put the mount in its **home position:** saddle above the mount, its groove pointing at the celestial pole.
    - DEC turns by hand. **RA does not: its brake is closed.** If RA is not in place, start tracking (point 7) and bring it there with the direction buttons.
    - Then use **Home (Reset)** on the web page (tab **Move**, *Park and home positions*), or send `:hF#`. This also switches the motors off.
@@ -60,7 +60,7 @@ Other distances and latitudes: [the table](order/README.md#how-much-it-can-carry
 
 ### Before every session: balance the tube in DEC
 
-After power-up, both motors stay off until you start tracking or launch a goto. Until then, only friction holds the tube in DEC. On the v2.0 of the author, DEC begins to turn at about 9 N·m: that is a telescope of 11 kg, 8 cm off balance.
+After power-up, both motors stay off until you start tracking or launch a goto. Until then, only friction holds the tube in DEC. On the v2.0 of the author, DEC begins to turn at about 9 N·m: that is a telescope of 11 kg, 8 cm off balance, or 15 kg, 6 cm off. Keep to half of it: 4 cm at most at 11 kg, 3 cm at 15 kg.
 
 1. **Before you fit the telescope,** look at two things:
    - the saddle must be above the mount. If not, bring RA there with the motors: point 6 of the [first power-up](#first-power-up);
@@ -105,7 +105,7 @@ Hold the tube at once, and until tracking runs again. The mount starts from the 
 | Without guiding, the stars drift steadily in RA by about 9 arcmin per hour | The true ratio of your reducers may be 101:1 | Count the turns and change two values: [step 5](assembly.md#step-5-check-the-dec-reducer) |
 | Tracking stops by itself | A limit: 60 minutes (15°) past the meridian, 80° of altitude, or 10° below the horizon | Send the goto again: past the meridian, the mount changes side. See the [limits](../firmware/settings.md#limits) |
 | No Wi-Fi network `HEMY-SWS` | It needs about 30 s after switch-on. Later: the module was not flashed, or is the wrong way round | See the [Wi-Fi module](../firmware/README.md#wi-fi-module) |
-| A motor stalls during a slew | Too much load for the speed | Send `:SX93,4#` (about 1.3 deg/s). Check the belt tension, the balance and the load |
+| A motor stalls during a slew | Too much load for the speed | Send `:SX93,4#` (about 0.9 deg/s). Check the belt tension, the balance and the load |
 | You do not hear the RA brake release | It has no power | Do not move RA. Unplug the supply and check the [two brake wires](wiring.md#brake) |
 
 More faults, and the red LED of the main board: [troubleshooting](../firmware/settings.md#troubleshooting). Still stuck? Ask on the [Discord server](https://discord.gg/SYYkTSaXZt) or in the [Discussions](https://github.com/polvinc/HEMY/discussions).

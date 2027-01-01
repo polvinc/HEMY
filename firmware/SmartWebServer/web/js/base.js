@@ -65,6 +65,7 @@ function baseText(text) {
     [/^position unkno|^never told/, "Tell the base where it stands, below.", "Dites à la base où elle est, plus bas."],
     [/^azimuth not kno/, "The azimuth is not known: put it in its middle, then use the first button.", "L'azimut n'est pas connu : mettez-le au milieu, puis utilisez le premier bouton."],
     [/^no place was to/, "First give the place of the middle, with the first button above.", "Donnez d'abord la place du milieu, avec le premier bouton ci-dessus."],
+    [/^the mount is mov/, "The mount is moving: the base waits.", "La monture bouge : la base attend."],
     [/^wait until the /, "Wait until the motors stand still.", "Attendez l'arrêt des moteurs."],
     [/12 V was cut during/, "The 12 V was cut during a move.", "Le 12 V a été coupé pendant un mouvement."],
     [/^the drivers stop|^a driver switche|^lost during/, "A motor stopped by itself during a move.", "Un moteur s'est arrêté tout seul pendant un mouvement."],
@@ -173,7 +174,7 @@ tabs.base = { title: T("Base", "Base"), icon: "base", make() {
     setText(reason, why); show(reason, !!why);
     show(confirm_, read && s.pos === "to-confirm" && !blocked.startsWith("rod"));
     const degrees = (x, sign) => comma((x > 0 && sign ? "+" : "") + numText(x, 2)) + "°";
-    const shown = known && !blocked;                    // after a power cut the two do not go together for a moment
+    const shown = known && (!blocked || /^the mount/.test(blocked));   // after a power cut the two do not go together for a moment
     setText(az, shown && !isNaN(base.az) ? degrees(base.az, true) : "–"); setText(alt, shown && !isNaN(base.alt) ? degrees(base.alt) : "–"); setText(gap, shown && s.gap !== "-" ? comma(s.gap) + " mm" : "–");
     const limits = (s.limits || "").split(","), ready = known && !blocked && !base.moving && !base.busy;
     for (const [b, limit] of [[up, 2], [down, 2], [left, 0], [right, 0]]) if (!b.dataset.busy) b.disabled = !ready || limits[limit] === "none";

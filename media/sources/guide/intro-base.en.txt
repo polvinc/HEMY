@@ -78,7 +78,7 @@ All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with it
 
 | Wire | To |
 |---|---|
-| 1, + 12 V (3 A fuse in the mount) | main switch, then `24V` of the green plug |
+| 1, + 12 V (after the push button of the mount and its 2 A fuse) | main switch, then `24V` of the green plug |
 | 2, ground | `GND` of the green plug |
 | 3, data from the mount | `GPIO5` |
 | 4, data to the mount | `GPIO4` |

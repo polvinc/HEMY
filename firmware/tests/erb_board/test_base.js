@@ -44,6 +44,18 @@ const tests = {
     b.usb('$J=G91G21Y9000F800'); const t2 = b.ms, m = b.axis2.steps; b.run(9000); const end = b.axis2.steps; b.run(1000);
     check(end - m > 1000 && b.axis2.steps === end, `the computer says nothing more: it stops by itself, ${end - m} steps`);
   },
+  mount() {                                           // the signs of life of a HEMY v2.1 on its line, every 20 ms. Then it is switched off, or it moves
+    const b = new Base(); let sign = 1; b.start();
+    const al = b.sim.clock.createAlarm(() => { if (sign) b.uart(1, String.fromCharCode(sign)); al.schedule(20e6); }); al.schedule(1000);
+    b.place(); let last = 0, at = 0;
+    const still = (ms) => { const t = b.ms; last = b.axis2.steps; at = t; b.run(ms, () => { if (b.axis2.steps !== last) { last = b.axis2.steps; at = b.ms; } return false; }); return at - t; };
+    check(b.wire('$J=G91G21Y-9000F3000') === 'ok', 'a move asked by the mount'); b.run(2500); let n = b.axis2.steps; check(n > 2000, `it moves, and its own writing to the memory was no silence: ${n} steps`);
+    sign = 0; let t = still(1500); check(t > 100 && t < 900, `the mount is switched off: the motor stands still after ${t.toFixed(0)} ms`);
+    sign = 1; b.run(200); check(b.wire('$J=G91G21Y3000F3000') === 'ok', 'the mount is back: the base obeys'); b.run(1500); check(b.axis2.steps - last > 500, 'and moves');
+    sign = 2; t = still(1500); check(t < 850, `the mount moves: the motor stands still after ${t.toFixed(0)} ms`);
+    check(/error: the mount is moving/.test(b.wire('$J=G91G21Y3000F3000')) && /error: the mount is moving/.test(b.usb('$J=G91G21Y3000F3000')), 'no move on either port meanwhile');
+    sign = 1; b.run(100); check(b.usb('$J=G91G21Y3000F3000') === 'ok', 'the mount stands still again: the base moves');
+  },
   silent() {                                          // no 12 V on the drivers
     const b = new Base(); b.ra.mute = b.dec.mute = true; b.start(); const s = b.usb('$BASE?', 1500);
     check(field(s, 'drivers') === 'lost', 'drivers: ' + field(s, 'drivers')); b.place(); check(/error/.test(b.usb('$J=G91G21Y300F2000', 1500)), 'no move'); check(b.axis2.steps + b.axis2.whileOff === 0, 'no step');
