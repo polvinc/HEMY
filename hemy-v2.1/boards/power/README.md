@@ -2,7 +2,7 @@
 
 [HEMY v2.1](../../README.md) · [Buy](../../buy.md) · [Build](../../build.md) · [Wiring](../../wiring.md) · **Power board**
 
-**Never made, only calculated and simulated.** The 12 V of the battery comes in here and goes to the saddle through F1, to the mount through F2. It is for v2.1 only and takes the place of the fuse board of v2.0, in the same cradle SB-17. No Pololu module any more.
+**Never made, only calculated and simulated.** The 12 V of the battery comes in here and goes to the saddle through F1, to the mount and the Polar Base through F2. It is for v2.1 only and takes the place of the fuse board of v2.0, in the same cradle SB-17. No Pololu module any more.
 
 - **Supply turned round:** Q1 and Q5 stay closed, nothing behind them is live.
 - **Push button:** it gives an order of 1 to 3 mA, Q2 carries the current. The mount starts softly, with 3 A in place of 55 A.
@@ -11,7 +11,7 @@
 <img src="power-top.png" width="760" alt="Parts side: Q1, Q5 and R1 at the top left, small parts at the top right, D1 and Q2 in the middle, two fuses at the bottom, wires on the left edge">
 <img src="power-bottom.png" width="760" alt="Back: wire holes on the right edge, pins of the fuse holders to cut">
 
-**Limits:** 12 V systems only (10.5 to 14.4 V), 7.5 A for the saddle, 1.6 A for the mount. A 15 A fuse near the battery, always.
+**Limits:** 12 V systems only (10.5 to 14.4 V), 7.5 A for the saddle, 2.25 A without a pause on `MOUNT` for the mount and the Polar Base together (75 % of F2). The mount takes 1.5 A at most in a slew, the base 1.35 A at most while it moves (calculated). Their programs never move both at once. A 15 A fuse near the battery, always.
 
 ## Order
 
@@ -51,7 +51,7 @@ You need a 60 to 80 W iron at about 380 °C with a flat tip of 3 to 4 mm, a fine
 5. **C1,** the big one, then **C2,** the small one. They have no mark: take them out of their bags one at a time.
 6. **Fuse holders,** from the back only, mouth towards the edge of the board. Cut their pins, then file them to 1.7 mm at most: in the cradle only 0.3 mm is free below them.
 7. **Test** the board now (below), before the wires.
-8. **Wires last,** from the parts side, soldered on the back. They leave over the left edge. `IN` and `SADDLE` 16 AWG, `MOUNT` 22 AWG, button 26 AWG. Round pad = plus, square pad = ground. Read the marks: + and - of `IN` and `MOUNT` are not in the same order as on the fuse board of v2.0. Cut every tail to 1.7 mm at most.
+8. **Wires last,** from the parts side, soldered on the back. They leave over the left edge. `IN` and `SADDLE` 16 AWG, `MOUNT` 22 AWG, button 26 AWG. In the hole `MOUNT +`, **two** red 22 AWG wires twisted together: one for the mount, one that goes back to the Polar Base through the middle contact of the plug INPUT. Round pad = plus, square pad = ground. Read the marks: + and - of `IN` and `MOUNT` are not in the same order as on the fuse board of v2.0. Cut every tail to 1.7 mm at most.
 
 Button: `C` and `G` to its two contacts, either way round; `L+` and `L-` to its lamp. **No solder bridge between `L+` and `MOUNT +`:** it burns the lamp.
 

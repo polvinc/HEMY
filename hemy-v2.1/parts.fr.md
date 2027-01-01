@@ -67,7 +67,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | F1 | Fusible MINI 10 A | [9](#9-carte-dalimentation) |
 | F2 | Fusible MINI 3 A | [9](#9-carte-dalimentation) |
 | FRAM | Carte mémoire | [8](#8-plaque-arrière-et-électronique) |
-| Fuse 3 A | Fusible MINI 3 A | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
+| Fuse 2 A | Fusible MINI 2 A | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | Fuse holder | Porte-fusible | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | GX12 plug | Fiche GX12-4 | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
 | GX12 socket | Embase GX12-4 | [2](#2-prises-sous-la-bride--12-v-et-polar-base) |
@@ -146,7 +146,7 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **GX12 socket** | 1 | Embase GX12-4 | Vers la Polar Base : 12 V et données |
 | **GX12 plug** | 1 | Fiche GX12-4 | Sur le câble de la Polar Base |
 | **Fuse holder** | 1 | Porte-fusible | Pour le fusible de la Polar Base |
-| **Fuse 3 A** | 1 | Fusible MINI 3 A | Protège la Polar Base |
+| **Fuse 2 A** | 1 | Fusible MINI 2 A | Protège la Polar Base |
 
 ## 3. Entraînement AD : l'axe qui suit le ciel
 
@@ -272,7 +272,7 @@ Non dessinés : les fils, leurs connecteurs et la mousse adhésive, voir [élect
 | **SB-17** | 1 | Berceau de la carte d'alimentation | Berceau imprimé, sous la plaque du dessus |
 | **Power board** | 1 | Carte d'alimentation | Partage le 12 V, bloque une alimentation inversée, démarre la monture en douceur |
 | **F1** | 1 | Fusible MINI 10 A | 10 A, rouge : platine |
-| **F2** | 1 | Fusible MINI 3 A | 3 A, violet : monture |
+| **F2** | 1 | Fusible MINI 3 A | 3 A, violet : monture et Polar Base |
 | **S17** | 2 | Vis à tête bombée M3 × 6 | Cette carte dans son berceau |
 | **S10** | 2 | Écrou bas M3 | Sous le berceau, pour ces vis |
 | **Insulating sheet** | 1 | Film isolant | Entre les fusibles et la plaque du dessus |

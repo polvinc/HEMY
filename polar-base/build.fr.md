@@ -366,7 +366,7 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 2. Passez-les dans la paroi, avant de poser les connecteurs de la carte. Depuis le côté USB-C : monture, altitude, azimut.
 3. Un collier sur le câble de la monture, un autour des deux câbles moteur, dans les fentes du fond. Têtes dessous, bouts coupés.
 4. Branchez selon le [tableau de câblage](#les-fils-de-la-carte) : le fil 1 de la monture va à l’interrupteur, puis à `24V` du connecteur vert. HEMY v2.0 : votre câble 12 V prend la place du câble de la monture, + à l’interrupteur, − à `GND`. Rien sur `GPIO4` et `GPIO5` : les ordres arrivent par l’USB.
-5. **Cavalier JP2 retiré** (5 V de l’USB). Alimentez les fils 1 (+) et 2 (−) du câble de la monture, par sa fiche ronde, ou votre câble 12 V, avec une alimentation 12 V et un fusible de 3 A. Mesurez, voir plus bas. Coupez tout, puis mettez le connecteur vert sur la carte.
+5. **Cavalier JP2 retiré** (5 V de l’USB). Alimentez les fils 1 (+) et 2 (−) du câble de la monture, par sa fiche ronde, ou votre câble 12 V, avec une alimentation 12 V et un fusible de 2 ou 3 A. Mesurez, voir plus bas. Coupez tout, puis mettez le connecteur vert sur la carte.
 6. Moteurs sur la table : première mise sous tension.
 
 *Outils : fer à souder, pince à sertir, tournevis, multimètre.*
@@ -538,7 +538,7 @@ Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre.
 | **2** | Vis CHC M5 × 20, classe 12.9 | PL-H05 | 6 |
 | **3** | Vis CHC M6 × 20 | PL-H35 | 2 |
 
-1. **HEMY v2.1 avec moteurs, d’abord :** sans télescope, monture allumée, lisez 3,0 à 3,4 V entre les contacts 4 et 2 de sa prise ronde. Monture éteinte : mettez le fusible de 3 A et vissez la fiche ronde du câble de la base. Après, les doigts n’y passent plus. Attachez le tiroir à la monture jusqu’à l’étape 20.
+1. **HEMY v2.1 avec moteurs, d’abord :** sans télescope, monture allumée, lisez 3,0 à 3,4 V entre les contacts 4 et 2 de sa prise ronde. Monture éteinte (bouton relevé) : mettez le fusible de 2 A et vissez la fiche ronde du câble de la base. Après, les doigts n’y passent plus. Attachez le tiroir à la monture jusqu’à l’étape 20.
 2. Monture posée sur du mou, débranchée, sans télescope. HEMY v2.0 : retirez la plaque Vixen de sa bride. HEMY v2.0 avec la bride du kit Alimentation : lisez d’abord [ses lignes](#contrôles-avant-le-télescope), un collier se pose maintenant.
 3. Avant le frein-filet, passez une vis M5 × 20 dans le plateau basculant : elle doit dépasser de 5,5 à 6,4 mm. Sinon, arrêtez-vous. La face dressée du plateau basculant sur la bride, sa fourche côté platine (celle qui tient le télescope).
 4. Six vis, serrées en croix. Puis les deux vis M6 près du bord : HEMY v2.1, ou v2.0 avec la bride du kit Alimentation. HEMY v2.0 avec sa propre bride : six vis seulement, sans les deux M6.
@@ -674,7 +674,7 @@ Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le
 
 | Fil | Vers |
 |---|---|
-| 1, + 12 V (fusible de 3 A dans la monture) | interrupteur, puis `24V` du connecteur vert |
+| 1, + 12 V (après le bouton de la monture et son fusible de 2 A) | interrupteur, puis `24V` du connecteur vert |
 | 2, masse | `GND` du connecteur vert |
 | 3, données venant de la monture | `GPIO5` |
 | 4, données vers la monture | `GPIO4` |

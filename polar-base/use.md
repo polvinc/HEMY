@@ -72,6 +72,8 @@ A new place, 5° of latitude further? About 35 pushes. Then the board no longer 
 
 > [!CAUTION]
 > **No end switches: the base only knows what you tell it.** Keep a hand on the main switch, on the south side: it is the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
+>
+> **With HEMY v2.1, the base never moves at the same time as the mount:** during a goto or a move by hand it refuses, and stops if it was moving. It also stops, in less than a second, if the mount goes off. The push button of the mount cuts both: at the next switch-on, confirm where the base stands.
 
 The program of the board was only tried on a simulated base: do its [first start](erb/firmware/README.md#first-start) with the motors on the table.
 

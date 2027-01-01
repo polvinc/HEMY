@@ -37,7 +37,7 @@
 <text x="165" y="176" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700">HEMY v2.1</text>
 <text x="165" y="197" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">round plug, 4 wires</text>
 <text x="60" y="227" font-size="16" fill="#5c6773" text-anchor="start" font-weight="700">1</text>
-<text x="84" y="227" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">+12 V, fuse 3 A</text>
+<text x="84" y="227" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">+12 V, fuse 2 A</text>
 <path d="M290,221 L452,221" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="60" y="279" font-size="16" fill="#5c6773" text-anchor="start" font-weight="700">2</text>
 <text x="84" y="279" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">ground</text>

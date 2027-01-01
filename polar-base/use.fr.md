@@ -72,6 +72,8 @@ Un nouveau lieu, 5° de latitude plus loin ? Environ 35 poussées. Ensuite, la c
 
 > [!CAUTION]
 > **Pas de fin de course : la base ne sait que ce que vous lui dites.** Gardez une main sur l'interrupteur, côté sud : c'est votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
+>
+> **Avec HEMY v2.1, la base ne bouge jamais en même temps que la monture :** pendant un pointage ou un déplacement aux touches, elle refuse, et s'arrête si elle bougeait. Elle s'arrête aussi, en moins d'une seconde, si la monture s'éteint. Le bouton de la monture coupe les deux : à l'allumage suivant, confirmez la place de la base.
 
 Le programme de la carte n'a été essayé que sur une base simulée : faites son [premier démarrage](erb/firmware/README.md#first-start) (en anglais) moteurs sur la table.
 

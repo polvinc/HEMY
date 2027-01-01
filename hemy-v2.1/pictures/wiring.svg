@@ -19,13 +19,13 @@
 <rect x="60" y="462" width="260" height="72" rx="12" fill="#fdecec" stroke="#c8202c" stroke-width="2"/>
 <text x="190.0" y="493.98" font-size="18" fill="#20262e" text-anchor="middle" font-weight="700">XT60 plug</text>
 <text x="190.0" y="515.98" font-size="15.5" fill="#20262e" text-anchor="middle" font-weight="400">supply cable with its 15 A fuse</text>
-<rect x="100" y="572" width="180" height="44" rx="12" fill="#fdecec" stroke="#c8202c" stroke-width="2"/>
-<text x="190.0" y="600.12" font-size="17" fill="#20262e" text-anchor="middle" font-weight="700">Fuse 3 A</text>
+<rect x="80" y="562" width="220" height="62" rx="12" fill="#fdecec" stroke="#c8202c" stroke-width="2"/>
+<text x="190.0" y="588.62" font-size="17" fill="#20262e" text-anchor="middle" font-weight="700">Fuse 2 A</text>
+<text x="190.0" y="610.62" font-size="14.5" fill="#20262e" text-anchor="middle" font-weight="400">12 V back from the mount</text>
 <rect x="60" y="662" width="260" height="78" rx="12" fill="#ffffff" stroke="#20262e" stroke-width="2"/>
 <text x="190.0" y="696.98" font-size="18" fill="#20262e" text-anchor="middle" font-weight="700">Round plug</text>
 <text x="190.0" y="718.98" font-size="15.5" fill="#5c6773" text-anchor="middle" font-weight="400">Polar Base: 12 V and data</text>
-<path d="M190,534 L190,572" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M190,616 L190,662" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190,624 L190,662" fill="none" stroke="#c8202c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="440" y="352" width="230" height="268" rx="12" fill="#1f5a3c" stroke="#1f5a3c" stroke-width="2"/>
 <text x="555.0" y="493.2" font-size="20" fill="#20262e" text-anchor="middle" font-weight="700"></text>
 <text x="555.0" y="384" font-size="19" fill="#fff" text-anchor="middle" font-weight="700">Power board</text>
@@ -33,7 +33,7 @@
 <rect x="455" y="417" width="200" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
 <text x="555.0" y="441.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">F1  10 A, saddle</text>
 <rect x="455" y="467" width="200" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
-<text x="555.0" y="491.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">F2  3 A, mount</text>
+<text x="555.0" y="491.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">F2  3 A, mount, base</text>
 <rect x="455" y="517" width="200" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
 <text x="555.0" y="541.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">INPUT</text>
 <rect x="455" y="567" width="200" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
@@ -61,7 +61,8 @@
 <rect x="812" y="577" width="226" height="38" rx="8" fill="#2c7350" stroke="#2c7350" stroke-width="2"/>
 <text x="925.0" y="601.4" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">4, 5  Polar Base</text>
 <path d="M320,182 L390,182 L390,436 L455,436" fill="none" stroke="#c8202c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M320,498 L390,498 L390,536 L455,536" fill="none" stroke="#c8202c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320,498 L390,498 L390,530 L455,530" fill="none" stroke="#c8202c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M455,546 L390,546 L390,593 L300,593" fill="none" stroke="#c8202c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M655,486 L740,486 L740,496 L812,496" fill="none" stroke="#c8202c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="336.0" y="316" width="108" height="28" rx="7" fill="#5c6773"/>
 <text x="390" y="335.5" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">through DEC</text>
@@ -115,5 +116,5 @@
 <text x="1088" y="752" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">USB, data</text>
 <path d="M1200,716 L1236,716" fill="none" stroke="#20262e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="1248" y="722" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">motors, sensors</text>
-<text x="40" y="800" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">The push button switches the mount off. It does not switch off the sockets of the saddle nor the Polar Base.</text>
+<text x="40" y="800" font-size="16" fill="#20262e" text-anchor="start" font-weight="400">The push button switches off the mount and the Polar Base. It does not switch off the sockets of the saddle. The 12 V of the base comes back from F2 by the middle contact of INPUT.</text>
 </svg>

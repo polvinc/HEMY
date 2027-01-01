@@ -48,7 +48,7 @@ def base_wiring():
     d.box(800,440,360,70,'Never unplug a motor with the 12 V on',('it kills its driver',),'#fff4e5','#e8b56a',INK,16)
     # mount
     d.box(40,150,250,250,'',()); d.text(165,176,'HEMY v2.1',20,INK,'middle',700); d.text(165,197,'round plug, 4 wires',15.5,GREY,'middle')
-    for y,n,t,c in ((221,'1','+12 V, fuse 3 A',RED),(273,'2','ground',INK),(325,'3','data out',BLUE),(377,'4','data in',BLUE)):
+    for y,n,t,c in ((221,'1','+12 V, fuse 2 A',RED),(273,'2','ground',INK),(325,'3','data out',BLUE),(377,'4','data in',BLUE)):
         d.text(60,y+6,n,16,GREY,w=700); d.text(84,y+6,t,16,INK); d.line([(290,y),(452,y)] ,c,5)
     d.box(322,203,86,36,'switch',(),'#ffffff',RED,RED,15,rx=8)
     d.box(40,440,250,70,'Other mounts',('12 V with a 3 A fuse, and USB',)); d.line([(290,461),(452,461)],BLUE,5,'2 9'); 
@@ -61,11 +61,11 @@ def mount_wiring():
     def pcb(x,y,w,h,t,u=''): d.box(x,y,w,h,'',(),G,G); d.text(x+w/2,y+32,t,19,'#fff','middle',700); u and d.text(x+w/2,y+53,u,14.5,'#d6e8dd','middle')
     def pin(x,y,w,t): d.box(x,y-19,w,38,t,(),G2,G2,'#fff',15,rx=8)
     zone(40,104,300,228,'Saddle'); pcb(60,144,260,76,'12 V board','XT60 and two 5.5 x 2.1 mm jacks'); pcb(60,236,260,76,'USB-C board','to the computer')
-    zone(40,420,300,340,'Foot of the mount'); d.box(60,462,260,72,'XT60 plug',('supply cable with its 15 A fuse',),'#fdecec',RED,INK,18); d.box(100,572,180,44,'Fuse 3 A',(),'#fdecec',RED,INK,17); d.box(60,662,260,78,'Round plug',('Polar Base: 12 V and data',),'#ffffff',INK,INK,18); d.line([(190,534),(190,572)],RED,5); d.line([(190,616),(190,662)],RED,5)
-    pcb(440,352,230,268,'Power board','fuses, soft start'); [pin(455,y,200,t) for y,t in ((436,'F1  10 A, saddle'),(486,'F2  3 A, mount'),(536,'INPUT'),(586,'push button'))]
+    zone(40,420,300,340,'Foot of the mount'); d.box(60,462,260,72,'XT60 plug',('supply cable with its 15 A fuse',),'#fdecec',RED,INK,18); d.box(80,562,220,62,'Fuse 2 A',('12 V back from the mount',),'#fdecec',RED,INK,17,14.5); d.box(60,662,260,78,'Round plug',('Polar Base: 12 V and data',),'#ffffff',INK,INK,18); d.line([(190,624),(190,662)],RED,5)
+    pcb(440,352,230,268,'Power board','fuses, soft start'); [pin(455,y,200,t) for y,t in ((436,'F1  10 A, saddle'),(486,'F2  3 A, mount, base'),(536,'INPUT'),(586,'push button'))]
     pcb(800,104,250,560,'FYSETC ERB V2.0','processor and two motor drivers'); [pin(812,y,226,t) for y,t in ((196,'J8  USB'),(246,'ENDSTOP  RA sensor'),(296,'SENSOR  DEC sensor'),(346,'GEAR  RA motor'),(396,'SELECTOR  DEC motor'),(446,'SERVO  brake'),(496,'24V, GND  (12 V here)'),(546,'28, 29  Wi-Fi  -  2, 3  FRAM'),(596,'4, 5  Polar Base'))]
     # 12 V
-    d.line([(320,182),(390,182),(390,436),(455,436)],RED,6); d.line([(320,498),(390,498),(390,536),(455,536)],RED,7); d.line([(655,486),(740,486),(740,496),(812,496)],RED,6); d.tag(390,330,'through DEC',GREY,108)
+    d.line([(320,182),(390,182),(390,436),(455,436)],RED,6); d.line([(320,498),(390,498),(390,530),(455,530)],RED,7); d.line([(455,546),(390,546),(390,593),(300,593)],RED,4); d.line([(655,486),(740,486),(740,496),(812,496)],RED,6); d.tag(390,330,'through DEC',GREY,108)
     # data
     d.line([(320,288),(430,288),(430,196),(812,196)],BLUE,5); d.line([(320,701),(740,701),(740,596),(812,596)],BLUE,5); d.tag(610,196,'USB cable, through DEC',GREY,196); d.tag(520,701,'two thin wires, through RA',GREY,216); d.box(700,632,84,34,'2 x 1 k',(),'#ffffff',BLUE,BLUE,14,rx=8)
     # small ones
@@ -75,6 +75,6 @@ def mount_wiring():
     d.box(1110,520,130,64,'MT3608',('12 V to 24 V',),size=16,sub=14.5); d.line([(1038,496),(1074,496),(1074,552),(1110,552)],RED,5); d.line([(1175,520),(1175,494)],RED,5)
     d.box(1290,520,140,64,'Wi-Fi module',('web page',),size=16,sub=14.5); d.box(1290,604,140,64,'FRAM',('memory',),size=16,sub=14.5); d.line([(1038,546),(1062,546),(1062,612),(1262,612),(1262,552),(1290,552)],INK,4); d.line([(1262,612),(1262,636),(1290,636)],INK,4)
     d.line([(1040,716),(1076,716)],RED,6); d.text(1088,722,'12 V, 24 V',16); d.line([(1040,746),(1076,746)],BLUE,5); d.text(1088,752,'USB, data',16); d.line([(1200,716),(1236,716)],INK,4); d.text(1248,722,'motors, sensors',16)
-    d.text(40,800,'The push button switches the mount off. It does not switch off the sockets of the saddle nor the Polar Base.',16,INK)
+    d.text(40,800,'The push button switches off the mount and the Polar Base. It does not switch off the sockets of the saddle. The 12 V of the base comes back from F2 by the middle contact of INPUT.',16,INK)
     d.save('hemy-v2.1/pictures/wiring.svg')
 one_cable(); base_wiring(); mount_wiring()

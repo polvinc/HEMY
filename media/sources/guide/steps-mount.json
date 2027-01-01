@@ -1419,14 +1419,14 @@
    "alone": true,
    "do": {
     "en": [
-     "Solder the board and [test it](boards/power/README.md#solder) before its wires. Then ten wires: `IN`, `SADDLE`, `MOUNT`, and the four of `BUTTON`. File the tails at the back down to 1.7 mm at most: below them, only 0.3 mm is free. Varnish the back.",
+     "Solder the board and [test it](boards/power/README.md#solder) before its wires. Then eleven wires: `IN`, `SADDLE`, `MOUNT`, the four of `BUTTON`, and a second red 22 AWG wire, twisted with the one of `MOUNT +` in the same hole: the 12 V of the Polar Base (not drawn). File the tails at the back down to 1.7 mm at most: below them, only 0.3 mm is free. Varnish the back.",
      "Two thin M3 nuts from below. Slide the front edge under the three lips, then two M3x6.",
-     "Mark the plugs: male MR30 INPUT, female XT30 SADDLE, small one MOUNT (2 contacts). Crimp the four contacts of BUTTON but leave their housing off: it does not pass between the motors. Two ties on the six thin wires."
+     "The second red wire goes to the middle contact of the male MR30. Mark the plugs: male MR30 INPUT, female XT30 SADDLE, small one MOUNT (2 contacts). Crimp the four contacts of BUTTON but leave their housing off: it does not pass between the motors. Two ties on the thin wires."
     ],
     "fr": [
-     "Soudez la carte et [essayez-la](boards/power/README.md#solder) (en anglais) avant ses fils. Puis dix fils : `IN`, `SADDLE`, `MOUNT` et les quatre de `BUTTON`. Limez les queues au dos à 1,7 mm au plus : dessous, il ne reste que 0,3 mm. Vernissez le dos.",
+     "Soudez la carte et [essayez-la](boards/power/README.md#solder) (en anglais) avant ses fils. Puis onze fils : `IN`, `SADDLE`, `MOUNT`, les quatre de `BUTTON`, et un deuxième fil rouge de 22 AWG, torsadé avec celui de `MOUNT +` dans le même trou : le 12 V de la Polar Base (pas dessiné). Limez les queues au dos à 1,7 mm au plus : dessous, il ne reste que 0,3 mm. Vernissez le dos.",
      "Deux écrous bas M3 par dessous. Glissez le bord avant sous les trois lèvres, puis deux M3x6.",
-     "Repérez les connecteurs : MR30 mâle INPUT, XT30 femelle SADDLE, le petit MOUNT (2 contacts). Sertissez les quatre contacts de BUTTON mais laissez leur boîtier de côté : il ne passe pas entre les moteurs. Deux colliers sur les six fils fins."
+     "Le deuxième fil rouge va au contact du milieu de la MR30 mâle. Repérez les connecteurs : MR30 mâle INPUT, XT30 femelle SADDLE, le petit MOUNT (2 contacts). Sertissez les quatre contacts de BUTTON mais laissez leur boîtier de côté : il ne passe pas entre les moteurs. Deux colliers sur les fils fins."
     ]
    },
    "screws": [
@@ -2342,16 +2342,16 @@
    "alone": true,
    "do": {
     "en": [
-     "Solder everything first. XT60: square end = +. Round socket: 1 = +12 V after the 3 A fuse.",
+     "Solder everything first. XT60: square end = +. Fuse holder: a red 22 AWG wire that comes down from INPUT (not drawn), **nothing from the XT60**. Round socket: 1 = +12 V after this 2 A fuse, 2 = ground of the XT60.",
      "Nut of the round socket in its slot. XT60 and fuse holder go in from above.",
      "Wires through the groove and the tube, slit foam in its foot. Two M3x10, then three M3x6, two washers on each.",
-     "Solder the female MR30, marked INPUT."
+     "Solder the female MR30, marked INPUT: + and − at its two ends, the wire of the fuse holder in the middle."
     ],
     "fr": [
-     "Soudez tout d’abord. XT60 : côté carré = +. Prise ronde : 1 = +12 V après le fusible de 3 A.",
+     "Soudez tout d’abord. XT60 : côté carré = +. Porte-fusible : un fil rouge de 22 AWG qui descend d’INPUT (pas dessiné), **rien ne vient de la XT60**. Prise ronde : 1 = +12 V après ce fusible de 2 A, 2 = masse de la XT60.",
      "Écrou de la prise ronde dans sa fente. XT60 et porte-fusible par le dessus.",
      "Fils dans la rainure et le tube, mousse fendue dans le pied. Deux M3x10, puis trois M3x6, deux rondelles sur chacune.",
-     "Soudez la MR30 femelle, repérée INPUT."
+     "Soudez la MR30 femelle, repérée INPUT : + et − à ses deux bouts, le fil du porte-fusible au milieu."
     ]
    },
    "screws": [
@@ -2380,8 +2380,8 @@
     "multimeter"
    ],
    "check": {
-    "en": "Without the 3 A fuse: no beep between + and -, nor between bare metal and either of them.",
-    "fr": "Sans le fusible de 3 A : aucun bip entre + et -, ni entre le métal nu et l’un des deux."
+    "en": "No beep between + and -, nor between bare metal and either of them. No beep between the + of the XT60 and contact 1 of the round socket, with or without the 2 A fuse.",
+    "fr": "Aucun bip entre + et -, ni entre le métal nu et l’un des deux. Aucun bip entre le + de la XT60 et le contact 1 de la prise ronde, avec ou sans le fusible de 2 A."
    },
    "warn": {
     "en": "Nothing printed may stand out under the metal foot: lay a ruler on it. If it does, file SB-13, never the metal.",
@@ -3642,12 +3642,12 @@
    "do": {
     "en": [
      "Head with a Vixen clamp: Vixen plate, four M5x12, each on its small washer 9 x 1. Before the threadlocker, put a screw with its washer through the plate: 5.5 to 6.4 mm must stand out.",
-     "Polar Base: no Vixen plate. First the 3 A fuse, then screw the round plug on, power off. Then follow the guide of the base.",
+     "Polar Base: no Vixen plate. First the 2 A fuse, then screw the round plug on, button released. Then follow the guide of the base.",
      "Lead the supply cable down along the foot. One tie through the two holes of the ring SB-30 takes the pull."
     ],
     "fr": [
      "Tête avec une mâchoire Vixen : plaque Vixen, quatre M5x12, chacune sur sa petite rondelle 9 x 1. Avant le frein-filet, passez une vis avec sa rondelle dans la plaque : elle doit dépasser de 5,5 à 6,4 mm.",
-     "Polar Base : pas de plaque Vixen. D’abord le fusible de 3 A, puis vissez la prise ronde, alimentation coupée. Suivez ensuite le guide de la base.",
+     "Polar Base : pas de plaque Vixen. D’abord le fusible de 2 A, puis vissez la prise ronde, bouton relevé. Suivez ensuite le guide de la base.",
      "Descendez le câble d’alimentation le long du pied. Un collier par les deux trous de la couronne SB-30 reprend l’effort."
     ]
    },
@@ -3675,8 +3675,8 @@
     "fr": "**Tête Vixen :** au-dessus de 10 kg de télescope, sa mâchoire peut être le point faible ; personne ne l’a calculée. Serrez-la fermement, et tirez sur la monture à la main avant de monter le télescope. Trépied large et lourd."
    },
    "warn": {
-    "en": "Without these washers, the screws touch the end of their threads and hold nothing. No base: cap on the round socket, 3 A fuse out.",
-    "fr": "Sans ces rondelles, les vis butent au fond du taraudage et ne serrent rien. Sans la base : bouchon sur la prise ronde, fusible de 3 A dehors."
+    "en": "Without these washers, the screws touch the end of their threads and hold nothing. No base: cap on the round socket, 2 A fuse out.",
+    "fr": "Sans ces rondelles, les vis butent au fond du taraudage et ne serrent rien. Sans la base : bouchon sur la prise ronde, fusible de 2 A dehors."
    }
   },
   {
