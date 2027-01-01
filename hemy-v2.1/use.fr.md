@@ -21,7 +21,9 @@ Distance = de la platine au point où le tube s'équilibre avec sa caméra, **pl
 
 Jamais plus de 15 kg. Au-delà de 20 cm : ne le montez pas. Entre deux lignes ou deux colonnes : le poids le plus faible. Au-delà de 48° : celui de 48°.
 
-Courant coupé, un frein retient l'axe AD (RA en anglais, le nom gravé et imprimé), celui qui suit le ciel. Sur la v2.0 de l'auteur, qui a le même, il a tenu [59 N·m](../hemy-v2.0/order/README.md#what-was-measured) sans glisser (page en anglais). Le tableau est fait pour 25 N·m : les moteurs donnent 26 N·m sous 11 V (calculé, jamais mesuré).
+Courant coupé, un frein retient l'axe AD (RA en anglais, le nom gravé et imprimé), celui qui suit le ciel. Sur la v2.0 de l'auteur, qui a le même, il a tenu [59 N·m](../hemy-v2.0/order/README.md#what-was-measured) sans glisser (page en anglais). Le tableau est fait pour 25 N·m. À 1,25° par seconde, le moteur AD donne 34 N·m sous 11 V, avec 30 % gardés en réserve (calculé, jamais mesuré).
+
+Le boîtier a été recalculé à 15 kg, centre de gravité à 15 cm de la platine : les plaques et la platine restent loin de leur limite, et la vis la plus chargée garde une marge de 2,5 contre le glissement. **Cette marge vient du serrage :** respectez les couples du guide de montage. [Les chiffres](../engineering/notes.fr.md#hemy-v21-à-15-kg-janvier-2027).
 
 **Après tout travail sur le frein ou la courroie AD :** sans télescope, courant coupé, tournez l'axe AD à la main. Il doit résister fermement.
 
@@ -57,7 +59,7 @@ Il soulage de moitié le moteur et le frein AD, un peu moins là où le tableau 
 | Où | Quoi |
 |---|---|
 | Pied, XT60 | arrivée du 12 V : **de 11 à 15 V,** câble avec son fusible de 15 A |
-| Pied, prise ronde | la Polar Base. Branchez-la avec le 12 V débranché. Sans la base : bouchon en place, fusible 3 A enlevé |
+| Pied, prise ronde | la Polar Base. Le bouton la coupe avec la monture : branchez-la bouton relevé. Sans la base : bouchon en place, fusible de 2 A enlevé |
 | Platine, XT60 et deux jacks | 12 V pour la caméra et l'ordinateur, 4 A au plus par jack |
 | Platine, USB-C | l'ordinateur : deux ports, d'abord la monture (9600 bauds), puis la Polar Base (115200) |
 | Téléphone | Wi-Fi `HEMY-SWS`, puis la [page web](../firmware/README.fr.md#la-page-web) |
@@ -72,7 +74,7 @@ Le câble que vous branchez sur la XT60 de la platine doit être en 16 AWG ou pl
 
 1. La monture sur un trépied stable, en position de départ, courant coupé.
 2. Le contrepoids s'il y en a un. Puis le télescope : les deux molettes serrées à la main, une vis d'arrêt à chaque bout de sa queue d'aronde, un cordon de sécurité de 3 mm entre le trou de la platine et un collier du tube. Une petite marque là où une mâchoire appuie est normale.
-3. **Équilibrez DEC.** Tenez le tube et laissez-le tourner doucement. S'il part d'un côté, faites glisser sa queue d'aronde dans la platine et resserrez les deux molettes. **Ramenez-le en position de départ.**
+3. **Équilibrez DEC.** Tenez le tube et laissez-le tourner doucement. S'il part d'un côté, faites glisser sa queue d'aronde dans la platine et resserrez les deux molettes. **Le point d'équilibre du tube doit tomber à 4 cm au plus du milieu de la platine à 11 kg, à 3 cm au plus à 15 kg.** Sans courant, DEC commence à tourner vers 9 N·m (mesuré sur une v2.0), soit 8 cm à 11 kg et 6 cm à 15 kg : gardez la moitié. **Ramenez-le en position de départ.**
 4. Branchez la caméra et l'ordinateur. **Tenez le tube,** puis mettez sous tension. Le frein AD reste fermé jusqu'au début du suivi.
 5. Donnez la date et l'heure : sur la page web, touchez **Envoyer l'heure de cet appareil.** KStars le fait tout seul. **Sortir du parking** si la page le demande, puis lancez le suivi. Lâchez le tube.
 6. Regardez le chemin du tube, puis **Chercher le départ** (Find Home), un doigt sur **STOP :** aucune limite n'agit à ce moment-là. Relancez le suivi. La monture s'arrête avant le départ ? Voir [Find Home with sensors](../firmware/settings.md#find-home-with-sensors) (en anglais).

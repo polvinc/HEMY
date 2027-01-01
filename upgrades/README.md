@@ -20,7 +20,7 @@ RA is the axis that follows the sky, DEC the one that chooses the target. A goto
 |---|---|---|---|---|---|
 | **easier nights with KStars** | [New firmware](../firmware/README.md#update-a-mount-that-already-works) | Once a target has crossed the north-south line, the next goto moves the telescope to the other side by itself | **free** | easy | computer, USB-C cable |
 | **my phone as hand controller** | [New web page](../firmware/README.md#the-web-page) | Map of the sky, search, alignment, night colours, STOP always visible | **free**, or 18 USD if you do not have the module yet | easy, mount open once | Wi-Fi module, 3.3 V USB adapter |
-| **less noise, now** | [Quiet: the setting](quiet/README.md#1-the-setting-free) | No more whistle, a lower hum. Gotos at 1.25°/s, not 2 | **free** | easy | the new firmware |
+| **less noise, now** | [Quiet: the setting](quiet/README.md#1-the-setting-free) | No more whistle, a lower hum. Gotos at 1.25°/s, not 1.33 | **free** | easy | the new firmware |
 | **even less noise** | Quiet: [damping](quiet/README.md#2-damp-the-panels), [softer motor](quiet/README.md#3-a-softer-motor) | Quieter panels. More torque in reserve on RA | 5 EUR, motor 10 EUR | easy to medium; motor: medium to hard, 2 to 4 h | - |
 | **one strong 12 V plug** | [Power](power/README.md) | At the foot, where nothing turns. Three fuses, protection against a reversed supply | 160 EUR | hard: solder, then 3 h or more, two people | best with Saddle |
 | **12 V and USB-C beside the telescope** | [Saddle](saddle/README.md) | Three 12 V outlets, one USB-C socket, cables protected in the axis | 220 EUR | hard: solder, then half a day, two people | best with Power: up to 3 times more current |

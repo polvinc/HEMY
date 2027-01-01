@@ -49,7 +49,7 @@ After any work on the brake or on the RA belt, which carries it: no telescope, p
 | Check | How to see it | What to do |
 |---|---|---|
 | **Firmware** from before December 2026 | The mount tracks as soon as it is switched on | [Update a mount that already works](../firmware/README.md#update-a-mount-that-already-works) |
-| **Slew speed** kept in the memory | `:GX97#` does not answer `2.0#` | Send `:SX93,3#`, then `:GX97#` again |
+| **Slew speed** kept in the memory | `:GX97#` does not answer `1.3#`: a mount flashed before January 2027 keeps 2° per second | Send `:SX93,3#`, then `:GX97#` again |
 | **Motor outputs,** swapped in the firmware in November 2025 | After the update, the wrong axis moves | RA motor on `MOT1`, DEC motor on `MOT2`: see [Motors](wiring.md#motors) |
 | **Ratio** of the reducers | The stars drift in RA by about 9 arcmin per hour, without guiding | Count the turns: [step 5](assembly.md#step-5-check-the-dec-reducer) |
 

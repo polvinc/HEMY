@@ -31,7 +31,7 @@ Chaque bloc porte le suivant.
 <img src="pictures/how-it-works/v2-ra.png" width="640" alt="Trois positions de l'axe AD : le boîtier, la platine et le télescope tournent ensemble, le pied reste immobile">
 
 - L'axe AD (ascension droite, *RA* en anglais) est celui qui vise le pôle. Dans cette image, tout ce qui est en orange tourne.
-- Il tourne de 15° par heure pour suivre une étoile, et jusqu'à 2° par seconde (réglage du logiciel) pour aller vers une autre.
+- Il tourne de 15° par heure pour suivre une étoile, et jusqu'à 1,33° par seconde (réglage du logiciel) pour aller vers une autre.
 - Des câbles suivent le mouvement : il ne doit donc pas tourner sans fin. Le logiciel a des limites, essayées dans un simulateur seulement. Il n'y a pas de butée en métal.
 
 ### L'axe DEC choisit la cible

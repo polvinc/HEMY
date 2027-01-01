@@ -21,7 +21,9 @@ Distance = from the saddle to the point where the tube balances, with its camera
 
 Never more than 15 kg. Beyond 20 cm: do not mount it. Between two lines or two columns: the smaller weight. Beyond 48°: that of 48°.
 
-With the power off, a brake holds RA, the axis that follows the sky. On the v2.0 of the author, which has the same one, it held [59 N·m](../hemy-v2.0/order/README.md#what-was-measured) without slipping. The table is for 25 N·m: the motors give 26 N·m at 11 V (calculated, never measured).
+With the power off, a brake holds RA, the axis that follows the sky. On the v2.0 of the author, which has the same one, it held [59 N·m](../hemy-v2.0/order/README.md#what-was-measured) without slipping. The table is for 25 N·m. At 1.25° per second, the RA motor gives 34 N·m at 11 V, with 30 % kept in reserve (calculated, never measured).
+
+The body was calculated again at 15 kg, centre of gravity 15 cm from the saddle: the plates and the saddle stay far from their limit, and the most loaded screw keeps a margin of 2.5 against slipping. **This margin comes from the tightening:** keep to the torques of the build guide. [The figures](../engineering/notes.fr.md#hemy-v21-à-15-kg-janvier-2027) (in French).
 
 **After any work on the brake or the RA belt:** no telescope, power off, turn RA by hand. It must resist firmly.
 
@@ -57,7 +59,7 @@ It halves the work of the RA motor and brake, a little less where the table says
 | Where | What |
 |---|---|
 | Foot, XT60 | 12 V in: **11 to 15 V,** cable with its 15 A fuse |
-| Foot, round plug | the Polar Base. Plug it in with the 12 V unplugged. Without the base: cap on, 3 A fuse out |
+| Foot, round plug | the Polar Base. The push button cuts it together with the mount: plug it in with the button released. Without the base: cap on, 2 A fuse out |
 | Saddle, XT60 and two jacks | 12 V for camera and computer, 4 A at most on each jack |
 | Saddle, USB-C | the computer: two ports, first the mount (9600 baud), then the Polar Base (115200) |
 | Phone | Wi-Fi `HEMY-SWS`, then the [web page](../firmware/README.md#the-web-page) |
@@ -72,7 +74,7 @@ The cable you plug into the XT60 of the saddle must be 16 AWG or thicker, or hav
 
 1. Mount on a steady tripod, in the start position, power off.
 2. Counterweight, if any. Then the telescope: both knobs tight by hand, a stop screw at each end of its bar, a 3 mm safety cord from the hole of the saddle to a ring of the tube. A small mark where a clamp presses is normal.
-3. **Balance DEC.** Hold the tube and let it turn gently. If it swings, slide its bar in the saddle and tighten both knobs. **Bring it back to the start position.**
+3. **Balance DEC.** Hold the tube and let it turn gently. If it swings, slide its bar in the saddle and tighten both knobs. **The balance point of the tube must lie 4 cm at most from the middle of the saddle at 11 kg, 3 cm at most at 15 kg.** Without power, DEC begins to turn at about 9 N·m (measured on a v2.0), that is 8 cm at 11 kg and 6 cm at 15 kg: keep to half of it. **Bring it back to the start position.**
 4. Plug in camera and computer. **Hold the tube,** then switch on. The RA brake stays closed until the mount tracks.
 5. Give the date and time: on the web page, touch **Send the time of this device.** KStars does it by itself. **Un-Park** if the page asks, then start tracking. Now let go.
 6. Look at the path of the tube, then **Find Home,** a finger on **STOP:** no limit applies here. Start tracking again. It stops before home? See [Find Home with sensors](../firmware/settings.md#find-home-with-sensors).

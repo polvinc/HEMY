@@ -16,7 +16,7 @@ During a goto (a fast move to a target), a HEMY v2.0 whistles and hums. A free s
 | [2. Damping](#2-damp-the-panels) | A panel that sings calms down | about 5 EUR, before shipping | Easy to medium |
 | [3. Softer motor](#3-a-softer-motor) | More torque in reserve | about 10 EUR, before shipping | Medium to hard, 2 to 4 h |
 
-**The price of silence:** 1.25°/s instead of 2.0: a goto of 90° takes 76 s, not 48. Tracking and [payload](../README.md) do not change.
+**The price of silence:** 1.25°/s instead of 1.33: a goto of 90° takes 74 s, not 69. Tracking and [payload](../README.md) do not change.
 
 <br clear="right">
 
@@ -82,4 +82,4 @@ The [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32nc
 
 ## Go back
 
-Set `0`, flash, send `:SX93,3#`: `:GX97#` must answer `2.0#`. With the new motor, first put the old one back. The butyl sheets can stay; to remove them, peel them off and clean the plate.
+Set `0`, flash, send `:SX93,3#`: `:GX97#` must answer `1.3#`. With the new motor, first put the old one back. The butyl sheets can stay; to remove them, peel them off and clean the plate.

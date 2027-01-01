@@ -35,7 +35,7 @@ On the v2.0 of the author, on a bench, with a bar on the axis and a weight on th
 
 This is one mount. The torques are for a level bar, and the weight of the bar is not counted.
 
-**Where the limit comes from.** The weights of the table are calculated for 25 N·m on the RA axis. The brake holds more than twice that. **The motors now set the limit:** at 2° per second they give 29 N·m at 12 V and 26 N·m at 11 V, with 30 % kept in reserve. This is calculated, nobody has measured it. The author's v2.0 has carried a 100 mm refractor of about 11 kg, equipped.
+**Where the limit comes from.** The weights of the table are calculated for 25 N·m on the RA axis. The brake holds more than twice that. **The motors now set the limit:** at 1.33° per second, the speed of the program since January 2027, they give 39 N·m at 12 V and 36 N·m at 11 V, with 30 % kept in reserve. At the former 2° per second it was 29 and 26. This is calculated, nobody has measured it. The author's v2.0 has carried a 100 mm refractor of about 11 kg, equipped.
 
 ## The base under the mount
 

@@ -44,9 +44,11 @@ En français et en anglais. Autres onglets : **Réglages**, **Aligner** sur 1 à
 |---|---|---|
 | KStars et Ekos | pilote INDI LX200 OnStep : [guide](../hemy-v2.0/kstars.md) (en anglais) | essayé avec la monture simulée |
 | N.I.N.A. et d'autres sous Windows | pilote ASCOM d'OnStep : [wiki](https://groups.io/g/onstep/wiki/home) | à essayer |
-| Stellarium, SkySafari | protocole LX200 | à essayer |
+| Stellarium | type `Meade LX200 (compatible)`, par l'USB | version 0.22.2 essayée avec la HEMY v2.1 simulée : position, pointage et synchronisation marchent |
+| SkySafari | type `Meade LX-200 Classic`, par le Wi-Fi | à essayer |
 
 - **USB :** 9600 bauds. La v2.1 montre deux ports : d'abord la monture, puis la Polar Base.
+- **Stellarium :** donnez d'abord la date et l'heure à la monture, par la page web. Sans elles, elle refuse le pointage et Stellarium ne dit rien. Un nouveau pointage ou une synchronisation pendant un pointage arrête la monture : recommencez ensuite. Son bouton d'arrêt n'a rien envoyé (un seul essai) : pour arrêter, **STOP** sur la page web.
 - **Wi-Fi :** `192.168.0.1`, port 9998, ou 9999 si la connexion échoue. La page web peut rester ouverte.
 
 ## HEMY v2.1
@@ -68,7 +70,7 @@ Les deux programmes sont prêts. Rien à installer : vous copiez un fichier sur 
 
 **Plus tard, sans rien ouvrir :** branchez le câble USB sur la platine et envoyez `:EUPDATE#` à la monture. Elle ferme son frein, coupe ses moteurs et devient le disque `RPI-RP2`. **Tenez le tube : DEC n'a pas de frein.** Vous changez d'avis ? Coupez le 12 V, puis remettez-le.
 
-Si vous avez compté 101 tours sur un réducteur, et non 100, ou si vous avez le kit Silence, changez [`Config.h`](settings.md#options-of-your-mount) et [compilez](settings.md#build-from-a-command-line). Programmez ensuite le [module Wi-Fi](#module-wi-fi), puis reprenez votre [guide](../hemy-v2.1/build.fr.md).
+Si vous avez compté 101 tours sur un réducteur, et non 100, ou si vous avez monté le moteur du kit Silence, changez [`Config.h`](settings.md#options-of-your-mount) et [compilez](settings.md#build-from-a-command-line). Programmez ensuite le [module Wi-Fi](#module-wi-fi), puis reprenez votre [guide](../hemy-v2.1/build.fr.md).
 
 ## HEMY v2.0 : mettre le firmware dans la monture
 
