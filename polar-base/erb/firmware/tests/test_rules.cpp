@@ -9,8 +9,8 @@
 using namespace hemy;
 
 TEST(Geometry_steps_per_arcminute_of_the_guide) {
-  struct { double lat, steps; } t[] = {{20, 227.2}, {36.1, 249.9}, {43, 258.2}, {48, 263.6}, {52.6, 268.2}};
-  const double az = 121.5;
+  struct { double lat, steps; } t[] = {{20, 302.9}, {36.1, 333.2}, {43, 344.2}, {48, 351.5}, {52.6, 357.5}};
+  const double az = 172.1;
   for (auto &c : t) CHECK_NEAR((altRaw(c.lat + 0.01) - altRaw(c.lat - 0.01)) / 1.2, c.steps, 0.15);
   CHECK_NEAR((azRaw(0.01) - azRaw(-0.01)) / 1.2, az, 0.1);
 }
@@ -25,7 +25,7 @@ TEST(Geometry_soft_limits_of_the_guide) {
   Limits az = softLimits(AxisId::Az, 0), alt = softLimits(AxisId::Alt, 0, 104);
   CHECK_NEAR(altDegrees(alt.lo), 36.1, 1e-4); CHECK_NEAR(altDegrees(alt.hi), 52.5, 1e-4);
   // Room to the metal: the stops are at 84.0 and 61.2 mm between the pivots, and it is 67.661 mm at 48 degrees
-  CHECK((67.661 - 84.0) * 12000 <= alt.lo - 1.0 * 12000); CHECK((67.661 - 61.2) * 12000 >= alt.hi + kStopRoomMm * 12000);
+  CHECK((67.661 - 84.0) * 16000 <= alt.lo - 1.0 * 16000); CHECK((67.661 - 61.2) * 16000 >= alt.hi + kStopRoomMm * 16000);
   CHECK_NEAR(azDegrees(az.lo), -6, 1e-4); CHECK_NEAR(azDegrees(az.hi), 6, 1e-4);
   Limits narrow = softLimits(AxisId::Alt, 1, 104);
   for (int rod : {0, 87, 90, 124}) { Limits none = softLimits(AxisId::Alt, 0, rod); CHECK(none.lo == 0 && none.hi == 0); }
@@ -206,14 +206,14 @@ TEST(Texts_of_refusals_follow_the_numbers) {
 }
 TEST(Dead_zones_and_currents_of_this_base) {
   MotorSettings d = motorDefaults();
-  CHECK(d.maX == 1000 && d.maY == 1200 && kMaxAzMa == 1100 && kMaxAltMa == 1350);
+  CHECK(d.maX == 1000 && d.maY == 1350 && kMaxAzMa == 1100 && kMaxAltMa == 1350);
   CHECK(validTuning(d.az.approach, d.az.relief) && validTuning(d.alt.approach, d.alt.relief));
-  CHECK_NEAR(d.az.approach, 25 * 121.47, 1); CHECK_NEAR(d.az.relief, 0.8 * 121.47, 1);
-  CHECK_NEAR(d.alt.approach, 1.6 * 263.6, 1); CHECK(d.alt.relief == 0);
-  // The way up is longer than the largest calculated dead zone, 20 arcminutes, everywhere.
-  for (double az : {-6., 0., 6.}) CHECK(d.az.approach > 1.15 * 20 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
-  // And the move back is not longer than the smallest wind-up.
-  for (double az : {-6., 0., 6.}) CHECK(d.az.relief < 0.9 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
+  CHECK_NEAR(d.az.approach, 15 * 172.1, 1); CHECK_NEAR(d.az.relief, 0.2 * 172.1, 1);
+  CHECK_NEAR(d.alt.approach, 1.6 * 351.5, 1); CHECK(d.alt.relief == 0);
+  // The way up is longer than the largest calculated dead zone, 10 arcminutes, everywhere.
+  for (double az : {-6., 0., 6.}) CHECK(d.az.approach > 1.15 * 10 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
+  // And the move back is not longer than the smallest wind-up of one side, 0.55 arcminute.
+  for (double az : {-6., 0., 6.}) CHECK(d.az.relief < 0.5 * 300 * rawPerUnit(AxisId::Az, std::lround(az * 18000)));
 }
 TEST(Status_texts_fit) {
   BaseSnapshot s;

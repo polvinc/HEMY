@@ -36,15 +36,15 @@
 
 ## La Polar Base
 
-<img src="polar-base/pictures/hero.jpg" width="100%" alt="La Polar Base : une petite base inclinable, un capot sur ses deux moteurs et l'électronique entre ses quatre entretoises">
+<img src="polar-base/pictures/hero.jpg" width="100%" alt="La Polar Base : une petite base inclinable, un capot sur ses deux moteurs et l'électronique dessous">
 
-Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À la main, il faut de la patience. La [Polar Base](polar-base/README.fr.md) se place entre le trépied et la monture. L'ordinateur regarde les étoiles, et deux moteurs corrigent la visée. Des ressorts la gardent : rien à bloquer. Elle pèse environ 2,2 kg avec ses moteurs et se monte aussi sous une v2.0. Il lui faut une caméra et un ordinateur. Le programme de ses moteurs est en cours d'écriture ; en attendant, elle se règle à la main.
+Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À la main, il faut de la patience. La [Polar Base](polar-base/README.fr.md) se place entre le trépied et la monture. L'ordinateur regarde les étoiles, et deux moteurs corrigent la visée. Des ressorts la gardent : rien à bloquer. Elle pèse environ 2,6 kg avec ses moteurs et se monte aussi sous une v2.0. Il lui faut une caméra et un ordinateur. Le programme de ses moteurs est en cours d'écriture ; en attendant, elle se règle à la main.
 
 ## De la commande à la première étoile
 
 | | Vous faites | Il vous faut |
 |---|---|---|
-| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | cinq boutiques et un magasin de bricolage. Environ 1200 EUR pour la monture, environ 420 EUR de plus pour la Polar Base avec ses moteurs, hors port et taxes (décembre 2026). Moins cher par deux ou par cinq. Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
+| 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | cinq boutiques et un magasin de bricolage. Environ 1200 EUR pour la monture, environ 455 EUR de plus pour la Polar Base avec ses moteurs, hors port et taxes (décembre 2026 et janvier 2027). Moins cher par deux ou par cinq. Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
 | 2 | **[Construire](hemy-v2.1/build.fr.md)** | des clés six pans, un fer à souder, un multimètre. Une image 3D pour chaque étape |
 | 3 | **[Charger le programme](firmware/README.fr.md)** | un ordinateur, un câble USB, et un petit adaptateur pour le module Wi-Fi, à programmer **avant** de le monter |
 | 4 | **[Essayer, puis observer](hemy-v2.1/use.fr.md)** | un essai d'une heure sur l'établi, puis une nuit claire |

@@ -80,7 +80,7 @@ TEST(limits_of_the_altitude) {
       long to = hemy::unitsFromRaw(hemy::AxisId::Alt, up ? h.hi - 30 : h.lo + kApproachAlt + 30);
       CHECK(refused("$J=G53Y" + std::to_string(up ? hemy::unitsFromRaw(hemy::AxisId::Alt, h.hi) + 40 : hemy::unitsFromRaw(hemy::AxisId::Alt, h.lo) - 40) + "F3000", "altitude: beyond the soft limits"));
       CHECK_EQ_STR(usb("$J=G53Y" + std::to_string(to) + "F3000"), "ok"); waitIdle(300); spin(1);
-      double room = std::fabs(hemy::altRaw(up ? stops.hi : stops.lo) - (up ? g_highAlt : g_lowAlt)) / kTurn;  // turns of the wheel before the metal
+      double room = std::fabs(hemy::altRaw(up ? stops.hi : stops.lo) - (up ? g_highAlt : g_lowAlt)) / kTurnAlt;  // turns of the wheel before the metal
       CHECK(room >= (up ? 0.41 : 1.04) && room < (up ? 0.83 : 1.28));
     }
     CHECK(g_alt.slipped == 0 && g_alt.degrees() < c.high);
@@ -161,7 +161,7 @@ TEST(a_motor_that_slips_at_a_metal_stop) {
     fresh(0, c.real, false);
     CHECK_EQ_STR(usb("$BASE=middle," + number(c.told)), "ok");
     std::string r = indiMove(0, lround(c.by * 18000));
-    CHECK(r == "OK" && g_alt.slipped > kTurn);
+    CHECK(r == "OK" && g_alt.slipped > kTurnAlt);
     CHECK_NEAR(status().y / 18000, c.told + c.by, 0.001);                 // what it believes
     hemy::Range stops = hemy::altStops(kRodInUse);
     CHECK_NEAR(hemy::altDegrees(g_alt.motor), c.by > 0 ? stops.hi : stops.lo, 0.04);  // where it is
@@ -187,11 +187,11 @@ TEST(a_motor_that_slips_at_a_metal_stop) {
   CHECK(g_alt.slipped > 0 && status().moving);
   usb("!"); long n = g_alt.slipped; spin(2); CHECK(g_alt.slipped - n < 1300 && !status().moving);
 }
-TEST(azimuth_with_the_play_that_was_calculated) {   // 7 to 20 arcminutes, 4 to 10 of it wind-up
+TEST(azimuth_with_the_play_that_was_calculated) {   // 1 to 10 arcminutes, 1 to 2 of it wind-up
   double per = (hemy::azRaw(0.01) - hemy::azRaw(-0.01)) / 1.2, all = 0, slowest = 0, t = 0;
-  for (double play : {0., 3., 5., 10.}) for (double wind : {2., 5.}) for (double alt : {0.2, 0.5}) {
+  for (double play : {0., 2.5, 5., 8.}) for (double wind : {0.5, 1.}) for (double alt : {0.2, 0.5}) {
     fresh();
-    g_az.deadZone = (play + 2 * wind) * per; g_alt.deadZone = alt * 258;
+    g_az.deadZone = (play + 2 * wind) * per; g_alt.deadZone = alt * 344;
     CHECK(indiMove(300, 300) == "OK");
     double worst = 0;
     for (auto m : {std::pair<double, double>{5, 5}, {-1.5, -1.2}, {-0.5, 0.4}, {0.5, -0.4}, {-30, 20}, {0.3, 0.3}, {-0.3, -0.3}, {25, -21}}) {
@@ -234,14 +234,14 @@ TEST(alignment_by_the_board_with_the_largest_play) {
 }
 TEST(currents_have_a_fixed_maximum) {
   fresh();
-  CHECK(says("|ma:1000,1200|max:1100,1350|") && !says("load:"));
+  CHECK(says("|ma:1000,1350|max:1100,1350|") && !says("load:"));
   for (const char *c : {"$BASE=current,1101,1200", "$BASE=current,1000,1351", "$BASE=current,1200,1000", "$BASE=current,399,1200"}) CHECK(refused(c, "azimuth 400 to 1100 mA, altitude 400 to 1350 mA"));
   CHECK(refused("$BASE=service,on,1101", "400 to 1100 mA") && refused("$BASE=load,heavy", "no load setting") && refused("$BASE=load,light", "no load setting"));
   CHECK_EQ_STR(usb("CX600"), "ok"); CHECK_EQ_STR(usb("CX1101"), "error: more than 1100 mA is refused"); CHECK_EQ_STR(usb("CY1351"), "error: more than 1350 mA is refused");
   CHECK_EQ_STR(usb("$BASE=current,1100,1350"), "ok"); CHECK(indiMove(300, 300) == "OK" && hasCurrentOf(0, 1100) && hasCurrentOf(1, 1350));
   store::Settings bad;                            // a value from somewhere else in the memory is not used
   store::readSettings(bad); bad.maX = bad.maY = 1400; store::saveSettings(bad);
-  startBoard(); CHECK(says("|ma:1000,1200|") && says("|rod:104|"));
+  startBoard(); CHECK(says("|ma:1000,1350|") && says("|rod:104|"));
 }
 TEST(a_damaged_memory_is_not_believed) {
   fresh(); CHECK(indiMove(300, 300) == "OK"); spin(1);
@@ -249,7 +249,7 @@ TEST(a_damaged_memory_is_not_believed) {
   for (const char *file : {"/place", "/settings"}) for (size_t i = 0; i < good.at(file).size(); ++i) {
     if (file[1] == 'p' && (i == 18 || i == 19)) continue;                 // two bytes that nobody uses
     g_flash = good; g_flash[file][i] ^= 4; startBoard();
-    if (file[1] == 's') CHECK(says("pos:unknown") && says("rod:unknown") && says("|ma:1000,1200|") && says("marks:0.000|start:ask"));
+    if (file[1] == 's') CHECK(says("pos:unknown") && says("rod:unknown") && says("|ma:1000,1350|") && says("marks:0.000|start:ask"));
     else CHECK(says("pos:unknown") && says("|rod:104|"));
   }
   g_flash = good; g_flash["/place"] += '\0'; startBoard(); CHECK(says("pos:unknown"));
@@ -262,7 +262,7 @@ TEST(speed) {
     long top = 0;
     fresh(); usb(std::string("$J=G91G21") + (az ? "X" : "Y") + "36000F" + std::to_string(f)); spin(2.5);
     long at = az ? g_az.motor : g_alt.motor; spin(1); top = (az ? g_az.motor : g_alt.motor) - at;
-    printf("  %s, F%d: %ld raw steps/s, %.2f turn/s of the wheel, 1 degree in %.0f s\n", az ? "azimuth" : "altitude", f, top, top / 12000., t);
+    printf("  %s, F%d: %ld raw steps/s, %.2f turn/s of the wheel, 1 degree in %.0f s\n", az ? "azimuth" : "altitude", f, top, top / (az ? kTurnAz : kTurnAlt), t);
     CHECK(top <= 3010);
   }
 }

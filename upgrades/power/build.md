@@ -118,7 +118,7 @@ Parts towards you, fuse holders at the bottom.
 ### Fuses, Vixen plate and bottom plate
 
 39. F1: **3 A with the v2.0 saddle, never more. 10 A only with the new one.** F2: 5 A. Put a cap on the jack of the main board: it is live.
-40. Vixen plate: four **M5x12, never longer**, threadlocker, **4 N·m**. They carry the whole mount. **With the Polar Base:** no Vixen plate. First pass the tie of the supply cable through both holes of the cable arm, in the groove under the arm. Then fit the tilt plate as in [step 18 of its guide](../../polar-base/build.md#18-the-tilt-plate-on-the-mount), all eight screws.
+40. Vixen plate: four **M5x12, never longer**, threadlocker, **4 N·m**. They carry the whole mount. **With the Polar Base:** no Vixen plate. First pass the tie of the supply cable through both holes of the cable arm, in the groove under the arm. Then fit the tilt plate as in [step 16 of its guide](../../polar-base/build.md#16-the-tilt-plate-on-the-mount), all eight screws.
 41. RA home, wires not twisted: **draw a line across flange and frame**, your mark for [every night](use.md#every-night).
 42. Insulating sheet inside the bottom plate, 7 mm from the top edge, 1.5 mm from the lateral plate B edge. Write F1 and F2 beside it.
 43. A strip of paper must slide between wires and plate. **Both spacers must be on the table.** Leave the plate off.

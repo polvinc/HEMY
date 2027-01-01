@@ -345,7 +345,7 @@ class Piece:
             sh=p.body.Shape; r=Part.Shape(); r.read(step if step.startswith('/') else STEPS+step); r=r.Solids[0].copy() if len(r.Solids)==1 else r
             if place: r.transformShape(place.toMatrix(),True)
             ex,ma=sh.cut(r),r.cut(sh); a,b=sh.optimalBoundingBox(False,False),r.optimalBoundingBox(False,False); gap=max(abs(getattr(a,q)-getattr(b,q)) for q in('XMin','XMax','YMin','YMax','ZMin','ZMax'))
-            if ex.Volume>.5*sh.Volume or ma.Volume>.5*r.Volume or ex.Volume<-1e-3: co=sh.common(r,1e-5).Volume; ex,ma=(type('E',(),{'Volume':v-co,'Solids':[]})() for v in(sh.Volume,r.Volume))
+            if ex.Volume>.5*sh.Volume or ma.Volume>.5*r.Volume or ex.Volume<-1e-3: co=max(sh.common(r,t).Volume for t in(1e-5,1e-3)); ex,ma=(type('E',(),{'Volume':v-co,'Solids':[]})() for v in(sh.Volume,r.Volume))
             msg=f'vol {sh.Volume:.3f} / {r.Volume:.3f}  excess {ex.Volume:.4f}  manque {ma.Volume:.4f}  encombrement {gap:.5f}  faces {len(sh.Faces)}/{len(r.Faces)}'
             if os.environ.get('DIAG'):
                 for n,q in(('EXCES',ex),('MANQUE',ma)):

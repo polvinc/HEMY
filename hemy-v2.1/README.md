@@ -50,7 +50,7 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 | Supply | 12 V: **11 to 15 V only.** 10 A or more; 12 A if the saddle gives 7.5 A (calculated) |
 | Current at the saddle | 5 A in all at first, 7.5 A at most after the [one-hour test](use.md#the-one-hour-test) |
 | Counterweight, for heavy tubes | 5 kg at most, bar of 20 mm |
-| Price of the parts, read on 29 to 31 December 2026, before shipping and tax | about 1200 EUR for the mount, about 420 EUR more for the Polar Base with its motors; [less for two or five](buy.md#one-two-or-five-mounts) |
+| Price of the parts, read on 29 to 31 December 2026, before shipping and tax | about 1200 EUR for the mount, about 455 EUR more for the Polar Base with its motors; [less for two or five](buy.md#one-two-or-five-mounts) |
 
 The reducers bend more than the frame. This movement is slow and guiding corrects it.
 
@@ -75,7 +75,7 @@ Through one USB cable, the computer sees two devices: the mount and the Polar Ba
 
 Before a night of pictures, the RA axis must point exactly at the celestial pole, the point round which the sky seems to turn. The [Polar Base](../polar-base/README.md) sits between the tripod and the mount, and aims with two motors: KStars or N.I.N.A. takes pictures of the sky, then drives them. Springs hold the aim.
 
-It weighs about 2.2 kg with its motors, and one short cable joins it to HEMY v2.1. Your computer or your phone drives it, through the mount. You prefer another base? The mount also takes a Vixen plate under its foot.
+It weighs about 2.6 kg with its motors, and one short cable joins it to HEMY v2.1. Your computer or your phone drives it, through the mount. You prefer another base? The mount also takes a Vixen plate under its foot.
 
 ## Where to begin
 

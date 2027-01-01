@@ -10,20 +10,23 @@
 
 ## On the tripod
 
+> [!NOTE]
+> **The pictures on this page still show the base as it was before 1 January 2027.** The text, the tables, the drawings and the 3D files show the new one.
+
 <img src="pictures/tripod.jpg" width="700" alt="The base on a tripod, seen from above: one leg to the south, under the motors">
 
 Telescope off. Mount and base stay together. **A second person holds them until the screw is tight:** they can tip over.
 
-1. **One leg to the south,** under the motors, away from the pole. Level the head. **By hand, without the riser plate:** a head 130 mm across at most, because the azimuth wheel comes 1.7 mm lower than the base. A wider head? Add the riser plate PL-B08 and its four spacers.
-2. Tighten the 3/8" screw **with a key,** 12 N·m. It goes 10 to 12 mm deep with the motors, **never more:** a longer one touches the board. By hand: 10 to 16 mm. Or, if your tripod has them, three M6: 5 N·m, 6 to 9 mm deep, never more.
-3. Draw a line across the lowest plate and the tripod head: it shows if the base turns. Tie the safety cable from the mount to the tripod head.
+1. **One leg to the south,** under the motors, away from the pole. Level the head. Any head will do: nothing hangs below the base.
+2. Tighten the 3/8" screw **with a key,** 12 N·m. It goes 12 to 20 mm deep. Or, if your tripod has them, three M6: 5 N·m, 9 to 12 mm deep, never more.
+3. Draw a line across the tripod plate PL-B01 and the tripod head: it shows if the base turns. Tie the safety cable from the mount to the tripod head.
 4. **Tipping check,** with each new telescope. One person holds it, turned to the side. The other pulls it slowly outward, between two legs, with a luggage scale. A foot gets light below 3 kg? Hang a weight under the tripod. Light tripod of 6 kg, feet 45 cm from the centre: expect to hang 2 to 6 kg. Feet at 60 cm: probably nothing (calculated).
 
-Never skip step 4: with the motors, the mount stands 41 mm higher.
+Never skip step 4.
 
 ## First aim
 
-1. **Azimuth in its middle:** turn the wheel until the sides of the two plates under the cheeks, PL-B02 and PL-B01, are flush. A fingernail across the joint feels a step of 0.1 mm: that is 0.15°.
+1. **Azimuth in its middle:** turn the wheel until the sides of the two plates under the cheeks, PL-B02 and PL-B01, are flush. A fingernail across the joint feels a step of 0.1 mm: that is 0.1°. With the scale PL-P23: put the pointer on 0.
 2. **Altitude:** turn the wheel until the scale PL-P21 shows your latitude. Read it straight from the south, where the top edge of the yoke PL-B05 crosses the marks: one mark on the left is one degree. Good to about half a degree, enough to start.
 
    **Finer, and for the board:** the gap in this table, with a caliper along the threaded rod, from the nut under the bar PL-B06 to the metal of the yoke ([section view](pictures/section.png)). The right side of the scale shows it to half a millimetre.
@@ -57,21 +60,21 @@ KStars or N.I.N.A. measures the error, you turn the wheels.
 | Setting | Notch in the hood | Push | One push |
 |---|---|---|---|
 | **Altitude,** crown PL-P04 | in the roof | to the right as you face north, `LAT +`: the latitude goes up. To the left: down | about 0.15° |
-| **Azimuth,** crown PL-P20 | in the west side | up, `W`: the axis goes west. Down, `E`: east | about 0.25° |
+| **Azimuth,** crown PL-P20 | in the west side | up, `W`: the axis goes west. Down, `E`: east | about 0.2° |
 
 A new place, 5° of latitude further? About 35 pushes. Then the board no longer knows where the base stands: [tell it again](#with-the-motors).
 
 | Wheel | One turn | One tooth | Clockwise |
 |---|---|---|---|
-| **Altitude** | 44 to 49 arcmin | less than 1 | seen from above: the axis goes **down** |
-| **Azimuth** | 99 arcmin | 1.6 | seen from the wheel: the axis goes **west** |
+| **Altitude** | 44 to 50 arcmin | 0.6 | seen from above: the axis goes **down** |
+| **Azimuth** | 70 arcmin | 1.2 | seen from the wheel: the axis goes **west** |
 
 **Azimuth: always finish clockwise.** Too far? Go back a third of a turn and come again: this hides the play. Stop at 2 or 3 arcmin: the autoguiding does the rest.
 
 ## With the motors
 
 > [!CAUTION]
-> **No end switches: the base only knows what you tell it.** Keep a hand on the main switch, on the south side: it is the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
+> **No end switches: the base only knows what you tell it.** Keep a hand on the main switch, at the south end of the electronics box, on the east side: it is the emergency stop. Switch it off once the pole is found. Never plug or unplug a motor with the 12 V on.
 
 The program of the board was only tried on a simulated base: do its [first start](erb/firmware/README.md#first-start) with the motors on the table.
 
@@ -107,15 +110,14 @@ Single moves in KStars: fill in both axes, 10° at most. Else it repeats the las
 
 ## A large telescope
 
-The hood of the motors goes a little beyond the face of the saddle, more and more at higher latitudes. Keep this room between the tube and that face:
+The electronics box, on the east side, goes a little beyond the face of the saddle: 7 to 8 mm up to 48° of latitude with HEMY v2.1, 19 mm at 60°. Keep this room between the tube and that face:
 
 | Latitude | HEMY v2.1 | HEMY v2.0 |
 |---|---|---|
-| up to 48° | **10 mm** | **20 mm** |
-| 48 to 57° | **20 mm** | **30 mm** |
-| above 57° | **25 mm** | **35 mm** |
+| up to 50° | **15 mm** | **25 mm** |
+| above 50° | **25 mm** | **35 mm** |
 
-5 mm of margin are counted in. The bar and the rings of a telescope often give enough. Tie the cable as in [step 21](build.md#21-the-hood-over-the-motors). By day, turn the mount slowly to both sides and look.
+5 mm of margin are counted in. The bar and the rings of a telescope often give enough. By hand, without the motors, the base needs no room there. By day, turn the mount slowly to both sides and look.
 
 ## Transport and care
 
@@ -126,6 +128,6 @@ Each season, and after a shock:
 - [ ] paint lines straight, crown of the altitude wheel and safety cable whole
 - [ ] no play when you push the tilt plate
 - [ ] belts tight and whole, plugs dry
-- [ ] grease on both threads, none on the PTFE sheet
+- [ ] grease on both threads, none on the three PTFE discs
 
 **After a fall,** take the base apart. Never use a bent or cracked part again.

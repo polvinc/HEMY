@@ -2,7 +2,7 @@
 // Pure maths, tested on the PC. Calculated, never tried on a base.
 //
 // The numbers come from polar-base/cad/params.py; tests/check_geometry.py compares them.
-// Altitude: a rod M6 x 1 stands still, a nut turns on it with the wheel of 60 teeth. Azimuth: a screw M8 x 1.25
+// Altitude: a rod M6 x 1 stands still, a nut turns on it with the wheel of 80 teeth. Azimuth: a screw M8 x 1.25
 // turns with the wheel of 60 teeth, its nut swivels on the tripod plate. Each motor has a pulley of 16 teeth and a closed GT2 belt.
 //
 // WHICH WAY THE MOTORS TURN. Both threads are ordinary right-hand threads, and a belt keeps the direction.
@@ -19,17 +19,17 @@
 namespace hemy {
 
 constexpr double kAzRawPerTurn = 12000.0;   // 3200 x 60 / 16 teeth, belt 174
-constexpr double kAltRawPerTurn = 12000.0;  // 3200 x 60 / 16 teeth, belt 160
+constexpr double kAltRawPerTurn = 16000.0;  // 3200 x 80 / 16 teeth, belt 186
 constexpr double kAzPitchMm = 1.25, kAltPitchMm = 1.0;  // one turn of the wheel moves the thread by this
 constexpr bool kReversedX = true, kReversedY = true;    // see above. true: "+" is anticlockwise
 
-constexpr uint32_t kRecordMagic = 0x48504231;      // of the saved position. Another shape of the base needs another number: an old position is not valid there
+constexpr uint32_t kRecordMagic = 0x48504232;      // of the saved position. Another shape of the base needs another number: an old position is not valid there
 
 namespace geo {
 // Both axes: length of the thread between its two pivots, L^2 = K0 - K1 sin(angle + offset), in mm.
-// Azimuth: from the middle of the hole in the west cheek to the axis of the nut. The screw leans in the cheek by 0.2 degrees at most: left out.
+// Azimuth: from the middle of the hole in the west cheek to the axis of the nut. The screw leans in the cheek by 0.5 degrees at most: left out.
 constexpr double kAltK0 = 13694.0, kAltK1 = 13693.742366, kAltOffsetDeg = -6.263491, kAltZeroDeg = 48.0;
-constexpr double kAzK0 = 5411.7225, kAzK1 = -5161.287374, kAzOffsetDeg = -46.946692;
+constexpr double kAzK0 = 9211.045, kAzK1 = -9071.528073, kAzOffsetDeg = -54.247177;
 
 inline double length(double k0, double k1, double offsetDeg, double deg) { return std::sqrt(k0 - k1 * std::sin((deg + offsetDeg) * kRad)); }
 inline double angle(double k0, double k1, double offsetDeg, double mm) {

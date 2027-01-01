@@ -33,7 +33,7 @@ def name(n):
             m=re.match(a,t)
             if m: code=c if isinstance(c,str) else c[m[1]]; en,fr=m.expand(e),m.expand(f); break
     if code=='S17' and note=='GPS bracket': en,fr='Button head screw M3x6, bracket B03','Vis à tête bombée M3x6, support B03'
-    if code=='PL-H19': fr='Vis à tête hexagonale M6x20'
+    if code=='PL-H19': fr='Vis à tête hexagonale M6x30'
     return code,en.rstrip(', '),re.sub(r'(M\d) x ',r'\1x',fr)
 if __name__=='__main__':
     import json

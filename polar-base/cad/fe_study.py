@@ -12,7 +12,7 @@ rim:  the same, and two circles of 13 mm round the rim screws M6: the flange PW-
 full: on its whole face, the upper limit.
 
 The model: aluminium parts of model.py at this latitude, points of the cone screws and pivot screws as glued pins, threaded rod with its core diameter, needle
-bearing and hub of the wheel as solid rings. The azimuth plate is glued to the tripod plate only on the four pads, the cheeks to it only on circles of
+bearing and hub of the wheel as solid rings. The needle bearing of the azimuth is a steel ring between both plates, the cheeks are glued only on circles of
 15 mm round the foot screws. Everything that touches is glued, the tripod is rigid, small movements, no preload, no play. Threads, needles, clamp screws and
 the real contact of cones and bushes are not in it. `post` stands for the flange of the mount and carries the load, `foot` is the tripod head: they are not parts of the base.
 Loads: alt and side 70 N.m, twist 44 N.m, each as two forces of 1000 N; weight 1000 N down.
@@ -25,16 +25,13 @@ import sys
 
 import params as p
 
+RING_R = (36.0, 46.5)           # the needle bearing in this study: a little less than its washers, 35 to 47.5
 LOADS = {"alt": 70.0, "side": 70.0, "twist": 44.0, "weight": 1.0}
 
 
 def make(lat, var, out):
     import build123d as bd
-    p.RELIEF, p.CLAMP_B["a"], p.BOSS["r"] = 0.0, (), 500.0      # small steps and holes left out
-    p.D_BN = 12.0                      # the hole of the azimuth nut touches the edge of the tripod head: smaller here, it carries nothing in this study
-    p.T_FILM = 0.0                                            # the PTFE sheet has no thickness here: B02 lies on B01
-    p.Z1 = p.T_B01
-    p.Z2 = p.Z1 + p.T_B02
+    p.CLAMP_B["a"], p.BOSS["r"], p.FLAG_M3, p.HOME_M3 = (), 500.0, (), ()      # small holes left out
     import model as m
     T, S, parts, tip = m.frame_t(lat), m.frame_s(lat), [], 1.5
     X0, X1, X2 = p.X_CHEEK, p.X_OUT, p.X_TILT
@@ -53,14 +50,12 @@ def make(lat, var, out):
         return s
 
     add(m.b01(), "B01")
-    gap = m.box(-60, 60, -40, 50, p.Z1 - 1, p.Z1 + 0.4)       # B02 touches B01 only on the pads
-    for name, sx, y0, y1 in p.TAPE:
-        gap -= m.box(*sorted((sx * (p.X_PLATE - p.W_TAPE), sx * 60)), y0, y1, p.Z1 - 1, p.Z1 + 0.4)
-    s = m.b02() - gap
+    s = m.b02()
     for sx in (-1, 1):
         for y in p.Y_FOOT:                                    # the foot screws fill their holes
-            s += m.cyl(11.2, p.Z1 + 0.5, p.Z2, sx * p.X_FOOT, y)
+            s += m.cyl(11.2, p.Z1 + 0.4, p.Z2, sx * p.X_FOOT, y)
     add(s, "B02")
+    add(m.ring(2 * RING_R[1], 2 * RING_R[0], p.Z_RING, p.Z1), "ring")
     s = m.b03()
     for (y, z), d in [((p.Y_B, p.Z_B), 7.0)] + [(q, 3.4) for q in p.CHEEK_M4]:
         s += m.cyl_x(d, -X1, -X0, y, z)
@@ -71,14 +66,14 @@ def make(lat, var, out):
     s += m.cyl_x(12.2, -X1, -X0, a, b)                         # the bush, as aluminium, slit like the cheek. The clamp screw is left out
     s += m.along(4.6, 12.5, -p.X_FOOT, a - 14, q["zm"], (0, 1, 0)) + m.along(4.6, 6.9, -p.X_FOOT, a + 1.5, q["zm"], (0, 1, 0))
     s -= m.cyl_x(10.0, -99, 0, a, b) + m.box(-99, 0, a - q["w"] / 2, a + q["w"] / 2, q["low"] - 1, b)
-    gap = m.box(-60, -20, -36.15, 45, p.Z2 - 1, p.Z2 + 0.4)
+    gap = m.box(-60, -20, -36.15 - p.SHIFT, 45, p.Z2 - 1, p.Z2 + 0.4)
     for y in p.Y_FOOT:
         gap -= m.box(-60, -20, y - 7.5, y + 7.5, p.Z2 - 2, p.Z2 + 2)
     s = m.one(s - gap, "cheek")
     add(s, "B03W")
     add(bd.mirror(s, bd.Plane.YZ), "B03E")
     s, xb, xa, L, f1 = m.b04(), p.YK["x"], p.BAR["x"], p.strut(lat)[0], p.YK["floor"][1]
-    add(T * (s & m.box(-X2, X2, -8.5, 99, -7, 7)), "B04")
+    add(T * (s & m.box(-X2, X2, -8.5, 99, -p.U_LOW, p.U_FL)), "B04")
     add(S * filled(m.b05(False), xb), "B05")
     add(S * (bd.Pos(0, 0, L) * (filled(m.b06(), xa) + m.cyl(5.2, -6, 6) - m.cyl(5.06, -30, 30))), "B06")
     for sx, n in ((-1, "W"), (1, "E")):
@@ -96,7 +91,7 @@ def make(lat, var, out):
         for x, n in p.RIM:
             post = post + (m.cyl(13, 0, 0.5, x, n) & m.cyl(64, -1, 1))
     add(T * (bd.Pos(0, p.S_RA, p.U_FL) * post), "post")
-    add(m.cyl(74, -2, 0) - m.cyl(12, -3, 1), "foot")
+    add(m.cyl(74, p.Z_HEAD - 2, p.Z_HEAD) - m.cyl(12, p.Z_HEAD - 3, p.Z_HEAD + 1), "foot")
     c = bd.Compound(children=parts)
     c.label = "FE"
     os.makedirs(out, exist_ok=True)
@@ -120,12 +115,12 @@ def make(lat, var, out):
         return r[0]
 
     blocks = faces("post")
-    held = [f["ref"] for f in faces("foot") if f["surface"] == "plane" and f["center_mm"][2] < -1.9]
+    held = [f["ref"] for f in faces("foot") if f["surface"] == "plane" and f["center_mm"][2] < p.Z_HEAD - 1.9]
     push = lambda face, v, f=1000.0: {"faces": [face], "type": "force", "vector_N": [f * i for i in v]}
     loads = {"alt": [push(side(N, True), N), push(side(N, False), neg(N))], "side": [push(side(X, True), X), push(side(X, False), neg(X))],
              "twist": [push(side(X, False), N), push(side(neg(X), False), neg(N))], "weight": [push(side(q, False), (0, 0, -1), 500.0) for q in (X, neg(X))]}
     alu, steel = dict(name="6061-T6", E_MPa=69000, nu=0.33, yield_MPa=240), dict(name="steel", E_MPa=206000, nu=0.3, yield_MPa=640)
-    mats = {q.label: {"material": steel if q.label[:3] == "pin" or q.label in ("screw", "stack") else alu} for q in parts}
+    mats = {q.label: {"material": steel if q.label[:3] == "pin" or q.label in ("screw", "stack", "ring") else alu} for q in parts}
     for k, v in loads.items():
         json.dump({"fixtures": [{"faces": held, "type": "fixed"}], "loads": v, "parts": mats, "mesh": {"size_mm": 4.0}, "margin": 1.5}, open(os.path.join(out, f"st_{lat:g}_{var}_{k}.json"), "w"), indent=1)
     print(step, "and", len(loads), "studies in", out)

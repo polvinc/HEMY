@@ -50,7 +50,7 @@ Prix d'**une** monture, en EUR, hors TVA et hors port :
 
 - Cinq cartes, dont deux assemblées, sont la plus petite commande : elles servent à deux montures pour le prix d'une. Pour cinq montures, l'assemblage de cinq cartes est estimé.
 - Métal : prix lus chez JLCCNC pour sept des onze modèles. SB-05, SB-11, A07 et A10 sont calculées pour deux et cinq montures, avec la remise que les autres pièces obtiennent.
-- La [Polar Base](../polar-base/buy.fr.md#une-deux-ou-cinq-bases) avec ses moteurs : 423, 369 et 337 EUR chacune.
+- La [Polar Base](../polar-base/buy.fr.md#une-deux-ou-cinq-bases) avec ses moteurs : 454, 398 et 365 EUR chacune.
 - **Jamais construite :** faites d'abord une monture, et commandez en groupe quand elle marche.
 
 ## Acheter, mesurer, puis commander le métal

@@ -24,7 +24,7 @@ struct Axis {
   int hold;  // bits during which we keep the wire high after a question
 };
 Axis axes[2] = {{'x', "GEAR MOTOR, azimuth", 8, 9, 10, 11, 13, 1000, false, 16},
-                {'y', "SELECTOR MOTOR, altitude", 14, 15, 16, 17, 19, 1200, false, 16}};
+                {'y', "SELECTOR MOTOR, altitude", 14, 15, 16, 17, 19, 1350, false, 16}};
 constexpr uint8_t kLed = 20, kLinkTx = 4, kLinkRx = 5;  // the LED lights when its pin is low
 constexpr int kMaxmA = 1350;                            // the most that the firmware of the base accepts
 constexpr float kAccel = 4000, kMaxSpeed = 6000;

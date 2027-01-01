@@ -58,7 +58,7 @@ Copper wire only, never copper-clad aluminium. For the 12 V, red is + and black 
 - **Push button:** the housing on the side of the power board does not pass between the motors. Pass its four contacts bare, then push them into the housing at the open door. To take the power board out, free these four contacts again.
 - `GEAR MOTOR` and `SELECTOR MOTOR` are the same on the board, `ENDSTOP`, `SENSOR` and `SERVO` too: **mark the plugs RA MOTOR, DEC MOTOR, RA SENSOR, DEC SENSOR, BRAKE.** A sensor in `SERVO` dies.
 - The 1 kΩ resistors of the data wires sit in the wires themselves, 7 cm after the plug, each under a piece of heat-shrink tube.
-- The cable from the mount to the Polar Base is on [its page](../polar-base/build.md): 4 wires, 5 mm thick at most, 0.44 m long.
+- The cable from the mount to the Polar Base is on [its page](../polar-base/build.md): 4 wires, 5 mm thick at most, 0.40 m long.
 
 What goes where on the small boards, and how to prepare them: [electronics of HEMY v2.1](boards/erb/README.md). References of the plugs: [connectors-v2.1.csv](boards/erb/connectors-v2.1.csv).
 

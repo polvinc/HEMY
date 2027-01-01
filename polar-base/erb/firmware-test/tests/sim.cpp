@@ -198,7 +198,7 @@ int main() {
   }
   say("status\n");
   for (Chip &c : chips) { CHECK(c.reg[0x00] == kGeneral && c.reg[0x6C] == kChopper); }
-  CHECK((chips[0].reg[0x10] >> 8 & 31) == 17 && (chips[1].reg[0x10] >> 8 & 31) == 20);  // 1.00 and 1.16 A
+  CHECK((chips[0].reg[0x10] >> 8 & 31) == 17 && (chips[1].reg[0x10] >> 8 & 31) == 23);  // 1.00 and 1.33 A
 
   // moves: all steps, one motor, the right way, off afterwards. Also with the line end of Windows, and from the other port
   say("turn x 2000 1\n");

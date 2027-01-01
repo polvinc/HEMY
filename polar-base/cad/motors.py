@@ -4,14 +4,14 @@ Designed and calculated only, never built or tested.
 
     python motors.py            # sizes and distances
 
-Both axes: a NEMA 17 motor with a GT2 pulley of 16 teeth, a closed belt 6 wide, and the hand wheel of the base as the large pulley, 60 teeth.
+Both axes: a NEMA 17 motor with a GT2 pulley of 16 teeth, a closed belt 6 wide, and the hand wheel of the base as the large pulley: 80 teeth in
+altitude, where the motor lifts the telescope, 60 in azimuth.
 The two motors stand side by side on the south side of the base, so they leave the room on both sides to the telescope.
-Altitude (east): belt of 160 mm. The motor hangs on a bought L bracket on the south face of the yoke, so it leans with the yoke. Two stacks of 5 washers,
+Altitude (east): belt of 186 mm. The motor hangs on a bought L bracket on the south face of the yoke, so it leans with the yoke. Two stacks of 5 washers,
 5 mm, between bracket and yoke set the belt.
 Azimuth (west): belt of 174 mm. The motor sits on the inner side of the plate PL-B07, its shaft to the west. The plate stands on three stacks of
 3 washers, 3 mm, on the outer face of the west cheek, and its slots set the belt.
-With the motors the base stands on four bought spacers PL-K28 and the riser plate PL-B08. The electronics box lies between them (electronics_box.py), and nothing
-hangs below the top of the tripod.
+Nothing hangs below the top of the tripod. The electronics box stands on the outer face of the east cheek (electronics_box.py), the two home sensors are in sensors.py.
 Frames: see params.py. Marked "assumed": not read on a drawing of the seller, measure your part."""
 import math
 
@@ -28,7 +28,7 @@ Z_PUL, BELT_W, BELT_BACK = 16, 6.0, 0.63   # small pulley, belt: width, thicknes
 PULLEY = dict(l=16.0, d=13.0, f=1.0, t=7.0, bore=5.0)      # length, outside, flange, belt room. The hub is on the side of the motor
 LB = dict(q=42.5, h=13.0, bore=23.5, dx=10.0, t=4.0, foot=4.0, rib=3.0, s2f=21.25, dw=9.0, cut=4.0)   # L bracket. Shaft to foot 21.25,
 # foot screws 9 above the motor face and plate of 4 are assumed
-BELT, BELT_AZ = 160.0, 174.0               # closed belts, altitude and azimuth. In azimuth the slots of PL-B07 also take 172 and 176
+BELT, BELT_AZ = 186.0, 174.0               # closed belts, altitude and azimuth. In azimuth the slots of PL-B07 also take 172 and 176
 
 
 def belt_centre(l, z1, z2):
@@ -125,8 +125,8 @@ def motor_screws():
 
 
 # outline of PL-B07, Y and Z, with the radius of each corner
-OUT_B07 = (((-4.5, 53.0), 5), ((-62.0, 56.5), 6), ((-84.0, 47.0), 8), ((-109.0, 40.5), 5), ((-114.1, 35.3), 4), ((-117.0, 29.4), 8), ((-113.5, -4.5), 6), ((-71.0, -4.5), 6),
-           ((-65.0, 1.5), 5), ((-65.0, 34.0), 1), ((-44.5, 34.0), 1), ((-38.5, 34.0), 3), ((-26.0, 34.0), 3), ((-23.5, 21.5), 5), ((-9.5, 21.5), 5))
+OUT_B07 = tuple(((y - p.SHIFT, z), r) for (y, z), r in (((-4.5, 53.0), 5), ((-62.0, 56.5), 6), ((-84.0, 47.0), 8), ((-109.0, 40.5), 5), ((-114.1, 35.3), 4), ((-117.0, 29.4), 8), ((-113.5, -4.5), 6), ((-71.0, -4.5), 6),
+           ((-65.0, 1.5), 5), ((-65.0, 34.0), 1), ((-44.5, 34.0), 1), ((-38.5, 34.0), 3), ((-26.0, 34.0), 3), ((-23.5, 21.5), 5), ((-9.5, 21.5), 5)))
 
 
 def outline_b07():
@@ -156,34 +156,13 @@ def b07():
     return m.one(s, "PL-B07 Motor plate")
 
 
-def b08():
-    """riser plate, on the tripod. Same outline as the azimuth plate. Everything from below, the threads go through"""
-    s = m.prism([(p.X_PLATE, p.Y_N), (-p.X_PLATE, p.Y_N), (-p.X_PLATE, p.Y_EAR), (p.X_PLATE, p.Y_EAR)], p.Z_HEAD, -p.H_COL, p.R_PLATE)
-    s -= m.cyl(p.TAP["3/8"], -99, 0)
-    for a in p.A_TRI8:
-        s -= m.cyl(p.TAP["M6"], -99, 0, p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)))
-    for x, y in p.COL:
-        s -= m.cyl(p.BORE_COL, -99, 0, x, y) + m.cyl(11.0, -99, p.Z_HEAD + p.C_B08, x, y)
-    for x, y in p.B08_M3:
-        s -= m.cyl(p.TAP["M3"], -99, 0, x, y)
-    return m.one(s, "PL-B08 Riser plate")
-
-
-def spacer():
-    """PL-K28 bought hexagon spacer M6, on the axis of a column: stud up into PL-B01, thread at the foot"""
-    q, z = p.SPACER, -p.H_COL
-    s = m.hexa(q["af"], z, -p.H_WASH) + m.cyl(6, -p.H_WASH - 1, q["stud"] - p.H_WASH) - m.cyl(p.TAP["M6"], z - 1, z + q["deep"])
-    return s.chamfer(0.5, None, [e for e in s.edges() if abs(e.center().Z - q["stud"] + p.H_WASH) < 0.01])
-
-
 def shop():
-    """the machined parts of the motor kit, lying flat with one corner at zero"""
-    out = {}
-    for ref, s in (("b07", b07().rotate(bd.Axis.Y, -90)), ("b08", b08().rotate(bd.Axis.X, 180))):
-        name, b = {"b07": "PL-B07 Motor plate", "b08": "PL-B08 Riser plate"}[ref], s.bounding_box()
-        out[ref] = bd.Pos(-b.min.X, -b.min.Y, -b.min.Z) * s
-        out[ref].label = name
-    return out
+    """the machined part of the motor kit, lying flat with one corner at zero"""
+    s = b07().rotate(bd.Axis.Y, -90)
+    b = s.bounding_box()
+    s = bd.Pos(-b.min.X, -b.min.Y, -b.min.Z) * s
+    s.label = "PL-B07 Motor plate"
+    return {"b07": s}
 
 
 def l_bracket():
@@ -212,18 +191,12 @@ def assembly(lat=48.0, az=0.0):
         out.append((q, grp))
 
     mo = motor()
-    t = lambda s, name, col: add(s, name, col, "fixed")            # below the base: does not turn
-    t(b08(), "PL-B08 Riser plate", "#8fb0d6")
-    for i, (x, y) in enumerate(p.COL):
-        t(bd.Pos(x, y, 0) * spacer(), f"PL-K28 Hexagon spacer M6 x 30 column {i + 1}", ST)
-        t(bd.Pos(x, y, 0) * m.ring(12, 6.4, -p.H_WASH, 0), f"PL-H11 Washer M6 column {i + 1}", ST)
-        t(bd.Pos(x, y, p.Z_HEAD + p.C_B08) * bd.Rot(180, 0, 0) * m.lowhead(6, p.L_FOOT, 10, 4), f"PL-H06 Low head screw M6 x 12 column {i + 1}", ST)
     t = lambda s, name, col: add(S * s, name, col, "alt")
     o, v = bd.Pos(p.DX_ALT, -V_ALT, W_FACE), -p.YK["v"]
     t(o * mo, "PL-K01 Altitude motor NEMA 17", D)
     t(o * l_bracket(), "PL-K21 L bracket altitude", AL)
     t(bd.Pos(p.DX_ALT, -V_ALT, p.W_BELT) * pulley(), "PL-K02 Pulley GT2 16 teeth altitude", BR)
-    t(band((0, 0), land(p.WHEEL_ALT["z"]), (p.DX_ALT, -V_ALT), land(Z_PUL), BELT_BACK, p.W_BELT - BELT_W / 2, p.W_BELT + BELT_W / 2), "PL-K03 Belt GT2 160 altitude", K)
+    t(band((0, 0), land(p.WHEEL_ALT["z"]), (p.DX_ALT, -V_ALT), land(Z_PUL), BELT_BACK, p.W_BELT - BELT_W / 2, p.W_BELT + BELT_W / 2), "PL-K03 Belt GT2 186 altitude", K)
     for i, x in enumerate(p.YOKE_M5["x"]):
         w, v0 = p.YOKE_M5["w"], v - SHIM - LB["foot"]
         t(m.along(9.0, 2 * WASH5, x, v0, w, (0, -1, 0)) - m.along(5.3, 9, x, v0 + 3, w, (0, -1, 0)), f"PL-K27 Two washers M5 yoke {i + 1}", ST)

@@ -34,21 +34,21 @@ constexpr int kMaxAzMa = 1100, kMaxAltMa = 1350;
 constexpr int kMaxServiceMa = kMaxAzMa < kMaxAltMa ? kMaxAzMa : kMaxAltMa;  // one value for both motors
 constexpr int maxRunMa(AxisId axis) { return axis == AxisId::Az ? kMaxAzMa : kMaxAltMa; }
 constexpr int kServiceMa = 600;
-// Raw steps. With more, a correction of both axes takes longer than KStars allows. In azimuth, 4000 steps are 33 arcmin.
+// Raw steps. With more, a correction of both axes takes longer than KStars allows. In azimuth, 4000 steps are 23 arcmin.
 constexpr long kMaxApproach = 4000;
 constexpr double kServiceTurnMax = 3.0;       // turns of the wheel in one command
 constexpr float kServiceRawSpeed = 500;       // raw steps per second
 
 struct MotorSettings { int maX, maY; Tuning az, alt; };
 // One setting for every telescope. ASSUMED: the dead zone, in arcminutes, is calculated (polar-base/cad/README.md) and was never measured.
-// azimuth: 7 to 15 with the counter nut of the screw, 11 to 20 when this nut has come loose; 4 to 10 of it is metal that bends.
+// azimuth: 1.7 to 3.3 with the counter nut of the screw, 5 to 10 when this nut has come loose; 1.1 to 2.1 of it is metal that bends.
 // The move back lets out this wind-up only: more, and a screw with play would stand free inside it.
 // altitude: springs take out the play, 0.5 at most is left. Nothing is wound up, so no move back.
-constexpr double kAzApproachArcmin = 25.0, kAzReliefArcmin = 0.8, kAltApproachArcmin = 1.6, kAltReliefArcmin = 0.0;
+constexpr double kAzApproachArcmin = 15.0, kAzReliefArcmin = 0.2, kAltApproachArcmin = 1.6, kAltReliefArcmin = 0.0;
 inline MotorSettings motorDefaults() {
   double az = rawPerUnit(AxisId::Az, 0) * kUnitsPerArcmin;
   double alt = rawPerUnit(AxisId::Alt, std::lround(geo::kAltZeroDeg * kUnitsPerDegree)) * kUnitsPerArcmin;
-  return {1000, 1200, {std::lround(kAzApproachArcmin * az), std::lround(kAzReliefArcmin * az)},
+  return {1000, 1350, {std::lround(kAzApproachArcmin * az), std::lround(kAzReliefArcmin * az)},
           {std::lround(kAltApproachArcmin * alt), std::lround(kAltReliefArcmin * alt)}};
 }
 constexpr long kMinApproach = 200, kMaxRelief = 1000, kMinWayBack = 100;

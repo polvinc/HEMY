@@ -4,7 +4,7 @@
     python3 realistic.py      # needs numpy
 
 calc.py gives one figure for one friction. Here friction, thread play and contact stiffness vary together. The ranges are ASSUMPTIONS from
-general practice, nothing is measured: friction of PTFE 0.05 to 0.13, of greased threads 0.11 to 0.19; stiffness of threads, needle bearings,
+general practice, nothing is measured: friction of PTFE 0.05 to 0.13, of the needle bearing 0.002 to 0.006, of greased threads 0.11 to 0.19; stiffness of threads, needle bearings,
 cones and bushes 60 to 250 N/um each; play of the thread M8 6g in 6H 0.03 to 0.30 mm on the diameter;
 counter nut set by hand to 60 to 150 N.
 """
@@ -19,7 +19,7 @@ N, DEG = 20000, math.radians(30)
 rng = np.random.default_rng(1)
 arcmin = lambda rad: rad * 180 / math.pi * 60
 Y = abs(p.Y_AZ)
-K_FE = {"v2.0": (45000, 41000), "PW-01": (47000, 84000)}      # fe_study.py at 48 deg: altitude, side, without joints
+K_FE = {"v2.0": (47000, 50300), "PW-01": (48500, 106000)}      # fe_study.py at 48 deg: altitude, side, without joints
 
 
 def draw(lo, hi):
@@ -31,7 +31,7 @@ def show(a, n=1):
     return " / ".join(f"{np.percentile(a, q):.{n}f}" for q in (5, 50, 95))
 
 
-MU_SHEET, MU_T, BENT = draw(.05, .13), draw(.11, .19), rng.uniform(1.0, 1.5, N)     # BENT: more friction if the plate is not stiff
+MU_SHEET, MU_T, ROLL = draw(.05, .13), draw(.11, .19), draw(.002, .006)
 CLEAR = np.clip(rng.normal(.16, .045, N), .028, .30)                                 # play of the thread M8 on the diameter
 K_AZ, BALL, STICK = draw(7500, 11500), draw(.005, .02), draw(.05, .25)               # N/mm; mm; share of the friction lost when it starts to move
 RHO = np.arctan(MU_T / math.cos(DEG))
@@ -42,8 +42,7 @@ FORCE = np.array([p.spring_force("16x8.2x0.9", s) for s in PRESS])
 
 def azimuth(pre):
     """pre: N of one hold-down screw"""
-    low, up = c.ring_table(pre)[0][0][2], c.washer_face(pre)
-    m = MU_SHEET * (low * BENT + up)
+    m = MU_SHEET * c.washer_face(pre) + ROLL * c.ring_table(pre)[0][0][2]
     f = 1000 * (m + c.swivel()) / Y
     nuts = PRE_CNT * c.R8 * (np.tan(RHO + c.LEAD8) + np.tan(RHO - c.LEAD8))
     wheel = (f * c.R8 * np.tan(RHO + c.LEAD8) + nuts + (f + 2 * p.spring_force("16x8.2x0.9", p.S_SPR_AZ)) * c.K_ROLL * 7.25) / 1000 + .05
@@ -51,7 +50,10 @@ def azimuth(pre):
     press = lambda q: np.interp(q / n, FORCE, PRESS)                    # mm, the disc springs of the counter nut, one in the other
     thread = np.clip(press(f) - press(PRE_CNT), 0, gap)                 # they give way until they carry the friction, or until the other side of the thread touches
     print(f"azimuth, {pre:.0f} N on each hold-down screw")
-    print(f"  friction of the plate, N.m      {show(m)}   (slips in a gust of 7 N.m without its screw: {100 * (m < c.GUST).mean():.0f} %)")
+    print(f"  friction of the plate, N.m      {show(m)}   ")
+    left = 1000 * np.maximum(c.GUST - m, 0) / Y                          # N: what the friction does not take in a gust goes into the screw
+    opens = np.clip(press(left) - press(PRE_CNT), 0, gap)
+    print(f"  a gust of 7 N.m moves the aim by {show(60 * arcmin((left / K_AZ + opens) / Y), 0)} arcsec; the springs of the counter nut give way in {100 * (opens > 0).mean():.0f} % of the draws")
     print(f"  force in the azimuth screw, N   {show(f, 0)}")
     print(f"  torque of the wheel, N.m        {show(wheel, 2)}")
     print(f"  lost when the wheel turns back  {show(arcmin((thread + bend + BALL) / Y))} arcmin: springs of the counter nut {show(arcmin(thread / Y))}, bending {show(arcmin(bend / Y))}")
@@ -76,8 +78,9 @@ def stiffness():
     arm, out = p.strut(48)[1] / 1000, {}
     for name, (ka, ks) in K_FE.items():
         joints = 1 / draw(80, 250) + 1 / draw(100, 250) + 1 / draw(60, 180) + 1 / draw(60, 180) + 1 / draw(60, 200)      # um/N: needles, thread, two pairs of cones, pivot
-        a = 1 / (1 / ka + joints / 1e6 / arm**2)
-        s = 1 / (1 / ks + 1 / draw(120000, 350000) + 1 / draw(150000, 500000))
+        flat = 1 / draw(500000, 2000000)                                   # needle bearing between two faces that are not quite flat, assumed
+        a = 1 / (1 / ka + joints / 1e6 / arm**2 + flat)
+        s = 1 / (1 / ks + flat + 1 / draw(120000, 350000) + 1 / draw(150000, 500000))
         out[name] = a, s
         print(f"stiffness at 48 deg with joints, flange {name}: altitude {show(a, 0)}, side {show(s, 0)} N.m/rad; 1 N.m moves the aim by {show(206265 / a)} and {show(206265 / s)} arcsec")
     for name in c.CASES:

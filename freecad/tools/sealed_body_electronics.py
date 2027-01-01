@@ -35,7 +35,7 @@ def xh(n,row=0.,mid=0.):
     s=s.fuse([box(2.5*i-a-.32,2.5*i-a+.32,-.32,.32,.7,5.6) for i in range(n)]).removeSplitter().Solids[0]; s.translate(V(mid,row,0)); return s
 def board():
     """[(solid, colour)]: board, green socket, sockets of the motors; real pins in place of the blocks of polar_base_box.py, so that a strip can go on them"""
-    L={k:(S,Q) for k,_,S,_,Q,_ in pb.bought()}; low=lambda s:s.translated(V(0,0,-b.Z_TOP)); O=[]
+    L={k:(S,[pb.PLACE.inverse()*q for q in Q['qm3']]) for k,_,S,_,Q,_ in pb.bought() if 'qm3' in Q}; low=lambda s:s.translated(V(0,0,-b.Z_TOP)); O=[]
     for s,c in L['erb_board'][0]:
         s=low(s); q=s.BoundBox
         if abs(q.ZMin-2.5)<.01: O+=pins([p for r in ROWS for p in r]); continue                              # the block of GPIO pins

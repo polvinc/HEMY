@@ -2,9 +2,12 @@
 
 # Build the Polar Base
 
-21 steps. **With the motors: all of them, in this order. By hand only: chapters A, B and E,** and the base works. The motors can come next year: take the mount off again, then do chapters C to F.
+20 steps. **With the motors: all of them, in this order. By hand only: chapters A, B and E,** and the base works. The motors can come next year: take the mount off again, then do chapters C to F.
 
 **How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. A number is a line of the table under the picture.
+
+> [!NOTE]
+> **The pictures of this page still show the base as it was before 1 January 2027.** The text and the tables are right for the new one. Where a picture showed a part that no longer exists, we took it out. To see the new shape: [complete base in 3D, STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true).
 
 *This order was checked on the 3D model. Nobody has followed it with real parts yet. Something does not fit? Stop, and [ask us](https://discord.gg/SYYkTSaXZt).*
 
@@ -15,9 +18,9 @@
 | 1. **Thread in the altitude wheel** | Take out its two set screws. Hub up, vice with soft jaws: tap M6 right through its 5 mm bore, straight, with oil. Wash it, run it over the whole rod: no hard spot. **This thread carries the telescope.** |
 | 2. **Barrel nut** | Saw one end off, 6.2 mm above the middle of its thread: 26.2 mm stay. File the edge. **Then a flat for the springs:** on one side, where the thread comes out, file 0.5 mm off, from the sawn end down over 16 mm. It becomes about 5 mm wide, and 11.5 mm stay across. Lay a washer M8 on it, a screw M8 through both: the washer must lie flat |
 | 3. **Two flat faces** | Rub the underside of the azimuth plate (the side with the counterbores) and the plain large face of the tilt plate on abrasive paper 240 laid on glass, until marked all over. Wash |
-| 4. **PTFE cloth** | Cut 97 × 67 mm. Lay it on the tripod plate, north edges level: a hole of 45 mm round the boss, its centre 37 mm from the north edge, and three of 7 mm over the hold-down holes. Then three discs of 18 mm with a hole of 7 mm |
+| 4. **PTFE cloth** | Three discs of 18 mm with a hole of 7 mm: a large washer PL-H04 is the template |
 | 5. **Threaded rod** | Screw a nut on, saw to the length of your latitude, file both ends, unscrew the nut: it cleans the thread |
-| 6. **For the motors: two threads M5 in the yoke** | Thick side down, south face toward you: both to the right of the middle, at 8.3 and 28.3 mm, 2.9 mm below the line of the two cone seats. Mark through the holes of the real bracket. Drill 4.2 mm, 6.5 mm deep at full diameter: **set the stop 7.8 mm from the point of the drill, never more.** The right hand one passes very near the cone seat. Finish with a bottoming tap |
+| 6. **For the motors: two threads M5 in the yoke** | Thick side down, south face toward you: both to the right of the middle, at 8.6 and 28.6 mm, 2.9 mm below the line of the two cone seats. Mark through the holes of the real bracket. Drill 4.2 mm, 6.5 mm deep at full diameter: **set the stop 7.8 mm from the point of the drill, never more.** The right hand one passes very near the cone seat. Finish with a bottoming tap |
 
 | Your latitude | Rod | Stop under the bar |
 |---|---|---|
@@ -30,7 +33,7 @@ Never longer than this. Two rods fit your latitude? Take the first one of the ta
 <details>
 <summary><b>Tools and consumables</b></summary>
 
-Hex keys 1.5 to 5, Torx T20, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque screwdriver 0.5 to 3 N·m, torque wrench 4 to 12 N·m, luggage scale, paint pen. Vice with soft jaws, tap wrench, cutting oil, glass plate, feeler gauges 0.1 and 0.3 mm. For the motors: 12 V supply, 3 A fuse, drill press or drill stand with a depth stop, heat-shrink, a computer, soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
+Hex keys 1.5 to 5, Torx T20, two spanners 10, two spanners 13, taps M5 and M6, drill 4.2, saw, file, caliper, torque screwdriver 0.5 to 3 N·m, torque wrench 4 to 12 N·m, luggage scale, paint pen. Vice with soft jaws, tap wrench, cutting oil, glass plate, feeler gauges 0.1 and 1 mm. For the motors: 12 V supply, 3 A fuse, drill press or drill stand with a depth stop, heat-shrink, a computer, soldering iron, Phillips and small flat screwdriver, multimeter, crimping tool for JST contacts. Medium threadlocker, grease, abrasive paper 240, PTFE baking sheet. For the load test: a strong plate, six M5 × 30 with nuts, a bar, weights.
 
 </details>
 
@@ -40,7 +43,7 @@ Hex keys 1.5 to 5, Torx T20, two spanners 10, two spanners 13, taps M5 and M6, d
 
 | Springs | How they lie | From the first touch |
 |---|---|---|
-| Hold-down screws, 3 on each | turned over each time, the first one large edge down | 4 flats of the head: 2/3 of a turn |
+| Hold-down screws, 12 on each | six pairs, in a pair one inside the other, each pair turned over; the first one holes down: [step 5](#5-the-three-hold-down-screws) | 5 flats of the head: 5/6 of a turn |
 | Altitude wheel, 3 | right way up, upside down, right way up: [step 8](#8-take-out-the-play-in-altitude) | half a turn after the contact |
 | Azimuth screw, 2 against the cheek | one against the other, small edges outside | 1/4 turn |
 | Counter nut of the azimuth screw, 2 | one inside the other, hollow side toward the flat washer | by hand, with two fingers: [step 3](#3-the-azimuth-screw-its-wheel-and-its-counter-nut) |
@@ -54,17 +57,17 @@ Wait 24 hours after the last drop of threadlocker.
 | Check | Good | If not |
 |---|---|---|
 | Both wheels by hand, over the whole range | no hard spot | stop, find what touches |
-| Pull at the free end of the tilt plate | no play | the two clamps PL-H28 of step 19, 0.8 N·m at most |
-| Cord round a wheel, luggage scale, nothing on the base. **Measure after step 9,** before the belts are tight | altitude 21 to 26 N, azimuth 19 to 32 N; 30 N at most for a motor | altitude: step 8 again. Azimuth too high: springs of step 5, clamp of step 4, counter nut of step 3. Too low: look for grease on the PTFE sheet |
-| Play of the azimuth when you turn back | about 6 teeth of the wheel, 4 to 9 | more than 9: feet of the clip, step 4. Then lock nut and counter nut, step 3 |
+| Pull at the free end of the tilt plate | no play | the two clamps PL-H28 of step 17, 0.8 N·m at most |
+| Cord round a wheel, luggage scale, nothing on the base. **Measure after step 9,** before the belts are tight | altitude 16 to 19 N, azimuth 13 to 18 N; 30 N at most for a motor | altitude: step 8 again. Azimuth too high: springs of step 5, clamp of step 4, counter nut of step 3. Too low: look for grease on the PTFE discs |
+| Play of the azimuth when you turn back | about 2 teeth of the wheel, 1 to 3 | more than 3: feet of the clip, step 4. Then lock nut and counter nut, step 3 |
 
-**Load test, on a heavy bench, nobody below.** First screw the base to the bench: a 3/8" screw 10 to 12 mm deep, or three M6, 6 to 9 mm deep, with the west side of the base over the edge: the azimuth wheel comes 1.7 mm lower than the plate. Put the tilt plate alone on the base, as in step 19 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, **0.20 m from the azimuth axis, never further:** to the east, to the west, then on the pole side. There, the altitude wheel may lift by less than 0.1 mm: normal. Each time, turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 18.
+**Load test, on a heavy bench, nobody below.** First screw the base to the bench: a 3/8" screw 12 to 20 mm deep, or three M6, 9 to 12 mm deep. Put the tilt plate alone on the base, as in step 17 but without threadlocker, and bolt a strong plate on it in place of the mount. Hang 1.5 times the weight of your telescope and mount on it, **0.20 m from the azimuth axis, never further:** to the east, to the west, then on the pole side. There, the altitude wheel may lift by less than 0.1 mm: normal. Each time, turn both wheels over the whole range. Then look at every paint line: nothing has moved. Take the tilt plate off again for step 16.
 
 **HEMY v2.0 with the flange of the Power kit: there is little room** (calculated).
 
-- **The cable arm** passes 0.6 mm from the west cheek: nothing may be glued on its side. Before step 18, pass the tie of the cable through both holes of the arm, in the groove under it.
-- **In step 18,** before you tighten, push the tilt plate toward its pivot end, away from the cable arm. On the base, over the whole altitude, a feeler gauge of 0.3 mm must pass between arm and cheek.
-- **Above 55° of latitude,** the nut PL-H16 on top of the bar passes 0.8 mm from the cap of the fuse box. In step 6, stop this nut with a flat parallel to the bar, never above 4 N·m.
+- **The cable arm** passes 2.2 mm from the west cheek: nothing may be glued on its side. Before step 16, pass the tie of the cable through both holes of the arm, in the groove under it.
+- **In step 16,** before you tighten, push the tilt plate toward its pivot end, away from the cable arm. On the base, over the whole altitude, a feeler gauge of 1 mm must pass between arm and cheek.
+- **Above 55° of latitude,** the nut PL-H16 on top of the bar passes 1.4 to 2 mm from the cap of the fuse box. Look at it once, over the whole altitude.
 - **Fuse F3:** open and close its cap once by hand. Above 50° it passes very near the same nut. If it touches, lower the altitude to change the fuse.
 
 All figures are calculated. Next: [on the tripod](use.md#on-the-tripod), with its tipping check.

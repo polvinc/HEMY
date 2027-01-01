@@ -34,15 +34,15 @@
 
 ## The Polar Base
 
-<img src="polar-base/pictures/hero.jpg" width="100%" alt="The Polar Base: a small tilting base, a hood over its two motors, and the electronics between its four spacers">
+<img src="polar-base/pictures/hero.jpg" width="100%" alt="The Polar Base: a small tilting base, a hood over its two motors, and the electronics under them">
 
-Before a night of photos, the mount must point exactly at the celestial pole. By hand, this takes patience. The [Polar Base](polar-base/README.md) sits between tripod and mount. The computer looks at the stars, and two motors correct the aim. Springs hold it: nothing to lock. It weighs about 2.2 kg with its motors and fits under a v2.0 too. It needs a camera and a computer. The program of its motors is in progress; until then, you set it by hand.
+Before a night of photos, the mount must point exactly at the celestial pole. By hand, this takes patience. The [Polar Base](polar-base/README.md) sits between tripod and mount. The computer looks at the stars, and two motors correct the aim. Springs hold it: nothing to lock. It weighs about 2.6 kg with its motors and fits under a v2.0 too. It needs a camera and a computer. The program of its motors is in progress; until then, you set it by hand.
 
 ## From the order to the first star
 
 | | You do | You need |
 |---|---|---|
-| 1 | **[Buy](hemy-v2.1/buy.md)** | five shops and one DIY shop. About 1200 EUR for the mount, about 420 EUR more for the Polar Base with its motors, before shipping and tax (December 2026). Less for two or five at once. One list for each shop; the files for the metal, the prints and the boards are ready to send |
+| 1 | **[Buy](hemy-v2.1/buy.md)** | five shops and one DIY shop. About 1200 EUR for the mount, about 455 EUR more for the Polar Base with its motors, before shipping and tax (December 2026 and January 2027). Less for two or five at once. One list for each shop; the files for the metal, the prints and the boards are ready to send |
 | 2 | **[Build](hemy-v2.1/build.md)** | hex keys, a soldering iron, a multimeter. One 3D picture for each step |
 | 3 | **[Load the program](firmware/README.md)** | a computer, a USB cable, and a small adapter for the Wi-Fi module, to program **before** you fit it |
 | 4 | **[Test, then observe](hemy-v2.1/use.md)** | a one-hour test on the bench, then a clear night |

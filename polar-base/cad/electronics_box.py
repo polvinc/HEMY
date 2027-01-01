@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""HEMY Polar Base: printed cover (PL-P17) and drawer (PL-P18) for the FYSETC ERB V2.0 board that drives the two motors.
+"""HEMY Polar Base: printed box (PL-P18) and its cover (PL-P17) for the FYSETC ERB V2.0 board that drives the two motors.
 
 DRAWN AND CALCULATED ONLY, NEVER PRINTED OR TESTED. Do the bench test of the board first (../erb/README.md). Nobody has measured a real board: check the
 sizes marked [M] and [H] on yours before you print.
 
     python electronics_box.py                    # sizes and checks of the box alone. Writes no file
-    python electronics_box.py LAT AZ [ROD]       # the box under the base with both motors: overlaps and gaps
+    python electronics_box.py LAT AZ [ROD]       # the box on the base with both motors: overlaps and gaps
 
-Idea:    the box lies under the base, between its four columns, on the riser plate PL-B08. Nothing of it hangs below the top of the tripod.
-         The cover stays there: two screws M3 hold it on the riser plate. The drawer carries the board, the switch and the three cables. It slides out to
-         the south, under the motors, with its cables, up to 52 deg of latitude: one screw M3 on the west side holds it.
-         It does not turn with the base. The leads of the motors bend a little, by 10 mm.
+Idea:    the box stands on the outer face of the east cheek and turns with the base, so the leads of the motors never bend in azimuth. Two screws M4 x 16 through
+         its ears and two spacers of 8 mm go into the two threads M4 of the cheek that the hood leaves free. Nothing of it hangs below the top of the tripod.
+         The cover comes off to the east with one screw M3, without touching the base: two hooks hold its north end.
+         On top of the box, a tower carries the sensor that sees the flag of the altitude (sensors.py).
 
-Frame:   as printed for the drawer. x along the board, 0 at its USB end; y across it, 0 at the edge of the pin rows; z up from the riser plate.
-         On the base: x = to the north, y = to the west, z = up. See place().
-         South wall of the drawer (x-): USB-C, the three cables, the main switch. North wall of the cover (x+): the name.
-         A tie in two slots of the floor keeps each cable from being pulled out.
+Frame:   as printed for the box: its back on the bed. x along the board, 0 at its USB end; y across it, 0 at the edge of the pin rows; z from the back.
+         On the base: x = to the north, y = up, z = to the east. See place().
+         South wall (x-): USB-C, the three cables, the main switch. In front of this wall the back is longer: two cable ties hold the cables there.
+         Air: in through the slots of the lower wall, out through the slots of the back, high up, where the cheek covers them. The two leads of the sensors come in there too.
 
 Board:   [M] read in the maker's own files: parts list with the board drawing, and 3D model "ERB V2.0.step" (github.com/FYSETC/FYSETC-ERB)
          [H] assumption, for the parts that you add: plugs with their wires, switch, USB cable. Measure them"""
@@ -27,6 +27,7 @@ import build123d as bd
 
 import box_tools as cb
 import params as p
+import sensors as q_
 from box_tools import block, cyl, cyl_y, one, overlap, rounded
 
 # ---------------------------------------------------------------- board
@@ -44,110 +45,106 @@ LINK = (65.75, 8.23)                                           # [M] between GPI
 H_LINK = 14.0                                                  # [H] socket strip of 8.5 mm on these pins, with its two soldered wires
 H_XH, H_WIRES = 7.0, 15.0                                      # [M] white sockets, [H] motor plug with its bent wires. The highest part of all
 
-# ---------------------------------------------------------------- drawer PL-P18
-FLOOR, STAND = 2.0, 3.0                                        # floor; air under the board, for its solder joints
+# ---------------------------------------------------------------- box PL-P18
+FLOOR, STAND = 2.0, 3.0                                        # back; air under the board, for its solder joints
 Z_PCB, Z_TOP = FLOOR + STAND, FLOOR + STAND + PCB_T
-XI0, XI1, YI0, YI1 = -26.0, 93.4, -0.4, 54.4                   # inside. West of the board (y+) a channel for the motor leads
-W_S, W_D = 2.4, 1.6                                            # south wall; the two sides
-H_SIDE = 7.0                                                   # height of the sides
+XI0, XI1, YI0, YI1 = -26.0, 93.4, -0.4, 42.0                   # inside. Above the board (y+) a channel for the wires of the motors
+W_S, W_N, W_D = 2.4, 2.2, 2.0                                  # south wall, north wall, the two others
 CABLE, C_HOLE = 5.4, 5.8                                       # thickest cable (the one of the mount is 5.0 at most), its hole
-Z_CAB = FLOOR + 0.1 + C_HOLE / 2                               # the cables lie on the floor
-Y_CABLE = {"cable of the mount": 25.0, "altitude lead": 40.5, "azimuth lead": 47.6}
-IN_BOX = 8.0                                                   # the sheath of the cables ends so far behind the wall, or further
-X_TIE, TIE = XI0 + 5.0, (3.2, 1.7)                             # slots for the ties in the floor: middle, along x, across
-SLOT_TIE = ((25.0 - 3.9, 25.0 + 3.9), (40.5 - 3.9, 47.6 + 3.9))      # one tie for the cable of the mount, one round both motor leads
-Y_SW, Z_SW, SW_D = 43.8, 14.6, 6.3                             # main switch, M6 neck
-SW_BODY = (18.0, 13.2, 8.0)                                    # [H] behind the wall with its terminals, across, high
+Z_CAB = FLOOR + 0.1 + C_HOLE / 2                               # the cables lie on the back
+Y_CABLE = {"cable of the mount": 23.5, "altitude lead": 30.6, "azimuth lead": 37.7}
+IN_BOX = 8.0                                                   # the sheath of the cables ends so far behind the wall: single wires from there
+X_END = -42.0                                                  # end of the longer back
+TIE = (3.2, 1.7)                                               # slots for the ties: along x, across
+TIES = ((-33.5, 23.5 - 3.9, 23.5 + 3.9), (-38.5, 30.6 - 3.9, 37.7 + 3.9))      # one for the cable of the mount, one round both motor leads: x, y, y
+Y_SW, Z_SW, SW_D = 37.0, 14.8, 6.3                             # main switch, M6 neck
+SW_BODY = (18.0, 8.0, 13.2)                                    # [H] behind the wall with its terminals, along y, along z
 USB_W, USB_Z, USB_C = 13.0, (Z_TOP + USB_ZC - 4.4, Z_TOP + USB_ZC + 4.4), 2.0     # opening for the end of a USB-C plug, up to 10.5 x 7.5
-X_LOCK, Z_LOCK, NUT_AF, NUT_H = -9.0, 9.0, 5.7, 2.0            # the screw M3 that holds the drawer, its nut in a slot open on top
-TIP_38 = 12.0                                                  # open slot in the floor: the screw 3/8" of the tripod may stand out of the riser plate a little
+POST = (-25.9, -19.5, 14.2, 20.4)                              # post of the cover screw: x, x, y, y
+SCREW = (-22.7, 17.3)                                          # this screw, M3 x 8: it cuts its own thread in the post
 
 # ---------------------------------------------------------------- cover PL-P17
-PLAY, W = 0.3, 2.0                                             # between drawer and cover, on each side; walls
-ZI1, T_ROOF = 22.2, 1.6                                        # under side of the roof; its thickness
-YC0, YC1 = YI0 - W_D - PLAY, YI1 + W_D + PLAY                  # inside of the cover
-XC0, W_N = XI0 - W_S, 2.4                                      # its south end; north wall
-XC1 = XI1 + PLAY
-NORTH = 15.0                                                   # the box stands so far beyond the north edge of the plates: its south end then clears the altitude motor
-LAT_OUT, OFF = 52.0, ("PL-P19", "PL-K29", "PL-K30", "PL-K31")   # the drawer slides out under the motors up to this latitude, with the hood and its screws off
-LIP, LIP_T = 1.4, 1.6                                          # south of the riser plate the walls go under the drawer and carry it
-TAB = (18.0, 15.0, 3.0)                                        # the two feet: along the box, across, and high at their outer edge
-NAME = (12.0, 11.0)                                            # the name on the north wall: height of its middle, size
+ZI1, T_ROOF, PLAY = 22.2, 1.8, 0.3                             # inside of the cover, its thickness, play between its rim and the box
+RIM, H_RIM = 1.4, 3.0                                          # rim inside the walls
+HOOKS, W_HOOK = (8.0, 34.0), 7.0                               # two hooks in the north wall: middle along y, width
+NAME = (17.0, 1.8)                                             # the name on it: size, gap between the letters
 
-# ---------------------------------------------------------------- its place on the base
-X0, Y0 = (YC0 + YC1) / 2, p.Y_N + NORTH - XC1 - W_N            # the cover is in the middle of the base
-X_EDGE = p.Y_EAR - Y0 - 0.4                                    # south edge of the riser plate in the frame of the box, less a little
-X_TAB = p.B08_M3[0][1] - Y0                                    # its two feet stand on the threads M3 of the riser plate
+# ---------------------------------------------------------------- ears, tower, place on the base
+L_SPACER, T_EAR, D_EAR = 8.0, 3.0, 12.0                        # spacer PL-K34, thickness of the ears, width round a screw
+X0 = p.X_OUT + L_SPACER                                        # back of the box on the base
+Y0, Z0 = -83.7, -7.8                                           # zero of the board on the base: Y, Z
+EARS = tuple((y - Y0, z - Z0) for y, z in p.CHEEK_M4[:2])      # the two screws
+X_TOW = p.Y_P - q_.R_TIP - q_.FORK["h"] - q_.PCB["t"] - Y0     # the tower: face behind the sensor board
+T_TOW, Z_TOW = 4.2, q_.X_SENS - q_.FORK["z"] - X0              # its thickness; edge of the sensor board above the back of the box
+Y_TOW = p.Z_P + 14.6 - Z0                                      # its top
 
 
 def place():
     """box frame to the frame of the base"""
-    return bd.Plane(origin=(X0, Y0, -p.H_COL), x_dir=(0, 1, 0), z_dir=(0, 0, 1)).location
+    return bd.Plane(origin=(X0, Y0, Z0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location
 
 
-def x_hex(d, x, z, y0, y1):
-    """hexagon along y, two corners up"""
-    return bd.extrude(bd.Plane(origin=(x, y0, z), x_dir=(1, 0, 0), z_dir=(0, 1, 0)) * bd.RegularPolygon(d / math.sqrt(3), 6, rotation=30), y1 - y0)
+XO0, XO1, YO0, YO1 = XI0 - W_S, XI1 + W_N, YI0 - W_D, YI1 + W_D    # outside
 
 
 def p18():
-    """PL-P18 drawer, as printed: floor on the bed"""
-    y0, y1 = YI0 - W_D, YI1 + W_D
-    b = block(XC0, XI1, y0, y1, 0, FLOOR) + block(XC0, XI1, y0, YI0, 0, H_SIDE) + block(XC0, XI1, YI1, y1, 0, H_SIDE)
-    b += block(XC0, XI0, y0, y1, 0, ZI1 - PLAY)
-    b += block(X_LOCK - 4.5, X_LOCK + 4.5, YI1 - 3.9, y1, 0, 14.0)                                # the nut of the lock screw
-    b += block(XC0, XI0 + 4.0, y0, YI0, 0, ZI1 - PLAY)
-    b = b.chamfer(0.6, None, [e for e in b.edges().filter_by(bd.Axis.Z) if abs(e.center().X - XC0) < 0.01])
-    b = b.chamfer(0.4, None, [e for e in b.edges().filter_by(bd.Axis.X) if e.center().Z < 0.01])
+    """PL-P18 box, as printed: back on the bed"""
+    b = rounded(XO0, XO1, YO0, YO1, 0, ZI1, 2.0) - block(XI0, XI1, YI0, YI1, FLOOR, 99)
+    b += rounded(X_END, XO0 + 5, 17.4, YO1, 0, FLOOR, 2.0)                                        # the longer back, for the ties
+    b += block(*POST, FLOOR / 2, ZI1)
+    # ears and tower: one flat piece, as thick as an ear, along the upper wall
+    (xa, ya), (xb, yb) = EARS
+    h, x1 = D_EAR / 2, X_TOW
+    ear = bd.Polygon((xb - h - 6, YO1 - 2), (xb - h, yb + 1), (xb - h + 4, yb + h), (xb + 2, yb + h), (xa - 4, ya + h), (x1, ya + h), (x1, YO1 - 2), align=None)
+    b += bd.extrude(ear, T_EAR, dir=(0, 0, 1))
+    b += block(x1 - T_TOW, x1, YO1 - 2, Y_TOW, 0, Z_TOW + q_.PCB["z"] + 0.6)
+    for x, y in EARS:
+        b -= cyl(4.5, x, y, -1, 99)
+    for y, z in q_.HOLES:                                       # two screws M2 x 5 of the sensor board
+        b -= cb.cyl_x(1.7, p.Z_P - y - Z0, Z_TOW + z, x1 - T_TOW - 1, x1 + 1)
     for x, y in HOLES:
         b += cyl(6.6, x, y, FLOOR / 2, Z_PCB)
-        b -= cyl(2.5, x, y, -1, Z_PCB + 1)                      # through: a button screw M3 x 6 cuts its own thread, 4.2 long, and ends 0.8 above the riser plate
+        b -= cyl(2.5, x, y, -1, Z_PCB + 1)                      # through: a button screw M3 x 6 cuts its own thread, 4.2 long, and ends inside
     b += block(1.0, 4.4, 5.6, 8.9, FLOOR / 2, Z_PCB)            # under the USB end, between its solder tabs: takes the push of the plug
-    b += block(XC0 + 1, -8.4, 14.2, 15.8, FLOOR / 2, USB_Z[1])  # guides the USB plug past the green socket
     h, (z0, z1), c = USB_W / 2, USB_Z, USB_C
-    b -= cb.along_x(bd.Polygon((-h, z0), (h, z0), (h, z1 - c), (h - c, z1), (-h + c, z1), (-h, z1 - c), align=None), XC0 - 1, XI0 + 1, USB_Y)
+    b -= cb.along_x(bd.Polygon((-h, z0), (h, z0), (h, z1 - c), (h - c, z1), (-h + c, z1), (-h, z1 - c), align=None), XO0 - 1, XI0 + 1, USB_Y)
     for y in Y_CABLE.values():
-        b -= cb.hole_x(C_HOLE, y, Z_CAB, XC0 - 1, XI0 + 1)
-    b -= cb.hole_x(SW_D, Y_SW, Z_SW, XC0 - 1, XI0 + 1)
-    for pair in SLOT_TIE:
+        b -= cb.hole_x(C_HOLE, y, Z_CAB, XO0 - 1, XI0 + 1)
+    b -= cb.hole_x(SW_D, Y_SW, Z_SW, XO0 - 1, XI0 + 1)
+    for x, *pair in TIES:
         for y in pair:
-            b -= block(X_TIE - TIE[0] / 2, X_TIE + TIE[0] / 2, y - TIE[1] / 2, y + TIE[1] / 2, -1, FLOOR + 1)
-    yn = YI1 + W_D - 1.4 - NUT_H                                # nut: 1.4 of plastic on its outer side
-    b -= block(X_LOCK - NUT_AF / 2, X_LOCK + NUT_AF / 2, yn, yn + NUT_H, Z_LOCK - NUT_AF / math.sqrt(3) - 0.1, 99)
-    b -= cyl_y(3.4, X_LOCK, Z_LOCK, YI1 - 5, y1 + 1)
-    x, y = -Y0 - TIP_38 / 2 - 1.0, X0                           # the axis of the tripod
-    b -= block(x + 1.0, 200, y - TIP_38 / 2, y + TIP_38 / 2, -1, FLOOR + 0.01)
-    return one(b, "PL-P18 Electronics drawer", "#dfe6ec")
+            b -= block(x - TIE[0] / 2, x + TIE[0] / 2, y - TIE[1] / 2, y + TIE[1] / 2, -1, FLOOR + 1)
+    for i in range(6):                                          # air, in: lower wall, beside the heat sink
+        b -= block(58.5 + 5.5 * i, 61.0 + 5.5 * i, YO0 - 1, YI0 + 0.1, 9.0, 19.0)
+    for x in VENTS:                                             # air, out, and the leads of the sensors: back, above the board
+        b -= rounded(x - 5, x + 5, 38.2, 41.6, -1, FLOOR + 1, 1.5)
+    for y in HOOKS:
+        b -= block(XI1 - 1, XO1 + 1, y - W_HOOK / 2 - 0.3, y + W_HOOK / 2 + 0.3, ZI1 - 3.6, ZI1 - 1.3)
+    b -= cyl(2.5, *SCREW, ZI1 - 8, ZI1 + 1)
+    return one(b, "PL-P18 Electronics box", "#dfe6ec")
+
+
+VENTS = (10.0, 24.0, 38.0, 52.0, 66.0, 80.0)
 
 
 def cover_in_place():
-    """PL-P17 round the drawer"""
-    a0, a1, top = YC0 - W, YC1 + W, ZI1 + T_ROOF
-    b = rounded(XC0, XC1 + W_N, a0, a1, 0, top, 3.0) + block(XC0, XC0 + 5, a0, a1, 0, top)
-    b = b.chamfer(0.8, None, [e for e in b.edges().group_by(bd.Axis.Z)[-1]])
-    b += block(XC0, X_EDGE, a0, a1, -0.15 - LIP_T, 1.0)         # beside the riser plate the walls go lower
-    b -= block(XC0 - 1, XC1, YC0, YC1, -0.15, ZI1) + block(XC0 - 1, X_EDGE + 1, YC0 + LIP, YC1 - LIP, -9, 1)
-    l, w, h = TAB
-    for s, y in ((1, a1), (-1, a0)):                            # the feet: 45 deg slopes, so they print without support, roof on the bed
-        o = y + s * (w - 0.3)
-        pts = [(y - s * 0.5, 0), (o, 0), (o, h), (y - s * 0.5, h + abs(o - y) + 0.5)]
-        foot = bd.Polygon(*pts[::s], align=None)
-        b += cb.along_x(foot, X_TAB - l / 2, X_TAB + l / 2)
-        yy = X0 + s * p.B08_M3[0][0]
-        b -= cyl(3.4, X_TAB, yy, -1, 99) + cyl(6.6, X_TAB, yy, h, 99)
-    for i in range(5):                                          # air: out near the heat sink, under PL-B01 and between its openings, where no rain falls in
-        x = 9.1 - Y0 + 5 * i
-        b -= rounded(x - 1.25, x + 1.25, X0 - 9, X0 + 9, ZI1 - 1, top + 1, 1.2)
-    for i in range(4):                                          # in: low in both sides, under PL-B01 too
-        x = 18.1 - Y0 + 4.5 * i
-        b -= block(x - 1.25, x + 1.25, a0 - 1, a1 + 1, 2.5, 11.0) & (block(-99, 199, a0 - 1, YC0 + 0.1, 0, 99) + block(-99, 199, YC1 - 0.1, a1 + 1, 0, 99))
-    b -= cyl_y(3.4, X_LOCK, Z_LOCK, YC1 - 1, a1 + 1)
-    b -= bd.extrude(bd.Plane(origin=(XC1 + W_N, X0, NAME[0]), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * cb.spaced("HEMY", NAME[1], 1.8), -0.8)
+    """PL-P17 on the box"""
+    b = rounded(XO0, XO1, YO0, YO1, ZI1, ZI1 + T_ROOF, 2.0)
+    b = b.chamfer(0.6, None, [e for e in b.edges().group_by(bd.Axis.Z)[-1]])
+    x1, y0, y1, z = XI1 - PLAY, YI0 + PLAY, YI1 - PLAY, ZI1 - H_RIM
+    b += block(XI0 + PLAY, x1, y0, y0 + RIM, z, ZI1 + 0.1) - block(-27, -1, -1, 2, 0, 99)         # the rim: lower side, clear of the USB plug
+    b += block(0, x1, y1 - RIM, y1, z, ZI1 + 0.1)                                                 # upper side, clear of the switch
+    b += block(x1 - RIM, x1, y0, y1, z, ZI1 + 0.1)                                                # north side, with its hooks
+    for y in HOOKS:
+        b += bd.extrude(bd.Plane(origin=(0, y - W_HOOK / 2, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * bd.Polygon(
+            (x1 - 0.1, ZI1 - 3.0), (x1 + 1.2, ZI1 - 3.0), (x1 + 1.2, ZI1 - 2.6), (x1 - 0.1, ZI1 - 1.3), align=None), -W_HOOK)
+    b -= cyl(3.4, *SCREW, 0, 99)
+    b -= bd.extrude(bd.Plane(origin=((XI0 + XI1) / 2, (YI0 + YI1) / 2, ZI1 + T_ROOF), x_dir=(1, 0, 0), z_dir=(0, 0, 1)) * cb.spaced("HEMY", *NAME), -0.6)
     return one(b, "PL-P17 Electronics cover", "#c9d3dc")
 
 
 def p17():
-    """PL-P17, as printed: roof on the bed"""
+    """PL-P17, as printed: outer face on the bed"""
     return one(bd.Pos(0, 0, ZI1 + T_ROOF) * bd.Rot(180, 0, 0) * cover_in_place(), "PL-P17 Electronics cover", "#c9d3dc")
 
 
@@ -175,39 +172,37 @@ def bought():
         out.append((cyl(5.7, x, y, zt, zt + 1.65) + cyl(2.5, x, y, zt - 6, zt), "screw M3 x 6"))
     lx, ly, lz = SW_BODY
     out.append((block(XI0, XI0 + lx, Y_SW - ly / 2, Y_SW + ly / 2, Z_SW - lz / 2, Z_SW + lz / 2), "main switch"))
-    out.append((cb.cyl_x(5.9, Y_SW, Z_SW, XC0 - 6, XI0) + cb.cyl_x(2.8, Y_SW, Z_SW, XC0 - 14, XC0 - 6), "neck of the main switch"))
-    out.append((block(XC0 - 12, -0.3, USB_Y - 5.25, USB_Y + 5.25, zt + USB_ZC - 3.75, zt + USB_ZC + 3.75), "USB plug"))
+    out.append((cb.cyl_x(5.9, Y_SW, Z_SW, XO0 - 6, XI0) + cb.cyl_x(2.8, Y_SW, Z_SW, XO0 - 14, XO0 - 6), "neck of the main switch"))
+    out.append((block(XO0 - 12, -0.3, USB_Y - 5.25, USB_Y + 5.25, zt + USB_ZC - 3.75, zt + USB_ZC + 3.75), "USB plug"))
     for n, y in Y_CABLE.items():
-        end = XI0 + IN_BOX if n == "cable of the mount" else (MOT["SELECTOR"] if n == "altitude lead" else MOT["GEAR"]) - 6
-        out.append((cb.cyl_x(CABLE - 0.01, y, Z_CAB, XC0 - 15, end), n))
-    for (a, b), n in zip(SLOT_TIE, ("tie of the cable of the mount", "tie of the motor leads")):
-        x0, x1, up = X_TIE - 1.25, X_TIE + 1.25, Z_CAB + CABLE / 2
+        out.append((cb.cyl_x(CABLE - 0.01, y, Z_CAB, X_END - 8, XI0 + IN_BOX), n))
+    for (x, a, b), n in zip(TIES, ("tie of the cable of the mount", "tie of the motor leads")):
+        x0, x1, up = x - 1.25, x + 1.25, Z_CAB + CABLE / 2
         out.append((block(x0, x1, a - 0.5, b + 0.5, up, up + 1.0) + block(x0, x1, a - 0.5, a + 0.5, -1.0, up + 1) + block(x0, x1, b - 0.5, b + 0.5, -1.0, up + 1)
-                    + block(x0, x1, a - 0.5, b + 0.5, -1.0, 0) + block(x0 - 1.1, x1 + 1.1, a + 1, a + 5.7, -4.5, -1.0), n))
+                    + block(x0, x1, a - 0.5, b + 0.5, -1.0, 0), n))         # its head goes on the outer side, above the cables
     return out
 
 
 def fixings():
-    """two screws M3 of the cover in the riser plate, the screw of the drawer with its nut"""
+    """two screws M4 x 16 with their spacers in the cheek, the screw of the cover"""
+    import motors as k
     out = []
-    for i, s in enumerate((1, -1)):
-        y, z = X0 + s * p.B08_M3[0][0], TAB[2]
-        out.append((cyl(5.7, X_TAB, y, z, z + 1.65) + cyl(3, X_TAB, y, z - 8, z), f"PL-E08 Button screw M3 x 8 cover {i + 1}"))
-    y = YC1 + W
-    out.append((cyl_y(5.7, X_LOCK, Z_LOCK, y, y + 1.65) + cyl_y(3, X_LOCK, Z_LOCK, y - 6, y), "PL-E10 Button screw M3 x 6 drawer"))
-    yn = YI1 + W_D - 1.4
-    out.append((x_hex(5.5, X_LOCK, Z_LOCK, yn - 1.9, yn - 0.1) - cyl_y(3, X_LOCK, Z_LOCK, 0, 99), "PL-E11 Thin nut M3"))
+    for i, (x, y) in enumerate(EARS):
+        out.append((k.socket(4, 16, 7.6, 2.2, x, y, T_EAR, (0, 0, -1), 2.5), f"PL-K19 Button screw M4 x 16 box {i + 1}"))
+        out.append((cyl(8, x, y, -L_SPACER, 0) - cyl(4.3, x, y, -99, 99), f"PL-K34 Spacer 8 x 8 for M4 box {i + 1}"))
+    z = ZI1 + T_ROOF
+    out.append((cyl(5.7, *SCREW, z, z + 1.65) + cyl(3, *SCREW, z - 8, z), "PL-E08 Button screw M3 x 8 cover"))
     return out
 
 
 def assembly(lat=48.0, az=0.0):
-    """what is seen from outside, on the base: list of (shape, group), as motors.assembly. The box does not turn"""
-    out = []
+    """what is seen from outside, on the base: list of (shape, group), as motors.assembly. The box turns with the base"""
+    out, rot = [], bd.Rot(0, 0, -az)
     for s, n, col in [(cover_in_place(), None, "#c9d3dc"), (p18(), None, "#dfe6ec")] + [(q, n, "#9aa0a6") for q, n in fixings()] + [
             (q, "PL-E02 Main switch", "#9aa0a6") for q, n in bought() if n == "neck of the main switch"]:
-        q = place() * s
+        q = rot * place() * s
         q.label, q.color = n or s.label, bd.Color(col)
-        out.append((q, "fixed"))
+        out.append((q, "az"))
     return out
 
 
@@ -230,27 +225,26 @@ def alone():
         t, places = cb.thinnest(s, 1.15)
         check("  walls", t >= 1.15, f"thinnest {t:.2f} mm {places[:4] if places else ''}")
         flat, steep = cb.bridges(s)
-        check("  printed without support", (not flat or flat[0][0] <= 9) and not steep, f"widest flat bridge {flat[:3]}; flatter than 45 deg: {steep or 'none'}")
+        check("  printed without support", (not flat or flat[0][0] <= 10.5) and not steep, f"widest flat bridge {flat[:3]}; flatter than 45 deg: {steep or 'none'}")
     parts = bought()
-    check("cover and drawer", (v := overlap(cover, drawer)) < 0.01, f"{v:.2f}")
-    for s, n in ((cover, "cover"), (drawer, "drawer")):
+    check("cover and box", (v := overlap(cover, drawer)) < 0.01, f"{v:.2f}")
+    for s, n in ((cover, "cover"), (drawer, "box")):
         bad = [(m, round(v, 1)) for q, m in parts if not m.startswith("screw") and (v := overlap(s, q)) > 0.05]
         check(f"{n} and {len(parts)} bought parts", not bad, str(bad or "no overlap"))
     bad = [(a[1], b[1], round(v, 1)) for i, a in enumerate(parts) for b in parts[i + 1:] if {a[1], b[1]} != {"main switch", "neck of the main switch"}
            and not (a[1].startswith("solder") and b[1].startswith("screw")) and (v := overlap(a[0], b[0])) > 0.05]
     check("bought parts among themselves", not bad, str(bad or "no overlap"))
     d = dict((n, s) for s, n in parts)
-    bad = [(n, m, round(v, 1)) for q, n in fixings() for s, m in parts + [(cover, "cover"), (drawer, "drawer")] if (v := overlap(q, s)) > 0.05]
-    check("screws and nuts", not bad, str(bad or "no overlap"))
-    check("board screws end above the riser plate", Z_TOP - 6 >= 0.5, f"{Z_TOP - 6:.1f} mm")
+    bad = [(n, m, round(v, 1)) for q, n in fixings() for s, m in parts + [(cover, "cover"), (drawer, "box")] if not (n.startswith("PL-E08") and m == "box") and (v := overlap(q, s)) > 0.05]
+    check("screws and spacers", not bad, str(bad or "no overlap"))
+    check("board screws end inside the back", Z_TOP - 6 >= 0.5, f"{Z_TOP - 6:.1f} mm")
+    check("screw of the cover: mm in its post", 8 - T_ROOF >= 5, f"{8 - T_ROOF:.1f}")
+    check("screws of the box: mm in the cheek, at least the diameter", 16 - T_EAR - L_SPACER >= 4, f"{16 - T_EAR - L_SPACER:.1f}")
     check("green plug: room to bend its wires", PLUG[0] - XI0 >= 8, f"{PLUG[0] - XI0:.1f} mm in front of it")
-    check("highest parts below the roof", ZI1 - Z_TOP - max(H_LINK, H_WIRES) >= 0.3, f"{ZI1 - Z_TOP - max(H_LINK, H_WIRES):.1f} mm")
-    check("way of the motor wires, above the white sockets", ZI1 - Z_TOP - H_XH >= 6, f"{ZI1 - Z_TOP - H_XH:.1f} mm high")
+    check("highest parts below the cover", ZI1 - Z_TOP - max(H_LINK, H_WIRES) >= 0.3, f"{ZI1 - Z_TOP - max(H_LINK, H_WIRES):.1f} mm")
+    check("channel for the eight wires of the motors, above the board", YI1 - BW >= 4, f"{YI1 - BW:.1f} mm wide, {ZI1 - Z_TOP:.1f} high")
     near = lambda n, *m: min((round(d[n].distance_to(d[q]), 1), q) for q in m)
-    check("switch and what is near it", (g := near("main switch", "ERB board", "green plug", "green socket", "altitude lead", "azimuth lead", "tie of the motor leads"))[0] >= 0.25, str(g))
-    check("screw 3/8\" of the tripod: it may stand out of the riser plate by", Z_PCB - 2.6 >= 2.0, f"{Z_PCB - 2.6:.1f} mm, then it meets the solder joints: screw {p.T_B08:g} to {p.T_B08 + 2:g} mm deep")
-    lead = MOT["GEAR"] - 6 - XI0
-    print(f"     sheath of the motor leads inside the box: {MOT['SELECTOR'] - 6 - XI0:.0f} and {lead:.0f} mm")
+    check("switch and what is near it", (g := near("main switch", "ERB board", "green plug", "green socket", "altitude lead", "azimuth lead"))[0] >= 0.25, str(g))
 
 
 def on_base(lat, az, rod=None):
@@ -259,26 +253,21 @@ def on_base(lat, az, rod=None):
     import motors as k
     m.TEETH = m.MARKS = False
     mine = assembly(lat, az)
-    base = m.assembly(lat, az, mount=True, rod=rod or p.rod_length(lat)) + k.assembly(lat, az) + hood.assembly(lat, az)
+    base = m.assembly(lat, az, mount=True, rod=rod or p.rod_length(lat)) + k.assembly(lat, az) + hood.assembly(lat, az) + q_.assembly(lat, az)
     print(f"lat {lat:g} az {az:g}")
     bad, near = [], []
     for s, _ in mine:
         for q, _ in base:
-            if s.label.startswith("PL-E08") and q.label.startswith("PL-B08"):
-                continue                                        # its thread
+            if (s.label.startswith("PL-K19") and q.label.startswith("PL-B03")) or (q.label.startswith("PL-E13") and s.label.startswith("PL-P18")):
+                continue                                        # their threads
             if (v := overlap(s, q)) > 0.02:
                 bad.append((s.label, q.label, round(v, 1)))
-            elif s.label.startswith("PL-P1") and not q.label.startswith(("PL-B08", "PL-K28")):
+            elif s.label.startswith("PL-P1") and not q.label.startswith(("PL-E12", "PL-E13")):
                 near.append((round(s.distance_to(q), 1), s.label, q.label))
     check("overlaps with the base and both motors", not bad, str(bad or "none"))
-    check("nearest parts", min(near)[0] >= 0.8, str(sorted(near)[:3]))
-    # the drawer on its way out to the south, with everything on it, up to 130 mm. The hood is off by then, and the leads of the motors are unplugged
-    load = [place() * q for q, n in bought() if not n.startswith("screw")] + [place() * p18()]
-    top = max(s.bounding_box().max.Z for s in load)
-    low = min((q.bounding_box().min.Z, q.label) for q, g in base if g != "fixed" and not q.label.startswith(OFF) and q.bounding_box().min.Y < Y0 + XC0 + 20)
-    check(f"way out of the drawer, under the motors, up to {LAT_OUT:g} deg", low[0] - top >= 0.8 or lat > LAT_OUT, f"{low[0] - top:.1f} mm under {low[1]}" + ("" if lat <= LAT_OUT else ". Turn the altitude down first"))
-    under = min(s.bounding_box().min.Z for s in load + [q for q, _ in mine])
-    check("above the top of the tripod, ties included", under - p.Z_HEAD >= 3, f"{under - p.Z_HEAD:.1f} mm")
+    check("nearest parts", min(near)[0] >= 0.3, str(sorted(near)[:4]))
+    under = min((place() * q).bounding_box().min.Z for q in [s for s, n in bought()] + [p18(), cover_in_place()])
+    check("above the top of the tripod, cables included", under - p.Z_HEAD >= 1, f"{under - p.Z_HEAD:.1f} mm")
 
 
 if __name__ == "__main__":

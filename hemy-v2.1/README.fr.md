@@ -52,7 +52,7 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 | Alimentation | 12 V : **de 11 à 15 V seulement.** 10 A ou plus ; 12 A si la platine donne 7,5 A (calculé) |
 | Courant à la platine | 5 A en tout au début, 7,5 A au plus après l'[essai d'une heure](use.fr.md#lessai-dune-heure) |
 | Contrepoids, pour les tubes lourds | 5 kg au plus, barre de 20 mm |
-| Prix des pièces, lu du 29 au 31 décembre 2026, hors port et taxes | environ 1200 EUR pour la monture, environ 420 EUR de plus pour la Polar Base avec ses moteurs ; [moins cher par deux ou par cinq](buy.fr.md#une-deux-ou-cinq-montures) |
+| Prix des pièces, lu du 29 au 31 décembre 2026, hors port et taxes | environ 1200 EUR pour la monture, environ 455 EUR de plus pour la Polar Base avec ses moteurs ; [moins cher par deux ou par cinq](buy.fr.md#une-deux-ou-cinq-montures) |
 
 Les réducteurs fléchissent plus que le bâti. Ce mouvement est lent et le guidage le corrige.
 
@@ -79,7 +79,7 @@ Par un seul câble USB, l'ordinateur voit deux appareils : la monture et la Pola
 
 Avant une nuit de photos, l'axe AD doit viser exactement le pôle céleste, le point autour duquel le ciel semble tourner. La [Polar Base](../polar-base/README.fr.md) se place entre le trépied et la monture, et vise avec deux moteurs : KStars ou N.I.N.A. photographie le ciel, puis les commande. Des ressorts gardent la visée.
 
-Elle pèse environ 2,2 kg avec ses moteurs, et un seul câble court la relie à HEMY v2.1. Votre ordinateur ou votre téléphone la commande, à travers la monture. Vous préférez une autre base ? La monture accepte aussi une queue d'aronde Vixen sous son pied.
+Elle pèse environ 2,6 kg avec ses moteurs, et un seul câble court la relie à HEMY v2.1. Votre ordinateur ou votre téléphone la commande, à travers la monture. Vous préférez une autre base ? La monture accepte aussi une queue d'aronde Vixen sous son pied.
 
 ## Par où commencer
 

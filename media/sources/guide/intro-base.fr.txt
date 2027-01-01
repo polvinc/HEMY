@@ -2,9 +2,12 @@
 
 # Construire la Polar Base
 
-21 étapes. **Avec les moteurs : toutes, dans cet ordre. À la main seulement : les chapitres A, B et E,** et la base marche. Les moteurs peuvent venir l'an prochain : redéposez la monture, puis faites les chapitres C à F.
+20 étapes. **Avec les moteurs : toutes, dans cet ordre. À la main seulement : les chapitres A, B et E,** et la base marche. Les moteurs peuvent venir l'an prochain : redéposez la monture, puis faites les chapitres C à F.
 
 **Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Un numéro renvoie à une ligne du tableau sous l'image.
+
+> [!NOTE]
+> **Les images de cette page montrent encore la base d'avant le 1er janvier 2027.** Le texte et les tableaux sont justes pour la nouvelle. Quand une image montrait une pièce qui n'existe plus, nous l'avons retirée. Pour voir la nouvelle forme : [base complète en 3D, STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true).
 
 *Cet ordre a été vérifié sur le modèle 3D. Personne ne l'a encore suivi avec de vraies pièces. Quelque chose ne va pas ? Arrêtez-vous, et [demandez-nous](https://discord.gg/SYYkTSaXZt).*
 
@@ -15,9 +18,9 @@
 | 1. **Filetage de la molette d'altitude** | Retirez ses deux vis sans tête. Moyeu en haut, mordaches douces : taraudez M6 de part en part dans l'alésage de 5 mm, bien droit, à l'huile. Lavez, puis passez toute la tige : aucun point dur. **Ce filet porte le télescope.** |
 | 2. **Écrou cylindrique** | Sciez un bout, à 6,2 mm au-dessus du milieu du taraudage : il reste 26,2 mm. Ébavurez. **Puis un méplat pour les ressorts :** d'un côté, là où le taraudage débouche, limez 0,5 mm, depuis le bout scié et sur 16 mm de long. Il fait alors environ 5 mm de large, et il reste 11,5 mm d'épaisseur. Posez une rondelle M8 dessus, une vis M8 à travers les deux : la rondelle doit plaquer |
 | 3. **Deux faces planes** | Frottez le dessous du plateau d'azimut (côté lamages) et la grande face lisse du plateau basculant sur un abrasif de 240 posé sur une vitre, jusqu'à les marquer partout. Lavez |
-| 4. **Toile PTFE** | Découpez 97 × 67 mm. Posez-la sur la plaque de trépied, bords nord alignés : un trou de 45 mm autour du bossage, centre à 37 mm du bord nord, et trois de 7 mm sur les trous des vis de maintien. Puis trois disques de 18 mm percés à 7 mm |
+| 4. **Toile PTFE** | Trois disques de 18 mm percés à 7 mm : une rondelle large PL-H04 sert de gabarit |
 | 5. **Tige filetée** | Vissez un écrou, sciez à la longueur de votre latitude, limez les bouts, dévissez l'écrou : il nettoie le filet |
-| 6. **Pour les moteurs : deux taraudages M5 dans l'étrier** | Côté épais en bas, face sud vers vous : les deux à droite du milieu, à 8,3 et 28,3 mm, et 2,9 mm sous la ligne des deux logements coniques. Pointez à travers les trous de la vraie équerre. Percez à 4,2 mm, 6,5 mm de profondeur à plein diamètre : **butée à 7,8 mm de la pointe du foret, jamais plus.** Celui de droite passe tout près du logement conique. Finissez au taraud finisseur |
+| 6. **Pour les moteurs : deux taraudages M5 dans l'étrier** | Côté épais en bas, face sud vers vous : les deux à droite du milieu, à 8,6 et 28,6 mm, et 2,9 mm sous la ligne des deux logements coniques. Pointez à travers les trous de la vraie équerre. Percez à 4,2 mm, 6,5 mm de profondeur à plein diamètre : **butée à 7,8 mm de la pointe du foret, jamais plus.** Celui de droite passe tout près du logement conique. Finissez au taraud finisseur |
 
 | Votre latitude | Tige | Butée sous la barre |
 |---|---|---|
@@ -30,7 +33,7 @@ Jamais plus long. Deux tiges vont pour votre latitude ? Prenez la première du t
 <details>
 <summary><b>Outils et consommables</b></summary>
 
-Clés Allen de 1,5 à 5, Torx T20, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, tournevis dynamométrique de 0,5 à 3 N·m, clé dynamométrique de 4 à 12 N·m, peson, marqueur peinture. Étau avec mordaches douces, tourne-à-gauche, huile de coupe, vitre, cales d'épaisseur de 0,1 et 0,3 mm. Pour les moteurs : alimentation 12 V, fusible de 3 A, perceuse à colonne ou sur support avec butée de profondeur, gaine thermo, un ordinateur, fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
+Clés Allen de 1,5 à 5, Torx T20, deux clés plates de 10, deux de 13, tarauds M5 et M6, foret de 4,2, scie, lime, pied à coulisse, tournevis dynamométrique de 0,5 à 3 N·m, clé dynamométrique de 4 à 12 N·m, peson, marqueur peinture. Étau avec mordaches douces, tourne-à-gauche, huile de coupe, vitre, cales d'épaisseur de 0,1 et 1 mm. Pour les moteurs : alimentation 12 V, fusible de 3 A, perceuse à colonne ou sur support avec butée de profondeur, gaine thermo, un ordinateur, fer à souder, tournevis cruciforme et petit plat, multimètre, pince à sertir pour contacts JST. Frein-filet moyen, graisse, abrasif de 240, toile de cuisson en PTFE. Pour l'essai de charge : une plaque solide, six M5 × 30 avec écrous, une barre, des poids.
 
 </details>
 
@@ -40,7 +43,7 @@ Clés Allen de 1,5 à 5, Torx T20, deux clés plates de 10, deux de 13, tarauds 
 
 | Rondelles ressorts | Comment les poser | À partir du contact |
 |---|---|---|
-| Vis de maintien, 3 sur chacune | tête-bêche, la première grand bord en bas | 4 pans de la tête : 2/3 de tour |
+| Vis de maintien, 12 sur chacune | six paires, dans une paire l'une dans l'autre, chaque paire retournée ; la première trous en bas : [étape 5](#5-les-trois-vis-de-maintien) | 5 pans de la tête : 5/6 de tour |
 | Molette d'altitude, 3 | endroit, envers, endroit : [étape 8](#8-supprimer-le-jeu-en-altitude) | un demi-tour après le contact |
 | Vis d'azimut, 2 contre la joue | opposées, petits bords dehors | 1/4 de tour |
 | Contre-écrou de la vis d'azimut, 2 | l'une dans l'autre, côté creux vers la rondelle plate | à la main, avec deux doigts : [étape 3](#3-la-vis-dazimut-sa-molette-et-son-contre-écrou) |
@@ -54,17 +57,17 @@ Attendez 24 heures après la dernière goutte de frein-filet.
 | Contrôle | Bon | Sinon |
 |---|---|---|
 | Les deux molettes à la main, sur toute la course | aucun point dur | arrêtez, cherchez ce qui touche |
-| Tirez au bout libre du plateau basculant | aucun jeu | les deux serrages PL-H28 de l'étape 19, 0,8 N·m au plus |
-| Un fil autour d'une molette, le peson, rien sur la base. **Mesurez après l'étape 9,** avant de tendre les courroies | altitude 21 à 26 N, azimut 19 à 32 N ; 30 N au plus pour un moteur | altitude : refaites l'étape 8. Azimut trop dur : ressorts de l'étape 5, serrage de l'étape 4, contre-écrou de l'étape 3. Trop doux : cherchez de la graisse sur la feuille de PTFE |
-| Jeu d'azimut au changement de sens | environ 6 dents de la molette, de 4 à 9 | plus de 9 : pieds du clip, étape 4. Puis écrou-frein et contre-écrou, étape 3 |
+| Tirez au bout libre du plateau basculant | aucun jeu | les deux serrages PL-H28 de l'étape 17, 0,8 N·m au plus |
+| Un fil autour d'une molette, le peson, rien sur la base. **Mesurez après l'étape 9,** avant de tendre les courroies | altitude 16 à 19 N, azimut 13 à 18 N ; 30 N au plus pour un moteur | altitude : refaites l'étape 8. Azimut trop dur : ressorts de l'étape 5, serrage de l'étape 4, contre-écrou de l'étape 3. Trop doux : cherchez de la graisse sur les disques de PTFE |
+| Jeu d'azimut au changement de sens | environ 2 dents de la molette, de 1 à 3 | plus de 3 : pieds du clip, étape 4. Puis écrou-frein et contre-écrou, étape 3 |
 
-**Essai de charge, sur un établi lourd, personne dessous.** Vissez d'abord la base sur l'établi : une vis 3/8" avec 10 à 12 mm de prise, ou trois M6, 6 à 9 mm de prise, le côté ouest de la base au-delà du bord : la molette d'azimut descend 1,7 mm plus bas que la plaque. Montez le plateau basculant seul sur la base, comme à l'étape 19 mais sans frein-filet, et vissez dessus une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, **à 0,20 m de l'axe d'azimut, jamais plus loin :** à l'est, à l'ouest, puis du côté du pôle. Là, la molette d'altitude peut se soulever de moins de 0,1 mm : c'est normal. À chaque fois, tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé. Retirez ensuite le plateau basculant pour l'étape 18.
+**Essai de charge, sur un établi lourd, personne dessous.** Vissez d'abord la base sur l'établi : une vis 3/8" avec 12 à 20 mm de prise, ou trois M6, 9 à 12 mm de prise. Montez le plateau basculant seul sur la base, comme à l'étape 17 mais sans frein-filet, et vissez dessus une plaque solide à la place de la monture. Accrochez-y 1,5 fois le poids de votre télescope et de la monture, **à 0,20 m de l'axe d'azimut, jamais plus loin :** à l'est, à l'ouest, puis du côté du pôle. Là, la molette d'altitude peut se soulever de moins de 0,1 mm : c'est normal. À chaque fois, tournez les deux molettes sur toute la course. Puis regardez chaque trait de peinture : rien n'a bougé. Retirez ensuite le plateau basculant pour l'étape 16.
 
 **HEMY v2.0 avec la bride du kit Alimentation : il y a peu de place** (calculé).
 
-- **Le bras de câble** passe à 0,6 mm de la joue ouest : ne collez rien sur son côté. Avant l'étape 18, passez le collier du câble dans les deux trous du bras, dans la rainure du dessous.
-- **À l'étape 18,** avant de serrer, poussez le plateau basculant vers son côté pivot, à l'opposé du bras de câble. Sur la base, sur toute l'altitude, une cale de 0,3 mm doit passer entre le bras et la joue.
-- **Au-dessus de 55° de latitude,** l'écrou PL-H16 sur la barre passe à 0,8 mm du capot du porte-fusible. À l'étape 6, arrêtez cet écrou avec un pan parallèle à la barre, jamais au-dessus de 4 N·m.
+- **Le bras de câble** passe à 2,2 mm de la joue ouest : ne collez rien sur son côté. Avant l'étape 16, passez le collier du câble dans les deux trous du bras, dans la rainure du dessous.
+- **À l'étape 16,** avant de serrer, poussez le plateau basculant vers son côté pivot, à l'opposé du bras de câble. Sur la base, sur toute l'altitude, une cale de 1 mm doit passer entre le bras et la joue.
+- **Au-dessus de 55° de latitude,** l'écrou PL-H16 sur la barre passe à 1,4 à 2 mm du capot du porte-fusible. Regardez-le une fois, sur toute l'altitude.
 - **Fusible F3 :** ouvrez et fermez une fois son capot à la main. Au-dessus de 50°, il passe tout près du même écrou. S'il touche, descendez l'altitude pour changer le fusible.
 
 Toutes les valeurs sont calculées. Ensuite : [sur le trépied](use.fr.md#sur-le-trépied), avec son essai de basculement.

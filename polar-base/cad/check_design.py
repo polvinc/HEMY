@@ -10,6 +10,7 @@ import hood
 import model as m
 import motors as k
 import params as p
+import sensors
 from sheet import holes
 
 bad = 0
@@ -89,15 +90,17 @@ if __name__ == "__main__":
     ok("foot screws M6 x 12: mm in the cheek", inn, 8.5)
     ok("foot screws: full thread left behind the screw, mm (drawing PL-B03)", p.F_FOOT - inn, 1.0)
     ok("foot screws: hole below the full thread, mm", p.H_FOOT - p.F_FOOT, 2.9)
-    tip = c.hold_thread()
+    tip, deep = c.hold_thread(), p.L_TAP6 - 1.0        # the last turn is not a full one
     ok(f"hold-down screws M6 x {p.L_HOLD:.0f}: mm in the tripod plate, at least the diameter", tip, 6.0)
     ok("... the same with washers of 1.6 mm (DIN)", c.hold_thread(1.6), 6.0)
     ok("... force that would shear this thread / largest force in the accident", c.thread_shear(tip) / c.hold_accident(), 3.0)
-    ok("... and their tip stays above its lower face by, mm", p.T_B01 - tip, 1.0)
+    ok("... thread left below their tip, mm", deep - tip, 1.0)
     ok("hold-down springs: pressed by this part of their height", p.S_SPR_HOLD / p.SPR["12.5x6.2x0.7"][3], 0.75, False)
-    ok("flange screws M5 x 20: mm in the mount", 20 - p.T_TILT, 6.0)
-    ok("... and not more than", 20 - p.T_TILT, 7.5, False)
-    ok("rim screws M6 x 20: mm in the flange", 20 - p.T_TILT, 6.0)
+    inn5, inn6 = p.L_FLANGE - p.T_TILT - p.H_WASH5, p.L_FLANGE - p.T_TILT - 2 * p.H_WASH
+    ok("flange screws M5 x 25 with two washers of 1.0: mm in the mount", inn5, 6.0)
+    ok("... and not more than", inn5, 7.5, False)
+    ok("rim screws M6 x 25 with two washers of 1.2: mm in the flange", inn6, 6.0)
+    ok("... and not more than", inn6, 7.5, False)
     ok("motor kit, screws M4 in the cheek, mm", k.IN_CHEEK, 4.0)
     strip = math.pi * 4 * 0.8 * (k.IN_CHEEK - 1.2) * 0.577 * 276          # N: thread of the cheek at the yield of 6061-T6, 1.2 mm of the length left out
     ok("... strength of this thread / pull of an M4 tightened to 1.5 N.m", strip / (1500 / (0.2 * 4)), 2.0)
@@ -122,31 +125,42 @@ if __name__ == "__main__":
     ok("... and it stays inside it, mm", p.T_CHEEK - (10 - (hood.X_EAST - p.X_OUT)), 1.0)
     ok("tension of the altitude belt with the spacers of 5 mm: longer than free by, mm", k.C_ALT - k.belt_centre(k.BELT, p.WHEEL_ALT["z"], k.Z_PUL), 0.1)
     ok("... and not more than", k.C_ALT - k.belt_centre(k.BELT, p.WHEEL_ALT["z"], k.Z_PUL), 0.35, False)
-    # the four columns under the base with the motors
-    sp, pull = p.SPACER, 5000 / (0.2 * 6)                        # pull of an M6 tightened to 5 N.m
-    for stud in (sp["stud"], 8.0):
-        ok(f"columns, stud of {stud:g}: mm in the tripod plate, at least the diameter", stud - p.H_WASH, 6.0)
-        ok("... force that would shear this thread / pull of an M6 tightened to 5 N.m", c.thread_shear(stud - p.H_WASH) / pull, 1.5)
-    ok("... and the tip of the longer one stays below the pads by, mm", p.T_B01 - (sp["stud"] - p.H_WASH), 1.0)
-    foot = p.L_FOOT - (p.T_B08 - p.C_B08)
-    ok("screws PL-H06 in the foot of the columns, steel in steel: mm of thread", foot, 6.0)
-    ok("... left to the bottom of this thread, mm", sp["deep"] - foot, 1.0)
-    ok("... pull of the screw / pull of the accident, 150 N.m, in one column", pull / (150000 / (2 * (p.COL[0][1] - p.COL[3][1]))), 2.5)
-    ok("... metal under their heads, mm", p.T_B08 - p.C_B08, 3.0)
-    ok("... heads below the face of the riser plate, mm", p.C_B08 - 4.0, 0.3)
-    ok("pressure of the washer on PL-B01, MPa, against 240", pull / (math.pi * (6**2 - 3.2**2)), 120, False)
-    ok("pressure of the spacer on PL-B08, MPa, against 240", pull / (sp["af"] ** 2 * math.sqrt(3) / 2 - math.pi * 3.3**2), 120, False)
-    for x, y in p.COL[::3]:
-        out = min(p.X_PLATE - abs(x), p.Y_N - y, y - p.Y_S)
-        ok(f"column at ({x:g}, {y:g}): the washer lies inside the outline of the plate, mm", out - 6.0, 1.0)
-    ok("screw M3 x 8 of the box in the riser plate, mm", 8 - 3.0, 4.0)
-    ok("... and it does not come out below, mm", p.T_B08 - 5.0, 1.0)
+    # the needle bearing of the azimuth and what is round it
+    ok("needle bearing: play on the disc that centres it, mm", p.RING[0] - p.D_DISC, 0.2)
+    ok("... and not more than", p.RING[0] - p.D_DISC, 0.4, False)
+    ok("... the disc holds its upper washer over, mm", p.Z_DISC - (p.Z1 - 1.0), 0.5)
+    ok("... and stays below the azimuth plate by, mm", p.Z1 - p.Z_DISC, 0.3)
+    ok("... outside of its washers to the edges of both plates, mm", min(p.X_PLATE, p.Y_N, -p.Y_S, p.CUT * math.sqrt(0.5)) - p.RING[1] / 2, 0.8)
+    for x, y in p.HOLD:
+        ok(f"hold-down screw ({x:g}, {y:g}): metal of the disc outside its thread, mm", p.D_DISC / 2 - math.hypot(x, y) - 3.0, 1.5)
+        ok("... its slot stays inside the needle bearing by, mm", p.RING[0] / 2 - math.hypot(x, y) - p.W_SLOT / 2, 1.0)
+    a = 5.5                                                      # mm: counterbore of a foot screw, under the upper washer of the bearing, 1 mm of steel. Plate on a round edge, pressed by the needles
+    q = max(t[1][1] for t in c.ring_table(c.hold_force(p.S_SPR_HOLD))[0])
+    bend, stress = 5.3 / 1.3 / 64 * q * a**4 / (206000 / (12 * 0.91)), 3 * 3.3 / 8 * q * a**2
+    ok("needle bearing over the counterbores of the foot screws: its washer bends by, mm", bend, 0.02, False)
+    ok("... stress in this washer, MPa", stress, 300, False)
+    ok("thread 3/8 in the tripod plate, mm: 1.5 times its diameter", p.L_TAP38, 14.2)
+    ok("tongue: thickness round the azimuth nut, mm", p.Z_DISC - p.Z_TONGUE, 9.0)
+    ok("... clamp screw M4: metal above and below its hole, mm", min(p.Z_DISC - p.Z_CL, p.Z_CL - p.Z_TONGUE) - 2.25, 2.5)
+    # the home sensors
+    for x, y in p.FLAG_M3:
+        ok(f"azimuth flag, screw ({x:g}, {y:g}): from its thread to the needle bearing, mm", math.hypot(x, y) - 1.5 - p.RING[1] / 2, 2.0)
+    ok("... screws M3 x 8: mm in PL-B01, at least the diameter", 8 - sensors.T_BASE, 3.0)
+    ok("... and the bottom of their holes is deeper by, mm", p.L_FLAG_M3 - (8 - sensors.T_BASE), 1.0)
+    ok("bracket of the sensor, screws M3 x 8: mm in PL-B02", 8 - sensors.T_BRK, 3.0)
+    ok("... they stop above the needle bearing by, mm", p.T_B02 - (8 - sensors.T_BRK), 1.0)
+    way = math.radians(p.AZ + 0.5) * sensors.R_AZ
+    ok("azimuth flag: end of its blade to the plug of the sensor board at the stop, mm", -sensors.PLUG["y"][1] - way, 0.5)
+    ok("... and it still fills the slot at the other end, mm past the sensor", math.radians(sensors.BLADE) * sensors.R_AZ - way - sensors.FORK["w"] / 2, 0.0)
+    ok("altitude flag: it still fills the slot at the last latitude, deg", sensors.CAP["sector"] - (p.LAT[1] - sensors.HOME_ALT) - math.degrees(sensors.FORK["w"] / 2 / sensors.R_TIP), 0.0)
+    for l, a_, b_, _ in p.RODS:
+        ok(f"altitude home {sensors.HOME_ALT:g} deg: inside the range of the rod {l:g} by, deg", min(sensors.HOME_ALT - a_, b_ - sensors.HOME_ALT), 0.5)
     # the thin nut of the altitude springs
     ok("thin nut PL-H21: force that shears its thread / force of the springs", c.thin_nut() / c.preload(), 3.0)
     # altitude pivot
     ok("pivot: thread M8 in the tilt plate below the shoulder screw, mm", p.H_PIV - p.PIV["b"], 3.0)
     ok("pivot: metal of the cheek round the bush, mm", p.R_P - (p.PIV["bush"] + p.FIT) / 2, 2.0)
-    ok("pivot: metal of the tilt plate beside the thread M8, mm", p.T_TILT / 2 - 4.0, 3.0)
+    ok("pivot: metal of the tilt plate beside the thread M8, mm", min(p.U_LOW, p.U_FL) - 4.0, 3.0)
     ok("pivot: play of the shoulder along its axis, mm", p.PIV["l"] - p.GAP - p.T_CHEEK, 0.3)
     ok("pivot: clamp screw M4 x 16, thread in the cheek, mm", 16 - p.R_P - p.SLIT["w"] / 2, 6.0)
     ok("pivot: metal between the slit and the thread of the foot screw, mm", p.Y_P - p.SLIT["w"] / 2 - p.Y_FOOT[2] - 3.0, 3.0)
@@ -162,10 +176,7 @@ if __name__ == "__main__":
     ok("rod above the nut on top of the bar, mm", p.ROD_TOP - p.H_WASH - p.H_LOCK, 1.0)
     ok("... and not more than", p.ROD_TOP - p.H_WASH - p.H_LOCK, 2.0, False)
     # azimuth drive
-    low, r = p.WHEEL_AZ["flange"] / 2 - p.Z_AZ, p.X_OUT + p.AXK8[2] + p.WHEEL_AZ["hh"]          # the wheel goes this much below the plane of a tripod without the riser plate
-    ok("azimuth wheel above the top of the tripod with the motors, mm", p.Z_AZ - p.WHEEL_AZ["flange"] / 2 - p.Z_HEAD, 0.5)
-    ok("by hand, the azimuth wheel goes below the top of the tripod by, mm", low, 2.0, False)
-    ok("... so the head of the tripod must not be wider than 130: distance from the azimuth axis to the wheel there, mm", math.hypot(r, abs(p.Y_AZ) - math.sqrt((p.WHEEL_AZ["flange"] / 2) ** 2 - p.Z_AZ**2)), 65.5)
+    ok("azimuth wheel above the top of the tripod, mm", p.Z_AZ - p.WHEEL_AZ["flange"] / 2 - p.Z_HEAD, 0.5)
     # counter nut of the azimuth screw
     q, f, (x0, x1) = p.CNT, p.CLIP22, p.counter_nut()
     ok("counter nut: width of the flat on the barrel nut, for the edge of the springs, mm", 2 * math.sqrt((p.D_NUT / 2) ** 2 - q["flat"] ** 2), 4.5)
@@ -185,8 +196,7 @@ if __name__ == "__main__":
     ok("azimuth belt: longer than free by, mm", k.C_AZ - k.belt_centre(k.BELT_AZ, p.WHEEL_AZ["z"], k.Z_PUL), 0.1)
     for l in (172.0, 176.0):
         ok(f"... a belt of {l:g}: the motor moves by, mm, inside its slots", abs(k.belt_centre(l, p.WHEEL_AZ["z"], k.Z_PUL) - k.C_AZ + 0.2268), k.TRAVEL - 0.5, False)
-    ok("needle bearing of the azimuth above the tripod plane, mm", p.Z_AZ - p.AXK8[1] / 2, 0.5)
-    ok("inside corner of the cheek to the azimuth plate, mm", 36.1 - p.R_LEG + p.Y_EAR, 1.0)
+        ok("inside corner of the cheek to the azimuth plate, mm", 36.1 + p.SHIFT - p.R_LEG + p.Y_EAR, 1.0)
     for az in (-p.AZ - 0.5, 0, p.AZ + 0.5):
         length, lean = p.az_screw(az)[2], p.az_screw(az)[4]
         end = p.L_AZ - (length + p.T_CHEEK / 2 + p.AXK8[2] + p.WHEEL_AZ["h"] + p.WHEEL_AZ["hh"])
@@ -206,16 +216,17 @@ if __name__ == "__main__":
         print(f"     rod {l:g}, stop {s:g} high: stops at {lo:.1f} and {hi:.1f} deg")
         ok(f"rod {l:g}: low stop below its range by, deg", a - lo, 0.8)
         ok(f"rod {l:g}: high stop above its range by, deg", hi - b, 0.3)      # 0.4 mm of rod
-        ok(f"rod {l:g}: tip above the tripod plane at the high stop, mm", tip, 0.5)
+        ok(f"rod {l:g}: tip above the top of the tripod at the high stop, mm", tip, 0.5)
     ok("tongue: metal south of the hole of the azimuth nut, mm", p.Y_NUT - (p.D_BN + p.FIT) / 2 - p.Y_TONGUE, 2.0)
     # preload against the largest pull with a gust, also while the wheel turns against the friction of the pivot
     for lat in c.LATS:
         pull = -c.strut_forces(lat)[2]
         ok(f"lat {lat}: altitude preload / largest pull with gust", c.preload() / pull, 1.25)
         ok(f"lat {lat}: ... and with the friction of the pivot", c.preload() / (pull + 1000 * c.pivot_friction() / p.strut(lat)[1]), 1.25)
-    # friction of the azimuth plate, both faces, at the lowest friction assumed, against a gust. The screw holds it as well
-    low, up = c.ring_table(c.hold_force(p.S_SPR_HOLD))[0][0][2], c.washer_face(c.hold_force(p.S_SPR_HOLD))
-    ok("azimuth: friction of both faces at 0.06 / gust", 0.06 * (low + up) / c.GUST, 1.25)
+    # friction of the azimuth plate at the lowest friction assumed, and the screw that takes the rest of a gust
+    f = c.friction(0.06, c.hold_force(p.S_SPR_HOLD))
+    ok("azimuth: friction of the plate at 0.06 / gust: the screw takes the rest", f / c.GUST, 0.6)
+    ok("... force of the springs of the counter nut / this rest in the screw: no click in the wind", p.CNT["pre"] / (1000 * max(c.GUST - f, 0) / abs(p.Y_AZ)), 1.25)
     ok("azimuth: springs of the screw / force of a gust without any friction", p.spring_force("16x8.2x0.9", p.S_SPR_AZ) / (1000 * c.GUST / abs(p.Y_AZ)), 1.25)
     # hole to edge, all the upright holes of all the machined parts, threads counted at their full size
     full = {round(v, 2): dict(M3=3.0, M4=4.0, M5=5.0, M6=6.0, M8=8.0).get(n, 9.525) for n, v in p.TAP.items()}
@@ -226,7 +237,7 @@ if __name__ == "__main__":
             big = full.get(round(d, 2), d)
             if ref == "b06" and big == 6:                                  # its nearest face is the wall of the two blind threads M3 beside it, inside the bar: see below
                 continue
-            ok(f"PL-{ref.upper()} hole {d:g} at ({x:.1f}, {y:.1f}) of the STEP file: metal to the nearest edge{'' if big == d else ', outside its thread'}, mm", near - big / 2, 1.2 if big == d else 0.6 if big == 3 else 2.5)
+            ok(f"PL-{ref.upper()} hole {d:g} at ({x:.1f}, {y:.1f}) of the STEP file: metal to the nearest edge{'' if big == d else ', outside its thread'}, mm", near - big / 2, 1.2 if big == d else 0.6 if big == 3 else 1.5 if ref == "b01" else 2.5)      # B01: the disc round its four threads M6 stands on a full plate
     # the bar B06: its M6 against the outside, against the two blind threads M3 of the scale, and those against the end holes. The M3 lie at half height, where the bar bends least
     b, q = p.BAR, p.BAR_M3
     ok("PL-B06: metal from the thread M6 to the outside, mm", min(b["x"], b["v"]) - 3, 2.5)
@@ -236,7 +247,7 @@ if __name__ == "__main__":
     ok("PL-B06: blind thread M3 to the end hole, mm", end - q["x"] - p.TAP["M3"] / 2, 1.2)
     ok("PL-B06: thread M6 without the height of the M3 holes, its shear / pull of the accident, 150 N.m", c.thread_shear(2 * b["w"] - 2.5) / max(150000 / p.strut(l)[1] - c.strut_forces(l, 0)[0] for l in c.LATS), 2.0)
     # hole to edge in the two plates
-    for name, plate, pts in (("tripod plate", m.b01(), [(p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)), p.TAP["M6"]) for a in p.A_TRI] + [(*q, p.TAP["M6"]) for q in (*p.HOLD, *p.COL)]),
+    for name, plate, pts in (("tripod plate", m.b01(), [(p.R_TRI * math.cos(math.radians(a)), p.R_TRI * math.sin(math.radians(a)), p.TAP["M6"]) for a in p.A_TRI] + [(*q, p.TAP["M6"]) for q in p.HOLD] + [(*q, p.TAP["M3"]) for q in p.FLAG_M3]),
                              ("azimuth plate", m.b02(), [(p.X_FOOT, y, 11.0) for y in p.Y_FOOT])):
         s = m.one(plate, name)
         top = s.faces().filter_by(bd.Axis.Z).sort_by(bd.Axis.Z)
@@ -244,6 +255,6 @@ if __name__ == "__main__":
         z = top[0].center().Z
         for x, y, d in pts:
             thin = d > 10                         # the counterbores, which are only 4.6 deep
-            ok(f"{name}, metal from the hole ({x:.0f}, {y:.0f}) of {d:g} to the outside, mm", out.distance_to(bd.Vertex(x, y, z)) - d / 2, 1.2 if thin else 3.6)
+            ok(f"{name}, metal from the hole ({x:.0f}, {y:.0f}) of {d:g} to the outside, mm", out.distance_to(bd.Vertex(x, y, z)) - d / 2, 1.2 if thin else 2.5 if d < 3 else 3.6)
     print("all good" if not bad else f"{bad} BAD")
     sys.exit(bad > 0)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""HEMY Polar Base: loads, rod, pivot, azimuth plate on its pads, wheel torque, accident. numpy only.  python calc.py
-Calculated, never measured. Frame: X east, Y toward the pole, Z up, origin on the tripod plane at the azimuth axis. N, mm, N.m where said."""
+"""HEMY Polar Base: loads, rod, pivot, azimuth plate on its needle bearing, wheel torque, accident. numpy only.  python calc.py
+Calculated, never measured. Frame: X east, Y toward the pole, Z up, origin on the azimuth axis, 11.86 above the top of the tripod. N, mm, N.m where said."""
+import functools
 import math
 
 import numpy as np
@@ -21,6 +22,7 @@ CLAMP = 1000.0                         # N, assumed force of a clamp screw M4 on
 MU_THREAD, MU_BUSH = 0.12, 0.12        # assumed: greased thread; bush with PTFE, the high end
 MU_HIGH = 0.15                         # the high end: ordinary grease
 K_ROLL = 0.004                         # needle and ball thrust bearings, assumed
+TRACK = (36.5, 45.5)                   # radii of the track of the needles of AXK7095, data of the maker
 
 
 def com(lat, H, m, c):
@@ -100,33 +102,12 @@ def knob_torque(moment, mu=MU_THREAD, counter=p.CNT["pre"]):
     return (f * R8 * math.tan(angle(mu) + LEAD8) + nuts + (f + 2 * pre) * K_ROLL * 7.25) / 1000 + 0.05
 
 
-# ---------------------------------------------------------------- azimuth plate on its four pads: stiff plates, no tension
-def within(x, y, poly):
-    """is the point inside the polygon"""
-    c = False
-    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
-        if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
-            c = not c
-    return c
-
-
+# ---------------------------------------------------------------- azimuth plate on its needle bearing: stiff plates, no tension
 def ring_points(step=1.0):
-    """points where the azimuth plate rests: the four pads, without the openings and the holes of the two plates"""
-    pts = []
-    for name, sx, y0, y1 in p.TAPE:
-        for ax in np.arange(p.X_PLATE - p.W_TAPE + step / 2, p.X_PLATE, step):
-            for y in np.arange(y0 + step / 2, y1, step):
-                x = sx * ax
-                if any(within(ax, y, list(w)) for w in (*p.WINDOWS_B01, p.WINDOW_B02)):
-                    continue
-                if any(math.hypot(x - hx, y - hy) < 6.0 for hx, hy in p.HOLD) or any(math.hypot(ax - p.X_FOOT, y - fy) < 5.5 for fy in p.Y_FOOT):
-                    continue
-                if any(math.hypot(x - hx, y - hy) < 3.0 for hx, hy in p.COL):
-                    continue
-                if math.hypot(ax - p.R_TRI * math.cos(math.radians(30)), y - p.R_TRI / 2) < 2.5:
-                    continue
-                pts.append((x, y))
-    return np.array(pts), step * step
+    """points of the track of the needles, and the area of each"""
+    q = np.arange(-TRACK[1] + step / 2, TRACK[1], step)
+    pts = np.array([(x, y) for x in q for y in q if TRACK[0] < math.hypot(x, y) < TRACK[1]])
+    return pts, math.pi * (TRACK[1] ** 2 - TRACK[0] ** 2) / len(pts)
 
 
 def ring(N, mx, my, pts, dA):
@@ -147,13 +128,13 @@ def ring(N, mx, my, pts, dA):
 
 
 def hold_force(s):
-    """N of one hold-down screw: single disc springs in series, each pressed s mm"""
-    return p.spring_force("12.5x6.2x0.7", s)
+    """N of one hold-down screw: pairs of disc springs in series, each pressed s mm. In a pair both springs carry"""
+    return p.N_NEST * p.spring_force("12.5x6.2x0.7", s)
 
 
 def hold_thread(wash=p.H_WASH):
     """mm of a hold-down screw in the tripod plate, springs set. wash: thickness of its washers"""
-    return p.L_HOLD - (p.N_WASH_HOLD + 1) * wash - p.N_SPR_HOLD * (1.0 - p.S_SPR_HOLD) - 2 * p.T_FILM - p.T_B02
+    return p.L_HOLD - (p.N_WASH_HOLD + 1) * wash - p.hold_pile() - p.T_FILM - p.T_B02 - (p.Z1 - p.Z_DISC)
 
 
 def thread_shear(length):
@@ -168,9 +149,9 @@ def thin_nut(height=2.9, chamfer=0.5, limit=340.0):
 
 
 def hold_accident(moment=150.0):
-    """N in the most loaded hold-down screw when a push of this moment, N.m, tips a stiff azimuth plate round one edge of its pads. The weight is left out"""
-    pads = (p.X_PLATE, max(y1 for _, _, _, y1 in p.TAPE), -min(y0 for _, _, y0, _ in p.TAPE))
-    arms = ([pads[0] - x for x, _ in p.HOLD], [pads[1] - y for _, y in p.HOLD], [pads[2] + y for _, y in p.HOLD])
+    """N in the most loaded hold-down screw when a push of this moment, N.m, tips a stiff azimuth plate round the edge of its bearing. The weight is left out"""
+    e = TRACK[1]
+    arms = ([e - x for x, _ in p.HOLD], [e - y for _, y in p.HOLD], [e + y for _, y in p.HOLD])
     return max(1000 * moment * max(a) / sum(q * q for q in a) for a in arms)
 
 
@@ -180,10 +161,10 @@ def washer_face(pre):
 
 
 def lift_moment(lat, pre):
-    """N.m about the pole edge of the tripod plate that lifts the azimuth plate off it, stiff plates: the whole moment of the three
+    """N.m about the pole edge of the needle bearing that lifts the azimuth plate off it, stiff plates: the whole moment of the three
     springs, and what is left for a push when the telescope already leans toward the pole"""
-    springs = sum(p.Y_N - y for x, y in p.HOLD) * pre / 1000
-    return springs, springs + min(W * (p.Y_N - g[1]) for _, _, W, g in cases(lat)) / 1000
+    springs = sum(TRACK[1] - y for x, y in p.HOLD) * pre / 1000
+    return springs, springs + min(W * (TRACK[1] - g[1]) for _, _, W, g in cases(lat)) / 1000
 
 
 # ---------------------------------------------------------------- side test of build.md: a weight on a bar, on the pole side of the base
@@ -195,7 +176,13 @@ def side_test(lat, kg, reach=600.0, gauge=300.0):
     return f, lift, lift / arm * gauge
 
 
-def ring_table(pre=800.0, gust=GUST):
+def friction(mu, pre, roll=K_ROLL):
+    """N.m that hold the azimuth plate without its screw: the three washers on PTFE, friction mu, and a little from the needles"""
+    return mu * washer_face(pre) + roll * ring_table(pre)[0][0][2]
+
+
+@functools.lru_cache
+def ring_table(pre=850.0, gust=GUST):
     pts, dA = ring_points()
     H = np.array(p.HOLD)
     res = []
@@ -253,17 +240,15 @@ if __name__ == "__main__":
     print(f"hold-down screws M6 x {p.L_HOLD:.0f}: {hold_thread():.1f} mm in the tripod plate; accident {hold_accident():.0f} N in one screw, its thread shears at {thread_shear(hold_thread()):.0f} N")
     print(f"hold-down springs: 3 screws, {h:.0f} N each, {p.FLATS_HOLD} flats past the first touch; half a flat less or more: {hold_force(p.S_SPR_HOLD - 1 / 12 / p.N_SPR_HOLD):.0f} to {hold_force(p.S_SPR_HOLD + 1 / 12 / p.N_SPR_HOLD):.0f} N")
     res, area = ring_table(h)
-    print(f"area of the four pads under the plate {area:.0f} mm2")
-    top = washer_face(h)
+    print(f"track of the needles {area:.0f} mm2")
     for lat, (fr, q, name, ha), mf in res:
-        print(f"{lat:3d}  worst: {100*fr:.0f} % of the pads still pressed, peak {q:.1f} MPa ({name}, RA {ha}), for stiff plates")
-    mf = res[0][2]
-    print(f"friction x radius, N.m per unit of friction: {mf:.0f} below the plate, {top:.0f} above it, under the three large washers; the nut in its bush {swivel():.1f} N.m more, at the screw")
+        print(f"{lat:3d}  worst: {100*fr:.0f} % of the bearing still pressed, peak {q:.1f} MPa = {q * (TRACK[1] - TRACK[0]):.0f} N for each mm of the track ({name}, RA {ha}), for stiff plates")
+    print(f"friction x radius, N.m per unit of friction: {res[0][2]:.0f} in the bearing, {washer_face(h):.0f} under the three large washers; the nut in its bush {swivel():.1f} N.m more, at the screw")
     turn = [60 * p.PITCH_AZ / abs(p.az_screw(q + 0.5)[2] - p.az_screw(q - 0.5)[2]) for q in (-6, 0, 6)]
     print("azimuth: one turn of the wheel = " + " / ".join(f"{q:.1f}" for q in turn) + f" arcmin at -6 / 0 / +6 deg, one tooth {turn[1] / p.WHEEL_AZ['z']:.2f}")
     for mu in (0.06, 0.08, 0.12):
-        a, b = mu * (mf + top), mu * (1.5 * mf + top)
-        print(f"  friction {mu}: holds {a:.1f} N.m, {b:.1f} if the plate is bent: {a/GUST:.1f} times the gust, {2*a:.0f} to {2*b:.0f} N on the scale at 0.5 m; screw {az_force(a):.0f} to {az_force(b):.0f} N, wheel {knob_torque(a):.2f} to {knob_torque(b):.2f} N.m")
+        a = friction(mu, h)
+        print(f"  friction {mu}: holds {a:.1f} N.m = {a/GUST:.1f} times the gust, {2*a:.0f} N on the scale at 0.5 m; the screw takes the rest. Screw {az_force(a):.0f} N, wheel {knob_torque(a):.2f} N.m")
     print(f"  with no friction at all in the plate, the gust gives {1000 * GUST / abs(p.Y_AZ):.0f} N in the azimuth screw. Its springs give {p.spring_force('16x8.2x0.9', p.S_SPR_AZ):.0f} N")
     # accident: 200 N at the end of the tube = 150 N.m on any axis
     print("accident 150 N.m:")

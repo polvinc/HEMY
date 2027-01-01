@@ -50,7 +50,7 @@ Price of **one** mount, in EUR, before VAT and shipping:
 
 - Five boards, two of them assembled, are the smallest order: they serve two mounts for the price of one. For five mounts, the assembly of five boards is estimated.
 - Metal: read at JLCCNC for seven of the eleven models. SB-05, SB-11, A07 and A10 are calculated for two and five mounts, with the discount that the other parts get.
-- The [Polar Base](../polar-base/buy.md#one-two-or-five-bases) with its motors: 423, 369 and 337 EUR each.
+- The [Polar Base](../polar-base/buy.md#one-two-or-five-bases) with its motors: 454, 398 and 365 EUR each.
 - **Never built yet:** make one mount first, and order for a group once it works.
 
 ## Buy first, measure, then order the metal

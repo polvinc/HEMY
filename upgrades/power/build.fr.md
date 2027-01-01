@@ -134,7 +134,7 @@ Composants vers vous, porte-fusibles en bas.
 ### Fusibles, plaque Vixen et plaque inférieure
 
 39. F1 : **3 A avec la platine v2.0, jamais plus. 10 A seulement avec la nouvelle.** F2 : 5 A. Un bouchon sur le jack de la carte principale : il est sous tension.
-40. Plaque Vixen : quatre **M5x12, jamais plus longues**, frein-filet, **4 N·m**. Elles portent tout. **Avec la Polar Base :** pas de plaque Vixen. Passez d'abord le collier du câble d'alimentation dans les deux trous du bras, dans la gorge sous le bras. Montez ensuite le plateau basculant comme à l'[étape 18 de son guide](../../polar-base/build.fr.md#18-le-plateau-basculant-sur-la-monture), avec les huit vis.
+40. Plaque Vixen : quatre **M5x12, jamais plus longues**, frein-filet, **4 N·m**. Elles portent tout. **Avec la Polar Base :** pas de plaque Vixen. Passez d'abord le collier du câble d'alimentation dans les deux trous du bras, dans la gorge sous le bras. Montez ensuite le plateau basculant comme à l'[étape 16 de son guide](../../polar-base/build.fr.md#16-le-plateau-basculant-sur-la-monture), avec les huit vis.
 41. AD au départ, fils non vrillés : **tracez un trait à cheval sur bride et châssis**, le repère de [chaque nuit](use.fr.md#every-night).
 42. Feuille isolante dans la plaque inférieure : 7 mm du bord haut, 1,5 mm du bord côté plaque latérale B. Notez F1 et F2 à côté.
 43. Une bande de papier doit glisser entre fils et plaque. **Les deux cales doivent être sur la table.** Laissez la plaque ouverte.

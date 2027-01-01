@@ -28,20 +28,20 @@ def same(what, found, expected, tolerance=1e-9):
 
 
 class Design:
-    """The Polar Base, written here by hand from its design of 31 December 2026: mm and degrees. X east, Y north, Z up, from the centre
+    """The Polar Base, written here by hand from its design of 1 January 2027: mm and degrees. X east, Y north, Z up, from the centre
     of the azimuth on the top of the tripod."""
-    pivot = (27.0, 47.0)          # Y, Z of the altitude pivot
-    yoke = (-55.0, 38.0)          # Y, Z of the axis of the yoke
+    pivot = (9.0, 47.0)           # Y, Z of the altitude pivot
+    yoke = (-73.0, 38.0)          # Y, Z of the axis of the yoke
     bar = 83.0                    # from the pivot to the axis of the bar, along the normal of the tilt plate
     pitch_alt, pitch_az = 1.0, 1.25
-    teeth_alt, teeth_az, teeth_motor = 60, 60, 16
-    hole = (-(45.5 + 35.5) / 2, -43.35)   # X, Y of the azimuth screw in the middle of the west cheek, azimuth 0
-    nut = (0.0, -43.5)                    # X, Y of the axis on which its nut swivels, on the tripod plate
+    teeth_alt, teeth_az, teeth_motor = 80, 60, 16
+    hole = (-(45.5 + 35.5) / 2, -61.35)   # X, Y of the azimuth screw in the middle of the west cheek, azimuth 0
+    nut = (2.5, -61.65)                   # X, Y of the axis on which its nut swivels, on the tripod plate
     rods = [(91.0, 46.4, 60.5, 0.0), (104.0, 36.1, 52.5, 11.2), (111.0, 30.5, 47.8, 17.4)]   # name, from, to, sleeve
     rod_top = 9.0
     bar_half, nut_under, stop_nut = 6.0, 5.0, 6.5   # half of the bar, nut M6 under it, nut and tip at the low end of the rod
     yoke_floor, yoke_top = -7.5, 39.0     # under side and top of the yoke, from its axis
-    hold = [(0.0, 31.0), (-26.0, -3.0), (26.0, -3.0)]   # screws that stop the azimuth, in slots of the azimuth plate
+    hold = [(0.0, 30.0), (-26.0, -3.0), (26.0, -3.0)]   # screws that stop the azimuth, in slots of the azimuth plate
     slot, slot_for, screw = 7.6, 6.0, 6.0  # width of the slots, azimuth for which they were drawn, diameter of the screws
 
     @classmethod

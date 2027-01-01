@@ -137,7 +137,9 @@ TEST(Name_of_the_board) {
 // The questions and the answers of the E4 firmware, one after the other. What differs is only what is listed here.
 TEST(The_answers_are_those_of_the_E4_firmware) {
   const std::pair<const char *, const char *> differs[] = {
-      {"|V:2.4.0|", "|V:3.0.0|"}, {"|dead:2915,78,", "|dead:3037,97,"},                          // the version, the usual dead zone of the azimuth
+      {"|V:2.4.0|", "|V:3.0.0|"}, {"|ma:1000,1200|", "|ma:1000,1350|"},                          // the version, the current of the altitude motor
+      {"|dead:2915,78,422,", "|dead:2582,34,562,"}, {"|dead:2915,78,1500,", "|dead:2582,34,1500,"},  // the usual dead zones: the base of January 2027 has other screws and wheels
+      {"MPos:-22500.00,", "MPos:-22499.00,"}, {"|az:-1.2500|", "|az:-1.2499|"}, {"MPos:3001.00,", "MPos:3000.00,"},  // the nearest step of the motor
       {",36.10,50.90|", ",36.10,52.50|"}, {"(36.1 to 50.9 degrees)", "(36.1 to 52.5 degrees)"},  // the stop of the rod of 104 mm is shorter
       {"gap is 13.4 to", "gap is 11.2 to"}, {"is 35.3 to 51.2 degrees", "is 35.3 to 52.8 degrees"},
       {"limits:none,none,30.50", "limits:-6.00,6.00,30.50"}};                                    // the azimuth motor works at every latitude
@@ -151,6 +153,8 @@ TEST(The_answers_are_those_of_the_E4_firmware) {
              return clean;
            },
            [](double s) { spin(s); }, [] { powerOff(); powerOn(); startBoard(); spin(1); }};
+  // The same order, "back to the usual values": these are not the same on this base.
+  const std::pair<const char *, const char *> asked[] = {{"$BASE=current,1000,1200", "$BASE=current,1000,1350"}, {"$BASE=deadzone,y,422,0", "$BASE=deadzone,y,562,0"}};
   int equal = 0;
   std::vector<int> used(sizeof differs / sizeof *differs);
   for (const Talk &t : talks) {
@@ -159,7 +163,9 @@ TEST(The_answers_are_those_of_the_E4_firmware) {
       const size_t at = want.find(differs[i].first);
       if (at != std::string::npos) { want.replace(at, std::strlen(differs[i].first), differs[i].second); ++used[i]; }
     }
-    const std::string got = p.play(t.question);
+    std::string question = t.question;
+    for (const auto &a : asked) { const size_t at = question.find(a.first); if (at != std::string::npos) question.replace(at, std::strlen(a.first), a.second); }
+    const std::string got = p.play(question);
     if (got == want) { ++equal; continue; }
     printf("  %s\n  E4   %s  here %s", t.question.c_str(), want.c_str(), got.c_str());
     CHECK(got == want);

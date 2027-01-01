@@ -10,20 +10,23 @@
 
 ## Sur le trépied
 
+> [!NOTE]
+> **Les images de cette page montrent encore la base d'avant le 1er janvier 2027.** Le texte, les tableaux, les plans et les fichiers 3D montrent la nouvelle.
+
 <img src="pictures/tripod.jpg" width="700" alt="La base sur un trépied, vue de dessus : un pied au sud, sous les moteurs">
 
 Télescope démonté. La monture et la base restent ensemble. **Une deuxième personne les tient jusqu'au serrage de la vis :** elles peuvent basculer.
 
-1. **Un pied vers le sud,** sous les moteurs, à l'opposé du pôle. Mettez la tête de niveau. **À la main, sans la plaque rehausse :** une tête de 130 mm de large au plus, car la molette d'azimut descend 1,7 mm plus bas que la base. Une tête plus large ? Ajoutez la plaque rehausse PL-B08 et ses quatre entretoises.
-2. Serrez la vis 3/8" **à la clé,** 12 N·m. Avec les moteurs, 10 à 12 mm de prise, **jamais plus :** une vis plus longue touche la carte. À la main : 10 à 16 mm. Ou bien, si votre trépied les a, trois M6 : 5 N·m, 6 à 9 mm de prise, jamais plus.
-3. Tracez un trait à cheval sur la plaque du bas et la tête : il montre si la base tourne. Attachez le câble de sécurité entre la monture et la tête.
+1. **Un pied vers le sud,** sous les moteurs, à l'opposé du pôle. Mettez la tête de niveau. N'importe quelle tête convient : rien ne pend sous la base.
+2. Serrez la vis 3/8" **à la clé,** 12 N·m. 12 à 20 mm de prise. Ou bien, si votre trépied les a, trois M6 : 5 N·m, 9 à 12 mm de prise, jamais plus.
+3. Tracez un trait à cheval sur la plaque de trépied PL-B01 et la tête : il montre si la base tourne. Attachez le câble de sécurité entre la monture et la tête.
 4. **Essai de basculement,** à chaque nouveau télescope. Une personne le tient, tourné sur le côté. L'autre le tire doucement vers l'extérieur, entre deux pieds, avec un peson. Un pied s'allège avant 3 kg ? Suspendez un poids sous le trépied. Trépied léger de 6 kg, pieds à 45 cm du centre : prévoyez 2 à 6 kg à suspendre. Pieds à 60 cm : sans doute rien (calculé).
 
-Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
+Ne sautez jamais l'étape 4.
 
 ## Première visée
 
-1. **Azimut au milieu :** tournez la molette jusqu'à ce que les côtés des deux plaques sous les joues, PL-B02 et PL-B01, soient alignés. L'ongle, passé sur le joint, sent une marche de 0,1 mm : c'est 0,15°.
+1. **Azimut au milieu :** tournez la molette jusqu'à ce que les côtés des deux plaques sous les joues, PL-B02 et PL-B01, soient alignés. L'ongle, passé sur le joint, sent une marche de 0,1 mm : c'est 0,1°. Avec l'échelle PL-P23 : mettez l'index sur 0.
 2. **Altitude :** tournez la molette jusqu'à ce que la réglette PL-P21 montre votre latitude. Lisez-la bien en face, par le sud, là où le bord du haut de l'étrier PL-B05 croise les graduations : à gauche, un trait vaut un degré. C'est juste à un demi-degré près environ, assez pour commencer.
 
    **Plus fin, et pour la carte :** la cote de ce tableau, au pied à coulisse le long de la tige filetée, de l'écrou sous la barre PL-B06 jusqu'au métal de l'étrier ([vue en coupe](pictures/section.png) : *altitude bar* = barre, *yoke* = étrier). Le côté droit de la réglette la montre à un demi-millimètre près.
@@ -57,21 +60,21 @@ KStars ou N.I.N.A. mesure l'erreur, vous tournez les molettes.
 | Réglage | Encoche dans le capot | Poussez | Une poussée |
 |---|---|---|---|
 | **Altitude,** couronne PL-P04 | sur le toit | vers la droite quand vous regardez le nord, `LAT +` : la latitude monte. Vers la gauche : elle descend | environ 0,15° |
-| **Azimut,** couronne PL-P20 | sur le côté ouest | vers le haut, `W` : l'axe va vers l'ouest. Vers le bas, `E` : vers l'est | environ 0,25° |
+| **Azimut,** couronne PL-P20 | sur le côté ouest | vers le haut, `W` : l'axe va vers l'ouest. Vers le bas, `E` : vers l'est | environ 0,2° |
 
 Un nouveau lieu, 5° de latitude plus loin ? Environ 35 poussées. Ensuite, la carte ne sait plus où est la base : [redites-le-lui](#avec-les-moteurs).
 
 | Molette | Un tour | Une dent | Dans le sens horaire |
 |---|---|---|---|
-| **Altitude** | 44 à 49 minutes d'arc | moins de 1 | vue de dessus : l'axe **descend** |
-| **Azimut** | 99 minutes d'arc | 1,6 | vue du côté de la molette : l'axe va vers l'**ouest** |
+| **Altitude** | 44 à 50 minutes d'arc | 0,6 | vue de dessus : l'axe **descend** |
+| **Azimut** | 70 minutes d'arc | 1,2 | vue du côté de la molette : l'axe va vers l'**ouest** |
 
 **Azimut : finissez toujours dans le sens horaire.** Trop loin ? Reculez d'un tiers de tour et revenez : le jeu disparaît. Arrêtez-vous à 2 ou 3 minutes d'arc : l'autoguidage fait le reste.
 
 ## Avec les moteurs
 
 > [!CAUTION]
-> **Pas de fin de course : la base ne sait que ce que vous lui dites.** Gardez une main sur l'interrupteur, côté sud : c'est votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
+> **Pas de fin de course : la base ne sait que ce que vous lui dites.** Gardez une main sur l'interrupteur, au bout sud du boîtier électronique, côté est : c'est votre arrêt d'urgence. Coupez-le dès que le pôle est trouvé. Ne branchez et ne débranchez jamais un moteur sous 12 V.
 
 Le programme de la carte n'a été essayé que sur une base simulée : faites son [premier démarrage](erb/firmware/README.md#first-start) (en anglais) moteurs sur la table.
 
@@ -107,15 +110,14 @@ Mouvement isolé dans KStars : remplissez les deux axes, 10° au plus. Sinon, il
 
 ## Un gros tube
 
-Le capot des moteurs dépasse un peu la face de la platine, de plus en plus quand la latitude augmente. Laissez cette place entre le tube et cette face :
+Le boîtier électronique, côté est, dépasse un peu la face de la platine : 7 à 8 mm jusqu'à 48° de latitude avec HEMY v2.1, 19 mm à 60°. Laissez cette place entre le tube et cette face :
 
 | Latitude | HEMY v2.1 | HEMY v2.0 |
 |---|---|---|
-| jusqu'à 48° | **10 mm** | **20 mm** |
-| de 48 à 57° | **20 mm** | **30 mm** |
-| au-dessus de 57° | **25 mm** | **35 mm** |
+| jusqu'à 50° | **15 mm** | **25 mm** |
+| au-dessus de 50° | **25 mm** | **35 mm** |
 
-5 mm de marge sont compris. La queue d'aronde et les colliers d'un télescope donnent souvent assez de place. Attachez le câble comme à [l'étape 21](build.fr.md#21-le-capot-sur-les-moteurs). De jour, tournez doucement la monture des deux côtés et regardez.
+5 mm de marge sont compris. La queue d'aronde et les colliers d'un télescope donnent souvent assez de place. À la main, sans les moteurs, la base ne demande aucune place à cet endroit. De jour, tournez doucement la monture des deux côtés et regardez.
 
 ## Transport et entretien
 
@@ -126,6 +128,6 @@ Télescope démonté, 12 V coupé. À deux, retirez la monture et la base ensemb
 - [ ] traits de peinture alignés, couronne de la molette d'altitude et câble de sécurité intacts
 - [ ] aucun jeu quand vous poussez le plateau basculant
 - [ ] courroies tendues et entières, connecteurs secs
-- [ ] graisse sur les deux filetages, pas sur la feuille de PTFE
+- [ ] graisse sur les deux filetages, pas sur les trois disques de PTFE
 
 **Après une chute,** démontez la base. Ne réutilisez jamais une pièce tordue ou fendue.

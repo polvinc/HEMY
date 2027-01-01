@@ -276,13 +276,13 @@ TEST(Position_after_a_restart) {
   Status s = status();
   startBoard();                                   // only the board: KStars opened the USB port
   Status t = status();
-  CHECK(t.x == s.x && std::fabs(t.y - s.y) <= 1 && indiMove(300, 0) == "OK");
+  CHECK(std::fabs(t.x - s.x) <= 1 && std::fabs(t.y - s.y) <= 1 && indiMove(300, 0) == "OK");
   spin(1);
   powerOff(); powerOn(); startBoard();            // main switch
   CHECK(usb("$BASE?").find("pos:to-confirm") != std::string::npos);
   CHECK(indiMove(300, 0).find("to confirm") != std::string::npos);
   CHECK_EQ_STR(usb("$BASE=confirm"), "ok");
-  CHECK_NEAR(status().x, s.x + 300, 1);
+  CHECK_NEAR(status().x, s.x + 300, 2);           // one step of the motor is 1.7 units
   spin(1);
   CHECK(indiMove(300, 300) == "OK");
   usb("$J=G91G21X30000F2000"); spin(2);
@@ -428,16 +428,16 @@ TEST(Bench_mode) {
   CHECK_EQ_STR(usb("$BASE=motor,x,1"), "ok"); spin(9);
   CHECK(g_az.motor - at == 3200 && hasCurrentOf(0, 600));
   at = g_alt.motor;
-  CHECK_EQ_STR(usb("$BASE=turn,y,-1"), "ok"); spin(32);
-  CHECK(at - g_alt.motor == kTurn);
+  CHECK_EQ_STR(usb("$BASE=turn,y,-1"), "ok"); spin(40);
+  CHECK(at - g_alt.motor == kTurnAlt);
   CHECK(usb("$J=G91G21X300F2000").find("service mode") != std::string::npos);
   CHECK(status().x == 0 && status().y == 0);
   usb("$BASE=turn,x,3"); spin(4); usb("!"); spin(2); at = g_az.motor; spin(2); CHECK(g_az.motor == at);
   spin(605, 500);
   CHECK(usb("$BASE?").find("service:0") != std::string::npos);
   fresh(0, 48);                                   // known position: the count goes on
-  usb("$BASE=service,on"); usb("$BASE=turn,y,1"); spin(32); usb("$BASE=service,off");
-  CHECK_NEAR(status().y / 18000, hemy::altDegrees(kTurn), 0.001);
+  usb("$BASE=service,on"); usb("$BASE=turn,y,1"); spin(40); usb("$BASE=service,off");
+  CHECK_NEAR(status().y / 18000, hemy::altDegrees(kTurnAlt), 0.001);
   CHECK(indiMove(0, -300) == "OK" && hasCurrentOf(1, kMaAlt));
 }
 TEST(Inverted_motor) {
@@ -458,7 +458,7 @@ TEST(Settings_survive_and_wait_for_the_motors) {
   usb("$BASE=current,1050,1300"); usb("$BASE=deadzone,y,1900,400");
   startBoard();
   std::string s = usb("$BASE?");
-  CHECK(s.find("|ma:1050,1300|max:1100,1350|dead:3037,97,1900,400") != std::string::npos);
+  CHECK(s.find("|ma:1050,1300|max:1100,1350|dead:2582,34,1900,400") != std::string::npos);
   CHECK(indiMove(300, 300) == "OK" && hasCurrentOf(0, 1050) && hasCurrentOf(1, 1300));
 }
 TEST(Clock_starts_again_after_49_days) {
@@ -658,7 +658,7 @@ TEST(The_limit_holds_for_an_order_that_follows_stop) {
 TEST(Soft_limits_count_the_hidden_legs) {
   for (auto id : {hemy::AxisId::Az, hemy::AxisId::Alt}) {
     bool az = id == hemy::AxisId::Az; char c = az ? 'X' : 'Y'; hemy::Limits l = limitsOf(id);
-    long over = az ? 50 : -50;  // less than the relief: the last leg would pass the limit
+    long over = az ? 20 : -50;  // less than the relief: the last leg would pass the limit
     auto go = [&](long raw) { return usb(std::string("$J=G53") + c + std::to_string(hemy::unitsFromRaw(id, raw)) + "F2000"); };
     double lo = hemy::degreesFromRaw(id, l.lo), hi = hemy::degreesFromRaw(id, l.hi);
     fresh(az ? lo + 0.2 : 0, az ? kLat : lo + 0.4); CHECK(go(l.lo + 200).rfind("error", 0) == 0);

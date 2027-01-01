@@ -3,11 +3,13 @@
 
     python hood.py [FOLDER]        # prints the sizes; with a folder: writes the STEP and the STL there
 
-One piece, open below, in the frame of the azimuth plate (params.py). It turns with the base in azimuth and does not lean: the altitude motor moves
+One piece, open below. Every number below is in the frame of the azimuth plate (params.py) moved by p.SHIFT: y = 0 is 18 mm south of the azimuth axis, as in the
+first drawing; assembly() puts it in place. It turns with the base in azimuth and does not lean: the altitude motor moves
 inside it. It slides on from the south and is held by three screws: two M3 x 8 (PL-K29) in two threads M3 of the motor plate PL-B07, one M4 x 10
 (PL-K30) in the third thread M4 of the east cheek. To let the thin nut of the east cone screw pass, push the end of the tongue outwards by a few millimetres.
 Outer shape: a block cut by flat faces, each 3.5 to 4 mm from what the motors sweep from 30.5 to 60.5 deg. Then a shell of 2 mm. Print it roof down.
-Two notches in it leave the crowns of both wheels to a finger, motors in place and without current. freecad/tools/polar_base.py draws the same part again with its own features, from the same numbers."""
+Two notches in it leave the crowns of both wheels to a finger, motors in place and without current. A third one, open below, in the east wall, lets the leads
+of both motors out to the electronics box: the hood comes off without unplugging them. freecad/tools/polar_base.py draws the same part again with its own features, from the same numbers."""
 import math
 import sys
 
@@ -34,7 +36,8 @@ N_AZ = dict(y=(-36.0, -10.0), z=(2.0, 40.0), x=(-90.0, -66.0), r=8.0)
 TONGUE = ((-72, -8), (-72, 28), (-66, 28), (-26, 33), (-17.6, 33.6), (-11.6, 31.5), (-10.1, 27), (-12.6, 21.5), (-54, 21), (-60, 14), (-60, -8))      # Y, Z
 T_TONGUE, BOSS, BORE_M4 = 2.6, 8.0, 4.5
 AIR = dict(x=(-34, -22, -10, 2, 14, 26), w=4.0, z=(0.0, 14.0))      # six slots in the south wall, for the air
-TIE = dict(y=-50.0, z=25.6, d=5.4, w=1.8, h=3.4)   # two slots in the tongue: tie of the cable of the mount, 5 thick, that comes down there at 45 deg
+N_LEAD = dict(y=(-116.0, -103.0), z=6.0)           # way out of the two motor leads, in the east wall: from, to, up to
+HOOD_M3, M4_EAST = tuple((y + p.SHIFT, z) for y, z in p.HOOD_M3), (p.CHEEK_M4[2][0] + p.SHIFT, p.CHEEK_M4[2][1])      # its three screws, in this frame
 TEXT = dict(t="HEMY", h=17.0, x=-12.0, z=37.0, deep=0.8)
 
 
@@ -96,17 +99,16 @@ def p19(text=True):
     # the pad: its upper side is parallel to the leaning west face and lies in its wall
     x1, top = x0 - PAD["t"], PAD["top"]
     s += bd.Pos(0, PAD["y"][1], 0) * bd.Plane.XZ.location * m.prism([(x0, PAD["z"]), (x0, top - PLAY), (x1, top - PLAY - PAD["t"]), (x1, PAD["z"])], 0, PAD["y"][1] - PAD["y"][0])
-    for y, z in p.HOOD_M3:
+    for y, z in HOOD_M3:
         s -= m.cyl_x(BORE_M3, x1 - 1, x0 + 1, y, z) + m.cyl_x(HEAD_M3, x1 - 40, x1, y, z)
     s -= notches()
     # tongue on the east cheek, below the cone screw of the yoke
-    y, z = p.CHEEK_M4[2]
+    y, z = M4_EAST
     s += yz(TONGUE, X_EAST - T_TONGUE, X_EAST) + m.cyl_x(BOSS, p.X_OUT + 0.1, X_EAST, y, z)
     s -= m.cyl_x(BORE_M4, p.X_OUT - 5, X_EAST + 5, y, z)
     for x in AIR["x"]:
         s -= m.box(x - AIR["w"] / 2, x + AIR["w"] / 2, Y_SOUTH - 5, Y_SOUTH + 8, *AIR["z"])
-    for q in (-TIE["d"], TIE["d"]):
-        s -= bd.Pos(X_EAST, TIE["y"] + q, TIE["z"]) * bd.Box(12, TIE["w"], TIE["h"])
+    s -= m.box(X_EAST - T - 1, X_EAST + 1, *N_LEAD["y"], Z_LOW - 1, N_LEAD["z"])
     if text:
         s -= bd.extrude(text_plane() * bd.Text(TEXT["t"], font_size=TEXT["h"], font="Arial", font_style=bd.FontStyle.BOLD), amount=-TEXT["deep"])
         for q in marks():
@@ -115,26 +117,19 @@ def p19(text=True):
 
 
 def screws():
-    """in place at azimuth 0"""
+    """in the frame of the hood"""
     x, out = X_PLATE - PLAY - PAD["t"], []
-    for i, (y, z) in enumerate(p.HOOD_M3):
+    for i, (y, z) in enumerate(HOOD_M3):
         out.append((k.socket(3, 8, 5.7, 1.65, x, y, z, (1, 0, 0), 2), f"PL-K29 Button screw M3 x 8 hood {i + 1}"))
-    out.append((k.socket(4, 10, 7.0, 2.8, X_EAST, *p.CHEEK_M4[2], (-1, 0, 0), 2.5), "PL-K30 Low head screw M4 x 10 hood"))
+    out.append((k.socket(4, 10, 7.0, 2.8, X_EAST, *M4_EAST, (-1, 0, 0), 2.5), "PL-K30 Low head screw M4 x 10 hood"))
     return out
-
-
-def tie():
-    """PL-K31, bought cable tie 2.5 wide. Put it in its slots before the hood goes on: between the tongue and the cheek there are 2.3 mm"""
-    y, z, a, x0, x1 = TIE["y"], TIE["z"], TIE["d"] + 0.5, X_EAST - T_TONGUE - 0.05, X_EAST + 5.6
-    s = m.box(x0 - 1, x1 + 1, y - a, y + a, z - 1.25, z + 1.25) - m.box(x0, x1, y - a + 1, y + a - 1, z - 2, z + 2)
-    return s + m.box(X_EAST + 0.6, X_EAST + 5.1, y - a - 4, y - a, z - 2.1, z + 2.1)
 
 
 def assembly(lat=48.0, az=0.0):
     """list of (shape, group), as model.assembly"""
     out, rot = [], bd.Rot(0, 0, -az)
-    for s, name, col in [(p19(), "PL-P19 Motor hood", "#2f353d")] + [(s, n, "#9aa0a6") for s, n in screws()] + [(tie(), "PL-K31 Cable tie hood", "#17191c")]:
-        q = rot * s
+    for s, name, col in [(p19(), "PL-P19 Motor hood", "#2f353d")] + [(s, n, "#9aa0a6") for s, n in screws()]:
+        q = rot * bd.Pos(0, -p.SHIFT, 0) * s
         q.label, q.color = name, bd.Color(col)
         out.append((q, "az"))
     return out

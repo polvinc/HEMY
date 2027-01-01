@@ -7,7 +7,7 @@ if not os.environ.get('L27DONE'):
     V=App.Vector; W=os.environ['HEMY_BASE']+'/'; J=O+'/json/positions/polar-base.json'
     try:
         cube=[r for r in (App.Rotation(V(*x),V(),V(*z),'ZXY') for z in((0,0,1),(0,0,-1),(1,0,0),(-1,0,0),(0,1,0),(0,-1,0)) for x in((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)) if not sum(a*b for a,b in zip(x,z)))]
-        f=math.radians(10); motor=App.Rotation(V(0,-math.cos(f),-math.sin(f)),V(),V(-1,0,0),'ZXY'); clip=App.Rotation(V(1,0,0),15); ROT=cube+[t*r for t in(motor,clip) for r in cube]      # the azimuth motor is turned by 10 degrees, the third set screw of the clip PL-P22 by 15
+        f=math.radians(10); motor=App.Rotation(V(0,-math.cos(f),-math.sin(f)),V(),V(-1,0,0),'ZXY'); clip=App.Rotation(V(1,0,0),15); cap=App.Rotation(V(1,0,0),33); ROT=cube+[t*r for t in(motor,clip,cap,cap.inverted()) for r in cube]      # the azimuth motor is turned by 10 degrees, the third set screw of the clip PL-P22 by 15, the one of the flag PL-P25 by 33
         bb=lambda s:(lambda b:(b.XMin,b.XMax,b.YMin,b.YMax,b.ZMin,b.ZMax))(s.optimalBoundingBox(False,False)); ecart=lambda a,b:max(abs(x-y) for x,y in zip(a,b)); centre=lambda s:sum((x.CenterOfMass*x.Volume for x in s.Solids),V())*(1/s.Volume); F=[]
         for i in json.load(open(W+'index.json')):
             n=i['label']; c=n.split(' ')[0]

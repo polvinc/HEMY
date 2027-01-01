@@ -40,40 +40,50 @@ HEAD = ["No.", "X", "Y", "drill", "depth", "thread", "also"]
 
 def b01():
     s = M.b01()
-    x, t, y0, y1, h, b = p.X_PLATE, p.X_TONGUE, p.Y_TONGUE, p.Y_N, p.T_B01, p.BOSS
-    low = h - p.RELIEF
+    x, t, y0, y1, b, z0 = p.X_PLATE, p.X_TONGUE, p.Y_TONGUE, p.Y_N, p.BOSS, p.Z_HEAD
+    up = lambda z: g(z - z0)
     sh = Sheet("B01", "Tripod plate", ALU, "A3", "1:1", FIN, notes=[
-        STEPN, EDGE, POS, "Zero of all positions: centre of the boss, under side of the plate.",
-        f"Boss: Ø{g(b['d'])} 0/-0.05, for a ball bearing of {g(p.BALL[0])}. The bearing stands on the ledge Ø{g(b['ledge'])}. Thread 3/8-16 UNC right through: the screw of a tripod. "
+        STEPN, EDGE, POS, "Zero of all positions: centre of the boss. Heights: from the under side.",
+        f"Face of the needle bearing, {up(p.Z_RING)} high, all round the disc: flat within 0.05, no scratches. Disc Ø{g(p.D_DISC)} 0/-0.1, {up(p.Z_DISC)} high: it centres this bearing of {g(p.RING[0])} x {g(p.RING[1])}. "
+        "The inside corner at its foot is sharp: R0.2 at most.",
+        f"Boss: Ø{g(b['d'])} 0/-0.05, for a ball bearing of {g(p.BALL[0])}. The bearing stands on the ledge Ø{g(b['ledge'])}. Thread 3/8-16 UNC from below, {g(p.L_TAP38)} long: the screw of a tripod. Above it the hole is Ø{g(p.D_TOP38)}. "
         "If you do not have this tap: leave the plain hole of 8.0 and tell us.",
-        f"Four pads at the corners, {g(p.W_TAPE)} wide from the sides: north from Y {g(p.TAPE[0][2])}, south up to Y {g(p.TAPE[2][3])}. They are {g(h)} high, the rest of the face is {g(p.RELIEF)} lower. "
-        "They are the sliding face: on one level within 0.05, no scratches.",
-        f"Hole Ø{g(p.D_BN + p.FIT)} +0.1/0 in the tongue: a bush of {g(p.D_BN)} turns in it. Slit {g(p.W_CL)} wide from this hole to the east side, on Y {g(p.Y_CL)}. A {CLAMP}on X {g(p.X_CL)}, "
-        f"{g(p.Z_CL)} above the under side, from the south: Ø4.5 to the slit, behind it Ø{g(p.TAP['M4'])}, 11 deep, M4 × 0.7. Its head sits in the notch: up to Y {g(p.NOTCH[1])}, from X {g(p.NOTCH[0])}.",
-        "The four windows only save weight: as in the STEP file."])
-    v = View(sh, s, "top", (88, 222), 1.0, "TOP VIEW", taps=TH, label_at=(40, 281))
-    a = View(sh, s, "front", (88, 129), 1.0, "SECTION A-A", cut=("Y", 0, -1), taps=TH, label_at=(88, 114), thin=0.01)
+        f"Threads M6: {g(p.L_TAP6)} of full thread at least, from above for the hold-down screws, from below for the tripod.",
+        f"Tongue: {g(2 * t)} wide, {g(p.Z_DISC - p.Z_TONGUE)} thick, its under side is milled {up(p.Z_TONGUE)} high. Hole Ø{g(p.D_BN + p.FIT)} +0.1/0: a bush of {g(p.D_BN)} turns in it. Slit {g(p.W_CL)} wide from this hole to the east side, on Y {g(p.Y_CL)}. "
+        f"A {CLAMP}on X {g(p.X_CL)}, {up(p.Z_CL)} above the under side of the plate, from the south: Ø4.5 to the slit, behind it Ø{g(p.TAP['M4'])}, 11 deep, M4 × 0.7. Its head sits in the notch: up to Y {g(p.NOTCH[1])}, from X {g(p.NOTCH[0])}."])
+    v = View(sh, s, "top", (88, 214), 1.0, "TOP VIEW", taps=TH, label_at=(40, 281))
+    a = View(sh, s, "front", (88, 112), 1.0, "SECTION A-A", cut=("Y", 0, -1), taps=TH, label_at=(88, 91), thin=0.01)
+    c = View(sh, s, "east", (318, 92), 1.0, "SECTION B-B", cut=("X", 0, 1), taps=TH, label_at=(308, 71), thin=0.01)
     v.plane("Y", 0, "A", (0, 1, 0), ext=0)
-    v.dim((-x, 0, h), (x, 0, h), "T", 0, check=False)
-    v.dim((-t, y0, h), (t, y0, h), "B", 0, check=False)
+    v.plane("X", 0, "B", (-1, 0, 0), ext=0)
+    h = p.Z_RING
+    v.dim((-x, y1, h), (x, y1, h), "T", 0, check=False)
+    k = p.D_DISC / 2 * math.sqrt(0.5)
+    v.note((k, -k, p.Z_DISC), (34, 12), f"Ø{g(p.D_DISC)}", check=False)
     v.dim((0, y0, h), (0, y1, h), "L", 1, check=False)
     v.dim((0, y0, h), (0, 0, h), "L", 0, check=False)
     v.note((p.NOTCH[0] + 4, p.NOTCH[1], h), (26, -7), f"notch, R{g(p.NOTCH[2])}", check=False)
     v.note((t - 1, p.Y_CL, h), (26, 9), f"slit {g(p.W_CL)}", check=False)
-    a.dim((x, 0, 0), (x, 0, low), "R", 0, check=False)
-    a.dim((-b["d"] / 2, 0, b["top"]), (b["d"] / 2, 0, b["top"]), "T", 0, pre="Ø", check=False)
-    a.dim((-x, 0, 0), (-b["ledge"] / 2, 0, p.Z_BALL), "L", 0, check=False)
-    a.dim((-x, 0, 0), (-b["d"] / 2, 0, b["top"]), "L", 1, check=False)
+    a.dim((-b["d"] / 2, 0, b["top"]), (b["d"] / 2, 0, b["top"]), "T", 0, pre="Ø", shift=-19, check=False)
+    a.dim((-x, 0, z0), (-x, 0, h), "L", 0, check=False)
+    a.dim((-x, 0, z0), (-p.D_DISC / 2, 0, p.Z_DISC), "L", 1, check=False)
+    a.dim((x, 0, z0), (b["ledge"] / 2, 0, p.Z_BALL), "R", 0, shift=-5, check=False)
+    a.dim((x, 0, z0), (b["d"] / 2, 0, b["top"]), "R", 1, shift=-7, check=False)
+    a.dim((0, 0, z0), (p.TAP["3/8"] / 2, 0, z0 + p.L_TAP38), "R", 2, check=False)
+    c.dim((0, y0, z0), (0, y0, p.Z_TONGUE), "L", 1, check=False)
+    c.dim((0, y0, p.Z_TONGUE), (0, y0, p.Z_DISC), "L", 0, check=False)
     hs = sorted(holes(s, (0, 0, 1)), key=lambda q: (-min(q.steps)[0], q.at[1], q.at[0]))
     for n, q in enumerate(hs, 1):
         v.mark((q.at[0], q.at[1], b["top"]), str(n), min(q.steps)[0] / 2, 45)
-    use = lambda q: {g(p.D_BN + p.FIT): "PLAIN, azimuth nut", g(p.TAP["3/8"]): "screw of the tripod", g(p.TAP["M3"]): "in the top of the boss, 6 of thread"}.get(
-        g(min(q.steps)[0]), "tripod, on R30" if abs(math.hypot(*q.at[:2]) - 30) < 0.05 else "column, in a pad" if any(math.dist(q.at[:2], c) < 0.1 for c in p.COL) else "hold-down")
-    tx, ty = sh.table(165, 283, "HOLES FROM ABOVE", HEAD, table_rows(hs, 0, 1, low, extra=use))
-    outline_table(sh, s, "Z", 1.0, "OUTLINE", (335, 215), 0.5, (165, ty - 3))
-    iso(sh, s, (345, 125), 0.7, (-1, -1.4, 1.2))
-    sh.write_notes(20, 108, 141)
+    use = lambda q: {g(p.D_BN + p.FIT): "PLAIN, azimuth nut", g(p.TAP["3/8"]): "screw of the tripod, from below"}.get(
+        g(min(q.steps)[0]), ("in the top of the boss, 6 of thread" if math.hypot(*q.at[:2]) < 12 else "corner, 7 of thread") if min(q.steps)[0] == p.TAP["M3"]
+        else "hold-down, from above" if any(math.dist(q.at[:2], k) < 0.1 for k in p.HOLD) else "tripod, on R30, from below")
+    tx, ty = sh.table(165, 283, "HOLES FROM ABOVE", HEAD, table_rows(hs, 0, 1, 21.5, extra=use))
+    outline_table(sh, s, "Z", 1.0, "OUTLINE", (335, 226), 0.5, (165, ty - 3))
+    iso(sh, s, (348, 150), 0.7, (-1, -1.4, 1.2))
+    sh.write_notes(20, 82, 190)
     return sh
+
 
 def b02():
     s = M.b02()
@@ -84,19 +94,19 @@ def b02():
         STEPN, EDGE, POS, "Zero of all positions: centre of the bore.",
         f"Bore Ø{g(d)} +0.05/0, {g(seat)} ± 0.05 deep from below, for a ball bearing of {g(p.BALL[1])}. Then Ø{g(p.LIP)} through: the bearing lies against this edge.",
         f"Round the bore: three pockets Ø{g(c['d'])}, {g(p.Z_BALL + c['more'] - p.Z1)} deep from below, each with a thread M3 through the rest of the thickness.",
-        "The two windows only save weight: as in the STEP file.", "The three slots are straight, square to the line from their middle to the centre of the bore.",
-        "The face with the counterbores is the sliding face: flat within 0.1, no scratches."])
-    v = View(sh, s, "bottom", (75, 216), 1.0, "VIEW FROM BELOW (COUNTERBORES)", label_at=(75, 277), taps={})
-    a = View(sh, s, "back", (75, 144), 1.0, "SECTION A-A", cut=("Y", p.Y_FOOT[2], 1), label_at=(75, 130), thin=0.01, origin=(0, 0, p.Z1))
+        "The three slots are straight, square to the line from their middle to the centre of the bore.",
+        "The face with the counterbores lies on a needle bearing: flat within 0.05, no scratches, no burr at the counterbores."])
+    v = View(sh, s, "bottom", (75, 210), 1.0, "VIEW FROM BELOW (COUNTERBORES)", label_at=(75, 279), taps=TH)
+    a = View(sh, s, "back", (75, 130), 1.0, "SECTION A-A", cut=("Y", p.Y_FOOT[2], 1), label_at=(75, 116), thin=0.01, origin=(0, 0, p.Z1))
     v.plane("Y", p.Y_FOOT[2], "A", (0, -1, 0), ext=2)
-    v.dim((-xo, 0, z), (xo, 0, z), "B", 0, check=False)
+    v.dim((-xo, p.Y_EAR, z), (xo, p.Y_EAR, z), "B", 0, check=False)
     v.dim((0, p.Y_EAR, z), (0, 0, z), "R", 1, check=False)
     v.dim((0, p.Y_EAR, z), (0, p.Y_N, z), "R", 2, check=False)
     a.dim((-xo, 0, z), (-xo, 0, p.Z2), "R", 0, check=False)
     hs = sorted(holes(s, (0, 0, 1)), key=lambda q: (-min(q.steps)[0], q.at[0], q.at[1]))
     for n, q in enumerate(hs, 1):
         v.mark((q.at[0], q.at[1], z), str(n), max(k[0] for k in q.steps) / 2, 45)
-    ex = lambda q: {g(p.LIP): f"Ø{g(d)} × {g(seat)} from below", g(p.TAP["M3"]): f"pocket Ø{g(c['d'])} × {g(p.Z_BALL + c['more'] - p.Z1)}"}.get(g(min(q.steps)[0]), f"counterbore Ø{g(max(k[0] for k in q.steps))} × {g(p.C_FOOT)}")
+    ex = lambda q: {g(p.LIP): f"Ø{g(d)} × {g(seat)} from below", g(p.TAP["M3"]): f"pocket Ø{g(c['d'])} × {g(p.Z_BALL + c['more'] - p.Z1)}" if math.hypot(*q.at[:2]) < 20 else "sensor bracket"}.get(g(min(q.steps)[0]), f"counterbore Ø{g(max(k[0] for k in q.steps))} × {g(p.C_FOOT)}")
     x, y = sh.table(165, 283, "HOLES", HEAD, table_rows(hs, 0, 1, 7.9, extra=ex))
     rows = [[c, g(hx), g(hy), g(p.W_SLOT), g(p.slot_length(hx, hy)), g((math.degrees(math.atan2(hy, hx)) + 90) % 180) + "°"]
             for c, (hx, hy) in zip("abc", p.HOLD)]
@@ -104,23 +114,23 @@ def b02():
         v.mark((hx, hy, z), c, 0, 90)
     sh.table(165, y - 3, "SLOTS WITH ROUND ENDS", ["", "X", "Y", "width", "length", "direction"], rows)
     outline_table(sh, s, "Z", p.Z1 + 1, "OUTLINE", (358, 226), 0.5, (250, y - 3))
-    iso(sh, s, (200, 150), 0.6, (-1, -1.4, 1.2))
-    sh.write_notes(20, 114, 190)
+    iso(sh, s, (200, 140), 0.6, (-1, -1.4, 1.2))
+    sh.write_notes(20, 104, 190)
     return sh
 
 def b03():
     s = M.b03()
     y0, ye = p.Y_B - p.R_B, p.Y_P + p.R_P
     sh = Sheet("B03", "Cheek (make 2)", ALU, "A3", "1:1", FIN, notes=[
-        STEPN, EDGE, POS, "The two cheeks are the same part. Zero of all positions: the azimuth axis (Y) and the under side of the tripod plate (Z), not the corner of the part.",
+        STEPN, EDGE, POS, "The two cheeks are the same part. Zero of all positions: the azimuth axis (Y) and a level 11.86 above the under side of PL-B01 (Z), not the corner of the part.",
         f"Holes Ø{g(p.PIV['bush'] + p.FIT)} and Ø{g(10 + p.FIT)}: PLAIN, +0.1/0. Thread M8: right through the thickness, clean at both ends. A cone-point set screw goes through it.",
         f"Slit {g(p.SLIT['w'])} wide below the hole Ø{g(p.PIV['bush'] + p.FIT)}, open at its lower end: nothing stands below the finger on its north side. A {CLAMP}in the middle of the thickness, "
         f"{g(p.SLIT['zm'] - p.Z2)} above the long lower face, from the north: Ø4.5 to the slit, behind it Ø{g(p.TAP['M4'])}, {g(p.Y_P - p.SLIT['w'] / 2 - ye + 21.5)} deep, M4 × 0.7.",
         f"Threads M6 from below: drill {g(p.H_FOOT)} deep, {g(p.F_FOOT)} of full thread at least. The screws go {g(p.L_FOOT - p.T_B02 + p.C_FOOT)} deep.",
         "The long lower face stands on the azimuth plate: flat, and square to the large faces within 0.1."])
     X = -p.X_CHEEK
-    v = View(sh, s, "west", (120, 200), 1.0, "SIDE VIEW", taps=TH, label_at=(45, 268))
-    b = View(sh, s, ((0, -1, 0), (-1, 0, 0)), (120, 165), 1.0, "VIEW FROM BELOW", taps=TH, label_at=(125, 147), origin=(-p.X_FOOT, 0, 0))
+    v = View(sh, s, "west", (120, 200), 1.0, "SIDE VIEW", taps=TH, label_at=(45, 268), origin=(0, -p.SHIFT, 0))
+    b = View(sh, s, ((0, -1, 0), (-1, 0, 0)), (120, 165), 1.0, "VIEW FROM BELOW", taps=TH, label_at=(125, 147), origin=(-p.X_FOOT, -p.SHIFT, 0))
     Q = lambda y, z: (-p.X_OUT, y, z)
     v.dim(Q(p.Y_P, p.Z_P), Q(p.Y_B, p.Z_B), "T", 0, check=False)
     v.dim(Q(ye, p.Z2), Q(y0, p.Z_B), "T", 1, check=False)
@@ -134,7 +144,7 @@ def b03():
     v.radius(Q(p.Y_P, p.Z_P), p.R_P, 120, (-10, 8))
     v.radius(Q(p.Y_B, p.Z_B), p.R_B, 45, (12, 10))
     k = p.R_LEG * (1 - math.sqrt(0.5))
-    v.note(Q(-36.1 + k, p.Z2 - k), (-16, -8), f"R{g(p.R_LEG)}", check=False)
+    v.note(Q(-36.1 - p.SHIFT + k, p.Z2 - k), (-16, -8), f"R{g(p.R_LEG)}", check=False)
     B = lambda x, y: (x, y, p.Z2)
     b.dim(B(-p.X_OUT, ye), B(X, ye), "L", 1, check=False)
     b.dim(B(-p.X_FOOT, ye), B(X, ye), "L", 0, check=False)
@@ -156,9 +166,9 @@ def b03():
 
 def b04():
     s = M.b04()
-    h, e, f = p.T_TILT / 2, p.N_A + 8.0, p.X_FORK
+    h, top, e, f = p.U_LOW, p.U_FL, p.N_A + 8.0, p.X_FORK
     sh = Sheet("B04", "Tilt plate", ALU, "A3", "1:1", FIN, notes=[
-        STEPN, EDGE, POS, "Zero of all positions: middle of the thickness, on the axis of the two blind threads M8 (altitude pivot), middle of the width.",
+        STEPN, EDGE, POS, f"Zero of all positions: on the axis of the two blind threads M8 (altitude pivot), middle of the width. This axis is {g(h)} from the large face of this view and {g(top)} from the other one, not in the middle of the thickness.",
         f"Two blind threads M8 in the narrow sides, for shoulder screws: drill Ø{g(p.TAP['M8'])}, {g(p.H_PIV)} deep, 14 of full thread at least. Both on one line within 0.1. "
         "The sides round them are flat and square to the threads: the shoulders press there.",
         "The mount sits on the large face on the other side of this view. Both large faces flat within 0.05, no scratches.", "The window only saves weight: as in the STEP file.",
@@ -173,16 +183,16 @@ def b04():
     v.dim(Q(0, -8.5), Q(0, e), "R", 1, check=False)
     v.dim(Q(0, p.N_FORK), Q(0, e), "L", 0, check=False)
     W = lambda n, u: (p.X_TILT, n, u)
-    w.dim(W(-8.5, -h), W(-8.5, h), "L", 1, check=False)
+    w.dim(W(-8.5, -h), W(-8.5, top), "L", 1, check=False)
     w.dim(W(0, 0), W(p.N_A, 0), "B", 0, check=False)
-    w.dim(W(0, 0), W(0, h), "L", 0, check=False)
+    w.dim(W(0, -h), W(0, 0), "L", 0, check=False)
     w.note(W(p.N_A, 3.4), (-8, 30), "M8, through each arm", check=False)
     w.note(W(0, 3.4), (12, 20), f"M8, drill {g(p.H_PIV)} deep", "both sides", check=False)
     hs = sorted(holes(s, (0, 0, 1)), key=lambda q: (-min(q.steps)[0], q.at[1], q.at[0]))
     for n, q in enumerate(hs, 1):
         v.mark((q.at[0], q.at[1], -h), str(n), min(q.steps)[0] / 2, 45)
     use = {g(13.0): "on the RA axis", g(6.6): "M6, near the rim of the flange", g(5.5): "M5, mount flange"}
-    x, y = sh.table(270, 283, "HOLES FOR THE MOUNT", HEAD, table_rows(hs, 0, 1, 13.9, extra=lambda q: use[g(min(q.steps)[0])]))
+    x, y = sh.table(270, 283, "HOLES FOR THE MOUNT", HEAD, table_rows(hs, 0, 1, p.T_TILT - 0.1, extra=lambda q: use[g(min(q.steps)[0])]))
     outline_table(sh, s, "Z", 5.5, "OUTLINE", (240, 215), 0.5, (270, y - 6))
     iso(sh, s, (372, 100), 0.55, (-1, -1.2, 1.0))
     sh.write_notes(20, 112, 190)
@@ -251,7 +261,7 @@ def b07():
     ys, zs = [q[0][0] for q in K.OUT_B07], [q[0][1] for q in K.OUT_B07]
     b = s.bounding_box()
     sh = Sheet("B07", "Motor plate", ALU, "A3", "1:1", FIN, notes=[
-        STEPN, EDGE, POS, "Zero of all positions: the azimuth axis (Y) and the under side of the tripod plate (Z), not the corner of the part.",
+        STEPN, EDGE, POS, "Zero of all positions: the azimuth axis (Y) and a level 11.86 above the under side of PL-B01 (Z), not the corner of the part.",
         f"Two threads M3 × 0.5, right through the {g(K.T_B07)}: holes 4 and 5. They hold a printed hood. The three other round holes are plain.",
         f"Five slots, all {g(2 * K.TRAVEL)} longer than wide, along Y: one of {g(23)} and four of {g(3.4)}. The table gives the middle of each one. They let the motor slide, to set its belt.",
         "Flat within 0.2. The two large faces: no other work than the holes."])
@@ -277,34 +287,9 @@ def b07():
     return sh
 
 
-def b08():
-    s = K.b08()
-    z0, z1, x = p.Z_HEAD, -p.H_COL, p.X_PLATE
-    sh = Sheet("B08", "Riser plate", ALU, "A3", "1:1", FIN, notes=[
-        STEPN, EDGE, POS, "Zero of all positions: centre of the thread 3/8-16.",
-        "Thread 3/8-16 UNC right through: the screw of a tripod. If you do not have this tap: leave the plain hole of 8.0 and tell us.",
-        f"Four holes Ø{g(p.BORE_COL)} through, with a counterbore Ø11, {g(p.C_B08)} ± 0.1 deep from below, for heads of screws M6. {g(p.T_B08 - p.C_B08)} of metal stays under them.",
-        "The two large faces: flat and parallel within 0.05. Four columns of the same length stand on the upper one."])
-    v = View(sh, s, "bottom", (88, 222), 1.0, "VIEW FROM BELOW (COUNTERBORES)", label_at=(88, 281), taps=TH)
-    a = View(sh, s, "back", (88, 140), 1.0, "SECTION A-A", cut=("Y", p.COL[0][1], 1), label_at=(88, 124), thin=0.01, origin=(0, 0, z0), taps=TH)
-    v.plane("Y", p.COL[0][1], "A", (0, -1, 0), ext=2)
-    v.dim((-x, 0, z0), (x, 0, z0), "B", 0, check=False)
-    v.dim((0, p.Y_EAR, z0), (0, 0, z0), "R", 1, check=False)
-    v.dim((0, p.Y_EAR, z0), (0, p.Y_N, z0), "R", 2, check=False)
-    a.dim((-x, 0, z0), (-x, 0, z1), "R", 0, check=False)
-    hs = sorted(holes(s, (0, 0, 1)), key=lambda q: (-min(q.steps)[0], q.at[0], q.at[1]))
-    for n, q in enumerate(hs, 1):
-        v.mark((q.at[0], q.at[1], z0), str(n), max(k[0] for k in q.steps) / 2, 45)
-    ex = lambda q: {g(p.BORE_COL): f"counterbore Ø11 × {g(p.C_B08)} from below", g(p.TAP["3/8"]): "screw of the tripod", g(p.TAP["M3"]): "electronics box"}.get(g(min(q.steps)[0]), "tripod, on R30")
-    sh.table(175, 283, "HOLES", HEAD, table_rows(hs, 0, 1, p.T_B08, extra=ex))
-    iso(sh, s, (345, 170), 0.75, (-1, -1.4, 1.2))
-    sh.write_notes(20, 108, 190)
-    return sh
-
-
 ALL = dict(B01=(b01, "PL-B01 Tripod plate"), B02=(b02, "PL-B02 Azimuth plate"), B03=(b03, "PL-B03 Cheek"), B04=(b04, "PL-B04 Tilt plate"),
            B05=(b05, "PL-B05 Yoke"), B06=(b06, "PL-B06 Altitude bar"),
-           B07=(b07, "PL-B07 Motor plate"), B08=(b08, "PL-B08 Riser plate"))
+           B07=(b07, "PL-B07 Motor plate"))
 
 if __name__ == "__main__":
     OUT = os.environ.get("HEMY_DRAWINGS") or os.path.join(HERE, "..", "drawings")

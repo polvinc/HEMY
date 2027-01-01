@@ -43,7 +43,7 @@ Then, on the base: `$BASE=rod,104` (your rod: 91, 104 or 111). Put the azimuth i
 | `$BASE=confirm` | after a power-up: "nobody has touched the wheels" |
 | `$BASE=gap,17.7` or `$BASE=gap,17.7,middle` | the altitude from the gap; `middle` also says that the azimuth is in its middle |
 | `$BASE=start,marks` | at each power-up, take the base as standing where `gap,..,middle` was told |
-| `$BASE=current,1000,1200` | currents in mA. More than 1100 in azimuth or 1350 in altitude is refused |
+| `$BASE=current,1000,1350` | currents in mA. More than 1100 in azimuth or 1350 in altitude is refused |
 
 `pos` is `known`, `to-confirm` or `unknown`. `run` is `moving`, `on` (current, no move) or `off`. `block` says why no move is possible: `drivers`, `memory`, `hot`, `service`, `rod`, `confirm`, `unknown`, or `-` for nothing.
 
@@ -54,7 +54,7 @@ The other orders are those of the [E4 firmware](../../firmware/README.md) and of
 - **Limits:** azimuth ±6°, altitude by rod: 91 mm 46.4 to 60.5°, 104 mm 36.1 to 52.5°, 111 mm 30.5 to 47.8°. There are no end switches: a wrong gap or a wrong rod makes the limits wrong.
 - **Position:** never guessed. A power cut during a move, or a driver that stopped, makes it unknown: no move until you tell it again.
 - **Silence:** the program that asked for a move must say something every 5 seconds, `?` for example. Otherwise the motors stop.
-- **Play:** each move ends from the same side. In azimuth the base may first go 25 arcmin too far, then come back.
+- **Play:** each move ends from the same side. In azimuth the base may first go 15 arcmin too far, then come back.
 - **Current:** one motor at a time, and none 5 seconds after a move. The driver has steps of about 55 mA: the one below your value is used.
 - **Memory:** written just before a move ("on its way"), after it, and when a setting changes. Never while a motor turns.
 - **If the program hangs:** the motors stop after a quarter of a second plus their ramp, and the board restarts after 4 seconds.

@@ -1,6 +1,6 @@
 """Polar Base, last step: the table "Settings" of its complete file against the Python model. Run with freecadcmd: HAUT=base HEMY_BASE=<folder of polar_base_export.py>.
 For every pose of poses.json: each part that the Python model shows must be there, at its place, and nothing more.
-The Python model presses the springs PL-H25 a little more or less when the azimuth screw leans, by 0.04 mm at most. Here the wheel and its springs keep their shape: 0.04 mm of difference, no more. PL-K01 is compared by its box only: the real socket is drawn here, and its edges are cut a little differently, which shows by 0.4 mm when azimuth turns the box. The board, its plugs and the leads are not in the Python model: polar_base_box.py checks them. Then the limits, the rods and the motors that Settings shows.
+The Python model presses the springs PL-H25 a little more or less when the azimuth screw leans, by 13 mm x sin(0.5 deg) = 0.113 mm at most, near 3 deg of azimuth. Here the wheel, its crown and its springs keep their place along the screw: up to 0.115 mm of difference for these parts only, 0.1 for the others. PL-K01 is compared by its box only: the real socket is drawn here, and its edges are cut a little differently, which shows by 0.4 mm when azimuth turns the box. The board, its plugs, the ties and the leads are not in the Python model: polar_base_box.py checks them. Then the limits, the rods and the motors that Settings shows.
 HEMY v2.1 on the base (HAUT=all, started by CHECK=settings of sealed_body_assembly.py): the mount must follow the tilt plate, and RA and DEC must turn. SUR=<n>/<of> takes only a share of the poses, to run several at once."""
 import os,sys,json,math,traceback
 if not os.environ.get('C27DONE'):
@@ -30,13 +30,13 @@ if not os.environ.get('C27DONE'):
         cm=lambda s:sum((x.CenterOfMass*x.Volume for x in s.Solids),V())*(1/s.Volume); bb=lambda b:(b.XMin,b.XMax,b.YMin,b.YMax,b.ZMin,b.ZMax); a,b=map(int,os.environ.get('SUR','0/1').split('/')); bad=0
         for q in json.load(open(os.environ['HEMY_BASE']+'/poses.json'))[a::b]:
             R.Latitude,R.Azimuth,R.Motors=q['latitude'],q['azimuth'],q['motors']; d.recompute(); r=asm.solve(); d.recompute()
-            F=[(k,n,s.Volume,cm(s),bb(s.optimalBoundingBox(False,False))) for k in m.BASE27 if k in K and k!='qm4' and (k=='q5r' or K[k].Visibility) for n,s in solides(k) if n.startswith('PL-')]; pris=set(); pire={}; loin=[]
+            F=[(k,n,s.Volume,cm(s),bb(s.optimalBoundingBox(False,False))) for k in m.BASE27 if k in K and k!='qm4' and (k=='q5r' or K[k].Visibility) for n,s in solides(k) if n.startswith('PL-') and not n.startswith('PL-K31')]; pris=set(); pire={}; loin=[]
             for n,v,c,B in q['shapes']:
-                if n.startswith('PL-H35') and h=='base': continue
+                if (n.startswith('PL-H35') or 'rim screw' in n) and h=='base': continue
                 i=min((i for i,f in enumerate(F) if i not in pris and f[1].startswith(n.split(' ')[0]) and abs(f[2]-v)<max(.05,(.05 if n.startswith(('PL-H25','PL-K01')) else 2e-3)*v)),key=lambda i:(F[i][3]-V(*c)).Length,default=None)
                 if i is None: loin.append((n,None)); continue
                 e=max(0 if n.startswith('PL-K01') else (F[i][3]-V(*c)).Length,0 if n.startswith('PL-H44') else max(abs(x-y) for x,y in zip(F[i][4],B)))      # H44: its socket turns with the tilt plate, not in the Python model
-                if e>(.5 if n.startswith('PL-K01') else .1): loin.append((n,round(e,3)))
+                if e>(.5 if n.startswith('PL-K01') else .115 if F[i][0] in('q4','qm6') else .1): loin.append((n,round(e,3)))
                 pris.add(i); pire[F[i][0]]=max(pire.get(F[i][0],0),e)
             trop=[f[1] for i,f in enumerate(F) if i not in pris]; ok=not loin and not trop and r==0; bad+=not ok
             print('OK ' if ok else 'PROBLEM',f"lat {q['latitude']:g} az {q['azimuth']:g} motors {q['motors']} | rod {R.rod:g} | wheels {R.altitude_turns:.2f} and {R.azimuth_turns:.2f} turns | {len(pris)} parts at their place, largest difference",{k:round(x,4) for k,x in sorted(pire.items(),key=lambda t:-t[1])[:3]},'mm','' if ok else f'| solve {r} not found {loin} too many {trop}',flush=True)

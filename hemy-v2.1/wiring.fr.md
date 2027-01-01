@@ -60,7 +60,7 @@ Du fil de cuivre, jamais d'aluminium cuivré. Pour le 12 V, le rouge est le +, l
 - **Bouton-poussoir :** le boîtier côté carte d'alimentation ne passe pas entre les moteurs. Passez ses quatre contacts nus, puis enfoncez-les dans le boîtier à la porte ouverte. Pour sortir la carte d'alimentation, libérez de nouveau ces quatre contacts.
 - Sur la carte, `GEAR MOTOR` et `SELECTOR MOTOR` sont identiques ; `ENDSTOP`, `SENSOR` et `SERVO` aussi. **Marquez les connecteurs : MOTEUR AD, MOTEUR DEC, CAPTEUR AD, CAPTEUR DEC, FREIN.** Un capteur branché sur `SERVO` est détruit.
 - Les résistances de 1 kΩ des fils de données sont dans les fils eux-mêmes, 7 cm après le connecteur, chacune sous un bout de gaine thermorétractable.
-- Le câble de la monture à la Polar Base est sur [sa page](../polar-base/build.fr.md) : 4 fils, 5 mm de diamètre au plus, 0,44 m de long.
+- Le câble de la monture à la Polar Base est sur [sa page](../polar-base/build.fr.md) : 4 fils, 5 mm de diamètre au plus, 0,40 m de long.
 
 Où va quoi sur les petites cartes, et comment les préparer : [électronique de la HEMY v2.1](boards/erb/README.md) (en anglais). Références des connecteurs : [connectors-v2.1.csv](boards/erb/connectors-v2.1.csv).
 

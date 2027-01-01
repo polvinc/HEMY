@@ -35,7 +35,7 @@ python3 properties.py                             # last, with FreeCAD closed: t
 | `sealed_body_connectors.py`, `sealed_body_cables.py` | The connectors and the cables of HEMY v2.1, from `json/cables-v2.1.json` |
 | `sealed_body_drawings.py`, `sealed_body_counterweight_drawing.py`, `sealed_body_quote.py` | Its PDF drawings, and the folder to ask for a price |
 | `kit_drawings.py` | The PDF drawings of PW-01 and SD-01, from their published STEP files. In plain Python, with `build123d`: see the top of the file |
-| `polar_base.py`, `polar_base_box.py` | The made parts of the Polar Base, hood included, then its electronics: cover, drawer and board |
+| `polar_base.py`, `polar_base_box.py` | The made parts of the Polar Base, hood included, then its electronics: box, cover, board and home sensors |
 | `verify.py` | Compares a part of v2.0 with its published STEP file |
 | `check.py` | Changes each main dimension, then puts it back |
 | `stl.py` | STL files of the printed parts of the mount and the kits, laid on the bed |
@@ -71,16 +71,16 @@ The positions and the formulas of `Settings` are in `monture.py`: `pose27`, `CAL
 
 ## After a change of the Polar Base
 
-Its dimensions are in `polar-base/cad/params.py`, `motors.py`, `electronics_box.py` and `hood.py`, and the order files come from there. **FreeCAD does not read all of them by itself:** change `polar_base.py` too, and `pose27` and `CALCUL27` in `monture.py` if an axis moves. Then:
+Its dimensions are in `polar-base/cad/params.py`, `motors.py`, `electronics_box.py`, `sensors.py` and `hood.py`, and the order files come from there. **FreeCAD does not read all of them by itself:** change `polar_base.py` too, and `pose27` and `CALCUL27` in `monture.py` if an axis moves. Then:
 
 ```bash
 python3.12 polar_base_export.py /tmp/base                              # needs build123d 0.13.0
 REF=/tmp/base ./fc.sh $PWD/polar_base.py                               # says which part is not the same
-./fc.sh $PWD/polar_base_box.py                                         # electronics: cover, drawer and board
+./fc.sh $PWD/polar_base_box.py                                         # electronics: box, cover, board and home sensors
 HEMY_BASE=/tmp/base ./fc.sh $PWD/polar_base_library.py
 ```
 
-Then the groups `q1` to `qm5`, the file `base`, the two files of HEMY v2.1, the colours and the licence, as above. Last, the check of the table.
+Then the groups `q1` to `qm7`, the file `base`, the two files of HEMY v2.1, the colours and the licence, as above. Last, the check of the table.
 
 ## Old numbers inside the scripts
 

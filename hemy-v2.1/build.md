@@ -879,7 +879,7 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 ## Your mount is closed
 
 1. Do the [one-hour test](use.md#the-one-hour-test) of the electronics.
-2. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 18 and 19.
+2. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 16 and 17.
 3. Read [how much it can carry](use.md#how-much-it-can-carry). **DEC has no brake:** balance the telescope, and hold it when you switch on and off.
 4. [Your first night](use.md#every-night).
 

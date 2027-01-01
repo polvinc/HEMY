@@ -1,7 +1,7 @@
 // HEMY Polar Base: how far each motor turns for a given angle. Pure maths, tested on the PC.
 //
 // Two scales are used everywhere:
-//  - RAW steps: what the motor makes. 3200 per motor turn (16 microsteps), 12000 per turn of either wheel.
+//  - RAW steps: what the motor makes. 3200 per motor turn (16 microsteps), 12000 per turn of the azimuth wheel, 16000 per turn of the altitude wheel.
 //    Azimuth 0 = middle of the travel, altitude 0 = the base at 48 degrees.
 //  - UNITS: what the PC sees as "steps" (MPos, $J=). 300 units are 1 arcminute, on both axes, at
 //    every latitude. So the calibration to type in KStars or N.I.N.A. is always 300, and the

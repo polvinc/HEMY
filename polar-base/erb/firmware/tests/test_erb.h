@@ -66,7 +66,7 @@ TEST(The_flash_is_written_only_around_a_move_and_only_when_something_changed) {
   fresh(); CHECK(indiMove(300, 300) == "OK"); spin(1);
   int n = g_flashWrites;
   spin(600, 1000); for (int i = 0; i < 50; ++i) { usb("$BASE?"); mount("?"); usb("$J=G91G21X999999F2000"); }
-  usb("$BASE=confirm"); usb("$BASE=rod,104"); usb("$BASE=current,1000,1200"); usb("$BASE=start,ask"); usb("$BASE=latitude,0");
+  usb("$BASE=confirm"); usb("$BASE=rod,104"); usb("$BASE=current,1000,1350"); usb("$BASE=start,ask"); usb("$BASE=latitude,0");
   startBoard(); spin(3); startBoard(); spin(3);
   if (g_flashWrites != n) printf("  %d writings\n", g_flashWrites - n);
   CHECK(g_flashWrites == n);
