@@ -17,7 +17,7 @@ The big steps only. Every detail is in the [history of Git](https://github.com/p
 
 - **Slower gotos, more torque:** 1.33° per second for every v2.0, 1.25 in quiet mode for v2.1, in place of 2. RA has 36 and 34 N·m at 11 V in place of 26 (calculated). A goto of 180° takes about 45 s more. **You have a v2.0?** Flash, then send `:SX93,3#`: [how](firmware/settings.md#after-an-update).
 - **StallGuard corrected** (v2.1): when RA stalls, the brake closes at once, no longer after 3.4 to 3.9 s. As delivered, the function only measures: [how to set it](firmware/settings.md#stallguard).
-- **The Polar Base is fed after the push button of the mount:** one more wire, and its fuse is now 2 A. The button and the protection against a reversed supply now cover both: [wiring](hemy-v2.1/wiring.md). SB-13 has the new value engraved.
+- **The Polar Base is fed after the push button of the mount:** one more wire, and its fuse is now 2 A. The button and the protection against a reversed supply now cover both: [wiring](hemy-v2.1/wiring.md). SB-13 has the new value engraved. The wire and the fuse are in the 3D models.
 - **The Polar Base no longer moves while the mount moves,** and it stops when the mount goes off: 0.1 s to notice it, 0.3 to 0.7 s in all.
 - The body of v2.1 was calculated again at 15 kg, Stellarium was tried with the simulated mount, and the shopping page names a [second source](hemy-v2.1/buy.md#look-at-these-first) for the reducers.
 
