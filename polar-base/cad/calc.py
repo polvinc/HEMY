@@ -8,11 +8,13 @@ import numpy as np
 import params as p
 
 G = 9.81
-# ---------------------------------------------------------------- what HEMY v2.0 can carry (page hemy-v2.0/order)
-CASES = {"10.7 kg at 20 cm": (10.7, 0.200), "13 kg at 12 cm": (13.0, 0.120), "Esprit 11 kg at 12 cm": (11.0, 0.120), "6 kg at 10 cm": (6.0, 0.100)}
+# ---------------------------------------------------------------- what HEMY can carry (page hemy-v2.0/order): 25 N.m on the RA axis, 15 kg at most
+CASES = {"13.4 kg at 20 cm": (13.4, 0.200), "15 kg at 15 cm": (15.0, 0.150), "15 kg at 12 cm": (15.0, 0.120), "Esprit 11 kg at 12 cm": (11.0, 0.120), "6 kg at 10 cm": (6.0, 0.100)}
 LATS = (30, 35, 43, 48, 55, 60)
-MMAX20 = {20: 7.5, 30: 8.2, 35: 8.7, 43: 9.8, 48: 10.7, 55: 10.7, 60: 10.7, 65: 10.7}
-MMAX12 = {20: 10.5, 30: 11.5, 35: 12.1, 43: 13.0, 48: 13.0, 55: 13.0, 60: 13.0, 65: 13.0}
+# the largest weight by latitude, for each distance: a case above is cut down to it
+MMAX = {0.20: {20: 9.4, 30: 10.3, 35: 10.9, 43: 12.2, 48: 13.4, 55: 13.4, 60: 13.4, 65: 13.4},
+        0.15: {20: 11.5, 30: 12.5, 35: 13.3, 43: 14.9, 48: 15.0, 55: 15.0, 60: 15.0, 65: 15.0},
+        0.12: {20: 13.3, 30: 14.4, 35: 15.0, 43: 15.0, 48: 15.0, 55: 15.0, 60: 15.0, 65: 15.0}}
 MB, UB, DB = 4.49, 80.0, 17.6          # mount with kits: kg, centre of mass above F on the RA axis, toward the saddle
 GUST = 7.0                             # N.m on any axis: our design gust, about a wind of 55 to 65 km/h on a refractor of 100 to 130 mm
 CLAMP = 1000.0                         # N, assumed force of a clamp screw M4 on its bush: two at the pivot, one at the azimuth nut
@@ -33,7 +35,7 @@ def com(lat, H, m, c):
 
 
 def mass_at(lat, m, c):
-    return min(m, (MMAX20 if c > 0.16 else MMAX12)[lat])
+    return min(m, MMAX[min(q for q in MMAX if c <= q + 1e-6)][lat])
 
 
 def cases(lat, H=range(-105, 106, 5)):

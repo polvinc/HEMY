@@ -108,7 +108,8 @@ The numbers are the same everywhere: order pages, guides, files. **A** = machine
 
 | What | Value | Where it comes from |
 |---|---|---|
-| Weight it can carry | 10.7 kg at most at 48° of latitude, 9.8 kg at 43° | calculated. After a passed brake test, up to 13 kg if the centre of gravity is close to the saddle: [the table](order/README.md#how-much-it-can-carry). 15 kg is only the design target |
+| Weight it can carry | 15 kg at most at 48° of latitude | calculated, with the centre of gravity 15 cm at most from the saddle: [the table](order/README.md#how-much-it-can-carry) |
+| Torque held with the power off | RA at least 59 N·m, DEC about 9 N·m | [measured](order/README.md#what-was-measured) by the author on one v2.0 |
 | Guiding | 13 kg at less than 1 arcsec | reported by the author on HEMY **v1**. Nothing is published for v2.0 yet |
 | Weight of the mount | 3.99 kg without its base | calculated, not weighed |
 | Smallest step | 0.145 arcsec | calculated |

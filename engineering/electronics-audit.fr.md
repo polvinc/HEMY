@@ -145,7 +145,7 @@ La carte principale a une prise SHC, mais le dépôt n'a ni carte ni programme p
 
 ## 6. Ordre conseillé
 
-1. **Tout de suite, sur votre monture :** version des drivers (E6), pont sur U11 (E1), résistance sur la carte frein (E2). Puis essai du frein sans télescope.
+1. **Tout de suite, sur votre monture :** version des drivers (E6), pont sur U11 (E1), résistance sur la carte frein (E2).
 2. **Dans le dépôt :** ranger PCB2_1 (E5), préciser la version des drivers dans le BOM, avertir pour la prise SHC (E7), retirer les binaires périmés.
 3. **Carte de liaison (B) puis carte IN1 (C) :** petites, et elles suppriment les soudures les plus délicates des kits Alimentation, Platine et Home.
 4. **Schémas des cinq cartes existantes**, puis relecture par une personne qualifiée, puis une commande groupée de prototypes.

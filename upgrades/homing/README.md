@@ -49,6 +49,6 @@ On one side of home, the half disc blocks the light of the sensor. On the other 
 > [!WARNING]
 > **While it looks for home, the mount ignores its limits, and both axes can turn together.** Look at the path of the tube before each homing, and keep a finger on **STOP**.
 
-The payload does not change: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, until your own mount has passed the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope).
+The payload does not change: 15 kg at most at 48° of latitude, telescope, camera and accessories together: [the table](../../hemy-v2.0/order/README.md#how-much-it-can-carry).
 
 **Next:** [buy the parts](buy.md), [build it](build.md), [use it](use.md). To change the design: [boards](boards/README.md) and [FreeCAD](../../freecad/README.md).

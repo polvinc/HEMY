@@ -2,7 +2,7 @@
 
 # Construire la HEMY v2.1
 
-34 étapes courtes, chacune avec son image. Prenez votre temps : comptez quelques soirées, et deux nuits d'attente.
+33 étapes courtes, chacune avec son image. Prenez votre temps : comptez quelques soirées, et deux nuits d'attente.
 
 **Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Une flèche montre où va la pièce. Un numéro renvoie à une ligne du tableau sous l'image.
 
@@ -41,9 +41,9 @@
 
 ## Votre monture est fermée
 
-1. Faites l'[essai du frein](use.fr.md#lessai-du-frein) : l'étape 33 montre la barre et le peson. **Pas de télescope avant.**
-2. Puis l'[essai d'une heure](use.fr.md#lessai-dune-heure) de l'électronique.
-3. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 18 et 19.
+1. Faites l'[essai d'une heure](use.fr.md#lessai-dune-heure) de l'électronique.
+2. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 18 et 19.
+3. Lisez [ce qu'elle peut porter](use.fr.md#ce-quelle-peut-porter). **DEC n'a pas de frein :** équilibrez le télescope, et tenez-le quand vous allumez et éteignez.
 4. [Votre première nuit](use.fr.md#chaque-nuit).
 
 **Montrez-nous votre monture** sur [Discord](https://discord.gg/SYYkTSaXZt) : une photo, une masse, un couple qui n'allait pas. Le prochain constructeur vous dira merci.

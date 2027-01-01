@@ -162,4 +162,4 @@ Composants vers vous, porte-fusibles en bas.
 
 - [ ] **Une heure** à 7,5 A sur la nouvelle platine, 2,4 A sur l'ancienne. Débranchez, mesurez aussitôt : **80 °C au plus sur le porte-fusible de F3, 60 °C sur la carte.** Plus chaud : moins de courant.
 - [ ] La platine, molettes ouvertes de 8 mm, passe partout.
-- [ ] [Essai du frein](../../hemy-v2.0/assembly.fr.md#etape-18) réussi. Puis le télescope, tenu à la main, lentement jusqu'aux limites : 30 mm libres entre caméra et trépied.
+- [ ] Courant coupé, l'axe AD résiste fermement à la main. Puis le télescope, tenu à la main, lentement jusqu'aux limites : 30 mm libres entre caméra et trépied.

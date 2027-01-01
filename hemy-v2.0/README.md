@@ -12,10 +12,10 @@ Everything about it is in this folder. Read the [safety rules](assembly.md#safet
 
 1. [Understand how it works](how-it-works.md)
 2. [Order the parts](order/README.md): one page for each supplier
-3. [Assemble](assembly.md), 18 steps with photos ([en français](assembly.fr.md))
+3. [Assemble](assembly.md), 17 steps with photos ([en français](assembly.fr.md))
 4. [Wire](wiring.md)
 5. [Flash the firmware](../firmware/README.md)
-6. [Test the brake, then spend your first night](first-night.md)
+6. [Spend your first night](first-night.md)
 
 You do steps 4 and 5 during step 3.
 

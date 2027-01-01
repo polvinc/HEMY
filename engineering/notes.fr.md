@@ -7,7 +7,7 @@ python3 engineering/hemy_model.py
 python3 engineering/hemy_model.py --set pe_mesh=0.2 --set latitude=43
 ```
 
-Chaque paramètre du script indique son origine : CAO, firmware, schéma, documentation, fiche constructeur ou **hypothèse**. **Rien n'a été mesuré sur une monture réelle.**
+Chaque paramètre du script indique son origine : CAO, firmware, schéma, documentation, fiche constructeur ou **hypothèse**. Mesurés sur une monture réelle : les [couples tenus par les deux axes](#couples-mesurés-janvier-2027) et le [guidage](../firmware/guiding.md). Le reste est calculé.
 
 ## Ce que dit le modèle
 
@@ -22,12 +22,30 @@ Chaque paramètre du script indique son origine : CAO, firmware, schéma, docume
 | Couple utilisable à 2°/s (réglage actuel) | 28,9 N·m sous 12 V ; 42,8 sous 19 V | à ±20 % ; marge de décrochage de 30 % déjà déduite. À 2,5°/s : 23,6 et 39,2 |
 | Couple utilisable en suivi, `IRUN` 800 | 34,2 N·m | même marge |
 | Couple utilisable à 5°/s sous 12 V | 12,2 N·m | vitesse annoncée sur le plan v2.0 |
-| Frein SWB-003 ramené en sortie | 26,2 N·m | valeur maximale, hors frottement du réducteur |
+| Tenue de l'axe AD, frein fermé | **au moins 59 N·m, mesurés** | le calcul donnait 26,2 N·m : couple du catalogue, sans aucune perte |
+| Tenue de l'axe DEC, moteur coupé | **environ 9 N·m, mesurés** | réducteur, courroie et moteur, sans frein |
 | Raideur de torsion | 1 N·m de vent ≈ 13 à 21″ | le plus souple est près de l'équilibre ; réducteur seul |
 | Suivi autoguidé simulé | 0,64″ RMS | amplitudes d'erreur supposées |
 
 ![Couple et vitesse](out/couple_vitesse.png)
 ![Charge et capacités](out/charge_vs_capacite.png)
+
+## Couples mesurés (janvier 2027)
+
+Essais de l'auteur sur sa v2.0 : monture sur un établi, bras de levier fixé sur l'axe, haltère sur le bras. Couples donnés pour un bras horizontal, sans compter son poids : les vraies valeurs sont donc un peu plus hautes. Une seule monture.
+
+| Axe | Charge | Couple | Résultat |
+|---|---|---|---|
+| AD, frein fermé | 10 kg à 0,60 m | 58,9 N·m | ne tourne pas ; essai arrêté parce que le bras fléchissait |
+| DEC, sans frein | environ 3 kg à 0,30 m | 8,8 N·m | commence à tourner |
+
+- **Moteur DEC coupé, d'après le résultat :** sous courant à l'arrêt, il tiendrait environ 40 N·m (calculé).
+- **Frottement :** les deux axes ont le même réducteur, le même moteur et le même rapport. Les 8,8 N·m de DEC donnent donc une idée du frottement AD frein ouvert. Le moteur coupé en fait environ 4,2 (supposé), le réducteur 4,6 : près de la borne basse du catalogue (2,8), loin de la haute (29).
+- **Frein :** il apporte donc au moins 50 N·m en sortie, presque le double du calcul. Sur son arbre, cela fait 0,11 N·m sans pertes, ou 0,07 avec le rendement supposé du réducteur et de la courroie (0,62), pour 0,06 au catalogue. Les 26,2 N·m étaient donc une valeur basse, pas un maximum.
+- **Limite permise : 25 N·m,** 2,4 fois moins que le couple tenu. Ce n'est plus le frein qui la fixe, mais le moteur : 28,9 N·m à 2°/s sous 12 V, 26,2 sous 11 V, avec 30 % de marge, calculés à ±20 %. Un moteur qui décroche laisse le frein ouvert.
+- **Réducteur :** 25 N·m restent sous les 31 N·m nominaux du vendeur, et à peine au-dessus des 24 du catalogue d'un réducteur de même taille.
+- **Jamais plus de 15 kg :** les châssis ont été calculés à ce poids, pas au-dessus.
+- **Reste à mesurer :** le couple de décrochage du moteur AD à 2°/s, et le couple où le frein glisse vraiment, dans les deux sens.
 
 ## À vérifier en premier
 
@@ -65,15 +83,15 @@ Avec les anciens réglages, les limites ne s'activaient qu'au premier goto, à l
 
 `M1_ENA` n'a pas de rappel au 3,3 V. Tant que la broche est en haute impédance, le frein est **ouvert** et le moteur n'est pas alimenté. Le constructeur de `Telescope` (`Telescope.cpp:88`) verrouille le frein environ 0,3 s après le départ du processeur : la fenêtre estimée est de **0,3 à 0,5 s**. Une première version de cette note annonçait 2,1 s ; c'était faux.
 
-La rotation dépend surtout du frottement réel, inconnu. Tube à l'horizontale, en négligeant le freinage du moteur :
+La rotation dépend surtout du frottement réel. Tube à l'horizontale, en négligeant le freinage du moteur :
 
-| Tube | Frottement bas (7 N·m) | Frottement haut (33 N·m) |
+| Tube | Frottement mesuré sur DEC (8,8 N·m) | Frottement haut du catalogue (33 N·m) |
 |---|---|---|
 | 6 kg | 0° | 0° |
-| 9 kg | 11 à 30° | 0° |
-| 15 kg | 52 à 90° | 0° |
+| 9 kg | 7 à 18° | 0° |
+| 15 kg | 44 à 80° | 0° |
 
-Une chute est donc possible, pas établie. Le frein s'ouvre une seconde fois, environ 1 s, pendant la calibration du driver ; le moteur est alors alimenté.
+Au-delà d'environ 5 kg, un tube à l'horizontale peut donc tourner : la mesure rend ce risque plus sérieux. La chute n'a pas été constatée. Le frein s'ouvre une seconde fois, environ 1 s, pendant la calibration du driver ; le moteur est alors alimenté.
 
 - **Test, sans tube :** oscilloscope en déclenchement unique sur P3 et `M1_ENA`, ou écouter le clic. Un multimètre peut manquer l'impulsion.
 - **Correction :** 1,5 à 2,2 kΩ entre les broches 1 (3,3 V) et 3 (`M1_ENA`) de P1, carte frein. **Jamais la broche 2, qui porte VIN.** Elle couvre aussi le mode programmation et un Teensy vierge.
@@ -89,7 +107,7 @@ Les propositions chiffrées (sécurité, coût, performances, ordre conseillé) 
 
 **15 kg sous 12 V.** À 2,5°/s, le modèle donnait 23,6 N·m pour 25,9 nécessaires : décrochage prévu près de l'horizontale. `Config.h` est maintenant à 2°/s (28,9 N·m). `SLEW_RATE_MEMORY` peut conserver l'ancienne vitesse : envoyer `:SX93,3#`, vérifier avec `:GX97#`. Au-delà de 2°/s sous 12 V, augmenter `IGOTO` n'apporte rien : la tension limite.
 
-**Frein à 15 kg.** Marge de 1,01 à 48° de latitude, 0,96 à 45°, 0,93 à 43°. Le frottement du réducteur s'y ajoute, mais il n'est pas mesuré.
+**Frein à 15 kg.** D'après le couple mesuré, marge d'au moins 2,2 à 48° de latitude et 2,0 à 43° (centre de gravité à 18 cm). Le calcul sur catalogue donnait 1,01 et 0,93.
 
 **19 V et accessoires.** La monture renvoie son alimentation vers la platine **sans passer par l'eFuse** : sous 19 V, un accessoire 12 V branché là recevrait 19 V. Ne pas passer en 24 V : l'eFuse coupe à 24,5 V typiques.
 
@@ -131,7 +149,7 @@ La table déborde alors sur la zone des catalogues utilisateur en FRAM : ne pas 
 
 1. Le nombre de tours de poulie par tour de sortie.
 2. Un journal PHD2 non guidé de 30 min : les périodes du tableau disent quelle pièce corriger.
-3. Le couple de décrochage à 2°/s et le couple de frottement frein ouvert, avec un bras et un peson.
+3. Le couple de décrochage du moteur AD à 2°/s, avec un bras et des poids. C'est lui qui fixe maintenant la charge permise.
 4. L'impulsion du frein et la pointe de tension d'entrée à l'oscilloscope.
 
 ## Limites

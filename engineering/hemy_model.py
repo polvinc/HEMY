@@ -9,6 +9,7 @@ Dépendances : numpy, matplotlib. Chaque paramètre porte son origine :
   [CAO]  mesuré dans hemy-v2.0/step      [CFG]  Config.h du firmware v2.0
   [SCH]  schémas / routage EasyEDA v2.0      [DOC]  README, plan, BOM du dépôt
   [CAT]  fiche constructeur                  [HYP]  hypothèse, à mesurer
+  [MES]  mesuré sur la v2.0 de l'auteur
 """
 from __future__ import annotations
 
@@ -72,14 +73,17 @@ class Params:
     j_wave: float = 0.079e-4           # [CAT] kg.m2
     eta_harmonic: float = 0.65         # [HYP] basse vitesse, nuit froide
     eta_belt: float = 0.95             # [HYP]
-    # Couple d'entraînement inverse : 2,8 N.m pour les organes nus, 29 N.m pour une unité
-    # fermée à arbre creux et joints (Hiwin DSH-AH, SHF-2UH). À mesurer.
-    backdrive: float = 2.8             # [CAT] N.m, borne basse
+    # Couple d'entraînement inverse. Mesuré sur l'axe DEC, moteur coupé : 3 kg à 0,30 m = 8,8 N.m,
+    # moins le moteur (detent x 350 = 4,2). Le catalogue donne 2,8 N.m pour les organes nus et
+    # 29 N.m pour une unité fermée à arbre creux et joints (Hiwin DSH-AH, SHF-2UH).
+    backdrive: float = 4.6             # [MES] N.m, janvier 2027
     backdrive_high: float = 29.0       # [CAT] N.m, borne haute
 
     # --- Frein ------------------------------------------------------------
     brake_torque: float = 0.06         # [CAT] SWB-003, frottement statique
     brake_alt_torque: float = 0.32     # [CAT] SWB-004
+    ra_hold_measured: float = 58.9     # [MES] N.m, axe AD frein fermé, sans glisser : 10 kg à 0,60 m
+    ra_limit: float = 25.0             # [DOC] N.m permis sur l'axe AD
 
     # --- Géométrie --------------------------------------------------------
     ra_to_saddle: float = 0.0785       # [CAO] axe AD -> plan d'appui Vixen
@@ -432,7 +436,8 @@ def run(p: Params, seeds: int = 6) -> dict:
         f"{v:g} V": {f"{s:g} deg/s": round(axis_torque(p, s, v), 1) for s in (0.004, 1, 2, 2.5, 4, 5)}
         for v in (12, 19, 24)}
     res["loads"] = {pl.name: load_case(p, pl) for pl in PAYLOADS}
-    res["brake_Nm"] = {"SWB-003": brake(p), "SWB-004": brake(p, p.brake_alt_torque)}
+    res["brake_Nm"] = {"SWB-003": brake(p), "SWB-004": brake(p, p.brake_alt_torque),
+                       "mesuré, sans glisser": p.ra_hold_measured}
     res["boot"] = {pl.name: {f"{w:g} s, réducteur {b:g} N.m": boot_drop(p, pl, w, b)
                              for w in (0.3, p.boot_window) for b in (p.backdrive, p.backdrive_high)}
                    for pl in PAYLOADS}
@@ -533,14 +538,14 @@ def plots(p: Params) -> None:
     ax.barh(names, vals, color=c1, height=0.5)
     for i, v in enumerate(vals):
         ax.text(v - 0.6, i, f"{v:.1f}", va="center", ha="right", color="#ffffff")
-    for x in (p.t_rated, brake(p), p.t_average, p.t_repeat):
+    for x in (p.ra_limit, p.t_average, p.t_repeat, p.ra_hold_measured):
         ax.axvline(x, color=muted, lw=1, ls="--")
-    tops = ((p.t_rated, "nominal 24", "right"), (brake(p), f"frein {brake(p):.1f}", "left"),
-            (p.t_average, "moyen 39", "left"), (p.t_repeat, "pointe 54", "left"))
+    tops = ((p.ra_limit, f"permis {p.ra_limit:g}", "right"), (p.t_average, "moyen 39", "right"),
+            (p.t_repeat, "pointe 54", "right"), (p.ra_hold_measured, "frein, mesuré ≥ 59", "left"))
     for x, lab, ha in tops:
         ax.text(x + (-0.4 if ha == "right" else 0.4 if ha == "left" else 0), 2.62, lab, ha=ha, color=muted)
     ax.grid(axis="y", visible=False)
-    ax.set(xlabel="Couple de gravité maximal sur l'axe AD à 48° de latitude (N.m)", xlim=(0, 60), ylim=(-0.5, 2.9))
+    ax.set(xlabel="Couple de gravité maximal sur l'axe AD à 48° de latitude (N.m)", xlim=(0, 76), ylim=(-0.5, 2.9))
     fig.tight_layout(); fig.savefig(OUT / "charge_vs_capacite.png", dpi=150); plt.close(fig)
 
 

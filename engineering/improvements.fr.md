@@ -2,14 +2,14 @@
 
 > **Ce qui est devenu un kit :** la nouvelle bride de base et ses fusibles ([kit Alimentation](../upgrades/power/README.fr.md)), la nouvelle platine ([kit Platine](../upgrades/saddle/README.fr.md)) et la monture plus silencieuse ([kit Silence](../upgrades/quiet/README.fr.md)). Ces kits sont calculés, ni fabriqués ni essayés.
 
-Étude du 23/12/2026, à partir de la CAO, des schémas, des fichiers de fabrication, du code et de pages web lues le même jour. Chaque proposition a été recalculée par un second relecteur ; seuls les chiffres corrigés figurent ici. **Rien n'a été mesuré sur une monture.** Les propositions sur la structure, le frein ou l'alimentation sont à faire valider par une personne qualifiée, puis à essayer en charge sans télescope.
+Étude du 23/12/2026, à partir de la CAO, des schémas, des fichiers de fabrication, du code et de pages web lues le même jour. Chaque proposition a été recalculée par un second relecteur ; seuls les chiffres corrigés figurent ici. **Rien n'avait été mesuré sur une monture à cette date.** Depuis : les [couples mesurés](notes.fr.md#couples-mesurés-janvier-2027). Les propositions sur la structure, le frein ou l'alimentation sont à faire valider par une personne qualifiée, puis à essayer en charge sans télescope.
 
 ## 1. À faire d'abord : sécurité et fiabilité
 
 | # | Problème | Correction | Coût |
 |---|---|---|---|
 | S1 | **Accouplement de frein A13 sans blocage axial.** Il peut glisser vers le roulement : le recouvrement avec le disque passe de 2,65 à 0,15 mm et le frein ne tient plus. Possible d'après la CAO, pas constaté. | Moyeu d'origine avec sa vis de pression, sur un axe bien meulé. Sinon entretoise de 2,5 mm (jamais plus de 3) entre roulement et A13, et frein-filet. | ~10-15 $ |
-| S2 | **Tenue du frein : aucune valeur publiée.** L'auteur a essayé le frein de sa monture, autrement que ci-contre : il fonctionne. Le calcul donne au mieux 26 N·m, alors que 15 kg en demandent 26 à 30. | Essai courant coupé : 87 N à 0,30 m de l'axe AD. Tant qu'il n'est pas passé, se limiter à 20 N·m, soit 10,7 kg à 48° et 9,8 kg à 43° (centre de gravité à 20 cm de la platine). Une fois l'essai réussi : [tableau selon la distance](../hemy-v2.0/order/README.md#how-much-it-can-carry), toujours pour 20 N·m, et 13 kg au plus. | 0 |
+| S2 | **Tenue du frein : mesurée en janvier 2027.** Sur la v2.0 de l'auteur, l'axe AD tient au moins 59 N·m, alors que 15 kg en demandent 20 à 30. | **Fait.** Limite de 25 N·m sur l'axe AD, et 15 kg au plus : [tableau selon la distance](../hemy-v2.0/order/README.md#how-much-it-can-carry). | 0 |
 | S3 | **L'axe DEC n'a pas de frein.** Moteur coupé, seul le frottement retient le tube. | Équilibrer le tube en DEC avant chaque session, courant coupé. | 0 |
 | S4 | **La mémoire FRAM n'a pas de masse** : la broche 4 de U11 n'est reliée à rien dans les fichiers de fabrication. Une seule mauvaise lecture au démarrage peut effacer tous les réglages. | Pont de soudure entre les broches 4 et 3, plus une relecture dans le firmware. | 0 |
 | S5 | **Le frein AD s'ouvre à la mise sous tension**, moteur non alimenté (0,3-0,5 s), puis environ 1 s pendant la calibration du driver. | Rappel de 1,5 kΩ sur `M1_ENA`. Mieux : une commande de frein séparée (1 fil, 1 patte de R8 levée, firmware à écrire). | ~0 |
@@ -46,7 +46,7 @@ Les prix du BOM sont **par pièce** : le total réel est de **819 à 847 $** par
 |---|---|---|---|
 | P1 | Moteur AD 17HM15-1684S, même encombrement et même pas de 0,9° | 32,5 N·m à 2,5°/s sous 12 V au lieu de 23,6, avec l'inductance de 4,6 mH donnée par le fabricant (±20 %). `IRUN` et `IGOTO` à 1680, **flashés avant de charger la monture** : avec l'ancien réglage, il tiendrait moins bien que l'actuel | ~11 $ + port |
 | P2 | Sans changer de moteur : 2°/s et `IRUN` 800 | 28,9 N·m en pointage, 34,2 en suivi. Pour 15 kg dans le sud de la France, 1,8°/s | 0 |
-| P3 | Contrepoids de 5 kg au plus : une plaque de 14 mm vissée par-dessus A06, et une barre de 20 mm à bout M12 | Avec 5 kg à 25 cm de l'axe AD, un tube de 13 kg (centre de gravité à 12 cm de la platine) passe de 18,4 à 8,7 N·m à 45°. Soulage le moteur, le frein et le réducteur en AD, rien en DEC. **Ne relève pas la charge permise :** le télescope seul doit rester sous 20 N·m, et un tube de 15 kg (centre de gravité à 18 cm) en demande déjà 27,4. **Étudié :** kit Contrepoids, jamais construit ni essayé | ~45-60 $ + poids (estimé pour l'ancienne idée d'une plaque de 8 mm, sans devis) |
+| P3 | Contrepoids de 5 kg au plus : une plaque de 14 mm vissée par-dessus A06, et une barre de 20 mm à bout M12 | Avec 5 kg à 25 cm de l'axe AD, un tube de 13 kg (centre de gravité à 12 cm de la platine) passe de 18,4 à 8,7 N·m à 45°. Soulage le moteur, le frein et le réducteur en AD, rien en DEC. **Ne relève pas la charge permise :** le télescope seul doit rester sous 25 N·m, et un tube de 15 kg (centre de gravité à 18 cm) en demande 27,4. **Étudié :** kit Contrepoids, jamais construit ni essayé | ~45-60 $ + poids (estimé pour l'ancienne idée d'une plaque de 8 mm, sans devis) |
 | P4 | Chien de garde matériel, lié au contrôle des limites | Redémarrage après 4 s de blocage. Seulement **après** S5, sinon le frein s'ouvre à chaque redémarrage | 0 |
 | P5 | Capteurs de home sur les deux axes | Retour au home. Les limites sont ignorées pendant la recherche : réduire la distance maximale et essayer sans tube. **Étudié :** [kit Home](../upgrades/homing/README.fr.md), distance limitée à 135°, jamais essayé | ~60-90 € (estimé, sans devis) |
 | P6 | Prochaine série : poulies 80 dents | Rapport 4:1, PEC sur un tour, frein à 30 N·m. Jeux serrés (1 mm) | ~0 en neuf |
@@ -64,9 +64,9 @@ Les prix du BOM sont **par pièce** : le total réel est de **819 à 847 $** par
 
 ## 5. Ordre conseillé
 
-1. **Tout de suite, gratuit :** S2 (limite de 20 N·m), **Déjà fait dans le dépôt :** limites AD à ±180° sur toutes les montures, S3 et S8 (consignes dans les guides), S11, P2, mouvements aux boutons limités à 60° et 120 s (`GUIDE_ANGLE_LIMIT`, `GUIDE_TIME_LIMIT`) ; à flasher sur chaque monture.
-2. **Une séance d'essais sans télescope :** rapport 100 ou 101, tenue du frein, frottement frein ouvert, couple de décrochage. Elle dit s'il faut le moteur et le contrepoids.
-3. **Une seule ouverture du côté AD :** S1, S6, S7, et P1 si l'essai le justifie. Puis refaire l'essai du frein.
+1. **Tout de suite, gratuit :** **Déjà fait :** S2, limites AD à ±180° sur toutes les montures, S3 et S8 (consignes dans les guides), S11, P2, mouvements aux boutons limités à 60° et 120 s (`GUIDE_ANGLE_LIMIT`, `GUIDE_TIME_LIMIT`) ; à flasher sur chaque monture.
+2. **Une séance d'essais sans télescope :** rapport 100 ou 101, couple de décrochage (tenue du frein et frottement : faits en janvier 2027). Elle dit s'il faut le moteur et le contrepoids.
+3. **Une seule ouverture du côté AD :** S1, S6, S7, et P1 si l'essai le justifie. Puis contrôler à la main, courant coupé, que l'axe AD résiste.
 4. **Une séance électronique :** S4, S5, S9, S10.
 5. **BOM à jour**, puis firmware (P4, commande de frein), puis une révision unique des deux cartes.
 

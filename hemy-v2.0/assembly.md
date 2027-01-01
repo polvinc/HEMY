@@ -2,7 +2,7 @@
 
 *[Home](../README.md) · **Step 3 of 6** · Before: [order the parts](order/README.md) · After: [first night](first-night.md) · [En français](assembly.fr.md)*
 
-This guide takes you from a box of parts to a working mount, in 18 steps. It is written for a careful maker who has never built one.
+This guide takes you from a box of parts to a working mount, in 17 steps. It is written for a careful maker who has never built one.
 
 1. Read [Safety](#safety), then put the [tools](#tools-and-supplies) on the table.
 2. Follow the steps in order. Some parts can no longer be reached once the next ones are in place.
@@ -21,7 +21,7 @@ RA, DEC, home, saddle, flange, reducer: see the [ten words](how-it-works.md#10-t
 | DEC axis | [5 check the reducer](#step-5-check-the-dec-reducer), [6 corner cubes](#step-6-fit-the-corner-cubes-on-main-frame-b), [7 DEC reducer](#step-7-mount-the-dec-reducer-on-main-frame-b), [8 prepare the motor](#step-8-prepare-the-dec-motor), [9 fit the motor and belt](#step-9-fit-the-dec-motor-and-tension-the-belt) |
 | Frame and saddle | [10 join the axes](#step-10-join-the-two-axes), [11 saddle board](#step-11-fit-the-saddle-board-and-route-its-cables), [12 saddle](#step-12-bolt-the-saddle-to-the-dec-reducer), [13 clamps](#step-13-fit-the-clamps), [14 lateral plate B](#step-14-fit-lateral-plate-b-and-square-the-frame) |
 | Electronics and closing | [15 electronics](#step-15-fit-the-electronics-wire-them-and-test-them), [16 close the housing](#step-16-close-the-housing), [check the cables](#check-the-cables), [check the 28 screws](#check-the-28-screws), [17 flange and Vixen plate](#step-17-fit-the-output-flange-and-the-vixen-plate) |
-| Before the first night | [18 brake test](#step-18-test-the-brake-without-a-telescope), [final checklist](#final-checklist), [balance in DEC](#before-every-session-balance-the-tube-in-dec), [next steps](#next-steps) |
+| Before the first night | [weight allowed](#the-weight-allowed), [final checklist](#final-checklist), [balance in DEC](#before-every-session-balance-the-tube-in-dec), [next steps](#next-steps) |
 
 ## Safety
 
@@ -34,7 +34,7 @@ A telescope that falls can injure someone. Read these points before you begin.
 > <!-- same: supply -->
 > **12 V only, plus in the centre of the plug, with a 5 A fuse on the cable.** Never more than 19 V, never 24 V. A reversed supply can destroy the electronics.
 >
-> **The force of the RA brake is not known.** The author tested the brake and it works, but no force is published. The calculation gives at most 26 N·m, which is about what a 15 kg telescope needs. Carry no more than the weight given in [step 18](#step-18-test-the-brake-without-a-telescope).
+> **With the power off, the brake holds RA.** On the v2.0 of the author it held 59 N·m without slipping, more than twice the 25 N·m that this guide allows. Carry no more than the [weight allowed](#the-weight-allowed).
 
 - Disconnect the power before you touch a wire, a belt or a screw.
 - Never plug or unplug a motor while the board is powered.
@@ -61,7 +61,6 @@ A telescope that falls can injure someone. Read these points before you begin.
 | T13 | Multimeter | Polarity and voltage checks |
 | T14 | Medium-strength threadlocker (removable type) and a paint marker | Set screws of the pulleys and of the brake hub; S06; S25. The paint marks tightened screws |
 | T15 | Computer and USB-C **data** cable | Flashing the firmware, step 15 |
-| T16 | Luggage scale (10 kg or more) and a stiff bar | Brake test, step 18 |
 | T17 | At least four thin cable ties, 2.5 x 100 mm, and a few spares. One adhesive tie base, 12 x 12 mm at most, and a second one if you do not fit the saddle board. Polyimide tape | Ties: brake wires, Wi-Fi cable, motor cables (steps 15 and 16). Base: Wi-Fi cable. Tape: DEC motor next to PCB09 (step 16) |
 | T18 | Feeler gauge, 0.8 mm (or eight sheets of ordinary paper) | Gap between the RA belt and the screws of the brake, step 4 |
 | T19 | Torque screwdriver from 0.3 to 1.0 N·m or more, with a 2 mm hex bit and a 2.5 mm one. The thin part of the 2.5 mm bit, 8 mm in diameter at most, must stand out of the handle by at least 45 mm | The [28 screws of the frame](#the-28-screws-of-the-frame): S16, S18, S19 |
@@ -87,7 +86,7 @@ Each part has a **Ref**. It is the same on the [order pages](order/README.md), i
 Keep these documents open while you work:
 
 - The **exploded view,** with the Ref and the name of the main parts: page 6 of [How it works (PDF)](how-it-works.pdf).
-- To see where the screws go: the [drawing of 2025](../archive/v2.0-drawing-2025/HEMY2-MainDrawing_03.jpeg), also in [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf). Find the number of the balloon in its list: the Ref is beside it. **Its quantities, its screw lengths and its figures (15 kg, 5°/s) are out of date:** follow this guide, and the weight limit of [step 18](#step-18-test-the-brake-without-a-telescope).
+- To see where the screws go: the [drawing of 2025](../archive/v2.0-drawing-2025/HEMY2-MainDrawing_03.jpeg), also in [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf). Find the number of the balloon in its list: the Ref is beside it. **Its quantities, its screw lengths and its speed (5°/s) are out of date:** follow this guide.
 - The [Onshape 3D model](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), which you can turn and take apart on screen.
 
 ## Before you start
@@ -847,38 +846,16 @@ The mechanical assembly is now finished. Congratulations!
 
 ## Before the first night
 
-### Step 18: Test the brake without a telescope
-
-When the power is off, the RA brake is what holds the tube in RA. The author tested the brake of one mount, in another way than here, and it works. But no force is published, so test your own mount.
+### The weight allowed
 
 <!-- same: payload -->
-**Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
+**Weight: 15 kg at most at 48° of latitude,** telescope, camera and accessories together, with their centre of gravity 15 cm at most from the saddle. Less if it is further out, or if you live nearer the equator. Calculated.
 
-These weights are for 20 N·m, with the centre of gravity of the tube 20 cm from the saddle. Nearer the equator they are lower: see [how much it can carry](order/README.md#how-much-it-can-carry). The 15 kg payload is a design target. The calculation finds it marginal with a 12 V supply.
+The table for other distances and latitudes, and how to measure the distance: [how much it can carry](order/README.md#how-much-it-can-carry).
 
-**Tools:** T16.
+With the power off, the RA brake holds the tube. On the v2.0 of the author, it held 10 kg at 0.60 m from the axis, 59 N·m, and did not slip ([what was measured](order/README.md#what-was-measured)).
 
-**How to test**
-
-1. Fix the mount firmly to a bench, or to a tripod that someone holds: the pull can tip it over. No telescope, power **off**.
-2. Clamp a stiff bar in the saddle and tighten both knobs.
-3. Turn DEC until the bar is at a right angle to the RA axis.
-4. Attach a luggage scale to the bar, 0.30 m from the middle of the saddle.
-5. Stand clear of the path of the bar. Pull slowly, at a right angle to the face of the saddle, so that you try to turn RA.
-6. Increase the pull to 87 N, which reads about 8.9 kg on the scale. This is 26 N·m.
-7. RA must not slip. Repeat in the other direction.
-
-**What the result means**
-
-| Result | What to do |
-|---|---|
-| RA holds at 87 N in both directions | Good: the brake reaches the best value of the calculation. **Keep to the weights above, except** if the centre of gravity of your telescope is 15 cm or less from the saddle. It may then be heavier: see the lines "after a passed test" of [this table](order/README.md#how-much-it-can-carry), 13 kg at most. There is no margin for 15 kg, which needs 26 to 30 N·m depending on the tube and the latitude. |
-| RA slips between 67 N and 87 N | Keep to the weights above. |
-| RA slips below 67 N | Do not mount a telescope. Open the housing and check the brake hub, its set screw, the pulley set screws and the belt. |
-
-To get the holding torque in N·m, multiply the force in newtons by 0.30. Please share your result in the [Discussions](https://github.com/polvinc/HEMY/discussions): it will help every builder.
-
-**Repeat the test** each time the brake has been opened, and after any work on the RA belt: this belt carries the brake.
+**After any work on the brake or on the RA belt,** which carries it: no telescope, power off, turn the RA output by hand. It must resist firmly.
 
 ### Final checklist
 
@@ -904,7 +881,6 @@ To get the holding torque in N·m, multiply the force in newtons by 0.30. Please
 
 - [ ] Both axes move smoothly in the [right direction](first-night.md#first-power-up)
 - [ ] The brake releases before RA moves and closes when the power is cut
-- [ ] Brake test done, result written down: RA holds at least 67 N in both directions
 
 **Telescope**
 

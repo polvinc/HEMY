@@ -2,7 +2,7 @@
 
 # Build HEMY v2.1
 
-34 short steps, each with its picture. Take your time: count a few evenings, and two nights of waiting.
+33 short steps, each with its picture. Take your time: count a few evenings, and two nights of waiting.
 
 **How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. An arrow shows where a part goes. A number is a line of the table under the picture.
 
@@ -209,7 +209,7 @@
 **Belt tension.** Good: no sag, no tooth jumps, and the belt is no tighter than that. It sags or jumps: loosen the motor, swing it out, tighten. It rings, or the pulley turns hard: too tight, swing the motor back a little. No figure has been measured yet.
 
 > [!WARNING]
-> This belt carries the brake. After any work on it, do step 33 again.
+> This belt carries the brake. After any work on it: no telescope, power off, turn RA by hand. It must resist firmly.
 
 ## B. The DEC axis
 
@@ -850,26 +850,9 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 
 **Check:** Turn DEC by hand, half a turn one way, then the other. The knobs touch nothing: they pass about 3 mm from the case.
 
-### 33. Brake test, before the first telescope
+### 33. Option: the counterweight
 
-
-<img src="pictures/brake-test.svg" width="760" alt="Brake test seen from above: a bar in the saddle, a luggage scale at 0.30 m">
-
-1. Mount held firmly, power off, no telescope, no counterweight. Stiff dovetail bar in the saddle. Turn DEC: bar square to the RA axis.
-2. Luggage scale on the bar, 0.30 m from the middle of the saddle. Stand clear.
-3. Pull slowly, square to the face of the saddle, up to 87 N (8.9 kg), in both directions.
-4. RA must not slip.
-
-*Tools: luggage scale 10 kg, stiff dovetail bar.*
-
-**Check:** Holds 67 N (6.8 kg): 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, **their centre of gravity 20 cm at most from the saddle.** Holds 87 N: up to 13 kg at 48°, only if their centre of gravity is 15 cm or less from the saddle. Slips below 67 N: no telescope, look at the hub, the set screws and the belt. Distance and other latitudes: page [Use](use.md#the-brake-test).
-
-> [!WARNING]
-> DEC has no brake: balance the telescope, and hold it when you switch on and off.
-
-### 34. Option: the counterweight
-
-<img src="build/34.jpg" width="760" alt="Step 34: Option: the counterweight">
+<img src="build/33.jpg" width="760" alt="Step 33: Option: the counterweight">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -895,9 +878,9 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 
 ## Your mount is closed
 
-1. Do the [brake test](use.md#the-brake-test): step 33 shows the bar and the scale. **No telescope before it.**
-2. Then the [one-hour test](use.md#the-one-hour-test) of the electronics.
-3. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 18 and 19.
+1. Do the [one-hour test](use.md#the-one-hour-test) of the electronics.
+2. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 18 and 19.
+3. Read [how much it can carry](use.md#how-much-it-can-carry). **DEC has no brake:** balance the telescope, and hold it when you switch on and off.
 4. [Your first night](use.md#every-night).
 
 **Show us your mount** on [Discord](https://discord.gg/SYYkTSaXZt): a photo, a weight, a torque that was wrong. The next builder will thank you.

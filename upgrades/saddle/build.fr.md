@@ -121,5 +121,5 @@ Rien de branché. +5 V et masse échangés peuvent détruire votre ordinateur.
 - [ ] Pour les deux prises USB, mettez `HEMY_USB_FULL_SPEED` sur `ON` et [flashez](../../firmware/README.fr.md) par la platine.
 - [ ] **Essai d'une heure :** 7,5 A sur la XT60, avec une alimentation de 11 A (2,4 A sans le kit Alimentation). Connecteurs tièdes au plus. Kit Alimentation : [mesurez aussi ses fusibles](../power/build.fr.md#before-the-telescope). D'ici là, 5 A en tout.
 - [ ] Tour complet de DEC, molettes serrées, puis ouvertes de 8 mm : rien ne touche.
-- [ ] [Essai du frein](../../hemy-v2.0/assembly.fr.md#etape-18) réussi. DEC rééquilibré.
+- [ ] Courant coupé, l'axe AD résiste fermement à la main. DEC rééquilibré.
 - [ ] Télescope tenu à la main : allez lentement à chaque limite AD, et tout autour de DEC. 30 mm libres entre caméra et trépied.

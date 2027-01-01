@@ -78,21 +78,3 @@ def mount_wiring():
     d.text(40,800,'The push button switches the mount off. It does not switch off the sockets of the saddle nor the Polar Base.',16,INK)
     d.save('hemy-v2.1/pictures/wiring.svg')
 one_cable(); base_wiring(); mount_wiring()
-def brake():
-    d=S(1200,560)
-    d.text(40,48,'Brake test, seen from above, along the RA axis',26,INK,w=700)
-    # mount
-    d.o.append(f'<rect x="250" y="250" width="200" height="190" rx="10" fill="#e8edf2" stroke="{INK}" stroke-width="3"/>'); d.o.append(f'<circle cx="350" cy="345" r="62" fill="#fff" stroke="{GREY}" stroke-width="2"/><circle cx="350" cy="345" r="7" fill="{INK}"/>')
-    d.text(350,430,'mount, on a bench',15,GREY,'middle'); d.text(350,325,'RA axis',16,INK,'middle',700)
-    # saddle and bar, the bar goes to the right
-    d.o.append(f'<rect x="262" y="206" width="176" height="44" rx="6" fill="#404751"/>'); d.text(350,234,'saddle',16,'#fff','middle',700)
-    d.o.append(f'<rect x="230" y="172" width="700" height="34" rx="4" fill="{BLUE}"/>'); d.text(560,195,'stiff dovetail bar',16,'#fff','middle',700)
-    # distance
-    d.line([(350,166),(350,104)],GREY,2); d.line([(860,166),(860,104)],GREY,2); d.line([(610,118),(362,118)],GREY,3,arrow=True); d.line([(610,118),(848,118)],GREY,3,arrow=True); d.tag(605,118,'0.30 m',GREY,86)
-    # force
-    d.o.append(f'<circle cx="860" cy="189" r="8" fill="#fff" stroke="{INK}" stroke-width="3"/>'); d.line([(860,206),(860,268)],INK,4); d.o.append(f'<rect x="832" y="268" width="56" height="92" rx="9" fill="#fff" stroke="{INK}" stroke-width="3"/>'); d.text(860,308,'8.9',18,RED,'middle',700); d.text(860,328,'kg',15,RED,'middle',700)
-    d.text(902,318,'luggage scale',16,INK); d.line([(860,360),(860,440)],RED,7,arrow=True); d.tag(860,476,'pull slowly: 87 N',RED,170); d.text(860,512,'then the other way',16,INK,'middle')
-    # turning
-    d.o.append(f'<path d="M 452 384 A 112 112 0 0 1 392 449" fill="none" stroke="{GREEN}" stroke-width="0"/>')
-    d.box(940,196,230,86,'RA must not slip',('power off, no telescope,','no counterweight'),'#ffffff',GREEN,GREEN,18,14.5)
-    d.save('hemy-v2.1/pictures/brake-test.svg')

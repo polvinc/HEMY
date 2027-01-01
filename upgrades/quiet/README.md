@@ -30,7 +30,7 @@ During a goto (a fast move to a target), a HEMY v2.0 whistles and hums. A free s
 3. In the Serial Monitor, `:GX92#` must answer about `32.143` (1.25°/s), or `31.825` with reducers of 101:1, and `:GXA0#` must answer `0`. If `1`, send `:SXAC,1#`, then `:ERESET#`.
 4. Do the [stall test](#stall-test).
 
-*Why: the motor drivers stay in their silent mode (StealthChop), with finer steps. Torque: 44 N·m, for 20 N·m at the payload limit (calculated).*
+*Why: the motor drivers stay in their silent mode (StealthChop), with finer steps. Torque: 44 N·m, for 25 N·m at the payload limit (calculated).*
 
 ### Stall test
 
@@ -78,7 +78,7 @@ The [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32nc
 7. Cut the wires to the old length, fit ferrules. Two wires with 1.7 Ω between them are one coil: contacts 1 and 2 of the RA terminal. The other coil: 3 and 4.
 8. Plug the rest in as on your photos. **Check the + of `IN1` first:** reversed, it can destroy the board. No cable may reach a belt. Close to the [right torques](../../hemy-v2.0/assembly.md#the-28-screws-of-the-frame).
 9. Set `2` and flash. Start tracking: you must hear the brake release. If RA turns the wrong way, change `AXIS1_REVERSE`.
-10. This belt also carries the brake: do the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) again, then the [stall test](#stall-test).
+10. This belt also carries the brake: no telescope, power off, RA must resist firmly by hand. Then do the [stall test](#stall-test).
 
 ## Go back
 

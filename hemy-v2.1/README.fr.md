@@ -60,12 +60,12 @@ Les réducteurs fléchissent plus que le bâti. Ce mouvement est lent et le guid
 
 > [!WARNING]
 > <!-- same: payload -->
-> **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'essai du frein. Valeur calculée.
+> **Poids : 15 kg au plus à 48° de latitude,** télescope, caméra et accessoires compris, avec leur centre de gravité à 15 cm au plus de la platine. C'est moins s'il est plus loin, ou si vous êtes plus près de l'équateur. Valeur calculée.
 >
 > <!-- same: dec -->
 > **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de la mise sous tension jusqu'au début du suivi, et quand vous coupez le courant.
 
-Une fois l'[essai du frein](use.fr.md#lessai-du-frein) réussi : jusqu'à 13 kg à 48°, si le centre de gravité du télescope est proche de la platine. Plus près de l'équateur, c'est moins, avant comme après l'essai : 8,2 kg à 30° avant l'essai.
+Autres distances et latitudes : [le tableau](use.fr.md#ce-quelle-peut-porter). Sur la v2.0 de l'auteur, qui a les mêmes réducteurs, moteurs et frein, l'axe AD a tenu [59 N·m](../hemy-v2.0/order/README.md#what-was-measured) sans glisser (page en anglais).
 
 ## Un seul câble
 

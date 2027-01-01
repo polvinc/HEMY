@@ -6,32 +6,24 @@
 > <!-- same: dec -->
 > **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de la mise sous tension jusqu'au début du suivi, et quand vous coupez le courant.
 
-## L'essai du frein
+## Ce qu'elle peut porter
 
-Courant coupé, un frein retient l'axe AD (RA en anglais, le nom gravé et imprimé), celui qui suit le ciel. Cet essai dit ce que votre propre monture peut porter.
-
-<img src="pictures/brake-test.svg" width="760" alt="L'essai du frein vu de dessus : une barre dans la platine, un peson à 0,30 m de son milieu">
-
-1. Portes fermées, monture fixée à un établi, courant coupé. Ni télescope ni contrepoids.
-2. Serrez dans la platine une queue d'aronde rigide, le même rail que sous un télescope, qui dépasse 30 cm d'un côté, depuis le milieu. Tournez DEC jusqu'à ce que la barre soit d'équerre avec l'axe AD.
-3. Accrochez un peson à la barre, à **0,30 m** du milieu de la platine.
-4. Écartez-vous. Tirez doucement, d'équerre avec la barre, pour faire tourner AD : jusqu'à **87 N, soit 8,9 kg au peson** (26 N·m). Puis dans l'autre sens.
-
-| AD | Ce que vous pouvez faire |
-|---|---|
-| tient à 87 N dans les deux sens | réussi : les lignes « réussi » plus bas |
-| glisse entre 67 et 87 N | la ligne « avant l'essai » |
-| glisse sous 67 N (6,8 kg) | **pas de télescope.** Contrôlez le frein, ses vis de pression, les poulies et la courroie AD |
+<!-- same: payload -->
+**Poids : 15 kg au plus à 48° de latitude,** télescope, caméra et accessoires compris, avec leur centre de gravité à 15 cm au plus de la platine. C'est moins s'il est plus loin, ou si vous êtes plus près de l'équateur. Valeur calculée.
 
 Distance = de la platine au point où le tube s'équilibre avec sa caméra, **plus 1 cm.**
 
 | Poids maximal, selon la latitude | 48° | 43° | 35° | 30° | 0° |
 |---|---|---|---|---|---|
-| **Avant l'essai,** distance de 20 cm au plus | 10,7 kg | 9,8 kg | 8,7 kg | 8,2 kg | 7,0 kg |
-| **Réussi,** 15 cm au plus | 13 kg | 11,8 kg | 10,5 kg | 9,9 kg | 8,6 kg |
-| **Réussi,** 12 cm au plus | 13 kg | 13 kg | 12,1 kg | 11,5 kg | 9,9 kg |
+| Distance de **12 cm** au plus | 15 kg | 15 kg | 15 kg | 14,4 kg | 12,4 kg |
+| Distance de **15 cm** au plus | 15 kg | 14,9 kg | 13,3 kg | 12,5 kg | 10,8 kg |
+| Distance de **20 cm** au plus | 13,4 kg | 12,2 kg | 10,9 kg | 10,3 kg | 8,8 kg |
 
-De 15 à 20 cm : toujours la première ligne. Au-delà de 20 cm : ne le montez pas. Entre deux colonnes : le poids le plus faible. Au-delà de 48° : celui de 48°. Refaites l'essai après tout travail sur le frein ou la courroie AD.
+Jamais plus de 15 kg. Au-delà de 20 cm : ne le montez pas. Entre deux lignes ou deux colonnes : le poids le plus faible. Au-delà de 48° : celui de 48°.
+
+Courant coupé, un frein retient l'axe AD (RA en anglais, le nom gravé et imprimé), celui qui suit le ciel. Sur la v2.0 de l'auteur, qui a le même, il a tenu [59 N·m](../hemy-v2.0/order/README.md#what-was-measured) sans glisser (page en anglais). Le tableau est fait pour 25 N·m : les moteurs donnent 26 N·m sous 11 V (calculé, jamais mesuré).
+
+**Après tout travail sur le frein ou la courroie AD :** sans télescope, courant coupé, tournez l'axe AD à la main. Il doit résister fermement.
 
 ## L'essai d'une heure
 
@@ -46,13 +38,14 @@ Le boîtier fermé garde sa chaleur : quel courant la platine peut-elle donner ?
 
 ## Le contrepoids, pour les tubes lourds
 
-Il soulage de moitié le moteur et le frein AD. Il ne change ni le poids permis, ni DEC. **Barre de 20 mm, poids de 5 kg au plus.**
+Il soulage de moitié le moteur et le frein AD, un peu moins là où le tableau dit 180 mm. Il ne change ni le poids permis, ni DEC. **Barre de 20 mm, poids de 5 kg au plus.**
 
 | Milieu d'un poids de 5 kg, depuis son support | distance de 12 cm | 15 cm | 20 cm |
 |---|---|---|---|
 | Télescope de 9 kg | 75 mm | 100 mm | 145 mm |
 | 10,7 kg | 105 mm | 140 mm | 180 mm |
-| 13 kg, si le premier tableau le permet | 155 mm | 180 mm | jamais |
+| 13 kg, si le premier tableau le permet | 155 mm | 180 mm | 180 mm |
+| 15 kg, si le premier tableau le permet | 180 mm | 180 mm | jamais |
 
 - **Jamais au-delà de 180 mm.** Télescope de moins de 8 kg : un poids de 2 à 3 kg, ou aucun.
 - **Toujours une bague de chaque côté du poids.** En position de départ, la barre descend.

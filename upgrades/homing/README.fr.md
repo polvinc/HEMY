@@ -49,6 +49,6 @@ D'un côté du départ, le demi-disque coupe la lumière du capteur. De l'autre,
 > [!WARNING]
 > **Pendant la recherche du départ, la monture ignore ses limites, et les deux axes peuvent tourner ensemble.** Regardez le trajet du tube avant chaque recherche, et gardez un doigt sur **STOP**.
 
-La charge ne change pas : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'[essai du frein](../../hemy-v2.0/assembly.fr.md#etape-18).
+La charge ne change pas : 15 kg au plus à 48° de latitude, télescope, caméra et accessoires compris : [le tableau](../../hemy-v2.0/order/README.md#how-much-it-can-carry), en anglais.
 
 **Ensuite :** [acheter les pièces](buy.fr.md), [construire](build.fr.md), [utiliser](use.fr.md). Pour modifier le kit : les [cartes](boards/README.md) et [FreeCAD](../../freecad/README.md), en anglais.

@@ -51,7 +51,7 @@ Vous gardez vos deux mâchoires, leurs ressorts et leurs molettes.
 ## Les limites
 
 - **Avec le kit Alimentation ou le kit Platine : 11 à 15 V seulement.** Les prises de la platine donnent la tension de votre alimentation : 19 V iraient droit dans votre caméra.
-- **Charge : le kit n'y change rien.** 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'[essai du frein](../../hemy-v2.0/assembly.fr.md#etape-18).
+- **Charge : le kit n'y change rien.** 15 kg au plus à 48° de latitude, télescope, caméra et accessoires compris : [le tableau](../../hemy-v2.0/order/README.md#how-much-it-can-carry), en anglais.
 - **Serrez les molettes à la main seulement,** jamais avec un outil.
 - **Mesurez d'abord votre queue d'aronde.** Si une Vixen fait moins de 15 mm d'épaisseur, gardez les colliers du tube à plus de 60 mm du centre de la platine.
 - **USB : un seul ordinateur à la fois,** sur la platine ou sur la carte principale. En option, la [carte de liaison](link-board.fr.md) simplifie l'usage des deux prises.

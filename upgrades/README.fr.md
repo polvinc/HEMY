@@ -33,7 +33,7 @@ AD (RA en anglais, le nom gravé et imprimé) est l'axe qui suit le ciel, DEC ce
 
 > [!WARNING]
 > <!-- same: payload -->
-> **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'essai du frein. Valeur calculée.
+> **Poids : 15 kg au plus à 48° de latitude,** télescope, caméra et accessoires compris, avec leur centre de gravité à 15 cm au plus de la platine. C'est moins s'il est plus loin, ou si vous êtes plus près de l'équateur. Valeur calculée.
 >
 > Aucune amélioration ne relève cette limite.
 

@@ -47,7 +47,7 @@ Avant une nuit de photos, la monture doit viser exactement le pôle céleste. À
 | 1 | **[Acheter](hemy-v2.1/buy.fr.md)** | cinq boutiques et un magasin de bricolage. Environ 1200 EUR pour la monture, environ 420 EUR de plus pour la Polar Base avec ses moteurs, hors port et taxes (décembre 2026). Moins cher par deux ou par cinq. Une liste par boutique ; les fichiers pour le métal, l'impression 3D et les cartes sont prêts à envoyer |
 | 2 | **[Construire](hemy-v2.1/build.fr.md)** | des clés six pans, un fer à souder, un multimètre. Une image 3D pour chaque étape |
 | 3 | **[Charger le programme](firmware/README.fr.md)** | un ordinateur, un câble USB, et un petit adaptateur pour le module Wi-Fi, à programmer **avant** de le monter |
-| 4 | **[Essayer, puis observer](hemy-v2.1/use.fr.md)** | un peson pour le frein, puis une nuit claire |
+| 4 | **[Essayer, puis observer](hemy-v2.1/use.fr.md)** | un essai d'une heure sur l'établi, puis une nuit claire |
 
 **Il vous faut aussi,** hors du prix : un trépied solide (pour la Polar Base : une vis 3/8" ou trois M6 sur un cercle de 60 mm), une batterie ou une alimentation 12 V de 11 à 15 V, les outils, votre télescope ; pour la photo, une caméra de guidage et un ordinateur.
 
@@ -55,7 +55,7 @@ Vous n'avez jamais rien construit de ce genre ? Lisez le [guide](hemy-v2.1/build
 
 > [!WARNING]
 > <!-- same: payload -->
-> **Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'essai du frein. Valeur calculée.
+> **Poids : 15 kg au plus à 48° de latitude,** télescope, caméra et accessoires compris, avec leur centre de gravité à 15 cm au plus de la platine. C'est moins s'il est plus loin, ou si vous êtes plus près de l'équateur. Valeur calculée.
 >
 > <!-- same: dec -->
 > **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de la mise sous tension jusqu'au début du suivi, et quand vous coupez le courant.

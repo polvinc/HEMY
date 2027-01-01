@@ -54,7 +54,7 @@ The flange joins the RA axis, the one that follows the sky, to the plate on your
 - <!-- same: supply-kits -->
   **With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply: 19 V would go into your camera.
 - **The fuse on the supply cable stays compulsory,** less than 20 cm from the + of the battery. The fuse of the mount does not protect the cable.
-- **Payload: the kit does not change it.** 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, until your own mount has passed the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope).
+- **Payload: the kit does not change it.** 15 kg at most at 48° of latitude, telescope, camera and accessories together: [the table](../../hemy-v2.0/order/README.md#how-much-it-can-carry).
 - **Never more than 10.5 A in all.** The fuse board may then be 45 °C hotter than the air around it (rough estimate): the one-hour test tells you.
 - **Never lift the mount by the fuse box.**
 - **Knobs of the saddle: under 28 mm.** Larger ones could touch the kit.

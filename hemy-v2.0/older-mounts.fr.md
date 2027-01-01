@@ -42,7 +42,7 @@ Retirez la plaque latérale A, puis coupez le collier des câbles des moteurs, s
 
 Deux choses peuvent rester : une M3x6 sur le Teensy qui ne bouge pas, et un frein tourné comme sur les photos de l'étape 3.
 
-Après tout travail sur le frein ou sur la courroie AD, refaites l'[essai du frein](assembly.fr.md#etape-18) : c'est cette courroie qui porte le frein.
+Après tout travail sur le frein ou sur la courroie AD, qui le porte : sans télescope, courant coupé, tournez la sortie AD à la main. Elle doit résister fermement.
 
 ## 4. Firmware
 

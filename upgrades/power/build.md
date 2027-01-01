@@ -144,4 +144,4 @@ Parts towards you, fuse holders at the bottom.
 
 - [ ] **One hour** at 7.5 A on the new saddle, 2.4 A on the v2.0 one. Unplug and measure at once: **80 °C at most on the holder of F3, 60 °C on the fuse board.** Hotter: use less current.
 - [ ] The saddle, knobs open by 8 mm, passes everywhere.
-- [ ] [Brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) passed. Then the telescope, held by hand, slowly to each limit: 30 mm free between camera and tripod.
+- [ ] Power off, RA resists firmly by hand. Then the telescope, held by hand, slowly to each limit: 30 mm free between camera and tripod.

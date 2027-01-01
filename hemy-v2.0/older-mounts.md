@@ -42,7 +42,7 @@ Take off lateral plate A, then cut the tie of the motor cables, if there is one.
 
 Two things can stay: an M3x6 on the Teensy that does not move, and a brake turned as in the photos of step 3.
 
-After any work on the brake or on the RA belt, do the [brake test](assembly.md#step-18-test-the-brake-without-a-telescope) again: this belt carries the brake.
+After any work on the brake or on the RA belt, which carries it: no telescope, power off, turn the RA output by hand. It must resist firmly.
 
 ## 4. Firmware
 

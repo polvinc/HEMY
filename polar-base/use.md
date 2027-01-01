@@ -40,7 +40,7 @@ Never skip step 4: with the motors, the mount stands 41 mm higher.
 | **91,** 100 mm long | 46.4 to 60.5° |
 | **111,** 120 mm long, with its stop of three nuts | 30.5 to 47.8° |
 
-**Weight at most:** 10.7 kg from 48° of latitude, 9.8 kg at 43°, 8.7 kg at 35°, 8.2 kg at 30°, until the brake test. Centre of gravity 20 cm at most from the saddle, measured as in the [brake test of your mount](../hemy-v2.1/use.md#the-brake-test).
+**Weight at most:** 15 kg from 48° of latitude, 14.9 kg at 43°, 13.3 kg at 35°, 12.5 kg at 30°, with the centre of gravity 15 cm at most from the saddle. Other distances: [the table of the mount](../hemy-v2.1/use.md#how-much-it-can-carry).
 
 ## By hand
 

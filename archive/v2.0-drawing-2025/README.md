@@ -6,7 +6,7 @@ What is wrong on it today:
 
 | On the drawing | Today |
 |---|---|
-| Weight capacity 15 kg | 15 kg is only the design target. Limit: [how much it can carry](../../hemy-v2.0/order/README.md#how-much-it-can-carry) |
+| Weight capacity 15 kg | True at 48° of latitude, with the centre of gravity close to the saddle. Less elsewhere: [how much it can carry](../../hemy-v2.0/order/README.md#how-much-it-can-carry) |
 | Mount weight 5 kg | 3.99 kg without its base (calculated) |
 | Slew speed 5°/s | 2°/s |
 | Periodic error, one wave in 440 s | 430.8 s (calculated) |

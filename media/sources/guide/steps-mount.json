@@ -830,8 +830,8 @@
     "fr": "**Tension de la courroie.** Bonne : elle ne pend pas, aucune dent ne saute, et elle n’est pas plus tendue que cela. Elle pend ou saute : desserrez le moteur, écartez-le, resserrez. Elle siffle, ou la poulie tourne dur : trop tendue, revenez un peu en arrière. Aucune valeur n’a encore été mesurée."
    },
    "warn": {
-    "en": "This belt carries the brake. After any work on it, do step 33 again.",
-    "fr": "Cette courroie porte le frein. Après toute intervention dessus, refaites l’étape 33."
+    "en": "This belt carries the brake. After any work on it: no telescope, power off, turn RA by hand. It must resist firmly.",
+    "fr": "Cette courroie porte le frein. Après toute intervention dessus : sans télescope, courant coupé, tournez l’axe AD à la main. Il doit résister fermement."
    }
   },
   {
@@ -3775,52 +3775,6 @@
   },
   {
    "id": 33,
-   "chapter": "G",
-   "title": {
-    "en": "Brake test, before the first telescope",
-    "fr": "Essai du frein, avant le premier télescope"
-   },
-   "group": "mount",
-   "new": [],
-   "from": [
-    0,
-    0,
-    1
-   ],
-   "view": {
-    "az": -125,
-    "el": 18
-   },
-   "do": {
-    "en": [
-     "Mount held firmly, power off, no telescope, no counterweight. Stiff dovetail bar in the saddle. Turn DEC: bar square to the RA axis.",
-     "Luggage scale on the bar, 0.30 m from the middle of the saddle. Stand clear.",
-     "Pull slowly, square to the face of the saddle, up to 87 N (8.9 kg), in both directions.",
-     "RA must not slip."
-    ],
-    "fr": [
-     "Monture bien tenue, sans courant, sans télescope ni contrepoids. Queue d’aronde rigide dans la platine. Tournez DEC : barre d’équerre avec l’axe AD.",
-     "Peson sur la barre, à 0,30 m du milieu de la platine. Restez à l’écart.",
-     "Tirez lentement, d’équerre avec la face de la platine, jusqu’à 87 N (8,9 kg), dans les deux sens.",
-     "AD ne doit pas glisser."
-    ]
-   },
-   "screws": [],
-   "tools": [
-    "luggage scale 10 kg",
-    "stiff dovetail bar"
-   ],
-   "check": {
-    "en": "Holds 67 N (6.8 kg): 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, **their centre of gravity 20 cm at most from the saddle.** Holds 87 N: up to 13 kg at 48°, only if their centre of gravity is 15 cm or less from the saddle. Slips below 67 N: no telescope, look at the hub, the set screws and the belt. Distance and other latitudes: page [Use](use.md#the-brake-test).",
-    "fr": "Tient 67 N (6,8 kg) : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris, **leur centre de gravité à 20 cm au plus de la platine.** Tient 87 N : jusqu’à 13 kg à 48°, seulement si leur centre de gravité est à 15 cm ou moins de la platine. Glisse avant 67 N : pas de télescope, contrôlez le moyeu, les vis sans tête et la courroie. Distance et autres latitudes : page [Utiliser](use.fr.md#lessai-du-frein)."
-   },
-   "warn": {
-    "en": "DEC has no brake: balance the telescope, and hold it when you switch on and off.",
-    "fr": "DEC n’a pas de frein : équilibrez le télescope, et tenez-le quand vous allumez et éteignez."
-   }
-  },
-  {
-   "id": 34,
    "chapter": "G",
    "title": {
     "en": "Option: the counterweight",

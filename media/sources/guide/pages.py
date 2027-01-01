@@ -22,7 +22,6 @@ def steps(which,l):
             chap=s['chapter']; c=next(c for c in d['chapters'] if c['id']==chap); o+=[f"## {chap}. {c[l]}",'']+([c['note'][l],''] if c.get('note') else [])
         i=f"{s['id']:02d}"; o+=[f"### {s['id']}. {s['title'][l]}",'']
         if (os.path.exists(W+dict(mount='hemy-v2.1',base='polar-base')[which]+f'/build/{i}.jpg')): o+=[f"<img src=\"build/{i}.jpg\" width=\"760\" alt=\"{t['step']} {s['id']}{' :' if l=='fr' else ':'} {s['title'][l]}\">",'']
-        if which=='mount' and s['id']==33: o=[x for x in o if 'build/33.jpg' not in x]; o+=[f"<img src=\"pictures/brake-test.svg\" width=\"760\" alt=\"{'Essai du frein, vu de dessus : une barre dans la platine, un peson à 0,30 m' if l=='fr' else 'Brake test seen from above: a bar in the saddle, a luggage scale at 0.30 m'}\">",'']
         rows,order=[],{}
         for n in s['new']:
             k=n.get('item') or K(n['name']); c,e,f=name(n['name'])

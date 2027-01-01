@@ -6,32 +6,24 @@
 > <!-- same: dec -->
 > **The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.
 
-## The brake test
+## How much it can carry
 
-With the power off, a brake holds RA, the axis that follows the sky. This test tells how much your own mount may carry.
-
-<img src="pictures/brake-test.svg" width="760" alt="The brake test seen from above: a bar in the saddle, a luggage scale 0.30 m from its middle">
-
-1. Doors closed, mount fixed to a bench, power off. No telescope, no counterweight.
-2. Clamp in the saddle a stiff dovetail bar, like the one under a telescope, that reaches more than 30 cm from the middle on one side. Turn DEC until the bar is at a right angle to the RA axis.
-3. Hook a luggage scale on the bar, **0.30 m** from the middle of the saddle.
-4. Stand clear. Pull slowly, square to the bar, to turn RA: up to **87 N, 8.9 kg on the scale** (26 N·m). Then the other way.
-
-| RA | What you may do |
-|---|---|
-| holds at 87 N in both directions | passed: the lines "passed" below |
-| slips between 67 and 87 N | the line "before the test" |
-| slips below 67 N (6.8 kg) | **no telescope.** Check the brake, its set screws, the pulleys and the RA belt |
+<!-- same: payload -->
+**Weight: 15 kg at most at 48° of latitude,** telescope, camera and accessories together, with their centre of gravity 15 cm at most from the saddle. Less if it is further out, or if you live nearer the equator. Calculated.
 
 Distance = from the saddle to the point where the tube balances, with its camera, **plus 1 cm.**
 
 | Largest weight, by latitude | 48° | 43° | 35° | 30° | 0° |
 |---|---|---|---|---|---|
-| **Before the test,** distance 20 cm at most | 10.7 kg | 9.8 kg | 8.7 kg | 8.2 kg | 7.0 kg |
-| **Passed,** 15 cm at most | 13 kg | 11.8 kg | 10.5 kg | 9.9 kg | 8.6 kg |
-| **Passed,** 12 cm at most | 13 kg | 13 kg | 12.1 kg | 11.5 kg | 9.9 kg |
+| Distance **12 cm** at most | 15 kg | 15 kg | 15 kg | 14.4 kg | 12.4 kg |
+| Distance **15 cm** at most | 15 kg | 14.9 kg | 13.3 kg | 12.5 kg | 10.8 kg |
+| Distance **20 cm** at most | 13.4 kg | 12.2 kg | 10.9 kg | 10.3 kg | 8.8 kg |
 
-From 15 to 20 cm: the first line, always. Beyond 20 cm: do not mount it. Between two columns: the smaller weight. Beyond 48°: that of 48°. Test again after any work on the brake or the RA belt.
+Never more than 15 kg. Beyond 20 cm: do not mount it. Between two lines or two columns: the smaller weight. Beyond 48°: that of 48°.
+
+With the power off, a brake holds RA, the axis that follows the sky. On the v2.0 of the author, which has the same one, it held [59 N·m](../hemy-v2.0/order/README.md#what-was-measured) without slipping. The table is for 25 N·m: the motors give 26 N·m at 11 V (calculated, never measured).
+
+**After any work on the brake or the RA belt:** no telescope, power off, turn RA by hand. It must resist firmly.
 
 ## The one-hour test
 
@@ -46,13 +38,14 @@ The closed case keeps its heat: how much current may the saddle give? **Until th
 
 ## The counterweight, for heavy tubes
 
-It halves the work of the RA motor and brake. It changes neither the weight allowed nor DEC. **Bar of 20 mm, weight of 5 kg at most.**
+It halves the work of the RA motor and brake, a little less where the table says 180 mm. It changes neither the weight allowed nor DEC. **Bar of 20 mm, weight of 5 kg at most.**
 
 | Middle of a 5 kg weight, from its support | distance 12 cm | 15 cm | 20 cm |
 |---|---|---|---|
 | Telescope of 9 kg | 75 mm | 100 mm | 145 mm |
 | 10.7 kg | 105 mm | 140 mm | 180 mm |
-| 13 kg, if the first table allows it | 155 mm | 180 mm | never |
+| 13 kg, if the first table allows it | 155 mm | 180 mm | 180 mm |
+| 15 kg, if the first table allows it | 180 mm | 180 mm | never |
 
 - **Never beyond 180 mm.** Telescope below 8 kg: a weight of 2 to 3 kg, or none.
 - **Always a collar on each side of the weight.** At the start the bar slopes down.

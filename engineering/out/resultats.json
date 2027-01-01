@@ -33,10 +33,12 @@
   "j_wave": 7.9e-06,
   "eta_harmonic": 0.65,
   "eta_belt": 0.95,
-  "backdrive": 2.8,
+  "backdrive": 4.6,
   "backdrive_high": 29.0,
   "brake_torque": 0.06,
   "brake_alt_torque": 0.32,
+  "ra_hold_measured": 58.9,
+  "ra_limit": 25.0,
   "ra_to_saddle": 0.0785,
   "bearing_to_dec": 0.055,
   "mount_moment": 0.0707,
@@ -160,12 +162,13 @@
  },
  "brake_Nm": {
   "SWB-003": 26.25,
-  "SWB-004": 140.0
+  "SWB-004": 140.0,
+  "mesuré, sans glisser": 58.9
  },
  "boot": {
   "Lunette 80 mm + caméra": {
-   "0.3 s, réducteur 2.8 N.m": {
-    "friction_Nm": 7.0,
+   "0.3 s, réducteur 4.6 N.m": {
+    "friction_Nm": 8.8,
     "gravity_Nm": 6.5,
     "deg_when_brake_closes": 0.0,
     "final_deg": 0.0
@@ -176,8 +179,8 @@
     "deg_when_brake_closes": 0.0,
     "final_deg": 0.0
    },
-   "0.5 s, réducteur 2.8 N.m": {
-    "friction_Nm": 7.0,
+   "0.5 s, réducteur 4.6 N.m": {
+    "friction_Nm": 8.8,
     "gravity_Nm": 6.5,
     "deg_when_brake_closes": 0.0,
     "final_deg": 0.0
@@ -190,11 +193,11 @@
    }
   },
   "Newton 150/750": {
-   "0.3 s, réducteur 2.8 N.m": {
-    "friction_Nm": 7.0,
+   "0.3 s, réducteur 4.6 N.m": {
+    "friction_Nm": 8.8,
     "gravity_Nm": 12.2,
-    "deg_when_brake_closes": 9.0,
-    "final_deg": 11.2
+    "deg_when_brake_closes": 5.9,
+    "final_deg": 6.8
    },
    "0.3 s, réducteur 29 N.m": {
     "friction_Nm": 33.2,
@@ -202,11 +205,11 @@
     "deg_when_brake_closes": 0.0,
     "final_deg": 0.0
    },
-   "0.5 s, réducteur 2.8 N.m": {
-    "friction_Nm": 7.0,
+   "0.5 s, réducteur 4.6 N.m": {
+    "friction_Nm": 8.8,
     "gravity_Nm": 12.2,
-    "deg_when_brake_closes": 24.7,
-    "final_deg": 30.0
+    "deg_when_brake_closes": 16.2,
+    "final_deg": 18.4
    },
    "0.5 s, réducteur 29 N.m": {
     "friction_Nm": 33.2,
@@ -216,11 +219,11 @@
    }
   },
   "Schmidt-Cassegrain 11\"": {
-   "0.3 s, réducteur 2.8 N.m": {
-    "friction_Nm": 7.0,
+   "0.3 s, réducteur 4.6 N.m": {
+    "friction_Nm": 8.8,
     "gravity_Nm": 25.9,
-    "deg_when_brake_closes": 21.4,
-    "final_deg": 52.1
+    "deg_when_brake_closes": 19.4,
+    "final_deg": 43.8
    },
    "0.3 s, réducteur 29 N.m": {
     "friction_Nm": 33.2,
@@ -228,11 +231,11 @@
     "deg_when_brake_closes": 0.0,
     "final_deg": 0.0
    },
-   "0.5 s, réducteur 2.8 N.m": {
-    "friction_Nm": 7.0,
+   "0.5 s, réducteur 4.6 N.m": {
+    "friction_Nm": 8.8,
     "gravity_Nm": 25.9,
-    "deg_when_brake_closes": 57.0,
-    "final_deg": 89.6
+    "deg_when_brake_closes": 51.8,
+    "final_deg": 80.5
    },
    "0.5 s, réducteur 29 N.m": {
     "friction_Nm": 33.2,

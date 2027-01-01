@@ -46,7 +46,7 @@ HEMY v2.1 and the Polar Base, 31 December 2026. **Calculated and checked in 3D, 
 
 ## Calculations
 
-**Flange.** 1.8 N·m on an M3 gives about 3000 N (friction 0.2). Twelve screws at 27 mm from the axis, friction 0.15 between the faces: the joint slips at 146 N·m. The RA axis is limited to 20 N·m. A mount that carries 15 kg at 250 mm pulls 228 N on the most loaded screw, 13 times less than its tension: the faces never part, so the shorter screw does not make the axis softer. Pressure under a head: 3000 N on 14.7 mm², 205 MPa, less than the 275 MPa where 6061-T6 yields.
+**Flange.** 1.8 N·m on an M3 gives about 3000 N (friction 0.2). Twelve screws at 27 mm from the axis, friction 0.15 between the faces: the joint slips at 146 N·m. The RA axis is limited to 25 N·m. A mount that carries 15 kg at 250 mm pulls 228 N on the most loaded screw, 13 times less than its tension: the faces never part, so the shorter screw does not make the axis softer. Pressure under a head: 3000 N on 14.7 mm², 205 MPa, less than the 275 MPa where 6061-T6 yields.
 
 **Handle.** A bar of 8 mm, 96 mm between its screws. Mount of 6 kg lifted with a jerk of 3 g: 177 N in the middle, 84 MPa in the bar if its ends could turn, less in reality. Stainless steel 304 yields at about 205 MPa. **It carries the mount, never the telescope.**
 

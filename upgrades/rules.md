@@ -27,7 +27,7 @@ Read this page before you open the mount.
 3. Take photos of the wires. Mark the + of the plug on `IN1`, the 12 V input of the main board.
 4. **Never remove the 4 recessed screws in the output ring of a reducer:** they hold it closed. No M3 longer than 30 mm in this ring.
 5. Close with the [right torques](../hemy-v2.0/assembly.md#the-28-screws-of-the-frame). Top plate: 0.7 N·m, not 1.0.
-6. RA belt touched? Do the [brake test](../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) again.
+6. RA belt touched? It carries the brake. No telescope, power off: RA must resist firmly by hand.
 
 <!-- same: dec -->
 **The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.

@@ -2,7 +2,7 @@
 
 # Build HEMY v2.1
 
-34 short steps, each with its picture. Take your time: count a few evenings, and two nights of waiting.
+33 short steps, each with its picture. Take your time: count a few evenings, and two nights of waiting.
 
 **How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. An arrow shows where a part goes. A number is a line of the table under the picture.
 
@@ -41,9 +41,9 @@
 
 ## Your mount is closed
 
-1. Do the [brake test](use.md#the-brake-test): step 33 shows the bar and the scale. **No telescope before it.**
-2. Then the [one-hour test](use.md#the-one-hour-test) of the electronics.
-3. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 18 and 19.
+1. Do the [one-hour test](use.md#the-one-hour-test) of the electronics.
+2. You have the [Polar Base](../polar-base/build.md)? The mount goes on it at its steps 18 and 19.
+3. Read [how much it can carry](use.md#how-much-it-can-carry). **DEC has no brake:** balance the telescope, and hold it when you switch on and off.
 4. [Your first night](use.md#every-night).
 
 **Show us your mount** on [Discord](https://discord.gg/SYYkTSaXZt): a photo, a weight, a torque that was wrong. The next builder will thank you.

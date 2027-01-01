@@ -52,7 +52,7 @@ You keep your two clamps, their springs and their knobs.
 
 - <!-- same: supply-kits -->
   **With the Power or the Saddle kit: 11 to 15 V only.** The sockets of the saddle give the voltage of your supply: 19 V would go into your camera.
-- **Payload: the kit does not change it.** 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, until your own mount has passed the [brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope).
+- **Payload: the kit does not change it.** 15 kg at most at 48° of latitude, telescope, camera and accessories together: [the table](../../hemy-v2.0/order/README.md#how-much-it-can-carry).
 - **Tighten the knobs by hand only,** never with a tool.
 - **Measure your bar first.** If a Vixen bar is thinner than 15 mm, keep the tube rings more than 60 mm away from the centre of the saddle.
 - **USB: one computer at a time,** on the saddle or on the main board. An optional [link board](link-board.md) makes both sockets easier to share.

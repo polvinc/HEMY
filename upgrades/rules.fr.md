@@ -26,7 +26,7 @@
 3. Photographiez les fils. Repérez le + de la fiche sur `IN1`, l'entrée 12 V de la carte principale.
 4. **Ne retirez jamais les 4 vis noyées de la couronne de sortie d'un réducteur :** elles le tiennent fermé. Pas de M3 de plus de 30 mm dans cette couronne.
 5. Refermez aux [bons couples](../hemy-v2.0/assembly.fr.md#vis-du-chassis). Plaque supérieure : 0,7 N·m, pas 1,0.
-6. Courroie AD touchée ? Refaites l'[essai du frein](../hemy-v2.0/assembly.fr.md#etape-18).
+6. Courroie AD touchée ? Elle porte le frein. Sans télescope, courant coupé : l'axe AD doit résister fermement à la main.
 
 **L'axe DEC n'a pas de frein.** Équilibrez le tube. Tenez-le de l'allumage jusqu'à ce que la monture suive, et au moment d'éteindre.
 

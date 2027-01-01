@@ -2,13 +2,13 @@
 
 What nobody has measured or confirmed yet. **Your build can answer some of these questions.** Send your result, with a photo if you can, to the [Discussions](https://github.com/polvinc/HEMY/discussions) or to [Discord](https://discord.gg/SYYkTSaXZt).
 
-The mount has been built. But nobody wrote down which version of each file was used, and no measurement of v2.0 has been published. "Calculated" means: from the 3D files, the schematics and the firmware.
+The mount has been built. But nobody wrote down which version of each file was used, and few measurements of v2.0 have been published. "Calculated" means: from the 3D files, the schematics and the firmware.
 
 ## To measure on a mount
 
 | What | Known today | How you can help |
 |---|---|---|
-| **Holding torque of the RA brake** | 26 N·m at best, calculated. The author tested the brake in another way than step 18, and it works. This mount has carried about 11 kg. No force is published, so the [weight limit](order/README.md#how-much-it-can-carry) stays | Do [step 18](assembly.md#step-18-test-the-brake-without-a-telescope) and send the force at which RA slips |
+| **Torque of the motors** | 29 N·m at 12 V, 26 N·m at 11 V, at 2° per second with 30 % in reserve, calculated. It now sets the [weight limit](order/README.md#how-much-it-can-carry) | Do the [stall test](../upgrades/quiet/README.md#stall-test) and send the weight, its distance from the RA axis and the voltage |
 | **Ratio of the reducers, 100 or 101** | The firmware expects 100. The notes of the author call 101 "very probable" | Count the turns in [step 5](assembly.md#step-5-check-the-dec-reducer) |
 | **Periodic error** | About ±10 arcsec, figure of the author | Send a guiding log of 30 minutes, without corrections |
 | **Guiding** | Under 1 arcsec with 13 kg, reported on v1 only | Send a guiding log, with the weight of your telescope |

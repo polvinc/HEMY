@@ -61,16 +61,16 @@ After a change: the same at 30.5, 40, 48 and 60.5° and at both ends of the azim
 
 ### Loads
 
-Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: wind of 55 to 65 km/h on a refractor of 100 to 130 mm. Calculated with the saddle of v2.0. Same loads under v2.1, whose weight table already adds 1 cm to the distance; the counterweight lowers them.
+Worst of five telescopes, 6 to 15 kg, in all positions, up to the largest weight of each latitude, with a gust of 7 N·m: wind of 55 to 65 km/h on a refractor of 100 to 130 mm. Calculated with the saddle of v2.0. Same loads under v2.1, whose weight table already adds 1 cm to the distance; the counterweight lowers them.
 
 | | 30° | 48° | 60° | Limit |
 |---|---|---|---|---|
-| Pull in the threaded rod, N | 311 | 266 | 223 | springs: 503 |
-| Push in the threaded rod, N | 138 | 297 | 371 | |
-| Altitude wheel, N·m | 0.50 to 0.61 | 0.58 to 0.71 | 0.63 to 0.76 | |
-| Altitude motor at 1.2 A: reserve | 1.5 to 1.8 | 1.3 to 1.5 | 1.2 to 1.4 | 1.0: it stalls |
+| Pull in the threaded rod, N | 354 | 300 | 254 | springs: 503 |
+| Push in the threaded rod, N | 156 | 352 | 443 | |
+| Altitude wheel, N·m | 0.51 to 0.62 | 0.62 to 0.74 | 0.67 to 0.80 | |
+| Altitude motor at 1.2 A: reserve | 1.4 to 1.8 | 1.2 to 1.5 | 1.1 to 1.4 | 1.0: it stalls |
 
-- **Altitude motor and grease:** at 30 N on the cord of the [checks](../build.md#checks-before-the-telescope), a reserve of about 1.1 remains at 48° and 1.04 at 60°, with a gust; 1.35 A gives 12 % more (calculated). Measure it on the first base.
+- **Altitude motor and grease:** at 30 N on the cord of the [checks](../build.md#checks-before-the-telescope), the heaviest telescope and a gust leave a reserve of 1.04 at 48° and 0.96 at 60°: above 50°, set 1.35 A, which gives 1.08 at 60° (calculated). A motor that stalls here only loses its steps: the thread holds the telescope. Measure it on the first base.
 - **Azimuth wheel:** 0.37 to 0.63 N·m, by the friction of the PTFE sheet, with 0.1 for the counter nut. Motor at 1.0 A: reserve 2.0 to 1.2. More than 30 N on a cord round the wheel: look for the reason.
 - **By hand on the crowns, motors in place without current:** 22 to 34 N in altitude without wind, depending on the grease (calculated), 34 at most in azimuth: the push of one finger. One push moves the altitude by about 0.15°, the azimuth by 0.25°.
 - **Gust without any friction in the sheet:** 161 N in the azimuth screw. Its springs hold 667.
@@ -87,13 +87,13 @@ Worst of four telescopes, 6 to 13 kg, in all positions, with a gust of 7 N·m: w
 | To the side, flange of v2.0, six screws | 28 300 | 31 300 | 33 100 |
 | Azimuth, lost when the wheel turns back, arcmin | 7 | 11 | 15 |
 | The same without the counter nut | 11 | 15 | 20 |
-| Aim, 10.7 kg at 20 cm on one side, six screws, arcmin | 2.3 | 2.5 | 2.7 |
+| Aim, 13.4 kg at 20 cm on one side, six screws, arcmin | 2.9 | 3.1 | 3.4 |
 
 **The counter nut of the azimuth.** Two springs, one inside the other, push it away from the barrel nut with 60 to 150 N, set by hand. They are stiff on purpose, 8 N for 1 µm: the friction of the plate, 265 to 550 N in the screw, is larger than their force, so they give way a little when the wheel turns back. That costs 1.5 to 4 arcmin, against 4 to 11 for the free thread. More force would take that away too, but the motor would stall: 600 N ask for 1.2 N·m at the wheel. The rest, 4 to 10 arcmin, is the metal that bends. The clip needs its third set screw: without it, the nut could turn by 2 to 4° in its pocket, 100 to 200 N more one way than the other.
 
 **On its four columns, with the motors** (`riser_study.py`, 48°): 1 N·m moves the aim by 6.3″ in altitude and 4.9″ to the side, against 5.8″ and 4.0″ on the tripod itself. A simplified study: the columns are glued to the plates.
 
-**Finite elements,** run again on 29 December 2026 with today's plates (`fe_study.py`, 48°). In use, telescope of 10.7 kg at 20 cm and gust: 106 MPa at most, in PL-B02. With 70 N·m, almost twice the largest moment in use: 228 MPa at one point of PL-B01. Limit of the alloy: 240. In this study PL-B01 lies on the tripod head. On the four columns, 70 N·m give at most 112 MPa in a column and 31 in the riser plate (`riser_study.py`).
+**Finite elements,** run again on 29 December 2026 with today's plates (`fe_study.py`, 48°). In use, telescope of 10.7 kg at 20 cm and gust: 106 MPa at most, in PL-B02; about 127 with the 13.4 kg allowed since January 2027 (in proportion to the moment, not run again). With 70 N·m, 1.4 times the largest moment in use: 228 MPa at one point of PL-B01. Limit of the alloy: 240. In this study PL-B01 lies on the tripod head. On the four columns, 70 N·m give at most 112 MPa in a column and 31 in the riser plate (`riser_study.py`).
 
 ## What we assume
 

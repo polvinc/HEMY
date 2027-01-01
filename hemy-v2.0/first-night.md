@@ -37,16 +37,14 @@ Do it twice, **without a telescope**:
 
 **Watch the cables.** Never set the two meridian limits above **60 minutes** (15°). With 60 minutes, RA stops about 105° from home. Without these limits, it could turn by 270° on one side and pull the cables. How to read and change them: [limits](../firmware/settings.md#limits).
 
-**The RA brake can open for a moment when you switch on.** The calculation gives about 1.5 s: 0.3 to 0.5 s without motor power, then about 1 s while the motor driver calibrates. With a telescope, always switch on in the home position and hold the tube.
+**The RA brake can open for a moment when you switch on.** The calculation gives about 1.5 s: 0.3 to 0.5 s without motor power, then about 1 s while the motor driver calibrates. Without motor power, only friction holds RA: about 9 N·m, measured on DEC, which has the same reducer and motor. A level telescope of more than about 5 kg can then turn. With a telescope, always switch on in the home position and hold the tube.
 
-## Brake test
-
-Do [step 18](assembly.md#step-18-test-the-brake-without-a-telescope) of the assembly guide before you fit a telescope.
+## The weight allowed
 
 <!-- same: payload -->
-**Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
+**Weight: 15 kg at most at 48° of latitude,** telescope, camera and accessories together, with their centre of gravity 15 cm at most from the saddle. Less if it is further out, or if you live nearer the equator. Calculated.
 
-Nearer the equator it is less. After a passed test, a telescope whose centre of gravity is close to the saddle may be heavier, up to 13 kg: see [the table](order/README.md#how-much-it-can-carry).
+Other distances and latitudes: [the table](order/README.md#how-much-it-can-carry).
 
 ## First night
 
@@ -62,7 +60,7 @@ Nearer the equator it is less. After a passed test, a telescope whose centre of 
 
 ### Before every session: balance the tube in DEC
 
-After power-up, both motors stay off until you start tracking or launch a goto. Until then, only friction holds the tube in DEC.
+After power-up, both motors stay off until you start tracking or launch a goto. Until then, only friction holds the tube in DEC. On the v2.0 of the author, DEC begins to turn at about 9 N·m: that is a telescope of 11 kg, 8 cm off balance.
 
 1. **Before you fit the telescope,** look at two things:
    - the saddle must be above the mount. If not, bring RA there with the motors: point 6 of the [first power-up](#first-power-up);
@@ -95,7 +93,7 @@ Hold the tube at once, and until tracking runs again. The mount starts from the 
 2. [Check the 28 screws](assembly.md#check-the-28-screws) of the frame.
 3. Take off only the bottom plate and [check the cables](assembly.md#check-the-cables).
 
-Repeat the [brake test](assembly.md#step-18-test-the-brake-without-a-telescope) each time the brake has been opened, and after any work on the RA belt.
+**After any work on the brake or on the RA belt:** no telescope, power off, turn the RA output by hand. It must resist firmly.
 
 ## Something is wrong
 

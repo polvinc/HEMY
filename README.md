@@ -45,7 +45,7 @@ Before a night of photos, the mount must point exactly at the celestial pole. By
 | 1 | **[Buy](hemy-v2.1/buy.md)** | five shops and one DIY shop. About 1200 EUR for the mount, about 420 EUR more for the Polar Base with its motors, before shipping and tax (December 2026). Less for two or five at once. One list for each shop; the files for the metal, the prints and the boards are ready to send |
 | 2 | **[Build](hemy-v2.1/build.md)** | hex keys, a soldering iron, a multimeter. One 3D picture for each step |
 | 3 | **[Load the program](firmware/README.md)** | a computer, a USB cable, and a small adapter for the Wi-Fi module, to program **before** you fit it |
-| 4 | **[Test, then observe](hemy-v2.1/use.md)** | a luggage scale for the brake, then a clear night |
+| 4 | **[Test, then observe](hemy-v2.1/use.md)** | a one-hour test on the bench, then a clear night |
 
 **You also need,** not in the price: a sturdy tripod (for the Polar Base: a 3/8" screw or three M6 on a circle of 60 mm), a 12 V battery or supply of 11 to 15 V, the tools, your telescope; for photos, a guide camera and a computer.
 
@@ -53,7 +53,7 @@ Never built anything like this? Read the [guide](hemy-v2.1/build.md) once before
 
 > [!WARNING]
 > <!-- same: payload -->
-> **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
+> **Weight: 15 kg at most at 48° of latitude,** telescope, camera and accessories together, with their centre of gravity 15 cm at most from the saddle. Less if it is further out, or if you live nearer the equator. Calculated.
 >
 > <!-- same: dec -->
 > **The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.

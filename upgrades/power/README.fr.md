@@ -53,7 +53,7 @@ La bride relie AD (RA en anglais, le nom gravé et imprimé), l'axe qui suit le 
 
 - **Avec le kit Alimentation ou le kit Platine : 11 à 15 V seulement.** Les prises de la platine donnent la tension de votre alimentation : 19 V iraient droit dans votre caméra.
 - **Le fusible du câble d'alimentation reste obligatoire,** à moins de 20 cm du + de la batterie. Celui de la monture ne protège pas le câble.
-- **Charge : le kit n'y change rien.** 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris, tant que votre propre monture n'a pas réussi l'[essai du frein](../../hemy-v2.0/assembly.fr.md#etape-18).
+- **Charge : le kit n'y change rien.** 15 kg au plus à 48° de latitude, télescope, caméra et accessoires compris : [le tableau](../../hemy-v2.0/order/README.md#how-much-it-can-carry), en anglais.
 - **Jamais plus de 10,5 A en tout.** La carte à fusibles peut alors être 45 °C plus chaude que l'air qui l'entoure (estimation grossière) : l'essai d'une heure vous le dira.
 - **Ne soulevez jamais la monture par le boîtier du fusible.**
 - **Molettes de la platine : moins de 28 mm.** Plus grandes, elles pourraient toucher le kit.

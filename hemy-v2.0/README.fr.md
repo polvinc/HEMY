@@ -12,10 +12,10 @@ Tout ce qui la concerne est dans ce dossier. Lisez d'abord les [règles de sécu
 
 1. [Comprendre comment elle fonctionne](how-it-works.fr.md), en images
 2. [Commander les pièces](order/README.md), une page par fournisseur (en anglais)
-3. [Assembler](assembly.fr.md), 18 étapes avec photos
+3. [Assembler](assembly.fr.md), 17 étapes avec photos
 4. [Câbler](wiring.md) (en anglais)
 5. [Flasher le firmware](../firmware/README.fr.md)
-6. [Essayer le frein, puis passer votre première nuit](first-night.md) (en anglais ; l'[essai du frein](assembly.fr.md#etape-18) est aussi dans le guide en français)
+6. [Passer votre première nuit](first-night.md) (en anglais)
 
 Les étapes 4 et 5 se font pendant l'étape 3.
 

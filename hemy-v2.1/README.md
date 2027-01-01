@@ -58,12 +58,12 @@ The reducers bend more than the frame. This movement is slow and guiding correct
 
 > [!WARNING]
 > <!-- same: payload -->
-> **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
+> **Weight: 15 kg at most at 48° of latitude,** telescope, camera and accessories together, with their centre of gravity 15 cm at most from the saddle. Less if it is further out, or if you live nearer the equator. Calculated.
 >
 > <!-- same: dec -->
 > **The DEC axis has no brake.** Balance the tube. Hold it from switch-on until the mount tracks, and when you switch off.
 
-After a passed [brake test](use.md#the-brake-test), up to 13 kg at 48° if the centre of gravity of the telescope is close to the saddle. Nearer to the equator, less, before and after the test: 8.2 kg at 30° before it.
+Other distances and latitudes: [the table](use.md#how-much-it-can-carry). On the v2.0 of the author, with the same reducers, motors and brake, RA held [59 N·m](../hemy-v2.0/order/README.md#what-was-measured) without slipping.
 
 ## One cable
 

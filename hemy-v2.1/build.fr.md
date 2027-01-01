@@ -2,7 +2,7 @@
 
 # Construire la HEMY v2.1
 
-34 étapes courtes, chacune avec son image. Prenez votre temps : comptez quelques soirées, et deux nuits d'attente.
+33 étapes courtes, chacune avec son image. Prenez votre temps : comptez quelques soirées, et deux nuits d'attente.
 
 **Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Une flèche montre où va la pièce. Un numéro renvoie à une ligne du tableau sous l'image.
 
@@ -209,7 +209,7 @@
 **Tension de la courroie.** Bonne : elle ne pend pas, aucune dent ne saute, et elle n’est pas plus tendue que cela. Elle pend ou saute : desserrez le moteur, écartez-le, resserrez. Elle siffle, ou la poulie tourne dur : trop tendue, revenez un peu en arrière. Aucune valeur n’a encore été mesurée.
 
 > [!WARNING]
-> Cette courroie porte le frein. Après toute intervention dessus, refaites l’étape 33.
+> Cette courroie porte le frein. Après toute intervention dessus : sans télescope, courant coupé, tournez l’axe AD à la main. Il doit résister fermement.
 
 ## B. L’axe DEC
 
@@ -850,26 +850,9 @@ Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfonc
 
 **Vérifiez :** Tournez l’axe DEC à la main, un demi-tour dans un sens, puis dans l’autre. Les molettes ne touchent rien : elles passent à environ 3 mm du boîtier.
 
-### 33. Essai du frein, avant le premier télescope
+### 33. En option : le contrepoids
 
-
-<img src="pictures/brake-test.svg" width="760" alt="Essai du frein, vu de dessus : une barre dans la platine, un peson à 0,30 m">
-
-1. Monture bien tenue, sans courant, sans télescope ni contrepoids. Queue d’aronde rigide dans la platine. Tournez DEC : barre d’équerre avec l’axe AD.
-2. Peson sur la barre, à 0,30 m du milieu de la platine. Restez à l’écart.
-3. Tirez lentement, d’équerre avec la face de la platine, jusqu’à 87 N (8,9 kg), dans les deux sens.
-4. AD ne doit pas glisser.
-
-*Outils : peson 10 kg, queue d’aronde rigide.*
-
-**Vérifiez :** Tient 67 N (6,8 kg) : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°, télescope, caméra et accessoires compris, **leur centre de gravité à 20 cm au plus de la platine.** Tient 87 N : jusqu’à 13 kg à 48°, seulement si leur centre de gravité est à 15 cm ou moins de la platine. Glisse avant 67 N : pas de télescope, contrôlez le moyeu, les vis sans tête et la courroie. Distance et autres latitudes : page [Utiliser](use.fr.md#lessai-du-frein).
-
-> [!WARNING]
-> DEC n’a pas de frein : équilibrez le télescope, et tenez-le quand vous allumez et éteignez.
-
-### 34. En option : le contrepoids
-
-<img src="build/34.jpg" width="760" alt="Étape 34 : En option : le contrepoids">
+<img src="build/33.jpg" width="760" alt="Étape 33 : En option : le contrepoids">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -895,9 +878,9 @@ Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfonc
 
 ## Votre monture est fermée
 
-1. Faites l'[essai du frein](use.fr.md#lessai-du-frein) : l'étape 33 montre la barre et le peson. **Pas de télescope avant.**
-2. Puis l'[essai d'une heure](use.fr.md#lessai-dune-heure) de l'électronique.
-3. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 18 et 19.
+1. Faites l'[essai d'une heure](use.fr.md#lessai-dune-heure) de l'électronique.
+2. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 18 et 19.
+3. Lisez [ce qu'elle peut porter](use.fr.md#ce-quelle-peut-porter). **DEC n'a pas de frein :** équilibrez le télescope, et tenez-le quand vous allumez et éteignez.
 4. [Votre première nuit](use.fr.md#chaque-nuit).
 
 **Montrez-nous votre monture** sur [Discord](https://discord.gg/SYYkTSaXZt) : une photo, une masse, un couple qui n'allait pas. Le prochain constructeur vous dira merci.

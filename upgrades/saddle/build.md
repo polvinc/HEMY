@@ -119,5 +119,5 @@ Nothing connected. +5 V and ground swapped can destroy your computer.
 - [ ] For both USB sockets, set `HEMY_USB_FULL_SPEED` to `ON` and [flash](../../firmware/README.md) through the saddle.
 - [ ] **One-hour test:** 7.5 A on the XT60, from a supply of 11 A (2.4 A without the Power kit). Connectors warm at most. Power kit: [measure its fuses](../power/build.md#before-the-telescope) too. Until then, 5 A in all.
 - [ ] Full turn of DEC, knobs tight, then open by 8 mm: nothing touches.
-- [ ] [Brake test](../../hemy-v2.0/assembly.md#step-18-test-the-brake-without-a-telescope) passed. DEC balanced again.
+- [ ] Power off, RA resists firmly by hand. DEC balanced again.
 - [ ] Telescope held by hand: go slowly to each RA limit and all round DEC. 30 mm must stay free between camera and tripod.

@@ -4,6 +4,15 @@
 
 The big steps only. Every detail is in the [history of Git](https://github.com/polvinc/HEMY/commits/main).
 
+## January 2027
+
+**1 January: first torques measured on a v2.0,** by the author ([figures](hemy-v2.0/order/README.md#what-was-measured)).
+
+- RA, brake closed: 10 kg at 0.60 m from the axis, 59 N·m, without slipping. The calculation gave 26 N·m. DEC, without a brake: it begins to turn at about 9 N·m.
+- **Weight allowed: 15 kg at most at 48° of latitude,** in place of 10.7 kg, with the centre of gravity 15 cm at most from the saddle. The same for v2.0, v2.1 and the Polar Base.
+- The guides no longer ask each builder to pull on the axis with a luggage scale. The v2.0 guide has 17 steps, the v2.1 guide 33.
+- The motors now set the limit. Their torque is calculated, not measured yet.
+
 ## December 2026
 
 ### HEMY v2.1 and the Polar Base
@@ -48,7 +57,6 @@ Tried with a simulated mount. How to [update a mount](firmware/README.md#update-
 
 - **You own a v2.0?** Some parts and steps of its guide were corrected, among them the screws of the saddle: [check your mount](hemy-v2.0/older-mounts.md).
 - One order page for each supplier, pages in English and in French, models in [FreeCAD](freecad/README.md) and [SolidCraft](solidcraft/README.md).
-- Payload corrected: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°, telescope, camera and accessories together, until your own mount has passed the brake test.
 
 ## v2.0, 2025
 

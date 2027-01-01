@@ -65,7 +65,7 @@ Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les
 | Pièces à faire | avec moteurs 9 en aluminium et 8 imprimées, à la main 7 et 4 |
 
 > [!WARNING]
-> **La base porte ce que porte la monture : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas passé l'essai du frein. Plus près de l'équateur, c'est [moins](use.fr.md#première-visée). Centre de gravité à 20 cm au plus de la platine, mesuré comme dans l'[essai du frein de votre monture](../hemy-v2.1/use.fr.md#lessai-du-frein).
+> **La base porte ce que porte la monture : 15 kg au plus à 48° de latitude,** télescope, caméra et accessoires compris, avec leur centre de gravité à 15 cm au plus de la platine. Autres distances et latitudes : [le tableau de la monture](../hemy-v2.1/use.fr.md#ce-quelle-peut-porter). Valeur calculée.
 
 ## Avec quel matériel
 

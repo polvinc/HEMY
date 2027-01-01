@@ -4,7 +4,7 @@
 
 *[Accueil](../README.fr.md) · **Étape 3 sur 6** · Avant : [commander les pièces](order/README.md) · Après : [première nuit](first-night.md) (ces deux pages sont en anglais)*
 
-Ce guide vous mène d'une boîte de pièces à une monture qui fonctionne, en 18 étapes. Il s'adresse à un bricoleur soigneux qui n'en a jamais construit.
+Ce guide vous mène d'une boîte de pièces à une monture qui fonctionne, en 17 étapes. Il s'adresse à un bricoleur soigneux qui n'en a jamais construit.
 
 1. Lisez la partie [Sécurité](#securite), puis posez les [outils](#outils) sur la table.
 2. Suivez les étapes dans l'ordre. Certaines pièces ne sont plus accessibles une fois les suivantes en place.
@@ -23,7 +23,7 @@ AD, DEC, home, platine, bride, réducteur : voir les [dix mots](how-it-works.fr
 | Axe DEC | [5 contrôler le réducteur](#etape-5), [6 cubes d'angle](#etape-6), [7 réducteur DEC](#etape-7), [8 préparer le moteur](#etape-8), [9 monter le moteur et la courroie](#etape-9) |
 | Châssis et platine | [10 assembler les axes](#etape-10), [11 carte de la platine](#etape-11), [12 platine](#etape-12), [13 mâchoires](#etape-13), [14 plaque latérale B](#etape-14) |
 | Électronique et fermeture | [15 électronique](#etape-15), [16 fermer le boîtier](#etape-16), [contrôler les câbles](#controle-cables), [contrôler les 28 vis](#controle-vis), [17 bride et plaque Vixen](#etape-17) |
-| Avant la première nuit | [18 essai du frein](#etape-18), [liste de contrôle finale](#controle-final), [équilibrer en DEC](#equilibrage), [et ensuite](#et-ensuite) |
+| Avant la première nuit | [poids permis](#poids-permis), [liste de contrôle finale](#controle-final), [équilibrer en DEC](#equilibrage), [et ensuite](#et-ensuite) |
 
 <a name="securite"></a>
 
@@ -36,7 +36,7 @@ Un télescope qui tombe peut blesser quelqu'un. Lisez ces points avant de commen
 >
 > **12 V seulement, le plus au centre de la fiche, avec un fusible de 5 A sur le câble.** Jamais plus de 19 V, jamais 24 V. Une alimentation inversée peut détruire l'électronique.
 >
-> **La force du frein AD n'est pas connue.** L'auteur a essayé ce frein et il fonctionne, mais aucune force n'est publiée. Le calcul donne au plus 26 N·m, soit à peu près ce que demande un télescope de 15 kg. Ne dépassez pas le poids indiqué à l'[étape 18](#etape-18).
+> **Courant coupé, c'est le frein qui retient l'axe AD.** Sur la v2.0 de l'auteur, il a tenu 59 N·m sans glisser, plus du double des 25 N·m permis par ce guide. Ne dépassez pas le [poids permis](#poids-permis).
 
 - Coupez l'alimentation avant de toucher un fil, une courroie ou une vis.
 - Ne branchez et ne débranchez jamais un moteur quand la carte est sous tension.
@@ -65,7 +65,6 @@ Un télescope qui tombe peut blesser quelqu'un. Lisez ces points avant de commen
 | T13 | Multimètre | Contrôle de la polarité et des tensions |
 | T14 | Frein-filet moyen (démontable) et feutre peinture | Vis sans tête des poulies et du moyeu du frein ; S06 ; S25. La peinture repère les vis serrées |
 | T15 | Ordinateur et câble USB-C de **données** | Flasher le firmware, étape 15 |
-| T16 | Pèse-bagages (10 kg ou plus) et barre rigide | Essai du frein, étape 18 |
 | T17 | Au moins quatre colliers plastiques fins de 2,5 x 100 mm et quelques-uns de rechange. Une embase adhésive pour collier, de 12 x 12 mm au plus, et une seconde si vous ne montez pas la carte de la platine. Ruban polyimide | Colliers : fils du frein, câble Wi-Fi, câbles des moteurs (étapes 15 et 16). Embase : câble Wi-Fi. Ruban : moteur DEC près de PCB09 (étape 16) |
 | T18 | Cale d'épaisseur de 0,8 mm (ou huit feuilles de papier ordinaire) | Espace entre la courroie AD et les vis du frein, étape 4 |
 | T19 | Tournevis dynamométrique de 0,3 à 1,0 N·m ou plus, avec un embout six pans de 2 mm et un de 2,5 mm. La partie fine de celui de 2,5 mm, 8 mm de diamètre au plus, doit dépasser du manche d'au moins 45 mm | Les [28 vis du châssis](#vis-du-chassis) : S16, S18, S19 |
@@ -93,7 +92,7 @@ Chaque pièce porte une **référence**. C'est la même sur les [pages de comman
 Gardez ces documents ouverts pendant le montage :
 
 - La **vue éclatée,** avec la référence et le nom des pièces principales : page 6 de [How it works (PDF)](how-it-works.pdf), en anglais.
-- Pour voir où vont les vis : le [plan de 2025](../archive/v2.0-drawing-2025/HEMY2-MainDrawing_03.jpeg), aussi en [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf). Cherchez le numéro de la bulle dans sa liste : la référence est à côté. **Ses quantités, ses longueurs de vis et ses chiffres (15 kg, 5°/s) ne sont plus à jour :** suivez ce guide, et la limite de poids de l'[étape 18](#etape-18).
+- Pour voir où vont les vis : le [plan de 2025](../archive/v2.0-drawing-2025/HEMY2-MainDrawing_03.jpeg), aussi en [PDF](../archive/v2.0-drawing-2025/HEMY2-MainDrawing.pdf). Cherchez le numéro de la bulle dans sa liste : la référence est à côté. **Ses quantités, ses longueurs de vis et sa vitesse (5°/s) ne sont plus à jour :** suivez ce guide.
 - Le [modèle 3D Onshape](https://cad.onshape.com/documents/5bb7abe94ccc1dfccd880b05/w/c4dcfbc560d188dfaca97350/e/5198383ed1b9d7f502f35102?renderMode=0&uiState=6808b73883ed3655f234ab55), que vous pouvez tourner et démonter à l'écran.
 
 <a name="avant-de-commencer"></a>
@@ -895,46 +894,22 @@ L'assemblage mécanique est maintenant terminé. Félicitations !
 
 ## Avant la première nuit
 
-<a name="etape-18"></a>
+<a name="poids-permis"></a>
 
-### Étape 18 : Essayer le frein sans télescope
+### Le poids permis
 
-Quand le courant est coupé, c'est le frein AD qui retient le tube en AD. L'auteur a essayé le frein d'une monture, autrement qu'ici, et il fonctionne. Mais aucune force n'est publiée : essayez donc votre propre monture.
+**Poids : 15 kg au plus à 48° de latitude,** télescope, caméra et accessoires compris, avec leur centre de gravité à 15 cm au plus de la platine. C'est moins s'il est plus loin, ou si vous êtes plus près de l'équateur. Valeur calculée.
 
-**Poids : 10,7 kg au plus à 48° de latitude, 9,8 kg à 43°,** télescope, caméra et accessoires compris, tant que votre monture n'a pas réussi l'essai du frein. Calculé.
+**Pour lire [le tableau](order/README.md#how-much-it-can-carry) des poids,** en anglais :
 
-Ces poids sont donnés pour 20 N·m, avec le centre de gravité du tube à 20 cm de la platine. Plus près de l'équateur, ils sont plus faibles : voir [ce que la monture peut porter](order/README.md#how-much-it-can-carry). La charge de 15 kg est un objectif de conception. D'après le calcul, elle est à la limite de ce que permet une alimentation de 12 V.
-
-**Outils :** T16.
-
-**Comment faire l'essai**
-
-1. Fixez solidement la monture à un établi, ou à un trépied que quelqu'un tient : la traction peut la faire basculer. Pas de télescope, courant **coupé**.
-2. Serrez une barre rigide dans la platine, avec les deux molettes.
-3. Tournez l'axe DEC jusqu'à ce que la barre soit perpendiculaire à l'axe AD.
-4. Accrochez un pèse-bagages à la barre, à 0,30 m du milieu de la platine.
-5. Tenez-vous hors de la trajectoire de la barre. Tirez lentement, perpendiculairement à la face de la platine, pour essayer de faire tourner l'axe AD.
-6. Augmentez la traction jusqu'à 87 N, soit environ 8,9 kg affichés sur le pèse-bagages. Cela fait 26 N·m.
-7. L'axe AD ne doit pas glisser. Recommencez dans l'autre sens.
-
-**Ce que signifie le résultat**
-
-| Résultat | Que faire |
-|---|---|
-| L'axe AD tient à 87 N dans les deux sens | Bien : le frein atteint la meilleure valeur du calcul. **Gardez les poids ci-dessus, sauf** si le centre de gravité de votre télescope est à 15 cm ou moins de la platine. Il peut alors être plus lourd : voir [ce tableau](order/README.md#how-much-it-can-carry), en anglais, et la façon de le lire juste en dessous. 13 kg au plus. Il n'y a aucune marge pour 15 kg, qui demandent 26 à 30 N·m selon le tube et la latitude. |
-| L'axe AD glisse entre 67 N et 87 N | Tenez-vous-en aux poids ci-dessus. |
-| L'axe AD glisse en dessous de 67 N | Ne montez pas de télescope. Ouvrez le boîtier et contrôlez le moyeu du frein, sa vis de pression, les vis sans tête des poulies et la courroie. |
-
-**Pour lire [le tableau](order/README.md#how-much-it-can-carry) des poids :**
-
-- Prenez les lignes « After a passed test » (après un essai réussi) et la colonne de votre latitude.
-- Mesurez la distance avec la caméra, le chercheur, les colliers et la barre montés. Partez de la face de la platine où pose la barre, à angle droit, jusqu'au centre de gravité : à peu près l'axe du tube, un peu plus loin avec du matériel au-dessus. **Ajoutez ensuite 1 cm, par sécurité.**
+- Prenez la colonne de votre latitude, et la ligne de la distance entre la platine et le centre de gravité.
+- Mesurez cette distance avec la caméra, le chercheur, les colliers et la barre montés. Partez de la face de la platine où pose la barre, à angle droit, jusqu'au centre de gravité : à peu près l'axe du tube, un peu plus loin avec du matériel au-dessus. **Ajoutez ensuite 1 cm, par sécurité.**
 - Entre deux lignes ou deux colonnes, prenez le poids le plus faible.
-- À plus de 20 cm, ne montez pas ce télescope : le tableau ne le couvre pas.
+- À plus de 20 cm, ne montez pas ce télescope : le tableau ne le couvre pas.
 
-Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0,30. Partagez votre résultat dans les [Discussions](https://github.com/polvinc/HEMY/discussions) : il aidera tous les constructeurs.
+Courant coupé, c'est le frein AD qui retient le tube. Sur la v2.0 de l'auteur, il a tenu 10 kg à 0,60 m de l'axe, soit 59 N·m, sans glisser ([ce qui a été mesuré](order/README.md#what-was-measured), en anglais).
 
-**Refaites l'essai** chaque fois que le frein a été ouvert, et après tout travail sur la courroie AD : c'est elle qui porte le frein.
+**Après tout travail sur le frein ou sur la courroie AD,** qui le porte : sans télescope, courant coupé, tournez la sortie AD à la main. Elle doit résister fermement.
 
 <a name="controle-final"></a>
 
@@ -962,7 +937,6 @@ Pour obtenir le couple de maintien en N·m, multipliez la force en newtons par 0
 
 - [ ] Les deux axes tournent sans à-coups et dans le [bon sens](first-night.md#first-power-up)
 - [ ] Le frein se libère avant que l'axe AD bouge et se ferme quand le courant est coupé
-- [ ] Essai du frein fait, résultat noté : l'axe AD tient au moins 67 N dans les deux sens
 
 **Télescope**
 

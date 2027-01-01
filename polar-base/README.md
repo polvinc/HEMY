@@ -65,7 +65,7 @@ Each motor turns its wheel with a toothed belt. **See the wheels, the belts and 
 | Parts to make | with motors 9 in aluminium and 8 printed, by hand 7 and 4 |
 
 > [!WARNING]
-> **The base carries what the mount carries: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Nearer to the equator it is [less](use.md#first-aim). Centre of gravity 20 cm at most from the saddle, measured as in the [brake test of your mount](../hemy-v2.1/use.md#the-brake-test).
+> **The base carries what the mount carries: 15 kg at most at 48° of latitude,** telescope, camera and accessories together, with their centre of gravity 15 cm at most from the saddle. Other distances and latitudes: [the table of the mount](../hemy-v2.1/use.md#how-much-it-can-carry). Calculated.
 
 ## What it fits
 

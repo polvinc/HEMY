@@ -33,7 +33,7 @@ RA is the axis that follows the sky, DEC the one that chooses the target. A goto
 
 > [!WARNING]
 > <!-- same: payload -->
-> **Weight: 10.7 kg at most at 48° of latitude, 9.8 kg at 43°,** telescope, camera and accessories together, until your own mount has passed the brake test. Calculated.
+> **Weight: 15 kg at most at 48° of latitude,** telescope, camera and accessories together, with their centre of gravity 15 cm at most from the saddle. Less if it is further out, or if you live nearer the equator. Calculated.
 >
 > No upgrade raises this limit.
 

@@ -105,7 +105,7 @@ def inside():
     print('  exploded view, price of the labels:',round(numbered(p,'v2-exploded',f,[(WHERE.get(n,'/'+n+' '),n,t,TONE(n)) for n,t in V2],MARGIN,W-MARGIN-43,34,195,43),1))
     p.text(MARGIN,201,'Drawn standing up; in use, it is tilted. ×2: two in the mount, but only one has its number here. Screws, spacers and cables are not shown. Optional: C19, C21, PCB07, PCB08.',10.2,GREY)
 # ------------------------------------------------------------------ last page
-WEIGHT='**The weight** of the telescope and its accessories%s: **10.7 kg at most at 48° of latitude, 9.8 kg at 43°, 8.2 kg at 30°, 7.5 kg at 20°.** It is a calculation, for a centre of gravity 20 cm from the saddle at most. Keep to it until your own mount has passed the brake test, without a telescope: step 18 of the assembly guide. After that, see the table in "Before you order".%s'
+WEIGHT='**The weight** of the telescope and its accessories%s: **15 kg at most at 48° of latitude, 14.9 kg at 43°, 12.5 kg at 30°, 11.5 kg at 20°.** It is a calculation, for a centre of gravity 15 cm from the saddle at most. Further out it is less: see the table in "Before you order".%s'
 HAND='**A hand on the telescope** when you switch off, and from switch-on until the mount tracks. DEC has no brake, and the RA brake opens for a moment at switch-on.'
 FIXED='**The telescope well fixed:** tighten both knobs of the saddle, and put a stop screw at each end of the bar of the telescope.'
 TRIPOD='**A wide and heavy tripod.** The telescope hangs on one side: a light tripod can tip over.'

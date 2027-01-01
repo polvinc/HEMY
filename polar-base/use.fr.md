@@ -40,7 +40,7 @@ Ne sautez jamais l'étape 4 : avec les moteurs, la monture est 41 mm plus haut.
 | **91,** 100 mm de long | 46,4 à 60,5° |
 | **111,** 120 mm de long, avec sa butée de trois écrous | 30,5 à 47,8° |
 
-**Poids au plus :** 10,7 kg à partir de 48° de latitude, 9,8 kg à 43°, 8,7 kg à 35°, 8,2 kg à 30°, avant l'essai du frein. Centre de gravité à 20 cm au plus de la platine, mesuré comme dans l'[essai du frein de votre monture](../hemy-v2.1/use.fr.md#lessai-du-frein).
+**Poids au plus :** 15 kg à partir de 48° de latitude, 14,9 kg à 43°, 13,3 kg à 35°, 12,5 kg à 30°, avec le centre de gravité à 15 cm au plus de la platine. Autres distances : [le tableau de la monture](../hemy-v2.1/use.fr.md#ce-quelle-peut-porter).
 
 ## À la main
 

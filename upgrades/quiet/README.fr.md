@@ -30,7 +30,7 @@ Pendant un pointage (déplacement rapide vers une cible), une HEMY v2.0 siffle e
 3. Dans le moniteur série, `:GX92#` doit répondre environ `32.143`, ou `31.825` avec des réducteurs 101:1, et `:GXA0#`, `0`. Si `1`, envoyez `:SXAC,1#`, puis `:ERESET#`.
 4. Faites l'[essai de décrochage](#essai-de-décrochage).
 
-*Pourquoi : les pilotes des moteurs restent en mode silencieux (StealthChop), avec des pas plus fins. Couple : 44 N·m, pour 20 N·m à la charge limite (calculé).*
+*Pourquoi : les pilotes des moteurs restent en mode silencieux (StealthChop), avec des pas plus fins. Couple : 44 N·m, pour 25 N·m à la charge limite (calculé).*
 
 ### Essai de décrochage
 
@@ -78,7 +78,7 @@ Le [17HM15-1684S](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-32ncm
 7. Coupez les fils à l'ancienne longueur, sertissez les embouts. Deux fils avec 1,7 Ω entre eux forment une bobine : contacts 1 et 2 du bornier AD. L'autre bobine : 3 et 4.
 8. Rebranchez le reste d'après vos photos. **Contrôlez d'abord le + de `IN1` :** inversé, il peut détruire la carte. Aucun câble ne doit atteindre une courroie. Refermez aux [bons couples](../../hemy-v2.0/assembly.fr.md#vis-du-chassis).
 9. Mettez `2` et flashez. Lancez le suivi : vous devez entendre le frein se libérer. Si AD tourne à l'envers, changez `AXIS1_REVERSE`.
-10. Cette courroie porte aussi le frein : refaites l'[essai du frein](../../hemy-v2.0/assembly.fr.md#etape-18), puis l'[essai de décrochage](#essai-de-décrochage).
+10. Cette courroie porte aussi le frein : sans télescope, courant coupé, l'axe AD doit résister fermement à la main. Faites ensuite l'[essai de décrochage](#essai-de-décrochage).
 
 ## Revenir en arrière
 
