@@ -39,10 +39,11 @@
                                                  // and the pins of the link board. HEMY_KIT_POWER and HEMY_KIT_HOMING below then change nothing. Needs Tools > USB Type > Dual Serial. Leave OFF on every v2.0 mount
 #define HEMY_KIT_POWER          OFF              // ON = Power kit fitted: a cable runs in the RA axis, so the RA limits are +/-180 deg, whatever is written below (hour angle; home is at +90). Keep the meridian limits at 15 deg too
 #define HEMY_USB_FULL_SPEED     OFF              // ON = USB at 12 Mbit/s, so that both USB sockets should work with the saddle harness and the PCB09 adapter. Read hemy-v2.0/wiring.md first. Leave OFF with the link board
-#define HEMY_KIT_QUIET          0                // Quiet kit. 0 = off, 1 = motors of v2.0 (17HM15-0904S, 0.9 A)
+#define HEMY_KIT_QUIET          AUTO             // Quiet kit. AUTO = 1 on a HEMY v2.1, 0 on every other mount. 0 = off, 1 = motors 17HM15-0904S, 0.9 A
                                                  // 2 = 17HM15-1684S on RA only, 3 = 17HM15-1684S on RA and DEC
                                                  // NEVER use 2 or 3 with a 0.9 A motor on that axis: 1.68 A would overheat it
-#define HEMY_STALL_GUARD        0                // Only for a HEMY v2.1 with the board FYSETC ERB, and with HEMY_KIT_QUIET. 0 = off, 1 to 255 = stop a fast move when a motor is about to stall. Measure first: firmware/settings.md
+#define HEMY_STALL_GUARD        AUTO             // Only for a HEMY v2.1 with the board FYSETC ERB, and with HEMY_KIT_QUIET. AUTO = 1 on that board, 0 elsewhere. 0 = off, 1 = measures the load of the motors and stops nothing,
+                                                 // 2 to 255 = stops a fast move when a motor is about to stall. To choose the number: firmware/settings.md
 #define HEMY_KIT_HOMING         OFF              // ON = Homing kit fitted: one home sensor per axis, wired to H1. NEVER use ON without the sensors: "home" would turn an axis by about 30 deg, then stop with an error
 
 // HEMY Config
@@ -276,11 +277,11 @@
 #define TRACK_COMPENSATION_MEMORY     OFF //    OFF, ON Remembers refraction/pointing model compensated tracking settings.    Option
 
 // SLEWING BEHAVIOUR ------------------------------------------ see https://onstep.groups.io/g/main/wiki/Configuration_Mount#SLEWING
-#define SLEW_RATE_BASE_DESIRED        2.0 //    1.0, n. Desired slew rate in deg/sec. Adjustable at run-time from            <-Req'd
+#define SLEW_RATE_BASE_DESIRED       1.33 //    1.0, n. Desired slew rate in deg/sec. Adjustable at run-time from            <-Req'd
                                           //         1/2 to 2x this rate, and as performace considerations require.
 #define SLEW_RATE_MEMORY               ON //    OFF, ON Remembers rates set across power cycles.                              Option
-#define SLEW_ACCELERATION_DIST        2.5 //    5.0, n, (degrees.) Approx. distance for acceleration (and deceleration.)      Adjust
-#define SLEW_RAPID_STOP_DIST          1.5 //    2.0, n, (degrees.) Approx. distance required to stop when a slew              Adjust
+#define SLEW_ACCELERATION_DIST        1.1 //    5.0, n, (degrees.) Approx. distance for acceleration (and deceleration.)      Adjust
+#define SLEW_RAPID_STOP_DIST          0.7 //    2.0, n, (degrees.) Approx. distance required to stop when a slew              Adjust
                                           //         is aborted or a limit is exceeded.
 #define GOTO_FEATURE                   ON //     ON, Use OFF to disable mount Goto features.                                  Infreq
 #define GOTO_OFFSET                  0.25 //   0.25, Offset in deg's for goto target unidirectional approach, 0.0 disables    Adjust
@@ -498,6 +499,22 @@
   #define AXIS1_LIMIT_MAX               180
 #endif
 
+#if HEMY_KIT_QUIET == AUTO
+  #undef  HEMY_KIT_QUIET
+  #if HEMY_V21 == ON
+    #define HEMY_KIT_QUIET             1
+  #else
+    #define HEMY_KIT_QUIET             0
+  #endif
+#endif
+#if HEMY_STALL_GUARD == AUTO
+  #undef  HEMY_STALL_GUARD
+  #if HEMY_ERB == ON && HEMY_KIT_QUIET > 0
+    #define HEMY_STALL_GUARD           1
+  #else
+    #define HEMY_STALL_GUARD           0
+  #endif
+#endif
 #if HEMY_KIT_QUIET < 0 || HEMY_KIT_QUIET > 3
   #error "Configuration (Config.h): HEMY_KIT_QUIET unknown, use 0, 1, 2 or 3."
 #endif
@@ -519,6 +536,10 @@
   // the present motors run out of voltage above about 1.5 deg/s in StealthChop under 12 V (calculated)
   #undef  SLEW_RATE_BASE_DESIRED
   #define SLEW_RATE_BASE_DESIRED       1.25
+  #undef  SLEW_ACCELERATION_DIST
+  #define SLEW_ACCELERATION_DIST       1.0       // the same acceleration as at 1.33 deg/s with 1.1 degrees
+  #undef  SLEW_RAPID_STOP_DIST
+  #define SLEW_RAPID_STOP_DIST         0.6
   #undef  SLEW_RATE_MEMORY
   #define SLEW_RATE_MEMORY             OFF
 

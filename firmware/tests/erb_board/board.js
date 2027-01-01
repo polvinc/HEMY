@@ -168,7 +168,8 @@ class Board {
     this.brake = []; rp.gpio[23].addListener((v) => this.brake.push([Math.round(sim.clock.nanos / 1e6), v]));
     this.led = 0; rp.gpio[20].addListener(() => this.led++);
     this.wifi = ''; rp.uart[0].onByte = (b) => { this.wifi += String.fromCharCode(b); };
-    this.base = ''; rp.uart[1].onByte = (b) => { this.base += String.fromCharCode(b); if (this.onBase) this.onBase(b); };
+    this.signs = [];                       // 1 and 2: what the mount says of itself to the base, every 20 ms
+    this.base = ''; rp.uart[1].onByte = (b) => { if (b === 1 || b === 2) { this.signs.push([this.ms, b]); return; } this.base += String.fromCharCode(b); if (this.onBase) this.onBase(b); };
     this.baud = {}; for (const i of [0, 1]) rp.uart[i].onBaudRateChange = (b) => { this.baud[i] = Math.round(b); };
     this.pc = new Computer(rp.usbCtrl);
     rp.core.PC = 0x10000000;

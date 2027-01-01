@@ -104,7 +104,7 @@ void StepDirTmcUART::init(float param1, float param2, float param3, float param4
 
   status.active = settings.status != OFF;
   if (settings.status != OFF && Pins->fault != OFF) pinModeEx(Pins->fault, INPUT_PULLDOWN);
-  #if HEMY_STALL_GUARD > 0
+  #if HEMY_STALL_GUARD > 1
     attachInterrupt(digitalPinToInterrupt(Pins->fault), axisNumber == 1 ? stallPulse1 : stallPulse2, RISING);
   #endif
 
@@ -191,7 +191,9 @@ void StepDirTmcUART::modeDecaySlewing() {
   write(R_IHOLD_IRUN, current);
   #if HEMY_STALL_GUARD > 0
     stallPulse[axisNumber - 1] = false;
-    write(R_TCOOLTHRS, STALL_TSTEP);
+    #if HEMY_STALL_GUARD > 1
+      write(R_TCOOLTHRS, STALL_TSTEP);         // 1 only measures: the driver gives its load value without this, and DIAG stays quiet
+    #endif
     fast = true;
   #endif
 }
@@ -201,7 +203,9 @@ void StepDirTmcUART::stallPoll(bool diag) {
   int axis = axisNumber - 1;
   if (stallPulse[axis]) {
     stallPulse[axis] = false;
-    // the same way out as a driver that has lost its settings: stop, motors off, brake closed, error for 3 s at least
+    // a motor that stalls no longer holds the telescope: do not wait for the end of the braking
+    if (fast && axisNumber == 1) brake.close();
+    // then the same way out as a driver that has lost its settings: stop, motors off, brake closed, error for 3 s at least
     if (fast && !lost) { lost = true; lostTime = millis(); stallState[axis].stopped = true; VF("WRN: StepDirDriver"); V(axisNumber); VLF(", motor stalled"); }
   }
   if (fast && !lost && !diag && (long)(millis() - stallTime) > 100) {

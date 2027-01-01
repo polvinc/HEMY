@@ -48,9 +48,10 @@ node test_erb.js ../../ready/HEMY-v2.1-mount.uf2 tracking
 | `deaf`, `no_dtr`, `touch` | a computer that no longer reads the answers, a program that opens a port without the signal DTR, a port closed at 1200 baud |
 | `reset`, `align` | a restart asked in a slew, the longest calculation of the program |
 | `base`, `wifi`, `flood`, `reads_nothing` | the Polar Base, the Wi-Fi module, a line that never stops, a computer that never reads |
+| `signs` | the mount tells the Polar Base every 20 ms that it is there: the longest time between two |
 | `update` | the board becomes a USB drive, after the brake is closed |
 
-The Polar Base has the same test, with the two cores of the chip and its flash memory: `node test_base.js ../../ready/HEMY-Polar-Base.uf2 move`. Others: `start`, `stop`, `silent`.
+The Polar Base has the same test, with the two cores of the chip and its flash memory: `node test_base.js ../../ready/HEMY-Polar-Base.uf2 move`. Others: `start`, `stop`, `mount`, `silent`.
 
 **Never leave these tests out before you publish a file.** On 31 December 2026 they found that every number with a decimal point was empty on the real processor, in both programs, while all the tests on the Mac passed.
 
@@ -66,7 +67,7 @@ With the word `erb` at the end, it tests HEMY v2.1 on the board FYSETC ERB. The 
 
 ## Test of HEMY v2.1 with two INDI drivers (optional)
 
-`indi_base_link.py` puts the simulated [Polar Base](../../polar-base/firmware/README.md) behind a mount built with `HEMY_V21`, and connects the two real drivers of KStars to the two serial ports of the mount: ports exchanged, corrections of the pole while the mount tracks and during a goto, base unplugged. Run the tests of both firmwares first. It takes about two minutes:
+`indi_base_link.py` puts the simulated [Polar Base](../../polar-base/firmware/README.md) behind a mount built with `HEMY_V21`, and connects the two real drivers of KStars to the two serial ports of the mount: ports exchanged, corrections of the pole while the mount tracks, a correction asked during a goto, base unplugged. Run the tests of both firmwares first. It takes about two minutes:
 
 ```
 ./indi_base_link.py /Applications/kstars.app/Contents/MacOS

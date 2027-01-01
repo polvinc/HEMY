@@ -54,6 +54,7 @@ void receive(int number) {
   if (!p.in.empty() && now - p.lastMs > p.pauseMs) p.in.clear();
   for (int budget = 256; budget > 0 && p.io.available() > 0; --budget) {
     const char c = static_cast<char>(p.io.read());
+    if (p.wire && (c == hemy::kMountStands || c == hemy::kMountMoves)) { base::mountSign(c == hemy::kMountMoves, now); continue; }
     const bool end = c == '\n' || c == '\r';
     // A mount that starts or is switched off pulls the line down: this reads as zeros, or as nonsense. It is no computer.
     if (p.wire && (end ? p.in.empty() : (c < ' ' || c > '~'))) continue;
@@ -106,6 +107,7 @@ void loop() {
     receive(i);
     send(ports[i]);
   }
+  base::watchMount(millis());         // after the reading: a slow pass of this loop is no silence
   gpio_put(board::kLed, !base::motorsPowered() && (now / 1000 & 1));  // the light blinks slowly, and stays on while a motor has current
 }
 

@@ -110,6 +110,7 @@ class LinkGuard {
   static constexpr uint32_t kSilenceMs = 5000;
   void moveAsked(int port, uint32_t silenceMs = kSilenceMs) { armed_ = true; port_ = port; silenceMs_ = silenceMs; }
   void heard(int port, uint32_t nowMs) { heardMs_[port] = nowMs; }
+  bool askedBy(int port) const { return armed_ && port_ == port; }
   bool mustStop(uint32_t nowMs, bool moving) {
     if (!moving) armed_ = false;
     if (!armed_ || static_cast<uint32_t>(nowMs - heardMs_[port_]) < silenceMs_) return false;
@@ -121,6 +122,28 @@ class LinkGuard {
   bool armed_ = false;
   int port_ = 0;
   uint32_t heardMs_[kPorts] = {}, silenceMs_ = kSilenceMs;
+};
+
+// A HEMY v2.1 mount says every 20 ms on its line that it is there, and whether it moves (src/plugins/baseLink of its firmware).
+// Both signs are below the first letter: an older program of the base ignores them. A mount that never says it is no fault:
+// then only the silence of the PC counts, above.
+constexpr int kMountPort = 1;
+constexpr char kMountStands = 1, kMountMoves = 2;
+class MountWatch {
+ public:
+  static constexpr uint32_t kSilenceMs = 100;
+  void sign(bool moves, uint32_t nowMs) { there_ = true; moves_ = moves; signMs_ = nowMs; }
+  // True once, when the mount that was there is silent: switched off, started again, or its cable is out.
+  bool gone(uint32_t nowMs) {
+    if (!there_ || static_cast<uint32_t>(nowMs - signMs_) < kSilenceMs) return false;
+    there_ = moves_ = false;
+    return true;
+  }
+  bool moves() const { return moves_; }
+
+ private:
+  bool there_ = false, moves_ = false;
+  uint32_t signMs_ = 0;
 };
 
 // $BASE=... : the commands of this base, from both ports.

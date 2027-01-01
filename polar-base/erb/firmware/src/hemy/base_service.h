@@ -36,6 +36,9 @@ bool motorsPowered();
 // port: 0 = USB, 1 = the line of the mount. A move stops when the port that asked for it is silent.
 void hostAskedMove(int port, uint32_t silenceMs = hemy::LinkGuard::kSilenceMs);
 void hostHeard(int port, uint32_t nowMs);
+// The signs of life of the mount, and their absence. To call after all that has come from the mount was read.
+void mountSign(bool moves, uint32_t nowMs);
+void watchMount(uint32_t nowMs);
 
 #if !defined(ARDUINO)
 void testReset();                                 // tests on the PC: the memory of a board that restarts

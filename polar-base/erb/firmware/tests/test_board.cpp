@@ -111,7 +111,7 @@ static void fresh(double az = 0, double alt = kLat, bool tell = true) {
   g_wire = Wire::Low; g_flashBroken = false; g_alarmLate = 0;
   for (Chip &c : g_chip) { c = Chip(); c.forget(); }
   g_vm = true;
-  Serial.full = Serial2.full = false; Serial.in.clear(); Serial2.in.clear();
+  Serial.full = Serial2.full = false; Serial.in.clear(); Serial2.in.clear(); Serial2.sign = 0;
   startBoard();
   if (g_rod != 0 && usb("$BASE=rod," + std::to_string(g_rod)) != "ok") { printf("  rod refused\n"); ++ttFailures(); }
   if (tell) { char c[60]; snprintf(c, sizeof c, "$BASE=set,%.6f,%.6f", az, alt); if (usb(c) != "ok") { printf("  set refused\n"); ++ttFailures(); } }

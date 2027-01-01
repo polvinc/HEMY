@@ -94,7 +94,7 @@ def session(m, b, mount, base, one, two):
         r = correction(base, b, az, alt)
         print("      asked %+.1f %+.1f, done %+.2f %+.2f, %s" % (az, alt, r[1], r[2], r[0]))
         check(r[0] == "Ok" and abs(r[1] - az) < 0.05 and abs(r[2] - alt) < 0.05, "wrong correction")
-    print("  a correction during a goto of the mount")
+    print("  a correction during a goto of the mount: " + ("the base waits for the end of the goto" if ERB else "the base with the E4 board does not wait"))
     def goto():
         lst = 280.46062 + 360.98564737*(time.time()/86400 - 10957.5) + LON
         ra = ((lst + 20)/15) % 24                              # 20 degrees before the meridian
@@ -102,9 +102,23 @@ def session(m, b, mount, base, one, two):
         time.sleep(0.3)
         mount.set("EQUATORIAL_EOD_COORD", RA=ra, DEC=60)
         check(mount.until(lambda: mount.state("EQUATORIAL_EOD_COORD") == "Busy", 5), "goto not started")
-    r = correction(base, b, 2, 2, goto)
-    check(r[0] == "Ok" and abs(r[1] - 2) < 0.05 and abs(r[2] - 2) < 0.05, "correction %s %.2f %.2f" % r)
+    if ERB:
+        goto()                                                 # the base refuses while the mount moves
+        r = correction(base, b, 2, 2)
+        print("      asked during the goto, done %+.2f %+.2f, %s" % (r[1], r[2], r[0]))
+        check(r[0] == "Alert" and abs(r[1]) < 0.01 and abs(r[2]) < 0.01, "correction %s %.2f %.2f" % r)
+    else:
+        r = correction(base, b, 2, 2, goto)
+        check(r[0] == "Ok" and abs(r[1] - 2) < 0.05 and abs(r[2] - 2) < 0.05, "correction %s %.2f %.2f" % r)
     check(mount.until(lambda: mount.state("EQUATORIAL_EOD_COORD") != "Busy", 90) and mount.state("EQUATORIAL_EOD_COORD") == "Ok", "goto ended as %s" % mount.state("EQUATORIAL_EOD_COORD"))
+    if ERB:
+        time.sleep(1)
+        r = correction(base, b, 2, 2)
+        check(r[0] == "Ok" and abs(r[1] - 2) < 0.05 and abs(r[2] - 2) < 0.05, "after the goto: correction %s %.2f %.2f" % r)
+        r = correction(base, b, 8, 0, goto)                    # the goto comes first: the base stops on its way
+        print("      goto asked during a correction of +8.0, done %+.2f, %s" % (r[1], r[0]))
+        check(r[1] < 7.5, "the base went on during the goto: %s %.2f %.2f" % r)
+        check(mount.until(lambda: mount.state("EQUATORIAL_EOD_COORD") != "Busy", 90) and mount.state("EQUATORIAL_EOD_COORD") == "Ok", "second goto ended as %s" % mount.state("EQUATORIAL_EOD_COORD"))
     p = m.pos()
     check(p["link_waits"] == 0 and p["axis1"]["lost"] == p["axis2"]["lost"] == 0, "the relay held the mount up, or steps are lost")
     print("  the base is unplugged during a correction")

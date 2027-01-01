@@ -28,7 +28,7 @@ constexpr char kLost[] = "the motor drivers do not answer: is the 12 V on", kHot
 const char *const kNoRod = hemy::kRodUnknown.s;
 constexpr hemy::Block kBlockLost{kLost, "drivers"}, kBlockMemory{kMemory, "memory"}, kBlockHot{kHot, "hot"}, kBlockService{"service mode is on", "service"},
     kBlockRod{hemy::kRodUnknown.s, "rod"}, kBlockConfirm{hemy::kPositionToConfirm.s, "confirm"}, kBlockUnknown{hemy::kPositionUnknown.s, "unknown"},
-    kFree{nullptr, nullptr};
+    kBlockMount{"the mount is moving", "mount"}, kFree{nullptr, nullptr};
 
 store::Settings set;
 bool known = false, proposal = false;
@@ -40,6 +40,7 @@ bool service_ = false;
 int serviceMa = hemy::kServiceMa;
 uint32_t serviceSinceMs = 0;
 hemy::LinkGuard guard;
+hemy::MountWatch mount;
 
 // --- the two drivers -------------------------------------------------------------------------
 DriverLink link_ = DriverLink::Lost;
@@ -51,7 +52,7 @@ bool rodMissing() { return hemy::rodOf(set.rodMm) == nullptr; }
 
 void updateBlocked() {
   block = link_ == DriverLink::Lost ? kBlockLost : memoryBad ? kBlockMemory : hot ? kBlockHot : service_ ? kBlockService : rodMissing() ? kBlockRod
-          : known ? kFree : proposal ? kBlockConfirm : kBlockUnknown;
+          : known ? (mount.moves() ? kBlockMount : kFree) : proposal ? kBlockConfirm : kBlockUnknown;
   hemy::blocked() = block.text;
 }
 
@@ -394,6 +395,7 @@ std::string execute(const hemy::BaseCommand &c) {
       if (link_ == DriverLink::Lost) return errorText(kLost);
       if (memoryBad) return errorText(kMemory);
       if (hot) return errorText(kHot);
+      if (mount.moves()) return errorText(kBlockMount.text);
       serviceSinceMs = millis();
       proposal = false;  // a saved position is worth nothing after this
       const AxisId id = c.axis == 'X' ? AxisId::Az : AxisId::Alt;
@@ -535,6 +537,26 @@ bool takeUpPlay() {
 void hostAskedMove(int port, uint32_t silenceMs) { if (moving()) guard.moveAsked(port, silenceMs); }
 void hostHeard(int port, uint32_t nowMs) { guard.heard(port, nowMs); }
 
+void mountSign(bool moves, uint32_t nowMs) {
+  const bool before = mount.moves();
+  mount.sign(moves, nowMs);
+  if (moves == before) return;
+  updateBlocked();
+  if (!moves || !moving()) return;
+  events::add("link", "the mount moves: motors stopped");
+  loopservice::pcGone("the mount moves");
+  stopAll();
+}
+
+void watchMount(uint32_t nowMs) {
+  if (!mount.gone(nowMs)) return;
+  updateBlocked();
+  if (!moving() || !guard.askedBy(hemy::kMountPort)) return;  // a PC on the USB port of the base goes on
+  events::add("link", "the mount is silent: motors stopped");
+  loopservice::pcGone("the mount is silent");
+  stopAll();
+}
+
 #if !defined(ARDUINO)
 void testReset() {
   known = proposal = service_ = hot = memoryBad = false;
@@ -542,6 +564,7 @@ void testReset() {
   why = "";
   lossPending = nullptr;
   guard = hemy::LinkGuard();
+  mount = hemy::MountWatch();
   misses[0] = misses[1] = 0;
   link_ = DriverLink::Lost;
   block = kBlockUnknown;

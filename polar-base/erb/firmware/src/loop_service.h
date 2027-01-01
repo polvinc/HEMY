@@ -26,7 +26,7 @@ size_t ninaCalibrationStatus(char *out, size_t len);
 void ninaStart();
 void ninaStop();
 void motionRefused(const char *why);  // HEMY: a leg was refused (soft limit, unknown position): the run ends
-void pcGone();                        // HEMY: the PC is silent: nothing it feeds may go on
+void pcGone(const char *why = "the PC is gone");  // HEMY: the PC is silent, or the mount moves: nothing it feeds may go on
 uint32_t pcSilenceMs();               // HEMY: silence allowed to the PC during the move just started, 0 = not its move
 void stoppedByPerson();               // HEMY: "!" or STOP: no new run until the PC asks for one again
 void ninaUserMotion();                // a jog or STOP ends a run that N.I.N.A. is feeding

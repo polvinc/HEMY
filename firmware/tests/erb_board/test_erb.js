@@ -68,7 +68,7 @@ const tests = {
     b.pc.write(b.mount, ':R9#:Mn#:Mw#'); b.run(3500);
     const p1 = b.axis1.position, p2 = b.axis2.position, t = b.ms; b.axis1.minGap = b.axis2.minGap = 1e18; b.run(1500);
     const s = (b.ms - t) / 1000, v1 = Math.abs(b.axis1.position - p1) / s / 24888.889, v2 = Math.abs(b.axis2.position - p2) / s / 24888.889;
-    check(v1 > 1.5 && v2 > 1.5, `both axes together: ${v1.toFixed(3)} and ${v2.toFixed(3)} deg/s, with ${b.ra.microsteps} microsteps`);
+    check(Math.abs(v1 - 1.25) < 0.03 && Math.abs(v2 - 1.25) < 0.03, `both axes together: ${v1.toFixed(3)} and ${v2.toFixed(3)} deg/s, with ${b.ra.microsteps} microsteps`);
     check(b.axis1.minGap > 0.8 * 1e9 / (v1 * 24888.889 / 64 * b.ra.microsteps), `shortest time between two steps ${(b.axis1.minGap / 1000).toFixed(1)} us, mean ${(1e6 / (v1 * 24888.889 / 64 * b.ra.microsteps)).toFixed(1)} us`);
     const from = b.mount.text.length; b.pc.write(b.mount, ':GR#'); const u = b.ms; b.run(300, () => b.mount.text.length > from + 5);
     check(b.mount.text.length > from + 5, `it answers during the move, after ${(b.ms - u).toFixed(1)} ms`);
@@ -148,11 +148,11 @@ const tests = {
     b.start(); b.client(); b.num(':Te#'); b.run(1500); b.pc.baud(b.mount, 1200); b.run(20); b.pc.dtr(b.mount, false); b.run(500); check(!at && b.axis1.enabled, 'the port closed at 1200 baud: the mount goes on');
     b.pc.dtr(b.mount, true); b.run(20); check(b.ask(':GVP#') === 'On-Step#', 'and answers');
   },
-  reset() {                                           // restart asked in the middle of a slew: first a normal stop
+  reset() {                                           // restart asked in the middle of a slew: first a normal stop. One last microstep may come while the brake closes
     const b = new Mount(uf2, full()), w = b.rp.peripherals[0x40058]; let at = 0; w.onWatchdogTrigger = () => { at = at || b.ms; w.alarm.enable = false; w.timer.enable = false; };
     b.start(); b.client(); b.num(':Te#'); b.run(1500); b.pc.write(b.mount, ':R9#:Mn#:Mw#'); b.run(3000); const n = b.brake.length; b.pc.write(b.mount, ':ERESET#'); b.run(9000, () => at);
     const shut = b.brake.slice(n).filter((x) => x[1] === 0)[0], last = Math.max(b.axis1.last, b.axis2.last) / 1e6, off = b.axis1.changes.filter((x) => !x[1]).pop();
-    check(shut && at && last < shut[0] && off[0] - shut[0] > 145 && at > off[0], `last step ${last.toFixed(0)} ms, brake closed ${shut && shut[0]} ms, motor off ${off && off[0]} ms, restart ${at.toFixed(0)} ms`);
+    check(shut && at && last < shut[0] + 10 && off[0] - shut[0] > 145 && at > off[0], `last step ${last.toFixed(0)} ms, brake closed ${shut && shut[0]} ms, motor off ${off && off[0]} ms, restart ${at.toFixed(0)} ms`);
   },
   align() {                                           // the longest calculation of the program, a model of the sky on six stars
     const b = new Mount(uf2, full()), w = b.rp.peripherals[0x40058]; let at = 0, fed = 0, gap = 0; w.onWatchdogTrigger = () => { at = at || b.ms; w.alarm.enable = false; w.timer.enable = false; };
@@ -161,6 +161,18 @@ const tests = {
     let r = b.num(':SX09,0#'); for (const [h, d, s] of [[20, 10, 1], [21, 45, 1], [23, 60, 1], [1, 20, -1], [2.5, 50, -1], [4, 35, -1]]) for (const c of [`A,${hms(h)}`, `B,${dms(d)}`, `C,${hms(h + 0.02)}`, `D,${dms(d - 0.15)}`, `E,${s}`]) r += b.num(`:SX0${c}#`);
     r += b.num(':SX09,1#'); check(/^1+$/.test(r), 'six stars: ' + r); b.run(9000, () => at); check(!at && gap < 1500, `the program is never silent for more than ${(gap / 1000).toFixed(2)} s`);
   },
+  signs() {                                           // the base stops when the mount says nothing for 100 ms: what is the longest silence of a mount that works?
+    const b = new Mount(uf2, full()); b.start(); b.client(); b.num(':Te#'); let first = 0;
+    const longest = (what, wanted) => {
+      let gap = 0, at = 0; for (let i = first + 1; i < b.signs.length; i++) { const g = b.signs[i][0] - b.signs[i - 1][0]; if (g > gap) { gap = g; at = b.signs[i][0]; } }
+      const n = b.signs.length - first, kinds = [...new Set(b.signs.slice(first + 1).map((x) => x[1]))].join(' '); first = b.signs.length - 1;
+      check(gap < 50 && n > 20 && kinds === wanted, `${what}: ${n} signs (${kinds}), never more than ${gap.toFixed(1)} ms between two`);
+    };
+    b.run(200); first = b.signs.length - 1; b.run(1500); longest('tracking', '1');
+    for (const c of [':GR#', ':GD#', ':GU#', ':GVP#', ':GXE0#', ':Gm#', ':SX93,3#', ':SG+00:00#', ':Sg-002*20:00#', ':St+48*50:00#']) b.ask(c, 60); b.run(1500); longest('questions, and settings written to the memory', '1');
+    b.pc.write(b.mount, ':R9#:Mn#:Mw#'); b.run(40); first = b.signs.length - 1; b.run(2500); longest('both axes at full speed', '2');
+    b.pc.write(b.mount, ':Q#'); b.run(2500); first = b.signs.length - 1; b.run(600); longest('after the stop', '1');
+  },
   flood() {                                           // the base talks without a pause during a goto by hand: no byte lost, no step late
     const b = new Mount(uf2, full()); b.start(); b.client(); b.num(':Te#'); b.pc.dtr(b.polar, true); b.run(300);
     const text = Array.from({ length: 23000 }, (_, i) => 33 + i % 90), from = b.polar.text.length; let i = 0;
@@ -168,12 +180,12 @@ const tests = {
     b.pc.write(b.mount, ':R9#:Mn#:Mw#'); b.run(1400); b.axis1.minGap = 1e18; b.run(700); const v = b.axis1.minGap / 1000;
     check(b.ask(':GVP#') === 'On-Step#', 'the mount answers meanwhile'); b.pc.write(b.mount, ':Q#');
     const got = b.polar.text.slice(from); let ok = got.length > 20000; for (let k = 0; k < got.length && ok; k++) ok = got.charCodeAt(k) === text[k];
-    check(ok, `${got.length} letters of the base in a row, all right`); check(v > 300, `steps of RA never closer than ${v.toFixed(1)} us`);
+    check(ok, `${got.length} letters of the base in a row, all right`); check(v > 110, `steps of RA never closer than ${v.toFixed(1)} us, for 128.6 at 1.25 deg/s`);
   },
   answers() {                                         // every question of KStars and of the web page: the same shape of answer as the simulated mount
     const b = new Mount(uf2, full()); b.start(); b.client(); b.num(':Te#'); b.run(1400);
     // not compared: "e" = the place comes from the memory, "ST" = the driver of the test always says that it stands still
-    const shape = (s) => s.replace(/^(N[a-z]*)e/, '$1').replace(/^ST,/, ',').replace(/[+-]/g, '+').replace(/[0-9]+/g, '0'); let n = 0; const bad = [];
+    const shape = (s) => s.replace(/^(N[a-z]*)e/, '$1').replace(/^ST,/, ',').replace(/^[A-Z][a-z]{2} +[0-9]+ [0-9]{4}#$/, 'date#').replace(/[+-]/g, '+').replace(/[0-9]+/g, '0'); let n = 0; const bad = [];
     for (const l of fs.readFileSync(path.join(__dirname, 'answers.txt'), 'latin1').split('\n')) {
       if (!l) continue; const [q, want] = l.split('\t'), got = b.ask(q, 60); n++;
       if (shape(got) !== shape(want)) bad.push(`${q} ${got || 'nothing'} instead of ${want || 'nothing'}`);

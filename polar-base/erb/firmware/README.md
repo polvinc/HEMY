@@ -45,7 +45,7 @@ Then, on the base: `$BASE=rod,104` (your rod: 91, 104 or 111). Put the azimuth i
 | `$BASE=start,marks` | at each power-up, take the base as standing where `gap,..,middle` was told |
 | `$BASE=current,1000,1200` | currents in mA. More than 1100 in azimuth or 1350 in altitude is refused |
 
-`pos` is `known`, `to-confirm` or `unknown`. `run` is `moving`, `on` (current, no move) or `off`. `block` says why no move is possible: `drivers`, `memory`, `hot`, `service`, `rod`, `confirm`, `unknown`, or `-` for nothing.
+`pos` is `known`, `to-confirm` or `unknown`. `run` is `moving`, `on` (current, no move) or `off`. `block` says why no move is possible: `drivers`, `memory`, `hot`, `service`, `rod`, `confirm`, `unknown`, `mount` (the mount is moving), or `-` for nothing.
 
 The other orders are those of the [E4 firmware](../../firmware/README.md) and of the [OAPA protocol](../../firmware/PROTOCOL-OAPA.md). Those of the Wi-Fi are refused. In KStars and N.I.N.A., type **300 steps per arcminute** on both axes.
 
@@ -54,6 +54,8 @@ The other orders are those of the [E4 firmware](../../firmware/README.md) and of
 - **Limits:** azimuth ±6°, altitude by rod: 91 mm 46.4 to 60.5°, 104 mm 36.1 to 52.5°, 111 mm 30.5 to 47.8°. There are no end switches: a wrong gap or a wrong rod makes the limits wrong.
 - **Position:** never guessed. A power cut during a move, or a driver that stopped, makes it unknown: no move until you tell it again.
 - **Silence:** the program that asked for a move must say something every 5 seconds, `?` for example. Otherwise the motors stop.
+- **The mount moves:** a HEMY v2.1 on the board FYSETC ERB says every 20 ms, on the two data wires, what it is doing: one byte, `1` = it stands or tracks, `2` = it goes to a target or moves by hand. While it is `2`, the base refuses every move, on both ports, with `error: the mount is moving`. A move under way stops. Guiding does not count as a move.
+- **The mount is off, or its program hangs:** 100 ms without this byte, and a move asked by the mount (phone, web page, computer on the saddle) stops. The motors stand still after 0.3 to 0.7 s, depending on their speed. A move asked through the USB socket of the base goes on: the 5 seconds of silence above still apply. Without a v2.1 on the data wires, nothing changes.
 - **Play:** each move ends from the same side. In azimuth the base may first go 25 arcmin too far, then come back.
 - **Current:** one motor at a time, and none 5 seconds after a move. The driver has steps of about 55 mA: the one below your value is used.
 - **Memory:** written just before a move ("on its way"), after it, and when a setting changes. Never while a motor turns.
