@@ -310,7 +310,7 @@
 | **8** | 12 V wires, power board to the board ERB (22 AWG, in-line plug) |  | 1 |
 | **9** | Wires of the push button (4 wires, in-line plug) |  | 1 |
 
-1. Solder the board and [test it](boards/power/README.md#solder) before its wires. Then eleven wires: `IN`, `SADDLE`, `MOUNT`, the four of `BUTTON`, and a second red 22 AWG wire, twisted with the one of `MOUNT +` in the same hole: the 12 V of the Polar Base (not drawn). File the tails at the back down to 1.7 mm at most: below them, only 0.3 mm is free. Varnish the back.
+1. Solder the board and [test it](boards/power/README.md#solder) before its wires. Then eleven wires: `IN`, `SADDLE`, `MOUNT`, the four of `BUTTON`, and a second red 22 AWG wire, twisted with the one of `MOUNT +` in the same hole: the 12 V of the Polar Base (not in the picture). File the tails at the back down to 1.7 mm at most: below them, only 0.3 mm is free. Varnish the back.
 2. Two thin M3 nuts from below. Slide the front edge under the three lips, then two M3x6.
 3. The second red wire goes to the middle contact of the male MR30. Mark the plugs: male MR30 INPUT, female XT30 SADDLE, small one MOUNT (2 contacts). Crimp the four contacts of BUTTON but leave their housing off: it does not pass between the motors. Two ties on the thin wires.
 
@@ -515,7 +515,7 @@ The V-ring turns with the flange. Its lip only brushes the fixed part in front o
 | **9** | Button head screw M3x6 | S17 | 3 |
 | **10** | Button head screw M3x10 | S11 | 2 |
 
-1. Solder everything first. XT60: square end = +. Fuse holder: a red 22 AWG wire that comes down from INPUT (not drawn), **nothing from the XT60**. Round socket: 1 = +12 V after this 2 A fuse, 2 = ground of the XT60.
+1. Solder everything first. XT60: square end = +. Fuse holder: a red 22 AWG wire that comes down from INPUT (not in the picture), **nothing from the XT60**. Round socket: 1 = +12 V after this 2 A fuse, 2 = ground of the XT60.
 2. Nut of the round socket in its slot. XT60 and fuse holder go in from above.
 3. Wires through the groove and the tube, slit foam in its foot. Two M3x10, then three M3x6, two washers on each.
 4. Solder the female MR30, marked INPUT: + and − at its two ends, the wire of the fuse holder in the middle.

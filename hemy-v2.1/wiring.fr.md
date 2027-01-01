@@ -36,7 +36,7 @@ Du fil de cuivre, jamais d'aluminium cuivré. Pour le 12 V, le rouge est le +, l
 |---|---|---|---|---|---|
 | Alimentation | batterie | pied de la monture | 14 AWG | **1500 au plus** | XT60, femelle côté câble |
 | INPUT | XT60 du pied | carte d'alimentation `IN`, par l'axe AD | 16 AWG | 170 + 45 | MR30, femelle côté pied |
-| Retour pour la base | carte d'alimentation `MOUNT +` | porte-fusible du pied, par l'axe AD | 22 AWG rouge, isolant fin | 45 + 170 | le contact du milieu d'INPUT |
+| Retour pour la base | carte d'alimentation `MOUNT +` | porte-fusible du pied, par l'axe AD | 22 AWG rouge, isolant fin | 50 + 170 | le contact du milieu d'INPUT |
 | SADDLE | carte d'alimentation `SADDLE` | carte 12 V de la platine, par l'axe DEC | 16 AWG | 45 + 150 | XT30, femelle côté carte d'alimentation |
 | Monture | carte d'alimentation `MOUNT` | ERB, contacts 1 et 2 sous la prise verte | 22 AWG, isolant fin | 115 + 92 | PA 2 côté carte d'alimentation, PAL 2 côté ERB |
 | Bouton-poussoir | carte d'alimentation `BUTTON` | plaque arrière | 26 AWG, 4 fils | 120 + 40 | PA 4 côté carte d'alimentation, PAL 4 côté bouton |

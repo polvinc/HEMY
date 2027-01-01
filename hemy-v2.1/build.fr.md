@@ -310,7 +310,7 @@
 | **8** | Fils 12 V, de la carte d'alimentation à la carte ERB |  | 1 |
 | **9** | Fils du bouton-poussoir (4 fils) |  | 1 |
 
-1. Soudez la carte et [essayez-la](boards/power/README.md#solder) (en anglais) avant ses fils. Puis onze fils : `IN`, `SADDLE`, `MOUNT`, les quatre de `BUTTON`, et un deuxième fil rouge de 22 AWG, torsadé avec celui de `MOUNT +` dans le même trou : le 12 V de la Polar Base (pas dessiné). Limez les queues au dos à 1,7 mm au plus : dessous, il ne reste que 0,3 mm. Vernissez le dos.
+1. Soudez la carte et [essayez-la](boards/power/README.md#solder) (en anglais) avant ses fils. Puis onze fils : `IN`, `SADDLE`, `MOUNT`, les quatre de `BUTTON`, et un deuxième fil rouge de 22 AWG, torsadé avec celui de `MOUNT +` dans le même trou : le 12 V de la Polar Base (pas sur l’image). Limez les queues au dos à 1,7 mm au plus : dessous, il ne reste que 0,3 mm. Vernissez le dos.
 2. Deux écrous bas M3 par dessous. Glissez le bord avant sous les trois lèvres, puis deux M3x6.
 3. Le deuxième fil rouge va au contact du milieu de la MR30 mâle. Repérez les connecteurs : MR30 mâle INPUT, XT30 femelle SADDLE, le petit MOUNT (2 contacts). Sertissez les quatre contacts de BUTTON mais laissez leur boîtier de côté : il ne passe pas entre les moteurs. Deux colliers sur les fils fins.
 
@@ -515,7 +515,7 @@ Le V-ring tourne avec la bride. Sa lèvre ne fait qu’effleurer la pièce fixe 
 | **9** | Vis à tête bombée M3x6 | S17 | 3 |
 | **10** | Vis à tête bombée M3x10 | S11 | 2 |
 
-1. Soudez tout d’abord. XT60 : côté carré = +. Porte-fusible : un fil rouge de 22 AWG qui descend d’INPUT (pas dessiné), **rien ne vient de la XT60**. Prise ronde : 1 = +12 V après ce fusible de 2 A, 2 = masse de la XT60.
+1. Soudez tout d’abord. XT60 : côté carré = +. Porte-fusible : un fil rouge de 22 AWG qui descend d’INPUT (pas sur l’image), **rien ne vient de la XT60**. Prise ronde : 1 = +12 V après ce fusible de 2 A, 2 = masse de la XT60.
 2. Écrou de la prise ronde dans sa fente. XT60 et porte-fusible par le dessus.
 3. Fils dans la rainure et le tube, mousse fendue dans le pied. Deux M3x10, puis trois M3x6, deux rondelles sur chacune.
 4. Soudez la MR30 femelle, repérée INPUT : + et − à ses deux bouts, le fil du porte-fusible au milieu.

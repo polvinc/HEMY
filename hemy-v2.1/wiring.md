@@ -34,7 +34,7 @@ Copper wire only, never copper-clad aluminium. For the 12 V, red is + and black 
 |---|---|---|---|---|---|
 | Supply | battery | foot of the mount | 14 AWG | **1500 at most** | XT60, female on the cable |
 | INPUT | XT60 of the foot | power board `IN`, through the RA axis | 16 AWG | 170 + 45 | MR30, female on the side of the foot |
-| Return for the base | power board `MOUNT +` | fuse holder of the foot, through the RA axis | 22 AWG red, thin insulation | 45 + 170 | the middle contact of INPUT |
+| Return for the base | power board `MOUNT +` | fuse holder of the foot, through the RA axis | 22 AWG red, thin insulation | 50 + 170 | the middle contact of INPUT |
 | SADDLE | power board `SADDLE` | 12 V board of the saddle, through the DEC axis | 16 AWG | 45 + 150 | XT30, female on the side of the power board |
 | Mount | power board `MOUNT` | ERB, contacts 1 and 2 under the green socket | 22 AWG, thin insulation | 115 + 92 | PA 2 power board side, PAL 2 ERB side |
 | Push button | power board `BUTTON` | rear plate | 26 AWG, 4 wires | 120 + 40 | PA 4 power board side, PAL 4 button side |

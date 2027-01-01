@@ -58,7 +58,6 @@ To publish the change, see [how to contribute](../CONTRIBUTING.md).
 
 - **Cables** are drawn at the start position, without slack. Cut a real cable to the length of the guides, never of this model.
 - The cables that bend with the latitude are drawn for 48° only, and hidden at the others.
-- **12 V of the Polar Base, v2.1:** the wire that brings it back from the power board to the fuse under the mount is not drawn. That fuse is a 2 A one, in the tree it is still called `SB Fuse MINI 3 A`.
 - Plugs, push button and Wi-Fi module of v2.1 are simple shapes with the sizes of the data sheets. The sealant and most cable ties are not drawn.
 - **On v2.0, three sorts of screws are not the right ones.** The [shopping list](../hemy-v2.0/order/4-shopping.md) is right: 9 screws M3x30 in the saddle (11 drawn), M4x10 with a 0.8 mm washer on main frame A (M4x8 drawn), M5x12 under the Vixen plate (M5x10 drawn).
 
