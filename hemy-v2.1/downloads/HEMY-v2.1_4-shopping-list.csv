@@ -45,12 +45,13 @@ LCSC,-,5,1,"XT30, male half. Put the spares away: never one on INPUT",XT30U-M,0.
 LCSC,-,5,1,"XT30, female half",XT30U-F,0.208 USD,https://www.lcsc.com/product-detail/C99102.html
 LCSC,F0,2,1,"MINI fuse 15 A, blue: supply cable",Littelfuse 0997015.WXN,0.61 USD,https://www.lcsc.com/product-detail/C207027.html
 LCSC,F1,5,1,"MINI fuse 10 A, red: saddle",0297010.WXNV,0.0996 USD,https://www.lcsc.com/product-detail/C151094.html
-LCSC,F2,5,2,"MINI fuse 3 A, violet: mount, and Polar Base",0297003.WXNV,0.1136 USD,https://www.lcsc.com/product-detail/C151092.html
+LCSC,F2,5,1,"MINI fuse 3 A, violet: mount and Polar Base",0297003.WXNV,0.1136 USD,https://www.lcsc.com/product-detail/C151092.html
+LCSC,-,5,1,"MINI fuse 2 A, grey: Polar Base alone, under the mount",0297002.WXNV,"0.1151 USD, read on 1 January 2027",https://www.lcsc.com/product-detail/C151091.html
 LCSC,-,1,1,Fuse holder of the supply cable,Littelfuse 0FHM0001ZXJ,3.93 USD,https://www.lcsc.com/product-detail/C427665.html
 LCSC,-,2,2,12 V jack of the saddle,Same Sky PJ-063AH,2.20 USD,https://www.lcsc.com/product-detail/C22434582.html
-LCSC,-,1,1,Holder of the 3 A fuse,3568,1.6742 USD,https://www.lcsc.com/product-detail/C5249699.html
+LCSC,-,1,1,"Fuse holder of the Polar Base, under the mount",3568,1.6742 USD,https://www.lcsc.com/product-detail/C5249699.html
 LCSC,"SD-12V F4, F5",4,2,"Slow fuse 5 A, 1206, 12 V board of the saddle",SF-1206SA500M-2,1.5188 USD,https://www.lcsc.com/product-detail/C3177555.html
-LCSC,-,1,1,"Lead 22 AWG, 0.5 m, red and black, 1.5 mm thick at most: cut the plug off",X3025T-PSN-A22RB-L500-T3,0.2961 USD,https://www.lcsc.com/product-detail/C5190096.html
+LCSC,-,2,2,"Lead 22 AWG, 0.5 m, red and black, 1.5 mm thick at most: cut the plug off",X3025T-PSN-A22RB-L500-T3,0.2961 USD,https://www.lcsc.com/product-detail/C5190096.html
 LCSC,-,2,2,"Lead 26 AWG, 0.3 m, 11 wires: cut the plug off",S108510010,0.6849 USD,https://www.lcsc.com/product-detail/C385821.html
 LCSC,-,1,1,"Lead 28 AWG, 0.3 m, 10 colours: cut the plugs off",X9821TF-PSN-A28RBYWGLPEN(YR)-L300-X9821TF-F,0.7631 USD,https://www.lcsc.com/product-detail/C5832271.html
 LCSC,-,10,1,"Housing PA 2, 12 V",PAP-02V-S,0.0488 USD,https://www.lcsc.com/product-detail/C161863.html
