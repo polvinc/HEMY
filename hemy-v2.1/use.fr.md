@@ -92,7 +92,7 @@ Avec un ordinateur : [logiciels et ports](../firmware/README.fr.md#avec-quels-lo
 |---|---|
 | AD | s'arrête 15° après le méridien, la ligne nord-sud du ciel : à 105° environ du départ. **Ne réglez jamais plus :** les câbles se tordraient |
 | Hauteur de la cible | de −10 à 80°, voir les [réglages](../firmware/settings.md#limits) (en anglais) |
-| Portes | jamais de télescope avec une porte ouverte : le boîtier est 6 à 9 fois plus souple (calculé) |
+| Portes | jamais de télescope avec une porte ouverte : le boîtier est 6 à 9 fois plus souple (calculé). [Portes transparentes](buy.fr.md#portes-transparentes) : vis à 0,3 N·m, eau et savon seulement |
 
 ## Pluie et entretien
 

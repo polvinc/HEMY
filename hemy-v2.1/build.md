@@ -799,7 +799,7 @@ An O-ring that stands out of a corner gets pinched under the door: press it in a
 *Tools: Torx T10, torque screwdriver, silicone grease.*
 
 > [!WARNING]
-> Never a telescope with a door off or loose: the doors carry the load.
+> Never a telescope with a door off or loose: the doors carry the load. **Clear doors SB-31: 0.3 N·m, not 0.8,** with [other screws](buy.md#clear-doors).
 
 ### 31. The foot: Vixen plate, or the Polar Base
 

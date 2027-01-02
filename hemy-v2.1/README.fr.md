@@ -37,6 +37,10 @@ L'axe qui suit le ciel s'appelle **AD**, pour ascension droite (RA en anglais, l
 
 *Sur l'image : power board = carte d'alimentation, avec les fusibles F1 et F2, reducer = réducteur, belt = courroie, brake = frein, plugs = connecteurs, button = bouton, plug = prise.*
 
+<img src="pictures/clear-doors-dark.jpg" width="900" alt="La monture fermée, avec ses portes transparentes, sur fond sombre">
+
+En option : des [portes transparentes](buy.fr.md#portes-transparentes) en polycarbonate, pour voir la monture travailler. Dessinées, jamais fabriquées.
+
 ## Les chiffres
 
 | Calculés, ou lus dans le modèle 3D | |

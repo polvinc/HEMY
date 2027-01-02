@@ -39,6 +39,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | **SB-25** | Wi-Fi bracket | <img src="pictures/parts/SB-25.png" width="90" alt="Wi-Fi bracket"> | [8](#8-rear-plate-and-electronics) |
 | **SB-29** | Wi-Fi clamp | <img src="pictures/parts/SB-29.png" width="90" alt="Wi-Fi clamp"> | [8](#8-rear-plate-and-electronics) |
 | **SB-30** | Flange ring | <img src="pictures/parts/SB-30.png" width="90" alt="Flange ring"> | [1](#1-flange-at-the-foot-of-the-mount) |
+| **SB-31** | [Clear door](buy.md#clear-doors), an option in place of SB-05 | <img src="pictures/parts/SB-31.png" width="90" alt="Clear door"> | [6](#6-the-body-four-plates-and-two-doors) |
 
 <details>
 <summary><b>Bought parts: 66 numbers</b></summary>

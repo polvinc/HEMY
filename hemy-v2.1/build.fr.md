@@ -799,7 +799,7 @@ Un joint torique qui dépasse dans un coin se fait pincer sous la porte : enfonc
 *Outils : Torx T10, tournevis dynamométrique, graisse silicone.*
 
 > [!WARNING]
-> Jamais de télescope avec une porte ôtée ou desserrée : les portes portent la charge.
+> Jamais de télescope avec une porte ôtée ou desserrée : les portes portent la charge. **Portes transparentes SB-31 : 0,3 N·m, pas 0,8,** avec [d'autres vis](buy.fr.md#portes-transparentes).
 
 ### 31. Le pied : plaque Vixen, ou Polar Base
 

@@ -196,7 +196,7 @@ VIEWS = [
   ('Collar', 2, 'One on each side of the weight', 'Une de chaque côté du poids')])]
 
 PARTS = {   # number or size: English, French
- 'SB-01': ('RA plate', 'Plaque AD'), 'SB-02': ('DEC plate', 'Plaque DEC'), 'SB-03': ('Top plate', 'Plaque du dessus'), 'SB-04': ('Rear plate', 'Plaque arrière'), 'SB-05': ('Door', 'Porte'), 'SB-10': ('Saddle', 'Platine'), 'SB-11': ('Flange', 'Bride'),
+ 'SB-01': ('RA plate', 'Plaque AD'), 'SB-02': ('DEC plate', 'Plaque DEC'), 'SB-03': ('Top plate', 'Plaque du dessus'), 'SB-04': ('Rear plate', 'Plaque arrière'), 'SB-05': ('Door', 'Porte'), 'SB-31': ('Clear door', 'Porte transparente'), 'SB-10': ('Saddle', 'Platine'), 'SB-11': ('Flange', 'Bride'),
  'SB-28': ('Counterweight support', 'Support du contrepoids'), 'A07': ('Brake support', 'Support du frein'), 'A08': ('Motor support', 'Support de moteur'), 'A10': ('Saddle clamp', 'Mâchoire de la platine'), 'A12': ('Large pulley, 70 teeth', 'Grande poulie, 70 dents'), 'SD-02': ('Stop plate', "Plaque d'arrêt"),
  'SB-13': ('Housing of the sockets', 'Boîtier des prises'), 'SB-17': ('Cradle of the power board', "Berceau de la carte d'alimentation"), 'SB-18': ('DEC cable tube', 'Tube des câbles DEC'), 'SB-19': ('V-ring cover', 'Cache du V-ring'), 'SB-21': ('Saddle drawer', 'Tiroir de la platine'), 'SB-22': ('Lid of the drawer', 'Couvercle du tiroir'), 'SB-23': ('Saddle cap', 'Cache de la platine'),
  'SB-25': ('Wi-Fi bracket', 'Support du module Wi-Fi'), 'SB-29': ('Wi-Fi clamp', 'Patte du module Wi-Fi'), 'SB-30': ('Flange ring', 'Couronne de la bride'), 'PW-02': ('RA cable tube', 'Tube des câbles AD'),
@@ -213,7 +213,7 @@ PARTS = {   # number or size: English, French
 for q in {p[0] for v in VIEWS for p in v['parts']}:
     m = re.match(r'(M\d)×(\d+)$', q)
     if m: PARTS[q] = (f'Screw {m[1]} × {m[2]}', f'Vis {m[1]} × {m[2]}')
-PAGE = dict(folder='hemy-v2.1',
+PAGE = dict(folder='hemy-v2.1', extra={'SB-31': ('[Clear door](buy.md#clear-doors), an option in place of SB-05', '[Porte transparente](buy.fr.md#portes-transparentes), en option à la place de SB-05', 'SB-05')},
  en=dict(head='# Every part of HEMY v2.1\n\n[Home](../README.md) · [HEMY v2.1](README.md) · **Parts** · [Buy](buy.md) · [Build](build.md) · [Wiring](wiring.md) · [Use](use.md) · *[En français](parts.fr.md)*', legend='**Blue:** machined. **Orange:** 3D printed. **Grey:** bought ready made. Wires are not shown: see [Wiring](wiring.md).',
   intro='Thirteen exploded views. Each part carries its number on the picture, and its line is in the table right below. The same numbers are in the 3D files, the drawings, the shopping list and the assembly steps. A part without a number carries its size or its name.',
   end='Shops and prices: [Buy](buy.md). Order of assembly: [Build](build.md). The base below: [parts of the Polar Base](../polar-base/parts.md).'),

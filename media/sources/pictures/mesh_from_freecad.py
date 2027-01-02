@@ -1,6 +1,6 @@
 """meshes and colours for the pictures, from "HEMY v2.1 on the Polar Base - NOT BUILT.FCStd", latitude 48, azimuth 0, RA and DEC at home. Run with FreeCAD, three minutes, or about one with four runs at the same time and the last line:
 OUT=HEMY_WORK/mesh freecad/tools/fc.sh media/sources/pictures/mesh_from_freecad.py
-LOT=0/4 OUT=... , LOT=1/4 ... : base-0.npz, mount-0.npz ... ; then  python3 mesh_from_freecad.py JOIN HEMY_WORK/mesh
+CLEAR=1: with the clear doors SB-31 in place of the doors SB-05. LOT=0/4 OUT=... , LOT=1/4 ... : base-0.npz, mount-0.npz ... ; then  python3 mesh_from_freecad.py JOIN HEMY_WORK/mesh
 base.npz: axes of the base (X east, Y north, Z up, 0 = top of the tripod). mount.npz: axes of the mount (Z = RA axis, 0 = flange, X = DEC axis).
 A name is "label|number of the part|number of the solid"; a cable also has " @number" after its label.
 pose.json: where the mount stands on the base at 48 deg, and for each part of the mount the axis it turns with: fix, RA or DEC."""
@@ -17,6 +17,7 @@ elif not os.environ.get('MESHDONE'):
         import numpy as np, FreeCAD as App, Part, MeshPart, monture as m
         R = m.RACINE; CJ = R + 'tools/json/couleurs/'; KEYS = {os.path.basename(f)[:-5].split('__')[-1] + '.FCStd': json.load(open(f)) for f in glob.glob(CJ + '*.json')}
         App.ParamGet('User parameter:BaseApp/Preferences/Document').SetBool('NoPartialLoading', True); d = App.openDocument(R + 'HEMY v2.1 on the Polar Base - NOT BUILT.FCStd', True); asm = d.getObject('Assemblage'); L = []
+        if os.environ.get('CLEAR'): [setattr(d.getObject('SE_v_' + k), 'Visibility', k == 'clear') for k in ('door_p', 'door_m', 'clear')]      # the option SB-31 in place of the doors SB-05, for clear_doors.py
         def flat(c):
             if c is None: return None
             if isinstance(c[0], list): return [q[1] if isinstance(q[0], int) else q for q in c]

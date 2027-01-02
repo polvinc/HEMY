@@ -42,7 +42,7 @@
 ## Votre monture est fermée
 
 1. Faites l'[essai d'une heure](use.fr.md#lessai-dune-heure) de l'électronique.
-2. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 18 et 19.
+2. Vous avez la [Polar Base](../polar-base/build.fr.md) ? La monture se pose dessus à ses étapes 16 et 17.
 3. Lisez [ce qu'elle peut porter](use.fr.md#ce-quelle-peut-porter). **DEC n'a pas de frein :** équilibrez le télescope, et tenez-le quand vous allumez et éteignez.
 4. [Votre première nuit](use.fr.md#chaque-nuit).
 

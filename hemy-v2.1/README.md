@@ -35,6 +35,10 @@ The axis that follows the sky is called **RA**. The one that chooses the target 
 
 <img src="pictures/inside.jpg" width="900" alt="The mount with its doors open on both sides, and the names of what one sees">
 
+<img src="pictures/clear-doors-dark.jpg" width="900" alt="The closed mount with its clear doors, on a dark background">
+
+Option: [clear doors](buy.md#clear-doors) in polycarbonate, to see the mount at work. Drawn, never made.
+
 ## Figures
 
 | Calculated or read in the 3D model | |

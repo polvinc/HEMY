@@ -6,6 +6,8 @@ The big steps only. Every detail is in the [history of Git](https://github.com/p
 
 ## January 2027
 
+**2 January: option [clear doors](hemy-v2.1/buy.md#clear-doors) for HEMY v2.1.** SB-31, in polycarbonate, in place of SB-05, to see the inside. Drawn and calculated, never made: with two of them the body bends 2.4 times more, the whole mount vibrates about 4 % slower.
+
 **1 January: first torques measured on a v2.0,** by the author ([figures](hemy-v2.0/order/README.md#what-was-measured)).
 
 - RA, brake closed: 10 kg at 0.60 m from the axis, 59 N·m, without slipping. The calculation gave 26 N·m. DEC, without a brake: it begins to turn at about 9 N·m.

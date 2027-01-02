@@ -39,6 +39,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | **SB-25** | Support du module Wi-Fi | <img src="pictures/parts/SB-25.png" width="90" alt="Support du module Wi-Fi"> | [8](#8-plaque-arrière-et-électronique) |
 | **SB-29** | Patte du module Wi-Fi | <img src="pictures/parts/SB-29.png" width="90" alt="Patte du module Wi-Fi"> | [8](#8-plaque-arrière-et-électronique) |
 | **SB-30** | Couronne de la bride | <img src="pictures/parts/SB-30.png" width="90" alt="Couronne de la bride"> | [1](#1-bride-au-pied-de-la-monture) |
+| **SB-31** | [Porte transparente](buy.fr.md#portes-transparentes), en option à la place de SB-05 | <img src="pictures/parts/SB-31.png" width="90" alt="Porte transparente"> | [6](#6-le-boîtier--quatre-plaques-et-deux-portes) |
 
 <details>
 <summary><b>Pièces achetées : 66 numéros</b></summary>

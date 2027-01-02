@@ -453,6 +453,7 @@ Trop minces pour cette boutique. Votre imprimante à filament suffit pour ces de
 |---|---|
 | La monture sur une tête Vixen, sans la Polar Base | C18 (AliExpress), quatre S25 (Bricovis) et quatre rondelles S03 |
 | Une queue d'aronde Losmandy sous le télescope | deux SD-02, quatre vis M5x16 (Bricovis) |
+| Voir l'intérieur | des [portes transparentes](#portes-transparentes) SB-31 à la place des portes SB-05. Pour deux : 32 S11 et 32 S02 de plus (Bricovis) |
 | Un contrepoids, pour les tubes lourds | SB-28, quatre vis M6x16 (Bricovis), et la barre, le poids et les bagues ci-dessous |
 
 Le métal, chez JLCCNC, prix du 28 décembre 2026 :
@@ -470,6 +471,35 @@ Pour le contrepoids :
 | - | 1 | 1 | Contrepoids, **5 kg au plus,** alésage 20 mm | Sky-Watcher, deux poids de 1,5 et 3,5 kg, épais de 24 et 45 mm. 150 mm de diamètre au plus : la boutique ne le donne pas | 60 EUR | [telescopes-et-accessoires.fr](https://www.telescopes-et-accessoires.fr/contrepoids/8346-contrepoids-5kg-sky-watcher-pour-eq5-eq3-2-15kg-35kg-3664055001657.html) |
 | - | 2 | 2 | Bague d'arrêt, de chaque côté du poids | DIN 705 **A20** | - | chercher : shaft collar 20 mm DIN 705 |
 
+
+### Portes transparentes
+
+<img src="pictures/clear-doors.jpg" width="900" alt="La monture fermée par ses deux portes transparentes, vue des deux côtés : on voit les courroies, les moteurs, les cartes et les fusibles">
+
+SB-31 prend la place de SB-05, d'un côté ou des deux, avec le même joint et les mêmes trous. **Dessinée et calculée, jamais fabriquée.** La porte en aluminium reste la porte normale.
+
+| Ref | Qté | Pièce | Matière | Finition | Prix pièce, EUR | Remarque à coller | Fichiers |
+|---|---|---|---|---|---|---|---|
+| SB-31 | **2** | Porte transparente, 129 x 121 x 6 | Polycarbonate (PC), transparent | aucune | pas encore lu | Clear polycarbonate (PC), not acrylic (PMMA). QUANTITY 2, identical. Sheet of 6: leave both faces of the sheet as they are, with their protective film. Machine only the outline, the step of the frame, the groove and the 16 holes. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep, smooth: a seal lies there. No blasting, no polishing, no vapour. No chip and no crack at the holes. | [STEP](step/SB-31%20Clear%20door.step?raw=true), [plan](drawings/SB-31%20Clear%20door.pdf) |
+
+| Calculé, 15 kg à 15 cm de la platine | Deux SB-05, aluminium | Une de chaque | Deux SB-31, transparentes |
+|---|---|---|---|
+| Le boîtier seul s'incline de | 26 secondes d'arc | 44 | 64 |
+| Masse des deux portes | 214 g | 208 g | 202 g |
+
+Les réducteurs fléchissent bien plus que le boîtier : avec deux portes transparentes, la fréquence propre de toute la monture baisse d'environ 4 %.
+
+- **Où :** JLCCNC et JustWay usinent tous deux le polycarbonate transparent. Envoyez le fichier STEP pour voir le prix.
+- **Jamais d'acrylique (PMMA) :** il se fend autour des vis.
+- **Refusez la finition « vapor polishing » :** JLCCNC la propose avec une teinte bleue. Le milieu de la porte garde les deux faces de la plaque, transparentes dès l'achat.
+- **Vis :** seize S11 (M3x10, tête bombée) par porte, chacune sur une rondelle S02. **0,3 N·m, pas 0,8.** Pas de frein-filet : il fend le polycarbonate. Graisse silicone seulement.
+- **Fils :** la porte passe à 0,5 mm du connecteur du câble USB d'un côté, du support du module Wi-Fi de l'autre. Vérifiez qu'aucun fil n'est pincé.
+- **Lumière :** les voyants des cartes se voient la nuit : couvrez-les de ruban noir. Le plein soleil peut gêner les capteurs de position de départ : pas essayé.
+- **Entretien :** eau et savon, aucun solvant. Le polycarbonate se raye facilement et jaunit au soleil. Pour une monture qui reste dehors toute l'année, gardez SB-05.
+
+<img src="pictures/clear-doors-apart.jpg" width="900" alt="Une porte transparente éclatée : joint, porte, seize rondelles, seize vis">
+
+*Sur l'image : O-ring = joint torique, clear = transparent, washer = rondelle, button head screw = vis à tête bombée.*
 
 ## Quand les colis arrivent
 

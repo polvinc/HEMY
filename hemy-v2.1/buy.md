@@ -471,6 +471,7 @@ Too thin for this shop, print them on any printer:
 |---|---|
 | The mount on a Vixen head, without the Polar Base | C18 (AliExpress), four S25 (Bricovis) and four washers S03 |
 | A Losmandy bar under the telescope | two SD-02, four screws M5x16 (Bricovis) |
+| To see the inside | [clear doors](#clear-doors) SB-31 in place of the doors SB-05. For two: 32 more S11 and 32 more S02 (Bricovis) |
 | A counterweight, for heavy tubes | SB-28, four screws M6x16 (Bricovis), and the bar, weight and collars below |
 
 Metal, at JLCCNC, prices of 28 December 2026:
@@ -490,6 +491,34 @@ For the counterweight:
 | - | 1 | 1 | Counterweight, **5 kg at most,** bore 20 mm | Sky-Watcher, two weights of 1.5 and 3.5 kg, 24 and 45 mm thick. 150 mm across at most: the shop does not give it | 60 EUR | [telescopes-et-accessoires.fr](https://www.telescopes-et-accessoires.fr/contrepoids/8346-contrepoids-5kg-sky-watcher-pour-eq5-eq3-2-15kg-35kg-3664055001657.html) |
 | - | 2 | 2 | Shaft collar, both sides of the weight | DIN 705 **A20** | - | search for: shaft collar 20 mm DIN 705 |
 
+
+### Clear doors
+
+<img src="pictures/clear-doors.jpg" width="900" alt="The mount closed by its two clear doors, seen from both sides: belts, motors, boards and fuses show through">
+
+SB-31 takes the place of SB-05, on one side or on both, with the same seal and the same holes. **Drawn and calculated, never made.** The aluminium door stays the normal one.
+
+<!-- links: 1-machining -->
+| Ref | Qty | Part | Material | Finish | Price each, EUR | Remark to paste | Files |
+|---|---|---|---|---|---|---|---|
+| SB-31 | **2** | Clear door, 129 x 121 x 6 | Polycarbonate (PC), clear | none | not read yet | Clear polycarbonate (PC), not acrylic (PMMA). QUANTITY 2, identical. Sheet of 6: leave both faces of the sheet as they are, with their protective film. Machine only the outline, the step of the frame, the groove and the 16 holes. No thread. Groove 2.7 +0.1/0 wide, 1.5 +0.05/0 deep, smooth: a seal lies there. No blasting, no polishing, no vapour. No chip and no crack at the holes. | [STEP](step/SB-31%20Clear%20door.step?raw=true), [drawing](drawings/SB-31%20Clear%20door.pdf) |
+
+| Calculated, 15 kg at 15 cm from the saddle | Two SB-05, aluminium | One of each | Two SB-31, clear |
+|---|---|---|---|
+| The body alone tilts by | 26 arcsec | 44 | 64 |
+| Weight of the two doors | 214 g | 208 g | 202 g |
+
+The reducers bend much more than the body: with two clear doors, the natural frequency of the whole mount drops by about 4 %.
+
+- **Where:** JLCCNC and JustWay both machine clear polycarbonate. Send the STEP file to see the price.
+- **Never acrylic (PMMA):** it cracks around the screws.
+- **Refuse the finish "vapor polishing":** JLCCNC offers it with a blue tint. The middle of the door keeps the two faces of the sheet, clear as bought.
+- **Screws:** sixteen S11 (M3x10, button head) for each door, each on a washer S02. **0.3 N·m, not 0.8.** No threadlocker: it cracks polycarbonate. Silicone grease only.
+- **Wires:** the door goes 0.5 mm from the plug of the USB cable on one side, from the Wi-Fi bracket on the other. Check that no wire is caught.
+- **Light:** the lamps of the boards show at night: cover them with black tape. Full sun may disturb the home sensors: not tried.
+- **Care:** water and soap, no solvent. Polycarbonate scratches easily and turns yellow in the sun. For a mount that stays outside all year, keep SB-05.
+
+<img src="pictures/clear-doors-apart.jpg" width="900" alt="A clear door apart: seal, door, sixteen washers, sixteen screws">
 
 ## When the parcels arrive
 

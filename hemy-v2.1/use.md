@@ -92,7 +92,7 @@ With a computer: [programs and ports](../firmware/README.md#works-with), [KStars
 |---|---|
 | RA | stops 15° past the meridian, the north-south line of the sky: about 105° from the start. **Never set more:** the cables would twist |
 | Height of the target | −10 to 80°, see the [settings](../firmware/settings.md#limits) |
-| Doors | never a telescope with a door open: the case is 6 to 9 times softer (calculated) |
+| Doors | never a telescope with a door open: the case is 6 to 9 times softer (calculated). [Clear doors](buy.md#clear-doors): screws at 0.3 N·m, water and soap only |
 
 ## Rain and care
 
