@@ -22,6 +22,7 @@ KNOWN={'A10':(1e-4,1e-3,'the fillet R2.1 is made before the 0.5 mm chamfer: Soli
        'PL-P20':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.002 % apart'),
        'PL-P25':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.002 % apart'),
        'PW-04':(1e-4,1e-4,'the same faces; the two programs measure this volume 0.008 % apart')}
+CLEAR={'SB-31':dict(color='#d6e8f2',opacity=.3)}      # clear plastic: seen through
 RESERVED={'floor':'floor_height'}                # names of FreeCAD that are functions in SolidCraft
 V21=os.path.join(HERE,'hemy-v2.1.json'); V21=json.load(open(V21)) if os.path.exists(V21) else {}      # HEMY v2.1: colours of the made parts, written by fc_sealed.py
 PIECES={'Pocket 30 - bottom of the letters, Ø63.2':9}   # a tool in several pieces: how many there are when this feature comes
@@ -379,10 +380,10 @@ def looks(s,B,code):
     """material and colour, the same colours as in FreeCAD (freecad/tools/monture.py)"""
     import monture as m
     n=B['label']; t=B['note'] or ''; c=next((q[2] for k,q in m.P20.items() if k==code),None) or next((c for f,c in m.PK.values() if os.path.basename(f).startswith(code+' ')),None) or dict(A05b='plaque',A13='mobile').get(code,'v27c' if code.startswith('PL-P') else 'v27')
-    w=next((w for x,w in (('7075-T6 only',('Aluminium 7075-T6',2.81)),('PETG',('PETG',1.27)),('6061',('Aluminium 6061-T6',2.70)),('luminium',('Aluminium',2.70)),('ASA',('ASA',1.07)),('PA12',('PA12, sintered',1.01)),('Polycarbonate',('Polycarbonate, UV grade',1.20)),('Polyester',('Polyester',1.38))) if x in t.replace('never PETG','')),None)
+    w=next((w for x,w in (('7075-T6 only',('Aluminium 7075-T6',2.81)),('PETG',('PETG',1.27)),('6061',('Aluminium 6061-T6',2.70)),('luminium',('Aluminium',2.70)),('ASA',('ASA',1.07)),('PA12',('PA12, sintered',1.01)),('Polycarbonate (PC)',('Polycarbonate, clear',1.20)),('Polycarbonate',('Polycarbonate, UV grade',1.20)),('Polyester',('Polyester',1.38))) if x in t.replace('never PETG','')),None)
     if w: s.run('material.create',name=w[0],density_g_cm3=w[1]); s.run('material.assign',bodies=[n],material=w[0])
     else: s.warn.append('no material written in FreeCAD: '+t[:60])
-    s.run('appearance.assign',bodies=[n],color='#%02x%02x%02x'%tuple(round(255*x) for x in (V21['colours'].get(code,V21['print']) if code.startswith('SB-') else m.C[c])))
+    s.run('appearance.assign',bodies=[n],**(CLEAR.get(code) or dict(color='#%02x%02x%02x'%tuple(round(255*x) for x in (V21['colours'].get(code,V21['print']) if code.startswith('SB-') else m.C[c])))))
 def convert(f,tmp):
     J=json.load(open(f)); n=os.path.basename(f)[:-5]; B=J['bodies'][0]; s=Part(J); log=[]
     plain=any(o['type']=='FeatureBase' for o in B['features']); s.warn+=['a plain solid, as in FreeCAD: it is drawn in another program'] if plain else []

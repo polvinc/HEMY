@@ -12,7 +12,7 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools")); sys.dont_write_bytecode = True
 import make_downloads as pages
-COLOURS = {"dark gray": (.35, .36, .38), "red": (.75, .08, .10), "natural": (.80, .82, .84), "black": (.12, .12, .13), "as machined": (.62, .63, .65), "blue": (.17, .38, .72),
+COLOURS = {"dark gray": (.35, .36, .38), "red": (.75, .08, .10), "natural": (.80, .82, .84), "black": (.12, .12, .13), "as machined": (.62, .63, .65), "blue": (.17, .38, .72), "clear": (.84, .91, .95),
            "white nylon": (.95, .95, .93), "dark nylon": (.24, .24, .26)}      # sRGB. JLC3DP: 3201PA-F and MJF are grayish black, 3301PA and 1172Pro white (read on 31 December 2026)
 # order page: colour of its printed parts at JLC3DP. The first page counts
 PAGES = {"hemy-v2.1/buy.md": "dark nylon", "polar-base/buy.md": "white nylon", "upgrades/power/buy.md": "dark nylon", "upgrades/saddle/buy.md": "dark nylon",
@@ -28,6 +28,7 @@ def colour(page, row):
     if re.search(r"\b(6061|7075)", text):
         if "anodised" not in text and "as machined" in text: return "as machined"
         return next((c for c in ("dark gray", "red", "black", "natural") if re.search(rf"\b{c}\b", text)), "natural") if "anodised" in text else AUTHOR.get(row["Ref"])
+    if "polycarbonate" in text: return "clear"      # the option SB-31: a STEP file cannot be seen through
     if page.startswith("upgrades/") and "pa12" not in text: return None      # printed at home, with any filament
     if "any plastic" in text and "pa12" not in text: return None
     return "blue" if re.search(r"\bblue\b", text) else PAGES[page]

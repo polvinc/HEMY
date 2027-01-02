@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Workshop drawings of the seven metal parts of HEMY v2.1, read from the published STEP files: SB-01 to SB-05, SB-10, SB-11.
+And of the option SB-31, the clear door in polycarbonate: it is drawn only when its number is given.
 They use the drawing engine of the Polar Base, as kit_drawings.py. Needs build123d 0.13.0.   python sealed_body_drawings.py [SB-01 ...]   (HEMY_DRAWINGS = other output folder)
 Places and sizes of the holes come from the STEP file. Only the threads and their useful depths are written here (ROWS), because a STEP file does not hold them; sealed_body_quote.py compares them with the native files.
 The run stops when a hole of the part is in no row, when a row finds another number of holes than written, or when a dimension does not lie on the part. Never built, never tested."""
@@ -15,6 +16,7 @@ NEWER = {"SB-11": ("2026-12-31", "HEMY v2.1, third issue"), **{c: ("2026-12-31",
 # Third issue of 2026-12-30: SB-01, SB-02, seat 80.2 in place of 80.5; SB-03, SB-04, SB-10, easier to machine at home. 2026-12-31, fewer kinds of screws: threads of the covers and of the plate PW-02 deeper, for longer screws; no more M6 drains in SB-01; the counterbores of SB-11 5 deeper, for the M3x25 of the saddle
 # SB-04 on 2026-12-31: board FYSETC ERB V2.0, three posts in new places, pocket 1.5 longer, the two threads B 1.5 nearer to the edge. SB-03 on the same day: no window for a GPS antenna any more, so no opening, no groove, six threads less, and two pockets in place of three
 PARTS = ["SB-01", "SB-02", "SB-03", "SB-04", "SB-05", "SB-10", "SB-11"]
+OPTIONS = ["SB-31"]
 MAT = {c: "7075-T6" if c == "SB-10" else "6061-T6" for c in PARTS}; RHO = {"6061-T6": 2.70, "7075-T6": 2.81}
 COLOUR = {**{c: "dark gray" for c in PARTS}, "SB-04": "red", "SB-05": "natural"}; QTY = {c: 2 if c == "SB-05" else 1 for c in PARTS}
 DRILL = {2.5: "M3 × 0.5", 3.3: "M4 × 0.7", 4.2: "M5 × 0.8", 5.0: "M6 × 1", 10.5: "M12 × 1.5"}; TAPS = {d: t.split(" ")[0] for d, t in DRILL.items()}
@@ -35,11 +37,12 @@ ROWS = {
     ("C", 6, "X", [(4.3, 62, 64.1), (7.4, 64.1, 67)], None, None, HEADS, "OUTSIDE face"), ("D", 8, "Y", [(2.5, 44, 52)], True, 6, None, SIDES), ("E", 4, "X", [(5.0, 58, 67)], True, 7, None, "OUTSIDE face"),
     ("F", 1, "X", [(16.2, 64, 67)], None, None, "Ø16.2 +0.1/0", "OUTSIDE face"), ("G", 1, "X", [(6.5, 64, 65.7)], None, None, "Ø6.5 through, countersink 90° to Ø9.1 from outside", "OUTSIDE face"), ("H", 1, "X", [(10.5, 55, 67)], True, None, None, "OUTSIDE face")],
  "SB-05": [("A", 16, "Y", [(3.2, 52, 53.8)], None, None, "Ø3.2 +0.1/0 through, countersink 90° to Ø5.6 +0.1/0 from outside", "frame")],
+ "SB-31": [("A", 16, "Y", [(3.4, 52, 56.5)], None, None, "Ø3.4 +0.1/0 through, NO countersink", "frame")],
  "SB-10": [("H1", 12, "Z", [(3.4, 0, 7.5)], None, None, "Ø3.4 +0.1/0", "ledge Z 7.5"), ("H3", 2, "Y", [(5.0, 5.5, 25.5)], True, 17, None, "bottom of H2"), ("H4", 4, "Z", [(4.2, 0, 16)], True, None, None, "plane Z 16"),
     ("H5", 2, "Z", [(2.5, 0, 3)], True, None, None, "pocket floor Z 3"), ("H6", 3, "Z", [(2.5, 2, 7.5)], True, 4, None, "ledge Z 7.5"), ("H7", 1, "Z", [(4.2, 0, 30.2)], None, None, "Ø4.2, NO THREAD, both edges broken 0.5", "top")],
  "SB-11": [("H1", 12, "Z", [(3.4, 0, 7.8), (6.5, 7.8, 22)], None, None, "Ø3.4 +0.1/0 through, counterbore Ø6.5, floor at Z 7.8 ±0.1", "foot side"), ("H2", 8, "Z", [(4.2, 14, 22)], True, 6.5, None, "foot side"),
     ("H3", 3, "Z", [(5.0, 11.5, 22)], True, 8.5, None, "foot side"), ("H4", 1, "Z", [(5.0, 14.2, 22)], True, 6.5, None, "foot side"), ("H5", 6, "Z", [(2.5, 11.5, 20)], True, 6.5, None, "REDUCER side, recess")]}
-SKIP = {"SB-01": 1, "SB-02": 1, "SB-03": 0, "SB-04": 0, "SB-05": 0, "SB-10": 1, "SB-11": 1}    # round shapes that are not in the table: bores and seats, they have their own dimensions
+SKIP = {"SB-01": 1, "SB-02": 1, "SB-03": 0, "SB-04": 0, "SB-05": 0, "SB-31": 0, "SB-10": 1, "SB-11": 1}    # round shapes that are not in the table: bores and seats, they have their own dimensions
 PLAIN = {"SB-10": [(54, -41)]}                                                                    # plain holes with the diameter of a tap drill: no thread circle
 _holes = sheet.holes; NOW = [""]
 def holes(shape, d):
@@ -316,7 +319,37 @@ def cross_flat(d, y, w):
     c = y * d[0] / d[1]; h = w / 2 / d[1]; return c - h, c + h
 
 
-SHEETS = {"SB-01": sb01, "SB-02": sb02, "SB-03": sb03, "SB-04": sb04, "SB-05": sb05, "SB-10": sb10, "SB-11": sb11}
+def sb31(s):
+    """the clear door: an option, in plastic. Its own title block and its own notes"""
+    c, name = "SB-31", "Clear door"; pl = places(c, s); O = (6.5, 0, 0); V = f"{s.volume:,.0f}".replace(",", " "); sheet.ISSUE[c] = ("2027-01-02", "HEMY v2.1, option")
+    def page(n, notes=()):
+        a = Sheet(c, name, "POLYCARBONATE, CLEAR", "A3", "1:1", "", f"{n} / 2", notes=list(notes)); x, y = a.tb[:2]
+        a.text(x + 69.6, y + 18.6, "AS MACHINED, MIDDLE", 2.1); a.text(x + 69.6, y + 14.8, "LEFT AS THE SHEET", 2.1); a.text(x, y + 53.5, "QUANTITY: 2 PIECES, IDENTICAL", 3.2, bold=True); return a
+    a = page(1)
+    t = View(a, s, "front", (106, 132), 1, "INSIDE FACE (GROOVE)", origin=O, label_at=(106, 283)); o = View(a, s, "back", (300, 132), 1, "OUTSIDE FACE", origin=O, label_at=(300, 283)); marks(o, pl, c, "A")
+    t.dim((-54, 52, 60), (67, 52, 60), "T", 0, tol=" ±0.1"); t.dim((-54, 52, 0), (-54, 52, 129), "L", 1, tol=" ±0.1"); o.dim((67, 56.5, 60), (57, 58, 60), "T", 0); o.dim((-54, 56.5, 0), (-54, 56.5, 10), "R", 0)
+    t.plane("Z", 48.5, "A", (0, 0, -1), ext=4); t.note((65.55, 52, .837), (8, -9), "four corners cut", "2.9 × 1.67 (30°)")
+    q = View(a, s & box(-60, -36, 50, 60, 40, 60), "top", (110, 66), 6, "SECTION A-A, LEFT EDGE (6:1), INSIDE FACE BELOW", origin=(-54, 52, 0), cut=("Z", 48.5, 1), full=s, label_at=(165, 112))
+    q.dim((-54, 52, 48.5), (-50.35, 52, 48.5), "B", 0); q.dim((-54, 52, 48.5), (-47.9, 52, 48.5), "B", 1); q.dim((-47.9, 52, 48.5), (-45.2, 52, 48.5), "B", 0, tol=" +0.1/0", shift=41)
+    q.dim((-54, 52, 48.5), (-54, 56.5, 48.5), "L", 0, tol=" ±0.1"); q.dim((-36, 52, 48.5), (-36, 58, 48.5), "R", 1, tol=" SHEET"); q.dim((-45.2, 52, 48.5), (-45.2, 53.5, 48.5), "R", 0, tol=" +0.05/0")
+    q.note((-43.6, 57.6, 48.5), (-14, 4), "0.8 × 45°"); q.note((-53.85, 56.35, 48.5), (-10, 12), "0.3 × 45°"); a.text(262, 82, SHEET2, 2.6, "l", bold=True)
+    notes = [f"The STEP file gives the shape, this drawing the fits and the look. Right file: volume {V} mm³. This part is an option: it takes the place of the aluminium door SB-05.",
+        f"Clear polycarbonate (PC), flat sheet of 6, without tint. NOT acrylic (PMMA): it cracks round the screws. Two identical pieces, {s.volume * 1.2e-3:.0f} g each. If the shop has a sheet protected against UV on one side: that side outside.",
+        "MIDDLE OF THE TWO LARGE FACES: do not machine it, do not polish it. It stays the clear surface of the sheet. Keep the protective film on it until the part is packed: no scratch.",
+        "Machined places (frame, groove, holes, edges): as machined, Ra 3.2, they may be matte. No bead blasting, no paint, no vapour polishing.",
+        "Thickness: that of the sheet, 6 ±0.3. Measured from the INSIDE face: frame 4.5 ±0.1 thick, groove 1.5 +0.05/0 deep.",
+        "Groove for an O-ring, all round: 2.7 wide +0.1/0, 1.5 deep +0.05/0, corners R3.65 inside and R6.35 outside, no burr, no scratch.",
+        "Inside corners at the foot of the frame and of the groove: a small radius, 0.2 to 0.4. A sharp corner starts a crack.",
+        "Inside face flat within 0.2, the door free on a table. Sharp tools, air or a coolant for polycarbonate: no alcohol, no acetone, no cutting oil.",
+        "Thin place, wanted: 0.75 between the holes and the groove. No thread and no countersink on this part.",
+        "Edges as in the STEP file, others broken 0.2, no burr: hands touch them. Other sizes: ISO 2768-m. Zero of the table: centre of the door. In the STEP file it is at X 6.5, Z 64.5.",
+        "Fitting: O-ring 135 × 2. Sixteen button heads M3 × 10, ISO 7380, each on a washer 7 × 0.5. Crosswise in two rounds, 0.3 N·m, NOT the 0.8 N·m of the aluminium door. No threadlocker, and only silicone grease."]
+    z = page(2, notes)
+    z.table(20, 284, "HOLES", HEAD, rows(c, pl, dict(A=lambda p: (p[0] - 6.5, p[2] - 64.5))), h=2.2, pitch=5.4); z.write_notes(20, 262, 205, h=2.5, pitch=4.5)
+    iso(z, s, (285, 130), .7, (.8, 1.2, .6), "OUTSIDE"); iso(z, s, (365, 130), .7, (.8, -1.2, .6), "INSIDE"); return [a, z]
+
+
+SHEETS = {"SB-01": sb01, "SB-02": sb02, "SB-03": sb03, "SB-04": sb04, "SB-05": sb05, "SB-10": sb10, "SB-11": sb11, "SB-31": sb31}
 if __name__ == "__main__":
     bad = 0
     for c in sys.argv[1:] or PARTS:

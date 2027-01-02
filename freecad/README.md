@@ -20,7 +20,7 @@ You do not need this folder to build a mount. It is for looking inside, measurin
 2. Open one of the five files.
 3. For a short tree: View > Tree view actions > Single document.
 
-**To see the inside of HEMY v2.1,** click the eye of the two lines `v2.1 - door`. On v2.0, hide `A05 Top plate` and `A03 Lateral plate A`.
+**To see the inside of HEMY v2.1,** click the eye of the two lines `v2.1 - door`. To see it behind the [clear doors](../hemy-v2.1/buy.md#clear-doors), an option: hide these two lines, then click the eye of the line `v2.1 - clear doors, option`. On v2.0, hide `A05 Top plate` and `A03 Lateral plate A`.
 
 ## Move it
 

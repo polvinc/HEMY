@@ -2,6 +2,7 @@
 PIECE=... fc.sh sealed_body.py. Study: drawn and checked in 3D, never built, never tested. SB_OUT=<folder> writes the parts there instead of the repository, for a trial.
 Axes: SB-01 to SB-05 are drawn in the axes of the mount (RA = Z, foot at -Z; DEC = X at z = 70, saddle at -X; home position), SB-05 as the door of the +Y side.
 SB-17, printed cradle of the fuse board F1 / F2: in the axes of the mount too.
+SB-31, clear door in polycarbonate: an option in place of SB-05, same axes. In the two complete files its line is hidden.
 SB-19, printed cover round a V-ring, the same part twice (DEC and RA), four screws each: Z = away from the body, 0 on the face of SB-01 or SB-02.
 The electronics on the rear plate SB-04: sealed_body_electronics.py.
 The other parts have their own scripts: sealed_body_saddle.py (SB-10, SB-18, SB-21 to SB-23), sealed_body_flange.py (SB-11, SB-13, SB-30), sealed_body_wifi.py (SB-25, SB-29) and sealed_body_counterweight.py (SB-28). They come from the saddle SD-01 and the flange PW-01 of the kits, with a collar for the V-ring.
@@ -42,7 +43,7 @@ M3D=[(0,107),(18.5,102.043),(32.043,88.5),(32.043,51.5),(18.5,37.957),(-18.5,37.
 ALU='6061-T6, 3-axis milling'
 _ra=App.Placement(V(),App.Rotation(V(1,0,0),180)); _door2=App.Placement(V(X0+X1,0,0),App.Rotation(V(0,0,1),180))
 _sad=App.Placement(App.Matrix(0,0,-1,-62.5, 0,1,0,0, 1,0,0,70)); _foot=App.Placement(V(0,0,-8.5),App.Rotation(V(0,1,0),180))       # from the axes of the saddle and of the flange to those of the mount
-PLACE={'SB-05':[('+Y','body',App.Placement()),('-Y','body',_door2)],
+PLACE={**{c:[('+Y','body',App.Placement()),('-Y','body',_door2)] for c in('SB-05','SB-31')},
        **{c:[('','saddle',_sad)] for c in('SB-10','SB-18','SB-21','SB-22','SB-23')},**{c:[('','foot',_foot)] for c in('SB-11','SB-13','SB-30')},
        **{c:[('','body',App.Placement(V(0,WI.MOVE,0),App.Rotation()))] for c in('SB-25','SB-29')},'SB-28':[('','body',App.Placement(App.Matrix(0,0,1,X1, 1,0,0,0, 0,1,0,60)))],'SB-19':[('DEC','body',App.Placement(App.Matrix(0,0,-1,-54, 0,1,0,0, 1,0,0,70))),('RA','body',_ra*App.Placement(V(),App.Rotation(V(0,0,1),180)))]}      # SB-19 is used twice; on RA turned by half a turn: its drains toward the rear plate, the low side at home
 
@@ -51,7 +52,7 @@ def livre(p,c):
     p.doc.License='GPL-3.0'; p.doc.LicenseURL='https://www.gnu.org/licenses/gpl-3.0.html'; p.doc.Comment='HEMY upgrade: study, drawn and checked in 3D, never built or tested'; p.doc.CreatedBy=''; p.doc.LastModifiedBy=''
     if OUT: p.out=f'{OUT.rstrip("/")}/{codes.simple(codes.label(c))}.FCStd'
     s=p.body.Shape; n=len(s.Solids); p.bad+=[f'{n} solids'] if n!=1 else []; p.bad+=[] if s.isValid() else ['not valid']; p.fin(); step(p.doc,p.body.Shape.copy(),c); b=s.optimalBoundingBox(False,False)
-    print(f'    {b.XLength:.2f} x {b.YLength:.2f} x {b.ZLength:.2f} | {s.Volume/1000:.2f} cm3, {s.Volume/1000*{"SB-17":1.07,"SB-19":1.07}.get(c,2.70):.0f} g',flush=True)
+    print(f'    {b.XLength:.2f} x {b.YLength:.2f} x {b.ZLength:.2f} | {s.Volume/1000:.2f} cm3, {s.Volume/1000*{"SB-17":1.07,"SB-19":1.07,"SB-31":1.20}.get(c,2.70):.0f} g',flush=True)
 def step(doc,s,c):
     nom=codes.simple(codes.label(c)); f=f'{OUT.rstrip("/")}/{nom}.step' if OUT else STEPS+codes.publie(c); os.makedirs(os.path.dirname(f),exist_ok=True)
     o=doc.addObject('Part::Feature','x'); o.Label=nom; o.Shape=s.Solids[0] if len(s.Solids)==1 else s; import Import; Import.export([o],f); doc.removeObject(o.Name); entete(f,nom)
@@ -118,8 +119,11 @@ def dessus():
     p.trous('cradle of the fuse board',XY(z),CRADLE,filet='M3',h=7,filet_h=5,up=True,why='Blind, from inside: two M3x10 with a washer hold the printed cradle SB-17 above the RA motor, fuses F1 and F2 toward the door -Y')
     livre(p,'SB-03')
 # ---- what opens
+def pan(g,cx,cz):
+    """outline of a door, g inside its edges, with four cut corners"""
+    return poly([(X0+g+cx,g),(X1-g-cx,g),(X1-g,g+cz),(X1-g,H-g-cz),(X1-g-cx,H-g),(X0+g+cx,H-g),(X0+g,H-g-cz),(X0+g,g+cz)])
 def porte():
-    p=Piece('SB-05',ALU+' · make two, the same file twice'); t=p.cote('thickness',YD-YR,'Thickness'); q=lambda a,b,g,cx,cz:poly([(X0+g+cx,g),(X1-g-cx,g),(X1-g,g+cz),(X1-g,H-g-cz),(X1-g-cx,H-g),(X0+g+cx,H-g),(X0+g,H-g-cz),(X0+g,g+cz)]); P0,P1=q(0,0,0,CH,CHZ),q(0,0,10,4,4)
+    p=Piece('SB-05',ALU+' · make two, the same file twice'); t=p.cote('thickness',YD-YR,'Thickness'); P0,P1=pan(0,CH,CHZ),pan(10,4,4)
     p.pad('plate',XZ(-YR),P0,t,down=True,why='The other door is the same one turned by half a turn. Corners cut like the bevels of SB-02 and SB-04')
     p.cut('frame, 1 lower than the middle',XZ(-YD),P0-P1,DF,up=True,why='The heads of the screws sit in it, flush. 3 of metal stays')
     p.chanfrein('edge of the middle',contour('y',YD),.8,8,why='45 deg, the same tool as the outside edge'); p.chanfrein('outside edge',contour('y',YD-DF,lambda m:min(m.x-X0,X1-m.x,m.z,H-m.z)<3),.3,8,why='No sharp edge in the hand. Small: the countersinks are 0.85 from the edge')
@@ -128,6 +132,19 @@ def porte():
     p.cut('groove for an O-ring 135 x 2',XZ(-YR),rainure(X0,X1,0,H,G0,G1,GR),GD,why='Static face seal: squeeze 25 %. Metal on metal outside the groove. It crosses the four joints of the ring')
     p.cut('pocket',XZ(-YR),bte(X0+12,X1-12,12,H-12,6),GD,why='Same depth, same side as the groove: 2.5 of metal stays')
     p.trous('door screws',XZ(-(YD-DF)),[(x,z) for x in(X0+E,X1-E) for z in DZ]+[(x,z) for x in DX for z in(E,H-E)],d=3.2,h=t,fraise=5.6,up=True,why='Sixteen countersunk M3x8, flush, outside the groove'); livre(p,'SB-05')
+CT,CS,CW_=6.0,1.5,.5                                                     # clear door: sheet, step of the frame, washer under the heads
+def vis_claires():
+    """places of the 32 washers and of the 32 screws M3x10 of the two clear doors: the axis of both goes outward"""
+    R=App.Rotation(V(0,0,1),V(0,1,0)); P=[(x,z) for x in(X0+E,X1-E) for z in DZ]+[(x,z) for x in DX for z in(E,H-E)]; y=YR+CT-CS
+    return [[q*App.Placement(V(x,h,z),R) for _,_,q in PLACE['SB-31'] for x,z in P] for h in(y,y+CW_)]
+def panneau_clair():
+    """option: the door in clear polycarbonate. Flat: the two large faces stay those of the sheet, only the frame, the groove, the holes and the outline are machined"""
+    p=Piece('SB-31','Polycarbonate (PC), clear, 3-axis milling · option in place of SB-05 · make two, the same file twice'); t=p.cote('thickness',CT,'Sheet of 6. Inside face on the ring, like SB-05: it is thicker toward the outside'); s=p.cote('step',CS,'Frame lower than the middle. 4.5 stays under the washers: a M3x10 then has 5 of thread, like the M3x8 of SB-05'); P0,P1=pan(0,CH,CHZ),pan(10,4,4); yo=YR+t
+    p.pad('plate',XZ(-YR),P0,t,down=True,why='The other door is the same one turned by half a turn. Corners cut like the bevels of SB-02 and SB-04')
+    p.cut('frame, lower than the middle',XZ(-yo),P0-P1,s,up=True,why='Milled, so matte: it hides the O-ring and the washers. The middle stays as clear as the sheet')
+    p.chanfrein('edge of the middle',contour('y',float(yo)),.8,8,why='45 deg, the same tool as the outside edge'); p.chanfrein('outside edge',contour('y',float(yo-s),lambda m:min(m.x-X0,X1-m.x,m.z,H-m.z)<3),.3,8,why='No sharp edge in the hand')
+    p.cut('groove for an O-ring 135 x 2',XZ(-YR),rainure(X0,X1,0,H,G0,G1,GR),GD,why='The same as in SB-05: static face seal, squeeze 25 %. 3.0 of plastic stays')
+    p.trous('door screws',XZ(-(yo-s)),[(x,z) for x in(X0+E,X1-E) for z in DZ]+[(x,z) for x in DX for z in(E,H-E)],d=3.4,h=t-s,up=True,why='Sixteen button heads M3x10, each on a washer 7 x 0.5. No countersink: a conical head would split the plastic. 0.2 of play all round: polycarbonate grows 0.07 more than the ring on each side for 30 degrees'); livre(p,'SB-31')
 # ---- printed cradle of the fuse board
 def berceau():
     """above the RA motor, under the top plate, fuses toward the door -Y. The tray is the one of PW-07, with two thin nuts M3 of the reducers in place of its square nuts"""
@@ -249,4 +266,4 @@ def kits():
         L={k:(lab,R) for k,lab,R in S[g]['parts']+S[g]['vis']}
         for k,mv in K.items(): lab,R=L[k]; q=[_m4(*[x for l in r for x in l]) for r in R]; O.append((g,k,lab,b,[(mv[i] if isinstance(mv,list) else mv)*x if mv else x for i,x in enumerate(q)]))
     return O
-lance([plaque_ra,plaque_dec,dessus,arriere,porte,berceau,cache,commerce])
+lance([plaque_ra,plaque_dec,dessus,arriere,porte,panneau_clair,berceau,cache,commerce])
