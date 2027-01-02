@@ -30,7 +30,7 @@
 | Couple | un tournevis de 0,1 à 1 N·m, un autre outil de 1,5 à 4 N·m |
 | Mesure | pied à coulisse de 200 mm, multimètre, peson de 10 kg, carton de 0,5 mm, les deux cales imprimées HM-06 |
 | Fils | fer à souder, pince à sertir pour contacts JST, air chaud, alimentation de labo à courant limité |
-| Outillage à main | brucelles, pince, lime douce, scie à métaux, lampe, feutre peinture, cure-dent ; une clé à sangle pour le contrepoids |
+| Outillage à main | brucelles, pince, pince coupante, lime douce, scie à métaux, lampe, feutre peinture, cure-dent ; une clé à sangle pour le contrepoids |
 | Consommables | frein-filet moyen, pâte à joint qui ne durcit pas, silicone neutre, graisse silicone, cordon de mousse, vernis pour cartes, gaine thermo, gaine tressée, ruban polyimide, ruban d'aluminium, ruban blanc et jaune, colliers |
 
 « À la main » dans une étape : aucun couple n'a été calculé pour cette vis. Serrez comme pour une petite pièce en aluminium, sans forcer. **Pas de frein-filet sur le plastique :** il peut le fissurer.

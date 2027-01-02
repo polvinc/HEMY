@@ -30,7 +30,7 @@
 | Couple | un tournevis de 0,1 à 1 N·m, un autre outil de 1,5 à 4 N·m |
 | Mesure | pied à coulisse de 200 mm, multimètre, peson de 10 kg, carton de 0,5 mm, les deux cales imprimées HM-06 |
 | Fils | fer à souder, pince à sertir pour contacts JST, air chaud, alimentation de labo à courant limité |
-| Outillage à main | brucelles, pince, lime douce, scie à métaux, lampe, feutre peinture, cure-dent ; une clé à sangle pour le contrepoids |
+| Outillage à main | brucelles, pince, pince coupante, lime douce, scie à métaux, lampe, feutre peinture, cure-dent ; une clé à sangle pour le contrepoids |
 | Consommables | frein-filet moyen, pâte à joint qui ne durcit pas, silicone neutre, graisse silicone, cordon de mousse, vernis pour cartes, gaine thermo, gaine tressée, ruban polyimide, ruban d'aluminium, ruban blanc et jaune, colliers |
 
 « À la main » dans une étape : aucun couple n'a été calculé pour cette vis. Serrez comme pour une petite pièce en aluminium, sans forcer. **Pas de frein-filet sur le plastique :** il peut le fissurer.
@@ -376,13 +376,15 @@ L’évent laisse passer l’air, pas l’eau. Sans lui, l’air chaud pousserai
 
 1. Sur la table, [préparez les modules](boards/erb/README.md#prepare-the-modules) (en anglais) : 24,0 V sur le MT3608, chaque programme chargé, cavalier JP2 retiré. Soudez les fils 12 V sous la prise verte de l’ERB. Faites les [contrôles sans courant](boards/erb/README.md#tests-without-power).
 2. Module Wi-Fi dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.
-3. Nettoyez le métal à l’alcool. Adhésif mousse sous les trois petits modules : MT3608 en bas, D4184 au-dessus, FRAM en haut, sa rangée de trous vers l’ERB.
-4. ERB sur ses trois plots, prise USB en bas : trois M3x6.
-5. Enfoncez les deux blocs de barrettes, puis les connecteurs : AD dans `GEAR`, DEC dans `SELECTOR`, la commande du frein dans `SERVO`. Les fils du frein vont dans `OUT` du D4184. Une embase de collier adhésive dans la plaque, près du coin à côté de `ENDSTOP`, pour les fils 12 V et USB.
+3. Queues de soudure au dos des trois petits modules (MT3608, D4184, FRAM), fils compris : coupez-les à ras. Elles ne doivent pas traverser l’adhésif mousse, épais de 1 mm, et toucher la plaque.
+4. Nettoyez le métal à l’alcool. Ruban polyimide sur le métal, partout sous ces trois modules, puis adhésif mousse sous eux : MT3608 en bas, D4184 au-dessus, FRAM en haut, sa rangée de trous vers l’ERB.
+5. Multimètre, avant de poser l’ERB. L’anodisation isole : appuyez fort une pointe dans le filetage d’un plot, l’autre dans le plot voisin, jusqu’au bip. Gardez la première en place et touchez avec l’autre les quatre bornes du D4184 : **aucun bip.**
+6. ERB sur ses trois plots, prise USB en bas : trois M3x6.
+7. Enfoncez les deux blocs de barrettes, puis les connecteurs : AD dans `GEAR`, DEC dans `SELECTOR`, la commande du frein dans `SERVO`. Les fils du frein vont dans `OUT` du D4184. Une embase de collier adhésive dans la plaque, près du coin à côté de `ENDSTOP`, pour les fils 12 V et USB.
 
 *Vis : 2 × M3x8 tête bombée : à la main, sans forcer, à sec ; 3 × M3x6 tête bombée, ERB : à la main, à sec.*
 
-*Outils : clé Allen 2, petit tournevis plat.*
+*Outils : clé Allen 2, petit tournevis plat, pince coupante, multimètre.*
 
 **Vérifiez :** Rien de métallique ne touche le dos de l’ERB : 5 mm d’air derrière elle. Les deux contacts 5 V (le dernier de `J8` et le `+` de `SERVO`) n’ont pas de fil.
 

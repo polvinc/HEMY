@@ -30,7 +30,7 @@
 | Torque | a screwdriver for 0.1 to 1 N·m, another tool for 1.5 to 4 N·m |
 | Measure | caliper of 200 mm, multimeter, luggage scale 10 kg, card of 0.5 mm, the two printed gauges HM-06 |
 | Wires | soldering iron, crimping tool for JST contacts, hot air, bench supply with a current limit |
-| Hands | tweezers, pliers, fine file, metal saw, lamp, paint pen, toothpick; a strap wrench for the counterweight |
+| Hands | tweezers, pliers, side cutters, fine file, metal saw, lamp, paint pen, toothpick; a strap wrench for the counterweight |
 | Consumables | medium threadlocker, sealant that does not set, neutral silicone, silicone grease, foam rod, varnish for boards, heat-shrink, braided sleeve, polyimide tape, aluminium tape, white and yellow tape, cable ties |
 
 "By hand" in a step: no torque was calculated for this screw. Tighten it as for a small aluminium part, without force. **No threadlocker on plastic:** it can crack it.
@@ -376,13 +376,15 @@ The vent lets air pass, not water. Without it, warm air would push past the seal
 
 1. On the table, [prepare the modules](boards/erb/README.md#prepare-the-modules): 24.0 V on the MT3608, each program loaded, cap JP2 off. Solder the 12 V wires under the green socket of the ERB. Do the [tests without power](boards/erb/README.md#tests-without-power).
 2. Wi-Fi module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.
-3. Clean the metal with alcohol. Foam tape under the three small modules: MT3608 at the bottom, D4184 above it, FRAM at the top, its row of holes toward the ERB.
-4. ERB on its three posts, USB end down: three M3x6.
-5. Push the two blocks of strips on, then the plugs: RA in `GEAR`, DEC in `SELECTOR`, the order of the brake in `SERVO`. The brake wires go into `OUT` of the D4184. One adhesive tie base inside the plate, near the corner beside `ENDSTOP`, for the 12 V and USB wires.
+3. Solder tails on the back of the three small modules (MT3608, D4184, FRAM), wires included: cut them flush. They must not go through the foam tape, 1 mm thick, and touch the plate.
+4. Clean the metal with alcohol. Polyimide tape on the metal, everywhere under these three modules, then foam tape under them: MT3608 at the bottom, D4184 above it, FRAM at the top, its row of holes toward the ERB.
+5. Multimeter, before the ERB goes on. The anodising insulates: press one probe hard into the thread of a post, the other into the next post, until it beeps. Keep the first one there and touch the four terminals of the D4184 with the other: **no beep.**
+6. ERB on its three posts, USB end down: three M3x6.
+7. Push the two blocks of strips on, then the plugs: RA in `GEAR`, DEC in `SELECTOR`, the order of the brake in `SERVO`. The brake wires go into `OUT` of the D4184. One adhesive tie base inside the plate, near the corner beside `ENDSTOP`, for the 12 V and USB wires.
 
 *Screws: 2 × M3x8 button head: by hand, gently, dry; 3 × M3x6 button head, ERB: by hand, dry.*
 
-*Tools: hex 2, small flat screwdriver.*
+*Tools: hex 2, small flat screwdriver, side cutters, multimeter.*
 
 **Check:** Nothing metallic touches the back of the ERB: 5 mm of air behind it. The two 5 V contacts (the last one of `J8`, the `+` of `SERVO`) have no wire.
 

@@ -1840,14 +1840,18 @@
     "en": [
      "On the table, [prepare the modules](boards/erb/README.md#prepare-the-modules): 24.0 V on the MT3608, each program loaded, cap JP2 off. Solder the 12 V wires under the green socket of the ERB. Do the [tests without power](boards/erb/README.md#tests-without-power).",
      "Wi-Fi module in its bracket, header end under the two corners. One screw at the top, the lower one through the clamp SB-29. Plug the antenna in.",
-     "Clean the metal with alcohol. Foam tape under the three small modules: MT3608 at the bottom, D4184 above it, FRAM at the top, its row of holes toward the ERB.",
+     "Solder tails on the back of the three small modules (MT3608, D4184, FRAM), wires included: cut them flush. They must not go through the foam tape, 1 mm thick, and touch the plate.",
+     "Clean the metal with alcohol. Polyimide tape on the metal, everywhere under these three modules, then foam tape under them: MT3608 at the bottom, D4184 above it, FRAM at the top, its row of holes toward the ERB.",
+     "Multimeter, before the ERB goes on. The anodising insulates: press one probe hard into the thread of a post, the other into the next post, until it beeps. Keep the first one there and touch the four terminals of the D4184 with the other: **no beep.**",
      "ERB on its three posts, USB end down: three M3x6.",
      "Push the two blocks of strips on, then the plugs: RA in `GEAR`, DEC in `SELECTOR`, the order of the brake in `SERVO`. The brake wires go into `OUT` of the D4184. One adhesive tie base inside the plate, near the corner beside `ENDSTOP`, for the 12 V and USB wires."
     ],
     "fr": [
      "Sur la table, [préparez les modules](boards/erb/README.md#prepare-the-modules) (en anglais) : 24,0 V sur le MT3608, chaque programme chargé, cavalier JP2 retiré. Soudez les fils 12 V sous la prise verte de l’ERB. Faites les [contrôles sans courant](boards/erb/README.md#tests-without-power).",
      "Module Wi-Fi dans son support, broches sous les deux coins. Une vis en haut, celle du bas à travers la patte SB-29. Branchez l’antenne.",
-     "Nettoyez le métal à l’alcool. Adhésif mousse sous les trois petits modules : MT3608 en bas, D4184 au-dessus, FRAM en haut, sa rangée de trous vers l’ERB.",
+     "Queues de soudure au dos des trois petits modules (MT3608, D4184, FRAM), fils compris : coupez-les à ras. Elles ne doivent pas traverser l’adhésif mousse, épais de 1 mm, et toucher la plaque.",
+     "Nettoyez le métal à l’alcool. Ruban polyimide sur le métal, partout sous ces trois modules, puis adhésif mousse sous eux : MT3608 en bas, D4184 au-dessus, FRAM en haut, sa rangée de trous vers l’ERB.",
+     "Multimètre, avant de poser l’ERB. L’anodisation isole : appuyez fort une pointe dans le filetage d’un plot, l’autre dans le plot voisin, jusqu’au bip. Gardez la première en place et touchez avec l’autre les quatre bornes du D4184 : **aucun bip.**",
      "ERB sur ses trois plots, prise USB en bas : trois M3x6.",
      "Enfoncez les deux blocs de barrettes, puis les connecteurs : AD dans `GEAR`, DEC dans `SELECTOR`, la commande du frein dans `SERVO`. Les fils du frein vont dans `OUT` du D4184. Une embase de collier adhésive dans la plaque, près du coin à côté de `ENDSTOP`, pour les fils 12 V et USB."
     ]
@@ -1874,7 +1878,9 @@
    ],
    "tools": [
     "hex 2",
-    "small flat screwdriver"
+    "small flat screwdriver",
+    "side cutters",
+    "multimeter"
    ],
    "check": {
     "en": "Nothing metallic touches the back of the ERB: 5 mm of air behind it. The two 5 V contacts (the last one of `J8`, the `+` of `SERVO`) have no wire.",

@@ -38,6 +38,7 @@ Read on 30 and 31 December 2026, before shipping. "~" = generic part, the price 
 | 1 m each | Wire 22 AWG red and black, **1.5 mm thick at most** with its insulation (UL1061, not UL1007), and 26 AWG in five colours | the contacts of the plugs take no thicker wire | - |
 | 5 + 1 | Ties 2.5 mm wide, adhesive tie base 13 × 13 mm | in the mount | - |
 | 15 cm | Double-sided foam tape, 1 mm thick, 15 mm wide | under the three modules | - |
+| 15 cm | Polyimide tape | on the metal, under the foam tape | - |
 | 2 + 3 | JST XHP-4, XHP-3, 16 contacts SXH-001T-P0.6 | motors, sensors, brake | - |
 | 1 + 1 + 3 + 1 | JST PAP-02V-S, PAP-03V-S, PAP-04V-S, PAP-05V-S, 22 contacts SPHD-001T-P0.5 and 3 SPHD-002T-P0.5 | plugs in the cables, female side | - |
 | 1 + 1 + 3 + 1 | JST PALR-02VF, PALR-03VF, PALR-04VF, PALR-05VF, 25 contacts SPAL-001T-P0.5 | plugs in the cables, male side | - |
@@ -91,6 +92,7 @@ Without 24 V the spring holds the axis. So a cut wire, a blown fuse, a stopped p
 2. **Program of the ERB,** on the table, nothing else connected: [two minutes](../../../firmware/README.md#hemy-v21).
 3. **Program of the Wi-Fi module,** with its adapter: [how](../../../firmware/README.md#wi-fi-module).
 4. **FRAM:** pins `A0`, `A1`, `A2` and `WP` not connected.
+5. **Back of the MT3608, the D4184 and the FRAM,** once their wires are soldered: cut the solder tails flush. Only 1 mm of foam tape separates them from the metal plate, and the D4184 carries 24 V. Polyimide tape on the plate under them, then the test of step 13 of the [guide](../../build.md): no beep between the metal and the four terminals of the D4184.
 
 ## Tests without power
 
