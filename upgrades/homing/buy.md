@@ -15,7 +15,7 @@ Nothing to machine. Two orders on the web, and a few small parts. First guess: 6
 Open your mount, or look when you fit the Power and Saddle kits:
 
 1. **The inner end of the cable tubes has notches:** one on RA, two on DEC. Without them, the tube comes from an older file, and the flag does not hold.
-2. **The brass spacers of the brake and of the DEC motor measure 5 mm across their flats.** The clamps are drawn for this size. With another one, stop here.
+2. **The brass spacers of the brake and of the DEC motor measure 5 or 5.5 mm across their flats.** The clamps are drawn for these two sizes. With another one, stop here.
 3. **From the outer face of the large pulley:** RA to DEC belt 4.7 mm, RA to upper brake support 8.5 mm, DEC to DEC motor 8.5 mm. More than 0.3 mm less: do not order, [write to us](https://github.com/polvinc/HEMY/issues).
 
 ## 1. Printing

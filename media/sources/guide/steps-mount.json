@@ -474,9 +474,14 @@
      "apart": 36
     },
     {
-     "name": "C12 Spacer M3x19 - brake (×3)",
+     "name": "SB Washer M3 - spacers (×6) - brake",
+     "qty": 6,
+     "apart": 56
+    },
+    {
+     "name": "SB Spacer M3x18 - brake (×3)",
      "qty": 3,
-     "apart": 60
+     "apart": 66
     },
     {
      "name": "C05 Ball bearing 625ZZ - series",
@@ -518,13 +523,13 @@
    },
    "do": {
     "en": [
-     "On the bench: three spacers on the support, screws from below. Bearing in its pocket.",
+     "On the bench: three spacers on the support, two washers S02 under each, screws from below. Bearing in its pocket.",
      "Try the brake unit on it: the shaft ends just inside the support and turns freely. Tighten the pulley on the flat.",
      "Set the support alone on the reducer. Two M3x35, heads inside, two washers on each: they go into the threads of SB-01.",
      "From outside, put a ring of sealant round each of the two tips that stand out."
     ],
     "fr": [
-     "Sur l’établi : trois entretoises sur le support, vis par dessous. Roulement dans son logement.",
+     "Sur l’établi : trois entretoises sur le support, deux rondelles S02 sous chacune, vis par dessous. Roulement dans son logement.",
      "Essayez le bloc frein dessus : l’arbre s’arrête juste dans le support et tourne librement. Serrez la poulie sur le méplat.",
      "Posez le support seul sur le réducteur. Deux M3x35, têtes dedans, deux rondelles sur chacune : elles vont dans les taraudages de SB-01.",
      "Par l’extérieur, un cordon de pâte à joint autour des deux bouts qui dépassent."
@@ -562,8 +567,8 @@
     "spanner 5"
    ],
    "check": {
-    "en": "Each tip stands 2 mm out of the outside face of SB-01, 2.5 at most: the V-ring passes in front of it.",
-    "fr": "Chaque bout dépasse de 2 mm de la face extérieure de SB-01, 2,5 au plus : le joint V-ring passe devant."
+    "en": "A spacer with its two washers: 19 mm. Each tip stands 2 mm out of the outside face of SB-01, 2.5 at most: the V-ring passes in front of it.",
+    "fr": "Une entretoise avec ses deux rondelles : 19 mm. Chaque bout dépasse de 2 mm de la face extérieure de SB-01, 2,5 au plus : le joint V-ring passe devant."
    }
   },
   {
@@ -616,7 +621,16 @@
      ]
     },
     {
-     "name": "C11 Spacer M3x21 - RA motor (×3)",
+     "name": "SB Washer M3 - spacers (×6) - RA motor",
+     "qty": 6,
+     "from": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    {
+     "name": "SB Spacer M3x20 - motors (×3) - RA",
      "qty": 3,
      "from": [
       0.0,
@@ -670,7 +684,7 @@
      "apart": 8
     },
     {
-     "name": "SB Screw M3x10 - drives (×3) - RA motor",
+     "name": "SB Screw M3x8 - motors (×3) - RA",
      "qty": 3,
      "from": [
       0.0,
@@ -693,20 +707,20 @@
     "en": [
      "Pulley on the shaft, 2.5 mm from the motor, teeth toward the end of the shaft.",
      "Turn the motor: cable on the side of the round hole and the short slot.",
-     "Three spacers: the corner at the large cut-out stays free. The belt leaves by it. Each spacer must touch the motor. If it stops before, shorten its thread to 4 mm, do not force it.",
-     "Put the M3x35 with its two washers in the short slot now, then the support."
+     "Three spacers, two washers S02 on the thread of each: the corner at the large cut-out stays free. The belt leaves by it. Without the washers, the pulley touches the motor. Each spacer must hold its washers tight: if it stops before, file its thread 1 mm shorter, do not force it.",
+     "Put the M3x35 with its two washers in the short slot now, then the support with three M3x8. An M3x10 is too long."
     ],
     "fr": [
      "Poulie sur l’arbre, à 2,5 mm du moteur, dents vers le bout de l’arbre.",
      "Tournez le moteur : câble du côté du trou rond et de la lumière courte.",
-     "Trois entretoises : le coin de la grande découpe reste libre. La courroie sort par là. Chaque entretoise doit toucher le moteur. Si elle s’arrête avant, raccourcissez son filetage à 4 mm, ne forcez pas.",
-     "M3x35 et ses deux rondelles dans la lumière courte maintenant, puis le support."
+     "Trois entretoises, deux rondelles S02 sur le filetage de chacune : le coin de la grande découpe reste libre. La courroie sort par là. Sans les rondelles, la poulie touche le moteur. Chaque entretoise doit serrer ses rondelles : si elle s’arrête avant, limez son filetage de 1 mm, ne forcez pas.",
+     "M3x35 et ses deux rondelles dans la lumière courte maintenant, puis le support avec trois M3x8. Une M3x10 est trop longue."
     ]
    },
    "screws": [
     {
-     "en": "M3x10 button head",
-     "fr": "M3x10 tête bombée",
+     "en": "M3x8 button head",
+     "fr": "M3x8 tête bombée",
      "qty": 3,
      "torque": "by hand",
      "torque_fr": "à la main"
@@ -990,7 +1004,7 @@
      ]
     },
     {
-     "name": "SB Screw M3x10 - drives (×3) - DEC motor",
+     "name": "SB Screw M3x8 - motors (×3) - DEC",
      "qty": 3,
      "from": [
       -1.0,
@@ -1052,8 +1066,17 @@
      ]
     },
     {
-     "name": "C11 Spacer M3x21 - DEC motor (×3)",
+     "name": "SB Spacer M3x20 - motors (×3) - DEC",
      "qty": 3,
+     "from": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "SB Washer M3 - spacers (×6) - DEC motor",
+     "qty": 6,
      "from": [
       1.0,
       0.0,
@@ -1118,8 +1141,8 @@
    },
    "screws": [
     {
-     "en": "M3x10 button head",
-     "fr": "M3x10 tête bombée",
+     "en": "M3x8 button head",
+     "fr": "M3x8 tête bombée",
      "qty": 3,
      "torque": "by hand",
      "torque_fr": "à la main"
@@ -2860,11 +2883,12 @@
     "SB Washer 6.4",
     "SB Insulating",
     "C07 DEC motor",
-    "C11 Spacer M3x21 - DEC",
+    "SB Spacer M3x20 - motors (×3) - DEC",
+    "SB Washer M3 - spacers (×6) - DEC motor",
     "C02 DEC",
     "C03 DEC",
     "A08 DEC",
-    "SB Screw M3x10 - drives (×3) - DEC motor",
+    "SB Screw M3x8 - motors (×3) - DEC",
     "S13 Button head screw M3x16 - DEC",
     "Cable of the",
     "SB ERB",
@@ -3013,11 +3037,12 @@
     "SB Washer 6.4",
     "SB Insulating",
     "C07 DEC motor",
-    "C11 Spacer M3x21 - DEC",
+    "SB Spacer M3x20 - motors (×3) - DEC",
+    "SB Washer M3 - spacers (×6) - DEC motor",
     "C02 DEC",
     "C03 DEC",
     "A08 DEC",
-    "SB Screw M3x10 - drives (×3) - DEC motor",
+    "SB Screw M3x8 - motors (×3) - DEC",
     "S13 Button head screw M3x16 - DEC",
     "Cable of the",
     "SB ERB",

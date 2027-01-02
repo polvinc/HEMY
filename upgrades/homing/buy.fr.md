@@ -15,7 +15,7 @@ Rien à usiner. Deux commandes sur Internet, et quelques petites pièces. Premi�
 Ouvrez votre monture, ou regardez pendant le montage des kits Alimentation et Platine :
 
 1. **Le bout intérieur des tubes passe-câble a des encoches :** une sur AD (RA en anglais, le nom gravé et imprimé), deux sur DEC. Sans elles, le tube vient d'un ancien fichier, et le drapeau ne tient pas.
-2. **Les entretoises en laiton du frein et du moteur DEC mesurent 5 mm sur plats.** Les pinces sont dessinées pour cette taille. Avec une autre, arrêtez-vous là.
+2. **Les entretoises en laiton du frein et du moteur DEC mesurent 5 ou 5,5 mm sur plats.** Les pinces sont dessinées pour ces deux tailles. Avec une autre, arrêtez-vous là.
 3. **Depuis la face extérieure de la grande poulie :** AD jusqu'à la courroie DEC 4,7 mm, AD jusqu'au support supérieur du frein 8,5 mm, DEC jusqu'au moteur DEC 8,5 mm. Plus de 0,3 mm de moins : ne commandez pas, [écrivez-nous](https://github.com/polvinc/HEMY/issues).
 
 ## 1. Impression

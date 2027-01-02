@@ -263,7 +263,7 @@ Grind a little at a time and try the hub often. Remove the burrs and wipe the sh
 > [!NOTE]
 > The belt is a closed loop. If you forget it in point 2, you will have to open the unit again.
 
-1. Screw the three spacers (C12) to one support (A07) with three M3x10 screws (S05). The round pocket for the bearing must face the spacers.
+1. Screw the three spacers (C12) to one support (A07) with three M3x10 screws (S05). The round pocket for the bearing must face the spacers. Spacers of 18 mm: two washers S02 of 0.5 mm between each one and this support, 19 mm in all.
 2. Slide the parts onto the shaft in this order, starting from this support:
 
    | Order | Part |
@@ -342,9 +342,9 @@ The photos differ from the text on three points. Follow the text:
 2. Hold the motor support (A08) over the motor to see which corner of the motor stays free. It is the one on the side of the large curved cut-out.
    - The cable of the motor must leave on the side of the round hole and the short slot, as in the photo of the support screwed to the motor.
    - On the mount, the cable of the RA motor then leaves **towards the DEC motor**, and never towards the bottom plate.
-3. Screw the three spacers (C11) into the other three corners. Their male thread should be about 4 mm long. If a spacer stops before it touches the motor, the thread is too long: shorten it, do not force it.
+3. Screw the three spacers (C11) into the other three corners. Spacers of 20 mm: two washers S02 of 0.5 mm on the thread of each, 21 mm in all. Without them, the pulley touches the motor. Their male thread should be about 4 mm long, 5 mm with the washers. If a spacer stops before it touches the motor, the thread is too long: shorten it, do not force it.
 4. Slip the belt of the brake unit over the motor pulley. Both sides of the belt must leave through the free corner. From now on, the motor and the brake unit are tied together: handle them as one.
-5. Screw the motor support onto the spacers with three M3x12 screws. The heads must sit fully inside their recesses, because this side rests on the reducer.
+5. Screw the motor support onto the spacers with three M3x12 screws, M3x8 for spacers of 20 mm. The heads must sit fully inside their recesses, because this side rests on the reducer.
 
 **Mount the motor and the brake unit**
 
@@ -463,7 +463,7 @@ No new part here, only a pen for the marks.
 
 1. Fit the 20T pulley and the three spacers, exactly as for the RA motor (step 4, points 1 to 3). Check the flat of the shaft too. The cable leaves on the same side of the support: on the mount, it then goes **towards the RA motor**, and never towards the bottom plate.
 2. Slip the 166 mm belt over the motor pulley. Both sides of the belt must leave through the free corner of the motor.
-3. Screw the motor support onto the spacers with three M3x12 screws. The heads must sit fully inside their recesses.
+3. Screw the motor support onto the spacers with three M3x12 screws, M3x8 for spacers of 20 mm. The heads must sit fully inside their recesses.
 
 ### Step 9: Fit the DEC motor and tension the belt
 

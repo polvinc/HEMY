@@ -139,12 +139,13 @@
 |---|---|---|---|
 | **1** | Brake support, frame side | A07 | 1 |
 | **2** | Button head screw M3x10 | S11 | 3 |
-| **3** | Spacer M3x19 | C12 | 3 |
-| **4** | Ball bearing 625ZZ | C05 | 1 |
-| **5** | Washer M3 | S02 | 4 |
-| **6** | Button head screw M3x35 | S15 | 2 |
+| **3** | Washer M3 | S02 | 6 |
+| **4** | Spacer M3x18 | C12 | 3 |
+| **5** | Ball bearing 625ZZ | C05 | 1 |
+| **6** | Washer M3 | S02 | 4 |
+| **7** | Button head screw M3x35 | S15 | 2 |
 
-1. On the bench: three spacers on the support, screws from below. Bearing in its pocket.
+1. On the bench: three spacers on the support, two washers S02 under each, screws from below. Bearing in its pocket.
 2. Try the brake unit on it: the shaft ends just inside the support and turns freely. Tighten the pulley on the flat.
 3. Set the support alone on the reducer. Two M3x35, heads inside, two washers on each: they go into the threads of SB-01.
 4. From outside, put a ring of sealant round each of the two tips that stand out.
@@ -153,7 +154,7 @@
 
 *Tools: hex 2, hex 1.5, spanner 5.*
 
-**Check:** Each tip stands 2 mm out of the outside face of SB-01, 2.5 at most: the V-ring passes in front of it.
+**Check:** A spacer with its two washers: 19 mm. Each tip stands 2 mm out of the outside face of SB-01, 2.5 at most: the V-ring passes in front of it.
 
 ### 6. RA motor on its support, with its belt
 
@@ -164,19 +165,20 @@
 | **1** | RA motor 17HM15-0904S | C07 | 1 |
 | **2** | Cable of the RA motor (4 wires, in-line plug) |  | 1 |
 | **3** | RA motor pulley 20 teeth | C02 | 1 |
-| **4** | Spacer M3x21 | C11 | 3 |
-| **5** | RA belt GT2 200 mm | C04 | 1 |
-| **6** | RA motor support | A08 | 1 |
-| **7** | Button head screw M3x35 | S15 | 1 |
-| **8** | Washer M3 | S02 | 2 |
-| **9** | Button head screw M3x10 | S11 | 3 |
+| **4** | Washer M3 | S02 | 6 |
+| **5** | Spacer M3x20 | C11 | 3 |
+| **6** | RA belt GT2 200 mm | C04 | 1 |
+| **7** | RA motor support | A08 | 1 |
+| **8** | Button head screw M3x35 | S15 | 1 |
+| **9** | Washer M3 | S02 | 2 |
+| **10** | Button head screw M3x8 |  | 3 |
 
 1. Pulley on the shaft, 2.5 mm from the motor, teeth toward the end of the shaft.
 2. Turn the motor: cable on the side of the round hole and the short slot.
-3. Three spacers: the corner at the large cut-out stays free. The belt leaves by it. Each spacer must touch the motor. If it stops before, shorten its thread to 4 mm, do not force it.
-4. Put the M3x35 with its two washers in the short slot now, then the support.
+3. Three spacers, two washers S02 on the thread of each: the corner at the large cut-out stays free. The belt leaves by it. Without the washers, the pulley touches the motor. Each spacer must hold its washers tight: if it stops before, file its thread 1 mm shorter, do not force it.
+4. Put the M3x35 with its two washers in the short slot now, then the support with three M3x8. An M3x10 is too long.
 
-*Screws: 3 × M3x10 button head: by hand.*
+*Screws: 3 × M3x8 button head: by hand.*
 
 *Tools: hex 2, hex 1.5.*
 
@@ -245,15 +247,16 @@
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | DEC motor support | A08 | 1 |
-| **2** | Button head screw M3x10 | S11 | 3 |
+| **2** | Button head screw M3x8 |  | 3 |
 | **3** | Washer M3 | S02 | 2 |
 | **4** | Button head screw M3x35 | S15 | 1 |
 | **5** | Button head screw M3x16 | S13 | 2 |
 | **6** | DEC belt GT2 166 mm | C03 | 1 |
 | **7** | DEC motor pulley 20 teeth | C02 | 1 |
-| **8** | Spacer M3x21 | C11 | 3 |
-| **9** | DEC motor 17HM15-0904S | C07 | 1 |
-| **10** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
+| **8** | Spacer M3x20 | C11 | 3 |
+| **9** | Washer M3 | S02 | 6 |
+| **10** | DEC motor 17HM15-0904S | C07 | 1 |
+| **11** | Cable of the DEC motor (4 wires, in-line plug) |  | 1 |
 
 1. Motor prepared as in step 6, M3x35 included, 166 mm belt. Its cable leaves toward the RA motor.
 2. Belt over the large pulley. Two M3x16, each on a washer S02 (not drawn), then the M3x35 into the plate: not tight.
@@ -261,7 +264,7 @@
 4. Polyimide tape on the motor face, where the sensor comes.
 5. From outside, put a ring of sealant round the tip that stands out.
 
-*Screws: 3 × M3x10 button head: by hand; 2 × M3x16 button head, with washer: by hand; 1 × M3x35 button head, two washers: 0.8 N·m, medium threadlocker; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
+*Screws: 3 × M3x8 button head: by hand; 2 × M3x16 button head, with washer: by hand; 1 × M3x35 button head, two washers: 0.8 N·m, medium threadlocker; 2 × set screw of the motor pulley, one on the flat: by hand, medium threadlocker.*
 
 *Tools: hex 2, short arm, hex 1.5.*
 

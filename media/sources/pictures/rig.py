@@ -90,7 +90,7 @@ def paint(n,s,c):
     if re.search('C07 .*17HM',n): return MOTOR
     if re.search('B03',n): return BLACK
     if re.search('CW ',n): return STEEL if 'bar' in n or 'ollar' in n else ('weight',(.17,.17,.18),.5,.45)
-    if c[0]<0 or re.search('^S\d\d|crew|asher|Spring|C05|C08|ut M',n): return BRASS if 'pacer' in n else STEEL
+    if c[0]<0 or re.search('^S\d\d|crew|asher|Spring|Spacer M3|C05|C08|ut M',n): return BRASS if 'Spacer' in n else STEEL
     if re.search('oard|Wi-Fi module|Push button|Optical|JST',n) or '@' in n: return ('pcb'+str(c),c,.9 if min(c)>.7 and max(c)-min(c)<.06 else .5 if c[0]>.75 and c[2]<.4 and c[1]>.6 else 0.,.4)
     if min(c)>.68: return ('silicone',c,0.,.6) if 'ilicone' in n else STEEL
     return ('lib'+str(c),c,0.,.5)

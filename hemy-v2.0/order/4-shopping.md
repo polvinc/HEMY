@@ -155,6 +155,10 @@ Any screw shop. **Never take longer screws:** in the corner cubes, their tips al
 
 One mount needs 108 screws (113 with the options C21 and PCB08), 25 nuts (up to 29 with C21) and 37 washers, S06 and S25 included.
 
+- **No spacers of 21 and 19 mm?** They are rare. The next usual length does the same job, with 18 more washers S02 of 0.5 mm:
+  - C11: [M3x20, male thread 5 mm](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-laiton-nickele-entmlai/#ENTH03/020MFLAINI), 0.90 EUR (2 Jan), two washers on its thread, against the motor. Then six M3x8, button head, in place of S12: the thread in this spacer is shorter.
+  - C12: [M3x18](https://www.bricovis.fr/produit-entretoise-hexagonale-femelle-femelle-laiton-nickele-entflai/#ENTH03/018FFLAINI), 0.81 EUR (2 Jan), two washers between it and the lower support.
+  - Calculated and checked in the 3D model, not built yet. They measure 5.5 mm across flats: the clamps of the Homing kit hold them, the cradle of the Power kit is drawn for 5 mm.
 - **Two pairs look alike. Keep them in separate bags:** S06 and S14 are both M3x30, S05 and S11 are both M3x10.
 - **No M4x8** (S20 of older lists): too long for the plates, too short for the main frames, where only 2 to 3 mm of thread would hold.
 - **Socket heads in place of button heads?** Yes where there is room: their hex socket is stronger. Never on main frame B: the knobs of the saddle pass very close.
@@ -194,7 +198,7 @@ These screws carry a load. The class must be marked on the head or on the box.
 1. Count, and write the Ref on each bag.
 2. **Reducers (C06):** look for "-100". You count the real ratio in [step 5](../assembly.md#step-5-check-the-dec-reducer): it could be 101. Never remove the four recessed screws of the output ring.
 3. **Motors (C07):** measure the body. The maker gives 39 mm in one place and 40 mm in another. A longer motor may not fit.
-4. **Spacers (C11):** measure the male thread, 4 mm. A longer one may touch the bottom of its hole in the motor before the spacer is tight.
+4. **Spacers (C11):** measure the male thread, 4 mm, or 5 mm on a spacer of 20 mm with its two washers. A longer one may touch the bottom of its hole in the motor before the spacer is tight.
 5. **Washers (S24):** measure the thickness, 0.8 mm.
 6. **Screws S06 and S25:** read the class. **Battery (E10):** read "ML1220".
 

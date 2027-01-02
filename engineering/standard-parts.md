@@ -8,7 +8,7 @@ HEMY v2.1 and the Polar Base, 31 December 2026. **Calculated and checked in 3D, 
 
 | | Before | Now |
 |---|---|---|
-| Lines at the screw shop, mount and base together, options not counted | 67 | 42 |
+| Lines at the screw shop, mount and base together, options not counted | 67 | 42. Two more on 2 January 2027: the spacers, until then at AliExpress |
 | Lines in all, both products, electronics and options included | 222 | 171, of which 53 at LCSC. The new [electronics](../hemy-v2.1/boards/erb/README.md) of v2.1 take 19 away |
 | Online shops for both | 9 | 5: AliExpress, DigiKey, JLC with LCSC, Bricovis, 123roulement |
 | Online shops for the base alone | 6 | 4: the same without DigiKey |
@@ -30,8 +30,9 @@ HEMY v2.1 and the Polar Base, 31 December 2026. **Calculated and checked in 3D, 
 |---|---|---|---|
 | Flange SB-11 on the RA reducer | 12 × M3x30, class 12.9 | 12 × M3x25, class 12.9, the screw of the saddle | The heads sit 5 deeper: 17.2 of screw past the face in both cases, so the same thread in the reducer |
 | Motor supports and brake | 4 × M3x35 cut to 32 | M3x35 as bought, two washers | 4 of thread in the plate in place of 3.5. The tip stands 2.0 out, 0.7 from the collar that turns: look at it when you assemble |
-| Motors on their spacers | M3x12 | M3x10 | 7 of thread in brass |
-| Brake supports | M3x10 socket head | M3x10 button head | 5 of thread in brass |
+| Motors on their spacers | M3x12 | M3x8, the screw of the Wi-Fi bracket | 5 of thread in brass. Not M3x10: the data sheet gives 6 of thread in the spacer |
+| Spacers of the motors and of the brake (2 January 2027) | 21 and 19, rarely sold | 20 and 18, each with two washers M3 of 0.5 | Same heights, nothing else moves. At 20 without washers, the brake would go 0.5 into the DEC motor, and the motor pulleys 0.5 into their motor. 4 of thread in the motor, whose holes are 4.5 deep in its 3D file: measure them |
+| Brake supports | M3x10 socket head | M3x10 button head | 5 of thread in brass above, 4 below, under the two washers |
 | Covers of the V-rings, cable tube | M3x6 countersunk | M3x8 countersunk, the screw of the doors | 6 and 5.6 of thread in place of 4. 2.0 of metal left behind |
 | Saddle cap | M3x10 countersunk | M3x10 button head | 3.6 of thread, 1.9 of plastic under the head |
 | Handle | M4x12 | M4x10 low head, the screw of the case | 4.5 of thread in steel. See below |

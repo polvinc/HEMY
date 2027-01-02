@@ -4,9 +4,9 @@ PAINT = 'mount'; MESH = 'HEMY_WORK/mesh/mount.npz'
 WIRES = r'^(12 V|24 V|Trigger|Cable|Data|Lead|Ribbon|Supply|USB cable|USB and base|Wires)'
 KEY = dict(size=(620, 560), at=(10, 0, 58), dist=1500, lens=150, el=20); KEYDROP = WIRES + '|CW |SB-28|M6x16|C18'; KEYHIDE = '$^'; KEYSHELL = r'^SB-(01|02|03|04|10|11) |^SB Handle'      # the pale shell: no doors, so that the inside shows
 # what stands on the picture for a part: its number, or its size when the 3D file gives it no number
-L = [(r'^SB Power board', 'Power board'), (r'^SB Fuse (F\d)', r'\1'), (r'^PW Connector (\w+),', r'\1'), (r'^PW XT60 inlet', 'XT60 inlet'), (r'^PW XT60 plug', 'XT60 plug'), (r'^SB GX12-4 (\w+)', r'GX12 \1'), (r'^SB Fuse holder', 'Fuse holder'), (r'^SB Fuse MINI', 'Fuse 3 A'),
+L = [(r'^SB Power board', 'Power board'), (r'^SB Fuse (F\d)', r'\1'), (r'^PW Connector (\w+),', r'\1'), (r'^PW XT60 inlet', 'XT60 inlet'), (r'^PW XT60 plug', 'XT60 plug'), (r'^SB GX12-4 (\w+)', r'GX12 \1'), (r'^SB Fuse holder', 'Fuse holder'), (r'^SB Fuse MINI', 'Fuse 2 A'),
      (r'^SD 12 V', 'SD-12V'), (r'^SD USB', 'SD-USB'), (r'^HM (Optical|JST|Sensor)', 'HM-sensor'), (r'^SB ERB V2.0', 'ERB'), (r'^SB ERB strip', 'Strips'), (r'^SB Boost', 'MT3608'), (r'^SB MOSFET', 'D4184'), (r'^SB FRAM', 'FRAM'), (r'^SB Wi-Fi module', 'PCB02'), (r'^SB Handle', 'Handle'), (r'^SB Vent', 'Vent'), (r'^SB Push button', 'Push button'), (r'^SB Insulating', 'Insulating sheet'),
-     (r'^SB Silicone (\w+)', r'Silicone \1'), (r'^SB O-ring ([\d.]+) x (\d)', r'O-ring \1×\2'), (r'^SB V-ring', 'V-ring V-80A'), (r'^SB Sealing washer M4', 'Seal M4'), (r'^SB Washer 6.4', 'S22'), (r'^SB Washer 9 x 1', 'S03'), (r'^SB Washer M3', 'S02'), (r'^SB Thin nut M3', 'S10'),
+     (r'^SB Silicone (\w+)', r'Silicone \1'), (r'^SB O-ring ([\d.]+) x (\d)', r'O-ring \1×\2'), (r'^SB V-ring', 'V-ring V-80A'), (r'^SB Sealing washer M4', 'Seal M4'), (r'^SB Washer 6.4', 'S22'), (r'^SB Washer 9 x 1', 'S03'), (r'^SB Spacer M3x20', 'C11'), (r'^SB Spacer M3x18', 'C12'), (r'^SB Washer M3', 'S02'), (r'^SB Thin nut M3', 'S10'),
      (r'^(SB )?Nut M2', 'S09'), (r'^SB Screw M3x35', 'S15'), (r'^SB Screw M3x25', 'S06'), (r'^SB Screw M3x10', 'S11'), (r'^SB Screw M3x[56]', 'S17'), (r'^(SB )?Screw M2x10', 'S04'), (r'^SB Screw (M\d)x(\d+) button', r'\1×\2'), (r'(?:SB Screw|Countersunk screw|SB Screw) (M\d)x(\d+)( countersunk)?', r'\1×\2'), (r'^Screw (M\d)x(\d+)', r'\1×\2'),
      (r'^CW Counterweight bar', 'Bar'), (r'^CW Counterweight,', 'Weight'), (r'^CW Shaft collar', 'Collar')]
 def ref(n):
@@ -51,12 +51,12 @@ VIEWS = [
   ('Fuse 2 A', 1, 'Protects the Polar Base', 'Protège la Polar Base')]),
  dict(id='03-ra-drive', en='RA drive: the axis that follows the sky', fr="Entraînement AD : l'axe qui suit le ciel", cam=(-52, 22), moves=[
   ('^S14 .*RA', (0, 0, -92)), ('SB-01', (0, 0, -52)), ('^C06 RA', (0, 0, 0)), ('Washer M3 - under', lambda x, y, z: (0, 0, 108) if abs(y) < 5 and z < 40 else None), ('^S10 .*RA', (0, 0, 30)),
-  ('RA pulley', (0, 0, 44)), ('^A12 RA', (0, 0, 44)), ('^C04', (0, 0, 66)), ('^S15|M3x35', lambda x, y, z: (0, 0, 118) if abs(y) < 5 and z < 40 else None), ('^A08 RA', (0, 0, 92)), ('^S13 .*RA', (0, 0, 116)), ('drives .*- RA motor', (0, 0, 80)), ('^C11 .*RA', (0, 0, 108)), ('^C02 RA', (0, 0, 116)), ('^C07 RA', (0, 0, 140))],
+  ('RA pulley', (0, 0, 44)), ('^A12 RA', (0, 0, 44)), ('^C04', (0, 0, 66)), ('^S15|M3x35', lambda x, y, z: (0, 0, 118) if abs(y) < 5 and z < 40 else None), ('^A08 RA', (0, 0, 92)), ('^S13 .*RA', (0, 0, 116)), ('M3x8 - motors .*- RA', (0, 0, 80)), ('Spacer M3x20 .*- RA', (0, 0, 108)), ('Washer M3 - spacers .*- RA', (0, 0, 130)), ('^C02 RA', (0, 0, 116)), ('^C07 RA', (0, 0, 140))],
   parts=[
   ('SB-01', 1, 'Floor of the body', 'Plancher du boîtier'),
   ('C06', 1, 'Reducer 1:100. Its output ring carries the flange', 'Réducteur 1:100. Sa couronne de sortie porte la bride'),
   ('S14', 7, 'From below, through the plate and the reducer', 'Par-dessous, à travers la plaque et le réducteur'),
-  ('S02', 2, 'Under the head of S15. Two more under S13, not drawn', 'Sous la tête de S15. Deux de plus sous S13, non dessinées'),
+  ('S02', 8, 'Two under the head of S15, two between each spacer C11 and the motor. Two more under S13, not drawn', 'Deux sous la tête de S15, deux entre chaque entretoise C11 et le moteur. Deux de plus sous S13, non dessinées'),
   ('S10', 7, 'On these screws', 'Sur ces vis'),
   ('A12', 1, 'Aluminium, on the input of the reducer. Never printed: the guiding depends on it', "En aluminium, sur l'entrée du réducteur. Jamais imprimée : le guidage en dépend"),
   ('S07', 3, 'This pulley on its shaft', 'Cette poulie sur son arbre'),
@@ -64,32 +64,32 @@ VIEWS = [
   ('A08', 1, 'Support of the motor', 'Support du moteur'),
   ('S13', 2, 'This support on the reducer, each on a washer S02, not drawn', 'Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée'),
   ('S15', 1, 'From inside: support and reducer on the plate', 'Par le dedans : support et réducteur sur la plaque'),
-  ('C11', 3, '21 mm, between the support and the motor', '21 mm, entre le support et le moteur'),
-  ('S11', 3, 'The support on these spacers', 'Le support sur ces entretoises'),
+  ('C11', 3, '20 mm, between the support and the motor. 21 with its two washers', '20 mm, entre le support et le moteur. 21 avec ses deux rondelles'),
+  ('M3×8', 3, 'Button head. The support on these spacers', 'Tête bombée. Le support sur ces entretoises'),
   ('C02', 1, '20 teeth, on the shaft of the motor', "20 dents, sur l'axe du moteur"),
   ('C07', 1, 'RA motor', 'Moteur AD')]),
  dict(id='04-brake', en='Brake: holds the telescope when the power is off', fr='Frein : tient le télescope sans courant', cam=(38, 20), moves=[
-  ('Washer M3 - under', lambda x, y, z: (0, 0, -72) if z < 40 and y > 10 else None), ('M3x35', lambda x, y, z: (0, 0, -24) if z < 40 and y > 10 else None), ('^A07 .*frame', (0, 0, -80)), ('brake supports', lambda x, y, z: (0, 0, -106) if z < 40 else (0, 0, 44)), ('^C12', (0, 0, -12)),
+  ('Washer M3 - under', lambda x, y, z: (0, 0, -72) if z < 40 and y > 10 else None), ('M3x35', lambda x, y, z: (0, 0, -24) if z < 40 and y > 10 else None), ('^A07 .*frame', (0, 0, -80)), ('brake supports', lambda x, y, z: (0, 0, -106) if z < 40 else (0, 0, 44)), ('Spacer M3x18', (0, 0, -12)), ('Washer M3 - spacers .*- brake', (0, 0, -26)),
   ('^C05', lambda x, y, z: (0, 0, -62) if z < 40 else (0, 0, 18)), ('Washer 9 x 1', lambda x, y, z: (0, 0, -10) if z < 40 else (0, 0, 14)), ('^C01', (0, 0, 2)), ('^C08', (0, 0, 78)), ('^A07 .*brake', (0, 0, 34)), ('SB Nut M2 - brake', (0, 0, 14)), ('^S04', (0, 0, 60)), ('^C15', (0, 0, 122))], parts=[
   ('C15', 1, '24 V. Closed without power', '24 V. Fermé sans courant'),
   ('S04', 3, 'The brake on its upper support', 'Le frein sur son support du haut'),
   ('S09', 3, 'On these screws', 'Sur ces vis'),
   ('A07', 2, 'Lower and upper support, both the same', 'Support du bas et du haut, identiques'),
-  ('C12', 3, '19 mm, between the two supports', '19 mm, entre les deux supports'),
+  ('C12', 3, '18 mm, between the two supports. 19 with its two washers', '18 mm, entre les deux supports. 19 avec ses deux rondelles'),
   ('S11', 6, 'The supports on these spacers', 'Les supports sur ces entretoises'),
   ('C08', 1, 'Shaft of the brake, 5 × 40', 'Axe du frein, 5 × 40'),
   ('C05', 2, 'Ball bearings, one in each support', 'Roulements, un dans chaque support'),
   ('S03', 2, 'Between bearings and pulley', 'Entre roulements et poulie'),
   ('C01', 1, '16 teeth, in the belt C04', '16 dents, dans la courroie C04'),
   ('S15', 2, 'The lower support, through the reducer, on SB-01', 'Le support du bas, à travers le réducteur, sur SB-01'),
-  ('S02', 4, 'Two under each of these two screws', 'Deux sous chacune de ces deux vis')]),
+  ('S02', 10, 'Two under each of these two screws, two under each spacer C12', 'Deux sous chacune de ces deux vis, deux sous chaque entretoise C12')]),
  dict(id='05-dec-drive', en='DEC drive', fr='Entraînement DEC', cam=(-38, 20), side='tb', moves=[
   ('^S14 .*DEC', (-92, 0, 0)), ('SB-02', (-48, 0, 0)), ('^C06 DEC', (0, 0, 0)), ('Washer M3 - under', lambda x, y, z: (128, 0, 14) if x < 0 else None), ('^S10 .*DEC', (36, 0, 0)), ('DEC pulley|^A12 DEC', (52, 0, 0)), ('^C03', (80, 0, 0)),
-  ('^S13 .*DEC', (138, 0, 14)), ('M3x35', lambda x, y, z: (140, 0, 14) if x < 0 else None), ('^A08 DEC', (112, 0, 14)), ('drives .*- DEC motor', (96, 0, 14)), ('^C11 .*DEC', (132, 0, 14)), ('^C02 DEC', (142, 0, 14)), ('^C07 DEC', (170, 0, 14))], parts=[
+  ('^S13 .*DEC', (138, 0, 14)), ('M3x35', lambda x, y, z: (140, 0, 14) if x < 0 else None), ('^A08 DEC', (112, 0, 14)), ('M3x8 - motors .*- DEC', (96, 0, 14)), ('Spacer M3x20 .*- DEC', (132, 0, 14)), ('Washer M3 - spacers .*- DEC', (147, 0, 14)), ('^C02 DEC', (142, 0, 14)), ('^C07 DEC', (170, 0, 14))], parts=[
   ('SB-02', 1, 'Front plate of the body', 'Plaque avant du boîtier'),
   ('C06', 1, 'The same reducer as in RA. It carries the saddle', 'Le même réducteur qu’en AD. Il porte la platine'),
   ('S14', 9, 'From outside, through the plate and the reducer', "Par l'extérieur, à travers la plaque et le réducteur"),
-  ('S02', 2, 'Under the head of S15. Two more under S13, not drawn', 'Sous la tête de S15. Deux de plus sous S13, non dessinées'),
+  ('S02', 8, 'Two under the head of S15, two between each spacer C11 and the motor. Two more under S13, not drawn', 'Deux sous la tête de S15, deux entre chaque entretoise C11 et le moteur. Deux de plus sous S13, non dessinées'),
   ('S10', 9, 'On these screws', 'Sur ces vis'),
   ('A12', 1, 'Aluminium, on the input of the reducer. Never printed: the guiding depends on it', "En aluminium, sur l'entrée du réducteur. Jamais imprimée : le guidage en dépend"),
   ('S07', 3, 'This pulley on its shaft', 'Cette poulie sur son arbre'),
@@ -97,8 +97,8 @@ VIEWS = [
   ('A08', 1, 'Support of the motor', 'Support du moteur'),
   ('S13', 2, 'This support on the reducer, each on a washer S02, not drawn', 'Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée'),
   ('S15', 1, 'From inside: support and reducer on the plate', 'Par le dedans : support et réducteur sur la plaque'),
-  ('C11', 3, '21 mm, between the support and the motor', '21 mm, entre le support et le moteur'),
-  ('S11', 3, 'The support on these spacers', 'Le support sur ces entretoises'),
+  ('C11', 3, '20 mm, between the support and the motor. 21 with its two washers', '20 mm, entre le support et le moteur. 21 avec ses deux rondelles'),
+  ('M3×8', 3, 'Button head. The support on these spacers', 'Tête bombée. Le support sur ces entretoises'),
   ('C02', 1, '20 teeth, on the shaft of the motor', "20 dents, sur l'axe du moteur"),
   ('C07', 1, 'DEC motor', 'Moteur DEC')]),
  dict(id='06-body', en='The body: four plates and two doors', fr='Le boîtier : quatre plaques et deux portes', cam=(-50, 22), moves=[
@@ -202,7 +202,7 @@ PARTS = {   # number or size: English, French
  'SB-25': ('Wi-Fi bracket', 'Support du module Wi-Fi'), 'SB-29': ('Wi-Fi clamp', 'Patte du module Wi-Fi'), 'SB-30': ('Flange ring', 'Couronne de la bride'), 'PW-02': ('RA cable tube', 'Tube des câbles AD'),
  'HM-01': ('RA flag', 'Drapeau AD'), 'HM-02': ('DEC flag', 'Drapeau DEC'), 'HM-03': ('RA sensor bracket', 'Support du capteur AD'), 'HM-04': ('DEC sensor bracket', 'Support du capteur DEC'), 'HM-05': ('Clamp bar', 'Barrette de serrage'),
  'C01': ('GT2 pulley, 16 teeth', 'Poulie GT2, 16 dents'), 'C02': ('GT2 pulley, 20 teeth', 'Poulie GT2, 20 dents'), 'C03': ('GT2 belt, 166 mm', 'Courroie GT2, 166 mm'), 'C04': ('GT2 belt, 200 mm', 'Courroie GT2, 200 mm'), 'C05': ('Ball bearing 625ZZ', 'Roulement 625ZZ'), 'C06': ('Harmonic reducer', 'Réducteur harmonique'), 'C07': ('Motor NEMA 17', 'Moteur NEMA 17'), 'C08': ('Brake shaft', 'Axe du frein'),
- 'C11': ('Hexagon spacer M3 × 21', 'Entretoise hexagonale M3 × 21'), 'C12': ('Hexagon spacer M3 × 19', 'Entretoise hexagonale M3 × 19'), 'C15': ('Brake SWB-003', 'Frein SWB-003'), 'C16': ('Cord of the Wi-Fi antenna', "Cordon de l'antenne Wi-Fi"), 'C19': ('Wi-Fi antenna', 'Antenne Wi-Fi'), 'C20': ('Clamping knob', 'Molette de serrage'), 'C22': ('Spring', 'Ressort'),
+ 'C11': ('Hexagon spacer M3 × 20', 'Entretoise hexagonale M3 × 20'), 'C12': ('Hexagon spacer M3 × 18', 'Entretoise hexagonale M3 × 18'), 'C15': ('Brake SWB-003', 'Frein SWB-003'), 'C16': ('Cord of the Wi-Fi antenna', "Cordon de l'antenne Wi-Fi"), 'C19': ('Wi-Fi antenna', 'Antenne Wi-Fi'), 'C20': ('Clamping knob', 'Molette de serrage'), 'C22': ('Spring', 'Ressort'),
  'S02': ('Washer M3', 'Rondelle M3'), 'S03': ('Washer M5', 'Rondelle M5'), 'S04': ('Socket screw M2 × 10', 'Vis CHC M2 × 10'), 'S06': ('Socket screw M3 × 25, class 12.9', 'Vis CHC M3 × 25, classe 12.9'), 'S09': ('Nut M2', 'Écrou M2'), 'S10': ('Thin nut M3', 'Écrou bas M3'), 'S11': ('Button screw M3 × 10', 'Vis à tête bombée M3 × 10'), 'S13': ('Button screw M3 × 16', 'Vis à tête bombée M3 × 16'),
  'S14': ('Button screw M3 × 30', 'Vis à tête bombée M3 × 30'), 'S15': ('Button screw M3 × 35', 'Vis à tête bombée M3 × 35'), 'S17': ('Button screw M3 × 6', 'Vis à tête bombée M3 × 6'), 'S22': ('Washer M6, 12 mm', 'Rondelle M6, 12 mm'),
  'ERB': ('Board FYSETC ERB V2.0', 'Carte FYSETC ERB V2.0'), 'Strips': ('Female strips, 2.54 mm', 'Barrettes femelles, 2,54 mm'), 'MT3608': ('Boost converter', 'Module élévateur'), 'D4184': ('MOSFET module', 'Module MOSFET'), 'FRAM': ('Memory board', 'Carte mémoire'), 'PCB02': ('Wi-Fi module', 'Module Wi-Fi'), 'Power board': ('Power board', "Carte d'alimentation"), 'SD-12V': ('12 V board of the saddle', 'Carte 12 V de la platine'), 'SD-USB': ('USB-C board of the saddle', 'Carte USB-C de la platine'), 'HM-sensor': ('Sensor board', 'Carte du capteur'),

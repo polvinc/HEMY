@@ -11,8 +11,6 @@ AliExpress,C01,1,1,"Pulley GT2, brake","16 teeth, bore 5 mm, belt 6 mm, ""Style 
 AliExpress,C02,2,2,"Pulley GT2, motors","20 teeth, bore 5 mm, belt 6 mm, ""Style A""",1.55 EUR,https://fr.aliexpress.com/item/1005010499786326.html
 AliExpress,PCB02,1,1,Wi-Fi module LilyGO,"T-01 C3, not ESP-01S",3.59 EUR + 4.82 shipping,https://fr.aliexpress.com/item/1005003538055090.html
 AliExpress,C08,1,1,"Brake shaft, with a flat","5 × 60 mm, D-cut: saw it to 40 mm, keep its flat",11.59 EUR,https://fr.aliexpress.com/item/1005006634442352.html
-AliExpress,C11,20,6,"Hex spacer M3, male-female","21 mm, male thread 4 mm",5.99 EUR the 20,https://fr.aliexpress.com/item/1005005462128073.html
-AliExpress,C12,20,3,"Hex spacer M3, female-female","19 mm, 5 mm across flats",4.69 EUR the 20,https://fr.aliexpress.com/item/1005006049595637.html
 AliExpress,C20,5,2,"Clamping knob M6, star shape, sold by 5","M6 (Head 32mm)-5pcs, 40mm",5.59 EUR the 5 + 5.62 shipping,https://fr.aliexpress.com/item/1005012654707826.html
 AliExpress,C22,20,2,"Spring, one per knob","8 mm outside, wire 0.8 mm, 25 mm long",3.29 EUR the 20,https://fr.aliexpress.com/item/1005001408406253.html
 AliExpress,-,20,2,"Sealing washer M4, handle","steel and rubber, 10 mm outside at most",1.99 EUR the 20,https://fr.aliexpress.com/item/1005001627435627.html
@@ -88,8 +86,8 @@ Bricovis,-,21,15,"Low head M4x10, Torx T20: ring of the case 13, handle 2","TCZX
 Bricovis,S14,21,16,Button head M3x30,"TBHC03/030A2, ISO 7380",0.054 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/030A2
 Bricovis,S15,4,4,"Button head M3x35: brake 2, motor supports 2","TBHC03/035A2, ISO 7380",0.469 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/035A2
 Bricovis,S13,4,4,Button head M3x16,"TBHC03/016A2, ISO 7380",0.236 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/016A2
-Bricovis,S11,21,19,"Button head M3x10: motors 6, brake 6, saddle cap 3, cradle 2, inlets 2","TBHC03/010A2, ISO 7380",0.045 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2
-Bricovis,-,21,2,Button head M3x8: Wi-Fi bracket,"TBHC03/008A2, ISO 7380",0.044 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2
+Bricovis,S11,21,13,"Button head M3x10: brake 6, saddle cap 3, cradle 2, inlets 2","TBHC03/010A2, ISO 7380",0.045 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2
+Bricovis,-,21,8,"Button head M3x8: motors 6, Wi-Fi bracket 2","TBHC03/008A2, ISO 7380",0.044 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2
 Bricovis,S17,21,8,"Button head M3x6: ERB board 3, power board 2, flange ring 3","TBHC03/006A2, ISO 7380",0.040 EUR,https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2
 Bricovis,-,60,46,"Countersunk M3x8, Torx T10: doors 32, covers 8, cable tube 6","TFX03/008A2, ISO 14581",0.024 EUR,https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2
 Bricovis,S07,21,6,"Set screw M3x3, cone point, black steel 45H: large pulleys","STHCPTO03/003NO, DIN 914",0.054 EUR,https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO03/003NO
@@ -97,7 +95,9 @@ Bricovis,S04,21,9,Socket head M2x10,"TCHC02/010A2EF, DIN 912",0.067 EUR,https://
 Bricovis,-,4,4,Socket head M2x5,"TCHC02/005A2EF, DIN 912",0.287 EUR,https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF
 Bricovis,S10,21,18,"Thin nut M3: reducers 16, power board 2","ECRHM03A2, DIN 439",0.028 EUR,https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2
 Bricovis,S09,21,9,Nut M2,"ECRHU02A2, DIN 934",0.030 EUR,https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2
-Bricovis,S02,40,20,"Washer M3, 7 × 0.5","RON03.2/007/0.5A2, DIN 125A",0.007 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2
+Bricovis,S02,60,38,"Washer M3, 7 × 0.5","RON03.2/007/0.5A2, DIN 125A",0.007 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2
+Bricovis,C11,6,6,"Hex spacer M3, male-female: motors, each with two washers S02","20 mm, male thread 5 mm, 5.5 mm across flats: ENTH03/020MFLAINI",0.90 EUR (2 Jan),https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-laiton-nickele-entmlai/#ENTH03/020MFLAINI
+Bricovis,C12,3,3,"Hex spacer M3, female-female: brake, each with two washers S02","18 mm, 5.5 mm across flats: ENTH03/018FFLAINI",0.81 EUR (2 Jan),https://www.bricovis.fr/produit-entretoise-hexagonale-femelle-femelle-laiton-nickele-entflai/#ENTH03/018FFLAINI
 Bricovis,S03,21,2,"Washer M5, 9 × 1: brake shaft. Four more for the option Vixen plate","RON05.3/09/01A2, DIN 433",0.012 EUR,https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2
 Bricovis,S22,21,3,"Washer M6, 12 mm: knobs 2, Wi-Fi socket 1","RONZ06A2, NFE 25513",0.018 EUR,https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2
 Bricovis,-,1,1,"Threadlocker Loctite 243, 5 ml",LOC243/5ML,9.93 EUR,https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML

@@ -12,10 +12,10 @@
 
 | Ordre | Boutique | Quoi | Lignes | Environ |
 |---|---|---|---|---|
-| 1 | [AliExpress](#1-aliexpress) | carte ERB, réducteurs, moteurs, frein, courroies, module Wi-Fi, poignée | 25 | 457 EUR, et 103 de port |
+| 1 | [AliExpress](#1-aliexpress) | carte ERB, réducteurs, moteurs, frein, courroies, module Wi-Fi, poignée | 23 | 446 EUR, et 103 de port |
 | 2 | [DigiKey](#2-digikey) | bouton-poussoir, carte mémoire, antenne Wi-Fi, fils | 9 | 61 EUR hors TVA |
 | 3 | [JLCPCB](#3-jlcpcb-et-lcsc), et sa boutique sœur LCSC | quatre petites cartes, connecteurs, fusibles | 4 + 49 | 71 EUR les cartes, 45 pour en assembler deux (calculé), 49 chez LCSC, le tout hors TVA |
-| 4 | [Bricovis](#4-bricovis) | vis, écrous, rondelles, frein-filet | 20 | 32 EUR |
+| 4 | [Bricovis](#4-bricovis) | vis, écrous, rondelles, entretoises, frein-filet | 22 | 40 EUR |
 | 5 | [123roulement](#5-123roulement) | roulements, joints | 4 | 16 EUR |
 | 3 encore, **en dernier** | JLC de nouveau : [JLCCNC et JLC3DP](#6-jlccnc-et-jlc3dp-en-dernier) | pièces en métal et pièces imprimées | 11 + 16 | 446 EUR + 28 EUR hors TVA |
 | + | Un [magasin de bricolage](#près-de-chez-vous) | silicone, pâte à joint, quelques chutes | 16 | sans prix |
@@ -41,12 +41,12 @@ Prix d'**une** monture, en EUR, hors TVA et hors port :
 | | Une monture | Deux, chacune | Cinq, chacune |
 |---|---|---|---|
 | Métal | 446 | 393 | 342 |
-| Réducteurs, moteurs, frein, courroies | 382 | 371 | 367 |
-| Vis, roulements, joints | 48 | 43 | 42 |
+| Réducteurs, moteurs, frein, courroies | 371 | 365 | 363 |
+| Vis, entretoises, roulements, joints | 56 | 51 | 50 |
 | Impressions, poignée | 34 | 31 | 32 |
-| **Mécanique** | **910** | **838** | **783** |
+| **Mécanique** | **907** | **840** | **787** |
 | Électronique | 296 | 201 | ~150 |
-| **En tout** | **1206** | **1039** | **~930** |
+| **En tout** | **1203** | **1041** | **~940** |
 
 - Cinq cartes, dont deux assemblées, sont la plus petite commande : elles servent à deux montures pour le prix d'une. Pour cinq montures, l'assemblage de cinq cartes est estimé.
 - Métal : prix lus chez JLCCNC pour sept des onze modèles. SB-05, SB-11, A07 et A10 sont calculées pour deux et cinq montures, avec la remise que les autres pièces obtiennent.
@@ -67,7 +67,8 @@ Prix d'**une** monture, en EUR, hors TVA et hors port :
 | Réducteurs, arbre creux | 19 mm à l'intérieur. Il dépasse de 8,5 mm, 8,7 au plus | ne commandez pas |
 | Réducteurs, couronne de sortie | 16 taraudages libres, 4 vis noyées. **N'enlevez jamais ces quatre vis** | ne commandez pas |
 | Moteurs C07, longueur du corps | 40 mm au plus | ne commandez pas |
-| Entretoises C11, filetage mâle | 4 mm | plus long, il peut toucher le fond de son trou dans le moteur : prenez-en d'autres |
+| Moteurs C07, les trous M3 de la face avant | 4,5 mm de profondeur au moins, comme dans le fichier 3D du moteur | raccourcissez à la lime le filetage des entretoises C11 : avec ses deux rondelles, il entre de 4 mm |
+| Entretoises C11, filetage mâle | 5 mm | plus long, il peut toucher le fond de son trou dans le moteur : limez-le à 5 mm |
 | Axe du frein C08 | 5 mm, long de 40 mm, avec son méplat | prenez-en un autre |
 | Courroies C03 et C04 | largeur 6 mm, 83 et 100 dents (166 et 200 mm) | prenez-en d'autres |
 | Poulies C01 et C02 | 16 et 20 dents, alésage 5 mm | prenez-en d'autres |
@@ -82,7 +83,7 @@ Quelque chose ne va pas ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues
 | Pièce | Ce que nous avons trouvé | Que faire |
 |---|---|---|
 | HM-sensor, puce SN74LVC1G17 | JLCPCB en a 3, deux panneaux en demandent 4 | C19829662 a le même numéro, chez un autre fabricant : comparez les fiches techniques |
-| Réducteurs, moteurs, entretoises C11, C12 | Nous n'avons pas pu ouvrir ces pages. Celle du moteur dit 42 N·cm dans son titre : une erreur du vendeur. Son prix vient d'une page plus ancienne | Contrôlez le rapport, la référence et la longueur dans le panier. Le moteur est aussi chez [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10,78 USD |
+| Réducteurs, moteurs | Nous n'avons pas pu ouvrir ces pages. Celle du moteur dit 42 N·cm dans son titre : une erreur du vendeur. Son prix vient d'une page plus ancienne | Contrôlez le rapport, la référence et la longueur dans le panier. Le moteur est aussi chez [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10,78 USD |
 | Fusibles F4, F5 | Fusibles temporisés, comme il le faut : la fiche technique de Bourns le confirme. Peu de stock chez LCSC : 36 le 30 décembre | Commandez-les tôt |
 | MT3608 et D4184, les deux petits modules | Beaucoup de boutiques en vendent, et plusieurs cartes portent le même nom | Avant de payer, comparez la taille et les borniers avec nos listes. Dans la monture, de l'adhésif mousse les tient |
 | Réducteur introuvable | StepperOnline en vend un de mêmes dimensions de montage, de rapport 100 : [HHT-17-100-III-D19](https://www.omc-stepperonline.com/hht-series-harmonic-drive-gearbox-80mm-ratio-100-1-backlash-20arcsec-19mm-input-diameter-hht-17-100-iii-d19), 244,64 EUR et environ 45 jours, lu le 1er janvier 2027. Comparé au plan du fabricant et au modèle 3D, **jamais essayé** : mêmes trous, arbre plus court de 0,5 mm, filetages M3 de 6 mm au lieu de 7. Sa précision de suivi n'est pas connue | Il va sur les deux axes, sans changer une pièce. À contrôler au montage : chaque vis M3x25 doit serrer la bride ou la platine avant de toucher le fond de son trou (0,5 mm de marge), et le drapeau ne doit pas toucher son capteur (0,3 mm de jeu au lieu de 0,8) |
@@ -110,13 +111,11 @@ AliExpress affiche le prix le plus bas de la page : le réducteur de rapport 100
 | PCB02 | 1 | 1 | Module Wi-Fi LilyGO | **T-01 C3,** pas ESP-01S | 3,59 EUR + 4,82 de port | [1005003538055090](https://fr.aliexpress.com/item/1005003538055090.html) |
 
 <details>
-<summary><b>Petites pièces et outils : 15 lignes</b></summary>
+<summary><b>Petites pièces et outils : 13 lignes</b></summary>
 
 | Ref | Acheter | Besoin | Quoi | Choisir | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
 | C08 | 1 | 1 | Axe du frein, avec un méplat | **5 × 60 mm, à méplat (D-cut) :** sciez-le à 40 mm, gardez son méplat | 11,59 EUR | [1005006634442352](https://fr.aliexpress.com/item/1005006634442352.html) |
-| C11 | 20 | 6 | Entretoise hexagonale M3, mâle-femelle | **21 mm,** filetage mâle de 4 mm | 5,99 EUR les 20 | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
-| C12 | 20 | 3 | Entretoise hexagonale M3, femelle-femelle | **19 mm,** 5 mm sur plats | 4,69 EUR les 20 | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
 | C20 | 5 | 2 | Molette de serrage M6, en étoile, vendue par 5 | **M6 (Head 32mm)-5pcs, 40mm** | 5,59 EUR les 5 + 5,62 de port | [1005012654707826](https://fr.aliexpress.com/item/1005012654707826.html) |
 | C22 | 20 | 2 | Ressort, un par molette | 8 mm extérieur, fil 0,8 mm, long 25 mm | 3,29 EUR les 20 | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
 | - | 20 | 2 | Rondelle étanche M4, poignée | acier et caoutchouc, 10 mm extérieur au plus | 1,99 EUR les 20 | [1005001627435627](https://fr.aliexpress.com/item/1005001627435627.html) |
@@ -274,15 +273,15 @@ Inox A2, sauf si une autre matière ou une classe est écrite. Quand nous écriv
 | - | 21 | 15 | Tête basse M4x10, Torx T20 : cadre du boîtier 13, poignée 2 | `TCZX04/010A2`, ISO 14580 | 0,088 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-torx-inox-a2-iso-14580-tcxisoa2/#TCZX04/010A2) |
 
 <details>
-<summary><b>Les autres vis, écrous, rondelles, colliers, frein-filet : 18 lignes</b></summary>
+<summary><b>Les autres vis, écrous, rondelles, entretoises, colliers, frein-filet : 20 lignes</b></summary>
 
 | Ref | Acheter | Besoin | Quoi | Choisir | Prix pièce | Lien |
 |---|---|---|---|---|---|---|
 | S14 | 21 | 16 | Tête bombée M3x30 | `TBHC03/030A2`, ISO 7380 | 0,054 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/030A2) |
 | S15 | 4 | 4 | Tête bombée M3x35 : frein 2, supports de moteur 2 | `TBHC03/035A2`, ISO 7380 | 0,469 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/035A2) |
 | S13 | 4 | 4 | Tête bombée M3x16 | `TBHC03/016A2`, ISO 7380 | 0,236 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/016A2) |
-| S11 | 21 | 19 | Tête bombée M3x10 : moteurs 6, frein 6, capot de la platine 3, berceau 2, prises 2 | `TBHC03/010A2`, ISO 7380 | 0,045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
-| - | 21 | 2 | Tête bombée M3x8 : support Wi-Fi | `TBHC03/008A2`, ISO 7380 | 0,044 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
+| S11 | 21 | 13 | Tête bombée M3x10 : frein 6, capot de la platine 3, berceau 2, prises 2 | `TBHC03/010A2`, ISO 7380 | 0,045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
+| - | 21 | 8 | Tête bombée M3x8 : moteurs 6, support Wi-Fi 2 | `TBHC03/008A2`, ISO 7380 | 0,044 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
 | S17 | 21 | 8 | Tête bombée M3x6 : carte ERB 3, carte d'alimentation 2, couronne de la bride 3 | `TBHC03/006A2`, ISO 7380 | 0,040 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2) |
 | - | 60 | 46 | Tête fraisée M3x8, Torx T10 : portes 32, couvercles 8, tube des câbles 6 | `TFX03/008A2`, ISO 14581 | 0,024 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2) |
 | S07 | 21 | 6 | Vis sans tête M3x3, **bout pointu,** acier 45H noir : grandes poulies | `STHCPTO03/003NO`, DIN 914 | 0,054 EUR | [page](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO03/003NO) |
@@ -290,7 +289,9 @@ Inox A2, sauf si une autre matière ou une classe est écrite. Quand nous écriv
 | - | 4 | 4 | CHC M2x5 | `TCHC02/005A2EF`, DIN 912 | 0,287 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) |
 | S10 | 21 | 18 | Écrou bas M3 : réducteurs 16, carte d'alimentation 2 | `ECRHM03A2`, DIN 439 | 0,028 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2) |
 | S09 | 21 | 9 | Écrou M2 | `ECRHU02A2`, DIN 934 | 0,030 EUR | [page](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) |
-| S02 | 40 | 20 | Rondelle M3, 7 × 0,5 | `RON03.2/007/0.5A2`, DIN 125A | 0,007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
+| S02 | 60 | 38 | Rondelle M3, 7 × 0,5 | `RON03.2/007/0.5A2`, DIN 125A | 0,007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
+| C11 | 6 | 6 | Entretoise hexagonale M3, mâle-femelle : moteurs, chacune avec deux rondelles S02 | **20 mm,** filetage mâle de 5 mm, 5,5 mm sur plats : `ENTH03/020MFLAINI` | 0,90 EUR (2 janv.) | [page](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-laiton-nickele-entmlai/#ENTH03/020MFLAINI) |
+| C12 | 3 | 3 | Entretoise hexagonale M3, femelle-femelle : frein, chacune avec deux rondelles S02 | **18 mm,** 5,5 mm sur plats : `ENTH03/018FFLAINI` | 0,81 EUR (2 janv.) | [page](https://www.bricovis.fr/produit-entretoise-hexagonale-femelle-femelle-laiton-nickele-entflai/#ENTH03/018FFLAINI) |
 | S03 | 21 | 2 | Rondelle M5, 9 × 1 : axe du frein. Quatre de plus pour l'option queue d'aronde Vixen | `RON05.3/09/01A2`, DIN 433 | 0,012 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2) |
 | S22 | 21 | 3 | Rondelle M6, 12 mm : molettes 2, prise Wi-Fi 1 | `RONZ06A2`, NFE 25513 | 0,018 EUR | [page](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2) |
 | - | 1 | 1 | Frein-filet Loctite 243, 5 ml | `LOC243/5ML` | 9,93 EUR | [page](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML) |
@@ -512,7 +513,7 @@ Les réducteurs fléchissent bien plus que le boîtier : avec deux portes transp
 ## Hors de France
 
 - **AliExpress, DigiKey, JLC, LCSC :** les mêmes, sur le site de votre pays.
-- **Bricovis :** n'importe quelle visserie, mêmes numéros DIN et ISO.
+- **Bricovis :** n'importe quelle visserie, mêmes numéros DIN et ISO. Entretoises C11 et C12 : beaucoup de boutiques vendent le M3 en 20 et 18 mm. 5 ou 5,5 mm sur plats, les deux vont. Un filetage mâle de 6 mm est trop long : limez-le à 5 mm.
 - **123roulement :** n'importe quel marchand de roulements, mêmes références.
 - **Contrepoids :** une barre de 20 mm avec un bout M12 × 1,75, un poids de 5 kg au plus.
 - **Hors de l'UE,** attendez-vous aux taxes d'importation de votre pays.

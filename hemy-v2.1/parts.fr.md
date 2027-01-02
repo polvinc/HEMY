@@ -55,8 +55,8 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | C06 | Réducteur harmonique | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | C07 | Moteur NEMA 17 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | C08 | Axe du frein | [4](#4-frein--tient-le-télescope-sans-courant) |
-| C11 | Entretoise hexagonale M3 × 21 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
-| C12 | Entretoise hexagonale M3 × 19 | [4](#4-frein--tient-le-télescope-sans-courant) |
+| C11 | Entretoise hexagonale M3 × 20 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
+| C12 | Entretoise hexagonale M3 × 18 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | C15 | Frein SWB-003 | [4](#4-frein--tient-le-télescope-sans-courant) |
 | C16 | Cordon de l'antenne Wi-Fi | [8](#8-plaque-arrière-et-électronique) |
 | C19 | Antenne Wi-Fi | [8](#8-plaque-arrière-et-électronique) |
@@ -77,7 +77,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | INPUT | Connecteur MR30 | [9](#9-carte-dalimentation) |
 | Insulating sheet | Film isolant | [9](#9-carte-dalimentation) |
 | M2×5 | Vis M2 × 5 | [12](#12-capteurs-de-départ--la-monture-retrouve-son-zéro) |
-| M3×8 | Vis M3 × 8 | [1](#1-bride-au-pied-de-la-monture), [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [8](#8-plaque-arrière-et-électronique), [10](#10-platine-son-tiroir-et-ses-prises) |
+| M3×8 | Vis M3 × 8 | [1](#1-bride-au-pied-de-la-monture), [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec), [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [8](#8-plaque-arrière-et-électronique), [10](#10-platine-son-tiroir-et-ses-prises) |
 | M4×10 | Vis M4 × 10 | [6](#6-le-boîtier--quatre-plaques-et-deux-portes), [7](#7-plaque-du-dessus--poignée) |
 | M5×16 | Vis M5 × 16 | [11](#11-mâchoires-de-la-platine) |
 | M6×16 | Vis M6 × 16 | [13](#13-contrepoids-en-option) |
@@ -94,7 +94,7 @@ Treize vues éclatées. Chaque pièce porte son numéro sur l'image, et sa ligne
 | S07 | Vis sans tête M3 × 3, bout pointu | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S09 | Écrou M2 | [4](#4-frein--tient-le-télescope-sans-courant), [10](#10-platine-son-tiroir-et-ses-prises) |
 | S10 | Écrou bas M3 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec), [9](#9-carte-dalimentation) |
-| S11 | Vis à tête bombée M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec), [9](#9-carte-dalimentation), [10](#10-platine-son-tiroir-et-ses-prises) |
+| S11 | Vis à tête bombée M3 × 10 | [2](#2-prises-sous-la-bride--12-v-et-polar-base), [4](#4-frein--tient-le-télescope-sans-courant), [9](#9-carte-dalimentation), [10](#10-platine-son-tiroir-et-ses-prises) |
 | S13 | Vis à tête bombée M3 × 16 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S14 | Vis à tête bombée M3 × 30 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [5](#5-entraînement-dec) |
 | S15 | Vis à tête bombée M3 × 35 | [3](#3-entraînement-ad--laxe-qui-suit-le-ciel), [4](#4-frein--tient-le-télescope-sans-courant), [5](#5-entraînement-dec) |
@@ -151,14 +151,14 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 
 ## 3. Entraînement AD : l'axe qui suit le ciel
 
-<img src="pictures/views/03-ra-drive.png" width="519" alt="Entraînement AD : l'axe qui suit le ciel"> <img src="pictures/views/03-ra-drive-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/03-ra-drive.png" width="539" alt="Entraînement AD : l'axe qui suit le ciel"> <img src="pictures/views/03-ra-drive-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
 | **SB-01** | 1 | Plaque AD | Plancher du boîtier |
 | **C06** | 1 | Réducteur harmonique | Réducteur 1:100. Sa couronne de sortie porte la bride |
 | **S14** | 7 | Vis à tête bombée M3 × 30 | Par-dessous, à travers la plaque et le réducteur |
-| **S02** | 2 | Rondelle M3 | Sous la tête de S15. Deux de plus sous S13, non dessinées |
+| **S02** | 8 | Rondelle M3 | Deux sous la tête de S15, deux entre chaque entretoise C11 et le moteur. Deux de plus sous S13, non dessinées |
 | **S10** | 7 | Écrou bas M3 | Sur ces vis |
 | **A12** | 1 | Grande poulie, 70 dents | En aluminium, sur l'entrée du réducteur. Jamais imprimée : le guidage en dépend |
 | **S07** | 3 | Vis sans tête M3 × 3, bout pointu | Cette poulie sur son arbre |
@@ -166,14 +166,14 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **A08** | 1 | Support de moteur | Support du moteur |
 | **S13** | 2 | Vis à tête bombée M3 × 16 | Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée |
 | **S15** | 1 | Vis à tête bombée M3 × 35 | Par le dedans : support et réducteur sur la plaque |
-| **C11** | 3 | Entretoise hexagonale M3 × 21 | 21 mm, entre le support et le moteur |
-| **S11** | 3 | Vis à tête bombée M3 × 10 | Le support sur ces entretoises |
+| **C11** | 3 | Entretoise hexagonale M3 × 20 | 20 mm, entre le support et le moteur. 21 avec ses deux rondelles |
+| **M3×8** | 3 | Vis M3 × 8 | Tête bombée. Le support sur ces entretoises |
 | **C02** | 1 | Poulie GT2, 20 dents | 20 dents, sur l'axe du moteur |
 | **C07** | 1 | Moteur NEMA 17 | Moteur AD |
 
 ## 4. Frein : tient le télescope sans courant
 
-<img src="pictures/views/04-brake.png" width="322" alt="Frein : tient le télescope sans courant"> <img src="pictures/views/04-brake-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/04-brake.png" width="339" alt="Frein : tient le télescope sans courant"> <img src="pictures/views/04-brake-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
@@ -181,14 +181,14 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **S04** | 3 | Vis CHC M2 × 10 | Le frein sur son support du haut |
 | **S09** | 3 | Écrou M2 | Sur ces vis |
 | **A07** | 2 | Support du frein | Support du bas et du haut, identiques |
-| **C12** | 3 | Entretoise hexagonale M3 × 19 | 19 mm, entre les deux supports |
+| **C12** | 3 | Entretoise hexagonale M3 × 18 | 18 mm, entre les deux supports. 19 avec ses deux rondelles |
 | **S11** | 6 | Vis à tête bombée M3 × 10 | Les supports sur ces entretoises |
 | **C08** | 1 | Axe du frein | Axe du frein, 5 × 40 |
 | **C05** | 2 | Roulement 625ZZ | Roulements, un dans chaque support |
 | **S03** | 2 | Rondelle M5 | Entre roulements et poulie |
 | **C01** | 1 | Poulie GT2, 16 dents | 16 dents, dans la courroie C04 |
 | **S15** | 2 | Vis à tête bombée M3 × 35 | Le support du bas, à travers le réducteur, sur SB-01 |
-| **S02** | 4 | Rondelle M3 | Deux sous chacune de ces deux vis |
+| **S02** | 10 | Rondelle M3 | Deux sous chacune de ces deux vis, deux sous chaque entretoise C12 |
 
 ## 5. Entraînement DEC
 
@@ -199,7 +199,7 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **SB-02** | 1 | Plaque DEC | Plaque avant du boîtier |
 | **C06** | 1 | Réducteur harmonique | Le même réducteur qu’en AD. Il porte la platine |
 | **S14** | 9 | Vis à tête bombée M3 × 30 | Par l'extérieur, à travers la plaque et le réducteur |
-| **S02** | 2 | Rondelle M3 | Sous la tête de S15. Deux de plus sous S13, non dessinées |
+| **S02** | 8 | Rondelle M3 | Deux sous la tête de S15, deux entre chaque entretoise C11 et le moteur. Deux de plus sous S13, non dessinées |
 | **S10** | 9 | Écrou bas M3 | Sur ces vis |
 | **A12** | 1 | Grande poulie, 70 dents | En aluminium, sur l'entrée du réducteur. Jamais imprimée : le guidage en dépend |
 | **S07** | 3 | Vis sans tête M3 × 3, bout pointu | Cette poulie sur son arbre |
@@ -207,8 +207,8 @@ En option, non dessinés : queue d'aronde Vixen C18, quatre S25, quatre rondelle
 | **A08** | 1 | Support de moteur | Support du moteur |
 | **S13** | 2 | Vis à tête bombée M3 × 16 | Ce support sur le réducteur, chacune sur une rondelle S02, non dessinée |
 | **S15** | 1 | Vis à tête bombée M3 × 35 | Par le dedans : support et réducteur sur la plaque |
-| **C11** | 3 | Entretoise hexagonale M3 × 21 | 21 mm, entre le support et le moteur |
-| **S11** | 3 | Vis à tête bombée M3 × 10 | Le support sur ces entretoises |
+| **C11** | 3 | Entretoise hexagonale M3 × 20 | 20 mm, entre le support et le moteur. 21 avec ses deux rondelles |
+| **M3×8** | 3 | Vis M3 × 8 | Tête bombée. Le support sur ces entretoises |
 | **C02** | 1 | Poulie GT2, 20 dents | 20 dents, sur l'axe du moteur |
 | **C07** | 1 | Moteur NEMA 17 | Moteur DEC |
 

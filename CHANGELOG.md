@@ -6,6 +6,13 @@ The big steps only. Every detail is in the [history of Git](https://github.com/p
 
 ## January 2027
 
+**2 January: [spacers of usual lengths](hemy-v2.1/buy.md#4-bricovis) under the motors and in the brake of HEMY v2.1.** 20 and 18 mm, each with two washers of 0.5 mm, in place of 21 and 19 mm, which are hard to find. Same heights: no metal part changes.
+
+- The motors take M3x8 screws in place of M3x10.
+- The clamps HM-03, HM-04 and HM-05 are new: they hold spacers of 5 and 5.5 mm across flats. Those already printed hold 5 mm only.
+- v2.0: the same spacers, [as another choice](hemy-v2.0/order/4-shopping.md#screws-nuts-and-washers).
+- Calculated and checked in 3D, not built yet.
+
 **2 January: option [clear doors](hemy-v2.1/buy.md#clear-doors) for HEMY v2.1.** SB-31, in polycarbonate, in place of SB-05, to see the inside. Drawn and calculated, never made: with two of them the body bends 2.4 times more, the whole mount vibrates about 4 % slower.
 
 **1 January: first torques measured on a v2.0,** by the author ([figures](hemy-v2.0/order/README.md#what-was-measured)).

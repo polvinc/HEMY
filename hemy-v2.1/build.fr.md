@@ -139,12 +139,13 @@
 |---|---|---|---|
 | **1** | Support du frein, côté plaque | A07 | 1 |
 | **2** | Vis à tête bombée M3x10 | S11 | 3 |
-| **3** | Entretoise M3x19 | C12 | 3 |
-| **4** | Roulement 625ZZ | C05 | 1 |
-| **5** | Rondelle M3 | S02 | 4 |
-| **6** | Vis à tête bombée M3x35 | S15 | 2 |
+| **3** | Rondelle M3 | S02 | 6 |
+| **4** | Entretoise M3x18 | C12 | 3 |
+| **5** | Roulement 625ZZ | C05 | 1 |
+| **6** | Rondelle M3 | S02 | 4 |
+| **7** | Vis à tête bombée M3x35 | S15 | 2 |
 
-1. Sur l’établi : trois entretoises sur le support, vis par dessous. Roulement dans son logement.
+1. Sur l’établi : trois entretoises sur le support, deux rondelles S02 sous chacune, vis par dessous. Roulement dans son logement.
 2. Essayez le bloc frein dessus : l’arbre s’arrête juste dans le support et tourne librement. Serrez la poulie sur le méplat.
 3. Posez le support seul sur le réducteur. Deux M3x35, têtes dedans, deux rondelles sur chacune : elles vont dans les taraudages de SB-01.
 4. Par l’extérieur, un cordon de pâte à joint autour des deux bouts qui dépassent.
@@ -153,7 +154,7 @@
 
 *Outils : clé Allen 2, clé Allen 1,5, clé plate 5.*
 
-**Vérifiez :** Chaque bout dépasse de 2 mm de la face extérieure de SB-01, 2,5 au plus : le joint V-ring passe devant.
+**Vérifiez :** Une entretoise avec ses deux rondelles : 19 mm. Chaque bout dépasse de 2 mm de la face extérieure de SB-01, 2,5 au plus : le joint V-ring passe devant.
 
 ### 6. Moteur AD sur son support, avec sa courroie
 
@@ -164,19 +165,20 @@
 | **1** | Moteur AD 17HM15-0904S | C07 | 1 |
 | **2** | Câble du moteur AD, 4 fils, prise volante |  | 1 |
 | **3** | Poulie du moteur AD, 20 dents | C02 | 1 |
-| **4** | Entretoise M3x21 | C11 | 3 |
-| **5** | Courroie GT2 AD, 200 mm | C04 | 1 |
-| **6** | Support du moteur AD | A08 | 1 |
-| **7** | Vis à tête bombée M3x35 | S15 | 1 |
-| **8** | Rondelle M3 | S02 | 2 |
-| **9** | Vis à tête bombée M3x10 | S11 | 3 |
+| **4** | Rondelle M3 | S02 | 6 |
+| **5** | Entretoise M3x20 | C11 | 3 |
+| **6** | Courroie GT2 AD, 200 mm | C04 | 1 |
+| **7** | Support du moteur AD | A08 | 1 |
+| **8** | Vis à tête bombée M3x35 | S15 | 1 |
+| **9** | Rondelle M3 | S02 | 2 |
+| **10** | Vis à tête bombée M3x8 |  | 3 |
 
 1. Poulie sur l’arbre, à 2,5 mm du moteur, dents vers le bout de l’arbre.
 2. Tournez le moteur : câble du côté du trou rond et de la lumière courte.
-3. Trois entretoises : le coin de la grande découpe reste libre. La courroie sort par là. Chaque entretoise doit toucher le moteur. Si elle s’arrête avant, raccourcissez son filetage à 4 mm, ne forcez pas.
-4. M3x35 et ses deux rondelles dans la lumière courte maintenant, puis le support.
+3. Trois entretoises, deux rondelles S02 sur le filetage de chacune : le coin de la grande découpe reste libre. La courroie sort par là. Sans les rondelles, la poulie touche le moteur. Chaque entretoise doit serrer ses rondelles : si elle s’arrête avant, limez son filetage de 1 mm, ne forcez pas.
+4. M3x35 et ses deux rondelles dans la lumière courte maintenant, puis le support avec trois M3x8. Une M3x10 est trop longue.
 
-*Vis : 3 × M3x10 tête bombée : à la main.*
+*Vis : 3 × M3x8 tête bombée : à la main.*
 
 *Outils : clé Allen 2, clé Allen 1,5.*
 
@@ -245,15 +247,16 @@
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Support du moteur DEC | A08 | 1 |
-| **2** | Vis à tête bombée M3x10 | S11 | 3 |
+| **2** | Vis à tête bombée M3x8 |  | 3 |
 | **3** | Rondelle M3 | S02 | 2 |
 | **4** | Vis à tête bombée M3x35 | S15 | 1 |
 | **5** | Vis à tête bombée M3x16 | S13 | 2 |
 | **6** | Courroie GT2 DEC, 166 mm | C03 | 1 |
 | **7** | Poulie du moteur DEC, 20 dents | C02 | 1 |
-| **8** | Entretoise M3x21 | C11 | 3 |
-| **9** | Moteur DEC 17HM15-0904S | C07 | 1 |
-| **10** | Câble du moteur DEC, 4 fils, prise volante |  | 1 |
+| **8** | Entretoise M3x20 | C11 | 3 |
+| **9** | Rondelle M3 | S02 | 6 |
+| **10** | Moteur DEC 17HM15-0904S | C07 | 1 |
+| **11** | Câble du moteur DEC, 4 fils, prise volante |  | 1 |
 
 1. Moteur préparé comme à l’étape 6, M3x35 comprise, courroie de 166 mm. Son câble part vers le moteur AD.
 2. Courroie sur la grande poulie. Deux M3x16, chacune sur une rondelle S02 (pas dessinée), puis la M3x35 dans la plaque : sans serrer.
@@ -261,7 +264,7 @@
 4. Ruban polyimide sur la face du moteur, là où vient le capteur.
 5. Par l’extérieur, un cordon de pâte à joint autour du bout qui dépasse.
 
-*Vis : 3 × M3x10 tête bombée : à la main ; 2 × M3x16 tête bombée, avec rondelle : à la main ; 1 × M3x35 tête bombée, deux rondelles : 0,8 N·m, frein-filet moyen ; 2 × vis sans tête de la poulie du moteur, une sur le méplat : à la main, frein-filet moyen.*
+*Vis : 3 × M3x8 tête bombée : à la main ; 2 × M3x16 tête bombée, avec rondelle : à la main ; 1 × M3x35 tête bombée, deux rondelles : 0,8 N·m, frein-filet moyen ; 2 × vis sans tête de la poulie du moteur, une sur le méplat : à la main, frein-filet moyen.*
 
 *Outils : clé Allen 2 à bras court, clé Allen 1,5.*
 

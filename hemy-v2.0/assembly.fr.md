@@ -279,7 +279,7 @@ Meulez peu à la fois et essayez souvent le moyeu. Enlevez les bavures et essuye
 > [!NOTE]
 > La courroie est une boucle fermée. Si vous l'oubliez au point 2, vous devrez rouvrir le bloc.
 
-1. Vissez les trois entretoises (C12) sur un support (A07) avec trois vis M3x10 (S05). Le logement rond du roulement doit être du côté des entretoises.
+1. Vissez les trois entretoises (C12) sur un support (A07) avec trois vis M3x10 (S05). Le logement rond du roulement doit être du côté des entretoises. Entretoises de 18 mm : deux rondelles S02 de 0,5 mm entre chacune et ce support, 19 mm en tout.
 2. Enfilez les pièces sur l'arbre dans cet ordre, en partant de ce support :
 
    | Ordre | Pièce |
@@ -360,9 +360,9 @@ Les photos diffèrent du texte sur trois points. Suivez le texte :
 2. Présentez le support moteur (A08) au-dessus du moteur pour voir quel coin du moteur reste libre. C'est celui du côté de la grande découpe courbe.
    - Le câble du moteur doit sortir du côté du trou rond et de la lumière courte, comme sur la photo du support vissé sur le moteur.
    - Sur la monture, le câble du moteur AD sort alors **du côté du moteur DEC**, et jamais vers la plaque inférieure.
-3. Vissez les trois entretoises (C11) dans les trois autres coins. Leur filetage mâle doit mesurer environ 4 mm. Si une entretoise s'arrête avant de toucher le moteur, le filetage est trop long : raccourcissez-le, ne forcez pas.
+3. Vissez les trois entretoises (C11) dans les trois autres coins. Entretoises de 20 mm : deux rondelles S02 de 0,5 mm sur le filetage de chacune, 21 mm en tout. Sans elles, la poulie touche le moteur. Leur filetage mâle doit mesurer environ 4 mm, 5 mm avec les rondelles. Si une entretoise s'arrête avant de toucher le moteur, le filetage est trop long : raccourcissez-le, ne forcez pas.
 4. Passez la courroie du bloc frein sur la poulie du moteur. Les deux brins de la courroie doivent sortir par le coin libre. À partir de maintenant, le moteur et le bloc frein sont liés : manipulez-les ensemble.
-5. Vissez le support moteur sur les entretoises avec trois vis M3x12. Les têtes doivent rentrer entièrement dans leurs logements, car ce côté s'appuie sur le réducteur.
+5. Vissez le support moteur sur les entretoises avec trois vis M3x12, M3x8 pour des entretoises de 20 mm. Les têtes doivent rentrer entièrement dans leurs logements, car ce côté s'appuie sur le réducteur.
 
 **Monter le moteur et le bloc frein**
 
@@ -489,7 +489,7 @@ Aucune pièce nouvelle ici, seulement un feutre pour les repères.
 
 1. Montez la poulie 20 dents et les trois entretoises exactement comme pour le moteur AD (étape 4, points 1 à 3). Contrôlez aussi le méplat de l'arbre. Le câble sort du même côté du support : sur la monture, il part alors **du côté du moteur AD**, et jamais vers la plaque inférieure.
 2. Passez la courroie de 166 mm sur la poulie du moteur. Les deux brins de la courroie doivent sortir par le coin libre du moteur.
-3. Vissez le support moteur sur les entretoises avec trois vis M3x12. Les têtes doivent rentrer entièrement dans leurs logements.
+3. Vissez le support moteur sur les entretoises avec trois vis M3x12, M3x8 pour des entretoises de 20 mm. Les têtes doivent rentrer entièrement dans leurs logements.
 
 <a name="etape-9"></a>
 

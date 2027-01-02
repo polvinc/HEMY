@@ -12,10 +12,10 @@
 
 | Order | Shop | What | Lines | About |
 |---|---|---|---|---|
-| 1 | [AliExpress](#1-aliexpress) | ERB board, reducers, motors, brake, belts, Wi-Fi module, handle | 25 | 457 EUR, and 103 of shipping |
+| 1 | [AliExpress](#1-aliexpress) | ERB board, reducers, motors, brake, belts, Wi-Fi module, handle | 23 | 446 EUR, and 103 of shipping |
 | 2 | [DigiKey](#2-digikey) | push button, memory board, Wi-Fi antenna, wires | 9 | 61 EUR before VAT |
 | 3 | [JLCPCB](#3-jlcpcb-and-lcsc), and its sister shop LCSC | four small boards, plugs, fuses | 4 + 49 | 71 EUR the boards, 45 to assemble two of them (calculated), 49 at LCSC, all before VAT |
-| 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, threadlocker | 20 | 32 EUR |
+| 4 | [Bricovis](#4-bricovis) | screws, nuts, washers, spacers, threadlocker | 22 | 40 EUR |
 | 5 | [123roulement](#5-123roulement) | bearings, seals | 4 | 16 EUR |
 | 3 again, **last** | JLC once more: [JLCCNC and JLC3DP](#6-jlccnc-and-jlc3dp-last) | metal and printed parts | 11 + 16 | 446 EUR + 28 EUR before VAT |
 | + | A [DIY shop](#a-shop-near-you) | silicone, sealant, a few offcuts | 16 | no price |
@@ -41,12 +41,12 @@ Price of **one** mount, in EUR, before VAT and shipping:
 | | One mount | Two, each | Five, each |
 |---|---|---|---|
 | Metal | 446 | 393 | 342 |
-| Reducers, motors, brake, belts | 382 | 371 | 367 |
-| Screws, bearings, seals | 48 | 43 | 42 |
+| Reducers, motors, brake, belts | 371 | 365 | 363 |
+| Screws, spacers, bearings, seals | 56 | 51 | 50 |
 | Prints, handle | 34 | 31 | 32 |
-| **Mechanics** | **910** | **838** | **783** |
+| **Mechanics** | **907** | **840** | **787** |
 | Electronics | 296 | 201 | ~150 |
-| **In all** | **1206** | **1039** | **~930** |
+| **In all** | **1203** | **1041** | **~940** |
 
 - Five boards, two of them assembled, are the smallest order: they serve two mounts for the price of one. For five mounts, the assembly of five boards is estimated.
 - Metal: read at JLCCNC for seven of the eleven models. SB-05, SB-11, A07 and A10 are calculated for two and five mounts, with the discount that the other parts get.
@@ -67,7 +67,8 @@ Price of **one** mount, in EUR, before VAT and shipping:
 | Reducers, hollow shaft | 19 mm inside. It stands out by 8.5 mm, 8.7 at most | do not order |
 | Reducers, output ring | 16 free threads, 4 recessed screws. **Never remove these four** | do not order |
 | Motors C07, length of the body | 40 mm at most | do not order |
-| Spacers C11, male thread | 4 mm | longer, it may touch the bottom of its hole in the motor: take other ones |
+| Motors C07, the M3 holes of the front face | 4.5 mm deep at least, as in the 3D file of the motor | file the thread of the spacers C11 shorter: with its two washers, it goes in by 4 mm |
+| Spacers C11, male thread | 5 mm | longer, it may touch the bottom of its hole in the motor: file it to 5 mm |
 | Brake shaft C08 | 5 mm, 40 mm long, with its flat | take another one |
 | Belts C03 and C04 | 6 mm wide, 83 and 100 teeth (166 and 200 mm) | take other ones |
 | Pulleys C01 and C02 | 16 and 20 teeth, bore 5 mm | take other ones |
@@ -82,7 +83,7 @@ Something does not fit? [Write to us](https://github.com/polvinc/HEMY/issues).
 | Part | What we found | What to do |
 |---|---|---|
 | HM-sensor, chip SN74LVC1G17 | JLCPCB has 3, two panels take 4 | C19829662 has the same number, from another maker: compare the data sheets |
-| Reducers, motors, spacers C11, C12 | We could not open these pages. The one of the motor says 42 N·cm in its title: a mistake of the seller. Its price comes from an older page | Check ratio, number and length in the cart. The motor is also at [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10.78 USD |
+| Reducers, motors | We could not open these pages. The one of the motor says 42 N·cm in its title: a mistake of the seller. Its price comes from an older page | Check ratio, number and length in the cart. The motor is also at [StepperOnline](https://www.omc-stepperonline.com/nema-17-bipolar-0-9deg-36ncm-51oz-in-0-9a-5-4v-42x42x40mm-4-wires-17hm15-0904s), ~10.78 USD |
 | Fuses F4, F5 | Slow fuses, as they must be: the Bourns data sheet confirms it. Few in stock at LCSC: 36 on 30 December | Order them early |
 | MT3608 and D4184, the two small modules | Many shops sell them, and several boards have the same name | Compare the size and the terminals with our lists before you pay. In the mount, foam tape holds them |
 | No reducer to be found | StepperOnline sells one of ratio 100 that mounts the same way: [HHT-17-100-III-D19](https://www.omc-stepperonline.com/hht-series-harmonic-drive-gearbox-80mm-ratio-100-1-backlash-20arcsec-19mm-input-diameter-hht-17-100-iii-d19), 244.64 EUR and about 45 days, read on 1 January 2027. Compared with the drawing of its maker and with the 3D model, **never tried**: same holes, shaft 0.5 mm shorter, M3 threads 6 mm deep in place of 7. How well it follows the sky is not known | It fits both axes without changing a part. Check while you build: each M3x25 screw must clamp the flange or the saddle before it touches the end of its hole (0.5 mm to spare), and the flag must not touch its sensor (0.3 mm free in place of 0.8) |
@@ -111,14 +112,12 @@ AliExpress shows the lowest price of a page: the reducer of ratio 100 may cost m
 | PCB02 | 1 | 1 | Wi-Fi module LilyGO | **T-01 C3,** not ESP-01S | 3.59 EUR + 4.82 shipping | [1005003538055090](https://fr.aliexpress.com/item/1005003538055090.html) |
 
 <details>
-<summary><b>Small parts and tools: 15 lines</b></summary>
+<summary><b>Small parts and tools: 13 lines</b></summary>
 
 <!-- csv: AliExpress -->
 | Ref | Buy | Need | What | Select this | Each | Link |
 |---|---|---|---|---|---|---|
 | C08 | 1 | 1 | Brake shaft, with a flat | **5 × 60 mm, D-cut:** saw it to 40 mm, keep its flat | 11.59 EUR | [1005006634442352](https://fr.aliexpress.com/item/1005006634442352.html) |
-| C11 | 20 | 6 | Hex spacer M3, male-female | **21 mm,** male thread 4 mm | 5.99 EUR the 20 | [1005005462128073](https://fr.aliexpress.com/item/1005005462128073.html) |
-| C12 | 20 | 3 | Hex spacer M3, female-female | **19 mm,** 5 mm across flats | 4.69 EUR the 20 | [1005006049595637](https://fr.aliexpress.com/item/1005006049595637.html) |
 | C20 | 5 | 2 | Clamping knob M6, star shape, sold by 5 | **M6 (Head 32mm)-5pcs, 40mm** | 5.59 EUR the 5 + 5.62 shipping | [1005012654707826](https://fr.aliexpress.com/item/1005012654707826.html) |
 | C22 | 20 | 2 | Spring, one per knob | 8 mm outside, wire 0.8 mm, 25 mm long | 3.29 EUR the 20 | [1005001408406253](https://fr.aliexpress.com/item/1005001408406253.html) |
 | - | 20 | 2 | Sealing washer M4, handle | steel and rubber, 10 mm outside at most | 1.99 EUR the 20 | [1005001627435627](https://fr.aliexpress.com/item/1005001627435627.html) |
@@ -283,7 +282,7 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 | - | 21 | 15 | Low head M4x10, Torx T20: ring of the case 13, handle 2 | `TCZX04/010A2`, ISO 14580 | 0.088 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-torx-inox-a2-iso-14580-tcxisoa2/#TCZX04/010A2) |
 
 <details>
-<summary><b>The other screws, nuts, washers, ties, threadlocker: 18 lines</b></summary>
+<summary><b>The other screws, nuts, washers, spacers, ties, threadlocker: 20 lines</b></summary>
 
 <!-- csv: Bricovis -->
 | Ref | Buy | Need | What | Select this | Each | Link |
@@ -291,8 +290,8 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 | S14 | 21 | 16 | Button head M3x30 | `TBHC03/030A2`, ISO 7380 | 0.054 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/030A2) |
 | S15 | 4 | 4 | Button head M3x35: brake 2, motor supports 2 | `TBHC03/035A2`, ISO 7380 | 0.469 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/035A2) |
 | S13 | 4 | 4 | Button head M3x16 | `TBHC03/016A2`, ISO 7380 | 0.236 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/016A2) |
-| S11 | 21 | 19 | Button head M3x10: motors 6, brake 6, saddle cap 3, cradle 2, inlets 2 | `TBHC03/010A2`, ISO 7380 | 0.045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
-| - | 21 | 2 | Button head M3x8: Wi-Fi bracket | `TBHC03/008A2`, ISO 7380 | 0.044 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
+| S11 | 21 | 13 | Button head M3x10: brake 6, saddle cap 3, cradle 2, inlets 2 | `TBHC03/010A2`, ISO 7380 | 0.045 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/010A2) |
+| - | 21 | 8 | Button head M3x8: motors 6, Wi-Fi bracket 2 | `TBHC03/008A2`, ISO 7380 | 0.044 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/008A2) |
 | S17 | 21 | 8 | Button head M3x6: ERB board 3, power board 2, flange ring 3 | `TBHC03/006A2`, ISO 7380 | 0.040 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-bombee-hexagonale-creuse-inox-a2-iso-7380-tbhca2/#TBHC03/006A2) |
 | - | 60 | 46 | Countersunk M3x8, Torx T10: doors 32, covers 8, cable tube 6 | `TFX03/008A2`, ISO 14581 | 0.024 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-fraisee-torx-inox-a2-iso-14581-tfxisoa2/#TFX03/008A2) |
 | S07 | 21 | 6 | Set screw M3x3, **cone point,** black steel 45H: large pulleys | `STHCPTO03/003NO`, DIN 914 | 0.054 EUR | [page](https://www.bricovis.fr/produit-vis-sans-tete-hexagonale-creuse-bout-pointeau-acier-14-9-noir-din-914-sthcptono/#STHCPTO03/003NO) |
@@ -300,7 +299,9 @@ Stainless steel A2, unless another material or a class is written. Where we writ
 | - | 4 | 4 | Socket head M2x5 | `TCHC02/005A2EF`, DIN 912 | 0.287 EUR | [page](https://www.bricovis.fr/produit-vis-a-tete-cylindrique-hexagonale-creuse-inox-a2-filetage-total-din-912-tchca2ef/#TCHC02/005A2EF) |
 | S10 | 21 | 18 | Thin nut M3: reducers 16, power board 2 | `ECRHM03A2`, DIN 439 | 0.028 EUR | [page](https://www.bricovis.fr/produit-ecrou-hm-inox-a2-din-439-ecrhma2/#ECRHM03A2) |
 | S09 | 21 | 9 | Nut M2 | `ECRHU02A2`, DIN 934 | 0.030 EUR | [page](https://www.bricovis.fr/produit-ecrou-hu-inox-a2-din-934-ecrhua2/#ECRHU02A2) |
-| S02 | 40 | 20 | Washer M3, 7 × 0.5 | `RON03.2/007/0.5A2`, DIN 125A | 0.007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
+| S02 | 60 | 38 | Washer M3, 7 × 0.5 | `RON03.2/007/0.5A2`, DIN 125A | 0.007 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-125a-ron125aa2/#RON03.2/007/0.5A2) |
+| C11 | 6 | 6 | Hex spacer M3, male-female: motors, each with two washers S02 | **20 mm,** male thread 5 mm, 5.5 mm across flats: `ENTH03/020MFLAINI` | 0.90 EUR (2 Jan) | [page](https://www.bricovis.fr/produit-entretoise-hexagonale-male-femelle-laiton-nickele-entmlai/#ENTH03/020MFLAINI) |
+| C12 | 3 | 3 | Hex spacer M3, female-female: brake, each with two washers S02 | **18 mm,** 5.5 mm across flats: `ENTH03/018FFLAINI` | 0.81 EUR (2 Jan) | [page](https://www.bricovis.fr/produit-entretoise-hexagonale-femelle-femelle-laiton-nickele-entflai/#ENTH03/018FFLAINI) |
 | S03 | 21 | 2 | Washer M5, 9 × 1: brake shaft. Four more for the option Vixen plate | `RON05.3/09/01A2`, DIN 433 | 0.012 EUR | [page](https://www.bricovis.fr/produit-rondelle-inox-a2-din-433-ron433a2/#RON05.3/09/01A2) |
 | S22 | 21 | 3 | Washer M6, 12 mm: knobs 2, Wi-Fi socket 1 | `RONZ06A2`, NFE 25513 | 0.018 EUR | [page](https://www.bricovis.fr/produit-rondelle-z-inox-a2-nfe-25513-ronza2/#RONZ06A2) |
 | - | 1 | 1 | Threadlocker Loctite 243, 5 ml | `LOC243/5ML` | 9.93 EUR | [page](https://www.bricovis.fr/produit-frein-filet-moyen-loctite-243-5ml-loc2435ml/#LOC243/5ML) |
@@ -531,7 +532,7 @@ The reducers bend much more than the body: with two clear doors, the natural fre
 ## Builder outside France
 
 - **AliExpress, DigiKey, JLC, LCSC:** the same, on the site of your country.
-- **Bricovis:** any screw shop. The DIN and ISO numbers are the same everywhere.
+- **Bricovis:** any screw shop. The DIN and ISO numbers are the same everywhere. Spacers C11 and C12: many shops sell M3 in 20 and 18 mm. 5 or 5.5 mm across flats, both fit. A male thread of 6 mm is too long: file it to 5 mm.
 - **123roulement:** any bearing shop, with the same numbers.
 - **Counterweight:** a bar of 20 mm with an M12 × 1.75 end, a weight of 5 kg at most.
 - **Outside the EU,** expect the import taxes of your own country.

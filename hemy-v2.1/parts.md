@@ -55,8 +55,8 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | C06 | Harmonic reducer | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | C07 | Motor NEMA 17 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | C08 | Brake shaft | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
-| C11 | Hexagon spacer M3 × 21 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
-| C12 | Hexagon spacer M3 × 19 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
+| C11 | Hexagon spacer M3 × 20 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
+| C12 | Hexagon spacer M3 × 18 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | C15 | Brake SWB-003 | [4](#4-brake-holds-the-telescope-when-the-power-is-off) |
 | C16 | Cord of the Wi-Fi antenna | [8](#8-rear-plate-and-electronics) |
 | C19 | Wi-Fi antenna | [8](#8-rear-plate-and-electronics) |
@@ -77,7 +77,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | INPUT | MR30 connector | [9](#9-power-board) |
 | Insulating sheet | Insulating sheet | [9](#9-power-board) |
 | M2×5 | Screw M2 × 5 | [12](#12-home-sensors-the-mount-finds-its-zero) |
-| M3×8 | Screw M3 × 8 | [1](#1-flange-at-the-foot-of-the-mount), [6](#6-the-body-four-plates-and-two-doors), [8](#8-rear-plate-and-electronics), [10](#10-saddle-its-drawer-and-its-sockets) |
+| M3×8 | Screw M3 × 8 | [1](#1-flange-at-the-foot-of-the-mount), [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive), [6](#6-the-body-four-plates-and-two-doors), [8](#8-rear-plate-and-electronics), [10](#10-saddle-its-drawer-and-its-sockets) |
 | M4×10 | Screw M4 × 10 | [6](#6-the-body-four-plates-and-two-doors), [7](#7-top-plate-handle) |
 | M5×16 | Screw M5 × 16 | [11](#11-clamps-of-the-saddle) |
 | M6×16 | Screw M6 × 16 | [13](#13-counterweight-an-option) |
@@ -94,7 +94,7 @@ Thirteen exploded views. Each part carries its number on the picture, and its li
 | S07 | Set screw M3 × 3, cone point | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S09 | Nut M2 | [4](#4-brake-holds-the-telescope-when-the-power-is-off), [10](#10-saddle-its-drawer-and-its-sockets) |
 | S10 | Thin nut M3 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive), [9](#9-power-board) |
-| S11 | Button screw M3 × 10 | [2](#2-sockets-under-the-flange-12-v-and-polar-base), [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive), [9](#9-power-board), [10](#10-saddle-its-drawer-and-its-sockets) |
+| S11 | Button screw M3 × 10 | [2](#2-sockets-under-the-flange-12-v-and-polar-base), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [9](#9-power-board), [10](#10-saddle-its-drawer-and-its-sockets) |
 | S13 | Button screw M3 × 16 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S14 | Button screw M3 × 30 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [5](#5-dec-drive) |
 | S15 | Button screw M3 × 35 | [3](#3-ra-drive-the-axis-that-follows-the-sky), [4](#4-brake-holds-the-telescope-when-the-power-is-off), [5](#5-dec-drive) |
@@ -151,14 +151,14 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 
 ## 3. RA drive: the axis that follows the sky
 
-<img src="pictures/views/03-ra-drive.png" width="519" alt="RA drive: the axis that follows the sky"> <img src="pictures/views/03-ra-drive-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/03-ra-drive.png" width="539" alt="RA drive: the axis that follows the sky"> <img src="pictures/views/03-ra-drive-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
 | **SB-01** | 1 | RA plate | Floor of the body |
 | **C06** | 1 | Harmonic reducer | Reducer 1:100. Its output ring carries the flange |
 | **S14** | 7 | Button screw M3 × 30 | From below, through the plate and the reducer |
-| **S02** | 2 | Washer M3 | Under the head of S15. Two more under S13, not drawn |
+| **S02** | 8 | Washer M3 | Two under the head of S15, two between each spacer C11 and the motor. Two more under S13, not drawn |
 | **S10** | 7 | Thin nut M3 | On these screws |
 | **A12** | 1 | Large pulley, 70 teeth | Aluminium, on the input of the reducer. Never printed: the guiding depends on it |
 | **S07** | 3 | Set screw M3 × 3, cone point | This pulley on its shaft |
@@ -166,14 +166,14 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **A08** | 1 | Motor support | Support of the motor |
 | **S13** | 2 | Button screw M3 × 16 | This support on the reducer, each on a washer S02, not drawn |
 | **S15** | 1 | Button screw M3 × 35 | From inside: support and reducer on the plate |
-| **C11** | 3 | Hexagon spacer M3 × 21 | 21 mm, between the support and the motor |
-| **S11** | 3 | Button screw M3 × 10 | The support on these spacers |
+| **C11** | 3 | Hexagon spacer M3 × 20 | 20 mm, between the support and the motor. 21 with its two washers |
+| **M3×8** | 3 | Screw M3 × 8 | Button head. The support on these spacers |
 | **C02** | 1 | GT2 pulley, 20 teeth | 20 teeth, on the shaft of the motor |
 | **C07** | 1 | Motor NEMA 17 | RA motor |
 
 ## 4. Brake: holds the telescope when the power is off
 
-<img src="pictures/views/04-brake.png" width="322" alt="Brake: holds the telescope when the power is off"> <img src="pictures/views/04-brake-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/04-brake.png" width="339" alt="Brake: holds the telescope when the power is off"> <img src="pictures/views/04-brake-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
@@ -181,14 +181,14 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **S04** | 3 | Socket screw M2 × 10 | The brake on its upper support |
 | **S09** | 3 | Nut M2 | On these screws |
 | **A07** | 2 | Brake support | Lower and upper support, both the same |
-| **C12** | 3 | Hexagon spacer M3 × 19 | 19 mm, between the two supports |
+| **C12** | 3 | Hexagon spacer M3 × 18 | 18 mm, between the two supports. 19 with its two washers |
 | **S11** | 6 | Button screw M3 × 10 | The supports on these spacers |
 | **C08** | 1 | Brake shaft | Shaft of the brake, 5 × 40 |
 | **C05** | 2 | Ball bearing 625ZZ | Ball bearings, one in each support |
 | **S03** | 2 | Washer M5 | Between bearings and pulley |
 | **C01** | 1 | GT2 pulley, 16 teeth | 16 teeth, in the belt C04 |
 | **S15** | 2 | Button screw M3 × 35 | The lower support, through the reducer, on SB-01 |
-| **S02** | 4 | Washer M3 | Two under each of these two screws |
+| **S02** | 10 | Washer M3 | Two under each of these two screws, two under each spacer C12 |
 
 ## 5. DEC drive
 
@@ -199,7 +199,7 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **SB-02** | 1 | DEC plate | Front plate of the body |
 | **C06** | 1 | Harmonic reducer | The same reducer as in RA. It carries the saddle |
 | **S14** | 9 | Button screw M3 × 30 | From outside, through the plate and the reducer |
-| **S02** | 2 | Washer M3 | Under the head of S15. Two more under S13, not drawn |
+| **S02** | 8 | Washer M3 | Two under the head of S15, two between each spacer C11 and the motor. Two more under S13, not drawn |
 | **S10** | 9 | Thin nut M3 | On these screws |
 | **A12** | 1 | Large pulley, 70 teeth | Aluminium, on the input of the reducer. Never printed: the guiding depends on it |
 | **S07** | 3 | Set screw M3 × 3, cone point | This pulley on its shaft |
@@ -207,8 +207,8 @@ Option, not drawn: Vixen plate C18, four S25, four washers M5 9 × 1.
 | **A08** | 1 | Motor support | Support of the motor |
 | **S13** | 2 | Button screw M3 × 16 | This support on the reducer, each on a washer S02, not drawn |
 | **S15** | 1 | Button screw M3 × 35 | From inside: support and reducer on the plate |
-| **C11** | 3 | Hexagon spacer M3 × 21 | 21 mm, between the support and the motor |
-| **S11** | 3 | Button screw M3 × 10 | The support on these spacers |
+| **C11** | 3 | Hexagon spacer M3 × 20 | 20 mm, between the support and the motor. 21 with its two washers |
+| **M3×8** | 3 | Screw M3 × 8 | Button head. The support on these spacers |
 | **C02** | 1 | GT2 pulley, 20 teeth | 20 teeth, on the shaft of the motor |
 | **C07** | 1 | Motor NEMA 17 | DEC motor |
 
