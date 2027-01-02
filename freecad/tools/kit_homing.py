@@ -24,10 +24,10 @@ def support(nom,titre,a,e,bras):
     at=lambda x:PL((X[0]*x,X[1]*x,0),(-X[0],-X[1],0),(-Y[0],-Y[1],0)); S=lambda y:(-(sy+y),4.2)                                 # planes across the clamp screws, seen from the heads
     k='Drawn in the axes of the mount'
     p.pad('arm',W(CALE),poly(bras(sx-7.1,sx-.6,sy-7.9)),haut-CALE,why=k); p.pad('half collar',W(CALE),rect(6.5,13.8,(sx-3.85,sy-1)),haut-CALE,why='The other half of the collar is the clamp bar')
-    p.cut('recess for the spacer',W(0),rond(5.8,e),why='A 5 mm hexagonal spacer just fits through')
-    p.cut('clearance between the lips, bottom',W(0),rect(2.4,3,(sx,sy-1.5))); p.cut('clearance between the lips, top',W(0),rect(3.4,4.3,(sx,sy+2.15)))
-    p.cut('passage for the two M2x10 screws',at(sx),[rond(2.2,S(-4.95)),rond(2.2,S(4.3))]); p.cut('recess for the two heads',at(sx-5),[rond(4.2,S(-4.95)),rond(4.2,S(4.3))],20,up=True)
-    p.cut('opening for the upper screw',at(sx),rect(20,2.2,(-(sy+14.3),4.2)),40,both=True,why='No room for a wall: the screw goes in from the side'); p.cut('opening for the upper head',at(sx-5),rect(20,4.2,(-(sy+14.3),4.2)),15,up=True)
+    p.cut('recess for the spacer',W(0),rond(6.4,e),why='A 5.5 mm hexagonal spacer just fits through. A 5 mm one is held too')
+    p.cut('clearance between the lips, bottom',W(0),rect(2.4,3.3,(sx,sy-1.65))); p.cut('clearance between the lips, top',W(0),rect(3.4,4.5,(sx,sy+2.25)))
+    p.cut('passage for the two M2x10 screws',at(sx),[rond(2.2,S(-4.95)),rond(2.2,S(4.5))]); p.cut('recess for the two heads',at(sx-5),[rond(4.2,S(-4.95)),rond(4.2,S(4.5))],20,up=True)
+    p.cut('opening for the upper screw',at(sx),rect(20,2.2,(-(sy+14.5),4.2)),40,both=True,why='No room for a wall: the screw goes in from the side'); p.cut('opening for the upper head',at(sx-5),rect(20,4.2,(-(sy+14.5),4.2)),15,up=True)
     p.pad('plate for the board',XY(CALE),rect(3,24.4,(18.1,-2)),haut-CALE,why='The sensor board is screwed on this face')
     p.cut('space for the board',XY(-1),rect(106.6,104.6,(-36.7,37.7)),31,up=True,why='Nothing sticks out in front of the face of the board')
     p.trous('two M2x5 screws of the board',PL((16.6,0,0),(-1,0,0),(0,-1,0)),[(-8.4,6.2),(4.3,6.2)],d=1.7,h=4,why='The screw cuts its own thread in the plastic')
@@ -36,9 +36,9 @@ def support_ad(): support('RA sensor bracket','RA sensor bracket',90,E_AD,lambda
 def support_dec(): support('DEC sensor bracket','DEC sensor bracket',70,E_DEC,lambda x0,x1,y:[(x0,y+1),(x0,23.5),(.5,20.5),(.5,15),(13.4,12),(13.4,31),(x1,y),(x1,y+1)])
 def contreplaque():
     p=Piece('HM-05','Sintered PA12 · the same for both axes'); f=lambda x:PL((x,0,0),(1,0,0),(0,1,0))
-    p.pad('bar',XY(),rect(5.3,13.8,(3.25,-1)),7.4); p.cut('recess for the spacer',XY(),rond(5.8)); p.cut('clearance between the lips, bottom',XY(),rect(2.4,3,(0,-1.5))); p.cut('clearance between the lips, top',XY(),rect(3.4,4.3,(0,2.15)))
-    p.cut('passage for the two M2x10 screws',f(0),[rond(2.2,(-4.95,3.6)),rond(2.2,(4.3,3.6))]); p.cut('opening for the upper screw',f(0),rect(20,2.2,(14.3,3.6)))
-    p.cut('recess for the lower nut',f(3.1),rect(12.5,4.4,(-8.75,3.6)),1.9,up=True,why='The M2 nut slides in from the side; the screw centres it'); p.cut('recess for the upper nut',f(3.1),rect(12.5,4.4,(8.3,3.6)),1.9,up=True,why='The M2 nut slides in from the side; the screw centres it')
+    p.pad('bar',XY(),rect(5.3,13.8,(3.25,-1)),7.4); p.cut('recess for the spacer',XY(),rond(6.4)); p.cut('clearance between the lips, bottom',XY(),rect(2.4,3.3,(0,-1.65))); p.cut('clearance between the lips, top',XY(),rect(3.4,4.5,(0,2.25)))
+    p.cut('passage for the two M2x10 screws',f(0),[rond(2.2,(-4.95,3.6)),rond(2.2,(4.5,3.6))]); p.cut('opening for the upper screw',f(0),rect(20,2.2,(14.5,3.6)))
+    p.cut('recess for the lower nut',f(3.1),rect(12.5,4.4,(-8.75,3.6)),1.9,up=True,why='The M2 nut slides in from the side; the screw centres it'); p.cut('recess for the upper nut',f(3.1),rect(12.5,4.4,(8.5,3.6)),1.9,up=True,why='The M2 nut slides in from the side; the screw centres it')
     p.cut('clearance for the brake bearing',XY(5.7),poly([(3.1,-9),(9,-9),(9,-5.6),(5.9,-5.6),(3.1,-7.9)]),20,up=True); p.cut('clearance for the brake nut',XY(6.2),rect(3.6,18,(7.2,0)),20,up=True,why='To fit the clamp bar on the RA side')
     p.fin()
 def jauge():

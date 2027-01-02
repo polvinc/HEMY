@@ -13,7 +13,7 @@ Axes:   the RA axis is Z. The DEC axis is parallel to X, at y = 0, z = 70.
 Tubes:  the flags sit on the ends of the cable tubes of the Power kit (RA, 66.5 mm long, one notch on the
         -X side) and of the Saddle kit (DEC, 66.0 mm long, two notches on the Z axis). Both tubes end 4.0 mm above the
         pulley; their notches are 1.9 mm wide and 3.4 mm deep. The Homing kit has no tube of its own.
-Fixing: the brackets sit on brass spacers that do not follow the belt tension: RA on the free spacer
+Fixing: the brackets sit on brass spacers, 5 or 5.5 mm across flats, that do not follow the belt tension: RA on the free spacer
         of the brake unit; DEC on the motor spacer next to the pivot of the motor support, which moves
         by 0.35 mm when the motor moves by 1 mm. With the 166 mm belt the DEC motor sits 1.3 mm closer
         than in the 3D model (Assembly guide, step 9): DEC_SPACER below takes this into account.
@@ -42,7 +42,7 @@ PLUG_Y0, PLUG_Y1, PLUG_H, PLUG_V0, PLUG_V1 = -13.0, -7.0, 2.95, 1.4, 7.7     # J
 BACK = BOARD_R + PCB_T                               # back of the board, front of the plate
 PLATE_T = 3.0
 CLAMP_GAP = 1.2     # between the two halves of a clamp: it must stay open when the spacer is tight
-SEAT_R = 2.9        # seat of the spacer: a 5 mm hexagon just fits (corners 2.89)
+SEAT_R = 3.2        # seat of the spacer: a 5.5 mm hexagon just fits (corners 3.18). A 5 mm one is held too: the halves come 0.7 closer, 0.5 is left between them, and the bracket sits 0.36 to the side, along plane x. The gauge takes care of it
 
 
 class Axis:
@@ -129,7 +129,7 @@ def finish_bracket(b, name):
 # DEC: above = towards the top plate, right = towards the DEC motor. The main board and the USB adapter PCB09 hang under
 #      the top plate, at plane x < 3 above plane y = 26: the bracket stays at plane x > 4 there.
 CLAMP_L, CLAMP_R, CLAMP_Y0, CLAMP_Y1 = 7.1, 5.9, -7.9, 5.9       # left, right, bottom, top (from the spacer)
-SCREW_Z, M2_LOW, M2_HIGH, M2_HEAD, M2_NUT = 4.2, -4.95, 4.3, -5.0, 3.1   # screws; seat of the heads; inner face of the nuts
+SCREW_Z, M2_LOW, M2_HIGH, M2_HEAD, M2_NUT = 4.2, -4.95, 4.5, -5.0, 3.1   # screws; seat of the heads; inner face of the nuts. Upper screw: 0.3 from the corner of a 5.5 mm spacer, its head 0.5 from lateral plate B (RA) and 0.6 from the top plate (DEC)
 
 
 def clamp_cuts(ax, b):
