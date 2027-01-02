@@ -9,7 +9,7 @@ import params as p
 plt.rcParams.update({'font.family': ['Helvetica', 'Arial', 'DejaVu Sans'], 'hatch.linewidth': .8})
 INK, PLATE, CHEEK, GOLD, STEEL, NUT, WHEEL, CLIP, BLUE, RED, SPRING, BARREL = '#1d2530', '#79c9b6', '#a9dbcf', '#e3b95a', '#c9d1da', '#8f9baa', '#b79ae0', '#f3a24a', '#1f6fd0', '#d23c32', '#4d5a69', '#e9d27c'
 fig = plt.figure(figsize=(16, 9.9), dpi=125); fig.patch.set_facecolor('#eef2f7')
-N, C, ZP = p.CNT, p.CLIP22, p.T_B01 - p.RELIEF - p.Z_AZ      # top of the tongue, from the axis of the screw
+N, C, ZP = p.CNT, p.CLIP22, p.Z_DISC - p.Z_AZ      # top of the tongue, from the axis of the screw
 X0, X1 = p.counter_nut()
 
 
@@ -55,7 +55,7 @@ for k, up in ((0, True), (1, False)):
     x += h
 both(a, x, x + 8, 4, 6.5, NUT, z=5); LOCK = x + 8
 low = -23.0
-box(a, -11.5, 14, low, ZP, PLATE, '//', 1); shape(a, [(-7.0, ZP), (7.0, ZP), (7.0, low), (-7.0, low)], GOLD, z=2)
+box(a, -p.X_TONGUE - p.X_PIN, p.X_TONGUE - p.X_PIN, low, ZP, PLATE, '//', 1); shape(a, [(-7.0, ZP), (7.0, ZP), (7.0, low), (-7.0, low)], GOLD, z=2)
 F, TOP = N['flat'], p.H_NUT[1] - p.Z_AZ; shape(a, [(-F, TOP), (6, TOP), (6, low + 1.4), (-6, low + 1.4), (-6, N['low']), (-F, N['low'])], BARREL, '..', z=4)
 both(a, X1, X1 + N['wash'], 4.2, 8, STEEL, z=5)
 t, gap = .9, X1 + N['wash']; o = (-F - gap - 2 * t) / 1.0                            # two springs one in the other: rim on the washer, small edge on the flat

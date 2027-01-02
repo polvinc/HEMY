@@ -46,13 +46,13 @@ def bearing(a, y, h=4.0, r=9.5):
 
 # ---------------------------------------------------------------- left: the whole unit, to scale
 a = axes(.01, .0, .40, .93, -42, 42, -36, 61)
-o, f0, f1, c0 = p.YK['x'], *p.YK['floor'], p.W_CEIL
+o, f0, f1, c0, wi, fl = p.YK['x'], *p.YK['floor'], p.W_CEIL, p.YK['win'], p.WHEEL_ALT['flange'] / 2
 for s in (1, -1):
-    shape(a, [(s * x, y) for x, y in ((3.3, f0), (o, f0), (o, p.YK_TOP), (3.3, p.YK_TOP), (3.3, c0), (20, c0), (24, c0 - 1), (25, c0 - 5), (25, f1 + 5), (24, f1 + 1), (20, f1), (3.3, f1))], YOKE, '//', 1)
+    shape(a, [(s * x, y) for x, y in ((3.3, f0), (o, f0), (o, p.YK_TOP), (3.3, p.YK_TOP), (3.3, c0), (wi - 5, c0), (wi - 1, c0 - 1), (wi, c0 - 5), (wi, f1 + 5), (wi - 1, f1 + 1), (wi - 5, f1), (3.3, f1))], YOKE, '//', 1)
 bearing(a, f1); bearing(a, c0 - 4)
 w, q = p.W_PUL, p.WHEEL_ALT; e = (q['h'] - q['slot']) / 2
 for s in (1, -1):
-    shape(a, [(s * x, w + y) for x, y in ((3, 0), (22, 0), (22, e), (q['od'] / 2, e), (q['od'] / 2, q['h'] - e), (22, q['h'] - e), (22, q['h']), (10, q['h']), (10, q['h'] + q['hh']), (3, q['h'] + q['hh']))], WHEEL, '\\\\', 3)
+    shape(a, [(s * x, w + y) for x, y in ((3, 0), (fl, 0), (fl, e), (q['od'] / 2, e), (q['od'] / 2, q['h'] - e), (fl, q['h'] - e), (fl, q['h']), (10, q['h']), (10, q['h'] + q['hh']), (3, q['h'] + q['hh']))], WHEEL, '\\\\', 3)
 both(a, 3, 5.77, p.W_THIN, p.W_THIN + p.H_THIN, NUT, z=6)
 h = (c0 - 4 - p.W_THIN - p.H_THIN) / 3
 for i, u in enumerate((True, False, True)): spring(a, p.W_THIN + p.H_THIN + i * h, h, .62, u)
@@ -81,7 +81,7 @@ for k in range(3):
     if k == 2:                                           # the nut has gone up, the springs are pressed
         for u in (1, -1): b.add_patch(FancyArrowPatch((u * 9.6, 11.0), (u * 9.6, 16.4), arrowstyle='-|>', mutation_scale=24, color=RED, lw=3.4, zorder=9))
     # seen from above
-    d = axes(.42 + .195 * k, .045, .175, .27, -25, 25, -24, 24); d.add_patch(Circle((0, 0), 22.6, fc=WHEEL, ec=INK, lw=1.3)); turn = 180 if k == 2 else 0
+    d = axes(.42 + .195 * k, .045, .175, .27, -30.5, 30.5, -29.3, 29.3); d.add_patch(Circle((0, 0), fl, fc=WHEEL, ec=INK, lw=1.3)); turn = 180 if k == 2 else 0
     g = math.radians(turn); rot = lambda x, y: (x * math.cos(g) - y * math.sin(g), x * math.sin(g) + y * math.cos(g))
     C = p.CROWN_ALT; arc = []                            # its rim, with the grips for a finger
     for t in range(-151, 512):
@@ -93,7 +93,7 @@ for k in range(3):
     shape(d, [rot(*v) for v in arc + [(-5.2, -20.8), (-5.2, 5.8), (5.2, 5.8), (5.2, -20.8)]], CLIP, z=3)
     d.add_patch(Polygon([rot(5.77 * math.cos(math.radians(30 + 60 * i)), 5.77 * math.sin(math.radians(30 + 60 * i))) for i in range(6)], fc=NUT, ec=INK, lw=1.3, zorder=4)); d.add_patch(Circle((0, 0), 3, fc=STEEL, ec=INK, lw=1.3, zorder=5))
     if k:
-        d.plot([0, 0], [21.0, 24.6], color=RED, lw=5, zorder=6, solid_capstyle='butt'); u, v = rot(0, 14.4), rot(0, 20.6); d.plot([u[0], v[0]], [u[1], v[1]], color=INK, lw=5, zorder=6, solid_capstyle='butt')
+        d.plot([0, 0], [fl - 2.2, fl + 1.8], color=RED, lw=5, zorder=6, solid_capstyle='butt'); u, v = rot(0, 14.4), rot(0, 20.6); d.plot([u[0], v[0]], [u[1], v[1]], color=INK, lw=5, zorder=6, solid_capstyle='butt')
     if k == 0: d.add_patch(Arc((0, 0), 25, 25, theta1=20, theta2=80, color=RED, lw=3, zorder=8)); t = math.radians(80); d.add_patch(FancyArrowPatch((12.5 * math.cos(t - .12), 12.5 * math.sin(t - .12)), (12.5 * math.cos(t + .12), 12.5 * math.sin(t + .12)), arrowstyle='-|>', mutation_scale=22, color=RED, lw=3, zorder=8))
     if k == 2: d.add_patch(Arc((0, 0), 25, 25, theta1=104, theta2=262, color=RED, lw=3, zorder=8)); t = math.radians(262); d.add_patch(FancyArrowPatch((12.5 * math.cos(t - .12), 12.5 * math.sin(t - .12)), (12.5 * math.cos(t + .06), 12.5 * math.sin(t + .06)), arrowstyle='-|>', mutation_scale=22, color=RED, lw=3, zorder=8))
 fig.text(.70, .026, 'seen from above', ha='center', va='center', fontsize=15, color=INK)

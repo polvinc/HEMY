@@ -1,7 +1,7 @@
 """beautiful pictures of HEMY v2.1: Q=.4 SPP=32 Blender -b -P hero.py -- night portrait mount back"""
-import sys
-_s=open('HEMY_WORK/scope/rig.py').read(); exec(compile(_s[:_s.index("if __name__=='__main__':")].replace("for n,c in (json.load(open(S+'mesh/cables.json')).items() if gear else ()): line(c['line'],c['d'],F['DEC'],X('lead'))","pass"),'rig','exec'))
-OUT=S+'hero/'; os.makedirs(OUT,exist_ok=True)
+import sys, os
+HERE=os.path.dirname(os.path.abspath(__file__))+'/'; exec(compile(open(HERE+'rig.py').read(),'rig','exec'))
+OUT=SC+'hero/'; os.makedirs(OUT,exist_ok=True)
 # finish chosen for the pictures: graphite and red metal, natural doors, black prints
 GRAYA=('graphite',(.36,.375,.40),.8,.34); REDA=('red hero',(.74,.045,.06),.75,.30); NAT=('doors',(.80,.81,.83),1.,.33); PA=('print black',(.16,.16,.175),0.,.58); PURPLE=PA; TEAL=('base metal',(.50,.52,.55),.9,.30); TEAL2=('print base',(.17,.17,.185),0.,.55)
 def world(kind):

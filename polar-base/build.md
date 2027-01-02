@@ -6,9 +6,6 @@
 
 **How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. A number is a line of the table under the picture.
 
-> [!NOTE]
-> **The pictures of this page still show the base as it was before 1 January 2027.** The text and the tables are right for the new one. Where a picture showed a part that no longer exists, we took it out. To see the new shape: [complete base in 3D, STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true).
-
 *This order was checked on the 3D model. Nobody has followed it with real parts yet. Something does not fit? Stop, and [ask us](https://discord.gg/SYYkTSaXZt).*
 
 ## Small jobs first
@@ -327,6 +324,8 @@ By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step 
 
 ### 10. The board in its box
 
+<img src="build/10.jpg" width="760" alt="Step 10: The board in its box">
+
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Electronics box, printed | PL-P18 | 1 |
@@ -348,6 +347,8 @@ By hand? Go to [chapter E](#e-the-mount-goes-on). 12 V off, except where a step 
 > No threadlocker on printed parts: it can crack them.
 
 ### 11. Cables, and first test
+
+<img src="build/11.jpg" width="760" alt="Step 11: Cables, and first test">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -480,7 +481,7 @@ Do the [load test](#checks-before-the-telescope) before this chapter. After it, 
 
 ### 16. The tilt plate on the mount
 
-<img src="build/18.jpg" width="760" alt="Step 16: The tilt plate on the mount">
+<img src="build/16.jpg" width="760" alt="Step 16: The tilt plate on the mount">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -506,7 +507,7 @@ Do the [load test](#checks-before-the-telescope) before this chapter. After it, 
 
 ### 17. The mount on the base
 
-<img src="build/19.jpg" width="760" alt="Step 17: The mount on the base">
+<img src="build/17.jpg" width="760" alt="Step 17: The mount on the base">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -539,7 +540,7 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 
 ### 18. The hood over the motors
 
-<img src="build/21.jpg" width="760" alt="Step 18: The hood over the motors">
+<img src="build/18.jpg" width="760" alt="Step 18: The hood over the motors">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -561,6 +562,8 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 > Do this before the box: the screw on the east side is behind it.
 
 ### 19. The electronics box on the east cheek
+
+<img src="build/19.jpg" width="760" alt="Step 19: The electronics box on the east cheek">
 
 | | Part | Ref | Qty |
 |---|---|---|---|
@@ -587,16 +590,18 @@ Telescope off, main switch OFF. First screw base and mount on a level tripod: st
 
 ### 20. Option: the two home sensors
 
+<img src="build/20.jpg" width="760" alt="Step 20: Option: the two home sensors">
+
 | | Part | Ref | Qty |
 |---|---|---|---|
 | **1** | Azimuth flag and scale, printed | PL-P23 | 1 |
-| **2** | Home sensor board | PL-E12 | 2 |
-| **3** | Socket screw M2 × 5 | PL-E13 | 4 |
-| **4** | Azimuth sensor bracket, printed | PL-P24 | 1 |
-| **5** | Button screw M3 × 8 | PL-E08 | 4 |
-| **6** | Cable tie, 2.5 mm wide | PL-K31 | 1 |
-| **7** | Altitude flag, printed | PL-P25 | 1 |
-| **8** | Set screw M3 × 5, flat point | PL-H49 | 1 |
+| **2** | Button screw M3 × 8 | PL-E08 | 4 |
+| **3** | Home sensor board | PL-E12 | 2 |
+| **4** | Socket screw M2 × 5 | PL-E13 | 4 |
+| **5** | Azimuth sensor bracket, printed | PL-P24 | 1 |
+| **6** | Altitude flag, printed | PL-P25 | 1 |
+| **7** | Set screw M3 × 5, flat point | PL-H49 | 1 |
+| **8** | Cable tie, 2.5 mm wide | PL-K31 | 1 |
 
 **What they are for.** When you ask for it, the base can find azimuth 0° and latitude 47° by itself. **The program for this is not written yet:** you can fit them later. PL-P23 and PL-P24 are useful without any sensor: they show the azimuth on a scale of ± 6°.
 

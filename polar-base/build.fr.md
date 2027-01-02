@@ -6,9 +6,6 @@
 
 **Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Un numéro renvoie à une ligne du tableau sous l'image.
 
-> [!NOTE]
-> **Les images de cette page montrent encore la base d'avant le 1er janvier 2027.** Le texte et les tableaux sont justes pour la nouvelle. Quand une image montrait une pièce qui n'existe plus, nous l'avons retirée. Pour voir la nouvelle forme : [base complète en 3D, STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true).
-
 *Cet ordre a été vérifié sur le modèle 3D. Personne ne l'a encore suivi avec de vraies pièces. Quelque chose ne va pas ? Arrêtez-vous, et [demandez-nous](https://discord.gg/SYYkTSaXZt).*
 
 ## D'abord, les petites préparations
@@ -327,6 +324,8 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 
 ### 10. La carte dans son boîtier
 
+<img src="build/10.jpg" width="760" alt="Étape 10 : La carte dans son boîtier">
+
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Boîtier électronique, imprimé | PL-P18 | 1 |
@@ -348,6 +347,8 @@ Faites d’abord les petites préparations. Le nord est le côté du pôle. Dég
 > Pas de frein-filet sur les pièces imprimées : il peut les fendre.
 
 ### 11. Les câbles et le premier essai
+
+<img src="build/11.jpg" width="760" alt="Étape 11 : Les câbles et le premier essai">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -480,7 +481,7 @@ Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre.
 
 ### 16. Le plateau basculant sur la monture
 
-<img src="build/18.jpg" width="760" alt="Étape 16 : Le plateau basculant sur la monture">
+<img src="build/16.jpg" width="760" alt="Étape 16 : Le plateau basculant sur la monture">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -506,7 +507,7 @@ Faites l’[essai de charge](#contrôles-avant-le-télescope) avant ce chapitre.
 
 ### 17. La monture sur la base
 
-<img src="build/19.jpg" width="760" alt="Étape 17 : La monture sur la base">
+<img src="build/17.jpg" width="760" alt="Étape 17 : La monture sur la base">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -539,7 +540,7 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 
 ### 18. Le capot sur les moteurs
 
-<img src="build/21.jpg" width="760" alt="Étape 18 : Le capot sur les moteurs">
+<img src="build/18.jpg" width="760" alt="Étape 18 : Le capot sur les moteurs">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -561,6 +562,8 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 > À faire avant le boîtier : la vis côté est se trouve derrière lui.
 
 ### 19. Le boîtier électronique sur la joue est
+
+<img src="build/19.jpg" width="760" alt="Étape 19 : Le boîtier électronique sur la joue est">
 
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
@@ -587,16 +590,18 @@ Télescope déposé, interrupteur sur OFF. Vissez d’abord la base et la montur
 
 ### 20. En option : les deux capteurs de référence
 
+<img src="build/20.jpg" width="760" alt="Étape 20 : En option : les deux capteurs de référence">
+
 | | Pièce | Réf. | Qté |
 |---|---|---|---|
 | **1** | Drapeau et échelle d’azimut, imprimés | PL-P23 | 1 |
-| **2** | Carte de capteur de référence | PL-E12 | 2 |
-| **3** | Vis CHC M2 × 5 | PL-E13 | 4 |
-| **4** | Support du capteur d’azimut, imprimé | PL-P24 | 1 |
-| **5** | Vis à tête bombée M3 × 8 | PL-E08 | 4 |
-| **6** | Collier de câblage, 2,5 mm de large | PL-K31 | 1 |
-| **7** | Drapeau d’altitude, imprimé | PL-P25 | 1 |
-| **8** | Vis sans tête M3 × 5, bout plat | PL-H49 | 1 |
+| **2** | Vis à tête bombée M3 × 8 | PL-E08 | 4 |
+| **3** | Carte de capteur de référence | PL-E12 | 2 |
+| **4** | Vis CHC M2 × 5 | PL-E13 | 4 |
+| **5** | Support du capteur d’azimut, imprimé | PL-P24 | 1 |
+| **6** | Drapeau d’altitude, imprimé | PL-P25 | 1 |
+| **7** | Vis sans tête M3 × 5, bout plat | PL-H49 | 1 |
+| **8** | Collier de câblage, 2,5 mm de large | PL-K31 | 1 |
 
 **À quoi ça sert.** Quand vous le demandez, la base pourra trouver seule l’azimut 0° et la latitude 47°. **Le programme n’est pas encore écrit :** vous pouvez les monter plus tard. PL-P23 et PL-P24 servent même sans capteur : ils montrent l’azimut sur une échelle de ± 6°.
 

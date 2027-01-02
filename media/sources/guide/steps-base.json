@@ -245,8 +245,7 @@
     "PL-H45 Shim ring 10 x 16 x 1 E",
     "PL-H44 Shoulder screw 10 x 12, M8 W",
     "PL-H44 Shoulder screw 10 x 12, M8 E"
-   ],
-   "picture": "01"
+   ]
   },
   {
    "id": 2,
@@ -364,8 +363,7 @@
    "warn": {
     "en": "Do not forget this cone screw: once the azimuth wheel is on, there is no room to bring it in.",
     "fr": "N’oubliez pas cette vis conique : une fois la molette d’azimut montée, la place manque."
-   },
-   "picture": "02"
+   }
   },
   {
    "id": 3,
@@ -621,8 +619,7 @@
    "after": {
     "en": "| If… | Then |\n|---|---|\n| the wheel has become much harder | loosen the set screw of C, turn the clip back by a hair, and go on from B |\n| nothing has changed since A | the springs do not touch: start again at A |\n| one foot stays higher than the other | normal, up to 3.5 mm: its set screw makes up for it in the next step |",
     "fr": "| Si… | Alors |\n|---|---|\n| la molette est devenue bien plus dure | desserrez la vis sans tête de C, revenez d’un cheveu avec le clip, et reprenez à B |\n| rien n’a changé depuis A | les ressorts ne touchent pas : reprenez à A |\n| un pied reste plus haut que l’autre | normal, jusqu’à 3,5 mm : sa vis sans tête rattrape à l’étape suivante |"
-   },
-   "picture": "03"
+   }
   },
   {
    "id": 4,
@@ -650,7 +647,34 @@
      "name": "PL-H51 Needle bearing AXK7095 cage",
      "qty": 1,
      "item": "PL-H51",
-     "apart": 8
+     "apart": 24,
+     "from": [
+      0,
+      0.0001,
+      1
+     ]
+    },
+    {
+     "name": "PL-H51 Needle bearing AXK7095 lower washer",
+     "qty": 0,
+     "item": "PL-H51",
+     "apart": 10,
+     "from": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "PL-H51 Needle bearing AXK7095 upper washer",
+     "qty": 0,
+     "item": "PL-H51",
+     "apart": 38,
+     "from": [
+      0,
+      0.0002,
+      1
+     ]
     },
     {
      "name": "PL-H42 Washer M3 inner 1",
@@ -767,7 +791,7 @@
     "en": "Keep the grease away from the top of the azimuth plate, round its three slots: step 5 needs a dry metal there.",
     "fr": "Pas de graisse sur le dessus du plateau d’azimut, autour de ses trois lumières : l’étape 5 veut un métal sec à cet endroit."
    },
-   "picture": "04"
+   "apart": 78
   },
   {
    "id": 5,
@@ -917,8 +941,7 @@
    "explain": {
     "en": "**What they are for.** These springs press the azimuth plate on its needle bearing. They also press three large washers on PTFE discs: this friction holds the azimuth without any lock. Too loose, the aim moves in the wind. Too tight, the wheel gets hard. Set right, each screw presses with about 850 N (calculated). The 10 passes below are about 110 turns of the wheel: they bed the PTFE discs in.",
     "fr": "**À quoi ça sert.** Ces ressorts pressent le plateau d’azimut sur sa butée à aiguilles. Ils pressent aussi trois rondelles larges sur des disques de PTFE : ce frottement tient l’azimut sans aucun blocage. Trop lâches, la visée bouge au vent. Trop serrés, la molette devient dure. Bien réglée, chaque vis presse avec environ 850 N (calculé). Les 10 passages ci-dessous font environ 110 tours de molette : ils rodent les disques de PTFE."
-   },
-   "picture": "05"
+   }
   },
   {
    "id": 6,
@@ -1060,8 +1083,7 @@
    "warn": {
     "en": "The telescope hangs on this rod. Never more than 4 N·m. One paint line across rod, nuts and bar.",
     "fr": "Le télescope est suspendu à cette tige. Jamais plus de 4 N·m. Un trait de peinture sur la tige, les écrous et la barre."
-   },
-   "picture": "06"
+   }
   },
   {
    "id": 7,
@@ -1175,8 +1197,7 @@
    "warn": {
     "en": "Motors now or one day? The belt goes in here: later, the yoke must come out again. Never any motor: leave the belt out.",
     "fr": "Des moteurs, maintenant ou un jour ? La courroie se met ici : après, il faut ressortir l’étrier. Jamais de moteur : ne la mettez pas."
-   },
-   "picture": "07"
+   }
   },
   {
    "id": 8,
@@ -1274,8 +1295,7 @@
    "after": {
     "en": "| If… | Then |\n|---|---|\n| the wheel still moves up and down | the springs do not touch: go on with B |\n| the crown stops hard before the half turn | two springs lie the same way: take them out, right way up, upside down, right way up |\n| you no longer know where the contact was | turn the crown back until the wheel is loose, and start again at B |\n| there is play one day | telescope and hood off, start again at A. The crown and its two screws are reached from the south |",
     "fr": "| Si… | Alors |\n|---|---|\n| la molette monte et descend encore | les ressorts ne touchent pas : continuez B |\n| la couronne bloque net avant le demi-tour | deux rondelles ressorts sont dans le même sens : ressortez-les, endroit, envers, endroit |\n| vous ne savez plus où était le contact | revenez en arrière avec la couronne jusqu’à ce que la molette soit libre, et reprenez à B |\n| du jeu revient un jour | télescope et capot déposés, reprenez à A. La couronne et ses deux vis s’atteignent par le sud |"
-   },
-   "picture": "08"
+   }
   },
   {
    "id": 9,
@@ -1357,8 +1377,7 @@
    "check": {
     "en": "The yoke swings freely, without play.",
     "fr": "L’étrier bascule librement, sans jeu."
-   },
-   "picture": "09"
+   }
   },
   {
    "id": 10,
@@ -1411,13 +1430,14 @@
     ]
    },
    "from": [
+    1,
     0,
-    0,
-    1
+    0
    ],
    "view": {
-    "az": -125,
-    "el": 36
+    "az": 222,
+    "el": 40,
+    "flat": true
    },
    "screws": [
     {
@@ -1441,8 +1461,7 @@
    "warn": {
     "en": "No threadlocker on printed parts: it can crack them.",
     "fr": "Pas de frein-filet sur les pièces imprimées : il peut les fendre."
-   },
-   "picture": null
+   }
   },
   {
    "id": 11,
@@ -1570,13 +1589,14 @@
     ]
    },
    "from": [
+    1,
     0,
-    0,
-    1
+    0
    ],
    "view": {
-    "az": -118,
-    "el": 46
+    "az": 218,
+    "el": 48,
+    "flat": true
    },
    "screws": [],
    "tools": [
@@ -1592,8 +1612,7 @@
    "warn": {
     "en": "The board has no protection against swapped wires. Before the green plug goes on it: 12 V on, switch ON, and you must read +12 V on `24V`, against `GND`. Then all off. Never plug or unplug a motor with the 12 V on: it kills the driver.",
     "fr": "La carte n’a aucune protection contre deux fils inversés. Avant d’enficher le connecteur vert : 12 V branché, interrupteur sur ON, vous devez lire +12 V sur `24V`, par rapport à `GND`. Puis coupez tout. Ne branchez ni ne débranchez jamais un moteur sous tension : cela détruit son pilote."
-   },
-   "picture": null
+   }
   },
   {
    "id": 12,
@@ -1686,8 +1705,7 @@
     "hex 1.5",
     "caliper",
     "torque screwdriver"
-   ],
-   "picture": "12"
+   ]
   },
   {
    "id": 13,
@@ -1805,8 +1823,7 @@
    "warn": {
     "en": "Never forget the washers: the screws would hit the bottom of their holes.",
     "fr": "N’oubliez pas les rondelles : sans elles, les vis talonnent au fond des trous."
-   },
-   "picture": "13"
+   }
   },
   {
    "id": 14,
@@ -1905,8 +1922,7 @@
    "warn": {
     "en": "Not like the altitude pulley: with its set screws toward the motor, this one would rub on it.",
     "fr": "Pas comme la poulie d’altitude : vis de blocage côté moteur, celle-ci frotterait dessus."
-   },
-   "picture": "14"
+   }
   },
   {
    "id": 15,
@@ -2087,8 +2103,7 @@
    "warn": {
     "en": "Straight down at its place, the motor scrapes the altitude wheel: it comes north on the last 12 mm only. Screws never longer than 16 mm: they would come out inside the cheek.",
     "fr": "Tout droit à sa place, le moteur racle la molette d’altitude : il ne revient au nord que sur les 12 derniers mm. Jamais de vis de plus de 16 mm : elles sortiraient à l’intérieur de la joue."
-   },
-   "picture": "15"
+   }
   },
   {
    "id": 16,
@@ -2225,8 +2240,7 @@
    "warn": {
     "en": "Never longer screws, never without their washers.",
     "fr": "Jamais de vis plus longues, jamais sans leurs rondelles."
-   },
-   "picture": "18"
+   }
   },
   {
    "id": 17,
@@ -2424,8 +2438,7 @@
    "warn": {
     "en": "Fingers out: only 1 mm on each side of the plate. Wait 24 hours before the telescope goes on.",
     "fr": "Attention aux doigts : 1 mm de chaque côté du plateau. Attendez 24 heures avant de poser le télescope."
-   },
-   "picture": "19"
+   }
   },
   {
    "id": 18,
@@ -2530,8 +2543,7 @@
    "warn": {
     "en": "Do this before the box: the screw on the east side is behind it.",
     "fr": "À faire avant le boîtier : la vis côté est se trouve derrière lui."
-   },
-   "picture": "21"
+   }
   },
   {
    "id": 19,
@@ -2544,12 +2556,12 @@
    "join": "electronics box",
    "new": [
     {
-     "name": "PL-K34 Spacer 8 x 8 for M4 box 1",
+     "name": "PL-K34 Spacer 8 x 8 for M4 box",
      "qty": 2,
      "item": "PL-K34"
     },
     {
-     "name": "PL-K19 Button screw M4 x 16 box 1",
+     "name": "PL-K19 Button screw M4 x 16 box",
      "qty": 2,
      "item": "PL-K19"
     },
@@ -2622,8 +2634,7 @@
    "warn": {
     "en": "Never turn RA by hand: its brake is closed without power. Later, one screw opens the cover and shows the whole board. To take the hood off, take the box off first: two screws, no wire to unplug.",
     "fr": "Ne tournez jamais AD (RA en anglais) à la main : sans courant, son frein est serré. Plus tard, une vis ouvre le couvercle et montre toute la carte. Pour retirer le capot, retirez d’abord le boîtier : deux vis, aucun fil à débrancher."
-   },
-   "picture": null
+   }
   },
   {
    "id": 20,
@@ -2637,42 +2648,117 @@
     {
      "name": "PL-P23 Azimuth flag and scale",
      "qty": 1,
-     "item": "PL-P23"
+     "item": "PL-P23",
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "apart": 18
+    },
+    {
+     "name": "PL-E08 Button screw M3 x 8 azimuth flag",
+     "qty": 2,
+     "item": "PL-E08",
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "apart": 34
     },
     {
      "name": "PL-E12 Home sensor board azimuth",
-     "qty": 2,
-     "item": "PL-E12"
+     "qty": 1,
+     "item": "PL-E12",
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "apart": 58
     },
     {
-     "name": "PL-E13 Screw M2 x 5 azimuth 1",
-     "qty": 4,
-     "item": "PL-E13"
+     "name": "PL-E13 Screw M2 x 5 azimuth",
+     "qty": 2,
+     "item": "PL-E13",
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "apart": 44
     },
     {
      "name": "PL-P24 Azimuth sensor bracket",
      "qty": 1,
-     "item": "PL-P24"
+     "item": "PL-P24",
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "apart": 71
     },
     {
-     "name": "PL-E08 Button screw M3 x 8 azimuth flag 1",
-     "qty": 4,
-     "item": "PL-E08"
+     "name": "PL-E08 Button screw M3 x 8 azimuth sensor",
+     "qty": 2,
+     "item": "PL-E08",
+     "from": [
+      0,
+      0.0001,
+      1
+     ],
+     "apart": 84
+    },
+    {
+     "name": "PL-E12 Home sensor board altitude",
+     "qty": 1,
+     "item": "PL-E12",
+     "from": [
+      0,
+      1,
+      0
+     ],
+     "apart": 28
+    },
+    {
+     "name": "PL-E13 Screw M2 x 5 altitude",
+     "qty": 2,
+     "item": "PL-E13",
+     "from": [
+      0,
+      1,
+      0
+     ],
+     "apart": 40
+    },
+    {
+     "name": "PL-P25 Altitude flag",
+     "qty": 1,
+     "item": "PL-P25",
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "apart": 34
+    },
+    {
+     "name": "PL-H49 Set screw M3 x 5 altitude flag",
+     "qty": 1,
+     "item": "PL-H49",
+     "from": [
+      0.94,
+      0.32,
+      -0.1
+     ],
+     "apart": 36
     },
     {
      "name": "PL-K31 Cable tie sensor",
      "qty": 1,
      "item": "PL-K31"
-    },
-    {
-     "name": "PL-P25 Altitude flag",
-     "qty": 1,
-     "item": "PL-P25"
-    },
-    {
-     "name": "PL-H49 Set screw M3 x 5 altitude flag",
-     "qty": 1,
-     "item": "PL-H49"
     }
    ],
    "from": [
@@ -2683,8 +2769,8 @@
    "see": [],
    "hide": [],
    "view": {
-    "az": 35,
-    "el": 30
+    "az": 48,
+    "el": 24
    },
    "explain": {
     "en": "**What they are for.** When you ask for it, the base can find azimuth 0° and latitude 47° by itself. **The program for this is not written yet:** you can fit them later. PL-P23 and PL-P24 are useful without any sensor: they show the azimuth on a scale of ± 6°.",
@@ -2742,8 +2828,7 @@
    "check": {
     "en": "From stop to stop, no flag touches its sensor. At azimuth 0° the sides of PL-B01 and PL-B02 are flush: the pointer shows 0.",
     "fr": "D’une butée à l’autre, aucun drapeau ne touche son capteur. À l’azimut 0°, les côtés de PL-B01 et PL-B02 sont alignés : l’index montre 0."
-   },
-   "picture": null
+   }
   }
  ],
  "parts": {

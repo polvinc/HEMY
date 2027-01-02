@@ -2,9 +2,6 @@
 
 # Buy the Polar Base
 
-> [!NOTE]
-> **The pictures on this page still show the base as it was before 1 January 2027.** The text, the tables, the drawings and the 3D files show the new one.
-
 **You build HEMY v2.1 too? Put both lists into the same baskets:** the shops are the same. **M** = already in the [list of the mount](../hemy-v2.1/buy.md), buy it once.
 
 First the base by hand, then [what the motors add](#what-the-motors-add).
@@ -271,12 +268,12 @@ Printed with filament: PL-P04 and PL-P20 to PL-P25 solid, PL-P17 to PL-P19 with 
 | Ref | Qty | Part | Picture | Material | Size | How | Files |
 |---|---|---|---|---|---|---|---|
 | PL-P17 | 1 | Electronics cover | <img src="pictures/parts/PL-P17.png" width="110" alt="Electronics cover"> | PETG or ASA | 124 × 46.4 × 4.8 | 6 walls, outer face on the bed | [STL](stl/PL-P17%20Electronics%20cover.stl?raw=true), [STEP](step/PL-P17%20Electronics%20cover.step?raw=true) |
-| PL-P18 | 1 | Electronics box | - | PETG or ASA | 137.6 × 71.8 × 22.2 | 6 walls, back on the bed | [STL](stl/PL-P18%20Electronics%20box.stl?raw=true), [STEP](step/PL-P18%20Electronics%20box.step?raw=true) |
+| PL-P18 | 1 | Electronics box | <img src="pictures/parts/PL-P18.png" width="110" alt="Electronics box"> | PETG or ASA | 137.6 × 71.8 × 22.2 | 6 walls, back on the bed | [STL](stl/PL-P18%20Electronics%20box.stl?raw=true), [STEP](step/PL-P18%20Electronics%20box.step?raw=true) |
 | PL-P19 | 1 | Motor hood | <img src="pictures/parts/PL-P19.png" width="110" alt="Motor hood"> | PETG or ASA | 126.9 × 122.5 × 82.4 | 6 walls, 45 cm³, roof on the bed. ASA stands the sun better | [STL](stl/PL-P19%20Motor%20hood.stl?raw=true), [STEP](step/PL-P19%20Motor%20hood.step?raw=true) |
 | PL-P20 | 1 | Azimuth crown | <img src="pictures/parts/PL-P20.png" width="110" alt="Azimuth crown"> | PETG or ASA | 44 across, 6 high | solid. On the head of the azimuth screw, for a finger | [STL](stl/PL-P20%20Azimuth%20crown.stl?raw=true), [STEP](step/PL-P20%20Azimuth%20crown.step?raw=true) |
-| PL-P23 | 1 | Azimuth flag and scale | - | PETG or ASA | 30.9 × 30.9 × 10.9 | solid. Home sensor of the azimuth, and a scale of ±6° to read | [STL](stl/PL-P23%20Azimuth%20flag%20and%20scale.stl?raw=true), [STEP](step/PL-P23%20Azimuth%20flag%20and%20scale.step?raw=true) |
-| PL-P24 | 1 | Azimuth sensor bracket | - | PETG or ASA | 31.9 × 31.9 × 6.8 | solid, flat face on the bed | [STL](stl/PL-P24%20Azimuth%20sensor%20bracket.stl?raw=true), [STEP](step/PL-P24%20Azimuth%20sensor%20bracket.step?raw=true) |
-| PL-P25 | 1 | Altitude flag | - | PETG or ASA | 19.3 × 24.9 × 10.3 | solid, flat face on the bed | [STL](stl/PL-P25%20Altitude%20flag.stl?raw=true), [STEP](step/PL-P25%20Altitude%20flag.step?raw=true) |
+| PL-P23 | 1 | Azimuth flag and scale | <img src="pictures/parts/PL-P23.png" width="110" alt="Azimuth flag and scale"> | PETG or ASA | 30.9 × 30.9 × 10.9 | solid. Home sensor of the azimuth, and a scale of ±6° to read | [STL](stl/PL-P23%20Azimuth%20flag%20and%20scale.stl?raw=true), [STEP](step/PL-P23%20Azimuth%20flag%20and%20scale.step?raw=true) |
+| PL-P24 | 1 | Azimuth sensor bracket | <img src="pictures/parts/PL-P24.png" width="110" alt="Azimuth sensor bracket"> | PETG or ASA | 31.9 × 31.9 × 6.8 | solid, flat face on the bed | [STL](stl/PL-P24%20Azimuth%20sensor%20bracket.stl?raw=true), [STEP](step/PL-P24%20Azimuth%20sensor%20bracket.step?raw=true) |
+| PL-P25 | 1 | Altitude flag | <img src="pictures/parts/PL-P25.png" width="110" alt="Altitude flag"> | PETG or ASA | 19.3 × 24.9 × 10.3 | solid, flat face on the bed | [STL](stl/PL-P25%20Altitude%20flag.stl?raw=true), [STEP](step/PL-P25%20Altitude%20flag.step?raw=true) |
 
 ## Measure the bought parts
 

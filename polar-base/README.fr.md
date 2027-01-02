@@ -6,13 +6,13 @@
 
 Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et imprimé) vise le pôle céleste, le point autour duquel le ciel semble tourner. C'est la mise en station. La Polar Base se place entre le trépied et la monture. Deux petits moteurs inclinent et tournent l'ensemble. KStars ou N.I.N.A., deux logiciels gratuits, photographient le ciel et mesurent l'erreur. La base la corrige.
 
-<img src="pictures/hero.jpg" width="900" alt="La Polar Base seule, vue du sud : le plateau qui porte la monture, le capot sur les deux moteurs et l'électronique dessous">
+<img src="pictures/hero.jpg" width="900" alt="La Polar Base seule, vue du sud-est : le plateau qui porte la monture, le capot sur les deux moteurs et le boîtier de l'électronique du côté est">
 
 > [!NOTE]
 > <!-- same: state -->
 > **Conçu, dessiné et vérifié en 3D. Personne n'en a encore construit :** attendez le premier prototype avant de commander des pièces. Une idée, une remarque ? [Écrivez-nous](https://github.com/polvinc/HEMY/issues).
 >
-> **Les images et le film montrent encore la base d'avant le 1er janvier 2027.** Le texte, les tableaux, les plans et les fichiers 3D montrent la nouvelle : plus basse, avec une butée à aiguilles et l'électronique sur le côté.
+> **Le film montre encore la base d'avant le 1er janvier 2027 :** plus haute, avec l'électronique dessous. Les deux mouvements sont les mêmes.
 >
 > **Le [programme](erb/firmware/README.md) qui commande les moteurs est prêt, mais il n'a été essayé que sur une base simulée.** La base se règle aussi à la main : vous pouvez acheter les moteurs et la carte plus tard.
 
@@ -30,7 +30,7 @@ Une monture ne suit le ciel que si son axe AD (RA en anglais, le nom gravé et i
 - **Elle marche aussi à la main,** même avec ses moteurs : coupez l'interrupteur, et un doigt tourne les deux couronnes par les encoches du capot. Aucun outil. Une réglette montre la latitude.
 - **Les moteurs peuvent venir plus tard.**
 
-<img src="pictures/clearance.jpg" width="700" alt="Vue du sud, avec un gros tube sur la monture : le capot des moteurs reste à distance du tube">
+<img src="pictures/clearance.jpg" width="700" alt="Vue du sud, avec un gros tube du côté est : le capot des moteurs et le boîtier de l'électronique restent à distance du tube">
 
 ## Comment ça marche
 
@@ -48,9 +48,9 @@ Chaque moteur entraîne sa molette par une courroie crantée. **Voir tourner les
 | **1** | plaque de trépied | **6** | molette d'azimut |
 | **2** | plateau d'azimut | **7** | moteur d'altitude |
 | **3** | joues | **8** | moteur d'azimut |
-| **4** | plateau basculant, porte la monture | **9** | électronique : maintenant dans un boîtier sur la joue est |
+| **4** | plateau basculant, porte la monture | **9** | électronique, dans son boîtier sur la joue est |
 | **5** | molette d'altitude | **10** | ressorts des vis de maintien |
-| **11** | plaque rehausse et ses quatre entretoises : supprimées | **12** | capot des moteurs, dessiné en verre sur l'image de gauche |
+| **11** | butée à aiguilles de l'azimut | **12** | capot des moteurs, dessiné en verre sur l'image de gauche |
 
 ## Les chiffres, calculés
 

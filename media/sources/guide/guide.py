@@ -1,6 +1,7 @@
 """Pictures of the digital assembly guide, in Blender without a window:
   Q=.5 SPP=24 Blender -b -P guide.py -- <base|mount> <steps.json> <out folder> [step ids]
 Parts of the step in blue, screws in orange, what is already there in pale colours. New parts stand apart, on the side they come from.
+"flat" in a view: the electronics box lies on its back, as on a table; az and el are then given in the axes of the box.
 Writes <id>~.png and <id>.json (points of the number bubbles in pixels); label.py adds the bubbles."""
 import bpy, sys, os, json, re, math, time
 import numpy as np
@@ -126,10 +127,10 @@ for st in STEPS['steps']:
     # frame: the new parts with some room, and enough of what is there to know where one is
     ctr = lambda a, b: (np.array(a) + np.array(b)) / 2
     p0 = np.array([list(q) for q in pts]) if pts else np.array([lo, hi]); a, b = p0.min(0), p0.max(0); ce = ctr(a, b); half = max(float(np.linalg.norm(b - a)) / 2 * 1.12 + 6, .30 * size, 26.); ca = ctr(lo, hi); t = min(1., half / (size / 2 + 1e-6)); ce = ce * (1 - .5 * t) + ca * .5 * t; half = min(half, size / 2 * 1.18 + stand * .6)
-    az, el = math.radians(st['view']['az']), math.radians(st['view']['el']); e = V((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))); zoom = float(st['view'].get('zoom', 1))
+    az, el = math.radians(st['view']['az']), math.radians(st['view']['el']); FL = Matrix(((0, 0, 1), (1, 0, 0), (0, 1, 0))) if st['view'].get('flat') else Matrix.Identity(3); e0 = V((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))); e = FL @ e0; zoom = float(st['view'].get('zoom', 1))
     dist = half / zoom / (18 / 90 * HH / WW) ; at = V(ce.tolist())
     if st['view'].get('at'): at = V(st['view']['at'])
-    cam.location = (at + e * dist) * U; cam.rotation_euler = e.to_track_quat('Z', 'Y').to_euler()
+    cam.location = (at + e * dist) * U; cam.rotation_euler = (FL @ e0.to_track_quat('Z', 'Y').to_matrix()).to_euler()
     # tighter: what must be in the picture fills 80 % of it
     from bpy_extras.object_utils import world_to_camera_view as w2c
     cor = lambda a, b: [(x, y, z_) for x in (a[0], b[0]) for y in (a[1], b[1]) for z_ in (a[2], b[2])]
@@ -139,8 +140,8 @@ for st in STEPS['steps']:
         if 'at' in st['view']: break
         bpy.context.view_layer.update(); X_ = np.array([list(w2c(sc, cam, V(q_) * U))[:2] for q_ in must]); a_, b_ = X_.min(0), X_.max(0); m_ = (a_ + b_) / 2; ext = max((b_ - a_)[0] / .80, (b_ - a_)[1] / .80)
         rgt = cam.matrix_world.to_quaternion() @ V((1, 0, 0)); up_ = cam.matrix_world.to_quaternion() @ V((0, 1, 0)); W_ = dist * 36 / 90; at = at + rgt * float((m_[0] - .5) * W_) + up_ * float((m_[1] - .5) * W_ * HH / WW); dist = max(dist * max(ext, .3), 60 * 90 / 36) / (zoom if _ == 3 else 1); half = dist * zoom * (18 / 90 * HH / WW); cam.location = (at + e * dist) * U
-    side = V((-math.sin(az), math.cos(az), 0)); k = half / 100
-    for d_, s__, p_ in ((e * 260 + side * 260 + V((0, 0, 300)), 220, 150), (e * 200 - side * 420 + V((0, 0, 60)), 300, 55), (-e * 260 + side * 80 + V((0, 0, 380)), 260, 110)):
+    side = FL @ V((-math.sin(az), math.cos(az), 0)); k = half / 100
+    for d_, s__, p_ in ((e * 260 + side * 260 + FL @ V((0, 0, 300)), 220, 150), (e * 200 - side * 420 + FL @ V((0, 0, 60)), 300, 55), (-e * 260 + side * 80 + FL @ V((0, 0, 380)), 260, 110)):
         temp.append(light(d_ * k, s__ * k, p_ * k * k, at))
     bpy.context.view_layer.update(); px = lambda q: [round(v, 1) for v in ((lambda s: (s.x * WW, (1 - s.y) * HH))(w2c(sc, cam, V(q) * U)))]
     dg = bpy.context.evaluated_depsgraph_get(); eye = cam.location.copy(); rng = np.random.default_rng(1); shown = {o.name for L in OBJ.values() for _, o in L if not o.hide_render}

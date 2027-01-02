@@ -1,8 +1,8 @@
 """Exploded views with the place of every part number. Q=.5 SPP=24 Blender -b -P views.py -- <spec> <id> ...
 Writes out/<id>~.png, out/<id>-key~.png (where it is in the whole) and out/<id>.json: for each part number, a point of the part that the eye really sees."""
 import sys, os, json, re, math
-S='HEMY_WORK/'; ARGS=sys.argv[sys.argv.index('--')+1:]
-_s=open('HEMY_REPO/media/sources/pictures/rp.py').read(); _s=_s[:_s.index("if __name__=='__main__':")]; exec(compile(_s,'rp2','exec')); HERE='HEMY_REPO/media/sources/pictures/'; sys.path.insert(0,HERE); OUT=S+'views/out/'; os.makedirs(OUT,exist_ok=True); import importlib; from mathutils import Vector
+ARGS=sys.argv[sys.argv.index('--')+1:]
+_s=open(os.path.dirname(os.path.abspath(__file__))+'/rp.py').read(); _s=_s[:_s.index("if __name__=='__main__':")]; exec(compile(_s,'rp2','exec')); HERE=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,HERE); OUT='HEMY_WORK/views/out/'; os.makedirs(OUT,exist_ok=True); import importlib; from mathutils import Vector
 SPEC=importlib.import_module(ARGS[0]); LISTS=[q for q in SPEC.VIEWS if len(ARGS)<2 or q['id'] in ARGS[1:]]; MESH=getattr(SPEC,'MESH',None)
 if MESH: zb=np.load(MESH)
 MACHINED,PRINTED,BELT_,PCB_=('machined',(.13,.34,.62),.55,.38),('printed',(.93,.42,.06),0.,.55),('belt v',(.05,.05,.055),0.,.7),('pcb v',(.03,.30,.16),0.,.4)

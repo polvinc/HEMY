@@ -2,9 +2,6 @@
 
 # Acheter la Polar Base
 
-> [!NOTE]
-> **Les images de cette page montrent encore la base d'avant le 1er janvier 2027.** Le texte, les tableaux, les plans et les fichiers 3D montrent la nouvelle.
-
 **Vous construisez aussi HEMY v2.1 ? Mettez les deux listes dans les mêmes paniers :** mêmes vendeurs. **M** = déjà dans la [liste de la monture](../hemy-v2.1/buy.fr.md), à acheter une fois.
 
 D'abord la base à la main, puis [ce que les moteurs ajoutent](#ce-que-les-moteurs-ajoutent).
@@ -256,12 +253,12 @@ Printed with filament: PL-P04 and PL-P20 to PL-P25 solid, PL-P17 to PL-P19 with 
 | Réf. | Qté | Pièce | Image | Matière | Cotes | Comment | Fichiers |
 |---|---|---|---|---|---|---|---|
 | PL-P17 | 1 | Capot électronique | <img src="pictures/parts/PL-P17.png" width="110" alt="Capot électronique"> | PETG ou ASA | 124 × 46,4 × 4,8 | 6 parois, face extérieure sur le plateau | [STL](stl/PL-P17%20Electronics%20cover.stl?raw=true), [STEP](step/PL-P17%20Electronics%20cover.step?raw=true) |
-| PL-P18 | 1 | Boîtier électronique | - | PETG ou ASA | 137,6 × 71,8 × 22,2 | 6 parois, dos sur le plateau | [STL](stl/PL-P18%20Electronics%20box.stl?raw=true), [STEP](step/PL-P18%20Electronics%20box.step?raw=true) |
+| PL-P18 | 1 | Boîtier électronique | <img src="pictures/parts/PL-P18.png" width="110" alt="Boîtier électronique"> | PETG ou ASA | 137,6 × 71,8 × 22,2 | 6 parois, dos sur le plateau | [STL](stl/PL-P18%20Electronics%20box.stl?raw=true), [STEP](step/PL-P18%20Electronics%20box.step?raw=true) |
 | PL-P19 | 1 | Capot des moteurs | <img src="pictures/parts/PL-P19.png" width="110" alt="Capot des moteurs"> | PETG ou ASA | 126,9 × 122,5 × 82,4 | 6 parois, 45 cm³, toit sur le plateau. L'ASA résiste mieux au soleil | [STL](stl/PL-P19%20Motor%20hood.stl?raw=true), [STEP](step/PL-P19%20Motor%20hood.step?raw=true) |
 | PL-P20 | 1 | Couronne d'azimut | <img src="pictures/parts/PL-P20.png" width="110" alt="Couronne d'azimut"> | PETG ou ASA | Ø 44, hauteur 6 | pleine. Sur la tête de la vis d'azimut, pour un doigt | [STL](stl/PL-P20%20Azimuth%20crown.stl?raw=true), [STEP](step/PL-P20%20Azimuth%20crown.step?raw=true) |
-| PL-P23 | 1 | Drapeau et échelle d'azimut | - | PETG ou ASA | 30,9 × 30,9 × 10,9 | plein. Capteur de référence d'azimut, avec une échelle de ±6° à lire | [STL](stl/PL-P23%20Azimuth%20flag%20and%20scale.stl?raw=true), [STEP](step/PL-P23%20Azimuth%20flag%20and%20scale.step?raw=true) |
-| PL-P24 | 1 | Support du capteur d'azimut | - | PETG ou ASA | 31,9 × 31,9 × 6,8 | plein, face plate sur le plateau | [STL](stl/PL-P24%20Azimuth%20sensor%20bracket.stl?raw=true), [STEP](step/PL-P24%20Azimuth%20sensor%20bracket.step?raw=true) |
-| PL-P25 | 1 | Drapeau d'altitude | - | PETG ou ASA | 19,3 × 24,9 × 10,3 | plein, face plate sur le plateau | [STL](stl/PL-P25%20Altitude%20flag.stl?raw=true), [STEP](step/PL-P25%20Altitude%20flag.step?raw=true) |
+| PL-P23 | 1 | Drapeau et échelle d'azimut | <img src="pictures/parts/PL-P23.png" width="110" alt="Drapeau et échelle d'azimut"> | PETG ou ASA | 30,9 × 30,9 × 10,9 | plein. Capteur de référence d'azimut, avec une échelle de ±6° à lire | [STL](stl/PL-P23%20Azimuth%20flag%20and%20scale.stl?raw=true), [STEP](step/PL-P23%20Azimuth%20flag%20and%20scale.step?raw=true) |
+| PL-P24 | 1 | Support du capteur d'azimut | <img src="pictures/parts/PL-P24.png" width="110" alt="Support du capteur d'azimut"> | PETG ou ASA | 31,9 × 31,9 × 6,8 | plein, face plate sur le plateau | [STL](stl/PL-P24%20Azimuth%20sensor%20bracket.stl?raw=true), [STEP](step/PL-P24%20Azimuth%20sensor%20bracket.step?raw=true) |
+| PL-P25 | 1 | Drapeau d'altitude | <img src="pictures/parts/PL-P25.png" width="110" alt="Drapeau d'altitude"> | PETG ou ASA | 19,3 × 24,9 × 10,3 | plein, face plate sur le plateau | [STL](stl/PL-P25%20Altitude%20flag.stl?raw=true), [STEP](step/PL-P25%20Altitude%20flag.step?raw=true) |
 
 ## Mesurer les pièces du commerce
 

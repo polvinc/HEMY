@@ -1,6 +1,6 @@
 """build.md and build.fr.md from the steps: pages.py mount|base
 The texts before and after the steps are in intro-<which>.<en|fr>.txt, with a line <!-- steps --> where the steps go.
-A step with "picture" shows this file of build/ instead of the one with its own number, or none (null): the pictures of the base are older than its steps."""
+A step with "picture" shows this file of build/ instead of the one with its own number, or none (null)."""
 import json, re, sys, os
 R=os.path.dirname(os.path.abspath(__file__))+'/'; W=os.path.normpath(R+'../../..')+'/'
 sys.path.insert(0,R); from names import name

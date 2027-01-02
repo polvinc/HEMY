@@ -10,9 +10,6 @@
 
 ## Sur le trépied
 
-> [!NOTE]
-> **Les images de cette page montrent encore la base d'avant le 1er janvier 2027.** Le texte, les tableaux, les plans et les fichiers 3D montrent la nouvelle.
-
 <img src="pictures/tripod.jpg" width="700" alt="La base sur un trépied, vue de dessus : un pied au sud, sous les moteurs">
 
 Télescope démonté. La monture et la base restent ensemble. **Une deuxième personne les tient jusqu'au serrage de la vis :** elles peuvent basculer.

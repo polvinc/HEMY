@@ -10,9 +10,6 @@
 
 ## On the tripod
 
-> [!NOTE]
-> **The pictures on this page still show the base as it was before 1 January 2027.** The text, the tables, the drawings and the 3D files show the new one.
-
 <img src="pictures/tripod.jpg" width="700" alt="The base on a tripod, seen from above: one leg to the south, under the motors">
 
 Telescope off. Mount and base stay together. **A second person holds them until the screw is tight:** they can tip over.

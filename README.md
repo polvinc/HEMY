@@ -34,7 +34,7 @@
 
 ## The Polar Base
 
-<img src="polar-base/pictures/hero.jpg" width="100%" alt="The Polar Base: a small tilting base, a hood over its two motors, and the electronics under them">
+<img src="polar-base/pictures/hero.jpg" width="100%" alt="The Polar Base: a small tilting base, a hood over its two motors, and the electronics in a box on its east side">
 
 Before a night of photos, the mount must point exactly at the celestial pole. By hand, this takes patience. The [Polar Base](polar-base/README.md) sits between tripod and mount. The computer looks at the stars, and two motors correct the aim. Springs hold it: nothing to lock. It weighs about 2.6 kg with its motors and fits under a v2.0 too. It needs a camera and a computer. The program of its motors is in progress; until then, you set it by hand.
 

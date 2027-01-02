@@ -2,7 +2,8 @@
 OUT=HEMY_WORK/mesh freecad/tools/fc.sh media/sources/pictures/mesh_from_freecad.py
 LOT=0/4 OUT=... , LOT=1/4 ... : base-0.npz, mount-0.npz ... ; then  python3 mesh_from_freecad.py JOIN HEMY_WORK/mesh
 base.npz: axes of the base (X east, Y north, Z up, 0 = top of the tripod). mount.npz: axes of the mount (Z = RA axis, 0 = flange, X = DEC axis).
-A name is "label|number of the part|number of the solid"; a cable also has " @number" after its label."""
+A name is "label|number of the part|number of the solid"; a cable also has " @number" after its label.
+pose.json: where the mount stands on the base at 48 deg, and for each part of the mount the axis it turns with: fix, RA or DEC."""
 import os, re, sys, json, glob, time, traceback
 if 'JOIN' in sys.argv:
     import numpy as np; D = sys.argv[-1] + '/'
@@ -60,6 +61,8 @@ elif not os.environ.get('MESHDONE'):
                 if time.time() - t0 > 2: print(f'{time.time() - t0:.0f} s for', l, len(s.Solids), 'solids', flush=True)
             os.makedirs(os.environ['OUT'], exist_ok=True); np.savez(os.environ['OUT'] + '/' + out, P=np.concatenate(P), T=np.concatenate(T), K=np.concatenate(K), N=np.array(N), C=np.array(C, 'f4')); print('OK', out, len(N), 'solids', n, 'points', flush=True)
         base = lambda t: not t.startswith(('v2.1', 'Homing', 'RA motor', 'Cables -')); print('groups', sorted({q[4] for q in L}))
+        side = lambda t: 'fix' if re.search('foot|output flange|housing of the inlets|Cables - fixed|RA flag', t) else 'DEC' if re.search('saddle|clamps, knobs|DEC flag|Vixen', t) else 'RA'
+        os.makedirs(os.environ['OUT'], exist_ok=True); json.dump(dict(mount=M.tolist(), moves={f'{q[0]}|{i}': side(q[4]) for i, q in enumerate(L) if not base(q[4])}), open(os.environ['OUT'] + '/pose.json', 'w'))
         w = os.environ.get('ONLY', 'base mount')
         if 'base' in w: go(base, 'base.npz')
         if 'mount' in w: go(lambda t: not base(t), 'mount.npz', np.linalg.inv(M)); print('no colour:', sorted(miss)[:40])

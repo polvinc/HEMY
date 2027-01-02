@@ -1,11 +1,8 @@
 # Every part of the Polar Base
 
-> [!NOTE]
-> **The pictures on this page still show the base as it was before 1 January 2027.** The tables are right for the new one.
-
 [Home](../README.md) · [Polar Base](README.md) · **Parts** · [Buy](buy.md) · [Build](build.md) · [Use](use.md) · *[En français](parts.fr.md)*
 
-Five exploded views and one list. Each part carries its full number on the picture, and its line is in the table right below. The same numbers are in the 3D files, the drawings, the shopping list and the assembly steps.
+Six exploded views. Each part carries its full number on the picture, and its line is in the table right below. The same numbers are in the 3D files, the drawings, the shopping list and the assembly steps.
 
 **Blue:** machined aluminium. **Orange:** 3D printed. **Grey:** bought ready made.
 
@@ -21,15 +18,15 @@ Five exploded views and one list. Each part carries its full number on the pictu
 | **PL-B06** | Altitude bar | <img src="pictures/parts/PL-B06.png" width="90" alt="Altitude bar"> | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | **PL-B07** | Motor plate | <img src="pictures/parts/PL-B07.png" width="90" alt="Motor plate"> | [5](#5-the-two-motors-and-their-hood) |
 | **PL-P04** | Altitude crown, printed | <img src="pictures/parts/PL-P04.png" width="90" alt="Altitude crown, printed"> | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
-| **PL-P17** | Electronics cover, printed | - | [6](#6-electronics-box-and-home-sensors) |
-| **PL-P18** | Electronics box, printed | - | [6](#6-electronics-box-and-home-sensors) |
+| **PL-P17** | Electronics cover, printed | <img src="pictures/parts/PL-P17.png" width="90" alt="Electronics cover, printed"> | [6](#6-electronics-box-and-home-sensors) |
+| **PL-P18** | Electronics box, printed | <img src="pictures/parts/PL-P18.png" width="90" alt="Electronics box, printed"> | [6](#6-electronics-box-and-home-sensors) |
 | **PL-P19** | Motor hood, printed | <img src="pictures/parts/PL-P19.png" width="90" alt="Motor hood, printed"> | [5](#5-the-two-motors-and-their-hood) |
 | **PL-P20** | Azimuth crown, printed | <img src="pictures/parts/PL-P20.png" width="90" alt="Azimuth crown, printed"> | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
 | **PL-P21** | Latitude scale, printed | <img src="pictures/parts/PL-P21.png" width="90" alt="Latitude scale, printed"> | [4](#4-altitude-yoke-wheel-threaded-rod-and-scale) |
 | **PL-P22** | Counter nut clip, printed | <img src="pictures/parts/PL-P22.png" width="90" alt="Counter nut clip, printed"> | [2](#2-azimuth-screw-its-wheel-and-its-counter-nut) |
-| **PL-P23** | Azimuth flag and scale, printed | - | [6](#6-electronics-box-and-home-sensors) |
-| **PL-P24** | Azimuth sensor bracket, printed | - | [6](#6-electronics-box-and-home-sensors) |
-| **PL-P25** | Altitude flag, printed | - | [6](#6-electronics-box-and-home-sensors) |
+| **PL-P23** | Azimuth flag and scale, printed | <img src="pictures/parts/PL-P23.png" width="90" alt="Azimuth flag and scale, printed"> | [6](#6-electronics-box-and-home-sensors) |
+| **PL-P24** | Azimuth sensor bracket, printed | <img src="pictures/parts/PL-P24.png" width="90" alt="Azimuth sensor bracket, printed"> | [6](#6-electronics-box-and-home-sensors) |
+| **PL-P25** | Altitude flag, printed | <img src="pictures/parts/PL-P25.png" width="90" alt="Altitude flag, printed"> | [6](#6-electronics-box-and-home-sensors) |
 
 <details>
 <summary><b>Bought parts: 60 numbers</b></summary>
@@ -101,7 +98,7 @@ Five exploded views and one list. Each part carries its full number on the pictu
 
 ## 1. Tripod plate and azimuth bearing
 
-<img src="pictures/views/1-azimuth-bearing.png" width="504" alt="Tripod plate and azimuth bearing"> <img src="pictures/views/1-azimuth-bearing-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/1-azimuth-bearing.png" width="512" alt="Tripod plate and azimuth bearing"> <img src="pictures/views/1-azimuth-bearing-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
@@ -164,7 +161,7 @@ Five exploded views and one list. Each part carries its full number on the pictu
 
 ## 4. Altitude: yoke, wheel, threaded rod and scale
 
-<img src="pictures/views/4-altitude.png" width="493" alt="Altitude: yoke, wheel, threaded rod and scale"> <img src="pictures/views/4-altitude-key.jpg" width="250" alt="Where it is in the whole">
+<img src="pictures/views/4-altitude.png" width="499" alt="Altitude: yoke, wheel, threaded rod and scale"> <img src="pictures/views/4-altitude-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|
@@ -208,7 +205,7 @@ Five exploded views and one list. Each part carries its full number on the pictu
 
 ## 6. Electronics box and home sensors
 
-No picture yet. Turn the [STEP file](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true) to see it: the box stands on the east cheek.
+<img src="pictures/views/6-electronics.png" width="880" alt="Electronics box and home sensors"> <img src="pictures/views/6-electronics-key.jpg" width="250" alt="Where it is in the whole">
 
 | Number | Qty | Part | What it does |
 |---|---|---|---|

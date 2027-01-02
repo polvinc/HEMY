@@ -6,13 +6,13 @@
 
 A mount follows the sky only if its RA axis points at the celestial pole, the point round which the sky seems to turn. This is polar alignment. The Polar Base sits between the tripod and the mount. Two small motors tilt and turn the whole mount. KStars or N.I.N.A., two free programs, take a few pictures of the sky and measure the error. The base corrects it.
 
-<img src="pictures/hero.jpg" width="900" alt="The Polar Base alone, seen from the south: the plate that carries the mount, the hood over the two motors, and the electronics under them">
+<img src="pictures/hero.jpg" width="900" alt="The Polar Base alone, seen from the south-east: the plate that carries the mount, the hood over the two motors, and the box of the electronics on the east side">
 
 > [!NOTE]
 > <!-- same: state -->
 > **Designed, drawn and checked in 3D. Nobody has built one yet:** please wait for the first prototype before you order parts. An idea, a remark? [Tell us](https://github.com/polvinc/HEMY/issues).
 >
-> **The pictures and the film still show the base as it was before 1 January 2027.** The text, the tables, the drawings and the 3D files show the new one: lower, with a needle bearing and the electronics on the side.
+> **The film still shows the base as it was before 1 January 2027:** higher, with the electronics under it. Both movements are the same.
 >
 > **The [program](erb/firmware/README.md) that drives the motors is ready, but was only tried on a simulated base.** The base also works by hand: you can buy the motors and the board later.
 
@@ -30,7 +30,7 @@ A mount follows the sky only if its RA axis points at the celestial pole, the po
 - **It also works by hand,** even with its motors: main switch off, one finger turns both crowns through the notches of the hood. No tool. A scale shows the latitude.
 - **The motors can come later.**
 
-<img src="pictures/clearance.jpg" width="700" alt="Seen from the south, with a large tube on the mount: the hood of the motors stays clear of the tube">
+<img src="pictures/clearance.jpg" width="700" alt="Seen from the south, with a large tube on the east side: the hood of the motors and the electronics box stay clear of the tube">
 
 ## How it works
 
@@ -48,9 +48,9 @@ Each motor turns its wheel with a toothed belt. **See the wheels, the belts and 
 | **1** | tripod plate | **6** | azimuth wheel |
 | **2** | azimuth plate | **7** | altitude motor |
 | **3** | cheeks | **8** | azimuth motor |
-| **4** | tilt plate, carries the mount | **9** | electronics: now in a box on the east cheek |
+| **4** | tilt plate, carries the mount | **9** | electronics, in their box on the east cheek |
 | **5** | altitude wheel | **10** | springs of the hold-down screws |
-| **11** | riser plate and its four spacers: no longer there | **12** | hood of the motors, drawn as glass in the left picture |
+| **11** | needle bearing of the azimuth | **12** | hood of the motors, drawn as glass in the left picture |
 
 ## Figures, calculated
 

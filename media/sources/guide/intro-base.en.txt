@@ -6,9 +6,6 @@
 
 **How to read the pictures.** <b>Blue</b>: the parts of this step. <b>Orange</b>: the screws. <b>Pale</b>: what is already there. A number is a line of the table under the picture.
 
-> [!NOTE]
-> **The pictures of this page still show the base as it was before 1 January 2027.** The text and the tables are right for the new one. Where a picture showed a part that no longer exists, we took it out. To see the new shape: [complete base in 3D, STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true).
-
 *This order was checked on the 3D model. Nobody has followed it with real parts yet. Something does not fit? Stop, and [ask us](https://discord.gg/SYYkTSaXZt).*
 
 ## Small jobs first

@@ -1,11 +1,8 @@
 # Toutes les pièces de la Polar Base
 
-> [!NOTE]
-> **Les images de cette page montrent encore la base d'avant le 1er janvier 2027.** Les tableaux sont justes pour la nouvelle.
-
 [Accueil](../README.fr.md) · [Polar Base](README.fr.md) · **Pièces** · [Acheter](buy.fr.md) · [Construire](build.fr.md) · [Utiliser](use.fr.md) · *[In English](parts.md)*
 
-Cinq vues éclatées et une liste. Chaque pièce porte son numéro complet sur l'image, et sa ligne est dans le tableau juste en dessous. Les mêmes numéros sont dans les fichiers 3D, les plans, la liste d'achats et les étapes de montage.
+Six vues éclatées. Chaque pièce porte son numéro complet sur l'image, et sa ligne est dans le tableau juste en dessous. Les mêmes numéros sont dans les fichiers 3D, les plans, la liste d'achats et les étapes de montage.
 
 **Bleu :** aluminium usiné. **Orange :** imprimé en 3D. **Gris :** acheté tout fait.
 
@@ -21,15 +18,15 @@ Cinq vues éclatées et une liste. Chaque pièce porte son numéro complet sur l
 | **PL-B06** | Barre d’altitude | <img src="pictures/parts/PL-B06.png" width="90" alt="Barre d’altitude"> | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | **PL-B07** | Plaque moteur | <img src="pictures/parts/PL-B07.png" width="90" alt="Plaque moteur"> | [5](#5-les-deux-moteurs-et-leur-capot) |
 | **PL-P04** | Couronne d’altitude, imprimée | <img src="pictures/parts/PL-P04.png" width="90" alt="Couronne d’altitude, imprimée"> | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
-| **PL-P17** | Couvercle du boîtier, imprimé | - | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
-| **PL-P18** | Boîtier électronique, imprimé | - | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
+| **PL-P17** | Couvercle du boîtier, imprimé | <img src="pictures/parts/PL-P17.png" width="90" alt="Couvercle du boîtier, imprimé"> | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
+| **PL-P18** | Boîtier électronique, imprimé | <img src="pictures/parts/PL-P18.png" width="90" alt="Boîtier électronique, imprimé"> | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
 | **PL-P19** | Capot des moteurs, imprimé | <img src="pictures/parts/PL-P19.png" width="90" alt="Capot des moteurs, imprimé"> | [5](#5-les-deux-moteurs-et-leur-capot) |
 | **PL-P20** | Couronne d’azimut, imprimée | <img src="pictures/parts/PL-P20.png" width="90" alt="Couronne d’azimut, imprimée"> | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
 | **PL-P21** | Réglette de latitude, imprimée | <img src="pictures/parts/PL-P21.png" width="90" alt="Réglette de latitude, imprimée"> | [4](#4-altitude--étrier-molette-tige-filetée-et-réglette) |
 | **PL-P22** | Clip du contre-écrou, imprimé | <img src="pictures/parts/PL-P22.png" width="90" alt="Clip du contre-écrou, imprimé"> | [2](#2-vis-dazimut-sa-molette-et-son-contre-écrou) |
-| **PL-P23** | Drapeau et échelle d’azimut, imprimés | - | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
-| **PL-P24** | Support du capteur d’azimut, imprimé | - | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
-| **PL-P25** | Drapeau d’altitude, imprimé | - | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
+| **PL-P23** | Drapeau et échelle d’azimut, imprimés | <img src="pictures/parts/PL-P23.png" width="90" alt="Drapeau et échelle d’azimut, imprimés"> | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
+| **PL-P24** | Support du capteur d’azimut, imprimé | <img src="pictures/parts/PL-P24.png" width="90" alt="Support du capteur d’azimut, imprimé"> | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
+| **PL-P25** | Drapeau d’altitude, imprimé | <img src="pictures/parts/PL-P25.png" width="90" alt="Drapeau d’altitude, imprimé"> | [6](#6-boîtier-électronique-et-capteurs-de-référence) |
 
 <details>
 <summary><b>Pièces achetées : 60 numéros</b></summary>
@@ -101,7 +98,7 @@ Cinq vues éclatées et une liste. Chaque pièce porte son numéro complet sur l
 
 ## 1. Plaque de trépied et roulement d'azimut
 
-<img src="pictures/views/1-azimuth-bearing.png" width="504" alt="Plaque de trépied et roulement d'azimut"> <img src="pictures/views/1-azimuth-bearing-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/1-azimuth-bearing.png" width="512" alt="Plaque de trépied et roulement d'azimut"> <img src="pictures/views/1-azimuth-bearing-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
@@ -164,7 +161,7 @@ Cinq vues éclatées et une liste. Chaque pièce porte son numéro complet sur l
 
 ## 4. Altitude : étrier, molette, tige filetée et réglette
 
-<img src="pictures/views/4-altitude.png" width="493" alt="Altitude : étrier, molette, tige filetée et réglette"> <img src="pictures/views/4-altitude-key.jpg" width="250" alt="Où c'est dans l'ensemble">
+<img src="pictures/views/4-altitude.png" width="499" alt="Altitude : étrier, molette, tige filetée et réglette"> <img src="pictures/views/4-altitude-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
@@ -208,18 +205,18 @@ Cinq vues éclatées et une liste. Chaque pièce porte son numéro complet sur l
 
 ## 6. Boîtier électronique et capteurs de référence
 
-Pas encore d'image. Tournez le [fichier STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true) pour le voir : le boîtier est sur la joue est.
+<img src="pictures/views/6-electronics.png" width="880" alt="Boîtier électronique et capteurs de référence"> <img src="pictures/views/6-electronics-key.jpg" width="250" alt="Où c'est dans l'ensemble">
 
 | Numéro | Qté | Pièce | À quoi ça sert |
 |---|---|---|---|
-| **PL-P18** | 1 | Boîtier électronique, imprimé | Sur la joue est, tourne avec la base. Porte la carte, l’interrupteur et un capteur |
+| **PL-P18** | 1 | Boîtier électronique, imprimé | Sur la joue est, tourne avec la base. Porte la carte, l'interrupteur et un capteur |
 | **PL-P17** | 1 | Couvercle du boîtier, imprimé | Deux crochets et une vis |
 | **PL-E01** | 1 | Carte FYSETC ERB V2.0 | Commande les deux moteurs |
 | **PL-E02** | 1 | Interrupteur | Coupe le 12 V : l'arrêt d'urgence |
 | **PL-K19** | 2 | Vis à tête bombée M4 × 16 | Le boîtier sur la joue |
 | **PL-K34** | 2 | Entretoise pour M4, longueur 8, ou huit petites rondelles | Entre le boîtier et la joue |
 | **PL-E08** | 5 | Vis à tête bombée M3 × 8 | Une pour le couvercle, deux pour PL-P23, deux pour PL-P24 |
-| **PL-K31** | 3 | Collier de câblage, 2,5 mm de large | Deux tiennent les câbles derrière le boîtier, un le cordon du capteur d’azimut |
+| **PL-K31** | 3 | Collier de câblage, 2,5 mm de large | Deux tiennent les câbles derrière le boîtier, un le cordon du capteur d'azimut |
 | **PL-P23** | 1 | Drapeau et échelle d’azimut, imprimés | Sur PL-B01. Montre l'azimut, ± 6°, et passe dans le capteur |
 | **PL-P24** | 1 | Support du capteur d’azimut, imprimé | Sur PL-B02. Porte le capteur d'azimut et l'index de l'échelle |
 | **PL-P25** | 1 | Drapeau d’altitude, imprimé | Sur la tête de la vis épaulée est. Passe dans le capteur d'altitude |

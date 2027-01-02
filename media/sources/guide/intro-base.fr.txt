@@ -6,9 +6,6 @@
 
 **Lire les images.** <b>Bleu</b> : les pièces de l'étape. <b>Orange</b> : les vis. <b>Pâle</b> : ce qui est déjà monté. Un numéro renvoie à une ligne du tableau sous l'image.
 
-> [!NOTE]
-> **Les images de cette page montrent encore la base d'avant le 1er janvier 2027.** Le texte et les tableaux sont justes pour la nouvelle. Quand une image montrait une pièce qui n'existe plus, nous l'avons retirée. Pour voir la nouvelle forme : [base complète en 3D, STEP](step/HEMY%20Polar%20Base%20complete%20at%2048%20deg.step?raw=true).
-
 *Cet ordre a été vérifié sur le modèle 3D. Personne ne l'a encore suivi avec de vraies pièces. Quelque chose ne va pas ? Arrêtez-vous, et [demandez-nous](https://discord.gg/SYYkTSaXZt).*
 
 ## D'abord, les petites préparations

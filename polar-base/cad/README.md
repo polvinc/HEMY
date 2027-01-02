@@ -6,9 +6,7 @@ You need this folder only to change or check the base. To build it, take the fil
 
 All figures are calculated, none is measured. Before a telescope goes above people, let a qualified person check design and work.
 
-<img src="../pictures/section.png" width="800" alt="Section of the base as it was before 1 January 2027, with the name of each part">
-
-*This section still shows the base as it was before 1 January 2027.*
+<img src="../pictures/section.png" width="800" alt="Section of the base through the altitude rod, with the name of each part">
 
 ## The files
 
